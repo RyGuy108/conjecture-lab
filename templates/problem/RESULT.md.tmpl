@@ -1,0 +1,27 @@
+# Result: {{title}}
+
+```toml
+status = "open"     # open | partial | proved | disproved
+verify = []         # scripts in this folder that re-check the claim; each must exit 0
+lean_module = "{{lean_module}}"
+lean_theorems = []  # fully qualified theorems that state the claim; audited with #print axioms
+reviewed_by = ""    # the separate agent or person who reviewed the latest status change
+```
+
+## Outcome
+
+<What was established, in one or two sentences. For a counterexample, give the object itself
+or the data file that holds it.>
+
+## How it was checked
+
+<Each check and the exact command that reproduces it: verify scripts, Lean theorems, solver
+runs with versions and run times.>
+
+## Review
+
+<Who reviewed the latest status change, what they re-ran, and what they concluded.>
+
+## Dead ends
+
+<Approaches that failed and why, so nobody repeats them.>

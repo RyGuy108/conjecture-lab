@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    name: Lean build, leanchecker, axiom audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Installs the pinned toolchain, fetches the Mathlib build cache, runs `lake build`,
+      # then replays every ConjectureLab module through the kernel with leanchecker.
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        env:
+          LEAN_NUM_THREADS: "1" # leanchecker with Mathlib can exhaust runner memory
+        with:
+          use-mathlib-cache: "true"
+          leanchecker: "true"
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - name: Settled claims use only the standard axioms
+        run: uv run --locked conjecture-lab audit-lean
+
+  python:
+    name: pytest, problem records, verify scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - run: uv sync --locked
+      - run: uv run pytest
+      - name: Problem records, sorry/axiom scan, verify scripts of settled problems
+        run: uv run conjecture-lab check

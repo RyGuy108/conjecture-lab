@@ -1,0 +1,22 @@
+name = "ConjectureLab"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["ConjectureLab"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+# Pinned to a Mathlib release tag; bump together with `lean-toolchain`.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# Every module under ConjectureLab/ is built, so a new problem file needs no
+# import list edits.
+[[lean_lib]]
+name = "ConjectureLab"
+globs = ["ConjectureLab.+"]

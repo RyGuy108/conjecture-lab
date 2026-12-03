@@ -1,0 +1,31 @@
+[project]
+name = "conjecture-lab"
+version = "0.1.0"
+description = "Pipeline for digesting conjectures and building programs and Lean proofs that prove, model, or disprove them"
+readme = "README.md"
+requires-python = ">=3.13"
+# The toolkit search and verify scripts draw on. Add a dependency only when a
+# problem's scripts actually import it.
+dependencies = [
+    "networkx",   # graph searches and invariants
+    "numpy",      # numeric search and linear algebra
+    "python-sat", # SAT encodings for finite (counter)example searches
+    "sympy",      # exact arithmetic, number theory, symbolic checks
+    "z3-solver",  # SMT: integer and real arithmetic constraints
+]
+
+[project.scripts]
+conjecture-lab = "conjecture_lab.cli:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "problems"]
+# Problem scripts are imported as `problems.<slug>.<script>` from the repo root.
+pythonpath = ["."]
+addopts = ["--import-mode=importlib"]

@@ -1,0 +1,21 @@
+"""Independently re-check the claimed result: {{title}}.
+
+Run from the repo root: uv run python problems/{{slug}}/verify.py
+
+Exit 0 only if the claim is re-verified. Do not import search.py or any other code in this
+folder: re-check from the recorded data with the simplest method that works, so a bug in the
+search cannot also hide in the check.
+"""
+
+from __future__ import annotations
+
+import sys
+
+
+def main() -> int:
+    print("verify.py: not implemented", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
