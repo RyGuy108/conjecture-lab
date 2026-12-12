@@ -43,11 +43,12 @@ jobs:
           lint: "false"
       - name: Build the audit's controls
         run: lake build ConjectureLabControls
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
       - name: Replay every project module through the kernel
         env:
           LEAN_NUM_THREADS: "1" # leanchecker with Mathlib can exhaust runner memory
-        run: lake env leanchecker ConjectureLab ConjectureLabControls
-      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        # leanchecker takes module names; the libraries have no root module to name.
+        run: lake env leanchecker $(uv run --locked conjecture-lab lean-modules --controls)
       - name: Project-wide axiom audit and frozen-statement check
         run: uv run --locked conjecture-lab audit-lean
       - name: The audit accepts its positive controls and rejects its negative ones

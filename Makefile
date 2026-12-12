@@ -10,7 +10,7 @@ build: ## Lean modules and the audit's controls, then a kernel replay of both
 	lake exe cache get
 	lake build
 	lake build ConjectureLabControls
-	LEAN_NUM_THREADS=1 lake env leanchecker ConjectureLab ConjectureLabControls
+	LEAN_NUM_THREADS=1 lake env leanchecker $$(uv run conjecture-lab lean-modules --controls)
 
 test: ## pytest: tooling tests and every problem's search/verify tests
 	uv run pytest

@@ -32,7 +32,7 @@ theorem not_schurFree_five : ∀ c : Fin 5 → Fin 2, ¬SchurFree c := by
 
 /-- `S(2) = 4`, stated as the frozen `Claim`. -/
 theorem schurNumber_two : Claim := by
-  show IsGreatest {n | ∃ c : Fin n → Fin 2, SchurFree c} 4
+  change IsGreatest {n | ∃ c : Fin n → Fin 2, SchurFree c} 4
   refine ⟨⟨_, schurFree_witness⟩, ?_⟩
   rintro n ⟨c, hc⟩
   by_contra h

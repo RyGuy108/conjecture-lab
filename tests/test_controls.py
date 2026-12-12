@@ -71,3 +71,12 @@ def test_expectations_need_both_kinds(tmp_path: Path) -> None:
     path.write_text('[[control]]\nmodule = "A"\nexpect = "pass"\n')
     _, errors = controls.load_controls(tmp_path)
     assert errors == [f"{controls.EXPECTATIONS} needs at least one pass and one fail control"]
+
+
+def test_control_modules_cover_every_expectation() -> None:
+    from conjecture_lab import records
+
+    listed = set(records.control_modules(REPO))
+    loaded, _ = controls.load_controls(REPO)
+    assert {t.module for t, _, _ in loaded} <= listed
+    assert all(name.startswith("ConjectureLabControls.") for name in listed)

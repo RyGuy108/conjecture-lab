@@ -133,7 +133,7 @@ this.
 | `uv run pytest` | CLI tests and every problem's `test_problem.py` | python |
 | `uv run conjecture-lab check` | `status.toml` matches `problems/`; each record is complete for its status (claim, literature record, frozen challenge, controls); `verify.py` imports no other problem code and uses exact arithmetic; data holds no floats; every listed verify script exits 0, accepts its good controls, and rejects its bad ones; review receipts hold for their commit; the README table is current | python |
 | `lake build`, `lake build ConjectureLabControls` | every Lean module and every audit control compiles | lean |
-| `lake env leanchecker ConjectureLab ConjectureLabControls` | replays those modules through the Lean kernel, which catches declarations added without kernel checking | lean |
+| `lake env leanchecker $(uv run conjecture-lab lean-modules --controls)` | replays those modules through the Lean kernel, which catches declarations added without kernel checking | lean |
 | `uv run conjecture-lab audit-lean` | every module in the library: collects the axioms behind every declaration and allows only `propext`, `Classical.choice`, and `Quot.sound` (plus `sorry` in unsettled work), which catches `sorry`, custom axioms, and `native_decide`; each claimed theorem is a theorem whose type is exactly its frozen `Claim`; each `Claim` is a `Prop` | lean |
 | `uv run conjecture-lab audit-controls` | the audit accepts its positive controls and rejects each negative one (`sorry`, a `sorry` in a helper, a custom axiom, `native_decide`, a proof of a different statement, a non-`Prop` claim) for the expected reason | lean |
 

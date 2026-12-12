@@ -410,6 +410,17 @@ def lean_modules(root: Path) -> list[str]:
     )
 
 
+def control_modules(root: Path) -> list[str]:
+    """Every module in the ConjectureLabControls library (controls/lean)."""
+    base = root / "controls" / "lean"
+    pkg = base / "ConjectureLabControls"
+    if not pkg.is_dir():
+        return []
+    return sorted(
+        ".".join(p.relative_to(base).with_suffix("").parts) for p in pkg.rglob("*.lean")
+    )
+
+
 def lean_targets(root: Path, problems: list[Problem]) -> list[lean.Target]:
     """The project-wide audit: every module in the library.
 

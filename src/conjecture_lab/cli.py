@@ -96,7 +96,10 @@ def cmd_audit_controls(root: Path, args: argparse.Namespace) -> int:
 
 
 def cmd_lean_modules(root: Path, args: argparse.Namespace) -> int:
-    print(" ".join(records.lean_modules(root)))
+    names = records.lean_modules(root)
+    if args.controls:
+        names += records.control_modules(root)
+    print(" ".join(names))
     return 0
 
 
@@ -134,6 +137,9 @@ def main(argv: list[str] | None = None) -> int:
         audit.set_defaults(func=func)
 
     modules = sub.add_parser("lean-modules", help="print every module of the ConjectureLab library")
+    modules.add_argument(
+        "--controls", action="store_true", help="also print the audit's control modules"
+    )
     modules.set_defaults(func=cmd_lean_modules)
 
     args = parser.parse_args(argv)
