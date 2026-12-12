@@ -16,6 +16,7 @@ verify = ["verify.py"]
 [problems.fractran_bbf24]
 title = "Fractran busy beaver BBf(24): deciding holdouts"
 status = "open"
+verify = ["verify.py"]
 
 [problems.kuramoto_small_witness]
 title = "Small dense Kuramoto networks with a stable unsynchronized state"
