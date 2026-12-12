@@ -19,8 +19,8 @@ check fails if this table and the manifest disagree.
 
 | Problem | Status | What is established | Checks | Review |
 | --- | --- | --- | --- | --- |
-| [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | open | no claim yet | none | none |
-| [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | open | no claim yet | none | none |
+| [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | partial | b(28) >= 58: explicit 58-point set in {0..27}^3 with no four coplanar, checked by verify.py (all 4-subsets, integer determinants); literature best 56 | `verify.py` | none |
+| [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | open | no claim yet | `verify.py` | none |
 | [Fractran busy beaver BBf(24): deciding holdouts](problems/fractran_bbf24/) | open | no claim yet | none | none |
 | [Small dense Kuramoto networks with a stable unsynchronized state](problems/kuramoto_small_witness/) | open | no claim yet | none | none |
 | [Three-colour Rado number of ax + 11y = 11z](problems/rado_three_colour_b11/) | open | no claim yet | `verify.py` | none |

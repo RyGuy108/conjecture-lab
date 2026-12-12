@@ -1,42 +1,40 @@
 # Cube no-three-in-line: large point sets in the n×n×n grid
 
 - **Field:** math
-- **Source:** <where the statement comes from: paper, problem list, or URL>
+- **Source:** OEIS A399138; A. Kudriashov, arXiv:2609.25133 (2026), Part I; Por and Wood, Algorithmica 47 (2007)
 - **Added:** 2026-12-12
 
 ## Statement
 
-<The precise statement. Define every symbol, the domain of each variable, and edge cases
-(for example whether x = y is allowed). The Lean challenge must say exactly this; name it here.>
+For n >= 1 let G_n = {0,...,n-1}^3. a(n) is the largest size of a set S of G_n with no three
+distinct points of S on one line of R^3 (for all distinct p,q,r in S, (q-p) x (r-p) != 0).
+Trivially a(n) <= 2n^2. This record is about explicit lower bounds (witness sets). No Lean.
 
 ## Literature check
 
-<Done before any other work. Replace this text with the four parts below (AGENTS.md,
-"Literature record").>
-
-- **Searches:** <date, where (the places listed in METHOD.md, "Check prior art"), the
-  exact query, and what it found, including searches that found nothing>
-- **Sources:** <authors, title, venue, year, DOI/arXiv id/URL; for each, whether you opened
-  it or are repeating someone else's citation (say whose), and the date you read it>
-- **What is known:** <who proved or disproved what, partial results, the best computational
-  bounds, each with its source>
-- **Verdict:** <open, settled, or partly settled, and what this problem adds: a new result,
-  a reproduction of a known one, or a check of a stated special case>
+- **Searches (2026-12-12):** arXiv abs+HTML 2609.25133 (opened); OEIS A399138 (opened via
+  WebFetch); web search "no four coplanar points n x n x n grid maximum OEIS" (also returned
+  Por-Wood "No-3-in-line in 3D", Algorithmica 2007); GitHub search "no-three-in-line cube"
+  (no hits reachable). Math.SE 553431 blocked for this session.
+- **Sources:** A. Kudriashov, arXiv:2609.25133 v1 (Sep 2026; read 2026-12-12; possibly
+  AI-assisted, numbers treated as claims). OEIS A399138 (Kudriashov, Aug 2026; read 2026-12-12).
+  Por and Wood, Algorithmica 47 (2007) 481-488 (cited by A399138; not opened).
+- **What is known:** a(1..6) = 1, 8, 16, 28, 40, 64 (SAT with DRAT for n <= 5; n = 6 one solver).
+  Lower bounds a(7) >= 73, a(8) >= 94, a(9) >= 116, a(10) >= 138, a(11) >= 164 (CP-SAT within
+  symmetry classes, arXiv:2609.25133 Table 2); a(p) >= p^2 for primes p (quadric graph).
+- **Verdict:** open for n >= 7. This session only reproduces the a(p) >= p^2 construction for
+  p = 5, 7, 11 as checked witnesses; no record attempt was run here (time went to the coplanar problem).
 
 ## Target screen
 
-<Fill in before the first session. Replace this text with the four parts below (METHOD.md,
-"Screen the target"). Any size of target is fine, including a special case or an obscure
-variant, as long as the scope is stated honestly.>
-
-- **Why this target:** <what makes it worth doing: a named conjecture, a special case or
-  variant, a finite case, a reproduction for practice; say which>
-- **Best known and the gap:** <the strongest prior result and exactly what it leaves open>
-- **What would count:** <a full resolution, and the partial results that would still be
-  worth recording, each stated precisely>
-- **First attack:** <one concrete approach, and why it might work here>
+- **Why this target:** OEIS 'hard' sequence; n = 7..11 have only CP-SAT symmetric-class bounds.
+- **Best known and the gap:** a(7) >= 73 vs 2n^2 = 98; a(11) >= 164 vs 242.
+- **What would count:** an explicit set beating a listed bound (claim `a(n) >= k`, checked by
+  verify.py); otherwise reproductions recorded as such.
+- **First attack:** reuse the incremental-count local search idea (count collinear pairs per
+  cell) with a symmetry group imposed; not yet run.
 
 ## Plan
 
-<The approach: search space and encoding, what a counterexample would look like, how
-verify.py will re-check a result independently, and what Lean can check.>
+search.py builds the quadric sets {(x, y, x^2 - e y^2 mod p)} (e a non-square mod p) and records
+them; verify.py re-checks every triple's cross product with plain ints.

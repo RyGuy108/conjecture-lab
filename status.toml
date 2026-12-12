@@ -4,11 +4,14 @@
 
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
-status = "open"
+status = "partial"
+claim = "b(28) >= 58: explicit 58-point set in {0..27}^3 with no four coplanar, checked by verify.py (all 4-subsets, integer determinants); literature best 56"
+verify = ["verify.py"]
 
 [problems.cube_no_three_in_line]
 title = "Cube no-three-in-line: large point sets in the n×n×n grid"
 status = "open"
+verify = ["verify.py"]
 
 [problems.fractran_bbf24]
 title = "Fractran busy beaver BBf(24): deciding holdouts"
