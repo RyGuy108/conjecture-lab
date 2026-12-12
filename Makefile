@@ -1,0 +1,34 @@
+# Run from the repo root. `make check` runs everything CI runs.
+
+.PHONY: setup build controls test records audit check new freeze status
+
+setup: ## Python environment and Mathlib build cache
+	uv sync
+	lake exe cache get
+
+build: ## Lean modules and the audit's controls, then a kernel replay of both
+	lake exe cache get
+	lake build
+	lake build ConjectureLabControls
+	LEAN_NUM_THREADS=1 lake env leanchecker $$(uv run conjecture-lab lean-modules --controls)
+
+test: ## pytest: tooling tests and every problem's search/verify tests
+	uv run pytest
+
+records: ## status.toml, README table, receipts, verify scripts and their controls
+	uv run conjecture-lab check
+
+audit: build ## project-wide axiom audit, frozen statements, and the audit's own controls
+	uv run conjecture-lab audit-lean
+	uv run conjecture-lab audit-controls
+
+check: test records audit
+
+new: ## make new SLUG=my_problem TITLE="..." [LEAN=1]
+	uv run conjecture-lab new $(SLUG) --title "$(TITLE)" $(if $(LEAN),--lean)
+
+freeze: ## make freeze SLUG=my_problem: pin the challenge's SHA-256 in status.toml
+	uv run conjecture-lab freeze $(SLUG)
+
+status: ## regenerate the README status table from status.toml
+	uv run conjecture-lab status --write

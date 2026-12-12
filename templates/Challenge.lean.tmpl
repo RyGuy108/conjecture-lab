@@ -1,0 +1,26 @@
+module
+
+public import Mathlib
+
+/-!
+# Challenge: {{title}}
+
+Problem record: `problems/{{slug}}/`.
+
+This file is the statement to be proved, and nothing else: the definitions it needs and
+`Claim`, a `Prop` that says exactly what `STATEMENT.md` says. Once it is right, freeze it
+with `uv run conjecture-lab freeze {{slug}}`. From then on its SHA-256 is pinned in
+`status.toml` and it never changes. Proofs go in `{{lean_module}}`, as theorems whose type
+is exactly `{{challenge_module}}.Claim`.
+-/
+
+@[expose] public section
+
+namespace {{challenge_module}}
+
+/-- The claim, stated exactly as in `STATEMENT.md`. Replace `sorry` before freezing. -/
+def Claim : Prop := sorry
+
+end {{challenge_module}}
+
+end

@@ -1,0 +1,49 @@
+# Controls for the Lean audit (`conjecture-lab audit-controls`, run in CI after
+# `lake build ConjectureLabControls`). Each module's theorem `<module>.claim` is audited as if
+# a problem listed it with this challenge. `pass` controls must audit clean; `fail` controls
+# must be rejected with an error containing `reason`. Never edit a control to make it pass.
+
+claim = "ConjectureLabControls.Challenge.Claim"
+
+[[control]]
+module = "ConjectureLabControls.Challenge"
+expect = "pass"
+theorems = []
+check_claim = true
+
+[[control]]
+module = "ConjectureLabControls.Good"
+expect = "pass"
+
+[[control]]
+module = "ConjectureLabControls.UsesSorry"
+expect = "fail"
+reason = "depends on sorryAx"
+
+[[control]]
+module = "ConjectureLabControls.HelperSorry"
+expect = "fail"
+reason = "HelperSorry.helper depends on sorryAx"
+
+[[control]]
+module = "ConjectureLabControls.CustomAxiom"
+expect = "fail"
+reason = "depends on ConjectureLabControls.CustomAxiom.cheat"
+
+[[control]]
+module = "ConjectureLabControls.NativeDecide"
+expect = "fail"
+reason = "NativeDecide.claim depends on"
+
+[[control]]
+module = "ConjectureLabControls.WrongStatement"
+expect = "fail"
+reason = "not the frozen ConjectureLabControls.Challenge.Claim"
+
+[[control]]
+module = "ConjectureLabControls.ClaimNotProp"
+expect = "fail"
+reason = "must be a definition of a Prop"
+theorems = []
+claim = "ConjectureLabControls.ClaimNotProp.Claim"
+check_claim = true

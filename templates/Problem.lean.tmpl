@@ -1,0 +1,23 @@
+module
+
+public import {{challenge_module}}
+
+/-!
+# {{title}}
+
+Problem record: `problems/{{slug}}/`. The statement is frozen in `{{challenge_module}}`;
+a theorem listed in `status.toml` must have type exactly `Claim`.
+-/
+
+@[expose] public section
+
+namespace {{lean_module}}
+
+open {{challenge_module}}
+
+theorem claim : Claim := by
+  sorry
+
+end {{lean_module}}
+
+end

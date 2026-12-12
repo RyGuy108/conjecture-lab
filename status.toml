@@ -1,0 +1,12 @@
+# The single source of truth for problem status. Every folder in problems/ has one table here.
+# `conjecture-lab status --write` regenerates the README table from this file, and
+# `conjecture-lab check` fails if the two disagree. Keys are documented in README.md.
+
+[problems.schur_number_two]
+title = "Schur number S(2) = 4"
+status = "open"
+verify = ["verify.py"]
+lean_module = "ConjectureLab.Problems.SchurNumberTwo"
+lean_theorems = ["ConjectureLab.Problems.SchurNumberTwo.schurNumber_two"]
+challenge = "ConjectureLab/Challenges/SchurNumberTwo.lean"
+challenge_sha256 = "4181e97d71dd60dc591b82c151dc6a8c5681822ccf6910ca3406bdc32de39472"
