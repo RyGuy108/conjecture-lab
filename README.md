@@ -1,7 +1,7 @@
-# conjecture-lab
+# Conjecture Lab
 
-Pipeline for digesting conjectures and building programs and Lean proofs that prove, model,
-or disprove them.
+Investigating mathematical conjectures with executable examples, counterexample searches,
+and formal proofs in Lean 4: programs and proofs that prove, model, or disprove them.
 
 Each problem goes through the same stages: check the literature, state it precisely, search
 for (counter)examples, re-verify any result with independent code, prove it in Lean 4 where
