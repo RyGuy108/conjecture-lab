@@ -1,21 +1,23 @@
 module
 
-public import Mathlib
+public import {{challenge_module}}
 
 /-!
 # {{title}}
 
-Problem record: `problems/{{slug}}/`.
+Problem record: `problems/{{slug}}/`. The statement is frozen in `{{challenge_module}}`;
+a theorem listed in `status.toml` must have type exactly `Claim`.
 -/
 
 @[expose] public section
 
-namespace {{lean_namespace}}
+namespace {{lean_module}}
 
-/-- The claim, stated exactly as in `STATEMENT.md`. Replace `True` with the statement. -/
-theorem claim : True := by
+open {{challenge_module}}
+
+theorem claim : Claim := by
   sorry
 
-end {{lean_namespace}}
+end {{lean_module}}
 
 end

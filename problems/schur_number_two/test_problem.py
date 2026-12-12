@@ -40,7 +40,13 @@ def test_is_schur_free_catches_monochromatic_triples() -> None:
 
 
 def test_verify_accepts_recorded_result() -> None:
-    assert verify.main() == 0
+    assert verify.main([]) == 0
+
+
+def test_verify_takes_a_record_path(tmp_path: Path) -> None:
+    other = tmp_path / "swapped.json"
+    other.write_text(json.dumps({"colors": 2, "n": 4, "coloring": [1, 0, 0, 1]}))
+    assert verify.main([str(other)]) == 0
 
 
 @pytest.mark.parametrize(
@@ -57,4 +63,5 @@ def test_verify_rejects_bad_records(
     bad = tmp_path / "witness.json"
     bad.write_text(json.dumps(record))
     monkeypatch.setattr(verify, "WITNESS", bad)
-    assert verify.main() == 1
+    assert verify.main([]) == 1
+    assert verify.main([str(bad)]) == 1

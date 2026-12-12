@@ -20,3 +20,10 @@ rev = "v4.36.0"
 [[lean_lib]]
 name = "ConjectureLab"
 globs = ["ConjectureLab.+"]
+
+# Positive and negative controls for the Lean audit (controls/lean/expectations.toml).
+# Not a default target: `make controls` and CI build it explicitly.
+[[lean_lib]]
+name = "ConjectureLabControls"
+srcDir = "controls/lean"
+globs = ["ConjectureLabControls.+"]

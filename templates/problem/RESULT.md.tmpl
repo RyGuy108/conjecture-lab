@@ -1,27 +1,22 @@
 # Result: {{title}}
 
-```toml
-status = "open"     # open | partial | proved | disproved
-verify = []         # scripts in this folder that re-check the claim; each must exit 0
-lean_module = "{{lean_module}}"
-lean_theorems = []  # fully qualified theorems that state the claim; audited with #print axioms
-reviewed_by = ""    # the separate agent or person who reviewed the latest status change
-```
+Status, claim, checks, and review live in `status.toml` at the repo root, not here.
 
 ## Outcome
 
-<What was established, in one or two sentences. For a counterexample, give the object itself
-or the data file that holds it.>
+<What was established, in one or two sentences, with every bound. It must match `claim` in
+status.toml. For a counterexample, give the object itself or the data file that holds it.>
 
 ## How it was checked
 
-<Each check and the exact command that reproduces it: verify scripts, Lean theorems, solver
-runs with versions and run times.>
+<Each check and the exact command that reproduces it: verify scripts and their controls,
+Lean theorems, solver runs with versions and run times.>
 
 ## Review
 
-<Who reviewed the latest status change, what they re-ran, and what they concluded.>
+<Who reviewed the latest status change, with which model, at which commit; what they re-ran
+and what they concluded. The receipt in reviews/ is the machine-checked record.>
 
 ## Dead ends
 
-<Approaches that failed and why, so nobody repeats them.>
+<Approaches that failed and why, and every range searched, so nobody repeats them.>

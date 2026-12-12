@@ -1,8 +1,10 @@
 """Independently re-check S(2) = 4 by exhaustive enumeration, without a solver.
 
-Run from the repo root: uv run python problems/schur_number_two/verify.py
+Run from the repo root:
+    uv run python problems/schur_number_two/verify.py         # the recorded witness.json
+    uv run python problems/schur_number_two/verify.py PATH    # another record, e.g. a control
 
-Checks, starting from witness.json (written by search.py):
+Checks, starting from the record (witness.json, written by search.py, unless PATH is given):
 1. the recorded coloring is a 2-coloring of {1, 2, 3, 4} with no monochromatic x + y = z;
 2. none of the 2**5 = 32 colorings of {1, ..., 5} is Schur-free.
 Restricting a Schur-free coloring keeps it Schur-free, so 2 rules out every n >= 5 and
@@ -33,18 +35,27 @@ def is_schur_free(coloring: Sequence[int]) -> bool:
     )
 
 
-def main() -> int:
-    record = json.loads(WITNESS.read_text(encoding="utf-8"))
+def main(argv: Sequence[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    path = Path(args[0]) if args else WITNESS
+    try:
+        record = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"verify: FAIL: cannot read {path}: {exc}", file=sys.stderr)
+        return 1
+    if not isinstance(record, dict):
+        print(f"verify: FAIL: {path.name} is not a record object", file=sys.stderr)
+        return 1
     coloring = record.get("coloring")
     failures = []
     if record.get("colors") != COLORS or record.get("n") != CLAIMED_S:
-        failures.append(f"{WITNESS.name} records {record!r}, not a {COLORS}-coloring of 1..{CLAIMED_S}")
+        failures.append(f"{path.name} records {record!r}, not a {COLORS}-coloring of 1..{CLAIMED_S}")
     elif not (
         isinstance(coloring, list)
         and len(coloring) == CLAIMED_S
-        and all(c in range(COLORS) for c in coloring)
+        and all(type(c) is int and c in range(COLORS) for c in coloring)
     ):
-        failures.append(f"{WITNESS.name} coloring {coloring!r} is not a {COLORS}-coloring of 1..{CLAIMED_S}")
+        failures.append(f"{path.name} coloring {coloring!r} is not a {COLORS}-coloring of 1..{CLAIMED_S}")
     elif not is_schur_free(coloring):
         failures.append(f"recorded coloring {coloring} has a monochromatic x + y = z")
 

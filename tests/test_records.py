@@ -5,97 +5,125 @@ from pathlib import Path
 
 import pytest
 
-from conjecture_lab import records
+from conjecture_lab import manifest, records
+from conjecture_lab.manifest import Problem
 
 MODULE = "ConjectureLab.Problems.Demo"
-LEAN_FILE = "ConjectureLab/Problems/Demo.lean"
+CHALLENGE = "ConjectureLab/Challenges/Demo.lean"
+CLAIM = "ConjectureLab.Challenges.Demo.Claim"
 STANDARD = "[propext, Classical.choice, Quot.sound]"
+LITERATURE = "# Demo\n\n## Literature check\n\nKnown since 1916 (Schur).\n\n## Plan\n\nx\n"
+GOOD_VERIFY = "import sys\nsys.exit(1 if 'bad' in ' '.join(sys.argv[1:]) else 0)\n"
 
 
-def write_problem(
-    root: Path,
-    slug: str = "demo",
-    metadata: str = 'status = "open"',
-    files: dict[str, str] | None = None,
-) -> Path:
+def write_problem(root: Path, slug: str = "demo", files: dict[str, str] | None = None, **fields) -> Problem:
+    """A problem folder plus its status.toml table (fields default to an open problem)."""
     path = root / "problems" / slug
     path.mkdir(parents=True)
-    (path / "STATEMENT.md").write_text("# Demo\n")
-    (path / "RESULT.md").write_text(f"# Result\n\n```toml\n{textwrap.dedent(metadata)}\n```\n")
+    (path / "STATEMENT.md").write_text(LITERATURE)
+    (path / "RESULT.md").write_text("# Result\n")
     for name, text in (files or {}).items():
-        target = root / name if "/" in name else path / name
+        target = root / name if name.startswith(("ConjectureLab/", "reviews/")) else path / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text)
-    return path
+    fields.setdefault("title", "Demo")
+    fields.setdefault("status", "open")
+    problem = Problem(slug=slug, path=path, **fields)
+    manifest.write(root, [*manifest.load(root), problem])
+    return next(p for p in manifest.load(root) if p.slug == slug)
 
 
-def settled(root: Path, extra: str = "", **files: str) -> records.Problem:
-    metadata = f"""\
-        status = "proved"
-        verify = ["verify.py"]
-        reviewed_by = "review agent"
-        {extra}
-    """
-    files.setdefault("verify.py", "import itertools\n")
-    return records.load_problem(write_problem(root, metadata=metadata, files=files))
+def settled(root: Path, **fields) -> Problem:
+    files = {
+        "verify.py": GOOD_VERIFY,
+        "controls/verify/good/ok.json": "{}",
+        "controls/verify/bad/bad.json": "{}",
+        **fields.pop("files", {}),
+    }
+    fields = {"status": "proved", "claim": "it holds", "verify": ("verify.py",), **fields}
+    return write_problem(root, files=files, **fields)
 
 
-def test_load_problem_reads_metadata(repo: Path) -> None:
-    problem = settled(repo)
-    assert problem.status == "proved"
-    assert problem.settled
+# status.toml ------------------------------------------------------------------------------
+
+
+def test_manifest_round_trips(repo: Path) -> None:
+    problem = settled(repo, review="reviews/demo/proved.toml")
+    assert problem.status == "proved" and problem.settled
     assert problem.verify == ("verify.py",)
-    assert records.check_problem(repo, problem) == []
+    assert manifest.render(manifest.load(repo)) == (repo / "status.toml").read_text()
 
 
 @pytest.mark.parametrize(
-    ("metadata", "message"),
+    ("table", "message"),
     [
-        ('status = "solved"', "status must be one of"),
-        ('status = "open"\nverfiy = []', "unknown RESULT.md metadata keys: verfiy"),
-        ('status = "open"\nverify = "verify.py"', "`verify` must be a list of strings"),
+        ('title = "T"\nstatus = "solved"', "status must be one of"),
+        ('title = "T"\nstatus = "open"\nverfiy = []', "unknown keys: verfiy"),
+        ('title = "T"\nstatus = "open"\nverify = "verify.py"', "`verify` must be a list of strings"),
+        ('status = "open"', "`title` is required"),
         ("status = open", "not valid TOML"),
     ],
 )
-def test_load_problem_rejects_bad_metadata(repo: Path, metadata: str, message: str) -> None:
-    with pytest.raises(records.RecordError, match=message):
-        records.load_problem(write_problem(repo, metadata=metadata))
+def test_manifest_rejects_bad_tables(repo: Path, table: str, message: str) -> None:
+    (repo / "status.toml").write_text(f"[problems.demo]\n{table}\n")
+    with pytest.raises(manifest.ManifestError, match=message):
+        manifest.load(repo)
 
 
-@pytest.mark.parametrize(
-    ("body", "found"),
-    [
-        ("# Result\n\nstatus: proved\n", 0),
-        ('```toml\nstatus = "open"\n```\n\n```toml\nstatus = "proved"\n```\n', 2),
-        # A block hidden in an HTML comment does not count and cannot override the visible one.
-        ('<!--\n```toml\nstatus = "open"\n```\n-->\n', 0),
-    ],
-)
-def test_load_problem_needs_exactly_one_visible_block(repo: Path, body: str, found: int) -> None:
-    path = write_problem(repo)
-    (path / "RESULT.md").write_text(body)
-    with pytest.raises(records.RecordError, match=f"exactly one visible .* found {found}"):
-        records.load_problem(path)
+def test_folders_and_manifest_match_one_to_one(repo: Path) -> None:
+    write_problem(repo, "listed")
+    (repo / "problems" / "unlisted").mkdir()
+    manifest.write(repo, [*manifest.load(repo), Problem("ghost", repo / "problems" / "ghost", "G", "open")])
+    assert records.check_layout(repo, manifest.load(repo)) == [
+        "unlisted: folder problems/unlisted has no table in status.toml",
+        "ghost: listed in status.toml but problems/ghost does not exist",
+    ]
 
 
-def test_load_problem_ignores_commented_out_block(repo: Path) -> None:
-    path = write_problem(repo)
-    (path / "RESULT.md").write_text(
-        '<!--\n```toml\nstatus = "open"\n```\n-->\n```toml\nstatus = "partial"\n```\n'
+def test_result_md_holds_no_metadata(repo: Path) -> None:
+    problem = write_problem(repo)
+    (problem.path / "RESULT.md").write_text('```toml\nstatus = "proved"\n```\n')
+    assert records.check_problem(repo, problem) == [
+        "demo: RESULT.md has a ```toml block; status metadata lives only in status.toml"
+    ]
+
+
+# Claims -----------------------------------------------------------------------------------
+
+
+def test_settled_claim_passes_when_complete(repo: Path) -> None:
+    assert records.check_problem(repo, settled(repo)) == []
+
+
+def test_open_problem_needs_nothing(repo: Path) -> None:
+    assert records.check_problem(repo, write_problem(repo)) == []
+
+
+def test_status_change_needs_claim_literature_and_a_check(repo: Path) -> None:
+    problem = write_problem(repo, status="disproved")
+    (problem.path / "STATEMENT.md").write_text(
+        (repo / "templates/problem/STATEMENT.md.tmpl").read_text()
     )
-    assert records.load_problem(path).status == "partial"
-
-
-def test_settled_claim_needs_a_check_and_a_reviewer(repo: Path) -> None:
-    problem = records.load_problem(write_problem(repo, metadata='status = "disproved"'))
     errors = records.check_problem(repo, problem)
+    assert any("needs `claim`" in e for e in errors)
+    assert any("needs a filled-in Literature check" in e for e in errors)
     assert any("needs a verify script or Lean theorems" in e for e in errors)
-    assert any("needs reviewed_by" in e for e in errors)
 
 
-def test_open_problem_needs_neither(repo: Path) -> None:
-    problem = records.load_problem(write_problem(repo))
+def test_partial_needs_a_claim_but_not_a_check(repo: Path) -> None:
+    problem = write_problem(repo, status="partial", claim="no counterexample for n <= 10^6")
     assert records.check_problem(repo, problem) == []
+
+
+def test_settled_verify_needs_known_good_and_known_bad_controls(repo: Path) -> None:
+    problem = write_problem(repo, status="proved", claim="c", verify=("verify.py",), files={"verify.py": "x = 1\n"})
+    assert records.check_problem(repo, problem) == [
+        "demo: verify.py needs a known-good input in controls/verify/good/",
+        "demo: verify.py needs a known-bad input in controls/verify/bad/ that it rejects",
+    ]
+
+
+# verify scripts ---------------------------------------------------------------------------
 
 
 @pytest.mark.parametrize(
@@ -112,54 +140,164 @@ def test_open_problem_needs_neither(repo: Path) -> None:
     ],
 )
 def test_verify_must_not_import_problem_code(repo: Path, source: str) -> None:
-    problem = settled(repo, **{"verify.py": source, "search.py": "", "helpers.py": ""})
-    (problem.path / "lib").mkdir()
-    (problem.path / "lib" / "search2.py").write_text("")
+    problem = settled(repo, files={"verify.py": source, "search.py": "", "helpers.py": "", "lib/search2.py": ""})
     errors = records.check_problem(repo, problem)
     assert len(errors) == 1, errors
     assert "verify scripts must re-check results without loading other code" in errors[0]
 
 
-def test_verify_entry_must_exist_in_the_problem_folder(repo: Path) -> None:
-    problem = records.load_problem(
-        write_problem(
-            repo,
-            metadata='status = "open"\nverify = ["missing.py", "../escape.py", "data.json"]',
-        )
+@pytest.mark.parametrize(
+    ("source", "message"),
+    [
+        ("x = 0.5\n", "float literal 0.5"),
+        ("x = 1e3\n", "float literal 1000.0"),
+        ("x = float('3')\n", "uses float"),
+        ("x = 3 / 2\n", "true division"),
+        ("x = 3\nx /= 2\n", "true division"),
+        ("x = 2 ** -1\n", "negative power"),
+        ("import numpy as np\n", "imports numpy"),
+        ("from decimal import Decimal\n", "imports from decimal"),
+        ("import math\nx = math.sqrt(2)\n", "math.sqrt is not exact"),
+        ("from math import log\n", "`from math import log` is not exact"),
+    ],
+)
+def test_verify_must_use_exact_arithmetic(repo: Path, source: str, message: str) -> None:
+    errors = records.check_problem(repo, settled(repo, files={"verify.py": source}))
+    assert len(errors) == 1, errors
+    assert "no floating point in verify scripts" in errors[0]
+    assert message in errors[0]
+
+
+def test_exact_arithmetic_allows_integers_and_fractions(repo: Path) -> None:
+    source = textwrap.dedent(
+        """\
+        import math
+        from fractions import Fraction
+        from math import isqrt
+        x = Fraction(3, 2) + 7 // 2 + math.isqrt(10) + isqrt(9) + math.comb(5, 2) + 2 ** 10
+        """
     )
+    assert records.check_problem(repo, settled(repo, files={"verify.py": source})) == []
+
+
+def test_recorded_data_and_good_controls_hold_no_floats(repo: Path) -> None:
+    problem = settled(
+        repo,
+        files={
+            "result.json": '{"x": 0.1}',
+            "controls/verify/good/g.json": '[1.5]',
+            "controls/verify/bad/b.json": '[2.5]',  # exempt: verify must reject it
+        },
+    )
+    assert records.check_problem(repo, problem) == [
+        "demo: controls/verify/good/g.json holds the float 1.5; record exact values",
+        "demo: result.json holds the float 0.1; record exact values",
+    ]
+
+
+def test_run_verify_runs_the_recorded_result_and_every_control(repo: Path) -> None:
+    assert records.run_verify(repo, settled(repo)) == []
+
+
+def test_run_verify_catches_a_verify_that_accepts_everything(repo: Path) -> None:
+    problem = settled(repo, files={"verify.py": "print('looks fine')\n"})
+    assert records.run_verify(repo, problem) == [
+        "demo: verify.py accepted known-bad controls/verify/bad/bad.json"
+    ]
+
+
+def test_run_verify_reports_failures(repo: Path) -> None:
+    problem = settled(
+        repo,
+        files={"verify.py": "import sys\nprint('counterexample is wrong')\nsys.exit(3)\n"},
+    )
+    errors = records.run_verify(repo, problem)
+    assert errors[0].startswith("demo: verify.py exited 3")
+    assert "counterexample is wrong" in errors[0]
+    assert errors[1].startswith("demo: verify.py rejected known-good controls/verify/good/ok.json")
+
+
+def test_verify_entry_must_exist_in_the_problem_folder(repo: Path) -> None:
+    problem = write_problem(repo, verify=("missing.py", "../escape.py", "data.json"))
     errors = records.check_problem(repo, problem)
     assert any("missing.py does not exist" in e for e in errors)
     assert any("'../escape.py' must be a .py file in the problem folder" in e for e in errors)
     assert any("'data.json' must be a .py file in the problem folder" in e for e in errors)
 
 
+# Lean fields and challenges ----------------------------------------------------------------
+
+
+def lean_problem(root: Path, status: str = "open", **fields) -> Problem:
+    files = {
+        "ConjectureLab/Problems/Demo.lean": "theorem claim : Claim := sorry\n",
+        CHALLENGE: "def Claim : Prop := True\n",
+    }
+    base = {
+        "lean_module": MODULE,
+        "lean_theorems": (f"{MODULE}.claim",),
+        "challenge": CHALLENGE,
+    }
+    if status != "open":
+        return settled(root, status=status, files=files, **{**base, **fields})
+    return write_problem(root, status=status, files=files, **{**base, **fields})
+
+
 def test_lean_module_must_exist_and_live_under_problems(repo: Path) -> None:
-    missing = records.load_problem(
-        write_problem(repo, "a", 'status = "open"\nlean_module = "ConjectureLab.Problems.A"')
-    )
-    outside = records.load_problem(write_problem(repo, "b", 'status = "open"\nlean_module = "Other.B"'))
-    assert records.check_problem(repo, missing) == [
-        "a: Lean module ConjectureLab.Problems.A has no source file"
-    ]
-    assert records.check_problem(repo, outside) == [
-        "b: lean_module must live under ConjectureLab.Problems."
+    missing = write_problem(repo, "a", lean_module="ConjectureLab.Problems.A")
+    outside = write_problem(repo, "b", lean_module="Other.B")
+    assert records.check_problem(repo, missing) == ["a: Lean module ConjectureLab.Problems.A has no source file"]
+    assert records.check_problem(repo, outside) == ["b: lean_module must live under ConjectureLab.Problems."]
+
+
+def test_lean_theorems_need_a_challenge(repo: Path) -> None:
+    problem = lean_problem(repo, challenge="")
+    assert records.check_problem(repo, problem) == [
+        "demo: lean_theorems need a `challenge`, the frozen statement they must prove"
     ]
 
 
-def test_run_verify_reports_failing_scripts(repo: Path) -> None:
-    passing = settled(repo, **{"verify.py": "print('ok')\n"})
-    assert records.run_verify(repo, passing) == []
-    failing = records.load_problem(
-        write_problem(
-            repo,
-            "broken",
-            'status = "proved"\nverify = ["verify.py"]\nreviewed_by = "r"',
-            {"verify.py": "import sys\nprint('counterexample is wrong')\nsys.exit(3)\n"},
-        )
-    )
-    [error] = records.run_verify(repo, failing)
-    assert error.startswith("broken: verify.py exited 3")
-    assert "counterexample is wrong" in error
+def test_settled_claim_needs_a_frozen_challenge(repo: Path) -> None:
+    errors = records.check_problem(repo, lean_problem(repo, status="proved"))
+    assert errors == ["demo: status proved needs a frozen challenge (`conjecture-lab freeze demo`)"]
+
+
+def test_frozen_challenge_must_not_change(repo: Path) -> None:
+    problem = lean_problem(repo)
+    digest = manifest.sha256_file(repo / CHALLENGE)
+    problem = Problem(**{**problem.__dict__, "challenge_sha256": digest})
+    assert records.check_problem(repo, problem) == []
+    (repo / CHALLENGE).write_text("def Claim : Prop := False\n")
+    [error] = records.check_problem(repo, problem)
+    assert "ConjectureLab/Challenges/Demo.lean changed after it was frozen" in error
+
+
+def test_challenge_must_live_under_challenges(repo: Path) -> None:
+    problem = write_problem(repo, challenge="ConjectureLab/Problems/Demo.lean")
+    assert records.check_problem(repo, problem) == [
+        "demo: challenge must be a .lean file under ConjectureLab/Challenges/"
+    ]
+
+
+def test_lean_targets_cover_every_module(repo: Path) -> None:
+    lean_problem(repo)
+    (repo / "ConjectureLab" / "Shared.lean").write_text("")
+    targets = {t.module: t for t in records.lean_targets(repo, manifest.load(repo))}
+    assert set(targets) == {MODULE, "ConjectureLab.Challenges.Demo", "ConjectureLab.Shared"}
+    assert targets[MODULE].allow_sorry and targets[MODULE].claim == CLAIM
+    assert targets[MODULE].theorems == (f"{MODULE}.claim",)
+    challenge = targets["ConjectureLab.Challenges.Demo"]
+    assert challenge.check_claim and challenge.allow_sorry  # a draft: open and not frozen
+    assert not targets["ConjectureLab.Shared"].allow_sorry
+
+
+def test_settled_and_frozen_modules_allow_no_sorry(repo: Path) -> None:
+    problem = lean_problem(repo, status="proved")
+    digest = manifest.sha256_file(repo / CHALLENGE)
+    manifest.write(repo, [Problem(**{**problem.__dict__, "challenge_sha256": digest})])
+    targets = {t.module: t for t in records.lean_targets(repo, manifest.load(repo))}
+    assert not targets[MODULE].allow_sorry
+    assert not targets["ConjectureLab.Challenges.Demo"].allow_sorry
 
 
 def fake_lake(root: Path, lines: list[str], returncode: int = 0) -> str:
@@ -171,68 +309,37 @@ def fake_lake(root: Path, lines: list[str], returncode: int = 0) -> str:
     return str(script)
 
 
-def axioms_line(name: str, axioms: str = STANDARD) -> str:
-    return f"conjecture-lab-axioms\\t{MODULE}\\t{MODULE}.{name}\\t{axioms}"
-
-
-def lean_problem(root: Path, theorems: str = f'["{MODULE}.claim"]') -> records.Problem:
-    return settled(
-        root,
-        extra=f'lean_module = "{MODULE}"\nlean_theorems = {theorems}',
-        **{LEAN_FILE: "theorem claim : 1 = 1 := rfl\n"},
-    )
-
-
-def test_audit_lean_accepts_standard_axioms(repo: Path) -> None:
-    lake = fake_lake(repo, [axioms_line("claim"), axioms_line("helper", "[]")])
-    assert records.audit_lean(repo, [lean_problem(repo)], lake=lake) == []
-
-
-@pytest.mark.parametrize(
-    ("lines", "message"),
-    [
-        ([axioms_line("claim", "[propext, sorryAx]")], f"{MODULE}.claim depends on sorryAx"),
-        # Declarations the record does not list are audited too.
-        (
-            [axioms_line("claim"), axioms_line("helper", "[Lean.ofReduceBool]")],
-            f"{MODULE}.helper depends on Lean.ofReduceBool",
-        ),
-        (
-            [axioms_line("claim"), axioms_line("bad_ax", f"[{MODULE}.bad_ax]")],
-            f"{MODULE}.bad_ax depends on {MODULE}.bad_ax",
-        ),
-        ([axioms_line("other")], f"{MODULE}.claim is not declared in {MODULE}"),
-        ([f"conjecture-lab-missing\\t{MODULE}"], f"Lean reported no declarations in {MODULE}"),
-    ],
-)
-def test_audit_lean_rejects_unsound_modules(repo: Path, lines: list[str], message: str) -> None:
-    errors = records.audit_lean(repo, [lean_problem(repo)], lake=fake_lake(repo, lines))
-    assert len(errors) == 1, errors
-    assert message in errors[0]
-
-
-def test_audit_lean_covers_settled_modules_without_listed_theorems(repo: Path) -> None:
-    problem = lean_problem(repo, theorems="[]")
-    lake = fake_lake(repo, [axioms_line("claim", "[sorryAx]")])
-    assert records.audit_lean(repo, [problem], lake=lake) == [
-        f"demo: {MODULE}.claim depends on sorryAx"
+def test_audit_lean_end_to_end(repo: Path) -> None:
+    lean_problem(repo)
+    lines = [
+        f"conjecture-lab-axioms\\t{MODULE}\\t{MODULE}.claim\\t[sorryAx]",
+        f"conjecture-lab-axioms\\tConjectureLab.Challenges.Demo\\t{CLAIM}\\t[]",
+        f"conjecture-lab-type\\t{MODULE}.claim\\ttheorem\\t{CLAIM}",
+        f"conjecture-lab-claim\\t{CLAIM}\\tprop",
     ]
+    assert records.audit_lean(repo, manifest.load(repo), lake=fake_lake(repo, lines)) == []
 
 
 def test_audit_lean_reports_lean_failures(repo: Path) -> None:
+    lean_problem(repo)
     lake = fake_lake(repo, ["unknown module prefix 'ConjectureLab'"], returncode=1)
-    [error] = records.audit_lean(repo, [lean_problem(repo)], lake=lake)
-    assert "Lean failed on the axiom audit" in error
-    assert "unknown module prefix" in error
+    [error] = records.audit_lean(repo, manifest.load(repo), lake=lake)
+    assert "Lean failed on the audit" in error and "unknown module prefix" in error
 
 
-def test_audit_lean_skips_unsettled_problems(repo: Path) -> None:
-    path = write_problem(
-        repo,
-        metadata=f'status = "open"\nlean_module = "{MODULE}"\nlean_theorems = ["{MODULE}.claim"]',
-    )
-    lake = fake_lake(repo, ["should not run"], returncode=1)
-    assert records.audit_lean(repo, [records.load_problem(path)], lake=lake) == []
+# README table -----------------------------------------------------------------------------
+
+
+def test_readme_table_must_match_the_manifest(repo: Path) -> None:
+    write_problem(repo, claim="")
+    problems = manifest.load(repo)
+    assert records.check_readme(repo, problems) == [
+        "README.md status table is out of date; run `conjecture-lab status --write`"
+    ]
+    readme = repo / "README.md"
+    readme.write_text(records.render_readme(readme.read_text(), problems))
+    assert records.check_readme(repo, problems) == []
+    assert "| [Demo](problems/demo/) | open | no claim yet | none | none |" in readme.read_text()
 
 
 def test_find_root_walks_up(repo: Path) -> None:
