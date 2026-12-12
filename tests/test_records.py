@@ -12,7 +12,10 @@ MODULE = "ConjectureLab.Problems.Demo"
 CHALLENGE = "ConjectureLab/Challenges/Demo.lean"
 CLAIM = "ConjectureLab.Challenges.Demo.Claim"
 STANDARD = "[propext, Classical.choice, Quot.sound]"
-LITERATURE = "# Demo\n\n## Literature check\n\nKnown since 1916 (Schur).\n\n## Plan\n\nx\n"
+LITERATURE = (
+    "# Demo\n\n## Literature check\n\nKnown since 1916 (Schur).\n\n"
+    "## Target screen\n\nA reproduction for practice.\n\n## Plan\n\nx\n"
+)
 GOOD_VERIFY = "import sys\nsys.exit(1 if 'bad' in ' '.join(sys.argv[1:]) else 0)\n"
 
 
@@ -107,7 +110,17 @@ def test_status_change_needs_claim_literature_and_a_check(repo: Path) -> None:
     errors = records.check_problem(repo, problem)
     assert any("needs `claim`" in e for e in errors)
     assert any("needs a filled-in Literature check" in e for e in errors)
+    assert any("needs a filled-in Target screen" in e for e in errors)
     assert any("needs a verify script or Lean theorems" in e for e in errors)
+
+
+def test_withdrawn_needs_a_claim_but_no_check_or_receipt(repo: Path) -> None:
+    problem = write_problem(repo, status="withdrawn", claim="already proved by Smith (2019)")
+    assert not problem.settled
+    assert records.check_problem(repo, problem) == []
+    assert records.check_receipts(repo, [problem]) == []
+    bare = write_problem(repo, "bare", status="withdrawn")
+    assert any("needs `claim`" in e for e in records.check_problem(repo, bare))
 
 
 def test_partial_needs_a_claim_but_not_a_check(repo: Path) -> None:

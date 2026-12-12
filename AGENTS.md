@@ -9,26 +9,36 @@ check is worse than no claim. These rules bind every agent and person working he
 1. Create the record: `uv run conjecture-lab new <slug> --title "..." [--lean]`. This adds
    `problems/<slug>/`, an `open` entry in `status.toml`, and with `--lean` a challenge file
    and a proof module.
-2. **Literature check first.** Before any search or proof, write the literature record in
-   STATEMENT.md (see "Literature record" below). If the literature already settles the
-   statement, record that and stop unless the task is to reproduce it.
+2. **Literature check and target screen first.** Before any search or proof, write the
+   literature record in STATEMENT.md (see "Literature record" below) and fill in its Target
+   screen (METHOD.md). If the literature already settles the statement, record that and stop
+   unless the task is to reproduce it. Easy targets, special cases, and obscure variants are
+   welcome; the record says which one it is.
 3. **State it precisely.** Define every symbol, domain, and edge case. Write the Lean
    statement as `Claim` in `ConjectureLab/Challenges/<Module>.lean`; it must say exactly
    what STATEMENT.md says, because a proof of the wrong statement proves nothing. Then
    freeze it: `uv run conjecture-lab freeze <slug>` pins its SHA-256 in `status.toml`.
-4. **Build test-first:** `search.py` looks for (counter)examples and records what it finds;
+4. **Work in sessions.** Start each bounded piece of work with
+   `uv run conjecture-lab session <slug> <topic>` and fill in its contract (question,
+   hypotheses, why it matters, first experiment, what would falsify it, when to stop) before
+   the first search or proof attempt. Run one to three agents at a time, each on its own
+   session. Do not retry a failed route without saying what changed.
+5. **Build test-first:** `search.py` looks for (counter)examples and records what it finds;
    `verify.py` re-checks it; `test_problem.py` tests both. Add known-good and known-bad
    inputs for each verify script under `controls/<verify-stem>/good/` and `bad/`.
-5. **Record** the outcome in RESULT.md (what was shown, the exact commands that reproduce
+6. **Record** the outcome in RESULT.md (what was shown, the exact commands that reproduce
    it, tool versions, run times) and the status and `claim` in `status.toml`. Regenerate the
    README table with `uv run conjecture-lab status --write`.
-6. **Get a review receipt** before any status becomes `proved` or `disproved`.
+7. **Get a review receipt** before any status becomes `proved` or `disproved`. If a claim
+   turns out wrong or already resolved elsewhere, set `withdrawn` and say why in `claim`.
 
 ## Rules for claims
 
 - **No claim without a check.** `proved` or `disproved` needs a verify script that exits 0,
   a Lean theorem listed in `lean_theorems`, or both. `partial` states exactly what was
   checked (for example "no counterexample for n ≤ 10^6") and how.
+- **Cite or prove every dependency.** A proof may rely only on published, cited results or
+  results proved in this repository, never on an unreviewed claim taken as an assumption.
 - **Frozen statements.** A Lean theorem counts only if its type is exactly the `Claim`
   constant of the problem's challenge, and the challenge file matches its pinned SHA-256.
   A frozen challenge never changes. If the statement was wrong, record that in RESULT.md

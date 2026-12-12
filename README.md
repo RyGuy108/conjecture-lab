@@ -8,7 +8,7 @@ for (counter)examples, re-verify any result with independent code, prove it in L
 possible, and have a separate agent review it before its status changes. The current focus
 is math and computational problems where a counterexample would be a small finite object.
 The layout is field-agnostic, so other sciences can use it too. Agents follow the rules in
-[AGENTS.md](AGENTS.md).
+[AGENTS.md](AGENTS.md); how targets are picked and worked is in [METHOD.md](METHOD.md).
 
 ## Status
 
@@ -43,7 +43,8 @@ locked in `uv.lock`.
 ```text
 status.toml                   the single manifest: status, claim, checks, challenge, review
 problems/<slug>/              one folder per problem (slug: lowercase, digits, underscores)
-  STATEMENT.md                precise statement, source, literature record, plan
+  STATEMENT.md                precise statement, source, literature record, target screen, plan
+  sessions/<date>-<topic>.md  one bounded work session each: contract, outcome, next question
   RESULT.md                   outcome, how it was checked, review notes, dead ends
   search.py                   finds (counter)examples and records them in a data file
   verify.py                   re-checks a recorded result independently; exits 0 if it holds
@@ -54,7 +55,7 @@ ConjectureLab/Problems/       Lean proofs; a claimed theorem's type is exactly i
 controls/lean/                modules the Lean audit must accept or reject
 reviews/<slug>/<status>.toml  review receipts tied to the commit they reviewed
 templates/                    what `conjecture-lab new` copies
-src/conjecture_lab/           the CLI: new, freeze, status, check, audit-lean, audit-controls
+src/conjecture_lab/           the CLI: new, session, freeze, status, check, audit-lean, audit-controls
 tests/                        tests for the CLI
 ```
 
@@ -71,20 +72,23 @@ This creates `problems/my_problem/` from `templates/problem/` and an `open` entr
 `ConjectureLab/Problems/MyProblem.lean`. The problem's test is skipped until you implement
 the scripts, so it does not break CI. Then:
 
-1. Write the literature record in STATEMENT.md (AGENTS.md says what it holds).
+1. Write the literature record and the target screen in STATEMENT.md (AGENTS.md and
+   [METHOD.md](METHOD.md) say what they hold).
 2. State the claim as `Claim` in the challenge, check it against STATEMENT.md, and freeze it
    with `uv run conjecture-lab freeze my_problem`. A frozen challenge never changes.
 3. Write tests, then `search.py` and `verify.py`, plus known-good and known-bad inputs in
    `controls/verify/`. `verify.py` takes an optional input path, uses exact arithmetic, and
    must not import other code from `problems/`.
-4. Prove `Claim` in the Lean module if you can.
+4. Prove `Claim` in the Lean module if you can. Do the work in bounded sessions:
+   `uv run conjecture-lab session my_problem small-cases` creates
+   `problems/my_problem/sessions/<date>-small-cases.md`, whose contract you fill in first.
 5. Update RESULT.md and the problem's table in `status.toml`, then run
    `uv run conjecture-lab status --write`:
 
    | Key | Meaning |
    | --- | --- |
    | `title` | one-line name |
-   | `status` | `open`, `partial`, `proved`, or `disproved` |
+   | `status` | `open`, `partial`, `proved`, `disproved`, or `withdrawn` |
    | `claim` | exactly what is established, with every bound; required unless `open` |
    | `verify` | scripts in the problem folder that re-check the claim; each must exit 0 |
    | `lean_module` | e.g. `ConjectureLab.Problems.MyProblem` |
@@ -131,7 +135,7 @@ this.
 | Command | What it checks | CI job |
 | --- | --- | --- |
 | `uv run pytest` | CLI tests and every problem's `test_problem.py` | python |
-| `uv run conjecture-lab check` | `status.toml` matches `problems/`; each record is complete for its status (claim, literature record, frozen challenge, controls); `verify.py` imports no other problem code and uses exact arithmetic; data holds no floats; every listed verify script exits 0, accepts its good controls, and rejects its bad ones; review receipts hold for their commit; the README table is current | python |
+| `uv run conjecture-lab check` | `status.toml` matches `problems/`; each record is complete for its status (claim, literature record, target screen, frozen challenge, controls); each session has a dated name and a filled-in contract; `verify.py` imports no other problem code and uses exact arithmetic; data holds no floats; every listed verify script exits 0, accepts its good controls, and rejects its bad ones; review receipts hold for their commit; the README table is current | python |
 | `lake build`, `lake build ConjectureLabControls` | every Lean module and every audit control compiles | lean |
 | `lake env leanchecker $(uv run conjecture-lab lean-modules --controls)` | replays those modules through the Lean kernel, which catches declarations added without kernel checking | lean |
 | `uv run conjecture-lab audit-lean` | every module in the library: collects the axioms behind every declaration and allows only `propext`, `Classical.choice`, and `Quot.sound` (plus `sorry` in unsettled work), which catches `sorry`, custom axioms, and `native_decide`; each claimed theorem is a theorem whose type is exactly its frozen `Claim`; each `Claim` is a `Prop` | lean |
