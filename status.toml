@@ -19,7 +19,9 @@ status = "open"
 
 [problems.kuramoto_small_witness]
 title = "Small dense Kuramoto networks with a stable unsynchronized state"
-status = "open"
+status = "partial"
+verify = ["verify.py"]
+claim = "Exact witnesses (twisted state on C_22(+-{1..7})[K_m], verify.py): mu > 2/3 at N = 44 (mu = 29/43) and mu > 17/25 at N = 198 (mu = 134/197). Not minimal. No witness with mu > 11/16 below the public record N = 80,002 found."
 
 [problems.rado_three_colour_b11]
 title = "Three-colour Rado number of ax + 11y = 11z"
