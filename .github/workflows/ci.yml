@@ -48,7 +48,13 @@ jobs:
         env:
           LEAN_NUM_THREADS: "1" # leanchecker with Mathlib can exhaust runner memory
         # leanchecker takes module names; the libraries have no root module to name.
-        run: lake env leanchecker $(uv run --locked conjecture-lab lean-modules --controls)
+        # One module per run so a failure names its module; the kernel recurses deeply.
+        run: |
+          ulimit -s unlimited
+          for m in $(uv run --locked conjecture-lab lean-modules --controls); do
+            echo "leanchecker $m"
+            lake env leanchecker "$m"
+          done
       - name: Project-wide axiom audit and frozen-statement check
         run: uv run --locked conjecture-lab audit-lean
       - name: The audit accepts its positive controls and rejects its negative ones
