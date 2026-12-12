@@ -2,6 +2,28 @@
 # `conjecture-lab status --write` regenerates the README table from this file, and
 # `conjecture-lab check` fails if the two disagree. Keys are documented in README.md.
 
+[problems.cube_no_four_coplanar]
+title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
+status = "partial"
+claim = "b(28) >= 58: explicit 58-point set in {0..27}^3 with no four coplanar, checked by verify.py (all 4-subsets, integer determinants); literature best 56"
+verify = ["verify.py"]
+
+[problems.cube_no_three_in_line]
+title = "Cube no-three-in-line: large point sets in the n×n×n grid"
+status = "open"
+verify = ["verify.py"]
+
+[problems.fractran_bbf24]
+title = "Fractran busy beaver BBf(24): deciding holdouts"
+status = "open"
+verify = ["verify.py"]
+
+[problems.kuramoto_small_witness]
+title = "Small dense Kuramoto networks with a stable unsynchronized state"
+status = "partial"
+verify = ["verify.py"]
+claim = "Exact witnesses (twisted state on C_22(+-{1..7})[K_m], verify.py): mu > 2/3 at N = 44 (mu = 29/43) and mu > 17/25 at N = 198 (mu = 134/197). Not minimal. No witness with mu > 11/16 below the public record N = 80,002 found."
+
 [problems.rado_three_colour_b11]
 title = "Three-colour Rado number of ax + 11y = 11z"
 status = "open"

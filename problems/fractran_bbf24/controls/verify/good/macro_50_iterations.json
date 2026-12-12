@@ -1,0 +1,19 @@
+{
+ "holdout_list": "holdouts_sz24_2117.txt",
+ "holdout_list_sha256": "9c001decbdc94ebfa6f260a37569874989e9bcb5948875ae0ee2eea8996175f8",
+ "decided": [],
+ "macro_check": {
+  "program": "[14/15, 1/66, 9/2, 121/3, 5/7, 10/11]",
+  "iterations": 50,
+  "first": [
+   4,
+   1,
+   3
+  ],
+  "last": [
+   3990,
+   50,
+   10
+  ]
+ }
+}
