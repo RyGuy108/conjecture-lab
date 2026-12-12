@@ -19,6 +19,7 @@ check fails if this table and the manifest disagree.
 
 | Problem | Status | What is established | Checks | Review |
 | --- | --- | --- | --- | --- |
+| [Three-colour Rado number of ax + 11y = 11z](problems/rado_three_colour_b11/) | open | no claim yet | `verify.py` | none |
 | [Schur number S(2) = 4](problems/schur_number_two/) | open | no claim yet | `verify.py`, Lean `schurNumber_two` | none |
 
 <!-- status-table:end -->

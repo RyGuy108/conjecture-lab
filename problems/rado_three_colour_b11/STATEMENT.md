@@ -1,0 +1,85 @@
+# Three-colour Rado number of ax + 11y = 11z
+
+- **Field:** math (Ramsey theory on the integers)
+- **Source:** Conjecture 1.1 of A. Ahmed, L. Zaman and C. Bright, "Symbolic Sets for Proving
+  Bounds on Rado Numbers", arXiv:2505.12085 (2025), at b = 11
+- **Added:** 2026-12-12
+
+## Statement
+
+For positive integers a and n, R3(a) is the least n such that every 3-colouring of
+{1, …, n} has x, y, z of one colour, not necessarily distinct, with a·x + 11·y = 11·z.
+
+**Claim:** for every a coprime to 11 with a > 11 and a² + a + 11 > 11² + 11a,
+
+R3(a) = a³ + a² + 23a + 1.
+
+The inequality holds exactly when a ≥ 17, so the claim covers a = 17, 18, 19, 20, 21, 23, …
+(every a ≥ 17 that is not a multiple of 11). For a = 16 the lower-bound colouring below
+has a monochromatic solution (`test_construction_needs_the_hypotheses`).
+
+Lean: `ConjectureLab.Challenges.RadoThreeColourB11.Claim` states the hypotheses literally
+as above and asks for `IsLeast {n | ∀ c : Fin n → Fin 3, ¬RadoFree a 11 c} (a³ + a² + 23a + 1)`,
+where `i : Fin n` stands for the integer i + 1.
+
+## Literature check
+
+- **Searches:** 2026-12-12. Web search for the conjecture's formula and for "three color Rado
+  numbers" with "ax+by=bz", "b = 11", and the authors' names; GitHub repository search for
+  `rado numbers`, `rado` (newest first), `parametric rado`, `uyar rado`, and three-colour
+  Rado repositories; a grep of Cinna Davis's research repos for the paper and its authors.
+  The GitHub searches found many recent Rado-number projects on other equations
+  (x + y + c = z, a(x − y) = bz, 3x + 6y = 11z, reciprocal and Erdős–Rado variants) and
+  nothing on b = 11 of this equation. DataCite and Zenodo could not be searched from here
+  (the network refused api.datacite.org and zenodo.org).
+- **Sources:**
+  - A. Ahmed, L. Zaman, C. Bright, arXiv:2505.12085 (v3, 2025-10-26; SC² 2025,
+    CEUR-WS Vol. 4116). Opened on 2026-12-12 (the HTML version, read up to Section 2; the
+    tables of computed values at the end were not read).
+  - Their code, https://github.com/laminazaman/RadoNumbers, opened on 2026-12-12:
+    `AutoCase/thm.a.b.b.py` gives the colouring behind Theorem 1.3, and
+    `generate_clauses.py` shows that x, y, z need not be distinct.
+  - A. Uyar, a Zenodo preprint (December 2026) on three-colour parametric Rado numbers in
+    Lean 4. Not opened: only a summary on scholarbro.com was read, on 2026-12-12. Not
+    peer reviewed. Nothing from it is used here.
+  - A. Khamseh, M. H. Safareh, "A 33-polynomial proof of a three-color Rado number
+    formula", arXiv:2611.01714 (2026). Abstract opened on 2026-12-12. It is about
+    x + (k − 1)y = z, a different equation, but its method is the model for the first attack.
+- **What is known:**
+  - Lower bound, proved for every a in the claim's domain: R3(a) ≥ a³ + a² + 23a + 1
+    (Theorem 1.3 of arXiv:2505.12085, any b ≥ 3).
+  - Exact values by SAT for b ≤ 15 and a ≤ 30 (arXiv:2505.12085), from which the
+    conjecture was made. At b = 11 that is a = 17, …, 30 without 22.
+  - According to the summary of Uyar's preprint, the conjecture is proved there for every
+    b from 3 to 10 and every a, and "remains open for b ≥ 11". Unreviewed and unread here.
+- **Verdict:** open at b = 11 as far as these searches show. This problem asks for the
+  upper bound R3(a) ≤ a³ + a² + 23a + 1 for every admissible a. A proof for b ≤ 10 may
+  already exist, so the same method could reach b = 11 soon, here or elsewhere.
+
+## Target screen
+
+- **Why this target:** a special case (one value of b) of a named conjecture. Small and
+  obscure on purpose: one equation, one infinite family in a.
+- **Best known and the gap:** the lower bound holds for every a, and SAT gives the exact
+  value for a ≤ 30. Nothing bounds R3(a) from above by the conjectured value for a ≥ 31.
+- **What would count:**
+  - the full claim, ideally as a Lean proof of the frozen `Claim`;
+  - the upper bound for one residue class of a (mod 11, or mod 121), stated exactly;
+  - SAT-certified exact values past a = 30, with checkable proofs;
+  - a Lean proof of the lower bound for every admissible a (half of `Claim`).
+- **First attack:** look for a small set of integers, each a polynomial in a, on which
+  every 3-colouring already has a monochromatic solution, one set per residue class of a
+  mod 11. Find candidates with SAT on the small cases (a = 17 to 30), then check the
+  polynomial identities symbolically. This is how arXiv:2611.01714 handled
+  x + (k − 1)y = z with 33 polynomials, and the rigid interval shape of the extremal
+  colouring suggests a short set exists.
+
+## Plan
+
+- `search.py` builds the Theorem 1.3 colouring of {1, …, a³ + a² + 23a} and records it for
+  a = 17, 18, 19 in `lower_bounds.json`. `verify.py` re-checks, with no solver and no shared
+  code, that no colour class has a solution. That confirms the lower bound for those a and
+  that this record reads the equation the way the paper does. It is not progress on the
+  upper bound.
+- Next: a work session per METHOD.md, starting with a SAT encoding that reproduces the
+  paper's values at a = 17 and extracts a small unsatisfiable core to guess the polynomials.
