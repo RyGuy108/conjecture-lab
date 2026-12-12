@@ -1,4 +1,4 @@
-"""`conjecture-lab` command line: new, freeze, status, check, audit-lean, audit-controls."""
+"""`conjecture-lab` command line: new, session, freeze, status, check, audit-lean, audit-controls."""
 
 from __future__ import annotations
 
@@ -32,6 +32,16 @@ def cmd_new(root: Path, args: argparse.Namespace) -> int:
         return 1
     for path in created:
         print(path.relative_to(root))
+    return 0
+
+
+def cmd_session(root: Path, args: argparse.Namespace) -> int:
+    try:
+        path = scaffold.new_session(root, args.slug, args.topic)
+    except scaffold.ScaffoldError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(path.relative_to(root))
     return 0
 
 
@@ -113,6 +123,13 @@ def main(argv: list[str] | None = None) -> int:
     new.add_argument("--field", default="math", help="field label for STATEMENT.md (default: math)")
     new.add_argument("--lean", action="store_true", help="also create a challenge and a Lean module")
     new.set_defaults(func=cmd_new)
+
+    session = sub.add_parser(
+        "session", help="start a work session: problems/<slug>/sessions/<date>-<topic>.md"
+    )
+    session.add_argument("slug")
+    session.add_argument("topic", help="short kebab-case name, e.g. small-cases")
+    session.set_defaults(func=cmd_session)
 
     freeze = sub.add_parser("freeze", help="pin a problem's challenge file by SHA-256")
     freeze.add_argument("slug")

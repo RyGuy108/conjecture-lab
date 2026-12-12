@@ -34,6 +34,18 @@ _FLOAT_MODULES = frozenset({"cmath", "decimal", "numpy", "scipy", "statistics", 
 # The integer-valued parts of `math`, which verify.py may use.
 _EXACT_MATH = frozenset({"comb", "factorial", "gcd", "isqrt", "lcm", "perm", "prod"})
 _LITERATURE_PLACEHOLDER = "<Done before any other work."
+_SCREEN_PLACEHOLDER = "<Fill in before the first session."
+SESSION_NAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
+# The fields of a session's Contract section (templates/SESSION.md.tmpl, METHOD.md).
+SESSION_FIELDS = (
+    "Question",
+    "Hypotheses",
+    "Why it matters",
+    "First experiment",
+    "Falsified if",
+    "Stop when",
+    "Changed since earlier attempts",
+)
 
 
 class RecordError(Exception):
@@ -108,8 +120,11 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
                 f"{name}: status {problem.status} needs `claim`: exactly what was established, "
                 "with every bound (see Scope honesty in AGENTS.md)"
             )
-        if statement.is_file() and not _has_literature_check(statement):
+        if statement.is_file() and not has_literature_check(statement):
             errors.append(f"{name}: status {problem.status} needs a filled-in Literature check")
+        if statement.is_file() and not has_target_screen(statement):
+            errors.append(f"{name}: status {problem.status} needs a filled-in Target screen")
+    errors.extend(f"{name}: {e}" for e in check_sessions(problem))
     if problem.settled:
         if not problem.verify and not problem.lean_theorems:
             errors.append(
@@ -158,10 +173,56 @@ def _check_lean_fields(root: Path, problem: Problem) -> list[str]:
     return errors
 
 
-def _has_literature_check(statement: Path) -> bool:
-    text = statement.read_text(encoding="utf-8")
-    match = re.search(r"^## Literature check[ \t]*$(.*?)(?=^## |\Z)", text, re.DOTALL | re.MULTILINE)
-    return bool(match and match.group(1).strip() and _LITERATURE_PLACEHOLDER not in match.group(1))
+def section(text: str, heading: str) -> str | None:
+    """The body of the level-2 section `## <heading>`, or None if there is none."""
+    match = re.search(
+        rf"^## {re.escape(heading)}[ \t]*$(.*?)(?=^## |\Z)", text, re.DOTALL | re.MULTILINE
+    )
+    return match.group(1) if match else None
+
+
+def _filled(statement: Path, heading: str, placeholder: str) -> bool:
+    body = section(statement.read_text(encoding="utf-8"), heading)
+    return bool(body and body.strip() and placeholder not in body)
+
+
+def has_literature_check(statement: Path) -> bool:
+    return _filled(statement, "Literature check", _LITERATURE_PLACEHOLDER)
+
+
+def has_target_screen(statement: Path) -> bool:
+    return _filled(statement, "Target screen", _SCREEN_PLACEHOLDER)
+
+
+def session_files(problem: Problem) -> list[Path]:
+    folder = problem.path / "sessions"
+    return sorted(folder.glob("*.md")) if folder.is_dir() else []
+
+
+def check_sessions(problem: Problem) -> list[str]:
+    """Each session has a dated name and a filled-in contract, and the screen came first."""
+    sessions = session_files(problem)
+    errors: list[str] = []
+    statement = problem.path / "STATEMENT.md"
+    if sessions and statement.is_file():
+        if not has_literature_check(statement):
+            errors.append("has sessions but no filled-in Literature check")
+        if not has_target_screen(statement):
+            errors.append("has sessions but no filled-in Target screen")
+    for path in sessions:
+        where = f"sessions/{path.name}"
+        if not SESSION_NAME_RE.match(path.name):
+            errors.append(f"{where}: name must be YYYY-MM-DD-<topic>.md")
+        contract = section(path.read_text(encoding="utf-8"), "Contract")
+        if contract is None:
+            errors.append(f"{where}: missing the Contract section")
+            continue
+        for field in SESSION_FIELDS:
+            match = re.search(rf"^- \*\*{re.escape(field)}:\*\*(.*)$", contract, re.MULTILINE)
+            value = match.group(1).strip() if match else ""
+            if not value or value.startswith("<"):
+                errors.append(f"{where}: fill in `{field}` in the Contract before starting")
+    return errors
 
 
 def verify_independence(script: Path) -> list[str]:

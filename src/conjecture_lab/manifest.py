@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 MANIFEST = "status.toml"
-STATUSES = ("open", "partial", "proved", "disproved")
+STATUSES = ("open", "partial", "proved", "disproved", "withdrawn")
 SETTLED = frozenset({"proved", "disproved"})
 LEAN_PROBLEM_PREFIX = "ConjectureLab.Problems."
 LEAN_CHALLENGE_PREFIX = "ConjectureLab.Challenges."

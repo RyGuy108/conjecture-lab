@@ -9,9 +9,11 @@ from pathlib import Path
 
 from conjecture_lab import manifest
 from conjecture_lab.manifest import LEAN_CHALLENGE_PREFIX, LEAN_PROBLEM_PREFIX, module_path
+from conjecture_lab import records
 from conjecture_lab.records import SLUG_RE
 
 _PLACEHOLDER_RE = re.compile(r"\{\{(\w+)\}\}")
+TOPIC_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Block comments (doc comments included) and line comments; nesting is rare in challenges.
 _LEAN_COMMENT_RE = re.compile(r"/-.*?-/|--[^\n]*", re.DOTALL)
 
@@ -122,3 +124,41 @@ def freeze(root: Path, slug: str) -> str:
     updated = [dataclasses.replace(p, challenge_sha256=digest) if p.slug == slug else p for p in problems]
     manifest.write(root, updated)
     return digest
+
+
+def new_session(root: Path, slug: str, topic: str, today: dt.date | None = None) -> Path:
+    """Create problems/<slug>/sessions/<date>-<topic>.md from templates/SESSION.md.tmpl.
+
+    Refuses until STATEMENT.md has its Literature check and Target screen filled in.
+    """
+    if not TOPIC_RE.match(topic):
+        raise ScaffoldError(f"topic must match {TOPIC_RE.pattern}, e.g. small-cases")
+    try:
+        problems = {p.slug: p for p in manifest.load(root)}
+    except manifest.ManifestError as exc:
+        raise ScaffoldError(str(exc)) from exc
+    if slug not in problems:
+        raise ScaffoldError(f"no problem {slug!r} in {manifest.MANIFEST}")
+    statement = problems[slug].path / "STATEMENT.md"
+    if not statement.is_file():
+        raise ScaffoldError(f"problems/{slug}/STATEMENT.md does not exist")
+    missing = [
+        heading
+        for heading, done in (
+            ("Literature check", records.has_literature_check(statement)),
+            ("Target screen", records.has_target_screen(statement)),
+        )
+        if not done
+    ]
+    if missing:
+        raise ScaffoldError(
+            f"fill in the {' and '.join(missing)} in problems/{slug}/STATEMENT.md first"
+        )
+    date = (today or dt.date.today()).isoformat()
+    path = problems[slug].path / "sessions" / f"{date}-{topic}.md"
+    if path.exists():
+        raise ScaffoldError(f"{path.relative_to(root)} already exists")
+    values = {"slug": slug, "title": problems[slug].title, "topic": topic, "date": date}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(_render(root / "templates" / "SESSION.md.tmpl", values), encoding="utf-8")
+    return path

@@ -49,6 +49,17 @@ citations are as those pages give them; the original papers were not opened.
 
 Nothing new is claimed here; S(2) = 4 is the smallest nontrivial case.
 
+## Target screen
+
+- **Why this target:** a reproduction for practice. It is the pipeline's worked example, chosen
+  because every stage can be exercised on a statement small enough to check by hand.
+- **Best known and the gap:** settled since Schur (1916); S(1) through S(5) are all known (see
+  the Literature check). Nothing is open here.
+- **What would count:** an end-to-end re-derivation: a SAT search, an independent verify script,
+  and a Lean proof of the frozen `Claim`. No new mathematics is claimed.
+- **First attack:** SAT search for the witness and the n = 5 refutation, then `decide` in Lean
+  with a restriction lemma for n ≥ 5.
+
 ## Plan
 
 - `search.py`: SAT encoding with python-sat (CaDiCaL). Increase n until the instance is
