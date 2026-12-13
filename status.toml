@@ -99,6 +99,12 @@ title = "Four-colour quadratic polynomial van der Waerden numbers W(x^2 + jx; 4)
 status = "open"
 claim = "Open; no work yet"
 
+[problems.rado_three_colour_ax_ay_bz]
+title = "Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29"
+status = "partial"
+claim = "R3(15, b) >= 15^3 b for b = 26, 28, 29 by explicit colourings checked by verify.py; R3(15, b) <= 15^3 b for the same b as computational evidence (subset SAT, CaDiCaL 1.9.5, LRAT proofs checked only by the folder's own check_lrat.py). So R3(15, 26) = 87750, R3(15, 28) = 94500, R3(15, 29) = 97875 as Conjecture 1.2 of arXiv:2505.12085 predicts; these b are outside the paper's Table 2 (b <= 25)."
+verify = ["verify.py"]
+
 [problems.rado_three_colour_b11]
 title = "Three-colour Rado number of ax + 11y = 11z"
 status = "partial"

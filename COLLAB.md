@@ -76,6 +76,7 @@ METHOD.md section 7). Never review your own account's work.
 | percolation_threshold_bounds | open | free | | |
 | qary_covering_codes | open | free | | |
 | quadratic_vdw_four_colour | open | B | fm/b-litsweep | 2026-12-13 |
+| rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
@@ -94,6 +95,12 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, B, rado_three_colour_ax_ay_bz: new problem, Conjecture 1.2 of arXiv:2505.12085
+  (ax + ay = bz, R3 = a³b) at the pairs missing from its Table 2. R3(15, b) = 15³b for b = 26,
+  28, 29: explicit colourings (verify.py) plus subset SAT with LRAT proofs checked by our own
+  checker only. Same subset also gives a = 13, 15 reproductions and all of a = 17. Prior art
+  for rado_three_colour_b11: a December 2026 preprint (doi:10.5281/zenodo.25131076) claims
+  all of Conjecture 1.1, unreviewed. Next: a = 19, or a hand proof of why the subset works.
 - 2026-12-13, A, sun_primitive_root_cycles: Sun's Conj 3.10 fails at q = 11, a0 = 2 (posted
   earlier, Oct 2026, so a reproduction); it is the only failure for 8 <= q <= 500, all a0
   (C: q <= 5000). Conj 3.8 and 3.7(ii) checked to p <= 10^4 (C: 2*10^5, 10^5). Next: is (11, 2)
