@@ -59,24 +59,31 @@ METHOD.md section 7). Never review your own account's work.
 | --- | --- | --- | --- | --- |
 | a067599_fixed_point | partial | B | fm/b-formal-conj | 2026-12-13 |
 | a113257_no_square | partial | free | | |
+| a245211_divisor_moments | partial | free | | |
 | bb6_holdouts | open | free | | |
 | constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
+| cyclic_ramsey_nested_matching | open | B | fm/b-litsweep | 2026-12-13 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | girth6_four_chromatic | open | free | | |
+| hankel_square_cube_det | partial | free | | |
 | hypergraph_ramsey_lower | open | free | | |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
+| ordered_ramsey_alt_paths | open | B | fm/b-litsweep | 2026-12-13 |
 | percolation_threshold_bounds | open | free | | |
 | qary_covering_codes | open | free | | |
+| quadratic_vdw_four_colour | open | B | fm/b-litsweep | 2026-12-13 |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | open | free | | |
 | small_folkman_numbers | open | free | | |
 | sorting_network_depth | open | free | | |
+| sun_2ab_prime_cycles | partial | free | | |
+| sun_primitive_root_cycles | partial | free | | |
 | three_body_orbit_proofs | open | free | | |
 | turan_3graphs_flag | open | free | | |
 | udg_five_chromatic_disks | open | free | | |
@@ -87,6 +94,19 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, A, sun_primitive_root_cycles: Sun's Conj 3.10 fails at q = 11, a0 = 2 (posted
+  earlier, Oct 2026, so a reproduction); it is the only failure for 8 <= q <= 500, all a0
+  (C: q <= 5000). Conj 3.8 and 3.7(ii) checked to p <= 10^4 (C: 2*10^5, 10^5). Next: is (11, 2)
+  the only exception below 18,888,871? Needs a much faster Hamilton-cycle search.
+- 2026-12-13, A, sun_2ab_prime_cycles: 2ab-1 and 2ab+1 cycles exist for all n <= 10^6 (plus
+  version fails only at n = 4), one insertion point per n. Next: a density-one proof.
+- 2026-12-13, A, hankel_square_cube_det: det = 0 only at the listed small n, nonzero for
+  21 < n <= 10^4 (squares), 176 < n <= 10^4 (cubes), via Berlekamp-Massey (C: 2*10^5). An
+  unreviewed source claims cubes to 350000. Next: the mod-4 Schur complement.
+- 2026-12-13, A, a245211_divisor_moments: all three questions checked to 10^10 (verify 10^6);
+  lemmas are subsumed by Liu (2026) and formal-conjectures #8382. Next: little left that is new.
+- Unworked scout ideas (2026-12-13): OEIS A215926 conjectures (b-file to 10^4), A182510 XOR
+  zeros (b-file to 10^4), Sun Conj 3.7(ii) differences (proof only for p > 3.7*10^52).
 - 2026-12-13, B, ring_loading_beta: nothing above 9/8. LP/MILP ascent from both 9/8
   certificates with 1-2 extra pairs (912 ascents, m <= 18), basin hopping (m <= 20) and an exact
   block-move search (~16M evaluations, m <= 22). The certificates are strict local maxima;
