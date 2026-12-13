@@ -10,6 +10,31 @@ is math and computational problems where a counterexample would be a small finit
 The layout is field-agnostic, so other sciences can use it too. Agents follow the rules in
 [AGENTS.md](AGENTS.md); how targets are picked and worked is in [METHOD.md](METHOD.md). Working from more than one account? Start with [COLLAB.md](COLLAB.md).
 
+## See it run
+
+![Terminal: the status board, the claims board, the test suite and conjecture-lab check](docs/images/status-board.png)
+
+1. **Status board:** `conjecture-lab status` lists every problem in `status.toml` with its status (shown here without the claim column).
+2. **Claims board:** `conjecture-lab claims` shows which problems are claimed on a branch and warns about overlapping work.
+3. **Tests:** pytest runs the CLI tests and every problem's `test_problem.py`.
+4. **Records check:** `conjecture-lab check` re-runs every verify script and its good and bad controls, and checks the manifest and this README's table.
+
+![Terminal: search.py for Fermat number digit sums, then verify.py accepting the result and rejecting a bad control](docs/images/fermat-search.png)
+
+1. **Search engine:** search.py converts F_n = 2^(2^n) + 1 to decimal with GMP. Each row is n, the digit count, the digit sum a(n), and whether a(n) is prime or its smallest factor.
+2. **Last prime:** a(11) = 2741 is the last prime digit sum in this range.
+3. **Largest term here:** F_24 has 5,050,446 digits; its digit sum 22,723,865 is divisible by 5. (The recorded result in `result.json` goes up to n = 30.)
+4. **Independent re-check:** verify.py recomputes every term with CPython's own int-to-str conversion and accepts the file.
+5. **Bad control:** a copy with one wrong digit sum (n = 12) is rejected.
+
+![Terminal: the A113257 search certifying 19,999 terms as non-squares, then verify.py](docs/images/a113257-search.png)
+
+1. **Certificates:** every n from 2 to 20,000 gets a modulus m (4 or an odd prime) with a(n) mod m not a square mod m, so none of those a(n) is a square.
+2. **Moduli used:** how many terms each modulus (4 or a small prime) certified; the largest needed was 47.
+3. **Re-check:** verify.py recomputes each a(n) mod m by a different method than search.py and accepts the range.
+
+Reproduce with `uv run conjecture-lab status`, `uv run conjecture-lab check`, and `uv run python problems/<slug>/search.py LO HI OUT.json` followed by `verify.py OUT.json`. The Lean build is not shown here.
+
 ## Status
 
 Generated from [`status.toml`](status.toml) by `uv run conjecture-lab status --write`; the
