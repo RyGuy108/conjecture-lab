@@ -1,12 +1,14 @@
-"""`conjecture-lab` command line: new, session, freeze, status, check, audit-lean, audit-controls."""
+"""`conjecture-lab` command line: new, session, freeze, status, check, claims, claim, release,
+review-prep, audit-lean, audit-controls."""
 
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import sys
 from pathlib import Path
 
-from conjecture_lab import controls, manifest, records, scaffold
+from conjecture_lab import collab, controls, manifest, records, review, scaffold
 
 
 def _report(errors: list[str], ok_message: str) -> int:
@@ -72,6 +74,12 @@ def cmd_status(root: Path, args: argparse.Namespace) -> int:
         print(f"updated the status table in {records.README}")
     else:
         print(f"{records.README} status table is up to date")
+    try:
+        if collab.sync_board(root, problems):
+            print(f"updated the claims board in {collab.COLLAB}")
+    except collab.CollabError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
     return 0
 
 
@@ -85,8 +93,72 @@ def cmd_check(root: Path, args: argparse.Namespace) -> int:
             errors.extend(records.run_verify(root, problem))
     errors.extend(records.check_receipts(root, problems))
     errors.extend(records.check_readme(root, problems))
+    errors.extend(collab.check_board(root, problems))
     settled = sum(p.settled for p in problems)
     return _report(errors, f"checked {len(problems)} problem(s), {settled} settled: ok")
+
+
+def cmd_claims(root: Path, args: argparse.Namespace) -> int:
+    rows = collab.load(root)
+    if rows is None:
+        print(f"error: no {collab.COLLAB} in {root}", file=sys.stderr)
+        return 1
+    claimed = [r for r in rows if not r.free]
+    free = [r for r in rows if r.free]
+    print("Claimed:" if claimed else "Claimed: none")
+    for r in claimed:
+        print(f"  {r.problem} ({r.status}): {r.claimed_by} on {r.branch} since {r.since}")
+    print("Free: " + (", ".join(f"{r.problem} ({r.status})" for r in free) or "none"))
+    warnings = collab.overlaps(root, remote=args.remote, fetch=not args.no_fetch)
+    for warning in warnings:
+        print(f"overlap: {warning}", file=sys.stderr)
+    if not warnings:
+        print("no overlapping work on any branch")
+    return 1 if warnings else 0
+
+
+def cmd_claim(root: Path, args: argparse.Namespace) -> int:
+    branch = args.branch or collab.current_branch(root)
+    if branch in ("", "HEAD", collab.MAIN):
+        print("error: claim from your own work branch (or pass --branch)", file=sys.stderr)
+        return 1
+    if not args.no_fetch:
+        others = [w for w in collab.overlaps(root, remote=args.remote) if w.startswith(f"{args.slug}:")]
+        others = [w for w in others if branch not in w]
+        if others:
+            for w in others:
+                print(f"error: {w}", file=sys.stderr)
+            return 1
+    try:
+        collab.set_claim(root, args.slug, args.account, branch, dt.date.today())
+    except collab.CollabError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(f"{args.slug}: claimed by {args.account} on {branch}; commit and push COLLAB.md now")
+    return 0
+
+
+def cmd_release(root: Path, args: argparse.Namespace) -> int:
+    try:
+        collab.release(root, args.slug)
+    except collab.CollabError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(f"{args.slug}: free again; add a hand-off note in {collab.COLLAB}")
+    return 0
+
+
+def cmd_review_prep(root: Path, args: argparse.Namespace) -> int:
+    problems = {p.slug: p for p in _load(root)}
+    if args.slug not in problems:
+        print(f"error: {args.slug} is not in {manifest.MANIFEST}", file=sys.stderr)
+        return 1
+    try:
+        print(review.prep(root, problems[args.slug], args.status, dt.date.today()))
+    except review.ReviewError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    return 0
 
 
 def cmd_audit_lean(root: Path, args: argparse.Namespace) -> int:
@@ -144,6 +216,30 @@ def main(argv: list[str] | None = None) -> int:
         help="records, receipts, README table, and verify scripts with their controls",
     )
     check.set_defaults(func=cmd_check)
+
+    claims = sub.add_parser(
+        "claims", help="show the claims board and warn about overlapping work on any branch"
+    )
+    claim = sub.add_parser("claim", help="claim a problem on your branch in COLLAB.md")
+    claim.add_argument("slug")
+    claim.add_argument("--account", required=True, help="which account is working, e.g. A or B")
+    claim.add_argument("--branch", default="", help="default: the current git branch")
+    for parser_ in (claims, claim):
+        parser_.add_argument("--remote", default="origin")
+        parser_.add_argument("--no-fetch", action="store_true", help="skip git fetch")
+    claims.set_defaults(func=cmd_claims)
+    claim.set_defaults(func=cmd_claim)
+
+    release = sub.add_parser("release", help="free a problem on the claims board")
+    release.add_argument("slug")
+    release.set_defaults(func=cmd_release)
+
+    prep = sub.add_parser(
+        "review-prep", help="print a review packet: commit, checklist and a receipt to fill in"
+    )
+    prep.add_argument("slug")
+    prep.add_argument("--status", default="proved", choices=sorted(manifest.SETTLED))
+    prep.set_defaults(func=cmd_review_prep)
 
     for name, func, text in (
         ("audit-lean", cmd_audit_lean, "axioms and claimed statements of every module (after lake build)"),

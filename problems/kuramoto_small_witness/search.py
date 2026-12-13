@@ -9,6 +9,15 @@ Family: G = C_n(S)[K_m] (vertex (j,i) ~ (j',i') iff j = j', i != i' or j'-j in S
 m * sum_{k in S} cos(2 pi q k/n)(1 - cos(2 pi p k/n)), p = 1..n-1, and, when m >= 2,
 m * (1 + sum_{k in S} cos(2 pi q k/n)). mu = (m(|S|+1) - 1)/(nm - 1).
 Floats here are evidence only; verify.py re-checks every witness exactly.
+
+Second family (session 2026-12-13): Cayley graphs Cay(A, C) on abelian A = Z_n1 x ... with
+phases 2 pi chi(x), chi: A -> Z_k a homomorphism (k phase classes, partial blocks allowed).
+Every symmetric C gives an equilibrium; the Hessian eigenvalue at character psi is
+sum_{g in C} c_g (1 - Re psi(g)), c_g = cos 2 pi chi(g), linear in C. Writing C = A - 0 - D,
+only elements with c_g < 0 are worth removing. Modes:
+    --cayley-exact N0 N1 r      exhaustive branch and bound over all A of order N, all chi, all D
+    --cayley-sweep N0 N1 r      greedy with restarts (not exhaustive), groups passing the bound
+    --knapsack                  bound mu < 1 - beta_k/k from the character chi (see RESULT.md)
 """
 
 from __future__ import annotations
@@ -87,8 +96,149 @@ def exhaustive(nmax: int, r: Fraction):
     return best
 
 
+# ---------------------------------------------------------------- Cayley, few phase classes
+EPS = 1e-4  # required numerical gap
+
+
+def groups(N: int, maxrank: int = 3) -> list[list[int]]:
+    """Abelian groups of order N as invariant-factor lists n1 | n2 | ..."""
+    out = []
+
+    def rec(rem, prev, acc):
+        if rem == 1:
+            out.append(acc)
+            return
+        for d in range(2, rem + 1):
+            if rem % d == 0 and (prev is None or d % prev == 0) and (rem // d == 1 or (rem // d) % d == 0):
+                if len(acc) < maxrank:
+                    rec(rem // d, d, acc + [d])
+
+    rec(N, None, [])
+    return out
+
+
+def cay_setup(ns, chi):
+    E = np.array(list(itertools.product(*[range(n) for n in ns])), dtype=np.int64).reshape(-1, len(ns))
+    L = int(np.lcm.reduce(ns))
+    w = np.array([L // n for n in ns])
+    ph = (E * np.array(chi) * w).sum(1) % L
+    k = L // int(np.gcd.reduce(np.append(ph, L)))
+    c = np.cos(2 * np.pi * ph / L)
+    cosgp = np.cos(2 * np.pi * (((E * w) @ E.T) % L) / L)  # [g, p]
+    lf = (c[:, None] * (1 - cosgp)).sum(0)  # eigenvalues of the complete graph
+    idx = {tuple(e): i for i, e in enumerate(E)}
+    orb, seen = [], set()
+    for i in np.nonzero(c < -1e-12)[0]:
+        if i not in seen:
+            o = sorted({int(i), idx[tuple((-E[i]) % np.array(ns))]})
+            seen.update(o)
+            orb.append(o)
+    G = np.array([-(c[o][:, None] * (1 - cosgp[o])).sum(0)[1:] for o in orb]).reshape(len(orb), -1)
+    need = EPS - lf[1:]  # removing D must lift every nontrivial eigenvalue above EPS
+    return E, k, orb, G, np.array([len(o) for o in orb]), need
+
+
+def chis(ns):
+    seen = set()
+    for chi in itertools.product(*[range(n) for n in ns]):
+        if any(chi) and tuple((-a) % n for a, n in zip(chi, ns)) not in seen:
+            E, k, orb, G, sz, need = cay_setup(ns, chi)
+            if k >= 3 and k != 4 and tuple((-a) % n for a, n in zip(chi, ns)) not in seen:
+                seen.add(tuple(chi))  # chi and -chi give the same graphs and spectra
+                yield chi, (E, k, orb, G, sz, need)
+
+
+def cay_exact(data, Dmax):
+    """Least |D| <= Dmax (branch and bound, exhaustive), or None."""
+    E, k, orb, G, sz, need = data
+    order = np.argsort(-G.max(1) / sz)
+    G, sz = G[order], sz[order]
+    suf = np.zeros((len(G) + 1, G.shape[1]))
+    for i in range(len(G) - 1, -1, -1):
+        suf[i] = np.maximum(suf[i + 1], G[i])
+    best = [Dmax + 1]
+
+    def dfs(i, acc, size):
+        if (acc > need).all():
+            best[0] = size
+            return
+        room = best[0] - 1 - size
+        if i == len(G) or room <= 0 or ((suf[i] * room) < need - acc).any():
+            return
+        if sz[i] <= room:
+            dfs(i + 1, acc + G[i], size + sz[i])
+        dfs(i + 1, acc, size)
+
+    dfs(0, np.zeros(G.shape[1]), 0)
+    return best[0] if best[0] <= Dmax else None
+
+
+def cay_greedy(data, restarts=100, seed=1):
+    """Heuristic least |D|: start from all negative elements, drop orbits while feasible."""
+    E, k, orb, G, sz, need = data
+    if not len(orb) or not (G.sum(0) > need).all():
+        return None
+    rng = np.random.default_rng(seed)
+    best = None
+    for rs in range(restarts):
+        x, acc = np.ones(len(orb), bool), G.sum(0)
+        order = rng.permutation(len(orb)) if rs else np.argsort(G.max(1) / sz)
+        changed = True
+        while changed:
+            changed = False
+            for i in order:
+                if x[i] and (acc - G[i] > need).all():
+                    x[i], acc, changed = False, acc - G[i], True
+        if best is None or sz[x].sum() < best[0]:
+            best = (int(sz[x].sum()), sorted(g for i in np.nonzero(x)[0] for g in orb[i]))
+    return best
+
+
+def beta(k: int, per: float = 1.0) -> float:
+    """Fractional knapsack: least |D|/(N/k) with sum_D (-c)(1-c) >= N/2 (character chi)."""
+    w = sorted((-np.cos(2 * np.pi * t / k) * (1 - np.cos(2 * np.pi * t / k)) for t in range(k)), reverse=True)
+    need, tot = k / 2, 0.0
+    for x in w:
+        if x <= 0:
+            return float("inf")
+        if x >= need:
+            return tot + need / x
+        need, tot = need - x, tot + 1
+    return float("inf")
+
+
+def cay_witness(ns, chi, r: Fraction) -> dict:
+    data = cay_setup(ns, chi)
+    size, D = cay_greedy(data, restarts=300)
+    E = data[0]
+    C = [E[g].tolist() for g in range(1, len(E)) if g not in set(D)]
+    assert Fraction(len(C), len(E) - 1) > r
+    return {"group": ns, "chi": list(chi), "conn": C, "threshold": {"num": r.numerator, "den": r.denominator}}
+
+
+def cayley_scan(N0: int, N1: int, r: Fraction, exact: bool) -> None:
+    for N in range(N0, N1 + 1):
+        Dmax = -int(-(1 - r) * (N - 1) // 1) - 1  # |D| < (1 - r)(N - 1)
+        for ns in groups(N):
+            for chi, data in chis(ns):
+                if (N / data[1]) * beta(data[1]) > Dmax + 1e-9:
+                    continue  # the knapsack bound rules this k out
+                got = cay_exact(data, Dmax) if exact else (lambda b: b and b[0] <= Dmax and b[0])(cay_greedy(data))
+                if got:
+                    print(f"FOUND N={N} group={ns} chi={chi} k={data[1]} |D|={got} mu={Fraction(N - 1 - got, N - 1)}")
+                    return
+    print(f"none for {N0} <= N <= {N1} at mu > {r}")
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
+    if args and args[0] in ("--cayley-exact", "--cayley-sweep"):
+        cayley_scan(int(args[1]), int(args[2]), Fraction(args[3]), args[0] == "--cayley-exact")
+        return 0
+    if args and args[0] == "--knapsack":
+        for k in range(3, 31):
+            print(k, "mu <", round(1 - beta(k) / k, 5) if k != 4 else "flat (chi^2 eigenvalue 0)")
+        return 0
     if args and args[0] == "--exhaustive":
         print(exhaustive(int(args[1]), Fraction(args[2])))
         return 0
@@ -98,6 +248,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"mu > {r}: N = {N} (n = {n}, m = {m}, |S| = {len(S)})")
         witnesses.append({"n": n, "m": m, "q": 1, "S": S, "threshold": {"num": r.numerator, "den": r.denominator}})
     print("mu > 11/16:", knn_best(Fraction(11, 16)))
+    for ns, chi, r in (([195], (15,), Fraction(17, 25)), ([2, 2, 52], (0, 0, 4), Fraction(681, 1000))):
+        witnesses.append(cay_witness(ns, chi, r))
+        print(f"Cayley 13 classes on {ns}: N = {len(witnesses[-1]['conn']) and int(np.prod(ns))}, mu > {r}")
     OUT.write_text(json.dumps({"witnesses": witnesses}, indent=1) + "\n")
     return 0
 
