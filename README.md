@@ -8,7 +8,32 @@ for (counter)examples, re-verify any result with independent code, prove it in L
 possible, and have a separate agent review it before its status changes. The current focus
 is math and computational problems where a counterexample would be a small finite object.
 The layout is field-agnostic, so other sciences can use it too. Agents follow the rules in
-[AGENTS.md](AGENTS.md); how targets are picked and worked is in [METHOD.md](METHOD.md).
+[AGENTS.md](AGENTS.md); how targets are picked and worked is in [METHOD.md](METHOD.md). Working from more than one account? Start with [COLLAB.md](COLLAB.md).
+
+## See it run
+
+![Terminal: the status board, the claims board, the test suite and conjecture-lab check](docs/images/status-board.png)
+
+1. **Status board:** `conjecture-lab status` lists every problem in `status.toml` with its status (shown here without the claim column).
+2. **Claims board:** `conjecture-lab claims` shows which problems are claimed on a branch and warns about overlapping work.
+3. **Tests:** pytest runs the CLI tests and every problem's `test_problem.py`.
+4. **Records check:** `conjecture-lab check` re-runs every verify script and its good and bad controls, and checks the manifest and this README's table.
+
+![Terminal: search.py for Fermat number digit sums, then verify.py accepting the result and rejecting a bad control](docs/images/fermat-search.png)
+
+1. **Search engine:** search.py converts F_n = 2^(2^n) + 1 to decimal with GMP. Each row is n, the digit count, the digit sum a(n), and whether a(n) is prime or its smallest factor.
+2. **Last prime:** a(11) = 2741 is the last prime digit sum in this range.
+3. **Largest term here:** F_24 has 5,050,446 digits; its digit sum 22,723,865 is divisible by 5. (The recorded result in `result.json` goes up to n = 30.)
+4. **Independent re-check:** verify.py recomputes every term with CPython's own int-to-str conversion and accepts the file.
+5. **Bad control:** a copy with one wrong digit sum (n = 12) is rejected.
+
+![Terminal: the A113257 search certifying 19,999 terms as non-squares, then verify.py](docs/images/a113257-search.png)
+
+1. **Certificates:** every n from 2 to 20,000 gets a modulus m (4 or an odd prime) with a(n) mod m not a square mod m, so none of those a(n) is a square.
+2. **Moduli used:** how many terms each modulus (4 or a small prime) certified; the largest needed was 47.
+3. **Re-check:** verify.py recomputes each a(n) mod m by a different method than search.py and accepts the range.
+
+Reproduce with `uv run conjecture-lab status`, `uv run conjecture-lab check`, and `uv run python problems/<slug>/search.py LO HI OUT.json` followed by `verify.py OUT.json`. The Lean build is not shown here.
 
 ## Status
 
@@ -19,11 +44,12 @@ check fails if this table and the manifest disagree.
 
 | Problem | Status | What is established | Checks | Review |
 | --- | --- | --- | --- | --- |
+| [No square in OEIS A113257 beyond a(1) = 1, finite range](problems/a113257_no_square/) | partial | a(n) = sum_{i<=n} (i^2)^((n-i+1)^2) (OEIS A113257) is not a square for 2 <= n <= 100000 (formal-conjectures OeisA113257.conjecture2 stays open); each n certified by a(n) mod 4 or a non-residue mod a prime <= 67, re-checked by verify.py. New range (prior: unreviewed audit, n <= 2500). | `verify.py` | none |
 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | partial | b(28) >= 58: explicit 58-point set in {0..27}^3 with no four coplanar, checked by verify.py (all 4-subsets, integer determinants); literature best 56 | `verify.py` | none |
 | [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | open | no claim yet | `verify.py` | none |
 | [Prime digit sums of Fermat numbers beyond n = 11 (OEIS A108301)](problems/fermat_digit_sum_prime/) | partial | No prime a(n) for 12 <= n <= 30, a(n) = decimal digit sum of 2^(2^n)+1 (formal-conjectures OeisA108301.conjecture); a(28..30) are new (OEIS to n = 27). Checked by verify.py (CPython str) against search.py (GMP). | `verify.py` | none |
-| [Fractran busy beaver BBf(24): deciding holdouts](problems/fractran_bbf24/) | open | no claim yet | `verify.py` | none |
-| [Small dense Kuramoto networks with a stable unsynchronized state](problems/kuramoto_small_witness/) | partial | Exact witnesses (twisted state on C_22(+-{1..7})[K_m], verify.py): mu > 2/3 at N = 44 (mu = 29/43) and mu > 17/25 at N = 198 (mu = 134/197). Not minimal. No witness with mu > 11/16 below the public record N = 80,002 found. | `verify.py` | none |
+| [Fractran busy beaver BBf(24): deciding holdouts](problems/fractran_bbf24/) | partial | No holdout decided. Lemma for [14/15, 1/66, 9/2, 121/3, 5/7, 10/11]: the macro map S(n,e) = 2*5^n*11^e -> S(n+1, f(n,e)) is given as 15 parametric cases with exact rule traces and step counts, each checked for all parameter values by a symbolic trace check in verify.py; coverage of all (n,e) and the loop induction step are argued in prose (RESULT.md). Hence the program halts iff the f-orbit of (1,3) meets n = 1 mod 3, 3e = n+2. Exact iteration: no halt within 628,669,494 steps. Awaiting review. | `verify.py` | none |
+| [Small dense Kuramoto networks with a stable unsynchronized state](problems/kuramoto_small_witness/) | partial | Exact witnesses (verify.py): mu > 2/3 at N = 44 (mu = 29/43, twisted state on C_22(+-{1..7})[K_2]); mu > 17/25 at N = 195 (mu = 66/97, 13-class Cayley state on Z_195); mu > 0.681 at N = 208 (mu = 47/69). Not minimal. No witness with mu > 11/16 below the public record N = 80,002 found. | `verify.py` | none |
 | [Three-colour Rado number of ax + 11y = 11z](problems/rado_three_colour_b11/) | partial | R3(a) = a^3 + a^2 + 23a + 1 for 17 <= a <= 32, a != 22: upper bound by SAT (CaDiCaL 1.7.3, LRAT proofs verified by drat-trim lrat-check), lower bound by Theorem 1.3 of arXiv:2505.12085. Open for every a >= 34. | `verify.py` | none |
 | [Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate](problems/ring_loading_beta/) | partial | Reproduction, not new: beta (C_95) >= 9/8 from Maks23's published m = 14 certificate (Oct 2026), re-checked exactly over all 2^14 choices by verify.py. No instance above 9/8 found (annealing, m <= 20, N <= 48; see RESULT.md). | `verify.py` | none |
 | [Schur number S(2) = 4](problems/schur_number_two/) | open | no claim yet | `verify.py`, Lean `schurNumber_two` | none |
@@ -109,6 +135,9 @@ the scripts, so it does not break CI. Then:
 
 ## Review receipts
 
+`uv run conjecture-lab review-prep <slug>` prints the commit to review, the claim, the
+reviewer checklist (METHOD.md section 7) and this receipt with the known fields filled in.
+
 A reviewer checks out one commit, re-runs `make check`, compares the challenge with
 STATEMENT.md, writes the Review section of RESULT.md, and commits a receipt such as
 `reviews/my_problem/proved.toml`:
@@ -142,7 +171,7 @@ this.
 | Command | What it checks | CI job |
 | --- | --- | --- |
 | `uv run pytest` | CLI tests and every problem's `test_problem.py` | python |
-| `uv run conjecture-lab check` | `status.toml` matches `problems/`; each record is complete for its status (claim, literature record, target screen, frozen challenge, controls); each session has a dated name and a filled-in contract; `verify.py` imports no other problem code and uses exact arithmetic; data holds no floats; every listed verify script exits 0, accepts its good controls, and rejects its bad ones; review receipts hold for their commit; the README table is current | python |
+| `uv run conjecture-lab check` | `status.toml` matches `problems/`; each record is complete for its status (claim, literature record, target screen, frozen challenge, controls); each session has a dated name and a filled-in contract; `verify.py` imports no other problem code and uses exact arithmetic; data holds no floats; every listed verify script exits 0, accepts its good controls, and rejects its bad ones; review receipts hold for their commit; the README table is current; COLLAB.md's claims board lists every problem with its current status | python |
 | `lake build`, `lake build ConjectureLabControls` | every Lean module and every audit control compiles | lean |
 | `lake env leanchecker $(uv run conjecture-lab lean-modules --controls)` | replays those modules through the Lean kernel, which catches declarations added without kernel checking | lean |
 | `uv run conjecture-lab audit-lean` | every module in the library: collects the axioms behind every declaration and allows only `propext`, `Classical.choice`, and `Quot.sound` (plus `sorry` in unsettled work), which catches `sorry`, custom axioms, and `native_decide`; each claimed theorem is a theorem whose type is exactly its frozen `Claim`; each `Claim` is a `Prop` | lean |

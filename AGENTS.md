@@ -22,7 +22,9 @@ check is worse than no claim. These rules bind every agent and person working he
    `uv run conjecture-lab session <slug> <topic>` and fill in its contract (question,
    hypotheses, why it matters, first experiment, what would falsify it, when to stop) before
    the first search or proof attempt. Run one to three agents at a time, each on its own
-   session. Do not retry a failed route without saying what changed.
+   session. Do not retry a failed route without saying what changed. If COLLAB.md exists,
+   claim the problem first (`uv run conjecture-lab claim <slug> --account <name>`) and run
+   `uv run conjecture-lab claims` to check no other branch is working on it.
 5. **Build test-first:** `search.py` looks for (counter)examples and records what it finds;
    `verify.py` re-checks it; `test_problem.py` tests both. Add known-good and known-bad
    inputs for each verify script under `controls/<verify-stem>/good/` and `bad/`.

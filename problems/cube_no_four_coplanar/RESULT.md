@@ -37,4 +37,17 @@ None yet.
 - n = 27, 300 s: 55 (best known 56). n = 25, 300 s: 52 at 15 s (best 54 implied, 53 explicit).
 - Variants tried at n = 13, 60 s each, all 30 or less: age-based tie-breaking (AGE=1), ARW-style
   iterated local search on valid sets (ILS=1), and C3-symmetric orbit search (GENS=c3, 29).
-- Not tried: n = 20, 21, 22, 24; longer runs; other symmetry groups; seeding from paper witnesses.
+- Not tried (as of 2026-12-12): n = 20, 21, 22, 24; longer runs; other symmetry groups; seeding from paper witnesses.
+- Session 2026-12-13 (push-59), same `coplanar_ls.c` (only change: it now logs `min_tot`, the fewest
+  coplanar 4-subsets reached at the current K), gcc -O2, one core on a shared machine, no new bound:
+  - n = 28, K = 59 seeded from the recorded 58-set: `./coplanar_ls 28 59 101 1200 out.txt s58.txt`
+    (s58.txt = "28 58" then the 58 points), 744,448 steps in 1200 s: no valid 59-set; fewest
+    coplanar 4-subsets reached = 1.
+  - n = 28 unseeded: `./coplanar_ls 28 56 202 1080 out.txt`: valid 57 at 15 s, then K = 58 for
+    the rest (695,296 steps total): no valid 58-set, min 1. So 58 is not routinely reproduced.
+  - n = 25: `./coplanar_ls 25 50 303 360 out.txt`: valid 52 at 1.2 s, K = 53 min 1 (best known 54).
+  - n = 24: `./coplanar_ls 24 50 404 360 out.txt`: valid 51 at 278 s, K = 52 min 1 (best known 54).
+  - Reading: at every target the search stalls with exactly one coplanar quadruple left, a plateau
+    tabu does not cross; more seeds of the same search look unpromising.
+- Not tried: n = 20, 21, 22; symmetric search at n = 28; a different algorithm (e.g. clause
+  weighting on quadruples, or exact search for the last point by completing a 58-set).

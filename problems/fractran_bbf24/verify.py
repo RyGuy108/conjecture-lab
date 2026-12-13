@@ -12,7 +12,14 @@ Checks, with plain integer Fractran (state s; rule p/q applies iff q divides s*p
    reach the integer `final` after exactly `steps` steps (steps <= 10**7) and halt there.
    No non-halting certificate type is accepted yet;
 3. "macro_check": run the program from 2 and, at each firing of its sixth rule, compare the
-   state 2*5^n*11^e with the macro map restated below, for exactly `iterations` firings.
+   state 2*5^n*11^e with the macro map restated below, for exactly `iterations` firings;
+4. "macro_lemma" (optional key): every case's rule trace is checked SYMBOLICALLY, for all
+   nonnegative parameter values (see check_case and the comment above it); plus finite
+   cross-checks (direct simulation for parameters 0..4; the cases cover each (n, e) in a
+   box exactly once and agree with next_ne there; halting cases are exactly n = 1 mod 3,
+   3e = n + 2 in the box) and an exact iteration of the case map from S(1,3).
+   Not checked here: that the cases cover ALL (n, e) (division-algorithm argument in
+   RESULT.md) and the induction principle behind loop checks (stated in the comment).
 Exit 0 only if every check passes. Exact integer arithmetic only.
 """
 
@@ -20,7 +27,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import sys
+from itertools import product
 from pathlib import Path
 
 RECORDED = Path(__file__).with_name("result.json")
@@ -110,6 +119,270 @@ def check_macro(m: dict) -> bool:
     return seen[0] == m["first"] and seen[-1] == m["last"]
 
 
+# ---------------------------------------------------------------------------------------
+# Macro lemma: symbolic check of each case for ALL values of its parameters.
+#
+# An affine form is a dict {param: coef, "1": const} over parameters ranging over the
+# nonnegative integers. `atleast(f, c)` is a sufficient test for "f >= c for every
+# parameter value": every coefficient >= 0 and const >= c. A state is a list of five forms
+# (exponents of 2, 3, 5, 7, 11). Rule i is proved to fire at a set of states if, at every
+# state of the set, register x >= den_i(x) for all x, and for each earlier rule k one fixed
+# register x with den_k(x) >= 1 has den_k(x) - 1 - x >= 0 (so rule k cannot apply).
+# A block w repeated K times (K an affine form) is checked by induction on the iteration
+# index j in [0, K-1]: the state at iteration j is v + j*D (D = net effect of w), so every
+# register value inside the block is affine in j, and a linear inequality that holds at
+# j = 0 and at j = K-1 holds for all j between. The block is therefore fired at the two
+# endpoint states jointly (same witness registers at both), under each substitution that
+# encodes K >= 1 (none if const(K) >= 1; else p -> p+1 for each p with coef > 0, which
+# together cover K >= 1). The state after the loop is v + K*D.
+
+PRIMES = (2, 3, 5, 7, 11)
+
+
+def form(d: dict) -> dict[str, int]:
+    if not isinstance(d, dict):
+        raise ValueError("affine form must be an object")
+    out = {}
+    for k, v in d.items():
+        if not isinstance(k, str) or type(v) is not int:
+            raise ValueError(f"bad affine form {d}")
+        if v:
+            out[k] = v
+    return out
+
+
+def f_add(*fs: dict, scale: tuple[int, ...] | None = None) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for i, f in enumerate(fs):
+        s = 1 if scale is None else scale[i]
+        for k, v in f.items():
+            out[k] = out.get(k, 0) + s * v
+    return {k: v for k, v in out.items() if v}
+
+
+def f_const(c: int) -> dict[str, int]:
+    return {"1": c} if c else {}
+
+
+def f_mul(f: dict, g: dict) -> dict[str, int]:
+    """Product, allowed only when one factor is a constant (keeps everything affine)."""
+    if set(f) <= {"1"}:
+        f, g = g, f
+    if not set(g) <= {"1"}:
+        raise ValueError("non-affine product")
+    c = g.get("1", 0)
+    return {k: v * c for k, v in f.items() if v * c}
+
+
+def f_sub(f: dict, sub: dict[str, dict]) -> dict[str, int]:
+    """Substitute param -> form."""
+    out: dict[str, int] = {}
+    for k, v in f.items():
+        g = sub.get(k, {k: 1}) if k != "1" else {"1": 1}
+        for kk, vv in g.items():
+            out[kk] = out.get(kk, 0) + v * vv
+    return {k: v for k, v in out.items() if v}
+
+
+def atleast(f: dict, c: int) -> bool:
+    return f.get("1", 0) >= c and all(v >= 0 for k, v in f.items() if k != "1")
+
+
+def rule_vectors(text: str) -> list[tuple[list[int], list[int]]]:
+    out = []
+    for p, q in rules(text):
+        if math.gcd(p, q) != 1:
+            raise ValueError("fraction not reduced")
+        num, den = [], []
+        for pr in PRIMES:
+            num.append(power(p, pr))
+            den.append(power(q, pr))
+        if p != math.prod(pr**k for pr, k in zip(PRIMES, num)) or \
+                q != math.prod(pr**k for pr, k in zip(PRIMES, den)):
+            raise ValueError("prime > 11 in program")
+        out.append((num, den))
+    return out
+
+
+def fire_joint(states: list[list[dict]], i: int, vec) -> list[list[dict]] | None:
+    """Prove rule i is the first applicable rule at every state; return the successors."""
+    for k in range(i):
+        den = vec[k][1]
+        if not any(den[x] >= 1 and all(atleast(f_add(f_const(den[x] - 1), st[x],
+                                                     scale=(1, -1)), 0) for st in states)
+                   for x in range(5)):
+            return None
+    num, den = vec[i]
+    if not all(atleast(f_add(st[x], f_const(-den[x])), 0) for st in states for x in range(5)):
+        return None
+    return [[f_add(st[x], f_const(num[x] - den[x])) for x in range(5)] for st in states]
+
+
+def run_trace(state: list[dict], trace: list, vec) -> tuple[list[dict], dict] | None:
+    steps: dict[str, int] = {}
+    for blk, k in trace:
+        if not isinstance(blk, list) or not blk or not all(type(r) is int and
+                                                           0 <= r < len(vec) for r in blk):
+            return None
+        k = form(k)
+        if not atleast(k, 0):
+            return None
+        delta = [sum(vec[r][0][x] - vec[r][1][x] for r in blk) for x in range(5)]
+        if k.get("1", 0) >= 1:
+            subs = [{}]
+        else:
+            subs = [{p: {p: 1, "1": 1}} for p, v in k.items() if p != "1" and v > 0]
+        for sub in subs:
+            v0 = [f_sub(f, sub) for f in state]
+            last = f_add(f_sub(k, sub), f_const(-1))  # j = K-1
+            ends = [v0, [f_add(v0[x], f_mul(last, f_const(delta[x]))) for x in range(5)]]
+            for r in blk:
+                ends = fire_joint(ends, r, vec)
+                if ends is None:
+                    return None
+        state = [f_add(state[x], f_mul(k, f_const(delta[x]))) for x in range(5)]
+        steps = f_add(steps, f_mul(k, f_const(len(blk))))
+    return state, steps
+
+
+def check_case(case: dict, vec) -> bool:
+    n, e = form(case["n"]), form(case["e"])
+    trace = case["trace"]
+    if not (atleast(n, 0) and atleast(e, 0)):
+        return False
+    start = [f_const(1), {}, n, {}, e]
+    res = run_trace(start, trace, vec)
+    if res is None:
+        return False
+    final, steps = res
+    if steps != form(case["steps"]):
+        return False
+    fives = [i for i, (blk, _) in enumerate(trace) if 5 in blk]
+    if case["end"] == "halt":
+        if fives:
+            return False
+        # no rule applies at the final state (one witness register per rule)
+        return all(any(den[x] >= 1 and atleast(f_add(f_const(den[x] - 1), final[x],
+                                                     scale=(1, -1)), 0) for x in range(5))
+                   for _, den in vec)
+    n2, e2 = (form(x) for x in case["end"])
+    if fives != [len(trace) - 1] or trace[-1][0] != [5] or form(trace[-1][1]) != {"1": 1}:
+        return False
+    return n2 == f_add(n, f_const(1)) and final == [f_const(1), {}, n2, {}, e2]
+
+
+def params(case: dict) -> list[str]:
+    return sorted({k for f in (case["n"], case["e"]) for k in f if k != "1"})
+
+
+def solve(case: dict, n: int, e: int) -> dict[str, int] | None:
+    """Nonnegative integer parameters with (n, e) = case's (n, e) forms, if any."""
+    ps, fn, fe = params(case), form(case["n"]), form(case["e"])
+    rows = [([fn.get(p, 0) for p in ps], n - fn.get("1", 0)),
+            ([fe.get(p, 0) for p in ps], e - fe.get("1", 0))]
+    if len(ps) == 0:
+        sol = []
+    elif len(ps) == 1:
+        a = [r for r in rows if r[0][0]]
+        if not a or a[0][1] % a[0][0][0]:
+            return None
+        sol = [a[0][1] // a[0][0][0]]
+    elif len(ps) == 2:
+        (a, b), r1 = rows[0]
+        (c, d), r2 = rows[1]
+        det = a * d - b * c
+        if det == 0:
+            raise ValueError("singular case parametrization")
+        x, y = r1 * d - b * r2, a * r2 - c * r1
+        if x % det or y % det:
+            return None
+        sol = [x // det, y // det]
+    else:
+        raise ValueError("more than two parameters")
+    val = dict(zip(ps, sol))
+    if any(v < 0 for v in sol) or any(sum(c * v for c, v in zip(r[0], sol)) != r[1]
+                                      for r in rows):
+        return None
+    return val
+
+
+def ev(f: dict, val: dict) -> int:
+    return sum(v * (1 if k == "1" else val[k]) for k, v in f.items())
+
+
+def case_map(cases: list, n: int, e: int):
+    """(case, params) of the unique case containing (n, e); None if not exactly one."""
+    hits = []
+    for c in cases:
+        val = solve(c, n, e)
+        if val is not None:
+            hits.append((c, val))
+    return hits[0] if len(hits) == 1 else None
+
+
+def check_lemma(lem: dict) -> bool:
+    if lem["program"] != "[14/15, 1/66, 9/2, 121/3, 5/7, 10/11]":
+        return False
+    vec, prog, cases = rule_vectors(lem["program"]), rules(lem["program"]), lem["cases"]
+    if not cases or not all(check_case(c, vec) for c in cases):
+        return False
+    box = lem["box"]
+    if type(box) is not int or not 10 <= box <= 400:
+        return False
+    for c in cases:  # finite cross-check: direct integer simulation, params 0..4
+        ps = params(c) + sorted({k for _, kf in c["trace"] for k in kf if k != "1"} -
+                                set(params(c)))
+        if set(ps) != set(params(c)):
+            return False  # every loop count must be determined by (n, e)
+        for vals in product(range(5), repeat=len(ps)):
+            val = dict(zip(ps, vals))
+            n, e, t = ev(c["n"], val), ev(c["e"], val), ev(c["steps"], val)
+            s = 2 * 5**n * 11**e
+            for k in range(t):
+                r = fire(s, prog)
+                if r is None or (r[0] == 5) != (k == t - 1 and c["end"] != "halt"):
+                    return False
+                s = r[1]
+            if c["end"] == "halt":
+                if fire(s, prog) is not None:
+                    return False
+            elif s != 2 * 5**ev(c["end"][0], val) * 11**ev(c["end"][1], val):
+                return False
+    for n in range(box):  # partition of the box; halting cases are exactly the line
+        for e in range(box):
+            hit = case_map(cases, n, e)
+            if hit is None:
+                return False
+            c, val = hit
+            pred = None if c["end"] == "halt" else (ev(c["end"][0], val), ev(c["end"][1], val))
+            if pred != next_ne(n, e) or (pred is None) != (n % 3 == 1 and 3 * e == n + 2):
+                return False
+    return check_orbit(lem, cases, prog)
+
+
+def check_orbit(lem: dict, cases: list, prog) -> bool:
+    """From 2 the run reaches S(1,3) at step 4; then iterate the case map exactly."""
+    orb = lem["orbit"]
+    s, t = 2, 0
+    for _ in range(4):
+        s = fire(s, prog)[1]
+        t += 1
+    if s != 2 * 5 * 11**3:
+        return False
+    n, e, its = 1, 3, orb["iterations"]
+    if type(its) is not int or not 1 <= its <= 10**6:
+        return False
+    for _ in range(its):
+        hit = case_map(cases, n, e)
+        if hit is None or hit[0]["end"] == "halt":
+            return False
+        c, val = hit
+        t += ev(c["steps"], val)
+        n, e = ev(c["end"][0], val), ev(c["end"][1], val)
+    return [n, e, t] == orb["final"]
+
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     path = Path(args[0]) if args else RECORDED
@@ -133,11 +406,17 @@ def main(argv: list[str] | None = None) -> int:
         if not check_macro(data["macro_check"]):
             print("verify.py: macro_check failed", file=sys.stderr)
             return 1
+        if "macro_lemma" in data and not check_lemma(data["macro_lemma"]):
+            print("verify.py: macro_lemma failed", file=sys.stderr)
+            return 1
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         print(f"verify.py: bad record: {exc}", file=sys.stderr)
         return 1
+    lem = data.get("macro_lemma")
     print(f"verify.py: OK ({len(data['decided'])} decided; macro check "
-          f"{data['macro_check']['iterations']} iterations)")
+          f"{data['macro_check']['iterations']} iterations"
+          + (f"; macro lemma {len(lem['cases'])} cases symbolic, orbit "
+             f"{lem['orbit']['iterations']} iterations)" if lem else ")"))
     return 0
 
 
