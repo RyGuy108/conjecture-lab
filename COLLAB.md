@@ -64,7 +64,7 @@ METHOD.md section 7). Never review your own account's work.
 | fractran_bbf24 | partial | A | fm/a-fractran-backward | 2026-12-13 |
 | kuramoto_small_witness | partial | free | | |
 | rado_three_colour_b11 | partial | free | | |
-| ring_loading_beta | partial | free | | |
+| ring_loading_beta | partial | A | fm/a-ring-lp-ascent | 2026-12-13 |
 | schur_number_two | open | free | | |
 
 ## Hand-off notes
