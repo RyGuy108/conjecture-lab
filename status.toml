@@ -69,7 +69,7 @@ status = "open"
 [problems.rado_three_colour_b11]
 title = "Three-colour Rado number of ax + 11y = 11z"
 status = "partial"
-claim = "R3(a) = a^3 + a^2 + 23a + 1 for 17 <= a <= 32, a != 22: upper bound by SAT (CaDiCaL 1.7.3, LRAT proofs verified by drat-trim lrat-check), lower bound by Theorem 1.3 of arXiv:2505.12085. For 34 <= a <= 52, a != 44, computational evidence for the same value: the instance restricted to S = {1} u {x <= N(a): x = 1 mod a or 11 | x} (4,853 integers at a = 34, 15,664 at a = 52) is UNSAT by CaDiCaL 1.9.5, with LRAT proofs checked only by two checkers written in this repo (check_lrat.py and lrat_check.c; drat-trim not run); verify_subset.py checks each CNF is a sub-instance. a = 22, 33, 44 are outside the hypotheses. Open for every a >= 53."
+claim = "R3(a) = a^3 + a^2 + 23a + 1 for 17 <= a <= 32, a != 22: upper bound by SAT (CaDiCaL 1.7.3, LRAT proofs verified by drat-trim lrat-check), lower bound by Theorem 1.3 of arXiv:2505.12085. For 34 <= a <= 52, a != 44, computational evidence for the same value: the instance restricted to S = {1} u {x <= N(a): x = 1 mod a or 11 | x} (4,853 integers at a = 34, 15,664 at a = 52) is UNSAT by CaDiCaL 1.9.5, with LRAT proofs checked only by two checkers written in this repo (check_lrat.py and lrat_check.c; drat-trim not run); verify_subset.py checks each CNF is a sub-instance. a = 22, 33, 44 are outside the hypotheses. Open for every a >= 53. An unreviewed preprint (doi:10.5281/zenodo.25131076, December 2026) claims a proof of the formula for all a; not checked here."
 verify = ["verify.py", "verify_subset.py"]
 lean_module = "ConjectureLab.Problems.RadoThreeColourB11"
 challenge = "ConjectureLab/Challenges/RadoThreeColourB11.lean"

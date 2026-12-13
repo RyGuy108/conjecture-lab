@@ -53,6 +53,14 @@ where `i : Fin n` stands for the integer i + 1.
   L. Cruz-Filipe, M. Heule, W. Hunt, M. Kaufmann, P. Schneider-Kamp, "Efficient Certified
   RAT Verification" (venue and year not shown in the text read), https://www.cs.utexas.edu/~marijn/publications/lrat.pdf,
   opened 2026-12-13 (format description only).
+- **Prior art found later (2026-12-13), unreviewed:** another account-B agent, while
+  screening Conjecture 1.1 of arXiv:2505.12085 for a different problem, found a December 2026
+  preprint by GitHub user arihantlodha-cmd (repository `rado-azb-conjecture`; Zenodo
+  doi:10.5281/zenodo.25131076) that claims a proof of Conjecture 1.1 for every b ≥ 3: a Lean
+  lower bound, Lean-checked LRAT upper bounds for 741 pairs with 4 ≤ a ≤ 64, and a paper
+  proof for a ≥ 65. Only its README was read, by that agent; it was not opened for this
+  record, and it is unreviewed. If it holds, the b = 11 values here for a ≤ 64 are
+  reproductions, not new, and the full claim of this problem is already proved there.
 - **Sources:**
   - A. Ahmed, L. Zaman, C. Bright, arXiv:2505.12085 (v3, 2025-10-26; SC² 2025,
     CEUR-WS Vol. 4116). Opened on 2026-12-12 (the HTML version, read up to Section 2; the
@@ -82,7 +90,9 @@ where `i : Fin n` stands for the integer i + 1.
     b from 3 to 10 and every a, and "remains open for b ≥ 11". Unreviewed and unread here.
 - **Verdict:** open at b = 11 as far as these searches show. This problem asks for the
   upper bound R3(a) ≤ a³ + a² + 23a + 1 for every admissible a. A proof for b ≤ 10 may
-  already exist, so the same method could reach b = 11 soon, here or elsewhere.
+  already exist, so the same method could reach b = 11 soon, here or elsewhere. An
+  unreviewed December 2026 preprint claims the whole conjecture for b ≥ 3 (entry dated
+  2026-12-13 above); not checked here.
 
 ## Target screen
 
