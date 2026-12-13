@@ -128,7 +128,7 @@ None yet.
   2^floor(kl/2) circulants, by CNF and by direct enumeration). So a counterexample to 4.36 this
   small, if any, is not circulant; and for (5, 4), (7, 3), (4, 6), (3, 8) there is none.
 - **(k, l) = (8, 3), N = 24 undecided:** CaDiCaL with lex-leader clauses ran 1200 s without an
-  answer (5.9 million clauses); a second run is recorded in the session file.
+  answer (5.9 million clauses), and a second run of 2700 s also gave none.
 - **(k, l) = (6, 4), N = 24 not tried with a general solver:** the CNF has about 16 million
   clauses and CaDiCaL ran out of the 2 GB memory budget while loading it.
 - **Larger kl** (25 and up) was not attempted for K_l beyond circulant lower bounds: the

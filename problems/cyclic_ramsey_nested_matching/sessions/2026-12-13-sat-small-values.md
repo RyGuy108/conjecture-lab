@@ -47,7 +47,7 @@ Results (all in result.json, re-checked by verify.py; commands in RESULT.md):
 - Circulant lower bounds >= kl for (8, 3), (6, 4), (4, 7), (4, 8), (8, 4), (6, 5); for even k
   the pattern {jl - 1, jl : j <= k/2} on kl - 1 vertices works for all even k <= 10, l <= 10
   (scratch check).
-- (8, 3) at N = 24: no answer in 1200 s; second run LONGRUN.
+- (8, 3) at N = 24: no answer in 1200 s; a second run of 2700 s also gave no answer.
 - (6, 4) at N = 24: CNF too large for the 2 GB budget.
 No counterexample to Conjecture 4.36 with kl <= 24 except possibly (8, 3) and (6, 4).
 
