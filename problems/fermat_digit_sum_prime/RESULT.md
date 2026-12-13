@@ -141,6 +141,49 @@ shared kind of top split (long division by 5^k, with different k and chunk sizes
 leaves use CPython's conversion. The class-sum check ties every digit and its position to F_34
 modulo 10^12 − 1, independently of both. Strong computational evidence, not a verify.py check.
 
+### a(35): three-part split (2026-12-13, a35-three-part session)
+
+F_35 has 10,343,311,892 digits (4 GiB in binary). The two-part split would hold pieces of half
+of F_35 (about 7.6 GB). `chunked.py N {A,B} OUT split3 WORK_DIR` (`method_split3`) cuts F_n in
+three, F_n = H · 10^k2 + M · 10^k1 + L, with two long divisions and no live number above about
+a third of F_n:
+
+1. long division of the implicit power 2^(E-k1) by 5^k1 (as in the two-part split): the
+   remainder gives L = 2^k1 · (2^(E-k1) mod 5^k1) + 1, the quotient Q1 = floor(F_n / 10^k1)
+   is spooled to disk;
+2. L (exactly k1 digits) is processed at offset 0;
+3. Q1 = H · 10^(k2-k1) + M by method B's split rule (y = Q1 >> (k2-k1), (H, t) = divmod(y,
+   5^(k2-k1)), M = t · 2^(k2-k1) + (Q1 mod 2^(k2-k1))), where y is read from the spool file
+   top-down in s-bit chunks (`stream_split_spool`, a long division whose remainder stays below
+   the divisor) and H is spooled;
+4. M (exactly k2-k1 digits) is processed at offset k1, then H at offset k2.
+
+Each stage checkpoints to WORK_DIR (spool files, the next piece, the pickled digit statistics),
+so an interrupted run resumes after its last finished stage (tested in pytest).
+
+| method | block | cuts k1, k2 (blocks) | chunk s (bits) | leaves |
+| --- | --- | --- | --- | --- |
+| A | 2^(n-7) digits | 13, 26 (of 38.5) | 2^(n-6) | GMP, 2^16 digits |
+| B | 6144 · 2^(n-19) digits | 9, 17 (of 25.7) | 3 · 2^(n-8) | CPython str, 6144 digits |
+
+Validation against result.json / terms_31_32.json, all invariants OK (wall clock on the shared
+VM at load 6 to 10 on 4 cores; peak = VmHWM, the largest of the stages; `ulimit -v 6800000`):
+
+| n | A: time, peak | B: time, peak |
+| --- | --- | --- |
+| 28 | 65 s, 81 MiB | 68 s, 65 MiB |
+| 29 | 126 s, 131 MiB | 156 s, 124 MiB |
+| 30 | 380 s, 241 MiB | 340 s, 229 MiB |
+| 31 | 692 s, 477 MiB | not run (time) |
+
+The A rows (n = 28..31) ran with an earlier version of `stream_split_spool` that formed
+(R << s) + c while R was still live (one extra remainder-sized copy; at n = 31 the second
+division peaked at 477 MiB against 335 MiB for the first). The committed version divides R << s
+first and adds the chunk c afterwards (one possible correction); B's rows n = 29, 30, the
+pytest cases (n = 21..24 and a resume test, both methods) and the n = 35 run use it.
+
+a(35): method A run in progress (see the session file).
+
 ## Review
 
 None yet.

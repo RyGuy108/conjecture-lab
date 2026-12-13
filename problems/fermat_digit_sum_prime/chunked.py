@@ -2,6 +2,7 @@
 
     python chunked.py N {A,B} [OUT.json]     # tools venv: needs gmpy2 (and numpy for A)
     python chunked.py N {A,B} OUT.json split SPOOL_DIR   # never builds F_n (used for n = 34)
+    python chunked.py N {A,B} OUT.json split3 WORK_DIR   # three parts, resumable (n = 35)
 
 For n = 33 the decimal string of F_n has 2.6e9 digits; GMP's mpz_get_str and CPython's str
 build it whole and need about 10 GB. Here F_n is cut into decimal blocks from the bottom up,
@@ -331,6 +332,189 @@ def method_split(n: int, meth: str, spool_dir: Path) -> dict:
     return res
 
 
+# ---------------------------------------------------------------- three-part split (n = 35)
+def read_bits(fh, nb: int, lo: int, hi: int) -> mpz:
+    """Bits [lo, hi) of the number stored big-endian in the open file fh (nb bytes)."""
+    hi = min(hi, 8 * nb)
+    if lo >= hi:
+        return mpz(0)
+    b0 = nb - 1 - (hi - 1) // 8  # first byte (big-endian) holding bit hi-1
+    b1 = nb - 1 - lo // 8  # last byte holding bit lo
+    fh.seek(b0)
+    raw = fh.read(b1 - b0 + 1)
+    v = mpz.from_bytes(raw, "big")
+    del raw
+    return gmpy2.f_mod_2exp(v >> (lo % 8), hi - lo)
+
+
+def stream_split_spool(src: Path, k: int, d: mpz, s: int, dst: Path) -> tuple[mpz, int]:
+    """x = the number in src (big-endian bytes). Splits x = q * 10^k + r with d = 5^k, as in
+    method B's split: y = x >> k, (q, t) = divmod(y, 5^k), r = t * 2^k + (x mod 2^k).
+    x is never loaded: y is read from the file top-down in s-bit chunks (long division with a
+    remainder < d, like power_quotient_spool), and the quotient chunks (most significant
+    first, s/8-byte big-endian words) are written to dst. Returns (r, number of chunks)."""
+    assert s % 8 == 0 and d > 1 and d % 2 == 1 and d.bit_length() > s
+    nb = src.stat().st_size
+    ny = max(0, 8 * nb - k)
+    m = -(-ny // s)
+    wb = s // 8
+    R = mpz(0)
+    with src.open("rb") as fh, dst.open("wb") as out:
+        low = read_bits(fh, nb, 0, k)
+        for i in range(m):
+            lo = (m - 1 - i) * s + k
+            c = read_bits(fh, nb, lo, lo + s)
+            # (R * 2^s + c) = q * d + (R' + c) with c < 2^s < d: divide R * 2^s first and
+            # add c afterwards (at most one correction), so that no third copy of the
+            # remainder is live next to GMP's division scratch
+            y = R << s
+            del R
+            q, R = gmpy2.f_divmod(y, d)
+            del y
+            R = R + c
+            del c
+            if R >= d:
+                R = R - d
+                q = q + 1
+            if q.bit_length() > s or q < 0:
+                raise AssertionError("quotient chunk overflow")
+            out.write(q.to_bytes(wb, "big"))
+            del q
+    r = (R << k) + low
+    return r, m
+
+
+def _save(path: Path, obj) -> None:
+    import pickle
+
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("wb") as fh:
+        pickle.dump(obj, fh, protocol=pickle.HIGHEST_PROTOCOL)
+    tmp.replace(path)
+
+
+def _load(path: Path):
+    import pickle
+
+    with path.open("rb") as fh:
+        return pickle.load(fh)
+
+
+def _save_mpz(path: Path, x: mpz) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    b = gmpy2.to_binary(x)
+    tmp.write_bytes(b)
+    del b
+    tmp.replace(path)
+
+
+def _load_mpz(path: Path) -> mpz:
+    b = path.read_bytes()
+    x = gmpy2.from_binary(b)
+    del b
+    return x
+
+
+def split3_params(n: int, meth: str):
+    """Block engine, the two cut points (in blocks) and the chunk size of each method.
+      A: blocks of 2^(n-7) digits, cuts after 13 and 26 blocks (of about 38.5),
+         chunks of 2^(n-6) bits;
+      B: blocks of 6144 * 2^(n-19) digits, cuts after 9 and 17 blocks (of about 25.7),
+         chunks of 3 * 2^(n-8) bits."""
+    if meth == "A":
+        return (lambda acc: engine_a(acc, n - 7)), (13, 26), max(64, 1 << (n - 6))
+    return (lambda acc: engine_b(acc, n - 19)), (9, 17), max(64, (3 << max(0, n - 8)) // 8 * 8)
+
+
+def method_split3(n: int, meth: str, work: Path) -> dict:
+    """F_n = H * 10^k2 + M * 10^k1 + L without building F_n or any number larger than about a
+    third of it (for n = 35, where the two-part split would need about 7.6 GB):
+      1. long division of the implicit power 2^(E-k1) by 5^k1 (power_quotient_spool):
+         Q1 = floor(F_n / 10^k1) = floor(2^(E-k1) / 5^k1) is spooled to disk and
+         L = 2^k1 * (2^(E-k1) mod 5^k1) + 1 (exactly k1 digits);
+      2. L is processed (block machinery of method A or B) at offset 0;
+      3. Q1 is split as Q1 = H * 10^(k2-k1) + M by a streamed long division of Q1 >> (k2-k1)
+         (read from the spool file) by 5^(k2-k1) (stream_split_spool); H is spooled;
+      4. M (exactly k2-k1 digits) is processed at offset k1, then H at offset k2.
+    Every stage leaves its outputs (spool files, the next piece, the pickled accumulator) in
+    `work`, so an interrupted run resumes after the last finished stage."""
+    sys.set_int_max_str_digits(0)  # method B's leaves use CPython int -> str
+    work.mkdir(parents=True, exist_ok=True)
+    state_p = work / "state.pkl"
+    mk_engine, cuts, s = split3_params(n, meth)
+    acc = Acc()
+    peel = mk_engine(acc)
+    blk = peel.block
+    k1, k2 = cuts[0] * blk, cuts[1] * blk
+    if state_p.exists():
+        st = _load(state_p)
+        if (st["n"], st["meth"]) != (n, meth):
+            raise AssertionError("work directory belongs to another run")
+        acc.__dict__.update(st["acc"])
+    else:
+        st = {"n": n, "meth": meth, "done": [], "stats": {"k1": k1, "k2": k2, "chunk_bits": s}}
+    stats = st["stats"]
+
+    def checkpoint(stage: str, t0: float) -> None:
+        stats[stage] = {"seconds": round(time.time() - t0, 1), "peak_mib": vm("VmHWM"),
+                        "peak_virtual_mib": vm("VmPeak")}
+        st["done"].append(stage)
+        st["acc"] = dict(acc.__dict__)
+        _save(state_p, st)
+
+    q1, q2 = work / "Q1.bin", work / "Q2.bin"
+    p0, p1 = work / "P0.bin", work / "P1.bin"
+    E = 1 << n
+    if "div1" not in st["done"]:
+        t0 = time.time()
+        d = mpz(5) ** k1
+        R, m = power_quotient_spool(E - k1, d, s, q1)
+        del d
+        stats["div1_chunks"] = m
+        x = (R << k1) + 1
+        del R
+        _save_mpz(p0, x)
+        del x
+        checkpoint("div1", t0)
+    if "low" not in st["done"]:
+        t0 = time.time()
+        h = [_load_mpz(p0)]
+        rest = peel(h, 0, cuts[0])
+        if rest != 0:
+            raise AssertionError("low part has more than k1 digits")
+        del rest, h
+        checkpoint("low", t0)
+        p0.unlink()
+    if "div2" not in st["done"]:
+        t0 = time.time()
+        d = mpz(5) ** (k2 - k1)
+        x, m = stream_split_spool(q1, k2 - k1, d, s, q2)
+        del d
+        stats["div2_chunks"] = m
+        _save_mpz(p1, x)
+        del x
+        checkpoint("div2", t0)
+        q1.unlink()
+    if "mid" not in st["done"]:
+        t0 = time.time()
+        h = [_load_mpz(p1)]
+        rest = peel(h, k1, cuts[1] - cuts[0])
+        if rest != 0:
+            raise AssertionError("middle part has more than k2-k1 digits")
+        del rest, h
+        checkpoint("mid", t0)
+        p1.unlink()
+    if "high" not in st["done"]:
+        t0 = time.time()
+        h = [load_spool(q2)]
+        peel(h, k2)
+        checkpoint("high", t0)
+        q2.unlink()
+    res = acc.result()
+    res["split3"] = stats
+    return res
+
+
 # ---------------------------------------------------------------- exact invariants
 def invariants(n: int, res: dict) -> dict:
     """Exact checks of a method's output against F_n (and MPFR for the top digits)."""
@@ -382,10 +566,14 @@ def main(argv: list[str] | None = None) -> int:
         spool_dir = Path(args[4]) if len(args) > 4 else Path(".")
         res = method_split(n, meth, spool_dir)
         meth = meth + "-split"
+    elif len(args) > 3 and args[3] == "split3":
+        res = method_split3(n, meth, Path(args[4]))
+        meth = meth + "-split3"
     else:
         res = (method_a if meth == "A" else method_b)(n)
     res["seconds"] = round(time.time() - t0, 1)
     res["peak_mib"] = vm("VmHWM")
+    res["peak_virtual_mib"] = vm("VmPeak")
     res["n"] = n
     res["method"] = meth
     f = smallest_factor(res["a"])
