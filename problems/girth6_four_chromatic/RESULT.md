@@ -62,7 +62,28 @@ None. No claim is made and the status is `open`.
 All runs 2026-12-13, single core. "DSATUR-hard" = not coloured within the node budget, then
 decided by CaDiCaL. Per-configuration counts and edge histograms: `search_log.json`.
 
-<<TALLY>>
+Random maximal edge-orbit sets on n = 63, DSATUR budget 20,000 nodes (`search_log.json`;
+logs regenerate with the commands in the session files; 58.5 million samples, about 105
+single-core minutes):
+
+| action (fixed points f) | orbits r × s | degree cap | samples | DSATUR-hard | of these 3-colourable (CaDiCaL) | max edges |
+| --- | --- | --- | --- | --- | --- | --- |
+| Z_7, semiregular | 9 × 7 | 5 | 7,000,000 | 21,383 | all | 154 |
+| Z_7, semiregular | 9 × 7 | 6 | 7,000,000 | 43,727 | all | 168 |
+| Z_7, semiregular | 9 × 7 | uniform in 4..6 per sample | 6,000,000 | 18,720 | all | 168 |
+| Z_7, semiregular | 9 × 7 | per class in 5..6 | 3,000,000 | 14,219 | all | 168 |
+| Z_3, semiregular | 21 × 3 | 5 | 6,000,000 | 3 | all | 153 |
+| Z_3, semiregular | 21 × 3 | 6 | 6,000,000 | 26 | all | 165 |
+| Z_3, semiregular | 21 × 3 | uniform in 4..6 per sample | 6,000,000 | 11 | all | 165 |
+| Z_3, semiregular | 21 × 3 | per class in 5..6 | 2,500,000 | 4 | all | 162 |
+| Z_7, f = 7 (fixed-point cap 14) | 8 × 7 + 7 | 5 | 3,000,000 | 56,133 | all | 164 |
+| Z_7, f = 7 (fixed-point cap 21) | 8 × 7 + 7 | 5 | 3,000,000 | 54,628 | all | 164 |
+| Z_3, f = 3 (cap 9) | 20 × 3 + 3 | 5 | 3,000,000 | 6 | all | 157 |
+| Z_9, f = 9 (cap 18) | 6 × 9 + 9 | 5 | 3,000,000 | 29,174 | all | 145 |
+| Z_5, f = 3 (cap 10) | 12 × 5 + 3 | 5 | 3,000,000 | 4 | all | 157 |
+
+No sampled graph in any row is 4-chromatic. The fixed-point rows had many more
+DSATUR-hard graphs per sample than the semiregular ones, but none was uncolourable.
 
 - **Density walk on maximal sets** (sampler walk mode: drop 1–2 orbits, refill, keep the
   move unless the edge count falls). On (Z_7, 9) it reaches 154 edges almost always
