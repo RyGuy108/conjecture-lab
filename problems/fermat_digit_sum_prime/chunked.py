@@ -1,6 +1,7 @@
 """Digit sum of F_n = 2^(2^n) + 1 without building the full decimal string (OEIS A108301).
 
     python chunked.py N {A,B} [OUT.json]     # tools venv: needs gmpy2 (and numpy for A)
+    python chunked.py N {A,B} OUT.json split SPOOL_DIR   # never builds F_n (used for n = 34)
 
 For n = 33 the decimal string of F_n has 2.6e9 digits; GMP's mpz_get_str and CPython's str
 build it whole and need about 10 GB. Here F_n is cut into decimal blocks from the bottom up,
@@ -95,13 +96,15 @@ class Acc:
 
 
 # ---------------------------------------------------------------- method A
-def method_a(n: int, leaf_j: int = 16) -> dict:
+def engine_a(acc: Acc, J: int, leaf_j: int = 16):
+    """Method A's block machinery: returns peel(x, off, nblocks) which cuts x into decimal
+    blocks of 2^J digits from the bottom (gmpy2 divmod by 10^(2^J)), splits each block by
+    divmod with 10^(2^j) down to leaves of 2^leaf_j digits (GMP gmpy2.digits, numpy counts).
+    With nblocks=None it stops when the rest is 0; otherwise it peels exactly nblocks blocks
+    (leading zero blocks included) and returns the rest (the part above them)."""
     import numpy as np
 
-    acc = Acc()
-    # top blocks of 2^(n-6) digits, about 1/19 of the digit count (2^27 at n = 33), so each
-    # top division has a short divisor; memory scales like 2^n
-    J = max(leaf_j, n - 6)
+    J = max(J, leaf_j)
     P = [mpz(10)]
     for _ in range(J):
         P.append(P[-1] * P[-1])  # P[j] = 10^(2^j)
@@ -140,24 +143,41 @@ def method_a(n: int, leaf_j: int = 16) -> dict:
         rec(hr, j - 1, off)
         rec(hq, j - 1, off + (1 << (j - 1)))
 
-    x = (mpz(1) << (1 << n)) + 1
-    off = 0
-    while x != 0:
-        q, r = divmod(x, PK)
-        x = q
-        del q
-        h = [r]
-        del r
-        rec(h, J, off)
-        off += 1 << J
+    def peel(hx: list, off: int, nblocks: int | None = None) -> mpz:
+        """hx = [x] (the list is emptied so the caller holds no reference)."""
+        x = hx.pop()
+        i = 0
+        while (x != 0) if nblocks is None else (i < nblocks):
+            q, r = divmod(x, PK)
+            x = q
+            del q
+            h = [r]
+            del r
+            rec(h, J, off)
+            off += 1 << J
+            i += 1
+        return x
+
+    peel.block = 1 << J
+    return peel
+
+
+def method_a(n: int, leaf_j: int = 16) -> dict:
+    acc = Acc()
+    # top blocks of 2^(n-6) digits, about 1/19 of the digit count (2^27 at n = 33), so each
+    # top division has a short divisor; memory scales like 2^n
+    peel = engine_a(acc, n - 6, leaf_j)
+    peel([(mpz(1) << (1 << n)) + 1], 0)
     return acc.result()
 
 
 # ---------------------------------------------------------------- method B
-def method_b(n: int, L: int = 6144) -> dict:
+def engine_b(acc: Acc, J: int, L: int = 6144):
+    """Method B's block machinery: peel(hx, off, nblocks) cuts x into blocks of L * 2^J digits
+    from the bottom; every split x = q*10^k + r is done as y = x >> k, (q, t) = divmod(y, 5^k),
+    r = t*2^k + (x mod 2^k); leaves of L digits by CPython int -> str, bytes.count."""
     assert L % 12 == 0
-    acc = Acc()
-    J = max(0, n - 18)  # top blocks of L * 2^(n-18) digits, about 1/13 of the digit count
+    J = max(0, J)
     T = [mpz(5) ** L]
     for _ in range(J):
         T.append(T[-1] * T[-1])  # T[j] = 5^(L * 2^j)
@@ -201,17 +221,114 @@ def method_b(n: int, L: int = 6144) -> dict:
         rec(hr, j - 1, off)
         rec(hq, j - 1, off + (L << (j - 1)))
 
-    hx = [(mpz(1) << (1 << n)) + 1]
-    off = 0
-    while hx[0] != 0:
-        q, r = split(hx.pop(), J)
-        hx.append(q)
-        del q
-        h = [r]
-        del r
-        rec(h, J, off)
-        off += L << J
+    def peel(hx: list, off: int, nblocks: int | None = None) -> mpz:
+        if off % L:
+            raise AssertionError("offset must be a multiple of the leaf size")
+        i = 0
+        while (hx[0] != 0) if nblocks is None else (i < nblocks):
+            q, r = split(hx.pop(), J)
+            hx.append(q)
+            del q
+            h = [r]
+            del r
+            rec(h, J, off)
+            off += L << J
+            i += 1
+        return hx.pop()
+
+    peel.block = L << J
+    return peel
+
+
+def method_b(n: int, L: int = 6144) -> dict:
+    acc = Acc()
+    # top blocks of L * 2^(n-18) digits, about 1/13 of the digit count
+    peel = engine_b(acc, n - 18, L)
+    peel([(mpz(1) << (1 << n)) + 1], 0)
     return acc.result()
+
+
+# ---------------------------------------------------------------- split without F_n (n = 34)
+def power_quotient_spool(a: int, d: mpz, s: int, path: Path) -> tuple[mpz, int]:
+    """Long division of the implicit power 2^a by d (odd, > 1) in quotient chunks of s bits.
+
+    2^a itself is never built: with a = a0 + m*s, 2^a0 < d, the remainder starts at 2^a0 and
+    each step is (q_i, R) = divmod(R << s, d), q_i < 2^s. The chunks q_0 .. q_{m-1} (most
+    significant first) are written to `path` as s/8-byte big-endian words, so the file is
+    floor(2^a / d) in big-endian bytes. Returns (2^a mod d, m)."""
+    assert s % 8 == 0 and d > 1 and d % 2 == 1
+    db = d.bit_length()
+    m = max(0, -(-(a - (db - 1)) // s))
+    a0 = a - m * s
+    assert a0 >= 0 and (mpz(1) << a0) < d
+    R = mpz(1) << a0
+    nb = s // 8
+    with path.open("wb") as fh:
+        for _ in range(m):
+            y = R << s
+            del R
+            q, R = gmpy2.f_divmod(y, d)
+            del y
+            if q.bit_length() > s or q < 0:
+                raise AssertionError("quotient chunk overflow")
+            fh.write(int(q).to_bytes(nb, "big"))
+            del q
+    return R, m
+
+
+def load_spool(path: Path) -> mpz:
+    b = path.read_bytes()
+    x = int.from_bytes(b, "big")
+    del b
+    y = mpz(x)
+    del x
+    return y
+
+
+def method_split(n: int, meth: str, spool_dir: Path) -> dict:
+    """F_n = H * 10^k + L without building F_n: with E = 2^n,
+    L = 2^k * (2^(E-k) mod 5^k) + 1 and H = floor(2^(E-k) / 5^k) (since 10^k = 2^k 5^k and
+    2^E = 2^k * 2^(E-k)); both come from one long division of the implicit power 2^(E-k) by
+    5^k (power_quotient_spool). L (exactly k digits, leading zeros included) is processed first
+    with method A or B's block machinery, then H is reloaded from the spool file and processed
+    at offset k. Block size, split point k and chunk size differ between A and B:
+      A: blocks of 2^(n-7) digits, k = 19 * 2^(n-7), chunks of 2^(n-5) bits;
+      B: blocks of 6144 * 2^(n-19) digits, k = 13 blocks, chunks of 3 * 2^(n-7) bits.
+    (B first used 3 * 2^(n-6)-bit chunks; peak memory 758 MiB at n = 31 extrapolated above
+    6 GB at n = 34, so the chunk was halved: the division's FFT scratch grows with the chunk.)"""
+    acc = Acc()
+    E = 1 << n
+    if meth == "A":
+        peel = engine_a(acc, n - 7)
+        k = 19 * peel.block
+        s = 1 << (n - 5)
+    else:
+        peel = engine_b(acc, n - 19)
+        k = 13 * peel.block
+        s = 3 << (n - 7)
+    s = max(s, 64)
+    stats = {"split_k": k, "chunk_bits": s}
+    t0 = time.time()
+    d = mpz(5) ** k
+    spool = spool_dir / f"H_{n}_{meth}.bin"
+    R, m = power_quotient_spool(E - k, d, s, spool)
+    del d
+    stats["chunks"] = m
+    stats["t_division"] = round(time.time() - t0, 1)
+    stats["mib_after_division"] = vm("VmHWM")
+    low = [(R << k) + 1]
+    del R
+    rest = peel(low, 0, k // peel.block)
+    if rest != 0:
+        raise AssertionError("low part has more than k digits")
+    del rest, low
+    stats["mib_after_low"] = vm("VmHWM")
+    hh = [load_spool(spool)]
+    spool.unlink()
+    peel(hh, k)
+    res = acc.result()
+    res["split"] = stats
+    return res
 
 
 # ---------------------------------------------------------------- exact invariants
@@ -261,7 +378,12 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args[2]) if len(args) > 2 else None
     sys.set_int_max_str_digits(0)
     t0 = time.time()
-    res = (method_a if meth == "A" else method_b)(n)
+    if len(args) > 3 and args[3] == "split":
+        spool_dir = Path(args[4]) if len(args) > 4 else Path(".")
+        res = method_split(n, meth, spool_dir)
+        meth = meth + "-split"
+    else:
+        res = (method_a if meth == "A" else method_b)(n)
     res["seconds"] = round(time.time() - t0, 1)
     res["peak_mib"] = vm("VmHWM")
     res["n"] = n

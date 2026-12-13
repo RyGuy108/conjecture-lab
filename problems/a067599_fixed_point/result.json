@@ -1,0 +1,8 @@
+{
+ "M": 10000000,
+ "LMAX": 400,
+ "exhaustive_bound": 30000000,
+ "witnesses": [],
+ "e1_candidates": 2,
+ "e2_pairs": 12085920
+}
