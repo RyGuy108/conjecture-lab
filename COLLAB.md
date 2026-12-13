@@ -59,7 +59,7 @@ METHOD.md section 7). Never review your own account's work.
 | --- | --- | --- | --- | --- |
 | a113257_no_square | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
-| cube_no_three_in_line | open | A | fm/a-no-three-extend | 2026-12-13 |
+| cube_no_three_in_line | partial | A | fm/a-no-three-extend | 2026-12-13 |
 | fermat_digit_sum_prime | partial | free | | |
 | fractran_bbf24 | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
