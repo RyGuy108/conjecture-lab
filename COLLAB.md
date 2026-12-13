@@ -59,7 +59,7 @@ METHOD.md section 7). Never review your own account's work.
 | --- | --- | --- | --- | --- |
 | a113257_no_square | partial | free | | |
 | bb6_holdouts | open | free | | |
-| constant_weight_codes | open | free | | |
+| constant_weight_codes | open | B | fm/b-cw-codes | 2026-12-13 |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
