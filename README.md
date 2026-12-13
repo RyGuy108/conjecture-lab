@@ -8,7 +8,7 @@ for (counter)examples, re-verify any result with independent code, prove it in L
 possible, and have a separate agent review it before its status changes. The current focus
 is math and computational problems where a counterexample would be a small finite object.
 The layout is field-agnostic, so other sciences can use it too. Agents follow the rules in
-[AGENTS.md](AGENTS.md); how targets are picked and worked is in [METHOD.md](METHOD.md).
+[AGENTS.md](AGENTS.md); how targets are picked and worked is in [METHOD.md](METHOD.md). Working from more than one account? Start with [COLLAB.md](COLLAB.md).
 
 ## Status
 
@@ -19,11 +19,12 @@ check fails if this table and the manifest disagree.
 
 | Problem | Status | What is established | Checks | Review |
 | --- | --- | --- | --- | --- |
+| [No square in OEIS A113257 beyond a(1) = 1, finite range](problems/a113257_no_square/) | partial | a(n) = sum_{i<=n} (i^2)^((n-i+1)^2) (OEIS A113257) is not a square for 2 <= n <= 100000 (formal-conjectures OeisA113257.conjecture2 stays open); each n certified by a(n) mod 4 or a non-residue mod a prime <= 67, re-checked by verify.py. New range (prior: unreviewed audit, n <= 2500). | `verify.py` | none |
 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | partial | b(28) >= 58: explicit 58-point set in {0..27}^3 with no four coplanar, checked by verify.py (all 4-subsets, integer determinants); literature best 56 | `verify.py` | none |
 | [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | open | no claim yet | `verify.py` | none |
 | [Prime digit sums of Fermat numbers beyond n = 11 (OEIS A108301)](problems/fermat_digit_sum_prime/) | partial | No prime a(n) for 12 <= n <= 30, a(n) = decimal digit sum of 2^(2^n)+1 (formal-conjectures OeisA108301.conjecture); a(28..30) are new (OEIS to n = 27). Checked by verify.py (CPython str) against search.py (GMP). | `verify.py` | none |
-| [Fractran busy beaver BBf(24): deciding holdouts](problems/fractran_bbf24/) | open | no claim yet | `verify.py` | none |
-| [Small dense Kuramoto networks with a stable unsynchronized state](problems/kuramoto_small_witness/) | partial | Exact witnesses (twisted state on C_22(+-{1..7})[K_m], verify.py): mu > 2/3 at N = 44 (mu = 29/43) and mu > 17/25 at N = 198 (mu = 134/197). Not minimal. No witness with mu > 11/16 below the public record N = 80,002 found. | `verify.py` | none |
+| [Fractran busy beaver BBf(24): deciding holdouts](problems/fractran_bbf24/) | partial | No holdout decided. Lemma for [14/15, 1/66, 9/2, 121/3, 5/7, 10/11]: the macro map S(n,e) = 2*5^n*11^e -> S(n+1, f(n,e)) is given as 15 parametric cases with exact rule traces and step counts, each checked for all parameter values by a symbolic trace check in verify.py; coverage of all (n,e) and the loop induction step are argued in prose (RESULT.md). Hence the program halts iff the f-orbit of (1,3) meets n = 1 mod 3, 3e = n+2. Exact iteration: no halt within 628,669,494 steps. Awaiting review. | `verify.py` | none |
+| [Small dense Kuramoto networks with a stable unsynchronized state](problems/kuramoto_small_witness/) | partial | Exact witnesses (verify.py): mu > 2/3 at N = 44 (mu = 29/43, twisted state on C_22(+-{1..7})[K_2]); mu > 17/25 at N = 195 (mu = 66/97, 13-class Cayley state on Z_195); mu > 0.681 at N = 208 (mu = 47/69). Not minimal. No witness with mu > 11/16 below the public record N = 80,002 found. | `verify.py` | none |
 | [Three-colour Rado number of ax + 11y = 11z](problems/rado_three_colour_b11/) | partial | R3(a) = a^3 + a^2 + 23a + 1 for 17 <= a <= 32, a != 22: upper bound by SAT (CaDiCaL 1.7.3, LRAT proofs verified by drat-trim lrat-check), lower bound by Theorem 1.3 of arXiv:2505.12085. Open for every a >= 34. | `verify.py` | none |
 | [Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate](problems/ring_loading_beta/) | partial | Reproduction, not new: beta (C_95) >= 9/8 from Maks23's published m = 14 certificate (Oct 2026), re-checked exactly over all 2^14 choices by verify.py. No instance above 9/8 found (annealing, m <= 20, N <= 48; see RESULT.md). | `verify.py` | none |
 | [Schur number S(2) = 4](problems/schur_number_two/) | open | no claim yet | `verify.py`, Lean `schurNumber_two` | none |
