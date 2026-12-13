@@ -58,7 +58,7 @@ METHOD.md section 7). Never review your own account's work.
 | Problem | Status | Claimed by | Branch | Since |
 | --- | --- | --- | --- | --- |
 | a113257_no_square | partial | free | | |
-| cube_no_four_coplanar | partial | free | | |
+| cube_no_four_coplanar | partial | A | fm/a-cube-59-exhaustive | 2026-12-13 |
 | cube_no_three_in_line | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | fractran_bbf24 | partial | free | | |
