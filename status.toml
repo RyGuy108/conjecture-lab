@@ -6,7 +6,7 @@
 title = "No square in OEIS A113257 beyond a(1) = 1, finite range"
 status = "partial"
 verify = ["verify.py"]
-claim = "a(n) = sum_{i<=n} (i^2)^((n-i+1)^2) (OEIS A113257) is not a square for 2 <= n <= 100000 (formal-conjectures OeisA113257.conjecture2 stays open); each n certified by a(n) mod 4 or a non-residue mod a prime <= 67, re-checked by verify.py. New range (prior: unreviewed audit, n <= 2500)."
+claim = "a(n) = sum_{i<=n} (i^2)^((n-i+1)^2) (OEIS A113257) is not a square for 2 <= n <= 10^10 (formal-conjectures OeisA113257.conjecture2 stays open); certified by per-n moduli for n <= 100000 and a periodic sieve over the prime powers 64, 729, 25, 49 and primes 11..131 for n <= 10^10, re-checked by verify.py. No covering congruence found. New range (prior: unreviewed audit, n <= 2500)."
 
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
