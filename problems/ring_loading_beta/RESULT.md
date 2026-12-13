@@ -13,6 +13,17 @@ also gives 9/8 (a good control). No instance with alpha > 9/8 was found; the gap
 bound 13/10 (Däubel 2022) is unchanged. Nothing here would qualify for Tao's repository: the
 README's rules record improvements of a bound, and 9/8 is already the recorded value.
 
+2026-12-13 (sessions `lp-ascent` and `motif-blocks`): still nothing above 9/8. A trust-region LP/MILP
+ascent on the continuous (u, v) (witness choice by MILP over the near-minimising choices) and an
+exact block-move search built from the two 9/8 certificates found no instance with alpha > 9/8
+for 14 ≤ m ≤ 22 in the ranges listed under Dead ends. One structural fact was checked and is now
+a test: alpha is invariant under the "Möbius rotation" that moves the last pair to the front
+with u and v swapped (z_m becomes -z_m in front; the values |2P_k - S| for k = 1..m are permuted,
+with k = m taking the place of k = 0). So an instance is really a circle of 2m pairs whose
+antipodal pairs are swapped; Maks23's certificate is in addition invariant under a reflection of
+that circle, and both 9/8 certificates share the block (12,2),(5,11),(4,4),(11,5),(2,12),(8,8)
+(units of 1/16).
+
 ## How it was checked
 
 - `python3 problems/ring_loading_beta/verify.py` (about 0.1 s): reads `result.json`, checks
@@ -26,6 +37,18 @@ README's rules record improvements of a bound, and 9/8 is already the recorded v
   against verify.py's brute force on 60 random instances (m ≤ 10).
 - Search: `python3 problems/ring_loading_beta/search.py` (gcc, one core, 631 s wall on
   2026-12-12). Prints one line per run; writes `result.json`.
+- 2026-12-13 searches (scripts in `extra/`; they need numpy and highspy, which are not repo
+  dependencies; run here with Python 3.13.18, numpy 2.5.5, highspy 1.16.1 and gcc 13.3.0, which compiles the
+  C helpers to a temporary directory). All one core, `OMP_NUM_THREADS=1`:
+  - `python extra/lp_warm.py one 1 OUT.jsonl` (120 s), `... two 2 OUT.jsonl` (271 s),
+    `... scale 3 OUT.jsonl` (86 s);
+  - `python extra/lp_basin_hop.py maks23_m14.json 11 14 18 900 0.01 OUT.jsonl` and
+    `... nguyen_m15.json 12 15 20 900 0.01 OUT.jsonl`, `... random 13 14 20 600 0.02 OUT.jsonl`;
+  - `python extra/motif_search.py 21 450 12 22 0.3 OUT.jsonl`, `... 22 450 16 22 1.0 OUT.jsonl`,
+    `... 51 600 14 22 0.6 OUT.jsonl 3`, `... 52 300 14 22 0.4 OUT.jsonl 2`.
+  Logs are not committed (they hold only the summaries quoted under Dead ends).
+- `test_problem.py` also checks the Möbius-rotation, reversal and u/v-swap invariance of alpha
+  with verify.py's brute force on 40 random instances (m ≤ 9).
 
 ## Review
 
@@ -48,3 +71,36 @@ shift between u_i and v_i, swap two pairs; Metropolis; 300,000 steps per run):
   while lowering the minimizer count, consistent with Maks23's numerical local-optimality note.
 - Not tried: LP/MILP ascent on the continuous (u, v) (done by Maks23 and Nguyen), m > 20,
   structured families (periodic or palindromic patterns), moves that change several pairs at once.
+
+2026-12-13, LP/MILP trust-region ascent on continuous (u, v) (`extra/lp_ascent.py`; floats, so a
+heuristic; every reported value was the exact-to-rounding DFS value of the end point):
+
+- Local test at the two 9/8 certificates (m = 14, 15), no extra pair: the MILP over the 52
+  minimising choices and their tied witnesses finds no ascent at any trust radius from 0.02 down
+  to 3·10^-7 (reproduces Maks23's numerical local-optimality note).
+- One free extra pair at every insertion position (15 and 16 positions), pair sizes u + v drawn
+  up to 0.05, 0.2, 0.5, 1, three draws each: 372 ascents (m = 15 and 16). Best exactly 9/8
+  (196 runs climbed back to 9/8; the rest stopped at 1, 10/9, 11/10, 17/16 and other local maxima).
+- Two free extra pairs at random positions, sizes up to 0.1, 0.3 or 1, optional jitter 0.01 or
+  0.03 on all coordinates: 300 ascents (m = 16 and 17). Best exactly 9/8 (75 runs); 108 ended at 1.
+- Scaled copies (factor 0.8, 0.9, 0.95) with 1 to 3 random extra pairs: 240 ascents (m = 15..18).
+  Best exactly 9/8 (9 runs).
+- Basin hopping (perturb: jitter of size 0.01..0.08, resample 1..3 pairs, insert / delete / swap
+  pairs, Möbius rotation plus block jitter; ascend; Metropolis T = 0.01): from Maks23, m in
+  14..18, 198 hops in 900 s; from Nguyen, m in 15..20, 299 hops in 900 s; from a random start,
+  m in 14..20, 125 hops in 600 s, best 1.038 (94 hops ended at exactly 1). Never above 9/8; the best non-9/8 local maxima seen were 10/9, 1.1154
+  (about 29/26), 1.1087 and 1.1034.
+- From random starts at m = 10 and 14 (8 trial ascents) the ascent stops at 0.89..1, so it only
+  works as a polishing step; the landscape has very many strict local maxima.
+
+2026-12-13, exact block-move search on the Möbius circle (`extra/motif_search.py`; every move
+evaluated exactly by integer DFS):
+
+- N = 16, m in 12..22 (T = 0.3) and m in 16..22 (T = 1.0), 450 s each: 4.5 and 3.6 million
+  exact evaluations; best 18/16 = 9/8. Accepted states covered every m in range.
+- N = 48 (the 9/8 blocks scaled by 3, plus moves of ±1..3/48 on single coordinates), m in 14..22,
+  600 s: 5.3 million exact evaluations; best 54/48 = 9/8. N = 32 likewise (moves of ±1..3/32), 300 s: 2.6 million evaluations; best 36/32 = 9/8.
+  (A first N = 48 run of 10.7 million evaluations had the fine moves switched off by a bug, so it
+  only repeated the N = 16 search; it also found nothing above 9/8.)
+- Not tried: a global (non-local) cutting-plane MILP over all witnesses for fixed m; denominators
+  other than 16, 32, 48 in the exact search; m > 22 (verify.py caps m at 22).

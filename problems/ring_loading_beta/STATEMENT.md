@@ -38,6 +38,20 @@ here is recorded and checked under k in {1..m}, and verify.py also reports the k
   - WebSearch "alphaevolve_repository_of_problems \"Problem 61\" ring loading issue": only the
     AlphaEvolve paper and unrelated evolution-framework papers.
   - DataCite API and arXiv API: blocked by this environment's network proxy (not searched).
+- **Searches (2026-12-13, refresh):**
+  - WebFetch of https://teorth.github.io/optimizationproblems/constants/95a.html (stored copy dated
+    2026-12-12 21:54 UTC): bounds still 9/8 ≤ C_95 ≤ 13/10; the only entry after October 2026 is
+    rozetyp (23 Nov 2026), a CP-SAT computational follow-up, not a new bound.
+  - WebSearch "ring loading problem lower bound beta 9/8 Schrijver Seymour Winkler new instance 2026"
+    and "\"ring loading\" constant lower bound improved December 2026 OR November 2026 arXiv": only
+    Skutella 2016, Däubel, and unrelated outerplanar/unsplittable-flow papers; nothing above 9/8.
+  - WebSearch "alphaevolve_repository_of_problems ring loading issue 9/8 improvement": the
+    AlphaEvolve paper and evolution-framework papers only.
+  - WebFetch of issue #12 returned a stored copy dated 2026-10-12 (two comments, both 8 Oct 2026;
+    nothing above 9/8). The AlphaEvolve repository's issue list could not be read (GitHub API
+    access not enabled for this session; repository page rate-limited by the fetch service), so
+    issues newer than #12 were not checked directly.
+  - DataCite and arXiv APIs: still blocked by the network proxy (not searched).
 - **Sources opened:**
   - teorth/optimizationproblems, constants/95a.md and README.md (clone, read 2026-12-12).
   - M. Skutella, "A note on the ring loading problem", SIAM J. Discrete Math. 30 (2016),
@@ -51,14 +65,19 @@ here is recorded and checked under k in {1..m}, and verify.py also reports the k
     (raw.githubusercontent.com, read 2026-12-12): independent m = 15 instance with value 9/8,
     two more 9/8 instances (m = 15, m = 16 with denominator 48), search by branch and bound,
     LP ascent, iterated local search, MILP; no value above 9/8 reported.
+  - rozetyp, ring-loading-47-42 README (https://github.com/rozetyp/ring-loading-47-42, read
+    2026-12-13): symmetric 15-demand 47/42 instance, ring-loading instances built from the 12-demand
+    (Däubel) and 14-demand (Maks23) 9/8 certificates with L computed by CP-SAT/HiGHS; reports the
+    window [9/8, 13/10] and no value above 9/8.
   - Repeated from page 95a, not opened: SSW1998 (101/100), Däubel 2022 (13/10, SIAM J. Discrete
-    Math. 36), Yadav issue #11 (47/42), rozetyp CP-SAT replay.
+    Math. 36), Yadav issue #11 (47/42).
 - **What is known:** 9/8 ≤ beta ≤ 13/10. Lower bounds: 101/100 (SSW1998), 11/10 (Skutella 2016,
   conjectured tight), ≈1.11905 AlphaEvolve (2025), 47/42 (Yadav, Oct 2026), 9/8 (Maks23,
   8 Oct 2026; found again by Däubel with m = 12 and Nguyen with m = 15). Upper: 19/14 (Skutella),
   13/10 (Däubel). Several independent local searches stalled at exactly 9/8.
-- **Verdict:** open. This problem adds an exact reproduction of 9/8 and one bounded attempt to
-  exceed it; anything above 9/8 with a passing verify.py would be new.
+  As of the 2026-12-13 refresh no source reports anything above 9/8.
+- **Verdict:** open. This problem adds an exact reproduction of 9/8 and two bounded attempts to
+  exceed it (annealing, 2026-12-12; LP/MILP ascent and block search, 2026-12-13); anything above 9/8 with a passing verify.py would be new.
 
 ## Target screen
 
