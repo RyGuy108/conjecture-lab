@@ -33,12 +33,15 @@ misformalization found.
   - 2026-12-12, WebSearch `"sum of digits" Fermat numbers prime "2^(2^n)+1" digit sum` -> OEIS A108301, MathWorld/Wikipedia Fermat number pages, unrelated arXiv papers; no study of this question.
   - 2026-12-12, `gh search repos "fermat digit sum"` -> nothing; `gh search code "A108301"` -> joeis (generator only), the formal-conjectures file, and Kuberwastaken/c5-k4 `results/expansion/oeis3_20260826/a108301.md` (an audit, see Sources).
   - 2026-12-12, grep of the formal-conjectures clone for `108301` -> only the file above.
+  - 2026-12-13 (refresh), WebSearch `A108301 digit sum Fermat number 2^(2^n)+1` -> the OEIS entry and general Fermat-number pages (MathWorld, Wikipedia, other OEIS entries); nothing newer on these digit sums.
+  - 2026-12-13, WebFetch of oeis.org/A108301 -> data and b-file still n = 0..27, same single comment, no terms beyond n = 27.
+  - 2026-12-13, `gh search code "A108301"` -> the same three hits as on 2026-12-12 (joeis, formal-conjectures, c5-k4) plus unrelated commit-hash matches; `gh search repos "fermat digit sum"` -> nothing.
 - **Sources (opened 2026-12-12):**
   - OEIS A108301, "Digital sum of the Fermat number 2^(2^n)+1" (via WebFetch): data and b-file for n = 0..27; a(27) = 181828850; only comment is the question above; no search bound stated.
   - formal-conjectures `FormalConjectures/OEIS/108301.lean` (clone `fcc65ae9`, read locally).
   - Kuberwastaken/c5-k4, `results/expansion/oeis3_20260826/a108301.md` and `a108301_run1.log` (raw GitHub, unreviewed repo): reports no prime a(n) for 11 < n <= 25 (two digit-sum methods); its run log stops with a str-conversion limit error.
 - **What is known:** a(n) for n <= 27 (OEIS b-file); among them the primes are exactly n = 0, 1, 5, 6, 7, 11 (OEIS comment; the c5-k4 audit checks to n = 25; the n <= 27 values are re-checked here). Heuristic: a(n) ~ 4.5 · 0.30103 · 2^n, a(n) ≡ F_n ≡ 2 (mod 3), so a prime is expected now and then but nothing forces one.
-- **Verdict:** open. No published value of a(n) for n >= 28 was found. Computing a(n) for n = 28, 29, ... is new data; a prime value would settle the formal-conjectures statement.
+- **Verdict:** open (re-checked 2026-12-13). No published value of a(n) for n >= 28 was found. Computing a(n) for n = 28, 29, ... is new data; a prime value would settle the formal-conjectures statement.
 
 ## Target screen
 
