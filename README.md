@@ -110,6 +110,9 @@ the scripts, so it does not break CI. Then:
 
 ## Review receipts
 
+`uv run conjecture-lab review-prep <slug>` prints the commit to review, the claim, the
+reviewer checklist (METHOD.md section 7) and this receipt with the known fields filled in.
+
 A reviewer checks out one commit, re-runs `make check`, compares the challenge with
 STATEMENT.md, writes the Review section of RESULT.md, and commits a receipt such as
 `reviews/my_problem/proved.toml`:
@@ -143,7 +146,7 @@ this.
 | Command | What it checks | CI job |
 | --- | --- | --- |
 | `uv run pytest` | CLI tests and every problem's `test_problem.py` | python |
-| `uv run conjecture-lab check` | `status.toml` matches `problems/`; each record is complete for its status (claim, literature record, target screen, frozen challenge, controls); each session has a dated name and a filled-in contract; `verify.py` imports no other problem code and uses exact arithmetic; data holds no floats; every listed verify script exits 0, accepts its good controls, and rejects its bad ones; review receipts hold for their commit; the README table is current | python |
+| `uv run conjecture-lab check` | `status.toml` matches `problems/`; each record is complete for its status (claim, literature record, target screen, frozen challenge, controls); each session has a dated name and a filled-in contract; `verify.py` imports no other problem code and uses exact arithmetic; data holds no floats; every listed verify script exits 0, accepts its good controls, and rejects its bad ones; review receipts hold for their commit; the README table is current; COLLAB.md's claims board lists every problem with its current status | python |
 | `lake build`, `lake build ConjectureLabControls` | every Lean module and every audit control compiles | lean |
 | `lake env leanchecker $(uv run conjecture-lab lean-modules --controls)` | replays those modules through the Lean kernel, which catches declarations added without kernel checking | lean |
 | `uv run conjecture-lab audit-lean` | every module in the library: collects the axioms behind every declaration and allows only `propext`, `Classical.choice`, and `Quot.sound` (plus `sorry` in unsettled work), which catches `sorry`, custom axioms, and `native_decide`; each claimed theorem is a theorem whose type is exactly its frozen `Claim`; each `Claim` is a `Prop` | lean |

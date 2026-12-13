@@ -6,6 +6,11 @@ file is how they coordinate. Read it, and METHOD.md, before every session.
 **New account, start here:** read COLLAB.md and METHOD.md, claim a free problem below, and
 follow both.
 
+**Updated 2026-12-13:** claims are now done with `conjecture-lab claim`, overlaps checked with
+`conjecture-lab claims`, and reviews prepared with `conjecture-lab review-prep` (see below).
+METHOD.md gained a reviewer checklist and more prior-art sources. Pull main before your next
+session.
+
 ## Rules
 
 - Follow METHOD.md and AGENTS.md: literature check and target screen first, bounded sessions
@@ -24,14 +29,29 @@ follow both.
 
 ## Workflow
 
-1. `git pull` on main, then read the claims board.
-2. Claim a free problem: also check open branches and PRs, since a claim lives on a branch
-   until it merges. On a new branch, put your account, branch and date on the problem's line,
-   commit and push the branch right away. One account per problem.
-3. Work on your own branch, `fm/<account>-<topic>`, e.g. `fm/b-rado-a34`.
-4. Before opening a PR, merge main into your branch. If README.md conflicts, take main's copy
-   and run `conjecture-lab status --write`; never hand-edit the status table.
-5. Add a hand-off note below, and set the problem back to `free` in the PR that finishes it.
+Commands run from the repo root (`uv run conjecture-lab ...`, or
+`PYTHONPATH=src python3 -m conjecture_lab.cli ...` without uv).
+
+1. `git pull` on main, then `conjecture-lab claims`. It shows the board, fetches every
+   branch, and warns if a problem is claimed on two branches or changed on a branch with no
+   claim. Pick a free problem nobody else is touching.
+2. Make your branch, `fm/<account>-<topic>` (e.g. `fm/b-rado-a34`), then
+   `conjecture-lab claim <slug> --account <A or B>`. It refuses a problem someone already
+   claimed. Commit COLLAB.md and push the branch right away, so the other account sees it.
+3. Work in sessions as METHOD.md says. Run `conjecture-lab claims` again before opening a PR.
+4. Before opening a PR, merge main into your branch. If README.md or COLLAB.md conflicts,
+   take main's copy and run `conjecture-lab status --write`; never hand-edit the status table
+   or the board's Status column. `conjecture-lab check` fails if the board drifts from
+   status.toml.
+5. In the PR that finishes the work, run `conjecture-lab release <slug>` and add a hand-off
+   note below.
+
+## Reviews
+
+Promotion to `proved` or `disproved` needs a review by the account that did not do the work,
+running a different model (or Ryan himself). The reviewer runs
+`conjecture-lab review-prep <slug>` at the commit to review and follows its checklist (also
+METHOD.md section 7). Never review your own account's work.
 
 ## Claims board
 
