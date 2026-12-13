@@ -1,0 +1,3 @@
+{"unsat": [
+{"a": 3, "b": 9, "n": 20, "claim": "R_ord(K_3,P_9^alt) <= 20", "encoding": "dp", "cnf_vars": 966, "cnf_clauses": 6124, "cnf_sha256": "8dec31478fde52f22968635842c76fe33c2a8a8a06e0c08bf274edb8128f063f", "lrat_sha256": "d29b22c1fb749404ea3400cd272e33a50a2c69101e085791fe916162f4513340", "lrat_bytes": 759292178, "lrat_checks": ["lrat_check.c (copied from branch fm/b-rado-ext, commit 07463b3; gcc -O2): s VERIFIED", "check_lrat.py (copied from branch fm/b-rado-a34, commit 9caae05; proof streamed): VERIFIED"]}
+]}
