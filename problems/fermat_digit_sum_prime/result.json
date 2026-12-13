@@ -1,0 +1,226 @@
+{
+ "sequence": "A108301",
+ "claim_no_prime": [
+  12,
+  30
+ ],
+ "terms": [
+  {
+   "n": 0,
+   "digits": 1,
+   "a": 3,
+   "prime": true,
+   "factor": 3
+  },
+  {
+   "n": 1,
+   "digits": 1,
+   "a": 5,
+   "prime": true,
+   "factor": 5
+  },
+  {
+   "n": 2,
+   "digits": 2,
+   "a": 8,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 3,
+   "digits": 3,
+   "a": 14,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 4,
+   "digits": 5,
+   "a": 26,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 5,
+   "digits": 10,
+   "a": 59,
+   "prime": true,
+   "factor": 59
+  },
+  {
+   "n": 6,
+   "digits": 20,
+   "a": 89,
+   "prime": true,
+   "factor": 89
+  },
+  {
+   "n": 7,
+   "digits": 39,
+   "a": 167,
+   "prime": true,
+   "factor": 167
+  },
+  {
+   "n": 8,
+   "digits": 78,
+   "a": 377,
+   "prime": false,
+   "factor": 13
+  },
+  {
+   "n": 9,
+   "digits": 155,
+   "a": 734,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 10,
+   "digits": 309,
+   "a": 1376,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 11,
+   "digits": 617,
+   "a": 2741,
+   "prime": true,
+   "factor": 2741
+  },
+  {
+   "n": 12,
+   "digits": 1234,
+   "a": 5624,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 13,
+   "digits": 2467,
+   "a": 11120,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 14,
+   "digits": 4933,
+   "a": 22166,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 15,
+   "digits": 9865,
+   "a": 44222,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 16,
+   "digits": 19729,
+   "a": 88262,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 17,
+   "digits": 39457,
+   "a": 176180,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 18,
+   "digits": 78914,
+   "a": 353042,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 19,
+   "digits": 157827,
+   "a": 707648,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 20,
+   "digits": 315653,
+   "a": 1419974,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 21,
+   "digits": 631306,
+   "a": 2836751,
+   "prime": false,
+   "factor": 23
+  },
+  {
+   "n": 22,
+   "digits": 1262612,
+   "a": 5679620,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 23,
+   "digits": 2525223,
+   "a": 11365592,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 24,
+   "digits": 5050446,
+   "a": 22723865,
+   "prime": false,
+   "factor": 5
+  },
+  {
+   "n": 25,
+   "digits": 10100891,
+   "a": 45445442,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 26,
+   "digits": 20201782,
+   "a": 90899234,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 27,
+   "digits": 40403563,
+   "a": 181828850,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 28,
+   "digits": 80807125,
+   "a": 363621635,
+   "prime": false,
+   "factor": 5
+  },
+  {
+   "n": 29,
+   "digits": 161614249,
+   "a": 727264094,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 30,
+   "digits": 323228497,
+   "a": 1454462846,
+   "prime": false,
+   "factor": 2
+  }
+ ]
+}
