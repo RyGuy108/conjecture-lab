@@ -72,6 +72,10 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, B, rado_three_colour_b11: R3(a) = N(a) for 34 <= a <= 50 (a != 44) as
+  computational evidence: the instance on S = {1} u {x = 1 mod a or 11 | x} (4,853 integers at
+  a = 34) is UNSAT, LRAT checked only by check_lrat.py (drat-trim not available). Still claimed
+  by B. Next: drat-trim on the regenerated proofs; a > 50 needs a C generator.
 - 2026-12-13, A, a113257_no_square: a(n) is not a square for 2 ≤ n ≤ 100000 (mod-m
   certificates). Next: is there a covering set of moduli that rules out squares for all n > 1?
   a(n) mod q has period q²(q−1) in n.
