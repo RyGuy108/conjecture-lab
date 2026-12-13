@@ -63,7 +63,7 @@ METHOD.md section 7). Never review your own account's work.
 | fermat_digit_sum_prime | partial | free | | |
 | fractran_bbf24 | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| rado_three_colour_b11 | partial | free | | |
+| rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 
@@ -72,6 +72,10 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, B, rado_three_colour_b11: R3(a) = N(a) for 34 <= a <= 50 (a != 44) as
+  computational evidence: the instance on S = {1} u {x = 1 mod a or 11 | x} (4,853 integers at
+  a = 34) is UNSAT, LRAT checked only by check_lrat.py (drat-trim not available). Still claimed
+  by B. Next: drat-trim on the regenerated proofs; a > 50 needs a C generator.
 - 2026-12-13, A, a113257_no_square: no square for 2 ≤ n ≤ 10^10 by a periodic sieve (moduli
   64, 729, 25, 49, primes 11..131). True periods are small (9, 50, 147 for q = 3, 5, 7). A full
   covering looks implausible: survivor counts match independent kill rates. Next: a sublinear
