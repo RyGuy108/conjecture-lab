@@ -21,9 +21,11 @@ check fails if this table and the manifest disagree.
 | --- | --- | --- | --- | --- |
 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | partial | b(28) >= 58: explicit 58-point set in {0..27}^3 with no four coplanar, checked by verify.py (all 4-subsets, integer determinants); literature best 56 | `verify.py` | none |
 | [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | open | no claim yet | `verify.py` | none |
+| [Prime digit sums of Fermat numbers beyond n = 11 (OEIS A108301)](problems/fermat_digit_sum_prime/) | partial | No prime a(n) for 12 <= n <= 30, a(n) = decimal digit sum of 2^(2^n)+1 (formal-conjectures OeisA108301.conjecture); a(28..30) are new (OEIS to n = 27). Checked by verify.py (CPython str) against search.py (GMP). | `verify.py` | none |
 | [Fractran busy beaver BBf(24): deciding holdouts](problems/fractran_bbf24/) | open | no claim yet | `verify.py` | none |
 | [Small dense Kuramoto networks with a stable unsynchronized state](problems/kuramoto_small_witness/) | partial | Exact witnesses (twisted state on C_22(+-{1..7})[K_m], verify.py): mu > 2/3 at N = 44 (mu = 29/43) and mu > 17/25 at N = 198 (mu = 134/197). Not minimal. No witness with mu > 11/16 below the public record N = 80,002 found. | `verify.py` | none |
 | [Three-colour Rado number of ax + 11y = 11z](problems/rado_three_colour_b11/) | open | no claim yet | `verify.py` | none |
+| [Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate](problems/ring_loading_beta/) | partial | Reproduction, not new: beta (C_95) >= 9/8 from Maks23's published m = 14 certificate (Oct 2026), re-checked exactly over all 2^14 choices by verify.py. No instance above 9/8 found (annealing, m <= 20, N <= 48; see RESULT.md). | `verify.py` | none |
 | [Schur number S(2) = 4](problems/schur_number_two/) | open | no claim yet | `verify.py`, Lean `schurNumber_two` | none |
 
 <!-- status-table:end -->
