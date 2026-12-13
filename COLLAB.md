@@ -72,6 +72,12 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, B, cube_no_three_in_line: own tabu search over symmetry orbits (c3l_ls.c)
+  reproduces a(5) = 40, a(6) = 64 and the published bounds for n = 8..11; never above them
+  (~70 runs, a dozen symmetry groups). n = 7 best 73; the record is now 74 (Nishida,
+  arXiv:2612.00585, per OEIS A399138; paper not read). Worked in parallel with account A's
+  round and complements it (A: a(12) ≥ 179, a(13) ≥ 205); B's sets are in data/tabu_*.txt.
+  Problem left free. Next: other subgroups of the order-48 cube group, one-out-two-in moves.
 - 2026-12-13, B, fermat_digit_sum_prime: a(33) = 11,636,361,248 (even) by two low-memory
   divide-and-conquer methods (chunked.py, peak 3.7 GB), in terms_33.json, outside the claim.
   Still claimed by B. Next: a(34) needs about 7 GB or a top split that avoids holding F_34
