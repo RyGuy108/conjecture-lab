@@ -64,14 +64,22 @@ METHOD.md section 7). Never review your own account's work.
 | cube_no_three_in_line | partial | free | | |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
+| girth6_four_chromatic | open | free | | |
+| hypergraph_ramsey_lower | open | free | | |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
+| percolation_threshold_bounds | open | free | | |
+| qary_covering_codes | open | free | | |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
+| small_folkman_numbers | open | free | | |
 | sorting_network_depth | open | free | | |
 | three_body_orbit_proofs | open | free | | |
+| turan_3graphs_flag | open | free | | |
+| udg_five_chromatic_disks | open | free | | |
+| van_der_waerden_lower | open | free | | |
 
 ## Hand-off notes
 
@@ -83,6 +91,12 @@ problem's RESULT.md and sessions/.
   <= 42 already follows from the published MAJ_15 by fixing two inputs (restrict.py). No gain
   on SUM_11..16, MAJ_11, MAJ_15, SORT_13..15 (about 5 CPU-hours). Still claimed by B. Next:
   larger windows or many seeds from the new circuits.
+- 2026-12-13, B, ring_loading_beta: nothing above 9/8. LP/MILP ascent from both 9/8
+  certificates with 1-2 extra pairs (912 ascents, m <= 18), basin hopping (m <= 20) and an exact
+  block-move search (~16M evaluations, m <= 22). The certificates are strict local maxima;
+  alpha is invariant under a Mobius rotation of the pairs (now a test). Worked in parallel with
+  account A's lp_ascent.py round and complements its exact B&B boxes; B's scripts are in
+  extra/. Problem left free. Next: global cutting-plane MILP at fixed m = 12..14.
 - 2026-12-13, B, cube_no_three_in_line: own tabu search over symmetry orbits (c3l_ls.c)
   reproduces a(5) = 40, a(6) = 64 and the published bounds for n = 8..11; never above them
   (~70 runs, a dozen symmetry groups). n = 7 best 73; the record is now 74 (Nishida,
