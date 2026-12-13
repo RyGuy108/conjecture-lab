@@ -5,8 +5,16 @@
 [problems.a113257_no_square]
 title = "No square in OEIS A113257 beyond a(1) = 1, finite range"
 status = "partial"
-verify = ["verify.py"]
 claim = "a(n) = sum_{i<=n} (i^2)^((n-i+1)^2) (OEIS A113257) is not a square for 2 <= n <= 10^10 (formal-conjectures OeisA113257.conjecture2 stays open); certified by per-n moduli for n <= 100000 and a periodic sieve over the prime powers 64, 729, 25, 49 and primes 11..131 for n <= 10^10, re-checked by verify.py. No covering congruence found. New range (prior: unreviewed audit, n <= 2500)."
+verify = ["verify.py"]
+
+[problems.bb6_holdouts]
+title = "Busy beaver BB(6): deciding holdout machines"
+status = "open"
+
+[problems.constant_weight_codes]
+title = "Constant-weight codes: new lower bounds in Brouwer's table"
+status = "open"
 
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
@@ -38,6 +46,10 @@ status = "partial"
 claim = "Exact witnesses (verify.py): mu > 2/3 at N = 44 (mu = 29/43, twisted state on C_22(+-{1..7})[K_2]); mu > 17/25 at N = 195 (mu = 66/97, 13-class Cayley state on Z_195); mu > 0.681 at N = 208 (mu = 47/69). These are least orders among homomorphic Cayley states (Cay(A, C), A finite abelian, phases 2 pi chi(x)): verify.py certifies none with mu > 2/3 for N <= 43, > 17/25 for N <= 194, > 0.681 for N <= 207. Not minimal over all graphs. No witness with mu > 11/16 below the public record N = 80,002 found."
 verify = ["verify.py"]
 
+[problems.matmul_small_formats]
+title = "Fast matrix multiplication schemes in small formats"
+status = "open"
+
 [problems.rado_three_colour_b11]
 title = "Three-colour Rado number of ax + 11y = 11z"
 status = "partial"
@@ -47,11 +59,12 @@ lean_module = "ConjectureLab.Problems.RadoThreeColourB11"
 challenge = "ConjectureLab/Challenges/RadoThreeColourB11.lean"
 challenge_sha256 = "0cd0c6f50825fac1eb52e54de68c7f21ca8829912ea043044ec16b122062221b"
 
+
 [problems.ring_loading_beta]
 title = "Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate"
 status = "partial"
-verify = ["verify.py"]
 claim = "Reproduction, not new: beta (C_95) >= 9/8 from Maks23's published m = 14 certificate (Oct 2026), re-checked exactly over all 2^14 choices by verify.py. No instance above 9/8 found (annealing, m <= 20, N <= 48; LP/MILP ascent from the 9/8 certificates with extra pairs, m <= 20; exact block search, m <= 22, N in {16, 32, 48}; see RESULT.md)."
+verify = ["verify.py"]
 
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"
@@ -61,3 +74,15 @@ lean_module = "ConjectureLab.Problems.SchurNumberTwo"
 lean_theorems = ["ConjectureLab.Problems.SchurNumberTwo.schurNumber_two"]
 challenge = "ConjectureLab/Challenges/SchurNumberTwo.lean"
 challenge_sha256 = "4181e97d71dd60dc591b82c151dc6a8c5681822ccf6910ca3406bdc32de39472"
+
+[problems.small_arithmetic_circuits]
+title = "Small Boolean circuits for SUM, MAJ and SORT"
+status = "open"
+
+[problems.sorting_network_depth]
+title = "Sorting networks: new depth or size records for 18 to 40 channels"
+status = "open"
+
+[problems.three_body_orbit_proofs]
+title = "Existence proofs for numerically found three-body periodic orbits"
+status = "open"
