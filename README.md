@@ -53,6 +53,7 @@ check fails if this table and the manifest disagree.
 | [Three-colour Rado number of ax + 11y = 11z](problems/rado_three_colour_b11/) | partial | R3(a) = a^3 + a^2 + 23a + 1 for 17 <= a <= 32, a != 22: upper bound by SAT (CaDiCaL 1.7.3, LRAT proofs verified by drat-trim lrat-check), lower bound by Theorem 1.3 of arXiv:2505.12085. Open for every a >= 34. | `verify.py` | none |
 | [Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate](problems/ring_loading_beta/) | partial | Reproduction, not new: beta (C_95) >= 9/8 from Maks23's published m = 14 certificate (Oct 2026), re-checked exactly over all 2^14 choices by verify.py. No instance above 9/8 found (annealing, m <= 20, N <= 48; see RESULT.md). | `verify.py` | none |
 | [Schur number S(2) = 4](problems/schur_number_two/) | open | no claim yet | `verify.py`, Lean `schurNumber_two` | none |
+| [Spencer discrepancy constant (Tao C_10c): lower bound from small matrices](problems/spencer_discrepancy_lower/) | open | no claim yet | none | none |
 
 <!-- status-table:end -->
 
