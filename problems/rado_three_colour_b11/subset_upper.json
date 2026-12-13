@@ -465,6 +465,36 @@
    "lrat_bytes": 19836897,
    "lrat_checked": true,
    "check_seconds": 6
+  },
+  {
+   "a": 51,
+   "n": 136426,
+   "residue": 1,
+   "subset_size": 14835,
+   "clauses": 15169297,
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.9.5 (python-sat 1.9.dev25) arena=0",
+   "solver_seconds": 149,
+   "cnf_sha256": "ddf6d80dbc396c90f13b6f6a3ed0641cbd889c73bc133149e613429beacfc1c2",
+   "lrat_sha256": "768ec4a5fc29f681d4682f443c1f2877466f86c214808db5c88648befef5f77c",
+   "lrat_bytes": 19242562,
+   "lrat_checked": true,
+   "check_seconds": 9
+  },
+  {
+   "a": 52,
+   "n": 144509,
+   "residue": 1,
+   "subset_size": 15664,
+   "clauses": 16467065,
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.9.5 (python-sat 1.9.dev25) arena=0",
+   "solver_seconds": 179,
+   "cnf_sha256": "8b2239387376f167d540229d51020b3b6be3ecfb4cc022e79e3ff47aa9b209c4",
+   "lrat_sha256": "3e14d9c39a53ff25c53e4a00264e29d9a7d4f9d1fcd675c62329336876ec3776",
+   "lrat_bytes": 19900519,
+   "lrat_checked": true,
+   "check_seconds": 12
   }
  ]
 }
