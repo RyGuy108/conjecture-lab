@@ -69,7 +69,7 @@ METHOD.md section 7). Never review your own account's work.
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
-| small_arithmetic_circuits | open | free | | |
+| small_arithmetic_circuits | open | B | fm/b-arith-circuits | 2026-12-13 |
 | sorting_network_depth | open | free | | |
 | three_body_orbit_proofs | open | free | | |
 

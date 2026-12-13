@@ -13,6 +13,11 @@ negations on wires; XAIG: B = {AND, XOR} with free negations. The functions: SUM
 the binary representation of x_1 + ... + x_n; MAJ_n (n odd) outputs 1 iff at least
 (n+1)/2 inputs are 1; SORT_n outputs the n inputs sorted.
 
+XAIG size equals size over B2 (every gate any of the 16 functions of two inputs, no free
+negations): an AND- or XOR-type gate with negated inputs or output is one B2 gate, and a
+negation on a wire is absorbed by the gates that read it. verify.py checks B2 gate lists.
+SORT_n output i (1 <= i <= n) is 1 iff at least i inputs are 1 (either output order).
+
 **Target (one function and basis at a time):** an explicit circuit for one of these
 functions, for a fixed n, with fewer gates than the best published size for that n and basis.
 
@@ -25,7 +30,22 @@ functions, for a fixed n, with fewer gates than the best published size for that
   - WebSearch "exact minimum AIG size all 4-input NPN classes 222 SAT exact synthesis":
     found Soeken et al. 2017, "Classifying Functions with Exact Synthesis" (not opened), so
     the 4-input classes were not taken as a target.
-  - Not yet searched: IWLS 2024, 2025 and 2026 contest results. Do this before any session.
+  - (B, 2026-12-13) WebSearch "smallest Boolean circuits SUM_n MAJ_n AIG XAIG gates new upper
+    bounds 2026 SAT local improvement" and "Kulikov majority function circuit size upper
+    bound 2025 2026 arXiv sorting bits XAIG MAJ": Cirbo, arXiv:2102.12579, arXiv:2310.12270
+    (monotone model), arXiv:2408.16406 (lower bounds). No 2025-2026 paper with new XAIG/B2
+    bounds for these families.
+  - (B) WebSearch "IWLS 2025 programming contest results AIG circuits majority sum":
+    github.com/alanminko/iwls2025-ls-contest (cloned at HEAD 2026-12-13). Its benchmarks
+    ex10-ex15 are MAJ_n (n = 5..15 odd) and ex16-ex27 SORT_n (n = 5..16), scored in AIG ANDs.
+    B re-simulated all four teams' submissions: best MAJ_15 66, SORT_15 95, SORT_16 105
+    ANDs, all correct and all above the XAIG records, so they do not move XAIG bounds.
+  - (B) WebSearch "IWLS 2026 programming contest benchmarks results": nothing relevant.
+    Cirbo 1.1.0 (2026-10-13) ships an IWLS 2026 `ex215` frontier, not one of these families.
+    IWLS 2024 was not searched separately; Cirbo's 2024 numbers are the newest found.
+  - (B) GitHub: alexanderskulikov/circuit_improvement (cloned, commit 451e420, 2026-03-31)
+    holds explicit B2 circuits sum02..sum16, maj03..maj15, sort05..sort16 in .ckt format;
+    SPbSAT/cirbo (commit ca19a9f, 2026-10-13).
 - **Sources opened (read 2026-12-13, through a fetch tool's summary):**
   - arXiv:2412.14933 (Cirbo). Improvements over the IWLS 2023 bests, for example XAIG MAJ_n
     (n = 7, 9, 11, 13, 15): 18→17, 29→24, 40→31, 52→45, 68→48; XAIG SORT_n (n = 12..16):
@@ -36,7 +56,17 @@ functions, for a fixed n, with fewer gates than the best published size for that
     runtimes reported.
   - arXiv:2603.09379 (Krinkin): 4-input AIG classes; two classes without exact values per
     that note. Not used as a target, because Soeken et al. 2017 may settle them.
-- **What is known:** the sizes above, as of the Cirbo paper.
+  - (B) arXiv:2412.14933 Table 3, XAIG SUM_n for n = 3, 5, 7, 9, 11, 15: 5, 11, 19, 27, 34,
+    51 (AIG 7, 17, 28, 41, 52, 77). Authors: D. Averkov, T. Belova, G. Emdin, M. Goncharov,
+    V. Krivogornitsyna, A. S. Kulikov et al. (11 authors), AAAI-25.
+  - (B) circuit_improvement circuits, re-simulated on all inputs: SUM_n for n = 2..16 sizes
+    2, 5, 9, 11, 16, 19, 25, 27, 31, 34, 41, 43, 48, 51, 59; MAJ_n odd n = 3..15: 4, 9, 17,
+    27, 31, 46, 48; SORT_n n = 5..16: 16, 23, 27, 34, 38, 44, 49 (file has 55 gates, 6 dead),
+    58, 62, 68, 73, 83. The paper's MAJ_9 = 24, MAJ_13 = 45 and SORT_16 = 82 circuits are not
+    in the repo.
+- **What is known:** the sizes above. XAIG records: SUM_n as in the repo for n <= 16;
+  MAJ_9 24, MAJ_11 31, MAJ_13 45, MAJ_15 48; SORT_12..16 58, 62, 68, 73, 82. No optimality
+  is known at these n.
 - **Verdict:** open; any circuit below the newest published size for its (function, n,
   basis) would be new. Recheck against later contest results first.
 
@@ -54,8 +84,9 @@ functions, for a fixed n, with fewer gates than the best published size for that
 
 ## Plan
 
-search.py runs the local-improvement loop with a SAT solver (pysat or CaDiCaL); a circuit
-goes to result.json as a gate list (type, two input indices, negation flags) and output
-indices. verify.py simulates the circuit on all 2^n inputs with bit-parallel Python ints and
-compares with the function computed directly. Minimality claims would need checked DRAT/LRAT
-proofs.
+search.py runs the local-improvement loop with a SAT solver (python-sat, CaDiCaL) on B2
+circuits in Kulikov's .ckt format. result.json holds each circuit as .ckt text with its
+family, n and size. verify.py (separate code) parses it, requires each gate's operands to be
+defined on earlier lines (so the circuit is acyclic), recounts the gates, evaluates it on all
+2^n inputs one by one with Python ints, and compares with the function computed from the
+input weight. Minimality claims would need checked DRAT/LRAT proofs.
