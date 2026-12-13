@@ -1,0 +1,23 @@
+{
+ "sequence": "A108301",
+ "claim_no_prime": [
+  31,
+  32
+ ],
+ "terms": [
+  {
+   "n": 31,
+   "digits": 646456994,
+   "a": 2909138567,
+   "prime": false,
+   "factor": 29
+  },
+  {
+   "n": 32,
+   "digits": 1292913987,
+   "a": 5818129073,
+   "prime": false,
+   "factor": 31
+  }
+ ]
+}

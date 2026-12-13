@@ -1,0 +1,107 @@
+{
+ "sequence": "A108301",
+ "terms": [
+  {
+   "n": 0,
+   "digits": 1,
+   "a": 3,
+   "prime": true,
+   "factor": 3
+  },
+  {
+   "n": 1,
+   "digits": 1,
+   "a": 5,
+   "prime": true,
+   "factor": 5
+  },
+  {
+   "n": 2,
+   "digits": 2,
+   "a": 8,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 3,
+   "digits": 3,
+   "a": 14,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 4,
+   "digits": 5,
+   "a": 26,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 5,
+   "digits": 10,
+   "a": 59,
+   "prime": true,
+   "factor": 59
+  },
+  {
+   "n": 6,
+   "digits": 20,
+   "a": 89,
+   "prime": true,
+   "factor": 89
+  },
+  {
+   "n": 7,
+   "digits": 39,
+   "a": 167,
+   "prime": true,
+   "factor": 167
+  },
+  {
+   "n": 8,
+   "digits": 78,
+   "a": 377,
+   "prime": false,
+   "factor": 13
+  },
+  {
+   "n": 9,
+   "digits": 155,
+   "a": 734,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 10,
+   "digits": 309,
+   "a": 1376,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 11,
+   "digits": 617,
+   "a": 2741,
+   "prime": true,
+   "factor": 2741
+  },
+  {
+   "n": 12,
+   "digits": 1234,
+   "a": 5624,
+   "prime": false,
+   "factor": 2
+  },
+  {
+   "n": 13,
+   "digits": 2467,
+   "a": 11120,
+   "prime": false,
+   "factor": 2
+  }
+ ],
+ "claim_no_prime": [
+  12,
+  13
+ ]
+}
