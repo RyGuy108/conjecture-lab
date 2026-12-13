@@ -3,7 +3,10 @@ accepts the recorded result and its good controls and rejects the bad ones."""
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
+
+import pytest
 
 from problems.fermat_digit_sum_prime import search, verify
 
@@ -37,3 +40,49 @@ def test_controls() -> None:
         assert verify.main([str(f)]) == 0, f
     for f in sorted((HERE / "controls/verify/bad").glob("*.json")):
         assert verify.main([str(f)]) != 0, f
+
+
+def test_chunked_methods_match_recorded_values() -> None:
+    """chunked.py (methods A and B, used for a(33)) reproduces result.json for n <= 22 and
+    passes its own exact invariants. Needs gmpy2 (tools venv); skipped where it is missing."""
+    pytest.importorskip("gmpy2")
+    pytest.importorskip("numpy")
+    from problems.fermat_digit_sum_prime import chunked
+
+    rec = {t["n"]: t for t in json.loads((HERE / "result.json").read_text())["terms"]}
+    for n in range(0, 23):
+        for method in (chunked.method_a, chunked.method_b):
+            r = method(n)
+            assert (r["digits"], r["a"]) == (rec[n]["digits"], rec[n]["a"]), (n, method)
+            assert all(chunked.invariants(n, r).values()), (n, method)
+
+
+def test_terms_33_record_is_consistent() -> None:
+    """terms_33.json (a(33) from chunked.py, methods A and B): exact stdlib re-check of what
+    can be re-checked cheaply. The two methods agree on every statistic; the position-class
+    digit sums reproduce F_33 mod 10^12 - 1 (hence a(33) mod 9); the last 40 digits equal
+    F_33 mod 10^40; the digit histogram gives the digit count and the digit sum; the factor
+    shows a(33) composite. The digit sum itself is not recomputed here (see RESULT.md)."""
+    data = json.loads((HERE / "terms_33.json").read_text())
+    (t,) = data["terms"]
+    n = t["n"]
+    assert n == 33
+    N = 1 << n
+    runs = data["runs"]
+    assert {r["method"] for r in runs} == {"A", "B"}
+    keys = ("digits", "a", "hist", "class12", "head", "tail")
+    for r in runs:
+        assert r["n"] == n
+        assert all(r[k] == runs[0][k] for k in keys)
+        assert all(r["invariants"].values())
+    r = runs[0]
+    assert (t["digits"], t["a"]) == (r["digits"], r["a"])
+    assert sum(r["hist"]) == r["digits"]
+    assert sum(d * c for d, c in enumerate(r["hist"])) == r["a"] == sum(r["class12"])
+    m = 10**12 - 1
+    assert sum(c * 10**k for k, c in enumerate(r["class12"])) % m == (pow(2, N, m) + 1) % m
+    assert r["a"] % 9 == (pow(2, N, 9) + 1) % 9
+    assert r["tail"] == str(pow(2, N, 10**40) + 1).zfill(40)
+    assert r["head"][0] != "0" and len(r["head"]) == 40
+    a, f = t["a"], t["factor"]
+    assert t["prime"] is False and 1 < f < a and a % f == 0
