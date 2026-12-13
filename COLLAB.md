@@ -63,6 +63,7 @@ METHOD.md section 7). Never review your own account's work.
 | constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
+| cyclic_ramsey_nested_matching | open | B | fm/b-litsweep | 2026-12-13 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | girth6_four_chromatic | open | free | | |
@@ -70,8 +71,10 @@ METHOD.md section 7). Never review your own account's work.
 | hypergraph_ramsey_lower | open | free | | |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
+| ordered_ramsey_alt_paths | open | B | fm/b-litsweep | 2026-12-13 |
 | percolation_threshold_bounds | open | free | | |
 | qary_covering_codes | open | free | | |
+| quadratic_vdw_four_colour | open | B | fm/b-litsweep | 2026-12-13 |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
