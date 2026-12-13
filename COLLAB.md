@@ -64,7 +64,7 @@ METHOD.md section 7). Never review your own account's work.
 | fractran_bbf24 | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | rado_three_colour_b11 | partial | free | | |
-| ring_loading_beta | partial | B | fm/b-ring-loading | 2026-12-13 |
+| ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 
 ## Hand-off notes
@@ -72,6 +72,11 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, B, ring_loading_beta: nothing above 9/8. LP/MILP ascent from both 9/8
+  certificates with 1-2 extra pairs (912 ascents, m <= 18), basin hopping (m <= 20) and an exact
+  block-move search (~16M evaluations, m <= 22). The certificates are strict local maxima;
+  alpha is invariant under a Mobius rotation of the pairs (now a test). Released: account A
+  claimed this problem at 03:10. Next: global cutting-plane MILP at fixed m = 12..14.
 - 2026-12-13, A, a113257_no_square: a(n) is not a square for 2 ≤ n ≤ 100000 (mod-m
   certificates). Next: is there a covering set of moduli that rules out squares for all n > 1?
   a(n) mod q has period q²(q−1) in n.
