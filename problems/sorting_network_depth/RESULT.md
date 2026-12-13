@@ -28,3 +28,7 @@ and what they concluded. The receipt in reviews/ is the machine-checked record.>
   - Depth 12 for 26 channels from a 16 + 10 block prefix: UNSAT after four greedy layer-6
     choices (restricted search), no answer in 25 minutes for layers 6-12 by SAT
     (sessions/2026-12-13-depth12-n26.md).
+  - Depth 12 for 26 channels, second try (sessions/2026-12-13-depth12-n26-long.md): with a
+    better 10-channel block (22 outputs), 30 layer-6 choices and four L = 7 runs of up to 2.9
+    hours, every completed search was UNSAT (symmetric, mostly under `--tail2`). Odd channel
+    counts cannot use `--sym` at all; 25 channels has to come from a 26-channel network.

@@ -26,3 +26,13 @@ Our own code; nothing here is copied from SorterHunter or Wang's repository.
 
 None of these runs found a network, so there is no result.json yet; verify.py checks any
 network that is recorded later.
+
+Added in the second depth-12 session:
+
+- `symbeam.c` (`gcc -O2 -march=native -o symbeam symbeam.c`; `symbeam N DEPTH WIDTH`, N ≤ 14):
+  breadth-first search over all maximal reflection-symmetric layers, keeping the WIDTH states
+  with the fewest distinct outputs (exact duplicates merged). Below WIDTH states per level it
+  is exhaustive over these layers. Control: for 12 channels it gives 34 outputs after 5
+  layers, Wang's exhaustive value. `prefixes/best_N.txt` holds its five best 5-layer prefixes.
+- `build_pre_div.py`: `build_pre.py` with a more random greedy layer, for more varied layer-6
+  choices. `prefixes/s26*.json`: the 16 + 10 specs with the new 22-output 10-channel blocks.
