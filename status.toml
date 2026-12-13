@@ -65,8 +65,9 @@ status = "open"
 
 [problems.ordered_ramsey_alt_paths]
 title = "Small ordered Ramsey numbers of cliques and monotone cycles versus alternating paths"
-status = "open"
-claim = "Open; no work yet"
+status = "partial"
+claim = "New lower bound: R_ord(K_4, P_7^alt) >= 23 (Table 15 of arXiv:2604.16188 has >= 22; Conjecture 4.22 predicts 23), from a 2-colouring of ordered K_22 with no red K_4 and no blue P_7^alt found by Kissat 4.0.4 and checked by brute force in verify.py. No upper bound shown; Conjectures 4.13 and 4.22 stay open."
+verify = ["verify.py"]
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
