@@ -17,6 +17,7 @@ New values beyond the OEIS b-file (n <= 27), each with a factor:
 | 32 | 1,292,913,987 | 5,818,129,073 | 31 |
 | 33 | 2,585,827,973 | 11,636,361,248 | 2 (= 2^5 · 79 · 89 · 51719) |
 | 34 | 5,171,655,946 | 23,272,411,850 | 2 (= 2 · 5^2 · 465448237) |
+| 35 | 10,343,311,892 | 46,544,510,552 (method A only, see below) | 2 (= 2^3 · 181 · 32143999) |
 
 n <= 30 is re-checked by `verify.py` on `result.json` (the status claim). n = 31, 32 are in
 `terms_31_32.json`; verify.py on that file takes ~11 min, over the checker's 600 s limit, so it
@@ -31,6 +32,11 @@ a(34) (2026-12-13, later session) is in `terms_34.json`, also outside the claim 
 by verify.py: `chunked.py` in split mode (below), which never builds F_34, with two methods that
 agree and pass the same exact invariants, peak 3.8 GB (3822 MiB). a(34) = 23,272,411,850 is even, so not
 prime: no prime a(n) is known for 12 <= n <= 34.
+
+a(35) (2026-12-13, a35-three-part session) is in `terms_35.json`: 46,544,510,552, even, so not
+prime. Unlike a(33) and a(34) it rests on ONE method so far (method A in the three-part split
+below, which passes every exact invariant); the independent method B run did not fit in the
+session. Treat it as a single-method value until B agrees.
 
 ## How it was checked
 
@@ -182,7 +188,33 @@ division peaked at 477 MiB against 335 MiB for the first). The committed version
 first and adds the chunk c afterwards (one possible correction); B's rows n = 29, 30, the
 pytest cases (n = 21..24 and a resume test, both methods) and the n = 35 run use it.
 
-a(35): method A run in progress (see the session file).
+At n = 35, method A (`chunked.py 35 A OUT split3 WORK`, `ulimit -v 6800000`, one thread):
+
+| stage | time | peak RSS | peak virtual |
+| --- | --- | --- | --- |
+| div1 (43 chunks of 2^29 bits, divisor 5^k1 ≈ 1 GB) | 3412 s | 4692 MiB | 5942 MiB |
+| low (L, 13 blocks) | 1901 s | 5168 MiB | 5942 MiB |
+| div2 (37 chunks, streamed) | 1321 s | 5445 MiB | 6464 MiB |
+| mid (M, 13 blocks) | 1826 s | 5445 MiB | 6464 MiB |
+| high (H, 12.5 blocks) | 1757 s | 5445 MiB | 6464 MiB |
+| total | 10226 s | 5445 MiB | 6464 MiB |
+
+Result: 10,343,311,892 digits (also equal to floor(2^35 · log10 2) + 1 from integer bounds on
+log10 2), a(35) = 46,544,510,552 = 2^3 · 181 · 32143999 (sympy), first 40 digits
+8601383447105145605191925143424168089516, last 40 digits 2210552397171350848831200380341354233857;
+digit histogram and position-class sums in `terms_35.json`. Every invariant holds (class sums vs
+F_35 mod 10^12 − 1, a(35) mod 9, last 40 digits vs F_35 mod 10^40, digit count and first 40
+digits vs MPFR). The run used the committed `chunked.py` except two later edits that do not
+touch method A's path at n = 35 as run: `load_spool` now skips the leading zero bytes of the top
+spool (the second division's first ~15 quotient chunks are zero) and reads bytes straight into
+an mpz, and method B's engine sets the int -> str digit limit itself (an order dependence in
+pytest).
+
+Trust note for a(35): one method only. The class-sum check ties every digit and its position
+to F_35 modulo 10^12 − 1 and the head/tail checks pin both ends, so a corrupted or misplaced
+leaf would almost surely be caught, but the two-method agreement used for a(33) and a(34) is
+still missing. Method B at n = 35 needs about 3 hours on one core (B was a little slower than A
+at n = 28..30 in this mode) and about 5.5 GB.
 
 ## Review
 
@@ -205,7 +237,14 @@ None yet.
   peak: GMP's product scratch is sized by divisor plus chunk), extrapolating above 6 GB at n = 34;
   halving the chunk brought it to 274 and 496 MiB (the a(34) run used the halved chunk). Smaller
   chunks cost time: each step's cost is set by the divisor size, so total time grows like 1/s.
-- Parity: 18 of the 23 values a(12..34) are even (a(34) even too); before that 17 of the 22 values a(12..33) are even (a(33) even too); earlier note: 16 of the 21 values a(12..32) are even (odd only at n = 21, 24, 28, 31, 32); a(n) ≡ 2 (mod 3)
+- 2026-12-13 (a35-three-part session): the two-part split at n = 35 was not tried (it would
+  hold pieces of half of F_35, about 7.6 GB extrapolated from 3.8 GB at n = 34); the three-part
+  split above stayed at 5.4 GB resident but 6.3 GiB virtual, close to the 6.5 GiB `ulimit -v` (6800000 KB):
+  the second division also holds Q1 mod 2^(k2-k1) (0.44 GB) for its whole length. Its first
+  version of the streamed step formed (R << s) + c while R was live (one extra remainder copy;
+  at n = 31 the second division peaked at 477 MiB against 335 MiB for the first); fixed before the n = 35 run. Time, not memory, is now the limit: 2h50m
+  per method at n = 35, so the second method did not fit in a 4.5-hour session.
+- Parity: a(35) is even too (19 of the 24 values a(12..35); a(35) single-method). Earlier: 18 of the 23 values a(12..34) are even (a(34) even too); before that 17 of the 22 values a(12..33) are even (a(33) even too); earlier note: 16 of the 21 values a(12..32) are even (odd only at n = 21, 24, 28, 31, 32); a(n) ≡ 2 (mod 3)
   always (F_n ≡ 2 mod 3). No reason for the even bias was found; it is noted, not explained.
 
 ## Candidates screened in formal-conjectures (2026-12-12, clone `fcc65ae9`)

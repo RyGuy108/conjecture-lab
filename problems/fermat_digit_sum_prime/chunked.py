@@ -178,6 +178,7 @@ def engine_b(acc: Acc, J: int, L: int = 6144):
     from the bottom; every split x = q*10^k + r is done as y = x >> k, (q, t) = divmod(y, 5^k),
     r = t*2^k + (x mod 2^k); leaves of L digits by CPython int -> str, bytes.count."""
     assert L % 12 == 0
+    sys.set_int_max_str_digits(0)  # leaves use CPython int -> str
     J = max(0, J)
     T = [mpz(5) ** L]
     for _ in range(J):
@@ -277,12 +278,24 @@ def power_quotient_spool(a: int, d: mpz, s: int, path: Path) -> tuple[mpz, int]:
     return R, m
 
 
-def load_spool(path: Path) -> mpz:
-    b = path.read_bytes()
-    x = int.from_bytes(b, "big")
+def load_spool(path: Path, piece: int = 1 << 24) -> mpz:
+    """The number stored big-endian in path. Leading zero bytes (the three-part split's top
+    spool starts with whole zero chunks) are skipped before reading, and the bytes go
+    straight to an mpz, so at most the significant bytes and one mpz are live."""
+    size = path.stat().st_size
+    with path.open("rb") as fh:
+        start = 0
+        while start < size:
+            buf = fh.read(min(piece, size - start))
+            nz = len(buf) - len(buf.lstrip(b"\0"))
+            del buf
+            start += nz
+            if nz < piece:
+                break
+        fh.seek(start)
+        b = fh.read()
+    y = mpz.from_bytes(b, "big")
     del b
-    y = mpz(x)
-    del x
     return y
 
 
@@ -438,7 +451,6 @@ def method_split3(n: int, meth: str, work: Path) -> dict:
       4. M (exactly k2-k1 digits) is processed at offset k1, then H at offset k2.
     Every stage leaves its outputs (spool files, the next piece, the pickled accumulator) in
     `work`, so an interrupted run resumes after the last finished stage."""
-    sys.set_int_max_str_digits(0)  # method B's leaves use CPython int -> str
     work.mkdir(parents=True, exist_ok=True)
     state_p = work / "state.pkl"
     mk_engine, cuts, s = split3_params(n, meth)
