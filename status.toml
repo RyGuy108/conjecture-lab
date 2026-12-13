@@ -10,8 +10,9 @@ verify = ["verify.py"]
 
 [problems.cube_no_three_in_line]
 title = "Cube no-three-in-line: large point sets in the n×n×n grid"
-status = "open"
+status = "partial"
 verify = ["verify.py"]
+claim = "Reproduction, not new: explicit sets from our own tabu search give a(5) >= 40, a(6) >= 64, a(8) >= 94, a(9) >= 116, a(10) >= 138, a(11) >= 164 (the values and bounds of arXiv:2609.25133), plus quadric sets a(p) >= p^2 for p = 5, 7, 11; checked by verify.py (all triples, integer cross products). No set above a published bound found (n = 7 best 73 vs record 74)."
 
 [problems.fermat_digit_sum_prime]
 title = "Prime digit sums of Fermat numbers beyond n = 11 (OEIS A108301)"
