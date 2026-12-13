@@ -16,6 +16,7 @@ New values beyond the OEIS b-file (n <= 27), each with a factor:
 | 31 | 646,456,994 | 2,909,138,567 | 29 |
 | 32 | 1,292,913,987 | 5,818,129,073 | 31 |
 | 33 | 2,585,827,973 | 11,636,361,248 | 2 (= 2^5 · 79 · 89 · 51719) |
+| 34 | 5,171,655,946 | 23,272,411,850 | 2 (= 2 · 5^2 · 465448237) |
 
 n <= 30 is re-checked by `verify.py` on `result.json` (the status claim). n = 31, 32 are in
 `terms_31_32.json`; verify.py on that file takes ~11 min, over the checker's 600 s limit, so it
@@ -25,6 +26,11 @@ a(33) (2026-12-13) is in `terms_33.json`, also outside the claim and not checked
 it was computed by `chunked.py` with two gmpy2-based methods that agree, plus exact invariants
 (below). a(28..33) are new data beyond the OEIS b-file (n <= 27); nothing was submitted to OEIS.
 So no prime a(n) is known for 12 <= n <= 33 (verify-backed for n <= 30).
+
+a(34) (2026-12-13, later session) is in `terms_34.json`, also outside the claim and not checked
+by verify.py: `chunked.py` in split mode (below), which never builds F_34, with two methods that
+agree and pass the same exact invariants, peak 3.8 GB (3822 MiB). a(34) = 23,272,411,850 is even, so not
+prime: no prime a(n) is known for 12 <= n <= 34.
 
 ## How it was checked
 
@@ -89,6 +95,52 @@ Trust note: both engines are exact, but the large-n check relies on two independ
 conversions agreeing (GMP and CPython) plus cheap consistency checks, not on a round trip for
 n > 22 (CPython str -> int is ~9x slower per doubling; ~50 s at n = 26).
 
+### a(34) without building F_34 (2026-12-13, split mode)
+
+Dividing F_34 itself (2.15 GB in binary) holds F_34, GMP's normalized copy and a same-size
+quotient at once (about 7 GB). `chunked.py N {A,B} OUT split SPOOL_DIR` never builds F_n or any
+power of two: with E = 2^n and a split point of k digits,
+F_n = H · 10^k + L, L = 2^k · (2^(E-k) mod 5^k) + 1, H = floor(2^(E-k) / 5^k)
+(because 10^k = 2^k · 5^k). Both come from one long division of the implicit power 2^(E-k) by
+d = 5^k: the remainder starts at 2^a0 < d and each step is (q, R) = divmod(R · 2^s, d), so only
+d, R and one s-bit quotient chunk are live; the chunks (the bits of H) go to a disk file. Then L
+(exactly k digits, leading zeros included) is processed by method A or B's block machinery, freed,
+and H is reloaded from the file and processed at offset k. At n = 34, d is 0.74 GB, L and H about
+1.1 GB each (the size of F_33).
+
+| method | block | split k (digits) | chunk s (bits) | leaves |
+| --- | --- | --- | --- | --- |
+| A | 2^(n-7) digits | 19 blocks = 2,550,136,832 | 2^(n-5) | GMP, 2^16 digits |
+| B | 6144 · 2^(n-19) digits | 13 blocks = 2,617,245,696 | 3 · 2^(n-7) | CPython str, 6144 digits |
+
+At n = 28..31 the peak is in the long division (GMP's FFT scratch for the chunk-by-divisor
+product grows with the chunk size); at n = 34 the division peaked at 3774 MiB (A) and 3462 MiB
+(B), and processing L and H at 3774 and 3822 MiB. Validation of the same code against the recorded values, all invariants OK
+(times are wall clock on a shared VM, load 4 to 7 on 4 cores during n = 28..31):
+
+| n | A: s, peak | B (s = 3·2^(n-7)): s, peak |
+| --- | --- | --- |
+| 28 | 34 s, 106 MiB | 65 s, 86 MiB |
+| 29 | 92 s, 181 MiB | 145 s, 152 MiB |
+| 30 | 266 s, 290 MiB | 270 s, 274 MiB |
+| 31 | 625 s, 496 MiB | 546 s, 496 MiB |
+| 34 | 4631 s, 3774 MiB | 4820 s, 3822 MiB |
+
+a(34): both runs give 5,171,655,946 digits, a(34) = 23,272,411,850, the same digit histogram,
+position-class sums mod 12, first 40 digits 9274364370190091687754290625551970100706 and last 40
+digits 6553925059309647891176171506266397474817, and both pass every invariant. The long division
+took 1034 s (A, 17 chunks) and 1175 s (B, 22 chunks). Commands (tools venv, `ulimit -v 6291456`,
+one thread): `python problems/fermat_digit_sum_prime/chunked.py 34 A OUT.jsonl split SPOOL` and
+the same with `B` (the A run used a copy of `chunked.py` that differed from the committed file
+only in method B's chunk size and the docstring; the B run used the committed code); `test_problem.py` re-checks the record's cheap invariants with stdlib integers
+(A = B, class sums vs F_34 mod 10^12 − 1, mod 9, last 40 digits, digit count against integer
+bounds on log10 2, factor) and runs the split mode on n = 23..25 against `result.json`.
+
+Trust note for a(34): as for a(33), both methods use GMP for the big divisions, here also for the
+shared kind of top split (long division by 5^k, with different k and chunk sizes); method B's
+leaves use CPython's conversion. The class-sum check ties every digit and its position to F_34
+modulo 10^12 − 1, independently of both. Strong computational evidence, not a verify.py check.
+
 ## Review
 
 None yet.
@@ -104,7 +156,13 @@ None yet.
   Any variant that divides F_34 with GMP holds F_34, GMP's normalized copy of the numerator and a
   quotient of nearly the same size, about 6.3 GB, so a smaller block size does not help. It needs
   a machine with about 8 GB free (about 1 hour per method at ~2.2x time per n).
-- Parity: 17 of the 22 values a(12..33) are even (a(33) even too); earlier note: 16 of the 21 values a(12..32) are even (odd only at n = 21, 24, 28, 31, 32); a(n) ≡ 2 (mod 3)
+- 2026-12-13 (a34-split session): a(34) done in 3.8 GB by the split mode above, so the
+  "a(34) not attempted" note is superseded. Dead end within it: method B's first chunk size
+  s = 3 · 2^(n-6) bits peaked at 353 and 758 MiB at n = 30, 31 (1.5x the chunk gives 1.5x the
+  peak: GMP's product scratch is sized by divisor plus chunk), extrapolating above 6 GB at n = 34;
+  halving the chunk brought it to 274 and 496 MiB (the a(34) run used the halved chunk). Smaller
+  chunks cost time: each step's cost is set by the divisor size, so total time grows like 1/s.
+- Parity: 18 of the 23 values a(12..34) are even (a(34) even too); before that 17 of the 22 values a(12..33) are even (a(33) even too); earlier note: 16 of the 21 values a(12..32) are even (odd only at n = 21, 24, 28, 31, 32); a(n) ≡ 2 (mod 3)
   always (F_n ≡ 2 mod 3). No reason for the even bias was found; it is noted, not explained.
 
 ## Candidates screened in formal-conjectures (2026-12-12, clone `fcc65ae9`)
