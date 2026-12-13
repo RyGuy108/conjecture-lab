@@ -4,7 +4,50 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-No size-24 holdout was decided. Status stays `open`; `result.json` has `"decided": []`.
+No size-24 holdout was decided; `result.json` has `"decided": []`. Status `partial` for one
+lemma (session 2026-12-13, awaiting review), below.
+
+### Macro lemma for P = `[14/15, 1/66, 9/2, 121/3, 5/7, 10/11]` (2026-12-13)
+
+Registers are exponents of (2, 3, 5, 7, 11); S(n,e) = 2·5^n·11^e = (1,0,n,0,e).
+
+**Lemma.** For every n, e >= 0 the run from S(n,e) either halts after T(n,e) steps, exactly
+when n ≡ 1 (mod 3) and 3e = n+2, or first fires 10/11 after T(n,e) steps, landing in
+S(n+1, f(n,e)), where f = `verify.next_ne` and T = `search.slow_steps`. Concretely, in
+`result.json["macro_lemma"]` there are 15 cases (E1-E7 for n even, O0-O7 for n odd). Each writes
+n and e as affine forms in fresh nonnegative parameters (R, c, s, t, m), gives the exact
+rule trace as blocks with affine repeat counts (phase A `(9/2,14/15,14/15)^m`; for odd n
+then `9/2, 14/15` and `1/66` if e >= 1; rounds `(9/2,1/66,1/66)^R`; a tail by case;
+`(5/7)^n`; `10/11`), and the end state and step count as affine forms.
+
+**What verify.py proves for all parameter values:** for each case, `check_case` runs the
+trace on symbolic states and proves that at every step the named rule applies and every
+earlier rule does not. For a repeated block, it checks this at iteration indices j = 0 and
+j = K-1 with the same witness registers, which covers every j in between because each
+guard is affine in j. It also proves the case's end state (or that no rule applies) and its
+step count as identities of affine forms. Two things are argued in prose only, not by code:
+(1) the induction step for loops: if the block fires at the state v + j·D for every
+0 <= j < K, then K repeats take v to v + K·D. (2) Coverage: every (n,e) lies in some case.
+Write n = 2m (then B = m+1 >= 1, E = e) or n = 2m+1 (O0 if e = 0, else B = m, E = e-1).
+Let R0 = min(⌊B/3⌋, ⌊E/2⌋), b = B-3R0, s = E-2R0. Then b <= 2 or s <= 1, and each such
+(b, s) is exactly one case: b = 0 with s = 0 or s >= 1; b = 1; b = 2 with s = 0 or
+s >= 1; b >= 3 with s = 0 or 1. For E1 and E2, R0 >= 1 because B >= 1.
+
+**Finite cross-checks (verify.py):** direct integer simulation of every case for all
+parameters in 0..4; in the box n, e < 120, each point lies in exactly one case, which
+agrees with `next_ne`; the halting cases there are exactly the line. Also `search.slow_steps`
+matches simulation for n, e < 40.
+
+**Consequence.** From 2 the run reaches S(1,3) at step 4. So P halts iff the f-orbit of (1,3)
+meets {n ≡ 1 mod 3, 3e = n+2}. That reduces P to an explicit integer map but does not
+decide it. verify.py iterates the case map exactly (unique case at every point, no halting
+case) for 20,000 macro steps. It ends at S(20001, 28813) at step 628,669,494, so **P does not
+halt within its first 628,669,494 steps** (given the prose points (1) and (2)). The earlier
+C run of the same map (`macro257.c`, int64, not re-checked) gives no halt in 10^11 macro
+steps. With the lemma that becomes more than 10^22 steps, because each macro step from S(n,e) takes
+at least 3⌊n/2⌋ + n + 1 steps. That bound rests on the C run.
+
+### Earlier findings (2026-12-12)
 
 What was found (evidence, not a decision):
 
@@ -38,10 +81,15 @@ What was found (evidence, not a decision):
 
 ## How it was checked
 
-- `python3 problems/fractran_bbf24/verify.py` (0.3 s): holdout list hash; no decided entries;
-  macro-map agreement for 300 iterations by plain integer Fractran. Controls: 2 good, 8 bad (all pass/fail as expected; also run by
-  test_problem.py). `verify.py` is not yet listed in status.toml: listing it changes the
-  generated README table row, which this agent may not edit.
+- `python3 problems/fractran_bbf24/verify.py` (1.2 s): holdout list hash; no decided entries;
+  macro-map agreement for 300 iterations by plain integer Fractran; the macro lemma (symbolic
+  check of 15 cases, finite cross-checks, 20,000-step exact orbit). Controls: 3 good, 13 bad
+  (new bad ones: wrong end, wrong step count, missing case, a loop run one step too far
+  with consistent arithmetic, wrong orbit step count); all are run by test_problem.py.
+- `PYTHONPATH=src python3 -m pytest -q problems/fractran_bbf24` (9 tests, 5 s). The tests
+  include one that adds one extra iteration to the first loop of every case and checks
+  that the symbolic check rejects each one. A 4,000-mutation fuzz of the cases (run by hand,
+  not committed) found no mutant that the symbolic check accepted and simulation refuted.
 - `python3 problems/fractran_bbf24/search.py record` rewrites `result.json` (0.3 s).
 - `python3 problems/fractran_bbf24/search.py sample 30000000` runs `sim.c` on every holdout.
 - `gcc -O2 -o m macro257.c && ./m 100000000000`: 8 min, prints `RUN n=100000000001`.
@@ -55,7 +103,7 @@ What was found (evidence, not a decision):
 
 ## Review
 
-None (status `open`).
+None. The macro lemma (status `partial`) is awaiting a separate review.
 
 ## Dead ends
 
@@ -63,6 +111,8 @@ None (status `open`).
 - Cycle acceleration (periods up to 24), 3 s per program, all 115 non-Hydra and the 13
   BBf(23) holdouts: nothing halted, no translated cycler found.
 - Macro map of P to 10^11 iterations: no halt. Pushing further only adds log-scale evidence.
+- 2026-12-13: proving the macro map did not decide P. The lemma only reduces P to the orbit
+  of (1,3) under f, and no invariant of that orbit was looked for in this session.
 - No non-halting certificate shape was found or tried in code; the 110 exponential growers
   have Collatz-like phase maps (e.g. `[1/15, 2401/3, 27/77, 10/49, 33/2]`: phases
   (a, 1, c, 0/1, 1) with a - c doing a drifting random walk), like the Hydra family.

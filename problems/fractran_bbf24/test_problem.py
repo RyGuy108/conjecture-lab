@@ -47,3 +47,34 @@ def test_verify_rejects_bad_controls() -> None:
     assert bad
     for path in bad:
         assert verify.main([str(path)]) == 1, path.name
+
+
+def test_verify_accepts_good_controls() -> None:
+    good = sorted((HERE / "controls" / "verify" / "good").glob("*.json"))
+    assert good
+    for path in good:
+        assert verify.main([str(path)]) == 0, path.name
+
+
+def test_slow_steps_matches_simulation() -> None:
+    prog = verify.rules(search.SLOW)
+    for n in range(25):
+        for e in range(25):
+            s, t = 2 * 5**n * 11**e, 0
+            while (r := verify.fire(s, prog)) is not None:
+                s, t = r[1], t + 1
+                if r[0] == 5:
+                    break
+            assert t == search.slow_steps(n, e)
+
+
+def test_symbolic_check_rejects_an_extra_loop_iteration() -> None:
+    lem = search.macro_lemma()
+    vec = verify.rule_vectors(lem["program"])
+    for case in lem["cases"]:
+        assert verify.check_case(case, vec), case["name"]
+        bad = json.loads(json.dumps(case))
+        blk, k = bad["trace"][0]
+        bad["trace"][0] = [blk, verify.f_add(k, {"1": 1})]
+        bad["steps"] = verify.f_add(bad["steps"], {"1": len(blk)})
+        assert not verify.check_case(bad, vec), case["name"]
