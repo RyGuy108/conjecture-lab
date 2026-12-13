@@ -106,7 +106,9 @@ def structured_subset(a: int, r: int = 1) -> list[int]:
 # ---------------------------------------------------------------- prove (certificate)
 
 def solve_with_lrat(cnf_clauses, nvars, cnf_path: Path, proof_path: Path,
-                    solver_name: str = "cadical195") -> bool | None:
+                    solver_name: str = "cadical195",
+                    options: dict[str, int] | None = None) -> bool | None:
+    """options: extra CaDiCaL options (name -> int), set before the proof tracer."""
     import pysolvers
     from pysat.solvers import Solver
     solver = Solver(name=solver_name)
@@ -114,6 +116,8 @@ def solve_with_lrat(cnf_clauses, nvars, cnf_path: Path, proof_path: Path,
     setter = getattr(pysolvers, f"{solver_name}_set")
     setter(backend.cadical, "lrat", 1)
     setter(backend.cadical, "binary", 0)
+    for name, value in (options or {}).items():
+        setter(backend.cadical, name, value)
     f = open(proof_path, "wb+")
     backend.prfile = f
     backend.prfp = getattr(pysolvers, f"{solver_name}_tracepr")(backend.cadical, f)
@@ -132,14 +136,28 @@ def solver_label(solver_name: str) -> str:
 
 
 def prove(a: int, subset: list[int], out: Path, solver_name: str = "cadical195",
-          log=print) -> dict:
+          log=print, gen: Path | None = None, checker2: Path | None = None,
+          residue: int = 1, options: dict[str, int] | None = None) -> dict:
+    """With gen (a gen_subset binary built from gen_subset.c), the CNF is written by the C
+    generator instead of Python (same bytes, far less memory; only for the structured subset
+    with this residue). With checker2 (an lrat_check binary built from lrat_check.c) the proof
+    is also checked by the second checker; its verdict goes into the returned entry under
+    "lrat_check_c" (not into subset_upper.json, whose fields verify_subset.py fixes)."""
     n = conjectured_value(a)
     s = sorted(set(subset))
     assert s[0] == 1 and s[-1] <= n
-    count = sum(1 for _ in subset_clauses(a, s))
     out.mkdir(parents=True, exist_ok=True)
     cnf, proof = out / f"subset_a{a}.cnf", out / f"subset_a{a}.lrat"
-    cnf_sha = write_cnf(subset_clauses(a, s), 3 * s[-1], cnf, count)
+    if gen is None:
+        count = sum(1 for _ in subset_clauses(a, s))
+        cnf_sha = write_cnf(subset_clauses(a, s), 3 * s[-1], cnf, count)
+    else:
+        assert s == structured_subset(a, residue)
+        done = subprocess.run([str(gen), str(a), str(cnf), str(residue)], capture_output=True,
+                              text=True, check=True)
+        size, count = map(int, done.stdout.split())
+        assert size == len(s)
+        cnf_sha = sha256(cnf)
     log(f"CNF(S): {len(s)} integers, {count} clauses, sha256 {cnf_sha}")
 
     def read_back():  # the solver gets exactly the clauses of the file, in its order
@@ -149,11 +167,13 @@ def prove(a: int, subset: list[int], out: Path, solver_name: str = "cadical195",
                 yield [int(v) for v in line.split()[:-1]]
 
     t0 = time.time()
-    res = solve_with_lrat(read_back(), 3 * s[-1], cnf, proof, solver_name)
+    res = solve_with_lrat(read_back(), 3 * s[-1], cnf, proof, solver_name, options)
     seconds = round(time.time() - t0)
     entry = {"a": a, "n": n, "subset_size": len(s), "clauses": count,
              "result": {True: "SAT", False: "UNSAT"}.get(res, "unknown"),
-             "solver": solver_label(solver_name), "solver_seconds": seconds,
+             "solver": solver_label(solver_name) + "".join(
+                 f" {k}={v}" for k, v in sorted((options or {}).items())),
+             "solver_seconds": seconds,
              "cnf_sha256": cnf_sha}
     if res is False:
         entry["lrat_sha256"] = sha256(proof)
@@ -164,6 +184,13 @@ def prove(a: int, subset: list[int], out: Path, solver_name: str = "cadical195",
         entry["lrat_checked"] = chk.returncode == 0
         entry["check_seconds"] = round(time.time() - t0)
         log(chk.stdout.strip() or chk.stderr.strip())
+        if checker2 is not None:
+            t0 = time.time()
+            chk = subprocess.run([str(checker2), str(cnf), str(proof)], capture_output=True,
+                                 text=True, check=False)
+            entry["lrat_check_c"] = chk.returncode == 0
+            entry["check_c_seconds"] = round(time.time() - t0)
+            log(chk.stdout.strip() or chk.stderr.strip())
     log(json.dumps(entry))
     return entry
 
@@ -178,12 +205,35 @@ def main(argv: list[str]) -> int:
     p.add_argument("--residue", type=int, default=1)
     p.add_argument("--solver", default="cadical195")
     p.add_argument("--no-record", action="store_true")
+    p.add_argument("--gen", type=Path, help="gen_subset binary (gen_subset.c) for the CNF")
+    p.add_argument("--checker2", type=Path, help="lrat_check binary (lrat_check.c)")
+    p.add_argument("--second-record", type=Path,
+                   help="JSON file for the second checker's verdicts (lrat_second_check.json)")
+    p.add_argument("--option", action="append", default=[],
+                   help="extra CaDiCaL option name=int (recorded in the solver field)")
+    p.add_argument("--discard", action="store_true",
+                   help="delete the CNF and proof after checking (to save disk)")
     args = p.parse_args(argv)
     log = lambda m: print(m, flush=True)  # noqa: E731
     for a in args.a:
         entry = prove(a, structured_subset(a, args.residue), args.out / f"a{a}", args.solver,
-                      log=log)
+                      log=log, gen=args.gen, checker2=args.checker2, residue=args.residue,
+                      options={k: int(v) for k, v in (o.split("=") for o in args.option)})
         entry = {"a": a, "n": entry.pop("n"), "residue": args.residue} | entry
+        if args.second_record is not None and "lrat_check_c" in entry:
+            sec = (json.loads(args.second_record.read_text()) if args.second_record.exists()
+                   else {"b": B, "runs": []})
+            keep = ("a", "residue", "clauses", "solver", "cnf_sha256", "lrat_sha256", "lrat_bytes",
+                    "lrat_checked", "check_seconds", "lrat_check_c", "check_c_seconds")
+            row = {k: entry[k] for k in keep if k in entry}
+            sec["runs"] = sorted([r for r in sec["runs"] if r["a"] != a] + [row],
+                                 key=lambda r: r["a"])
+            args.second_record.write_text(json.dumps(sec, indent=1) + "\n", encoding="utf-8")
+        if args.discard:
+            for f in (args.out / f"a{a}").glob(f"subset_a{a}.*"):
+                f.unlink()
+        entry.pop("lrat_check_c", None)
+        entry.pop("check_c_seconds", None)
         if args.no_record:
             continue
         record = json.loads(RECORD.read_text()) if RECORD.exists() else {"b": B, "runs": []}
