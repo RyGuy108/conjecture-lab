@@ -121,7 +121,7 @@ def check_entry(e: object) -> str | None:
         return "rebuilt CNF has a different SHA-256 from the record"
     d = os.environ.get("ORD_RAMSEY_LRAT_DIR")
     if d:
-        p = Path(d) / f"K{a}_P{b}_N{n}_dp.lrat"
+        p = Path(d).joinpath(f"K{a}_P{b}_N{n}_dp.lrat")
         if p.is_file():
             h = hashlib.sha256()
             with open(p, "rb") as f:
