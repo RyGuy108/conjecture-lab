@@ -17,7 +17,7 @@ New values beyond the OEIS b-file (n <= 27), each with a factor:
 | 32 | 1,292,913,987 | 5,818,129,073 | 31 |
 | 33 | 2,585,827,973 | 11,636,361,248 | 2 (= 2^5 · 79 · 89 · 51719) |
 | 34 | 5,171,655,946 | 23,272,411,850 | 2 (= 2 · 5^2 · 465448237) |
-| 35 | 10,343,311,892 | 46,544,510,552 (method A only, see below) | 2 (= 2^3 · 181 · 32143999) |
+| 35 | 10,343,311,892 | 46,544,510,552 | 2 (= 2^3 · 181 · 32143999) |
 
 n <= 30 is re-checked by `verify.py` on `result.json` (the status claim). n = 31, 32 are in
 `terms_31_32.json`; verify.py on that file takes ~11 min, over the checker's 600 s limit, so it
@@ -34,9 +34,11 @@ agree and pass the same exact invariants, peak 3.8 GB (3822 MiB). a(34) = 23,272
 prime: no prime a(n) is known for 12 <= n <= 34.
 
 a(35) (2026-12-13, a35-three-part session) is in `terms_35.json`: 46,544,510,552, even, so not
-prime. Unlike a(33) and a(34) it rests on ONE method so far (method A in the three-part split
-below, which passes every exact invariant); the independent method B run did not fit in the
-session. Treat it as a single-method value until B agrees.
+prime. Like a(33) and a(34) it was computed by two `chunked.py` methods (A and B of the
+three-part split below, with different cut points, chunk sizes, blocks and leaf conversions) that
+agree on every recorded statistic and each pass every exact invariant; not checked by verify.py
+(which covers n <= 30 only). (Method B finished after the session; until then the value was recorded
+as method A only.) So no prime a(n) is known for 12 <= n <= 35 (verify-backed for n <= 30).
 
 ## How it was checked
 
@@ -199,22 +201,44 @@ At n = 35, method A (`chunked.py 35 A OUT split3 WORK`, `ulimit -v 6800000`, one
 | high (H, 12.5 blocks) | 1757 s | 5445 MiB | 6464 MiB |
 | total | 10226 s | 5445 MiB | 6464 MiB |
 
+Method B at n = 35 (`chunked.py 35 B OUT split3 WORK`, one thread; cuts k1 = 3,623,878,656 and
+k2 = 6,845,104,128 digits against A's 3,489,660,928 and 6,979,321,856):
+
+| stage | time | peak RSS | peak virtual |
+| --- | --- | --- | --- |
+| div1 (56 chunks of 3 · 2^27 bits) | 3279 s | 4640 MiB | 5560 MiB |
+| low (L, 9 blocks) | 2070 s | 5595 MiB | 5708 MiB |
+| div2 (48 chunks, streamed) | 1456 s | 5595 MiB | 5729 MiB |
+| mid (M, 8 blocks) | 1610 s | 5595 MiB | 5729 MiB |
+| high (H, 8.7 blocks) | 1872 s | 5693 MiB | 5814 MiB |
+| total | 10296 s | 5693 MiB | 5814 MiB |
+
+B was first started at 12:09 UTC; the machine rebooted at 14:42 and B was started again at
+14:42:48 on the same work directory, finishing at 17:34. Its five stage times sum to 10,286.5 s
+of the restarted process's 10,296.1 s, so the restarted process ran every stage itself and
+resumed none from the first attempt (why the first attempt left nothing to resume was not
+determined). The launch line of the restarted run (`ulimit -v`, environment) is not in its log;
+its peak virtual size, 5814 MiB, is below the 6640 MiB used as the limit for A. The B run used
+the committed `chunked.py` (unchanged since before the first B start).
+
 Result: 10,343,311,892 digits (also equal to floor(2^35 · log10 2) + 1 from integer bounds on
 log10 2), a(35) = 46,544,510,552 = 2^3 · 181 · 32143999 (sympy), first 40 digits
 8601383447105145605191925143424168089516, last 40 digits 2210552397171350848831200380341354233857;
 digit histogram and position-class sums in `terms_35.json`. Every invariant holds (class sums vs
 F_35 mod 10^12 − 1, a(35) mod 9, last 40 digits vs F_35 mod 10^40, digit count and first 40
-digits vs MPFR). The run used the committed `chunked.py` except two later edits that do not
+digits vs MPFR). Method B gives the same digit count, a(35), digit histogram, 12 position-class
+sums and first and last 40 digits, with 1,703,936 CPython-converted leaves of 6144 digits against
+A's 159,744 GMP leaves of 2^16 digits, and passes the same invariants. The A run used the committed `chunked.py` except two later edits that do not
 touch method A's path at n = 35 as run: `load_spool` now skips the leading zero bytes of the top
 spool (the second division's first ~15 quotient chunks are zero) and reads bytes straight into
 an mpz, and method B's engine sets the int -> str digit limit itself (an order dependence in
 pytest).
 
-Trust note for a(35): one method only. The class-sum check ties every digit and its position
-to F_35 modulo 10^12 − 1 and the head/tail checks pin both ends, so a corrupted or misplaced
-leaf would almost surely be caught, but the two-method agreement used for a(33) and a(34) is
-still missing. Method B at n = 35 needs about 3 hours on one core (B was a little slower than A
-at n = 28..30 in this mode) and about 5.5 GB.
+Trust note for a(35): as for a(33) and a(34), two methods agree (until method B finished, this
+note said one method only). Both methods use GMP for the two big long divisions (by powers of 5, with
+different exponents and chunk sizes); the pieces are processed with different blocks and leaf
+conversions (GMP vs CPython). The class-sum check ties every digit and its position to F_35
+modulo 10^12 − 1, independently of both. Strong computational evidence, not a verify.py check.
 
 ## Review
 
@@ -244,7 +268,9 @@ None yet.
   version of the streamed step formed (R << s) + c while R was live (one extra remainder copy;
   at n = 31 the second division peaked at 477 MiB against 335 MiB for the first); fixed before the n = 35 run. Time, not memory, is now the limit: 2h50m
   per method at n = 35, so the second method did not fit in a 4.5-hour session.
-- Parity: a(35) is even too (19 of the 24 values a(12..35); a(35) single-method). Earlier: 18 of the 23 values a(12..34) are even (a(34) even too); before that 17 of the 22 values a(12..33) are even (a(33) even too); earlier note: 16 of the 21 values a(12..32) are even (odd only at n = 21, 24, 28, 31, 32); a(n) ≡ 2 (mod 3)
+- 2026-12-13 (after the a35-three-part session): method B at n = 35 was then run on its own
+  (10296 s) and agrees with A, so the "second method did not fit" note above is superseded.
+- Parity: a(35) is even too (19 of the 24 values a(12..35); a(35) now by two methods). Earlier note: a(35) single-method at first. Earlier: 18 of the 23 values a(12..34) are even (a(34) even too); before that 17 of the 22 values a(12..33) are even (a(33) even too); earlier note: 16 of the 21 values a(12..32) are even (odd only at n = 21, 24, 28, 31, 32); a(n) ≡ 2 (mod 3)
   always (F_n ≡ 2 mod 3). No reason for the even bias was found; it is noted, not explained.
 
 ## Candidates screened in formal-conjectures (2026-12-12, clone `fcc65ae9`)
