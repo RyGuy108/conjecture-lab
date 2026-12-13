@@ -58,14 +58,20 @@ METHOD.md section 7). Never review your own account's work.
 | Problem | Status | Claimed by | Branch | Since |
 | --- | --- | --- | --- | --- |
 | a113257_no_square | partial | free | | |
+| bb6_holdouts | open | free | | |
+| constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
+| matmul_small_formats | open | free | | |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
+| small_arithmetic_circuits | open | free | | |
+| sorting_network_depth | open | free | | |
+| three_body_orbit_proofs | open | free | | |
 
 ## Hand-off notes
 
