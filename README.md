@@ -76,7 +76,7 @@ check fails if this table and the manifest disagree.
 | [Existence proofs for numerically found three-body periodic orbits](problems/three_body_orbit_proofs/) | open | no claim yet | none | none |
 | [Turán densities of small 3-graphs by flag-algebra certificates](problems/turan_3graphs_flag/) | open | no claim yet | none | none |
 | [5-chromatic unit-distance graphs in small disks](problems/udg_five_chromatic_disks/) | open | no claim yet | none | none |
-| [Van der Waerden numbers: new lower bounds](problems/van_der_waerden_lower/) | open | no claim yet | none | none |
+| [Van der Waerden numbers: new lower bounds](problems/van_der_waerden_lower/) | partial | Reproduction only, no new bound: W(4,4) > 1048 (Rabung's power-residue colouring, p = 349; Monroe 2018 table) as an explicit 4-colouring of {1..1048} checked by verify.py (all 4-term progressions, integers). No length-1049 colouring found among coset colourings with free multiples (primes 263 <= m < 450, subgroup index t <= 120: 181 UNSAT, 30 UNKNOWN), and likewise none of length 2255 for W(5,4) > 2254 (primes 563 <= m < 900, t <= 150: 278 UNSAT, 50 UNKNOWN); UNSAT answers are CaDiCaL without certificates. | `verify.py` | none |
 
 <!-- status-table:end -->
 

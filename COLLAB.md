@@ -89,7 +89,7 @@ METHOD.md section 7). Never review your own account's work.
 | three_body_orbit_proofs | open | free | | |
 | turan_3graphs_flag | open | free | | |
 | udg_five_chromatic_disks | open | free | | |
-| van_der_waerden_lower | open | free | | |
+| van_der_waerden_lower | partial | B | fm/b-vdw-lower | 2026-12-13 |
 
 ## Hand-off notes
 
