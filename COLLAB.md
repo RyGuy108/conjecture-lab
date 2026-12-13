@@ -64,14 +64,22 @@ METHOD.md section 7). Never review your own account's work.
 | cube_no_three_in_line | partial | free | | |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
+| girth6_four_chromatic | open | free | | |
+| hypergraph_ramsey_lower | open | free | | |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
+| percolation_threshold_bounds | open | free | | |
+| qary_covering_codes | open | free | | |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | open | free | | |
+| small_folkman_numbers | open | free | | |
 | sorting_network_depth | open | free | | |
 | three_body_orbit_proofs | open | free | | |
+| turan_3graphs_flag | open | free | | |
+| udg_five_chromatic_disks | open | free | | |
+| van_der_waerden_lower | open | free | | |
 
 ## Hand-off notes
 
