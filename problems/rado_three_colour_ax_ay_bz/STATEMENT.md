@@ -1,4 +1,4 @@
-# Three-colour Rado number of ax + 13y = 13z
+# Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29
 
 - **Field:** math
 - **Source:** <where the statement comes from: paper, problem list, or URL>

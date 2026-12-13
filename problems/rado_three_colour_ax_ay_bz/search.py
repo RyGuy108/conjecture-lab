@@ -1,6 +1,6 @@
-"""Search for examples or counterexamples: Three-colour Rado number of ax + 13y = 13z.
+"""Search for examples or counterexamples: Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29.
 
-Run from the repo root: uv run python problems/rado_three_colour_b13/search.py
+Run from the repo root: uv run python problems/rado_three_colour_ax_ay_bz/search.py
 
 Write whatever verify.py needs to re-check a result (a witness, a counterexample, a bound)
 to a data file in this folder.

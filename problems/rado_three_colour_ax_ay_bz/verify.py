@@ -1,8 +1,8 @@
-"""Independently re-check the claimed result: Three-colour Rado number of ax + 13y = 13z.
+"""Independently re-check the claimed result: Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29.
 
 Run from the repo root:
-    uv run python problems/rado_three_colour_b13/verify.py            # the recorded result
-    uv run python problems/rado_three_colour_b13/verify.py PATH       # another input, e.g. a control
+    uv run python problems/rado_three_colour_ax_ay_bz/verify.py            # the recorded result
+    uv run python problems/rado_three_colour_ax_ay_bz/verify.py PATH       # another input, e.g. a control
 
 Exit 0 only if the input re-verifies the claim. `conjecture-lab check` also runs this on
 every file in controls/verify/good/ (must exit 0) and controls/verify/bad/ (must not).

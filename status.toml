@@ -38,6 +38,10 @@ status = "partial"
 claim = "Exact witnesses (verify.py): mu > 2/3 at N = 44 (mu = 29/43, twisted state on C_22(+-{1..7})[K_2]); mu > 17/25 at N = 195 (mu = 66/97, 13-class Cayley state on Z_195); mu > 0.681 at N = 208 (mu = 47/69). These are least orders among homomorphic Cayley states (Cay(A, C), A finite abelian, phases 2 pi chi(x)): verify.py certifies none with mu > 2/3 for N <= 43, > 17/25 for N <= 194, > 0.681 for N <= 207. Not minimal over all graphs. No witness with mu > 11/16 below the public record N = 80,002 found."
 verify = ["verify.py"]
 
+[problems.rado_three_colour_ax_ay_bz]
+title = "Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29"
+status = "open"
+
 [problems.rado_three_colour_b11]
 title = "Three-colour Rado number of ax + 11y = 11z"
 status = "partial"
@@ -46,10 +50,6 @@ verify = ["verify.py"]
 lean_module = "ConjectureLab.Problems.RadoThreeColourB11"
 challenge = "ConjectureLab/Challenges/RadoThreeColourB11.lean"
 challenge_sha256 = "0cd0c6f50825fac1eb52e54de68c7f21ca8829912ea043044ec16b122062221b"
-
-[problems.rado_three_colour_b13]
-title = "Three-colour Rado number of ax + 13y = 13z"
-status = "open"
 
 [problems.ring_loading_beta]
 title = "Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate"

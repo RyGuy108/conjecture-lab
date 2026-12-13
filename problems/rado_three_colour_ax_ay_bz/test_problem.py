@@ -1,10 +1,10 @@
-"""Tests for problems/rado_three_colour_b13: the search finds what it reports and verify.py re-checks it."""
+"""Tests for problems/rado_three_colour_ax_ay_bz: the search finds what it reports and verify.py re-checks it."""
 
 from __future__ import annotations
 
 import pytest
 
-from problems.rado_three_colour_b13 import search, verify  # noqa: F401
+from problems.rado_three_colour_ax_ay_bz import search, verify  # noqa: F401
 
 # Remove this skip once search.py and verify.py are implemented.
 pytestmark = pytest.mark.skip(reason="problem scripts not implemented yet")

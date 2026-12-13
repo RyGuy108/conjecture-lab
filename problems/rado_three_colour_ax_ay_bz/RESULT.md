@@ -1,4 +1,4 @@
-# Result: Three-colour Rado number of ax + 13y = 13z
+# Result: Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29
 
 Status, claim, checks, and review live in `status.toml` at the repo root, not here.
 
