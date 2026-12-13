@@ -1,0 +1,20 @@
+{
+ "b": 11,
+ "runs": [
+  {
+   "a": 17,
+   "n": 5594,
+   "residue": 1,
+   "subset_size": 808,
+   "clauses": 184370,
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.9.5 (python-sat 1.9.dev25)",
+   "solver_seconds": 1.0,
+   "cnf_sha256": "a646e9e9653f150704e3bac307266e7ae6713eda79c3af99db0bfe2db2ac817b",
+   "lrat_sha256": "3e3ad8ad37630551f60c5df28d633bbc388b0bdb1ef93d1f3aa223de2bebfc42",
+   "lrat_bytes": 4647241,
+   "lrat_checked": true,
+   "check_seconds": 1
+  }
+ ]
+}

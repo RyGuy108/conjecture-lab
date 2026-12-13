@@ -32,6 +32,14 @@ where `i : Fin n` stands for the integer i + 1.
   (x + y + c = z, a(x − y) = bz, 3x + 6y = 11z, reciprocal and Erdős–Rado variants) and
   nothing on b = 11 of this equation. DataCite and Zenodo could not be searched from here
   (the network refused api.datacite.org and zenodo.org).
+- **Searches (refresh, 2026-12-13):** web search for "three-color Rado number ax+by=bz b=11
+  upper bound 2026", "Rado numbers a^3+a^2+23a+1 three colours SAT 2026" and
+  "Rado number ax + 11y = 11z / b = 11 three colors Uyar Lean". New hits since 2026-12-12:
+  T. Sanders, "On Rado's single equation theorem", arXiv:2603.18179 (abstract opened
+  2026-12-13; r-colour bounds for ax - ay = bz, nothing on R3 of this equation), and
+  Y. Song, Y. Mao, "On two conjectures for generalized off-diagonal Schur numbers",
+  arXiv:2604.11030 (opened 2026-12-13; Schur numbers, not this equation). Nothing found
+  that gives R3(a) for b = 11 and a >= 31.
 - **Sources:**
   - A. Ahmed, L. Zaman, C. Bright, arXiv:2505.12085 (v3, 2025-10-26; SC² 2025,
     CEUR-WS Vol. 4116). Opened on 2026-12-12 (the HTML version, read up to Section 2; the
@@ -90,4 +98,8 @@ where `i : Fin n` stands for the integer i + 1.
   upper bound.
 - `sat_upper.py` checks the upper bound at single values of a with SAT, with proofs verified
   by drat-trim's `lrat-check` (RESULT.md); `forcing_pool.py` searches for polynomial forcing sets.
+- `subset_sat.py` (2026-12-13) refutes the instance restricted to S(a) = {1} ∪ {x ≤ N(a) :
+  x ≡ 1 (mod a) or 11 | x}, which is enough for the upper bound and small enough for
+  a ≤ 50; `verify_subset.py` re-derives those CNFs and checks that they are sub-instances.
 - Session 1 (2026-12-12): `sessions/2026-12-12-sat-reproduce-and-forcing-sets.md`.
+- Session 2 (2026-12-13): `sessions/2026-12-13-subset-sat-a34.md`.
