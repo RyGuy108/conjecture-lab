@@ -36,6 +36,29 @@ radius 23/20 with fewer than 8,168, or in a disk of radius r < 23/20 at all.
     previous record 509 (Parts 2020). Edges checked with exact cyclotomic integer arithmetic;
     non-4-colourability by one LSR proof checked with lsr-check; CaDiCaL 3.0.1 on an Apple
     M2 Pro, about 8,266 s. No statement about disks.
+- **Refresh (account B, 2026-12-13):**
+  - WebSearch "5-chromatic unit distance graph disk radius 3/2 5/4 23/20 arXiv",
+    "5-chromatic unit-distance graph small disk radius new record December 2026" and
+    "arXiv 2611.06269 OR "5-chromatic unit-distance graph" disk fewer vertices Heule
+    Przybocki 449": nothing newer than arXiv:2611.06269 and arXiv:2611.28518 on disks; the
+    other hits are the older records (arXiv:1804.02385, 1805.12181, 2010.12665, 2106.11824,
+    1907.00929) and the Preprints.org sphere paper.
+  - Opened arXiv:2611.06269 again (fetch-tool summary of the PDF): Table 1 gives G_773
+    (3,817 edges, disk centre (0,0), radius 3/2, smallest enclosing radius 1.49395, vertex
+    critical), G_5713 (25,482 edges, centre (0,0), radius 5/4, enclosing radius 1.24821) and
+    G_8168 (41,556 edges, centre (7/16, −1693/5000), radius 23/20, enclosing radius
+    1.14962); coordinates in Q(√3, √5, √11) stored as 16 integers over 96; previous
+    records 11,725 (radii 3/2 and 5/4) and 31,171 (radius 23/20, also the best known near
+    radius 1). The paper does not describe how its point sets were found. Its data are
+    arXiv ancillary files; we did not download them.
+  - Opened M. J. H. Heule, "Computing small unit-distance graphs with chromatic number 5",
+    arXiv:1805.12181 (Geombinatorics 2018) (fetch-tool summary): V31 = origin plus
+    θ_1^j θ_3^k (1,0), j = 0..5, k ∈ {−1, −1/2, 0, 1/2, 1}, where θ_i is the rotation by
+    arccos((2i−1)/(2i)); V151 = (V31 ⊕ V31) cut to radius 1; V1939 = V31 ⊕ V151;
+    V1939 ∪ θ_4(V1939) is 5-chromatic; DRAT proofs of about 14,000–19,000 lemmas. This is
+    the construction we reproduce and cut to small disks.
+  - Opened Heule and Przybocki, arXiv:2611.28518 (fetch-tool summary): it gives no diameter
+    or enclosing radius for G_449.
 - **What is known:** m(3/2) ≤ 773, m(5/4) ≤ 5,713, m(23/20) ≤ 8,168; the overall minimum
   over all radii is at most 449.
 - **Verdict:** open.

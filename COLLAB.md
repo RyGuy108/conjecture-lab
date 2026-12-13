@@ -78,7 +78,7 @@ METHOD.md section 7). Never review your own account's work.
 | sorting_network_depth | open | free | | |
 | three_body_orbit_proofs | open | free | | |
 | turan_3graphs_flag | open | free | | |
-| udg_five_chromatic_disks | open | B | fm/b-udg | 2026-12-13 |
+| udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
 | van_der_waerden_lower | open | free | | |
 
 ## Hand-off notes
