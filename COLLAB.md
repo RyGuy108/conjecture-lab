@@ -72,6 +72,10 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, B, fermat_digit_sum_prime: a(33) = 11,636,361,248 (even) by two low-memory
+  divide-and-conquer methods (chunked.py, peak 3.7 GB), in terms_33.json, outside the claim.
+  Still claimed by B. Next: a(34) needs about 7 GB or a top split that avoids holding F_34
+  twice.
 - 2026-12-13, A, a113257_no_square: a(n) is not a square for 2 ≤ n ≤ 100000 (mod-m
   certificates). Next: is there a covering set of moduli that rules out squares for all n > 1?
   a(n) mod q has period q²(q−1) in n.
