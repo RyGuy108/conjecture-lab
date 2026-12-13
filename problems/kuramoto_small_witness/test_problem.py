@@ -31,3 +31,23 @@ def test_search_float_margins_match_record() -> None:
 
 def test_small_exhaustive_has_no_two_thirds_witness_below_n22() -> None:
     assert search.exhaustive(22, Fraction(2, 3)) is None
+
+
+def test_knapsack_bound_rules_out_six_to_eight_classes_at_17_25() -> None:
+    for k in (6, 7, 8):
+        assert 1 - search.beta(k) / k < 0.676 < 0.68
+    assert max(1 - search.beta(k) / k for k in range(5, 200) if k != 4) < Fraction(11, 16)
+
+
+def test_cayley_exact_none_below_44_at_two_thirds() -> None:
+    for N in range(4, 44):
+        Dmax = -int(-(1 - Fraction(2, 3)) * (N - 1) // 1) - 1
+        for ns in search.groups(N):
+            for chi, data in search.chis(ns):
+                if (N / data[1]) * search.beta(data[1]) <= Dmax + 1e-9:
+                    assert search.cay_exact(data, Dmax) is None
+
+
+def test_cayley_greedy_finds_n195() -> None:
+    best = search.cay_greedy(search.cay_setup([195], (15,)), restarts=20)
+    assert best is not None and best[0] == 62
