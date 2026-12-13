@@ -57,7 +57,7 @@ METHOD.md section 7). Never review your own account's work.
 
 | Problem | Status | Claimed by | Branch | Since |
 | --- | --- | --- | --- | --- |
-| a067599_fixed_point | open | B | fm/b-formal-conj | 2026-12-13 |
+| a067599_fixed_point | partial | B | fm/b-formal-conj | 2026-12-13 |
 | a113257_no_square | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
