@@ -60,10 +60,10 @@ METHOD.md section 7). Never review your own account's work.
 | a113257_no_square | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
-| fermat_digit_sum_prime | partial | free | | |
+| fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| rado_three_colour_b11 | partial | free | | |
+| rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 
@@ -78,6 +78,14 @@ problem's RESULT.md and sessions/.
   arXiv:2612.00585, per OEIS A399138; paper not read). Worked in parallel with account A's
   round and complements it (A: a(12) ≥ 179, a(13) ≥ 205); B's sets are in data/tabu_*.txt.
   Problem left free. Next: other subgroups of the order-48 cube group, one-out-two-in moves.
+- 2026-12-13, B, fermat_digit_sum_prime: a(33) = 11,636,361,248 (even) by two low-memory
+  divide-and-conquer methods (chunked.py, peak 3.7 GB), in terms_33.json, outside the claim.
+  Still claimed by B. Next: a(34) needs about 7 GB or a top split that avoids holding F_34
+  twice.
+- 2026-12-13, B, rado_three_colour_b11: R3(a) = N(a) for 34 <= a <= 50 (a != 44) as
+  computational evidence: the instance on S = {1} u {x = 1 mod a or 11 | x} (4,853 integers at
+  a = 34) is UNSAT, LRAT checked only by check_lrat.py (drat-trim not available). Still claimed
+  by B. Next: drat-trim on the regenerated proofs; a > 50 needs a C generator.
 - 2026-12-13, A, a113257_no_square: no square for 2 ≤ n ≤ 10^10 by a periodic sieve (moduli
   64, 729, 25, 49, primes 11..131). True periods are small (9, 50, 147 for q = 3, 5, 7). A full
   covering looks implausible: survivor counts match independent kill rates. Next: a sublinear

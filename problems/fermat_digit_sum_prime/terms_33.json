@@ -1,0 +1,166 @@
+{
+ "sequence": "A108301",
+ "note": "a(33) is not re-checked by verify.py (CPython str of F_33 needs about 10 GB). It was computed by chunked.py with two gmpy2-based methods (A: divmod by 10^(2^j), GMP leaves; B: divmod by 5^k after a shift, CPython int -> str leaves) that agree on the digit count, digit sum, digit histogram, position-class sums mod 12 and first and last 40 digits, plus exact invariants (class sums vs F_33 mod 10^12-1, last 40 digits vs F_33 mod 10^40, digit count and first 40 digits vs MPFR). Python 3.13, gmpy2 2.3.2, GMP 6.3.0, one core, 4-core cloud VM. Run times are wall-clock seconds rounded to integers.",
+ "terms": [
+  {
+   "n": 33,
+   "digits": 2585827973,
+   "a": 11636361248,
+   "prime": false,
+   "factor": 2
+  }
+ ],
+ "factorization": "2^5 * 79 * 89 * 51719",
+ "runs": [
+  {
+   "digits": 2585827973,
+   "a": 11636361248,
+   "hist": [
+    258579423,
+    258559316,
+    258591392,
+    258591725,
+    258574100,
+    258574017,
+    258591179,
+    258586975,
+    258597025,
+    258582821
+   ],
+   "class12": [
+    969646310,
+    969739428,
+    969715177,
+    969657779,
+    969703151,
+    969751253,
+    969705889,
+    969632012,
+    969743238,
+    969712428,
+    969657110,
+    969697473
+   ],
+   "head": "9630350133920413014213703778052746804221",
+   "tail": "5102244514321620499373822575361336016897",
+   "leaves": 40960,
+   "seconds": 1522,
+   "peak_mib": 3595,
+   "n": 33,
+   "method": "A",
+   "prime": false,
+   "factor": 2,
+   "gmp": "GMP 6.3.0",
+   "gmpy2": "2.3.2",
+   "invariants": {
+    "class12_mod_1e12m1": true,
+    "a_mod_9": true,
+    "a_eq_class_sum": true,
+    "a_eq_hist": true,
+    "digits_eq_hist": true,
+    "tail_mod_1e40": true,
+    "digits_mpfr": true,
+    "head_mpfr": true
+   },
+   "invariants_ok": true,
+   "command": "ulimit -v 5242880; OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /home/claude/tools-venv/bin/python problems/fermat_digit_sum_prime/chunked.py 33 A OUT.jsonl",
+   "date": "2026-12-13"
+  },
+  {
+   "digits": 2585827973,
+   "a": 11636361248,
+   "hist": [
+    258579423,
+    258559316,
+    258591392,
+    258591725,
+    258574100,
+    258574017,
+    258591179,
+    258586975,
+    258597025,
+    258582821
+   ],
+   "class12": [
+    969646310,
+    969739428,
+    969715177,
+    969657779,
+    969703151,
+    969751253,
+    969705889,
+    969632012,
+    969743238,
+    969712428,
+    969657110,
+    969697473
+   ],
+   "head": "9630350133920413014213703778052746804221",
+   "tail": "5102244514321620499373822575361336016897",
+   "leaves": 425984,
+   "seconds": 1698,
+   "peak_mib": 3712,
+   "n": 33,
+   "method": "B",
+   "prime": false,
+   "factor": 2,
+   "gmp": "GMP 6.3.0",
+   "gmpy2": "2.3.2",
+   "invariants": {
+    "class12_mod_1e12m1": true,
+    "a_mod_9": true,
+    "a_eq_class_sum": true,
+    "a_eq_hist": true,
+    "digits_eq_hist": true,
+    "tail_mod_1e40": true,
+    "digits_mpfr": true,
+    "head_mpfr": true
+   },
+   "invariants_ok": true,
+   "command": "ulimit -v 5242880; OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /home/claude/tools-venv/bin/python problems/fermat_digit_sum_prime/chunked.py 33 B OUT.jsonl",
+   "date": "2026-12-13"
+  }
+ ],
+ "validation": [
+  {
+   "n": 31,
+   "method": "A",
+   "digits": 646456994,
+   "a": 2909138567,
+   "invariants_ok": true,
+   "matches_terms_31_32": true,
+   "seconds": 314,
+   "peak_mib": 913
+  },
+  {
+   "n": 31,
+   "method": "B",
+   "digits": 646456994,
+   "a": 2909138567,
+   "invariants_ok": true,
+   "matches_terms_31_32": true,
+   "seconds": 332,
+   "peak_mib": 941
+  },
+  {
+   "n": 32,
+   "method": "A",
+   "digits": 1292913987,
+   "a": 5818129073,
+   "invariants_ok": true,
+   "matches_terms_31_32": true,
+   "seconds": 779,
+   "peak_mib": 1793
+  },
+  {
+   "n": 32,
+   "method": "B",
+   "digits": 1292913987,
+   "a": 5818129073,
+   "invariants_ok": true,
+   "matches_terms_31_32": true,
+   "seconds": 778,
+   "peak_mib": 1865
+  }
+ ]
+}

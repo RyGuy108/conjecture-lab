@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from problems.rado_three_colour_b11 import sat_upper, search, verify
+from problems.rado_three_colour_b11 import sat_upper, search, subset_sat, verify, verify_subset
 
 
 def test_domain_starts_at_17() -> None:
@@ -97,3 +97,69 @@ def test_lrat_checker_accepts_a_refutation(tmp_path: Path) -> None:
 ])
 def test_lrat_checker_rejects_bad_proofs(tmp_path: Path, proof: str) -> None:
     assert _check(tmp_path, proof) != 0
+
+
+# subset_sat.py and verify_subset.py (CNF(S) for a structured subset S; solver runs only at
+# tiny sizes here)
+
+
+@pytest.mark.parametrize("a, n, r", [(17, 400, 1), (18, 500, 3), (23, 700, 1)])
+def test_subset_cnf_is_the_full_cnf_restricted_to_s(a: int, n: int, r: int) -> None:
+    s = [x for x in range(1, n + 1) if x == 1 or x % a == r or x % 11 == 0]
+    full = list(sat_upper.clauses(a, n))
+    var_int = lambda v: (abs(v) - 1) // 3 + 1  # noqa: E731
+    inside = {cl for cl in full if all(var_int(v) in set(s) for v in cl)}
+    sub = list(subset_sat.subset_clauses(a, s))
+    assert len(sub) == len(set(sub)) == len(inside)
+    assert set(sub) == inside
+
+
+def test_structured_subset_matches_verify_subset() -> None:
+    """The generator and verify_subset's own rebuild give the same CNF bytes."""
+    for a in (17, 19):
+        n = subset_sat.conjectured_value(a)
+        s = subset_sat.structured_subset(a)
+        cls = list(subset_sat.subset_clauses(a, s))
+        sha = subset_sat.write_cnf(cls, 3 * s[-1], Path("/dev/null"))
+        assert verify_subset.rebuild(a, n, 1) == (sha, len(cls), len(s))
+
+
+def test_n_is_in_the_residue_class_one() -> None:
+    for a in (17, 34, 35, 36, 50):
+        assert subset_sat.conjectured_value(a) % a == 1
+
+
+def test_solver_lrat_proof_is_checked(tmp_path: Path) -> None:
+    """CaDiCaL's LRAT output through python-sat is accepted by check_lrat.py, and a
+    corrupted copy is rejected."""
+    v = lambda p, h: 3 * p + h + 1  # noqa: E731  (4 pigeons, 3 holes)
+    cls = [tuple(v(p, h) for h in range(3)) for p in range(4)]
+    cls += [(-v(p, h), -v(q, h)) for h in range(3) for p in range(4) for q in range(p)]
+    cnf, proof = tmp_path / "php.cnf", tmp_path / "php.lrat"
+    subset_sat.write_cnf(cls, 12, cnf)
+    assert subset_sat.solve_with_lrat(cls, 12, cnf, proof) is False
+    run = lambda p: subprocess.run([sys.executable, str(CHECKER), str(cnf), str(p)],  # noqa: E731
+                                   capture_output=True).returncode
+    assert run(proof) == 0
+    lines = proof.read_text().splitlines()
+    adds = [i for i, line in enumerate(lines) if line.split()[1] != "d"]
+    broken = lines[:]
+    t = broken[adds[0]].split()
+    z = t.index("0", 1)
+    broken[adds[0]] = " ".join(t[:z + 1] + t[z + 2:])  # drop the first hint
+    (tmp_path / "bad.lrat").write_text("\n".join(broken) + "\n")
+    assert run(tmp_path / "bad.lrat") != 0
+
+
+def test_verify_subset_accepts_recorded_small_runs(tmp_path: Path) -> None:
+    """The full record (about 2.5 minutes) is checked by `conjecture-lab check`; here the
+    runs with a <= 20 only."""
+    record = json.loads(verify_subset.RECORDED.read_text())
+    record["runs"] = [r for r in record["runs"] if r["a"] <= 20]
+    assert record["runs"]
+    small = tmp_path / "small.json"
+    small.write_text(json.dumps(record))
+    assert verify_subset.main([str(small)]) == 0
+    record["runs"][0]["clauses"] += 3
+    small.write_text(json.dumps(record))
+    assert verify_subset.main([str(small)]) == 1
