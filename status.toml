@@ -32,6 +32,12 @@ lean_module = "ConjectureLab.Problems.RadoThreeColourB11"
 challenge = "ConjectureLab/Challenges/RadoThreeColourB11.lean"
 challenge_sha256 = "0cd0c6f50825fac1eb52e54de68c7f21ca8829912ea043044ec16b122062221b"
 
+[problems.ring_loading_beta]
+title = "Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate"
+status = "partial"
+verify = ["verify.py"]
+claim = "Reproduction, not new: beta (C_95) >= 9/8 from Maks23's published m = 14 certificate (Oct 2026), re-checked exactly over all 2^14 choices by verify.py. No instance above 9/8 found (annealing, m <= 20, N <= 48; see RESULT.md)."
+
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"
 status = "open"
