@@ -78,6 +78,12 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, B, ring_loading_beta: nothing above 9/8. LP/MILP ascent from both 9/8
+  certificates with 1-2 extra pairs (912 ascents, m <= 18), basin hopping (m <= 20) and an exact
+  block-move search (~16M evaluations, m <= 22). The certificates are strict local maxima;
+  alpha is invariant under a Mobius rotation of the pairs (now a test). Worked in parallel with
+  account A's lp_ascent.py round and complements its exact B&B boxes; B's scripts are in
+  extra/. Problem left free. Next: global cutting-plane MILP at fixed m = 12..14.
 - 2026-12-13, B, cube_no_three_in_line: own tabu search over symmetry orbits (c3l_ls.c)
   reproduces a(5) = 40, a(6) = 64 and the published bounds for n = 8..11; never above them
   (~70 runs, a dozen symmetry groups). n = 7 best 73; the record is now 74 (Nishida,
