@@ -64,4 +64,6 @@ challenge_sha256 = "4181e97d71dd60dc591b82c151dc6a8c5681822ccf6910ca3406bdc32de3
 
 [problems.sun_primitive_root_cycles]
 title = "Sun's primitive-root cycles in finite fields, finite check"
-status = "open"
+status = "partial"
+claim = "Counterexample to Sun's Conj 3.10 (arXiv:1309.1679, any a0, q > 7): q = 11, a0 = 2 has no cycle (N(2) = N(9) = {3,8}); awaiting review for disproved. All other (q, a0) with 8 <= q <= 500 have cycles, and Conj 3.8 (sums p > 19, differences p > 13) and 3.7(ii) hold for p <= 10^4, thresholds sharp; checked by verify.py. C search (evidence): only (11, 2) fails for q <= 5000; 3.8 holds for p <= 2*10^5, 3.7(ii) for p <= 10^5."
+verify = ["verify.py"]
