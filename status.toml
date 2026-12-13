@@ -60,6 +60,7 @@ verify = ["verify.py"]
 [problems.girth6_four_chromatic]
 title = "Smallest 4-chromatic graph of girth 6"
 status = "open"
+verify = ["verify.py"]
 
 [problems.hankel_square_cube_det]
 title = "Nonzero determinants of square-sum and cube-sum 0/1 Hankel matrices (A228624), finite check"
