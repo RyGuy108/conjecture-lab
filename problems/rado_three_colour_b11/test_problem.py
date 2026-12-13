@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import random
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -152,7 +153,7 @@ def test_solver_lrat_proof_is_checked(tmp_path: Path) -> None:
 
 
 def test_verify_subset_accepts_recorded_small_runs(tmp_path: Path) -> None:
-    """The full record (about 2.5 minutes) is checked by `conjecture-lab check`; here the
+    """The full record (about 3 to 4 minutes) is checked by `conjecture-lab check`; here the
     runs with a <= 20 only."""
     record = json.loads(verify_subset.RECORDED.read_text())
     record["runs"] = [r for r in record["runs"] if r["a"] <= 20]
@@ -163,3 +164,102 @@ def test_verify_subset_accepts_recorded_small_runs(tmp_path: Path) -> None:
     record["runs"][0]["clauses"] += 3
     small.write_text(json.dumps(record))
     assert verify_subset.main([str(small)]) == 1
+
+
+# lrat_check.c (second LRAT checker) and gen_subset.c (C generator for CNF(S)); compiled here
+# with gcc, skipped where no C compiler is available
+
+GCC = shutil.which("gcc") or shutil.which("cc")
+needs_cc = pytest.mark.skipif(GCC is None, reason="no C compiler")
+
+
+def _build(tmp_path: Path, stem: str) -> Path:
+    exe = tmp_path / stem
+    subprocess.run([GCC, "-O2", "-o", str(exe), str(Path(__file__).with_name(f"{stem}.c"))],
+                   check=True)
+    return exe
+
+
+def _check_c(tmp_path: Path, cnf: str, proof: str) -> int:
+    exe = tmp_path / "lrat_check"
+    if not exe.exists():
+        _build(tmp_path, "lrat_check")
+    (tmp_path / "g.cnf").write_text(cnf)
+    (tmp_path / "g.lrat").write_text(proof)
+    return subprocess.run([str(exe), str(tmp_path / "g.cnf"), str(tmp_path / "g.lrat")],
+                          capture_output=True).returncode
+
+
+SQUARE = "p cnf 2 4\n1 2 0\n1 -2 0\n-1 2 0\n-1 -2 0\n"
+CHAIN = "p cnf 3 4\n-1 2 0\n2 3 0\n2 -3 0\n-2 0\n"   # (1) follows by RAT on pivot 1
+
+
+@needs_cc
+@pytest.mark.parametrize("cnf, proof", [
+    (SQUARE, "5 1 0 1 2 0\n6 0 5 3 4 0\n"),
+    (SQUARE, "5 1 0 1 2 0\n5 d 1 2 0\n6 0 5 3 4 0\n"),
+    (CHAIN, "5 1 0 -1 2 3 0\n6 0 4 2 3 0\n"),                       # one RAT group
+    (SQUARE, "5 5 -1 -2 0 0\n6 -5 1 0 -5 0\n7 1 0 1 2 0\n8 0 7 3 4 0\n"),  # fresh pivot, tautology
+])
+def test_c_checker_accepts_good_proofs(tmp_path: Path, cnf: str, proof: str) -> None:
+    assert _check_c(tmp_path, cnf, proof) == 0
+
+
+@needs_cc
+@pytest.mark.parametrize("cnf, proof", [
+    (SQUARE, "5 1 0 1 0\n6 0 5 3 4 0\n"),             # no conflict for clause 5
+    (SQUARE, "5 1 0 1 2 0\n6 0 5 3 0\n"),             # last hint unit, not falsified
+    (SQUARE, "5 1 0 1 2 0\n"),                        # no empty clause
+    (SQUARE, "5 1 0 1 2 0\n5 d 5 0\n6 0 5 3 4 0\n"),  # uses a deleted clause
+    (SQUARE, "5 1 0 1 2 0\n5 0 5 3 4 0\n"),           # id not increasing
+    (SQUARE, "5 1 -1 0 1 0\n6 0 1 2 3 0\n"),          # complementary literals
+    (SQUARE, "5 1 0 1 2 0 7\n6 0 5 3 4 0\n"),         # trailing text
+    (SQUARE, "5 1 0 1 2 0\n6 0 5 9 4 0\n"),           # hint to a clause that does not exist
+    (SQUARE, "5 1 0 1 2 0\n6 0 4 5 3 0\n"),           # hints out of order: 4 not unit yet
+    (SQUARE.replace("4\n", "5\n", 1), "5 1 0 1 2 0\n6 0 5 3 4 0\n"),  # header count wrong
+    (CHAIN, "5 1 0 0\n6 0 4 2 3 0\n"),                # RAT group missing
+    (CHAIN, "5 1 0 -1 2 0\n6 0 4 2 3 0\n"),           # RAT group without conflict
+    (CHAIN, "5 1 0 -2 2 3 0\n6 0 4 2 3 0\n"),         # RAT group for a clause without -1
+    (CHAIN, "5 1 0 -1 2 3 -1 2 3 0\n6 0 4 2 3 0\n"),  # repeated RAT group
+])
+def test_c_checker_rejects_bad_proofs(tmp_path: Path, cnf: str, proof: str) -> None:
+    assert _check_c(tmp_path, cnf, proof) != 0
+
+
+@needs_cc
+def test_c_checker_on_solver_proof(tmp_path: Path) -> None:
+    """CaDiCaL's LRAT through python-sat passes lrat_check.c; corrupted copies do not."""
+    v = lambda p, h: 3 * p + h + 1  # noqa: E731  (4 pigeons, 3 holes)
+    cls = [tuple(v(p, h) for h in range(3)) for p in range(4)]
+    cls += [(-v(p, h), -v(q, h)) for h in range(3) for p in range(4) for q in range(p)]
+    cnf, proof = tmp_path / "php.cnf", tmp_path / "php.lrat"
+    subset_sat.write_cnf(cls, 12, cnf)
+    assert subset_sat.solve_with_lrat(cls, 12, cnf, proof) is False
+    exe = _build(tmp_path, "lrat_check")
+    run = lambda p: subprocess.run([str(exe), str(cnf), str(p)],  # noqa: E731
+                                   capture_output=True).returncode
+    assert run(proof) == 0
+    lines = proof.read_text().splitlines()
+    adds = [i for i, line in enumerate(lines) if line.split()[1] != "d"]
+    t = lines[adds[0]].split()
+    z = t.index("0", 1)
+    for broken_line in (" ".join(t[:z + 1] + t[z + 2:]),     # first hint dropped
+                        " ".join([t[0]] + t[2:]),             # first literal dropped
+                        " ".join([t[0], "0"] + t[z + 1:])):   # empty clause claimed early
+        broken = lines[:]
+        broken[adds[0]] = broken_line
+        (tmp_path / "bad.lrat").write_text("\n".join(broken) + "\n")
+        assert run(tmp_path / "bad.lrat") != 0
+
+
+@needs_cc
+@pytest.mark.parametrize("a, r", [(17, 1), (19, 1), (18, 3)])
+def test_c_generator_matches_python(tmp_path: Path, a: int, r: int) -> None:
+    exe = _build(tmp_path, "gen_subset")
+    out = subprocess.run([str(exe), str(a), str(tmp_path / "c.cnf"), str(r)],
+                         capture_output=True, text=True, check=True).stdout.split()
+    s = subset_sat.structured_subset(a, r)
+    cls = list(subset_sat.subset_clauses(a, s))
+    subset_sat.write_cnf(cls, 3 * s[-1], tmp_path / "py.cnf")
+    assert (tmp_path / "c.cnf").read_bytes() == (tmp_path / "py.cnf").read_bytes()
+    assert list(map(int, out)) == [len(s), len(cls)]
