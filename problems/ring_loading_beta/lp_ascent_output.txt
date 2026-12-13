@@ -1,0 +1,40 @@
+B&B m=14 extra_at=[] r=0.02 rn=0: best=1.125000000 nodes=111 EXHAUSTED 0.5s
+B&B m=14 extra_at=[] r=0.05 rn=0: best=1.125000000 nodes=7395 EXHAUSTED 10.1s
+B&B m=15 extra_at=[0] r=0.03 rn=0.25: best=1.125000000 nodes=2746 EXHAUSTED 5.4s
+B&B m=15 extra_at=[1] r=0.03 rn=0.25: best=1.125000000 nodes=1991 EXHAUSTED 3.8s
+B&B m=15 extra_at=[2] r=0.03 rn=0.25: best=1.125000000 nodes=2431 EXHAUSTED 4.0s
+B&B m=15 extra_at=[3] r=0.03 rn=0.25: best=1.125000000 nodes=1264 EXHAUSTED 2.1s
+B&B m=15 extra_at=[4] r=0.03 rn=0.25: best=1.125000000 nodes=1457 EXHAUSTED 2.4s
+B&B m=15 extra_at=[5] r=0.03 rn=0.25: best=1.125000000 nodes=2189 EXHAUSTED 3.0s
+B&B m=15 extra_at=[6] r=0.03 rn=0.25: best=1.125000000 nodes=3838 EXHAUSTED 5.1s
+B&B m=15 extra_at=[7] r=0.03 rn=0.25: best=1.125000000 nodes=4601 EXHAUSTED 7.1s
+B&B m=15 extra_at=[8] r=0.03 rn=0.25: best=1.125000000 nodes=3455 EXHAUSTED 5.4s
+B&B m=15 extra_at=[9] r=0.03 rn=0.25: best=1.125000000 nodes=2802 EXHAUSTED 4.6s
+B&B m=15 extra_at=[10] r=0.03 rn=0.25: best=1.125000000 nodes=2931 EXHAUSTED 5.7s
+B&B m=15 extra_at=[11] r=0.03 rn=0.25: best=1.125000000 nodes=3526 EXHAUSTED 7.4s
+B&B m=15 extra_at=[12] r=0.03 rn=0.25: best=1.125000000 nodes=3413 EXHAUSTED 6.7s
+B&B m=15 extra_at=[13] r=0.03 rn=0.25: best=1.125000000 nodes=1776 EXHAUSTED 3.2s
+B&B m=15 extra_at=[14] r=0.03 rn=0.25: best=1.125000000 nodes=3690 EXHAUSTED 5.2s
+B&B m=16 extra_at=[1, 5] r=0.02 rn=0.05: best=1.125000000 nodes=403 EXHAUSTED 2.4s
+B&B m=16 extra_at=[8, 8] r=0.02 rn=0.05: best=1.125000000 nodes=145 EXHAUSTED 1.3s
+B&B m=16 extra_at=[10, 13] r=0.02 rn=0.05: best=1.125000000 nodes=925 EXHAUSTED 6.7s
+B&B m=16 extra_at=[1, 14] r=0.02 rn=0.05: best=1.125000000 nodes=572 EXHAUSTED 2.8s
+B&B m=16 extra_at=[3, 14] r=0.02 rn=0.05: best=1.125000000 nodes=389 EXHAUSTED 2.0s
+B&B m=16 extra_at=[9, 9] r=0.02 rn=0.05: best=1.125000000 nodes=505 EXHAUSTED 2.5s
+B&B m=17 extra_at=[6, 8, 12] r=0.02 rn=0.05: best=1.125000000 nodes=451 EXHAUSTED 3.8s
+B&B m=17 extra_at=[8, 9, 13] r=0.02 rn=0.05: best=1.125000000 nodes=1276 EXHAUSTED 15.4s
+B&B m=17 extra_at=[11, 12, 12] r=0.02 rn=0.05: best=1.125000000 nodes=215 EXHAUSTED 3.1s
+B&B m=17 extra_at=[7, 12, 12] r=0.02 rn=0.05: best=1.125000000 nodes=1097 EXHAUSTED 7.0s
+B&B m=18 extra_at=[0, 3, 7, 9] r=0.01 rn=0.02: best=1.125000000 nodes=1106 EXHAUSTED 18.2s
+B&B m=18 extra_at=[1, 1, 4, 9] r=0.01 rn=0.02: best=1.125000000 nodes=128 EXHAUSTED 3.1s
+B&B m=19 extra_at=[0, 1, 7, 13, 13] r=0.01 rn=0.02: best=1.125000000 nodes=474 EXHAUSTED 9.3s
+B&B m=19 extra_at=[5, 7, 10, 10, 14] r=0.01 rn=0.02: best=1.125000000 nodes=2011 EXHAUSTED 49.2s
+B&B m=20 extra_at=[3, 4, 5, 5, 6, 14] r=0.01 rn=0.02: best=1.125000000 nodes=938 EXHAUSTED 40.4s
+B&B m=20 extra_at=[1, 6, 8, 10, 11, 12] r=0.01 rn=0.02: best=1.125000000 nodes=1432 TIMEOUT open_ub=1.125714 60.1s
+ascent m=15: 8 random restarts, best alpha=1.115384615 2.7s
+ascent m=16: 8 random restarts, best alpha=1.092391304 3.8s
+ascent m=17: 8 random restarts, best alpha=1.071428571 6.6s
+ascent m=18: 8 random restarts, best alpha=1.000000000 10.8s
+ascent m=19: 8 random restarts, best alpha=1.000000000 26.7s
+ascent m=20: 8 random restarts, best alpha=1.000000000 40.4s
+instances above 9/8 + 1e-07: 0
