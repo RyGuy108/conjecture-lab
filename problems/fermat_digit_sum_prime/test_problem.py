@@ -57,6 +57,23 @@ def test_chunked_methods_match_recorded_values() -> None:
             assert all(chunked.invariants(n, r).values()), (n, method)
 
 
+def test_chunked_split_mode_matches_recorded_values(tmp_path: Path) -> None:
+    """chunked.py's split mode (used for a(34): F_n is never built; the high part comes from a
+    long division of 2^(2^n - k) by 5^k, the low part from its remainder) reproduces
+    result.json for n = 23..25 with both methods and passes the exact invariants."""
+    pytest.importorskip("gmpy2")
+    pytest.importorskip("numpy")
+    from problems.fermat_digit_sum_prime import chunked
+
+    rec = {t["n"]: t for t in json.loads((HERE / "result.json").read_text())["terms"]}
+    for n in range(23, 26):
+        for meth in ("A", "B"):
+            r = chunked.method_split(n, meth, tmp_path)
+            assert (r["digits"], r["a"]) == (rec[n]["digits"], rec[n]["a"]), (n, meth)
+            assert all(chunked.invariants(n, r).values()), (n, meth)
+            assert 0 < r["split"]["split_k"] < r["digits"]
+
+
 def test_terms_33_record_is_consistent() -> None:
     """terms_33.json (a(33) from chunked.py, methods A and B): exact stdlib re-check of what
     can be re-checked cheaply. The two methods agree on every statistic; the position-class
@@ -86,3 +103,46 @@ def test_terms_33_record_is_consistent() -> None:
     assert r["head"][0] != "0" and len(r["head"]) == 40
     a, f = t["a"], t["factor"]
     assert t["prime"] is False and 1 < f < a and a % f == 0
+
+
+def test_terms_34_record_is_consistent() -> None:
+    """terms_34.json (a(34) from chunked.py's split mode, methods A and B, which never build
+    F_34): the same exact stdlib re-check as for a(33). Both runs agree on every statistic;
+    the position-class digit sums reproduce F_34 mod 10^12 - 1 (hence a(34) mod 9); the last
+    40 digits equal F_34 mod 10^40; the histogram gives the digit count and the digit sum;
+    the split point k and both parts are consistent; the factor decides primality."""
+    path = HERE / "terms_34.json"
+    if not path.exists():
+        pytest.skip("terms_34.json not recorded")
+    data = json.loads(path.read_text())
+    (t,) = data["terms"]
+    n = t["n"]
+    assert n == 34
+    N = 1 << n
+    runs = data["runs"]
+    assert {r["method"] for r in runs} == {"A-split", "B-split"}
+    keys = ("digits", "a", "hist", "class12", "head", "tail")
+    for r in runs:
+        assert r["n"] == n
+        assert all(r[k] == runs[0][k] for k in keys)
+        assert all(r["invariants"].values())
+        assert 0 < r["split"]["split_k"] < r["digits"]
+    assert runs[0]["split"]["split_k"] != runs[1]["split"]["split_k"]
+    r = runs[0]
+    assert (t["digits"], t["a"]) == (r["digits"], r["a"])
+    assert sum(r["hist"]) == r["digits"]
+    assert sum(d * c for d, c in enumerate(r["hist"])) == r["a"] == sum(r["class12"])
+    m = 10**12 - 1
+    assert sum(c * 10**k for k, c in enumerate(r["class12"])) % m == (pow(2, N, m) + 1) % m
+    assert r["a"] % 9 == (pow(2, N, 9) + 1) % 9
+    assert r["tail"] == str(pow(2, N, 10**40) + 1).zfill(40)
+    assert r["head"][0] != "0" and len(r["head"]) == 40
+    # digit count: 10^(D-1) <= 2^N < 10^D, i.e. D - 1 = floor(N log10 2), checked exactly
+    # with integer bounds on log10 2 to 30 digits (N * error < 1e-19, far from an integer)
+    lo, hi = 301029995663981195213738894724, 301029995663981195213738894725  # 10^30 log10 2
+    assert N * lo // 10**30 == N * hi // 10**30 == r["digits"] - 1
+    a, f = t["a"], t["factor"]
+    if t["prime"]:
+        assert f == a and all(a % p for p in range(2, 10**6) if p * p <= a)
+    else:
+        assert 1 < f < a and a % f == 0

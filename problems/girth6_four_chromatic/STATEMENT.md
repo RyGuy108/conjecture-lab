@@ -21,6 +21,14 @@ number of vertices of a graph with girth at least 6 and chromatic number at leas
     arXiv:1707.07581, arXiv:1805.06713 and arXiv:2608.23652.
   - WebSearch "smallest 4-chromatic graph girth six 63 vertices new 2026": found only
     arXiv:2608.23652 and older work; no later improvement.
+  - Refresh (2026-12-13, second pass, account B), WebSearch "smallest 4-chromatic graph girth 6
+    n_6(4) upper bound", "Rampone \"4-chromatic\" \"girth six\" semiregular cyclic
+    automorphism 64 vertices" and "\"girth 6\" OR \"girth six\" 4-chromatic graph \"63
+    vertices\" OR \"n_6(4)\" 2026": found arXiv:2608.23652, arXiv:1805.06713,
+    arXiv:1707.07581 and two unrelated 2025-2026 papers (opened: arXiv:2606.18462, A. Ferudun,
+    on 4-vertex-critical 6-regular graphs; arXiv:2506.20003, Araujo-Pardo and Mendoza-Cadena,
+    mixed cages of girth 6). Neither bounds n_6(4). Nothing newer than arXiv:2608.23652 on
+    n_6(4).
 - **Sources opened (read 2026-12-13, through a fetch tool's summary):**
   - G. Rampone (ETH Zurich), arXiv:2608.23652, Aug 2026. Bounds 29 ≤ n_6(4) ≤ 64, from
     26 ≤ n_6(4) ≤ 66 (Exoo and Goedgebeur 2019). Upper bound: a 64-vertex, 152-edge graph
@@ -29,6 +37,19 @@ number of vertices of a graph with girth at least 6 and chromatic number at leas
     checker for a 219,532-node refutation. Lower bound: exhaustive SAT modulo symmetries with
     co-certificate learning over 4-critical graphs, orders 14 to 28, about 113 single-core
     hours on consumer hardware (order 28 about 361,700 s on an Apple M4).
+  - Second reading of arXiv:2608.23652 (2026-12-13, fetch summary), for the search details:
+    G64 is given by 20 edge-orbit representatives under v -> v + 8 (mod 64) (Table 1), with
+    degrees 48 x 5 and 16 x 4, and is vertex- and edge-critical (Prop. 3). The sampler draws
+    maximal girth->=6 sets of edge orbits under a per-class degree cap, filters by an edge
+    bound, screens with randomized DSATUR and tabu colouring and decides survivors exactly
+    (backtracking, CaDiCaL). Reported: 5,828,084 candidates in about 6.2 CPU-hours over
+    buckets 54 <= rs <= 65; over 25 million randomized candidates for 54 <= n <= 63, about
+    10^4 resisting heuristics, all 3-colourable; positive control (Z_11, 6) at n = 66 found a
+    witness in seven minutes; (Z_21, 3) at 63 and (D_15, 2) at 60 provably empty; types with
+    r in {2, 3} orbits exhausted up to 63; deleting up to two vertices of G64 and adding
+    girth-preserving edges, or identifying two vertices, gives no 4-chromatic graph below 64;
+    searches warm-started from mutilated copies of both known witnesses at n = 60, 62, 63
+    found only 3-colourable graphs.
 - **What is known:** 29 ≤ n_6(4) ≤ 64. The paper leaves open: the semiregular types (Z_9, 7)
   and (Z_3^2, 7) at 63 vertices (undecided after about 7.4 and 2.6 million candidates); the
   types (Z_7, 9) and (Z_3, 21) at 63 (not attempted); order 29 for the lower bound
