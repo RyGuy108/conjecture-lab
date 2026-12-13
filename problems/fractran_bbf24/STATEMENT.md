@@ -43,6 +43,13 @@ Secondary: note whether any of the 13 BBf(23) holdouts (`sz23_13.txt`) is tracta
   RESULT.md). `holdout/sz23_13_unofficial.txt` (linked from the wiki) now returns 404; the
   holdout README says it was renamed to `sz23_13.txt` on 16 Oct 2026. GitHub API access to
   the repo is not enabled in this session, so commit dates were not checked.
+  Refresh (2026-12-13, before the status change): re-downloaded `holdout/README.md` and
+  `holdout/sz24_2117.txt` (raw.githubusercontent.com) to
+  `/home/claude/dl-fractran_bbf24/refresh-2026-12-13/`. The list sha256 is unchanged
+  (9c001dec...), it still has 2117 lines, and P is line 328. The README's newest size-24
+  entry is still Nov 6, 2026. Web search `Fractran "14/15, 1/66, 9/2, 121/3, 5/7, 10/11"`
+  returned only general Fractran pages (wiki Fractran and Fenrir pages, Wikipedia,
+  MathWorld, esolangs, arXiv 0903.4366), none treating this program.
 - **Sources (opened 2026-12-12):** bbchallenge wiki, "BBf" and "Fractran"; int-y1 (Jason
   Yuen), BBFractran repository, `holdout/README.md` and the list files above.
 - **What is known:** BBf(21) = 31,957,632 (all holdouts proved, Lean, Mar 2026). BBf(22)
