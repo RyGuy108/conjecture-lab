@@ -20,6 +20,16 @@ Checks (exact integer/Fraction arithmetic only):
      Every lambda(p,r), (p,r) != (0,0), gets a rigorous positive lower bound from fixed-point
      cosine enclosures with explicit error bounds. The trivial character gives the rotation
      kernel span(1). Hence H >= 0 with kernel exactly span(1).
+
+Second spec kind (Cayley graph on a finite abelian group, few phase classes), integers only:
+  group [n_1..n_r] (A = Z_n1 x ... x Z_nr), chi [a_1..a_r], conn (list of elements of A),
+  threshold {num, den}. G = Cay(A, conn): x ~ y iff y - x in conn. Phases
+  theta_x = 2 pi sum_i a_i x_i / n_i (a homomorphism A -> R/2piZ; its order is the number of
+  phase classes). Same checks: conn symmetric without 0, graph rebuilt, mu > r exactly,
+  torque 0 by pairing g with -g (sin odd), nontrivial phases, and every nontrivial character
+  psi_p(x) = exp(2 pi i sum p_i x_i/n_i) of A gives a Hessian eigenvalue
+  sum_{g in conn} cos(theta_g) (1 - cos(2 pi sum p_i g_i/n_i)) certified > 0 by the same
+  fixed-point cosine enclosures (table of L-th roots, L = lcm(n_i)).
 """
 
 from __future__ import annotations
@@ -27,6 +37,7 @@ from __future__ import annotations
 import json
 import sys
 from fractions import Fraction
+from math import gcd
 from pathlib import Path
 
 RECORDED = Path(__file__).with_name("result.json")
@@ -189,6 +200,107 @@ def check(spec: dict) -> int:
     return 0
 
 
+def check_cayley(spec: dict) -> int:
+    for key in ("group", "chi", "conn", "threshold"):
+        if key not in spec:
+            return fail(f"missing {key}")
+    ns, chi, conn = spec["group"], spec["chi"], spec["conn"]
+    if not ns or not all(type(v) is int and v >= 2 for v in ns):
+        return fail("group must be a list of integers >= 2")
+    r_ = len(ns)
+    if len(chi) != r_ or not all(type(v) is int for v in chi):
+        return fail("chi must hold one integer per factor")
+    if not all(isinstance(g, list) and len(g) == r_ and all(type(v) is int for v in g) for g in conn):
+        return fail("conn must hold integer vectors of the group's rank")
+    num, den = spec["threshold"]["num"], spec["threshold"]["den"]
+    if not (type(num) is int and type(den) is int and den > 0):
+        return fail("bad threshold")
+    r = Fraction(num, den)
+    L = 1
+    for n in ns:
+        L = L * n // gcd(L, n)
+    w = [L // n for n in ns]
+    elts = [()]
+    for n in ns:
+        elts = [e + (v,) for e in elts for v in range(n)]
+    N = len(elts)
+    norm = lambda g: tuple(v % n for v, n in zip(g, ns))  # noqa: E731
+    add = lambda x, g: tuple((a + b) % n for a, b, n in zip(x, g, ns))  # noqa: E731
+    neg = lambda g: tuple((-a) % n for a, n in zip(g, ns))  # noqa: E731
+    C = [norm(g) for g in conn]
+    Cset = set(C)
+    if len(Cset) != len(C):
+        return fail("conn has repeated elements")
+    zero = tuple(0 for _ in ns)
+    if zero in Cset:
+        return fail("0 in conn (loop)")
+    if any(neg(g) not in Cset for g in Cset):
+        return fail("conn is not symmetric, G would not be undirected")
+    phase = lambda x: sum(a * v * wi for a, v, wi in zip(chi, x, w)) % L  # noqa: E731  (theta = 2 pi phase / L)
+    # 1. rebuild the graph explicitly
+    pos = {x: i for i, x in enumerate(elts)}
+    adj = [set() for _ in range(N)]
+    for x in elts:
+        for g in Cset:
+            adj[pos[x]].add(pos[add(x, g)])
+    for u in range(N):
+        if u in adj[u]:
+            return fail("loop")
+        for v in adj[u]:
+            if u not in adj[v]:
+                return fail("asymmetric adjacency")
+    # 2. mu
+    delta = min(len(a) for a in adj)
+    mu = Fraction(delta, N - 1)
+    if not mu > r:
+        return fail(f"mu = {delta}/{N - 1} is not > {r}")
+    # 3. exact equilibrium: at each vertex group neighbours by phase difference d (mod L);
+    #    sin(2 pi d / L) is odd in d, so equal counts of d and -d give torque exactly 0
+    for x in elts:
+        cnt: dict[int, int] = {}
+        px = phase(x)
+        for v in adj[pos[x]]:
+            d = (phase(elts[v]) - px) % L
+            cnt[d] = cnt.get(d, 0) + 1
+        for d, k in cnt.items():
+            if (2 * d) % L == 0:
+                continue  # sin(0) = sin(pi) = 0
+            if cnt.get((-d) % L, 0) != k:
+                return fail(f"torque at vertex {x} not balanced (phase offset {d}/{L})")
+    # 4. not synchronized
+    if all(phase(x) == 0 for x in elts):
+        return fail("all phases equal: synchronized state")
+    k_classes = len({phase(x) for x in elts})
+    # 5. strict stability via characters of A
+    cosv = cos_table(L)
+    worst = None
+    for p in elts:
+        if p == zero:
+            continue
+        lo = Fraction(0)
+        for g in C:
+            clo, chi_ = cosv[phase(g)]
+            ylo, yhi = cosv[sum(a * b * wi for a, b, wi in zip(p, g, w)) % L]
+            a_lo, a_hi = 1 - yhi, 1 - ylo
+            lo += min(clo * a_lo, clo * a_hi, chi_ * a_lo, chi_ * a_hi)
+        if not lo > 0:
+            return fail(f"eigenvalue for character {p} not certified positive (lower bound {lo.numerator * 10**9 // lo.denominator}e-9)")
+        if worst is None or lo < worst:
+            worst = lo
+    print(
+        f"OK: Cayley graph on Z_{' x Z_'.join(map(str, ns))}, N={N}, {k_classes} phase classes, delta={delta}, "
+        f"mu={delta}/{N - 1} > {r}; exact equilibrium; nonsynchronous; "
+        f"min nontrivial Hessian eigenvalue >= {worst.numerator * 10**6 // worst.denominator}e-6"
+    )
+    return 0
+
+
+def check_any(spec: dict) -> int:
+    if not isinstance(spec, dict):
+        return fail("spec must be an object")
+    return check_cayley(spec) if "group" in spec else check(spec)
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     path = Path(args[0]) if args else RECORDED
@@ -199,9 +311,9 @@ def main(argv: list[str] | None = None) -> int:
     if isinstance(spec, dict) and "witnesses" in spec:
         rc = 0
         for w in spec["witnesses"]:
-            rc |= check(w)
+            rc |= check_any(w)
         return rc
-    return check(spec)
+    return check_any(spec)
 
 
 if __name__ == "__main__":
