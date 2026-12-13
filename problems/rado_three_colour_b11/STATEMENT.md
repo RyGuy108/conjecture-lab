@@ -40,6 +40,27 @@ where `i : Fin n` stands for the integer i + 1.
   Y. Song, Y. Mao, "On two conjectures for generalized off-diagonal Schur numbers",
   arXiv:2604.11030 (opened 2026-12-13; Schur numbers, not this equation). Nothing found
   that gives R3(a) for b = 11 and a >= 31.
+- **Searches (second refresh, 2026-12-13, before extending the record past a = 50):** web
+  search for "three-colour Rado number ax+11y=11z upper bound", "\"Rado numbers\"
+  \"a^3+a^2+\" three colors conjecture b=11 proof 2026", "parametric Rado numbers three
+  colors Lean 4 ax+by=bz Uyar b >= 11" and "LRAT proof checker independent verification Rado
+  number SAT 2026". Only the sources already listed came up (arXiv:2505.12085, 2611.01714,
+  2603.18179, 2210.03262, the Zaman-Bright report, and older two-colour papers); nothing gives
+  R3(a) at b = 11 for a >= 31 or proves the upper bound. The arXiv abstract page of
+  2505.12085 (opened 2026-12-13) still shows v3 of 2025-10-26 and names the first author
+  Tanbir Ahmed (the line above abbreviates the first author as "A. Ahmed"; the arXiv page
+  is the authority). For the second proof checker the LRAT format was taken from
+  L. Cruz-Filipe, M. Heule, W. Hunt, M. Kaufmann, P. Schneider-Kamp, "Efficient Certified
+  RAT Verification" (venue and year not shown in the text read), https://www.cs.utexas.edu/~marijn/publications/lrat.pdf,
+  opened 2026-12-13 (format description only).
+- **Prior art found later (2026-12-13), unreviewed:** another account-B agent, while
+  screening Conjecture 1.1 of arXiv:2505.12085 for a different problem, found a December 2026
+  preprint by GitHub user arihantlodha-cmd (repository `rado-azb-conjecture`; Zenodo
+  doi:10.5281/zenodo.25131076) that claims a proof of Conjecture 1.1 for every b ≥ 3: a Lean
+  lower bound, Lean-checked LRAT upper bounds for 741 pairs with 4 ≤ a ≤ 64, and a paper
+  proof for a ≥ 65. Only its README was read, by that agent; it was not opened for this
+  record, and it is unreviewed. If it holds, the b = 11 values here for a ≤ 64 are
+  reproductions, not new, and the full claim of this problem is already proved there.
 - **Sources:**
   - A. Ahmed, L. Zaman, C. Bright, arXiv:2505.12085 (v3, 2025-10-26; SC² 2025,
     CEUR-WS Vol. 4116). Opened on 2026-12-12 (the HTML version, read up to Section 2; the
@@ -69,7 +90,9 @@ where `i : Fin n` stands for the integer i + 1.
     b from 3 to 10 and every a, and "remains open for b ≥ 11". Unreviewed and unread here.
 - **Verdict:** open at b = 11 as far as these searches show. This problem asks for the
   upper bound R3(a) ≤ a³ + a² + 23a + 1 for every admissible a. A proof for b ≤ 10 may
-  already exist, so the same method could reach b = 11 soon, here or elsewhere.
+  already exist, so the same method could reach b = 11 soon, here or elsewhere. An
+  unreviewed December 2026 preprint claims the whole conjecture for b ≥ 3 (entry dated
+  2026-12-13 above); not checked here.
 
 ## Target screen
 
@@ -101,5 +124,9 @@ where `i : Fin n` stands for the integer i + 1.
 - `subset_sat.py` (2026-12-13) refutes the instance restricted to S(a) = {1} ∪ {x ≤ N(a) :
   x ≡ 1 (mod a) or 11 | x}, which is enough for the upper bound and small enough for
   a ≤ 50; `verify_subset.py` re-derives those CNFs and checks that they are sub-instances.
+- `lrat_check.c` is a second LRAT checker and `gen_subset.c` a memory-lean C generator for
+  CNF(S(a)) (2026-12-13, later session); `lrat_second_check.json` records both checkers'
+  verdicts on every subset proof.
 - Session 1 (2026-12-12): `sessions/2026-12-12-sat-reproduce-and-forcing-sets.md`.
 - Session 2 (2026-12-13): `sessions/2026-12-13-subset-sat-a34.md`.
+- Session 3 (2026-12-13): `sessions/2026-12-13-second-checker-and-larger-a.md`.
