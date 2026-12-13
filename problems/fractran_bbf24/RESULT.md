@@ -5,7 +5,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 ## Outcome
 
 No size-24 holdout was decided; `result.json` has `"decided": []`. Status `partial` for one
-lemma (session 2026-12-13, awaiting review), below.
+lemma (session 2026-12-13, awaiting review), below. The status.toml claim still says
+coverage is prose; since the backward-closure session verify.py checks it (the claim text
+was left unchanged here because changing it needs a regenerated README table).
 
 ### Macro lemma for P = `[14/15, 1/66, 9/2, 121/3, 5/7, 10/11]` (2026-12-13)
 
@@ -25,13 +27,13 @@ trace on symbolic states and proves that at every step the named rule applies an
 earlier rule does not. For a repeated block, it checks this at iteration indices j = 0 and
 j = K-1 with the same witness registers, which covers every j in between because each
 guard is affine in j. It also proves the case's end state (or that no rule applies) and its
-step count as identities of affine forms. Two things are argued in prose only, not by code:
-(1) the induction step for loops: if the block fires at the state v + j·D for every
-0 <= j < K, then K repeats take v to v + K·D. (2) Coverage: every (n,e) lies in some case.
-Write n = 2m (then B = m+1 >= 1, E = e) or n = 2m+1 (O0 if e = 0, else B = m, E = e-1).
-Let R0 = min(⌊B/3⌋, ⌊E/2⌋), b = B-3R0, s = E-2R0. Then b <= 2 or s <= 1, and each such
-(b, s) is exactly one case: b = 0 with s = 0 or s >= 1; b = 1; b = 2 with s = 0 or
-s >= 1; b >= 3 with s = 0 or 1. For E1 and E2, R0 >= 1 because B >= 1.
+step count as identities of affine forms. **Coverage** (checked since 2026-12-13,
+`check_cover`): a split tree of N^2 (splits p -> kp+r; p < k or p >= k; p >= q or q > p,
+each exhaustive) has 29 leaves, and verify finds for each leaf a substitution with
+nonnegative coefficients that puts it inside one case. So every (n, e) lies in a checked
+case. `check_halt_line` checks that the halting cases are exactly the line 3e = n+2. Only
+the loop induction step is still prose: if the block fires at v + j·D for every
+0 <= j < K, then K repeats take v to v + K·D.
 
 **Finite cross-checks (verify.py):** direct integer simulation of every case for all
 parameters in 0..4; in the box n, e < 120, each point lies in exactly one case, which
@@ -42,10 +44,37 @@ matches simulation for n, e < 40.
 meets {n ≡ 1 mod 3, 3e = n+2}. That reduces P to an explicit integer map but does not
 decide it. verify.py iterates the case map exactly (unique case at every point, no halting
 case) for 20,000 macro steps. It ends at S(20001, 28813) at step 628,669,494, so **P does not
-halt within its first 628,669,494 steps** (given the prose points (1) and (2)). The earlier
+halt within its first 628,669,494 steps** (given the loop induction step). The earlier
 C run of the same map (`macro257.c`, int64, not re-checked) gives no halt in 10^11 macro
 steps. With the lemma that becomes more than 10^22 steps, because each macro step from S(n,e) takes
 at least 3⌊n/2⌋ + n + 1 steps. That bound rests on the C run.
+
+### Invariant and the Collatz-like form of f (2026-12-13, session backward-closure)
+
+All three facts below are checked by `verify.py` for all (n, e), from the case forms.
+
+- **Mod-7 invariant** (`check_invariant`): every non-halting case maps e ≡ n(n+2) (mod 7)
+  to e' ≡ (n+1)(n+3) (mod 7), and (1,3) satisfies it. So on the orbit of (1,3) a halt needs
+  n ≡ 5 (mod 7); with n ≡ 1 (mod 3) that is n ≡ 19 (mod 21).
+- **Form in d = 3e - n** (`check_d_form`): each non-halting case is either
+  d' = d - n + k with a constant k in {-6, 1, 8, 22} (cases b <= 2, where d >= -2), or
+  d' = -6d - n + 8 (cases b >= 3 and O0, where d <= -1). Halting is d = 2 exactly.
+- **No residue-class certificate for M <= 1000** (`check_obstruction`): for every
+  2 <= M <= 1000 one of the first 20,000 orbit points has 3e - n ≡ 2 (mod M); its class mod M
+  contains a halting point, so no union of classes mod M contains the orbit and misses
+  the halting line. (Exploratory, not committed: with 2·10^5 orbit points this holds for
+  every M <= 20,000 except 13 moduli above 15,000, which look like sampling gaps.)
+
+**Verdict on this holdout: Collatz-like, hard.** With u = d/n, f is close to u -> u - 1
+(u >= 0) and u -> -6u - 1 (u < 0), i.e. an expanding circle map of slope -6 in v = -u
+mod 1, while halting needs the exact hit d = 2 (a window of width about 1/n in u). That
+is the shape of a Collatz-like orbit question: the hit is a pseudo-random event of chance
+about c/n per macro step, whose sum diverges (so it "probviously" halts, at unknown and
+possibly enormous n), and no finite invariant is visible. The mod-7 invariant only thins
+the target. A closed set built from congruences and inequalities would have to separate
+the orbit from the backward tree of the line, whose preimage lines have slopes d/n dense
+in [-1, 5); I found none and stopped, as the brief asks for a Collatz-like map.
+Exploratory orbit count: 47 points with |d - 2| <= 6 in the first 2·10^6 macro steps.
 
 ### Earlier findings (2026-12-12)
 
@@ -81,12 +110,15 @@ What was found (evidence, not a decision):
 
 ## How it was checked
 
-- `python3 problems/fractran_bbf24/verify.py` (1.2 s): holdout list hash; no decided entries;
+- `python3 problems/fractran_bbf24/verify.py` (1.8 s): holdout list hash; no decided entries;
   macro-map agreement for 300 iterations by plain integer Fractran; the macro lemma (symbolic
-  check of 15 cases, finite cross-checks, 20,000-step exact orbit). Controls: 3 good, 13 bad
-  (new bad ones: wrong end, wrong step count, missing case, a loop run one step too far
-  with consistent arithmetic, wrong orbit step count); all are run by test_problem.py.
-- `PYTHONPATH=src python3 -m pytest -q problems/fractran_bbf24` (9 tests, 5 s). The tests
+  check of 15 cases, coverage tree, halting line, mod-7 invariant, d-form, finite
+  cross-checks, 20,000-step exact orbit, residue obstruction for M <= 1000). Controls:
+  3 good, 18 bad (2026-12-13 adds a merged coverage leaf, a non-exhaustive split, a wrong
+  invariant polynomial, wrong halting residues, an overclaimed obstruction modulus); all
+  are run by test_problem.py.
+- `PYTHONPATH=src python3 -m pytest -q problems/fractran_bbf24` (11 tests, 10 s; new: sample points of every coverage
+  leaf lie in a case, mod-7 invariant by brute force on n < 150, e < 450). The tests
   include one that adds one extra iteration to the first loop of every case and checks
   that the symbolic check rejects each one. A 4,000-mutation fuzz of the cases (run by hand,
   not committed) found no mutant that the symbolic check accepted and simulation refuted.
@@ -112,7 +144,11 @@ None. The macro lemma (status `partial`) is awaiting a separate review.
   BBf(23) holdouts: nothing halted, no translated cycler found.
 - Macro map of P to 10^11 iterations: no halt. Pushing further only adds log-scale evidence.
 - 2026-12-13: proving the macro map did not decide P. The lemma only reduces P to the orbit
-  of (1,3) under f, and no invariant of that orbit was looked for in this session.
+  of (1,3) under f.
+- 2026-12-13 (backward-closure): residue-class invariants are ruled out for M <= 1000
+  (checked). The orbit mod 9 misses 11 of 81 classes, but that set is not closed under f
+  on a box, so it depends on the inequality region; I did not build a mixed
+  congruence-and-inequality set. f is Collatz-like (slope -6 branch in d), so I stopped.
 - No non-halting certificate shape was found or tried in code; the 110 exponential growers
   have Collatz-like phase maps (e.g. `[1/15, 2401/3, 27/77, 10/49, 33/2]`: phases
   (a, 1, c, 0/1, 1) with a - c doing a drifting random walk), like the Hydra family.
