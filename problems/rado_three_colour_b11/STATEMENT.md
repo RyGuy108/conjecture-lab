@@ -43,13 +43,20 @@ where `i : Fin n` stands for the integer i + 1.
     Lean 4. Not opened: only a summary on scholarbro.com was read, on 2026-12-12. Not
     peer reviewed. Nothing from it is used here.
   - A. Khamseh, M. H. Safareh, "A 33-polynomial proof of a three-color Rado number
-    formula", arXiv:2611.01714 (2026). Abstract opened on 2026-12-12. It is about
+    formula", arXiv:2611.01714 (2026). Abstract opened on 2026-12-12; the PDF was read by a
+    helper agent the same day (pool of 910 polynomials, case analysis, 33-element subset).
+  - L. Zaman, C. Bright, "Rado Numbers and SAT Solvers" (report,
+    cs.uwaterloo.ca/~cbright/group/lamina-report.pdf) and Chang, De Loera, Wesley,
+    arXiv:2210.03262: the polynomial-pool method. Read by the helper agent on 2026-12-12. It is about
     x + (k − 1)y = z, a different equation, but its method is the model for the first attack.
 - **What is known:**
   - Lower bound, proved for every a in the claim's domain: R3(a) ≥ a³ + a² + 23a + 1
     (Theorem 1.3 of arXiv:2505.12085, any b ≥ 3).
   - Exact values by SAT for b ≤ 15 and a ≤ 30 (arXiv:2505.12085), from which the
-    conjecture was made. At b = 11 that is a = 17, …, 30 without 22.
+    conjecture was made. At b = 11 that is a = 17, …, 30 without 22 (Table 1, read by the
+    helper agent: 5594 at a = 17, …, 28591 at a = 30, all equal to the formula).
+  - arXiv:2505.12085 proves no upper bound by symbolic means; its AutoCase scripts certify
+    lower-bound colourings only (helper agent's reading of the paper and repository).
   - According to the summary of Uyar's preprint, the conjecture is proved there for every
     b from 3 to 10 and every a, and "remains open for b ≥ 11". Unreviewed and unread here.
 - **Verdict:** open at b = 11 as far as these searches show. This problem asks for the
@@ -81,5 +88,6 @@ where `i : Fin n` stands for the integer i + 1.
   code, that no colour class has a solution. That confirms the lower bound for those a and
   that this record reads the equation the way the paper does. It is not progress on the
   upper bound.
-- Next: a work session per METHOD.md, starting with a SAT encoding that reproduces the
-  paper's values at a = 17 and extracts a small unsatisfiable core to guess the polynomials.
+- `sat_upper.py` checks the upper bound at single values of a with SAT, with proofs verified
+  by drat-trim's `lrat-check` (RESULT.md); `forcing_pool.py` searches for polynomial forcing sets.
+- Session 1 (2026-12-12): `sessions/2026-12-12-sat-reproduce-and-forcing-sets.md`.

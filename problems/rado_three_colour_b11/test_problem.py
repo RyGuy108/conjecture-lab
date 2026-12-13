@@ -1,15 +1,18 @@
 """Tests for problems/rado_three_colour_b11: the recorded colourings are the Theorem 1.3
-construction, and verify.py's solution finder agrees with brute force."""
+construction, verify.py's solution finder agrees with brute force, and the SAT encoding
+and LRAT checker behind sat_upper.json are sound on small cases."""
 
 from __future__ import annotations
 
 import json
 import random
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
-from problems.rado_three_colour_b11 import search, verify
+from problems.rado_three_colour_b11 import sat_upper, search, verify
 
 
 def test_domain_starts_at_17() -> None:
@@ -60,3 +63,37 @@ def test_verify_rejects_a_monochromatic_record(tmp_path: Path) -> None:
     bad.write_text(json.dumps({"b": 11, "colors": 3, "colourings": [
         {"a": 17, "n": 5593, "colouring": "".join(text)}]}))
     assert verify.main([str(bad)]) == 1
+
+
+# sat_upper.py and check_lrat.py (the solver itself is not run in CI)
+
+CHECKER = Path(__file__).with_name("check_lrat.py")
+
+
+@pytest.mark.parametrize("a, n", [(12, 60), (17, 200), (23, 300)])
+def test_sat_solutions_match_brute_force(a: int, n: int) -> None:
+    brute = {(x, y, z) for x in range(1, n + 1) for y in range(1, n + 1)
+             for z in range(1, n + 1) if a * x + 11 * y == 11 * z}
+    assert set(sat_upper.solutions(a, n)) == brute
+    assert sat_upper.clause_count(a, n) == len(list(sat_upper.clauses(a, n)))
+
+
+def _check(tmp_path: Path, proof: str) -> int:
+    (tmp_path / "f.cnf").write_text("p cnf 2 4\n1 2 0\n1 -2 0\n-1 2 0\n-1 -2 0\n")
+    (tmp_path / "f.lrat").write_text(proof)
+    return subprocess.run([sys.executable, str(CHECKER), str(tmp_path / "f.cnf"),
+                           str(tmp_path / "f.lrat")], capture_output=True).returncode
+
+
+def test_lrat_checker_accepts_a_refutation(tmp_path: Path) -> None:
+    assert _check(tmp_path, "5 1 0 1 2 0\n6 0 5 3 4 0\n") == 0
+
+
+@pytest.mark.parametrize("proof", [
+    "5 1 0 1 0\n6 0 5 3 4 0\n",        # hint 1 is not unit: 2 is still open
+    "5 1 0 1 2 0\n6 0 5 3 0\n",        # last hint is unit, not falsified
+    "5 1 0 1 2 0\n",                   # no empty clause
+    "5 1 0 1 2 0\n5 d 5 0\n6 0 5 3 4 0\n",  # uses a deleted clause
+])
+def test_lrat_checker_rejects_bad_proofs(tmp_path: Path, proof: str) -> None:
+    assert _check(tmp_path, proof) != 0
