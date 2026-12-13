@@ -24,6 +24,9 @@ README's rules record improvements of a bound, and 9/8 is already the recorded v
   negative entry, float entry) all rejected.
 - `python3 -m pytest -q problems/ring_loading_beta`: also checks the C evaluator in ring_sa.c
   against verify.py's brute force on 60 random instances (m ≤ 10).
+- Local ascent (2026-12-13, numerical evidence only, not checked by verify.py):
+  `python3 problems/ring_loading_beta/lp_ascent.py` (gcc + numpy, one core, about 7 min);
+  output kept in `lp_ascent_output.txt`. Found nothing above 9/8; see Dead ends.
 - Search: `python3 problems/ring_loading_beta/search.py` (gcc, one core, 631 s wall on
   2026-12-12). Prints one line per run; writes `result.json`.
 
@@ -46,5 +49,22 @@ shift between u_i and v_i, swap two pairs; Metropolis; 300,000 steps per run):
   multiplied by 2 per inserted zero pair), 10 drifted down (to 1 or 35/32) under the softmin
   score. No single-pair move of size ≤ 2/N (N = 32, 48) from these instances kept alpha ≥ 9/8
   while lowering the minimizer count, consistent with Maks23's numerical local-optimality note.
-- Not tried: LP/MILP ascent on the continuous (u, v) (done by Maks23 and Nguyen), m > 20,
-  structured families (periodic or palindromic patterns), moves that change several pairs at once.
+- Exact-model branch and bound (lp_ascent.py, 2026-12-13). alpha is a min over z of a max of
+  pieces linear in x = (u, v) with coefficients in {0, +-1}, so max_B alpha over a box B is a
+  disjunctive LP; B&B over (z, piece) choices with lazily generated z, own float simplex,
+  incumbent 9/8, tolerance 1e-7. B = Maks23's m = 14 instance with zero pairs inserted; old
+  pairs within l_inf radius r, new pairs in [0, rn]^2 (u + v <= 1). Exhausted with nothing
+  above 9/8 + 1e-7 (floats, so evidence, not proof):
+  - m = 14: r = 0.02 (matches Maks23's MILP note) and r = 0.05.
+  - m = 15: one extra pair at each of the 15 positions, r = 0.03, rn = 0.25.
+  - m = 16: 6 random position pairs, m = 17: 4 triples (r = 0.02, rn = 0.05);
+    m = 18: 2, m = 19: 2, m = 20: 1 position sets (r = 0.01, rn = 0.02).
+  - Not exhausted: m = 20 at positions [1, 6, 8, 10, 11, 12] (60 s, open bound 1.12571);
+    m = 15 with the new pair over its full range rn = 1 (40 s test, open bound 1.14).
+    Larger boxes blow up: r = 0.1 at m = 14 left the bound open at about 1.31 after 300 s.
+- Trust-region LP ascent (heuristic) from 8 random restarts per m = 15..20 (extra pairs random
+  in the simplex, old pairs moved by up to 0.03): best 1.11538 (m = 15), 1.09239 (m = 16),
+  1.07143 (m = 17), 1 for m = 18..20. The same ascent climbs from the 9/10-scaled certificate
+  back to exactly 9/8 (test), so it works, but random starts fall into lower basins.
+- Not tried: m > 20, structured families (periodic or palindromic patterns), larger exhaustive
+  boxes (need a better LP relaxation than dropping unfixed z, or a MILP solver).
