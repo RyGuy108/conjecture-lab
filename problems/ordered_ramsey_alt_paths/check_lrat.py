@@ -6,6 +6,11 @@ It accepts text LRAT and CaDiCaL's binary LRAT, and only RUP steps (every hint m
 falsified under the negation of the new clause; the last must be falsified). It is ours, not an
 established checker such as drat-trim or cake_lpr, so results it accepts are recorded as
 computational evidence (AGENTS.md, "Solver answers need certificates").
+
+Copied for ordered_ramsey_alt_paths from problems/rado_three_colour_b11/check_lrat.py on branch
+fm/b-rado-a34 (commit 9caae05). One change: the proof is read twice as a stream instead of
+being held in a list, so that proofs of several hundred MB fit in 2.5 GB; the checking logic
+is unchanged.
 """
 import sys
 def binary_proof(path):
@@ -38,10 +43,11 @@ def text_proof(path):
             yield 'a', int(t[0]), [int(x) for x in t[1:z]], [int(x) for x in t[z+1:-1]]
 path = sys.argv[2]
 binary = open(path, 'rb').read(1) in (b'a', b'd')
-proof = list(binary_proof(path) if binary else text_proof(path))
-first = min(p[1] for p in proof if p[0] == 'a')
+def proof_steps():  # streamed twice instead of held in a list (change for this problem, see header)
+    return binary_proof(path) if binary else text_proof(path)
+first = min(p[1] for p in proof_steps() if p[0] == 'a')
 need = set()
-for kind, cid, lits, hints in proof:
+for kind, cid, lits, hints in proof_steps():
     if kind == 'a':
         for h in hints:
             if h < 0: sys.exit("RAT hint not supported")
@@ -53,7 +59,7 @@ for line in open(sys.argv[1], encoding='ascii'):
     if k in need: db[k] = [int(x) for x in line.split()[:-1]]
 assert k == first - 1, (k, first)
 assert need <= db.keys()
-for kind, cid, lits, hints in proof:
+for kind, cid, lits, hints in proof_steps():
     if kind == 'd':
         for c in cid: db.pop(c, None)
         continue
