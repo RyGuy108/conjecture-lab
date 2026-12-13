@@ -17,9 +17,21 @@ Fill in every field before the first search or proof attempt (METHOD.md, "Work i
 
 ## Outcome
 
-<What happened: each result with the command that reproduces it, or why the idea failed.
-Record anything that ruled out a route in RESULT.md under Dead ends as well.>
+No witness. 15 million samples over four non-semiregular cyclic types at n = 63 (Z_7 with
+7 fixed points, fixed-point caps 14 and 21; Z_3 with 3; Z_9 with 9; Z_5 with 3) and 5.5
+million more semiregular samples with per-class caps (3 million on (Z_7, 9), 2.5 million on
+(Z_3, 21)); 139,945 DSATUR-hard graphs in the fixed-point families and 14,223 in the
+per-class runs, all 3-colourable by CaDiCaL. Counts in RESULT.md and
+search_log.json. The fixed-point families give many more DSATUR-hard graphs per sample than
+the semiregular ones but no 4-chromatic one. Hypothesis "fixed points help" not supported.
+
+Reproduce a chunk: `gcc -O2 -o sampler problems/girth6_four_chromatic/sampler.c;
+./sampler 7 8 5 500000 5001 20000 5 0 0 none 7 14 | python
+problems/girth6_four_chromatic/sat_filter.py out.jsonl` (seeds 5001 upward cycle over
+"7 8 5 5 none 7 14", "7 8 5 5 none 7 21", "3 20 5 5 none 3 9", "9 6 5 5 none 9 18",
+"5 12 5 5 none 3 10", "7 9 6 5 perclass 0 0", "3 21 6 5 perclass 0 0").
 
 ## Next question
 
-<One concrete question for the next session, or "none".>
+Is the (Z_7, 9) orbit space at n = 63 small enough for an exhaustive orbit-level SAT search
+with lazy girth clauses and co-certificate learning to finish on one core?

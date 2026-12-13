@@ -17,9 +17,26 @@ Fill in every field before the first search or proof attempt (METHOD.md, "Work i
 
 ## Outcome
 
-<What happened: each result with the command that reproduces it, or why the idea failed.
-Record anything that ruled out a route in RESULT.md under Dead ends as well.>
+No witness. 38 million random maximal edge-orbit sets on (Z_7, 9) and (Z_3, 21) at n = 63
+(degree caps 5, 6 and uniform 4..6, 20 million and 18 million samples; counts in RESULT.md
+and search_log.json); 83,870 resisted DSATUR within 20,000 nodes and CaDiCaL 3-coloured
+every one (colourings checked edge by edge). (Z_3, 21) is almost never hard (40 hard graphs
+in 18 million), so it looks a poor family; (Z_7, 9) is hard far more often but no graph was
+4-chromatic. Pipeline validated on the paper's positive control (Z_11, 6) at n = 66: 33 to
+49 witnesses per 200,000 samples; three proved with LRAT, verify.py accepts them, one is
+recorded in result.json as a method check (not a new bound).
+
+Reproduce one chunk: `python problems/girth6_four_chromatic/search.py sample 7 9 6 1000000
+1002 20000 6` (seeds 1001 to 1038 cycle over the configurations "7 9 5 5", "7 9 6 6",
+"7 9 6 4", "3 21 5 5", "3 21 6 6", "3 21 6 4" as S R CAP MINCAP). The run used an earlier
+build of sampler.c; the committed sampler.c gives byte-identical output for these
+arguments (checked on 30,000 samples).
+
+Also tried briefly and dropped (RESULT.md, Dead ends): a density walk and a hardness walk
+on maximal sets, and delete-and-augment from 66-vertex witnesses.
 
 ## Next question
 
-<One concrete question for the next session, or "none".>
+Do the exhaustive SAT-modulo-orbits searches (one variable per edge orbit, lazy short-cycle
+clauses, co-certificate learning, as in the source paper) settle (Z_7, 9) at n = 63, where
+the orbit count (279 orbits) looks small enough?
