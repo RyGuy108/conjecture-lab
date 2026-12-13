@@ -1,0 +1,99 @@
+{
+ "n": 8,
+ "denominator": 1,
+ "matrix": [
+  [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0
+  ],
+  [
+   1,
+   1,
+   -1,
+   1,
+   1,
+   -1,
+   -1,
+   0
+  ],
+  [
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   1,
+   1,
+   0
+  ],
+  [
+   1,
+   -1,
+   1,
+   1,
+   -1,
+   1,
+   -1,
+   0
+  ],
+  [
+   1,
+   -1,
+   1,
+   -1,
+   1,
+   -1,
+   1,
+   0
+  ],
+  [
+   1,
+   -1,
+   -1,
+   1,
+   -1,
+   -1,
+   1,
+   0
+  ],
+  [
+   1,
+   -1,
+   -1,
+   -1,
+   1,
+   1,
+   -1,
+   0
+  ]
+ ],
+ "disc": [
+  5,
+  1
+ ],
+ "record": {
+  "disc": [
+   5,
+   1
+  ],
+  "n": 8
+ },
+ "compare": "equal",
+ "source": "8 x 8 matrix over {-1,0,1}: rows are the 8 codewords of the [7,4] Hamming code (generator rows 1000110, 0100101, 0010011, 0001111) with first bit 0, written 0 -> +1, 1 -> -1, plus a zero column 8; the construction of [H2026] (Huang et al., arXiv:2610.24944), rebuilt here."
+}

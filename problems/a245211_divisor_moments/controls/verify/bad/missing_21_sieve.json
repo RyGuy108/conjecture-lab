@@ -1,0 +1,33 @@
+{
+ "sieve_N": 1000,
+ "sieve_q1": [],
+ "sieve_q2": [],
+ "sieve_q3": [],
+ "sieve_checksum": 11544226,
+ "tree_max_tau": 16,
+ "omega2_max_tau": 40,
+ "q1_solutions": [
+  [
+   [
+    3,
+    1
+   ],
+   [
+    7,
+    1
+   ]
+  ]
+ ],
+ "c_sieve_runs": [
+  {
+   "lo": 1,
+   "hi": 1000000000,
+   "q1": [
+    21
+   ],
+   "q2": [],
+   "q3": [],
+   "checksum": 4424203678850846755
+  }
+ ]
+}
