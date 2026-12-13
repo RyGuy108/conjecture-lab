@@ -36,8 +36,12 @@ P_7^alt) (>= 22, conjectured 23) and R_ord(K_4, P_8^alt) (>= 26, conjectured 27)
   - WebSearch "ordered Ramsey numbers alternating paths cliques conjecture 2026 SAT Kissat
     follow-up": found arXiv:2611.08375 (follow-up), arXiv:2502.02155 (survey, not opened),
     arXiv:2603.12358 (not opened).
-  - Not searched yet: OEIS, DataCite, GitHub, trackers of machine-found results, the survey
-    arXiv:2502.02155. Do these before the first session.
+  - WebSearch (2026-12-13, second pass) "Bašić Damnjanović Stevanović Stošić small ordered
+    and cyclic Ramsey numbers arXiv 2604.16188": found the source again, arXiv:2611.08375,
+    and two newer follow-ups by overlapping authors, arXiv:2607.06817 and arXiv:2611.26896
+    (both opened, see below); neither gives an ordered value for these pairs.
+  - Not searched: OEIS (no sequence is involved), DataCite, GitHub, trackers of
+    machine-found results, the survey arXiv:2502.02155.
 - **Sources opened (2026-12-13, read through a fetch tool's summary; re-read the PDFs before
   any claim):**
   - Bašić, Damnjanović, Stevanović, Stošić, arXiv:2604.16188. Kissat-computed tables.
@@ -49,7 +53,24 @@ P_7^alt) (>= 22, conjectured 23) and R_ord(K_4, P_8^alt) (>= 26, conjectured 27)
     shown is >= 42 at a = 8, b = 7. States Conjectures 4.13 and 4.22 as above.
   - G. Kucheriya, J. Petr, J. Yan, "New results on cyclic and ordered Ramsey numbers",
     arXiv:2611.08375 (6 Nov 2026): confirms nine of the conjectures of arXiv:2604.16188 and
-    disproves 4.36, but says Conjectures 4.13 and 4.22 stay open.
+    disproves 4.36, but says Conjectures 4.13 and 4.22 stay open. Re-read 2026-12-13 (fetch
+    summary of the PDF): Table 1 lists 4.13 and 4.22 as "Open"; the text says that for
+    these conjectures "we do not even have general lower bound constructions that match the
+    conjectured values"; no new value for any K_a or C_a^mon vs P_b^alt entry.
+  - Source PDF re-read 2026-12-13 (fetch summary of arxiv.org/pdf/2604.16188): P_n^alt is
+    the path with vertex sequence (0, n-1, 1, n-2, 2, ..., floor(n/2)) on {0, ..., n-1}
+    (the same graph as above after shifting labels by one); Table 15 and Table 9 entries as
+    above; computations by Kissat with one variable per edge and one clause per increasing
+    vertex tuple, no symmetry breaking described.
+  - I. Damnjanović, I. Đorđević, "Computation of small reflective and dihedral Ramsey
+    numbers", arXiv:2607.06817 (opened 2026-12-13, fetch summary): R <= R_ref <= R_ord
+    (Corollary 2.3); its Table 10 gives R_ref(P_b^alt, K_a), for example >= 18, >= 22,
+    >= 25 for a = 4, b = 6, 7, 8, so no ordered bound beyond Table 15. Lists 4.13 and 4.22
+    as conjectures only.
+  - I. Damnjanović, D. Furmanov, J. A. Maccarello, J. Menet, "On the cyclic and dihedral
+    Ramsey numbers of separated caterpillars and nested matchings", arXiv:2611.26896
+    (opened 2026-12-13, fetch summary): cyclic and dihedral results only; does not mention
+    Conjectures 4.13 or 4.22.
 - **What is known:** the tables and the open status above.
 - **Verdict:** open. Settling small entries is a finite check of two named open conjectures;
   an exact value matching the conjecture is evidence for it, a mismatch disproves it.
