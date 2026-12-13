@@ -60,7 +60,7 @@ METHOD.md section 7). Never review your own account's work.
 | a113257_no_square | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
-| fermat_digit_sum_prime | partial | free | | |
+| fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
@@ -72,6 +72,10 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, B, fermat_digit_sum_prime: a(33) = 11,636,361,248 (even) by two low-memory
+  divide-and-conquer methods (chunked.py, peak 3.7 GB), in terms_33.json, outside the claim.
+  Still claimed by B. Next: a(34) needs about 7 GB or a top split that avoids holding F_34
+  twice.
 - 2026-12-13, B, rado_three_colour_b11: R3(a) = N(a) for 34 <= a <= 50 (a != 44) as
   computational evidence: the instance on S = {1} u {x = 1 mod a or 11 | x} (4,853 integers at
   a = 34) is UNSAT, LRAT checked only by check_lrat.py (drat-trim not available). Still claimed
