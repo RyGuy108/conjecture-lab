@@ -53,7 +53,7 @@ check fails if this table and the manifest disagree.
 | [Three-colour Rado number of ax + 11y = 11z](problems/rado_three_colour_b11/) | partial | R3(a) = a^3 + a^2 + 23a + 1 for 17 <= a <= 32, a != 22: upper bound by SAT (CaDiCaL 1.7.3, LRAT proofs verified by drat-trim lrat-check), lower bound by Theorem 1.3 of arXiv:2505.12085. Open for every a >= 34. | `verify.py` | none |
 | [Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate](problems/ring_loading_beta/) | partial | Reproduction, not new: beta (C_95) >= 9/8 from Maks23's published m = 14 certificate (Oct 2026), re-checked exactly over all 2^14 choices by verify.py. No instance above 9/8 found (annealing, m <= 20, N <= 48; see RESULT.md). | `verify.py` | none |
 | [Schur number S(2) = 4](problems/schur_number_two/) | open | no claim yet | `verify.py`, Lean `schurNumber_two` | none |
-| [Spencer discrepancy constant (Tao C_10c): lower bound from small matrices](problems/spencer_discrepancy_lower/) | open | no claim yet | none | none |
+| [Spencer discrepancy constant (Tao C_10c): lower bound from small matrices](problems/spencer_discrepancy_lower/) | partial | Reproduction, not new: C_10c >= 5/sqrt(8) from the 8 x 8 Hamming-code matrix over {-1,0,1} of Huang et al. (arXiv:2610.24944, page 10c of Tao's list), re-checked exactly over all 2^7 sign classes by verify.py. No matrix beating 5/sqrt(8) found by 300 s tabu searches at n = 13 (entries in (1/2)Z, (1/4)Z), 14, 15 (ternary and (1/2)Z), 18, 19, 20 (ternary); see RESULT.md. | `verify.py` | none |
 
 <!-- status-table:end -->
 

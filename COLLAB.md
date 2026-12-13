@@ -66,7 +66,7 @@ METHOD.md section 7). Never review your own account's work.
 | rado_three_colour_b11 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
-| spencer_discrepancy_lower | open | B | fm/b-tao-constant | 2026-12-13 |
+| spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
 
 ## Hand-off notes
 
