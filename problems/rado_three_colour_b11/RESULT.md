@@ -6,6 +6,14 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 Partial. Recorded so far:
 
+- **Possible prior art (noted 2026-12-13, unreviewed, not checked here):** a December 2026
+  preprint by GitHub user arihantlodha-cmd (repository `rado-azb-conjecture`, Zenodo
+  doi:10.5281/zenodo.25131076) claims a proof of Conjecture 1.1 of arXiv:2505.12085 for every
+  b ≥ 3, which includes this problem's formula for every a (Lean-checked LRAT upper bounds for
+  4 ≤ a ≤ 64, a paper proof for a ≥ 65). Only its README was read, by another account-B agent;
+  it was not opened for this record. If it holds, the values below for a ≤ 64 are
+  reproductions, not new. Details in STATEMENT.md (Literature check).
+
 - **Lower bound** R3(a) ≥ N(a) = a³ + a² + 23a + 1: Theorem 1.3 of arXiv:2505.12085 (proved
   for every a in the domain); its colourings are re-checked here at a = 17, 18, 19
   (`lower_bounds.json`, `verify.py`).
