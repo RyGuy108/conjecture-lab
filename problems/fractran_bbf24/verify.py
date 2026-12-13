@@ -18,8 +18,13 @@ Checks, with plain integer Fractran (state s; rule p/q applies iff q divides s*p
    cross-checks (direct simulation for parameters 0..4; the cases cover each (n, e) in a
    box exactly once and agree with next_ne there; halting cases are exactly n = 1 mod 3,
    3e = n + 2 in the box) and an exact iteration of the case map from S(1,3).
-   Not checked here: that the cases cover ALL (n, e) (division-algorithm argument in
-   RESULT.md) and the induction principle behind loop checks (stated in the comment).
+   Also checked symbolically: the cases cover ALL (n, e) (check_cover: an exhaustive split
+   tree of N^2 whose every leaf lies inside a case), the halting cases are exactly the line
+   3e = n + 2 (check_halt_line), and e = n(n+2) (mod 7) is preserved by every non-halting
+   case (check_invariant), so on the orbit of S(1,3) a halt needs n = 5 (mod 7). Finite:
+   for every modulus M <= max_modulus the orbit meets 3e - n = 2 (mod M)
+   (check_obstruction), so no set of residue classes mod M is a non-halting certificate.
+   Not checked by code: the induction principle behind loop checks (stated in the comment).
 Exit 0 only if every check passes. Exact integer arithmetic only.
 """
 
@@ -357,7 +362,158 @@ def check_lemma(lem: dict) -> bool:
             pred = None if c["end"] == "halt" else (ev(c["end"][0], val), ev(c["end"][1], val))
             if pred != next_ne(n, e) or (pred is None) != (n % 3 == 1 and 3 * e == n + 2):
                 return False
-    return check_orbit(lem, cases, prog)
+    return (check_cover(lem["coverage"], cases) and check_halt_line(cases)
+            and check_invariant(lem["invariant"], cases) and check_d_form(cases)
+            and check_orbit(lem, cases, prog)
+            and check_obstruction(lem["obstruction"], cases))
+
+
+# ---------------------------------------------------------------------------------------
+# Coverage: every (n, e) in N^2 lies in some case (so the symbolic check of that case
+# applies to it). A family is a pair of affine forms (n, e) over parameters ranging over N;
+# it stands for the set of their values. The root family is (x, y), i.e. all of N^2. A
+# split replaces the family by children whose union is the family:
+#   ["mod", p, k]   p -> k*p + r for r = 0..k-1   (division by k)
+#   ["low", p, k]   p -> j for j = 0..k-1, and p -> p + k   (p < k or p >= k)
+#   ["cmp", p, q]   p -> q + p (case p >= q), and q -> p + q + 1 (case q > p)
+# Each leaf must be contained in a case: verify finds affine forms for the case's
+# parameters, in the leaf's parameters, with nonnegative coefficients and constants, that
+# turn the case's (n, e) into exactly the leaf's (n, e).
+
+def children(fam: tuple[dict, dict], op: list) -> list[tuple[dict, dict]]:
+    kind = op[0]
+    if kind == "mod" and len(op) == 3 and type(op[2]) is int and op[2] >= 2:
+        subs = [{op[1]: {op[1]: op[2], "1": r}} for r in range(op[2])]
+    elif kind == "low" and len(op) == 3 and type(op[2]) is int and op[2] >= 1:
+        subs = [{op[1]: f_const(j)} for j in range(op[2])] + [{op[1]: {op[1]: 1, "1": op[2]}}]
+    elif kind == "cmp" and len(op) == 3 and op[1] != op[2]:
+        p, q = op[1], op[2]
+        subs = [{p: {q: 1, p: 1}}, {q: {p: 1, q: 1, "1": 1}}]
+    else:
+        raise ValueError(f"bad split {op}")
+    if not all(isinstance(x, str) and x != "1" for x in op[1:] if not isinstance(x, int)):
+        raise ValueError(f"bad split {op}")
+    return [(f_sub(fam[0], s), f_sub(fam[1], s)) for s in subs]
+
+
+def contained(fam: tuple[dict, dict], case: dict) -> bool:
+    """Is the family a subset of the case's (n, e) set (by an explicit substitution)?"""
+    ps, cn, ce = params(case), form(case["n"]), form(case["e"])
+    rows = [(cn, f_add(fam[0], f_const(-cn.get("1", 0)))),
+            (ce, f_add(fam[1], f_const(-ce.get("1", 0))))]
+    sig: dict[str, dict] = {}
+    if len(ps) == 1:
+        p = ps[0]
+        rr = [r for r in rows if r[0].get(p, 0)]
+        if not rr:
+            return False
+        a, rhs = rr[0][0][p], rr[0][1]
+        if any(v % a for v in rhs.values()):
+            return False
+        sig[p] = {k: v // a for k, v in rhs.items()}
+    elif len(ps) == 2:
+        (a, b), r1 = [rows[0][0].get(p, 0) for p in ps], rows[0][1]
+        (c, d), r2 = [rows[1][0].get(p, 0) for p in ps], rows[1][1]
+        det = a * d - b * c
+        if det == 0:
+            return False
+        x, y = f_add(r1, r2, scale=(d, -b)), f_add(r1, r2, scale=(-c, a))
+        if any(v % det for v in list(x.values()) + list(y.values())):
+            return False
+        sig[ps[0]] = {k: v // det for k, v in x.items()}
+        sig[ps[1]] = {k: v // det for k, v in y.items()}
+    elif ps:
+        return False
+    return (all(atleast(f, 0) for f in sig.values())
+            and f_sub(cn, sig) == form(fam[0]) and f_sub(ce, sig) == form(fam[1]))
+
+
+def check_cover(tree, cases: list) -> bool:
+    count = [0]
+
+    def walk(fam, node) -> bool:
+        if node == "leaf":
+            count[0] += 1
+            return any(contained(fam, c) for c in cases)
+        kids = children(fam, node["split"])
+        return len(kids) == len(node["kids"]) and all(walk(k, nd) for k, nd in
+                                                       zip(kids, node["kids"]))
+
+    return walk(({"x": 1}, {"y": 1}), tree) and count[0] >= 1
+
+
+def check_halt_line(cases: list) -> bool:
+    """The halting cases are exactly the line 3e = n + 2 (which forces n = 1 mod 3):
+    each halting case lies on it, and the line {(3y+1, y+1)}, split by the parity of y,
+    lies in the halting cases."""
+    halts = [c for c in cases if c["end"] == "halt"]
+    if any(f_add(form(c["e"]), form(c["n"]), f_const(-2), scale=(3, -1, 1)) for c in halts):
+        return False
+    return all(any(contained(fam, c) for c in halts)
+               for fam in children(({"y": 3, "1": 1}, {"y": 1, "1": 1}), ["mod", "y", 2]))
+
+
+def check_d_form(cases: list) -> bool:
+    """In d = 3e - n every non-halting case is d' = d - n + k (k constant) or, on the cases
+    where the 2-register is left with b >= 3 (and O0), d' = -6d - n + 8 with d <= -1."""
+    for c in cases:
+        if c["end"] == "halt":
+            continue
+        n, e = form(c["n"]), form(c["e"])
+        n2, e2 = (form(x) for x in c["end"])
+        d, d2 = f_add(e, n, scale=(3, -1)), f_add(e2, n2, scale=(3, -1))
+        slow = f_add(d2, d, n, scale=(1, -1, 1))
+        fast = f_add(d2, d, n, scale=(1, 6, 1))
+        if not (set(slow) <= {"1"} or (fast == {"1": 8}
+                                         and atleast(f_add(d, f_const(1), scale=(-1, -1)), 0))):
+            return False
+    return True
+
+
+# Invariant: e = poly(n) (mod p) is preserved by every non-halting case. Each form is
+# affine in the case parameters, so both sides depend only on the parameters mod p, and
+# checking every residue vector of the parameters proves it for all parameter values.
+
+def check_invariant(inv: dict, cases: list) -> bool:
+    p, poly = inv["modulus"], inv["poly"]
+    if type(p) is not int or not 2 <= p <= 50 or not all(type(c) is int for c in poly):
+        return False
+    g = lambda n: sum(c * n**i for i, c in enumerate(poly)) % p
+    if g(1) != 3 % p:  # the start S(1,3)
+        return False
+    halt_res = set()
+    for c in cases:
+        ps = params(c)
+        for vals in product(range(p), repeat=len(ps)):
+            val = dict(zip(ps, vals))
+            n, e = ev(c["n"], val), ev(c["e"], val)
+            if (e - g(n)) % p:
+                continue
+            if c["end"] == "halt":
+                halt_res.add(n % p)
+            elif (ev(c["end"][1], val) - g(ev(c["end"][0], val))) % p:
+                return False
+    return sorted(halt_res) == inv["halt_residues"]
+
+
+def check_obstruction(ob: dict, cases: list) -> bool:
+    """For every modulus 2 <= M <= max_modulus, some point S(n,e) of the exact orbit from
+    S(1,3) (within `iterations` macro steps) has 3e - n = 2 (mod M). Its residue class
+    (n mod M, e mod M) then contains a halting point (n', e') = (3e'-2, e'), e' = e mod M,
+    so no union of residue classes mod M contains the orbit and misses the halting line."""
+    top, its = ob["max_modulus"], ob["iterations"]
+    if type(top) is not int or type(its) is not int or not 2 <= top <= 3000 or \
+            not 1 <= its <= 10**5:
+        return False
+    vals, n, e = [], 1, 3
+    for _ in range(its):
+        vals.append(3 * e - n - 2)
+        hit = case_map(cases, n, e)
+        if hit is None or hit[0]["end"] == "halt":
+            return False
+        c, val = hit
+        n, e = ev(c["end"][0], val), ev(c["end"][1], val)
+    return all(any(v % m == 0 for v in vals) for m in range(2, top + 1))
 
 
 def check_orbit(lem: dict, cases: list, prog) -> bool:
@@ -415,8 +571,10 @@ def main(argv: list[str] | None = None) -> int:
     lem = data.get("macro_lemma")
     print(f"verify.py: OK ({len(data['decided'])} decided; macro check "
           f"{data['macro_check']['iterations']} iterations"
-          + (f"; macro lemma {len(lem['cases'])} cases symbolic, orbit "
-             f"{lem['orbit']['iterations']} iterations)" if lem else ")"))
+          + (f"; macro lemma {len(lem['cases'])} cases symbolic, coverage of N^2 symbolic, "
+             f"invariant e = n(n+2) mod 7, orbit {lem['orbit']['iterations']} iterations, "
+             f"no residue certificate mod M <= {lem['obstruction']['max_modulus']})"
+             if lem else ")"))
     return 0
 
 

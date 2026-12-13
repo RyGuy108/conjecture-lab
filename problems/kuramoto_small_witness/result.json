@@ -1183,5 +1183,34 @@
     "den": 1000
    }
   }
+ ],
+ "nonexistence": [
+  {
+   "family": "homomorphic_cayley",
+   "N_min": 2,
+   "N_max": 194,
+   "threshold": {
+    "num": 17,
+    "den": 25
+   }
+  },
+  {
+   "family": "homomorphic_cayley",
+   "N_min": 2,
+   "N_max": 43,
+   "threshold": {
+    "num": 2,
+    "den": 3
+   }
+  },
+  {
+   "family": "homomorphic_cayley",
+   "N_min": 2,
+   "N_max": 207,
+   "threshold": {
+    "num": 681,
+    "den": 1000
+   }
+  }
  ]
 }
