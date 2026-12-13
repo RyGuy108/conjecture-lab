@@ -63,7 +63,7 @@ METHOD.md section 7). Never review your own account's work.
 | fermat_digit_sum_prime | partial | free | | |
 | fractran_bbf24 | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| rado_three_colour_b11 | partial | A | fm/a-rado-a34 | 2026-12-13 |
+| rado_three_colour_b11 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 
