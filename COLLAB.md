@@ -59,7 +59,7 @@ METHOD.md section 7). Never review your own account's work.
 | --- | --- | --- | --- | --- |
 | a113257_no_square | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
-| cube_no_three_in_line | partial | B | fm/b-cube-three | 2026-12-13 |
+| cube_no_three_in_line | partial | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | fractran_bbf24 | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
@@ -72,6 +72,11 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, B, cube_no_three_in_line: own tabu search over symmetry orbits (c3l_ls.c)
+  reproduces a(5) = 40, a(6) = 64 and the published bounds for n = 8..11; never above them
+  (~70 runs, a dozen symmetry groups). n = 7 best 73; the record is now 74 (Nishida,
+  arXiv:2612.00585, per OEIS A399138; paper not read). Released: account A claimed this
+  problem at 03:10. Next: other subgroups of the order-48 cube group, one-out-two-in moves.
 - 2026-12-13, A, a113257_no_square: a(n) is not a square for 2 ≤ n ≤ 100000 (mod-m
   certificates). Next: is there a covering set of moduli that rules out squares for all n > 1?
   a(n) mod q has period q²(q−1) in n.
