@@ -70,7 +70,7 @@ METHOD.md section 7). Never review your own account's work.
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | open | free | | |
-| sorting_network_depth | open | free | | |
+| sorting_network_depth | open | B | fm/b-sorting-networks | 2026-12-13 |
 | three_body_orbit_proofs | open | free | | |
 
 ## Hand-off notes
