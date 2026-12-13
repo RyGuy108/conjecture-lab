@@ -23,7 +23,7 @@ published seed, reproduces the published bounds a(8) >= 94 (no symmetry), a(9) >
 a(10) >= 138 and a(11) >= 164 (S3 x central inversion, order 12) within 60 s each. Every
 run at n = 8..11, over about a dozen groups, stopped exactly at the published bound; breaking
 the symmetry of the n = 11 set (six 90 s runs) found nothing above 164. At n = 7 the best is
-73, one below the record 74. Witnesses in found/ and result.json, checked by verify.py.
+73, one below the record 74. Witnesses in found/ (renamed data/tabu_n*_k*.txt when merged with account A's round) and result.json, checked by verify.py.
 Falsifier partly met: the search plateaus at (not below) the published bounds.
 
 ## Next question

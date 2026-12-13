@@ -30,6 +30,19 @@ Second spec kind (Cayley graph on a finite abelian group, few phase classes), in
   psi_p(x) = exp(2 pi i sum p_i x_i/n_i) of A gives a Hessian eigenvalue
   sum_{g in conn} cos(theta_g) (1 - cos(2 pi sum p_i g_i/n_i)) certified > 0 by the same
   fixed-point cosine enclosures (table of L-th roots, L = lcm(n_i)).
+
+Third spec kind (nonexistence in a family), integers only: family "homomorphic_cayley", N_min,
+N_max, threshold. Claim: no witness Cay(A, C) with phases 2 pi chi(x) (A any finite abelian
+group of order N, chi: A -> R/Z a homomorphism of order k >= 2, C = -C, 0 not in C) has
+mu > r for N_min <= N <= N_max. Proof checked here: k divides N, and the characters chi^j,
+j = 1..k/2, are nontrivial, with Hessian eigenvalue lambda_j = sum_t n_t c_t (1 - c_{jt}),
+c_t = cos(2 pi t/k), n_t = |C cap chi^{-1}(t/k)| (so n_t = n_{-t}, n_t <= N/k, n_0 <= N/k - 1,
+sum n_t = |C| = delta). For every N and every k | N, a depth-first search over the counts of
+the classes with c_t < 0 (classes with c_t >= 0 are set to their maximum, which raises every
+lambda_j and delta) shows that every vector with sum >= floor(r (N-1)) + 1 has some
+lambda_j <= 0: each branch is closed by an upper bound on lambda_j minus a fractional-knapsack
+lower bound on the penalty of the units still needed, all in fixed-point integers with the
+cosine enclosures above (exact zeros when 4t = k or jt = 0 mod k). One surviving vector fails.
 """
 
 from __future__ import annotations
@@ -73,8 +86,8 @@ def pi_fixed() -> tuple[int, int]:
     return 16 * a - 4 * b, 16 * ea + 4 * eb
 
 
-def cos_table(L: int) -> list[tuple[Fraction, Fraction]]:
-    """Rigorous enclosures [lo, hi] of cos(2 pi k / L), k = 0..L-1."""
+def cos_table_int(L: int) -> list[tuple[int, int]]:
+    """Integers lo <= cos(2 pi k / L) * 2^BITS <= hi, k = 0..L-1."""
     P, ep = pi_fixed()
     out = []
     for k in range(L):
@@ -98,8 +111,13 @@ def cos_table(L: int) -> list[tuple[Fraction, Fraction]]:
         err = 1000 * (j + 2)
         # |d cos/dx| <= 1, so the argument error adds at most ex ulps
         err += ex
-        out.append((Fraction(total - err, ONE), Fraction(total + err, ONE)))
+        out.append((total - err, total + err))
     return out
+
+
+def cos_table(L: int) -> list[tuple[Fraction, Fraction]]:
+    """Rigorous enclosures [lo, hi] of cos(2 pi k / L), k = 0..L-1."""
+    return [(Fraction(lo, ONE), Fraction(hi, ONE)) for lo, hi in cos_table_int(L)]
 
 
 def _reject_inexact(text: str):
@@ -295,9 +313,108 @@ def check_cayley(spec: dict) -> int:
     return 0
 
 
+def check_none(spec: dict) -> int:
+    """No homomorphic Cayley witness of order N_min..N_max with mu > r (see module docstring)."""
+    lo_N, hi_N = spec.get("N_min"), spec.get("N_max")
+    if not isinstance(spec.get("threshold"), dict) or not {"num", "den"} <= set(spec["threshold"]):
+        return fail("missing threshold")
+    if spec.get("family") != "homomorphic_cayley":
+        return fail("unknown family")
+    if not (type(lo_N) is int and type(hi_N) is int and 2 <= lo_N <= hi_N):
+        return fail("need integers 2 <= N_min <= N_max")
+    num, den = spec["threshold"]["num"], spec["threshold"]["den"]
+    if not (type(num) is int and type(den) is int and den > 0):
+        return fail("bad threshold")
+    r = Fraction(num, den)
+    nodes = 0
+    for N in range(lo_N, hi_N + 1):
+        T = (r * (N - 1)).numerator // (r * (N - 1)).denominator + 1  # least |C| with |C|/(N-1) > r
+        for k in range(2, N + 1):
+            if N % k:
+                continue
+            ok, nd = _counts_refuted(N, k, T)
+            nodes += nd
+            if not ok:
+                return fail(f"N={N}, k={k}: a class-count vector survives; cannot certify nonexistence")
+    print(
+        f"OK: no homomorphic Cayley witness with mu > {r} for {lo_N} <= N <= {hi_N} "
+        f"(every abelian group, every chi of order k >= 2; {nodes} count nodes refuted exactly)"
+    )
+    return 0
+
+
+def _counts_refuted(N: int, k: int, T: int) -> tuple[bool, int]:
+    """True iff every class-count vector with sum >= T has some lambda_j <= 0 (rigorously)."""
+    m = N // k
+    cs = cos_table_int(k)
+    H = k // 2
+    mult = [1 if t == 0 or 2 * t == k else 2 for t in range(H + 1)]
+    cap = [m - 1 if t == 0 else m for t in range(H + 1)]
+
+    def c_hi(t):  # upper bound of cos(2 pi t/k) * 2^BITS, exact 0 when cos is exactly 0
+        return 0 if 4 * t == k else cs[t][1]
+
+    def one_minus(u):  # (lo, hi) of (1 - cos(2 pi u/k)) * 2^BITS, exact 0 when u = 0 mod k
+        if u % k == 0:
+            return 0, 0
+        return max(0, ONE - cs[u % k][1]), ONE - cs[u % k][0]
+
+    fixed = [t for t in range(H + 1) if 4 * t <= k]  # cos >= 0 exactly: raising n_t raises every lambda_j
+    free = [t for t in range(H + 1) if 4 * t > k]  # cos < 0 exactly
+    Js = range(1, H + 1)
+    lam = []  # upper bounds of lambda_j * 2^(2 BITS) with fixed classes at their maximum
+    for j in Js:
+        tot = 0
+        for t in fixed:
+            ch = c_hi(t)
+            if ch <= 0:
+                continue
+            tot += mult[t] * cap[t] * ch * one_minus(j * t)[1]
+        lam.append(tot)
+    pen = []  # pen[a][t]: lower bound of -mult*cos*(1-cos) * 2^(2 BITS) >= 0
+    for j in Js:
+        row = {}
+        for t in free:
+            negc_lo = max(0, -cs[t][1])
+            row[t] = mult[t] * negc_lo * one_minus(j * t)[0]
+        pen.append(row)
+    deg0 = sum(mult[t] * cap[t] for t in fixed)
+    nodes = 0
+
+    def refuted(i, lam_cur, deg):
+        nonlocal nodes
+        nodes += 1
+        need = T - deg
+        if need > sum(mult[t] * cap[t] for t in free[i:]):
+            return True
+        for a in range(len(lam_cur)):
+            # fractional knapsack lower bound on the penalty of `need` more units from free[i:]
+            items = sorted(free[i:], key=lambda t: Fraction(pen[a][t], mult[t]))
+            p, rest = 0, need
+            for t in items:
+                if rest <= 0:
+                    break
+                x = min(rest, mult[t] * cap[t])
+                p += (x * pen[a][t]) // mult[t]
+                rest -= x
+            if lam_cur[a] - p <= 0:
+                return True
+        if need <= 0 or i == len(free):
+            return False  # a surviving count vector: cannot refute
+        t = free[i]
+        for v in range(cap[t], -1, -1):
+            if not refuted(i + 1, [lam_cur[a] - v * pen[a][t] for a in range(len(lam_cur))], deg + mult[t] * v):
+                return False
+        return True
+
+    return refuted(0, lam, deg0), nodes
+
+
 def check_any(spec: dict) -> int:
     if not isinstance(spec, dict):
         return fail("spec must be an object")
+    if "family" in spec:
+        return check_none(spec)
     return check_cayley(spec) if "group" in spec else check(spec)
 
 
@@ -310,7 +427,7 @@ def main(argv: list[str] | None = None) -> int:
         return fail(f"cannot read {path}: {exc}")
     if isinstance(spec, dict) and "witnesses" in spec:
         rc = 0
-        for w in spec["witnesses"]:
+        for w in spec["witnesses"] + spec.get("nonexistence", []):
             rc |= check_any(w)
         return rc
     return check_any(spec)
