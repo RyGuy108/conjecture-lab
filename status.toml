@@ -30,8 +30,9 @@ verify = ["verify.py"]
 
 [problems.cyclic_ramsey_nested_matching]
 title = "Small cyclic Ramsey numbers of nested matchings"
-status = "open"
-claim = "Open; no work yet"
+status = "partial"
+claim = "New: R_cyc(NM_10,K_4)=20, R_cyc(NM_14,K_3)=21, R_cyc(NM_8,K_6)=24, R_cyc(NM_6,K_8)=24 (each = kl, so no counterexample to Conj. 4.36 of arXiv:2604.16188 there; no value > kl found); Conj. 4.32 upper bound holds at (k,l)=(6,5),(8,4): R_cyc(NM_12,MP_5)=22, R_cyc(NM_16,MP_4)=23; R_cyc(NM_2k,K_l) >= kl for (k,l)=(8,3),(6,4),(4,7),(4,8),(8,4),(6,5) (table had less). Lower bounds: colourings checked by verify.py. Upper bounds: CaDiCaL 1.9.5 UNSAT with dihedral lex-leader clauses, LRAT proofs checked by this repo's own checkers (check_lrat.py and/or lrat_check.c, not drat-trim). Reproduced R_cyc(NM_6,K_3)=9, R_cyc(NM_4,K_4)=8, R_cyc(NM_6,MP_4)=10 (arXiv:2604.16188)."
+verify = ["verify.py"]
 
 [problems.fermat_digit_sum_prime]
 title = "Prime digit sums of Fermat numbers beyond n = 11 (OEIS A108301)"
