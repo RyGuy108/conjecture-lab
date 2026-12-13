@@ -64,7 +64,7 @@ METHOD.md section 7). Never review your own account's work.
 | cube_no_three_in_line | partial | free | | |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
-| girth6_four_chromatic | open | free | | |
+| girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
 | hypergraph_ramsey_lower | open | free | | |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
