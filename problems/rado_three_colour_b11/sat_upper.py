@@ -3,12 +3,14 @@
 Run from the repo root (needs the `cadical` binary on PATH, e.g. Ubuntu's `cadical` package):
 
     python3 problems/rado_three_colour_b11/sat_upper.py 17 18 31      # solve, check, record
+    LRAT_CHECK=/path/to/drat-trim/lrat-check python3 ...sat_upper.py 17   # also run lrat-check
     python3 problems/rado_three_colour_b11/sat_upper.py --core 17     # integers in the refutation
 
 For each a this writes the CNF "every 3-colouring of {1, ..., N(a)} avoids a monochromatic
-a*x + 11*y = 11*z" (x, y, z not necessarily distinct), runs CaDiCaL with a binary LRAT proof,
-re-checks that proof with check_lrat.py (our own small checker, not drat-trim or cake_lpr),
-and records the result in sat_upper.json. Proofs are not committed: CaDiCaL is deterministic,
+a*x + 11*y = 11*z" (x, y, z not necessarily distinct), runs CaDiCaL with an LRAT proof,
+re-checks that proof with check_lrat.py (our own small checker) and, when LRAT_CHECK names it,
+with lrat-check from drat-trim (github.com/marijnheule/drat-trim), and records the results in
+sat_upper.json. Proofs are not committed: CaDiCaL is deterministic,
 so the recorded command, solver version and SHA-256 sums regenerate them.
 
 Encoding: variable 3(i-1)+c+1 means "i has colour c". Since gcd(a, 11) = 1, a solution has
@@ -21,6 +23,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -86,7 +89,7 @@ def solve(a: int) -> dict:
         cnf_sha = write_cnf(a, n, cnf)
         start = time.time()
         rc = subprocess.run(
-            ["cadical", "-q", "--lrat=true", "--binary=true", str(cnf), str(proof)],
+            ["cadical", "-q", "--lrat=true", "--binary=false", str(cnf), str(proof)],
             stdout=subprocess.DEVNULL, check=False).returncode
         seconds = round(time.time() - start)
         entry = {"a": a, "n": n, "result": {10: "SAT", 20: "UNSAT"}.get(rc, f"exit {rc}"),
@@ -97,6 +100,11 @@ def solve(a: int) -> dict:
                 [sys.executable, str(HERE / "check_lrat.py"), str(cnf), str(proof)],
                 capture_output=True, text=True, check=False)
             entry["lrat_checked"] = check.returncode == 0
+            if os.environ.get("LRAT_CHECK"):
+                trim = subprocess.run([os.environ["LRAT_CHECK"], str(cnf), str(proof)],
+                                      capture_output=True, text=True, check=False)
+                entry["drat_trim_lrat_check"] = (trim.returncode == 0
+                                                 and "c VERIFIED" in trim.stdout.splitlines())
     return entry
 
 
@@ -134,9 +142,12 @@ def main(argv: list[str]) -> int:
             print(f"a = {a}: {len(core)} integers:", *core)
         return 0
     version = subprocess.run(["cadical", "--version"], capture_output=True, text=True).stdout.strip()
+    trim_commit = os.environ.get("DRAT_TRIM_COMMIT")
     record = json.loads(RECORD.read_text()) if RECORD.exists() else {"b": B, "runs": []}
     for a in map(int, argv):
         entry = solve(a) | {"cadical": version}
+        if "drat_trim_lrat_check" in entry and trim_commit:
+            entry["drat_trim_commit"] = trim_commit
         print(json.dumps(entry))
         record["runs"] = sorted([r for r in record["runs"] if r["a"] != a] + [entry],
                                 key=lambda r: r["a"])

@@ -88,6 +88,6 @@ where `i : Fin n` stands for the integer i + 1.
   code, that no colour class has a solution. That confirms the lower bound for those a and
   that this record reads the equation the way the paper does. It is not progress on the
   upper bound.
-- `sat_upper.py` checks the upper bound at single values of a with SAT and our LRAT checker
-  (evidence only, see RESULT.md); `forcing_pool.py` searches for polynomial forcing sets.
+- `sat_upper.py` checks the upper bound at single values of a with SAT, with proofs verified
+  by drat-trim's `lrat-check` (RESULT.md); `forcing_pool.py` searches for polynomial forcing sets.
 - Session 1 (2026-12-12): `sessions/2026-12-12-sat-reproduce-and-forcing-sets.md`.

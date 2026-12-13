@@ -19,7 +19,7 @@ check fails if this table and the manifest disagree.
 
 | Problem | Status | What is established | Checks | Review |
 | --- | --- | --- | --- | --- |
-| [Three-colour Rado number of ax + 11y = 11z](problems/rado_three_colour_b11/) | open | no claim yet | `verify.py` | none |
+| [Three-colour Rado number of ax + 11y = 11z](problems/rado_three_colour_b11/) | partial | R3(a) = a^3 + a^2 + 23a + 1 for 17 <= a <= 32, a != 22: upper bound by SAT (CaDiCaL 1.7.3, LRAT proofs verified by drat-trim lrat-check), lower bound by Theorem 1.3 of arXiv:2505.12085. Open for every a >= 34. | `verify.py` | none |
 | [Schur number S(2) = 4](problems/schur_number_two/) | open | no claim yet | `verify.py`, Lean `schurNumber_two` | none |
 
 <!-- status-table:end -->

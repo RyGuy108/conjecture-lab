@@ -23,8 +23,9 @@ Written down after the first experiment (the a = 17 SAT run) rather than before 
 
 - **SAT reproduces the upper bound.** At a = 17 the instance is satisfiable at n = 5593 and
   unsatisfiable at n = 5594 (CaDiCaL 1.7.3, 4 s). `sat_upper.py` repeats the unsatisfiable run at
-  N(a) for every a in the domain up to 32 (a = 34 ran out of memory at 15 GB), and `check_lrat.py` re-checks each LRAT proof; see
-  sat_upper.json and RESULT.md.
+  N(a) for every a in the domain up to 32 (a = 34 ran out of memory at 15 GB). Every LRAT
+  proof was verified by drat-trim's `lrat-check` and by our `check_lrat.py`, so the status
+  moved to `partial` for these a (sat_upper.json, RESULT.md).
 - **The refutations do not shrink to a fixed size.** The integers used by the refutation
   (`sat_upper.py --core`) number 711 at a = 17 and 2,124 at a = 28, close to the a² growth of
   N(a)/a. Repeating the core extraction on the a = 17 core brought it to 407 before I stopped.
@@ -44,5 +45,4 @@ Written down after the first experiment (the a = 17 SAT run) rather than before 
 
 Can the a = 17 and a = 28 refutations be rewritten as a few propagation steps along the
 progressions ≡ m − 14 and ≡ −2m − 11 (mod a), so that the same steps work for every a ≡ 6
-(mod 11)? Before that: certify the LRAT proofs with drat-trim or cake_lpr so the exact values
-for a ≤ 35 can count as `partial`.
+(mod 11)? Separately: a smaller encoding (or more memory) to reach a = 34 and beyond.
