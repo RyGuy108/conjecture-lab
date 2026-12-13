@@ -96,7 +96,9 @@ status = "open"
 
 [problems.small_folkman_numbers]
 title = "Small Folkman numbers for arrowing K2 and K3"
-status = "open"
+status = "partial"
+claim = "Reproductions only, no table entry improved: Fv(3,3;C4) <= 63 (the graph G8 of arXiv:2605.16542) and Fv(3,3;J4) <= 45 (a Z_15-invariant 45-vertex graph found independently here; the paper's bound is 45), each checked by verify.py (brute-force forbidden-subgraph check, exhaustive search over 2-colourings). Structured searches (circulants, polycirculants on 2 to 6 blocks, repairs of G8) found no C4-free arrowing graph on <= 62 vertices or J4-free one on <= 44 in the ranges listed in RESULT.md (SAT-based, no certificates)."
+verify = ["verify.py"]
 
 [problems.sorting_network_depth]
 title = "Sorting networks: new depth or size records for 18 to 40 channels"

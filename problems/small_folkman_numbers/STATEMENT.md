@@ -58,7 +58,8 @@ Fe(3,3; P2 ∪ P3) exist?).
     arXiv:2110.03121 (v3 2022), abstract page read 2026-12-13: Fv(3,3;J4) ≤ 135 by a J4-free
     process (superseded by 45), Fv(2,3;J4) = 14, Fv(2^4;J4) = 15, 22 ≤ Fv(2^5;J4) ≤ 25.
 - **What is known:** the tables above. Fe(3,3;4) itself is out of reach for this lab.
-- **Verdict:** open cells.
+- **Verdict:** open cells. This record reproduces Fv(3,3;C4) ≤ 63 and Fv(3,3;J4) ≤ 45 with
+  exhaustive checks and records negative structured searches (RESULT.md); nothing new yet.
 
 ## Target screen
 
