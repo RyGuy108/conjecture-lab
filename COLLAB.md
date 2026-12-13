@@ -63,7 +63,7 @@ METHOD.md section 7). Never review your own account's work.
 | fermat_digit_sum_prime | partial | free | | |
 | fractran_bbf24 | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| rado_three_colour_ax_ay_bz | open | B | fm/b-rado-other-b | 2026-12-13 |
+| rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
 | rado_three_colour_b11 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
@@ -73,6 +73,12 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, B, rado_three_colour_ax_ay_bz: new problem, Conjecture 1.2 of arXiv:2505.12085
+  (ax + ay = bz, R3 = a³b) at the pairs missing from its Table 2. R3(15, b) = 15³b for b = 26,
+  28, 29: explicit colourings (verify.py) plus subset SAT with LRAT proofs checked by our own
+  checker only. Same subset also gives a = 13, 15 reproductions and all of a = 17. Prior art
+  for rado_three_colour_b11: a December 2026 preprint (doi:10.5281/zenodo.25131076) claims
+  all of Conjecture 1.1, unreviewed. Next: a = 19, or a hand proof of why the subset works.
 - 2026-12-13, A, a113257_no_square: no square for 2 ≤ n ≤ 10^10 by a periodic sieve (moduli
   64, 729, 25, 49, primes 11..131). True periods are small (9, 50, 147 for q = 3, 5, 7). A full
   covering looks implausible: survivor counts match independent kill rates. Next: a sublinear

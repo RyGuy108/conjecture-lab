@@ -133,3 +133,5 @@ No Lean statement (Lean cannot be built on the machine this record was started o
 - `verify.py`: re-checks recorded lower-bound colourings exactly (no solver, no shared code)
   and re-derives each recorded subset CNF and its SHA-256.
 - `check_lrat.py` (own copy, see RESULT.md): checks LRAT proofs of the subset CNFs.
+- Sessions: `sessions/2026-12-13-structure-and-subset-sat.md` (the three targets),
+  `sessions/2026-12-13-a17-and-reproductions.md` (a = 13, 15 reproductions and a = 17).

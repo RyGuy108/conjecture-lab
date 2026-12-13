@@ -27,9 +27,31 @@ last quarter for checking results and writing the outcome and next question belo
 
 ## Outcome
 
-<What happened: each result with the command that reproduces it, or why the idea failed.
-Record anything that ruled out a route in RESULT.md under Dead ends as well.>
+- **Small cases reproduce the conjecture on the full instance:** SAT at a³b − 1 and UNSAT at
+  a³b for (a, b) = (5, 7), (5, 9), (7, 9), (7, 13) (CaDiCaL 1.9.5, full CNF, at most 7 s).
+- **Lower bound, explicit rule:** a satisfying colouring at (5, 7) had every multiple of a
+  that is not a multiple of a² in one colour and the rest of the integers prime to a coloured
+  by a period-ab pattern. That led to the rule in `search.py` (colour 2 on v_a = 1; colour by
+  whether 2(i mod ab) < ab on v_a = 0; a SAT-found 2-colouring d of {1, …, ab − 1} on
+  i/a² for v_a ≥ 2). It has no monochromatic solution on {1, …, a³b − 1} for (15, 26),
+  (15, 28), (15, 29), and for every small pair tested ((3, 4) … (9, 17), (13, 25), (15, 16)).
+  `uv run python problems/rado_three_colour_ax_ay_bz/search.py lower 15 26 15 28 15 29`;
+  re-checked by verify.py with a different method (pair counts by squaring a big integer).
+- **Upper bound, subset:** iterated assumption cores at (5, 7) and (7, 9) used mostly
+  multiples of b and of a. S = {a | i or b | i} refuted every known pair tried up to (11, 21),
+  but would give about 2·10⁷ clauses at a = 15. Thinning the multiples of a to i/a ≡ ±r (mod b)
+  worked for every r at (7, 9) and (9, 13); keeping only i/a ≡ 1 (mod b) (plus all multiples of
+  a² and of b) still worked at (7, 9), (9, 13), (11, 12), (11, 21), (13, 14), (13, 25).
+  Restricting the multiples of b by residue instead failed (SAT) at (7, 9) and (9, 13).
+- **The three targets:** with S(a, b) = {a² | i or b | i or (a | i and i/a ≡ 1 mod b)},
+  CNF(S) is unsatisfiable at (15, 26), (15, 28), (15, 29): about 4,000 integers and 2.3 million
+  clauses each, 17 to 42 s, LRAT proofs of 6 to 22 MB accepted by this folder's
+  `check_lrat.py`. `uv run python problems/rado_three_colour_ax_ay_bz/search.py upper 15 26 15 28 15 29 --out DIR`.
+  With the lower bounds: R3(15, b) = 15³b for b = 26, 28, 29, as Conjecture 1.2 predicts,
+  with the upper bounds as computational evidence (only our own LRAT checker was run; drat-trim
+  is not installed on this machine).
 
 ## Next question
 
-<One concrete question for the next session, or "none".>
+Does the same subset S(a, b) refute every admissible pair at a = 17 (b = 18, …, 33,
+n up to 162,129), and does it reproduce the known values of Table 2 at a = 13 and a = 15?
