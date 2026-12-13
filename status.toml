@@ -32,6 +32,12 @@ status = "partial"
 claim = "No holdout decided. Lemma for [14/15, 1/66, 9/2, 121/3, 5/7, 10/11]: the macro map S(n,e) = 2*5^n*11^e -> S(n+1, f(n,e)) is given as 15 parametric cases with exact rule traces and step counts, each checked for all parameter values by verify.py, which also checks that the cases cover all (n,e) (29-leaf split tree), that halting is exactly the line 3e = n+2, and the invariant e = n(n+2) mod 7; only the loop induction step is argued in prose (RESULT.md). No residue-class set mod M <= 1000 rules out halting. Exact iteration: no halt within 628,669,494 steps. Awaiting review."
 verify = ["verify.py"]
 
+[problems.hankel_square_cube_det]
+title = "Nonzero determinants of square-sum and cube-sum 0/1 Hankel matrices (A228624), finite check"
+status = "partial"
+claim = "For n <= 10000 (i, j = 1..n): det[i+j square] = 0 exactly for n in {1,2,4,6,7,11,14,15,21} and det[i+j cube] = 0 exactly for 126 n, the largest 176; all other n have det != 0 (mod 2^31-1). Checked by verify.py (Berlekamp-Massey with a Hankel lemma proved in RESULT.md, exact integer kernel vectors). Squares extend the OEIS b-file (n <= 400); cubes: first checked range found. Sun's conjectures (n > 21, n > 176) stay open; C evidence only (unverified) to n <= 200000."
+verify = ["verify.py"]
+
 [problems.kuramoto_small_witness]
 title = "Small dense Kuramoto networks with a stable unsynchronized state"
 status = "partial"
