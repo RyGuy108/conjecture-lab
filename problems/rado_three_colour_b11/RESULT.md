@@ -17,7 +17,7 @@ Partial. Recorded so far:
   R3(31) = 31466 and R3(32) = 34529 are not in any source we checked. The general claim
   (every a ≥ 17) stays open.
 - **R3(a) = N(a) for 34 ≤ a ≤ 50 (a ≠ 44), SAT on a subset, proofs checked by check_lrat.py
-  only (2026-12-13):** for S(a) = {1} ∪ {x ≤ N(a) : x ≡ 1 (mod a) or 11 | x}, the clauses of the
+  (2026-12-13) and, in a later session the same day, also by lrat_check.c (below):** for S(a) = {1} ∪ {x ≤ N(a) : x ≡ 1 (mod a) or 11 | x}, the clauses of the
   full instance that mention only integers of S(a) (CNF(S), defined in `subset_sat.py`) are
   unsatisfiable. CNF(S) is a subset of the full CNF, so every 3-colouring of {1, …, N(a)} has
   a monochromatic solution, R3(a) ≤ N(a), and with Theorem 1.3, R3(a) = N(a). At a = 34,
@@ -31,6 +31,32 @@ Partial. Recorded so far:
   matches its SHA-256 and size to the record. The same S(a) also gives refutations, checked the
   same way, for every 17 ≤ a ≤ 32, a ≠ 22, agreeing with the drat-trim-checked full instances.
   As far as the sources in STATEMENT.md show, R3(a) for 31 ≤ a ≤ 50 is not published anywhere.
+  a = 44 (like 22 and 33) is not a gap: it is a multiple of 11, outside the conjecture's
+  hypotheses (gcd(a, 11) = 1), so it was never run, and S(a) would not even apply (the
+  generators assume x = 11k, which needs gcd(a, 11) = 1).
+- **Second LRAT checker (2026-12-13, later session):** `lrat_check.c` is a second checker,
+  written in C independently of `check_lrat.py` (streams the proof, flat clause arena indexed
+  by id, assignment array with a trail; checks hint order, unit-ness of every hint, strictly
+  increasing ids, deletions of active clauses only, and RAT steps per the LRAT format, though
+  CaDiCaL emitted no RAT step in any proof here). Every recorded proof for 17 ≤ a ≤ 49
+  (a ≠ 22, 33, 44) was regenerated with the C generator `gen_subset.c` and the same solver
+  path; each regenerated proof has the SHA-256 recorded in `subset_upper.json`, and both
+  checkers accepted all of them (`lrat_second_check.json`). At a = 50 the default solver run
+  needs more than the 3 GB address space this session allowed (std::bad_alloc); with
+  CaDiCaL's `arena=0` option it fits (2.2 GB) and gives a different proof (SHA-256 in
+  `lrat_second_check.json`), accepted by both checkers. So the a = 34..50 evidence now rests
+  on two checkers written in this repo, still not on drat-trim or cake_lpr, and stays
+  **computational evidence** by this repo's rule.
+- **a = 51, 52 (2026-12-13, later session), same kind of evidence:** CNF(S(a)) written by
+  `gen_subset.c` is UNSAT by CaDiCaL 1.9.5 (python-sat, option `arena=0`), and both checkers
+  accept the LRAT proofs: a = 51, 14,835 integers, 15,169,297 clauses, 149 s, 19.2 MB proof,
+  2.4 GB; a = 52, 15,664 integers, 16,467,065 clauses, 179 s, 19.9 MB proof, 2.6 GB
+  (`subset_upper.json`, `lrat_second_check.json`). a = 53 (17,850,490 clauses) ran out of the
+  3 GB address space (std::bad_alloc) and was not decided; 54 was not tried. a = 51, 52 are
+  in `subset_upper.json`, so `verify_subset.py` covers them: the whole record took 3 min 22 s
+  of CPU (5 min 41 s wall on the shared, loaded machine), under the 600 s limit but with
+  less margin than before; adding a ≥ 53 here would need a faster rebuild or a separate
+  record and verify script.
 - **Forcing sets:** the refutations use 711 integers at a = 17 and 2,124 at a = 28, growing
   roughly like a², and polynomial pools for a ≡ 6 (mod 11) were 3-colourable (Dead ends).
   Details in `sessions/2026-12-12-sat-reproduce-and-forcing-sets.md`.
@@ -60,6 +86,27 @@ Partial. Recorded so far:
 - `uv run python problems/rado_three_colour_b11/verify_subset.py` rebuilds every recorded
   CNF(S) with its own code and compares it with the record (controls in
   `controls/verify_subset/`). It does not re-run the solver or the proof check.
+- `gen_subset.c` writes CNF(S(a)) with memory linear in N(a); its output has the SHA-256,
+  clause count and size recorded in `subset_upper.json` (written by the Python generator) for
+  all 31 recorded a, 17 ≤ a ≤ 50, and `test_c_generator_matches_python` compares the bytes
+  with `subset_sat.write_cnf` at a = 17, 19 and (residue 3) 18. Commands (from the repo root,
+  binaries built with `gcc -O2`):
+  `uv run python problems/rado_three_colour_b11/subset_sat.py 34 --out DIR --gen ./gen_subset
+  --checker2 ./lrat_check --second-record problems/rado_three_colour_b11/lrat_second_check.json
+  --no-record` regenerates and double-checks a recorded a; for new a drop `--no-record` and add
+  `--option arena=0` (CaDiCaL option, recorded in the `solver` field). Each run was under
+  `ulimit -v 3000000` on one core. Memory (max RSS, default options): 0.6 GB at a = 34,
+  1.1 GB at a = 41, 2.2 GB at a = 47, 2.6 GB at a = 49; a = 50 failed at 3 GB.
+- `lrat_check.c` tests (`test_problem.py`): small good proofs (RUP, deletion, one RAT group,
+  a RAT step on a fresh variable with a tautological resolvent) are accepted; fourteen bad
+  ones (no conflict, last hint unit, no empty clause, deleted hint, repeated id,
+  complementary literals, trailing text, unknown hint, hints out of order, wrong header
+  count, missing / conflict-free / wrong / repeated RAT group) are rejected; a CaDiCaL
+  pigeonhole proof is accepted and three corrupted copies rejected. On the a = 34 proof, 20
+  corrupted copies (4 each: hint dropped, literal dropped, hint renumbered, an early step
+  claiming the empty clause, one literal's sign flipped so the clause is not implied) were
+  rejected by both checkers (script and log: `/home/claude/runs/rado-ext/corrupt.py`,
+  `corrupt34.log` on the machine used; not committed).
 - Checks of the checker on real proofs (2026-12-13): twelve corrupted copies of the a = 34
   proof (a hint dropped, a literal dropped, a hint renumbered, an early empty clause) were all
   rejected by `check_lrat.py`. A test (`test_solver_lrat_proof_is_checked`) does the same on a
@@ -70,6 +117,19 @@ Partial. Recorded so far:
 None yet.
 
 ## Dead ends
+
+- **Python CNF generation and the default solver run past a = 49 under 3 GB (2026-12-13,
+  later session).** The CNF is no longer the problem (`gen_subset.c` needs a few MB); the
+  solver is: CaDiCaL through python-sat holds about 190 bytes per clause (RSS), so a = 50
+  (13.95 million clauses) hit std::bad_alloc at a 3 GB address-space limit with default
+  options. `arena=0` brought a = 50 to 2.2 GB. Beyond that, a smaller S would be needed.
+- **A smaller subset, multiples of 11 only up to 11(a² + a + 23) (2026-12-13, later
+  session).** S'(a) = {1} ∪ {x ≡ 1 (mod a)} ∪ {11k : k ≤ a² + a + 23} (every x of a solution
+  has this form) is also unsatisfiable at a = 17, 23, 34 (CaDiCaL 1.9.5, no proof kept), but
+  saves little: 2,272,586 clauses at a = 34 against 2,810,202 for S(a), because the clauses
+  inside the class 1 (mod a), about 1.5 a⁴, dominate, and the solver was slower (26 s
+  against 8 s). Not pursued; the core at a = 34 also used 110 multiples of 11 above that
+  bound (75 of them ≡ 1 (mod a)).
 
 - **Finite polynomial forcing set, a ≡ 6 (mod 11), 2026-12-12.** `forcing_pool.py` grew pools
   of degree ≤ 3 polynomials (11·p ∈ ℤ[a], integer-valued on the class, 1 ≤ p ≤ N(a) checked

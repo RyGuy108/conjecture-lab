@@ -40,6 +40,19 @@ where `i : Fin n` stands for the integer i + 1.
   Y. Song, Y. Mao, "On two conjectures for generalized off-diagonal Schur numbers",
   arXiv:2604.11030 (opened 2026-12-13; Schur numbers, not this equation). Nothing found
   that gives R3(a) for b = 11 and a >= 31.
+- **Searches (second refresh, 2026-12-13, before extending the record past a = 50):** web
+  search for "three-colour Rado number ax+11y=11z upper bound", "\"Rado numbers\"
+  \"a^3+a^2+\" three colors conjecture b=11 proof 2026", "parametric Rado numbers three
+  colors Lean 4 ax+by=bz Uyar b >= 11" and "LRAT proof checker independent verification Rado
+  number SAT 2026". Only the sources already listed came up (arXiv:2505.12085, 2611.01714,
+  2603.18179, 2210.03262, the Zaman-Bright report, and older two-colour papers); nothing gives
+  R3(a) at b = 11 for a >= 31 or proves the upper bound. The arXiv abstract page of
+  2505.12085 (opened 2026-12-13) still shows v3 of 2025-10-26 and names the first author
+  Tanbir Ahmed (the line above abbreviates the first author as "A. Ahmed"; the arXiv page
+  is the authority). For the second proof checker the LRAT format was taken from
+  L. Cruz-Filipe, M. Heule, W. Hunt, M. Kaufmann, P. Schneider-Kamp, "Efficient Certified
+  RAT Verification" (venue and year not shown in the text read), https://www.cs.utexas.edu/~marijn/publications/lrat.pdf,
+  opened 2026-12-13 (format description only).
 - **Sources:**
   - A. Ahmed, L. Zaman, C. Bright, arXiv:2505.12085 (v3, 2025-10-26; SC² 2025,
     CEUR-WS Vol. 4116). Opened on 2026-12-12 (the HTML version, read up to Section 2; the
@@ -101,5 +114,9 @@ where `i : Fin n` stands for the integer i + 1.
 - `subset_sat.py` (2026-12-13) refutes the instance restricted to S(a) = {1} ∪ {x ≤ N(a) :
   x ≡ 1 (mod a) or 11 | x}, which is enough for the upper bound and small enough for
   a ≤ 50; `verify_subset.py` re-derives those CNFs and checks that they are sub-instances.
+- `lrat_check.c` is a second LRAT checker and `gen_subset.c` a memory-lean C generator for
+  CNF(S(a)) (2026-12-13, later session); `lrat_second_check.json` records both checkers'
+  verdicts on every subset proof.
 - Session 1 (2026-12-12): `sessions/2026-12-12-sat-reproduce-and-forcing-sets.md`.
 - Session 2 (2026-12-13): `sessions/2026-12-13-subset-sat-a34.md`.
+- Session 3 (2026-12-13): `sessions/2026-12-13-second-checker-and-larger-a.md`.
