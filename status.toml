@@ -8,7 +8,6 @@ status = "partial"
 claim = "a(n) = sum_{i<=n} (i^2)^((n-i+1)^2) (OEIS A113257) is not a square for 2 <= n <= 10^10 (formal-conjectures OeisA113257.conjecture2 stays open); certified by per-n moduli for n <= 100000 and a periodic sieve over the prime powers 64, 729, 25, 49 and primes 11..131 for n <= 10^10, re-checked by verify.py. No covering congruence found. New range (prior: unreviewed audit, n <= 2500)."
 verify = ["verify.py"]
 
-
 [problems.a245211_divisor_moments]
 title = "Fixed points of sums of d*tau(d) over proper divisors (A245211, A245212), finite check"
 status = "partial"
@@ -75,13 +74,14 @@ lean_theorems = ["ConjectureLab.Problems.SchurNumberTwo.schurNumber_two"]
 challenge = "ConjectureLab/Challenges/SchurNumberTwo.lean"
 challenge_sha256 = "4181e97d71dd60dc591b82c151dc6a8c5681822ccf6910ca3406bdc32de39472"
 
-[problems.sun_primitive_root_cycles]
-title = "Sun's primitive-root cycles in finite fields, finite check"
-status = "partial"
-claim = "Counterexample to Sun's Conj 3.10 (arXiv:1309.1679, any a0, q > 7): q = 11, a0 = 2 has no cycle (N(2) = N(9) = {3,8}); reproduction of an Oct 2026 report (see STATEMENT.md); awaiting review for disproved. All other (q, a0) with 8 <= q <= 500 have cycles, and Conj 3.8 (sums p > 19, differences p > 13) and 3.7(ii) hold for p <= 10^4, thresholds sharp; checked by verify.py. C search (evidence): only (11, 2) fails for q <= 5000; 3.8 holds for p <= 2*10^5, 3.7(ii) for p <= 10^5."
-
 [problems.sun_2ab_prime_cycles]
 title = "Cycles of 1..n with every 2ab-1 (or 2ab+1) prime, finite check"
 status = "partial"
 claim = "The 2ab-1 and 2ab+1 parts of Sun's Conj. 3.18 (arXiv:1309.1679; formal-conjectures OeisA229232.conjecture_2/3) hold for every n <= 10^6: a cyclic order of 1..n with all adjacent 2ab-1 prime for 2 <= n <= 10^6, and with all 2ab+1 prime for 1 <= n <= 10^6, n != 4 (n = 4 impossible). Certified by insertion chains (one insertion point per n, full cycles only at n = 2; 1, 5, 12, 13, 22) re-checked by verify.py with deterministic Miller-Rabin. General conjecture open. New range (prior: n <= 16, unreviewed Lean)."
+verify = ["verify.py"]
+
+[problems.sun_primitive_root_cycles]
+title = "Sun's primitive-root cycles in finite fields, finite check"
+status = "partial"
+claim = "Counterexample to Sun's Conj 3.10 (arXiv:1309.1679, any a0, q > 7): q = 11, a0 = 2 has no cycle (N(2) = N(9) = {3,8}); reproduction of an Oct 2026 report (see STATEMENT.md); awaiting review for disproved. All other (q, a0) with 8 <= q <= 500 have cycles, and Conj 3.8 (sums p > 19, differences p > 13) and 3.7(ii) hold for p <= 10^4, thresholds sharp; checked by verify.py. C search (evidence): only (11, 2) fails for q <= 5000; 3.8 holds for p <= 2*10^5, 3.7(ii) for p <= 10^5."
 verify = ["verify.py"]

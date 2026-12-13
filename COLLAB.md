@@ -58,23 +58,37 @@ METHOD.md section 7). Never review your own account's work.
 | Problem | Status | Claimed by | Branch | Since |
 | --- | --- | --- | --- | --- |
 | a113257_no_square | partial | free | | |
-| a245211_divisor_moments | partial | A | fm/a-divisor-moments | 2026-12-13 |
+| a245211_divisor_moments | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
-| hankel_square_cube_det | partial | A | fm/a-hankel-det | 2026-12-13 |
+| hankel_square_cube_det | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
-| sun_primitive_root_cycles | partial | A | fm/a-sun-cycles | 2026-12-13 |
+| sun_2ab_prime_cycles | partial | free | | |
+| sun_primitive_root_cycles | partial | free | | |
 
 ## Hand-off notes
 
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, A, sun_primitive_root_cycles: Sun's Conj 3.10 fails at q = 11, a0 = 2 (posted
+  earlier, Oct 2026, so a reproduction); it is the only failure for 8 <= q <= 500, all a0
+  (C: q <= 5000). Conj 3.8 and 3.7(ii) checked to p <= 10^4 (C: 2*10^5, 10^5). Next: is (11, 2)
+  the only exception below 18,888,871? Needs a much faster Hamilton-cycle search.
+- 2026-12-13, A, sun_2ab_prime_cycles: 2ab-1 and 2ab+1 cycles exist for all n <= 10^6 (plus
+  version fails only at n = 4), one insertion point per n. Next: a density-one proof.
+- 2026-12-13, A, hankel_square_cube_det: det = 0 only at the listed small n, nonzero for
+  21 < n <= 10^4 (squares), 176 < n <= 10^4 (cubes), via Berlekamp-Massey (C: 2*10^5). An
+  unreviewed source claims cubes to 350000. Next: the mod-4 Schur complement.
+- 2026-12-13, A, a245211_divisor_moments: all three questions checked to 10^10 (verify 10^6);
+  lemmas are subsumed by Liu (2026) and formal-conjectures #8382. Next: little left that is new.
+- Unworked scout ideas (2026-12-13): OEIS A215926 conjectures (b-file to 10^4), A182510 XOR
+  zeros (b-file to 10^4), Sun Conj 3.7(ii) differences (proof only for p > 3.7*10^52).
 - 2026-12-13, B, fermat_digit_sum_prime: a(33) = 11,636,361,248 (even) by two low-memory
   divide-and-conquer methods (chunked.py, peak 3.7 GB), in terms_33.json, outside the claim.
   Still claimed by B. Next: a(34) needs about 7 GB or a top split that avoids holding F_34
