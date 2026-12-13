@@ -45,13 +45,16 @@ follow both.
 | kuramoto_small_witness | partial | free | | |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | B | fm/b-ring-loading | 2026-12-13 |
-| schur_number_two | open | B | fm/b-schur | 2026-12-13 |
+| schur_number_two | open | free | | |
 
 ## Hand-off notes
 
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, B, schur_number_two: released unworked. Only a review receipt is missing, and
+  the 2026-12-03 author model was never recorded, so a model reviewer can't show it differs.
+  It needs a person's review (Ryan). Account B's machine also can't reach the Mathlib cache.
 - 2026-12-13, A, a113257_no_square: a(n) is not a square for 2 ≤ n ≤ 100000 (mod-m
   certificates). Next: is there a covering set of moduli that rules out squares for all n > 1?
   a(n) mod q has period q²(q−1) in n.
