@@ -1,0 +1,2 @@
+RESULT n=24 d=8 w=10 orbits=43032 V=1144 best=414 iters=1645312 time_best=20.4 total=110.3
+RESULT n=24 d=8 w=11 orbits=54726 V=2003 best=506 iters=989184 time_best=51.5 total=121.7

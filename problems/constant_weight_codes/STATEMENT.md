@@ -21,6 +21,17 @@ for A(n, d, w) in Brouwer's table at the time of the check.
     stabilizer codes found 2026 arXiv": found arXiv:2610.24025 (constant-weight codes) and
     arXiv:2611.08744 (qubit tables, supercomputer).
   - Brouwer's live table itself: not opened yet. Open it first, before any session.
+  - 2026-12-13 (account B): opened https://aeb.win.tue.nl/codes/Andw.html through a fetch
+    tool (stored copy dated 2026-12-13 01:00 UTC; direct download is blocked from this
+    machine, so values were transcribed by the tool and re-read once with a narrow prompt).
+    Read the d = 6 table for n ≤ 28, the d = 6 per-weight tables (w = 4, 5, 6) for n ≥ 29, and
+    the d = 8 table for n ≤ 28. Since the October paper the table moved on (for example
+    A(27,6,11) ≥ 19344 and A(28,6,10) ≥ 19227, above the paper's 19305 and 19110), so other
+    groups are improving the d = 6, n = 27..29 cells.
+  - 2026-12-13 (account B): re-read arXiv:2610.24025 (fetch summary): improved cells
+    A(27,6,11) 19305, A(27,6,12) 24804, A(27,6,13) 27783, A(28,6,9) 11388, A(28,6,10) 19110,
+    A(29,6,9) 14781, A(29,6,10) 27183, A(29,6,11) 42042; tried without success A(29,8,8)
+    (505 against 1060) and several d = 6 cells with w ≥ 12.
 - **Sources opened (read 2026-12-13, through a fetch tool's summary):**
   - C. Dzoba, arXiv:2610.24025 (15 Oct 2026; says it was written by Claude under the
     author's direction). Prescribed-automorphism search: fix a permutation group, take

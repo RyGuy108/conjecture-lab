@@ -1,0 +1,369 @@
+29 5 c29m2 t=3 s=1 RESULT n=29 d=6 w=5 orbits=2093 V=217 best=290 iters=206592 time_best=0.1 total=3.1
+29 6 c29m2 t=3 s=1 RESULT n=29 d=6 w=6 orbits=8372 V=994 best=928 iters=73216 time_best=2.5 total=3.6
+29 5 c29m4 t=3 s=1 RESULT n=29 d=6 w=5 orbits=1050 V=84 best=290 iters=374272 time_best=0.0 total=3.0
+29 6 c29m4 t=3 s=1 RESULT n=29 d=6 w=6 orbits=4186 V=420 best=870 iters=134912 time_best=0.3 total=3.3
+29 5 c29m7 t=3 s=1 RESULT n=29 d=6 w=5 orbits=585 V=24 best=203 iters=451584 time_best=0.1 total=3.1
+29 5 c29m14 t=3 s=1 RESULT 0
+29 6 c29m7 t=3 s=1 RESULT n=29 d=6 w=6 orbits=2340 V=1206 best=1015 iters=37888 time_best=0.3 total=3.3
+29 5 agl29 t=3 s=1 RESULT 0
+29 6 c29m14 t=3 s=1 RESULT n=29 d=6 w=6 orbits=1196 V=42 best=1015 iters=923648 time_best=0.1 total=3.1
+29 5 psl27x2 t=3 s=1 RESULT 0
+29 6 psl27x2 t=3 s=1 RESULT 0
+29 5 pgl27x2 t=3 s=1 RESULT 0
+29 6 pgl27x2 t=3 s=1 RESULT 0
+29 5 pgamma27x2 t=3 s=1 RESULT 0
+29 6 pgamma27x2 t=3 s=1 RESULT 0
+29 5 agaml27x2 t=3 s=1 RESULT 0
+29 6 agl29 t=3 s=1 RESULT n=29 d=6 w=6 orbits=598 V=9 best=812 iters=2867968 time_best=0.2 total=3.2
+29 5 agl27x2 t=3 s=1 RESULT 0
+29 6 agaml27x2 t=3 s=1 RESULT n=29 d=6 w=6 orbits=246 V=5 best=1170 iters=13540864 time_best=0.1 total=3.1
+30 5 psl29 t=3 s=1 RESULT 0
+30 6 psl29 t=3 s=1 RESULT 0
+30 5 pgl29 t=3 s=1 RESULT 0
+30 6 pgl29 t=3 s=1 RESULT 0
+30 5 agl29m1x1 t=3 s=1 RESULT 0
+29 6 agl27x2 t=3 s=1 RESULT n=29 d=6 w=6 orbits=698 V=11 best=1170 iters=5099008 time_best=0.2 total=3.2
+30 5 agl29m2x1 t=3 s=1 RESULT 0
+30 6 agl29m2x1 t=3 s=1 RESULT n=30 d=6 w=6 orbits=1495 V=42 best=1015 iters=809728 time_best=0.1 total=3.1
+30 6 agl29m1x1 t=3 s=1 RESULT n=30 d=6 w=6 orbits=748 V=9 best=812 iters=2954240 time_best=0.2 total=3.2
+30 5 agl29m4x1 t=3 s=1 RESULT n=30 d=6 w=5 orbits=702 V=24 best=203 iters=478208 time_best=0.1 total=3.1
+30 6 agl29m4x1 t=3 s=1 RESULT n=30 d=6 w=6 orbits=2925 V=1230 best=1015 iters=38144 time_best=0.4 total=3.4
+30 5 agl29m7x1 t=3 s=1 RESULT n=30 d=6 w=5 orbits=1281 V=84 best=290 iters=359424 time_best=0.1 total=3.1
+30 6 agl29m7x1 t=3 s=1 RESULT n=30 d=6 w=6 orbits=5236 V=504 best=1102 iters=116736 time_best=0.4 total=3.4
+30 5 agl29m14x1 t=3 s=1 RESULT n=30 d=6 w=5 orbits=2548 V=217 best=290 iters=191488 time_best=0.1 total=3.1
+31 5 agl31m1 t=3 s=1 RESULT n=31 d=6 w=5 orbits=187 V=1 best=186 iters=1 time_best=0.1 total=0.1
+30 6 agl29m14x1 t=3 s=1 RESULT n=30 d=6 w=6 orbits=10465 V=1211 best=1044 iters=72192 time_best=1.8 total=3.7
+31 5 agl31m2 t=3 s=1 RESULT n=31 d=6 w=5 orbits=367 V=2 best=186 iters=1 time_best=0.1 total=0.1
+31 6 agl31m1 t=3 s=1 RESULT n=31 d=6 w=6 orbits=811 V=17 best=1271 iters=805376 time_best=0.3 total=3.3
+31 6 agl31m2 t=3 s=1 RESULT n=31 d=6 w=6 orbits=1591 V=321 best=1271 iters=122880 time_best=0.2 total=3.2
+31 5 agl31m3 t=3 s=1 RESULT n=31 d=6 w=5 orbits=561 V=15 best=372 iters=1592832 time_best=0.1 total=3.1
+31 6 agl31m3 t=3 s=1 RESULT n=31 d=6 w=6 orbits=2423 V=181 best=1302 iters=229632 time_best=0.3 total=3.3
+31 5 agl31m5 t=3 s=1 RESULT n=31 d=6 w=5 orbits=931 V=16 best=186 iters=960768 time_best=0.1 total=3.1
+31 6 agl31m5 t=3 s=1 RESULT n=31 d=6 w=6 orbits=4051 V=331 best=1302 iters=132352 time_best=0.4 total=3.5
+31 5 agl31m6 t=3 s=1 RESULT n=31 d=6 w=5 orbits=1101 V=321 best=372 iters=113664 time_best=0.1 total=3.1
+31 6 agl31m6 t=3 s=1 RESULT n=31 d=6 w=6 orbits=4755 V=3714 best=1333 iters=11520 time_best=1.2 total=3.9
+31 5 agl31m10 t=3 s=1 RESULT n=31 d=6 w=5 orbits=1827 V=587 best=279 iters=69632 time_best=0.2 total=3.2
+31 5 agl31m15 t=3 s=1 RESULT n=31 d=6 w=5 orbits=2793 V=348 best=372 iters=128000 time_best=0.2 total=3.2
+31 6 agl31m10 t=3 s=1 RESULT n=31 d=6 w=6 orbits=7947 V=4657 best=1271 iters=9216 time_best=1.1 total=4.0
+31 5 psl29x1 t=3 s=1 RESULT 0
+31 6 psl29x1 t=3 s=1 RESULT 0
+31 5 pgl29x1 t=3 s=1 RESULT 0
+31 6 pgl29x1 t=3 s=1 RESULT 0
+31 5 agl29m1x2 t=3 s=1 RESULT 0
+31 6 agl31m15 t=3 s=1 RESULT n=31 d=6 w=6 orbits=12103 V=1703 best=1178 iters=45312 time_best=2.1 total=3.9
+31 5 agl29m2x2 t=3 s=1 RESULT 0
+31 6 agl29m1x2 t=3 s=1 RESULT n=31 d=6 w=6 orbits=931 V=9 best=812 iters=2661888 time_best=0.2 total=3.2
+31 5 agl29m4x2 t=3 s=1 RESULT n=31 d=6 w=5 orbits=837 V=24 best=203 iters=483072 time_best=0.0 total=3.0
+31 6 agl29m2x2 t=3 s=1 RESULT n=31 d=6 w=6 orbits=1859 V=42 best=1015 iters=830464 time_best=0.2 total=3.2
+32 5 agl32 t=3 s=1 RESULT 0
+32 6 agl32 t=3 s=1 RESULT n=32 d=6 w=6 orbits=931 V=11 best=992 iters=2098944 time_best=0.2 total=3.2
+32 5 agaml32 t=3 s=1 RESULT 0
+31 6 agl29m4x2 t=3 s=1 RESULT n=31 d=6 w=6 orbits=3627 V=1254 best=1218 iters=42240 time_best=0.7 total=3.7
+32 6 agaml32 t=3 s=1 RESULT n=32 d=6 w=6 orbits=191 V=6 best=992 iters=7618560 time_best=0.4 total=3.4
+32 5 t32f t=3 s=1 RESULT n=32 d=6 w=5 orbits=1261 V=303 best=384 iters=155904 time_best=0.2 total=3.2
+32 5 t32 t=3 s=1 RESULT n=32 d=6 w=5 orbits=6293 V=5208 best=384 iters=11264 time_best=0.4 total=3.4
+32 6 t32f t=3 s=1 RESULT n=32 d=6 w=6 orbits=5777 V=2216 best=1504 iters=22784 time_best=1.6 total=3.8
+32 5 agl31m1x1 t=3 s=1 RESULT n=32 d=6 w=5 orbits=225 V=1 best=186 iters=1 time_best=0.1 total=0.1
+32 6 agl31m1x1 t=3 s=1 RESULT n=32 d=6 w=6 orbits=998 V=18 best=1271 iters=635648 time_best=0.4 total=3.4
+32 5 agl31m2x1 t=3 s=1 RESULT n=32 d=6 w=5 orbits=436 V=2 best=186 iters=1 time_best=0.1 total=0.1
+32 6 t32 t=3 s=1 RESULT n=32 d=6 w=6 orbits=28861 V=14756 best=1280 iters=5888 time_best=3.2 total=5.6
+32 6 agl31m2x1 t=3 s=1 RESULT n=32 d=6 w=6 orbits=1958 V=323 best=1426 iters=121600 time_best=0.4 total=3.4
+32 5 agl31m3x1 t=3 s=1 RESULT n=32 d=6 w=5 orbits=673 V=15 best=372 iters=1696000 time_best=0.0 total=3.0
+32 6 agl31m3x1 t=3 s=1 RESULT n=32 d=6 w=6 orbits=2984 V=196 best=1457 iters=227584 time_best=0.5 total=3.5
+32 5 agl31m5x1 t=3 s=1 RESULT n=32 d=6 w=5 orbits=1121 V=16 best=186 iters=1029888 time_best=0.0 total=3.0
+32 6 agl31m5x1 t=3 s=1 RESULT n=32 d=6 w=6 orbits=4982 V=347 best=1426 iters=127488 time_best=0.6 total=3.5
+32 5 agl31m6x1 t=3 s=1 RESULT n=32 d=6 w=5 orbits=1304 V=321 best=372 iters=104448 time_best=0.2 total=3.2
+32 5 agl31m10x1 t=3 s=1 RESULT n=32 d=6 w=5 orbits=2172 V=597 best=341 iters=66304 time_best=0.1 total=3.1
+32 6 agl31m6x1 t=3 s=1 RESULT n=32 d=6 w=6 orbits=5856 V=4035 best=1550 iters=11776 time_best=1.0 total=3.8
+32 5 agl31m15x1 t=3 s=1 RESULT n=32 d=6 w=5 orbits=3353 V=348 best=372 iters=128000 time_best=0.1 total=3.1
+32 6 agl31m10x1 t=3 s=1 RESULT n=32 d=6 w=6 orbits=9774 V=5244 best=1457 iters=10240 time_best=1.7 total=4.2
+32 5 psl31 t=3 s=1 RESULT 0
+32 6 psl31 t=3 s=1 RESULT 0
+32 5 pgl31 t=3 s=1 RESULT 0
+32 6 pgl31 t=3 s=1 RESULT 0
+32 5 psl29x2 t=3 s=1 RESULT 0
+32 6 psl29x2 t=3 s=1 RESULT 0
+33 5 agl32x1 t=3 s=1 RESULT 0
+32 6 agl31m15x1 t=3 s=1 RESULT n=32 d=6 w=6 orbits=14896 V=2051 best=1333 iters=35328 time_best=1.9 total=4.5
+33 5 agaml32x1 t=3 s=1 RESULT 0
+33 6 agl32x1 t=3 s=1 RESULT n=33 d=6 w=6 orbits=1134 V=11 best=992 iters=2176512 time_best=0.4 total=3.4
+33 6 agaml32x1 t=3 s=1 RESULT n=33 d=6 w=6 orbits=234 V=6 best=992 iters=6961408 time_best=0.3 total=3.3
+33 5 t32fx1 t=3 s=1 RESULT n=33 d=6 w=5 orbits=1509 V=319 best=424 iters=150272 time_best=0.2 total=3.2
+33 5 psl32 t=3 s=1 RESULT 0
+33 6 psl32 t=3 s=1 RESULT 0
+33 5 pgamma32 t=3 s=1 RESULT 0
+33 6 pgamma32 t=3 s=1 RESULT 0
+33 6 t32fx1 t=3 s=1 RESULT n=33 d=6 w=6 orbits=7038 V=2519 best=1696 iters=19200 time_best=1.6 total=4.2
+33 5 c33m2 t=3 s=1 RESULT n=33 d=6 w=5 orbits=732 V=13 best=165 iters=1621760 time_best=0.0 total=3.0
+33 6 c33m2 t=3 s=1 RESULT n=33 d=6 w=6 orbits=3415 V=289 best=1716 iters=155392 time_best=0.7 total=3.7
+33 5 c33m4 t=3 s=1 RESULT n=33 d=6 w=5 orbits=1440 V=373 best=363 iters=144128 time_best=0.2 total=3.2
+33 5 c33m5 t=3 s=1 RESULT n=33 d=6 w=5 orbits=747 V=7 best=198 iters=10732544 time_best=0.1 total=3.1
+33 6 c33m4 t=3 s=1 RESULT n=33 d=6 w=6 orbits=6718 V=4873 best=1716 iters=10496 time_best=1.6 total=4.0
+33 6 c33m5 t=3 s=1 RESULT n=33 d=6 w=6 orbits=3426 V=781 best=1683 iters=62464 time_best=0.7 total=3.7
+33 5 c33m7 t=3 s=1 RESULT n=33 d=6 w=5 orbits=731 V=11 best=330 iters=1336064 time_best=0.1 total=3.1
+33 5 c33m10 t=3 s=1 RESULT n=33 d=6 w=5 orbits=3651 V=890 best=429 iters=57088 time_best=0.2 total=3.2
+33 6 c33m7 t=3 s=1 RESULT n=33 d=6 w=6 orbits=3385 V=1007 best=1716 iters=45312 time_best=0.8 total=3.8
+33 5 agl31m1x2 t=3 s=1 RESULT n=33 d=6 w=5 orbits=269 V=1 best=186 iters=1 time_best=0.0 total=0.0
+33 6 agl31m1x2 t=3 s=1 RESULT n=33 d=6 w=6 orbits=1223 V=19 best=1271 iters=678400 time_best=0.2 total=3.2
+33 5 agl31m2x2 t=3 s=1 RESULT n=33 d=6 w=5 orbits=516 V=2 best=186 iters=1 time_best=0.1 total=0.1
+33 6 c33m10 t=3 s=1 RESULT n=33 d=6 w=6 orbits=16913 V=8462 best=1573 iters=7936 time_best=2.7 total=5.0
+33 6 agl31m2x2 t=3 s=1 RESULT n=33 d=6 w=6 orbits=2394 V=325 best=1426 iters=128768 time_best=0.5 total=3.5
+33 5 agl31m3x2 t=3 s=1 RESULT n=33 d=6 w=5 orbits=801 V=15 best=372 iters=1702144 time_best=0.1 total=3.1
+33 6 agl31m3x2 t=3 s=1 RESULT n=33 d=6 w=6 orbits=3657 V=211 best=1674 iters=215040 time_best=0.6 total=3.6
+33 5 agl31m5x2 t=3 s=1 RESULT n=33 d=6 w=5 orbits=1341 V=16 best=186 iters=961024 time_best=0.2 total=3.2
+33 6 agl31m5x2 t=3 s=1 RESULT n=33 d=6 w=6 orbits=6103 V=363 best=1488 iters=132864 time_best=0.6 total=3.6
+33 5 agl31m6x2 t=3 s=1 RESULT n=33 d=6 w=5 orbits=1536 V=321 best=372 iters=105216 time_best=0.2 total=3.2
+33 5 agl31m10x2 t=3 s=1 RESULT n=33 d=6 w=5 orbits=2572 V=607 best=403 iters=71680 time_best=0.2 total=3.2
+33 6 agl31m6x2 t=3 s=1 RESULT n=33 d=6 w=6 orbits=7160 V=4356 best=1798 iters=10496 time_best=1.3 total=4.0
+33 5 agl31m15x2 t=3 s=1 RESULT n=33 d=6 w=5 orbits=3993 V=348 best=372 iters=126464 time_best=0.2 total=3.1
+33 6 agl31m10x2 t=3 s=1 RESULT n=33 d=6 w=6 orbits=11946 V=5841 best=1643 iters=10240 time_best=1.9 total=4.6
+33 5 psl31x1 t=3 s=1 RESULT 0
+33 6 psl31x1 t=3 s=1 RESULT 0
+33 5 pgl31x1 t=3 s=1 RESULT 0
+33 6 pgl31x1 t=3 s=1 RESULT 0
+33 6 agl31m15x2 t=3 s=1 RESULT n=33 d=6 w=6 orbits=18249 V=2399 best=1550 iters=50432 time_best=3.4 total=4.7
+29 5 z29 t=3 s=1 RESULT n=29 d=6 w=5 orbits=4095 V=3479 best=290 iters=18432 time_best=1.1 total=3.2
+29 5 agl27m2x2 t=3 s=1 RESULT 0
+29 6 z29 t=3 s=1 RESULT n=29 d=6 w=6 orbits=16380 V=15638 best=870 iters=5888 time_best=1.0 total=4.0
+29 6 agl27m2x2 t=3 s=1 RESULT n=29 d=6 w=6 orbits=1356 V=104 best=1170 iters=376320 time_best=0.1 total=3.1
+29 5 agl27m13x2 t=3 s=1 RESULT n=29 d=6 w=5 orbits=2327 V=247 best=171 iters=366336 time_best=0.1 total=3.1
+29 6 agl27m13x2 t=3 s=1 RESULT n=29 d=6 w=6 orbits=9074 V=1144 best=1170 iters=90880 time_best=0.4 total=3.4
+29 5 agl27m26x2 t=3 s=1 RESULT n=29 d=6 w=5 orbits=4407 V=2821 best=279 iters=23552 time_best=0.2 total=3.2
+29 5 agl27m2fx2 t=3 s=1 RESULT 0
+29 6 agl27m2fx2 t=3 s=1 RESULT n=29 d=6 w=6 orbits=476 V=8 best=1170 iters=9772288 time_best=0.1 total=3.1
+29 6 agl27m26x2 t=3 s=1 RESULT n=29 d=6 w=6 orbits=17628 V=13234 best=891 iters=7680 time_best=3.9 total=4.0
+29 5 agl27m13fx2 t=3 s=1 RESULT n=29 d=6 w=5 orbits=785 V=10 best=171 iters=2472192 time_best=0.0 total=3.0
+29 6 agl27m13fx2 t=3 s=1 RESULT n=29 d=6 w=6 orbits=3038 V=166 best=1170 iters=359168 time_best=0.2 total=3.2
+29 5 agl27m26fx2 t=3 s=1 RESULT n=29 d=6 w=5 orbits=1487 V=259 best=225 iters=258304 time_best=0.1 total=3.1
+29 5 psl25x3 t=3 s=1 RESULT 0
+29 6 psl25x3 t=3 s=1 RESULT n=29 d=6 w=6 orbits=116 V=2 best=130 iters=1 time_best=0.1 total=0.1
+29 5 agaml25x4 t=3 s=1 RESULT n=29 d=6 w=5 orbits=152 V=1 best=30 iters=1 time_best=0.0 total=0.0
+29 6 agl27m26fx2 t=3 s=1 RESULT n=29 d=6 w=6 orbits=5900 V=2499 best=1170 iters=26368 time_best=0.5 total=3.4
+29 6 agaml25x4 t=3 s=1 RESULT n=29 d=6 w=6 orbits=508 V=6 best=530 iters=17933312 time_best=0.1 total=3.1
+30 5 z29x1 t=3 s=1 RESULT n=30 d=6 w=5 orbits=4914 V=3899 best=319 iters=17152 time_best=0.9 total=3.2
+30 5 c30m7 t=3 s=1 RESULT n=30 d=6 w=5 orbits=1218 V=99 best=306 iters=477184 time_best=0.0 total=3.1
+30 6 z29x1 t=3 s=1 RESULT n=30 d=6 w=6 orbits=20475 V=19117 best=1015 iters=5376 time_best=1.4 total=4.3
+30 5 c30m11 t=3 s=1 RESULT n=30 d=6 w=5 orbits=2471 V=320 best=246 iters=219648 time_best=0.1 total=3.1
+30 6 c30m7 t=3 s=1 RESULT n=30 d=6 w=6 orbits=5040 V=1262 best=1135 iters=52480 time_best=2.8 total=3.4
+30 5 c30m13 t=3 s=1 RESULT n=30 d=6 w=5 orbits=1218 V=99 best=306 iters=482560 time_best=0.0 total=3.1
+30 6 c30m11 t=3 s=1 RESULT n=30 d=6 w=6 orbits=10151 V=2933 best=1015 iters=28672 time_best=0.7 total=3.6
+30 6 c30m13 t=3 s=1 RESULT n=30 d=6 w=6 orbits=5040 V=1262 best=1135 iters=54784 time_best=2.6 total=3.4
+30 5 c30m19 t=3 s=1 RESULT n=30 d=6 w=5 orbits=2429 V=495 best=306 iters=130816 time_best=0.1 total=3.1
+30 5 c30m29 t=3 s=1 RESULT n=30 d=6 w=5 orbits=2421 V=318 best=330 iters=207872 time_best=0.1 total=3.1
+30 6 c30m19 t=3 s=1 RESULT n=30 d=6 w=6 orbits=10061 V=3319 best=1090 iters=24576 time_best=0.9 total=3.6
+30 5 agl27m1fx3 t=3 s=1 RESULT 0
+30 6 agl27m1fx3 t=3 s=1 RESULT n=30 d=6 w=6 orbits=315 V=5 best=1170 iters=18254080 time_best=0.1 total=3.1
+30 5 agl27m2fx3 t=3 s=1 RESULT 0
+30 6 c30m29 t=3 s=1 RESULT n=30 d=6 w=6 orbits=10133 V=1055 best=1000 iters=90624 time_best=2.0 total=3.5
+30 5 agl27m13fx3 t=3 s=1 RESULT n=30 d=6 w=5 orbits=960 V=12 best=171 iters=2961920 time_best=0.0 total=3.0
+30 6 agl27m2fx3 t=3 s=1 RESULT n=30 d=6 w=6 orbits=607 V=8 best=1170 iters=10104576 time_best=0.1 total=3.1
+30 5 psl27x3 t=3 s=1 RESULT 0
+30 6 psl27x3 t=3 s=1 RESULT 0
+30 6 agl27m13fx3 t=3 s=1 RESULT n=30 d=6 w=6 orbits=3823 V=176 best=1179 iters=364800 time_best=0.2 total=3.2
+30 5 d15 t=3 s=1 RESULT n=30 d=6 w=5 orbits=2436 V=458 best=336 iters=139776 time_best=0.1 total=3.1
+30 5 d15b t=3 s=1 RESULT n=30 d=6 w=5 orbits=4858 V=1362 best=330 iters=61184 time_best=0.5 total=3.2
+30 6 d15 t=3 s=1 RESULT n=30 d=6 w=6 orbits=10024 V=4388 best=1095 iters=17920 time_best=0.7 total=3.7
+31 5 z31 t=3 s=1 RESULT n=31 d=6 w=5 orbits=5481 V=4761 best=341 iters=14592 time_best=0.3 total=3.3
+30 6 d15b t=3 s=1 RESULT n=30 d=6 w=6 orbits=20029 V=9921 best=1055 iters=11520 time_best=2.2 total=4.1
+31 5 agl29m7x2 t=3 s=1 RESULT n=31 d=6 w=5 orbits=1547 V=84 best=290 iters=509696 time_best=0.1 total=3.1
+31 6 z31 t=3 s=1 RESULT n=31 d=6 w=6 orbits=23751 V=22881 best=1147 iters=4608 time_best=1.4 total=4.5
+31 6 agl29m7x2 t=3 s=1 RESULT n=31 d=6 w=6 orbits=6517 V=588 best=1247 iters=137984 time_best=0.8 total=3.4
+31 5 agl29m14x2 t=3 s=1 RESULT n=31 d=6 w=5 orbits=3073 V=217 best=290 iters=280576 time_best=0.1 total=3.1
+31 6 agl29m14x2 t=3 s=1 RESULT n=31 d=6 w=6 orbits=13013 V=1428 best=1160 iters=79872 time_best=1.6 total=3.7
+31 5 agl29m28x2 t=3 s=1 RESULT n=31 d=6 w=5 orbits=5859 V=4319 best=348 iters=15616 time_best=0.3 total=3.3
+32 5 z31x1 t=3 s=1 RESULT n=32 d=6 w=5 orbits=6496 V=5311 best=372 iters=13568 time_best=0.3 total=3.4
+31 6 agl29m28x2 t=3 s=1 RESULT n=31 d=6 w=6 orbits=25389 V=23016 best=1160 iters=5120 time_best=2.2 total=4.8
+32 5 c32m3 t=3 s=1 RESULT 0
+32 6 c32m3 t=3 s=1 RESULT n=32 d=6 w=6 orbits=3767 V=426 best=1168 iters=146176 time_best=0.3 total=3.3
+32 5 c32m5 t=3 s=1 RESULT 0
+32 6 z31x1 t=3 s=1 RESULT n=32 d=6 w=6 orbits=29232 V=27642 best=1333 iters=4352 time_best=2.0 total=5.1
+32 6 c32m5 t=3 s=1 RESULT n=32 d=6 w=6 orbits=3767 V=496 best=1024 iters=131840 time_best=0.3 total=3.3
+32 5 c32m7 t=3 s=1 RESULT n=32 d=6 w=5 orbits=1731 V=56 best=96 iters=248576 time_best=0.1 total=3.1
+32 6 c32m7 t=3 s=1 RESULT n=32 d=6 w=6 orbits=7512 V=1304 best=1312 iters=59136 time_best=0.6 total=3.5
+32 5 c32m9 t=3 s=1 RESULT n=32 d=6 w=5 orbits=1741 V=80 best=96 iters=142592 time_best=0.1 total=3.1
+32 5 c32m15 t=3 s=1 RESULT n=32 d=6 w=5 orbits=3199 V=640 best=384 iters=105472 time_best=0.1 total=3.2
+32 6 c32m9 t=3 s=1 RESULT n=32 d=6 w=6 orbits=7528 V=1378 best=1248 iters=57088 time_best=0.5 total=3.5
+32 5 c32m17 t=3 s=1 RESULT n=32 d=6 w=5 orbits=3437 V=368 best=128 iters=100864 time_best=0.1 total=3.1
+32 6 c32m15 t=3 s=1 RESULT n=32 d=6 w=6 orbits=14308 V=5592 best=1376 iters=15360 time_best=3.0 total=4.1
+32 5 c32m31 t=3 s=1 RESULT n=32 d=6 w=5 orbits=3199 V=488 best=384 iters=137216 time_best=0.1 total=3.1
+32 6 c32m17 t=3 s=1 RESULT n=32 d=6 w=6 orbits=14980 V=3686 best=1232 iters=27392 time_best=3.3 total=3.8
+32 5 a2o3 t=3 s=1 RESULT n=32 d=6 w=5 orbits=2101 V=936 best=384 iters=59648 time_best=0.1 total=3.1
+32 6 c32m31 t=3 s=1 RESULT n=32 d=6 w=6 orbits=14448 V=1888 best=1344 iters=53760 time_best=3.7 total=3.9
+32 5 a2o5 t=3 s=1 RESULT n=32 d=6 w=5 orbits=1261 V=303 best=384 iters=200960 time_best=0.1 total=3.1
+32 6 a2o3 t=3 s=1 RESULT n=32 d=6 w=6 orbits=9637 V=3692 best=1376 iters=18432 time_best=1.4 total=3.8
+32 5 a2o6 t=3 s=1 RESULT n=32 d=6 w=5 orbits=1077 V=70 best=288 iters=502272 time_best=0.1 total=3.1
+32 6 a2o5 t=3 s=1 RESULT n=32 d=6 w=6 orbits=5777 V=2216 best=1504 iters=30464 time_best=1.7 total=3.6
+32 5 a2o7 t=3 s=1 RESULT n=32 d=6 w=5 orbits=899 V=6 best=224 iters=9585920 time_best=0.1 total=3.1
+32 6 a2o6 t=3 s=1 RESULT n=32 d=6 w=6 orbits=4893 V=524 best=1376 iters=116480 time_best=0.5 total=3.5
+32 5 a2o15 t=3 s=1 RESULT n=32 d=6 w=5 orbits=421 V=1 best=96 iters=1 time_best=0.0 total=0.0
+32 6 a2o15 t=3 s=1 RESULT n=32 d=6 w=6 orbits=1929 V=261 best=1440 iters=210944 time_best=0.3 total=3.3
+32 6 a2o7 t=3 s=1 RESULT n=32 d=6 w=6 orbits=4123 V=1053 best=1344 iters=63488 time_best=0.5 total=3.5
+32 5 a2o5b t=3 s=1 RESULT n=32 d=6 w=5 orbits=1261 V=303 best=384 iters=198656 time_best=0.1 total=3.1
+32 6 a2o5b t=3 s=1 RESULT n=32 d=6 w=6 orbits=5777 V=2216 best=1472 iters=30720 time_best=0.8 total=3.6
+32 5 a2o7b t=3 s=1 RESULT n=32 d=6 w=5 orbits=899 V=6 best=224 iters=9395456 time_best=0.1 total=3.1
+32 6 a2o7b t=3 s=1 RESULT n=32 d=6 w=6 orbits=4123 V=1053 best=1344 iters=62464 time_best=0.5 total=3.5
+32 5 d16 t=3 s=1 RESULT n=32 d=6 w=5 orbits=4202 V=2352 best=384 iters=28928 time_best=0.3 total=3.3
+32 6 d16 t=3 s=1 RESULT n=32 d=6 w=6 orbits=19084 V=7864 best=1312 iters=11776 time_best=3.5 total=4.4
+32 5 d16f t=3 s=1 RESULT n=32 d=6 w=5 orbits=2522 V=990 best=416 iters=65792 time_best=0.1 total=3.1
+32 6 d16f t=3 s=1 RESULT n=32 d=6 w=6 orbits=11442 V=4996 best=1360 iters=15872 time_best=1.2 total=4.0
+33 5 z31x2 t=3 s=1 RESULT n=33 d=6 w=5 orbits=7656 V=5861 best=434 iters=11776 time_best=1.5 total=3.4
+33 5 t32x1 t=3 s=1 RESULT n=33 d=6 w=5 orbits=7533 V=5363 best=456 iters=15616 time_best=1.6 total=3.4
+33 6 z31x2 t=3 s=1 RESULT n=33 d=6 w=6 orbits=35728 V=32953 best=1550 iters=4096 time_best=4.0 total=5.8
+33 5 c33m32 t=3 s=1 RESULT n=33 d=6 w=5 orbits=3656 V=545 best=429 iters=120320 time_best=0.1 total=3.1
+33 6 t32x1 t=3 s=1 RESULT n=33 d=6 w=6 orbits=35154 V=19964 best=1472 iters=6400 time_best=5.2 total=5.6
+33 5 c33m23 t=3 s=1 RESULT n=33 d=6 w=5 orbits=3727 V=592 best=363 iters=116480 time_best=0.2 total=3.2
+33 6 c33m32 t=3 s=1 RESULT n=33 d=6 w=6 orbits=17063 V=2782 best=1540 iters=36608 time_best=1.8 total=4.1
+33 5 a2o3x1 t=3 s=1 RESULT n=33 d=6 w=5 orbits=2521 V=981 best=440 iters=71168 time_best=0.1 total=3.1
+33 6 c33m23 t=3 s=1 RESULT n=33 d=6 w=6 orbits=17114 V=6797 best=1584 iters=13056 time_best=1.9 total=4.2
+33 5 a2o5x1 t=3 s=1 RESULT n=33 d=6 w=5 orbits=1509 V=319 best=424 iters=180224 time_best=0.1 total=3.1
+33 6 a2o3x1 t=3 s=1 RESULT n=33 d=6 w=6 orbits=11738 V=4628 best=1568 iters=16384 time_best=2.4 total=4.2
+33 5 a2o6x1 t=3 s=1 RESULT n=33 d=6 w=5 orbits=1301 V=81 best=360 iters=637952 time_best=0.1 total=3.1
+33 6 a2o5x1 t=3 s=1 RESULT n=33 d=6 w=6 orbits=7038 V=2519 best=1664 iters=26880 time_best=1.0 total=3.8
+33 5 a2o7x1 t=3 s=1 RESULT n=33 d=6 w=5 orbits=1077 V=13 best=288 iters=6192640 time_best=0.1 total=3.1
+33 6 a2o6x1 t=3 s=1 RESULT n=33 d=6 w=6 orbits=5970 V=594 best=1504 iters=113664 time_best=0.6 total=3.6
+33 6 a2o7x1 t=3 s=1 RESULT n=33 d=6 w=6 orbits=5022 V=1059 best=1344 iters=62720 time_best=0.6 total=3.6
+32 5 d16f t=120 s=1 RESULT n=32 d=6 w=5 orbits=2522 V=990 best=416 iters=2664448 time_best=0.1 total=120.1
+33 5 t32x1 t=150 s=1 RESULT n=33 d=6 w=5 orbits=7533 V=5363 best=456 iters=772864 time_best=1.6 total=150.4
+32 5 d16f t=120 s=2 RESULT n=32 d=6 w=5 orbits=2522 V=990 best=416 iters=2697728 time_best=0.3 total=120.1
+33 5 t32x1 t=150 s=2 RESULT n=33 d=6 w=5 orbits=7533 V=5363 best=456 iters=779008 time_best=7.0 total=150.4
+33 5 d16fx1 t=120 s=1 
+33 6 agl31m6x2 t=150 s=1 
+29 5 c28x1 t=15 s=1 RESULT n=29 d=6 w=5 orbits=4245 V=3208 best=287 iters=105984 time_best=1.1 total=15.2
+29 6 c28x1 t=15 s=1 RESULT n=29 d=6 w=6 orbits=16978 V=14964 best=882 iters=33280 time_best=2.3 total=16.1
+29 5 c28m27x1 t=15 s=1 RESULT n=29 d=6 w=5 orbits=2207 V=190 best=252 iters=1636608 time_best=0.1 total=15.1
+29 6 c28m27x1 t=15 s=1 RESULT n=29 d=6 w=6 orbits=8710 V=772 best=868 iters=669184 time_best=0.5 total=15.4
+29 5 c27m26x2 t=15 s=1 RESULT n=29 d=6 w=5 orbits=2323 V=136 best=198 iters=2214400 time_best=0.1 total=15.1
+29 6 c27m26x2 t=15 s=1 RESULT n=29 d=6 w=6 orbits=9058 V=832 best=891 iters=658176 time_best=8.3 total=15.4
+30 5 c30 t=15 s=1 RESULT n=30 d=6 w=5 orbits=4751 V=3985 best=330 iters=86016 time_best=9.2 total=15.2
+30 6 c30 t=15 s=1 RESULT n=30 d=6 w=6 orbits=19811 V=17905 best=1055 iters=26880 time_best=2.5 total=16.3
+30 5 c28m27x2 t=15 s=1 RESULT n=30 d=6 w=5 orbits=2685 V=191 best=252 iters=1620992 time_best=0.1 total=15.1
+30 6 c28m27x2 t=15 s=1 RESULT n=30 d=6 w=6 orbits=10917 V=962 best=1043 iters=615424 time_best=13.2 total=15.5
+30 5 d15m14 t=15 s=1 RESULT n=30 d=6 w=5 orbits=4842 V=1172 best=321 iters=346112 time_best=5.8 total=15.2
+30 6 d15m14 t=15 s=1 RESULT n=30 d=6 w=6 orbits=20023 V=7479 best=1030 iters=78336 time_best=1.1 total=16.0
+30 5 d15p t=15 s=1 RESULT n=30 d=6 w=5 orbits=9502 V=8750 best=306 iters=51200 time_best=1.0 total=15.4
+30 5 d10m3 t=15 s=1 RESULT n=30 d=6 w=5 orbits=3654 V=555 best=306 iters=657664 time_best=0.1 total=15.1
+30 6 d10m3 t=15 s=1 RESULT n=30 d=6 w=6 orbits=15114 V=4488 best=1065 iters=114944 time_best=6.4 total=15.8
+31 5 c30m29x1 t=15 s=1 RESULT n=31 d=6 w=5 orbits=2932 V=318 best=330 iters=1036800 time_best=0.1 total=15.1
+31 6 c30m29x1 t=15 s=1 RESULT n=31 d=6 w=6 orbits=12554 V=1373 best=1206 iters=392448 time_best=6.7 total=15.6
+31 5 c30m7x1 t=15 s=1 RESULT n=31 d=6 w=5 orbits=1465 V=99 best=306 iters=2421504 time_best=0.1 total=15.1
+31 6 c30m7x1 t=15 s=1 RESULT n=31 d=6 w=6 orbits=6258 V=1361 best=1325 iters=263936 time_best=4.8 total=15.4
+31 5 c30m11x1 t=15 s=1 RESULT n=31 d=6 w=5 orbits=2970 V=340 best=276 iters=1044224 time_best=0.1 total=15.1
+31 6 c30m11x1 t=15 s=1 RESULT n=31 d=6 w=6 orbits=12622 V=3253 best=1191 iters=141056 time_best=4.6 total=15.7
+31 5 d15x1 t=15 s=1 RESULT n=31 d=6 w=5 orbits=2919 V=472 best=351 iters=704256 time_best=0.1 total=15.1
+31 6 d15x1 t=15 s=1 RESULT n=31 d=6 w=6 orbits=12460 V=4846 best=1271 iters=86272 time_best=15.7 total=15.8
+31 5 d15bx1 t=15 s=1 RESULT n=31 d=6 w=5 orbits=5815 V=1420 best=351 iters=308992 time_best=3.0 total=15.2
+31 5 d10m3x1 t=15 s=1 RESULT n=31 d=6 w=5 orbits=4395 V=564 best=311 iters=675584 time_best=0.1 total=15.1
+31 6 d15bx1 t=15 s=1 RESULT n=31 d=6 w=6 orbits=24887 V=11283 best=1238 iters=56320 time_best=5.8 total=16.6
+32 5 c32 t=15 s=1 RESULT n=32 d=6 w=5 orbits=6293 V=5488 best=384 iters=67328 time_best=0.4 total=15.3
+31 6 d10m3x1 t=15 s=1 RESULT n=31 d=6 w=6 orbits=18768 V=5043 best=1205 iters=112384 time_best=9.3 total=16.0
+32 5 c30m29x2 t=15 s=1 RESULT n=32 d=6 w=5 orbits=3518 V=319 best=340 iters=1038592 time_best=0.1 total=15.1
+32 6 c32 t=15 s=1 RESULT n=32 d=6 w=6 orbits=28336 V=26166 best=1376 iters=20736 time_best=7.0 total=16.8
+32 6 c30m29x2 t=15 s=1 RESULT n=32 d=6 w=6 orbits=15486 V=1691 best=1361 iters=368128 time_best=1.7 total=15.9
+32 5 d16t t=15 s=1 RESULT n=32 d=6 w=5 orbits=12586 V=10416 best=384 iters=47616 time_best=13.6 total=15.5
+32 5 d16c31 t=15 s=1 RESULT n=32 d=6 w=5 orbits=6398 V=1760 best=384 iters=232704 time_best=0.7 total=15.2
+32 6 d16c31 t=15 s=1 RESULT n=32 d=6 w=6 orbits=28707 V=9522 best=1344 iters=73216 time_best=2.7 total=16.8
+32 5 d16c3 t=15 s=1 RESULT n=32 d=6 w=5 orbits=3462 V=144 best=128 iters=1090560 time_best=0.2 total=15.2
+32 6 d16c3 t=15 s=1 RESULT n=32 d=6 w=6 orbits=15021 V=3150 best=1344 iters=162304 time_best=15.0 total=15.8
+32 5 d16c5 t=15 s=1 RESULT n=32 d=6 w=5 orbits=3482 V=160 best=96 iters=649984 time_best=0.1 total=15.1
+32 6 d16c5 t=15 s=1 RESULT n=32 d=6 w=6 orbits=15056 V=3112 best=1216 iters=161536 time_best=2.4 total=15.8
+32 5 d16a t=15 s=1 RESULT n=32 d=6 w=5 orbits=842 V=22 best=288 iters=6884608 time_best=0.1 total=15.1
+32 6 d16a t=15 s=1 RESULT n=32 d=6 w=6 orbits=3820 V=890 best=1440 iters=362496 time_best=0.5 total=15.5
+33 5 c33 t=15 s=1 RESULT n=33 d=6 w=5 orbits=7192 V=6267 best=429 iters=58112 time_best=0.4 total=15.4
+33 6 c33 t=15 s=1 RESULT n=33 d=6 w=6 orbits=33566 V=32351 best=1562 iters=17920 time_best=16.0 total=17.8
+33 5 c32m31x1 t=15 s=1 RESULT n=33 d=6 w=5 orbits=3823 V=489 best=392 iters=717568 time_best=0.1 total=15.1
+33 6 c32m31x1 t=15 s=1 RESULT n=33 d=6 w=6 orbits=17647 V=2376 best=1568 iters=245760 time_best=3.4 total=16.1
+33 5 c32m15x1 t=15 s=1 RESULT n=33 d=6 w=5 orbits=3795 V=665 best=424 iters=525824 time_best=0.2 total=15.2
+33 6 c32m15x1 t=15 s=1 RESULT n=33 d=6 w=6 orbits=17507 V=6232 best=1568 iters=75520 time_best=9.7 total=16.3
+33 5 c32m17x1 t=15 s=1 RESULT n=33 d=6 w=5 orbits=4089 V=381 best=160 iters=468480 time_best=0.1 total=15.1
+33 6 c32m17x1 t=15 s=1 RESULT n=33 d=6 w=6 orbits=18417 V=4054 best=1344 iters=141056 time_best=4.6 total=16.1
+33 5 d16tx1 t=15 s=1 RESULT n=33 d=6 w=5 orbits=14946 V=10606 best=420 iters=48896 time_best=5.1 total=15.8
+33 5 d16c31x1 t=15 s=1 RESULT n=33 d=6 w=5 orbits=7600 V=1800 best=440 iters=239616 time_best=7.5 total=15.3
+33 6 d16c31x1 t=15 s=1 RESULT n=33 d=6 w=6 orbits=35105 V=11282 best=1544 iters=68096 time_best=12.5 total=17.1
+33 5 d11m10 t=15 s=1 RESULT n=33 d=6 w=5 orbits=10953 V=3570 best=418 iters=136704 time_best=5.4 total=15.4
+33 5 d11m3 t=15 s=1 RESULT n=33 d=6 w=5 orbits=4320 V=2181 best=462 iters=159488 time_best=0.9 total=15.3
+33 6 d11m3 t=15 s=1 RESULT n=33 d=6 w=6 orbits=20152 V=16813 best=1628 iters=28672 time_best=6.4 total=16.7
+33 5 a2o3bx1 t=15 s=1 RESULT n=33 d=6 w=5 orbits=2549 V=379 best=352 iters=867840 time_best=0.1 total=15.1
+33 6 a2o3bx1 t=15 s=1 RESULT n=33 d=6 w=6 orbits=11788 V=3458 best=1504 iters=116224 time_best=1.2 total=16.0
+33 5 c31x2m5 t=15 s=1 RESULT n=33 d=6 w=5 orbits=2572 V=607 best=403 iters=479744 time_best=0.1 total=15.1
+33 6 c31x2m5 t=15 s=1 RESULT n=33 d=6 w=6 orbits=11946 V=5841 best=1674 iters=62208 time_best=6.8 total=16.1
+33 5 d16fx1 t=20 s=1 RESULT n=33 d=6 w=5 orbits=2994 V=1007 best=456 iters=431616 time_best=0.2 total=20.2
+33 5 d16x1 t=20 s=1 RESULT n=33 d=6 w=5 orbits=5002 V=2412 best=440 iters=198656 time_best=0.6 total=20.3
+33 6 d16fx1 t=20 s=1 RESULT n=33 d=6 w=6 orbits=13964 V=5986 best=1600 iters=97024 time_best=7.6 total=21.2
+33 5 t32x1 t=20 s=3 RESULT n=33 d=6 w=5 orbits=7533 V=5363 best=456 iters=104448 time_best=0.9 total=20.4
+33 6 agl31m6x2 t=20 s=2 RESULT n=33 d=6 w=6 orbits=7160 V=4356 best=1829 iters=97024 time_best=1.3 total=20.9
+30 5 d15 t=20 s=2 RESULT n=30 d=6 w=5 orbits=2436 V=458 best=336 iters=926208 time_best=0.1 total=20.1
+32 5 a2t1x0 t=15 s=1 RESULT n=32 d=6 w=5 orbits=3437 V=392 best=160 iters=717312 time_best=0.1 total=15.1
+32 6 a2t1x0 t=15 s=1 RESULT n=32 d=6 w=6 orbits=15365 V=532 best=448 iters=882176 time_best=0.8 total=15.8
+32 5 a2j3x0 t=15 s=1 RESULT n=32 d=6 w=5 orbits=1741 V=64 best=96 iters=1106432 time_best=0.1 total=15.1
+32 6 a2j3x0 t=15 s=1 RESULT n=32 d=6 w=6 orbits=7737 V=228 best=288 iters=1783296 time_best=0.5 total=15.5
+32 5 a2j4x0 t=15 s=1 RESULT n=32 d=6 w=5 orbits=1617 V=148 best=320 iters=1410048 time_best=0.1 total=15.1
+32 6 a2j4x0 t=15 s=1 RESULT n=32 d=6 w=6 orbits=7335 V=1072 best=1344 iters=337920 time_best=0.9 total=15.6
+32 5 a2j23x0 t=15 s=1 RESULT n=32 d=6 w=5 orbits=1731 V=60 best=160 iters=4276736 time_best=0.1 total=15.1
+32 6 a2j23x0 t=15 s=1 RESULT n=32 d=6 w=6 orbits=7703 V=240 best=448 iters=1663744 time_best=0.6 total=15.6
+32 5 a2o2s1 t=15 s=1 RESULT n=32 d=6 w=5 orbits=3225 V=864 best=352 iters=405504 time_best=0.1 total=15.1
+32 6 a2o2s1 t=15 s=1 RESULT n=32 d=6 w=6 orbits=14649 V=2572 best=1280 iters=171520 time_best=12.6 total=16.0
+32 5 a2o4s1 t=15 s=1 RESULT n=32 d=6 w=5 orbits=1617 V=148 best=320 iters=1433344 time_best=0.1 total=15.1
+32 6 a2o4s1 t=15 s=1 RESULT n=32 d=6 w=6 orbits=7335 V=1072 best=1344 iters=338944 time_best=0.6 total=15.6
+33 5 a2t1x1 t=15 s=1 RESULT n=33 d=6 w=5 orbits=4173 V=435 best=184 iters=876032 time_best=0.2 total=15.2
+33 6 a2t1x1 t=15 s=1 RESULT n=33 d=6 w=6 orbits=18802 V=924 best=480 iters=593664 time_best=1.0 total=16.0
+33 5 a2j3x1 t=15 s=1 RESULT n=33 d=6 w=5 orbits=2129 V=75 best=112 iters=1225216 time_best=0.1 total=15.1
+33 6 a2j3x1 t=15 s=1 RESULT n=33 d=6 w=6 orbits=9478 V=292 best=288 iters=1157376 time_best=0.6 total=15.6
+33 5 a2j4x1 t=15 s=1 RESULT n=33 d=6 w=5 orbits=1951 V=167 best=376 iters=1561600 time_best=0.1 total=15.1
+33 6 a2j4x1 t=15 s=1 RESULT n=33 d=6 w=6 orbits=8952 V=1220 best=1536 iters=307712 time_best=2.7 total=15.7
+33 5 a2j23x1 t=15 s=1 RESULT n=33 d=6 w=5 orbits=2109 V=75 best=184 iters=3156736 time_best=0.1 total=15.1
+33 6 a2j23x1 t=15 s=1 RESULT n=33 d=6 w=6 orbits=9434 V=300 best=480 iters=1325056 time_best=0.6 total=15.6
+33 5 a2o2s1x1 t=15 s=1 RESULT n=33 d=6 w=5 orbits=3885 V=915 best=424 iters=404224 time_best=0.2 total=15.2
+33 6 a2o2s1x1 t=15 s=1 RESULT n=33 d=6 w=6 orbits=17874 V=3436 best=1472 iters=138240 time_best=6.0 total=16.3
+33 5 a2o4s1x1 t=15 s=1 RESULT n=33 d=6 w=5 orbits=1951 V=167 best=376 iters=1558784 time_best=0.1 total=15.1
+33 6 a2o4s1x1 t=15 s=1 RESULT n=33 d=6 w=6 orbits=8952 V=1220 best=1536 iters=308480 time_best=0.8 total=15.8
+33 5 d11m3 t=30 s=2 RESULT n=33 d=6 w=5 orbits=4320 V=2181 best=462 iters=304640 time_best=1.4 total=30.3
+33 5 d11m3 t=30 s=3 RESULT n=33 d=6 w=5 orbits=4320 V=2181 best=462 iters=305920 time_best=0.6 total=30.3
+33 5 k3c11m3tr t=20 s=1 RESULT n=33 d=6 w=5 orbits=2187 V=571 best=396 iters=652800 time_best=0.2 total=20.2
+33 5 k3c11m3x0r t=20 s=1 RESULT n=33 d=6 w=5 orbits=1440 V=373 best=363 iters=1242112 time_best=0.1 total=20.1
+33 5 k3c11 t=20 s=1 RESULT n=33 d=6 w=5 orbits=21576 V=20796 best=407 iters=38656 time_best=2.7 total=21.0
+33 5 k2a16m3x1tr t=20 s=1 RESULT n=33 d=6 w=5 orbits=1509 V=319 best=424 iters=1244160 time_best=0.1 total=20.1
+33 5 k4a8x1 t=20 s=1 RESULT n=33 d=6 w=5 orbits=4254 V=1159 best=400 iters=348160 time_best=0.2 total=20.2
+33 5 k2c16x1 t=20 s=1 RESULT n=33 d=6 w=5 orbits=7572 V=2072 best=436 iters=267776 time_best=12.2 total=20.3
+30 5 k2c15m2tr t=20 s=1 RESULT n=30 d=6 w=5 orbits=1218 V=100 best=306 iters=3122944 time_best=0.1 total=20.1
+30 5 k6c5m2 t=20 s=1 RESULT n=30 d=6 w=5 orbits=7308 V=1518 best=311 iters=445184 time_best=1.0 total=20.2
+30 5 k5c6m5 t=20 s=1 RESULT n=30 d=6 w=5 orbits=12351 V=2356 best=252 iters=408320 time_best=0.4 total=20.3
+30 5 k3c10m3tr t=20 s=1 RESULT n=30 d=6 w=5 orbits=1864 V=78 best=266 iters=4632064 time_best=0.1 total=20.1
+31 5 k2c15m2x1tr t=20 s=1 RESULT n=31 d=6 w=5 orbits=1467 V=104 best=336 iters=3156224 time_best=0.1 total=20.1
+31 5 k6c5m2x1 t=20 s=1 RESULT n=31 d=6 w=5 orbits=8754 V=1623 best=321 iters=411904 time_best=1.6 total=20.3
+32 5 k2c16m3x0 t=20 s=1 RESULT n=32 d=6 w=5 orbits=1261 V=303 best=384 iters=1389568 time_best=0.1 total=20.1
+32 5 k4c8 t=20 s=1 RESULT n=32 d=6 w=5 orbits=3596 V=1128 best=336 iters=335104 time_best=0.2 total=20.2
+29 5 k4c7m2x1 t=20 s=1 RESULT n=29 d=6 w=5 orbits=5709 V=2693 best=294 iters=196352 time_best=0.2 total=20.2
+29 5 k7c4x1 t=20 s=1 RESULT n=29 d=6 w=5 orbits=16506 V=2205 best=123 iters=638976 time_best=5.5 total=20.3
+33 6 agl31m6x2 t=30 s=3 RESULT n=33 d=6 w=6 orbits=7160 V=4356 best=1829 iters=144896 time_best=9.6 total=30.8
+33 6 agl31m6x2 t=30 s=4 RESULT n=33 d=6 w=6 orbits=7160 V=4356 best=1736 iters=141312 time_best=4.8 total=30.8
+33 6 k3c11m3tr t=20 s=1 RESULT n=33 d=6 w=6 orbits=10143 V=6163 best=1705 iters=77568 time_best=13.4 total=20.9
+33 6 k2a16m3x1tr t=20 s=1 RESULT n=33 d=6 w=6 orbits=7038 V=2519 best=1696 iters=179968 time_best=5.7 total=20.7
+30 5 a5p29 t=20 s=1 RESULT n=30 d=6 w=5 orbits=2423 V=373 best=318 iters=1138432 time_best=0.1 total=20.1
+30 6 a5p29 t=20 s=1 RESULT n=30 d=6 w=6 orbits=10025 V=3572 best=1110 iters=137984 time_best=5.2 total=20.6
+31 5 a5p29x1 t=20 s=1 RESULT n=31 d=6 w=5 orbits=2906 V=386 best=348 iters=1126400 time_best=0.1 total=20.1
+31 6 a5p29x1 t=20 s=1 RESULT n=31 d=6 w=6 orbits=12448 V=3945 best=1260 iters=134656 time_best=18.5 total=20.8
+32 5 a5p29x2 t=20 s=1 RESULT n=32 d=6 w=5 orbits=3467 V=401 best=388 iters=1121024 time_best=0.1 total=20.1
+32 5 a5p31 t=20 s=1 RESULT n=32 d=6 w=5 orbits=3362 V=1578 best=404 iters=278016 time_best=0.3 total=20.2
+32 6 a5p31 t=20 s=1 RESULT n=32 d=6 w=6 orbits=15263 V=5980 best=1392 iters=92416 time_best=1.5 total=21.2
+33 5 a5p31x1 t=20 s=1 RESULT n=33 d=6 w=5 orbits=3998 V=1592 best=449 iters=277248 time_best=1.1 total=20.3
+32 5 s4p31 t=20 s=1 RESULT n=32 d=6 w=5 orbits=8394 V=6338 best=400 iters=86016 time_best=19.8 total=20.4
+33 6 a5p31x1 t=20 s=1 RESULT n=33 d=6 w=6 orbits=18625 V=7558 best=1616 iters=80384 time_best=1.8 total=21.5
+33 5 s4p31x1 t=20 s=1 RESULT n=33 d=6 w=5 orbits=9946 V=6484 best=430 iters=83968 time_best=2.3 total=20.5
+29 5 d14x1 t=20 s=1 RESULT n=29 d=6 w=5 orbits=1474 V=91 best=245 iters=3865856 time_best=0.0 total=20.0
+29 6 d14x1 t=20 s=1 RESULT n=29 d=6 w=6 orbits=5788 V=812 best=952 iters=611072 time_best=0.4 total=20.3
+29 5 d14bx1 t=20 s=1 RESULT n=29 d=6 w=5 orbits=2857 V=1033 best=315 iters=420352 time_best=0.7 total=20.1
+33 6 agl31m3x2 t=30 s=1 RESULT n=33 d=6 w=6 orbits=3657 V=211 best=1674 iters=2984704 time_best=0.4 total=30.4
+33 6 c33m4 t=30 s=2 RESULT n=33 d=6 w=6 orbits=6718 V=4873 best=1771 iters=132352 time_best=26.3 total=30.8
+32 6 agl31m6x1 t=30 s=2 RESULT n=32 d=6 w=6 orbits=5856 V=4035 best=1550 iters=159488 time_best=6.6 total=30.6
+31 6 agl31m6 t=30 s=2 RESULT n=31 d=6 w=6 orbits=4755 V=3714 best=1426 iters=170496 time_best=1.9 total=30.5
+31 5 agl31m15 t=40 s=2 RESULT n=31 d=6 w=5 orbits=2793 V=348 best=372 iters=2530304 time_best=0.1 total=40.1
+33 5 k3c11m2 t=20 s=1 RESULT n=33 d=6 w=5 orbits=2193 V=231 best=385 iters=1635072 time_best=0.1 total=20.1
+31 5 z31 t=60 s=2 RESULT n=31 d=6 w=5 orbits=5481 V=4761 best=341 iters=303872 time_best=0.4 total=60.3
+30 5 k2hol15 t=20 s=1 RESULT n=30 d=6 w=5 orbits=1292 V=20 best=216 iters=16932096 time_best=0.0 total=20.0
+30 5 k2c15m11 t=20 s=1 RESULT n=30 d=6 w=5 orbits=4942 V=872 best=273 iters=702464 time_best=0.2 total=20.2
+30 5 k2c15m4tr t=20 s=1 RESULT n=30 d=6 w=5 orbits=2429 V=495 best=306 iters=923904 time_best=0.1 total=20.1
+33 5 t32x1 t=40 s=5 RESULT n=33 d=6 w=5 orbits=7533 V=5363 best=456 iters=211456 time_best=10.6 total=40.4
+33 5 a5p31x1 t=30 s=2 RESULT n=33 d=6 w=5 orbits=3998 V=1592 best=449 iters=420864 time_best=0.5 total=30.2
+32 5 a5p31 t=30 s=2 RESULT n=32 d=6 w=5 orbits=3362 V=1578 best=404 iters=419840 time_best=0.3 total=30.2
+29 5 z29 t=40 s=2 RESULT n=29 d=6 w=5 orbits=4095 V=3479 best=290 iters=271872 time_best=0.3 total=40.2
+33 6 c33m4 t=40 s=3 RESULT n=33 d=6 w=6 orbits=6718 V=4873 best=1771 iters=182528 time_best=6.7 total=40.8
