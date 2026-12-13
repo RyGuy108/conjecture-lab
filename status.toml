@@ -5,8 +5,8 @@
 [problems.a113257_no_square]
 title = "No square in OEIS A113257 beyond a(1) = 1, finite range"
 status = "partial"
-verify = ["verify.py"]
 claim = "a(n) = sum_{i<=n} (i^2)^((n-i+1)^2) (OEIS A113257) is not a square for 2 <= n <= 10^10 (formal-conjectures OeisA113257.conjecture2 stays open); certified by per-n moduli for n <= 100000 and a periodic sieve over the prime powers 64, 729, 25, 49 and primes 11..131 for n <= 10^10, re-checked by verify.py. No covering congruence found. New range (prior: unreviewed audit, n <= 2500)."
+verify = ["verify.py"]
 
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
@@ -32,6 +32,10 @@ status = "partial"
 claim = "No holdout decided. Lemma for [14/15, 1/66, 9/2, 121/3, 5/7, 10/11]: the macro map S(n,e) = 2*5^n*11^e -> S(n+1, f(n,e)) is given as 15 parametric cases with exact rule traces and step counts, each checked for all parameter values by verify.py, which also checks that the cases cover all (n,e) (29-leaf split tree), that halting is exactly the line 3e = n+2, and the invariant e = n(n+2) mod 7; only the loop induction step is argued in prose (RESULT.md). No residue-class set mod M <= 1000 rules out halting. Exact iteration: no halt within 628,669,494 steps. Awaiting review."
 verify = ["verify.py"]
 
+[problems.hankel_square_cube_det]
+title = "Nonzero determinants of square-sum and cube-sum 0/1 Hankel matrices (A228624), finite check"
+status = "open"
+
 [problems.kuramoto_small_witness]
 title = "Small dense Kuramoto networks with a stable unsynchronized state"
 status = "partial"
@@ -50,8 +54,8 @@ challenge_sha256 = "0cd0c6f50825fac1eb52e54de68c7f21ca8829912ea043044ec16b122062
 [problems.ring_loading_beta]
 title = "Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate"
 status = "partial"
-verify = ["verify.py"]
 claim = "Reproduction, not new: beta (C_95) >= 9/8 from Maks23's published m = 14 certificate (Oct 2026), re-checked exactly over all 2^14 choices by verify.py. No instance above 9/8 found (annealing, m <= 20, N <= 48; see RESULT.md)."
+verify = ["verify.py"]
 
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"
