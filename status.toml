@@ -8,6 +8,13 @@ status = "partial"
 claim = "a(n) = sum_{i<=n} (i^2)^((n-i+1)^2) (OEIS A113257) is not a square for 2 <= n <= 10^10 (formal-conjectures OeisA113257.conjecture2 stays open); certified by per-n moduli for n <= 100000 and a periodic sieve over the prime powers 64, 729, 25, 49 and primes 11..131 for n <= 10^10, re-checked by verify.py. No covering congruence found. New range (prior: unreviewed audit, n <= 2500)."
 verify = ["verify.py"]
 
+
+[problems.a245211_divisor_moments]
+title = "Fixed points of sums of d*tau(d) over proper divisors (A245211, A245212), finite check"
+status = "partial"
+claim = "No solution of A245211(n) = n other than 21, of A245212(n) = sigma(n) other than powers of 2, or of A245212(n) = 0, for n <= 10^10 (C sieve; verify.py redoes n <= 10^6). Lemma (proof in RESULT.md): any other A245211 fixed point is odd, prime to 3, and every p^e || n has p > e*tau(n/p^e); two-prime solutions p^a q^b (p<q) have b <= a and b = 1 only for 21. Exact enumeration (verify.py): 21 is the only fixed point with tau(n) <= 31, and with omega(n) = 2, tau(n) <= 1000. Prior ranges 10^4 (b-files) and 10^7 (A245212 = 0); the lemmas re-derive parts of stronger unrefereed results (Liu 2026; formal-conjectures #8382), see STATEMENT.md."
+verify = ["verify.py"]
+
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
 status = "partial"

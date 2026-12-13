@@ -58,6 +58,7 @@ METHOD.md section 7). Never review your own account's work.
 | Problem | Status | Claimed by | Branch | Since |
 | --- | --- | --- | --- | --- |
 | a113257_no_square | partial | free | | |
+| a245211_divisor_moments | partial | A | fm/a-divisor-moments | 2026-12-13 |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
