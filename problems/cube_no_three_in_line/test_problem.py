@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -28,3 +29,10 @@ def test_good_controls(path: Path) -> None:
 @pytest.mark.parametrize("path", sorted((HERE / "controls" / "verify" / "bad").glob("*.json")))
 def test_bad_controls(path: Path) -> None:
     assert verify.main([str(path)]) == 1
+
+
+def test_local_search_sets_recorded() -> None:
+    sizes = {(w["n"], w["claim_size"]) for w in json.loads((HERE / "result.json").read_text())["witnesses"]}
+    for f in (HERE / "data").glob("ls_*.txt"):
+        assert (search.read_set(f)["n"], search.read_set(f)["claim_size"]) in sizes
+    assert (13, 205) in sizes and (12, 179) in sizes and (8, 94) in sizes

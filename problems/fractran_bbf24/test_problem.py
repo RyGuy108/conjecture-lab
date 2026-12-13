@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from itertools import product
 from pathlib import Path
 
 from problems.fractran_bbf24 import search, verify
@@ -78,3 +79,36 @@ def test_symbolic_check_rejects_an_extra_loop_iteration() -> None:
         bad["trace"][0] = [blk, verify.f_add(k, {"1": 1})]
         bad["steps"] = verify.f_add(bad["steps"], {"1": len(blk)})
         assert not verify.check_case(bad, vec), case["name"]
+
+
+def test_coverage_leaves_lie_in_their_cases_by_brute_force() -> None:
+    lem = search.macro_lemma()
+    cases, leaves = lem["cases"], []
+
+    def walk(fam, node):
+        if node == "leaf":
+            leaves.append(fam)
+            return
+        for k, nd in zip(verify.children(fam, node["split"]), node["kids"]):
+            walk(k, nd)
+
+    walk(({"x": 1}, {"y": 1}), lem["coverage"])
+    assert len(leaves) >= 15
+    for fam in leaves:
+        ps = sorted({k for f in fam for k in f if k != "1"})
+        for vals in product(range(6), repeat=len(ps)):
+            val = dict(zip(ps, vals))
+            n, e = verify.ev(fam[0], val), verify.ev(fam[1], val)
+            assert verify.case_map(cases, n, e) is not None, (fam, n, e)
+
+
+def test_mod7_invariant_by_brute_force() -> None:
+    for n in range(150):
+        for e in range(450):
+            if (e - n * (n + 2)) % 7:
+                continue
+            nxt = verify.next_ne(n, e)
+            if nxt is None:
+                assert n % 7 == 5
+            else:
+                assert (nxt[1] - nxt[0] * (nxt[0] + 2)) % 7 == 0

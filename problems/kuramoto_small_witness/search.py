@@ -18,6 +18,8 @@ only elements with c_g < 0 are worth removing. Modes:
     --cayley-exact N0 N1 r      exhaustive branch and bound over all A of order N, all chi, all D
     --cayley-sweep N0 N1 r      greedy with restarts (not exhaustive), groups passing the bound
     --knapsack                  bound mu < 1 - beta_k/k from the character chi (see RESULT.md)
+    --count-bound r N0 N1       session 3: class-count relaxation over the characters chi^j
+                                (group-independent); prints every (N, k) it cannot rule out
 """
 
 from __future__ import annotations
@@ -230,10 +232,53 @@ def cayley_scan(N0: int, N1: int, r: Fraction, exact: bool) -> None:
     print(f"none for {N0} <= N <= {N1} at mu > {r}")
 
 
+# ---------------------------------------------------------------- class-count relaxation (session 3)
+NONEXISTENCE = [(2, 194, Fraction(17, 25)), (2, 43, Fraction(2, 3)), (2, 207, Fraction(681, 1000))]
+
+
+def count_feasible(N: int, k: int, r: Fraction) -> bool:
+    """Float DFS: is there a class-count vector n_t (t in Z_k, n_t = n_-t, n_t <= N/k, n_0 <= N/k - 1)
+    with sum n_t >= floor(r (N-1)) + 1 and lambda_j = sum_t n_t c_t (1 - c_jt) > 0 for j = 1..k/2?
+    Classes with c_t >= 0 are fixed at their maximum (that only raises every lambda_j)."""
+    m, H = N // k, k // 2
+    c = np.cos(2 * np.pi * np.arange(k) / k)
+    mult = [1 if t == 0 or 2 * t == k else 2 for t in range(H + 1)]
+    cap = [m - 1 if t == 0 else m for t in range(H + 1)]
+    coef = [[mult[t] * c[t] * (1 - c[(j * t) % k]) for t in range(H + 1)] for j in range(1, H + 1)]
+    fixed = [t for t in range(H + 1) if 4 * t <= k]
+    free = [t for t in range(H + 1) if 4 * t > k]
+    T = int(r * (N - 1) // 1) + 1
+
+    def dfs(i, lam, deg):
+        need = T - deg
+        for a, row in enumerate(coef):  # fractional knapsack: least penalty for `need` more units
+            p, rest = 0.0, need
+            for w, u in sorted((-row[t] / mult[t], mult[t] * cap[t]) for t in free[i:]):
+                if rest <= 0:
+                    break
+                p, rest = p + w * min(u, rest), rest - min(u, rest)
+            if rest > 0 or lam[a] - p <= 1e-12:
+                return False
+        if need <= 0:
+            return True
+        t = free[i]
+        return any(dfs(i + 1, [lam[a] + coef[a][t] * v for a in range(len(coef))], deg + mult[t] * v) for v in range(cap[t], -1, -1))
+
+    lam = [sum(row[t] * cap[t] for t in fixed) for row in coef]
+    return dfs(0, lam, sum(mult[t] * cap[t] for t in fixed))
+
+
+def count_scan(r: Fraction, N0: int, N1: int) -> list[tuple[int, int]]:
+    return [(N, k) for N in range(N0, N1 + 1) for k in range(2, N + 1) if N % k == 0 and count_feasible(N, k, r)]
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     if args and args[0] in ("--cayley-exact", "--cayley-sweep"):
         cayley_scan(int(args[1]), int(args[2]), Fraction(args[3]), args[0] == "--cayley-exact")
+        return 0
+    if args and args[0] == "--count-bound":
+        print(count_scan(Fraction(args[1]), int(args[2]), int(args[3])) or "none")
         return 0
     if args and args[0] == "--knapsack":
         for k in range(3, 31):
@@ -251,7 +296,12 @@ def main(argv: list[str] | None = None) -> int:
     for ns, chi, r in (([195], (15,), Fraction(17, 25)), ([2, 2, 52], (0, 0, 4), Fraction(681, 1000))):
         witnesses.append(cay_witness(ns, chi, r))
         print(f"Cayley 13 classes on {ns}: N = {len(witnesses[-1]['conn']) and int(np.prod(ns))}, mu > {r}")
-    OUT.write_text(json.dumps({"witnesses": witnesses}, indent=1) + "\n")
+    none = [
+        {"family": "homomorphic_cayley", "N_min": a, "N_max": b, "threshold": {"num": r.numerator, "den": r.denominator}}
+        for a, b, r in NONEXISTENCE
+        if not count_scan(r, a, b)
+    ]
+    OUT.write_text(json.dumps({"witnesses": witnesses, "nonexistence": none}, indent=1) + "\n")
     return 0
 
 

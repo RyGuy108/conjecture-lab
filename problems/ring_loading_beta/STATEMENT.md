@@ -76,8 +76,10 @@ here is recorded and checked under k in {1..m}, and verify.py also reports the k
   8 Oct 2026; found again by Däubel with m = 12 and Nguyen with m = 15). Upper: 19/14 (Skutella),
   13/10 (Däubel). Several independent local searches stalled at exactly 9/8.
   As of the 2026-12-13 refresh no source reports anything above 9/8.
-- **Verdict:** open. This problem adds an exact reproduction of 9/8 and two bounded attempts to
-  exceed it (annealing, 2026-12-12; LP/MILP ascent and block search, 2026-12-13); anything above 9/8 with a passing verify.py would be new.
+- **Verdict:** open. This problem adds an exact reproduction of 9/8 and bounded attempts to
+  exceed it (annealing, 2026-12-12; on 2026-12-13 account A's exact-model LP branch and bound,
+  lp_ascent.py, and account B's LP/MILP ascent and block search, extra/); anything above 9/8
+  with a passing verify.py would be new.
 
 ## Target screen
 
