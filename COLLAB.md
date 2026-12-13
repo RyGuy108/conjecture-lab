@@ -75,7 +75,7 @@ METHOD.md section 7). Never review your own account's work.
 | ordered_ramsey_alt_paths | partial | B | fm/b-litsweep | 2026-12-13 |
 | percolation_threshold_bounds | open | free | | |
 | qary_covering_codes | open | free | | |
-| quadratic_vdw_four_colour | open | B | fm/b-litsweep | 2026-12-13 |
+| quadratic_vdw_four_colour | partial | B | fm/b-litsweep | 2026-12-13 |
 | rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |

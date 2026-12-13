@@ -31,8 +31,27 @@ not in Table 1 of the source.
   - WebSearch "polynomial van der Waerden numbers four colors x^2+2x exact value 2026":
     arXiv:2611.14913, MathWorld's entry, arXiv:2611.40205 (two-colour Rado numbers for
     polynomial difference equations, a different problem); no exact value for x^2 + 2x.
-  - Not searched yet: OEIS (no sequence identified), DataCite, GitHub, trackers of
-    machine-found results. Do these before the first session.
+  - Refresh (2026-12-13, worker on fm/b-qvdw, before the first session):
+    - WebFetch arxiv.org/abs/2611.14913: still v1 (12 Nov 2026); no later version.
+    - WebSearch "\"polynomial van der Waerden\" four colors \"x^2+2x\" exact value": only
+      arXiv:2611.14913, Gasarch's notes (gkkp.pdf, sanepoly.pdf, generalsane.pdf, course
+      slides), MathWorld, arXiv:2611.40205; no exact four-colour value for any of the six j.
+    - WebSearch "\"van der Waerden\" \"x^2+5x\" OR \"x^2+4x\" four colours exact 89 OR 75
+      polynomial": same sources, nothing new.
+    - DataCite API, query "polynomial van der Waerden": 14 records seen (Zenodo deposits on
+      Hales-Jewett numbers, Erdős #1186, Green's problem 14, causal sets); none on polynomial
+      van der Waerden numbers. The listing was cut off after those 14.
+    - OEIS search "polynomial van der Waerden": not fetched (oeis.org refuses the fetch tool,
+      robots). No sequence identified.
+    - GitHub `gh search repos "polynomial van der Waerden"`: one hit, zaprice/polyvdw ("A
+      computational exploration of Polynomial van der Waerden numbers", last updated
+      2020-01-26). **Not opened**: the fetch service rate-limited github.com twice and the
+      session has no GitHub API access to that repo. Z. Price is a coauthor of the GKKP notes
+      below, whose four-colour bounds are only the large ones quoted; Gasarch, a coauthor of
+      arXiv:2611.14913 (2026), states no exact value for these six j. Still, this repo is
+      unchecked possible prior art: open it before any status change.
+    - `gh search code "x^2+2x van der Waerden"`: no results.
+    - Trackers of machine-found results: not searched (no tracker page opened).
 - **Sources opened (2026-12-13, read through a fetch tool's summary; re-read the PDF before
   any claim):**
   - Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913 (dated Sept 2026 in the PDF,
@@ -48,10 +67,30 @@ not in Table 1 of the source.
     nine values above for four colours.
   - Kumthekar, Gasarch, arXiv:2611.40205 (Aug 2026): two-colour Rado numbers of
     x - y = aP(z); not this problem.
-- **What is known:** the nine exact values and the bounds above, all from arXiv:2611.14913.
-- **Verdict:** open for j = 2, 3, 4, 5, 6, 8 as of 2026-12-13 (only W <= 97 is known). This
-  problem would add exact values; a matching upper and lower bound would be new unless a later
-  source turns up.
+  - Re-read 2026-12-13 (fetch tool summary of the PDF arxiv.org/pdf/2611.14913v1, on
+    branch fm/b-qvdw): Definition 1.3 has distinct u, v of one colour with v - u = P(d), d in Z,
+    P nonzero with P(0) = 0, and the equivalent graph form with D(P) = {|P(d)| : d in Z,
+    P(d) != 0}; Lemma 4.2 proves W(x^2 + jx; 4) <= 97 for 1 <= j <= 8 by an exact DSatur
+    search on [97] (Brelaz rule, colours up to permutation); no exact value and no
+    simulated-annealing colouring is given for j = 2, ..., 6, 8. The fetch summary gives
+    57 <= C_4 <= 64 in one place and strict inequalities in Section 4.
+  - W. Gasarch, C. Kruskal, J. Kruskal, Z. Price, "High School Proofs for Better Bounds on the
+    Quadratic van der Waerden Numbers" (notes, www.cs.umd.edu/users/gasarch/GKKZP/gkkp.pdf;
+    footer Amer. Math. Monthly 121:1, 2014), opened 2026-12-13 via fetch summary: Appendix C
+    gives only upper bounds for four colours, e.g. W(x^2 + 2x; 4) <= 66,287,711,296,
+    W(x^2 + 3x; 4) <= 10,952,789, W(x^2 + 4x; 4) <= 104,019,598, W(x^2 + 5x; 4) <=
+    126,618,751, W(x^2 + 6x; 4) <= 175,165,217, W(x^2 + 8x; 4) <= 1,663,987,249.
+  - W. Gasarch, "Poly Van Der Warden's (PVDW) Theorem" (course slides, 12 Apr 2025,
+    cs.umd.edu/~gasarch/COURSES/752/S25/slides/pvdwtalk.pdf), opened 2026-12-13: no numeric
+    four-colour values.
+- **What is known:** the nine exact values and the bounds above, all from arXiv:2611.14913;
+  older and much larger upper bounds in the GKKP notes. This problem (2026-12-13, see
+  RESULT.md) adds W(x^2 + jx; 4) = 82, 81, 75, 89, 73, 53 for j = 2, 3, 4, 5, 6, 8, not
+  reviewed.
+- **Verdict:** open in the literature for j = 2, 3, 4, 5, 6, 8 as of 2026-12-13 (only W <= 97
+  is known in the sources opened). The values recorded here are new versus arXiv:2611.14913
+  Table 1 and Lemma 4.2, unless the unopened repo zaprice/polyvdw (2020) or a source not found
+  has them.
 
 ## Target screen
 
@@ -75,8 +114,8 @@ not in Table 1 of the source.
 
 ## Plan
 
-search.py writes, per polynomial, the colouring of [N - 1] (list of colours 0..3) and the
+search.py writes, per polynomial, the colouring of [N - 1] (a string of digits 0-3) and the
 claimed N to result.json. verify.py rebuilds D(P) from the coefficients with integers,
 checks every pair of the colouring, and re-proves that [N] has no proper 4-colouring by its
-own exhaustive backtracking (colour of vertex 1 fixed, colours used in first-appearance
-order), without the SAT solver.
+own exhaustive backtracking (DSatur order, colours tried in first-use order), without the
+SAT solver. (Done 2026-12-13; see RESULT.md.)
