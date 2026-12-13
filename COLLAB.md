@@ -60,7 +60,7 @@ METHOD.md section 7). Never review your own account's work.
 | a113257_no_square | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | open | free | | |
-| fermat_digit_sum_prime | partial | free | | |
+| fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | rado_three_colour_b11 | partial | free | | |
