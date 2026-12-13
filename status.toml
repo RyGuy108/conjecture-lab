@@ -141,6 +141,12 @@ status = "open"
 title = "Sorting networks: new depth or size records for 18 to 40 channels"
 status = "open"
 
+[problems.spencer_discrepancy_lower]
+title = "Spencer discrepancy constant (Tao C_10c): lower bound from small matrices"
+status = "partial"
+verify = ["verify.py"]
+claim = "Reproduction, not new: C_10c >= 5/sqrt(8) from the 8 x 8 Hamming-code matrix over {-1,0,1} of Huang et al. (arXiv:2610.24944, page 10c of Tao's list), re-checked exactly over all 2^7 sign classes by verify.py. No matrix beating 5/sqrt(8) found by 300 s tabu searches at n = 13 (entries in (1/2)Z, (1/4)Z), 14, 15 (ternary and (1/2)Z), 18, 19, 20 (ternary); see RESULT.md."
+
 [problems.sun_2ab_prime_cycles]
 title = "Cycles of 1..n with every 2ab-1 (or 2ab+1) prime, finite check"
 status = "partial"

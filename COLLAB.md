@@ -83,6 +83,7 @@ METHOD.md section 7). Never review your own account's work.
 | small_arithmetic_circuits | open | free | | |
 | small_folkman_numbers | open | free | | |
 | sorting_network_depth | open | free | | |
+| spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
 | three_body_orbit_proofs | open | free | | |
