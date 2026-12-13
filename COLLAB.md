@@ -67,7 +67,6 @@ METHOD.md section 7). Never review your own account's work.
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
-| relu_max6_two_layers | open | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | open | free | | |
