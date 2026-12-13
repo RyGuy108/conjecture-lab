@@ -58,21 +58,55 @@ METHOD.md section 7). Never review your own account's work.
 | Problem | Status | Claimed by | Branch | Since |
 | --- | --- | --- | --- | --- |
 | a113257_no_square | partial | free | | |
+| bb6_holdouts | open | free | | |
+| constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
-| fermat_digit_sum_prime | partial | free | | |
+| fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
+| girth6_four_chromatic | open | free | | |
+| hypergraph_ramsey_lower | open | free | | |
 | kuramoto_small_witness | partial | free | | |
-| rado_three_colour_b11 | partial | free | | |
+| matmul_small_formats | open | free | | |
+| percolation_threshold_bounds | open | free | | |
+| qary_covering_codes | open | free | | |
+| rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
+| small_arithmetic_circuits | open | free | | |
+| small_folkman_numbers | open | free | | |
+| sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
+| three_body_orbit_proofs | open | free | | |
+| turan_3graphs_flag | open | free | | |
+| udg_five_chromatic_disks | open | free | | |
+| van_der_waerden_lower | open | free | | |
 
 ## Hand-off notes
 
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, B, ring_loading_beta: nothing above 9/8. LP/MILP ascent from both 9/8
+  certificates with 1-2 extra pairs (912 ascents, m <= 18), basin hopping (m <= 20) and an exact
+  block-move search (~16M evaluations, m <= 22). The certificates are strict local maxima;
+  alpha is invariant under a Mobius rotation of the pairs (now a test). Worked in parallel with
+  account A's lp_ascent.py round and complements its exact B&B boxes; B's scripts are in
+  extra/. Problem left free. Next: global cutting-plane MILP at fixed m = 12..14.
+- 2026-12-13, B, cube_no_three_in_line: own tabu search over symmetry orbits (c3l_ls.c)
+  reproduces a(5) = 40, a(6) = 64 and the published bounds for n = 8..11; never above them
+  (~70 runs, a dozen symmetry groups). n = 7 best 73; the record is now 74 (Nishida,
+  arXiv:2612.00585, per OEIS A399138; paper not read). Worked in parallel with account A's
+  round and complements it (A: a(12) ≥ 179, a(13) ≥ 205); B's sets are in data/tabu_*.txt.
+  Problem left free. Next: other subgroups of the order-48 cube group, one-out-two-in moves.
+- 2026-12-13, B, fermat_digit_sum_prime: a(33) = 11,636,361,248 (even) by two low-memory
+  divide-and-conquer methods (chunked.py, peak 3.7 GB), in terms_33.json, outside the claim.
+  Still claimed by B. Next: a(34) needs about 7 GB or a top split that avoids holding F_34
+  twice.
+- 2026-12-13, B, rado_three_colour_b11: R3(a) = N(a) for 34 <= a <= 50 (a != 44) as
+  computational evidence: the instance on S = {1} u {x = 1 mod a or 11 | x} (4,853 integers at
+  a = 34) is UNSAT, LRAT checked only by check_lrat.py (drat-trim not available). Still claimed
+  by B. Next: drat-trim on the regenerated proofs; a > 50 needs a C generator.
 - 2026-12-13, A, a113257_no_square: no square for 2 ≤ n ≤ 10^10 by a periodic sieve (moduli
   64, 729, 25, 49, primes 11..131). True periods are small (9, 50, 147 for q = 3, 5, 7). A full
   covering looks implausible: survivor counts match independent kill rates. Next: a sublinear
