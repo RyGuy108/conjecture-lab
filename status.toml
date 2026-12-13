@@ -34,7 +34,9 @@ verify = ["verify.py"]
 
 [problems.hankel_square_cube_det]
 title = "Nonzero determinants of square-sum and cube-sum 0/1 Hankel matrices (A228624), finite check"
-status = "open"
+status = "partial"
+claim = "For n <= 10000 (i, j = 1..n): det[i+j square] = 0 exactly for n in {1,2,4,6,7,11,14,15,21} and det[i+j cube] = 0 exactly for 126 n, the largest 176; all other n have det != 0 (mod 2^31-1). Checked by verify.py (Berlekamp-Massey with a Hankel lemma proved in RESULT.md, exact integer kernel vectors). Squares extend the OEIS b-file (n <= 400); cubes: first checked range found. Sun's conjectures (n > 21, n > 176) stay open; C evidence only (unverified) to n <= 200000."
+verify = ["verify.py"]
 
 [problems.kuramoto_small_witness]
 title = "Small dense Kuramoto networks with a stable unsynchronized state"
