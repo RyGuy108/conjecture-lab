@@ -41,3 +41,35 @@ def test_controls() -> None:
         assert verify.main([str(f)]) == 0, f
     for f in sorted((HERE / "controls/verify/bad").glob("*.json")):
         assert verify.main([str(f)]) != 0, f
+
+
+M67 = [64, 729, 25, 49, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67]
+
+
+def test_kill_tables_match_plain_sum() -> None:
+    for m in (8, 64, 9, 729, 25, 49, 11, 13):
+        pt = verify.prime_power(m)
+        assert pt is not None
+        nb, T, kill = verify.kill_table(m, *pt)
+        squares = {y * y % m for y in range(m)}
+        for n in range(max(nb, 2), 400):
+            assert kill[n % T] == (search.a_mod(n, m) not in squares), (m, n)
+
+
+def test_c_sieve_first_survivor_matches_verify() -> None:
+    import subprocess
+    if search.build_helper() is None:
+        return
+    subprocess.run(["gcc", "-O2", "-o", str(search.SIEVE_EXE), str(search.SIEVE_SRC)], check=True)
+    out = subprocess.run([str(search.SIEVE_EXE), "2", "2000000", *map(str, M67)], capture_output=True, text=True).stdout
+    surv = [int(ln.split()[1]) for ln in out.splitlines() if ln.startswith("survivor ")]
+    assert surv[0] == 1391135
+    tables = []
+    for m in M67:
+        pt = verify.prime_power(m)
+        assert pt is not None
+        got = verify.kill_table(m, *pt)
+        assert not isinstance(got, str)
+        tables.append(got[1:])
+    assert verify.sieve_check(2, 1391134, tables) is None
+    assert verify.sieve_check(2, 2000000, tables) == "n = 1391135 is not ruled out by any sieve modulus"
