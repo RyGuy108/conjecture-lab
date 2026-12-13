@@ -64,3 +64,32 @@ def test_search_removes_a_redundant_gate() -> None:
                     circ, val = c2, v2
             break
     assert circ.size() < 7  # the 3-gate majority is re-synthesised smaller
+
+
+def test_restrict_fixes_an_input() -> None:
+    from problems.small_arithmetic_circuits import restrict
+
+    # fixing one input of the published SORT_5 to 0 gives SORT_4 after dropping the constant output
+    text = (HERE / "controls/verify/good/published_small.json").read_text()
+    sort5 = [e for e in json.loads(text)["circuits"] if e["family"] == "sort"][0]["ckt"]
+    ins, gates, outs = search.parse_ckt(sort5)
+    want = search.spec("sort", 4)
+    ok = False
+    for keep in (outs[:-1], outs[1:]):
+        try:
+            out = restrict.restrict(ins, gates, outs, {ins[0]: 0}, keep)
+        except SystemExit:
+            continue
+        ins2, gates2, outs2 = search.parse_ckt(out)
+        got, _, _ = search.simulate(ins2, gates2, outs2)
+        if got in (want, want[::-1]) and len(gates2) < len(gates):
+            ok = True
+    assert ok
+
+
+def test_start_circuits_compute_their_functions() -> None:
+    for f, fam, n in [("maj13_size42_from_maj15.ckt", "maj", 13), ("sort16_size82_session1.ckt", "sort", 16)]:
+        ins, gates, outs = search.parse_ckt((HERE / "circuits/start" / f).read_text())
+        got, _, _ = search.simulate(ins, gates, outs)
+        want = search.spec(fam, n)
+        assert got in (want, want[::-1])

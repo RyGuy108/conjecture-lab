@@ -28,7 +28,7 @@ seed 11. Start circuits: circuit_improvement commit 451e420.
   (python-sat 1.9.dev27 with CaDiCaL 1.9.5, Python 3.13.)
 - MAJ_13: 46 -> 45 (equals the published 45). SORT_16: 83 -> 82 (equals the published 82).
 - No change: MAJ_11 (31), MAJ_15 (48), SORT_13 (62), SORT_14 (68), SORT_15 (73).
-- SUM_11..16: see RESULT.md (finished after this note was written).
+- No change: SUM_11..16 (34, 41, 43, 48, 51, 59).
 
 ## Next question
 

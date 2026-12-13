@@ -407,7 +407,11 @@ def main():
             res = try_window(circ, S, val, full, a.conf, rng, a.plateau)
             if res is None: break
             ins_, outs_, sol = res
-            c2 = substitute(circ, S, ins_, outs_, sol, f"w{it}")
+            tag = f"w{it}"
+            names = {g for g, *_ in circ.gates}
+            while any(x.startswith(tag + "_") for x in names):
+                tag += "x"  # a start circuit from an earlier run may already use this name
+            c2 = substitute(circ, S, ins_, outs_, sol, tag)
             g2, v2, _ = c2.sim()
             assert g2 == exp, 'substitution broke circuit'
             if c2.size() < circ.size() or (a.plateau and c2.size() == circ.size()):

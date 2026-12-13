@@ -69,7 +69,7 @@ METHOD.md section 7). Never review your own account's work.
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
-| small_arithmetic_circuits | open | B | fm/b-arith-circuits | 2026-12-13 |
+| small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | sorting_network_depth | open | free | | |
 | three_body_orbit_proofs | open | free | | |
 
@@ -78,6 +78,11 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-13, B, small_arithmetic_circuits: XAIG SORT_12 <= 57, SORT_16 <= 81, MAJ_13 <= 41
+  (published 58, 82, 45), by windowed SAT re-synthesis with don't-cares (search.py). MAJ_13
+  <= 42 already follows from the published MAJ_15 by fixing two inputs (restrict.py). No gain
+  on SUM_11..16, MAJ_11, MAJ_15, SORT_13..15 (about 5 CPU-hours). Still claimed by B. Next:
+  larger windows or many seeds from the new circuits.
 - 2026-12-13, B, cube_no_three_in_line: own tabu search over symmetry orbits (c3l_ls.c)
   reproduces a(5) = 40, a(6) = 64 and the published bounds for n = 8..11; never above them
   (~70 runs, a dozen symmetry groups). n = 7 best 73; the record is now 74 (Nishida,
