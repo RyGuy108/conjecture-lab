@@ -43,6 +43,7 @@ verify = ["verify.py"]
 [problems.girth6_four_chromatic]
 title = "Smallest 4-chromatic graph of girth 6"
 status = "open"
+verify = ["verify.py"]
 
 [problems.hypergraph_ramsey_lower]
 title = "Small hypergraph Ramsey numbers: new lower bounds"
