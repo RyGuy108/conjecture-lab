@@ -74,7 +74,7 @@ METHOD.md section 7). Never review your own account's work.
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | open | free | | |
-| small_folkman_numbers | open | B | fm/b-folkman | 2026-12-13 |
+| small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
 | sorting_network_depth | open | free | | |
 | three_body_orbit_proofs | open | free | | |
 | turan_3graphs_flag | open | free | | |
