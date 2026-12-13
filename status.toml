@@ -42,7 +42,7 @@ claim = "Open; no work yet"
 [problems.fermat_digit_sum_prime]
 title = "Prime digit sums of Fermat numbers beyond n = 11 (OEIS A108301)"
 status = "partial"
-claim = "No prime a(n) for 12 <= n <= 30, a(n) = decimal digit sum of 2^(2^n)+1 (formal-conjectures OeisA108301.conjecture); a(28..30) are new (OEIS to n = 27). Checked by verify.py (CPython str) against search.py (GMP)."
+claim = "No prime a(n) for 12 <= n <= 30, a(n) = decimal digit sum of 2^(2^n)+1 (formal-conjectures OeisA108301.conjecture); a(28..30) are new (OEIS to n = 27). Checked by verify.py (CPython str) against search.py (GMP). a(31..34) are also composite and new (31 and 32 odd, smallest prime factors 29 and 31; 33 and 34 even): a(31), a(32) by search.py, checked by one manual verify.py run (646 s, over the checker's 600 s limit) and reproduced by both chunked.py methods (terms_31_32.json); a(33), a(34) each by two chunked.py methods (different splits, GMP vs CPython leaf conversion) that agree and pass exact invariants (position-class digit sums against F_n mod 10^12-1, hence mod 9; last 40 digits; digit count) (terms_33.json, terms_34.json). conjecture-lab check runs verify.py on n <= 30 only."
 verify = ["verify.py"]
 
 [problems.fractran_bbf24]
