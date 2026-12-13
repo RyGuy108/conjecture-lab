@@ -24,6 +24,14 @@ Fe(3,3; P2 ∪ P3) exist?).
     arXiv:2605.16542; no decision of G127.
   - WebSearch "Folkman number Fv(3,3;J4) OR Fv(3,3;C4) new bound after Hassan Radziszowski
     Van Overberghe 2026": nothing later than arXiv:2605.16542.
+  - Refresh, 2026-12-13 (account B, session c4-j4-structured): WebSearch "Hassan Radziszowski
+    Van Overberghe On Small Folkman Graphs Arrowing K2 or K3" found arXiv:2605.16542 and the
+    RIT pages; WebSearch "vertex Folkman number Fv(3,3;C4) OR Fv(3,3;J4) bound 2026" found
+    arXiv:2110.03121 and older Folkman papers, nothing newer than arXiv:2605.16542; WebSearch
+    "smallest non-2-colorable 3-uniform hypergraph girth 5 property B" and "girth five
+    3-uniform hypergraph not 2-colorable small example" found general Property B papers
+    (arXiv:2303.03803, arXiv:2512.24850) but no small girth-5 non-2-colourable triple system
+    that would bound Fv(3,3;C4).
 - **Sources opened (read 2026-12-13, through a fetch tool's summary):**
   - Hassan, Radziszowski, Van Overberghe, arXiv:2605.16542, 15 May 2026. Tables of vertex and
     edge Folkman numbers for arrowing K2 and K3 with up to four colours, avoiding K4 to K6,
@@ -36,6 +44,19 @@ Fe(3,3; P2 ∪ P3) exist?).
   - "On the independence number of (3,3)-Ramsey graphs and the Folkman number Fe(3,3;4)",
     arXiv:1904.01937: raises the lower bound to Fe(3,3;4) ≥ 21; the upper bound 786 is from
     Lange, Radziszowski and Xu (2014, cited there). Its longest step took about 4 months on a PC.
+  - arXiv:2605.16542 again (2026-12-13, refresh): definitions as used here (H-free = no
+    subgraph isomorphic to H; J4 = K4 minus an edge). Fv(3,3;J4) ≤ 45 is the vertex-transitive,
+    locally linear graph HoG 51236, found by the semi-polycirculant generator with blocks
+    [15,15,15]; all vertex-transitive graphs up to order 47 were checked (only that one arrows)
+    and all polycirculants with at most 4 equal blocks and independence number below 11. The lower
+    bound 24 comes from generating all maximal locally linear graphs on 23 vertices (Table 1
+    prints 23; Section 4.5 derives 24). Fv(3,3;C4) ≤ 63 is G8 (HoG 51177): vertices
+    F_8^2 minus 0, (x1,y1) ~ (x2,y2) iff x1 y2 + x2 y1 = 1; every vertex-deleted subgraph fails
+    to arrow; the lower bound 30 comes from all C4-free maximal locally linear graphs on 29
+    vertices. The fetch summary reports no broad search of C4-free graphs on 30 to 62 vertices.
+  - Hassan, Jiang, Narváez, Radziszowski, Xu, "On Some Generalized Vertex Folkman Numbers",
+    arXiv:2110.03121 (v3 2022), abstract page read 2026-12-13: Fv(3,3;J4) ≤ 135 by a J4-free
+    process (superseded by 45), Fv(2,3;J4) = 14, Fv(2^4;J4) = 15, 22 ≤ Fv(2^5;J4) ≤ 25.
 - **What is known:** the tables above. Fe(3,3;4) itself is out of reach for this lab.
 - **Verdict:** open cells.
 
