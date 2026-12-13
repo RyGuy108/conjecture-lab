@@ -62,7 +62,7 @@ METHOD.md section 7). Never review your own account's work.
 | cube_no_three_in_line | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | fractran_bbf24 | partial | free | | |
-| kuramoto_small_witness | partial | free | | |
+| kuramoto_small_witness | partial | A | fm/a-kuramoto-min-n | 2026-12-13 |
 | rado_three_colour_b11 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
