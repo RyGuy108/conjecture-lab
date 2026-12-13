@@ -34,6 +34,11 @@ status = "partial"
 claim = "Explicit sets with no three collinear give a(12) >= 179 and a(13) >= 205 (cited best a(13) >= 169 = 13^2, arXiv:2609.25133; none stated for n = 12); a(8) >= 94 reproduced. Checked by verify.py (all triples, integer cross products); own tabu search (c3l_ls.c) also reproduces a(5) = 40, a(6) = 64, a(9) >= 116, a(10) >= 138, a(11) >= 164 (arXiv:2609.25133 values)."
 verify = ["verify.py"]
 
+[problems.cyclic_ramsey_nested_matching]
+title = "Small cyclic Ramsey numbers of nested matchings"
+status = "open"
+claim = "Open; no work yet"
+
 [problems.fermat_digit_sum_prime]
 title = "Prime digit sums of Fermat numbers beyond n = 11 (OEIS A108301)"
 status = "partial"
@@ -70,6 +75,11 @@ verify = ["verify.py"]
 title = "Fast matrix multiplication schemes in small formats"
 status = "open"
 
+[problems.ordered_ramsey_alt_paths]
+title = "Small ordered Ramsey numbers of cliques and monotone cycles versus alternating paths"
+status = "open"
+claim = "Open; no work yet"
+
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
 status = "open"
@@ -77,6 +87,11 @@ status = "open"
 [problems.qary_covering_codes]
 title = "q-ary covering codes K_q(n,R) for 6 <= q <= 21"
 status = "open"
+
+[problems.quadratic_vdw_four_colour]
+title = "Four-colour quadratic polynomial van der Waerden numbers W(x^2 + jx; 4)"
+status = "open"
+claim = "Open; no work yet"
 
 [problems.rado_three_colour_b11]
 title = "Three-colour Rado number of ax + 11y = 11z"
