@@ -44,6 +44,7 @@ check fails if this table and the manifest disagree.
 
 | Problem | Status | What is established | Checks | Review |
 | --- | --- | --- | --- | --- |
+| [A067599: a fixed point of the prime-factorization encoding](problems/a067599_fixed_point/) | open | no claim yet | none | none |
 | [No square in OEIS A113257 beyond a(1) = 1, finite range](problems/a113257_no_square/) | partial | a(n) = sum_{i<=n} (i^2)^((n-i+1)^2) (OEIS A113257) is not a square for 2 <= n <= 10^10 (formal-conjectures OeisA113257.conjecture2 stays open); certified by per-n moduli for n <= 100000 and a periodic sieve over the prime powers 64, 729, 25, 49 and primes 11..131 for n <= 10^10, re-checked by verify.py. No covering congruence found. New range (prior: unreviewed audit, n <= 2500). | `verify.py` | none |
 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | partial | b(28) >= 59: explicit 59-point set in {0..27}^3 with no four coplanar, checked by verify.py (all 4-subsets, integer determinants); literature best 56 | `verify.py` | none |
 | [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | partial | Explicit sets with no three collinear give a(12) >= 179 and a(13) >= 205 (cited best a(13) >= 169 = 13^2, arXiv:2609.25133; none stated for n = 12); a(8) >= 94 reproduced. Checked by verify.py (all triples, integer cross products). | `verify.py` | none |
