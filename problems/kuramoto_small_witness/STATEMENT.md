@@ -33,6 +33,7 @@ are checked in exact rational arithmetic.
   - 2026-12-12, web search: `O'Keeffe "Beyond 11/16" dense Kuramoto networks that resist synchrony arXiv` -> same set plus arXiv:1911.12336, arXiv:2511.12646.
   - 2026-12-12, GitHub `gh search repos "kuramoto 11/16"` and `"kuramoto witness"` -> only ssiddhantsood/kuramoto-11-16-witness.
   - 2026-12-12, DataCite `kuramoto critical connectivity` -> not reachable (proxy 403); not searched.
+  - 2026-12-13, web search: `smallest Cayley graph stable twisted state Kuramoto minimum degree 0.68 abelian group` -> Medvedev-Tang, "Stability of twisted states in the Kuramoto model on Cayley and random graphs", arXiv:1407.3990 (title only; arxiv.org blocked by proxy, not opened), plus sources above. No table of least orders for homomorphic Cayley states found.
 - **Sources (opened 2026-12-12):**
   - K. P. O'Keeffe, "Beyond 11/16: dense Kuramoto networks that resist synchrony", arXiv:2610.21271 (2026). Split state S7(s), mu_0 = 0.6929077...; certified member has n > 9e84; no small order given.
   - K. P. O'Keeffe, "Below 3/4: the critical connectivity of Kuramoto networks is at most 0.717", arXiv:2611.40684 (2026). No explicit small graphs.

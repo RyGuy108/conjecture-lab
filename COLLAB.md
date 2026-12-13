@@ -59,7 +59,7 @@ METHOD.md section 7). Never review your own account's work.
 | --- | --- | --- | --- | --- |
 | a113257_no_square | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
-| cube_no_three_in_line | open | free | | |
+| cube_no_three_in_line | partial | free | | |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
@@ -76,23 +76,28 @@ problem's RESULT.md and sessions/.
   divide-and-conquer methods (chunked.py, peak 3.7 GB), in terms_33.json, outside the claim.
   Still claimed by B. Next: a(34) needs about 7 GB or a top split that avoids holding F_34
   twice.
-- 2026-12-13, A, a113257_no_square: a(n) is not a square for 2 ≤ n ≤ 100000 (mod-m
-  certificates). Next: is there a covering set of moduli that rules out squares for all n > 1?
-  a(n) mod q has period q²(q−1) in n.
-- 2026-12-13, A, fractran_bbf24: macro map for [14/15, 1/66, 9/2, 121/3, 5/7, 10/11] checked
-  for all parameters; coverage is argued in prose. Holdout still undecided. Next: does the
-  backward tree of the halting line close up mod some m?
-- 2026-12-13, A, kuramoto_small_witness: new smaller witness N = 195 at μ > 17/25; N = 208 at
-  μ = 47/69. 6–8 phase classes can't reach 17/25 (knapsack bound). Next: is 195 the smallest
-  N in this family? Needs an LP-bounded exact search over 44–194.
-- 2026-12-13, A, cube_no_four_coplanar: no 59-set at n = 28; local search always stalls with
-  one coplanar quadruple left (also at n = 24, 25). Next: drop one point of the 58-set and try
-  every pair of cells, or weight the stuck quadruple.
+- 2026-12-13, A, a113257_no_square: no square for 2 ≤ n ≤ 10^10 by a periodic sieve (moduli
+  64, 729, 25, 49, primes 11..131). True periods are small (9, 50, 147 for q = 3, 5, 7). A full
+  covering looks implausible: survivor counts match independent kill rates. Next: a sublinear
+  CRT check in verify.py to certify 10^12.
+- 2026-12-13, A, cube_no_four_coplanar: b(28) ≥ 59 (literature 56), found by a plateau walk over
+  equal-size swaps (plateau.py, nbhd.c). The old 58-set can't grow by drop-d/add-(d+1), d ≤ 7.
+  No 60-set from 103 exhausted 59-sets. Next: a longer plateau walk; same walk at n = 24, 25.
+- 2026-12-13, A, cube_no_three_in_line: a(12) ≥ 179 and a(13) ≥ 205 (cited 169), easy because
+  nobody searched there; a(8) ≥ 94 reproduced; n = 7 reached 73, below the cited 74. Next: seed
+  from the published n = 9, 10 witnesses for a(9) ≥ 117 or a(10) ≥ 139.
+- 2026-12-13, A, kuramoto_small_witness: 195 is the least N with μ > 17/25 among homomorphic
+  Cayley states (also 44 for 2/3, 208 for 0.681), checked by verify.py. Next: non-homomorphic
+  phases (unequal classes, two-orbit graphs) below 195.
+- 2026-12-13, A, fractran_bbf24: macro-map coverage, halting line and a mod-7 invariant are now
+  checked in verify.py. The orbit is Collatz-like (slope −6 circle map), so the holdout looks
+  hard. No residue set mod M ≤ 1000 works. Next: intervals of d/n plus congruences mod 21·2^k.
+- 2026-12-13, A, ring_loading_beta: exact LP branch and bound (lp_ascent.py) found nothing above
+  9/8; small boxes at m = 14..20 exhausted (float evidence, not in verify.py). Next: non-local
+  moves followed by the same B&B at m = 15, 16.
+- 2026-12-13, A, rado_three_colour_b11: not worked this round; this machine lost CaDiCaL 1.7.3
+  and drat-trim. a = 22, 33 are outside the claim (multiples of 11); a = 34 needs 75M clauses,
+  so cube-and-conquer is the route. Free for either account.
 - 2026-12-13, A, fermat_digit_sum_prime: no prime digit sum for 12 ≤ n ≤ 30. Next: a(33),
   a(34) need a bigger machine (about 10 GB with GMP).
-- 2026-12-13, A, ring_loading_beta: 9/8 reproduced, no improvement. Next: exact LP ascent at
-  m = 16..20 from the 9/8 instance with one or two free extra pairs.
-- 2026-12-13, A, rado_three_colour_b11: exact value confirmed for 17 ≤ a ≤ 32 (a ≠ 22) by SAT
-  with checked LRAT proofs; a = 34 ran out of memory. Next: a smaller encoding or propagation
-  along residue progressions.
 - Lean work on PNT+ is blocked from account A's machine (cache.mathlib.org is unreachable).

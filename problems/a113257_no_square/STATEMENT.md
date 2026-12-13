@@ -26,6 +26,9 @@ negative answer would make the formal statement degenerate; this is recorded, no
 
 Certificate: a(n) is not a square if, for some m, a(n) mod m is not a square mod m. We use m = 4
 (residue 2 or 3) or an odd prime q with a(n)^((q-1)/2) ≡ -1 (mod q) (Euler's criterion).
+Second certificate (periodic sieve, session `covering-sieve`): for a prime power m, a(n) mod m is
+periodic in n (n >= 1 or 2) with an explicit period T_m (lemma in verify.py); a list of prime powers
+whose non-square classes cover every n in a range certifies that range.
 
 ## Literature check
 
@@ -34,6 +37,7 @@ Certificate: a(n) is not a square if, for some m, a(n) mod m is not a square mod
   - 2026-12-13, WebSearch `"A113257" square OR "perfect square" "sum" "(k^2)^((n-k+1)^2)"` -> OEIS pages and an unrelated arXiv paper (1809.09167, sums of squares of APs); nothing on this sequence.
   - 2026-12-13, `gh search code "A113257"` -> joeis, loda, OEIS-Spider, formal-conjectures, BoltonBailey/formal-conjectures-ai-review (faithfulness audit, "Faithful"), Aperturesurvivor/SolveEveryProblem (import, unvetted), Kuberwastaken/c5-k4 audit (below).
   - 2026-12-13, grep of the formal-conjectures clone for `113257` -> only the file above.
+  - 2026-12-13 (before the sieve claim), WebSearch `A113257 OEIS square terms congruence sieve "a(n)" not a square` -> unrelated OEIS entries only; nothing new on this sequence.
 - **Sources (opened 2026-12-13):**
   - OEIS A113257 (via WebFetch): data a(1..9), b-file n = 1..30 (G. C. Greubel), only comment is the prime/square question; no search bound stated.
   - formal-conjectures `FormalConjectures/OEIS/113257.lean` (clone `fcc65ae9`, read locally).
@@ -57,3 +61,6 @@ mod q-1 (Fermat) and picks the first certifying modulus; it writes result.json
 directly in Python with full exponents, checks m is 4 or an odd prime (trial division), checks r
 is a non-square mod m (residue set for 4, Euler's criterion for q), and that the n cover 2..N
 exactly. No Lean work.
+Sieve (second session): search.py `sieve` mode runs `a113257_sieve.c` and adds {"range", "moduli"} to
+result.json; verify.py rebuilds each modulus's table from the definition via the period lemma
+(cross-checked against the plain sum for small n) and checks the range with exact big-integer bitsets.

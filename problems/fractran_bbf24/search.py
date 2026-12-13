@@ -7,8 +7,9 @@ Run from the repo root:
 `sample` compiles sim.c (gcc) and prints one summary line per program. `record` checks the
 hand-derived macro map of the slow holdout [14/15, 1/66, 9/2, 121/3, 5/7, 10/11] against
 direct simulation, records the macro lemma case table (macro_lemma(): explicit rule traces
-with symbolic parameters, checked for all parameters by verify.py) and an exact orbit of
-the map, and writes result.json (no program is decided; see RESULT.md).
+with symbolic parameters, checked for all parameters by verify.py), the split tree that
+shows the cases cover all (n, e), the mod-7 invariant, the residue-obstruction bound and an
+exact orbit of the map, and writes result.json (no program is decided; see RESULT.md).
 macro257.c runs that macro map far (gcc -O2 macro257.c; ./a.out ITERATIONS).
 """
 
@@ -169,10 +170,43 @@ def macro_lemma() -> dict:
                     "steps": {k: v for k, v in steps.items() if v}})
     n, e, t = orbit(ORBIT)
     return {"program": SLOW, "cases": out, "box": BOX,
-            "orbit": {"iterations": ORBIT, "final": [n, e, t]}}
+            "orbit": {"iterations": ORBIT, "final": [n, e, t]},
+            "coverage": coverage_tree(),
+            "invariant": {"modulus": 7, "poly": [0, 2, 1], "halt_residues": [5]},
+            "obstruction": OBSTRUCTION}
 
 
 BOX, ORBIT = 120, 20000
+OBSTRUCTION = {"max_modulus": 1000, "iterations": 20000}
+
+
+def coverage_tree() -> dict:
+    """Split N^2 = {(x, y)} (n = x, e = y) into families that each lie in one case.
+    n even: x -> 2x, B = x+1; n odd: x -> 2x+1, then y = 0 is case O0, else y -> y+1 and
+    B = x, E = y. Split x mod 3 (so B = 3x + b0, or B = 3(x+1) for n even, x = 2 mod 3),
+    y mod 2 (E = 2y + s0), then compare floor(B/3) with y = floor(E/2) to see which loop
+    stops first: R = floor(B/3), b = b0, s = 2(y - R) + s0, or R = y, b >= 3, s = s0.
+    For b = 0 or 2 with s0 = 0, one more split (y = 0 or y >= 1) separates s = 0."""
+    leaf = "leaf"
+
+    def node(op, *kids):
+        return {"split": op, "kids": list(kids)}
+
+    def s_split(need):
+        return node(["low", "y", 1], leaf, leaf) if need else leaf
+
+    def b_floor_x(b0):  # B = 3x + b0: tie y = x goes to R = x
+        return node(["mod", "y", 2],
+                    node(["cmp", "y", "x"], s_split(b0 != 1), leaf),
+                    node(["cmp", "y", "x"], leaf, leaf))
+
+    b_floor_x1 = node(["mod", "y", 2],  # B = 3(x+1): R = x+1 iff y > x
+                      node(["cmp", "x", "y"], leaf, s_split(True)),
+                      node(["cmp", "x", "y"], leaf, leaf))
+    even = node(["mod", "x", 3], b_floor_x(1), b_floor_x(2), b_floor_x1)
+    odd = node(["low", "y", 1], leaf,
+               node(["mod", "x", 3], b_floor_x(0), b_floor_x(1), b_floor_x(2)))
+    return node(["mod", "x", 2], even, odd)
 
 
 def slow_steps(n: int, e: int) -> int:

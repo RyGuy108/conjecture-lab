@@ -1389,6 +1389,284 @@
     28813,
     628669494
    ]
+  },
+  "coverage": {
+   "split": [
+    "mod",
+    "x",
+    2
+   ],
+   "kids": [
+    {
+     "split": [
+      "mod",
+      "x",
+      3
+     ],
+     "kids": [
+      {
+       "split": [
+        "mod",
+        "y",
+        2
+       ],
+       "kids": [
+        {
+         "split": [
+          "cmp",
+          "y",
+          "x"
+         ],
+         "kids": [
+          "leaf",
+          "leaf"
+         ]
+        },
+        {
+         "split": [
+          "cmp",
+          "y",
+          "x"
+         ],
+         "kids": [
+          "leaf",
+          "leaf"
+         ]
+        }
+       ]
+      },
+      {
+       "split": [
+        "mod",
+        "y",
+        2
+       ],
+       "kids": [
+        {
+         "split": [
+          "cmp",
+          "y",
+          "x"
+         ],
+         "kids": [
+          {
+           "split": [
+            "low",
+            "y",
+            1
+           ],
+           "kids": [
+            "leaf",
+            "leaf"
+           ]
+          },
+          "leaf"
+         ]
+        },
+        {
+         "split": [
+          "cmp",
+          "y",
+          "x"
+         ],
+         "kids": [
+          "leaf",
+          "leaf"
+         ]
+        }
+       ]
+      },
+      {
+       "split": [
+        "mod",
+        "y",
+        2
+       ],
+       "kids": [
+        {
+         "split": [
+          "cmp",
+          "x",
+          "y"
+         ],
+         "kids": [
+          "leaf",
+          {
+           "split": [
+            "low",
+            "y",
+            1
+           ],
+           "kids": [
+            "leaf",
+            "leaf"
+           ]
+          }
+         ]
+        },
+        {
+         "split": [
+          "cmp",
+          "x",
+          "y"
+         ],
+         "kids": [
+          "leaf",
+          "leaf"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "split": [
+      "low",
+      "y",
+      1
+     ],
+     "kids": [
+      "leaf",
+      {
+       "split": [
+        "mod",
+        "x",
+        3
+       ],
+       "kids": [
+        {
+         "split": [
+          "mod",
+          "y",
+          2
+         ],
+         "kids": [
+          {
+           "split": [
+            "cmp",
+            "y",
+            "x"
+           ],
+           "kids": [
+            {
+             "split": [
+              "low",
+              "y",
+              1
+             ],
+             "kids": [
+              "leaf",
+              "leaf"
+             ]
+            },
+            "leaf"
+           ]
+          },
+          {
+           "split": [
+            "cmp",
+            "y",
+            "x"
+           ],
+           "kids": [
+            "leaf",
+            "leaf"
+           ]
+          }
+         ]
+        },
+        {
+         "split": [
+          "mod",
+          "y",
+          2
+         ],
+         "kids": [
+          {
+           "split": [
+            "cmp",
+            "y",
+            "x"
+           ],
+           "kids": [
+            "leaf",
+            "leaf"
+           ]
+          },
+          {
+           "split": [
+            "cmp",
+            "y",
+            "x"
+           ],
+           "kids": [
+            "leaf",
+            "leaf"
+           ]
+          }
+         ]
+        },
+        {
+         "split": [
+          "mod",
+          "y",
+          2
+         ],
+         "kids": [
+          {
+           "split": [
+            "cmp",
+            "y",
+            "x"
+           ],
+           "kids": [
+            {
+             "split": [
+              "low",
+              "y",
+              1
+             ],
+             "kids": [
+              "leaf",
+              "leaf"
+             ]
+            },
+            "leaf"
+           ]
+          },
+          {
+           "split": [
+            "cmp",
+            "y",
+            "x"
+           ],
+           "kids": [
+            "leaf",
+            "leaf"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "invariant": {
+   "modulus": 7,
+   "poly": [
+    0,
+    2,
+    1
+   ],
+   "halt_residues": [
+    5
+   ]
+  },
+  "obstruction": {
+   "max_modulus": 1000,
+   "iterations": 20000
   }
  }
 }
