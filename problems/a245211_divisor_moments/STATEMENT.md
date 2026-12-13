@@ -45,6 +45,7 @@ bound) by exact finite case analysis. No Lean challenge (none of these is settle
     these equations.
 - **What is known:** Q1 and Q2 checked to n = 10^4 (b-files); Q3 has no solution n <= 10^7 (OEIS
   comment, unsourced search). No proofs or structural results found.
+- **Prior art found after the session (2026-12-13, search "A245211 21 only solution sum d*tau(d) proper divisors"):** Z. Liu, Zenodo 10.5281/zenodo.22882458 (Sept 2026, unrefereed): only 21 among squarefree n with omega(n) <= 64 and among n = p^a q. formal-conjectures issue #8382 (Nov 2026, abstract read only): only 21 among n with a prime factor <= 199. These subsume our Lemmas 1-2.
 - **Verdict:** open. Any checked range past 10^4 (Q1, Q2) or 10^7 (Q3) is new; a lemma excluding
   structured families of Q1 solutions would be new as far as these searches show.
 

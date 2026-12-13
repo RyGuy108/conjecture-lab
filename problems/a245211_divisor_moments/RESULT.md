@@ -73,13 +73,13 @@ generator, explicit-sum F, integer cross-multiplication).
 
 ## Research value
 
-Modest. The new ranges (10^10 for all three questions, against 10^4 and 10^7) are routine but
-real. Lemma 1 is the useful structural fact: a Q1 solution other than 21 is odd, prime to 3, and
-has every prime factor larger than tau(n)/2, the analogue of the "large primes" constraints in
-odd-perfect-number work; it reduces each value of tau(n) to a finite exact search, and Lemma 2
-settles the two-prime case when the larger prime is squarefree in n. The full two-prime case and
-the general conjecture stay open; the tree grows doubly exponentially with omega(n), so it does
-not by itself give a lower bound on a counterexample beyond the sieve.
+Small. A later prior-art search (2026-12-13) found stronger unrefereed work that covers most of
+Lemmas 1 and 2: Z. Liu (Zenodo 10.5281/zenodo.22882458, Sept 2026) proves 21 is the only
+solution among squarefree n with at most 64 prime factors and among n = p^a q; formal-conjectures
+issue #8382 (Nov 2026) records that 21 is the only solution with a prime factor <= 199
+(computer-assisted). Our lemmas are independent re-derivations, not new. What may still be new:
+the plain range n <= 10^10 for all three questions (prior stated ranges 10^4 and 10^7), which is
+routine. The general conjecture stays open.
 
 ## Review
 
