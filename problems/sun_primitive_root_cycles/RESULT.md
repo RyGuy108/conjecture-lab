@@ -38,11 +38,13 @@ computation is not feasible**, and in any case the conjecture is false as stated
 
 ## Research value
 
-The q = 11, a_0 = 2 counterexample is new as far as our search found (not in Sun's paper, its
-published version, Luo–She, She, or OEIS). It disproves a published conjecture with a two-line
-proof, and it shows the Luo–She theorem cannot be extended to all q > 7: the corrected
-statement must exclude (11, 2). Our checks support "q > 7 and (q, a_0) != (11, 2)" for all
-q <= 5000. For Conj 3.8 no verification was published; this gives the first one (p <= 2 * 10^5)
+The q = 11, a_0 = 2 counterexample is a reproduction, not new: it was posted with the same
+neighbourhood argument on 2026-10-08 in the Omega Institute tracker (GitHub issue
+the-omega-institute/trureturing#14536, unreviewed), which our first literature search missed.
+It shows the Luo–She theorem cannot be extended to all q > 7 for every a_0. S. B. Sai Smaran
+(arXiv:2612.16111, Nov 2026, unrefereed) proves the shifts a_0 = -1 and +1 for all q > 7.
+What this folder adds: an exact check that (11, 2) is the only failure among all a_0 for
+8 <= q <= 500 (C evidence to 5000), which no source states. For Conj 3.8 no verification was published; this gives the first one (p <= 2 * 10^5)
 and confirms its thresholds are sharp. This is a short note, not a paper: the infinite ranges
 still rest on two unrefereed preprints, and Conj 3.8 has no proof for large p.
 
