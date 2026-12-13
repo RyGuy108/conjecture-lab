@@ -66,6 +66,7 @@ METHOD.md section 7). Never review your own account's work.
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
+| sun_primitive_root_cycles | partial | A | fm/a-sun-cycles | 2026-12-13 |
 
 ## Hand-off notes
 
