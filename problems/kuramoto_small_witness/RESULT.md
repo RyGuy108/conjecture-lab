@@ -6,7 +6,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 Main target (mu > 11/16 with N < 80,002): **not reached** this session.
 
-Side thresholds, exactly verified (finite examples, not claimed minimal):
+Side thresholds, exactly verified (finite examples; minimal only within the homomorphic Cayley family, see session 3):
 
 | threshold | N | graph | mu | min nontrivial Hessian eigenvalue |
 |---|---:|---|---|---|
@@ -43,6 +43,28 @@ k <= 200), continuum 0.6809. k = 4 is always flat (eigenvalue at chi^2 is 0); k 
 a whole class and eigenvalue 0. So no homomorphic Cayley state beats 11/16, and 6-8 classes
 stay below 0.6752.
 
+**Session 3 (2026-12-13): least orders in the homomorphic Cayley family F.** F = all Cay(A, C)
+with A any finite abelian group of order N (any rank), C = -C, 0 not in C, and phases
+theta_x = 2 pi chi(x) for a homomorphism chi of order k >= 2 (includes the blow-ups
+C_n(S)[K_m] with twist q). Exact result (verify.py, nonexistence specs in `result.json`):
+
+| threshold | no witness in F for | witness in F at | so least N in F |
+|---|---|---|---:|
+| mu > 2/3 | 2 <= N <= 43 | 44 | 44 |
+| mu > 17/25 | 2 <= N <= 194 | 195 | **195** |
+| mu > 681/1000 | 2 <= N <= 207 | 208 | 208 |
+
+Proof: only the characters chi^j (j = 1..k/2) are used. Their Hessian eigenvalues
+lambda_j = sum_t n_t c_t (1 - c_jt) depend on C only through class counts n_t (t in Z_k,
+n_t = n_-t, n_t <= N/k, n_0 <= N/k - 1, sum n_t = delta), so the question becomes a small
+integer system per (N, k | N), independent of A. Classes with c_t >= 0 go to their maximum
+(raises every lambda_j); a DFS over the c_t < 0 classes closes every branch with an upper
+bound on lambda_j minus a fractional-knapsack lower bound on the remaining penalty. verify.py
+redoes it in fixed-point integers with rigorous cosine enclosures (872 nodes, 0.6 s for 17/25).
+The relaxation first fails exactly at the known witnesses (N = 195, k = 13; N = 44, k = 22;
+N = 208, k = 13), so it is tight at these thresholds. This minimality is only for F; general
+graphs and non-homomorphic phases (split states, unequal classes) are not covered.
+
 ## How it was checked
 
 - `python3 problems/kuramoto_small_witness/verify.py` (about 0.4 s): rebuilds each graph
@@ -65,7 +87,13 @@ stay below 0.6752.
   symmetric D, gap > 1e-4: none. So N = 44 is least among homomorphic Cayley states at 2/3.
 - `search.py --cayley-sweep 44 197 17/25` (14 s): greedy with restarts, not exhaustive; the only
   hit below 198 is N = 195.
-- `python3 -m pytest -q problems/kuramoto_small_witness`.
+- Nonexistence specs (third kind: `family`, `N_min`, `N_max`, `threshold`): verify.py checks
+  all three ranges in about 1.5 s. Controls: good = 17/25 on 2..194, 2/3 on 2..43; bad = 17/25 on
+  2..195 (survives at 195), 2/3 on 2..44, 169/250 on 2..194 (survives at N = 66), N_min = 1,
+  unknown family, float threshold, missing threshold.
+- `search.py --count-bound 17/25 2 200` (0.3 s, floats): prints [(195, 13), (198, 22)].
+  test_problem.py checks the float DFS against brute force over all count vectors, N <= 40.
+- `python3 -m pytest -q problems/kuramoto_small_witness` (about 16 s).
 - Python 3.13, numpy; run 2026-12-12.
 
 ## Review
@@ -91,7 +119,7 @@ None yet.
 - **6-8 phase classes on Cayley graphs (session 2):** ruled out above 0.6752 by the lemma; the
   branch-and-bound scan for N <= 90, k in {6,7,8} (one chi per group and order) found mu > 2/3 nowhere (best 2/3 exactly at
   N = 49, Z_7 x Z_7, k = 7). Exhaustive branch and bound stalls near N = 190 (k = 13, 16, 22), so
-  44 <= N <= 197 at 17/25 is heuristic only. Greedy found nothing at mu > 0.682 for N <= ~400
+  44 <= N <= 197 at 17/25 was heuristic only (closed exactly in session 3). Greedy found nothing at mu > 0.682 for N <= ~400
   (stopped after 190 s), below the lemma's 0.6839. Beating these needs non-homomorphic phases
   (unequal classes or non-uniform angles), i.e. the split-state route of session 1.
 - **Ranges searched:** exhaustive symmetric S and q for n <= 30 at r = 17/25 and 11/16, n <= 25 at
