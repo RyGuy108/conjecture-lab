@@ -305,8 +305,8 @@ int main(int argc, char **argv) {
                                 else if (rnd(++nt) == 0) yb = c; } }
         add_pt(yb); t_added[yb] = step;
         tabu_rem[yb] = step + 2 + rnd(3);
-        if ((step % 200000) == 0 && step) { printf("  step=%lld K=%d tot=%lld\n", step, npts, tot); fflush(stdout); }
+        if ((step % 200000) == 0 && step) { printf("  step=%lld K=%d tot=%lld min_tot=%lld\n", step, npts, tot, best); fflush(stdout); }
     }
-    printf("done n=%d bestK=%d steps=%lld\n", n, bestK, step);
+    printf("done n=%d bestK=%d steps=%lld lastK=%d min_tot_at_lastK=%lld\n", n, bestK, step, npts, best);
     return 0;
 }

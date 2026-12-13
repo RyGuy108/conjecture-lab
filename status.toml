@@ -2,6 +2,12 @@
 # `conjecture-lab status --write` regenerates the README table from this file, and
 # `conjecture-lab check` fails if the two disagree. Keys are documented in README.md.
 
+[problems.a113257_no_square]
+title = "No square in OEIS A113257 beyond a(1) = 1, finite range"
+status = "partial"
+verify = ["verify.py"]
+claim = "a(n) = sum_{i<=n} (i^2)^((n-i+1)^2) (OEIS A113257) is not a square for 2 <= n <= 100000 (formal-conjectures OeisA113257.conjecture2 stays open); each n certified by a(n) mod 4 or a non-residue mod a prime <= 67, re-checked by verify.py. New range (prior: unreviewed audit, n <= 2500)."
+
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
 status = "partial"
@@ -21,13 +27,14 @@ verify = ["verify.py"]
 
 [problems.fractran_bbf24]
 title = "Fractran busy beaver BBf(24): deciding holdouts"
-status = "open"
+status = "partial"
+claim = "No holdout decided. Lemma for [14/15, 1/66, 9/2, 121/3, 5/7, 10/11]: the macro map S(n,e) = 2*5^n*11^e -> S(n+1, f(n,e)) is given as 15 parametric cases with exact rule traces and step counts, each checked for all parameter values by a symbolic trace check in verify.py; coverage of all (n,e) and the loop induction step are argued in prose (RESULT.md). Hence the program halts iff the f-orbit of (1,3) meets n = 1 mod 3, 3e = n+2. Exact iteration: no halt within 628,669,494 steps. Awaiting review."
 verify = ["verify.py"]
 
 [problems.kuramoto_small_witness]
 title = "Small dense Kuramoto networks with a stable unsynchronized state"
 status = "partial"
-claim = "Exact witnesses (twisted state on C_22(+-{1..7})[K_m], verify.py): mu > 2/3 at N = 44 (mu = 29/43) and mu > 17/25 at N = 198 (mu = 134/197). Not minimal. No witness with mu > 11/16 below the public record N = 80,002 found."
+claim = "Exact witnesses (verify.py): mu > 2/3 at N = 44 (mu = 29/43, twisted state on C_22(+-{1..7})[K_2]); mu > 17/25 at N = 195 (mu = 66/97, 13-class Cayley state on Z_195); mu > 0.681 at N = 208 (mu = 47/69). Not minimal. No witness with mu > 11/16 below the public record N = 80,002 found."
 verify = ["verify.py"]
 
 [problems.rado_three_colour_b11]

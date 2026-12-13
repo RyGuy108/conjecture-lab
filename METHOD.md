@@ -24,6 +24,9 @@ involved, equivalent formulations, and the source's statement number. Places to 
 - DataCite (`https://api.datacite.org/dois?query=...`), which indexes Zenodo, figshare, and
   ResearchGate preprints that title searches miss
 - GitHub, for personal Lean and proof repositories (`gh search repos "<terms>"`)
+- trackers of machine-found results, which list recent AI and agent claims (for example
+  Lee Marshall's ai-math-results, the Omega Institute tracker and Principia Math); an
+  unreviewed claim found there is prior art to check, never a result to build on
 
 Record every search, including the ones that found nothing, in the Literature check. If the
 exact statement is already settled, either stop or continue as a reproduction and say so. If a
@@ -71,7 +74,26 @@ with the command that regenerates them.
 A merged pull request never changes a status by itself. `proved` and `disproved` need a review
 receipt from a different reviewer on a different model, or a person (AGENTS.md).
 
-## 7. Dependencies
+## 7. Review before promotion
+
+A review is an adversarial audit of one exact commit by someone who did not do the work, on
+a different model, or a person. `conjecture-lab review-prep <slug>` prints the commit, the
+claim, this checklist, and a receipt with every field filled in except the reviewer's own:
+
+1. Check out exactly that commit and re-run every check (`make check`).
+2. Compare STATEMENT.md and the challenge: same quantifiers, domains and edge cases.
+3. Reconstruct the argument or computation from RESULT.md instead of trusting its prose.
+4. Write at least one near-miss input of your own and confirm the verify script rejects it.
+5. Search for prior art again under the exact statement.
+6. Write the Review section of RESULT.md and commit the receipt.
+
+## 8. More than one account
+
+When more than one account works here, COLLAB.md coordinates them. Claim a problem with
+`conjecture-lab claim <slug> --account <name>` on your own branch before working on it, and
+run `conjecture-lab claims` to see the board and any overlapping work on other branches.
+
+## 9. Dependencies
 
 Every result a proof uses is either published and cited, or proved in this repository. An
 unreviewed claim, however prominent, is not used as a starting assumption.
