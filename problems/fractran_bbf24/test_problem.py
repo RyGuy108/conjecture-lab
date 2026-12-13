@@ -1,0 +1,49 @@
+"""Tests for problems/fractran_bbf24: search and verify agree; verify can fail."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from problems.fractran_bbf24 import search, verify
+
+HERE = Path(__file__).parent
+
+
+def test_verify_accepts_recorded_result() -> None:
+    assert verify.main([]) == 0
+
+
+def test_recorded_result_is_what_search_writes() -> None:
+    assert json.loads((HERE / "result.json").read_text()) == search.record()
+
+
+def test_macro_maps_agree() -> None:
+    for n in range(0, 60):
+        for e in range(0, 60):
+            assert search.slow_macro(n, e) == verify.next_ne(n, e)
+
+
+def test_halting_checker_on_small_programs() -> None:
+    # [3/2, 1/3]: 2 -> 3 -> 1, then no rule applies.
+    assert verify.check_halt({"program": "[3/2, 1/3]", "steps": 2, "final": 1})
+    assert not verify.check_halt({"program": "[3/2, 1/3]", "steps": 1, "final": 3})
+    assert not verify.check_halt({"program": "[3/2, 1/3]", "steps": 3, "final": 1})
+
+
+def test_search_parse_matches_integer_semantics() -> None:
+    num, den = search.parse(search.SLOW)
+    v, s = [1] + [0] * (len(num[0]) - 1), 2
+    prog = verify.rules(search.SLOW)
+    for _ in range(2000):
+        a, b = search.step(v, num, den), verify.fire(s, prog)
+        assert a is not None and b is not None and a[0] == b[0]
+        v, s = a[1], b[1]
+        assert s == 2 ** v[0] * 3 ** v[1] * 5 ** v[2] * 7 ** v[3] * 11 ** v[4]
+
+
+def test_verify_rejects_bad_controls() -> None:
+    bad = sorted((HERE / "controls" / "verify" / "bad").glob("*.json"))
+    assert bad
+    for path in bad:
+        assert verify.main([str(path)]) == 1, path.name
