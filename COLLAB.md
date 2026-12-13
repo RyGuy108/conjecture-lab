@@ -59,17 +59,23 @@ METHOD.md section 7). Never review your own account's work.
 | --- | --- | --- | --- | --- |
 | a113257_no_square | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
+| bb6_holdouts | open | free | | |
+| constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | hankel_square_cube_det | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
+| matmul_small_formats | open | free | | |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
+| small_arithmetic_circuits | open | free | | |
+| sorting_network_depth | open | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
+| three_body_orbit_proofs | open | free | | |
 
 ## Hand-off notes
 
@@ -89,6 +95,12 @@ problem's RESULT.md and sessions/.
   lemmas are subsumed by Liu (2026) and formal-conjectures #8382. Next: little left that is new.
 - Unworked scout ideas (2026-12-13): OEIS A215926 conjectures (b-file to 10^4), A182510 XOR
   zeros (b-file to 10^4), Sun Conj 3.7(ii) differences (proof only for p > 3.7*10^52).
+- 2026-12-13, B, ring_loading_beta: nothing above 9/8. LP/MILP ascent from both 9/8
+  certificates with 1-2 extra pairs (912 ascents, m <= 18), basin hopping (m <= 20) and an exact
+  block-move search (~16M evaluations, m <= 22). The certificates are strict local maxima;
+  alpha is invariant under a Mobius rotation of the pairs (now a test). Worked in parallel with
+  account A's lp_ascent.py round and complements its exact B&B boxes; B's scripts are in
+  extra/. Problem left free. Next: global cutting-plane MILP at fixed m = 12..14.
 - 2026-12-13, B, cube_no_three_in_line: own tabu search over symmetry orbits (c3l_ls.c)
   reproduces a(5) = 40, a(6) = 64 and the published bounds for n = 8..11; never above them
   (~70 runs, a dozen symmetry groups). n = 7 best 73; the record is now 74 (Nishida,

@@ -14,6 +14,14 @@ status = "partial"
 claim = "No solution of A245211(n) = n other than 21, of A245212(n) = sigma(n) other than powers of 2, or of A245212(n) = 0, for n <= 10^10 (C sieve; verify.py redoes n <= 10^6). Lemma (proof in RESULT.md): any other A245211 fixed point is odd, prime to 3, and every p^e || n has p > e*tau(n/p^e); two-prime solutions p^a q^b (p<q) have b <= a and b = 1 only for 21. Exact enumeration (verify.py): 21 is the only fixed point with tau(n) <= 31, and with omega(n) = 2, tau(n) <= 1000. Prior ranges 10^4 (b-files) and 10^7 (A245212 = 0); the lemmas re-derive parts of stronger unrefereed results (Liu 2026; formal-conjectures #8382), see STATEMENT.md."
 verify = ["verify.py"]
 
+[problems.bb6_holdouts]
+title = "Busy beaver BB(6): deciding holdout machines"
+status = "open"
+
+[problems.constant_weight_codes]
+title = "Constant-weight codes: new lower bounds in Brouwer's table"
+status = "open"
+
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
 status = "partial"
@@ -50,6 +58,10 @@ status = "partial"
 claim = "Exact witnesses (verify.py): mu > 2/3 at N = 44 (mu = 29/43, twisted state on C_22(+-{1..7})[K_2]); mu > 17/25 at N = 195 (mu = 66/97, 13-class Cayley state on Z_195); mu > 0.681 at N = 208 (mu = 47/69). These are least orders among homomorphic Cayley states (Cay(A, C), A finite abelian, phases 2 pi chi(x)): verify.py certifies none with mu > 2/3 for N <= 43, > 17/25 for N <= 194, > 0.681 for N <= 207. Not minimal over all graphs. No witness with mu > 11/16 below the public record N = 80,002 found."
 verify = ["verify.py"]
 
+[problems.matmul_small_formats]
+title = "Fast matrix multiplication schemes in small formats"
+status = "open"
+
 [problems.rado_three_colour_b11]
 title = "Three-colour Rado number of ax + 11y = 11z"
 status = "partial"
@@ -62,7 +74,7 @@ challenge_sha256 = "0cd0c6f50825fac1eb52e54de68c7f21ca8829912ea043044ec16b122062
 [problems.ring_loading_beta]
 title = "Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate"
 status = "partial"
-claim = "Reproduction, not new: beta (C_95) >= 9/8 from Maks23's published m = 14 certificate (Oct 2026), re-checked exactly over all 2^14 choices by verify.py. No instance above 9/8 found (annealing, m <= 20, N <= 48; see RESULT.md)."
+claim = "Reproduction, not new: beta (C_95) >= 9/8 from Maks23's published m = 14 certificate (Oct 2026), re-checked exactly over all 2^14 choices by verify.py. No instance above 9/8 found (annealing, m <= 20, N <= 48; LP/MILP ascent from the 9/8 certificates with extra pairs, m <= 20; exact block search, m <= 22, N in {16, 32, 48}; see RESULT.md)."
 verify = ["verify.py"]
 
 [problems.schur_number_two]
@@ -73,6 +85,14 @@ lean_module = "ConjectureLab.Problems.SchurNumberTwo"
 lean_theorems = ["ConjectureLab.Problems.SchurNumberTwo.schurNumber_two"]
 challenge = "ConjectureLab/Challenges/SchurNumberTwo.lean"
 challenge_sha256 = "4181e97d71dd60dc591b82c151dc6a8c5681822ccf6910ca3406bdc32de39472"
+
+[problems.small_arithmetic_circuits]
+title = "Small Boolean circuits for SUM, MAJ and SORT"
+status = "open"
+
+[problems.sorting_network_depth]
+title = "Sorting networks: new depth or size records for 18 to 40 channels"
+status = "open"
 
 [problems.sun_2ab_prime_cycles]
 title = "Cycles of 1..n with every 2ab-1 (or 2ab+1) prime, finite check"
@@ -85,3 +105,7 @@ title = "Sun's primitive-root cycles in finite fields, finite check"
 status = "partial"
 claim = "Counterexample to Sun's Conj 3.10 (arXiv:1309.1679, any a0, q > 7): q = 11, a0 = 2 has no cycle (N(2) = N(9) = {3,8}); reproduction of an Oct 2026 report (see STATEMENT.md); awaiting review for disproved. All other (q, a0) with 8 <= q <= 500 have cycles, and Conj 3.8 (sums p > 19, differences p > 13) and 3.7(ii) hold for p <= 10^4, thresholds sharp; checked by verify.py. C search (evidence): only (11, 2) fails for q <= 5000; 3.8 holds for p <= 2*10^5, 3.7(ii) for p <= 10^5."
 verify = ["verify.py"]
+
+[problems.three_body_orbit_proofs]
+title = "Existence proofs for numerically found three-body periodic orbits"
+status = "open"
