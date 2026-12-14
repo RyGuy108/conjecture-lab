@@ -43,7 +43,7 @@ verify = ["verify.py"]
 [problems.cyclic_ramsey_nested_matching]
 title = "Small cyclic Ramsey numbers of nested matchings"
 status = "partial"
-claim = "New: R_cyc(NM_10,K_4)=20, R_cyc(NM_14,K_3)=21, R_cyc(NM_8,K_6)=24, R_cyc(NM_6,K_8)=24 (each = kl, so no counterexample to Conj. 4.36 of arXiv:2604.16188 there; no value > kl found); Conj. 4.32 upper bound holds at (k,l)=(6,5),(8,4): R_cyc(NM_12,MP_5)=22, R_cyc(NM_16,MP_4)=23; R_cyc(NM_2k,K_l) >= kl for (k,l)=(8,3),(6,4),(4,7),(4,8),(8,4),(6,5) (table had less). Lower bounds: colourings checked by verify.py. Upper bounds: CaDiCaL 1.9.5 UNSAT with dihedral lex-leader clauses, LRAT proofs checked by this repo's own checkers (check_lrat.py and/or lrat_check.c, not drat-trim). Reproduced R_cyc(NM_6,K_3)=9, R_cyc(NM_4,K_4)=8, R_cyc(NM_6,MP_4)=10 (arXiv:2604.16188)."
+claim = "New: R_cyc(NM_2k,K_l)=kl for (k,l)=(5,4),(7,3),(4,6),(3,8),(8,3),(6,4),(5,5),(7,4),(9,3),(10,3), i.e. R_cyc(NM_10,K_4)=20, R_cyc(NM_14,K_3)=21, R_cyc(NM_8,K_6)=R_cyc(NM_6,K_8)=R_cyc(NM_16,K_3)=R_cyc(NM_12,K_4)=24, R_cyc(NM_10,K_5)=25, R_cyc(NM_14,K_4)=28, R_cyc(NM_18,K_3)=27, R_cyc(NM_20,K_3)=30 (so every Table 28 cell of arXiv:2604.16188 with kl<=25 equals kl, and R_cyc(NM_2k,K_3)=3k for k<=10; no counterexample to its Conj. 4.36 there; no value > kl found); Conj. 4.32 upper bound holds at (k,l)=(6,5),(8,4): R_cyc(NM_12,MP_5)=22, R_cyc(NM_16,MP_4)=23. Lower bound R_cyc(NM_2k,K_l) >= kl: for 1<=k<=10, 2<=l<=10 by explicit colourings of K_(kl-1) checked by verify.py; for all k>=1, l>=2 by a short proof in RESULT.md (unreviewed; not found stated in arXiv:2604.16188 or arXiv:2611.08375). Upper bounds: CaDiCaL 1.9.5 UNSAT (direct or interval-DP encoding, some with dihedral lex-leader clauses), LRAT proofs checked by this repo's own checkers (check_lrat.py and/or lrat_check.c, not drat-trim; lrat_check.c only for (4,6),(7,4),(10,3)). Reproduced R_cyc(NM_6,K_3)=9, R_cyc(NM_4,K_4)=8, R_cyc(NM_6,MP_4)=10 (arXiv:2604.16188)."
 verify = ["verify.py"]
 
 [problems.fermat_digit_sum_prime]
@@ -71,7 +71,9 @@ verify = ["verify.py"]
 
 [problems.hypergraph_ramsey_lower]
 title = "Small hypergraph Ramsey numbers: new lower bounds"
-status = "open"
+status = "partial"
+claim = "New: R(6,6;4) >= 633, from a PGL(2,631)-invariant 2-colouring of the 4-subsets of PG(1,631) (632 points) with no monochromatic K_6^(4), verified exactly (verify.py, via 3-transitivity; second check in C); the published bound was 601 (arXiv:2611.25143). Reproduced, not new: R(6,6;4) >= 601 (PGL(2,599)), R(5,5;4) >= 49 (PGL(2,47)), R(4,5;3) >= 38 (G(37,10) on Z_37). No improvement of R(5,5;4), R(5,6;4) or R(4,5;3) in the invariant families searched (UNSAT without certificates, family-only; RESULT.md)."
+verify = ["verify.py"]
 
 [problems.kuramoto_small_witness]
 title = "Small dense Kuramoto networks with a stable unsynchronized state"
@@ -93,6 +95,12 @@ verify = ["verify.py", "verify_unsat.py"]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
 status = "open"
 
+[problems.q8_c4_free_extremal]
+title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"
+status = "open"
+claim = "No 683-edge C4-free subgraph of Q_8 found, so ex(Q_8, C_4) stays in {682, 683} (arXiv:2611.27284). Reproduction only: C4-free subgraphs of Q_n with 9, 24, 56, 132, 304 edges (n = 3..7, the exact values of arXiv:2611.27284 Table 1) and 682 edges (n = 8, the known lower bound; arXiv:2603.29127), found here by a weighted local search and checked by verify.py (exact square check). Searches for 683 found nothing: local search (10 seeds x 120 s, best 683-edge sets keep one 4-cycle), exact large-neighbourhood search from two 682-edge sets (about 62,600 subproblems), and HiGHS/CaDiCaL programs over edge sets invariant under subgroups of Aut(Q_8) (63 group runs: infeasible or excluded by orbit sizes in 57, no answer in 6); solver answers are uncertified evidence. Not reviewed."
+verify = ["verify.py"]
+
 [problems.qary_covering_codes]
 title = "q-ary covering codes K_q(n,R) for 6 <= q <= 21"
 status = "partial"
@@ -102,7 +110,7 @@ verify = ["verify.py"]
 [problems.quadratic_vdw_four_colour]
 title = "Four-colour quadratic polynomial van der Waerden numbers W(x^2 + jx; 4)"
 status = "partial"
-claim = "W(x^2 + jx; 4) = 82, 81, 75, 89, 73, 53 for j = 2, 3, 4, 5, 6, 8 (Definition 1.3 of arXiv:2611.14913, d over all integers): for each, verify.py checks a recorded 4-colouring of [W - 1] and re-proves by its own exhaustive backtracking (no SAT) that [W] has none; CaDiCaL 1.9.5 LRAT proofs checked by this repo's check_lrat.py agree (cross-check only). New versus arXiv:2611.14913 (Table 1 and Lemma 4.2 give only W <= 97 for these j); the same code reproduces that paper's nine Table 1 values. Possible earlier source github.com/zaprice/polyvdw (2020) not opened. Not reviewed."
+claim = "Under Definition 1.3 of arXiv:2611.14913 (d over all integers): W(x^2 + jx; 4) = 82, 81, 75, 89, 73, 53 for j = 2, 3, 4, 5, 6, 8, and W(ex^2 + fx; 4) = 41, 63, 118, 93, 45, 75, 81, 146, 79, 145, 131, 113, 203, 229, 53, 35, 97, 45, 175, 297, 55, 23, 81, 76, 65, 73 for (e, f) = (2,3), (3,2), (4,1), (5,1), (2,5), (3,4), (4,3), (5,2), (3,5), (5,3), (7,1), (4,5), (7,3), (9,1), (1,10), (3,8), (4,7), (1,11), (5,7), (7,5), (1,12), (2,11), (3,10), (4,9), (1,13), (5,9): for each, verify.py checks a recorded 4-colouring of [W - 1] and re-proves by its own exhaustive backtracking (no SAT) that [W] has none. New versus arXiv:2611.14913 (Table 1 has nine other pairs; Lemma 4.2 gives only W <= 97 for x^2 + jx), MathWorld, the GKKP notes and Z. Price's github.com/zaprice/polyvdw (only upper bounds, checked 2026-12-14). The same code reproduces Table 1's nine values and W(x^2; 4) = 58. Largest new (W - 1)/(e + f) is 296/12 (7x^2 + 5x), far below 57, so the C_4 bounds are unchanged. Not reviewed."
 verify = ["verify.py"]
 
 [problems.rado_three_colour_ax_ay_bz]
@@ -152,8 +160,8 @@ status = "open"
 [problems.spencer_discrepancy_lower]
 title = "Spencer discrepancy constant (Tao C_10c): lower bound from small matrices"
 status = "partial"
-verify = ["verify.py"]
 claim = "Reproduction, not new: C_10c >= 5/sqrt(8) from the 8 x 8 Hamming-code matrix over {-1,0,1} of Huang et al. (arXiv:2610.24944, page 10c of Tao's list), re-checked exactly over all 2^7 sign classes by verify.py. No matrix beating 5/sqrt(8) found by 300 s tabu searches at n = 13 (entries in (1/2)Z, (1/4)Z), 14, 15 (ternary and (1/2)Z), 18, 19, 20 (ternary); see RESULT.md."
+verify = ["verify.py"]
 
 [problems.sun_2ab_prime_cycles]
 title = "Cycles of 1..n with every 2ab-1 (or 2ab+1) prime, finite check"

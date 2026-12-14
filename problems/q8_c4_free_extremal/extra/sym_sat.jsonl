@@ -1,0 +1,2 @@
+{"name": "Z5 on 0..4", "bound": 341, "result": null, "note": "no answer; killed by hand after 13.8 min wall, about 9 min CPU (interrupt did not fire)"}
+{"name": "Z3 on 0..2", "bound": 341, "result": null, "note": "no answer within a 600 s wall timeout"}
