@@ -64,7 +64,7 @@ METHOD.md section 7). Never review your own account's work.
 | constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
-| cyclic_ramsey_nested_matching | open | B | fm/b-litsweep | 2026-12-13 |
+| cyclic_ramsey_nested_matching | partial | B | fm/b-litsweep | 2026-12-13 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
