@@ -27,23 +27,59 @@ k >= 1, l >= 3. Conjecture 4.36 (Bašić et al.): R_cyc(NM_2k, K_l) = kl for k >
 
 ## Literature check
 
-- **Searches (2026-12-13):** as for ordered_ramsey_alt_paths (same two WebSearch queries);
-  the second found arXiv:2611.08375. Not searched yet: OEIS, DataCite, GitHub, trackers of
-  machine-found results, the survey arXiv:2502.02155. Do these before the first session.
-- **Sources opened (2026-12-13, read through a fetch tool's summary; re-read the PDFs before
-  any claim; the cyclic tables of arXiv:2604.16188 were not visible in the summary and must
-  be read first):**
-  - Bašić, Damnjanović, Stevanović, Stošić, arXiv:2604.16188: introduces cyclic Ramsey
-    numbers, computes two-colour cases with Kissat, states Conjectures 4.32 and 4.36.
-  - Kucheriya, Petr, Yan, arXiv:2611.08375 (6 Nov 2026): R_cyc is defined as above;
-    Proposition 3.9 proves the lower bound of 4.32 (>= kl - k + 1 for odd k,
-    >= kl - k - l + 3 for even k); the upper bound is open ("LB" in their table).
-    Theorem 4.1: for each fixed l >= 3 there are arbitrarily large k with
-    R_cyc(NM_2k, K_l) >= (l - 1 + sqrt(l - 1) + o(1))k > kl, so 4.36 is false; for l = 3 a
-    construction of Csóka et al. already gives > 2k for infinitely many k. They write that
-    this "raises the question of determining the true values" of R_cyc(NM_2k, K_l), "for
-    which we do not have a good guess". No table of values is given.
-- **What is known:** the bounds above.
+- **Searches (2026-12-13, first pass):** as for ordered_ramsey_alt_paths (same two WebSearch
+  queries); the second found arXiv:2611.08375.
+- **Searches (2026-12-13, refresh before the first session):** WebSearch "arXiv 2604.16188
+  cyclic Ramsey numbers Bašić Damnjanović Stevanović Stošić" (found arXiv:2604.16188,
+  arXiv:2611.08375, and two newer related papers, arXiv:2611.26896 and arXiv:2607.06817, both
+  opened, below); WebSearch "github Damnjanović ordered cyclic Ramsey numbers SAT kissat nested
+  matching repository" (no code repository or data file found, only the same papers);
+  WebSearch "\"nested matching\" cyclic Ramsey number complete graph exact values 2026" (only
+  the same papers plus the static Ramsey survey DS1 and arXiv:1808.04025 on ordered matchings,
+  neither about cyclic nested matchings versus K_l). Not searched: OEIS (the values are a
+  two-parameter table, no sequence), DataCite, trackers of machine-found results.
+- **Sources opened (2026-12-13; arXiv PDFs read through a fetch tool, so table entries were
+  read twice with different prompts and agree; the controls below re-derive several):**
+  - I. Bašić, I. Damnjanović, D. Stevanović, I. Stošić, "Some results on small ordered and
+    cyclic Ramsey numbers", arXiv:2604.16188 (2026). Notation M_a^nest (a = 2k vertices) and
+    K_b (b = l). Computed with Kissat (no certificates mentioned; time limit not stated in
+    the paper). Table 28, R_cyc(M_a^nest, K_b), even 4 <= a <= 16, 3 <= b <= 10, in our
+    notation (k, l):
+    k = 2: 2l for l = 3..10 (6, 8, ..., 20);
+    k = 3: l = 3..7 give 9, 12, 15, 18, 21; l = 8: >= 24; l = 9: >= 26;
+    k = 4: l = 3, 4, 5 give 12, 16, 20; l = 6: >= 23; l = 7: >= 26; l = 8: >= 28;
+    k = 5: l = 3: 15; l = 4: >= 20; l = 5: >= 24; l = 6: >= 26;
+    k = 6: l = 3: 18; l = 4: >= 23; l = 5: >= 25; l = 6: >= 27;
+    k = 7: l = 3: >= 21; l = 4: >= 25; l = 5: >= 26;
+    k = 8: l = 3: >= 23; l = 4: >= 27.
+    Table 20, R_cyc(M_a^nest, P_b^mon) (our MP_l): k = 2: l + 1 for l = 3..20; k = 3:
+    7, 10, ..., 25 for l = 3..9, >= 28 at l = 10; k = 4: 8, 11, 14, 17, 20, 23 for l = 3..8,
+    >= 26, >= 29 at l = 9, 10; k = 5: 11, 16, 21 for l = 3, 4, 5, >= 23, >= 28 at l = 6, 7;
+    k = 6: 12, 17 for l = 3, 4, >= 22, >= 26 at l = 5, 6; k = 7: 15, 22 for l = 3, 4, >= 25,
+    >= 27 at l = 5, 6; k = 8: 16 at l = 3, >= 23, >= 26 at l = 4, 5. Conjecture 4.32 (stated
+    with a = 2k as ab/2 - a/2 - b + 3 for 4 | a, ab/2 - a/2 + 1 otherwise) and Conjecture
+    4.36 (R_cyc(M_a^nest, K_b) = ab/2) as in the Statement.
+  - G. Kucheriya, J. Petr, J. Yan, "New results on cyclic and ordered Ramsey numbers",
+    arXiv:2611.08375 (6 Nov 2026): R_cyc defined as above; Proposition 3.9 proves the lower
+    bound of 4.32 (circulant colouring for odd k; an explicit near-circulant one for even k);
+    the upper bound is open ("LB" in their Table 1). Theorem 4.1: for each fixed l >= 3
+    there are arbitrarily large k with R_cyc(NM_2k, K_l) >= (l - 1 + sqrt(l - 1) + o(1))k >
+    kl, so 4.36 is false; for l = 3 the necklace-folding construction of Csóka, Blázsik,
+    Király and Lenger (cited there, not opened here) gives (2 + sqrt 2 + o(1))k. They write
+    that this "raises the question of determining the true values", "for which we do not
+    have a good guess". No small values or table for NM_2k versus K_l.
+  - I. Damnjanović, D. Furmanov, J. A. Maccarello, J. Menet, "On the cyclic and dihedral
+    Ramsey numbers of separated caterpillars and nested matchings", arXiv:2611.26896
+    (2026): exact multicolour values for stars and nested matchings; nothing on NM_2k
+    versus K_l or MP_l.
+  - I. Damnjanović, I. Đorđević, "Computation of small reflective and dihedral Ramsey
+    numbers", arXiv:2607.06817 (2026): Kissat computations (3 minutes per instance, order
+    up to 30, no certificates); Corollary 2.5 there: R_dih = R_cyc when every graph is
+    reflection-symmetric (true of NM_2k and K_l). No new cyclic values for NM_2k versus K_l
+    or MP_l.
+- **What is known:** the table entries above (Kissat, no certificates); Prop. 3.9 lower
+  bounds for 4.32; Theorem 4.1 (asymptotic disproof of 4.36). No small (k, l) is known with
+  R_cyc(NM_2k, K_l) > kl.
 - **Verdict:** open. Exact small values would give the first data on the true values after
   the disproof, and finite checks of the open half of 4.32.
 
