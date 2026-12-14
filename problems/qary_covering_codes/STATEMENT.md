@@ -37,6 +37,30 @@ its lower bound.
     refutations checked in Lean. Marosi's paper does not cite it, so K_8(4,2) is not a
     target.
 - **What is known:** the merged table; K_8(4,2) = 23.
+- **Refresh (2026-12-14, account B, fm/b-qary):**
+  - WebSearch "Mapika coldcase covering codes github table K_q(n,R)": found
+    arXiv:2608.19872 again and older covering-sequence and Lean papers; no newer table.
+  - WebSearch "q-ary covering codes new upper bounds K_7(7,3) OR covering radius
+    nonbinary codes table 2026": found arXiv:2504.01932 (Gijswijt–Polak, q <= 5 only,
+    per the coldcase notes), arXiv:2605.19094 and older linear-code papers; nothing
+    on the cells below.
+  - WebSearch "arXiv 2026 covering codes K_q(n,R) improved upper bound local search
+    table October November December": found arXiv:2605.19094, arXiv:2606.29236 and a
+    preprints.org covering-designs paper (202610.2905); none gives K_q(n,R) table values.
+  - Opened (2026-12-14): arXiv:2608.19872 (PDF, through a fetch tool's summary: Table 1
+    of the 26 improved upper bounds, e.g. K_7(8,4) <= 316, K_8(6,4) <= 19); the GitHub
+    repository Mapika/coldcase, cloned read-only at commit 56a8cce (2026-08-24, the
+    latest), whose cov/bounds.json is Kéri's 2011 table parsed cell by cell and whose
+    cov/results/ holds the verified improved codes; arXiv:2605.19094 (abstract: an
+    asymptotic density bound, no table values); arXiv:2606.29236 (abstract: covering
+    sequences, asymptotic, no table values); preprints.org 202610.2905 (covering designs
+    and lottery coverings, not covering codes).
+  - What the coldcase records say about the cells targeted here (read in
+    results/cov_sweep_state.json, cov/NOTES.md, cov/engine/NOTES.md and the paper
+    source): K_7(7,3) <= 343, K_7(8,5) <= 49, K_6(7,2) <= 1296 and K_7(7,2) <= 2401 are
+    not among their attacked cells (the sweep state has no q = 6 or 7 entries; the notes
+    mention K_7(7,3) only as the source of Kéri's K_7(8,4) <= 343). Their notes record
+    failures at K_6(6,3) <= 40, K_7(7,4) at 49 from scratch, and K_8(7,3) at 512.
 - **Verdict:** open cells. New only if better than the live merged table and any later
   paper.
 
