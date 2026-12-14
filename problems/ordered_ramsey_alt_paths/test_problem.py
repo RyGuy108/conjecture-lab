@@ -55,3 +55,32 @@ def test_verify_unsat_accepts_recorded_result() -> None:
     if not (HERE / "unsat.json").exists():
         pytest.skip("no unsat.json recorded")
     assert verify_unsat.main([]) == 0
+
+
+def test_cover_check_is_exact() -> None:
+    fs = frozenset
+    assert verify_unsat.covers([fs({1, 2}), fs({1, -2}), fs({-1})])
+    assert not verify_unsat.covers([fs({1, 2}), fs({-1})])
+    assert verify_unsat.covers([fs({1}), fs({-1, 3}), fs({-3, 2}), fs({-3, -2})])
+    assert not verify_unsat.covers([fs({1}), fs({-1, 3}), fs({-3, 2})])
+    assert verify_unsat.covers([fs()])
+    assert not verify_unsat.covers([])
+    # brute force on 4 variables for random cube sets
+    import itertools
+    import random
+    rng = random.Random(5)
+    for _ in range(300):
+        cubes = []
+        for _ in range(rng.randint(1, 6)):
+            vs = rng.sample([1, 2, 3, 4], rng.randint(0, 3))
+            cubes.append(fs(v if rng.random() < 0.5 else -v for v in vs))
+        brute = all(any(all((l > 0) == bits[abs(l) - 1] for l in c) for c in cubes)
+                    for bits in itertools.product([False, True], repeat=4))
+        assert verify_unsat.covers(cubes) == brute
+
+
+def test_reddeg_cnf_extends_dp_cnf() -> None:
+    nv, nc, text = verify_unsat.dimacs_reddeg(9, 3, 5, 4)
+    nv0, nc0, text0 = verify_unsat.dimacs(9, 3, 5)
+    assert text.split(b"\n", 1)[1].startswith(text0.split(b"\n", 1)[1])
+    assert nv == nv0 + 9 * 8 * 4

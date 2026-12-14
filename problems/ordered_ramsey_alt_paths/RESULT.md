@@ -15,6 +15,10 @@ New results (status `partial`; Conjectures 4.13 and 4.22 of arXiv:2604.16188 sta
    red K_4 and no blue P_7^alt. Table 15 gives >= 22; Conjecture 4.22 predicts exactly 23.
    The upper bound <= 23 is not shown.
 
+3. **R_ord(K_3, P_6^alt) <= 13** with a checked LRAT certificate (reproduction: Table 15
+   gives 13). Recorded in `unsat.json` because it is the lemma behind the red-degree
+   constraint used in the 2026-12-14 attempt on R_ord(K_4, P_6^alt) (see Dead ends).
+
 Both agree with Conjecture 4.22 (ceil((3ab - 5a)/2) - 2b + 5 gives 20 and 23).
 
 ## How it was checked
@@ -62,6 +66,27 @@ Upper bound R_ord(K_3, P_9^alt) <= 20 (`verify_unsat.py`, run by `conjecture-lab
   checkers). Bad controls: a claim of <= 19, n = 19, b = 8, wrong hash, wrong clause count,
   the direct encoding, no checker listed, a float.
 
+R_ord(K_3, P_6^alt) <= 13 (2026-12-14): `prove_unsat.py 3 6 13 OUT` (dp CNF, 244 variables,
+1,077 clauses, SHA-256 644d62be...8dad): UNSAT in under 1 s, text LRAT proof of 349,886
+bytes (SHA-256 70eeb0c3...68d4, kept at /home/claude/runs/r5-ordram-k4/cert/); accepted by
+lrat_check.c ("s VERIFIED: empty clause 4031 derived") and check_lrat.py ("VERIFIED").
+
+Cube-split records (added 2026-12-14, not yet used by `unsat.json`'s main claims):
+`verify_unsat.py` also accepts an entry whose UNSAT proof is split into cubes. It rebuilds
+every cube CNF (the formula plus, for each cube literal l, the two clauses l y and l -y with
+one fresh variable y; see its docstring for why not unit clauses), checks each SHA-256, and
+checks exactly that the cubes cover every assignment (recursive split on a variable; tested
+against brute force in test_problem.py). It also accepts the encoding "dp+reddeg<K>": the dp
+CNF plus sequential counters saying every vertex has red degree at most K, valid when
+R_ord(K_{a-1}, P_b^alt) <= K + 1, which the script requires another passing entry of the same
+file to prove (or a - 1 = 2 and b <= K + 1). Good controls: R_ord(K_3, P_7^alt) <= 15 split
+into 3 cubes; R_ord(K_3, P_6^alt) <= 13 with red degree <= 5 split into 3 cubes (all six
+cube proofs accepted by both checkers). Bad controls: a missing cube, a cube with a wrong
+colour, contradictory or out-of-range literals, a cube CNF hash off by one digit, claim or n
+changed, a float, no cubes, no checkers listed, the reddeg label changed or dropped, a leading
+zero in K, and a real certified record for red degree <= 4 at (K_3, P_6^alt, 13), which is
+rejected because red degree <= 4 is not implied there (R_ord(K_2, P_6^alt) = 6 > 5).
+
 Encoding speed (one shared core, CaDiCaL 1.9.5, UNSAT at the published value): K_3 vs P_7^alt
 at N = 15: 0.6 s dp vs 3.8 s direct (litsweep probe); K_3 vs P_8^alt at N = 18: 6.9 s dp vs
 232 s direct. Controls reproduced with the dp encoding (solver output, no certificate): K_3
@@ -82,6 +107,43 @@ All on one shared core, 2026-12-13, solver output only (no certificate) unless s
   on several cores, or extra implied clauses (each vertex has red degree <= 12, since its red
   neighbourhood must avoid a red K_3 and a blue P_6^alt and R_ord(K_3, P_6^alt) = 13), each
   with a written justification.
+- **R_ord(K_4, P_6^alt) <= 19 by cubes, 2026-12-14: not finished.** Driver (scripts under
+  /home/claude/runs/r5-ordram-k4/scripts/, not in the repo): cubes on the edges (0,18),
+  (0,17), (1,18), then (0,16), (2,18), (1,17), ... (0-based), each solved by CaDiCaL 1.9.5
+  with LRAT streamed through a FIFO into lrat_check.c, a SHA-256 and a gzip copy; a cube
+  that hits a wall-clock limit is split on the next edge. On the plain dp CNF (limit 240 s):
+  cube {(0,18) B, (0,17) B, (1,18) B} UNSAT in 172 s (317 MB proof), cube {(0,18) B,
+  (0,17) B, (1,18) R, (0,16) B, (2,18) B} UNSAT in 133 s (257 MB); {(0,18) B, (0,17) B,
+  (1,18) R} timed out, and so did its children with (0,16) B and with (0,16) B, (2,18) R. On
+  the dp+reddeg12 CNF (red degree <= 12, valid by R_ord(K_3, P_6^alt) <= 13 above; 4,684
+  variables, 14,995 clauses; limit 300 s): the same two cubes UNSAT in 149 s (288 MB) and
+  126 s (220 MB), the same parents timed out. All four finished cube proofs were accepted by
+  lrat_check.c and by check_lrat.py (on the decompressed proof, hash rechecked). These are
+  2 leaves of a tree whose other branches (all cubes with (0,18) or (0,17) red) were not
+  started, so nothing is claimed. Proofs and the driver state are kept in
+  /home/claude/runs/r5-ordram-k4/{base_cubes,cubes}/ (about 340 MB gzip). Lessons: the
+  cubes with blue long edges at the corners already need 2 to 3 minutes each on a shared
+  core, and the red-heavy branches are harder, so this needs many more cubes on several
+  cores (estimate: several CPU-hours) or stronger implied constraints.
+- **CaDiCaL 1.9.5 (python-sat) numbers LRAT clause ids wrongly when the input has unit
+  clauses** (2026-12-14): with cube literals added as unit clauses, the proof's first
+  derived id was below the formula's clause count and lrat_check.c rejected it ("step id
+  6903 not above earlier id 6904"); a 1-clause-per-edge CNF (a = 2) fails the same way.
+  Workaround used: each cube literal l as the two clauses l y, l -y with one fresh variable.
+- **Implied constraints, timing probes (2026-12-14, no proofs, shared core, CaDiCaL):** on
+  K_4 vs P_5^alt at N = 15 (published 15), plain dp 149 s, plus red degree <= 9 40 s, plus
+  also "a red edge has at most 4 common red neighbours" 49 s. CaDiCaL option stable=0 gave no
+  gain on a 76 s cube (81 s). LRAT output costs about 60% (the same cube took 76 s without
+  a proof, 125 s with). Kissat 4.0.4 on the whole dp+reddeg12 CNF at N = 19: no answer in
+  25 min wall (about 60% of a core).
+- **Lottery tickets for new lower bounds, 2026-12-14 (Kissat 4.0.4, 15 min wall each,
+  about 60% of a shared core, no answer):** K_5 vs P_6^alt on ordered K_25 (dp CNF plus red
+  degree <= 18 as a search restriction; Table 15 has >= 25, Conjecture 4.22 predicts 26) and
+  K_4 vs P_8^alt on ordered K_26 (dp CNF plus red degree <= 17, which is implied there by the
+  published R_ord(K_3, P_8^alt) = 18; table >= 26, conjecture 27). Neither run finished.
+- **Toeplitz colourings** (colour of {i, j} depends only on j - i): none exists even at the
+  known lower bounds (K_4 vs P_6^alt on 18, P_7^alt on 22, P_8^alt on 25, K_5 vs P_6^alt on
+  24), so this restriction is useless here.
 - **R_ord(K_4, P_8^alt) >= 27 not shown.** Kissat 4.0.4 on the dp CNF for N = 26: about
   2 min of CPU in a first run (stopped to free the core) and a second run stopped by a 12 min wall-clock
   limit with no answer; CaDiCaL 1.9.5: no answer in 120 s. N = 25 is SAT
