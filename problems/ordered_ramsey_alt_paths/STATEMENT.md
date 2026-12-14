@@ -40,6 +40,17 @@ P_7^alt) (>= 22, conjectured 23) and R_ord(K_4, P_8^alt) (>= 26, conjectured 27)
     and cyclic Ramsey numbers arXiv 2604.16188": found the source again, arXiv:2611.08375,
     and two newer follow-ups by overlapping authors, arXiv:2607.06817 and arXiv:2611.26896
     (both opened, see below); neither gives an ordered value for these pairs.
+  - Refresh 2026-12-14: WebSearch "ordered Ramsey number alternating path K_4 R_ord(K_4,
+    P_6^alt) 19 conjecture 4.22", "arXiv December 2026 ordered Ramsey numbers alternating
+    paths cliques new values" and "Kucheriya Petr Yan ordered Ramsey alternating path clique
+    2026 SAT exact value": no source newer than arXiv:2611.08375 on these numbers. Opened
+    arXiv:2603.12358 (abstract: bounds R_<(AP_n) <= (2 + sqrt(2)/2 + o(1))n for the
+    alternating path against itself and its ordered Turan number; no clique-versus-path
+    values) and arXiv:2511.04364 (Brosch, Lidicky, Miyasaki, Puges, Nov 2025: flag-algebra
+    bounds for small canonical and ordered Ramsey numbers of graphs on at most 5 vertices; no
+    clique-versus-alternating-path values). Re-read arXiv:2611.08375 (fetch summary): no value
+    or bound for R_ord(K_4, P_6^alt), R_ord(K_4, P_8^alt) or R_ord(K_5, P_6^alt); Conjecture
+    4.22 listed as open.
   - Not searched: OEIS (no sequence is involved), DataCite, GitHub, trackers of
     machine-found results, the survey arXiv:2502.02155.
 - **Sources opened (2026-12-13, read through a fetch tool's summary; re-read the PDFs before
@@ -74,7 +85,7 @@ P_7^alt) (>= 22, conjectured 23) and R_ord(K_4, P_8^alt) (>= 26, conjectured 27)
 - **What is known:** the tables and the open status above.
 - **Verdict:** open. Settling small entries is a finite check of two named open conjectures;
   an exact value matching the conjecture is evidence for it, a mismatch disproves it. As of
-  2026-12-13 no source found gives R_ord(K_3, P_9^alt) exactly or any K_4 vs P_7^alt bound
+  2026-12-13 (rechecked 2026-12-14) no source found gives R_ord(K_3, P_9^alt) exactly or any K_4 vs P_7^alt bound
   above 22, so the results in RESULT.md are new as far as these searches go.
 
 ## Target screen
