@@ -1,0 +1,29 @@
+{
+ "problem": "quadratic_vdw_four_colour",
+ "definition": "W(e x^2 + f x; 4): least N such that every 4-colouring of [N] has u != v of one colour with |u - v| = |e d^2 + f d| != 0 for some integer d (arXiv:2611.14913, Definition 1.3)",
+ "colours": 4,
+ "colouring_note": "character i of colouring is the colour (0-3) of the integer i + 1, for 1 <= i + 1 <= W - 1",
+ "entries": [
+  {
+   "e": 5,
+   "f": 4,
+   "W": 150,
+   "source": "SAT evidence plus verify.py backtracking outside check",
+   "colouring": "01203232132132021321310213103232032021320310310213203102132031321313210102102031021020310203212132131021320320310213203132032021320210103103132031031"
+  },
+  {
+   "e": 5,
+   "f": 6,
+   "W": 169,
+   "source": "SAT evidence plus verify.py backtracking outside check",
+   "colouring": "012320103231032310123201012323103231012320101232010323101232010320103032010323101232010323101032310323101232010323101232310103101232310323201012320103231012310123201032"
+  },
+  {
+   "e": 5,
+   "f": 8,
+   "W": 115,
+   "source": "SAT evidence plus verify.py backtracking outside check",
+   "colouring": "010123230101232301112223310123330011123230112233301012323010123230001132201012223300012323001122230101232301012323"
+  }
+ ]
+}
