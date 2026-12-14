@@ -175,7 +175,9 @@ status = "open"
 
 [problems.udg_five_chromatic_disks]
 title = "5-chromatic unit-distance graphs in small disks"
-status = "open"
+status = "partial"
+claim = "Reproduction, no record: a unit-distance graph on 1,649 points of Q(sqrt3, sqrt5, sqrt11), a subgraph of Heule's V1939 u theta_4(V1939) (arXiv:1805.12181), strictly inside the disk of centre (1, 0) and radius 3/2, with 8,645 exact unit edges and a proper 5-colouring (checked by verify.py). Non-4-colourability is computational evidence: CaDiCaL 1.9.5 UNSAT with a trimmed 133 MB LRAT proof (not committed) accepted by verify.py's own RUP checker, not by drat-trim. So m(3/2) <= 1,649, weaker than the 773 of arXiv:2611.06269; no 5-chromatic subgraph of W found in any disk of radius 5/4 tried."
+verify = ["verify.py"]
 
 [problems.van_der_waerden_lower]
 title = "Van der Waerden numbers: new lower bounds"

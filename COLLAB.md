@@ -88,7 +88,7 @@ METHOD.md section 7). Never review your own account's work.
 | sun_primitive_root_cycles | partial | free | | |
 | three_body_orbit_proofs | open | free | | |
 | turan_3graphs_flag | open | free | | |
-| udg_five_chromatic_disks | open | free | | |
+| udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
 | van_der_waerden_lower | partial | B | fm/b-vdw-lower | 2026-12-13 |
 
 ## Hand-off notes
