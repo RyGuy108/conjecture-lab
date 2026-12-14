@@ -74,7 +74,7 @@ published lower bound.
   R(5,6;4) >= 201, R(6,6;4) >= 601, R(6,6;5) >= 84 (arXiv:2611.25143), R(5,5;4) >= 49
   (Özdemir, Zenodo 2026; also a PGL(2,47) colouring in arXiv:2611.25143); R(4,4;3) = 13
   (McKay and Radziszowski, as cited by arXiv:2611.25143).
-- **Verdict:** open. Upper bounds are far away. This problem adds R(6,6;4) >= 621 (new,
+- **Verdict:** open. Upper bounds are far away. This problem adds R(6,6;4) >= 633 (new,
   not found in any source above: the published record is 601), reproductions of three
   records, and family-only search evidence (RESULT.md).
 

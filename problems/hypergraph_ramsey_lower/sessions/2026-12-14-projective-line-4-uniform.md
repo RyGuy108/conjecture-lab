@@ -43,15 +43,16 @@ Fill in every field before the first search or proof attempt (METHOD.md, "Work i
 - (6,6;4) above the record: CaDiCaL did not answer PGL(2,601) in about 2 CPU minutes;
   probSAT (200,000 flips) failed even on the known q = 599. A clause-weighting tabu search
   (`probsat.c`, CB = -10) then found PGL(2,q) colourings for q = 599, 601, 607, 613, 619
-  (57,196 to 728,576 flips). All verified by verify.py and by `crosscheck_r664.c`.
-  **New: R(6,6;4) >= 621** (q = 619, 620 points), above the published 601.
-- PGL(2,631): tabu seed 1 failed in 1,000,000 flips (best 1 unsatisfied clause); seeds 2
-  and 3 with 2,000,000 flips were the last runs (result in RESULT.md).
-- Commands: `search.py --s 6 --t 6 --q 619 --cnf F`, `probsat F 1 1500000 -10 M`,
-  `search.py --s 6 --t 6 --q 619 --from-model M --out R`, `verify.py R`.
+  (57,196 to 728,576 flips) and 631 (seed 2, 931,671 flips; seed 1 failed in 10^6). All
+  verified by verify.py and by `crosscheck_r664.c`. **New: R(6,6;4) >= 633** (q = 631,
+  632 points), above the published 601.
+- PGL(2,641): the last run (tabu, seeds 1 and 2, 2,000,000 flips each); its outcome is
+  in RESULT.md.
+- Commands: `search.py --s 6 --t 6 --q 631 --cnf F`, `probsat F 2 2000000 -10 M`,
+  `search.py --s 6 --t 6 --q 631 --from-model M --out R`, `verify.py R`.
 
 ## Next question
 
 Does the tabu search, with tuned tenure and more seeds, find PGL(2,q) (6,6;4)-colourings
-for q = 631 and beyond (641, 643, 661, ...), and is PGL(2,625) (no Frobenius restriction)
+for q = 641 and beyond (643, 647, 653, 661, ...), and is PGL(2,625) (no Frobenius restriction)
 or the PSL(2,q) class family on q = 3 mod 4 easier there?

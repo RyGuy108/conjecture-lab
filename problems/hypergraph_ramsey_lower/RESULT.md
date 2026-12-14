@@ -4,12 +4,12 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**New (computer-found, verified exactly): R(6,6;4) >= 621**, from a PGL(2,619)-invariant
-2-colouring of the 4-subsets of the projective line PG(1,619) (620 points) with no
+**New (computer-found, verified exactly): R(6,6;4) >= 633**, from a PGL(2,631)-invariant
+2-colouring of the 4-subsets of the projective line PG(1,631) (632 points) with no
 monochromatic K_6^(4). It raises the best published bound R(6,6;4) >= 601
 (arXiv:2611.25143, Nov 2026, the PGL(2,599) colouring E_600). On the way the same search
-found PGL(2,q)-invariant colourings for q = 601, 607 and 613 (R(6,6;4) >= 603, 609, 615),
-all verified; they are superseded and not recorded.
+found PGL(2,q)-invariant colourings for q = 601, 607, 613 and 619 (R(6,6;4) >= 603, 609,
+615, 621), all verified; they are superseded and not recorded.
 
 Reproductions (not new) of current records, checked by the same verify.py:
 R(6,6;4) >= 601 (a PGL(2,599) colouring; arXiv:2611.25143 has its own), R(5,5;4) >= 49 (a
@@ -19,7 +19,7 @@ PSL(2,47) one), R(4,5;3) >= 38 (a G(37,10)-invariant colouring of the triples of
 
 `result.json` holds four records under "colourings": the 37-point R(4,5;3) colouring
 (explicit colour-0 triples), and the R(5,5;4) q = 47, R(6,6;4) q = 599 and R(6,6;4)
-q = 619 colourings (each as the set Z of colour-0 cross-ratios in F_q). Lower bounds only;
+q = 631 colourings (each as the set Z of colour-0 cross-ratios in F_q). Lower bounds only;
 no upper bound is claimed anywhere here.
 
 ## How it was checked
@@ -54,7 +54,7 @@ projective-line records (k = 4):
    separately: extended-Euclid inverses, membership through the least member of each
    six-element class, no pruning: every triple x < y < z of F_q \ {0,1} is tried) counts
    monochromatic 6-sets through inf, 0, 1. It reports 0 and 0 for the q = 499, 599, 601,
-   607, 613 and 619 colourings, and 240, 300 and 540 such sets when one class of the
+   607, 613, 619 and 631 colourings, and 240, 300 and 540 such sets when one class of the
    q = 607 colouring is flipped (three different classes).
 
 For the triple record (k = 3) verify.py uses no symmetry: it searches all 4-subsets for a
@@ -67,15 +67,16 @@ Commands (from the repo root):
     uv run python problems/hypergraph_ramsey_lower/verify.py        # result.json, about 10 s
     uv run pytest problems/hypergraph_ramsey_lower                  # controls, reduction vs brute force, searches
     # how the new colouring was found (times on a shared, loaded 4-core machine):
-    uv run python problems/hypergraph_ramsey_lower/search.py --s 6 --t 6 --q 619 --cnf q619.cnf   # about 90 s
+    uv run python problems/hypergraph_ramsey_lower/search.py --s 6 --t 6 --q 631 --cnf q631.cnf   # about 90 s
     gcc -O2 -o probsat problems/hypergraph_ramsey_lower/probsat.c -lm
-    ./probsat q619.cnf 1 1500000 -10 q619.model                     # tabu mode: model after 728,576 flips, a few minutes
-    uv run python problems/hypergraph_ramsey_lower/search.py --s 6 --t 6 --q 619 --from-model q619.model --out r.json
+    ./probsat q631.cnf 2 2000000 -10 q631.model                     # tabu mode, seed 2: model after 931,671 flips, about 10 min
+    uv run python problems/hypergraph_ramsey_lower/search.py --s 6 --t 6 --q 631 --from-model q631.model --out r.json
     gcc -O2 -o crosscheck problems/hypergraph_ramsey_lower/crosscheck_r664.c
     python3 -c "import json; r=json.load(open('problems/hypergraph_ramsey_lower/result.json'))['colourings'][3]; print(r['q'], r['s'], r['t'], len(r['colour0_cross_ratios']), *r['colour0_cross_ratios'])" | ./crosscheck
 
 The tabu runs for q = 599, 601, 607, 613, 619 (seed 1) needed 57,196, 16,528, 203,889,
-581,847 and 728,576 flips. `probsat.c` is a heuristic over the CNF that search.py writes
+581,847 and 728,576 flips; for q = 631 seed 1 failed in 1,000,000 flips (best 1
+unsatisfied clause) and seed 2 succeeded after 931,671. `probsat.c` is a heuristic over the CNF that search.py writes
 (one variable per cross-ratio class, one clause per distinct class set met by a 6-set
 through inf, 0, 1, and a unit clause fixing the class of -1 to break the colour swap):
 CB < 0 is a clause-weighting tabu search, CB > 0 is probSAT.
@@ -108,10 +109,10 @@ about the named invariant families only, never upper bounds on R.
 - **R(6,6;4):** PGL(2,625) with the extra restriction of Frobenius (x -> x^5) invariance:
   UNSAT. probSAT (polynomial break, CB = 2.5, 200,000 flips, one seed) found nothing for
   q = 599 (best 4 unsatisfied clauses), 601 (4), 607 (3), 613 (4), 625 (6), nor for the
-  PSL(2,q) classes on 607 (4) and 619 (7); the tabu mode then solved 599 to 619, so those
-  probSAT failures say nothing. CaDiCaL on PGL(2,601) gave no answer in about 2 CPU
-  minutes (stopped). The tabu mode found nothing for PGL(2,631) in 1,000,000 flips (seed 1,
-  best 1 unsatisfied clause); see the session for the later runs.
+  PSL(2,q) classes on 607 (4) and 619 (7); the tabu mode then solved q = 599, 601, 607, 613, 619
+  and 631, so those probSAT failures say nothing. A tabu run on PGL(2,625) (no Frobenius
+  restriction) was stopped after about two minutes with no answer, and q = 617 was skipped. CaDiCaL on PGL(2,601) gave no answer in about 2 CPU
+  minutes (stopped). See the session for the run on q = 641.
 - **R(4,5;3), 38 points:** UNSAT for Z_37 + 1 fixed point with G(37,6) (order-4
   multipliers) and G(37,36) (x -> -x); Z_38 with G(38,3), G(38,5), G(38,27) (multiplier
   groups of order 18, 9, 6). Z_38 with G(38,7) (order 3): no answer in 60 s. With
