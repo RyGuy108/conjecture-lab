@@ -36,8 +36,47 @@ published lower bound.
     none of these is an upper bound.
   - A. Nagda, P. Raghavan, A. Thakurta, arXiv:2603.09172 (Mar 2026): AlphaEvolve raised
     nine graph Ramsey lower bounds, so the graph case (k = 2) is crowded and not a target.
-- **What is known:** the bounds above.
-- **Verdict:** open.
+- **Refresh (2026-12-14):**
+  - WebSearch "Lysenstøen "New lower bounds for six small hypergraph Ramsey numbers" arXiv":
+    arXiv:2611.25143 again; nothing newer.
+  - WebSearch "R(6,6;4) lower bound hypergraph Ramsey projective line PGL(2,q) colouring
+    2026": only arXiv:2611.25143 and unrelated papers.
+  - WebSearch "Özdemir zenodo hypergraph Ramsey R(5,5;4) lower bound 49": found the
+    Zenodo record below (via its DOI in arXiv:2611.25143).
+  - WebSearch "hypergraph Ramsey number lower bound "R(6,6;4)" OR "R(5,6;4)" OR "R(5,5;4)"
+    new colouring December 2026": arXiv:2611.25143 and arXiv:2605.04105 (asymptotic
+    r_4(5,n) only, opened, no small values). No newer small-number bound found.
+  - WebSearch "Radziszowski "Small Ramsey Numbers" dynamic survey DS1 revision hypergraph
+    table": revision #18.
+- **Sources opened 2026-12-14 (each through a fetch tool's summary):**
+  - Lysenstøen, arXiv:2611.25143, re-read for details: Theorem 1 colourings are invariant
+    under G(n,a) = {x -> a^i x + b}: C_37 (G(37,10), order 111, 78 triple orbits),
+    C_70 (Z_69 + inf, G(69,4)), C_98 (Z_97 + inf, G(97,4)). 4-uniform ones are functions of
+    the cross-ratio class on PG(1,q), q prime: PGL(2,q) for q = 193 (R(5,6;4) >= 195), 499
+    and 599 (R(6,6;4) >= 601, found by probSAT in about 6*10^4 flips), PSL(2,199) "narrow
+    classes" (43 unknowns) for R(5,6;4) >= 201. Appendix C lists PGL (5,5;4)-colourings at
+    q = 7, 13, 17, 23, 47. Reported failures (family-only, no certificates): (5,6;4) PGL
+    UNSAT for the primes 197..331 not found, PSL found only at 163, 167, 179, 191, 193, 199
+    in 163..331; (6,6;4) on PG(1,701) no answer; (4,5;3) G(37,10) + fixed point UNSAT, Z_39
+    and Z_43 no answer; (5,5;3) and (4,6;3) two-fixed-point families UNSAT. Only prime q
+    are reported for the projective line.
+  - K. Özdemir, "Lower bounds for the hypergraph Ramsey numbers R(5,5;4) and R(5,6;4) from
+    PSL(2,q)-invariant colourings", Zenodo, 2026-10-27, doi:10.5281/zenodo.23689461:
+    R(5,5;4) >= 49 (PSL(2,47), 10 orbits), R(5,6;4) >= 159 (PSL(2,157)), and a derived
+    R(6,6;4) >= 317 with no colouring. It cites (garbled on the page) the survey's 35 and
+    67 and an H. Yang Zenodo record (doi:10.5281/zenodo.22698342, not opened) with
+    R(5,5;4) >= 36.
+  - S. Radziszowski, Small Ramsey Numbers, Electron. J. Combin. Dynamic Survey DS1,
+    revision #18 (2026-04-24), cs.rit.edu/~spr/ElJC/ejcram18.pdf: the fetched text stops in
+    Section 5, before the hypergraph section 7, so its table could not be read here; the
+    survey values above are as quoted by arXiv:2611.25143 and the Zenodo record.
+- **What is known:** best lower bounds R(4,5;3) >= 38, R(4,6;3) >= 71, R(5,5;3) >= 99,
+  R(5,6;4) >= 201, R(6,6;4) >= 601, R(6,6;5) >= 84 (arXiv:2611.25143), R(5,5;4) >= 49
+  (Özdemir, Zenodo 2026; also a PGL(2,47) colouring in arXiv:2611.25143); R(4,4;3) = 13
+  (McKay and Radziszowski, as cited by arXiv:2611.25143).
+- **Verdict:** open. Upper bounds are far away. This problem adds R(6,6;4) >= 621 (new,
+  not found in any source above: the published record is 601), reproductions of three
+  records, and family-only search evidence (RESULT.md).
 
 ## Target screen
 
