@@ -12,7 +12,14 @@ The record has three lists.
   that CNF itself (independently of search.py) and checks its clause count and SHA-256 against
   the record, and that the record says the LRAT proof was checked. The proof itself lives
   outside the repo (RESULT.md gives the command that regenerates and checks it).
-- "entries": the bounds claimed for each (kind, k, l); each must be backed by the two lists.
+  An "unsat" record with "enc": "dp" uses the interval-DP encoding of search_dp.py instead of
+  one clause per nested matching; it is rebuilt here too (`dp_cnf_lines`), independently.
+- "constructions" (optional): a family of colourings, red iff the clockwise difference
+  (v - u) mod n has residue mod l in "red_residues", on n = kl + "n_offset" vertices, for every
+  (k, l) in the given ranges. Each member is built and checked exactly like a recorded
+  colouring (so the record is finite evidence for the general argument in RESULT.md); each
+  gives R_cyc(NM_2k, K_l) >= n + 1.
+- "entries": the bounds claimed for each (kind, k, l); each must be backed by the lists above.
 
 Exit 0 only if everything re-verifies. Integer arithmetic only.
 """
@@ -201,6 +208,132 @@ def cnf_digest(kind: str, k: int, l: int, n: int, sb: str) -> tuple[int, str]:
     return count, h.hexdigest()
 
 
+def dp_cnf_lines(k: int, l: int, n: int):
+    """The interval-DP CNF of search_dp.py, written out again here.
+
+    Variables: edges 1..n(n-1)/2 (row by row, true = red); then F(a, L, t) for L = 1..n-1,
+    a = 0..n-1, t = 1..k-1 with 2t - 1 <= L, numbered in that order. F(a, L, t) stands for
+    "the arc a, a+1, ..., a+L (mod n) holds t red chords nested in the arc's order".
+    Clauses, for L, a, t in the same order: F(a+1, L-1, t) -> F(a, L, t); F(a, L-1, t) ->
+    F(a, L, t); red(a, a+L) [and F(a+1, L-2, t-1) if t >= 2] -> F(a, L, t). Then for L >= 2k-1
+    and each a: not (red(a, a+L) and F(a+1, L-2, k-1)). Then one clause per l-subset.
+    A good colouring gives a model (F = its true values); in a model F is at least the truth
+    (induction on L), so the last clauses forbid every red cyclic NM_2k.
+    """
+    edge = {}
+    for i in range(n):
+        for j in range(i + 1, n):
+            edge[(i, j)] = len(edge) + 1
+
+    def e(a: int, b: int) -> int:
+        a, b = a % n, b % n
+        return edge[(a, b)] if a < b else edge[(b, a)]
+
+    first = n * (n - 1) // 2 + 1
+    fv = {}
+    for L in range(1, n):
+        for a in range(n):
+            for t in range(1, k):
+                if 2 * t - 1 <= L:
+                    fv[(a, L, t)] = first + len(fv)
+
+    def f(a: int, L: int, t: int):
+        return fv.get((a % n, L, t))
+
+    for L in range(1, n):
+        for a in range(n):
+            for t in range(1, k):
+                head = f(a, L, t)
+                if head is None:
+                    continue
+                for sub in (f(a + 1, L - 1, t), f(a, L - 1, t)):
+                    if sub is not None:
+                        yield [-sub, head]
+                if t == 1:
+                    yield [-e(a, a + L), head]
+                elif f(a + 1, L - 2, t - 1) is not None:
+                    yield [-e(a, a + L), -f(a + 1, L - 2, t - 1), head]
+    for L in range(2 * k - 1, n):
+        for a in range(n):
+            yield [-e(a, a + L)] if k == 1 else [-e(a, a + L), -f(a + 1, L - 2, k - 1)]
+    for s in combinations(range(n), l):
+        yield [e(s[x], s[y]) for x in range(l) for y in range(x + 1, l)]
+
+
+def lex_lines_after(n: int, first_aux: int):
+    """The dihedral lex-leader clauses of cnf_lines (same order, same meaning), over the edge
+    variables only, with their auxiliary variables numbered from first_aux."""
+    num = {}
+    for i in range(n):
+        for j in range(i + 1, n):
+            num[(i, j)] = len(num) + 1
+    aux = first_aux - 1
+    for g in lex_symmetries(n):
+        pairs = []
+        for (i, j), v in num.items():
+            w = num[(min(g[i], g[j]), max(g[i], g[j]))]
+            if w != v:
+                pairs.append((v, w))
+        guard: list[int] = []
+        for t, (x, y) in enumerate(pairs):
+            yield guard + [-x, y]
+            if t + 1 == len(pairs):
+                break
+            aux += 1
+            yield guard + [x, y, aux]
+            yield guard + [-x, -y, aux]
+            guard = [-aux]
+
+
+def dp_digest(k: int, l: int, n: int, sb: str = "none") -> tuple[int, str]:
+    """Clause count and SHA-256 of the dp CNF (sb = "lex": the lex-leader clauses appended,
+    sound for the dp CNF because the lex-least colouring of an orbit is good whenever the
+    colouring is, and its F variables take its own DP values)."""
+    if sb not in ("none", "lex"):
+        raise ValueError("unknown symmetry breaking " + sb)
+    nf = sum(1 for L in range(1, n) for t in range(1, k) if 2 * t - 1 <= L) * n
+    first_aux = n * (n - 1) // 2 + nf + 1
+    lines = dp_cnf_lines(k, l, n)
+    if sb == "lex":
+        from itertools import chain
+        lines = chain(lines, lex_lines_after(n, first_aux))
+    body = "".join(" ".join(str(x) for x in cl) + " 0\n" for cl in lines)
+    count = body.count("\n")
+    nv = num_vars(n, sb) + nf
+    h = hashlib.sha256(f"p cnf {nv} {count}\n".encode("ascii"))
+    h.update(body.encode("ascii"))
+    return count, h.hexdigest()
+
+
+def construction_members(c: dict):
+    """Yield (k, l, colouring record) for a "constructions" entry, or raise ValueError."""
+    if c.get("name") != "residue":
+        raise ValueError("unknown construction")
+    res, off = c.get("red_residues"), c.get("n_offset")
+    kr, lr = c.get("k_range"), c.get("l_range")
+    if not isinstance(res, list) or not res or any(type(r) is not int for r in res):
+        raise ValueError("red_residues must be a list of integers")
+    if type(off) is not int:
+        raise ValueError("n_offset must be an integer")
+    for rg in (kr, lr):
+        if not isinstance(rg, list) or len(rg) != 2 or any(type(x) is not int for x in rg):
+            raise ValueError("ranges must be [lo, hi] integer pairs")
+    if kr[0] < 1 or lr[0] < 2 or kr[0] > kr[1] or lr[0] > lr[1]:
+        raise ValueError("need 1 <= k_lo <= k_hi and 2 <= l_lo <= l_hi")
+    for k in range(kr[0], kr[1] + 1):
+        for l in range(lr[0], lr[1] + 1):
+            n = k * l + off
+            if n < 1:
+                raise ValueError("n < 1")
+            red_set = {r % l for r in res}
+            rows = []
+            for i in range(n):
+                rows.append("".join("-" if i == j else
+                                    ("R" if ((j - i) % n) % l in red_set else "B")
+                                    for j in range(n)))
+            yield k, l, {"kind": "K", "k": k, "l": l, "n": n, "colouring": rows}
+
+
 def check_unsat(u: dict) -> str | None:
     for key in ("k", "l", "n", "clauses"):
         if type(u.get(key)) is not int:
@@ -213,10 +346,21 @@ def check_unsat(u: dict) -> str | None:
         return "LRAT proof not recorded as checked"
     if not isinstance(u.get("lrat_sha256"), str) or len(u["lrat_sha256"]) != 64:
         return "missing LRAT SHA-256"
-    try:
-        count, digest = cnf_digest(u["kind"], u["k"], u["l"], u["n"], u.get("sb", "none"))
-    except ValueError as exc:
-        return str(exc)
+    enc = u.get("enc", "direct")
+    if enc == "dp":
+        if u["kind"] != "K" or u["k"] < 1 or u["l"] < 2:
+            return "dp encoding is recorded only for kind K, k >= 1, l >= 2"
+        try:
+            count, digest = dp_digest(u["k"], u["l"], u["n"], u.get("sb", "none"))
+        except ValueError as exc:
+            return str(exc)
+    elif enc != "direct":
+        return "unknown encoding " + str(enc)
+    else:
+        try:
+            count, digest = cnf_digest(u["kind"], u["k"], u["l"], u["n"], u.get("sb", "none"))
+        except ValueError as exc:
+            return str(exc)
     if count != u["clauses"]:
         return f"clause count {count} != recorded {u['clauses']}"
     if digest != u.get("cnf_sha256"):
@@ -245,6 +389,22 @@ def main(argv: list[str] | None = None) -> int:
         key = (c["kind"], c["k"], c["l"])
         lower[key] = max(lower.get(key, 0), c["n"] + 1)
         print(f"ok: colouring of K_{c['n']}: R_cyc(NM_{2 * c['k']}, {c['kind']}_{c['l']}) >= {c['n'] + 1}")
+    cons = rec.get("constructions", [])
+    if not isinstance(cons, list):
+        return fail("constructions must be a list")
+    for c in cons:
+        try:
+            members = list(construction_members(c))
+        except ValueError as exc:
+            return fail(f"construction: {exc}")
+        for k, l, col in members:
+            err = check_colouring(col)
+            if err:
+                return fail(f"construction member k={k} l={l} n={col['n']}: {err}")
+            key = ("K", k, l)
+            lower[key] = max(lower.get(key, 0), col["n"] + 1)
+        print(f"ok: construction {c['name']} {c['red_residues']} on kl{c['n_offset']:+d} vertices,"
+              f" k in {c['k_range']}, l in {c['l_range']}: {len(members)} colourings checked")
     for u in unsats:
         err = check_unsat(u)
         if err:
