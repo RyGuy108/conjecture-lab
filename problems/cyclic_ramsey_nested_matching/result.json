@@ -78,16 +78,16 @@
    "k": 8,
    "l": 3,
    "at_least": 24,
-   "at_most": null,
-   "note": "new lower bound (arXiv:2604.16188 Table 28 has >= 23)"
+   "at_most": 24,
+   "note": "new exact value (arXiv:2604.16188 Table 28 has >= 23); upper bound by the dp encoding (search_dp.py), 2026-12-14"
   },
   {
    "kind": "K",
    "k": 6,
    "l": 4,
    "at_least": 24,
-   "at_most": null,
-   "note": "new lower bound (arXiv:2604.16188 Table 28 has >= 23)"
+   "at_most": 24,
+   "note": "new exact value (arXiv:2604.16188 Table 28 has >= 23); upper bound by the dp encoding (search_dp.py), 2026-12-14"
   },
   {
    "kind": "K",
@@ -120,6 +120,57 @@
    "at_least": 30,
    "at_most": null,
    "note": "new lower bound (arXiv:2604.16188 Table 28 has >= 25)"
+  },
+  {
+   "kind": "K",
+   "k": 9,
+   "l": 3,
+   "at_least": 27,
+   "at_most": 27,
+   "note": "new exact value (arXiv:2604.16188 Table 28 stops at k = 8); lower bound from the residue construction, upper bound by the dp encoding (search_dp.py), 2026-12-14"
+  },
+  {
+   "kind": "K",
+   "k": 5,
+   "l": 5,
+   "at_least": 25,
+   "at_most": 25,
+   "note": "new exact value (arXiv:2604.16188 Table 28 has >= 24); lower bound from the residue construction, upper bound by the dp encoding with lex clauses, 2026-12-14"
+  },
+  {
+   "kind": "K",
+   "k": 10,
+   "l": 3,
+   "at_least": 30,
+   "at_most": 30,
+   "note": "new exact value (outside arXiv:2604.16188 Table 28, which stops at k = 8); lower bound from the residue construction, upper bound by the dp encoding with lex clauses, 2026-12-14"
+  },
+  {
+   "kind": "K",
+   "k": 7,
+   "l": 4,
+   "at_least": 28,
+   "at_most": 28,
+   "note": "new exact value (arXiv:2604.16188 Table 28 has >= 25); lower bound from the residue construction, upper bound by the dp encoding with lex clauses, 2026-12-14"
+  }
+ ],
+ "constructions": [
+  {
+   "name": "residue",
+   "red_residues": [
+    0,
+    -1
+   ],
+   "n_offset": -1,
+   "k_range": [
+    1,
+    10
+   ],
+   "l_range": [
+    2,
+    10
+   ],
+   "note": "red iff ((v - u) mod n) mod l in {0, l-1} on n = kl - 1 vertices; general proof (unreviewed) in RESULT.md"
   }
  ],
  "colourings": [
@@ -730,6 +781,126 @@
     "check_lrat.py",
     "lrat_check.c"
    ]
+  },
+  {
+   "kind": "K",
+   "k": 8,
+   "l": 3,
+   "n": 24,
+   "enc": "dp",
+   "sb": "none",
+   "clauses": 10472,
+   "result": "UNSAT",
+   "solver_seconds": 1,
+   "cnf_sha256": "74183087cba5cd728ce3ca7b7060800e956404ae2fdfaeb3970bfaf57dd560e0",
+   "lrat_sha256": "972936f0ad5123d27d099e5451f70c1adc9c6dc18edd22dc07ac59321eda6df0",
+   "lrat_bytes": 10848110,
+   "solver": "CaDiCaL 1.9.5 (python-sat 1.9.dev27), options lrat=1 binary=0",
+   "lrat_checked": true,
+   "lrat_checkers": [
+    "check_lrat.py",
+    "lrat_check.c"
+   ]
+  },
+  {
+   "kind": "K",
+   "k": 6,
+   "l": 4,
+   "n": 24,
+   "enc": "dp",
+   "sb": "none",
+   "clauses": 17538,
+   "result": "UNSAT",
+   "solver_seconds": 12,
+   "cnf_sha256": "b28520b6cc243238cc549eb5d0400c4b4cd4e824247af74b1365256080bc7146",
+   "lrat_sha256": "0cb79b252a3e39c0ec1ea8b3ce63b2340d909e82e88f1321fcad9f5b31855fb1",
+   "lrat_bytes": 93114530,
+   "solver": "CaDiCaL 1.9.5 (python-sat 1.9.dev27), options lrat=1 binary=0",
+   "lrat_checked": true,
+   "lrat_checkers": [
+    "check_lrat.py",
+    "lrat_check.c"
+   ]
+  },
+  {
+   "kind": "K",
+   "k": 9,
+   "l": 3,
+   "n": 27,
+   "enc": "dp",
+   "sb": "none",
+   "clauses": 15075,
+   "result": "UNSAT",
+   "solver_seconds": 84,
+   "cnf_sha256": "e7fa3e53da56427bd78da1f89cf24bad739dc12281f45f36a89998395d304c2e",
+   "lrat_sha256": "2d0aca119d077708a5b9ed345f8d344b6d40672dfc1db93f9a27f449d387e830",
+   "lrat_bytes": 252524094,
+   "solver": "CaDiCaL 1.9.5 (python-sat 1.9.dev27), options lrat=1 binary=0",
+   "lrat_checked": true,
+   "lrat_checkers": [
+    "check_lrat.py",
+    "lrat_check.c"
+   ]
+  },
+  {
+   "kind": "K",
+   "k": 5,
+   "l": 5,
+   "n": 25,
+   "enc": "dp",
+   "sb": "lex",
+   "clauses": 102732,
+   "result": "UNSAT",
+   "solver_seconds": 27,
+   "cnf_sha256": "24b146b413aadc1eed30e07a9d6b5def1df1f30518184e657a9af8b9d9665af5",
+   "lrat_sha256": "2c696ac9e1cedfeffb983fd03cde8e91cf67ab1aa7f52da7ccda5c8d33f11a7d",
+   "lrat_bytes": 60837987,
+   "solver": "CaDiCaL 1.9.5 (python-sat 1.9.dev27), options lrat=1 binary=0",
+   "lrat_checked": true,
+   "lrat_checkers": [
+    "check_lrat.py",
+    "lrat_check.c"
+   ]
+  },
+  {
+   "kind": "K",
+   "k": 10,
+   "l": 3,
+   "n": 30,
+   "enc": "dp",
+   "sb": "lex",
+   "clauses": 96342,
+   "result": "UNSAT",
+   "solver_seconds": 916,
+   "cnf_sha256": "e7168423e18daefee8f3dbca49e910551d306dd035eae4e50baa8a6953f01e2c",
+   "lrat_sha256": "395e5669415a2ab6be942245eb1793a5aae1f3220b45370f765bdc2294394e12",
+   "lrat_bytes": 1434896678,
+   "solver": "CaDiCaL 1.9.5 (python-sat 1.9.dev27), options lrat=1 binary=0",
+   "lrat_checked": true,
+   "lrat_checkers": [
+    "lrat_check.c"
+   ],
+   "note": "check_lrat.py ran out of the 3 GB memory budget on this 1.4 GB proof; lrat_check.c (streaming) accepted it"
+  },
+  {
+   "kind": "K",
+   "k": 7,
+   "l": 4,
+   "n": 28,
+   "enc": "dp",
+   "sb": "lex",
+   "clauses": 92689,
+   "result": "UNSAT",
+   "solver_seconds": 585,
+   "cnf_sha256": "8361fa925963772c4b5ab074ddbc513e5b119b66889682ba9c52b8eca0ae8812",
+   "lrat_sha256": "442042831221c546d72d9d72865c50b02abc8753992ea10bd0d70774b4772c60",
+   "lrat_bytes": 1371707131,
+   "solver": "CaDiCaL 1.9.5 (python-sat 1.9.dev27), options lrat=1 binary=0",
+   "lrat_checked": true,
+   "lrat_checkers": [
+    "lrat_check.c"
+   ],
+   "note": "check_lrat.py ran out of the 3 GB memory budget on this 1.4 GB proof; lrat_check.c (streaming) accepted it"
   }
  ]
 }
