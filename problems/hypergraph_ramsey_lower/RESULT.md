@@ -112,7 +112,8 @@ about the named invariant families only, never upper bounds on R.
   PSL(2,q) classes on 607 (4) and 619 (7); the tabu mode then solved q = 599, 601, 607, 613, 619
   and 631, so those probSAT failures say nothing. A tabu run on PGL(2,625) (no Frobenius
   restriction) was stopped after about two minutes with no answer, and q = 617 was skipped. CaDiCaL on PGL(2,601) gave no answer in about 2 CPU
-  minutes (stopped). See the session for the run on q = 641.
+  minutes (stopped). PGL(2,641): the tabu mode found nothing in 2,000,000 flips for
+  each of seeds 1 and 2 (best 1 unsatisfied clause each time).
 - **R(4,5;3), 38 points:** UNSAT for Z_37 + 1 fixed point with G(37,6) (order-4
   multipliers) and G(37,36) (x -> -x); Z_38 with G(38,3), G(38,5), G(38,27) (multiplier
   groups of order 18, 9, 6). Z_38 with G(38,7) (order 3): no answer in 60 s. With

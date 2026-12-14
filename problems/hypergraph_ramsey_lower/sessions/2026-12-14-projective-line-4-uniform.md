@@ -46,8 +46,8 @@ Fill in every field before the first search or proof attempt (METHOD.md, "Work i
   (57,196 to 728,576 flips) and 631 (seed 2, 931,671 flips; seed 1 failed in 10^6). All
   verified by verify.py and by `crosscheck_r664.c`. **New: R(6,6;4) >= 633** (q = 631,
   632 points), above the published 601.
-- PGL(2,641): the last run (tabu, seeds 1 and 2, 2,000,000 flips each); its outcome is
-  in RESULT.md.
+- PGL(2,641): tabu seeds 1 and 2, 2,000,000 flips each: no model (best 1 unsatisfied
+  clause both times). Stopped there (time limit).
 - Commands: `search.py --s 6 --t 6 --q 631 --cnf F`, `probsat F 2 2000000 -10 M`,
   `search.py --s 6 --t 6 --q 631 --from-model M --out R`, `verify.py R`.
 
