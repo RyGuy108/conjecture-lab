@@ -64,19 +64,19 @@ METHOD.md section 7). Never review your own account's work.
 | constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
-| cyclic_ramsey_nested_matching | partial | B | fm/b-litsweep | 2026-12-13 |
+| cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
 | hankel_square_cube_det | partial | free | | |
-| hypergraph_ramsey_lower | open | free | | |
+| hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-litsweep | 2026-12-13 |
 | percolation_threshold_bounds | open | free | | |
 | q8_c4_free_extremal | open | B | fm/b-q8-c4 | 2026-12-14 |
 | qary_covering_codes | open | free | | |
-| quadratic_vdw_four_colour | partial | B | fm/b-litsweep | 2026-12-13 |
+| quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
 | rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |

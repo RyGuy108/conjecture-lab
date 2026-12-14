@@ -77,6 +77,15 @@ k >= 1, l >= 3. Conjecture 4.36 (Bašić et al.): R_cyc(NM_2k, K_l) = kl for k >
     up to 30, no certificates); Corollary 2.5 there: R_dih = R_cyc when every graph is
     reflection-symmetric (true of NM_2k and K_l). No new cyclic values for NM_2k versus K_l
     or MP_l.
+- **Searches (2026-12-14, refresh):** WebSearch "arXiv 2611.08375 Kucheriya Petr Yan cyclic
+  ordered Ramsey numbers nested matching" and WebSearch "cyclic Ramsey number nested matching
+  complete graph lower bound kl Conjecture 4.36 2026": only the papers above plus
+  arXiv:2201.07637, arXiv:1808.04025, arXiv:1411.4058 (ordered, not cyclic, matchings), the
+  survey arXiv:2502.02155 and an open-problem list arXiv:2511.02892 (titles only, not opened);
+  nothing newer than the record on NM_2k versus K_l. Re-opened arXiv:2611.08375 (Proposition
+  3.9 and its proof, Theorem 4.1, concluding remarks) and arXiv:2604.16188 (text around
+  Conjecture 4.36): neither states a general lower bound R_cyc(NM_2k, K_l) >= kl; 3.9 is for
+  MP_l only (RESULT.md, "A general lower bound").
 - **What is known:** the table entries above (Kissat, no certificates); Prop. 3.9 lower
   bounds for 4.32; Theorem 4.1 (asymptotic disproof of 4.36). No small (k, l) is known with
   R_cyc(NM_2k, K_l) > kl.
