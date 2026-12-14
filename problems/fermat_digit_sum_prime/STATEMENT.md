@@ -38,6 +38,8 @@ misformalization found.
   - 2026-12-13, `gh search code "A108301"` -> the same three hits as on 2026-12-12 (joeis, formal-conjectures, c5-k4) plus unrelated commit-hash matches; `gh search repos "fermat digit sum"` -> nothing.
   - 2026-12-13 (second refresh, a(34) session), WebSearch `A108301 digital sum Fermat number 2^(2^n)+1` -> the OEIS entry, other Fermat-number OEIS entries (A000215, A080307, A136188), Wikipedia, two unrelated arXiv papers; nothing on these digit sums.
   - 2026-12-13, WebFetch of oeis.org/A108301 -> data and b-file still n = 0..27, the same single comment; no terms beyond n = 27.
+  - 2026-12-13 (third refresh, a(35) session), WebSearch `A108301 digit sum of Fermat number 2^(2^n)+1` -> the OEIS entry, other Fermat-number OEIS entries (A000215, A080307, A080176, A136188), MathWorld and Wikipedia Fermat-number pages; nothing on these digit sums.
+  - 2026-12-13, WebFetch of oeis.org/A108301 -> data and b-file still n = 0..27, the same single comment ("Are there any more?"); no terms beyond n = 27.
 - **Sources (opened 2026-12-12):**
   - OEIS A108301, "Digital sum of the Fermat number 2^(2^n)+1" (via WebFetch): data and b-file for n = 0..27; a(27) = 181828850; only comment is the question above; no search bound stated.
   - formal-conjectures `FormalConjectures/OEIS/108301.lean` (clone `fcc65ae9`, read locally).

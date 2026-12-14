@@ -1,0 +1,190 @@
+{
+ "sequence": "A108301",
+ "note": "a(35) is computed by two methods that agree: method A and method B of chunked.py's three-part split (split3), with different cut points (A: k1 = 3,489,660,928, k2 = 6,979,321,856 digits, 13 and 26 blocks of 2^28 digits; B: k1 = 3,623,878,656, k2 = 6,845,104,128, 9 and 17 blocks of 6144 * 2^16 digits), different long-division chunk sizes (A: 2^29 bits, 43 + 37 chunks; B: 3 * 2^27 bits, 56 + 48 chunks), and different leaves (A: GMP, 2^16 digits, 159,744 leaves; B: CPython int -> str, 6144 digits, 1,703,936 leaves). They agree on the digit count, a(35), the digit histogram, the 12 position-class sums and the first and last 40 digits, and each run passes every exact invariant: position-class digit sums vs F_35 mod 10^12-1 (hence a(35) mod 9), last 40 digits vs F_35 mod 10^40, digit count and first 40 digits vs MPFR; the digit count also matches integer bounds on log10 2. Both methods use GMP for the two big long divisions (by powers of 5, different exponents). The three-part split never builds F_35 = 2^(2^35)+1: F_35 = H*10^k2 + M*10^k1 + L, L and floor(F_35/10^k1) from one long division of the implicit power 2^(E-k1) by 5^k1 (quotient spooled to disk), then that quotient split by a second long division by 5^(k2-k1) streamed from the spool file. The A run (2h50m on one core of a shared VM) used chunked.py as committed except load_spool (later made to skip leading zero bytes) and the place where method B sets the int -> str digit limit. The B run used chunked.py as committed in that session. B was first started at 12:09 UTC; the machine rebooted at 14:42 and B was started again at 14:42:48 with the same work directory, finishing at 17:34. Its five stage times sum to 10,286.5 s of the restarted process's 10,296.1 s, so the restarted process ran every stage itself and resumed none from the first attempt; the launch line of the restarted run (ulimit, environment) is not in its log. Python 3.13, gmpy2 2.3.2, GMP 6.3.0. Validation: the same three-part code reproduces a(28..31) (method A) and a(28..30) (method B). Run times are rounded to whole seconds. This record is outside the verify.py claim (n <= 30) and is not checked by verify.py; test_problem.py re-checks its cheap invariants with stdlib integers.",
+ "terms": [
+  {
+   "n": 35,
+   "digits": 10343311892,
+   "a": 46544510552,
+   "prime": false,
+   "factor": 2
+  }
+ ],
+ "factorization": "2^3 * 181 * 32143999",
+ "runs": [
+  {
+   "digits": 10343311892,
+   "a": 46544510552,
+   "hist": [
+    1034352598,
+    1034373844,
+    1034329651,
+    1034316857,
+    1034306608,
+    1034348195,
+    1034336310,
+    1034339400,
+    1034310093,
+    1034298336
+   ],
+   "class12": [
+    3878616407,
+    3878637602,
+    3878777768,
+    3878725294,
+    3878715076,
+    3878879557,
+    3878773838,
+    3878650056,
+    3878678588,
+    3878641472,
+    3878676837,
+    3878738057
+   ],
+   "head": "8601383447105145605191925143424168089516",
+   "tail": "2210552397171350848831200380341354233857",
+   "leaves": 159744,
+   "split3": {
+    "k1": 3489660928,
+    "k2": 6979321856,
+    "chunk_bits": 536870912,
+    "div1_chunks": 43,
+    "div1": {
+     "seconds": 3412,
+     "peak_mib": 4692,
+     "peak_virtual_mib": 5942
+    },
+    "low": {
+     "seconds": 1901,
+     "peak_mib": 5168,
+     "peak_virtual_mib": 5942
+    },
+    "div2_chunks": 37,
+    "div2": {
+     "seconds": 1321,
+     "peak_mib": 5445,
+     "peak_virtual_mib": 6464
+    },
+    "mid": {
+     "seconds": 1826,
+     "peak_mib": 5445,
+     "peak_virtual_mib": 6464
+    },
+    "high": {
+     "seconds": 1757,
+     "peak_mib": 5445,
+     "peak_virtual_mib": 6464
+    }
+   },
+   "seconds": 10226,
+   "peak_mib": 5445,
+   "peak_virtual_mib": 6464,
+   "n": 35,
+   "method": "A-split3",
+   "prime": false,
+   "factor": 2,
+   "gmp": "GMP 6.3.0",
+   "gmpy2": "2.3.2",
+   "invariants": {
+    "class12_mod_1e12m1": true,
+    "a_mod_9": true,
+    "a_eq_class_sum": true,
+    "a_eq_hist": true,
+    "digits_eq_hist": true,
+    "tail_mod_1e40": true,
+    "digits_mpfr": true,
+    "head_mpfr": true
+   },
+   "invariants_ok": true,
+   "command": "ulimit -v 6800000; OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /home/claude/tools-venv/bin/python problems/fermat_digit_sum_prime/chunked.py 35 A OUT.jsonl split3 WORK_DIR",
+   "date": "2026-12-13"
+  },
+  {
+   "digits": 10343311892,
+   "a": 46544510552,
+   "hist": [
+    1034352598,
+    1034373844,
+    1034329651,
+    1034316857,
+    1034306608,
+    1034348195,
+    1034336310,
+    1034339400,
+    1034310093,
+    1034298336
+   ],
+   "class12": [
+    3878616407,
+    3878637602,
+    3878777768,
+    3878725294,
+    3878715076,
+    3878879557,
+    3878773838,
+    3878650056,
+    3878678588,
+    3878641472,
+    3878676837,
+    3878738057
+   ],
+   "head": "8601383447105145605191925143424168089516",
+   "tail": "2210552397171350848831200380341354233857",
+   "leaves": 1703936,
+   "split3": {
+    "k1": 3623878656,
+    "k2": 6845104128,
+    "chunk_bits": 402653184,
+    "div1_chunks": 56,
+    "div1": {
+     "seconds": 3279,
+     "peak_mib": 4640,
+     "peak_virtual_mib": 5560
+    },
+    "low": {
+     "seconds": 2070,
+     "peak_mib": 5595,
+     "peak_virtual_mib": 5708
+    },
+    "div2_chunks": 48,
+    "div2": {
+     "seconds": 1456,
+     "peak_mib": 5595,
+     "peak_virtual_mib": 5729
+    },
+    "mid": {
+     "seconds": 1610,
+     "peak_mib": 5595,
+     "peak_virtual_mib": 5729
+    },
+    "high": {
+     "seconds": 1872,
+     "peak_mib": 5693,
+     "peak_virtual_mib": 5814
+    }
+   },
+   "seconds": 10296,
+   "peak_mib": 5693,
+   "peak_virtual_mib": 5814,
+   "n": 35,
+   "method": "B-split3",
+   "prime": false,
+   "factor": 2,
+   "gmp": "GMP 6.3.0",
+   "gmpy2": "2.3.2",
+   "invariants": {
+    "class12_mod_1e12m1": true,
+    "a_mod_9": true,
+    "a_eq_class_sum": true,
+    "a_eq_hist": true,
+    "digits_eq_hist": true,
+    "tail_mod_1e40": true,
+    "digits_mpfr": true,
+    "head_mpfr": true
+   },
+   "invariants_ok": true,
+   "command": "/home/claude/tools-venv/bin/python problems/fermat_digit_sum_prime/chunked.py 35 B OUT.jsonl split3 WORK_DIR",
+   "date": "2026-12-13"
+  }
+ ]
+}
