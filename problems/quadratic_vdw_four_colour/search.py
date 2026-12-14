@@ -27,8 +27,14 @@ SOLVER = "cadical195"
 # (e, f, source). The first nine are the exact values of arXiv:2611.14913 Table 1, recorded
 # to show that this reading of the definition reproduces the paper; the last six are the
 # polynomials x^2 + jx whose exact value the paper leaves open (Lemma 4.2 gives W <= 97).
+# Then x^2 (W = 58, known), and further coprime (e, f) with e >= 1, f >= 1, e + f <= 14 whose
+# W verify.py re-proves within its time limit with margin (sessions/2026-12-14-ef-sweep.md;
+# 5x^2 + 4x, 5x^2 + 6x and 5x^2 + 8x are left out as too slow for that margin). Coprime pairs
+# suffice: W(n P; 4) = n (W(P; 4) - 1) + 1, and D(e x^2 - f x) = D(e x^2 + f x).
 TABLE_1 = "reproduces arXiv:2611.14913 Table 1"
 OPEN = "new; arXiv:2611.14913 Lemma 4.2 gives only W <= 97"
+SQUARES = "reproduces W(x^2; 4) = 58 (Canakci et al., cited in arXiv:2611.14913)"
+NEW_EF = "new; not in arXiv:2611.14913 Table 1 (Theorem 4.3 gives W <= 64(e + f) + 1)"
 POLYNOMIALS: tuple[tuple[int, int, str], ...] = (
     (1, 1, TABLE_1),
     (2, 1, TABLE_1),
@@ -45,6 +51,12 @@ POLYNOMIALS: tuple[tuple[int, int, str], ...] = (
     (1, 5, OPEN),
     (1, 6, OPEN),
     (1, 8, OPEN),
+    (1, 0, SQUARES),
+    *((e, f, NEW_EF) for e, f in (
+        (2, 3), (3, 2), (4, 1), (5, 1), (2, 5), (3, 4), (4, 3), (5, 2), (3, 5), (5, 3), (7, 1),
+        (4, 5), (7, 3), (9, 1), (1, 10), (3, 8), (4, 7), (1, 11), (5, 7),
+        (7, 5), (1, 12), (2, 11), (3, 10), (4, 9), (1, 13), (5, 9),
+    )),
 )
 
 

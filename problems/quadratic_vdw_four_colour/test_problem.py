@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import math
 import random
 
 import pytest
@@ -63,3 +64,25 @@ def test_backtracking_matches_sat(seed: int) -> None:
     n = rng.randint(10, 60)
     dists = search.differences(e, f, n)
     assert verify.colourable(n, dists)[0] == (search.sat_colouring(n, dists) is not None)
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_sign_of_f_does_not_matter(seed: int) -> None:
+    """D(e x^2 - f x) = D(e x^2 + f x) (replace d by -d), so the sweep takes f >= 0."""
+    rng = random.Random(2000 + seed)
+    e, f, n = rng.randint(1, 9), rng.randint(0, 14), rng.randint(1, 300)
+    assert verify.distance_set(e, -f, n) == verify.distance_set(e, f, n)
+
+
+@pytest.mark.parametrize("e,f,k", [(1, 2, 2), (2, 3, 2), (1, 0, 3), (2, 1, 3)])
+def test_scaling(e: int, f: int, k: int) -> None:
+    """W(k P; 4) = k (W(P; 4) - 1) + 1, so coprime (e, f) suffice; checked by SAT on small k."""
+    base, _ = search.find_w(e, f)
+    assert search.find_w(k * e, k * f)[0] == k * (base - 1) + 1
+
+
+def test_sweep_pairs_are_coprime_and_new() -> None:
+    table_1 = {(1, 1), (2, 1), (3, 1), (2, 7), (1, 7), (2, 9), (1, 9), (3, 7), (3, 11)}
+    new = [(e, f) for e, f, src in search.POLYNOMIALS if src == search.NEW_EF]
+    assert new and all(math.gcd(e, f) == 1 and f >= 1 and e + f <= 14 for e, f in new)
+    assert not set(new) & table_1

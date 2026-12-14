@@ -24,7 +24,7 @@ not in Table 1 of the source.
 
 ## Literature check
 
-- **Searches (2026-12-13):**
+- **Searches (2026-12-13, refreshed 2026-12-14):**
   - WebSearch "Canakci square difference van der Waerden W(x^2;4)=58 five colours": found
     arXiv:2611.14913, Gasarch's GKKZP notes (not opened), Wikipedia; nothing later on four
     colours.
@@ -49,9 +49,30 @@ not in Table 1 of the source.
       session has no GitHub API access to that repo. Z. Price is a coauthor of the GKKP notes
       below, whose four-colour bounds are only the large ones quoted; Gasarch, a coauthor of
       arXiv:2611.14913 (2026), states no exact value for these six j. Still, this repo is
-      unchecked possible prior art: open it before any status change.
+      unchecked possible prior art: open it before any status change. (Opened 2026-12-14
+      through raw.githubusercontent.com; see the 2026-12-14 refresh below: no exact
+      four-colour values.)
     - `gh search code "x^2+2x van der Waerden"`: no results.
     - Trackers of machine-found results: not searched (no tracker page opened).
+  - Refresh (2026-12-14, worker on fm/b-qvdw-2, prior-art check of zaprice/polyvdw):
+    - WebFetch github.com/zaprice/polyvdw: rate-limited twice by the fetch service (its cap,
+      not GitHub's refusal); `gh api repos/zaprice/polyvdw`: no GitHub access for this
+      session (HTTP 403). Not retried further.
+    - Opened instead through raw.githubusercontent.com (WebFetch and curl, reading only):
+      `master/README.md` and `master/results/bounds.tex` (301,624 bytes; sha256
+      f987e357...ad4). Nothing was cloned or run. The README links a PDF of the same paper on
+      cryptopocalyp.se (not opened; the TeX is its source). Contents below.
+    - WebSearch "zaprice polyvdw \"Polynomial van der Waerden\" computational exploration",
+      "\"polyvdw\" zaprice github tex pdf" and "Zachary Price \"Elementary Upper Bounds for
+      Polynomial van der Waerden Numbers\"": no separately published paper or thesis by Price
+      found; the hits are Gasarch's notes (Price is a coauthor), arXiv:2611.14913 and
+      MathWorld.
+    - WebSearch "four color quadratic polynomial van der Waerden exact value \"x^2+2x\" OR
+      \"x^2+3x\" 82 OR 81 2026": the same sources plus Jungic's Ramsey project pages and
+      arXiv:2610.32000 (arithmetic-progression van der Waerden lower bounds, a different
+      problem); nothing new on these numbers.
+    - WebFetch arxiv.org/abs/2611.14913: v1 only (12 Nov 2026), but the tool served a stored
+      copy dated 2026-11-21, so a version after that date would not have shown.
 - **Sources opened (2026-12-13, read through a fetch tool's summary; re-read the PDF before
   any claim):**
   - Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913 (dated Sept 2026 in the PDF,
@@ -83,14 +104,43 @@ not in Table 1 of the source.
   - W. Gasarch, "Poly Van Der Warden's (PVDW) Theorem" (course slides, 12 Apr 2025,
     cs.umd.edu/~gasarch/COURSES/752/S25/slides/pvdwtalk.pdf), opened 2026-12-13: no numeric
     four-colour values.
+  - Z. Price, "Elementary Upper Bounds for Polynomial van der Waerden Numbers" (George Mason
+    University, advised by W. Gasarch; undated, `\date{\today}`), the file
+    results/bounds.tex of github.com/zaprice/polyvdw (repo last updated 2020-01-26 per the
+    2026-12-13 search), read 2026-12-14 in full as TeX. Definition: PW(c, {p}) with
+    a, d in {1, ..., N} (d positive). It gives only upper bounds from "elementary
+    configurations" (a rainbow K_4 plus a fifth vertex): PW(4, {x^2}) <= 1 + 290,085,289^2,
+    PW(3, {x^2}) <= 1 + 41^2, and Appendix tables of four-colour upper bounds for
+    A x^2 + B x with coprime (A, B) (e.g. x^2 + 2x: 66,287,711,296; x^2 + 3x: 10,952,789;
+    x^2 + 4x: 104,019,598; x^2 + 5x: 126,618,751; x^2 + 6x: 175,165,217; x^2 + 8x:
+    1,663,987,249, the same numbers as the GKKP notes' Appendix C) and of three-colour upper
+    bounds. Its only exact value is PW(2, {x^2}) = 5; the abstract calls exact values
+    "intractable". **It contains none of the six values here, nor any exact four-colour
+    value**; it is not prior art for them.
+  - W. Gasarch, C. Kruskal, J. Kruskal, Z. Price, "Combinatorial Proofs of Sane Bounds on Some
+    Polynomial van der Waerden Numbers" (course notes,
+    cs.umd.edu/~gasarch/COURSES/752/S25/notes/justin.pdf, undated), opened 2026-12-14 via
+    fetch summary: three colours, exact W(x^2; 3) = 29, W(a x^2; 3) = 28a + 1,
+    W(x^2 + x; 3) = 73, and an Appendix B of computer values for a x^2 + b x with
+    0 <= a <= 5, -5 <= b <= 5 (some entries "?"); four colours, only the Appendix C upper
+    bounds above. So small three-colour values are already in that source, and this problem
+    does not target them.
+  - arXiv:2611.14913 re-read 2026-12-14 (fetch summary of the PDF): no three-colour values or
+    three-colour open problems; the lower bound 57 on C_4 comes only from W(x^2; 4) = 58
+    (Canakci et al.) through Proposition 2.1 (W(E x^2; 4) = 57E + 1); Section 4 writes
+    57 < C_4 < 64 and the Conclusion 57 <= C_4 <= 64 (only C_4 >= 57 and C_4 <= 64 are
+    shown); no open question about specific (e, f) beyond determining C_4.
 - **What is known:** the nine exact values and the bounds above, all from arXiv:2611.14913;
-  older and much larger upper bounds in the GKKP notes. This problem (2026-12-13, see
-  RESULT.md) adds W(x^2 + jx; 4) = 82, 81, 75, 89, 73, 53 for j = 2, 3, 4, 5, 6, 8, not
-  reviewed.
-- **Verdict:** open in the literature for j = 2, 3, 4, 5, 6, 8 as of 2026-12-13 (only W <= 97
-  is known in the sources opened). The values recorded here are new versus arXiv:2611.14913
-  Table 1 and Lemma 4.2, unless the unopened repo zaprice/polyvdw (2020) or a source not found
-  has them.
+  W(x^2; 4) = 58 (Canakci et al., cited there); older and much larger upper bounds in the
+  GKKP notes and in Price's polyvdw paper (same four-colour numbers); small three-colour
+  values in the GKKP notes (justin.pdf, Appendix B). This problem adds, not reviewed:
+  W(x^2 + jx; 4) = 82, 81, 75, 89, 73, 53 for j = 2, 3, 4, 5, 6, 8 (2026-12-13) and 29 more
+  exact values W(e x^2 + f x; 4) for coprime e + f <= 14 (2026-12-14; RESULT.md).
+- **Verdict (2026-12-14):** zaprice/polyvdw is now checked and holds no exact four-colour
+  value, so the values recorded here are new versus every source opened (arXiv:2611.14913,
+  MathWorld, the GKKP notes in both versions, Price's results/bounds.tex). Not searched:
+  Canakci et al. itself (cited only through arXiv:2611.14913), and any source not indexed by
+  the searches above.
 
 ## Target screen
 
