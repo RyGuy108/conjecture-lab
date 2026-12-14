@@ -1,0 +1,92 @@
+{
+ "colourings": [
+  {
+   "kind": "K",
+   "k": 3,
+   "l": 4,
+   "n": 9,
+   "colouring": [
+    "-RRBBBBRR",
+    "R-RRBBBBR",
+    "RR-RRBBBB",
+    "BRR-RRBBB",
+    "BBRR-RRBB",
+    "BBBRR-RRB",
+    "BBBBRR-RR",
+    "RBBBBRR-R",
+    "RRBBBBRR-"
+   ]
+  },
+  {
+   "kind": "K",
+   "k": 2,
+   "l": 4,
+   "n": 7,
+   "colouring": [
+    "-BBRRBB",
+    "B-BBRRB",
+    "BB-BBRR",
+    "RBB-BBR",
+    "RRBB-BB",
+    "BRRBB-B",
+    "BBRRBB-"
+   ]
+  }
+ ],
+ "unsat": [
+  {
+   "kind": "K",
+   "k": 3,
+   "l": 4,
+   "n": 10,
+   "sb": "lex",
+   "clauses": 3832,
+   "result": "UNSAT",
+   "solver_seconds": 0,
+   "cnf_sha256": "ce383616d2b011bf2b37c959e92f4c26eb474807235a77a1326c01a6e1a4712a",
+   "lrat_sha256": "1164d3a9af912a825e704f4c1461319145de84496cf51d06e2b77fecc70f16f3",
+   "lrat_bytes": 683,
+   "solver": "CaDiCaL 1.9.5 (python-sat 1.9.dev27), options lrat=1 binary=0",
+   "lrat_checked": true,
+   "lrat_checkers": [
+    "check_lrat.py",
+    "lrat_check.c"
+   ]
+  },
+  {
+   "kind": "K",
+   "k": 2,
+   "l": 4,
+   "n": 8,
+   "sb": "lex",
+   "clauses": 1332,
+   "result": "UNSAT",
+   "solver_seconds": 0,
+   "cnf_sha256": "46607fce1c18de547e54d6cbd04d47b827e1fdd7e826716a6ae3d673ce7a072b",
+   "lrat_sha256": "319fe7edc5a98c97d40e07f828f78831b1e82ea65c3430a526a9fa5565bd089c",
+   "lrat_bytes": 2357,
+   "solver": "CaDiCaL 1.9.5 (python-sat 1.9.dev27), options lrat=1 binary=0",
+   "lrat_checked": true,
+   "lrat_checkers": [
+    "check_lrat.py",
+    "lrat_check.c"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "kind": "K",
+   "k": 3,
+   "l": 4,
+   "at_least": 10,
+   "at_most": 10
+  },
+  {
+   "kind": "K",
+   "k": 2,
+   "l": 4,
+   "at_least": 8,
+   "at_most": 8
+  }
+ ]
+}

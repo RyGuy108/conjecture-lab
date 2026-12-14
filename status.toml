@@ -42,13 +42,14 @@ verify = ["verify.py"]
 
 [problems.cyclic_ramsey_nested_matching]
 title = "Small cyclic Ramsey numbers of nested matchings"
-status = "open"
-claim = "Open; no work yet"
+status = "partial"
+claim = "New: R_cyc(NM_10,K_4)=20, R_cyc(NM_14,K_3)=21, R_cyc(NM_8,K_6)=24, R_cyc(NM_6,K_8)=24 (each = kl, so no counterexample to Conj. 4.36 of arXiv:2604.16188 there; no value > kl found); Conj. 4.32 upper bound holds at (k,l)=(6,5),(8,4): R_cyc(NM_12,MP_5)=22, R_cyc(NM_16,MP_4)=23; R_cyc(NM_2k,K_l) >= kl for (k,l)=(8,3),(6,4),(4,7),(4,8),(8,4),(6,5) (table had less). Lower bounds: colourings checked by verify.py. Upper bounds: CaDiCaL 1.9.5 UNSAT with dihedral lex-leader clauses, LRAT proofs checked by this repo's own checkers (check_lrat.py and/or lrat_check.c, not drat-trim). Reproduced R_cyc(NM_6,K_3)=9, R_cyc(NM_4,K_4)=8, R_cyc(NM_6,MP_4)=10 (arXiv:2604.16188)."
+verify = ["verify.py"]
 
 [problems.fermat_digit_sum_prime]
 title = "Prime digit sums of Fermat numbers beyond n = 11 (OEIS A108301)"
 status = "partial"
-claim = "No prime a(n) for 12 <= n <= 30, a(n) = decimal digit sum of 2^(2^n)+1 (formal-conjectures OeisA108301.conjecture); a(28..30) are new (OEIS to n = 27). Checked by verify.py (CPython str) against search.py (GMP). a(31..34) are also composite and new (31 and 32 odd, smallest prime factors 29 and 31; 33 and 34 even): a(31), a(32) by search.py, checked by one manual verify.py run (646 s, over the checker's 600 s limit) and reproduced by both chunked.py methods (terms_31_32.json); a(33), a(34) each by two chunked.py methods (different splits, GMP vs CPython leaf conversion) that agree and pass exact invariants (position-class digit sums against F_n mod 10^12-1, hence mod 9; last 40 digits; digit count) (terms_33.json, terms_34.json). conjecture-lab check runs verify.py on n <= 30 only."
+claim = "No prime a(n) for 12 <= n <= 30, a(n) = decimal digit sum of 2^(2^n)+1 (formal-conjectures OeisA108301.conjecture); a(28..30) are new (OEIS to n = 27). Checked by verify.py (CPython str) against search.py (GMP). a(31..35) are also composite and new (31 and 32 odd, smallest prime factors 29 and 31; 33, 34 and 35 even; a(35) = 46,544,510,552): a(31), a(32) by search.py, checked by one manual verify.py run (646 s, over the checker's 600 s limit) and reproduced by both chunked.py methods (terms_31_32.json); a(33), a(34), a(35) each by two chunked.py methods (different splits, GMP vs CPython leaf conversion; a(35) by the three-part split, two runs with different cut points and chunk sizes) that agree and pass exact invariants (position-class digit sums against F_n mod 10^12-1, hence mod 9; last 40 digits; digit count) (terms_33.json, terms_34.json, terms_35.json). conjecture-lab check runs verify.py on n <= 30 only."
 verify = ["verify.py"]
 
 [problems.fractran_bbf24]
@@ -84,8 +85,9 @@ status = "open"
 
 [problems.ordered_ramsey_alt_paths]
 title = "Small ordered Ramsey numbers of cliques and monotone cycles versus alternating paths"
-status = "open"
-claim = "Open; no work yet"
+status = "partial"
+claim = "New, two entries of Table 15 of arXiv:2604.16188, both as Conjecture 4.22 predicts: (1) R_ord(K_3, P_9^alt) = 20 (table: >= 20). Lower bound: a colouring of ordered K_19, checked by brute force in verify.py (reproduces the table's bound). Upper bound: the CNF for N = 20 (dp encoding, rebuilt independently by verify_unsat.py) is UNSAT by CaDiCaL 1.9.5 with a 759 MB LRAT proof (kept outside the repo, SHA-256 in unsat.json) accepted by two LRAT checkers written in this repo (lrat_check.c and check_lrat.py); drat-trim and cake_lpr were not run. (2) R_ord(K_4, P_7^alt) >= 23 (table: >= 22), from a colouring of ordered K_22 checked by verify.py; no upper bound. Conjectures 4.13 and 4.22 stay open."
+verify = ["verify.py", "verify_unsat.py"]
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
@@ -97,8 +99,9 @@ status = "open"
 
 [problems.quadratic_vdw_four_colour]
 title = "Four-colour quadratic polynomial van der Waerden numbers W(x^2 + jx; 4)"
-status = "open"
-claim = "Open; no work yet"
+status = "partial"
+claim = "W(x^2 + jx; 4) = 82, 81, 75, 89, 73, 53 for j = 2, 3, 4, 5, 6, 8 (Definition 1.3 of arXiv:2611.14913, d over all integers): for each, verify.py checks a recorded 4-colouring of [W - 1] and re-proves by its own exhaustive backtracking (no SAT) that [W] has none; CaDiCaL 1.9.5 LRAT proofs checked by this repo's check_lrat.py agree (cross-check only). New versus arXiv:2611.14913 (Table 1 and Lemma 4.2 give only W <= 97 for these j); the same code reproduces that paper's nine Table 1 values. Possible earlier source github.com/zaprice/polyvdw (2020) not opened. Not reviewed."
+verify = ["verify.py"]
 
 [problems.rado_three_colour_ax_ay_bz]
 title = "Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29"
