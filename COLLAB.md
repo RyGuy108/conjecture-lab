@@ -72,7 +72,7 @@ METHOD.md section 7). Never review your own account's work.
 | hypergraph_ramsey_lower | open | free | | |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
-| ordered_ramsey_alt_paths | partial | B | fm/b-litsweep | 2026-12-13 |
+| ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | percolation_threshold_bounds | open | free | | |
 | qary_covering_codes | open | free | | |
 | quadratic_vdw_four_colour | partial | B | fm/b-litsweep | 2026-12-13 |
