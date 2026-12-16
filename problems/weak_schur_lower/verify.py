@@ -13,7 +13,7 @@ import json
 import sys
 from pathlib import Path
 
-RECORDED = Path(__file__).parent / "result.json"
+RECORDED = Path(__file__).with_name("result.json")
 CLAIMED = {7: 2154, 8: 7002, 9: 22620}
 
 
