@@ -70,12 +70,19 @@ published lower bound.
     revision #18 (2026-04-24), cs.rit.edu/~spr/ElJC/ejcram18.pdf: the fetched text stops in
     Section 5, before the hypergraph section 7, so its table could not be read here; the
     survey values above are as quoted by arXiv:2611.25143 and the Zenodo record.
+  - K. Hashimoto, "Improved Constructive Lower Bounds for Small Hypergraph Ramsey Numbers"
+    and Part II, Zenodo, Nov 2026, concept doi:10.5281/zenodo.24462206, code and witnesses at
+    github.com/ramuza0113-sketch/ramsey-r664-621 (commit c3fddbe): R(6,6;4) >= 685 (PSL(2,683),
+    checked here by crosscheck_hashimoto685.c), and many more claims not checked here, among
+    them R(5,5;3) >= 110 and R(5,7;4) >= 711. Found on 2026-12-16, after our 633 result.
 - **What is known:** best lower bounds R(4,5;3) >= 38, R(4,6;3) >= 71, R(5,5;3) >= 99,
-  R(5,6;4) >= 201, R(6,6;4) >= 601, R(6,6;5) >= 84 (arXiv:2611.25143), R(5,5;4) >= 49
+  R(5,6;4) >= 201, R(6,6;5) >= 84 (arXiv:2611.25143); R(6,6;4) >= 685 (Hashimoto,
+  Zenodo 2026, checked here; arXiv:2611.25143 has 601), R(5,5;4) >= 49
   (Özdemir, Zenodo 2026; also a PGL(2,47) colouring in arXiv:2611.25143); R(4,4;3) = 13
   (McKay and Radziszowski, as cited by arXiv:2611.25143).
-- **Verdict:** open. Upper bounds are far away. This problem adds R(6,6;4) >= 633 (new,
-  not found in any source above: the published record is 601), reproductions of three
+- **Verdict:** open. Upper bounds are far away. This problem adds R(6,6;4) >= 633, which is
+  not a record: K. Hashimoto's R(6,6;4) >= 685 (Zenodo doi:10.5281/zenodo.24462206, Nov 2026)
+  beats it (RESULT.md), reproductions of three
   records, and family-only search evidence (RESULT.md).
 
 ## Target screen
