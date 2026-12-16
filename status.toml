@@ -24,6 +24,12 @@ verify = ["verify.py"]
 title = "Busy beaver BB(6): deciding holdout machines"
 status = "open"
 
+[problems.cage_degree6_girth9_10]
+title = "Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10"
+status = "partial"
+claim = "n(6,9) <= 3960 and n(6,10) <= 6480: explicit Cayley graphs on SL(2,11) x Z3 and PSL(2,9) x Z18, girth checked exactly by verify.py; Table 2 of arXiv:2511.07247 lists '?' for both cells"
+verify = ["verify.py"]
+
 [problems.constant_weight_codes]
 title = "Constant-weight codes: new lower bounds in Brouwer's table"
 status = "open"
@@ -194,3 +200,7 @@ title = "Van der Waerden numbers: new lower bounds"
 status = "partial"
 claim = "Reproduction only, no new bound: W(4,4) > 1048 (Rabung's power-residue colouring, p = 349; Monroe 2018 table) as an explicit 4-colouring of {1..1048} checked by verify.py (all 4-term progressions, integers). No length-1049 colouring found among coset colourings with free multiples (primes 263 <= m < 450, subgroup index t <= 120: 181 UNSAT, 30 UNKNOWN), and likewise none of length 2255 for W(5,4) > 2254 (primes 563 <= m < 900, t <= 150: 278 UNSAT, 50 UNKNOWN); UNSAT answers are CaDiCaL without certificates."
 verify = ["verify.py"]
+
+[problems.weak_schur_lower]
+title = "Weak Schur numbers WS(7), WS(8), WS(9): lower bounds from S(6) >= 538"
+status = "open"

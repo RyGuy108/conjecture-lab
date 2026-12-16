@@ -61,6 +61,7 @@ METHOD.md section 7). Never review your own account's work.
 | a113257_no_square | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
 | bb6_holdouts | open | free | | |
+| cage_degree6_girth9_10 | partial | A | fm/a-cage-weak-schur | 2026-12-16 |
 | constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
@@ -91,6 +92,7 @@ METHOD.md section 7). Never review your own account's work.
 | turan_3graphs_flag | open | free | | |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
 | van_der_waerden_lower | partial | B | fm/b-vdw-lower | 2026-12-13 |
+| weak_schur_lower | open | A | fm/a-cage-weak-schur | 2026-12-16 |
 
 ## Hand-off notes
 
