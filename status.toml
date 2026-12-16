@@ -203,4 +203,6 @@ verify = ["verify.py"]
 
 [problems.weak_schur_lower]
 title = "Weak Schur numbers WS(7), WS(8), WS(9): lower bounds from S(6) >= 538"
-status = "open"
+status = "partial"
+claim = "WS(7) >= 2154, WS(8) >= 7002, WS(9) >= 22620: explicit colourings checked by verify.py (printed bounds 2146, 6976, 22536); corollaries of Rowley's and Ageron et al.'s constructions applied to S(6) >= 538"
+verify = ["verify.py"]
