@@ -4,12 +4,48 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**New (computer-found, verified exactly): R(6,6;4) >= 633**, from a PGL(2,631)-invariant
-2-colouring of the 4-subsets of the projective line PG(1,631) (632 points) with no
-monochromatic K_6^(4). It raises the best published bound R(6,6;4) >= 601
-(arXiv:2611.25143, Nov 2026, the PGL(2,599) colouring E_600). On the way the same search
+**R(6,6;4) >= 633 (computer-found, verified exactly), but not a record.** It comes from a
+PGL(2,631)-invariant 2-colouring of the 4-subsets of the projective line PG(1,631) (632
+points) with no monochromatic K_6^(4). It beats arXiv:2611.25143 (Nov 2026, R(6,6;4) >= 601,
+the PGL(2,599) colouring E_600), but K. Hashimoto had already posted R(6,6;4) >= 685 from a
+PSL(2,683)-invariant colouring (Zenodo concept doi:10.5281/zenodo.24462206, Nov 2026; repo
+github.com/ramuza0113-sketch/ramsey-r664-621, commit c3fddbe, 29 Nov 2026), together with
+colourings on 620, 632, 648 and 660 points. We missed it in the first literature search. On the way our search
 found PGL(2,q)-invariant colourings for q = 601, 607, 613 and 619 (R(6,6;4) >= 603, 609,
-615, 621), all verified; they are superseded and not recorded.
+615, 621); they are not recorded.
+
+### Check of the 685 colouring
+
+`crosscheck_hashimoto685.c` (written from scratch; only the colour rule was taken from the
+witness file) checks `R664_684_points_rule.json` (its `table`, SHA-256 0c9e37be...f482).
+The colour of a sorted 4-set a < b < c < d of PG(1,683) (683 = inf) is table[x], where
+x = k = (c-a)/(c-b) if d = inf, else x = k(d-b)/(d-a), and x is replaced by 1/x when
+(b-a)(c-a)(c-b) is a non-square. This defines a colouring of every 4-set.
+
+1. `inv`: for all C(684,4) = 9,040,595,751 4-sets S, colour(gS) = colour(S) for g = x+1 and
+   g = -1/x, which generate PSL(2,683): 0 failures (about 4 min on 3 cores).
+2. `six`: PSL(2,q) is 2-transitive on PG(1,q), so every 6-set maps to one containing
+   {0, inf}. All 6-sets {0, inf} u T, T a 4-subset of F_683 \ {0}, both colours: 0
+   monochromatic (12 s on 3 cores).
+3. Controls: an all-zero table at q = 19 gives exactly C(18,4) = 3060 monochromatic 6-sets;
+   flipping one table entry gives invariance failures and 6,835 monochromatic 6-sets.
+
+So R(6,6;4) >= 685 holds.
+
+```
+gcc -O2 -o /tmp/pslcheck crosscheck_hashimoto685.c
+# t683.txt: the witness file's "table" string on one line
+for r in 0 1 2; do /tmp/pslcheck inv 683 t683.txt $r 3; done
+for c in 0 1; do for r in 0 1 2; do /tmp/pslcheck six 683 t683.txt $c $r 3; done; done
+```
+
+### Third check of the 633 colouring
+
+`check_2transitive.c` was written without reading verify.py or crosscheck_r664.c. It uses
+only 2-transitivity (all 6-sets {inf, 0} u T, cross-ratios computed directly from points),
+and finds 0 monochromatic 6-sets in either colour (3.6 s on 3 cores). Flipping one
+cross-ratio orbit finds monochromatic 6-sets, and the reduced count matches a brute force
+with no symmetry on 960 random small cases. Usage is in the file's header comment.
 
 Reproductions (not new) of current records, checked by the same verify.py:
 R(6,6;4) >= 601 (a PGL(2,599) colouring; arXiv:2611.25143 has its own), R(5,5;4) >= 49 (a
