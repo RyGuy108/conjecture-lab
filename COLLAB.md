@@ -92,6 +92,7 @@ METHOD.md section 7). Never review your own account's work.
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
 | three_body_orbit_proofs | open | free | | |
+| tiling_site_animals | open | B | fm/b-tiling-animals | 2026-12-17 |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |

@@ -203,6 +203,10 @@ verify = ["verify.py"]
 title = "Existence proofs for numerically found three-body periodic orbits"
 status = "open"
 
+[problems.tiling_site_animals]
+title = "Site animals on the rhombille and kisrhombille node graphs (OEIS A378416, A379178)"
+status = "open"
+
 [problems.turan_3graphs_flag]
 title = "Turán densities of small 3-graphs by flag-algebra certificates"
 status = "open"
