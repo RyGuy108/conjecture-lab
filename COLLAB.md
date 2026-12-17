@@ -74,7 +74,7 @@ METHOD.md section 7). Never review your own account's work.
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
-| ordered_ramsey_five_vertex | partial | B | fm/b-ordered-five | 2026-12-17 |
+| ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | open | free | | |
 | q8_c4_free_extremal | open | B | fm/b-q8-c4 | 2026-12-14 |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
@@ -100,6 +100,12 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, ordered_ramsey_five_vertex: new problem, rows 5 and 6 of Table 7 of
+  arXiv:2511.04364. R_ord(G5) = 19 (was 19..30): K_19 CNF UNSAT, LRAT proof (407 MB, kept
+  outside the repo, prove_unsat.py rebuilds it byte for byte) checked by drat-trim lrat-check
+  and the folder's two checkers. R_ord(G6) >= 26 (was 24..33) from a K_25 colouring. Row 6 at
+  n = 26: seeded CaDiCaL runs gave no answer in about 15 CPU-minutes. Next: cube-and-conquer
+  on row 6 at n = 26, or flag algebras for its upper bound 33.
 - 2026-12-16, A, cage_degree6_girth9_10 and weak_schur_lower: new problems. n(6,9) <= 3960 and
   n(6,10) <= 6480 by Cayley graphs (both cells "?" in arXiv:2511.07247 Table 2); WS(7) >= 2154,
   WS(8) >= 7002, WS(9) >= 22620 as corollaries of S(6) >= 538. Screened and not beaten:
