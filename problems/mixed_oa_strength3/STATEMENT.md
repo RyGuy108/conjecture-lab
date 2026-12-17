@@ -79,13 +79,37 @@ one block of N / g runs, which must be an OA(N / g; 2^a; 2).
   and the Hedayat–Sloane–Stufken book tables.
 - **Verdict:** open rows. A result is new only if it beats the value in the table above and
   survives a re-check of the unread sources; reproductions are recorded as such.
+- **Re-check before the status change to partial (2026-12-17, for OA(80; 5 · 2^11; 3)):**
+  - Pang, Wang, Lin and Liu 2021 again (author copy, through a fetch tool): Table 2 is headed
+    "Selective newly constructed OAs of strength t ≥ 5, tight OAs and OAs with the largest
+    possible numbers of factors", and its right-hand column lists the family
+    OA(2^(n+3) p; 2^(2+2^(n+2)) p; 3), which for n = 1, p = 5 is OA(80; 2^10 5; 3). The text
+    states no bound, search or proof behind "largest possible" for this family (it defines
+    only the Rao bound, for tight arrays), and Supplement Table S4 was not read. The array in
+    result.json has 11 two-level factors, so 10 is not the maximum for p = 5.
+  - Brouwer's 3oa-2.html (row `80 5 2a ?`) and Murray–Nguyen Table 4 (upper bound 15,
+    "a = 10 ?") again: open, no nonexistence claim.
+  - Eendebak's series pages (oapackage/series.html and oapage): the only strength-3 80-run
+    mixed series is 5 · 4 · 2^a; no 5 · 2^a series.
+  - Chen–Niu–Shi arXiv:2312.12234 Table 3: LOA(80; 5^1 2^9; 3) only.
+  - Niu–Chen–Gao–Pang, Discrete Math. 348 (2025) 114264: abstract, headings and
+    keywords only (ScienceDirect page); its constructions are juxtaposition, generator
+    matrices over Galois fields and mixed difference matrices; Tables 1–3 not visible.
+    Zhang–Pang–Chen, Discrete Math. 2022 (augmented difference schemes): not readable.
+  - WebSearch for "OA(80" with "2^11", "2^11 5^1", "5^1 2^11" and strength 3; the review
+    arXiv:2505.15032; arXiv:2603.18568; Sartono–Goos–Schoen's catalogue (80 runs: 5 · 4 · 2^a
+    only); GitHub and Zenodo searches: no array with a ≥ 11 and no proof that a ≤ 10.
+  - Verdict: new as far as these sources show. Still unread: the tables of the 2025 and
+    2022 Discrete Mathematics papers, Pang et al.'s supplement, and the Hedayat–Sloane–Stufken
+    book tables.
 
 ## Target screen
 
 - **Why this target:** small finite existence questions in a classical table, with a trivial
   exact check, and no AI-agent activity found in 2026 (unlike codetables.de, covering
   designs or constant-weight codes).
-- **Best known and the gap:** see the table: 80: 5 · 2^a has 11..15 open, 96: 3 · 2^a has
+- **Best known and the gap:** see the table (before this record): 80: 5 · 2^a had 11..15 open
+  (now 12..15, see RESULT.md), 96: 3 · 2^a has
   17..31 open, 72: 3 · 2^a has 13..23 open.
 - **What would count:** an explicit array beating a row, or a proof that a row's best known
   value is maximal. Partial: an exact reproduction of a best known value by a new method,
