@@ -103,6 +103,12 @@ status = "partial"
 claim = "New, two entries of Table 15 of arXiv:2604.16188, both as Conjecture 4.22 predicts: (1) R_ord(K_3, P_9^alt) = 20 (table: >= 20). Lower bound: a colouring of ordered K_19, checked by brute force in verify.py (reproduces the table's bound). Upper bound: the CNF for N = 20 (dp encoding, rebuilt independently by verify_unsat.py) is UNSAT by CaDiCaL 1.9.5 with a 759 MB LRAT proof (kept outside the repo, SHA-256 in unsat.json) accepted by two LRAT checkers written in this repo (lrat_check.c and check_lrat.py); drat-trim and cake_lpr were not run. (2) R_ord(K_4, P_7^alt) >= 23 (table: >= 22), from a colouring of ordered K_22 checked by verify.py; no upper bound. Also a reproduction, not new: R_ord(K_3, P_6^alt) <= 13 (table: 13), dp CNF UNSAT with an LRAT proof accepted by the same two checkers. R_ord(K_4, P_6^alt) <= 19 is not shown (a cube split was started, not finished). Conjectures 4.13 and 4.22 stay open."
 verify = ["verify.py", "verify_unsat.py"]
 
+[problems.ordered_ramsey_five_vertex]
+title = "Ordered Ramsey numbers of two 5-vertex ordered graphs (Table 7 of arXiv:2511.04364)"
+status = "partial"
+claim = "R_ord(G5) = 19 and R_ord(G6) >= 26 for rows 5 and 6 of Table 7 of arXiv:2511.04364 (published 19..30 and 24..33). New upper bound for G5: the CNF for ordered K_19 (pair (1,2) fixed red by colour symmetry) is UNSAT; verify_unsat.py rebuilds the CNF and checks its hash, and the 407 MB LRAT proof (kept outside the repo, reproducible byte for byte by prove_unsat.py) was checked by drat-trim lrat-check and by this folder's lrat_check.c and check_lrat.py. New lower bound for G6: a 2-colouring of ordered K_25 with no monochromatic increasing G6, checked by verify.py over all 5-subsets; the G5 lower bound 19 is reproduced the same way at n = 18. The G6 upper bound 33 is not improved. Literature: arXiv, Zenodo and GitHub searches and the paper's citations on 2026-12-17 found no later value for either row. Not reviewed."
+verify = ["verify.py", "verify_unsat.py"]
+
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
 status = "open"
@@ -157,7 +163,9 @@ challenge_sha256 = "4181e97d71dd60dc591b82c151dc6a8c5681822ccf6910ca3406bdc32de3
 
 [problems.small_arithmetic_circuits]
 title = "Small Boolean circuits for SUM, MAJ and SORT"
-status = "open"
+status = "partial"
+claim = "New XAIG (B2) upper bounds: SORT_12 <= 57, SORT_16 <= 81, MAJ_13 <= 41 gates (published 58, 82, 45 in Cirbo, arXiv:2412.14933); explicit circuits checked by verify.py on every input. MAJ_13 <= 42 already follows from the published MAJ_15 by fixing two inputs. Not optimal; no lower bounds."
+verify = ["verify.py"]
 
 [problems.small_folkman_numbers]
 title = "Small Folkman numbers for arrowing K2 and K3"

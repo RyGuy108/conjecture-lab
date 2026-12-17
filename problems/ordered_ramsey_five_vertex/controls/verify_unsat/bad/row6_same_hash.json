@@ -1,0 +1,3 @@
+{"unsat": [
+{"row": 6, "n": 19, "claim": "R_ord(G6) <= 19", "cnf_vars": 171, "cnf_clauses": 23257, "cnf_sha256": "5bb59b2705efe620f2bc289deb2a14eb21fb5a5403145558241404b46d6c23fb", "lrat_sha256": "42f1ae701208a094ceb4bd1b7e6c5d5382d302c4217d69b55bfdc4078cad2af1", "lrat_bytes": 406761257, "lrat_checks": ["drat-trim lrat-check (github.com/marijnheule/drat-trim, commit 2e3b2dc; gcc -O2): c VERIFIED, 5.7 s", "lrat_check.c (this folder; gcc -O2): s VERIFIED: empty clause 2437100 derived, 4.4 s", "check_lrat.py (this folder): VERIFIED: empty clause derived, 79 s"]}
+]}
