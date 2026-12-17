@@ -73,6 +73,7 @@ METHOD.md section 7). Never review your own account's work.
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
+| k_subset_superstrings | partial | B | fm/b-subset-superstrings | 2026-12-17 |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | B | fm/b-mixed-oa3 | 2026-12-17 |
