@@ -70,6 +70,12 @@ status = "partial"
 claim = "No holdout decided. Lemma for [14/15, 1/66, 9/2, 121/3, 5/7, 10/11]: the macro map S(n,e) = 2*5^n*11^e -> S(n+1, f(n,e)) is given as 15 parametric cases with exact rule traces and step counts, each checked for all parameter values by verify.py, which also checks that the cases cover all (n,e) (29-leaf split tree), that halting is exactly the line 3e = n+2, and the invariant e = n(n+2) mod 7; only the loop induction step is argued in prose (RESULT.md). No residue-class set mod M <= 1000 rules out halting. Exact iteration: no halt within 628,669,494 steps. Awaiting review."
 verify = ["verify.py"]
 
+[problems.generalized_schur_four_colour]
+title = "Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)"
+status = "partial"
+claim = "Reproduction, not new: every value here was already published by Ahmed, Boza, Revuelta and Sanz, 'Valores exactos del numero de Schur S(2,a,b,c)', XIII EAMD, Cadiz, July 2023 (their S(2,2,2,5) = 137, S(2,2,2,6) = 175, S(2,2,3,3) = 101, S(2,2,3,4) = 143 in the shifted convention a = t - 1; their (2,3,3,3) row did not extract, so 135 is not yet matched to their table), found after this work was done. Least-n convention. Lower bounds by explicit good colourings checked by verify.py: S(4;3,3,3,6) >= 137, S(4;3,3,3,7) >= 175, S(4;3,3,4,4) >= 101, S(4;3,3,4,5) >= 143, S(4;3,4,4,4) >= 135. Upper bounds by SAT (CaDiCaL 1.9.5, UNSAT at n) with LRAT proofs checked only by this repo's lrat_check.c, so computational evidence: S(4;3,3,3,6) <= 137, S(4;3,3,3,7) <= 175, S(4;3,3,4,4) <= 101, S(4;3,4,4,4) <= 135, and Ahmed-Schaal's S(4;3,3,3,4) = 77 and S(4;3,3,3,5) = 107 (colourings of [1,76] and [1,106] checked by verify.py). verify_upper.py rebuilds each refuted CNF and matches its hash. No checked upper bound for (3,3,4,5)."
+verify = ["verify.py", "verify_upper.py"]
+
 [problems.girth6_four_chromatic]
 title = "Smallest 4-chromatic graph of girth 6"
 status = "open"
@@ -115,6 +121,12 @@ status = "partial"
 claim = "New: an OA(80; 5^1 2^11; 3) (one 5-level and 11 two-level factors, strength 3), explicit in result.json, all 220 column triples counted by verify.py; published best 10 (Pang, Wang, Lin, Liu, Ann. Statist. 2021), upper bound 15 (Murray-Nguyen), so 12..15 stay open. Also reproduces OA(80; 5^1 2^10; 3). Nothing claimed for the 96- and 72-run rows. Not yet read for prior art: tables of Niu-Chen-Gao-Pang, Discrete Math. 348 (2025) 114264."
 verify = ["verify.py"]
 
+[problems.naw_bcc_walks]
+title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"
+status = "partial"
+claim = "New terms of OEIS A336906 (n-step self-avoiding walks on the bcc lattice with no non-contiguous adjacencies): a(17) = 5514055728440, a(18) = 29605912267400 (OEIS has a(0..16), S. A. Irvine 2020; re-read 2026-12-17). Each counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; a different lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..8) by a third method (pure Python). Not submitted to OEIS."
+verify = ["verify.py"]
+
 [problems.ordered_ramsey_alt_paths]
 title = "Small ordered Ramsey numbers of cliques and monotone cycles versus alternating paths"
 status = "partial"
@@ -140,7 +152,7 @@ verify = ["verify.py"]
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"
 status = "open"
-claim = "No 683-edge C4-free subgraph of Q_8 found, so ex(Q_8, C_4) stays in {682, 683} (arXiv:2611.27284). Reproduction only: C4-free subgraphs of Q_n with 9, 24, 56, 132, 304 edges (n = 3..7, the exact values of arXiv:2611.27284 Table 1) and 682 edges (n = 8, the known lower bound; arXiv:2603.29127), found here by a weighted local search and checked by verify.py (exact square check). Searches for 683 found nothing: local search (10 seeds x 120 s, best 683-edge sets keep one 4-cycle), exact large-neighbourhood search from two 682-edge sets (about 62,600 subproblems), and HiGHS/CaDiCaL programs over edge sets invariant under subgroups of Aut(Q_8) (63 group runs: infeasible or excluded by orbit sizes in 57, no answer in 6); solver answers are uncertified evidence. Not reviewed."
+claim = "Settled elsewhere, not here: arXiv:2611.27284v2 (1 Dec 2026, Zhou, Ma, Yang, Ren, Yang, Li) claims a computer-assisted proof that ex(Q_8, C_4) = 682 (propositional refutations plus an exact rational certificate; not checked here), so no 683-edge subgraph exists if that proof holds. Our own work, unchanged: No 683-edge C4-free subgraph of Q_8 found, so ex(Q_8, C_4) stays in {682, 683} (arXiv:2611.27284). Reproduction only: C4-free subgraphs of Q_n with 9, 24, 56, 132, 304 edges (n = 3..7, the exact values of arXiv:2611.27284 Table 1) and 682 edges (n = 8, the known lower bound; arXiv:2603.29127), found here by a weighted local search and checked by verify.py (exact square check). Searches for 683 found nothing: local search (10 seeds x 120 s, best 683-edge sets keep one 4-cycle), exact large-neighbourhood search from two 682-edge sets (about 62,600 subproblems), and HiGHS/CaDiCaL programs over edge sets invariant under subgroups of Aut(Q_8) (63 group runs: infeasible or excluded by orbit sizes in 57, no answer in 6); solver answers are uncertified evidence. Not reviewed."
 verify = ["verify.py"]
 
 [problems.qary_covering_codes]
