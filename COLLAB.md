@@ -61,6 +61,7 @@ METHOD.md section 7). Never review your own account's work.
 | a113257_no_square | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
 | bb6_holdouts | open | free | | |
+| bh_ramsey_small | partial | A | fm/a-bh-ramsey | 2026-12-17 |
 | cage_degree6_girth9_10 | partial | A | fm/a-cage-weak-schur | 2026-12-16 |
 | constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
