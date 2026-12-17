@@ -70,6 +70,10 @@ Two lower bounds are used:
     open when gcd(n,6) > 1; k >= 7 open.
   - B. W. Jackson, "Universal cycles of k-subsets and k-permutations", Discrete Math. 117 (1993)
     141-150 (repeating the citation in WIR and Dębski-Lonc; not opened).
+  - G. Hurlbert, "On universal cycles for k-subsets of an n-set", SIAM J. Discrete Math. 7 (1994)
+    598-604 (read 2026-12-17 by Ryan's Chrome agent from a library copy; reading as reported):
+    credits Jackson with a computer-found universal cycle for (n, k) = (10, 6); the cycle is not
+    printed. So existence for (10,6) predates Dębski–Lonc's "open" listing.
   - S. Glock, F. Joos, D. Kühn, D. Osthus, "Euler tours in hypergraphs", Combinatorica 40 (2020)
     679-690 (repeating WIR's citation): ucycles exist for fixed k and all large n with
     n | C(n,k); no explicit n_0.

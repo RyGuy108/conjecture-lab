@@ -96,7 +96,7 @@ verify = ["verify.py"]
 [problems.halving_lines_lower]
 title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
 status = "partial"
-claim = "h(34) >= 81 and h(36) >= 87: explicit sets of 34 and 36 integer points with no three collinear and 81 and 87 halving lines, checked by verify.py (all triples, direct side counts, plain ints). Best values found in the literature check: h(34) >= 79, h(36) >= 84 (Bereg-Haghpanah, CALDAM 2020, point-set column), and 80 and 84 in public 2026 crossing-number sets (leaps-in-bounds, the drawings that D. Patel, Zenodo doi:10.5281/zenodo.25132346, Dec 2026, proves optimal for rectilinear crossings; a second check reports 80 and 84 halving lines for Patel's sets), which seeded the search. Upper bounds from the pseudoline bounds of the same paper: h(34) <= 86, h(36) <= 94."
+claim = "h(34) >= 81 and h(36) >= 87: explicit sets of 34 and 36 integer points with no three collinear and 81 and 87 halving lines, checked by verify.py (all triples, direct side counts, plain ints). Best values found in the literature check: h(34) >= 79, h(36) >= 84 (Bereg-Haghpanah, CALDAM 2020, point-set column), and 80 and 84 in public 2026 crossing-number sets (leaps-in-bounds, the drawings that D. Patel, Zenodo doi:10.5281/zenodo.25132346, Dec 2026, proves optimal for rectilinear crossings; Table 4 there counts 80 and 84 halving lines for them), which seeded the search. Upper bounds from the pseudoline bounds of the same paper: h(34) <= 86, h(36) <= 94."
 verify = ["verify.py"]
 
 [problems.hankel_square_cube_det]
@@ -120,7 +120,7 @@ verify = ["verify.py"]
 [problems.k_subset_superstrings]
 title = "Shortest k-subset superstrings (P_k^n-covers): open entries of the Weissenfels-Iurlano-Raidl table"
 status = "partial"
-claim = "Explicit universal cycles give P_k^n-covers of length C(n,k)+k-1 for (n,k) = (8,5) 60, (9,4) 129, (9,5) 130, (10,4) 213, (10,6) 215, (11,4) 333, (11,5) 466, (12,5) 796, (13,3) 288, (13,4) 718, (13,5) 1291; each equals the paper's lower bound beta and the trivial bound, so these are the exact minima (WIR Table 1 incumbents 65, 136, 144, 229, 256, 359, 535, 930, 296, 790, 1498). The k <= 5 values follow from known (partly unpublished) ucycle existence results; we found no published (10,6) ucycle. Covers of length 37 for (8,6), 98 for (9,6), 264 for (10,5) and 508 for (12,4) improve the table's 38, 102, 294, 549 (not shown optimal; beta is 34, 91, 260, 504)"
+claim = "Explicit universal cycles give P_k^n-covers of length C(n,k)+k-1 for (n,k) = (8,5) 60, (9,4) 129, (9,5) 130, (10,4) 213, (10,6) 215, (11,4) 333, (11,5) 466, (12,5) 796, (13,3) 288, (13,4) 718, (13,5) 1291; each equals the paper's lower bound beta and the trivial bound, so these are the exact minima (WIR Table 1 incumbents 65, 136, 144, 229, 256, 359, 535, 930, 296, 790, 1498). The k <= 5 values follow from known (partly unpublished) ucycle existence results. (10,6): existence was already known, since Hurlbert, SIAM J. Discrete Math. 7 (1994) 598-604, credits Jackson with a computer-found ucycle for 6-subsets of a 10-set (the cycle is not printed; read 2026-12-17 from Ryan's library copy, as reported), so the cycle here is an independent explicit construction of a known existence result, the first printed one we found. Covers of length 37 for (8,6), 98 for (9,6), 264 for (10,5) and 508 for (12,4) improve the table's 38, 102, 294, 549 (not shown optimal; beta is 34, 91, 260, 504)"
 verify = ["verify.py"]
 
 [problems.kuramoto_small_witness]
@@ -136,7 +136,7 @@ status = "open"
 [problems.mixed_oa_strength3]
 title = "Strength-3 mixed orthogonal arrays at 72, 80 and 96 runs: more two-level factors"
 status = "partial"
-claim = "New: an OA(80; 5^1 2^11; 3) (one 5-level and 11 two-level factors, strength 3), explicit in result.json, all 220 column triples counted by verify.py; published best 10 (Pang, Wang, Lin, Liu, Ann. Statist. 2021), upper bound 15 (Murray-Nguyen), so 12..15 stay open. Also reproduces OA(80; 5^1 2^10; 3). Nothing claimed for the 96- and 72-run rows. Niu-Chen-Gao-Pang, Discrete Math. 348 (2025) 114264, read 2026-12-17 (Table 2 smallest run size 144, no 80-run array). Not yet read for prior art: Zhang-Pang-Chen, Discrete Math. 345 (2022) 113041; Pang et al. 2021 Supplement Table S4; the Hedayat-Sloane-Stufken tables."
+claim = "New: an OA(80; 5^1 2^11; 3) (one 5-level and 11 two-level factors, strength 3), explicit in result.json, all 220 column triples counted by verify.py; published best 10 (Pang, Wang, Lin, Liu, Ann. Statist. 2021), upper bound 15 (Murray-Nguyen), so 12..15 stay open. Also reproduces OA(80; 5^1 2^10; 3). Nothing claimed for the 96- and 72-run rows. Niu-Chen-Gao-Pang, Discrete Math. 348 (2025) 114264, read 2026-12-17 (Table 2 smallest run size 144, no 80-run array). Also read 2026-12-17 (Ryan's library copies, as reported): Zhang-Pang-Chen, Discrete Math. 345 (2022) 113041, Table 2 (80 runs, 10^1 2^7, i.e. 5^1 2^7 at most); doi:10.1007/s10473-026-0424-7 Table 6, ROA^2(80, 8, 5^1 2^7, 3); three more 2023-2024 papers with no 80-run match. Not yet read: Pang et al. 2021 Supplement Table S4; the Hedayat-Sloane-Stufken tables."
 verify = ["verify.py"]
 
 [problems.naw_bcc_walks]
@@ -148,7 +148,7 @@ verify = ["verify.py"]
 [problems.naw_fcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the fcc lattice (OEIS A336907)"
 status = "partial"
-claim = "New term of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non-contiguous adjacencies): a(16) = 24724822825740 (OEIS has a(0..15), S. A. Irvine 2020; re-read 2026-12-17). Counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; the primitive lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..7) by a third method (pure Python). Prior-art check pending: Torrie-Whittington, J. Phys. A 10 (1977) 1345, give 12 fcc terms; Ishinabe, Phys. Rev. A 41 (1990) 2919, gives a newer exact fcc series whose length the abstract does not state (paper not read). Not submitted to OEIS."
+claim = "New term of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non-contiguous adjacencies): a(16) = 24724822825740 (OEIS has a(0..15), S. A. Irvine 2020; re-read 2026-12-17). Counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; the primitive lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..7) by a third method (pure Python). Earlier fcc series: Ishinabe, Phys. Rev. A 41 (1990) 2919, Table I, to N = 14 (read 2026-12-17; all 14 values agree), extending the 12 terms of Torrie-Whittington 1977; no longer series found. Not submitted to OEIS."
 verify = ["verify.py"]
 
 [problems.ordered_ramsey_alt_paths]
