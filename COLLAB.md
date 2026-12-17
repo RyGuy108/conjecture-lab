@@ -107,6 +107,10 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, generalized_schur_four_colour: released. Reproduction only: 137, 175, 101,
+  143 match Ahmed-Boza-Revuelta-Sanz (XIII EAMD 2023), found after the runs; 135 for
+  (3,4,4,4) not yet matched to their table. Next, if anyone: re-check the LRAT proofs with
+  drat-trim, and read that paper's (2,3,b,c) rows before calling anything new.
 - 2026-12-17, B, turan_four_uniform_small: new problem, T(16,7,4) <= 107 (Sidorenko's table:
   99..108; t = 9, so outside the La Jolla tables). Easy for a seeded local search; 106 was not
   found by local search, large-neighbourhood search with HiGHS, or group-invariant integer
