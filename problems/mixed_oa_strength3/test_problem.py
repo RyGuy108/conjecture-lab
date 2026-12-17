@@ -1,14 +1,61 @@
-"""Tests for problems/mixed_oa_strength3: the search finds what it reports and verify.py re-checks it."""
+"""Tests for problems/mixed_oa_strength3: result.json is the expansion of blocks.json, verify.py
+accepts it, and verify.py's brute-force count agrees with the J-characteristic criterion the
+search relies on."""
 
 from __future__ import annotations
 
+import itertools
+import json
+import random
+
 import pytest
 
-from problems.mixed_oa_strength3 import search, verify  # noqa: F401
-
-# Remove this skip once search.py and verify.py are implemented.
-pytestmark = pytest.mark.skip(reason="problem scripts not implemented yet")
+from problems.mixed_oa_strength3 import search, verify
 
 
 def test_verify_accepts_recorded_result() -> None:
-    assert verify.main() == 0
+    assert verify.main([]) == 0
+
+
+def test_recorded_result_is_the_expansion_of_the_blocks() -> None:
+    assert json.loads(verify.RECORDED.read_text()) == search.record()
+
+
+def j_criterion(g: int, m: int, blocks: list) -> bool:
+    """The search's criterion: per block, distinct nonzero vectors; per triple, signed
+    line occurrences cancel over the blocks."""
+    a = len(blocks[0])
+    for bl in blocks:
+        vs = [v for v, _ in bl]
+        if 0 in vs or len(set(vs)) != a:
+            return False
+    for i, j, k in itertools.combinations(range(a), 3):
+        tot = 0
+        for bl in blocks:
+            if bl[i][0] ^ bl[j][0] ^ bl[k][0] == 0:
+                tot += bl[i][1] * bl[j][1] * bl[k][1]
+        if tot:
+            return False
+    return True
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_criterion_matches_brute_force(seed: int) -> None:
+    rng = random.Random(seed)
+    g, m = rng.choice([(2, 3), (3, 3), (3, 4), (5, 3)])
+    a = rng.randint(3, 2**m - 1)
+    blocks = [[[v, rng.choice([1, -1])] for v in rng.sample(range(1, 2**m), a)] for _ in range(g)]
+    entry = {"N": g << m, "levels": [g] + [2] * a, "best_known": 0,
+             "array": search.expand(g, m, blocks)}
+    assert (verify.check_entry(entry) is None) == j_criterion(g, m, blocks)
+
+
+def test_recorded_blocks_meet_the_criterion() -> None:
+    for e in json.loads(search.BLOCKS.read_text())["entries"]:
+        assert j_criterion(e["g"], e["m"], e["blocks"])
+
+
+def test_sat_reproduces_small_case() -> None:
+    pytest.importorskip("pysat")
+    blocks = search.sat(5, 4, 8)
+    assert blocks is not None and j_criterion(5, 4, blocks)
