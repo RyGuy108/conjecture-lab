@@ -75,7 +75,7 @@ one block of N / g runs, which must be an OA(N / g; 2^a; 2).
 - **What is known:** the best values in the table above. 80: 5 · 2^10 is due to Pang et al.
   (2021); the 2003 and 2006 tables still show 9. Simple constructions (stacking g strength-3
   blocks, juxtaposition, foldover) stop exactly at the best known 96- and 72-run values.
-  Not checked: Table 2 of Niu–Chen–Gao–Pang 2025 (paywalled), the full text of Nguyen 2008,
+  Not checked at first: Table 2 of Niu–Chen–Gao–Pang 2025 (read later, see below), the full text of Nguyen 2008,
   and the Hedayat–Sloane–Stufken book tables.
 - **Verdict:** open rows. A result is new only if it beats the value in the table above and
   survives a re-check of the unread sources; reproductions are recorded as such.
@@ -95,12 +95,20 @@ one block of N / g runs, which must be an OA(N / g; 2^a; 2).
   - Niu–Chen–Gao–Pang, Discrete Math. 348 (2025) 114264: abstract, headings and
     keywords only (ScienceDirect page); its constructions are juxtaposition, generator
     matrices over Galois fields and mixed difference matrices; Tables 1–3 not visible.
+    Full text read later the same day (through the UT Austin library): Table 2, "New OAs
+    with small runs", lists 11 arrays from its Theorem 3.12, OA(2kλ; 2^k λ^2; 3) with a
+    Hadamard matrix of order k and λ odd, λ | k, at 144, 200, 216, 288, 360, 392, 400, 600,
+    648, 784 and 968 runs; no 80-run array. Theorem 3.12 cannot give 80 runs (kλ = 40 with
+    λ odd > 1 forces k = 8, λ = 5, and 5 ∤ 8). Table 1's other families are strength ≥ 5
+    (Theorems 3.6, 3.8, 3.9) or have one large factor with an even number of levels or a
+    prime-power structure (Theorems 3.3–3.5) that never gives one 5-level factor plus
+    two-level factors at 80 runs.
     Zhang–Pang–Chen, Discrete Math. 2022 (augmented difference schemes): not readable.
   - WebSearch for "OA(80" with "2^11", "2^11 5^1", "5^1 2^11" and strength 3; the review
     arXiv:2505.15032; arXiv:2603.18568; Sartono–Goos–Schoen's catalogue (80 runs: 5 · 4 · 2^a
     only); GitHub and Zenodo searches: no array with a ≥ 11 and no proof that a ≤ 10.
-  - Verdict: new as far as these sources show. Still unread: the tables of the 2025 and
-    2022 Discrete Mathematics papers, Pang et al.'s supplement, and the Hedayat–Sloane–Stufken
+  - Verdict: new as far as these sources show. Still unread: the tables of the 2022
+    Discrete Mathematics paper, Pang et al.'s supplement, and the Hedayat–Sloane–Stufken
     book tables.
 
 ## Target screen
