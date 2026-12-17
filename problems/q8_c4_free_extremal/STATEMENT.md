@@ -25,6 +25,17 @@ scope here unless it is cheap.
 
 ## Literature check
 
+- **Update (2026-12-17): the target is settled in the literature, pending review.**
+  arXiv:2611.27284 v2 (submitted 2026-11-23, v2 2026-12-01; retitled "C_4-Free Subgraphs of
+  Hypercubes: A Density Bound and Exact Turán Numbers for Q_7 and Q_8") states in its abstract
+  computer-assisted proofs that ex(Q_7, C_4) = 304 and ex(Q_8, C_4) = 682: in dimension eight,
+  contributions of missing edges are spread over empty squares, and local count bounds plus
+  propositional refutations rule out 683 edges. Opened 2026-12-17 (abstract page, through a
+  fetch tool's summary); the earlier version we read on 2026-12-14 proved only 682 <= ex <= 683.
+  The companion repository (zhelizhou/hypercube-c4, said to hold q8/verify.py and the proof
+  files) could not be opened from this machine, so the proof is not checked here. If it holds,
+  the 683 target below has no solution and the lab's searches for 683 were bound to fail.
+
 - **Searches (2026-12-14):**
   - WebSearch "ex(Q8, C4) C4-free subgraph hypercube 682 683": arXiv:2611.27284,
     arXiv:2603.29127 (v2 html and pdf), arXiv:2603.24515, ar5iv 1005.0582,
