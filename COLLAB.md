@@ -61,21 +61,23 @@ METHOD.md section 7). Never review your own account's work.
 | a113257_no_square | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
 | bb6_holdouts | open | free | | |
+| cage_degree6_girth9_10 | partial | A | fm/a-cage-weak-schur | 2026-12-16 |
 | constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
-| cyclic_ramsey_nested_matching | open | B | fm/b-litsweep | 2026-12-13 |
+| cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
 | hankel_square_cube_det | partial | free | | |
-| hypergraph_ramsey_lower | open | free | | |
+| hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
-| ordered_ramsey_alt_paths | open | B | fm/b-litsweep | 2026-12-13 |
+| ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | percolation_threshold_bounds | open | free | | |
-| qary_covering_codes | open | free | | |
-| quadratic_vdw_four_colour | open | B | fm/b-litsweep | 2026-12-13 |
+| q8_c4_free_extremal | open | B | fm/b-q8-c4 | 2026-12-14 |
+| qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
+| quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
 | rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
@@ -88,14 +90,23 @@ METHOD.md section 7). Never review your own account's work.
 | sun_primitive_root_cycles | partial | free | | |
 | three_body_orbit_proofs | open | free | | |
 | turan_3graphs_flag | open | free | | |
-| udg_five_chromatic_disks | open | free | | |
+| udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
 | van_der_waerden_lower | partial | B | fm/b-vdw-lower | 2026-12-13 |
+| weak_schur_lower | partial | A | fm/a-cage-weak-schur | 2026-12-16 |
 
 ## Hand-off notes
 
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-16, A, cage_degree6_girth9_10 and weak_schur_lower: new problems. n(6,9) <= 3960 and
+  n(6,10) <= 6480 by Cayley graphs (both cells "?" in arXiv:2511.07247 Table 2); WS(7) >= 2154,
+  WS(8) >= 7002, WS(9) >= 22620 as corollaries of S(6) >= 538. Screened and not beaten:
+  Sidon-Ramsey SR(k) (arXiv:2611.41715; matched its conflict counts), R(C4,K12) >= 43 (best a
+  43-vertex graph with 14 independent 12-sets), w(2;3,t) for t = 32, 34..39 (quick tabu far below).
+  Unworked ideas: regular-induced-subgraph Ramsey N >= 7 (arXiv:2604.08215, 2612.14762),
+  dihedral Ramsey cells (arXiv:2607.06817), R(K3,K14-e). Crowded, skip: degree-diameter,
+  snake-in-the-box, Zarankiewicz, R(3,k)/R(4,k)/R(5,k), S(6..9), W(r;3).
 - 2026-12-13, B, small_arithmetic_circuits: XAIG SORT_12 <= 57, SORT_16 <= 81, MAJ_13 <= 41
   (published 58, 82, 45), by windowed SAT re-synthesis with don't-cares (search.py). MAJ_13
   <= 42 already follows from the published MAJ_15 by fixing two inputs (restrict.py). No gain

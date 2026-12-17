@@ -43,6 +43,13 @@ functions, for a fixed n, with fewer gates than the best published size for that
   - (B) WebSearch "IWLS 2026 programming contest benchmarks results": nothing relevant.
     Cirbo 1.1.0 (2026-10-13) ships an IWLS 2026 `ex215` frontier, not one of these families.
     IWLS 2024 was not searched separately; Cirbo's 2024 numbers are the newest found.
+  - (B, 2026-12-17 refresh) IWLS 2024: cloned github.com/alanminko/iwls2024-ls-contest
+    (commit 3d5ea87, 2025-04-12). Its 100 benchmarks were tested by simulation for outputs
+    that are symmetric threshold functions of all inputs (up to input negation). Only ex10,
+    ex26, ex42 and ex61 are threshold-like, and none is MAJ_13, SORT_12 or SORT_16 (for
+    example ex26 has 15 inputs and 7 outputs), so the 2024 XAIG results do not bound these
+    functions. A helper search of IWLS 2025/2026 pages and arXiv found no XAIG value newer than
+    Cirbo for MAJ_9..15 or SORT_12..16. Our claim is only about MAJ_13, SORT_12 and SORT_16.
   - (B) GitHub: alexanderskulikov/circuit_improvement (cloned, commit 451e420, 2026-03-31)
     holds explicit B2 circuits sum02..sum16, maj03..maj15, sort05..sort16 in .ckt format;
     SPbSAT/cirbo (commit ca19a9f, 2026-10-13).
