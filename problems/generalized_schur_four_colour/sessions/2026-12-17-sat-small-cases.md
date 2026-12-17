@@ -17,9 +17,17 @@ Fill in every field before the first search or proof attempt (METHOD.md, "Work i
 
 ## Outcome
 
-<What happened: each result with the command that reproduces it, or why the idea failed.
-Record anything that ruled out a route in RESULT.md under Dead ends as well.>
+Pipeline reproduced Ahmed-Schaal: good colourings of [1,76] and [1,106], UNSAT at 77 and 107
+with LRAT proofs accepted by lrat_check.c. New (values rest on SAT + this repo's LRAT checker,
+so computational evidence; lower bounds are checked colourings): S(4;3,3,3,6) = 137,
+S(4;3,3,3,7) = 175, S(4;3,3,4,4) = 101, S(4;3,4,4,4) = 135; S(4;3,3,4,5) >= 143 (no
+checked upper bound). Commands and times in RESULT.md. Two things changed mid-session: unit clauses
+broke the LRAT clause ids (fixed, tested), and the palindromic restriction (--pal) plus an
+auxiliary k-fold-sum encoding (--aux) were added to find long colourings fast; --pal misses
+colourings ((3,4,4,4) at 131..134), so pal-only bounds may be below the truth.
 
 ## Next question
 
-<One concrete question for the next session, or "none".>
+Is S(4;3,3,4,5) = 143 (refute n = 143 with --aux 5 and LRAT; see RESULT.md for the runs that
+did not finish)? Does (3,3,3,u) keep growing like 45, 77, 107, 137, 175 (steps 32, 30, 30,
+38), and is there a 4-colour analogue of the Song-Mao formula for t_0 >= 4?

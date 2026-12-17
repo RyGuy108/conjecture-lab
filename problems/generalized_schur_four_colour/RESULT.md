@@ -12,7 +12,7 @@ so a good colouring of [1, m] gives S(4; t) >= m + 1.
 | (3,3,3,4) | >= 77 | <= 77, SAT + LRAT | 77, reproduces Ahmed-Schaal |
 | (3,3,3,5) | >= 107 | <= 107, SAT + LRAT | 107, reproduces Ahmed-Schaal |
 | (3,3,3,6) | >= 137 | <= 137, SAT + LRAT | 137 (new; upper bound computational evidence; formula: 83) |
-| (3,3,3,7) | >= 169 | none | new lower bound (formula: 97) |
+| (3,3,3,7) | >= 175 | <= 175, SAT + LRAT | 175 (new; upper bound computational evidence; formula: 97) |
 | (3,3,4,4) | >= 101 | <= 101, SAT + LRAT | 101 (new; upper bound computational evidence; formula: 75) |
 | (3,3,4,5) | >= 143 | none | new lower bound (formula: 94) |
 | (3,4,4,4) | >= 135 | <= 135, SAT + LRAT | 135 (new; upper bound computational evidence; formula: 107) |
@@ -20,13 +20,13 @@ so a good colouring of [1, m] gives S(4; t) >= m + 1.
 - **Lower bounds** are by construction: explicit good colourings found by SAT, re-checked
   exactly by `verify.py`. They are new as far as the searches in STATEMENT.md show: the only
   published bound for these cases is the general formula of Ahmed-Schaal Thm 2.11.
-- **Upper bounds** (77, 107, 137, 101 and 135 so far): CaDiCaL 1.9.5 refutes the CNF at n with an LRAT
+- **Upper bounds** (77, 107, 137, 175, 101 and 135 so far): CaDiCaL 1.9.5 refutes the CNF at n with an LRAT
   proof, and `lrat_check.c` (this repo's own LRAT checker, copied from
   problems/rado_three_colour_b11) accepts the proof. drat-trim and cake_lpr are not installed on
   the machine used, so by AGENTS.md these upper bounds are **computational evidence**, not
-  proof. 77 and 107 reproduce Ahmed-Schaal's values (also SAT-based); S(4;3,3,3,6) = 137, S(4;3,3,4,4) = 101 and
-  S(4;3,4,4,4) = 135 are new (with the same status). The (3,3,3,6) refutation uses the
-  auxiliary encoding for the t = 6 colour (`--aux 6`, layout and soundness argument in the
+  proof. 77 and 107 reproduce Ahmed-Schaal's values (also SAT-based); S(4;3,3,3,6) = 137, S(4;3,3,3,7) = 175,
+  S(4;3,3,4,4) = 101 and S(4;3,4,4,4) = 135 are new (with the same status). The (3,3,3,6)
+  and (3,3,3,7) refutations use the auxiliary encoding for the long colour (`--aux 6`, layout and soundness argument in the
   verify_upper.py docstring); `verify_upper.py` rebuilds that layout too. `verify_upper.py` rebuilds each
   refuted CNF with independent code and checks its SHA-256 against the record.
 - The CNF includes value-precedence symmetry breaking for colours with equal t (search.py
@@ -54,17 +54,21 @@ so a good colouring of [1, m] gives S(4; t) >= m + 1.
     n = 136 40 s with --pal; (3,3,4,4) n = 100 3 s, (3,4,4,4) n = 130 0.5 s, (3,3,4,5) n = 142
     57 s, all with --pal; (3,4,4,4) n = 134 30 s without --pal (n = 131 150 s; plain search
     found n = 135 and 137 UNSAT in 143 s and 134 s, no proof kept from those runs);
-    (3,3,3,7) n = 167 under 5 s with --pal --aux 6, n = 168 in 194 s with --aux 6 (`--aux A`: auxiliary k-fold-sum
+    (3,3,3,7) n = 167 under 5 s with --pal --aux 6, then with --aux 6 n = 168, 169, 170, 171,
+    172, 173, 174 SAT in 194, 298, 263, 56, 266, 61, 248 s and n = 175 UNSAT in 415 s (that
+    run kept no proof; the `prove` run below did) (`--aux A`: auxiliary k-fold-sum
     variables for colours with t >= A instead of one clause per multiset, which for t = 7 at
     n = 165 would be 4.6e7 clauses; search.py `clauses_aux`).
   - upper bounds: `python search.py prove 3 3 3 4 77 --out DIR --checker ./lrat_check`
     (gcc -O2 -o lrat_check lrat_check.c): UNSAT in 80 s, 430 MB LRAT proof, checked in 5 s.
-    `prove 3 3 3 5 107`: UNSAT in 223 s, 767 MB proof, checked in 9 s. Hashes in
+    `prove 3 3 3 5 107`: UNSAT in 223 s, 767 MB proof, checked in 9 s.
     `prove 3 3 4 4 101`: UNSAT in 309 s, 1.09 GB proof, checked in 15 s.
     `prove 3 4 4 4 135`: UNSAT in 169 s, 561 MB proof, checked in 7 s.
     `prove 3 3 3 6 137 --aux 6`: UNSAT in 419 s, 1.57 GB proof, checked in 18 s (plain
-    `sat 3 3 3 6 137 --aux 6` had also answered UNSAT twice, 406 s and 408 s). Hashes in
-    `upper_bounds.json`; the proofs are deterministic and were deleted after checking.
+    `sat 3 3 3 6 137 --aux 6` had also answered UNSAT twice, 406 s and 408 s).
+    `prove 3 3 3 7 175 --aux 6`: UNSAT in 447 s, 1.65 GB proof, checked in 19 s. Hashes in
+    `upper_bounds.json`; the proofs were deleted after checking (rerun the same command to
+    regenerate; the solver is single-threaded and the CNF is fixed).
 - `uv run pytest problems/generalized_schur_four_colour` (verify vs brute force on random small
   colourings, search CNF equals the independent rebuild, symmetry breaking keeps
   satisfiability at n = 20, 44 for (3,3,3,3), controls).
@@ -84,7 +88,9 @@ None yet.
   colouring at n = 101, 103, 106, (3,4,4,4) none at 131, 133, 136, (3,3,3,6) none at 137, 138,
   140, (3,3,4,5) none at 143, 145, 148 and (3,3,3,7) none at 168 (CaDiCaL, seconds to
   minutes each).
-- Non-palindromic search for (3,3,4,5) at n = 143 (--aux 5) did not finish in 900 s.
+- Non-palindromic search for (3,3,4,5) at n = 143 (--aux 5) did not finish in 900 s, and
+  `prove 3 3 4 5 143 --aux 5` did not finish in 1500 s (proof file past 2.8 GB when stopped).
+  So S(4;3,3,4,5) >= 143 is all that is shown; the value may be larger.
 - The direct encoding for t = 7 crashed at n = 150 under a 5 GB address-space limit (no output;
   most likely memory, as the clause list in Python holds over 10^7 clauses); replaced by --aux.
   That says nothing about non-palindromic colourings: (3,4,4,4) has good colourings at
