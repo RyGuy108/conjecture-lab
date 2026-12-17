@@ -96,7 +96,7 @@ verify = ["verify.py"]
 [problems.hypergraph_ramsey_k4e_k5]
 title = "3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14, 15 or 16"
 status = "open"
-claim = "Reproduction, not new: R(K4^(3)-e, K5^(3); 3) >= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give <= 16) from a 13-point colouring invariant under x -> x+1, x -> 3x on Z_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S_14 (8 timed out), and annealing never below 6 violations at n = 14. The range 14 <= R <= 16 stays open."
+claim = "Reproduction, not new: R(K4^(3)-e, K5^(3); 3) >= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give <= 16) from a 13-point colouring invariant under x -> x+1, x -> 3x on Z_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S_14 (8 timed out), and annealing never below 6 violations at n = 14. Partial cube-and-conquer of the full symmetry-broken n = 14 instance (cube_manifest.json): 3,647 cubes refuted, each with an LRAT proof checked by the repo's own lrat_check.c only (computational evidence, not proof), 31,520 cubes refuted by unit propagation, 7,170 cubes still open (678 undecided at 300,000 conflicts, 6,492 untried), none SAT; n = 14 is not decided. The range 14 <= R <= 16 stays open."
 verify = ["verify.py"]
 
 [problems.hypergraph_ramsey_lower]

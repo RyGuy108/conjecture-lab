@@ -57,6 +57,10 @@ T(15) (R >= 16, which with the upper bound settles R = 16). No Lean challenge.
     leapsinbounds.org/unverified/): no hypergraph Ramsey entries.
   - DataCite API and the Zenodo API could not be reached from this machine (proxy refused
     both hosts); Zenodo was searched only through web search (nothing found).
+  - Re-check 2026-12-17 (afternoon, before recording the cube-and-conquer run): web searches
+    '"R(K4-,K5;3)" OR "R(K_4^-,K_5;3)" hypergraph Ramsey 2026' and '"K_4^-" "K_5" 3-uniform
+    Ramsey number 14 SAT cube-and-conquer': result titles only (not opened); none named
+    this number or a SAT computation of it beyond the sources below.
 - **Sources:**
   - B. Lidický, F. Pfender, "Semidefinite programming and Ramsey numbers", arXiv:1704.03592
     (2017), opened 2026-12-17. Theorem 9: R(K4^-, K5; 3) <= 16 ("we are not aware of a
