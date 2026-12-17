@@ -1,0 +1,107 @@
+{
+ "solver": "CaDiCaL 3.1.1 (github.com/arminbiere/cadical commit 601d873), options -q --no-binary --lrat",
+ "checker": "drat-trim lrat-check (github.com/marijnheule/drat-trim commit 2e3b2dc)",
+ "generator": "gen_cnf.py H N K",
+ "runs": [
+  {
+   "h": 2,
+   "n": 25,
+   "k": 4,
+   "result": "UNSATISFIABLE",
+   "solver_seconds": 20,
+   "cnf_sha256": "9dd19bb02b73b2eae88ad2b523d5d22defb5919d99c8a0ff4c3833777e5e78cc",
+   "lrat_sha256": "e5cc4c4f4fc71144075e8e2434fcbe77c55dc561a2b84f8dbfe20936f229da0c",
+   "drat_trim_lrat_check_verified": 1
+  },
+  {
+   "h": 3,
+   "n": 17,
+   "k": 4,
+   "result": "UNSATISFIABLE",
+   "solver_seconds": 0,
+   "cnf_sha256": "2fd93090a83321dfe24c1eb60e7b3bca177a4ad43981ceab2367f33ad4286b6c",
+   "lrat_sha256": "39d5baa8adf725709d155042d03f5782cc2be1d0db7259e5b75621aca5a76f4e",
+   "drat_trim_lrat_check_verified": 1
+  },
+  {
+   "h": 3,
+   "n": 21,
+   "k": 5,
+   "result": "UNSATISFIABLE",
+   "solver_seconds": 62,
+   "cnf_sha256": "30ceb26e3cae3cc9cdf59ea1fa0d36499d649f943621fea5498da197343a8048",
+   "lrat_sha256": "2ebcf0932e4bf51d65ebcd3c809369972ee32d15c99798e74673cae3ff5184fc",
+   "drat_trim_lrat_check_verified": 1
+  },
+  {
+   "h": 4,
+   "n": 13,
+   "k": 4,
+   "result": "UNSATISFIABLE",
+   "solver_seconds": 0,
+   "cnf_sha256": "fe0750038a4ab0fcd437956c02f73452d9be5ff0c3504c1ea52574f3a65c301f",
+   "lrat_sha256": "b734cd5bc6c3db9b0d83e2bbc89366e645ab5275fb404250668751629632213e",
+   "drat_trim_lrat_check_verified": 1
+  },
+  {
+   "h": 4,
+   "n": 18,
+   "k": 5,
+   "result": "UNSATISFIABLE",
+   "solver_seconds": 6,
+   "cnf_sha256": "17c6168ba9421cf1440c3a99933edf461850fbc27dba3774aac4292961366d9e",
+   "lrat_sha256": "864bf9f783df0861f0674a8bf4cb549e5a549438e5dd5fce9925c6fecaea06e9",
+   "drat_trim_lrat_check_verified": 1
+  },
+  {
+   "h": 2,
+   "n": 24,
+   "k": 4,
+   "result": "SATISFIABLE",
+   "solver_seconds": 0,
+   "cnf_sha256": "2ca8e264173468a3703d238fb54a667b984b7e7e36c4db61beedb9890f4f2659",
+   "lrat_sha256": "",
+   "drat_trim_lrat_check_verified": null
+  },
+  {
+   "h": 3,
+   "n": 16,
+   "k": 4,
+   "result": "SATISFIABLE",
+   "solver_seconds": 0,
+   "cnf_sha256": "20c7e7a1bc353fbc79e3147e7c668f920fa7a5f7a3d0cb18f6fa8ea44690fd9a",
+   "lrat_sha256": "",
+   "drat_trim_lrat_check_verified": null
+  },
+  {
+   "h": 3,
+   "n": 20,
+   "k": 5,
+   "result": "SATISFIABLE",
+   "solver_seconds": 0,
+   "cnf_sha256": "8d7fde54b99c3b9de979fcb262bbd2f8b2e9f3e48f516f3c543912fd2573be47",
+   "lrat_sha256": "",
+   "drat_trim_lrat_check_verified": null
+  },
+  {
+   "h": 4,
+   "n": 12,
+   "k": 4,
+   "result": "SATISFIABLE",
+   "solver_seconds": 0,
+   "cnf_sha256": "3c9e85359cad67861329007570e5148700e76867dbbc359a6a4abc8fa08756d1",
+   "lrat_sha256": "",
+   "drat_trim_lrat_check_verified": null
+  },
+  {
+   "h": 4,
+   "n": 17,
+   "k": 5,
+   "result": "SATISFIABLE",
+   "solver_seconds": 0,
+   "cnf_sha256": "bbc07923f15177ce126de811f19c5c669413f6cac5abcb41197ccd62122f6eb4",
+   "lrat_sha256": "",
+   "drat_trim_lrat_check_verified": null
+  }
+ ]
+}
