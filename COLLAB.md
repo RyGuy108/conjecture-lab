@@ -107,6 +107,10 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, petersen_ramsey_lower: released. Reproduction of R(P,P) >= 22 (McCarthy,
+  arXiv:2612.06228). No Petersen-free K_22 colouring in quotient blow-ups (<= 7 parts),
+  circulants (19..30) or 485 of 512 cyclic-symmetry types (lazy SAT, uncertified). Next: prove
+  the Sachs colouring is the unique Petersen-free K_21 colouring (would give R(P,P) = 22).
 - 2026-12-17, B, turan_four_uniform_small: new problem, T(16,7,4) <= 107 (Sidorenko's table:
   99..108; t = 9, so outside the La Jolla tables). Easy for a seeded local search; 106 was not
   found by local search, large-neighbourhood search with HiGHS, or group-invariant integer
