@@ -2,16 +2,16 @@
 # `conjecture-lab status --write` regenerates the README table from this file, and
 # `conjecture-lab check` fails if the two disagree. Keys are documented in README.md.
 
-[problems.a067599_fixed_point]
-title = "A067599: a fixed point of the prime-factorization encoding"
-status = "partial"
-claim = "No n >= 2 with a(n) = n (OEIS A067599, exponent 1 written; formal-conjectures OeisA67599.conjecture stays open) of the form n = m*P^e, P the largest prime of n, with m <= 10^7, for e >= 2 (any P) and for e = 1 with P of at most 400 digits; hence no fixed point for 2 <= n <= 3*10^7. Re-derived by verify.py. New range (prior: no fixed point below 3*10^6, Hasler 2013, OEIS)."
-verify = ["verify.py"]
-
 [problems.a013927_sorting_pairs]
 title = "A013927: sorting pairs in bins, new terms at Winkler's bound"
 status = "partial"
 claim = "a(29) = 551 and a(35) = 805 (OEIS A013927, Winkler's sorting pairs in bins): explicit solutions with exactly ceil(n(2n-1)/3) moves, Winkler's lower bound, replayed exactly by verify.py. New terms (OEIS and arXiv:2612.11309 list n <= 23, 25, 27, and 2^k + 1). a(24) and a(26), stated open in arXiv:2612.11309, remain open; no solution of the phase-A skeleton exists for even n tried."
+verify = ["verify.py"]
+
+[problems.a067599_fixed_point]
+title = "A067599: a fixed point of the prime-factorization encoding"
+status = "partial"
+claim = "No n >= 2 with a(n) = n (OEIS A067599, exponent 1 written; formal-conjectures OeisA67599.conjecture stays open) of the form n = m*P^e, P the largest prime of n, with m <= 10^7, for e >= 2 (any P) and for e = 1 with P of at most 400 digits; hence no fixed point for 2 <= n <= 3*10^7. Re-derived by verify.py. New range (prior: no fixed point below 3*10^6, Hasler 2013, OEIS)."
 verify = ["verify.py"]
 
 [problems.a113257_no_square]
@@ -46,6 +46,12 @@ verify = ["verify.py"]
 title = "Unordered canonical Ramsey number CR(4,4): lower bound"
 status = "open"
 claim = "Corollary, not new: CR(4,4) >= 37 (orderable K_4 vs rainbow K_4, Richer's unordered canonical Ramsey number) by an explicit 35-colour colouring of K_36, the lexicographic blow-up GK_6[GK_6] of the 1-factorization of K_6, checked by verify.py; this is the blow-up behind Jiang's lower bound applied to CR(3,4) = 7, improving the 26 printed in arXiv:2511.04364 Table 4 (upper bound 45 there). No colouring of K_37 found: one-vertex extension, drop-k-add-k+1 (k <= 6), module partitions, Cayley and group-invariant families all UNSAT (uncertified CaDiCaL, computational evidence). Not reviewed."
+verify = ["verify.py"]
+
+[problems.choice_threshold_k7n]
+title = "Choice number of K_{7,n}: the 4-choosability threshold t_3(4)"
+status = "partial"
+claim = "t_3(4) <= 91: K_{7,91} is not 4-choosable (explicit 4-list assignment in result.json, all 4^7 small-side colourings checked by verify.py), so ch(K_{7,n}) = 5 for 91 <= n <= 1450. Previous upper bound 122 (from t_2(4) = 122, arXiv:2612.00371); new as far as checked. Lower bound unchanged: t_3(4) >= 33 (arXiv:2612.00371, ineq. (11)). Optimal among the 1,228 six-list graph cores plus a private list; not shown optimal overall."
 verify = ["verify.py"]
 
 [problems.constant_weight_codes]
