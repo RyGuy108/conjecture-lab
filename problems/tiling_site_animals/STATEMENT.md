@@ -37,7 +37,19 @@ beyond the published ones (16 and 13 terms respectively).
   - 2026-12-17, agent trackers: elder-plinius/V3R1T4S and daniel-munro/leaps-in-bounds have
     no entry for these sequences (checked by a helper session; V3R1T4S lists only plain
     lattice animals in d >= 4 and SAWs on cubic lattices).
+  - 2026-12-17 (literature recheck, prompted by a second independent check): OEIS A343398
+    and A344213 opened. They count the same node sets up to rotation and reflection (as
+    "generalized polyforms" on the dual tilings: the trihexagonal tiling is dual to the
+    rhombille, the truncated trihexagonal tiling to the kisrhombille). The first search
+    missed them because they are indexed under the dual tilings.
 - **Sources:**
+  - P. Kagey, OEIS A343398, "Number of generalized polyforms on the trihexagonal tiling
+    with n cells", https://oeis.org/A343398 (opened 2026-12-17): free, holes allowed,
+    a(0..20); a(12)-a(15) by John Mason (Mar 2022), a(16)-a(20) by Bert Dobbelaere
+    (Jun 2025).
+  - P. Kagey, OEIS A344213, "Number of generalized polyforms on the truncated trihexagonal
+    tiling with n cells", https://oeis.org/A344213 (opened 2026-12-17): free, holes allowed,
+    a(0..16); a(10)-a(16) by Bert Dobbelaere (Jun 2025).
   - J. Peters, OEIS A378416, "Number of fixed site animals with n nodes on the nodes of the
     rhombille tiling", https://oeis.org/A378416 (opened 2026-12-17).
   - J. Peters, OEIS A379178, "Number of fixed site animals with n nodes on the nodes of the
@@ -45,10 +57,14 @@ beyond the published ones (16 and 13 terms respectively).
   - D. H. Redelmeier, "Counting polyominoes: yet another attack", Discrete Math. 36 (1981)
     191-203 (method; cited from the OEIS entries, not opened).
 - **What is known:** a(1..16) for A378416 and a(1..13) for A379178, by Peters with a
-  generalization of Redelmeier's algorithm. No later terms found anywhere.
-- **Verdict:** open as a table extension. New terms here are new to the OEIS data, found by
-  computation and cross-checked by two independent programs; they are computational
-  results, not proofs.
+  generalization of Redelmeier's algorithm. The free counts of the same animals are known
+  to n = 20 (A343398) and n = 16 (A344213). By Burnside's lemma over the tiling's symmetry
+  group, fixed(n) = 12 free(n) minus the counts of animals with a non-trivial symmetry,
+  and those symmetric counts are cheap (burnside.py, 28 s for all n). So the fixed counts
+  to n = 20 and 16 were derivable from published data before this problem.
+- **Verdict:** new to A378416 and A379178, but not a new enumeration. The terms added here
+  were not in those OEIS entries; they follow from the published free counts, which
+  burnside.py confirms for every n.
 
 ## Target screen
 

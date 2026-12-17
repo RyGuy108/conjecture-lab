@@ -7,8 +7,10 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 **h(34) >= 81 and h(36) >= 87**: explicit sets of 34 and 36 integer points in general position
 with 81 and 87 halving lines (result.json). The best values found in the literature check are
 h(34) >= 79 and h(36) >= 84 (point-set column of Bereg–Haghpanah's table, CALDAM 2020), and
-80 and 84 halving lines in the public 2026 crossing-number sets (see STATEMENT.md). New lower
-bounds, pending review. For comparison, Bereg–Haghpanah's pseudoline bounds are
+80 and 84 halving lines in the public 2026 crossing-number sets (see STATEMENT.md), the
+drawings that Patel (Zenodo, Dec 2026) proves crossing-optimal; a second independent check
+(2026-12-17) also found 80 and 84 as the best earlier sets and recounted 81 and 87 for the
+sets here. New lower bounds, pending review. For comparison, Bereg–Haghpanah's pseudoline bounds are
 81 <= h~(34) <= 86 and 88 <= h~(36) <= 94, so h(34) <= 86 and h(36) <= 94.
 
 ## How it was checked
