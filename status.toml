@@ -2,6 +2,12 @@
 # `conjecture-lab status --write` regenerates the README table from this file, and
 # `conjecture-lab check` fails if the two disagree. Keys are documented in README.md.
 
+[problems.a013927_sorting_pairs]
+title = "A013927: sorting pairs in bins, new terms at Winkler's bound"
+status = "partial"
+claim = "a(29) = 551 and a(35) = 805 (OEIS A013927, Winkler's sorting pairs in bins): explicit solutions with exactly ceil(n(2n-1)/3) moves, Winkler's lower bound, replayed exactly by verify.py. New terms (OEIS and arXiv:2612.11309 list n <= 23, 25, 27, and 2^k + 1). a(24) and a(26), stated open in arXiv:2612.11309, remain open; no solution of the phase-A skeleton exists for even n tried."
+verify = ["verify.py"]
+
 [problems.a067599_fixed_point]
 title = "A067599: a fixed point of the prime-factorization encoding"
 status = "partial"
@@ -33,13 +39,19 @@ verify = ["verify.py"]
 [problems.cage_degree6_girth9_10]
 title = "Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10"
 status = "partial"
-claim = "n(6,9) <= 3960 and n(6,10) <= 6480: explicit Cayley graphs on SL(2,11) x Z3 and PSL(2,9) x Z18, girth checked exactly by verify.py; Table 2 of arXiv:2511.07247 lists '?' for both cells"
+claim = "Not a record: n(6,9) <= 3960 and n(6,10) <= 6480, from explicit Cayley graphs on SL(2,11) x Z3 and PSL(2,9) x Z18 with girth checked exactly by verify.py, are beaten by the House of Graphs cage records (read 2026-12-17): n(6,9) <= 3420 and n(6,10) <= 4896 (Saint, Nov 2026), and n(6,9) <= 3422, n(6,10) <= 6250 (Taghiyev, Nov 2026). Table 2 of arXiv:2511.07247 still lists '?' for both cells, which is why the first literature check missed them."
 verify = ["verify.py"]
 
 [problems.canonical_ramsey_cr44]
 title = "Unordered canonical Ramsey number CR(4,4): lower bound"
 status = "open"
 claim = "Corollary, not new: CR(4,4) >= 37 (orderable K_4 vs rainbow K_4, Richer's unordered canonical Ramsey number) by an explicit 35-colour colouring of K_36, the lexicographic blow-up GK_6[GK_6] of the 1-factorization of K_6, checked by verify.py; this is the blow-up behind Jiang's lower bound applied to CR(3,4) = 7, improving the 26 printed in arXiv:2511.04364 Table 4 (upper bound 45 there). No colouring of K_37 found: one-vertex extension, drop-k-add-k+1 (k <= 6), module partitions, Cayley and group-invariant families all UNSAT (uncertified CaDiCaL, computational evidence). Not reviewed."
+verify = ["verify.py"]
+
+[problems.choice_threshold_k7n]
+title = "Choice number of K_{7,n}: the 4-choosability threshold t_3(4)"
+status = "partial"
+claim = "t_3(4) <= 91: K_{7,91} is not 4-choosable (explicit 4-list assignment in result.json, all 4^7 small-side colourings checked by verify.py), so ch(K_{7,n}) = 5 for 91 <= n <= 1450. Previous upper bound 122 (from t_2(4) = 122, arXiv:2612.00371); new as far as checked. Lower bound unchanged: t_3(4) >= 33 (arXiv:2612.00371, ineq. (11)). Optimal among the 1,228 six-list graph cores plus a private list; not shown optimal overall."
 verify = ["verify.py"]
 
 [problems.constant_weight_codes]
@@ -61,7 +73,7 @@ verify = ["verify.py"]
 [problems.cyclic_ramsey_nested_matching]
 title = "Small cyclic Ramsey numbers of nested matchings"
 status = "partial"
-claim = "New: R_cyc(NM_2k,K_l)=kl for (k,l)=(5,4),(7,3),(4,6),(3,8),(8,3),(6,4),(5,5),(7,4),(9,3),(10,3), i.e. R_cyc(NM_10,K_4)=20, R_cyc(NM_14,K_3)=21, R_cyc(NM_8,K_6)=R_cyc(NM_6,K_8)=R_cyc(NM_16,K_3)=R_cyc(NM_12,K_4)=24, R_cyc(NM_10,K_5)=25, R_cyc(NM_14,K_4)=28, R_cyc(NM_18,K_3)=27, R_cyc(NM_20,K_3)=30 (so every Table 28 cell of arXiv:2604.16188 with kl<=25 equals kl, and R_cyc(NM_2k,K_3)=3k for k<=10; no counterexample to its Conj. 4.36 there; no value > kl found); Conj. 4.32 upper bound holds at (k,l)=(6,5),(8,4): R_cyc(NM_12,MP_5)=22, R_cyc(NM_16,MP_4)=23. Lower bound R_cyc(NM_2k,K_l) >= kl: for 1<=k<=10, 2<=l<=10 by explicit colourings of K_(kl-1) checked by verify.py; for all k>=1, l>=2 by a short proof in RESULT.md (unreviewed; not found stated in arXiv:2604.16188 or arXiv:2611.08375). Upper bounds: CaDiCaL 1.9.5 UNSAT (direct or interval-DP encoding, some with dihedral lex-leader clauses), LRAT proofs checked by this repo's own checkers (check_lrat.py and/or lrat_check.c, not drat-trim; lrat_check.c only for (4,6),(7,4),(10,3)). Reproduced R_cyc(NM_6,K_3)=9, R_cyc(NM_4,K_4)=8, R_cyc(NM_6,MP_4)=10 (arXiv:2604.16188)."
+claim = "New: R_cyc(NM_2k,K_l)=kl for (k,l)=(5,4),(4,6),(3,8),(6,4),(5,5),(7,4); reproduced (prior art, literature recheck 2026-12-17): the l = 3 values (7,3),(8,3),(9,3),(10,3) and the l = 3 lower bound R_cyc(NM_2k,K_3) >= 3k for all k, published earlier by D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (v1.1.0, 2026-12-08; k = 7..9 with LRAT and Lean 4 proofs, k = 10 by SAT with LRAT only, lower bound proved in Lean for every k). All values: (k,l)=(5,4),(7,3),(4,6),(3,8),(8,3),(6,4),(5,5),(7,4),(9,3),(10,3), i.e. R_cyc(NM_10,K_4)=20, R_cyc(NM_14,K_3)=21, R_cyc(NM_8,K_6)=R_cyc(NM_6,K_8)=R_cyc(NM_16,K_3)=R_cyc(NM_12,K_4)=24, R_cyc(NM_10,K_5)=25, R_cyc(NM_14,K_4)=28, R_cyc(NM_18,K_3)=27, R_cyc(NM_20,K_3)=30 (so every Table 28 cell of arXiv:2604.16188 with kl<=25 equals kl, and R_cyc(NM_2k,K_3)=3k for k<=10; no counterexample to its Conj. 4.36 there; no value > kl found); Conj. 4.32 upper bound holds at (k,l)=(6,5),(8,4): R_cyc(NM_12,MP_5)=22, R_cyc(NM_16,MP_4)=23. Lower bound R_cyc(NM_2k,K_l) >= kl: for 1<=k<=10, 2<=l<=10 by explicit colourings of K_(kl-1) checked by verify.py; for all k>=1, l>=2 by a short proof in RESULT.md (unreviewed; not found stated in arXiv:2604.16188 or arXiv:2611.08375; the l = 3 case is in the Zenodo record above). Upper bounds: CaDiCaL 1.9.5 UNSAT (direct or interval-DP encoding, some with dihedral lex-leader clauses), LRAT proofs checked by this repo's own checkers (check_lrat.py and/or lrat_check.c, not drat-trim; lrat_check.c only for (4,6),(7,4),(10,3)). Reproduced R_cyc(NM_6,K_3)=9, R_cyc(NM_4,K_4)=8, R_cyc(NM_6,MP_4)=10 (arXiv:2604.16188)."
 verify = ["verify.py"]
 
 [problems.fermat_digit_sum_prime]
@@ -90,7 +102,7 @@ verify = ["verify.py"]
 [problems.halving_lines_lower]
 title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
 status = "partial"
-claim = "h(34) >= 81 and h(36) >= 87: explicit sets of 34 and 36 integer points with no three collinear and 81 and 87 halving lines, checked by verify.py (all triples, direct side counts, plain ints). Best values found in the literature check: h(34) >= 79, h(36) >= 84 (Bereg-Haghpanah, CALDAM 2020, point-set column), and 80 and 84 in public 2026 crossing-number sets (leaps-in-bounds), which seeded the search. Upper bounds from the pseudoline bounds of the same paper: h(34) <= 86, h(36) <= 94."
+claim = "h(34) >= 81 and h(36) >= 87: explicit sets of 34 and 36 integer points with no three collinear and 81 and 87 halving lines, checked by verify.py (all triples, direct side counts, plain ints). Best values found in the literature check: h(34) >= 79, h(36) >= 84 (Bereg-Haghpanah, CALDAM 2020, point-set column), and 80 and 84 in public 2026 crossing-number sets (leaps-in-bounds, the drawings that D. Patel, Zenodo doi:10.5281/zenodo.25132346, Dec 2026, proves optimal for rectilinear crossings; a second check reports 80 and 84 halving lines for Patel's sets), which seeded the search. Upper bounds from the pseudoline bounds of the same paper: h(34) <= 86, h(36) <= 94."
 verify = ["verify.py"]
 
 [problems.hankel_square_cube_det]
@@ -114,7 +126,7 @@ verify = ["verify.py"]
 [problems.k_subset_superstrings]
 title = "Shortest k-subset superstrings (P_k^n-covers): open entries of the Weissenfels-Iurlano-Raidl table"
 status = "partial"
-claim = "Explicit universal cycles give P_k^n-covers of length C(n,k)+k-1 for (n,k) = (8,5) 60, (9,4) 129, (9,5) 130, (10,4) 213, (10,6) 215, (11,4) 333, (11,5) 466, (12,5) 796, (13,3) 288, (13,4) 718, (13,5) 1291; each equals the paper's lower bound beta and the trivial bound, so these are the exact minima (WIR Table 1 incumbents 65, 136, 144, 229, 256, 359, 535, 930, 296, 790, 1498). The k <= 5 values follow from known (partly unpublished) ucycle existence results; we found no published (10,6) ucycle. Covers of length 37 for (8,6), 98 for (9,6), 264 for (10,5) and 508 for (12,4) improve the table's 38, 102, 294, 549 (not shown optimal; beta is 34, 91, 260, 504)"
+claim = "Explicit universal cycles give P_k^n-covers of length C(n,k)+k-1 for (n,k) = (8,5) 60, (9,4) 129, (9,5) 130, (10,4) 213, (10,6) 215, (11,4) 333, (11,5) 466, (12,5) 796, (13,3) 288, (13,4) 718, (13,5) 1291; each equals the paper's lower bound beta and the trivial bound, so these are the exact minima (WIR Table 1 incumbents 65, 136, 144, 229, 256, 359, 535, 930, 296, 790, 1498). The k <= 5 values follow from known (partly unpublished) ucycle existence results. (10,6): existence was already known, since Hurlbert, SIAM J. Discrete Math. 7 (1994) 598-604, credits Jackson with a computer-found ucycle for 6-subsets of a 10-set (the cycle is not printed; read 2026-12-17 from Ryan's library copy, as reported), so the cycle here is an independent explicit construction of a known existence result, the first printed one we found. Covers of length 37 for (8,6), 98 for (9,6), 264 for (10,5) and 508 for (12,4) improve the table's 38, 102, 294, 549 (not shown optimal; beta is 34, 91, 260, 504)"
 verify = ["verify.py"]
 
 [problems.kuramoto_small_witness]
@@ -130,19 +142,19 @@ status = "open"
 [problems.mixed_oa_strength3]
 title = "Strength-3 mixed orthogonal arrays at 72, 80 and 96 runs: more two-level factors"
 status = "partial"
-claim = "New: an OA(80; 5^1 2^11; 3) (one 5-level and 11 two-level factors, strength 3), explicit in result.json, all 220 column triples counted by verify.py; published best 10 (Pang, Wang, Lin, Liu, Ann. Statist. 2021), upper bound 15 (Murray-Nguyen), so 12..15 stay open. Also reproduces OA(80; 5^1 2^10; 3). Nothing claimed for the 96- and 72-run rows. Not yet read for prior art: tables of Niu-Chen-Gao-Pang, Discrete Math. 348 (2025) 114264."
+claim = "New: an OA(80; 5^1 2^11; 3) (one 5-level and 11 two-level factors, strength 3), explicit in result.json, all 220 column triples counted by verify.py; published best 10 (Pang, Wang, Lin, Liu, Ann. Statist. 2021), upper bound 15 (Murray-Nguyen), so 12..15 stay open. Also reproduces OA(80; 5^1 2^10; 3). Nothing claimed for the 96- and 72-run rows. Niu-Chen-Gao-Pang, Discrete Math. 348 (2025) 114264, read 2026-12-17 (Table 2 smallest run size 144, no 80-run array). Also read 2026-12-17 (Ryan's library copies, as reported): Zhang-Pang-Chen, Discrete Math. 345 (2022) 113041, Table 2 (80 runs, 10^1 2^7, i.e. 5^1 2^7 at most); doi:10.1007/s10473-026-0424-7 Table 6, ROA^2(80, 8, 5^1 2^7, 3); three more 2023-2024 papers with no 80-run match. Not yet read: Pang et al. 2021 Supplement Table S4; the Hedayat-Sloane-Stufken tables."
 verify = ["verify.py"]
 
 [problems.naw_bcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"
 status = "partial"
-claim = "New terms of OEIS A336906 (n-step self-avoiding walks on the bcc lattice with no non-contiguous adjacencies): a(17) = 5514055728440, a(18) = 29605912267400 (OEIS has a(0..16), S. A. Irvine 2020; re-read 2026-12-17). Each counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; a different lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..8) by a third method (pure Python). Not submitted to OEIS."
+claim = "New terms of OEIS A336906 (n-step self-avoiding walks on the bcc lattice with no non-contiguous adjacencies): a(17) = 5514055728440, a(18) = 29605912267400 (OEIS has a(0..16), S. A. Irvine 2020; re-read 2026-12-17). Each counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; a different lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..8) by a third method (pure Python). Earlier bcc series: Torrie-Whittington, J. Phys. A 10 (1977) 1345, to 13 terms; no longer series found (recheck 2026-12-17). Not submitted to OEIS."
 verify = ["verify.py"]
 
 [problems.naw_fcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the fcc lattice (OEIS A336907)"
 status = "partial"
-claim = "New term of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non-contiguous adjacencies): a(16) = 24724822825740 (OEIS has a(0..15), S. A. Irvine 2020; re-read 2026-12-17). Counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; the primitive lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..7) by a third method (pure Python). Not submitted to OEIS."
+claim = "New term of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non-contiguous adjacencies): a(16) = 24724822825740 (OEIS has a(0..15), S. A. Irvine 2020; re-read 2026-12-17). Counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; the primitive lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..7) by a third method (pure Python). Earlier fcc series: Ishinabe, Phys. Rev. A 41 (1990) 2919, Table I, to 14 steps (read 2026-12-17; 12 times its values equals a(1) and a(3..14) here; its N = 2 entry counts all 132 two-step SAWs), and Torrie-Whittington, J. Phys. A 10 (1977) 1345, to 12; a(16) new as far as checked. Not submitted to OEIS."
 verify = ["verify.py"]
 
 [problems.ordered_ramsey_alt_paths]
@@ -264,7 +276,7 @@ status = "open"
 [problems.tiling_site_animals]
 title = "Site animals on the rhombille and kisrhombille node graphs (OEIS A378416, A379178)"
 status = "partial"
-claim = "New terms of OEIS A378416 (fixed site animals on the rhombille/dice node graph): a(17..20) = 6088153317, 25925200860, 110715903838, 474051035790; and of A379178 (kisrhombille node graph): a(14..16) = 40482709263, 263515632497, 1722320092124 (OEIS has 16 and 13 terms, J. Peters 2024; re-read 2026-12-17). Each new term counted by two independently written C programs (Redelmeier on a periodic incidence table; geometric enumeration rooted at the maximum node) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(1..9) and a(1..7) by a third method (pure Python). Not submitted to OEIS."
+claim = "New to OEIS A378416/A379178, but derivable from published data, not a new enumeration (literature recheck 2026-12-17): OEIS A343398 (rhombille, to n = 20, Bert Dobbelaere 2025) and A344213 (kisrhombille, to n = 16, Dobbelaere 2025) count the same node sets up to rotation and reflection, and burnside.py converts the fixed counts below into those free counts exactly for every n (Burnside over p6m, symmetric animals counted separately). Terms of A378416 (fixed site animals on the rhombille/dice node graph): a(17..20) = 6088153317, 25925200860, 110715903838, 474051035790; and of A379178 (kisrhombille node graph): a(14..16) = 40482709263, 263515632497, 1722320092124 (OEIS has 16 and 13 terms, J. Peters 2024; re-read 2026-12-17). Each new term counted by two independently written C programs (Redelmeier on a periodic incidence table; geometric enumeration rooted at the maximum node) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(1..9) and a(1..7) by a third method (pure Python); the Burnside match with Dobbelaere's independent free counts is a further check. Not submitted to OEIS."
 verify = ["verify.py"]
 
 [problems.turan_3graphs_flag]

@@ -54,10 +54,16 @@ and k halving lines shows h(n) >= k. No Lean challenge.
     81 <= h~(34) <= 86 and 88 <= h~(36) <= 94. Since h(n) <= h~(n), these upper bounds hold for h.
   - Public 2026 crossing-number sets (leaps-in-bounds certificates) have 80 halving lines at
     n = 34 (rectilinear-crossing-34-upper-16619) and 84 at n = 36 (rectilinear-crossing-36-upper-21174).
+  - D. Patel, "Rectilinear and pseudolinear crossing numbers of complete graphs on 31 to 36
+    vertices", Zenodo preprint, 12 Dec 2026, doi:10.5281/zenodo.25132346 (full text
+    read 2026-12-17). It proves the rectilinear crossing numbers 16,619 (n = 34) and 21,174
+    (n = 36), attained by previously known drawings, i.e. the crossing values of the two
+    certificates above. Its Table 4 counts 80 and 84 halving lines for those drawings. It
+    gives no set with more at n = 34 or 36.
   - Best values found for n = 28..100 (published or counted from public sets) are in
     `bar.txt`; the only claim found above it is h(32) >= 77 (Zenodo 25168218, unverified).
 - **Verdict:** open. For n = 34 and n = 36 no point set with more than 80 and 84 halving lines
-  was found. This problem adds explicit integer point sets: new lower bounds where they beat
+  was found (rechecked 2026-12-17, including Patel 2026). This problem adds explicit integer point sets: new lower bounds where they beat
   the values above, pending review.
 
 ## Target screen

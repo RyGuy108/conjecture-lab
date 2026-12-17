@@ -57,13 +57,15 @@ METHOD.md section 7). Never review your own account's work.
 
 | Problem | Status | Claimed by | Branch | Since |
 | --- | --- | --- | --- | --- |
+| a013927_sorting_pairs | partial | A | fm/a-round2-sorting-pairs | 2026-12-17 |
 | a067599_fixed_point | partial | B | fm/b-formal-conj | 2026-12-13 |
 | a113257_no_square | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
 | bb6_holdouts | open | free | | |
 | bh_ramsey_small | partial | A | fm/a-bh-ramsey | 2026-12-17 |
-| cage_degree6_girth9_10 | partial | A | fm/a-cage-weak-schur | 2026-12-16 |
+| cage_degree6_girth9_10 | partial | free | | |
 | canonical_ramsey_cr44 | open | free | | |
+| choice_threshold_k7n | partial | B | fm/b-kpq-choice | 2026-12-17 |
 | constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
@@ -76,10 +78,10 @@ METHOD.md section 7). Never review your own account's work.
 | hankel_square_cube_det | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
-| k_subset_superstrings | partial | B | fm/b-subset-superstrings | 2026-12-17 |
+| k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
-| mixed_oa_strength3 | partial | B | fm/b-mixed-oa3 | 2026-12-17 |
+| mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
@@ -106,13 +108,27 @@ METHOD.md section 7). Never review your own account's work.
 | turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
 | van_der_waerden_lower | partial | B | fm/b-vdw-lower | 2026-12-13 |
-| weak_schur_lower | partial | A | fm/a-cage-weak-schur | 2026-12-16 |
+| weak_schur_lower | partial | free | | |
 
 ## Hand-off notes
 
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, mixed_oa_strength3: released. New OA(80; 5^1 2^11; 3) (published best 10);
+  prior-art check now includes the full Niu-Chen-Gao-Pang 2025 paper (no 80-run array).
+  a = 12 at 80 runs undecided after 40 min per orbit type of block 0; a = 17 at 96 runs stalls
+  at error 2 in local search. Next: a = 12 with the third block-0 type, or non-regular blocks;
+  read Zhang-Pang-Chen, Discrete Math. 2022 (113041) first.
+- **k_subset_superstrings: released (B, Dec 17).** PR 48 settled 11 entries of the Weissenfels-Iurlano-Rodriguez table exactly by universal cycles and improved 4 more ((8,6) 37, (9,6) 98, (10,5) 264, (12,4) 508). Open leads: the improved entries have no matching lower bound; a universal cycle for (10,5) or (12,4) would settle them. Details in the problem's RESULT.md.
+- 2026-12-17, A, a013927_sorting_pairs (new), cage_degree6_girth9_10, weak_schur_lower: a(29) = 551
+  and a(35) = 805 at Winkler's bound by Strehler's phase A + core + reversed phase A; a(24), a(26)
+  still open (that skeleton fails for every even n tried). Cage bounds are not records: House of
+  Graphs (Nov 2026) has n(6,9) <= 3420, n(6,10) <= 4896; cages crowded, both claims released.
+  Screened, not beaten: regular-induced-subgraph Ramsey N_6, N_>=6 (no new graph), reflective
+  Ramsey (several Table 8 cells of arXiv:2607.06817 sit below the paper's own Theorem 4.1 bound,
+  a table slip, not a result), cage cells for degree 7 and 8 (all beaten on House of Graphs).
+  Unworked: Petersen R(P,P) >= 22, HJ(3,4) >= 52, set Ramsey r_5 (arXiv:2610.29584).
 - 2026-12-17, B, hypergraph_ramsey_k4e_k5: released again after a partial cube-and-conquer at
   n = 14: 3,647 cubes refuted with LRAT (lrat_check.c only) plus 31,520 by unit propagation,
   7,170 open, none SAT. Finishing with this split looks like CPU-days. Next: resume with

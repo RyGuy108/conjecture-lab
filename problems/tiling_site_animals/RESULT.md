@@ -15,6 +15,13 @@ reproduce every published term:
 The OEIS pages were re-read on 2026-12-17: still 16 and 13 terms, keyword "more", no
 "Extended by" line. Not submitted to OEIS (that needs Ryan's yes).
 
+**Literature recheck (2026-12-17): derivable from published data.** OEIS A343398 (to
+n = 20) and A344213 (to n = 16) count the same animals up to rotation and reflection, with
+the last terms by Bert Dobbelaere (June 2025). `burnside.py` converts the fixed counts
+above into those free counts exactly, for every n (data/burnside_full.txt). So these terms
+are new to A378416 and A379178 but not a new enumeration; the match with Dobbelaere's
+independent counts also confirms them.
+
 ## How it was checked
 
 - `uv run python problems/tiling_site_animals/verify.py` (exit 0, about 10 s): the record has
@@ -37,6 +44,16 @@ The OEIS pages were re-read on 2026-12-17: still 16 and 13 terms, keyword "more"
   representatives in 3 ranks:
   - dice N = 20: 557 s + 489 s + 414 s CPU (data/B_dice20_*.txt).
   - kisr N = 16: 1193 s + 1036 s + 1091 s CPU (data/B_kisr16_*.txt).
+- `uv run python problems/tiling_site_animals/burnside.py` (exit 0, about 30 s): Burnside
+  over the 12 point-group elements of p6m. For each rotation, one isometry per class of
+  lattice offsets (1, 3, 4, 3, 1 classes for 60..300 degrees); for each mirror, the offsets
+  that give true reflections (glides fix no finite set). `symmetric_animals.c` counts the
+  animals fixed by each isometry with Redelmeier's algorithm on the orbit graph and keeps a
+  set only if its full preimage is connected, so animals that are symmetric rings around
+  the rotation centre are counted. Mirror-symmetric animals are counted up to translation
+  along the mirror. Every total is divisible by 12, and the quotient equals A343398 a(1..20)
+  and A344213 a(1..16). test_problem.py runs it to n = 11 and checks that a fixed count off
+  by 12 is caught.
 - `uv run python problems/tiling_site_animals/search.py --record` rebuilds result.json from
   the logs in data/; `search.py --run dice 12` compiles both programs and compares them.
 - Not done: no third program for the new terms beyond a(9) / a(7); the agreement of two

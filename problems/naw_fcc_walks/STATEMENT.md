@@ -29,10 +29,26 @@ forbids w_(i+1) - w_(i-1) being a nearest-neighbour vector. a(n) is the number o
   series to 75 steps exist with arXiv:1911.05852, so the honeycomb analogue A336758 is not
   open.) The bcc companion A336906 was extended in this lab by
   problems/naw_bcc_walks.
+  - Literature recheck 2026-12-17 (prompted by a second independent check): OpenAlex
+    abstracts of Torrie–Whittington 1977 and Ishinabe 1990, the two earlier series papers
+    this search missed.
 - **Sources:** OEIS A336907 (read 2026-12-17); arXiv:1703.09340 (read 2026-12-17).
-- **What is known:** a(0..15) on OEIS; no larger terms found anywhere.
+  G. Torrie, S. G. Whittington, J. Phys. A 10 (1977) 1345–1352,
+  doi:10.1088/0305-4470/10/8/013 (abstract read 2026-12-17: 12 fcc terms, 13 bcc terms).
+  T. Ishinabe, "Corrections to scaling for neighbor-avoiding walks", Phys. Rev. A 41 (1990)
+  2919–2923, doi:10.1103/PhysRevA.41.2919 (full text read 2026-12-17, a copy obtained by Ryan
+  through the UT library). Table I gives C_N/12 for the fcc lattice for N = 1..14:
+  1, 11, 47, 317, 2109, 13983, 92371, 608761, 4003587, 26288907, 172383669, 1129095937,
+  7388225207, 48304147983. Times 12, these equal a(1) and a(3..14) here. At N = 2 the
+  printed 11 (12 * 11 = 132, every 2-step self-avoiding walk) differs from a(2) = 84 =
+  12 * 7, which excludes the 4 triangle walks whose ends are neighbours; the R_N column
+  there is consistent with 11, so the table counts N = 2 differently or carries a misprint.
+  N = 3..14 agree exactly, so the definitions match from there on. The paper's other series
+  is for the triangular lattice; it has no bcc series.
+- **What is known:** a(0..15) on OEIS; Ishinabe 1990 is the longest earlier fcc series
+  (14 steps); Torrie–Whittington 1977 had 12.
 - **Verdict:** open as a table extension. This problem adds a(16), counted by two
-  independently written programs.
+  independently written programs; new as far as checked.
 
 ## Target screen
 

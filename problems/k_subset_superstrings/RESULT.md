@@ -49,6 +49,14 @@ and Glock-Joos-Kühn-Osthus (2020) give existence only for n large with no expli
 no published universal cycle for the 6-subsets of a 10-set; as far as our search goes, this
 explicit cycle is new.
 
+**Correction (literature recheck, 2026-12-17): (10,6) existence was already known.** Hurlbert,
+"On universal cycles for k-subsets of an n-set", SIAM J. Discrete Math. 7 (1994) 598-604, credits
+Jackson with finding a universal cycle for (n, k) = (10, 6) by computer, though the cycle itself
+is not printed (read from Ryan's library copy by his Chrome agent; reading as reported). So the
+(10,6) cycle here is an independent explicit construction of a known existence result, not a new
+existence result; it is the first printed (10,6) cycle we found, and m(10,6) = 215 still follows
+from it with a checked witness.
+
 **Optimality rests only on the trivial bound:** a cover of length L has L - k + 1 windows of k
 consecutive symbols and each window covers at most one k-subset, so L >= C(n,k) + k - 1. No other
 result is assumed. (beta, below, equals C(n,k) + k - 1 in all eleven cases, so the table's own

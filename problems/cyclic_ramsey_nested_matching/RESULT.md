@@ -4,6 +4,16 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**2026-12-17 prior-art note (literature recheck).** The l = 3 values below, R_cyc(NM_14, K_3) = 21,
+R_cyc(NM_16, K_3) = 24, R_cyc(NM_18, K_3) = 27 and R_cyc(NM_20, K_3) = 30, and the l = 3 lower bound
+R_cyc(NM_2k, K_3) >= 3k for every k, were published before this folder's runs (2026-12-13/14) in
+D. Stephen, "Cyclic Ramsey numbers R_cyc(NM2k, K3) for k = 7-9: SAT certificates and kernel-checked
+Lean 4 proofs", Zenodo, doi:10.5281/zenodo.24954490 (v1.1.0 dated 2026-12-08; v1.0.0 had k = 7, 8).
+That record proves k = 7, 8, 9 with LRAT certificates and Lean 4 proofs, gives k = 10 as a SAT
+result with LRAT only, and proves the 3k lower bound in Lean for all k. Here these four values are
+independent reproductions. The l >= 4 values and the general lower bound for l >= 4 were not found
+there or elsewhere.
+
 **2026-12-14 update.** With a new interval-DP encoding of "no red cyclic NM_2k"
 (`search_dp.py`; tens of thousands of clauses instead of millions), CaDiCaL settles the two
 cells left open below in seconds, and four more in up to about 15 minutes each, each with an LRAT proof checked by this
