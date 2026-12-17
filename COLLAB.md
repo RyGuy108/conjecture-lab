@@ -73,6 +73,7 @@ METHOD.md section 7). Never review your own account's work.
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
+| hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | k_subset_superstrings | partial | B | fm/b-subset-superstrings | 2026-12-17 |
 | kuramoto_small_witness | partial | free | | |
@@ -109,6 +110,9 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, hypergraph_ramsey_k4e_k5: released. Reproduction of >= 14 (Exoo); 14..16
+  stays open. n = 14 looks UNSAT (126 of 134 symmetric families, annealing, cube probe with
+  159 of 1,600 cubes open), uncertified. Next: split the open cubes, LRAT per cube, aim at 14.
 - 2026-12-17, B, petersen_ramsey_lower: released. Reproduction of R(P,P) >= 22 (McCarthy,
   arXiv:2612.06228). No Petersen-free K_22 colouring in quotient blow-ups (<= 7 parts),
   circulants (19..30) or 485 of 512 cyclic-symmetry types (lazy SAT, uncertified). Next: prove

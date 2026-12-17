@@ -93,6 +93,12 @@ status = "partial"
 claim = "For n <= 10000 (i, j = 1..n): det[i+j square] = 0 exactly for n in {1,2,4,6,7,11,14,15,21} and det[i+j cube] = 0 exactly for 126 n, the largest 176; all other n have det != 0 (mod 2^31-1). Checked by verify.py (Berlekamp-Massey with a Hankel lemma proved in RESULT.md, exact integer kernel vectors). Squares extend the OEIS b-file (n <= 400); cubes: first checked range found. Sun's conjectures (n > 21, n > 176) stay open; C evidence only (unverified) to n <= 200000."
 verify = ["verify.py"]
 
+[problems.hypergraph_ramsey_k4e_k5]
+title = "3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14, 15 or 16"
+status = "open"
+claim = "Reproduction, not new: R(K4^(3)-e, K5^(3); 3) >= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give <= 16) from a 13-point colouring invariant under x -> x+1, x -> 3x on Z_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S_14 (8 timed out), and annealing never below 6 violations at n = 14. The range 14 <= R <= 16 stays open."
+verify = ["verify.py"]
+
 [problems.hypergraph_ramsey_lower]
 title = "Small hypergraph Ramsey numbers: new lower bounds"
 status = "partial"
