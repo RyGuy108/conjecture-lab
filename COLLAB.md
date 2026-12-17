@@ -78,7 +78,7 @@ METHOD.md section 7). Never review your own account's work.
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | open | free | | |
-| q8_c4_free_extremal | open | B | fm/b-q8-c4 | 2026-12-14 |
+| q8_c4_free_extremal | open | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
 | rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
@@ -103,6 +103,9 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, q8_c4_free_extremal: released. arXiv:2611.27284 v2 (1 Dec 2026) claims a
+  computer-assisted proof that ex(Q_8, C_4) = 682, so the 683 target has no solution if it
+  holds. Not checked here (its repo was out of reach). Next, if anyone: check that proof.
 - 2026-12-17, B, turan_four_uniform_small: new problem, T(16,7,4) <= 107 (Sidorenko's table:
   99..108; t = 9, so outside the La Jolla tables). Easy for a seeded local search; 106 was not
   found by local search, large-neighbourhood search with HiGHS, or group-invariant integer
