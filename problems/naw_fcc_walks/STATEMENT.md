@@ -36,13 +36,12 @@ forbids w_(i+1) - w_(i-1) being a nearest-neighbour vector. a(n) is the number o
   G. Torrie, S. G. Whittington, J. Phys. A 10 (1977) 1345–1352,
   doi:10.1088/0305-4470/10/8/013 (abstract read 2026-12-17: 12 fcc terms, 13 bcc terms).
   T. Ishinabe, "Corrections to scaling for neighbor-avoiding walks", Phys. Rev. A 41 (1990)
-  2919–2923, doi:10.1103/PhysRevA.41.2919 (abstract read 2026-12-17: new exact series for the
-  fcc and triangular lattices; the length is not stated; full text paywalled, **not read**).
-- **What is known:** a(0..15) on OEIS; Torrie–Whittington 1977 had 12 fcc terms. Ishinabe
-  1990 may go further; reaching 16 steps in 1990 seems unlikely but is unchecked.
-- **Verdict:** open as a table extension, **pending the Ishinabe check**. This problem adds
-  a(16), counted by two independently written programs. Do not call a(16) new until the
-  length of Ishinabe's fcc series is known.
+  2919–2923, doi:10.1103/PhysRevA.41.2919 (full text read 2026-12-17). Table I lists C_N / 12
+  for the fcc lattice for N = 1..14; all 14 values agree with result.json.
+- **What is known:** a(0..15) on OEIS; a(1..14) in print since Ishinabe 1990, which extended
+  the 12 terms of Torrie–Whittington 1977. No larger terms found anywhere.
+- **Verdict:** open as a table extension. This problem adds a(16), counted by two
+  independently written programs. The Ishinabe check is settled: that series stops at N = 14.
 
 ## Target screen
 
