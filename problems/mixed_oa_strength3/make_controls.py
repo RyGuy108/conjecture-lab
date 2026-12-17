@@ -1,0 +1,70 @@
+"""Regenerate controls/verify/{good,bad}/ from result.json.
+
+Run from the repo root: uv run python problems/mixed_oa_strength3/make_controls.py
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+HERE = Path(__file__).parent
+GOOD, BAD = HERE / "controls/verify/good", HERE / "controls/verify/bad"
+
+
+def main() -> int:
+    arrays = json.loads((HERE / "result.json").read_text())["arrays"]
+    base, new11 = arrays[0], arrays[1]
+    GOOD.mkdir(parents=True, exist_ok=True)
+    BAD.mkdir(parents=True, exist_ok=True)
+
+    def dump(folder: Path, name: str, entries: list) -> None:
+        (folder / name).write_text(json.dumps({"arrays": entries}, separators=(",", ":")) + "\n")
+
+    dump(GOOD, "oa80_5_2x10_reproduction.json", [base])
+    dump(GOOD, "oa80_5_2x11.json", [new11])
+    # a smaller good array: OA(16; 2^4 ...) is not mixed; use three blocks of the regular
+    # OA(8; 2^4; 3) (columns v = 1, 2, 4, 7 of F_2^3, no lines), giving OA(24; 3 * 2^4; 3)
+    small = []
+    for b in range(3):
+        for u in range(8):
+            small.append([b] + [bin(u & v).count("1") & 1 for v in (1, 2, 4, 7)])
+    dump(GOOD, "oa24_3_2x4.json", [{"N": 24, "levels": [3, 2, 2, 2, 2], "best_known": 4,
+                                     "reproduction": True, "array": small}])
+
+    def bad(name: str, f) -> None:
+        e = copy.deepcopy(base)
+        out = f(e)
+        dump(BAD, name, out if isinstance(out, list) else [e])
+
+    bad("one_bit_flipped.json", lambda e: e["array"][17].__setitem__(3, 1 - e["array"][17][3]))
+    bad("two_rows_swapped_between_blocks.json",
+        lambda e: e["array"].__setitem__(5, [1] + e["array"][5][1:]) or e["array"].__setitem__(20, [0] + e["array"][20][1:]))
+    bad("no_reproduction_flag.json", lambda e: e.pop("reproduction"))
+    bad("below_best_known.json", lambda e: [{**e, "levels": e["levels"][:-1], "array": [r[:-1] for r in e["array"]]}])
+    bad("best_known_inflated.json", lambda e: e.__setitem__("best_known", 11))
+    bad("last_row_missing.json", lambda e: e.__setitem__("array", e["array"][:-1]))
+    bad("binary_entry_2.json", lambda e: e["array"][0].__setitem__(4, 2))
+    bad("float_entry.json", lambda e: e["array"][0].__setitem__(4, float(e["array"][0][4])))
+    bad("five_level_read_as_four.json", lambda e: e["levels"].__setitem__(0, 4))
+    bad("duplicated_column.json", lambda e: [{**e, "levels": e["levels"] + [2], "array": [r + [r[1]] for r in e["array"]]}])
+    bad("good_then_bad.json", lambda e: [copy.deepcopy(base), {**e, "reproduction": None}])
+
+    def bad11(name: str, f) -> None:
+        e = copy.deepcopy(new11)
+        f(e)
+        dump(BAD, name, [e])
+
+    bad11("a11_one_bit_flipped.json", lambda e: e["array"][63].__setitem__(9, 1 - e["array"][63][9]))
+    # complement one column inside block 3 only (rows 48..63): still strength 2, breaks strength 3
+    bad11("a11_column_negated_in_one_block.json",
+          lambda e: [r.__setitem__(1, 1 - r[1]) for r in e["array"][48:64]])
+    bad11("a11_best_known_claimed_11.json", lambda e: e.__setitem__("best_known", 11))
+    bad11("a11_block_label_swapped.json",
+          lambda e: e["array"][0].__setitem__(0, 1) or e["array"][16].__setitem__(0, 0))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

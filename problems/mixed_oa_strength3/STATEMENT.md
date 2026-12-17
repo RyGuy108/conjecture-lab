@@ -1,0 +1,131 @@
+# Strength-3 mixed orthogonal arrays at 72, 80 and 96 runs: more two-level factors
+
+- **Field:** math (combinatorial design theory)
+- **Source:** A. E. Brouwer, "Small mixed fractional factorial designs of strength 3",
+  https://aeb.win.tue.nl/codes/oa/3oa-2.html (2003); E. Murray and M. M. Nguyen,
+  "Enumeration of strength 3 mixed orthogonal arrays", preprint (2006), Table 4,
+  https://talus.maths.usyd.edu.au/u/pubs/publist/preprints/2008/murray-14.pdf
+- **Added:** 2026-12-17
+
+## Statement
+
+An orthogonal array OA(N; s_1 · s_2 ··· s_k; 3) is an N × k array whose column c has entries
+in {0, ..., s_c − 1} such that for every set of three columns, every one of the
+s_i s_j s_l combinations of levels occurs in exactly N / (s_i s_j s_l) rows. Write
+g · 2^a for one g-level factor and a two-level factors.
+
+For each of the following families, let a_max be the largest a for which an array exists:
+
+| Family | best known a (before this record) | upper bound |
+|---|---|---|
+| OA(80; 5 · 2^a; 3) | 10 (Pang, Wang, Lin and Liu 2021) | 15 |
+| OA(96; 3 · 2^a; 3) | 16 (Murray–Nguyen 2006; Brouwer's page) | 31 |
+| OA(72; 3 · 2^a; 3) | 12 (Murray–Nguyen 2006) | 23 |
+| OA(96; 6 · 4 · 2^a; 3) | 8 | 12 |
+| OA(96; 4 · 3 · 2^a; 3) | 9 | 21 |
+| OA(96; 4 · 4 · 3 · 2^a; 3) | 7 | 18 |
+| OA(96; 6 · 4 · 4 · 2^a; 3) | 6 | 9 |
+
+**Target (one row at a time):** an explicit array with more two-level factors than the
+best known value in the row, or a proof that the best known value is a_max. The upper bounds
+are Murray–Nguyen's; for the g · 2^a rows they are the Rao bound for the two-level part of
+one block of N / g runs, which must be an OA(N / g; 2^a; 2).
+
+## Literature check
+
+- **Searches (2026-12-17):**
+  - Brouwer's strength-3 pages 3oa.html, 3oa-1.html, 3oa-2.html (stored copy of
+    2026-12-04, read through a fetch tool): rows `80 5 2a ?`, `96 3 2a ?`, `72 3 2a ?`, and
+    "There exists an example with a = 16, b = 1" for 96 runs, 3 · 2^a. Pages dated 2003.
+  - Murray–Nguyen preprint Tables 4 and 5 (opened): 80: 5 · 2^a, a ≤ 9 found by
+    backtrack, upper bound 15, "a = 10 ?"; 96: 3 · 2^a, a ≤ 16 by juxtaposition, upper
+    bound 31, "a = 17 ?"; 72: 3 · 2^a, a ≤ 12, upper 23, "a = 13 ?".
+  - Eendebak and Schoen's complete-enumeration pages, https://www.pietereendebak.nl/oapage/
+    (opened): no 80-run 5 · 2^a or 72-run 3 · 2^a series; 96-run 3 · 2^a counted only to
+    a = 4. They settle the nearby row OA(80; 5 · 4 · 2^a; 3) (maximum a = 6) and, by our
+    reading of the series' indexing, OA(72; 3^2 · 2^a; 3) (maximum a = 12).
+  - WebSearch "mixed orthogonal arrays" strength 3 "OA(80" / "OA(96" and related terms;
+    "Niu Chen Gao Pang strength 3 mixed orthogonal arrays": found Pang, Wang, Lin and Liu
+    2021 (below), Chen–Niu–Shi arXiv:2312.12234, the review arXiv:2505.15032, and
+    Niu–Chen–Gao–Pang, Discrete Math. 348 (2025) 114264 (abstract only).
+  - Kuhfeld's SAS catalogue ts723b (strength 2 only), Sloane's OA library (mixed arrays
+    strength 2 only), DoE.base documentation.
+  - GitHub repository and code search ("mixed orthogonal array strength 3", "orthogonal
+    array strength 3", "OA(80", "OA(96", 2026) and web search for Zenodo records: nothing on
+    these families.
+- **Sources:**
+  - A. E. Brouwer, tables cited above (read 2026-12-17 through a fetch tool).
+  - E. Murray, M. M. Nguyen, "Enumeration of strength 3 mixed orthogonal arrays",
+    University of Sydney preprint, 2006 (opened 2026-12-17).
+  - S. Pang, J. Wang, D. K. J. Lin, M.-Q. Liu, "Construction of mixed orthogonal arrays with
+    high strength", Ann. Statist. 49(5) (2021) 2870–2884; author copy at
+    https://www.stat.purdue.edu/~dkjlin/documents/publications/2021/ (file "Finial
+    version.pdf"; opened 2026-12-17 through a fetch tool): Tables 1–2 list
+    OA(80, 2^10 5^1, 3) as new (built from OA(40, 2^6 5^1, 3) by their Theorem 3.2) and a
+    family OA(16p; 2^10 p^1; 3); no 96-run array with a single 3-level factor.
+  - M. M. Nguyen, "Some new constructions of strength 3 mixed orthogonal arrays", J. Statist.
+    Plann. Inference 138 (2008) 220–233, doi:10.1016/j.jspi.2007.05.010 (abstract and
+    introduction only; the arrays it names are 96: 6·4²·2⁵, 80: 5·4·2⁶, 96: 4²·2²⁰).
+  - G. Chen, X. Niu, C. Shi, "New results on large sets of orthogonal arrays and orthogonal
+    arrays", arXiv:2312.12234 (opened): LOA(80, 5^1 2^9, 3).
+  - C. D. Lin, J. Stufken, "Orthogonal arrays: a review", arXiv:2505.15032 (opened): nothing
+    on these rows.
+  - A. E. Brouwer, A. M. Cohen, M. V. M. Nguyen, "Orthogonal arrays of strength 3 and small
+    run sizes", J. Statist. Plann. Inference 136 (2006): N ≤ 64 only (preprint opened).
+- **What is known:** the best values in the table above. 80: 5 · 2^10 is due to Pang et al.
+  (2021); the 2003 and 2006 tables still show 9. Simple constructions (stacking g strength-3
+  blocks, juxtaposition, foldover) stop exactly at the best known 96- and 72-run values.
+  Not checked: Table 2 of Niu–Chen–Gao–Pang 2025 (paywalled), the full text of Nguyen 2008,
+  and the Hedayat–Sloane–Stufken book tables.
+- **Verdict:** open rows. A result is new only if it beats the value in the table above and
+  survives a re-check of the unread sources; reproductions are recorded as such.
+- **Re-check before the status change to partial (2026-12-17, for OA(80; 5 · 2^11; 3)):**
+  - Pang, Wang, Lin and Liu 2021 again (author copy, through a fetch tool): Table 2 is headed
+    "Selective newly constructed OAs of strength t ≥ 5, tight OAs and OAs with the largest
+    possible numbers of factors", and its right-hand column lists the family
+    OA(2^(n+3) p; 2^(2+2^(n+2)) p; 3), which for n = 1, p = 5 is OA(80; 2^10 5; 3). The text
+    states no bound, search or proof behind "largest possible" for this family (it defines
+    only the Rao bound, for tight arrays), and Supplement Table S4 was not read. The array in
+    result.json has 11 two-level factors, so 10 is not the maximum for p = 5.
+  - Brouwer's 3oa-2.html (row `80 5 2a ?`) and Murray–Nguyen Table 4 (upper bound 15,
+    "a = 10 ?") again: open, no nonexistence claim.
+  - Eendebak's series pages (oapackage/series.html and oapage): the only strength-3 80-run
+    mixed series is 5 · 4 · 2^a; no 5 · 2^a series.
+  - Chen–Niu–Shi arXiv:2312.12234 Table 3: LOA(80; 5^1 2^9; 3) only.
+  - Niu–Chen–Gao–Pang, Discrete Math. 348 (2025) 114264: abstract, headings and
+    keywords only (ScienceDirect page); its constructions are juxtaposition, generator
+    matrices over Galois fields and mixed difference matrices; Tables 1–3 not visible.
+    Zhang–Pang–Chen, Discrete Math. 2022 (augmented difference schemes): not readable.
+  - WebSearch for "OA(80" with "2^11", "2^11 5^1", "5^1 2^11" and strength 3; the review
+    arXiv:2505.15032; arXiv:2603.18568; Sartono–Goos–Schoen's catalogue (80 runs: 5 · 4 · 2^a
+    only); GitHub and Zenodo searches: no array with a ≥ 11 and no proof that a ≤ 10.
+  - Verdict: new as far as these sources show. Still unread: the tables of the 2025 and
+    2022 Discrete Mathematics papers, Pang et al.'s supplement, and the Hedayat–Sloane–Stufken
+    book tables.
+
+## Target screen
+
+- **Why this target:** small finite existence questions in a classical table, with a trivial
+  exact check, and no AI-agent activity found in 2026 (unlike codetables.de, covering
+  designs or constant-weight codes).
+- **Best known and the gap:** see the table (before this record): 80: 5 · 2^a had 11..15 open
+  (now 12..15, see RESULT.md), 96: 3 · 2^a has
+  17..31 open, 72: 3 · 2^a has 13..23 open.
+- **What would count:** an explicit array beating a row, or a proof that a row's best known
+  value is maximal. Partial: an exact reproduction of a best known value by a new method,
+  and nonexistence within a stated restricted class (for example arrays whose blocks are
+  regular designs), recorded as exactly that.
+- **First attack:** split the array by the g-level factor into g blocks of N / g runs. Each
+  block's two-level part is an OA(N / g; 2^a; 2); the union must be an OA(N; 2^a; 3), i.e.
+  for every triple of two-level columns the ±1 triple products must sum to 0 over all rows.
+  When N / g = 2^m, take every block to be a regular design (columns are signed nonzero
+  vectors of F_2^m); a triple then contributes ±2^m in a block exactly when its three
+  vectors sum to 0, and the condition becomes a small SAT problem (search.py).
+
+## Plan
+
+search.py encodes the regular-block problem in SAT (PySAT, CaDiCaL), records the block data
+in blocks.json and expands it to explicit arrays in result.json. verify.py re-checks every
+recorded array by brute-force counting of all level combinations over every triple of
+columns (no shared code with the search, integers only), and that its number of two-level
+factors beats the recorded best known value (or equals it, for reproductions).

@@ -61,6 +61,7 @@ METHOD.md section 7). Never review your own account's work.
 | a113257_no_square | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
 | bb6_holdouts | open | free | | |
+| bh_ramsey_small | partial | A | fm/a-bh-ramsey | 2026-12-17 |
 | cage_degree6_girth9_10 | partial | A | fm/a-cage-weak-schur | 2026-12-16 |
 | constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
@@ -68,13 +69,16 @@ METHOD.md section 7). Never review your own account's work.
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
-| generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
+| halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
+| k_subset_superstrings | partial | B | fm/b-subset-superstrings | 2026-12-17 |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
+| mixed_oa_strength3 | partial | B | fm/b-mixed-oa3 | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
+| ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | open | free | | |
 | q8_c4_free_extremal | open | B | fm/b-q8-c4 | 2026-12-14 |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
@@ -83,14 +87,16 @@ METHOD.md section 7). Never review your own account's work.
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
-| small_arithmetic_circuits | open | free | | |
+| small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
 | three_body_orbit_proofs | open | free | | |
+| tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | turan_3graphs_flag | open | free | | |
+| turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
 | van_der_waerden_lower | partial | B | fm/b-vdw-lower | 2026-12-13 |
 | weak_schur_lower | partial | A | fm/a-cage-weak-schur | 2026-12-16 |
@@ -100,10 +106,17 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
-- 2026-12-17, B, generalized_schur_four_colour: released. Reproduction only: 137, 175, 101,
-  143 match Ahmed-Boza-Revuelta-Sanz (XIII EAMD 2023), found after the runs; 135 for
-  (3,4,4,4) not yet matched to their table. Next, if anyone: re-check the LRAT proofs with
-  drat-trim, and read that paper's (2,3,b,c) rows before calling anything new.
+- 2026-12-17, B, turan_four_uniform_small: new problem, T(16,7,4) <= 107 (Sidorenko's table:
+  99..108; t = 9, so outside the La Jolla tables). Easy for a seeded local search; 106 was not
+  found by local search, large-neighbourhood search with HiGHS, or group-invariant integer
+  programs (Z_2^4-invariant optimum is exactly 108). Next: other groups, or T(n,6,4) and
+  T(17,7,4)-type cells of the same table.
+- 2026-12-17, B, ordered_ramsey_five_vertex: new problem, rows 5 and 6 of Table 7 of
+  arXiv:2511.04364. R_ord(G5) = 19 (was 19..30): K_19 CNF UNSAT, LRAT proof (407 MB, kept
+  outside the repo, prove_unsat.py rebuilds it byte for byte) checked by drat-trim lrat-check
+  and the folder's two checkers. R_ord(G6) >= 26 (was 24..33) from a K_25 colouring. Row 6 at
+  n = 26: seeded CaDiCaL runs gave no answer in about 15 CPU-minutes. Next: cube-and-conquer
+  on row 6 at n = 26, or flag algebras for its upper bound 33.
 - 2026-12-16, A, cage_degree6_girth9_10 and weak_schur_lower: new problems. n(6,9) <= 3960 and
   n(6,10) <= 6480 by Cayley graphs (both cells "?" in arXiv:2511.07247 Table 2); WS(7) >= 2154,
   WS(8) >= 7002, WS(9) >= 22620 as corollaries of S(6) >= 538. Screened and not beaten:
@@ -112,6 +125,11 @@ problem's RESULT.md and sessions/.
   Unworked ideas: regular-induced-subgraph Ramsey N >= 7 (arXiv:2604.08215, 2612.14762),
   dihedral Ramsey cells (arXiv:2607.06817), R(K3,K14-e). Crowded, skip: degree-diameter,
   snake-in-the-box, Zarankiewicz, R(3,k)/R(4,k)/R(5,k), S(6..9), W(r;3).
+- 2026-12-13, B, small_arithmetic_circuits: XAIG SORT_12 <= 57, SORT_16 <= 81, MAJ_13 <= 41
+  (published 58, 82, 45), by windowed SAT re-synthesis with don't-cares (search.py). MAJ_13
+  <= 42 already follows from the published MAJ_15 by fixing two inputs (restrict.py). No gain
+  on SUM_11..16, MAJ_11, MAJ_15, SORT_13..15 (about 5 CPU-hours). Still claimed by B. Next:
+  larger windows or many seeds from the new circuits.
 - 2026-12-13, B, rado_three_colour_ax_ay_bz: new problem, Conjecture 1.2 of arXiv:2505.12085
   (ax + ay = bz, R3 = a³b) at the pairs missing from its Table 2. R3(15, b) = 15³b for b = 26,
   28, 29: explicit colourings (verify.py) plus subset SAT with LRAT proofs checked by our own
