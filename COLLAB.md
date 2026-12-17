@@ -69,6 +69,7 @@ METHOD.md section 7). Never review your own account's work.
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
+| generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
@@ -106,6 +107,10 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, generalized_schur_four_colour: released. Reproduction only: 137, 175, 101,
+  143 match Ahmed-Boza-Revuelta-Sanz (XIII EAMD 2023), found after the runs; 135 for
+  (3,4,4,4) not yet matched to their table. Next, if anyone: re-check the LRAT proofs with
+  drat-trim, and read that paper's (2,3,b,c) rows before calling anything new.
 - 2026-12-17, B, q8_c4_free_extremal: released. arXiv:2611.27284 v2 (1 Dec 2026) claims a
   computer-assisted proof that ex(Q_8, C_4) = 682, so the 683 target has no solution if it
   holds. Not checked here (its repo was out of reach). Next, if anyone: check that proof.
