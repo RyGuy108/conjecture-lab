@@ -24,6 +24,10 @@ verify = ["verify.py"]
 title = "Busy beaver BB(6): deciding holdout machines"
 status = "open"
 
+[problems.bh_ramsey_small]
+title = "Small B_h-Ramsey numbers BR_3(k) and BR_4(k)"
+status = "open"
+
 [problems.cage_degree6_girth9_10]
 title = "Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10"
 status = "partial"
