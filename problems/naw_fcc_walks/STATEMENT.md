@@ -1,0 +1,50 @@
+# Neighbour-avoiding self-avoiding walks on the fcc lattice (OEIS A336907)
+
+- **Field:** math (enumerative combinatorics, lattice statistics)
+- **Source:** OEIS A336907 (S. A. Irvine, Aug 2020), keyword "more"
+- **Added:** 2026-12-17
+
+## Statement
+
+The face-centred cubic lattice is {(x, y, z) in Z^3 : x + y + z even} with nearest
+neighbours at the 12 vectors obtained by permuting (±1, ±1, 0). An n-step neighbour-avoiding
+walk is a sequence w_0 = 0, w_1, ..., w_n of lattice points with w_i, w_(i+1) nearest
+neighbours, all w_i distinct, and w_i, w_j not nearest neighbours whenever |i - j| > 1
+("no non-contiguous adjacencies"). Because the fcc lattice has triangles, this already
+forbids w_(i+1) - w_(i-1) being a nearest-neighbour vector. a(n) is the number of such walks
+(OEIS A336907, offset 0). The task is to extend the table beyond a(15). No Lean challenge.
+
+## Literature check
+
+- **Searches (2026-12-17):** OEIS A336907 page (opened: data a(0..15), S. A. Irvine 2020,
+  keyword "more", no "Extended by" line, no references; cross-references A001336, A174319,
+  A336906); web search '"neighbour-avoiding" OR "neighbor-avoiding" self-avoiding walks
+  face-centred cubic lattice enumeration series' (found only ordinary SAW enumerations on
+  bcc/fcc: Schram–Barkema–Bisseling arXiv:1703.09340, opened and confirmed to count ordinary
+  SAWs only, and older fcc SAW series); GitHub code search for "A336907" (only Irvine's
+  joeis implementation, archmageirvine/joeis, plus unrelated hits) and for "3786953782764"
+  (a(15), no hits); extended web search for interacting-SAW enumerations resolved by number
+  of contacts on bcc/fcc (a neighbour-avoiding walk is a walk with zero contacts): found only
+  ordinary SAW enumerations. (Contrast: on the honeycomb lattice, contact-resolved ISAW
+  series to 75 steps exist with arXiv:1911.05852, so the honeycomb analogue A336758 is not
+  open.) The bcc companion A336906 was extended in this lab by
+  problems/naw_bcc_walks.
+- **Sources:** OEIS A336907 (read 2026-12-17); arXiv:1703.09340 (read 2026-12-17).
+- **What is known:** a(0..15) on OEIS; no larger terms found anywhere.
+- **Verdict:** open as a table extension. This problem adds a(16), counted by two
+  independently written programs.
+
+## Target screen
+
+- **Why this target:** OEIS sequence marked "more", untouched since 2020, cheap exact
+  counting (hours of CPU), easy to cross-check; same method as the bcc case.
+- **Best known and the gap:** a(0..15) known; a(16) onward unknown.
+- **What would count:** new terms confirmed by two independent programs that both
+  reproduce all published terms.
+- **First attack:** depth-first enumeration with symmetry reduction, split over cores.
+
+## Plan
+
+Two programs with different coordinates, adjacency bookkeeping and symmetry reduction (see
+search.py). verify.py checks agreement and the OEIS terms and recounts a(0..7) by a third,
+plain Python search over all 12 first steps with no symmetry.
