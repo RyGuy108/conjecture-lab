@@ -1,0 +1,13 @@
+{
+ "entries": [
+  {
+   "n": 8,
+   "k": 5,
+   "length": 60,
+   "relation": "equals_trivial_bound",
+   "cover": "756204713265471063451203751264731560237456017254031264037569",
+   "table_incumbent": 65,
+   "beta": 60
+  }
+ ]
+}
