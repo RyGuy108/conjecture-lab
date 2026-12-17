@@ -12,9 +12,9 @@
 
 A spherical t-design on S^2 is a finite set X of points on the unit sphere such that the
 average over X of every polynomial of degree at most t equals its average over S^2.
-For t = 8, 10, 12, 14, 16, prove that a spherical t-design with
-N = 36, 60, 84, 108, 144 points exists (the smallest sizes known numerically: Hardin-Sloane
-1996 for t <= 12, Gräf's table for t <= 16). Also t = 17, N = 156 (the size in Gräf's table;
+For t = 8, 10, 12, 14, 16, 18, prove that a spherical t-design with
+N = 36, 60, 84, 108, 144, 180 points exists (the smallest sizes known numerically: Hardin-Sloane
+1996 for t <= 12, their library and Gräf's table for t <= 18). Also t = 17, N = 156 (the size in Gräf's table;
 already proved by others, see below).
 
 Each design proved here is a union of k orbits of size 12 of the chiral tetrahedral rotation
@@ -37,7 +37,8 @@ N = 12k.
     12 are 36, 60, 70, 84, marked as found numerically only (their status "V3"); their
     library goes on to the 240-point 21-design.
   - Gräf, table of spherical designs on S^2 (TU Chemnitz), read 2026-12-17: numerical
-    designs with group labels, t = 8 36 T, 10 60 T, 12 84 T, 14 108 T, 16 144 T, 17 156 T.
+    designs with group labels, t = 8 36 T, 10 60 T, 12 84 T, 14 108 T, 16 144 T, 17 156 T,
+    18 180 T.
   - Chen, Frommer, Lang, "Computational existence proofs for spherical t-designs",
     Numer. Math. 117 (2011) (ResearchGate copy listed; content as cited by the survey):
     interval-arithmetic proofs with N = (t+1)^2.
@@ -45,7 +46,7 @@ N = 12k.
     N = (t+1)^2 for t <= 100 (Chen-Frommer-Lang and successors); smaller sizes numerical only.
   - dmytrozahor/spherical-designs-certified (GitHub, last push 2026-12-08), README read
     2026-12-17: certified designs for 2 <= t <= 45 with N = ceil((t+1)^2/2) + 1 for even
-    t != 4, i.e. 42, 62, 86, 114, 146 for t = 8..16, and antipodal designs for odd t
+    t != 4, i.e. 42, 62, 86, 114, 146, 182 for t = 8..18, and antipodal designs for odd t
     (156 points at t = 17). Matches Hardin-Sloane only at t = 6, 11, 13. No tetrahedral
     symmetry used.
   - jblack874/32---Spherical-designs (GitHub, 2026-11-23), README read 2026-12-17: certified
@@ -56,9 +57,9 @@ N = 12k.
     existence proof at record size for some t >= 14 as an open item.
 - **What is known:** below the sizes above, nothing is proved; at these sizes, designs are
   known only numerically (Hardin-Sloane, Gräf, Womersley). The smallest proved sizes for
-  t = 8, 10, 12, 14, 16 were 42, 62, 86, 114, 146 (dmytrozahor, Dec 2026). For t = 17,
+  t = 8, 10, 12, 14, 16, 18 were 42, 62, 86, 114, 146, 182 (dmytrozahor, Dec 2026). For t = 17,
   156 is already proved (dmytrozahor, antipodal).
-- **Verdict:** open for t = 8, 10, 12, 14, 16 at N = 36, 60, 84, 108, 144, as far as these
+- **Verdict:** open for t = 8, 10, 12, 14, 16, 18 at N = 36, 60, 84, 108, 144, 180, as far as these
   searches found. This problem adds proofs at those sizes (new, if nothing was missed), and
   an independent proof at t = 17, N = 156 (not new). Nothing here shows these sizes are
   minimal.
@@ -67,7 +68,8 @@ N = 12k.
 
 - **Why this target:** the numerically best sizes have been unproved since 1996; closing
   the gap between proved and numerical sizes is a named open item (survey, V3R1T4S).
-- **Best known and the gap:** proved 42, 62, 86, 114, 146; numerical 36, 60, 84, 108, 144.
+- **Best known and the gap:** proved 42, 62, 86, 114, 146, 182; numerical 36, 60, 84, 108, 144,
+  180.
 - **What would count:** an existence proof at any of these sizes; also any certified design
   smaller than the previous proved size.
 - **First attack:** impose T symmetry. By Sobolev's theorem the design equations reduce to
@@ -85,6 +87,6 @@ N = 12k.
 Cartesian coordinates with the sphere equations added (3k unknowns), exact rational residual,
 integer fixed-point interval Jacobian, a check by exact trace counts that the invariant
 products span all T-invariant polynomials of each degree, and an exact distinctness check of
-the 12k points. Lean is not used. Next targets: t >= 18 (the solver stalls there; the
-Jacobian is close to singular) and the octahedral and icosahedral cases t = 15 (120 points,
+the 12k points. Lean is not used. Next targets: t >= 20 (random starts mostly end at local
+minima of the residual) and the octahedral and icosahedral cases t = 15 (120 points,
 group O) and t = 29 (432 points, group I).

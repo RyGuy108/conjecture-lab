@@ -10,7 +10,7 @@ import pytest
 from problems.tetrahedral_spherical_designs import search, verify
 
 HERE = Path(__file__).parent
-EXPECTED = {8: 36, 10: 60, 12: 84, 14: 108, 16: 144, 17: 156}
+EXPECTED = {8: 36, 10: 60, 12: 84, 14: 108, 16: 144, 17: 156, 18: 180}
 
 
 def test_certificates_present() -> None:

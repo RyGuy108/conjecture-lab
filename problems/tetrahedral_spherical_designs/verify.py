@@ -27,7 +27,8 @@ What is proved, for each certificate:
    2 * sqrt(3) * rho < sqrt(d0), so the exact solution also has 12k distinct points.
 By Sobolev's theorem (a T-invariant point set integrates every polynomial of degree <= t
 exactly iff it does so for the T-invariant ones), the exact solution is a spherical t-design
-with N = 12k points. Exact and interval arithmetic only; floats are used only to choose Y.
+with N = 12k points. Exact and interval arithmetic only (Y comes from an exact rational
+inverse of the midpoint Jacobian, rounded to integers / 2^60); no floating point.
 """
 
 from __future__ import annotations
@@ -38,10 +39,8 @@ from fractions import Fraction
 from math import prod
 from pathlib import Path
 
-import numpy as np
-
 HERE = Path(__file__).parent
-CERT_DIR = HERE / "certificates"
+CERT_DIR = HERE.joinpath("certificates")
 RHO_LOG2 = 80
 PREC = 600
 PRIME = 2_147_483_647
@@ -249,6 +248,24 @@ def qvalue(p: tuple, b: int, c: int, e: int):
     return v
 
 
+def rational_inverse(m: list[list[Fraction]]) -> list[list[Fraction]]:
+    """Exact inverse by Gauss-Jordan elimination over the rationals (ZeroDivisionError if singular)."""
+    n = len(m)
+    a = [[*row, *(Fraction(int(i == j)) for j in range(n))] for i, row in enumerate(m)]
+    for col in range(n):
+        piv = max(range(col, n), key=lambda r: abs(a[r][col]))
+        if a[piv][col] == 0:
+            raise ZeroDivisionError("singular Jacobian")
+        a[col], a[piv] = a[piv], a[col]
+        inv_p = Fraction(1) * Fraction(a[col][col].denominator, a[col][col].numerator)
+        a[col] = [x * inv_p for x in a[col]]
+        for r in range(n):
+            if r != col and a[r][col]:
+                f = a[r][col]
+                a[r] = [x - f * y for x, y in zip(a[r], a[col])]
+    return [row[n:] for row in a]
+
+
 def check_certificate(cert: dict) -> str | None:
     t, k = cert["t"], cert["k"]
     ints = [t, k, cert["N"], cert["den_log2"], *cert["uv_num"]]
@@ -270,7 +287,8 @@ def check_certificate(cert: dict) -> str | None:
     for i in range(k):
         u, v = uv[2 * i], uv[2 * i + 1]
         d = 1 + u * u + v * v
-        pts.append((2 * u / d, 2 * v / d, (1 - u * u - v * v) / d))
+        inv_d = Fraction(d.denominator, d.numerator)
+        pts.append((2 * u * inv_d, 2 * v * inv_d, (1 - u * u - v * v) * inv_d))
     mus = [sphere_mean(product_poly(0, b, c, e)) for b, c, e in ex]
     n = 3 * k
     # exact F at the centre
@@ -283,22 +301,24 @@ def check_certificate(cert: dict) -> str | None:
     # interval Jacobian on the box
     rho = Fraction(1, 1 << RHO_LOG2)
     jb = [[IV(0, 0)] * n for _ in range(n)]
-    jc = np.zeros((n, n))
+    jc = [[Fraction(0)] * n for _ in range(n)]
     for i, p in enumerate(pts):
         box = [IV.of(p[r] - rho) for r in range(3)]
         box = [IV(box[r].lo, IV.of(p[r] + rho).hi) for r in range(3)]
         for j, g in enumerate(gradients(*box, ex)):
             for r in range(3):
                 jb[j][3 * i + r] = g[r]
-                jc[j, 3 * i + r] = float(Fraction(g[r].lo + g[r].hi, 2 << PREC))
+                jc[j][3 * i + r] = Fraction(
+                    (g[r].lo + g[r].hi) >> (PREC - 127), 1 << 128
+                )
         for r in range(3):
             jb[2 * k + i][3 * i + r] = IV.of(2 * p[r] - 2 * rho) + IV(
                 0, IV.of(4 * rho).hi
             )
-            jc[2 * k + i, 3 * i + r] = float(2 * p[r])
-    y_float = np.linalg.inv(jc)
+            jc[2 * k + i][3 * i + r] = 2 * p[r]
+    y_exact = rational_inverse(jc)
     scale = 1 << 60
-    y_int = [[round(float(y_float[a, b]) * scale) for b in range(n)] for a in range(n)]
+    y_int = [[(y.numerator * scale) // y.denominator for y in row] for row in y_exact]
     one = 1 << PREC
     for a in range(n):
         yf = sum(Fraction(y_int[a][b], scale) * fc[b] for b in range(n))
@@ -317,7 +337,7 @@ def check_certificate(cert: dict) -> str | None:
             row_mag += max(abs(m_lo), abs(m_hi))
         bound = abs(yf) + rho * Fraction(row_mag, scale << PREC)
         if bound >= rho:
-            return f"t={t}: Krawczyk test fails in row {a} ({float(bound / rho):.3g} * rho)"
+            return f"t={t}: Krawczyk test fails in row {a} (bound is {(bound * 100) // rho}% of rho)"
     # distinct points
     allpts = [
         (s[0] * p[perm[0]], s[1] * p[perm[1]], s[2] * p[perm[2]])
@@ -329,7 +349,7 @@ def check_certificate(cert: dict) -> str | None:
         for i in range(len(allpts))
         for j in range(i)
     )
-    if not (12 * rho * rho < d0 / 4 and d0 > 0):  # (2*sqrt(3)*rho)^2 < d0 with margin
+    if not (48 * rho * rho < d0 and d0 > 0):  # (2*sqrt(3)*rho)^2 < d0 with margin
         return f"t={t}: points not separated"
     return None
 
@@ -350,7 +370,6 @@ def main(argv: list[str] | None = None) -> int:
             KeyError,
             TypeError,
             ZeroDivisionError,
-            np.linalg.LinAlgError,
         ) as e:
             err = f"cannot check {path}: {e!r}"
         if err:

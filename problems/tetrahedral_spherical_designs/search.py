@@ -284,7 +284,6 @@ def main(argv: list[str] | None = None) -> int:
             except ZeroDivisionError:
                 cert = None
             if cert:
-                cert["min_distance_approx"] = round(float(D.min()), 6)
                 (HERE / "certificates" / f"T{t:02d}.json").write_text(
                     json.dumps(cert) + "\n"
                 )
