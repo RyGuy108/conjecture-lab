@@ -153,7 +153,9 @@ verify = ["verify.py", "verify_unsat.py"]
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
-status = "open"
+status = "partial"
+claim = "Reproduction, not a record: p_c(site, Z^2) <= 0.64614 (= 32307/50000) by Wierman's substitution method on 4x4 tiles in two stages, LG at 0.50001 -> H at 0.5754 -> S at 0.64614 (LG = line graph of Z^2, p_c = 1/2), every partition law and the coupling checked in exact integers by verify.py from a flow certificate. Below the peer-reviewed 0.666894 (Wierman-Oberly 2024); same chain as the unreviewed AI-generated hexagon:2611.00065v1 (0.6463; its counts and 2x2 calibration reproduced here); not better than later unreviewed AI-agent claims (0.6275, hexagon:2612.00400v2; Lean-checked 0.6198, dsnsgithub/percolation-lean). No lower bound obtained (published 0.556, van den Berg-Ermakov 1996). Not reviewed."
+verify = ["verify.py"]
 
 [problems.petersen_ramsey_lower]
 title = "Ramsey number of the Petersen graph: lower bound R(P,P) >= 23?"
