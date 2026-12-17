@@ -75,6 +75,10 @@ title = "Smallest 4-chromatic graph of girth 6"
 status = "open"
 verify = ["verify.py"]
 
+[problems.halving_lines_lower]
+title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
+status = "open"
+
 [problems.hankel_square_cube_det]
 title = "Nonzero determinants of square-sum and cube-sum 0/1 Hankel matrices (A228624), finite check"
 status = "partial"
