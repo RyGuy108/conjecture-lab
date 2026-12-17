@@ -76,6 +76,12 @@ status = "partial"
 claim = "No holdout decided. Lemma for [14/15, 1/66, 9/2, 121/3, 5/7, 10/11]: the macro map S(n,e) = 2*5^n*11^e -> S(n+1, f(n,e)) is given as 15 parametric cases with exact rule traces and step counts, each checked for all parameter values by verify.py, which also checks that the cases cover all (n,e) (29-leaf split tree), that halting is exactly the line 3e = n+2, and the invariant e = n(n+2) mod 7; only the loop induction step is argued in prose (RESULT.md). No residue-class set mod M <= 1000 rules out halting. Exact iteration: no halt within 628,669,494 steps. Awaiting review."
 verify = ["verify.py"]
 
+[problems.generalized_schur_four_colour]
+title = "Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)"
+status = "partial"
+claim = "Reproduction, not new: every value here was already published by Ahmed, Boza, Revuelta and Sanz, 'Valores exactos del numero de Schur S(2,a,b,c)', XIII EAMD, Cadiz, July 2023 (their S(2,2,2,5) = 137, S(2,2,2,6) = 175, S(2,2,3,3) = 101, S(2,2,3,4) = 143 in the shifted convention a = t - 1; their (2,3,3,3) row did not extract, so 135 is not yet matched to their table), found after this work was done. Least-n convention. Lower bounds by explicit good colourings checked by verify.py: S(4;3,3,3,6) >= 137, S(4;3,3,3,7) >= 175, S(4;3,3,4,4) >= 101, S(4;3,3,4,5) >= 143, S(4;3,4,4,4) >= 135. Upper bounds by SAT (CaDiCaL 1.9.5, UNSAT at n) with LRAT proofs checked only by this repo's lrat_check.c, so computational evidence: S(4;3,3,3,6) <= 137, S(4;3,3,3,7) <= 175, S(4;3,3,4,4) <= 101, S(4;3,4,4,4) <= 135, and Ahmed-Schaal's S(4;3,3,3,4) = 77 and S(4;3,3,3,5) = 107 (colourings of [1,76] and [1,106] checked by verify.py). verify_upper.py rebuilds each refuted CNF and matches its hash. No checked upper bound for (3,3,4,5)."
+verify = ["verify.py", "verify_upper.py"]
+
 [problems.girth6_four_chromatic]
 title = "Smallest 4-chromatic graph of girth 6"
 status = "open"
@@ -91,6 +97,12 @@ verify = ["verify.py"]
 title = "Nonzero determinants of square-sum and cube-sum 0/1 Hankel matrices (A228624), finite check"
 status = "partial"
 claim = "For n <= 10000 (i, j = 1..n): det[i+j square] = 0 exactly for n in {1,2,4,6,7,11,14,15,21} and det[i+j cube] = 0 exactly for 126 n, the largest 176; all other n have det != 0 (mod 2^31-1). Checked by verify.py (Berlekamp-Massey with a Hankel lemma proved in RESULT.md, exact integer kernel vectors). Squares extend the OEIS b-file (n <= 400); cubes: first checked range found. Sun's conjectures (n > 21, n > 176) stay open; C evidence only (unverified) to n <= 200000."
+verify = ["verify.py"]
+
+[problems.hypergraph_ramsey_k4e_k5]
+title = "3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14, 15 or 16"
+status = "open"
+claim = "Reproduction, not new: R(K4^(3)-e, K5^(3); 3) >= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give <= 16) from a 13-point colouring invariant under x -> x+1, x -> 3x on Z_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S_14 (8 timed out), and annealing never below 6 violations at n = 14. The range 14 <= R <= 16 stays open."
 verify = ["verify.py"]
 
 [problems.hypergraph_ramsey_lower]
@@ -121,6 +133,18 @@ status = "partial"
 claim = "New: an OA(80; 5^1 2^11; 3) (one 5-level and 11 two-level factors, strength 3), explicit in result.json, all 220 column triples counted by verify.py; published best 10 (Pang, Wang, Lin, Liu, Ann. Statist. 2021), upper bound 15 (Murray-Nguyen), so 12..15 stay open. Also reproduces OA(80; 5^1 2^10; 3). Nothing claimed for the 96- and 72-run rows. Not yet read for prior art: tables of Niu-Chen-Gao-Pang, Discrete Math. 348 (2025) 114264."
 verify = ["verify.py"]
 
+[problems.naw_bcc_walks]
+title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"
+status = "partial"
+claim = "New terms of OEIS A336906 (n-step self-avoiding walks on the bcc lattice with no non-contiguous adjacencies): a(17) = 5514055728440, a(18) = 29605912267400 (OEIS has a(0..16), S. A. Irvine 2020; re-read 2026-12-17). Each counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; a different lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..8) by a third method (pure Python). Not submitted to OEIS."
+verify = ["verify.py"]
+
+[problems.naw_fcc_walks]
+title = "Neighbour-avoiding self-avoiding walks on the fcc lattice (OEIS A336907)"
+status = "partial"
+claim = "New term of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non-contiguous adjacencies): a(16) = 24724822825740 (OEIS has a(0..15), S. A. Irvine 2020; re-read 2026-12-17). Counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; the primitive lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..7) by a third method (pure Python). Not submitted to OEIS."
+verify = ["verify.py"]
+
 [problems.ordered_ramsey_alt_paths]
 title = "Small ordered Ramsey numbers of cliques and monotone cycles versus alternating paths"
 status = "partial"
@@ -135,7 +159,15 @@ verify = ["verify.py", "verify_unsat.py"]
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
+status = "partial"
+claim = "Reproduction, not a record: p_c(site, Z^2) <= 0.64614 (= 32307/50000) by Wierman's substitution method on 4x4 tiles in two stages, LG at 0.50001 -> H at 0.5754 -> S at 0.64614 (LG = line graph of Z^2, p_c = 1/2), every partition law and the coupling checked in exact integers by verify.py from a flow certificate. Below the peer-reviewed 0.666894 (Wierman-Oberly 2024); same chain as the unreviewed AI-generated hexagon:2611.00065v1 (0.6463; its counts and 2x2 calibration reproduced here); not better than later unreviewed AI-agent claims (0.6275, hexagon:2612.00400v2; Lean-checked 0.6198, dsnsgithub/percolation-lean). No lower bound obtained (published 0.556, van den Berg-Ermakov 1996). Not reviewed."
+verify = ["verify.py"]
+
+[problems.petersen_ramsey_lower]
+title = "Ramsey number of the Petersen graph: lower bound R(P,P) >= 23?"
 status = "open"
+claim = "Reproduction, not new: R(P,P) >= 22 (McCarthy, arXiv:2612.06228), from the Sachs-graph colouring of K_21, re-checked by verify.py. R(P,P) >= 23 stays open: no Petersen-free 2-colouring of K_22 found among one-vertex extensions of that colouring (UNSAT), blow-ups of quotient graphs on at most 7 parts with clique or independent parts (maximum 21 vertices), circulant colourings (none Petersen-free for 19 <= n <= 30), and colourings invariant under a cyclic permutation of the 22 vertices with at most two fixed points (lazy SAT: 485 of 512 cycle types UNSAT as computational evidence without certificates, 27 undecided; see RESULT.md)."
+verify = ["verify.py"]
 
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"
@@ -217,6 +249,12 @@ verify = ["verify.py"]
 title = "Sun's primitive-root cycles in finite fields, finite check"
 status = "partial"
 claim = "Counterexample to Sun's Conj 3.10 (arXiv:1309.1679, any a0, q > 7): q = 11, a0 = 2 has no cycle (N(2) = N(9) = {3,8}); reproduction of an Oct 2026 report (see STATEMENT.md); awaiting review for disproved. All other (q, a0) with 8 <= q <= 500 have cycles, and Conj 3.8 (sums p > 19, differences p > 13) and 3.7(ii) hold for p <= 10^4, thresholds sharp; checked by verify.py. C search (evidence): only (11, 2) fails for q <= 5000; 3.8 holds for p <= 2*10^5, 3.7(ii) for p <= 10^5."
+verify = ["verify.py"]
+
+[problems.tetrahedral_spherical_designs]
+title = "Rigorous existence of the smallest known spherical t-designs on S^2 (even t)"
+status = "partial"
+claim = "Spherical t-designs on S^2 exist with 36, 60, 84, 108, 144 and 180 points for t = 8, 10, 12, 14, 16, 18: the sizes of the best numerical designs (Hardin-Sloane 1996, Gräf), previously unproved as far as a 2026-12-17 search found (smallest proved sizes found: 42, 62, 86, 114, 146, 182, dmytrozahor/spherical-designs-certified, Dec 2026). Also t = 17 with 156 points (already proved by others). Each design is k orbits of the chiral tetrahedral group, N = 12k; by Sobolev's theorem the design equations reduce to a square system in the T-invariant polynomials. Proof: a Krawczyk test around dyadic rational points, run by search.py (mpmath.iv, stereographic coordinates) and re-run independently by verify.py (Cartesian coordinates with sphere equations, exact rational residuals, integer interval Jacobians, exact invariant-basis and distinctness checks, no floating point). Nothing is shown about minimality; t >= 20 not done."
 verify = ["verify.py"]
 
 [problems.three_body_orbit_proofs]

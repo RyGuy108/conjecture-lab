@@ -70,17 +70,22 @@ METHOD.md section 7). Never review your own account's work.
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
+| generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
+| hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | k_subset_superstrings | partial | B | fm/b-subset-superstrings | 2026-12-17 |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | B | fm/b-mixed-oa3 | 2026-12-17 |
+| naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
+| naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
-| percolation_threshold_bounds | open | free | | |
+| percolation_threshold_bounds | partial | free | | |
+| petersen_ramsey_lower | open | free | | |
 | q8_c4_free_extremal | open | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
@@ -94,6 +99,7 @@ METHOD.md section 7). Never review your own account's work.
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
+| tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
 | three_body_orbit_proofs | open | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | turan_3graphs_flag | open | free | | |
@@ -107,6 +113,21 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, percolation_threshold_bounds: released. Exact reproduction of p_c(site, Z^2)
+  <= 0.64614 by the 4x4 two-stage substitution chain; below the peer-reviewed 0.666894 but not
+  new (unreviewed agent claims reach 0.6275 and a Lean-checked 0.6198). Crowded since Nov 2026.
+  Next, if anyone: 4x6 or 6x6 tiles with a C enumerator.
+- 2026-12-17, B, hypergraph_ramsey_k4e_k5: released. Reproduction of >= 14 (Exoo); 14..16
+  stays open. n = 14 looks UNSAT (126 of 134 symmetric families, annealing, cube probe with
+  159 of 1,600 cubes open), uncertified. Next: split the open cubes, LRAT per cube, aim at 14.
+- 2026-12-17, B, petersen_ramsey_lower: released. Reproduction of R(P,P) >= 22 (McCarthy,
+  arXiv:2612.06228). No Petersen-free K_22 colouring in quotient blow-ups (<= 7 parts),
+  circulants (19..30) or 485 of 512 cyclic-symmetry types (lazy SAT, uncertified). Next: prove
+  the Sachs colouring is the unique Petersen-free K_21 colouring (would give R(P,P) = 22).
+- 2026-12-17, B, generalized_schur_four_colour: released. Reproduction only: 137, 175, 101,
+  143 match Ahmed-Boza-Revuelta-Sanz (XIII EAMD 2023), found after the runs; 135 for
+  (3,4,4,4) not yet matched to their table. Next, if anyone: re-check the LRAT proofs with
+  drat-trim, and read that paper's (2,3,b,c) rows before calling anything new.
 - 2026-12-17, B, q8_c4_free_extremal: released. arXiv:2611.27284 v2 (1 Dec 2026) claims a
   computer-assisted proof that ex(Q_8, C_4) = 682, so the 683 target has no solution if it
   holds. Not checked here (its repo was out of reach). Next, if anyone: check that proof.

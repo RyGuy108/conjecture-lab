@@ -1,0 +1,97 @@
+# 3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14, 15 or 16
+
+- **Field:** math (Ramsey theory, 3-uniform hypergraphs)
+- **Source:** S. Radziszowski, "Small Ramsey Numbers", Electronic Journal of Combinatorics,
+  Dynamic Survey DS1, revision #18 (April 24, 2026), Section 7.1; B. Lidický and F. Pfender,
+  "Semidefinite programming and Ramsey numbers", arXiv:1704.03592 (Theorem 9 and appendix
+  table); lower bound from G. Exoo, "Ramsey numbers of hypergraphs", J. Combin. Math. Combin.
+  Comput. 2 (1987) 5-11.
+- **Added:** 2026-12-17
+
+## Statement
+
+Let [n] = {0, ..., n-1} and let T(n) be the set of its 3-subsets (triples). K4^(3)-e (also
+written K4^-, or "K4-t" in some lists) is the 3-graph on 4 vertices with 3 of the 4 possible
+triples; K5^(3) is the complete 3-graph on 5 vertices (all 10 triples).
+
+A red/blue colouring of T(n) is **good** if
+
+1. there is no red K4^(3)-e: every 4-subset of [n] contains at most 2 red triples (a 4-set
+   with 3 or 4 red triples contains a red copy of K4^(3)-e, and a red copy needs 3 red triples
+   inside one 4-set), and
+2. there is no blue K5^(3): every 5-subset of [n] contains at least one red triple.
+
+R = R(K4^(3)-e, K5^(3); 3) is the least n such that no good colouring of T(n) exists.
+A good colouring of T(n) shows R >= n + 1. Equivalently: R - 1 is the largest order of a
+3-graph (the red triples) in which every 4 vertices span at most 2 edges and every 5 vertices
+span at least one edge.
+
+**Target:** decide whether a good colouring of T(14) exists (it would give R >= 15), and then
+T(15) (R >= 16, which with the upper bound settles R = 16). No Lean challenge.
+
+## Literature check
+
+- **Searches (2026-12-17):**
+  - DS1 revision #18 PDF (cs.rit.edu/~spr/ElJC/ejcram18.pdf and the combinatorics.org copy),
+    opened through a web reader: only the first ~120,000 characters (to Section 5.10) could be
+    read, so Section 7.1 itself was not read here; the revision number and date were read.
+  - arXiv:1704.03592 (Lidický-Pfender) opened: Theorem 9 and the appendix table (see below).
+  - Web searches: "R(K_4^-,K_5;3)", "r(K4-,K5;3)", "R(K4-e,K5;3)" with "hypergraph Ramsey" and
+    "SAT"; "K_4^-" "K_5" Ramsey 3-uniform 2025/2026 arXiv; site:zenodo.org with "K4-t"/"K4^-":
+    no paper, deposit or page reporting a value or new bound for this number.
+  - arXiv papers 2025-2026 on K4^- Ramsey numbers opened (abstracts): arXiv:2611.32594
+    (Mulrenin-Pohoata, asymptotic r_3(K4^-, K_n)), arXiv:2504.06076 (asymptotic r(K4^-, S_n)),
+    arXiv:2611.25143 (Lysenstøen, six new R(k,l;t) lower bounds; none for K4^-),
+    arXiv:2602.11459 (Angeltveit, graph R(K5, K5-e) = 30). None treats R(K4^-, K5; 3).
+  - GitHub (gh api search/repositories, 2026-12-17): "hypergraph ramsey", "ramsey 3-uniform",
+    "hypergraph ramsey K4-", "K4^- ramsey", "K4-t K5", "V3R1T4S"; search/code: "R(K4-t,K5;3)",
+    "K4-t K5 ramsey", "K4^- K5 ramsey". Found many 2026 hypergraph-Ramsey repos for R(k,l;t)
+    cliques (none for K4^- vs K5), and two mentions of this exact number: the V3R1T4S target
+    file (below) and a 2026-07-25 scouting log in txmy/ultra-mathematician, which records
+    14 <= R <= 16 from DS1.18 Section 7.1(b) p. 73 and "no later exact resolution", no attempt.
+  - V3R1T4S target bank (elder-plinius/V3R1T4S, file
+    known-unknowns/record-tables/hypergraph-ramsey-small-lower-bounds.md, read 2026-12-17):
+    lists "14 <= R(K4-t,K5;3) <= 16 (Exoo; Lidicky-Pfender)", status "open as of 2026-10-30",
+    target "a 14-point colouring (>= 15) or a certified proof of <= 15"; no claims listed.
+  - Leaps in Bounds (github.com/daniel-munro/leaps-in-bounds README and
+    leapsinbounds.org/unverified/): no hypergraph Ramsey entries.
+  - DataCite API and the Zenodo API could not be reached from this machine (proxy refused
+    both hosts); Zenodo was searched only through web search (nothing found).
+- **Sources:**
+  - B. Lidický, F. Pfender, "Semidefinite programming and Ramsey numbers", arXiv:1704.03592
+    (2017), opened 2026-12-17. Theorem 9: R(K4^-, K5; 3) <= 16 ("we are not aware of a
+    previous upper bound") and R(K4^-, K4^-, K4^-; 3) <= 14, both lower bounds from
+    [Exoo 1987]; appendix row "14 <= R(K4^-, K5; 3)", order 7, 5802 flags, bound 16.41.
+  - G. Exoo, "Ramsey numbers of hypergraphs", J. Combin. Math. Combin. Comput. 2 (1987) 5-11:
+    not opened; cited from Lidický-Pfender for the lower bound 14.
+  - S. Radziszowski, DS1.18 (April 24, 2026), doi:10.37236/21: front matter opened 2026-12-17;
+    the entry 14 <= R <= 16 in Section 7.1(b) is repeated from the V3R1T4S file and the txmy
+    log, which both cite it.
+- **What is known:** 14 <= R(K4^-, K5; 3) <= 16 (lower: Exoo 1987, a good colouring of
+  T(13); upper: Lidický-Pfender flag algebras, 16.41 rounded down). Related: R(K4^-, K5^-; 3)
+  = 12 (Lidický-Pfender Theorem 10).
+- **Verdict:** open. Any good colouring of T(14) would be new (R >= 15). A certified UNSAT for
+  n = 14 would settle R = 14.
+
+## Target screen
+
+- **Why this target:** one bit of a small table entry that has been open since 1987/2017, with
+  a CNF of only 364 variables at n = 14; listed in the V3R1T4S target bank without attempts.
+- **Best known and the gap:** 14 <= R <= 16; three possible values.
+- **What would count:** a verified good colouring of T(14) (R >= 15, new) or of T(15) (R = 16).
+  Partial and still worth recording: a reproduction of R >= 14 with an exact checker, and
+  computational evidence (UNSAT within stated symmetric families, or of the full n = 14
+  instance with an LRAT proof checked by this repo's checker).
+- **First attack:** SAT restricted to colourings invariant under a permutation group (one
+  permutation of each cycle type of S_14), which cuts the CNF to 20-300 variables; then the
+  full n = 14 CNF with lex-leader symmetry breaking under all transpositions.
+
+## Plan
+
+search.py builds the CNF (variables: triples, true = red; 4 clauses per 4-set forbidding any
+3 of its 4 triples red; one clause per 5-set requiring a red triple) and solves it with
+CaDiCaL through python-sat, optionally restricted to colourings invariant under given
+permutations. verify.py re-checks a recorded colouring directly: it rebuilds the colour of
+every triple and scans every 4-set and 5-set with integer counts. Controls: good colourings
+of T(13) (cyclic and unrestricted) and near misses (one triple flipped, a red K4^-, a blue
+K5, wrong n, out-of-range or repeated triples, floats, a claim stronger than the data).
