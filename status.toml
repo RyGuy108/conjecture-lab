@@ -27,7 +27,7 @@ status = "open"
 [problems.bh_ramsey_small]
 title = "Small B_h-Ramsey numbers BR_3(k) and BR_4(k)"
 status = "partial"
-claim = "BR_3(k) = 3, 7, 10, 17, 21 and BR_4(k) = 3, 5, 10, 13, 18 for k = 1..5 (BR_h(k): least n such that [1, n] has no partition into k B_h sets): explicit partitions and an exhaustive search, both re-checked by verify.py; the upper bounds are also UNSAT by CaDiCaL 3.1.1 with LRAT proofs verified by drat-trim lrat-check (sat_runs.json). Computational evidence (lower bounds checked by verify.py; upper bounds by exhaustive search, not re-run by verify.py): BR_4(6) = 25 (two independent searches, search_dfs.c and search.py's method) and BR_3(6) = 28 (search_dfs.c only). Lower bounds by explicit partitions checked by verify.py: BR_3(k) >= 33, 39, 44, 50 and BR_4(k) >= 29, 33, 37, 41 for k = 7..10. SR(k) = 3, 8, 15, 25 (k <= 4, arXiv:2309.08553) reproduced as a control. No values for h >= 3 found in the literature searched (arXiv:2111.08076 defines BR_h); OEIS not checked."
+claim = "BR_3(k) = 3, 7, 10, 17, 21 and BR_4(k) = 3, 5, 10, 13, 18 for k = 1..5 (BR_h(k): least n such that [1, n] has no partition into k B_h sets): explicit partitions and an exhaustive search, both re-checked by verify.py; the upper bounds are also UNSAT by CaDiCaL 3.1.1 with LRAT proofs verified by drat-trim lrat-check (sat_runs.json). Computational evidence (lower bounds checked by verify.py; upper bounds by exhaustive search, not re-run by verify.py): BR_4(6) = 25 and BR_3(6) = 28 (each by two independent exhaustive searches: search_dfs.c, and search_ordered.c / search.py's method). Lower bounds by explicit partitions checked by verify.py: BR_3(k) >= 35, 41, 46, 52 and BR_4(k) >= 29, 33, 37, 41 for k = 7..10. SR(k) = 3, 8, 15, 25 (k <= 4, arXiv:2309.08553) reproduced as a control. No values for h >= 3 found in the literature searched (arXiv:2111.08076 defines BR_h); OEIS not checked."
 verify = ["verify.py"]
 
 [problems.cage_degree6_girth9_10]
@@ -75,6 +75,12 @@ title = "Smallest 4-chromatic graph of girth 6"
 status = "open"
 verify = ["verify.py"]
 
+[problems.halving_lines_lower]
+title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
+status = "partial"
+claim = "h(34) >= 81 and h(36) >= 87: explicit sets of 34 and 36 integer points with no three collinear and 81 and 87 halving lines, checked by verify.py (all triples, direct side counts, plain ints). Best values found in the literature check: h(34) >= 79, h(36) >= 84 (Bereg-Haghpanah, CALDAM 2020, point-set column), and 80 and 84 in public 2026 crossing-number sets (leaps-in-bounds), which seeded the search. Upper bounds from the pseudoline bounds of the same paper: h(34) <= 86, h(36) <= 94."
+verify = ["verify.py"]
+
 [problems.hankel_square_cube_det]
 title = "Nonzero determinants of square-sum and cube-sum 0/1 Hankel matrices (A228624), finite check"
 status = "partial"
@@ -85,6 +91,12 @@ verify = ["verify.py"]
 title = "Small hypergraph Ramsey numbers: new lower bounds"
 status = "partial"
 claim = "Not a record: R(6,6;4) >= 633, from a PGL(2,631)-invariant 2-colouring of the 4-subsets of PG(1,631) (632 points), verified exactly (verify.py; second check in C; third check from scratch via 2-transitivity), is beaten by K. Hashimoto's R(6,6;4) >= 685 (PSL(2,683) colouring, Zenodo doi:10.5281/zenodo.24462206, Nov 2026), which crosscheck_hashimoto685.c confirms exhaustively; his record also has a 632-point colouring that predates ours. Reproduced, not new: R(6,6;4) >= 601 (PGL(2,599)), R(5,5;4) >= 49 (PGL(2,47)), R(4,5;3) >= 38 (G(37,10) on Z_37). No improvement of R(5,5;4), R(5,6;4) or R(4,5;3) in the invariant families searched (UNSAT without certificates, family-only; RESULT.md)."
+verify = ["verify.py"]
+
+[problems.k_subset_superstrings]
+title = "Shortest k-subset superstrings (P_k^n-covers): open entries of the Weissenfels-Iurlano-Raidl table"
+status = "partial"
+claim = "Explicit universal cycles give P_k^n-covers of length C(n,k)+k-1 for (n,k) = (8,5) 60, (9,4) 129, (9,5) 130, (10,4) 213, (10,6) 215, (11,4) 333, (11,5) 466, (12,5) 796, (13,3) 288, (13,4) 718, (13,5) 1291; each equals the paper's lower bound beta and the trivial bound, so these are the exact minima (WIR Table 1 incumbents 65, 136, 144, 229, 256, 359, 535, 930, 296, 790, 1498). The k <= 5 values follow from known (partly unpublished) ucycle existence results; we found no published (10,6) ucycle. Covers of length 37 for (8,6), 98 for (9,6), 264 for (10,5) and 508 for (12,4) improve the table's 38, 102, 294, 549 (not shown optimal; beta is 34, 91, 260, 504)"
 verify = ["verify.py"]
 
 [problems.kuramoto_small_witness]
@@ -99,7 +111,9 @@ status = "open"
 
 [problems.mixed_oa_strength3]
 title = "Strength-3 mixed orthogonal arrays at 72, 80 and 96 runs: more two-level factors"
-status = "open"
+status = "partial"
+claim = "New: an OA(80; 5^1 2^11; 3) (one 5-level and 11 two-level factors, strength 3), explicit in result.json, all 220 column triples counted by verify.py; published best 10 (Pang, Wang, Lin, Liu, Ann. Statist. 2021), upper bound 15 (Murray-Nguyen), so 12..15 stay open. Also reproduces OA(80; 5^1 2^10; 3). Nothing claimed for the 96- and 72-run rows. Not yet read for prior art: tables of Niu-Chen-Gao-Pang, Discrete Math. 348 (2025) 114264."
+verify = ["verify.py"]
 
 [problems.ordered_ramsey_alt_paths]
 title = "Small ordered Ramsey numbers of cliques and monotone cycles versus alternating paths"
@@ -208,6 +222,12 @@ verify = ["verify.py"]
 [problems.three_body_orbit_proofs]
 title = "Existence proofs for numerically found three-body periodic orbits"
 status = "open"
+
+[problems.tiling_site_animals]
+title = "Site animals on the rhombille and kisrhombille node graphs (OEIS A378416, A379178)"
+status = "partial"
+claim = "New terms of OEIS A378416 (fixed site animals on the rhombille/dice node graph): a(17..20) = 6088153317, 25925200860, 110715903838, 474051035790; and of A379178 (kisrhombille node graph): a(14..16) = 40482709263, 263515632497, 1722320092124 (OEIS has 16 and 13 terms, J. Peters 2024; re-read 2026-12-17). Each new term counted by two independently written C programs (Redelmeier on a periodic incidence table; geometric enumeration rooted at the maximum node) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(1..9) and a(1..7) by a third method (pure Python). Not submitted to OEIS."
+verify = ["verify.py"]
 
 [problems.turan_3graphs_flag]
 title = "Turán densities of small 3-graphs by flag-algebra certificates"
