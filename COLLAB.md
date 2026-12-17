@@ -83,7 +83,7 @@ METHOD.md section 7). Never review your own account's work.
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
-| small_arithmetic_circuits | open | free | | |
+| small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
@@ -108,6 +108,11 @@ problem's RESULT.md and sessions/.
   Unworked ideas: regular-induced-subgraph Ramsey N >= 7 (arXiv:2604.08215, 2612.14762),
   dihedral Ramsey cells (arXiv:2607.06817), R(K3,K14-e). Crowded, skip: degree-diameter,
   snake-in-the-box, Zarankiewicz, R(3,k)/R(4,k)/R(5,k), S(6..9), W(r;3).
+- 2026-12-13, B, small_arithmetic_circuits: XAIG SORT_12 <= 57, SORT_16 <= 81, MAJ_13 <= 41
+  (published 58, 82, 45), by windowed SAT re-synthesis with don't-cares (search.py). MAJ_13
+  <= 42 already follows from the published MAJ_15 by fixing two inputs (restrict.py). No gain
+  on SUM_11..16, MAJ_11, MAJ_15, SORT_13..15 (about 5 CPU-hours). Still claimed by B. Next:
+  larger windows or many seeds from the new circuits.
 - 2026-12-13, B, rado_three_colour_ax_ay_bz: new problem, Conjecture 1.2 of arXiv:2505.12085
   (ax + ay = bz, R3 = a³b) at the pairs missing from its Table 2. R3(15, b) = 15³b for b = 26,
   28, 29: explicit colourings (verify.py) plus subset SAT with LRAT proofs checked by our own

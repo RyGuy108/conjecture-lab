@@ -157,7 +157,9 @@ challenge_sha256 = "4181e97d71dd60dc591b82c151dc6a8c5681822ccf6910ca3406bdc32de3
 
 [problems.small_arithmetic_circuits]
 title = "Small Boolean circuits for SUM, MAJ and SORT"
-status = "open"
+status = "partial"
+claim = "New XAIG (B2) upper bounds: SORT_12 <= 57, SORT_16 <= 81, MAJ_13 <= 41 gates (published 58, 82, 45 in Cirbo, arXiv:2412.14933); explicit circuits checked by verify.py on every input. MAJ_13 <= 42 already follows from the published MAJ_15 by fixing two inputs. Not optimal; no lower bounds."
+verify = ["verify.py"]
 
 [problems.small_folkman_numbers]
 title = "Small Folkman numbers for arrowing K2 and K3"
