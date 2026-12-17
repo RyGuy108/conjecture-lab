@@ -75,6 +75,7 @@ METHOD.md section 7). Never review your own account's work.
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
+| mixed_oa_strength3 | open | B | fm/b-mixed-oa3 | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | open | free | | |
@@ -93,6 +94,7 @@ METHOD.md section 7). Never review your own account's work.
 | sun_primitive_root_cycles | partial | free | | |
 | three_body_orbit_proofs | open | free | | |
 | turan_3graphs_flag | open | free | | |
+| turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
 | van_der_waerden_lower | partial | B | fm/b-vdw-lower | 2026-12-13 |
 | weak_schur_lower | partial | free | | |
@@ -110,6 +112,11 @@ problem's RESULT.md and sessions/.
   Ramsey (several Table 8 cells of arXiv:2607.06817 sit below the paper's own Theorem 4.1 bound,
   a table slip, not a result), cage cells for degree 7 and 8 (all beaten on House of Graphs).
   Unworked: Petersen R(P,P) >= 22, HJ(3,4) >= 52, set Ramsey r_5 (arXiv:2610.29584).
+- 2026-12-17, B, turan_four_uniform_small: new problem, T(16,7,4) <= 107 (Sidorenko's table:
+  99..108; t = 9, so outside the La Jolla tables). Easy for a seeded local search; 106 was not
+  found by local search, large-neighbourhood search with HiGHS, or group-invariant integer
+  programs (Z_2^4-invariant optimum is exactly 108). Next: other groups, or T(n,6,4) and
+  T(17,7,4)-type cells of the same table.
 - 2026-12-17, B, ordered_ramsey_five_vertex: new problem, rows 5 and 6 of Table 7 of
   arXiv:2511.04364. R_ord(G5) = 19 (was 19..30): K_19 CNF UNSAT, LRAT proof (407 MB, kept
   outside the repo, prove_unsat.py rebuilds it byte for byte) checked by drat-trim lrat-check
