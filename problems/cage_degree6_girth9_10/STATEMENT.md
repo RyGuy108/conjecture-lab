@@ -30,8 +30,15 @@ n(6,9) >= 938 and n(6,10) >= 1563. No Lean challenge.
   upper "?"; neighbours (6,8) = 312, (6,11) <= 7783 (new in that paper), (6,12) = 7812. The paper
   says "?" means a graph is known to exist but is orders of magnitude larger than the lower bound.
   DS16 Table 6, row k = 6, has entries only for g = 5..8 and 12 (g = 9, 10, 11 blank).
-- **Verdict:** open. Neither cell has a recorded upper bound of reasonable size, so any explicit
-  graph of a few thousand vertices is a new entry. This problem adds such graphs.
+- **Verdict (2026-12-16):** open. Neither cell has a recorded upper bound of reasonable size, so any
+  explicit graph of a few thousand vertices is a new entry. This problem adds such graphs.
+- **Correction (2026-12-17):** the first check missed House of Graphs. Its cage meta-directory
+  (houseofgraphs.org/meta-directory/cages, read 2026-12-17) lists n(6,9) <= 3420 and n(6,10) <= 4896
+  (Saint, Nov 2026, Zenodo record 24522113) and n(6,9) <= 3422, n(6,10) <= 6250, n(6,11) <= 7780
+  (Taghiyev, Nov 2026). House of Graphs records a first bound for an open cell only when the graph
+  has at most 10,000 vertices. So both cells were filled before this problem was added, and the
+  graphs here (3960, 6480) are not records. Other degree 7 and 8 cells were also filled there in
+  Nov 2026 (Stubbe, Jooken, Taghiyev), so cages are a crowded target right now.
 
 ## Target screen
 

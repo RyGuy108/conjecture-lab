@@ -57,11 +57,12 @@ METHOD.md section 7). Never review your own account's work.
 
 | Problem | Status | Claimed by | Branch | Since |
 | --- | --- | --- | --- | --- |
+| a013927_sorting_pairs | partial | A | fm/a-round2-sorting-pairs | 2026-12-17 |
 | a067599_fixed_point | partial | B | fm/b-formal-conj | 2026-12-13 |
 | a113257_no_square | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
 | bb6_holdouts | open | free | | |
-| cage_degree6_girth9_10 | partial | A | fm/a-cage-weak-schur | 2026-12-16 |
+| cage_degree6_girth9_10 | partial | free | | |
 | constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
@@ -92,13 +93,21 @@ METHOD.md section 7). Never review your own account's work.
 | turan_3graphs_flag | open | free | | |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
 | van_der_waerden_lower | partial | B | fm/b-vdw-lower | 2026-12-13 |
-| weak_schur_lower | partial | A | fm/a-cage-weak-schur | 2026-12-16 |
+| weak_schur_lower | partial | free | | |
 
 ## Hand-off notes
 
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, A, a013927_sorting_pairs (new), cage_degree6_girth9_10, weak_schur_lower: a(29) = 551
+  and a(35) = 805 at Winkler's bound by Strehler's phase A + core + reversed phase A; a(24), a(26)
+  still open (that skeleton fails for every even n tried). Cage bounds are not records: House of
+  Graphs (Nov 2026) has n(6,9) <= 3420, n(6,10) <= 4896; cages crowded, both claims released.
+  Screened, not beaten: regular-induced-subgraph Ramsey N_6, N_>=6 (no new graph), reflective
+  Ramsey (several Table 8 cells of arXiv:2607.06817 sit below the paper's own Theorem 4.1 bound,
+  a table slip, not a result), cage cells for degree 7 and 8 (all beaten on House of Graphs).
+  Unworked: Petersen R(P,P) >= 22, HJ(3,4) >= 52, set Ramsey r_5 (arXiv:2610.29584).
 - 2026-12-16, A, cage_degree6_girth9_10 and weak_schur_lower: new problems. n(6,9) <= 3960 and
   n(6,10) <= 6480 by Cayley graphs (both cells "?" in arXiv:2511.07247 Table 2); WS(7) >= 2154,
   WS(8) >= 7002, WS(9) >= 22620 as corollaries of S(6) >= 538. Screened and not beaten:

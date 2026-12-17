@@ -4,17 +4,19 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**n(6,9) <= 3960 and n(6,10) <= 6480**, from two explicit 6-regular Cayley graphs (result.json):
+**n(6,9) <= 3960 and n(6,10) <= 6480 (verified exactly), but not records.** They come from two
+explicit 6-regular Cayley graphs (result.json):
 
-| g | n | group | lower bound |
-|---|---|---|---|
-| 9 | 3960 | SL(2,11) x Z_3 | 938 |
-| 10 | 6480 | PSL(2,9) x Z_18 (bipartite) | 1563 |
+| g | n | group | lower bound | House of Graphs record (2026-12-17) |
+|---|---|---|---|---|
+| 9 | 3960 | SL(2,11) x Z_3 | 938 | 3420 (Saint, Nov 2026) |
+| 10 | 6480 | PSL(2,9) x Z_18 (bipartite) | 1563 | 4896 (Saint, Nov 2026) |
 
-Table 2 of arXiv:2511.07247 (v3, 2026-11-30) lists "?" as the upper bound for both cells, meaning
-only graphs orders of magnitude above the Moore bound are known; DS16 v3 Table 6 leaves both blank.
-So these are the first explicit upper bounds of reasonable size we found, pending review. House of
-Graphs was not checked. The gaps to the Moore bounds stay large (about 4.2x and 4.1x).
+Table 2 of arXiv:2511.07247 (v3, 2026-11-30) lists "?" for both cells and DS16 v3 Table 6 leaves both
+blank, which is what the first literature check relied on. The House of Graphs cage meta-directory,
+read 2026-12-17, already had n(6,9) <= 3420 and n(6,10) <= 4896 from Saint, and 3422 and 6250 from
+Taghiyev, both posted in Nov 2026. We missed it because House of Graphs was not checked. The graphs
+here stay as checked examples; Saint's graphs were not re-checked here.
 
 ## How it was checked
 
