@@ -115,6 +115,12 @@ status = "partial"
 claim = "New: an OA(80; 5^1 2^11; 3) (one 5-level and 11 two-level factors, strength 3), explicit in result.json, all 220 column triples counted by verify.py; published best 10 (Pang, Wang, Lin, Liu, Ann. Statist. 2021), upper bound 15 (Murray-Nguyen), so 12..15 stay open. Also reproduces OA(80; 5^1 2^10; 3). Nothing claimed for the 96- and 72-run rows. Not yet read for prior art: tables of Niu-Chen-Gao-Pang, Discrete Math. 348 (2025) 114264."
 verify = ["verify.py"]
 
+[problems.naw_bcc_walks]
+title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"
+status = "partial"
+claim = "New terms of OEIS A336906 (n-step self-avoiding walks on the bcc lattice with no non-contiguous adjacencies): a(17) = 5514055728440, a(18) = 29605912267400 (OEIS has a(0..16), S. A. Irvine 2020; re-read 2026-12-17). Each counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; a different lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..8) by a third method (pure Python). Not submitted to OEIS."
+verify = ["verify.py"]
+
 [problems.ordered_ramsey_alt_paths]
 title = "Small ordered Ramsey numbers of cliques and monotone cycles versus alternating paths"
 status = "partial"
