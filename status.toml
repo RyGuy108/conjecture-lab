@@ -84,7 +84,7 @@ verify = ["verify.py"]
 [problems.k_subset_superstrings]
 title = "Shortest k-subset superstrings (P_k^n-covers): open entries of the Weissenfels-Iurlano-Raidl table"
 status = "partial"
-claim = "Explicit universal cycles give P_k^n-covers of length C(n,k)+k-1 for (n,k) = (8,5) 60, (9,4) 129, (9,5) 130, (10,4) 213, (10,6) 215, (11,4) 333, (11,5) 466, (12,5) 796, (13,3) 288, (13,4) 718, (13,5) 1291; each equals the paper's lower bound beta and the trivial bound, so these are the exact minima (WIR Table 1 incumbents 65, 136, 144, 229, 256, 359, 535, 930, 296, 790, 1498). The k <= 5 values follow from known (partly unpublished) ucycle existence results; we found no published (10,6) ucycle. Covers of length 37 for (8,6) and 100 for (9,6) improve the table's 38 and 102 (not shown optimal; beta is 34 and 91). (10,5) and (12,4) unchanged"
+claim = "Explicit universal cycles give P_k^n-covers of length C(n,k)+k-1 for (n,k) = (8,5) 60, (9,4) 129, (9,5) 130, (10,4) 213, (10,6) 215, (11,4) 333, (11,5) 466, (12,5) 796, (13,3) 288, (13,4) 718, (13,5) 1291; each equals the paper's lower bound beta and the trivial bound, so these are the exact minima (WIR Table 1 incumbents 65, 136, 144, 229, 256, 359, 535, 930, 296, 790, 1498). The k <= 5 values follow from known (partly unpublished) ucycle existence results; we found no published (10,6) ucycle. Covers of length 37 for (8,6), 98 for (9,6), 264 for (10,5) and 508 for (12,4) improve the table's 38, 102, 294, 549 (not shown optimal; beta is 34, 91, 260, 504)"
 verify = ["verify.py"]
 
 [problems.kuramoto_small_witness]

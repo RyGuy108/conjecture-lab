@@ -1,5 +1,5 @@
 {
- "note": "g-invariant universal-cycle blocks: cycle = B g(B) g^2(B) ... (search.py expands them); plain covers for entries without a ucycle",
+ "note": "g-invariant universal-cycle blocks (cycle = B g(B) g^2(B) ...); blocks with waste > 0 are g-invariant cyclic covering sequences with that many wasted windows per block; plain covers otherwise",
  "records": [
   {
    "n": 8,
@@ -205,7 +205,45 @@
   {
    "n": 9,
    "k": 6,
-   "cover": "3075281307465132748536254078362104753260175843120578642150867315086341720864175286314508623470835421"
+   "cover": "17586042137850263718542130874523168047205168432076451287603512764358021476830154786235407364150287"
+  },
+  {
+   "n": 10,
+   "k": 5,
+   "g": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    0,
+    9
+   ],
+   "block": "23971082945170845127093816570",
+   "waste": 1
+  },
+  {
+   "n": 12,
+   "k": 4,
+   "g": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    0,
+    11
+   ],
+   "block": "b796812a65412b65923b4965103a517490316ab3145063",
+   "waste": 1
   }
  ]
 }

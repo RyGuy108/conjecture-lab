@@ -9,7 +9,10 @@ Run from the repo root:
 
 Ucycle entries are stored in blocks.json as (n, k, g, block): the universal cycle is
 B g(B) g^2(B) ... g^{t-1}(B), t = ord(g), found by the randomized DFS in ucycle_dfs.c.
-Non-ucycle entries are stored in blocks.json as plain covers ("cover" field).
+Entries with no ucycle are stored either as plain covers ("cover", from cover_anneal.c) or as
+g-invariant cyclic covering sequences with a few wasted windows ("block" plus "waste": the
+cycle B g(B) ... from ucycle_dfs.c with WASTE set); the latter are cut open at the rotation that
+gives the shortest linear cover after trimming redundant end symbols.
 """
 
 from __future__ import annotations
@@ -18,6 +21,7 @@ import argparse
 import json
 import subprocess
 import tempfile
+from itertools import combinations
 from math import comb
 from pathlib import Path
 
@@ -64,6 +68,27 @@ def is_ucycle(c: list[int], n: int, k: int) -> bool:
     return True
 
 
+def is_cover(s: list[int], n: int, k: int) -> bool:
+    have = {frozenset(s[p : p + k]) for p in range(len(s) - k + 1)}
+    return all(frozenset(a) in have for a in combinations(range(n), k))
+
+
+def best_linear(c: list[int], n: int, k: int) -> list[int]:
+    """Shortest linear cover obtained by cutting the cyclic covering sequence c and trimming."""
+    best: list[int] | None = None
+    for r in range(len(c)):
+        rot = c[r:] + c[:r]
+        lin = rot + rot[: k - 1]
+        while len(lin) > k and is_cover(lin[:-1], n, k):
+            lin = lin[:-1]
+        while len(lin) > k and is_cover(lin[1:], n, k):
+            lin = lin[1:]
+        if best is None or len(lin) < len(best):
+            best = lin
+    assert best is not None
+    return best
+
+
 def beta(n: int, k: int) -> int:
     c = comb(n, k)
     return k + (n - k) * (-(-c // n)) + sum(-(-(c * k - i * n) // (n * k)) for i in range(1, k + 1))
@@ -74,7 +99,13 @@ def build(out: Path) -> int:
     entries = []
     for rec in data["records"]:
         n, k = rec["n"], rec["k"]
-        if "block" in rec:
+        if "block" in rec and rec.get("waste"):
+            cover = best_linear(expand(rec["g"], dec(rec["block"])), n, k)
+            assert is_cover(cover, n, k), (n, k)
+            e = {"n": n, "k": k, "length": len(cover)}
+            e["relation"] = "equals_beta" if len(cover) == beta(n, k) else "improves_table"
+            e["cover"] = enc(cover)
+        elif "block" in rec:
             cyc = expand(rec["g"], dec(rec["block"]))
             assert is_ucycle(cyc, n, k), (n, k)
             cover = cyc + cyc[: k - 1]

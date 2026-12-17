@@ -23,12 +23,14 @@ paper's beta, so each is the exact minimum m(n,k):
 | (13,4) | 790 | 718 | 718 | m = 718 |
 | (13,5) | 1498 | 1291 | 1291 | m = 1291 |
 
-and shorter covers, not known to be optimal, for two entries with no universal cycle:
+and shorter covers, not known to be optimal, for all four entries with no universal cycle:
 
 | (n,k) | WIR incumbent | beta | our cover | status |
 | --- | --- | --- | --- | --- |
-| (8,6) | 38 | 34 | 37 | 37 >= m; exhaustive DFS finds no cover of length 34, 35 or 36 (computational evidence that m = 37, no certificate) |
-| (9,6) | 102 | 91 | 100 | 91 <= m <= 100 |
+| (8,6) | 38 | 34 | 37 | m <= 37; exhaustive DFS finds no cover of length 34, 35 or 36 (computational evidence that m = 37, no certificate) |
+| (9,6) | 102 | 91 | 98 | 91 <= m <= 98 |
+| (10,5) | 294 | 260 | 264 | 260 <= m <= 264 |
+| (12,4) | 549 | 504 | 508 | 504 <= m <= 508 |
 
 The covers and the cycles are in result.json (symbols 0-9, a=10, b=11, c=12). Each cycle has the
 form B g(B) g^2(B) ... g^{t-1}(B) for a permutation g of order t acting freely on k-subsets
@@ -53,13 +55,19 @@ bound is met too.)
 
 **No-ucycle entries** ((8,6), (9,6), (10,5), (12,4): n does not divide C(n,k), so no universal
 cycle exists). The covers for (8,6) and (9,6) above come from simulated annealing
-(`cover_anneal.c`) and only improve the table's upper bounds. For (8,6), `cover_dfs.c` (a complete
+(`cover_anneal.c`). The covers for (10,5) and (12,4) come from g-invariant cyclic covering
+sequences with one wasted window per block (`ucycle_dfs.c` with WASTE=1; g = a 9-cycle fixing 9,
+block length 29, cyclic length 261, for (10,5); g = an 11-cycle fixing 11, block length 46,
+cyclic length 506, for (12,4)), cut open at the best rotation and trimmed (search.py). These
+only improve the table's upper bounds. Letter counting shows these block lengths are the least
+possible for those g (each letter needs >= ceil(C(n-1,k-1)/k) occurrences in a cyclic cover, and
+a fixed letter of g occurs t times per occurrence in the block). For (8,6), `cover_dfs.c` (a complete
 DFS over strings that start with 0..5, allowing at most W windows that repeat a symbol or a
 covered subset, pruned only by "uncovered subsets <= positions left") exhausted W = 1, 2, 3, i.e.
 lengths 34, 35, 36, with no cover. Since a shortest cover can be taken to start with an injective
 window relabelled 0..k-1 (step 1 below), this says m(8,6) = 37, so beta = 34 is not tight there.
 This rests on one unreviewed C program with no certificate, so it is computational evidence only
-and is not in the claim as a proof. (10,5) and (12,4) are still at the table's values here.
+and is not in the claim as a proof.
 
 ### The lower bound beta (re-derived)
 
@@ -106,7 +114,9 @@ checks the six solved entries and brute-forces m(n,k) >= beta for (4,2), (5,2), 
   about 1 min) and (13,5) (about 17 min). Reproduce, e.g., `search.py --dfs 10 6 7` (one
   7-cycle, seed 1).
 - (8,6) and (9,6) covers: `cover_anneal 8 6 37 1 30000000 2.0 0.05` (seconds) and
-  `cover_anneal 9 6 100 2 200000000 1.0 0.2` (about 1 min). (8,6) lower-bound evidence:
+  `cover_anneal 9 6 98 11 400000000 1.0 0.2` (about 2 min; L = 100 came first with seed 2).
+  (10,5), (12,4): `WASTE=1 ucycle_dfs 10 5 1 2000000 1000 1 2 3 4 5 6 7 8 0 9` and
+  `WASTE=1 ucycle_dfs 12 4 1 3000000 1000 1 2 3 4 5 6 7 8 9 10 0 11` (first restart, seconds). (8,6) lower-bound evidence:
   `cover_dfs 8 6 W 1 400000000000 1` for W = 1, 2, 3 each printed "exhausted (complete search)"
   (under 5 min each, one core).
 
@@ -129,4 +139,12 @@ None yet.
 - The plain SAT encoding in `sat_cover.py` (CaDiCaL 1.9.5 via python-sat) did not decide (8,6) at
   L = 34 in 300 s, nor find the known L = 37 cover in 200 s: too weak as it stands.
 - `cover_dfs.c` in randomized mode (restarts of 3M nodes) found nothing for (9,6) with W = 6 or
-  10 in 40 s each; annealing works much better there.
+  10 in 40 s each; annealing works much better there. Annealing reached 1 uncovered subset at
+  L = 97 and 2 at L = 93, 95 for (9,6) (a few seeds, up to 4e8 moves), and 3 uncovered at
+  L = 285 for (10,5): it is weak at the larger sizes.
+- Reversal-symmetric covers (s[L-1-i] = g(s[i]) for an involution g, `palin_dfs.c`): (10,5) at
+  L = 260, 262, 264 with g fixed-point-free and (9,6) at L = 93, 95: nothing in 50-60 s each.
+  A reversal-symmetric annealing variant (symbol changes only) did worse than plain annealing.
+- Cyclic covers with smaller t, which waste fewer windows: (12,4) with g = four 3-cycles (block
+  168 or 169, cyclic 504 or 507) and (10,5) with g a fixed-point-free involution (block 130 or
+  131, cyclic 260 or 262): no block in 100 s each, also with letter-count pruning.

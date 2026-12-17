@@ -17,6 +17,10 @@ static int orbit_of[1 << 13];
 static int norb;
 static int s[4096];
 static unsigned char used[1 << 13];
+/* letter-count pruning: letter class (cycle of g) j must occur >= cneed[j] times in B, since each
+   letter needs >= ceil(C(n-1,k-1)/k) occurrences in the cyclic sequence (one occurrence lies in
+   at most k cyclic windows) and a letter in a g-cycle of size z occurs (t/z) times per B-occurrence */
+static int cls[16], ncls, ccount[16], cneed[16];
 static long long nodes, node_limit;
 static uint64_t rng_state;
 
@@ -53,24 +57,27 @@ static int dfs(int p) { /* place s[p] */
         for (int i = 0; i < nm; i++) { if (marked[i] >= 0) used[marked[i]] = 0; else waste--; }
         return ok;
     }
+    { int deficit = 0; for (int j = 0; j < ncls; j++) if (ccount[j] < cneed[j]) deficit += cneed[j] - ccount[j];
+      if (deficit > m - p) return 0; }
     int cand[16], nc = 0;
     for (int a = 0; a < n; a++) cand[nc++] = a;
     for (int i = nc - 1; i > 0; i--) { int j = rnd() % (i + 1); int tmp = cand[i]; cand[i] = cand[j]; cand[j] = tmp; }
     for (int ci = 0; ci < nc; ci++) {
         int a = cand[ci], bad = 0;
         for (int j = 1; j < k && p - j >= 0; j++) if (s[p - j] == a) { bad = 1; break; }
-        s[p] = a;
+        s[p] = a; ccount[cls[a]]++;
         int o = -1, w = 0;
         if (p >= k - 1) {
             int mk = 0;
             for (int j = 0; j < k; j++) mk |= 1 << s[p - j];
-            if (bad || used[orbit_of[mk]]) { if (waste >= waste_max) continue; w = 1; waste++; }
+            if (bad || used[orbit_of[mk]]) { if (waste >= waste_max) { ccount[cls[a]]--; continue; } w = 1; waste++; }
             else { o = orbit_of[mk]; used[o] = 1; }
-        } else if (bad) continue;
+        } else if (bad) { ccount[cls[a]]--; continue; }
         int r = dfs(p + 1);
         if (r != 0) return r;
         if (o >= 0) used[o] = 0;
         if (w) waste--;
+        ccount[cls[a]]--;
     }
     return 0;
 }
@@ -100,9 +107,14 @@ int main(int argc, char **argv) {
     }
     { char *e = getenv("WASTE"); waste_max = e ? atoi(e) : 0; }
     m = norb + waste_max; waste = 0;
+    { int seen[16] = {0}; ncls = 0; int cnk1 = 0;
+      for (int x = 0; x < (1 << n); x++) if (popc(x) == k && (x & 1)) cnk1++;
+      int occ = (cnk1 + k - 1) / k;
+      for (int i = 0; i < n; i++) if (!seen[i]) { int z = 0, y = i; do { seen[y] = 1; cls[y] = ncls; y = g[y]; z++; } while (y != i);
+          int per = t / z; cneed[ncls] = (occ + per - 1) / per; ncls++; } }
     fprintf(stderr, "n=%d k=%d t=%d m=%d orbits=%d\n", n, k, t, m, norb);
     for (long long r = 0; r < restarts; r++) {
-        memset(used, 0, sizeof used); nodes = 0; waste = 0;
+        memset(used, 0, sizeof used); nodes = 0; waste = 0; memset(ccount, 0, sizeof ccount);
         int res = dfs(0);
         if (res == 1) {
             fprintf(stderr, "found after %lld restarts\n", r);

@@ -23,7 +23,7 @@ eleven ucycle entries: (8,5), (9,4), (9,5), (10,4), (10,6), (11,4), (11,5), (12,
 C(n,k)+k-1 = beta. The notes' two candidate cycles for (8,5) and (9,4) also verify (kept as good
 controls). beta re-derived by letter-incidence counting (RESULT.md) and recomputed in verify.py;
 it matches all 15 open table entries. For no-ucycle entries: annealing found (8,6) at 37 and
-(9,6) at 100 (table 38, 102); exhaustive DFS rules out (8,6) covers of length 34-36 (evidence
+(9,6) at 98 (table 38, 102); g-invariant cyclic covers with one wasted window per block gave (10,5) at 264 and (12,4) at 508 (table 294, 549); exhaustive DFS rules out (8,6) covers of length 34-36 (evidence
 only, no certificate). Rebuild with `uv run python problems/k_subset_superstrings/search.py`;
 check with `uv run python problems/k_subset_superstrings/verify.py`.
 
