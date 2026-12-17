@@ -16,10 +16,10 @@ Computational evidence (no certificates) that there is none, i.e. that R = 14:
   for 126 of the 134 non-identity cycle types t of S_14; the other 8 timed out (below);
 - simulated annealing reaches cost 0 at n = 13 in about 2 s per restart, but at n = 14 its
   best over 79 restarts (20 million flips each) is 6 violated 4-/5-sets, never lower;
-- a partial cube-and-conquer of the full symmetry-broken instance (next section): 3,647 cubes
-  refuted, each with an LRAT proof accepted by this repo's lrat_check.c (not an established
-  checker), and 31,520 by unit propagation; 7,170 cubes still open (678 undecided at the
-  budget, 6,492 untried). The instance is not decided.
+- a partial cube-and-conquer of the full symmetry-broken instance (next two sections, latest
+  counts in "continued"): 20,932 cubes refuted, each with an LRAT proof accepted by this repo's
+  lrat_check.c (not an established checker), and 127,916 by unit propagation; 11,866 cubes
+  still open (all untried), none SAT. The instance is not decided.
 
 ## Cube-and-conquer at n = 14 (2026-12-17, partial)
 
@@ -69,6 +69,34 @@ gave a good colouring of T(14).
   --budget 300000 --jobs 2 --max-depth 5 --first 12,44,52,48,32` (tools venv; resumable),
   `... manifest WORKDIR OUT.json 5`, `... check-manifest OUT.json`. The tree depends only on
   the budget and max depth, not on the order or the stopping time.
+
+## Cube-and-conquer at n = 14, continued (2026-12-17, partial; run still going)
+
+Same formula, cube tree and checker as above; `cube_manifest.json` now holds the tree at max
+depth 10 (every split vertex 4..13 available).
+
+- Resumed from the first run's 4,907 records with `--max-depth 10`, so the 678 depth-5 cubes
+  undecided at 300,000 conflicts were split further. In the hard part of the tree (root
+  pattern 12, then 44) children turned out about as hard as their parents: at 300,000
+  conflicts the queue grew almost as fast as it was solved (median closed split subtree
+  about 850,000 conflicts in total, 12 children). From 18:45 UTC new cubes use a budget of
+  1,500,000 conflicts (`--budget 1500000 --timeout 900`); each refuted leaf records its own
+  budget, and the manifest and `check-manifest` take mixed budgets as they are.
+- Fix in `cube_conquer.py run`: on resume, a cube recorded as undecided at the maximum
+  depth was expanded anyway (an IndexError at depth 10, and `--retry-open` could never
+  fire). Now only cubes below the maximum depth are expanded on resume. Three depth-10
+  cubes undecided at 300,000 conflicts were then refuted at 1,500,000.
+- Counts at this checkpoint (`check-manifest`): 20,932 cubes refuted with LRAT proofs accepted
+  by lrat_check.c (19,324 at budget 300,000, 1,608 at 1,500,000; 209 GB of proofs in all,
+  checked and deleted; 803 million conflicts), 127,916 refuted by unit propagation, 2,551
+  split nodes, 11,866 cubes open (all untried: 3,312 under root 44, 2,923 under 48, 2,875
+  under 12, 2,316 under 32, 440 under 52). None SAT. Root 30 is closed; nothing else is.
+- Difficulty ahead: of 6 untried depth-4 cubes sampled under roots 32, 48 and 52, 3 were
+  refuted (27, 27 and 358,592 conflicts) and 3 were undecided at 1,500,000. Finishing looks
+  like a day or more on 4 cores.
+- Resume: `python problems/hypergraph_ramsey_k4e_k5/cube_conquer.py run WORKDIR ./lrat_check
+  --budget 1500000 --timeout 900 --retry-open --jobs 4 --max-depth 10 --first 12,44,52,48,32`,
+  then `manifest WORKDIR OUT.json 10` and `check-manifest OUT.json`.
 
 ## How it was checked
 

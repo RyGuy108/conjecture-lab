@@ -413,7 +413,8 @@ def run(workdir: str, checker: str, budget: int, jobs: int, timeout: int,
         if only and p and p[0] not in only:
             continue
         r = done.get(tuple(p))
-        if len(p) < MIN_DEPTH or (r is not None and r["result"] in ("UNKNOWN", "TIMEOUT")):
+        if len(p) < MIN_DEPTH or (r is not None and r["result"] in ("UNKNOWN", "TIMEOUT")
+                                  and len(p) < max_depth):
             queue.extend(expand(p, tuple(p) not in upcheck_done))
         elif r is None:
             todo.append(p)
