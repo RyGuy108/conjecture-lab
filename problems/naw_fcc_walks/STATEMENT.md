@@ -29,10 +29,20 @@ forbids w_(i+1) - w_(i-1) being a nearest-neighbour vector. a(n) is the number o
   series to 75 steps exist with arXiv:1911.05852, so the honeycomb analogue A336758 is not
   open.) The bcc companion A336906 was extended in this lab by
   problems/naw_bcc_walks.
+  - Literature recheck 2026-12-17 (prompted by a second independent check): OpenAlex
+    abstracts of Torrie–Whittington 1977 and Ishinabe 1990, the two earlier series papers
+    this search missed.
 - **Sources:** OEIS A336907 (read 2026-12-17); arXiv:1703.09340 (read 2026-12-17).
-- **What is known:** a(0..15) on OEIS; no larger terms found anywhere.
-- **Verdict:** open as a table extension. This problem adds a(16), counted by two
-  independently written programs.
+  G. Torrie, S. G. Whittington, J. Phys. A 10 (1977) 1345–1352,
+  doi:10.1088/0305-4470/10/8/013 (abstract read 2026-12-17: 12 fcc terms, 13 bcc terms).
+  T. Ishinabe, "Corrections to scaling for neighbor-avoiding walks", Phys. Rev. A 41 (1990)
+  2919–2923, doi:10.1103/PhysRevA.41.2919 (abstract read 2026-12-17: new exact series for the
+  fcc and triangular lattices; the length is not stated; full text paywalled, **not read**).
+- **What is known:** a(0..15) on OEIS; Torrie–Whittington 1977 had 12 fcc terms. Ishinabe
+  1990 may go further; reaching 16 steps in 1990 seems unlikely but is unchecked.
+- **Verdict:** open as a table extension, **pending the Ishinabe check**. This problem adds
+  a(16), counted by two independently written programs. Do not call a(16) new until the
+  length of Ishinabe's fcc series is known.
 
 ## Target screen
 

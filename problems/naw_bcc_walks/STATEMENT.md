@@ -24,9 +24,16 @@ extend the table beyond a(16). No Lean challenge.
   simple-cubic-lattice work and semiregular lattices; nothing for bcc); GitHub code search
   for "A336906" (only Irvine's joeis implementation, archmageirvine/joeis), for
   "1027868658200" (a(16), no hits) and "5514055728440" (no hits).
+  - Literature recheck 2026-12-17 (prompted by a second independent check): OpenAlex
+    abstracts of Torrie–Whittington 1977 and Ishinabe 1990, the two earlier series papers
+    this search missed.
 - **Sources:** OEIS A336906 (read 2026-12-17). joeis A336906.java (listed by the search,
-  not opened).
-- **What is known:** a(0..16) on OEIS; no larger terms found anywhere.
+  not opened). G. Torrie, S. G. Whittington, J. Phys. A 10 (1977) 1345–1352,
+  doi:10.1088/0305-4470/10/8/013 (abstract read 2026-12-17: series for fcc, bcc and
+  tetrahedral lattices, 12 terms for fcc and 13 for bcc). Ishinabe 1990 (see the fcc
+  problem) gives a newer fcc series only.
+- **What is known:** a(0..16) on OEIS; Torrie–Whittington 1977 had 13 bcc terms. No larger
+  terms found anywhere.
 - **Verdict:** open as a table extension. This problem adds a(17) and a(18), each counted
   by two independently written programs.
 
