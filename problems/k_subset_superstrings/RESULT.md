@@ -27,7 +27,7 @@ and shorter covers, not known to be optimal, for all four entries with no univer
 
 | (n,k) | WIR incumbent | beta | our cover | status |
 | --- | --- | --- | --- | --- |
-| (8,6) | 38 | 34 | 37 | m <= 37; exhaustive DFS finds no cover of length 34, 35 or 36 (computational evidence that m = 37, no certificate) |
+| (8,6) | 38 | 34 | 37 | m <= 37; two independent exhaustive searches find no cover of length 34, 35 or 36 (computational evidence that m = 37, no certificate) |
 | (9,6) | 102 | 91 | 98 | 91 <= m <= 98 |
 | (10,5) | 294 | 260 | 264 | 260 <= m <= 264 |
 | (12,4) | 549 | 504 | 508 | 504 <= m <= 508 |
@@ -66,8 +66,11 @@ DFS over strings that start with 0..5, allowing at most W windows that repeat a 
 covered subset, pruned only by "uncovered subsets <= positions left") exhausted W = 1, 2, 3, i.e.
 lengths 34, 35, 36, with no cover. Since a shortest cover can be taken to start with an injective
 window relabelled 0..k-1 (step 1 below), this says m(8,6) = 37, so beta = 34 is not tight there.
-This rests on one unreviewed C program with no certificate, so it is computational evidence only
-and is not in the claim as a proof.
+A second, separately written exhaustive search (`exhaust_dfs.py`, numba, iterative, fixed symbol
+order) agrees: no cover of length 34, 35, 36 (8.5e5, 2.8e7, 6.8e8 nodes; 0.0 s, 0.3 s, 7.8 s),
+and it finds a cover at 37; it also gives m(5,3) = 13. Two independent programs agree, but there
+is no certificate and no review, so this is computational evidence that m(8,6) = 37, not a
+proof, and the claim states only the upper bound.
 
 ### The lower bound beta (re-derived)
 

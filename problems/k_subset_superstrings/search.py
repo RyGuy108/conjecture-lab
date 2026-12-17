@@ -13,6 +13,12 @@ Entries with no ucycle are stored either as plain covers ("cover", from cover_an
 g-invariant cyclic covering sequences with a few wasted windows ("block" plus "waste": the
 cycle B g(B) ... from ucycle_dfs.c with WASTE set); the latter are cut open at the rotation that
 gives the shortest linear cover after trimming redundant end symbols.
+
+Helper programs in this folder (search side only; verify.py trusts none of them):
+ucycle_dfs.c (g-invariant cycles, optional WASTE), cover_anneal.c (annealing on linear covers),
+cover_dfs.c (complete or randomized DFS with a waste budget), exhaust_dfs.py (separate
+exhaustive search), palin_dfs.c (reversal-symmetric covers, a dead end so far) and sat_cover.py
+(plain SAT encoding, too weak so far). RESULT.md gives the exact commands.
 """
 
 from __future__ import annotations
