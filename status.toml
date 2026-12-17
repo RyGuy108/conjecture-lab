@@ -120,6 +120,8 @@ status = "open"
 [problems.petersen_ramsey_lower]
 title = "Ramsey number of the Petersen graph: lower bound R(P,P) >= 23?"
 status = "open"
+claim = "Reproduction, not new: R(P,P) >= 22 (McCarthy, arXiv:2612.06228), from the Sachs-graph colouring of K_21, re-checked by verify.py. R(P,P) >= 23 stays open: no Petersen-free 2-colouring of K_22 found among one-vertex extensions of that colouring (UNSAT), blow-ups of quotient graphs on at most 7 parts with clique or independent parts (maximum 21 vertices), circulant colourings (none Petersen-free for 19 <= n <= 30), and colourings invariant under a cyclic permutation of the 22 vertices with at most two fixed points (lazy SAT: 485 of 512 cycle types UNSAT as computational evidence without certificates, 27 undecided; see RESULT.md)."
+verify = ["verify.py"]
 
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"

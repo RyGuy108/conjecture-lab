@@ -29,9 +29,24 @@ Fill in every field before the first search or proof attempt (METHOD.md, "Work i
 
 ## Outcome
 
-<What happened: each result with the command that reproduces it, or why the idea failed.
-Record anything that ruled out a route in RESULT.md under Dead ends as well.>
+- (a) Reproduced: S (built by `search.py build` from McCarthy's description) and its complement
+  have 0 Petersen embeddings (c/check.c, full count) and verify.py finds no copy in either
+  colour. Controls behave: K_10 has 10! embeddings; every single-edge flip of S creates a copy.
+  So R(P,P) >= 22 is confirmed, as a reproduction.
+- (b)(i) No one-vertex extension of S: UNSAT (`search.py extend`).
+- (b)(ii) Quotient blow-ups, k <= 7 parts: maximum 21 vertices (k = 5: only S; k = 6, 7: S with a
+  part split). The k = 5 run rediscovered S, so the screen passes its control.
+- (b)(iii) Circulants: Petersen-free only at n = 18; none for 19 <= n <= 30.
+- Extra (cyclic symmetry, lazy SAT): no K_22 colouring invariant under a cyclic permutation with
+  at most two fixed points among 512 cycle types: 485 UNSAT (no certificate), 27 undecided in
+  120 s (cyclic_lazysat.txt). On K_21 the same loop finds colourings for 15 types, all isomorphic
+  to S or its complement. Unrestricted lazy SAT does not find S on K_21 in 300 s.
+- Details and commands: RESULT.md, Dead ends.
 
 ## Next question
 
-<One concrete question for the next session, or "none".>
+Is S the unique Petersen-free colouring of K_21 up to isomorphism and colour swap? If yes, every
+Petersen-free colouring of K_22 would restrict to a copy of S on any 21 of its vertices, and S has
+no one-vertex extension (UNSAT here, 21 variables), so R(P,P) = 22 would follow. Settling
+uniqueness needs a stronger exact search than the unrestricted lazy SAT tried here (which did not
+even find S in 300 s), for example SAT with symmetry breaking and an LRAT certificate.
