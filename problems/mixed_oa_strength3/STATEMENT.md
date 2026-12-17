@@ -78,8 +78,17 @@ one block of N / g runs, which must be an OA(N / g; 2^a; 2).
   Not checked: the full text of Nguyen 2008 and the Hedayat–Sloane–Stufken book tables.
   Table 2 of Niu–Chen–Gao–Pang 2025 was read on 2026-12-17 from a library copy: its smallest run
   size is 144, so it has no 80-run array, and its Theorem 3.12 cannot give 80 runs with a 5-level
-  factor. Still unread: Zhang–Pang–Chen, Discrete Math. 345 (2022) 113041, and Pang et al. 2021
-  Supplement Table S4.
+  factor. Round 2 (2026-12-17, read by Ryan's Chrome agent through UT Libraries; readings as
+  reported, PDFs not seen here):
+  - Zhang–Pang–Chen, Discrete Math. 345 (2022) 113041, Table 2: an 80-run array with seven
+    two-level factors and one 10-level factor (reducible to 5 levels, so 5^1 2^7); no 5^1 2^a
+    array with more two-level factors.
+  - Designs, Codes and Cryptography (2023), doi:10.1007/s10623-023-01217-5; Comm. Statist.
+    Theory Methods (2023), doi:10.1080/03610926.2023.2242982; Stat (2024),
+    doi:10.1002/sta4.70011: no matching 80-run array.
+  - "Construction of asymmetric orthogonal arrays with repeated rows" (2026),
+    doi:10.1007/s10473-026-0424-7, Table 6: ROA^2(80, 8, 5^1 2^7, 3), seven two-level factors.
+  - Pang et al. 2021 Supplement Table S4: still unread (the download was blocked).
 - **Verdict:** open rows. A result is new only if it beats the value in the table above and
   survives a re-check of the unread sources; reproductions are recorded as such.
 - **Re-check before the status change to partial (2026-12-17, for OA(80; 5 · 2^11; 3)):**
@@ -102,9 +111,10 @@ one block of N / g runs, which must be an OA(N / g; 2^a; 2).
   - WebSearch for "OA(80" with "2^11", "2^11 5^1", "5^1 2^11" and strength 3; the review
     arXiv:2505.15032; arXiv:2603.18568; Sartono–Goos–Schoen's catalogue (80 runs: 5 · 4 · 2^a
     only); GitHub and Zenodo searches: no array with a ≥ 11 and no proof that a ≤ 10.
-  - Verdict: new as far as these sources show. Still unread: the tables of the 2025 and
-    2022 Discrete Mathematics papers, Pang et al.'s supplement, and the Hedayat–Sloane–Stufken
-    book tables.
+  - Verdict: new as far as these sources show. The 2025 and 2022 Discrete Mathematics tables
+    and four more 2023–2026 papers were read later (see "What is known"): none has more than
+    seven two-level factors with a 5-level factor at 80 runs, below Pang et al.'s 10. Still
+    unread: Pang et al.'s supplement Table S4 and the Hedayat–Sloane–Stufken book tables.
 
 ## Target screen
 
