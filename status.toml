@@ -117,6 +117,10 @@ verify = ["verify.py", "verify_unsat.py"]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
 status = "open"
 
+[problems.petersen_ramsey_lower]
+title = "Ramsey number of the Petersen graph: lower bound R(P,P) >= 23?"
+status = "open"
+
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"
 status = "open"
