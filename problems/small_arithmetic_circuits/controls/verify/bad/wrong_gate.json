@@ -1,0 +1,10 @@
+{
+ "circuits": [
+  {
+   "family": "sum",
+   "n": 3,
+   "size": 5,
+   "ckt": "3 5 2\nx1 x2 x3 \nz0 x1 x2 0110\nz1 x2 x3 1110\nz2 z0 z1 0111\nz3 z0 x3 0110\nz4 z2 z3 0110\nz3 z4\n"
+  }
+ ]
+}

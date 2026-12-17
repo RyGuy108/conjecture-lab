@@ -1,0 +1,4 @@
+{"unsat": [
+{"row": 1, "n": 14, "claim": "R_ord(G1) <= 14", "cnf_vars": 91, "cnf_clauses": 4005, "cnf_sha256": "1c8fd99a175acb0c16c0125b876320ad99e672bfcfe5dd04b5f341d248838890", "lrat_sha256": "ca4658f6eec487baeb6715bc94b2242161b16fc6a4b34c3fc0243ea54bdae4be", "lrat_bytes": 102579, "lrat_checks": ["drat-trim lrat-check: c VERIFIED", "lrat_check.c: s VERIFIED", "check_lrat.py: VERIFIED"]},
+{"row": 7, "n": 13, "claim": "R_ord(G7) <= 13", "cnf_vars": 78, "cnf_clauses": 2575, "cnf_sha256": "6bc81d0b99796c25430952db8e789e341c9868ce2fc97bd33dd4e8f5c24dcaed", "lrat_sha256": "b3c873236bd8a3a0ea6439dc9f589a95226f27b25616d990bd74e97d1f0381bf", "lrat_bytes": 22122, "lrat_checks": ["drat-trim lrat-check: c VERIFIED", "lrat_check.c: s VERIFIED", "check_lrat.py: VERIFIED"]}
+]}
