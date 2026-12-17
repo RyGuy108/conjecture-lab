@@ -97,6 +97,10 @@ status = "partial"
 claim = "New, two entries of Table 15 of arXiv:2604.16188, both as Conjecture 4.22 predicts: (1) R_ord(K_3, P_9^alt) = 20 (table: >= 20). Lower bound: a colouring of ordered K_19, checked by brute force in verify.py (reproduces the table's bound). Upper bound: the CNF for N = 20 (dp encoding, rebuilt independently by verify_unsat.py) is UNSAT by CaDiCaL 1.9.5 with a 759 MB LRAT proof (kept outside the repo, SHA-256 in unsat.json) accepted by two LRAT checkers written in this repo (lrat_check.c and check_lrat.py); drat-trim and cake_lpr were not run. (2) R_ord(K_4, P_7^alt) >= 23 (table: >= 22), from a colouring of ordered K_22 checked by verify.py; no upper bound. Also a reproduction, not new: R_ord(K_3, P_6^alt) <= 13 (table: 13), dp CNF UNSAT with an LRAT proof accepted by the same two checkers. R_ord(K_4, P_6^alt) <= 19 is not shown (a cube split was started, not finished). Conjectures 4.13 and 4.22 stay open."
 verify = ["verify.py", "verify_unsat.py"]
 
+[problems.ordered_ramsey_five_vertex]
+title = "Ordered Ramsey numbers of two 5-vertex ordered graphs (Table 7 of arXiv:2511.04364)"
+status = "open"
+
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
 status = "open"
