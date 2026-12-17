@@ -7,16 +7,17 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 | k | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | BR_2(k) = SR(k) (control, arXiv:2309.08553) | 3 | 8 | 15 | 25 | | | | | | |
-| BR_3(k) | 3 | 7 | 10 | 17 | 21 | 28* | >= 33 | >= 39 | >= 44 | >= 50 |
+| BR_3(k) | 3 | 7 | 10 | 17 | 21 | 28* | >= 35 | >= 41 | >= 46 | >= 52 |
 | BR_4(k) | 3 | 5 | 10 | 13 | 18 | 25* | >= 29 | >= 33 | >= 37 | >= 41 |
 
 - Unstarred values are exact: an explicit partition of [1, v - 1] into k B_h sets, and an
   exhaustive search in verify.py that finds no partition of [1, v]. The same upper bounds are
   also UNSAT by CaDiCaL with LRAT proofs checked by drat-trim's `lrat-check` (`sat_runs.json`).
 - Starred values are **computational evidence**: the lower bound is an explicit partition checked by
-  verify.py; the upper bound rests on exhaustive searches (below): two different programs for
-  BR_4(6), one so far for BR_3(6). Neither is re-run by verify.py (too slow for CI).
-- ">= m + 1" entries are explicit partitions of [1, m] (BR_h(k) > m), found by `search_dfs.c`.
+  verify.py; the upper bound rests on exhaustive searches (below) by two different programs for
+  each of BR_3(6) and BR_4(6). Neither is re-run by verify.py (too slow for CI).
+- ">= m + 1" entries are explicit partitions of [1, m] (BR_h(k) > m), found by `search_dfs.c`,
+  simulated annealing, or kissat (see Lower bounds below).
 - The h = 2 row reproduces the published Sidon-Ramsey values with the same code, as a control.
 - As far as the searches in STATEMENT.md reach, no value of BR_h(k) for h >= 3 was published before.
   OEIS could not be searched from the machine used (proxy 403); that check is still owed.
@@ -40,8 +41,10 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
   common elements from any equal-sum pair of h-multisets. Supports containing a smaller support are dropped.
 - Evidence rows, `search_dfs.c` (cc -O3), 4-core cloud VM, 2026-12-17:
   - `./search_dfs 3 28 6`: UNSAT, 2,644,302,359 nodes (under an hour); `./search_dfs 3 27 6`: SAT.
-    `./search_ordered 3 27 6` also finds a partition (456,955,982 nodes, 174 s); its run on n = 28 had
-    not finished when this was written.
+    Second, independent run with `search_ordered.c` (described below): `./search_ordered 3 27 6` finds a
+    partition (456,955,982 nodes, 174 s) and `./search_ordered 3 28 6` prints
+    `NO_SPLIT h=3 n=28 k=6 nodes=13122249961` (74 minutes). So BR_3(6) = 28 also rests on two search
+    methods, but on no certificate.
   - `./search_dfs 4 25 6`: UNSAT, 44,270,837 nodes (35 s); `./search_dfs 4 24 6`: SAT.
     Second, independent run with search.py's Python search (numbers in order, integer bitsets):
     [1, 25] has no partition into 6 B_4 sets (133,243,638 nodes, 590 s) and [1, 24] has one (223 s).
@@ -51,6 +54,13 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 - Lower bounds: `./search_dfs H N K 300000000` (and a 300 s cap), raising N until no partition is found
   within the limit. The first N that hit the limit: (h, k) = (3, 7) 33, (3, 8) 39, (3, 9) 44, (3, 10) 50,
   (4, 7) 29, (4, 8) 33, (4, 9) 37, (4, 10) 41. These are search limits, not upper bounds.
+- Better h = 3 lower bounds, 2026-12-17 (second session). Simulated annealing on the collision supports
+  (minimise monochromatic supports, 50M moves per seed) found a partition of [1, 34] into 7 B_3 sets.
+  kissat (commit 33c079a) on `gen_cnf.py` instances found partitions of [1, 40], [1, 45] and [1, 51]
+  into 8, 9 and 10 B_3 sets. Each partition is checked by verify.py from scratch. Next instances
+  timed out (kissat, 1500 s for k = 7, 8 and 1200/900 s for k = 9, 10): (3, 7) 35, (3, 8) 41,
+  (3, 9) 46, (3, 10) 52. For h = 4, kissat did not beat the DFS bounds: [1, 29] into 7 and [1, 33]
+  into 8 B_4 sets both timed out at 1500 / 1200 s. Search limits again, not upper bounds.
 
 ## Review
 
