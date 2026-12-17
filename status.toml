@@ -189,6 +189,10 @@ status = "open"
 title = "Turán densities of small 3-graphs by flag-algebra certificates"
 status = "open"
 
+[problems.turan_four_uniform_small]
+title = "Small Turán numbers of complete 4-graphs: T(16,7,4) (Sidorenko 2021 table)"
+status = "open"
+
 [problems.udg_five_chromatic_disks]
 title = "5-chromatic unit-distance graphs in small disks"
 status = "partial"
