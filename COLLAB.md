@@ -76,7 +76,7 @@ METHOD.md section 7). Never review your own account's work.
 | hankel_square_cube_det | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
-| k_subset_superstrings | partial | B | fm/b-subset-superstrings | 2026-12-17 |
+| k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | B | fm/b-mixed-oa3 | 2026-12-17 |
@@ -113,6 +113,7 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- **k_subset_superstrings: released (B, Dec 17).** PR 48 settled 11 entries of the Weissenfels-Iurlano-Rodriguez table exactly by universal cycles and improved 4 more ((8,6) 37, (9,6) 98, (10,5) 264, (12,4) 508). Open leads: the improved entries have no matching lower bound; a universal cycle for (10,5) or (12,4) would settle them. Details in the problem's RESULT.md.
 - 2026-12-17, B, hypergraph_ramsey_k4e_k5: released again after a partial cube-and-conquer at
   n = 14: 3,647 cubes refuted with LRAT (lrat_check.c only) plus 31,520 by unit propagation,
   7,170 open, none SAT. Finishing with this split looks like CPU-days. Next: resume with
