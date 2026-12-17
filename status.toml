@@ -121,6 +121,12 @@ status = "partial"
 claim = "New terms of OEIS A336906 (n-step self-avoiding walks on the bcc lattice with no non-contiguous adjacencies): a(17) = 5514055728440, a(18) = 29605912267400 (OEIS has a(0..16), S. A. Irvine 2020; re-read 2026-12-17). Each counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; a different lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..8) by a third method (pure Python). Not submitted to OEIS."
 verify = ["verify.py"]
 
+[problems.naw_fcc_walks]
+title = "Neighbour-avoiding self-avoiding walks on the fcc lattice (OEIS A336907)"
+status = "partial"
+claim = "New term of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non-contiguous adjacencies): a(16) = 24724822825740 (OEIS has a(0..15), S. A. Irvine 2020; re-read 2026-12-17). Counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; the primitive lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..7) by a third method (pure Python). Not submitted to OEIS."
+verify = ["verify.py"]
+
 [problems.ordered_ramsey_alt_paths]
 title = "Small ordered Ramsey numbers of cliques and monotone cycles versus alternating paths"
 status = "partial"
