@@ -70,12 +70,14 @@ METHOD.md section 7). Never review your own account's work.
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
+| halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-k4e-k5 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
+| k_subset_superstrings | partial | B | fm/b-subset-superstrings | 2026-12-17 |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
-| mixed_oa_strength3 | open | B | fm/b-mixed-oa3 | 2026-12-17 |
+| mixed_oa_strength3 | partial | B | fm/b-mixed-oa3 | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | open | free | | |
@@ -93,6 +95,7 @@ METHOD.md section 7). Never review your own account's work.
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
 | three_body_orbit_proofs | open | free | | |
+| tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
