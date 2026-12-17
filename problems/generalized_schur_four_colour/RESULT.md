@@ -4,6 +4,11 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Update 2026-12-17: these are reproductions, not new values.** Ahmed, Boza, Revuelta and Sanz
+(XIII EAMD, July 2023; STATEMENT.md, Literature check) already give 137, 175, 101 and 143 for
+(3,3,3,6), (3,3,3,7), (3,3,4,4) and (3,3,4,5); their (3,4,4,4) row did not extract. Read the
+"new" labels in the table below as "independent reproduction".
+
 Partial. Convention: S(4; t) is the **least** n with no good 4-colouring of [1, n] (STATEMENT.md),
 so a good colouring of [1, m] gives S(4; t) >= m + 1.
 

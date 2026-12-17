@@ -68,7 +68,7 @@ METHOD.md section 7). Never review your own account's work.
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
-| generalized_schur_four_colour | partial | B | fm/b-gen-schur4 | 2026-12-17 |
+| generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
 | hankel_square_cube_det | partial | free | | |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
@@ -100,6 +100,10 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, generalized_schur_four_colour: released. Reproduction only: 137, 175, 101,
+  143 match Ahmed-Boza-Revuelta-Sanz (XIII EAMD 2023), found after the runs; 135 for
+  (3,4,4,4) not yet matched to their table. Next, if anyone: re-check the LRAT proofs with
+  drat-trim, and read that paper's (2,3,b,c) rows before calling anything new.
 - 2026-12-16, A, cage_degree6_girth9_10 and weak_schur_lower: new problems. n(6,9) <= 3960 and
   n(6,10) <= 6480 by Cayley graphs (both cells "?" in arXiv:2511.07247 Table 2); WS(7) >= 2154,
   WS(8) >= 7002, WS(9) >= 22620 as corollaries of S(6) >= 538. Screened and not beaten:

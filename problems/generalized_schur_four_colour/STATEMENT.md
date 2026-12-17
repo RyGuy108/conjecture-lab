@@ -41,6 +41,16 @@ No Lean challenge.
   github.com/daniel-munro/leaps-in-bounds): tracks only Schur S(k) and weak Schur WS(k), not
   generalized ones. V3R1T4S (github.com/elder-plinius/V3R1T4S, README): no Schur entries.
   OEIS search for 45, 77, 107: could not be fetched (robots block); not checked.
+- **Prior art found after the work (2026-12-17, opened through a fetch tool's summary):**
+  T. Ahmed, L. Boza, M. P. Revuelta, M. I. Sanz, "Valores exactos del número de Schur
+  S(2, a, b, c)", XIII Encuentro Andaluz de Matemática Discreta, Cádiz, 5–7 July 2023,
+  https://xiiieamd.uca.es/wp-content/uploads/2023/06/Luis-Boza.pdf. Least-n convention with
+  equations x_1 + ... + x_a = x_{a+1}, so their S(2, a, b, c) is our S(4; 3, a+1, b+1, c+1).
+  They give S(2,2,2,c) for 5 <= c <= 17 (137, 175, 203, ...), S(2,2,3,c) for 3 <= c <= 14 (101,
+  143, 155, ...), S(2,2,4,c), S(2,2,5,c), S(2,2,6,6), S(2,2,6,7) and some lower bounds. Their
+  S(2,3,b,c) rows did not extract from the PDF, so our 135 for (3,4,4,4) is not yet matched.
+  Every value in this problem therefore reproduces theirs. Pointed out by another account-B
+  scouting session; our original searches below missed this conference abstract.
 - **Sources (all opened 2026-12-17):**
   - T. Ahmed, D. Schaal, "On generalized Schur numbers", preprint (no venue stated in the PDF),
     https://tanbir.github.io/files/preprints/ahmed_schaal_gen_schur.pdf.
@@ -56,7 +66,7 @@ No Lean challenge.
   3 <= k_0 <= ... <= k_{r-1}, S(r; k) >= prod k_j - sum_{i=1}^{r-1} prod_{j>=i} k_j - 1, which
   gives only 69 for (3,3,3,5). Song-Mao compute many 3-colour values S(3; s, t, u) but give no
   4-colour value. We found no off-diagonal 4-colour value beyond (3,3,3,4) and (3,3,3,5).
-- **Verdict:** open. Every off-diagonal case other than (3,3,3,4) and (3,3,3,5) has, as far as
+- **Verdict (revised 2026-12-17):** reproduction; see the prior art above. Original verdict: open. Every off-diagonal case other than (3,3,3,4) and (3,3,3,5) has, as far as
   these searches show, no published value or computed bound better than the general formula.
   This problem adds explicit lower bounds (new) and SAT evidence for exact values; the
   (3,3,3,4) and (3,3,3,5) runs are reproductions of Ahmed-Schaal.
