@@ -4,6 +4,8 @@ regular 2^m-run two-level designs.
 Run from the repo root:
     uv run python problems/mixed_oa_strength3/search.py record          # rebuild result.json from blocks.json
     uv run --with python-sat python problems/mixed_oa_strength3/search.py sat G M A   # new SAT search
+    uv run --with python-sat python problems/mixed_oa_strength3/search.py sat G M A --fix V1,...,VA
+        # same, with block 0's column vectors fixed to V1..VA in increasing order
 
 Structure. Give the g-level factor value b to the rows of block b. Block b is the regular
 design whose rows are the 2^m vectors u of F_2^m and whose two-level column c is
@@ -19,6 +21,11 @@ SAT encodes exactly this (v's as m bits, signs as bits, a cardinality constraint
 triple), with symmetry breaking: block 0 has all signs + and its first min(m, a) columns are
 the unit vectors (WLOG by a global column permutation and a GL(m, 2) change of basis of
 block 0, since block 0's columns span F_2^m once a >= 2^(m-1): a hyperplane holds only 2^(m-1) - 1 nonzero vectors).
+With --fix, block 0's point set is fixed instead (columns in increasing order; any order is
+WLOG by a column permutation). Up to GL(m, 2) the point set of block 0 can be taken to be the
+complement of one representative per orbit, which splits a search into a few cases: for
+m = 4, a = 11 the complement is a 4-set of PG(3, 2) of one of three types, {1,2,3,4} (contains
+a line), {1,2,4,7} (coplanar, no line) and {1,2,4,8} (a basis).
 """
 
 from __future__ import annotations
@@ -63,7 +70,7 @@ def record() -> dict:
     return {"arrays": out}
 
 
-def sat(g: int, m: int, a: int) -> list[list[list[int]]] | None:
+def sat(g: int, m: int, a: int, fix: list[int] | None = None) -> list[list[list[int]]] | None:
     from pysat.card import CardEnc, EncType
     from pysat.formula import CNF, IDPool
     from pysat.solvers import Solver
@@ -99,9 +106,15 @@ def sat(g: int, m: int, a: int) -> list[list[list[int]]] | None:
         cnf.extend(CardEnc.equals(lits=lits, bound=g, vpool=pool, encoding=EncType.kmtotalizer).clauses)
     for c in range(a):
         cnf.append([-S[0][c]])
-    for c in range(min(m, a)):
-        for t in range(m):
-            cnf.append([Z[0][c][t]] if t == c else [-Z[0][c][t]])
+    if fix is not None:
+        assert len(fix) == a and len(set(fix)) == a and all(0 < v < 1 << m for v in fix)
+        for c, v in enumerate(fix):
+            for t in range(m):
+                cnf.append([Z[0][c][t]] if v >> t & 1 else [-Z[0][c][t]])
+    else:
+        for c in range(min(m, a)):
+            for t in range(m):
+                cnf.append([Z[0][c][t]] if t == c else [-Z[0][c][t]])
     with Solver(name="cadical195", bootstrap_with=cnf.clauses) as s:
         if not s.solve():
             return None
@@ -118,9 +131,10 @@ def main(argv: list[str] | None = None) -> int:
         RESULT.write_text(json.dumps(record(), separators=(",", ":")) + "\n")
         print(f"wrote {RESULT}")
         return 0
-    if args[:1] == ["sat"] and len(args) == 4:
-        g, m, a = map(int, args[1:])
-        blocks = sat(g, m, a)
+    if args[:1] == ["sat"] and len(args) in (4, 6) and (len(args) == 4 or args[4] == "--fix"):
+        g, m, a = map(int, args[1:4])
+        fix = [int(v) for v in args[5].split(",")] if len(args) == 6 else None
+        blocks = sat(g, m, a, fix)
         print(json.dumps(blocks) if blocks else "UNSAT (no array from regular blocks)")
         return 0
     print(__doc__)
