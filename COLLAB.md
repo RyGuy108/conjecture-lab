@@ -107,6 +107,9 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, hypergraph_ramsey_k4e_k5: released. Reproduction of >= 14 (Exoo); 14..16
+  stays open. n = 14 looks UNSAT (126 of 134 symmetric families, annealing, cube probe with
+  159 of 1,600 cubes open), uncertified. Next: split the open cubes, LRAT per cube, aim at 14.
 - 2026-12-17, B, turan_four_uniform_small: new problem, T(16,7,4) <= 107 (Sidorenko's table:
   99..108; t = 9, so outside the La Jolla tables). Easy for a seeded local search; 106 was not
   found by local search, large-neighbourhood search with HiGHS, or group-invariant integer
