@@ -64,22 +64,30 @@ METHOD.md section 7). Never review your own account's work.
 | bb6_holdouts | open | free | | |
 | bh_ramsey_small | partial | A | fm/a-bh-ramsey | 2026-12-17 |
 | cage_degree6_girth9_10 | partial | free | | |
+| canonical_ramsey_cr44 | open | free | | |
 | constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
+| generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
+| halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
+| hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
+| k_subset_superstrings | partial | B | fm/b-subset-superstrings | 2026-12-17 |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
-| mixed_oa_strength3 | open | B | fm/b-mixed-oa3 | 2026-12-17 |
+| mixed_oa_strength3 | partial | B | fm/b-mixed-oa3 | 2026-12-17 |
+| naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
+| naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
-| percolation_threshold_bounds | open | free | | |
-| q8_c4_free_extremal | open | B | fm/b-q8-c4 | 2026-12-14 |
+| percolation_threshold_bounds | partial | free | | |
+| petersen_ramsey_lower | open | free | | |
+| q8_c4_free_extremal | open | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
 | rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
@@ -92,7 +100,9 @@ METHOD.md section 7). Never review your own account's work.
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
+| tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
 | three_body_orbit_proofs | open | free | | |
+| tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
@@ -112,6 +122,32 @@ problem's RESULT.md and sessions/.
   Ramsey (several Table 8 cells of arXiv:2607.06817 sit below the paper's own Theorem 4.1 bound,
   a table slip, not a result), cage cells for degree 7 and 8 (all beaten on House of Graphs).
   Unworked: Petersen R(P,P) >= 22, HJ(3,4) >= 52, set Ramsey r_5 (arXiv:2610.29584).
+- 2026-12-17, B, hypergraph_ramsey_k4e_k5: released again after a partial cube-and-conquer at
+  n = 14: 3,647 cubes refuted with LRAT (lrat_check.c only) plus 31,520 by unit propagation,
+  7,170 open, none SAT. Finishing with this split looks like CPU-days. Next: resume with
+  cube_conquer.py run --retry-open, or split on triples among {4..13}.
+- 2026-12-17, B, canonical_ramsey_cr44: released. CR(4,4) >= 37 from the GK_6[GK_6] blow-up,
+  a corollary of the construction behind Jiang's bound, not new. No K_37 colouring in
+  extension, drop/add, module, Cayley or group-invariant families (uncertified UNSAT). Next:
+  test whether GK_6[GK_6] is the unique 36-vertex witness.
+- 2026-12-17, B, percolation_threshold_bounds: released. Exact reproduction of p_c(site, Z^2)
+  <= 0.64614 by the 4x4 two-stage substitution chain; below the peer-reviewed 0.666894 but not
+  new (unreviewed agent claims reach 0.6275 and a Lean-checked 0.6198). Crowded since Nov 2026.
+  Next, if anyone: 4x6 or 6x6 tiles with a C enumerator.
+- 2026-12-17, B, hypergraph_ramsey_k4e_k5: released. Reproduction of >= 14 (Exoo); 14..16
+  stays open. n = 14 looks UNSAT (126 of 134 symmetric families, annealing, cube probe with
+  159 of 1,600 cubes open), uncertified. Next: split the open cubes, LRAT per cube, aim at 14.
+- 2026-12-17, B, petersen_ramsey_lower: released. Reproduction of R(P,P) >= 22 (McCarthy,
+  arXiv:2612.06228). No Petersen-free K_22 colouring in quotient blow-ups (<= 7 parts),
+  circulants (19..30) or 485 of 512 cyclic-symmetry types (lazy SAT, uncertified). Next: prove
+  the Sachs colouring is the unique Petersen-free K_21 colouring (would give R(P,P) = 22).
+- 2026-12-17, B, generalized_schur_four_colour: released. Reproduction only: 137, 175, 101,
+  143 match Ahmed-Boza-Revuelta-Sanz (XIII EAMD 2023), found after the runs; 135 for
+  (3,4,4,4) not yet matched to their table. Next, if anyone: re-check the LRAT proofs with
+  drat-trim, and read that paper's (2,3,b,c) rows before calling anything new.
+- 2026-12-17, B, q8_c4_free_extremal: released. arXiv:2611.27284 v2 (1 Dec 2026) claims a
+  computer-assisted proof that ex(Q_8, C_4) = 682, so the 683 target has no solution if it
+  holds. Not checked here (its repo was out of reach). Next, if anyone: check that proof.
 - 2026-12-17, B, turan_four_uniform_small: new problem, T(16,7,4) <= 107 (Sidorenko's table:
   99..108; t = 9, so outside the La Jolla tables). Easy for a seeded local search; 106 was not
   found by local search, large-neighbourhood search with HiGHS, or group-invariant integer

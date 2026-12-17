@@ -4,6 +4,11 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Update 2026-12-17:** arXiv:2611.27284 v2 (1 Dec 2026) claims a computer-assisted proof that
+ex(Q_8, C_4) = 682 (see STATEMENT.md, Literature check). If it holds, no 683-edge example
+exists, which agrees with every search below finding none. Not checked here; no further work
+planned on 683 unless that proof turns out to have a gap.
+
 Open; no 683-edge example found. Recorded, as a reproduction of known values with an exact
 check: C4-free subgraphs of Q_n with 9, 24, 56, 132, 304 edges for n = 3..7 (the exact values
 of arXiv:2611.27284, Table 1) and with 682 edges for n = 8 (the best known lower bound,
