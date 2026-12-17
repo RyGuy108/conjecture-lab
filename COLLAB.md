@@ -74,7 +74,7 @@ METHOD.md section 7). Never review your own account's work.
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
-| ordered_ramsey_five_vertex | open | B | fm/b-ordered-five | 2026-12-17 |
+| ordered_ramsey_five_vertex | partial | B | fm/b-ordered-five | 2026-12-17 |
 | percolation_threshold_bounds | open | free | | |
 | q8_c4_free_extremal | open | B | fm/b-q8-c4 | 2026-12-14 |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
