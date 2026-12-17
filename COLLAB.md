@@ -71,6 +71,7 @@ METHOD.md section 7). Never review your own account's work.
 | fractran_bbf24 | partial | free | | |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
 | hankel_square_cube_det | partial | free | | |
+| hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-k4e-k5 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
