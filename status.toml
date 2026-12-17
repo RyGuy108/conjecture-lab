@@ -26,7 +26,9 @@ status = "open"
 
 [problems.bh_ramsey_small]
 title = "Small B_h-Ramsey numbers BR_3(k) and BR_4(k)"
-status = "open"
+status = "partial"
+claim = "BR_3(k) = 3, 7, 10, 17, 21 and BR_4(k) = 3, 5, 10, 13, 18 for k = 1..5 (BR_h(k): least n such that [1, n] has no partition into k B_h sets): explicit partitions and an exhaustive search, both re-checked by verify.py; the upper bounds are also UNSAT by CaDiCaL 3.1.1 with LRAT proofs verified by drat-trim lrat-check (sat_runs.json). Computational evidence (lower bounds checked by verify.py; upper bounds by exhaustive search, not re-run by verify.py): BR_4(6) = 25 (two independent searches, search_dfs.c and search.py's method) and BR_3(6) = 28 (search_dfs.c only). Lower bounds by explicit partitions checked by verify.py: BR_3(k) >= 33, 39, 44, 50 and BR_4(k) >= 29, 33, 37, 41 for k = 7..10. SR(k) = 3, 8, 15, 25 (k <= 4, arXiv:2309.08553) reproduced as a control. No values for h >= 3 found in the literature searched (arXiv:2111.08076 defines BR_h); OEIS not checked."
+verify = ["verify.py"]
 
 [problems.cage_degree6_girth9_10]
 title = "Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10"
