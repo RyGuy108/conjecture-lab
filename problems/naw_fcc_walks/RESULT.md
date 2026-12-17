@@ -30,6 +30,8 @@ keyword "more", no "Extended by" line. Not submitted to OEIS (that needs Ryan's 
   (data/B16_*.txt; ranks summed for n >= 8). Unsplit it reproduces a(0..13).
 - `uv run python problems/naw_fcc_walks/search.py --record` rebuilds result.json from data/;
   `search.py --run 11` compiles both programs and compares them (about 2 s).
+- Literature (2026-12-17): a(1..14) agree with Table I of Ishinabe, Phys. Rev. A 41 (1990) 2919,
+  the longest printed fcc series found.
 
 ## Review
 
