@@ -77,7 +77,7 @@ METHOD.md section 7). Never review your own account's work.
 | hankel_square_cube_det | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
-| k_subset_superstrings | partial | B | fm/b-subset-superstrings | 2026-12-17 |
+| k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | B | fm/b-mixed-oa3 | 2026-12-17 |
@@ -114,6 +114,7 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- **k_subset_superstrings: released (B, Dec 17).** PR 48 settled 11 entries of the Weissenfels-Iurlano-Rodriguez table exactly by universal cycles and improved 4 more ((8,6) 37, (9,6) 98, (10,5) 264, (12,4) 508). Open leads: the improved entries have no matching lower bound; a universal cycle for (10,5) or (12,4) would settle them. Details in the problem's RESULT.md.
 - 2026-12-17, A, a013927_sorting_pairs (new), cage_degree6_girth9_10, weak_schur_lower: a(29) = 551
   and a(35) = 805 at Winkler's bound by Strehler's phase A + core + reversed phase A; a(24), a(26)
   still open (that skeleton fails for every even n tried). Cage bounds are not records: House of
