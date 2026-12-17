@@ -106,6 +106,10 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, percolation_threshold_bounds: released. Exact reproduction of p_c(site, Z^2)
+  <= 0.64614 by the 4x4 two-stage substitution chain; below the peer-reviewed 0.666894 but not
+  new (unreviewed agent claims reach 0.6275 and a Lean-checked 0.6198). Crowded since Nov 2026.
+  Next, if anyone: 4x6 or 6x6 tiles with a C enumerator.
 - 2026-12-17, B, turan_four_uniform_small: new problem, T(16,7,4) <= 107 (Sidorenko's table:
   99..108; t = 9, so outside the La Jolla tables). Easy for a seeded local search; 106 was not
   found by local search, large-neighbourhood search with HiGHS, or group-invariant integer
