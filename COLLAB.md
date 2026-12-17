@@ -77,7 +77,7 @@ METHOD.md section 7). Never review your own account's work.
 | hankel_square_cube_det | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
-| k_subset_superstrings | partial | B | fm/b-subset-superstrings | 2026-12-17 |
+| k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | B | fm/b-mixed-oa3 | 2026-12-17 |
