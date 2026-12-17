@@ -91,7 +91,7 @@ METHOD.md section 7). Never review your own account's work.
 | sun_primitive_root_cycles | partial | free | | |
 | three_body_orbit_proofs | open | free | | |
 | turan_3graphs_flag | open | free | | |
-| turan_four_uniform_small | partial | B | fm/b-turan-16-7-4 | 2026-12-17 |
+| turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
 | van_der_waerden_lower | partial | B | fm/b-vdw-lower | 2026-12-13 |
 | weak_schur_lower | partial | A | fm/a-cage-weak-schur | 2026-12-16 |
@@ -101,6 +101,11 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, turan_four_uniform_small: new problem, T(16,7,4) <= 107 (Sidorenko's table:
+  99..108; t = 9, so outside the La Jolla tables). Easy for a seeded local search; 106 was not
+  found by local search, large-neighbourhood search with HiGHS, or group-invariant integer
+  programs (Z_2^4-invariant optimum is exactly 108). Next: other groups, or T(n,6,4) and
+  T(17,7,4)-type cells of the same table.
 - 2026-12-17, B, ordered_ramsey_five_vertex: new problem, rows 5 and 6 of Table 7 of
   arXiv:2511.04364. R_ord(G5) = 19 (was 19..30): K_19 CNF UNSAT, LRAT proof (407 MB, kept
   outside the repo, prove_unsat.py rebuilds it byte for byte) checked by drat-trim lrat-check

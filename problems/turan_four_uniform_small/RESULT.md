@@ -37,8 +37,11 @@ Not reviewed.
 
 - 106 blocks by the same local search: three seeds for 20 minutes each, best 16 uncovered
   7-subsets. 105 blocks: best 29 uncovered.
-- Integer programs over families invariant under Z_5 (three 5-cycles and a fixed point): the
-  best found in 60 s had 110 blocks, with an LP bound of 60, so the program is far from
-  closing.
-- Large-neighbourhood search from two 107-block families (remove 15 to 40 blocks, re-cover
-  the uncovered 7-subsets optimally with HiGHS): see the session file for the outcome.
+- Integer programs (HiGHS 1.16) over families invariant under a permutation group of [16]:
+  under the translations of Z_2^4 the optimum is exactly 108 blocks (solved to optimality in
+  130 s), which matches the published bound; under Z_5 (three 5-cycles and a fixed point) the
+  best found in 60 s had 110 blocks, with an LP bound of 60. So the 107-block family is not
+  invariant under Z_2^4.
+- Large-neighbourhood search from two 107-block families (remove 14 to 40 blocks at random
+  or near a random 3-set, re-cover the uncovered 7-subsets with the fewest blocks by HiGHS):
+  about 8,000 rounds in 25 minutes, never fewer than the blocks removed, so no 106.
