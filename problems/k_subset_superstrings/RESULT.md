@@ -37,10 +37,11 @@ form B g(B) g^2(B) ... g^{t-1}(B) for a permutation g of order t acting freely o
 (blocks.json lists g and B): g = (0 1)(2 3)(4 5)(6 7) for (8,5); g = (0 1 ... 6) with 7, 8, 9
 fixed for (10,4) and (10,6); g = (0 1 ... n-1) otherwise.
 
-**What is new and what is not.** For k = 3, 4, 5 these values follow from existence results for
-universal cycles (Jackson 1993 for k = 3 and k = 4 with odd n; Jackson's unpublished,
-computer-aided constructions for k = 4, n = 2 mod 8 and k = 5, 5 not dividing n, as reported by
-Dębski and Lonc 2016; the text of WIR itself notes 288 for (13,3)). So for these ten entries this
+**What is new and what is not.** For k = 3, 4, 5 the existence of these universal cycles is
+known or claimed in the literature, as summarised by Dębski and Lonc (2016): Jackson (1993) for
+k = 3; Hurlbert for k = 4 with gcd(n,4) = 1 and n large; Jackson's unpublished, computer-aided
+constructions for k = 4, n = 2 mod 8, n >= 10, and for k = 5, 5 not dividing n, n >= 8
+(debruijnsequence.org also lists k = 4 as known; the text of WIR itself notes 288 for (13,3)). So for these ten entries this
 is a correction of the WIR table with explicit, checked witnesses (we found no published explicit
 cycles for k = 5 or for k = 4 at these n), not new mathematics. **(10,6) is different:** Dębski
 and Lonc (2016) list k = 6 with gcd(n,6) > 1 as open, Hurlbert's k = 6 result needs gcd(n,6) = 1,
@@ -150,4 +151,13 @@ None yet.
   A reversal-symmetric annealing variant (symbol changes only) did worse than plain annealing.
 - Cyclic covers with smaller t, which waste fewer windows: (12,4) with g = four 3-cycles (block
   168 or 169, cyclic 504 or 507) and (10,5) with g a fixed-point-free involution (block 130 or
-  131, cyclic 260 or 262): no block in 100 s each, also with letter-count pruning.
+  131, cyclic 260 or 262): no block in 100 s each, also with letter-count pruning. Annealing on
+  the block instead (`cyclic_anneal.c`) left 4 orbits unreached for (10,5), block 130 (1.5e9
+  moves, seed 2), and 3 for (12,4), block 168 (3e9 moves, seed 3). Also (10,5) with g =
+  (0 1 2)(3 4 5)(6 7 8), block 87 (cyclic 261; with the 3 wasted windows adjacent, cutting there
+  would give linear 262): annealing left 2 orbits unreached (seeds 1 and 5, up to 6e8 moves) and
+  the DFS with WASTE=3 found nothing in 150 s. For (12,4)
+  a scratch enumeration of all cycle types of permutations of [12] finds exactly three that act
+  freely on 4-subsets: 11+1, 5+5+1+1 and 3+3+3+3, with letter-count minimum cyclic lengths 506,
+  510 and 504; so only four 3-cycles can beat the 11-cycle there.
+- `exhaust_dfs.py` on (9,6) at L = 91 (= beta) did not finish in 280 s.
