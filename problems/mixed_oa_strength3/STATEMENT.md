@@ -104,9 +104,10 @@ one block of N / g runs, which must be an OA(N / g; 2^a; 2).
   - Eendebak's series pages (oapackage/series.html and oapage): the only strength-3 80-run
     mixed series is 5 · 4 · 2^a; no 5 · 2^a series.
   - Chen–Niu–Shi arXiv:2312.12234 Table 3: LOA(80; 5^1 2^9; 3) only.
-  - Niu–Chen–Gao–Pang, Discrete Math. 348 (2025) 114264: abstract, headings and
-    keywords only (ScienceDirect page); its constructions are juxtaposition, generator
-    matrices over Galois fields and mixed difference matrices; Tables 1–3 not visible.
+  - Niu–Chen–Gao–Pang, Discrete Math. 348 (2025) 114264: first only the abstract, headings and
+    keywords (ScienceDirect page); the full text was read later the same day from a library
+    copy. Table 2 ("New OAs with small runs") has run sizes 144 to 968 and no 80; Theorem 3.12
+    cannot give 80 runs with a 5-level factor; the Table 1 families give no 80-run array either.
     Zhang–Pang–Chen, Discrete Math. 2022 (augmented difference schemes): not readable.
   - WebSearch for "OA(80" with "2^11", "2^11 5^1", "5^1 2^11" and strength 3; the review
     arXiv:2505.15032; arXiv:2603.18568; Sartono–Goos–Schoen's catalogue (80 runs: 5 · 4 · 2^a

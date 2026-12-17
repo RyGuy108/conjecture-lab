@@ -81,7 +81,7 @@ METHOD.md section 7). Never review your own account's work.
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
-| mixed_oa_strength3 | partial | B | fm/b-mixed-oa3 | 2026-12-17 |
+| mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
@@ -115,6 +115,11 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, mixed_oa_strength3: released. New OA(80; 5^1 2^11; 3) (published best 10);
+  prior-art check now includes the full Niu-Chen-Gao-Pang 2025 paper (no 80-run array).
+  a = 12 at 80 runs undecided after 40 min per orbit type of block 0; a = 17 at 96 runs stalls
+  at error 2 in local search. Next: a = 12 with the third block-0 type, or non-regular blocks;
+  read Zhang-Pang-Chen, Discrete Math. 2022 (113041) first.
 - **k_subset_superstrings: released (B, Dec 17).** PR 48 settled 11 entries of the Weissenfels-Iurlano-Rodriguez table exactly by universal cycles and improved 4 more ((8,6) 37, (9,6) 98, (10,5) 264, (12,4) 508). Open leads: the improved entries have no matching lower bound; a universal cycle for (10,5) or (12,4) would settle them. Details in the problem's RESULT.md.
 - 2026-12-17, A, a013927_sorting_pairs (new), cage_degree6_girth9_10, weak_schur_lower: a(29) = 551
   and a(35) = 805 at Winkler's bound by Strehler's phase A + core + reversed phase A; a(24), a(26)

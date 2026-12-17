@@ -70,4 +70,9 @@ None yet. The status is `partial`, which needs no review receipt; a reviewer re-
   about 20 minutes; fixing block 0's point set by orbit type made it finish.
 - 96 runs, 3 · 2^17 with regular 32-run blocks: a local search over signed point sets
   (minimising the sum of squared triple sums) reached the known a = 16 in 13 s but, for
-  a = 17, stalled at error 2 (not 0) after 25 minutes; nothing recorded yet.
+  a = 17, stalled at error 2 (not 0) after 25 minutes; nothing recorded yet. Two more runs
+  of 60 minutes each stalled at error 2 as well.
+- 80 runs, 5 · 2^12 with regular 16-run blocks: the same SAT encoding with block 0 fixed to
+  the complement of {1,2,3,4} and, separately, of {1,2,4,7} ran about 40 minutes each with no
+  answer; the third orbit type ({1,2,4,8}) and a = 12 local search (5 minutes, no zero) were
+  not pursued further. Undecided, not UNSAT.
