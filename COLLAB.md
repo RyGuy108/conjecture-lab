@@ -79,7 +79,7 @@ METHOD.md section 7). Never review your own account's work.
 | mixed_oa_strength3 | partial | B | fm/b-mixed-oa3 | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
-| percolation_threshold_bounds | partial | B | fm/b-percolation | 2026-12-17 |
+| percolation_threshold_bounds | partial | free | | |
 | q8_c4_free_extremal | open | B | fm/b-q8-c4 | 2026-12-14 |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
