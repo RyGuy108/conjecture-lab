@@ -75,8 +75,11 @@ one block of N / g runs, which must be an OA(N / g; 2^a; 2).
 - **What is known:** the best values in the table above. 80: 5 · 2^10 is due to Pang et al.
   (2021); the 2003 and 2006 tables still show 9. Simple constructions (stacking g strength-3
   blocks, juxtaposition, foldover) stop exactly at the best known 96- and 72-run values.
-  Not checked: Table 2 of Niu–Chen–Gao–Pang 2025 (paywalled), the full text of Nguyen 2008,
-  and the Hedayat–Sloane–Stufken book tables.
+  Not checked: the full text of Nguyen 2008 and the Hedayat–Sloane–Stufken book tables.
+  Table 2 of Niu–Chen–Gao–Pang 2025 was read on 2026-12-17 from a library copy: its smallest run
+  size is 144, so it has no 80-run array, and its Theorem 3.12 cannot give 80 runs with a 5-level
+  factor. Still unread: Zhang–Pang–Chen, Discrete Math. 345 (2022) 113041, and Pang et al. 2021
+  Supplement Table S4.
 - **Verdict:** open rows. A result is new only if it beats the value in the table above and
   survives a re-check of the unread sources; reproductions are recorded as such.
 - **Re-check before the status change to partial (2026-12-17, for OA(80; 5 · 2^11; 3)):**
