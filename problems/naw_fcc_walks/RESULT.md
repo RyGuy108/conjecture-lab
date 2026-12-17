@@ -30,8 +30,9 @@ keyword "more", no "Extended by" line. Not submitted to OEIS (that needs Ryan's 
   (data/B16_*.txt; ranks summed for n >= 8). Unsplit it reproduces a(0..13).
 - `uv run python problems/naw_fcc_walks/search.py --record` rebuilds result.json from data/;
   `search.py --run 11` compiles both programs and compares them (about 2 s).
-- Literature (2026-12-17): a(1..14) agree with Table I of Ishinabe, Phys. Rev. A 41 (1990) 2919,
-  the longest printed fcc series found.
+- Literature (2026-12-17): a(1) and a(3..14) agree with 12 times Table I of Ishinabe, Phys. Rev.
+  A 41 (1990) 2919, the longest printed fcc series found (test_problem.py checks this). Its N = 2
+  entry, 11, counts all 132 two-step SAWs, not a(2) = 84 (see STATEMENT.md).
 
 ## Review
 
