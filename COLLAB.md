@@ -79,7 +79,7 @@ METHOD.md section 7). Never review your own account's work.
 | k_subset_superstrings | partial | B | fm/b-subset-superstrings | 2026-12-17 |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
-| mixed_oa_strength3 | partial | B | fm/b-mixed-oa3 | 2026-12-17 |
+| mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
@@ -113,6 +113,11 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, mixed_oa_strength3: released. New OA(80; 5^1 2^11; 3) (published best 10);
+  prior-art check now includes the full Niu-Chen-Gao-Pang 2025 paper (no 80-run array).
+  a = 12 at 80 runs undecided after 40 min per orbit type of block 0; a = 17 at 96 runs stalls
+  at error 2 in local search. Next: a = 12 with the third block-0 type, or non-regular blocks;
+  read Zhang-Pang-Chen, Discrete Math. 2022 (113041) first.
 - 2026-12-17, B, hypergraph_ramsey_k4e_k5: released again after a partial cube-and-conquer at
   n = 14: 3,647 cubes refuted with LRAT (lrat_check.c only) plus 31,520 by unit propagation,
   7,170 open, none SAT. Finishing with this split looks like CPU-days. Next: resume with
