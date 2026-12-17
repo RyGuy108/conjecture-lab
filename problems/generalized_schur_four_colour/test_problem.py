@@ -95,3 +95,27 @@ def test_upper_bound_runs_agree_with_lower_bounds() -> None:
             for r in json.loads((HERE / "result.json").read_text())["records"]}
     for run in json.loads((HERE / "upper_bounds.json").read_text())["runs"]:
         assert lows[tuple(run["t"])] == run["n"]  # exact value S(4; t) = n
+
+
+@pytest.mark.parametrize("t,aux", [((3, 3, 3, 6), 6), ((3, 3, 4, 5), 5), ((5, 3, 6, 3), 5)])
+def test_aux_cnf_matches_independent_rebuild(t, aux) -> None:
+    data, count = search.cnf_bytes(19, t, aux=aux)
+    text, count2 = verify_upper.build_cnf(list(t), 19, aux)
+    assert count == count2 and data.decode() == text
+
+
+@pytest.mark.parametrize("n", [30, 44, 45])
+def test_aux_encoding_agrees_with_direct(n) -> None:
+    # (3,3,3,6) has good colourings far beyond 45; (3,3,3,3) has none at 45 (Schur S(4) = 44).
+    for t in [(3, 3, 3, 6), (3, 3, 3, 3)]:
+        a, _ = search.solve_sat(n, t, aux=0)
+        b, col = search.solve_sat(n, t, aux=5)
+        assert a == b
+        if b:
+            assert verify.check_record({"t": list(t), "n": n, "colouring": col,
+                                        "lower_bound": n + 1}) is None
+
+
+def test_no_repeated_literals() -> None:
+    for t, aux in [((3, 3, 3, 6), 6), ((3, 3, 4, 5), 5)]:
+        assert all(len(set(cl)) == len(cl) >= 2 for cl in search.clauses_aux(25, t, aux))

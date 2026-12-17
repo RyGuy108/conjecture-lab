@@ -67,7 +67,7 @@ verify = ["verify.py"]
 [problems.generalized_schur_four_colour]
 title = "Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)"
 status = "partial"
-claim = "Least-n convention. New lower bounds by explicit good colourings checked by verify.py: S(4;3,3,3,6) >= 137, S(4;3,3,4,4) >= 101, S(4;3,3,4,5) >= 143, S(4;3,4,4,4) >= 135. Upper bounds by SAT (CaDiCaL 1.9.5, UNSAT at n) with LRAT proofs checked only by this repo's lrat_check.c, so computational evidence (drat-trim not run): S(4;3,3,4,4) <= 101 and S(4;3,4,4,4) <= 135 (new, giving the values 101 and 135), and reproductions of Ahmed-Schaal's S(4;3,3,3,4) = 77 and S(4;3,3,3,5) = 107 (colourings of [1,76] and [1,106] checked by verify.py). verify_upper.py rebuilds each refuted CNF and matches its hash."
+claim = "Least-n convention. New lower bounds by explicit good colourings checked by verify.py: S(4;3,3,3,6) >= 137, S(4;3,3,3,7) >= 169, S(4;3,3,4,4) >= 101, S(4;3,3,4,5) >= 143, S(4;3,4,4,4) >= 135. Upper bounds by SAT (CaDiCaL 1.9.5, UNSAT at n) with LRAT proofs checked only by this repo's lrat_check.c, so computational evidence (drat-trim not run): S(4;3,3,3,6) <= 137, S(4;3,3,4,4) <= 101 and S(4;3,4,4,4) <= 135 (new, giving the values 137, 101 and 135), and reproductions of Ahmed-Schaal's S(4;3,3,3,4) = 77 and S(4;3,3,3,5) = 107 (colourings of [1,76] and [1,106] checked by verify.py). verify_upper.py rebuilds each refuted CNF and matches its hash. No upper bound for (3,3,3,7) or (3,3,4,5)."
 verify = ["verify.py", "verify_upper.py"]
 
 [problems.girth6_four_chromatic]
