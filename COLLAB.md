@@ -74,7 +74,7 @@ METHOD.md section 7). Never review your own account's work.
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
-| hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-cubes | 2026-12-17 |
+| hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | k_subset_superstrings | partial | B | fm/b-subset-superstrings | 2026-12-17 |
 | kuramoto_small_witness | partial | free | | |
@@ -113,6 +113,10 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, hypergraph_ramsey_k4e_k5: released again after a partial cube-and-conquer at
+  n = 14: 3,647 cubes refuted with LRAT (lrat_check.c only) plus 31,520 by unit propagation,
+  7,170 open, none SAT. Finishing with this split looks like CPU-days. Next: resume with
+  cube_conquer.py run --retry-open, or split on triples among {4..13}.
 - 2026-12-17, B, canonical_ramsey_cr44: released. CR(4,4) >= 37 from the GK_6[GK_6] blow-up,
   a corollary of the construction behind Jiang's bound, not new. No K_37 colouring in
   extension, drop/add, module, Cayley or group-invariant families (uncertified UNSAT). Next:
