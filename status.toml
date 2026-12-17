@@ -75,6 +75,12 @@ title = "Smallest 4-chromatic graph of girth 6"
 status = "open"
 verify = ["verify.py"]
 
+[problems.halving_lines_lower]
+title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
+status = "partial"
+claim = "h(34) >= 81 and h(36) >= 87: explicit sets of 34 and 36 integer points with no three collinear and 81 and 87 halving lines, checked by verify.py (all triples, direct side counts, plain ints). Best values found in the literature check: h(34) >= 79, h(36) >= 84 (Bereg-Haghpanah, CALDAM 2020, point-set column), and 80 and 84 in public 2026 crossing-number sets (leaps-in-bounds), which seeded the search. Upper bounds from the pseudoline bounds of the same paper: h(34) <= 86, h(36) <= 94."
+verify = ["verify.py"]
+
 [problems.hankel_square_cube_det]
 title = "Nonzero determinants of square-sum and cube-sum 0/1 Hankel matrices (A228624), finite check"
 status = "partial"
