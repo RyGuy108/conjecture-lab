@@ -68,6 +68,7 @@ METHOD.md section 7). Never review your own account's work.
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
+| generalized_schur_four_colour | partial | B | fm/b-gen-schur4 | 2026-12-17 |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
 | hankel_square_cube_det | partial | free | | |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |

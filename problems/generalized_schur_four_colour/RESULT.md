@@ -1,0 +1,79 @@
+# Result: Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)
+
+Status, claim, checks, and review live in `status.toml` at the repo root, not here.
+
+## Outcome
+
+Partial. Convention: S(4; t) is the **least** n with no good 4-colouring of [1, n] (STATEMENT.md),
+so a good colouring of [1, m] gives S(4; t) >= m + 1.
+
+| t | lower bound (good colouring, `result.json`) | upper bound | status here |
+| --- | --- | --- | --- |
+| (3,3,3,4) | >= 77 | <= 77, SAT + LRAT | 77, reproduces Ahmed-Schaal |
+| (3,3,3,5) | >= 107 | <= 107, SAT + LRAT | 107, reproduces Ahmed-Schaal |
+| (3,3,3,6) | >= 137 | none | new lower bound (formula: 83) |
+| (3,3,4,4) | >= 101 | <= 101, SAT + LRAT | 101 (new; upper bound computational evidence; formula: 75) |
+| (3,3,4,5) | >= 143 | none | new lower bound (formula: 94) |
+| (3,4,4,4) | >= 135 | <= 135, SAT + LRAT | 135 (new; upper bound computational evidence; formula: 107) |
+
+- **Lower bounds** are by construction: explicit good colourings found by SAT, re-checked
+  exactly by `verify.py`. They are new as far as the searches in STATEMENT.md show: the only
+  published bound for these cases is the general formula of Ahmed-Schaal Thm 2.11.
+- **Upper bounds** (77, 107, 101 and 135 so far): CaDiCaL 1.9.5 refutes the CNF at n with an LRAT
+  proof, and `lrat_check.c` (this repo's own LRAT checker, copied from
+  problems/rado_three_colour_b11) accepts the proof. drat-trim and cake_lpr are not installed on
+  the machine used, so by AGENTS.md these upper bounds are **computational evidence**, not
+  proof. 77 and 107 reproduce Ahmed-Schaal's values (also SAT-based); S(4;3,3,4,4) = 101 and S(4;3,4,4,4) = 135
+  are new (with the same status). `verify_upper.py` rebuilds each
+  refuted CNF with independent code and checks its SHA-256 against the record.
+- The CNF includes value-precedence symmetry breaking for colours with equal t (search.py
+  docstring). It is sound: renaming colours inside a group of equal t maps good colourings to
+  good colourings, and every good colouring has a renaming that meets value precedence (rename
+  the group's colours in order of first appearance).
+
+## How it was checked
+
+- `uv run python problems/generalized_schur_four_colour/verify.py` re-checks every colouring in
+  `result.json` (bitset k-fold sumsets, exact integers). Controls: `controls/verify/good` (3
+  files: colours renamed, long colour listed first, a prefix) and `controls/verify/bad` (12 near
+  misses: one colour changed at 1 or at 106, the (3,3,3,4) colouring claimed for (3,3,3,3), the
+  (3,3,3,5) colouring claimed for (3,3,3,4), lower bound off by one, truncated colouring,
+  colour 4, float t, t = 2, bool entry, no records, a bad second record).
+- `uv run python problems/generalized_schur_four_colour/verify_upper.py` rebuilds the CNF of
+  each run in `upper_bounds.json` and matches clause count and SHA-256; controls in
+  `controls/verify_upper/` (n off by one, colours reordered, SAT, failed checker, clause count
+  and hash off, no symmetry breaking, missing proof hash, float n, no runs).
+- Solver runs (tools venv, python-sat 1.9.dev27 with CaDiCaL 1.9.5; one core; 4 GB limit):
+  - lower bounds: `python search.py sat T0 T1 T2 T3 N [--pal]`, then
+    `python search.py record T0 T1 T2 T3 N --seed OUT.json`. `--pal` adds the heuristic
+    restriction colour(i) = colour(n + 1 - i) (only for finding colourings). Times: (3,3,3,4)
+    n = 76 17 s; (3,3,3,5) n = 106 50 s (6 s with --pal); (3,3,3,6) n = 125 473 s plain,
+    n = 136 40 s with --pal; (3,3,4,4) n = 100 3 s, (3,4,4,4) n = 130 0.5 s, (3,3,4,5) n = 142
+    57 s, all with --pal; (3,4,4,4) n = 134 30 s without --pal (n = 131 150 s; plain search
+    found n = 135 and 137 UNSAT in 143 s and 134 s, no proof kept from those runs).
+  - upper bounds: `python search.py prove 3 3 3 4 77 --out DIR --checker ./lrat_check`
+    (gcc -O2 -o lrat_check lrat_check.c): UNSAT in 80 s, 430 MB LRAT proof, checked in 5 s.
+    `prove 3 3 3 5 107`: UNSAT in 223 s, 767 MB proof, checked in 9 s. Hashes in
+    `prove 3 3 4 4 101`: UNSAT in 309 s, 1.09 GB proof, checked in 15 s.
+    `prove 3 4 4 4 135`: UNSAT in 169 s, 561 MB proof, checked in 7 s. Hashes in
+    `upper_bounds.json`; the proofs are deterministic and were deleted after checking.
+- `uv run pytest problems/generalized_schur_four_colour` (verify vs brute force on random small
+  colourings, search CNF equals the independent rebuild, symmetry breaking keeps
+  satisfiability at n = 20, 44 for (3,3,3,3), controls).
+
+## Review
+
+None yet.
+
+## Dead ends
+
+- First LRAT runs at n = 77 failed the checker ("step id not above earlier id"): with a unit
+  clause in the CNF (the precedence clause at i = 1), CaDiCaL simplifies clauses as they are
+  added and numbers the results itself, so the proof's ids no longer match file order. Fixed by
+  writing that clause as the binary v(1, g_k) -> v(1, g_{k-1}) (equivalent with at-most-one);
+  the CNF now has no unit clauses (tested).
+- Palindromic search (`--pal`) is only a heuristic: (3,3,4,4) has no palindromic good
+  colouring at n = 101, 103, 106, (3,4,4,4) none at 131, 133, 136, (3,3,3,6) none at 137, 138,
+  140 and (3,3,4,5) none at 143, 145, 148 (CaDiCaL, seconds to minutes each).
+  That says nothing about non-palindromic colourings: (3,4,4,4) has good colourings at
+  n = 131 and 134 (none palindromic at 131).
