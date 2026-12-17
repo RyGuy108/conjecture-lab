@@ -63,6 +63,7 @@ METHOD.md section 7). Never review your own account's work.
 | bb6_holdouts | open | free | | |
 | bh_ramsey_small | partial | A | fm/a-bh-ramsey | 2026-12-17 |
 | cage_degree6_girth9_10 | partial | A | fm/a-cage-weak-schur | 2026-12-16 |
+| canonical_ramsey_cr44 | open | free | | |
 | constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
@@ -112,6 +113,10 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, canonical_ramsey_cr44: released. CR(4,4) >= 37 from the GK_6[GK_6] blow-up,
+  a corollary of the construction behind Jiang's bound, not new. No K_37 colouring in
+  extension, drop/add, module, Cayley or group-invariant families (uncertified UNSAT). Next:
+  test whether GK_6[GK_6] is the unique 36-vertex witness.
 - 2026-12-17, B, percolation_threshold_bounds: released. Exact reproduction of p_c(site, Z^2)
   <= 0.64614 by the 4x4 two-stage substitution chain; below the peer-reviewed 0.666894 but not
   new (unreviewed agent claims reach 0.6275 and a Lean-checked 0.6198). Crowded since Nov 2026.
