@@ -26,7 +26,7 @@ Controls reproduced: SR(1..4) = 3, 8, 15, 25 with all three programs (search_dfs
 verify.py) and with the SAT encoding. Results (result.json, commands in RESULT.md):
 - BR_3(1..5) = 3, 7, 10, 17, 21 and BR_4(1..5) = 3, 5, 10, 13, 18: verify.py re-derives each by
   exhaustive search; LRAT-checked UNSAT for k = 4, 5 (sat_runs.json).
-- BR_4(6) = 25 by two independent exhaustive searches; BR_3(6) = 28 by search_dfs.c only. Both are
+- BR_4(6) = 25 by two independent exhaustive searches; BR_3(6) = 28 by search_dfs.c only (a second program confirmed it later the same day, see 2026-12-17-second-run.md). Both are
   computational evidence.
 - Lower bounds for k = 7..10 by explicit partitions.
 SAT was slower than the C search for k = 6 (no answer for h = 4, n = 25 in 500 s).
