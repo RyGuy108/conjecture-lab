@@ -96,7 +96,7 @@ verify = ["verify.py"]
 [problems.halving_lines_lower]
 title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
 status = "partial"
-claim = "h(34) >= 81 and h(36) >= 87: explicit sets of 34 and 36 integer points with no three collinear and 81 and 87 halving lines, checked by verify.py (all triples, direct side counts, plain ints). Best values found in the literature check: h(34) >= 79, h(36) >= 84 (Bereg-Haghpanah, CALDAM 2020, point-set column), and 80 and 84 in public 2026 crossing-number sets (leaps-in-bounds), which seeded the search. Upper bounds from the pseudoline bounds of the same paper: h(34) <= 86, h(36) <= 94."
+claim = "h(34) >= 81 and h(36) >= 87: explicit sets of 34 and 36 integer points with no three collinear and 81 and 87 halving lines, checked by verify.py (all triples, direct side counts, plain ints). Best values found in the literature check: h(34) >= 79, h(36) >= 84 (Bereg-Haghpanah, CALDAM 2020, point-set column), and 80 and 84 in public 2026 crossing-number sets (leaps-in-bounds, the drawings that D. Patel, Zenodo doi:10.5281/zenodo.25132346, Dec 2026, proves optimal for rectilinear crossings; a second check reports 80 and 84 halving lines for Patel's sets), which seeded the search. Upper bounds from the pseudoline bounds of the same paper: h(34) <= 86, h(36) <= 94."
 verify = ["verify.py"]
 
 [problems.hankel_square_cube_det]
@@ -142,13 +142,13 @@ verify = ["verify.py"]
 [problems.naw_bcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"
 status = "partial"
-claim = "New terms of OEIS A336906 (n-step self-avoiding walks on the bcc lattice with no non-contiguous adjacencies): a(17) = 5514055728440, a(18) = 29605912267400 (OEIS has a(0..16), S. A. Irvine 2020; re-read 2026-12-17). Each counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; a different lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..8) by a third method (pure Python). Not submitted to OEIS."
+claim = "New terms of OEIS A336906 (n-step self-avoiding walks on the bcc lattice with no non-contiguous adjacencies): a(17) = 5514055728440, a(18) = 29605912267400 (OEIS has a(0..16), S. A. Irvine 2020; re-read 2026-12-17). Each counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; a different lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..8) by a third method (pure Python). Earlier bcc series: Torrie-Whittington, J. Phys. A 10 (1977) 1345, to 13 terms; no longer series found (recheck 2026-12-17). Not submitted to OEIS."
 verify = ["verify.py"]
 
 [problems.naw_fcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the fcc lattice (OEIS A336907)"
 status = "partial"
-claim = "New term of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non-contiguous adjacencies): a(16) = 24724822825740 (OEIS has a(0..15), S. A. Irvine 2020; re-read 2026-12-17). Counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; the primitive lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..7) by a third method (pure Python). Not submitted to OEIS."
+claim = "New term of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non-contiguous adjacencies): a(16) = 24724822825740 (OEIS has a(0..15), S. A. Irvine 2020; re-read 2026-12-17). Counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; the primitive lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..7) by a third method (pure Python). Prior-art check pending: Torrie-Whittington, J. Phys. A 10 (1977) 1345, give 12 fcc terms; Ishinabe, Phys. Rev. A 41 (1990) 2919, gives a newer exact fcc series whose length the abstract does not state (paper not read). Not submitted to OEIS."
 verify = ["verify.py"]
 
 [problems.ordered_ramsey_alt_paths]
@@ -270,7 +270,7 @@ status = "open"
 [problems.tiling_site_animals]
 title = "Site animals on the rhombille and kisrhombille node graphs (OEIS A378416, A379178)"
 status = "partial"
-claim = "New terms of OEIS A378416 (fixed site animals on the rhombille/dice node graph): a(17..20) = 6088153317, 25925200860, 110715903838, 474051035790; and of A379178 (kisrhombille node graph): a(14..16) = 40482709263, 263515632497, 1722320092124 (OEIS has 16 and 13 terms, J. Peters 2024; re-read 2026-12-17). Each new term counted by two independently written C programs (Redelmeier on a periodic incidence table; geometric enumeration rooted at the maximum node) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(1..9) and a(1..7) by a third method (pure Python). Not submitted to OEIS."
+claim = "New to OEIS A378416/A379178, but derivable from published data, not a new enumeration (literature recheck 2026-12-17): OEIS A343398 (rhombille, to n = 20, Bert Dobbelaere 2025) and A344213 (kisrhombille, to n = 16, Dobbelaere 2025) count the same node sets up to rotation and reflection, and burnside.py converts the fixed counts below into those free counts exactly for every n (Burnside over p6m, symmetric animals counted separately). Terms of A378416 (fixed site animals on the rhombille/dice node graph): a(17..20) = 6088153317, 25925200860, 110715903838, 474051035790; and of A379178 (kisrhombille node graph): a(14..16) = 40482709263, 263515632497, 1722320092124 (OEIS has 16 and 13 terms, J. Peters 2024; re-read 2026-12-17). Each new term counted by two independently written C programs (Redelmeier on a periodic incidence table; geometric enumeration rooted at the maximum node) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(1..9) and a(1..7) by a third method (pure Python); the Burnside match with Dobbelaere's independent free counts is a further check. Not submitted to OEIS."
 verify = ["verify.py"]
 
 [problems.turan_3graphs_flag]
