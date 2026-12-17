@@ -92,6 +92,12 @@ k >= 1, l >= 3. Conjecture 4.36 (Bašić et al.): R_cyc(NM_2k, K_l) = kl for k >
 - **Verdict:** open. Exact small values would give the first data on the true values after
   the disproof, and finite checks of the open half of 4.32.
 
+- **Recheck (2026-12-17):** forward citations of arXiv:2604.16188 (OpenAlex) found the Zenodo record
+  doi:10.5281/zenodo.24954490 (D. Stephen, v1.1.0, 2026-12-08): R_cyc(NM_2k, K_3) = 3k for k = 7..9
+  (LRAT and Lean 4), k = 10 by SAT (LRAT only), and R_cyc(NM_2k, K_3) >= 3k for all k in Lean. So the
+  l = 3 results here are reproductions. Re-read arXiv:2611.08375 Table 1: Conjecture 4.36 is false
+  only for large k (Theorem 4.1); no small values are stated.
+
 ## Target screen
 
 - **Why this target:** a question the Nov 2026 paper asks explicitly, with finite SAT
