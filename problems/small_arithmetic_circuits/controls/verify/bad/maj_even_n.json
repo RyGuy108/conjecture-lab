@@ -1,0 +1,10 @@
+{
+ "circuits": [
+  {
+   "family": "maj",
+   "n": 4,
+   "size": 7,
+   "ckt": "4 7 1\nx1 x2 x3 x4 \nz0 x1 x2 0001\nz1 x3 x4 0111\nz2 x3 x4 0001\nz3 x1 z2 1000\nz4 x2 z3 1011\nz5 z1 z4 1110\nz6 z0 z5 1011\nz6\n"
+  }
+ ]
+}

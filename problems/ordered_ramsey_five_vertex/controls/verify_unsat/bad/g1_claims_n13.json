@@ -1,0 +1,3 @@
+{"unsat": [
+{"row": 1, "n": 13, "claim": "R_ord(G1) <= 13", "cnf_vars": 91, "cnf_clauses": 4005, "cnf_sha256": "1c8fd99a175acb0c16c0125b876320ad99e672bfcfe5dd04b5f341d248838890", "lrat_sha256": "ca4658f6eec487baeb6715bc94b2242161b16fc6a4b34c3fc0243ea54bdae4be", "lrat_bytes": 102579, "lrat_checks": ["drat-trim lrat-check: c VERIFIED", "lrat_check.c: s VERIFIED", "check_lrat.py: VERIFIED"]}
+]}
