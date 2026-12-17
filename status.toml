@@ -191,7 +191,9 @@ status = "open"
 
 [problems.turan_four_uniform_small]
 title = "Small Turán numbers of complete 4-graphs: T(16,7,4) (Sidorenko 2021 table)"
-status = "open"
+status = "partial"
+claim = "T(16,7,4) <= 107, one below the 108 of Sidorenko's table (arXiv:2009.12955, Section 6; lower bound 99), by an explicit family of 107 4-subsets of [16] meeting every 7-subset, checked by verify.py over all 11,440 7-subsets (equivalently C(16,12,9) <= 107; t = 9 is outside the La Jolla covering tables). The table's upper bounds for n = 8..15 are only reproduced. Literature: arXiv, journal, Zenodo, Wikipedia and GitHub searches on 2026-12-17 found no bound below 108. No lower bound work. Not reviewed."
+verify = ["verify.py"]
 
 [problems.udg_five_chromatic_disks]
 title = "5-chromatic unit-distance graphs in small disks"
