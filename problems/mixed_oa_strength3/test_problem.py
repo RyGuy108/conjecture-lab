@@ -59,3 +59,18 @@ def test_sat_reproduces_small_case() -> None:
     pytest.importorskip("pysat")
     blocks = search.sat(5, 4, 8)
     assert blocks is not None and j_criterion(5, 4, blocks)
+
+
+def test_sat_with_fixed_block0() -> None:
+    pytest.importorskip("pysat")
+    # block 0 = the affine 8-cap {8..15} (no lines), a = 9 adds one more point to it
+    blocks = search.sat(5, 4, 9, fix=[7, 8, 9, 10, 11, 12, 13, 14, 15])
+    assert blocks is not None and j_criterion(5, 4, blocks)
+    assert [v for v, _ in blocks[0]] == [7, 8, 9, 10, 11, 12, 13, 14, 15]
+
+
+def test_new_entry_beats_best_known() -> None:
+    arrays = json.loads(search.RESULT.read_text())["arrays"]
+    new = [e for e in arrays if not e.get("reproduction")]
+    assert [(e["N"], len(e["levels"]) - 1, e["best_known"]) for e in new] == [(80, 11, 10)]
+    assert all(verify.check_entry(e) is None for e in new)
