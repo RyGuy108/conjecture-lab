@@ -82,6 +82,7 @@ METHOD.md section 7). Never review your own account's work.
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | open | free | | |
+| petersen_ramsey_lower | open | free | | |
 | q8_c4_free_extremal | open | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
@@ -108,6 +109,10 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-17, B, petersen_ramsey_lower: released. Reproduction of R(P,P) >= 22 (McCarthy,
+  arXiv:2612.06228). No Petersen-free K_22 colouring in quotient blow-ups (<= 7 parts),
+  circulants (19..30) or 485 of 512 cyclic-symmetry types (lazy SAT, uncertified). Next: prove
+  the Sachs colouring is the unique Petersen-free K_21 colouring (would give R(P,P) = 22).
 - 2026-12-17, B, generalized_schur_four_colour: released. Reproduction only: 137, 175, 101,
   143 match Ahmed-Boza-Revuelta-Sanz (XIII EAMD 2023), found after the runs; 135 for
   (3,4,4,4) not yet matched to their table. Next, if anyone: re-check the LRAT proofs with
