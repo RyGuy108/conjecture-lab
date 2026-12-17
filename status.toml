@@ -97,6 +97,10 @@ verify = ["verify.py"]
 title = "Fast matrix multiplication schemes in small formats"
 status = "open"
 
+[problems.mixed_oa_strength3]
+title = "Strength-3 mixed orthogonal arrays at 72, 80 and 96 runs: more two-level factors"
+status = "open"
+
 [problems.ordered_ramsey_alt_paths]
 title = "Small ordered Ramsey numbers of cliques and monotone cycles versus alternating paths"
 status = "partial"
