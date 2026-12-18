@@ -57,8 +57,14 @@ verify = ["verify.py"]
 [problems.choice_threshold_k8n]
 title = "Choice number of K_{8,n}: the 6-choosability threshold t_2(6)"
 status = "partial"
-claim = "t_2(6) = 21038 (Conjecture 8.1 of arXiv:2612.00371 at l=6): K_{8,21038} is not 6-choosable (canonical family, every colouring of the small side checked), and every family of eight 6-lists has cov >= 21038 by the paper's Thms 2.2, 4.2, 7.3, 7.6 plus full type C/T/S sweeps and integer certificates; new as far as checked; needs an independent review to become proved"
+claim = "t_2(6) = 21038 (Conjecture 8.1 of arXiv:2612.00371 at l=6): K_{8,21038} is not 6-choosable (canonical family, every colouring of the small side checked), and every family of eight 6-lists has cov >= 21038 by the paper's Thms 2.2, 4.2, 7.3, 7.6 plus full type C/T/S sweeps and integer certificates; exactly three families attain it up to isomorphism (all three assignments checked); new as far as checked; needs an independent review to become proved"
 verify = ["verify.py"]
+
+[problems.choice_threshold_k9n]
+title = "Choice number of K_{9,n}: the 7-choosability threshold t_2(7)"
+status = "partial"
+claim = "t_2(7) = 363671 (Conjecture 8.1 of arXiv:2612.00371 at l=7): K_{9,363671} is not 7-choosable (canonical family with an explicit completion, every minimal hitting set checked), and every family of nine 7-lists has cov >= 363671 by the paper's Thms 2.2, 4.2, 7.3, 7.6 plus full type C/T/S sweeps and integer certificates; new as far as checked; needs an independent review to become proved"
+verify = ["verify.py", "verify_types.py"]
 
 [problems.constant_weight_codes]
 title = "Constant-weight codes: new lower bounds in Brouwer's table"
@@ -80,6 +86,12 @@ verify = ["verify.py"]
 title = "Small cyclic Ramsey numbers of nested matchings"
 status = "partial"
 claim = "New: R_cyc(NM_2k,K_l)=kl for (k,l)=(5,4),(4,6),(3,8),(6,4),(5,5),(7,4); reproduced (prior art, literature recheck 2026-12-17): the l = 3 values (7,3),(8,3),(9,3),(10,3) and the l = 3 lower bound R_cyc(NM_2k,K_3) >= 3k for all k, published earlier by D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (v1.1.0, 2026-12-08; k = 7..9 with LRAT and Lean 4 proofs, k = 10 by SAT with LRAT only, lower bound proved in Lean for every k). All values: (k,l)=(5,4),(7,3),(4,6),(3,8),(8,3),(6,4),(5,5),(7,4),(9,3),(10,3), i.e. R_cyc(NM_10,K_4)=20, R_cyc(NM_14,K_3)=21, R_cyc(NM_8,K_6)=R_cyc(NM_6,K_8)=R_cyc(NM_16,K_3)=R_cyc(NM_12,K_4)=24, R_cyc(NM_10,K_5)=25, R_cyc(NM_14,K_4)=28, R_cyc(NM_18,K_3)=27, R_cyc(NM_20,K_3)=30 (so every Table 28 cell of arXiv:2604.16188 with kl<=25 equals kl, and R_cyc(NM_2k,K_3)=3k for k<=10; no counterexample to its Conj. 4.36 there; no value > kl found); Conj. 4.32 upper bound holds at (k,l)=(6,5),(8,4): R_cyc(NM_12,MP_5)=22, R_cyc(NM_16,MP_4)=23. Lower bound R_cyc(NM_2k,K_l) >= kl: for 1<=k<=10, 2<=l<=10 by explicit colourings of K_(kl-1) checked by verify.py; for all k>=1, l>=2 by a short proof in RESULT.md (unreviewed; not found stated in arXiv:2604.16188 or arXiv:2611.08375; the l = 3 case is in the Zenodo record above). Upper bounds: CaDiCaL 1.9.5 UNSAT (direct or interval-DP encoding, some with dihedral lex-leader clauses), LRAT proofs checked by this repo's own checkers (check_lrat.py and/or lrat_check.c, not drat-trim; lrat_check.c only for (4,6),(7,4),(10,3)). Reproduced R_cyc(NM_6,K_3)=9, R_cyc(NM_4,K_4)=8, R_cyc(NM_6,MP_4)=10 (arXiv:2604.16188)."
+verify = ["verify.py"]
+
+[problems.ex_c6_small]
+title = "Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds"
+status = "open"
+claim = "Reproduction, not new: C6-free graphs with 98, 101, 105, 108 edges on 38, 39, 40, 41 vertices (and 95 on 37), matching the Afzaly-McKay lower bounds (McKay's extremal-graph page), re-checked by verify.py. Beating them stays open: no C6-free graph with 99, 102, 106 or 109 edges found in about 5 CPU-hours of annealing with exact one-vertex extension, vertex re-insertion search, and cyclic-symmetric annealing (see RESULT.md)."
 verify = ["verify.py"]
 
 [problems.fermat_digit_sum_prime]
@@ -126,7 +138,7 @@ verify = ["verify.py"]
 [problems.hypergraph_ramsey_k4e_k5]
 title = "3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14, 15 or 16"
 status = "open"
-claim = "Reproduction, not new: R(K4^(3)-e, K5^(3); 3) >= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give <= 16) from a 13-point colouring invariant under x -> x+1, x -> 3x on Z_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S_14 (8 timed out), and annealing never below 6 violations at n = 14. Partial cube-and-conquer of the full symmetry-broken n = 14 instance (cube_manifest.json, max depth 10): 27,785 cubes refuted, each with an LRAT proof checked by the repo's own lrat_check.c only (computational evidence, not proof), 138,903 cubes refuted by unit propagation, 7,508 cubes still open (untried), none SAT; n = 14 is not decided. The range 14 <= R <= 16 stays open."
+claim = "Reproduction, not new: R(K4^(3)-e, K5^(3); 3) >= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give <= 16) from a 13-point colouring invariant under x -> x+1, x -> 3x on Z_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S_14 (8 timed out), and annealing never below 6 violations at n = 14. Partial cube-and-conquer of the full symmetry-broken n = 14 instance (cube_manifest.json, max depth 10): 47,435 cubes refuted, each with an LRAT proof checked by the repo's own lrat_check.c only (computational evidence, not proof), 208,542 cubes refuted by unit propagation, 5,663 cubes still open (5,662 untried, 1 undecided at the maximum depth), none SAT; n = 14 is not decided. The range 14 <= R <= 16 stays open."
 verify = ["verify.py"]
 
 [problems.hypergraph_ramsey_lower]
@@ -191,6 +203,12 @@ verify = ["verify.py"]
 title = "Ramsey number of the Petersen graph: lower bound R(P,P) >= 23?"
 status = "open"
 claim = "Reproduction, not new: R(P,P) >= 22 (McCarthy, arXiv:2612.06228), from the Sachs-graph colouring of K_21, re-checked by verify.py. R(P,P) >= 23 stays open: no Petersen-free 2-colouring of K_22 found among one-vertex extensions of that colouring (UNSAT), blow-ups of quotient graphs on at most 7 parts with clique or independent parts (maximum 21 vertices), circulant colourings (none Petersen-free for 19 <= n <= 30), and colourings invariant under a cyclic permutation of the 22 vertices with at most two fixed points (lazy SAT: 485 of 512 cycle types UNSAT as computational evidence without certificates, 27 undecided; see RESULT.md)."
+verify = ["verify.py"]
+
+[problems.planar_non4choosable_small]
+title = "Smallest planar graph that is not 4-choosable (beat Mirzakhani's 63)"
+status = "partial"
+claim = "Not a record: nothing below 63 found; 27 <= N <= 63 stands (AAAI 2026 SAT search also failed to beat 63). Reproduction: Mirzakhani's 63-vertex non-4-choosable planar graph rebuilt with its lists, re-checked exactly by verify.py (sphere triangulation, no list colouring for each apex colour). Computational, exhaustive: in Mirzakhani's apex scheme a smaller graph needs a forcing disk with <= 16 vertices, and none exists among polygon dissections with one hub per face of size >= 4 (all 2,143 disks, boundary 4..15); at 17 vertices the search finds only Mirzakhani's block, whose forbidding pattern is unique up to colour permutation."
 verify = ["verify.py"]
 
 [problems.q8_c4_free_extremal]
@@ -275,6 +293,12 @@ status = "partial"
 claim = "Counterexample to Sun's Conj 3.10 (arXiv:1309.1679, any a0, q > 7): q = 11, a0 = 2 has no cycle (N(2) = N(9) = {3,8}); reproduction of an Oct 2026 report (see STATEMENT.md); awaiting review for disproved. All other (q, a0) with 8 <= q <= 500 have cycles, and Conj 3.8 (sums p > 19, differences p > 13) and 3.7(ii) hold for p <= 10^4, thresholds sharp; checked by verify.py. C search (evidence): only (11, 2) fails for q <= 5000; 3.8 holds for p <= 2*10^5, 3.7(ii) for p <= 10^5."
 verify = ["verify.py"]
 
+[problems.symmetric_spherical_designs]
+title = "Rigorous spherical t-designs on S^2 at Gräf's symmetric sizes for t >= 15"
+status = "partial"
+claim = "Spherical t-designs on S^2 exist with N points for (t, N) = (15, 120), (20, 216), (22, 264), (24, 312), (26, 360), (28, 420), (29, 432), (30, 480), (32, 540), (34, 612), (36, 684), (38, 756), (40, 840), (44, 1008): the sizes of M. Gräf's numerical symmetric designs, each below the smallest size proved before as far as a 2026-12-18 search found (122, 222, 266, 314, 366, 422, 438, 482, 546, 614, 686, 762, 842, 1014; dmytrozahor/spherical-designs-certified). Each design is k generic orbits of the chiral tetrahedral group T (t = 20, 28, 32, 36, 38), the chiral icosahedral group I plus the 12 icosahedron vertices (t = 29, 34), or the octahedral group O (the rest); by Sobolev's theorem the design equations reduce to a square system in the invariant polynomials. Starting points from minimizing the design energy A_t. Proof: a Krawczyk test around dyadic rational points, run by search.py (mpmath.iv, stereographic coordinates) and independently by verify.py (group by closure, Molien and rank check of the invariant basis, Cartesian coordinates with sphere equations, exact means in Q or Q(sqrt 5), integer interval arithmetic, no floating point). Not done: t = 42 (T, 924). Nothing about minimality."
+verify = ["verify.py"]
+
 [problems.tetrahedral_spherical_designs]
 title = "Rigorous existence of the smallest known spherical t-designs on S^2 (even t)"
 status = "partial"
@@ -283,7 +307,9 @@ verify = ["verify.py"]
 
 [problems.three_body_orbit_proofs]
 title = "Existence proofs for numerically found three-body periodic orbits"
-status = "open"
+status = "partial"
+claim = "Computer-assisted existence proofs (validated Taylor integration and a Brouwer test on the brake conditions, all in exact integer arithmetic in verify.py) for three equal-mass planar free-fall periodic orbits of Hristov, Hristova, Dmitrasinovic and Tanikawa (arXiv:2308.16159): Table 1 i.c. 2, Table 1 i.c. 4 and Table 2 self-dual orbit 5. For each, a collision-free periodic free fall exists with initial position and half period within 2^-90 of the paper's 35-digit values. New as far as checked: not among the orbits certified by Takimoto (2026) or the Zenodo certification records searched on 2026-12-18; MathSciNet and zbMATH not searched. Self-dual orbit 1 is also re-proved as a control (already certified by Takimoto). Existence only: no uniqueness, least period or stability. Self-dual 4 passed only in a 70-minute run (not in the claim); self-dual 6 and 7 not proved. Not reviewed."
+verify = ["verify.py"]
 
 [problems.tiling_site_animals]
 title = "Site animals on the rhombille and kisrhombille node graphs (OEIS A378416, A379178)"
@@ -298,7 +324,7 @@ status = "open"
 [problems.turan_four_uniform_small]
 title = "Small Turán numbers of complete 4-graphs: T(16,7,4) (Sidorenko 2021 table)"
 status = "partial"
-claim = "T(16,7,4) <= 107, one below the 108 of Sidorenko's table (arXiv:2009.12955, Section 6; lower bound 99), by an explicit family of 107 4-subsets of [16] meeting every 7-subset, checked by verify.py over all 11,440 7-subsets (equivalently C(16,12,9) <= 107; t = 9 is outside the La Jolla covering tables). The table's upper bounds for n = 8..15 are only reproduced. Literature: arXiv, journal, Zenodo, Wikipedia and GitHub searches on 2026-12-17 found no bound below 108. No lower bound work. Not reviewed."
+claim = "T(16,7,4) <= 107, one below the 108 of Sidorenko's table (arXiv:2009.12955, Section 6; lower bound 99), by an explicit family of 107 4-subsets of [16] meeting every 7-subset (equivalently C(16,12,9) <= 107; t = 9 is outside the La Jolla covering tables). Also explicit families giving T(17,7,4) <= 140, T(18,7,4) <= 180, T(19,7,4) <= 228, T(20,7,4) <= 285, where searches on 2026-12-18 found no published values (first explicit bounds, not improvements; lower bounds 130, 168, 213, 267 follow from the KNS inequality). All checked by verify.py over every 7-subset. The table's upper bounds for n = 8..15 are only reproduced; 106 at n = 16 not found. Literature: arXiv, journal, Zenodo, Wikipedia and GitHub searches on 2026-12-17 and 2026-12-18. No lower bound work. Not reviewed."
 verify = ["verify.py"]
 
 [problems.udg_five_chromatic_disks]

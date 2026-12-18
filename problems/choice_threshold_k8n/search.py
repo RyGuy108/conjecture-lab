@@ -24,6 +24,11 @@ lists, the rest isolated, and then cov = 6^6 W(component)). This script:
   * type S: enumerates all 1,122,945 five-list support vectors and evaluates 6^6 W;
   * builds the canonical family F_0 and an optimal completion with 21038 lists (ILP).
 
+With the argument `extremal` it writes extremal.json.gz instead: 21038-list completions for
+the two other certified families whose bound is exactly 21038 (one from the LP optimum, which
+is 0/1 there; one from a direct construction around its isolated block). Together with F_0
+these are all the extremal families up to isomorphism.
+
 Writes result.json (the K_{8,21038} assignment and the sweep summaries) and
 certificates.json.gz (the six type-C families and their integer weights).
 """
@@ -344,6 +349,59 @@ def completion(lists):
     return forced + sorted(chosen)
 
 
+def completion_lp(lists):
+    """An optimal completion read off the covering LP, when its optimum is already 0/1."""
+    import highspy
+    h6, big, col, rows = _covering_model(lists)
+    h = _highs(rows, len(col), False, highspy.kHighsInf)
+    x = h.getSolution().col_value
+    if any(1e-6 < v < 1 - 1e-6 for v in x):
+        return None
+    keys = list(col)
+    chosen = {keys[i] for i in range(len(keys)) if x[i] > 0.5}
+    if not all(any(c in chosen for c in r_cols) for r_cols in
+               ([keys[i] for i in r] for r in rows)):
+        return None
+    forced = sorted(sorted(t) for t in mhs(lists) if len(t) == L)
+    return forced + sorted(sorted(c) for c in chosen)
+
+
+def completion_isolated(lists):
+    """Completion of a type C family with one isolated block B: every MHS is T + {b}, b in B,
+    with T an MHS of the other seven lists. Take T itself when |T| = 6, and when |T| = 7
+    (a transversal avoiding both centres plus the two outside colours) drop the colour of
+    one fixed block, which covers a line of 4 such T at once."""
+    iso = [i for i, x in enumerate(lists)
+           if all(not set(x) & set(y) for k, y in enumerate(lists) if k != i)]
+    core = [x for i, x in enumerate(lists) if i != iso[0]]
+    block = lists[iso[0]]
+    rest = [x for x in core if sum(bool(set(x) & set(y)) for y in core) == 3]  # blocks meet A, D, self
+    hs = mhs(core)
+    out = [sorted(t | {b}) for t in hs if len(t) == L - 1 for b in block]
+    out += [sorted(t) for t in hs if len(t) == L]
+    out += sorted({tuple(sorted(t - set(rest[0]))) for t in hs if len(t) == L + 1})
+    return sorted(list(x) for x in out)
+
+
+def extremal() -> int:
+    """Write extremal.json.gz: an optimal completion with 21038 lists for every certified
+    type C family whose certified bound is exactly 21038, other than F_0 (in result.json)."""
+    with gzip.open(HERE / "certificates.json.gz", "rt") as f:
+        certs = json.load(f)["families"]
+    out = []
+    for c in certs:
+        if c["bound"] != TARGET or all(list(x) == [1, 1, 0] for x in c["trip"]):  # F_0 is in result.json
+            continue
+        fam = c["lists"]
+        large = completion_lp(fam) or completion_isolated(fam)
+        print(f"  {c['trip']} j={c['j']}: h6 = {c['h6']}, completion with {len(large)} lists")
+        assert len(large) == TARGET
+        out.append({"trip": c["trip"], "j": c["j"], "small_side": fam, "large_side": large})
+    with gzip.open(HERE / "extremal.json.gz", "wt") as f:
+        json.dump({"target": TARGET, "families": out}, f, separators=(",", ":"))
+    return 0
+
+
 def main() -> int:
     cfgs = list(configs_c())
     surv = [(t, j, w) for t, j in cfgs if (w := weight_c(t, j)) < TARGET * L * L]
@@ -378,4 +436,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import sys
+    raise SystemExit(extremal() if sys.argv[1:] == ["extremal"] else main())

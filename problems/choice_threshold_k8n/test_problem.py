@@ -30,3 +30,13 @@ def test_recorded_small_side_is_the_canonical_family() -> None:
 def test_search_and_verify_weight_formulas_agree() -> None:
     for (trip, j), _ in zip(search.configs_c(), range(200)):
         assert search.weight_c(trip, j) == verify.type_c_weight(trip, j) * 36
+
+
+def test_two_more_extremal_families_are_recorded() -> None:
+    import gzip
+    with gzip.open(HERE / "extremal.json.gz", "rt") as f:
+        fams = json.load(f)["families"]
+    assert len(fams) == 2
+    assert all(len(x["large_side"]) == search.TARGET for x in fams)
+    configs = {verify.config_of_family(x["small_side"]) for x in fams}
+    assert len(configs) == 2 and verify.config_of_family(search.canonical()[6:] + search.canonical()[:6]) not in configs

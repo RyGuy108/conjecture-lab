@@ -1,0 +1,90 @@
+# Rigorous spherical t-designs on S^2 at Gräf's symmetric sizes for t >= 15
+
+- **Field:** geometry / numerical analysis
+- **Source:** M. Gräf's table of numerically computed spherical designs on S^2 (TU Chemnitz,
+  "Spherical designs on S^2", sizes with symmetry-group labels for t up to 124); R. Womersley,
+  "Efficient spherical designs with good geometric properties", arXiv:1709.01624; the
+  existence question below the proved sizes is listed as open in the survey arXiv:2601.11963.
+  Follow-up of `tetrahedral_spherical_designs` (PR #58, t <= 18).
+- **Added:** 2026-12-18
+
+## Statement
+
+A spherical t-design on S^2 is a finite set X of points on the unit sphere such that the
+average over X of every polynomial of degree at most t equals its average over S^2.
+Prove that spherical t-designs exist with the sizes N of Gräf's symmetric numerical designs
+where these are smaller than the smallest size proved so far:
+
+| t | 15 | 20 | 22 | 24 | 26 | 28 | 29 | 30 | 32 | 34 | 36 | 38 | 40 | 42 | 44 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| N (Gräf) | 120 | 216 | 264 | 312 | 360 | 420 | 432 | 480 | 540 | 612 | 684 | 756 | 840 | 924 | 1008 |
+| group | O | T | O | O | O | T | I | O | T | I | T | T | O | T | O |
+| smallest proved before | 122 | 222 | 266 | 314 | 366 | 422 | 438 | 482 | 546 | 614 | 686 | 762 | 842 | 926 | 1014 |
+
+Each design proved here is a union of k generic orbits of the chiral tetrahedral group T
+(order 12) or the chiral octahedral group O (order 24), N = |G| k, or, for t = 29 and 34,
+k generic orbits of the chiral icosahedral group I (order 60) plus the 12 icosahedron
+vertices, N = 60k + 12. The icosahedral cases use exact arithmetic in Q(sqrt 5).
+
+## Literature check
+
+- **Searches:** 2026-12-18. alphaXiv semantic search: "computer-assisted rigorous proofs of
+  existence of spherical t-designs on S^2 with few points, using symmetry groups
+  (tetrahedral, octahedral, icosahedral) and interval arithmetic" (found Xu-Xu 54t^2, nested
+  designs, tight-design papers; no proof at these sizes). Web search: "verified spherical
+  t-designs S^2 interval arithmetic symmetric octahedral tetrahedral Gräf sizes proof 2025
+  2026" (survey, Xu-Xu, Chen-Frommer-Lang; arXiv:2607.15386 is about design curves, not point
+  sets). The searches recorded in `tetrahedral_spherical_designs/STATEMENT.md` (2026-12-17)
+  also cover these sizes.
+- **Sources (opened unless said otherwise):**
+  - Gräf, table of spherical designs on S^2 (TU Chemnitz), read 2026-12-18: the sizes and
+    group labels in the table above (numerical designs). The point files could not be
+    downloaded from this machine, so none were used; all designs here were found anew.
+  - Womersley, arXiv:1709.01624, read 2026-12-18: numerical designs with
+    N = ceil((t+1)^2/2) + 1 (even t) and symmetric designs for odd t (t = 15 with 120 points);
+    no proofs.
+  - dmytrozahor/spherical-designs-certified (GitHub), README read 2026-12-18 (stored copy
+    dated 2026-12-11; one commit): certified designs for 2 <= t <= 45 with
+    N = ceil((t+1)^2/2) + 1 for even t != 4 and antipodal N = 2 ceil((t^2+t+4)/4) for odd t
+    (except t = 5, 7, 11). These give the last row of the table (t = 15: 122, t = 29: 438).
+    No tetrahedral, octahedral or icosahedral symmetry.
+  - jblack874/32---Spherical-designs (GitHub, 2026-11-23), README read 2026-12-17: certified
+    antipodal (15, 124), (19, 198), (21, 234).
+  - Chen, Frommer, Lang, Numer. Math. 117 (2011), as cited by the survey arXiv:2601.11963
+    (survey read 2026-12-17): proofs with N = (t+1)^2.
+  - Xu, Xu, arXiv:2609.15016 (Sep 2026), abstract read 2026-12-18: 54 t^2 points for all t.
+  - Lab PR #58 (`tetrahedral_spherical_designs`): T-symmetric designs at 36..180 for
+    t = 8..18; its t = 20 search (1,203 random starts) found no design.
+- **What is known:** at the sizes in the table only numerical designs were known (Gräf;
+  Hardin-Sloane up to t = 21; Womersley); the smallest proved sizes are in the last row.
+- **Verdict:** open at these sizes as far as these searches found. This problem adds proofs
+  for t = 15, 20, 22, 24, 26, 28, 30, 32, 36, 40, 44 (new, if nothing was missed). Not
+  checked: journals not indexed by alphaXiv or the web search, and Gräf's own papers for any
+  verification remark. Nothing here shows the sizes are minimal.
+
+## Target screen
+
+- **Why this target:** closing the gap between proved and numerically best sizes is a named
+  open item (survey arXiv:2601.11963); t = 15 is an odd degree where the symmetric 120-point
+  design beats the antipodal record 122.
+- **Best known and the gap:** last row of the table against Gräf's sizes: gaps of 2 to 6
+  points.
+- **What would count:** an existence proof at any of these sizes.
+- **First attack:** as in PR #58: impose G-symmetry, use Sobolev's theorem to reduce to a
+  square system in the invariant polynomials, prove a numerical solution with a Krawczyk
+  test. The new ingredient is the starting point: minimize the design energy
+  A_t = sum_{x,y} sum_{l<=t} (2l+1) P_l(x.y) over the orbit representatives first. This finds
+  solutions for t up to 44 in seconds to minutes, where Levenberg-Marquardt from random starts
+  stalled at t = 20.
+
+## Plan
+
+`search.py G t` minimizes A_t from random starts (own L-BFGS), runs Levenberg-Marquardt on
+the invariant system, refines in 80-digit arithmetic, rounds the stereographic coordinates
+to dyadics with denominator 2^300 (rational points exactly on S^2), runs a Krawczyk test with
+mpmath.iv in (u, v), and writes `certificates/<G><t>.json`. `verify.py` re-checks each
+certificate by a separate route: the group built by closure from two rotations, generators
+checked invariant, Molien's formula and a rank check for the invariant basis, Cartesian
+coordinates with sphere equations (3k unknowns), exact sphere means, integer fixed-point
+interval arithmetic for F and the Jacobian, an integer approximate inverse, and an interval
+distinctness check. verify.py also accepts the T certificates of PR #58. Lean is not used.

@@ -14,8 +14,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # pytest and `conjecture-lab check` each run every verify script; they run as two jobs in
+  # parallel because together they no longer fit one job's 60-minute limit.
   python:
-    name: pytest, records, receipts, verify scripts and controls
+    name: pytest
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -25,6 +27,17 @@ jobs:
       - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
       - run: uv sync --locked
       - run: uv run pytest
+
+  records:
+    name: records, receipts, verify scripts and controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # review receipts are checked against the commit they reviewed
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - run: uv sync --locked
       - name: Records, README table, receipts, verify scripts and their controls
         run: uv run conjecture-lab check
 
@@ -63,15 +76,15 @@ jobs:
   # The one required check: branch protection on main should require only this job.
   gate:
     name: gate
-    needs: [python, lean]
+    needs: [python, records, lean]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Every check passed
         env:
-          RESULTS: ${{ needs.python.result }} ${{ needs.lean.result }}
+          RESULTS: ${{ needs.python.result }} ${{ needs.records.result }} ${{ needs.lean.result }}
         run: |
-          echo "python, lean: $RESULTS"
+          echo "python, records, lean: $RESULTS"
           for result in $RESULTS; do
             [ "$result" = success ] || { echo "a required job did not succeed"; exit 1; }
           done

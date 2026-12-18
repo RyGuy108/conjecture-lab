@@ -1,0 +1,80 @@
+{
+ "orbits": [
+  {
+   "name": "selfdual_1",
+   "source": "arXiv:2308.16159 Table 2, self-dual orbit 1 (control: certified by Takimoto 2026 as Euler row 1)",
+   "x": "0.26853656879186094505164950733431843e-2",
+   "y": "0.42051392341346323788698432377477461e0",
+   "T": "0.17803915330283836111234811629291376e1",
+   "bits": 192,
+   "order": 24,
+   "var_order": 12,
+   "step_tol_bits": 140,
+   "radius_exp": 90,
+   "radius_T_exp": 90,
+   "components": [
+    0,
+    1,
+    2
+   ],
+   "min_sq_dist_at_least": "9/100000"
+  },
+  {
+   "name": "table1_ic2",
+   "source": "arXiv:2308.16159 Table 1, i.c. 2 (same orbit as i.c. 1)",
+   "x": "0.20815094099721241496659892075009882e-4",
+   "y": "0.18872009777437048186293267026882646e0",
+   "T": "0.13906231911063024951694149536454744e1",
+   "bits": 192,
+   "order": 24,
+   "var_order": 12,
+   "step_tol_bits": 140,
+   "radius_exp": 90,
+   "radius_T_exp": 90,
+   "components": [
+    0,
+    1,
+    2
+   ],
+   "min_sq_dist_at_least": "1/2000000000"
+  },
+  {
+   "name": "table1_ic4",
+   "source": "arXiv:2308.16159 Table 1, i.c. 4 (same orbit as i.c. 3)",
+   "x": "0.61578935253763924971145321654327012e-3",
+   "y": "0.64969497713782767052402395395661754e-1",
+   "T": "0.14078864983457596220282927174180473e1",
+   "bits": 192,
+   "order": 24,
+   "var_order": 12,
+   "step_tol_bits": 140,
+   "radius_exp": 90,
+   "radius_T_exp": 90,
+   "components": [
+    0,
+    1,
+    2
+   ],
+   "min_sq_dist_at_least": "9/100000000"
+  },
+  {
+   "name": "selfdual_5",
+   "source": "arXiv:2308.16159 Table 2, self-dual orbit 5",
+   "x": "0.21274288450316301296609635701735616e0",
+   "y": "0.17736655380296837596730716436202892e0",
+   "T": "0.19915034464414970230624542166422446e1",
+   "bits": 192,
+   "order": 24,
+   "var_order": 12,
+   "step_tol_bits": 150,
+   "radius_exp": 90,
+   "radius_T_exp": 90,
+   "components": [
+    0,
+    1,
+    2
+   ],
+   "min_sq_dist_at_least": "3/100000000"
+  }
+ ]
+}

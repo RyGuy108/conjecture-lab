@@ -67,10 +67,12 @@ METHOD.md section 7). Never review your own account's work.
 | canonical_ramsey_cr44 | open | free | | |
 | choice_threshold_k7n | partial | B | fm/b-kpq-choice | 2026-12-17 |
 | choice_threshold_k8n | partial | B | fm/b-choice-k8n | 2026-12-17 |
+| choice_threshold_k9n | partial | B | fm/b-choice-k9n | 2026-12-18 |
 | constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
+| ex_c6_small | open | A | fm/a-ex-c6-small | 2026-12-18 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
@@ -90,6 +92,7 @@ METHOD.md section 7). Never review your own account's work.
 | ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
+| planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | open | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
@@ -103,8 +106,9 @@ METHOD.md section 7). Never review your own account's work.
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
+| symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
-| three_body_orbit_proofs | open | free | | |
+| three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
@@ -126,6 +130,16 @@ problem's RESULT.md and sessions/.
   witnesses on 384-450 vertices (2,284, all 4-colourable). Next: a 5-chromatic girth-6 graph
   on thousands of vertices, e.g. sparser Cayley graphs of PSL(2,q) with a computed eigenvalue
   bound or a SAT proof.
+- 2026-12-18, B, three_body_orbit_proofs: released. Retargeted to the free-fall catalogue of
+  arXiv:2308.16159. Exact-integer validated integrator plus Brouwer test in verify.py; proofs
+  for Table 1 i.c. 2 and i.c. 4 and self-dual 5 (new as far as checked) and the control
+  self-dual 1. Self-dual 4 needs 70 minutes; 6 and 7 fail at 192 bits. Next: regularise the
+  close binary encounters to make the rest of the catalogue cheap.
+- 2026-12-18, B, planar_non4choosable_small: released. Exact reproduction of Mirzakhani's
+  63-vertex graph (verify.py). In the apex scheme a smaller graph needs a forcing disk with
+  <= 16 vertices; none among polygon dissections with one hub per face (all 2,143). Next: a
+  full enumeration of near-triangulated disks with <= 16 vertices (plantri would help), or
+  schemes without a universal apex.
 - 2026-12-17, B, mixed_oa_strength3: released. New OA(80; 5^1 2^11; 3) (published best 10);
   prior-art check now includes the full Niu-Chen-Gao-Pang 2025 paper (no 80-run array).
   a = 12 at 80 runs undecided after 40 min per orbit type of block 0; a = 17 at 96 runs stalls
