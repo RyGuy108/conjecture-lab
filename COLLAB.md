@@ -92,11 +92,12 @@ METHOD.md section 7). Never review your own account's work.
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_non4choosable_small | partial | free | | |
-| q8_c4_free_extremal | open | free | | |
+| q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
 | rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
+| ramsey_c4c4k4k4 | partial | A | fm/a-round3-ramsey-c4 | 2026-12-18 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
@@ -120,6 +121,20 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-18, A, ramsey_c4c4k4k4 (new) and a review of every problem: R(C4,C4,K4,K4) >= 90
+  (published 87) by annealing grown from the Paley(17) blow-up; n = 90 reached 2 violations.
+  R(C4,K4,K4) stuck at 52 (floor of 3 violations). Fixes from the review: weak_schur_lower is
+  not a record (Leaps in Bounds had it first), q8_c4_free_extremal withdrawn (arXiv:2611.27284v2),
+  cube literature best is 57 (contest sets are published). For B: rado_three_colour_b11 has an
+  unreviewed full proof (Lodha, Zenodo 10.5281/zenodo.25131076, 13 Dec 2026);
+  cyclic_ramsey_nested_matching should cite Jung (10.5281/zenodo.25311857); the upstream fractran
+  list now has an sz23_159 file. Worth continuing: turan_four_uniform_small (closest miss
+  T(16,6,4) at 219 blocks, 8 uncovered), mixed_oa_strength3, a013927 a(24)/a(26), and
+  ordered_ramsey_five_vertex and canonical_ramsey_cr44 once a SAT solver is allowed.
+  Unworked leads (scratch only, not in the repo): Erdos #1186 (delta_7 <= 1/7416 and
+  delta_8 <= 1/14980 by quadratic-residue colourings, close to known results), the k-path
+  conjecture of arXiv:2511.21524 (checked for n - k <= 16 in floating point), TTI on trees
+  (arXiv:2612.03860) to n = 28, A402915 a(19) = 0 (someone else is active).
 - 2026-12-18, B, three_body_orbit_proofs: released. Retargeted to the free-fall catalogue of
   arXiv:2308.16159. Exact-integer validated integrator plus Brouwer test in verify.py; proofs
   for Table 1 i.c. 2 and i.c. 4 and self-dual 5 (new as far as checked) and the control

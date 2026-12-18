@@ -31,6 +31,8 @@ with n as large as possible; each shows WS(k) >= n. No Lean challenge.
   and Sweet 2000). Ageron et al. prove WS(r+3) >= 42S(r)+24 and state WS(9) >= 22536 (also from
   536). S(6) >= 537 (Chen et al., Oct 2026) and S(6) >= 538 (McKenna, Nov 2026) raise the base, but
   we found no source that states the resulting WS bounds.
+- **Missed source (found 2026-12-18):** Leaps in Bounds already had WS(7) >= 2154, WS(8) >= 7002
+  and WS(9) >= 22620 (2026-11-08) and now has larger bounds; see RESULT.md. These bounds are not new.
 - **Verdict:** open (exact values far out of reach). This problem adds WS(7) >= 2154, WS(8) >= 7002
   and WS(9) >= 22620 as explicit, checked colourings. They are direct corollaries of the known
   constructions applied to the new S(6) base, so they are an easy variant, not a new method.

@@ -32,7 +32,7 @@ bounds: an explicit set S of G_n of size k shows b(n) >= k. No Lean challenge.
   Best lower bounds for 9..29 (max of arXiv:2609.25133 Table 1, OEIS 2017 comment, 2016
   contest values cited there, and monotonicity b(n+1) >= b(n)):
   9:23 10:26 11:28 12:31 13:32 14:35 15:36 16:38 17:42 18:43 19:46 20:46 21:47 22:49
-  23:54 24:54 25:54 26:54 27:56 28:56 29:66. Contest sets (prime n) are unpublished. Upper bound only 3n.
+  23:54 24:54 25:54 26:54 27:56 28:56 29:66. Contest sets (prime n) are published in the contest's final report (azspcs.com/Contest/Tetrahedra/FinalReport; this was missed until 2026-12-18), and the n = 29 set restricted to its best 28-box gives b(28) >= 57. Upper bound only 3n.
   Composite n >= 20 were never contested; 24, 25, 26, 28 rest only on monotonicity.
 - **Verdict:** open. Lower bounds for composite mid-range n look weakest (b(28) >= 56 while
   b(29) >= 66). Any explicit larger set is a new lower bound; this problem adds witnesses.

@@ -2,6 +2,15 @@
 
 Status, claim, checks, and review live in `status.toml` at the repo root, not here.
 
+## Correction (2026-12-18)
+
+**Not a record.** The three bounds below were already on Leaps in Bounds (leapsinbounds.org,
+weak Schur page, certificates dated 2026-11-08, before this problem was added on 2026-12-16), and
+have since been beaten there: WS(7) >= 2182 (Eser, 2026-12-12), WS(8) >= 7114 (Amaru, Zenodo
+10.5281/zenodo.24538011, 2026-11-25; also WS(10) >= 75682), WS(9) >= 23382 (Shelk-dev,
+2026-11-28). The literature check below missed Leaps in Bounds; METHOD.md now lists it. Those
+certificates were not re-checked here. The colourings and verify.py stay as a reproduction.
+
 ## Outcome
 
 **WS(7) >= 2154, WS(8) >= 7002, WS(9) >= 22620**, each by an explicit colouring in result.json.
