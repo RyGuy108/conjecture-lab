@@ -129,6 +129,12 @@ title = "Smallest 4-chromatic graph of girth 6"
 status = "open"
 verify = ["verify.py"]
 
+[problems.girth_five_chromatic]
+title = "First explicit upper bounds for the smallest 5-chromatic graphs of girth 6 and 7"
+status = "partial"
+claim = "n_6(5) <= 721,392 and n_7(5) <= 6,004,380: the LPS Ramanujan graphs X^{41,113} (girth 6) and X^{37,229} (girth 7) have chromatic number at least 5 by the LPS eigenvalue theorem (Combinatorica 1988) and Hoffman's bound. verify.py checks the construction, its hypotheses, order, degree, girth and the integer form of the Hoffman inequality; the eigenvalue bound itself is cited, not computed. Exoo-Goedgebeur (DMTCS 2019, Table 1) list no upper bound for these cells; first numeric bounds as far as checked, a direct evaluation of known theory, far above the lower bounds 33 and 66."
+verify = ["verify.py"]
+
 [problems.halving_lines_lower]
 title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
 status = "partial"

@@ -79,6 +79,7 @@ METHOD.md section 7). Never review your own account's work.
 | fractran_bbf24 | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
+| girth_five_chromatic | partial | free | | |
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
@@ -123,6 +124,15 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-18, B, girth_five_chromatic (new): released. First numeric upper bounds for two empty
+  cells of the Exoo-Goedgebeur table: n_6(5) <= 721,392 (LPS graph X^{41,113}) and
+  n_7(5) <= 6,004,380 (X^{37,229}), by the LPS eigenvalue theorem plus Hoffman's bound; the
+  eigenvalue step is cited, not computed. Same session, nothing found: n_5(5) <= 79 (the 80
+  record is vertex-critical; 139 hard LCF samples all 4-colourable), n_7(4) <= 170 (5,355 hard
+  LCF samples all 3-colourable; sampler can't reach the 171 graph's 418 edges), small n_6(5)
+  witnesses on 384-450 vertices (2,284, all 4-colourable). Next: a 5-chromatic girth-6 graph
+  on thousands of vertices, e.g. sparser Cayley graphs of PSL(2,q) with a computed eigenvalue
+  bound or a SAT proof.
 - 2026-12-18, A, ramsey_c4c4k4k4 (new) and a review of every problem: R(C4,C4,K4,K4) >= 90
   (published 87) by annealing grown from the Paley(17) blow-up; n = 90 reached 2 violations.
   R(C4,K4,K4) stuck at 52 (floor of 3 violations). Fixes from the review: weak_schur_lower is
