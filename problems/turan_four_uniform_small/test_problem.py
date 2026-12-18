@@ -51,3 +51,20 @@ def test_verify_agrees_with_bitmask_check() -> None:
         )
         entry = {"n": n, "k": k, "r": r, "claim": f"T({n},{k},{r}) <= {len(fam)}", "blocks": [list(b) for b in fam]}
         assert (verify.check_entry(entry) is None) == covered
+
+
+@needs_gcc
+def test_rwls_reaches_exact_value_n10(tmp_path: Path) -> None:
+    """rwls.c (the search used for n = 17..20) reaches T(10,7,4) = 10 and verify.py accepts it."""
+    import subprocess
+
+    exe = tmp_path / "rwls"
+    subprocess.run(["gcc", "-O2", "-o", str(exe), str(HERE / "rwls.c")], check=True)
+    subprocess.run([str(exe), "10", "7", "4", "1000", "5", "1", str(tmp_path / "out")], check=True,
+                   capture_output=True)
+    lines = (tmp_path / "out_n10_b10.txt").read_text().split("\n")
+    blocks = sorted(sorted(int(x) for x in line.split()) for line in lines if line.strip())
+    out = tmp_path / "t.json"
+    entry = {"n": 10, "k": 7, "r": 4, "claim": f"T(10,7,4) <= {len(blocks)}", "blocks": blocks}
+    out.write_text(json.dumps({"upper_bounds": [entry]}))
+    assert verify.main([str(out)]) == 0
