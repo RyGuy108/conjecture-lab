@@ -42,9 +42,31 @@ intersection component, of type C, T or S, and cov >= 6^6 W always (Theorem 2.2)
 
 So every admissible 8-list family has cov >= 21038, and t_2(6) = 21038.
 
-Two non-canonical type C families also have LP bound exactly 21038: (0,1,0),(1,1,0)^5 and
-(0,0,0),(1,1,0)^5. Their exact covering numbers are not computed (integer programs stopped
-with incumbents 21087 and above), so uniqueness of the extremal family is not settled.
+**Extremal families: exactly three, up to isomorphism.** The 6 type C certificates leave three
+configurations with certified bound exactly 21038, and all three attain it
+(`extremal.json.gz` holds a 21038-list assignment with no proper colouring for each of the two
+new ones; F_0 is in `result.json`). Types T and S and the other type C configurations are
+above 21038, so these are all the families attaining t_2(6). The paper proves the extremal
+family unique at l = 3, 4, 5 and asks for the classification (Problem 8.4); at l = 6 it is not
+unique:
+
+1. F_0: six disjoint blocks and two disjoint transversals.
+2. (0,1,0),(1,1,0)^5: one transversal leaves one block and takes a colour outside the blocks
+   instead (h_6 = 17401, 37 colours). The covering LP optimum is 0/1 here and gives 3637
+   further 6-sets.
+3. (0,0,0),(1,1,0)^5: both transversals leave the same block, each for its own outside colour,
+   so that block becomes an isolated list (h_6 = 15300, 38 colours). Every minimal hitting set
+   is T + {b} with b in the isolated block and T a minimal hitting set of the other seven
+   lists: 2550 sets T of size 5 (forced, giving 15300), 5482 of size 6 (take T itself) and 1024
+   of size 7, a 4^5 grid covered by 256 lines of 4 (drop one fixed block's colour). Total
+   15300 + 5482 + 256 = 21038.
+
+The construction in 3 works at every l >= 3 and gives exactly U_2(l) there, by the identity
+l[l^(l-1) - 2(l-1)^(l-1) + (l-2)^(l-1)] + 2[(l-1)^(l-1) - (l-2)^(l-1)] + l(l-2)^(l-2)
+= l^l - 2(l-1)^l + (l-2)^l + l(l-2)^(l-2) (checked numerically for l = 3..11). So if
+Conjecture 8.1 holds at some l, that family is extremal there too, unless its covering number
+is even smaller (which would disprove the conjecture at that l); its exact covering number is
+only computed here for l = 6.
 
 ## How it was checked
 
@@ -58,6 +80,9 @@ with incumbents 21087 and above), so uniqueness of the extremal family is not se
   - each certificate: the family's configuration, its minimal hitting sets recomputed, weights
     only on minimal hitting sets of size > 6, every 6-set's load at most the capacity, and
     h_6 + ceil(total / capacity) >= 21038;
+  - the extremal families: the configurations with certified bound exactly 21038 are exactly
+    those of F_0 and the two families in `extremal.json.gz`, and each of the two has 21038
+    large-side lists checked against all 6^8 colourings as for the upper bound;
   - the type T sweep with w and v from direct counts and identity (25) checked against direct
     counts on every 487th configuration (28 configurations);
   - the type S sweep from scratch (supports, minimal covers, numpy evaluation).
@@ -80,3 +105,7 @@ every family of those types.
   of lists, 4 runs of 60,000 to 80,000 moves; local scripts, not committed): the lowest weight
   found is the canonical 20526, and every family found with 6^6 W < 21038 is one of the type C
   survivors above.
+- HiGHS branch and bound on the covering integer programs of the two tied families (an hour
+  of wall time, 2 threads each) stalled at the root with incumbents 21074 and 21092. Not
+  needed in the end: for family 2 the LP optimum without upper bounds is already 0/1, and
+  family 3 has the direct construction above.
