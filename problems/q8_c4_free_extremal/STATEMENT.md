@@ -79,6 +79,8 @@ scope here unless it is cheap.
   682 <= ex(Q_8, C_4) <= 683 (arXiv:2611.27284); the largest odd-square set of Q_8 has 682
   edges (arXiv:2603.29127, abstract), so a 683-edge example, if any, must have a square with
   0 or 2 of its edges.
+- **Update 2026-12-18:** withdrawn. arXiv:2611.27284v2 (1 Dec 2026) claims a computer-assisted
+  proof that ex(Q_8, C_4) = 682, which settles the target elsewhere (not checked here).
 - **Verdict:** open as of 2026-12-14: ex(Q_8, C_4) is 682 or 683. This record adds an explicit
   682-edge witness found here by local search (a reproduction of the known lower bound, with
   an exact check) and the searches for 683 recorded in RESULT.md.

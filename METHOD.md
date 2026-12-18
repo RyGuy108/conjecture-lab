@@ -24,6 +24,9 @@ involved, equivalent formulations, and the source's statement number. Places to 
 - DataCite (`https://api.datacite.org/dois?query=...`), which indexes Zenodo, figshare, and
   ResearchGate preprints that title searches miss
 - GitHub, for personal Lean and proof repositories (`gh search repos "<terms>"`)
+- Leaps in Bounds (leapsinbounds.org) and zerothesis.com, which collect recent records with
+  certificates for Ramsey, Schur, van der Waerden and similar numbers; check them before
+  calling any combinatorial bound new
 - trackers of machine-found results, which list recent AI and agent claims (for example
   Lee Marshall's ai-math-results, the Omega Institute tracker and Principia Math); an
   unreviewed claim found there is prior art to check, never a result to build on
