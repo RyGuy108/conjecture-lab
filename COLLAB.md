@@ -104,6 +104,7 @@ METHOD.md section 7). Never review your own account's work.
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
+| symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
 | three_body_orbit_proofs | open | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
