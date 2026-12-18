@@ -57,7 +57,7 @@ verify = ["verify.py"]
 [problems.choice_threshold_k8n]
 title = "Choice number of K_{8,n}: the 6-choosability threshold t_2(6)"
 status = "partial"
-claim = "t_2(6) = 21038 (Conjecture 8.1 of arXiv:2612.00371 at l=6): K_{8,21038} is not 6-choosable (canonical family, every colouring of the small side checked), and every family of eight 6-lists has cov >= 21038 by the paper's Thms 2.2, 4.2, 7.3, 7.6 plus full type C/T/S sweeps and integer certificates; new as far as checked; needs an independent review to become proved"
+claim = "t_2(6) = 21038 (Conjecture 8.1 of arXiv:2612.00371 at l=6): K_{8,21038} is not 6-choosable (canonical family, every colouring of the small side checked), and every family of eight 6-lists has cov >= 21038 by the paper's Thms 2.2, 4.2, 7.3, 7.6 plus full type C/T/S sweeps and integer certificates; exactly three families attain it up to isomorphism (all three assignments checked); new as far as checked; needs an independent review to become proved"
 verify = ["verify.py"]
 
 [problems.choice_threshold_k9n]

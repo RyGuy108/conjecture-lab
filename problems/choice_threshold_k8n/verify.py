@@ -30,6 +30,10 @@ type C, T or S, and in type S cov = 6^6 W of the component). This script, with i
     sample, and checks min 6^6 W >= 21038;
   * type S: enumerates the 5-list support vectors with supports of size <= 3 and no two
     positive supports covering all 5 lists, and checks min 6^6 W >= 21038.
+Extremal families: the certificates leave exactly three type C configurations with certified
+bound 21038 (all others are above it, as are types T and S). result.json and extremal.json.gz
+give a 21038-list assignment with no proper colouring for each of the three, checked as for
+the upper bound, so these are exactly the families attaining t_2(6), up to isomorphism.
 Exit 0 only if everything holds.
 """
 
@@ -336,6 +340,29 @@ def type_s_min():
     return len(rows), best, len(covers)
 
 
+# --------------------------------------------------------------- extremal families
+def check_extremal(certs, record) -> str | None:
+    """Every family attaining 21038 is type C with certified bound exactly 21038 (types T and
+    S stay above 21038, other type C configurations are certified above it). Check that each
+    such configuration has a recorded 21038-list assignment with no proper colouring."""
+    tied = {canon_c([tuple(x) for x in c["trip"]], c["j"]) for c in certs if c["bound"] == TARGET}
+    with gzip.open(HERE.joinpath("extremal.json.gz"), "rt") as f:
+        fams = json.load(f)["families"]
+    small = record["small_side"]
+    seen = [config_of_family(small[6:] + small[:6])]  # result.json lists the two centres last
+    for fam in fams:
+        err = check_upper({"small_side": fam["small_side"], "large_side": fam["large_side"],
+                           "n": len(fam["large_side"])})
+        if err:
+            return f"extremal family {fam['trip']}: {err}"
+        if len(fam["large_side"]) != TARGET:
+            return f"extremal family {fam['trip']} has {len(fam['large_side'])} large-side lists"
+        seen.append(config_of_family(fam["small_side"]))
+    if len(set(seen)) != len(seen) or set(seen) != tied:
+        return f"extremal configurations {sorted(map(str, seen))} differ from the tied ones {sorted(map(str, tied))}"
+    return None
+
+
 # --------------------------------------------------------------- driver
 def check_lower(certs, record) -> str | None:
     # type C sweep
@@ -395,11 +422,12 @@ def main(argv: list[str]) -> int:
         record = json.loads(HERE.joinpath("result.json").read_text())
         with gzip.open(HERE.joinpath("certificates.json.gz"), "rt") as f:
             certs = json.load(f)["families"]
-        err = check_upper(record) or check_lower(certs, record)
+        err = check_upper(record) or check_lower(certs, record) or check_extremal(certs, record)
     if err:
         print("FAIL:", err)
         return 1
-    print("OK" if argv else f"OK: t_2(6) = {TARGET}; K_(8,{TARGET}) is not 6-choosable and every K_(8,n) with n < {TARGET} is")
+    print("OK" if argv else f"OK: t_2(6) = {TARGET}; K_(8,{TARGET}) is not 6-choosable and every K_(8,n) with n < {TARGET} is; "
+          "exactly three families attain it")
     return 0
 
 
