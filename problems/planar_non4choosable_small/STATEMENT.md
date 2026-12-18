@@ -1,42 +1,77 @@
 # Smallest planar graph that is not 4-choosable (beat Mirzakhani's 63)
 
 - **Field:** math
-- **Source:** <where the statement comes from: paper, problem list, or URL>
+- **Source:** M. Mirzakhani, "A small non-4-choosable planar graph", Bull. Inst. Combin. Appl.
+  17 (1996) 15-18; the question "what is the fewest vertices of a planar graph that is not
+  4-choosable?" is repeated in arXiv:1709.07540 and in the AAAI 2026 paper below.
 - **Added:** 2026-12-18
 
 ## Statement
 
-<The precise statement. Define every symbol, the domain of each variable, and edge cases
-(for example whether x = y is allowed). The Lean challenge must say exactly this; name it here.>
+A graph G is k-choosable if for every assignment of lists L(v) of k colours to its vertices
+there is a proper colouring with c(v) in L(v) for every v. Voigt (1993) showed some planar
+graphs are not 4-choosable; Mirzakhani (1996) gave one with 63 vertices. Let N be the least
+number of vertices of a planar graph that is not 4-choosable. Known: 27 <= N <= 63.
+
+Target: a planar graph on at most 62 vertices with a 4-list assignment that has no proper list
+colouring (N <= 62), or a stated special case: no such graph inside a named construction family.
 
 ## Literature check
 
-<Done before any other work. Replace this text with the four parts below (AGENTS.md,
-"Literature record").>
-
-- **Searches:** <date, where (the places listed in METHOD.md, "Check prior art"), the
-  exact query, and what it found, including searches that found nothing>
-- **Sources:** <authors, title, venue, year, DOI/arXiv id/URL; for each, whether you opened
-  it or are repeating someone else's citation (say whose), and the date you read it>
-- **What is known:** <who proved or disproved what, partial results, the best computational
-  bounds, each with its source>
-- **Verdict:** <open, settled, or partly settled, and what this problem adds: a new result,
-  a reproduction of a known one, or a check of a stated special case>
+- **Searches:** 2026-12-18. alphaXiv `discover_papers` with keywords "not 4-choosable",
+  "planar graph", "Mirzakhani" and the question "smallest planar graph that is not
+  4-choosable; has anyone found one with fewer than 63 vertices": no paper improving 63.
+  Web search "smallest non-4-choosable planar graph", "Mirzakhani 63 vertices 4-choosable",
+  "planar graph not 4-choosable fewer than 63 vertices": the AAAI 2026 paper and the Maple
+  `MirzakhaniGraph` page, nothing smaller. OEIS not searched (no sequence indexed by this
+  number as far as we know). OpenAlex not searched (its connection had lapsed in this session).
+- **Sources:**
+  - M. Mirzakhani, Bull. Inst. Combin. Appl. 17 (1996) 15-18. Not opened (not online here);
+    the structure below is taken from Martin, then reconstructed and checked by verify.py.
+  - D. Martin, "Mirzakhani's non-4-choosable planar graph", arXiv:1709.07540 v3 (Jan 2026).
+    Opened 2026-12-18: apex with list {1,2,3,4}, four 17-vertex blocks, consecutive blocks
+    share two vertices, 1 + 4*17 - 3*2 = 63.
+  - "Graph Choosability via SAT: Beyond the Nullstellensatz", AAAI 2026 (ojs.aaai.org,
+    article 38441). Opened 2026-12-18: "We were unable to improve Mirzakhani's 63-vertex
+    graph"; cites Nelsen for "every planar graph on at most 24 vertices is 4-choosable" and
+    shows the smallest 4-NS-oblivious planar graph has 27 vertices (and is 4-choosable), so
+    every planar graph on at most 26 vertices is 4-choosable.
+  - Maple `GraphTheory:-SpecialGraphs:-MirzakhaniGraph` help page, opened 2026-12-18:
+    63 vertices, 183 edges (a triangulation), chromatic number 3.
+  - The list-colouring survey arXiv:2606.31702 still states 63 as the record (cited by the
+    lab's re-evaluation note of 2026-12-18; not re-opened here).
+- **What is known:** 27 <= N <= 63 (lower: Nelsen plus the AAAI 2026 Nullstellensatz result;
+  upper: Mirzakhani). The AAAI 2026 SAT search tried to beat 63 and failed.
+- **Verdict:** open. This problem adds an exact reproduction of the 63-vertex graph with an
+  independent checker, and a negative result inside one construction family (RESULT.md).
+  Nothing below 63 is claimed.
 
 ## Target screen
 
-<Fill in before the first session. Replace this text with the four parts below (METHOD.md,
-"Screen the target"). Any size of target is fine, including a special case or an obscure
-variant, as long as the scope is stated honestly.>
-
-- **Why this target:** <what makes it worth doing: a named conjecture, a special case or
-  variant, a finite case, a reproduction for practice; say which>
-- **Best known and the gap:** <the strongest prior result and exactly what it leaves open>
-- **What would count:** <a full resolution, and the partial results that would still be
-  worth recording, each stated precisely>
-- **First attack:** <one concrete approach, and why it might work here>
+- **Why this target:** a named open question with a 30-year-old record, in graph theory (the
+  lab's current focus), small enough that exact search in a restricted family is feasible.
+- **Best known and the gap:** 27 <= N <= 63.
+- **What would count:** any non-4-choosable planar graph on <= 62 vertices (checked by
+  verify.py). Partial: a proof that Mirzakhani's apex construction cannot be shortened within
+  a precisely stated family of forcing pieces.
+- **First attack:** keep Mirzakhani's apex scheme and look for a smaller forcing piece
+  ("gadget"); see Plan.
 
 ## Plan
 
-<The approach: search space and encoding, what a counterexample would look like, how
-verify.py will re-check a result independently, and what Lean can check.>
+Apex scheme: an apex z with list {1,2,3,4}; for each colour c a disk B_c, every boundary
+vertex adjacent to z, whose lists (boundary lists minus c) admit no colouring. When the four
+disks are distinct and glued round z as in Mirzakhani's graph, each disk added shares at most
+2 vertices with the earlier ones (an edge of the link of z), so n >= 1 + sum |B_c| - 6.
+Beating 63 this way needs some gadget with at most 16 vertices (Mirzakhani's has 17).
+
+Gadget search: within block c the palette is the other 4 colours; boundary vertices forbid one
+palette colour, interior vertices get the whole palette. A gadget is then a near-triangulated
+disk Q plus a choice f of one forbidden colour per boundary vertex such that every proper
+4-colouring of Q uses f(v) on some boundary vertex v (a hitting-set problem over the boundary
+restrictions of all 4-colourings). `gadget_search/gadget.c` enumerates the boundary
+restrictions and searches f with symmetry breaking and a counting bound.
+
+verify.py re-checks any recorded graph exactly (planarity via an explicit sphere
+triangulation, then per apex colour an exhaustive list-colouring search of the block). Lean:
+not attempted.
