@@ -51,6 +51,23 @@ fail. No Lean challenge.
   - Conj 3.8: no proof, no partial result, no stated verification found.
   - Conj 3.7(ii): Sun checked p < 545 (Remark 3.7). She (arXiv:2609.19114, Thm 1.2(2)) proves the sums version for p > 562,582,021 (section 7 assumes p > 1200 for an explicit Pólya–Vinogradov bound) and the differences version for p > 3.661 * 10^52. The text extraction suggests a misprinted Lemma 5.2 (error term without a square root); not checked here.
   - Neither preprint is refereed as far as we can tell; we do not build on them as assumptions.
+- **Searches and sources added 2026-12-18 (round 3):**
+  - S. B. Sai Smaran, arXiv:2612.16111v1 (Nov 2026, unrefereed): proves a_0 = -1 and +1 for
+    all q > 7 by Chvátal–Erdős with character-sum bounds on alpha(G) and kappa(G) and a
+    Brun-type sieve weight, leaving 44 prime powers (Prop. 5.1) checked by computer. Its
+    lemmas need a_0 != 0 non-primitive. Read by the round-3 helper on 2026-12-18 (not
+    re-opened on this branch); its 44-element list is reproduced exactly by our criterion
+    with eps = 0 (test_problem.py).
+  - Anonymous, Zenodo preprint, DOI 10.5281/zenodo.23307915 (12 Oct 2026, unrefereed):
+    reported (by the coordinating session, 2026-12-18) to claim the full classification
+    "for q > 7, G(q, a_0) is Hamiltonian iff (q, a_0) != (11, 2)" by another route using
+    Luo–She. Not opened on this branch (zenodo.org is not reachable from here); cited on that
+    report.
+- **Verdict (updated 2026-12-18):** the classification "for q > 7, a cycle exists iff
+  (q, a_0) != (11, 2)" is claimed in the Zenodo preprint above, so it is **not new**. This
+  folder adds a self-contained proof (PROOF.md: Smaran's method re-derived for every a_0,
+  including primitive a_0, from Chvátal–Erdős and |J| = sqrt(q) only) and exact checks of every
+  computational step (verify_proof.py). Unreviewed.
 - **Verdict (updated after the session, 2026-12-13):** Conj 3.10 is false as stated: q = 11, a_0 = 2 has no cycle (RESULT.md). Prior art found by a later search (2026-12-13, "Sun conjecture circular permutation finite field a_0 + a_i a_{i+1} primitive root q>7"): the same counterexample was posted 2026-10-08 in GitHub issue the-omega-institute/trureturing#14536 (unreviewed), and arXiv:2612.16111 (Sai Smaran, Nov 2026) proves a_0 = -1, +1 for all q > 7. So the counterexample here is a reproduction.
 - **Verdict (before the session):** Conj 3.10 open for 8 <= q <= 18,888,871 with a_0 != 0; Conj 3.8 fully open; Conj 3.7(ii) open in a finite range (sums) and an astronomically large one (differences). This problem adds exact finite checks (new ranges for 3.10 with a_0 != 0 and for 3.8), the list of small exceptions, and the explicit set of q where the Luo–She inequality (4) fails.
 
@@ -60,6 +77,10 @@ fail. No Lean challenge.
 - **Best known and the gap:** 3.10 with a_0 != 0: proved only for q > 18,888,871 (unrefereed); per-q inequality (4) leaves a finite exceptional set E. A complete finite check of E needs q - 1 Hamilton cycles on q - 1 vertices for each q in E, so it is reachable only if E is small and has small elements (to be measured first).
 - **What would count:** all a_0 for all prime powers 8 <= q <= Q with explicit cycles verified exactly; Conj 3.8 for all primes p <= P; the exact list of failing small cases; the exceptional set E of (4). Full completion of Luo–She only if E is within computational reach.
 - **First attack:** randomized cycle insertion (insert each vertex w between consecutive c_j, c_{j+1} with c_j ~ w ~ c_{j+1}) for the dense graphs, exhaustive backtracking for small cases; exact permutation and primitivity checks.
+
+- **Update 2026-12-18:** Smaran's sieve version of the Chvátal–Erdős argument leaves 44
+  prime powers for a_0 = +-1, and 52 (max 4621) for all a_0, so the full completion is
+  within reach after all (PROOF.md, verify_proof.py).
 
 ## Plan
 

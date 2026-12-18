@@ -1,0 +1,27 @@
+{
+ "claim": "for q > 7, G(q, a0) is Hamiltonian iff (q, a0) != (11, 2); see PROOF.md",
+ "uniform": {
+  "Q0": 8100,
+  "r_large_from": 8,
+  "rows": {
+   "1": {
+    "S_size": 0,
+    "n_lo": 8099
+   },
+   "2": {
+    "S_size": 0,
+    "n_lo": 8099
+   },
+   "3": {
+    "S_size": 0,
+    "n_lo": 8099
+   },
+   "4": {
+    "S_size": 2,
+    "n_lo": 8099
+   },
+   "5": {
+    "S_size": 3,
+    "n_lo": 8099
+   },
+  

@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from conjecture_lab import collab, controls, manifest, records, review, scaffold
@@ -86,11 +88,17 @@ def cmd_status(root: Path, args: argparse.Namespace) -> int:
 def cmd_check(root: Path, args: argparse.Namespace) -> int:
     problems = _load(root)
     errors = records.check_layout(root, problems)
-    for problem in problems:
-        structural = records.check_problem(root, problem)
-        errors.extend(structural)
-        if problem.verify and not structural:  # any listed verify script must hold
-            errors.extend(records.run_verify(root, problem))
+    structural = [records.check_problem(root, problem) for problem in problems]
+    # any listed verify script must hold; scripts run in parallel (each in its own process),
+    # and errors are reported in problem order, exactly as a serial run would report them
+    to_verify = [p for p, s in zip(problems, structural) if p.verify and not s]
+    jobs = max(1, int(os.environ.get("CONJECTURE_LAB_JOBS") or os.cpu_count() or 1))
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        verified = dict(zip((p.slug for p in to_verify),
+                            pool.map(lambda p: records.run_verify(root, p), to_verify)))
+    for problem, struct in zip(problems, structural):
+        errors.extend(struct)
+        errors.extend(verified.get(problem.slug, []))
     errors.extend(records.check_receipts(root, problems))
     errors.extend(records.check_readme(root, problems))
     errors.extend(collab.check_board(root, problems))

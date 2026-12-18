@@ -26,6 +26,18 @@ status = "partial"
 claim = "No solution of A245211(n) = n other than 21, of A245212(n) = sigma(n) other than powers of 2, or of A245212(n) = 0, for n <= 10^10 (C sieve; verify.py redoes n <= 10^6). Lemma (proof in RESULT.md): any other A245211 fixed point is odd, prime to 3, and every p^e || n has p > e*tau(n/p^e); two-prime solutions p^a q^b (p<q) have b <= a and b = 1 only for 21. Exact enumeration (verify.py): 21 is the only fixed point with tau(n) <= 31, and with omega(n) = 2, tau(n) <= 1000. Prior ranges 10^4 (b-files) and 10^7 (A245212 = 0); the lemmas re-derive parts of stronger unrefereed results (Liu 2026; formal-conjectures #8382), see STATEMENT.md."
 verify = ["verify.py"]
 
+[problems.a399762_mesirov_sweet]
+title = "A399762 and A398229: Mesirov-Sweet continuant counts over GF(2), new terms"
+status = "partial"
+claim = "New terms for n = 23 of OEIS A399762 (min over monic degree-n g in GF(2)[x] of the number N(g) of p with all partial quotients of g/p of degree <= 2) and A398229 (sum of N(g)^2): A399762(23) = 10758 and A398229(23) = 22663994150072096 (OEIS has n = 1..22, D. Niedbala Giraudin 2026; re-read 2026-12-18). Each computed by two C programs (tail tables with carry-less multiplication and an x -> x+1 fold; plain recursion) that agree on min, sum of squares and total = 2^23 Fibonacci(24) and reproduce the published terms; verify.py checks agreement, the totals and the OEIS terms and recounts n <= 11 by the Euclidean algorithm. The Mesirov-Sweet conjecture itself is already checked beyond n = 23 (n <= 27 per OEIS; a reported preprint of the same author, not located, goes to degree 33 and may list A399762(23)). n = 24 computed by one program only (min 17790, sumsq 118668676316360320; unconfirmed, not claimed). Not submitted to OEIS."
+verify = ["verify.py"]
+
+[problems.a402762_unimodular_pm1]
+title = "A402762: ±1 polynomials with |f| >= 1 on the unit circle, new term a(31)"
+status = "partial"
+claim = "New term of OEIS A402762 (degree-n polynomials with coefficients +-1 and |f(z)| >= 1 on |z| = 1): a(31) = 120151336 (OEIS has a(0..30), S. Manyama 2026; re-read 2026-12-18). Computed by two runs of one decision code with different grids and orbit representatives (C, double precision for the grid filter and the interval certification, exact Sturm decision of the 2 undecided cases per run); both reproduce every published term they were run on. The count rests on floating-point decisions with fixed margins, not on a rigorous error bound (RESULT.md); 400 sampled n = 31 decisions re-decided exactly agree. verify.py checks agreement and the OEIS terms and recounts a(0..10) exactly (Sturm sequences over Fraction). Not submitted to OEIS."
+verify = ["verify.py"]
+
 [problems.bb6_holdouts]
 title = "Busy beaver BB(6): deciding holdout machines"
 status = "open"
@@ -73,7 +85,7 @@ status = "open"
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
 status = "partial"
-claim = "b(28) >= 59: explicit 59-point set in {0..27}^3 with no four coplanar, checked by verify.py (all 4-subsets, integer determinants); literature best 56"
+claim = "b(28) >= 59: explicit 59-point set in {0..27}^3 with no four coplanar, checked by verify.py (all 4-subsets, integer determinants); literature best 57 (Foden's 66-point set for n = 29 from the 2017 AZsPCs Tetrahedra contest, restricted to its best 28-box; the contest sets are published in its final report), not 56 as first stated"
 verify = ["verify.py"]
 
 [problems.cube_no_three_in_line]
@@ -213,7 +225,7 @@ verify = ["verify.py"]
 
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"
-status = "open"
+status = "withdrawn"
 claim = "Settled elsewhere, not here: arXiv:2611.27284v2 (1 Dec 2026, Zhou, Ma, Yang, Ren, Yang, Li) claims a computer-assisted proof that ex(Q_8, C_4) = 682 (propositional refutations plus an exact rational certificate; not checked here), so no 683-edge subgraph exists if that proof holds. Our own work, unchanged: No 683-edge C4-free subgraph of Q_8 found, so ex(Q_8, C_4) stays in {682, 683} (arXiv:2611.27284). Reproduction only: C4-free subgraphs of Q_n with 9, 24, 56, 132, 304 edges (n = 3..7, the exact values of arXiv:2611.27284 Table 1) and 682 edges (n = 8, the known lower bound; arXiv:2603.29127), found here by a weighted local search and checked by verify.py (exact square check). Searches for 683 found nothing: local search (10 seeds x 120 s, best 683-edge sets keep one 4-cycle), exact large-neighbourhood search from two 682-edge sets (about 62,600 subproblems), and HiGHS/CaDiCaL programs over edge sets invariant under subgroups of Aut(Q_8) (63 group runs: infeasible or excluded by orbit sizes in 57, no answer in 6); solver answers are uncertified evidence. Not reviewed."
 verify = ["verify.py"]
 
@@ -243,6 +255,12 @@ verify = ["verify.py", "verify_subset.py"]
 lean_module = "ConjectureLab.Problems.RadoThreeColourB11"
 challenge = "ConjectureLab/Challenges/RadoThreeColourB11.lean"
 challenge_sha256 = "0cd0c6f50825fac1eb52e54de68c7f21ca8829912ea043044ec16b122062221b"
+
+[problems.ramsey_c4c4k4k4]
+title = "Multicolour Ramsey number R(C4, C4, K4, K4), lower bound"
+status = "partial"
+claim = "New: R(C4, C4, K4, K4) >= 90, beating the published 87 (Xu, Shao, Radziszowski, Ars Combin. 90 (2009); Radziszowski survey DS1 rev. 18, April 2026, lists 87 <= R <= 177). Explicit 4-colouring of K_89 with no monochromatic C4 in colours 0, 1 and no monochromatic K4 in colours 2, 3, found by simulated annealing grown from the Paley(17) blow-up and checked exactly by verify.py (and by two brute-force checkers outside the repo). Not reviewed."
+verify = ["verify.py"]
 
 [problems.ring_loading_beta]
 title = "Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate"
@@ -290,8 +308,8 @@ verify = ["verify.py"]
 [problems.sun_primitive_root_cycles]
 title = "Sun's primitive-root cycles in finite fields, finite check"
 status = "partial"
-claim = "Counterexample to Sun's Conj 3.10 (arXiv:1309.1679, any a0, q > 7): q = 11, a0 = 2 has no cycle (N(2) = N(9) = {3,8}); reproduction of an Oct 2026 report (see STATEMENT.md); awaiting review for disproved. All other (q, a0) with 8 <= q <= 500 have cycles, and Conj 3.8 (sums p > 19, differences p > 13) and 3.7(ii) hold for p <= 10^4, thresholds sharp; checked by verify.py. C search (evidence): only (11, 2) fails for q <= 5000; 3.8 holds for p <= 2*10^5, 3.7(ii) for p <= 10^5."
-verify = ["verify.py"]
+claim = "Sun's Conj 3.10 (arXiv:1309.1679), proof written here and awaiting review: for every prime power q > 7, G(q, a0) is Hamiltonian iff (q, a0) != (11, 2) (N(2) = N(9) = {3,8}, a reproduction). Not new: the same classification is claimed in an unrefereed Zenodo preprint (10.5281/zenodo.23307915, Oct 2026). PROOF.md re-derives Smaran's method (arXiv:2612.16111, a0 = +-1) for every a0 from Chvatal-Erdos and Jacobi sums; verify_proof.py checks exactly the uniform inequalities for q >= 8100, the per-q criterion leaving 52 exceptional q < 8100 (max 4621), the a0 = 0 construction (n <= 3000), and cycles for every a0 at the exceptional q <= 1100; the 7 exceptional q in [1321, 4621] are checked by verify_proof.py --all-cycles and by the C search outside CI. verify.py: all other (q, a0) with 8 <= q <= 500 have cycles; Conj 3.8 (sums p > 19, differences p > 13) and 3.7(ii) hold for p <= 10^4, thresholds sharp (C search: 3.8 to 2*10^5, 3.7(ii) to 10^5). Awaiting a review receipt."
+verify = ["verify.py", "verify_proof.py"]
 
 [problems.symmetric_spherical_designs]
 title = "Rigorous spherical t-designs on S^2 at Gräf's symmetric sizes for t >= 15"
@@ -342,5 +360,5 @@ verify = ["verify.py"]
 [problems.weak_schur_lower]
 title = "Weak Schur numbers WS(7), WS(8), WS(9): lower bounds from S(6) >= 538"
 status = "partial"
-claim = "WS(7) >= 2154, WS(8) >= 7002, WS(9) >= 22620: explicit colourings checked by verify.py (printed bounds 2146, 6976, 22536); corollaries of Rowley's and Ageron et al.'s constructions applied to S(6) >= 538"
+claim = "Not a record: WS(7) >= 2154, WS(8) >= 7002, WS(9) >= 22620 (explicit colourings checked by verify.py; corollaries of Rowley's and Ageron et al.'s constructions applied to S(6) >= 538) were already on Leaps in Bounds (certificates dated 2026-11-08, before this problem was added) and have since been beaten there: WS(7) >= 2182 (Eser, 2026-12-12), WS(8) >= 7114 (Amaru, Zenodo 10.5281/zenodo.24538011, 2026-11-25), WS(9) >= 23382 (Shelk-dev, 2026-11-28). Read 2026-12-18; those certificates were not re-checked here."
 verify = ["verify.py"]
