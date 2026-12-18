@@ -66,7 +66,7 @@ METHOD.md section 7). Never review your own account's work.
 | cage_degree6_girth9_10 | partial | free | | |
 | canonical_ramsey_cr44 | open | free | | |
 | choice_threshold_k7n | partial | B | fm/b-kpq-choice | 2026-12-17 |
-| choice_threshold_k8n | open | B | fm/b-choice-k8n | 2026-12-17 |
+| choice_threshold_k8n | partial | B | fm/b-choice-k8n | 2026-12-17 |
 | constant_weight_codes | open | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |

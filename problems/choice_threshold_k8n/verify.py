@@ -273,7 +273,6 @@ def type_t_lists(sizes, split, j, d):
 
 # --------------------------------------------------------------- type S
 def type_s_min():
-    import numpy as np
     pairs = list(itertools.combinations(range(5), 2))
     triples = list(itertools.combinations(range(5), 3))
     supports = [(i,) for i in range(5)] + pairs + triples
@@ -315,14 +314,26 @@ def type_s_min():
         mult[s] = 0
 
     place(0)
-    z = np.array(rows, dtype=np.int64)
-    val = np.zeros(len(z), dtype=np.int64)
-    for combo in covers:
-        term = np.full(len(z), L ** (L - len(combo)), dtype=np.int64)
-        for i in combo:
-            term = term * z[:, i]
-        val = val + term
-    return len(z), int(val.min()), len(covers)
+    # Exact integer evaluation. A cover contributes only when every support in it has a
+    # positive multiplicity, so group the vectors by which supports are positive and
+    # evaluate only the covers inside that set.
+    scale = [L ** (L - len(combo)) for combo in covers]
+    masks = [sum(1 << i for i in combo) for combo in covers]
+    by_mask: dict[int, list[int]] = {}
+    best = None
+    for row in rows:
+        pos = sum(1 << i for i, x in enumerate(row) if x)
+        use = by_mask.get(pos)
+        if use is None:
+            use = by_mask[pos] = [c for c, m in enumerate(masks) if m & pos == m]
+        val = 0
+        for c in use:
+            term = scale[c]
+            for i in covers[c]:
+                term *= row[i]
+            val += term
+        best = val if best is None else min(best, val)
+    return len(rows), best, len(covers)
 
 
 # --------------------------------------------------------------- driver
@@ -381,8 +392,8 @@ def main(argv: list[str]) -> int:
         err = check_upper(data) if kind == "upper" else check_certificate(data) if kind == "certificate" \
             else f"unknown check {kind!r}"
     else:
-        record = json.loads((HERE / "result.json").read_text())
-        with gzip.open(HERE / "certificates.json.gz", "rt") as f:
+        record = json.loads(HERE.joinpath("result.json").read_text())
+        with gzip.open(HERE.joinpath("certificates.json.gz"), "rt") as f:
             certs = json.load(f)["families"]
         err = check_upper(record) or check_lower(certs, record)
     if err:
