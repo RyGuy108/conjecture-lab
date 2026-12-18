@@ -16,8 +16,11 @@ octahedral group O (N = 24k). Certificates: `certificates/<G><t>.json`.
 t = 29 is an odd degree: 432 points against 438 proved before. The 612-point 34-design is
 not a 35-design (checked numerically).
 
-Not done: t = 42 (924, T): the energy-minimization search had not found a solution when
-this was written. Nothing about minimality.
+Not done: t = 42 (924, T). The energy-minimization search found two numerical solutions
+(residual about 1e-25, minimum distance about 0.09-0.10), but their Jacobians have
+condition number about 1e17, so Newton in 80 digits does not settle and the Krawczyk test
+cannot run. A damped high-precision refinement, or a better-scaled invariant basis, may fix
+this. Nothing about minimality.
 
 ## How it was checked
 

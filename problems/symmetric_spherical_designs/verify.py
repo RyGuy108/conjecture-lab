@@ -93,8 +93,9 @@ class R5:
         return hash((self.p, self.q))
 
     def reciprocal(self) -> R5:
-        n = self.p * self.p - 5 * self.q * self.q
-        return R5(self.p / n, -self.q / n)
+        n = Fraction(self.p * self.p - 5 * self.q * self.q)
+        ninv = Fraction(n.denominator, n.numerator)
+        return R5(self.p * ninv, -self.q * ninv)
 
 
 def as_r5(x) -> R5:
@@ -510,7 +511,8 @@ def check_certificate(cert: dict) -> str | None:
     for i in range(k):
         u, v = uv[2 * i], uv[2 * i + 1]
         d = 1 + u * u + v * v
-        pts.append((2 * u / d, 2 * v / d, (1 - u * u - v * v) / d))
+        dinv = Fraction(d.denominator, d.numerator)
+        pts.append((2 * u * dinv, 2 * v * dinv, (1 - u * u - v * v) * dinv))
     if any(p[0] ** 2 + p[1] ** 2 + p[2] ** 2 != 1 for p in pts):
         return f"{G} t={t}: a centre point is not on the sphere"
     gens = [f for _, f in GENERATORS[G]]
