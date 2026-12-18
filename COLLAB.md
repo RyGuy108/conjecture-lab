@@ -104,7 +104,7 @@ METHOD.md section 7). Never review your own account's work.
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
-| three_body_orbit_proofs | open | free | | |
+| three_body_orbit_proofs | open | B | fm/b-three-body | 2026-12-18 |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
