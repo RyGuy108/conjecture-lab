@@ -295,7 +295,9 @@ verify = ["verify.py"]
 
 [problems.three_body_orbit_proofs]
 title = "Existence proofs for numerically found three-body periodic orbits"
-status = "open"
+status = "partial"
+claim = "Computer-assisted existence proofs (validated Taylor integration and a Brouwer test on the brake conditions, all in exact integer arithmetic in verify.py) for three equal-mass planar free-fall periodic orbits of Hristov, Hristova, Dmitrasinovic and Tanikawa (arXiv:2308.16159): Table 1 i.c. 2, Table 1 i.c. 4 and Table 2 self-dual orbit 5. For each, a collision-free periodic free fall exists with initial position and half period within 2^-90 of the paper's 35-digit values. New as far as checked: not among the orbits certified by Takimoto (2026) or the Zenodo certification records searched on 2026-12-18; MathSciNet and zbMATH not searched. Self-dual orbit 1 is also re-proved as a control (already certified by Takimoto). Existence only: no uniqueness, least period or stability. Self-dual 4 passed only in a 70-minute run (not in the claim); self-dual 6 and 7 not proved. Not reviewed."
+verify = ["verify.py"]
 
 [problems.tiling_site_animals]
 title = "Site animals on the rhombille and kisrhombille node graphs (OEIS A378416, A379178)"

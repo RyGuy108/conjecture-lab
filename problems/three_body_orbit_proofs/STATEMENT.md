@@ -1,58 +1,102 @@
 # Existence proofs for numerically found three-body periodic orbits
 
 - **Field:** physics / math (celestial mechanics, validated numerics)
-- **Source:** X. Li and S. Liao, "Discovery of 10,059 new three-dimensional periodic orbits
-  of general three-body problem", arXiv:2508.08568.
+- **Source (retargeted 2026-12-18):** I. Hristov, R. Hristova, V. Dmitrašinović, K. Tanikawa,
+  "Three-body periodic collisionless equal-mass free-fall orbits revisited", Celest. Mech.
+  Dyn. Astron. 136 (2024) 7, arXiv:2308.16159; database db2.fmi.uni-sofia.bg/3bodyfree
+  (24,582 initial conditions in sol_80.txt, 236 self-dual ones in sd_80.txt). The original
+  source, X. Li and S. Liao, arXiv:2508.08568 (three-dimensional orbits), is kept below.
 - **Added:** 2026-12-13
 
 ## Statement
 
-Newtonian three-body problem with unit gravitational constant, masses as given in the source
-for each orbit. For an orbit in the source's list with initial condition y0 and period T,
-**target (one orbit at a time):** prove there is a true periodic solution within a stated,
-explicit distance of y0, with period within a stated distance of T, by a computer-assisted
-argument (for example an interval Newton or Krawczyk test on a shooting map, with
-rigorously enclosed flow).
+Planar Newtonian three-body problem, G = 1, three unit masses. Free fall in Agekyan-Anosova
+coordinates: body 1 starts at rest at (x, y), bodies 2 and 3 at rest at (-1/2, 0) and
+(1/2, 0). The source lists numerically found (x, y, T) for which the motion is periodic with
+period T (35 significant digits in the paper's Tables 1 and 2).
+
+**Target (one orbit at a time):** for a listed (x0, y0, T0), prove that there are (x, y, T)
+with |x - x0|, |y - y0| <= rho and |T/2 - T0/2| <= rho_T, rho and rho_T explicit, such that
+the free fall from (x, y) is collision-free for all time, not an equilibrium, and periodic
+with period T. The proof is computer-assisted (validated integration plus a fixed-point
+test); verify.py re-runs all of it in exact integer arithmetic.
+
+Not targeted: uniqueness in the box, the least period, linear stability, and the
+three-dimensional orbits of Li and Liao.
 
 ## Literature check
 
-- **Searches (2026-12-13):**
+- **Searches (2026-12-13, for the original Li-Liao target):**
   - WebSearch "computer-assisted proof existence periodic orbits three-body problem interval
     arithmetic CAPD Li Liao new orbits rigorous": found arXiv:2508.08568, arXiv:2407.19159,
     arXiv:2105.07204, arXiv:2205.03922 and older papers; no rigorous proof of Li-Liao orbits.
   - WebSearch "rigorous computer-assisted proof periodic orbits planar three-body problem Li
     Liao orbits validated 2024 2025": same; nothing for Li-Liao orbits.
-  - Light search only. Before any session, search again under "validated numerics",
-    "choreographies", Kapela, Zgliczyński, Simó and Lessard.
-- **Sources opened (read 2026-12-13, through a fetch tool's summary):**
-  - Li and Liao, arXiv:2508.08568: grid search with DOP853, Newton refinement and Clean
-    Numerical Simulation, accepted when δ(T) < 10^-10; 1,996 of 10,059 linearly stable; one
-    orbit's initial condition to 70 digits; Tianhe-2 supercomputer. No rigorous existence
-    proof is claimed.
-  - C. Joung and O. van Koert, "Computational Symplectic Topology and Symmetric Orbits in the
-    Restricted Three-Body Problem", arXiv:2407.19159v3: interval arithmetic with the CAPD
-    library (C¹-Lohner) to prove symmetric periodic orbits in the restricted problem;
-    code at github.com/ckjoung/soir; no run times given.
-- **What is known:** the Li-Liao orbits exist numerically; computer-assisted proofs exist for
-  other three-body orbits (restricted problem; older work on choreographies).
-- **Verdict:** apparently open for the Li-Liao orbits, after a light search.
+- **Searches (2026-12-18; topics recorded, exact query strings not kept):**
+  - alphaXiv paper search on computer-assisted and interval proofs of three-body periodic
+    orbits, free-fall and brake orbits, and the Hristov-Dmitrašinović-Tanikawa catalogues:
+    found arXiv:2308.16159, arXiv:2503.00432 (periodic orbits from Euler configurations),
+    Kapela-Zgliczyński math/0304404, Kapela-Simó 1105.3235, and Takimoto's paper below.
+  - Web searches on certified, interval and Arb/CAPD proofs of three-body periodic orbits,
+    and on the free-fall catalogue: found the Zenodo records below.
+  - DataCite API queries on three-body periodic orbit certification: the same Zenodo records.
+  - GitHub repository search on certified three-body orbits: Foundation-0/certified-orbits
+    (a plan only, nothing certified as of 2026-10-25; it targets Li-Liao 3D and HHT stable
+    orbits).
+  - db2.fmi.uni-sofia.bg/3bodyfree: read through a fetch tool's summary only; the raw
+    sol_80.txt and sd_80.txt could not be downloaded from this machine (HTTP 403), so the
+    seeds used here come from the paper's Tables 1 and 2 (35 digits).
+- **Sources opened (2026-12-18):**
+  - Hristov et al., arXiv:2308.16159: free-fall search with T* = T|E|^(3/2) < 80, Newton
+    refinement to high precision, 24,582 orbits, 236 self-dual. Numerical only; no existence
+    proof claimed.
+  - Takimoto, "Interval certification of selected equal-mass three-body periodic brake
+    orbits" (alphaXiv 2612.interval-certification-three-body-brake-orbits; Zenodo
+    10.5281/zenodo.23830273, v1.0.0, 2026-10-25): certifies rows 1-6 and 10-16 of the
+    Euler-configuration list euler_100_4860.txt of arXiv:2503.00432 with Arb (MPFR and CAPD
+    as second routes for 10 rows); rows 7-9 and 17-20 not certified, rows 21-4860 not tried.
+    It notes that Euler rows 1, 2, 3, 5, 6, 13, 14 are the free-fall self-dual orbits 1, 2,
+    3, 8, 9, 27, 28 of sd_80.txt, so those seven free-fall orbits are already certified.
+  - Zenodo record pages, read through a fetch tool's summary: 10.5281/zenodo.24593127
+    (Arb certification of 34 planar orbits: moth, butterfly, yin-yang, figure-eight
+    satellites and others), 10.5281/zenodo.24634223 (KAM for 9 orbits),
+    10.5281/zenodo.24399058 (figure-eight satellite 88 of the HHT list, CAPD),
+    10.5281/zenodo.25329603 (KAM certificates for 91 orbits of the HHT catalogue),
+    10.5281/zenodo.25242800 (32 orbits), 10.5281/zenodo.25184396 (HHT orbit no. 6). As far
+    as those summaries show, none covers the free-fall Table 1 orbits or the
+    reflection-type self-dual orbits 4-7. The full orbit lists inside the record files were
+    not all read.
+  - Zenodo 10.5281/zenodo.24693035 (unequal-mass free-fall orbits) and
+    10.5281/zenodo.25058110 (24 new orbits): numerical only.
+  - Kapela and Zgliczyński, math/0304404 (figure-eight existence by CAPD); Kapela and Simó,
+    1105.3235 (choreographies): methods, not these orbits.
+  - Li and Liao, arXiv:2508.08568 (numerical 3D orbits, no proofs) and Joung-van Koert,
+    arXiv:2407.19159 (restricted-problem proofs with CAPD): read on 2026-12-13.
+- **What is known:** existence proofs for the figure-eight and several choreographies
+  (Kapela, Zgliczyński, Simó), for 13 orbits from Euler configurations including seven
+  free-fall self-dual orbits (Takimoto 2026), and for dozens of orbits of the HHT and related
+  catalogues (Zenodo records above). The other free-fall orbits of arXiv:2308.16159 have
+  numerical evidence only, as far as these searches go.
+- **Not searched:** MathSciNet, zbMATH, citation lists of arXiv:2308.16159, and a full
+  cross-match of sol_80.txt against every orbit inside the certified records' files.
+- **Verdict:** proofs for free-fall orbits other than self-dual 1, 2, 3, 8, 9, 27, 28 look
+  open, as far as checked on 2026-12-18.
 
 ## Target screen
 
-- **Why this target:** turns numerical discoveries into theorems with C++ validated numerics
-  on one machine; a batch of proofs would be a short paper.
-- **Best known and the gap:** numerical evidence only (residual below 10^-10).
-- **What would count:** a validated existence proof for one or more named orbits, with the
-  enclosure radius. Partial: a proof pipeline that works on a classical orbit (for example
-  the figure-eight) as a control, and recorded failures with their reasons.
-- **First attack:** reproduce a known computer-assisted proof of the figure-eight with CAPD,
-  then apply the same shooting and Krawczyk test to the most stable Li-Liao orbits, using
-  symmetry to reduce dimension.
+- **Why this target:** a published catalogue with 35-digit seeds, short periods and a brake
+  (time-reversal) symmetry that reduces each proof to three equations in three unknowns;
+  most of it is uncertified while neighbouring catalogues are being certified.
+- **Best known and the gap:** seven free-fall orbits certified; the rest numerical only.
+- **What would count:** a verify.py-checked existence proof for named orbits outside the
+  certified lists, with radii. Partial: the pipeline re-proving an already certified orbit
+  (self-dual 1) as a control.
+- **First attack:** an exact-integer interval Taylor integrator with Lohner's QR method and a
+  Brouwer (interval Newton style) test on the brake conditions; control self-dual 1, then the
+  asymmetric Table 1 orbits and the reflection-type self-dual orbits 4-7.
 
 ## Plan
 
-search.py (C++ with CAPD) computes enclosures and records the interval data as rationals.
-Lab-rule caveat: verify.py must use exact arithmetic, so it can at most re-check the
-rational interval data of the final Krawczyk step, not the flow enclosure itself. Record that
-scope limit in any claim, or keep the status at partial with the flow step stated as relying
-on CAPD.
+verify.py does everything, the flow enclosure included, in fixed-point interval arithmetic
+on Python integers, so the lab's exact-arithmetic rule covers the whole proof. search.py
+picks run parameters and records them in result.json.
