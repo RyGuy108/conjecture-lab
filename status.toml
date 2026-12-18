@@ -187,6 +187,12 @@ status = "open"
 claim = "Reproduction, not new: R(P,P) >= 22 (McCarthy, arXiv:2612.06228), from the Sachs-graph colouring of K_21, re-checked by verify.py. R(P,P) >= 23 stays open: no Petersen-free 2-colouring of K_22 found among one-vertex extensions of that colouring (UNSAT), blow-ups of quotient graphs on at most 7 parts with clique or independent parts (maximum 21 vertices), circulant colourings (none Petersen-free for 19 <= n <= 30), and colourings invariant under a cyclic permutation of the 22 vertices with at most two fixed points (lazy SAT: 485 of 512 cycle types UNSAT as computational evidence without certificates, 27 undecided; see RESULT.md)."
 verify = ["verify.py"]
 
+[problems.planar_non4choosable_small]
+title = "Smallest planar graph that is not 4-choosable (beat Mirzakhani's 63)"
+status = "partial"
+claim = "Not a record: nothing below 63 found; 27 <= N <= 63 stands (AAAI 2026 SAT search also failed to beat 63). Reproduction: Mirzakhani's 63-vertex non-4-choosable planar graph rebuilt with its lists, re-checked exactly by verify.py (sphere triangulation, no list colouring for each apex colour). Computational, exhaustive: in Mirzakhani's apex scheme a smaller graph needs a forcing disk with <= 16 vertices, and none exists among polygon dissections with one hub per face of size >= 4 (all 2,143 disks, boundary 4..15); at 17 vertices the search finds only Mirzakhani's block, whose forbidding pattern is unique up to colour permutation."
+verify = ["verify.py"]
+
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"
 status = "open"
