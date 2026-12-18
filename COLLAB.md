@@ -61,6 +61,8 @@ METHOD.md section 7). Never review your own account's work.
 | a067599_fixed_point | partial | B | fm/b-formal-conj | 2026-12-13 |
 | a113257_no_square | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
+| a399762_mesirov_sweet | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
+| a402762_unimodular_pm1 | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
 | bb6_holdouts | open | free | | |
 | bh_ramsey_small | partial | A | fm/a-bh-ramsey | 2026-12-17 |
 | cage_degree6_girth9_10 | partial | free | | |

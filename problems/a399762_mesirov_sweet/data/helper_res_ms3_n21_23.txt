@@ -1,0 +1,5 @@
+n=21 total=37142659072 min=4372 (attained by 2 g, first g=x^21+0x391ac) max=36544 sumsq=826697328614856
+  n=21 wall=255s
+n=22 total=120196169728 min=6978 (attained by 2 g, first g=x^22+0x218f9a) max=58924 sumsq=4328517546378256
+  n=22 wall=720s
+n=23 total=388962975744 min=10758 (attained by 2 g, first g=x^23+0x10102) max=95372 sumsq=22663994150072096

@@ -1,0 +1,2 @@
+n=24 total=1258710630400 min=17790 (attained by 1 g, first g=x^24+0x7d02fa) max=153094 sumsq=118668676316360320
+wall=4462s

@@ -1,0 +1,2 @@
+n=23 total=388962975744 min=10758 (attained by 2 g) sumsq=22663994150072096
+wall=3530s

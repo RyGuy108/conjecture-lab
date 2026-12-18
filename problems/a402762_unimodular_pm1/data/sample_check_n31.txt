@@ -1,0 +1,6 @@
+category 0 (grid reject): 80 samples, exact accepts 0, mismatches 0
+category 1 (grid reject, min|f|^2 in (0.99,1)): 80 samples, exact accepts 0, mismatches 0
+category 2 (rejected after grid): 80 samples, exact accepts 0, mismatches 0
+category 3 (certified): 80 samples, exact accepts 80, mismatches 0
+category 6 (rejected after grid, exact zero at pi p/q found): 80 samples, exact accepts 0, mismatches 0
+time 314s

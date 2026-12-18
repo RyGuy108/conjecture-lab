@@ -1,0 +1,40 @@
+A n=1 total=2 min=1 (attained by 2 g, first g=x^1+0x0) max=1 sumsq=2
+B n=1 total=2 min=1 (attained by 2 g) sumsq=2
+A n=2 total=8 min=1 (attained by 1 g, first g=x^2+0x2) max=3 sumsq=18
+B n=2 total=8 min=1 (attained by 1 g) sumsq=18
+A n=3 total=24 min=1 (attained by 2 g, first g=x^3+0x2) max=6 sumsq=100
+B n=3 total=24 min=1 (attained by 2 g) sumsq=100
+A n=4 total=80 min=2 (attained by 1 g, first g=x^4+0x2) max=10 sumsq=512
+B n=4 total=80 min=2 (attained by 1 g) sumsq=512
+A n=5 total=256 min=3 (attained by 2 g, first g=x^5+0x8) max=16 sumsq=2604
+B n=5 total=256 min=3 (attained by 2 g) sumsq=2604
+A n=6 total=832 min=4 (attained by 5 g, first g=x^6+0x2) max=28 sumsq=13760
+B n=6 total=832 min=4 (attained by 5 g) sumsq=13760
+A n=7 total=2688 min=4 (attained by 4 g, first g=x^7+0x10) max=46 sumsq=71696
+B n=7 total=2688 min=4 (attained by 4 g) sumsq=71696
+A n=8 total=8704 min=8 (attained by 2 g, first g=x^8+0x4c) max=76 sumsq=373606
+B n=8 total=8704 min=8 (attained by 2 g) sumsq=373606
+A n=9 total=28160 min=14 (attained by 6 g, first g=x^9+0x64) max=122 sumsq=1959480
+B n=9 total=28160 min=14 (attained by 6 g) sumsq=1959480
+A n=10 total=91136 min=22 (attained by 1 g, first g=x^10+0x30e) max=198 sumsq=10253464
+B n=10 total=91136 min=22 (attained by 1 g) sumsq=10253464
+A n=11 total=294912 min=38 (attained by 2 g, first g=x^11+0x352) max=320 sumsq=53572120
+B n=11 total=294912 min=38 (attained by 2 g) sumsq=53572120
+A n=12 total=954368 min=56 (attained by 3 g, first g=x^12+0x52a) max=518 sumsq=280144068
+B n=12 total=954368 min=56 (attained by 3 g) sumsq=280144068
+A n=13 total=3088384 min=98 (attained by 2 g, first g=x^13+0xfe6) max=832 sumsq=1466078320
+B n=13 total=3088384 min=98 (attained by 2 g) sumsq=1466078320
+A n=14 total=9994240 min=156 (attained by 2 g, first g=x^14+0x30e0) max=1330 sumsq=7671469892
+B n=14 total=9994240 min=156 (attained by 2 g) sumsq=7671469892
+A n=15 total=32342016 min=240 (attained by 2 g, first g=x^15+0x3dee) max=2136 sumsq=40151310456
+B n=15 total=32342016 min=240 (attained by 2 g) sumsq=40151310456
+A n=16 total=104660992 min=388 (attained by 2 g, first g=x^16+0x9e3a) max=3536 sumsq=210173091264
+B n=16 total=104660992 min=388 (attained by 2 g) sumsq=210173091264
+A n=17 total=338690048 min=612 (attained by 2 g, first g=x^17+0xdbbc) max=5568 sumsq=1100244959140
+B n=17 total=338690048 min=612 (attained by 2 g) sumsq=1100244959140
+A n=18 total=1096024064 min=1038 (attained by 2 g, first g=x^18+0x2942) max=8830 sumsq=5760040552004
+B n=18 total=1096024064 min=1038 (attained by 2 g) sumsq=5760040552004
+A n=19 total=3546808320 min=1620 (attained by 2 g, first g=x^19+0x5284) max=14226 sumsq=30156845751096
+B n=19 total=3546808320 min=1620 (attained by 2 g) sumsq=30156845751096
+A n=20 total=11477712896 min=2684 (attained by 1 g, first g=x^20+0x41376) max=22922 sumsq=157892327720292
+B n=20 total=11477712896 min=2684 (attained by 1 g) sumsq=157892327720292
