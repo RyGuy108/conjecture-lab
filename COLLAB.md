@@ -107,7 +107,7 @@ METHOD.md section 7). Never review your own account's work.
 | sun_primitive_root_cycles | partial | free | | |
 | symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
-| three_body_orbit_proofs | open | free | | |
+| three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
@@ -120,6 +120,11 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-18, B, three_body_orbit_proofs: released. Retargeted to the free-fall catalogue of
+  arXiv:2308.16159. Exact-integer validated integrator plus Brouwer test in verify.py; proofs
+  for Table 1 i.c. 2 and i.c. 4 and self-dual 5 (new as far as checked) and the control
+  self-dual 1. Self-dual 4 needs 70 minutes; 6 and 7 fail at 192 bits. Next: regularise the
+  close binary encounters to make the rest of the catalogue cheap.
 - 2026-12-18, B, planar_non4choosable_small: released. Exact reproduction of Mirzakhani's
   63-vertex graph (verify.py). In the apex scheme a smaller graph needs a forcing disk with
   <= 16 vertices; none among polygon dissections with one hub per face (all 2,143). Next: a
