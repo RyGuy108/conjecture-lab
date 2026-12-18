@@ -89,6 +89,7 @@ METHOD.md section 7). Never review your own account's work.
 | ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
+| planar_non4choosable_small | open | B | fm/b-planar-4choice | 2026-12-18 |
 | q8_c4_free_extremal | open | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
