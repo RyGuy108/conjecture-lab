@@ -264,7 +264,7 @@ def main(argv: list[str] | None = None) -> int:
         data = load_json(Path(argv[0]))
         err = check_one_t(data) if data.get("check") == "type_t" else f"unknown check {data.get('check')!r}"
     else:
-        err = check_types(load_json(HERE / "result.json"))
+        err = check_types(load_json(HERE.joinpath("result.json")))
     if err:
         print("FAIL:", err)
         return 1

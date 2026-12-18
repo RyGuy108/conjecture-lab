@@ -323,9 +323,9 @@ def main(argv: list[str] | None = None) -> int:
         err = check_upper(data) if kind == "upper" else check_certificate(data) if kind == "certificate" \
             else f"unknown check {kind!r}"
     else:
-        record = load_json(HERE / "result.json")
-        assignment = load_json(HERE / "assignment.json.gz")
-        certs = load_json(HERE / "certificates.json.gz")["families"]
+        record = load_json(HERE.joinpath("result.json"))
+        assignment = load_json(HERE.joinpath("assignment.json.gz"))
+        certs = load_json(HERE.joinpath("certificates.json.gz"))["families"]
         err = None
         if assignment.get("small_side") != record.get("small_side") or assignment.get("n") != TARGET:
             err = "assignment.json.gz does not match result.json"
