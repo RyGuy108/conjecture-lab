@@ -17,8 +17,8 @@ Computational evidence (no certificates) that there is none, i.e. that R = 14:
 - simulated annealing reaches cost 0 at n = 13 in about 2 s per restart, but at n = 14 its
   best over 79 restarts (20 million flips each) is 6 violated 4-/5-sets, never lower;
 - a partial cube-and-conquer of the full symmetry-broken instance (next two sections, latest
-  counts in "continued"): 20,932 cubes refuted, each with an LRAT proof accepted by this repo's
-  lrat_check.c (not an established checker), and 127,916 by unit propagation; 11,866 cubes
+  counts in "continued"): 27,785 cubes refuted, each with an LRAT proof accepted by this repo's
+  lrat_check.c (not an established checker), and 138,903 by unit propagation; 7,508 cubes
   still open (all untried), none SAT. The instance is not decided.
 
 ## Cube-and-conquer at n = 14 (2026-12-17, partial)
@@ -86,11 +86,17 @@ depth 10 (every split vertex 4..13 available).
   depth was expanded anyway (an IndexError at depth 10, and `--retry-open` could never
   fire). Now only cubes below the maximum depth are expanded on resume. Three depth-10
   cubes undecided at 300,000 conflicts were then refuted at 1,500,000.
-- Counts at this checkpoint (`check-manifest`): 20,932 cubes refuted with LRAT proofs accepted
+- Counts at the first checkpoint (20:26 UTC, `check-manifest`): 20,932 cubes refuted with LRAT proofs accepted
   by lrat_check.c (19,324 at budget 300,000, 1,608 at 1,500,000; 209 GB of proofs in all,
   checked and deleted; 803 million conflicts), 127,916 refuted by unit propagation, 2,551
   split nodes, 11,866 cubes open (all untried: 3,312 under root 44, 2,923 under 48, 2,875
   under 12, 2,316 under 32, 440 under 52). None SAT. Root 30 is closed; nothing else is.
+- Counts at the second checkpoint (23:46 UTC, `check-manifest`): 27,785 cubes refuted with
+  LRAT proofs accepted by lrat_check.c (19,324 at budget 300,000, 8,461 at 1,500,000; 422 GB
+  of proofs in all, checked and deleted; 1,590 million conflicts), 138,903 refuted by unit
+  propagation, 2,765 split nodes, 7,508 cubes open (all untried: 2,923 under root 48, 2,316
+  under 32, 1,829 under 44, 440 under 52). None SAT. Roots 30 and 12 are closed, so every
+  good colouring of T(14), if one exists, has vertex 4's link pattern in {32, 44, 48, 52}.
 - Difficulty ahead: of 6 untried depth-4 cubes sampled under roots 32, 48 and 52, 3 were
   refuted (27, 27 and 358,592 conflicts) and 3 were undecided at 1,500,000. Finishing looks
   like a day or more on 4 cores.
