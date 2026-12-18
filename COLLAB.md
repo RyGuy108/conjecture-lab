@@ -74,6 +74,7 @@ METHOD.md section 7). Never review your own account's work.
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
+| ex_c6_small | open | A | fm/a-ex-c6-small | 2026-12-18 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
