@@ -105,6 +105,10 @@ title = "Smallest 4-chromatic graph of girth 6"
 status = "open"
 verify = ["verify.py"]
 
+[problems.girth_five_chromatic]
+title = "First explicit upper bounds for the smallest 5-chromatic graphs of girth 6 and 7"
+status = "open"
+
 [problems.halving_lines_lower]
 title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
 status = "partial"
