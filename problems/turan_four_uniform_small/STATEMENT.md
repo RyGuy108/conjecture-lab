@@ -39,6 +39,15 @@ bound T(n,k,r) <= b is proved by an explicit family of b blocks.
   - GitHub REST code and repository search, queries "turan system 16 7 4", "turan number
     T(16,7,4)", "covering design 16 12 9", "turan 4-graph small numbers": nothing relevant
     (only unrelated repositories and other projects' notes on different Turán problems).
+  - 2026-12-18 (for n >= 17): WebSearch "Turán number T(17,7,4) OR "T(n,7,4)" table 4-uniform
+    upper bound n=17 18 19 20" (extended): Wikipedia, Sidorenko's paper, unrelated papers.
+    Wikipedia "Turán number" (stored copy of 2026-12-07): its T(n,7,4) table stops at n = 16.
+    alphaXiv search "Turán number, T(n,7,4), Turán system, covering design": Liu-Pikhurko
+    (arXiv:2501.15457), arXiv:2608.23967 ((r+1,r)-systems), nothing with small T(n,7,4).
+    Markström's covering-design archive (abel.math.umu.se/~klasm/Data/hypergraphs/coveringdesign.html,
+    stored copy): lists (n,k,t) covering designs on at most 20 points, none of the (n, n-4, n-7)
+    shape; it points to a separate Turán hypergraph page that was not found or opened.
+    C(n, n-4, n-7) has t = n-7 >= 10 for n >= 17, outside the La Jolla tables.
 - **Sources (opened 2026-12-17):**
   - A. Sidorenko, arXiv:2009.12955v2 (PDF through a fetch tool): Section 6 "T(n,7,4)" has a
     table T(n,7,4) = 2, 5, 10, 17, 26 for n = 8..12 (ref [9]), 38-39, 54-56, 74-80 for
@@ -49,6 +58,8 @@ bound T(n,k,r) <= b is proved by an explicit family of b blocks.
 - **What is known:** 99 <= T(16,7,4) <= 108 (Sidorenko). The smaller entries above.
 - **Verdict:** the upper bound 108 looks unimproved as far as these searches go. This problem
   adds T(16,7,4) <= 107 (RESULT.md), and reproduces the table's upper bounds for n = 8..15.
+  For n = 17..20 no published value was found; RESULT.md records first explicit upper bounds
+  (140, 180, 228, 285), against lower bounds 130, 168, 213, 267 from the KNS inequality.
 
 ## Target screen
 
