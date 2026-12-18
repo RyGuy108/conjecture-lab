@@ -1,0 +1,111 @@
+{
+ "description": "t_2(7) = 363671. assignment.json.gz holds a 7-list assignment on K_{9,363671} with no proper colouring (small side: the 9 lists of the canonical family F_0, repeated here; large side: 363671 lists). The rest summarises the lower-bound sweeps for t_2(7) >= 363671 over the three types of arXiv:2612.00371 Thm 7.6.",
+ "list_size": 7,
+ "n": 363671,
+ "small_side": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  [
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34
+  ],
+  [
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ],
+  [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48
+  ],
+  [
+   0,
+   7,
+   14,
+   21,
+   28,
+   35,
+   42
+  ],
+  [
+   1,
+   8,
+   15,
+   22,
+   29,
+   36,
+   43
+  ]
+ ],
+ "type_c": {
+  "configurations": 56720,
+  "survivors": 6,
+  "survivor_bounds": [
+   363671,
+   366796,
+   363671,
+   365197,
+   365197,
+   363671
+  ]
+ },
+ "type_t": {
+  "configurations": 43834,
+  "min_scaled_weight": [
+   18668253,
+   49
+  ]
+ },
+ "type_s": {
+  "vectors": 3829325,
+  "min_scaled_weight": 388423
+ }
+}
