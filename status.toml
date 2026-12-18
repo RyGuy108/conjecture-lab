@@ -26,6 +26,18 @@ status = "partial"
 claim = "No solution of A245211(n) = n other than 21, of A245212(n) = sigma(n) other than powers of 2, or of A245212(n) = 0, for n <= 10^10 (C sieve; verify.py redoes n <= 10^6). Lemma (proof in RESULT.md): any other A245211 fixed point is odd, prime to 3, and every p^e || n has p > e*tau(n/p^e); two-prime solutions p^a q^b (p<q) have b <= a and b = 1 only for 21. Exact enumeration (verify.py): 21 is the only fixed point with tau(n) <= 31, and with omega(n) = 2, tau(n) <= 1000. Prior ranges 10^4 (b-files) and 10^7 (A245212 = 0); the lemmas re-derive parts of stronger unrefereed results (Liu 2026; formal-conjectures #8382), see STATEMENT.md."
 verify = ["verify.py"]
 
+[problems.a399762_mesirov_sweet]
+title = "A399762 and A398229: Mesirov-Sweet continuant counts over GF(2), new terms"
+status = "partial"
+claim = "New terms for n = 23 of OEIS A399762 (min over monic degree-n g in GF(2)[x] of the number N(g) of p with all partial quotients of g/p of degree <= 2) and A398229 (sum of N(g)^2): A399762(23) = 10758 and A398229(23) = 22663994150072096 (OEIS has n = 1..22, D. Niedbala Giraudin 2026; re-read 2026-12-18). Each computed by two C programs (tail tables with carry-less multiplication and an x -> x+1 fold; plain recursion) that agree on min, sum of squares and total = 2^23 Fibonacci(24) and reproduce the published terms; verify.py checks agreement, the totals and the OEIS terms and recounts n <= 11 by the Euclidean algorithm. The Mesirov-Sweet conjecture itself is already checked beyond n = 23 (n <= 27 per OEIS; a reported preprint of the same author, not located, goes to degree 33 and may list A399762(23)). n = 24 computed by one program only (min 17790, sumsq 118668676316360320; unconfirmed, not claimed). Not submitted to OEIS."
+verify = ["verify.py"]
+
+[problems.a402762_unimodular_pm1]
+title = "A402762: ±1 polynomials with |f| >= 1 on the unit circle, new term a(31)"
+status = "partial"
+claim = "New term of OEIS A402762 (degree-n polynomials with coefficients +-1 and |f(z)| >= 1 on |z| = 1): a(31) = 120151336 (OEIS has a(0..30), S. Manyama 2026; re-read 2026-12-18). Computed by two runs of one decision code with different grids and orbit representatives (C, double precision for the grid filter and the interval certification, exact Sturm decision of the 2 undecided cases per run); both reproduce every published term they were run on. The count rests on floating-point decisions with fixed margins, not on a rigorous error bound (RESULT.md); 400 sampled n = 31 decisions re-decided exactly agree. verify.py checks agreement and the OEIS terms and recounts a(0..10) exactly (Sturm sequences over Fraction). Not submitted to OEIS."
+verify = ["verify.py"]
+
 [problems.bb6_holdouts]
 title = "Busy beaver BB(6): deciding holdout machines"
 status = "open"
