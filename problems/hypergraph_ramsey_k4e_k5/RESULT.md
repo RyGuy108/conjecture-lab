@@ -17,9 +17,9 @@ Computational evidence (no certificates) that there is none, i.e. that R = 14:
 - simulated annealing reaches cost 0 at n = 13 in about 2 s per restart, but at n = 14 its
   best over 79 restarts (20 million flips each) is 6 violated 4-/5-sets, never lower;
 - a partial cube-and-conquer of the full symmetry-broken instance (next two sections, latest
-  counts in "continued"): 27,785 cubes refuted, each with an LRAT proof accepted by this repo's
-  lrat_check.c (not an established checker), and 138,903 by unit propagation; 7,508 cubes
-  still open (all untried), none SAT. The instance is not decided.
+  counts in "continued"): 47,435 cubes refuted, each with an LRAT proof accepted by this repo's
+  lrat_check.c (not an established checker), and 208,542 by unit propagation; 5,663 cubes
+  still open (5,662 untried, 1 undecided at the maximum depth), none SAT. The instance is not decided.
 
 ## Cube-and-conquer at n = 14 (2026-12-17, partial)
 
@@ -97,6 +97,15 @@ depth 10 (every split vertex 4..13 available).
   propagation, 2,765 split nodes, 7,508 cubes open (all untried: 2,923 under root 48, 2,316
   under 32, 1,829 under 44, 440 under 52). None SAT. Roots 30 and 12 are closed, so every
   good colouring of T(14), if one exists, has vertex 4's link pattern in {32, 44, 48, 52}.
+- Counts at the third checkpoint (Dec 18, 15:40 UTC, `check-manifest`): 47,435 cubes refuted
+  with LRAT proofs accepted by lrat_check.c (19,324 at budget 300,000, 28,111 at 1,500,000;
+  1,143 GB of proofs in all, checked and deleted; 4,276 million conflicts), 208,542 refuted
+  by unit propagation, 4,153 split nodes, 5,663 cubes open (2,923 untried under root 48,
+  2,316 under 32, 423 under 52, and one depth-10 cube under 52 undecided within 1,500,000
+  conflicts, to be retried with a larger budget). None SAT. Roots 30, 12 and 44 are closed,
+  so every good colouring of T(14), if one exists, has vertex 4's link pattern in
+  {32, 48, 52}. Root 44 took about 6 million conflicts per depth-4 cube, root 12 about 4
+  million; at that rate the remaining 5,662 cubes need several more days on 4 cores.
 - Difficulty ahead: of 6 untried depth-4 cubes sampled under roots 32, 48 and 52, 3 were
   refuted (27, 27 and 358,592 conflicts) and 3 were undecided at 1,500,000. Finishing looks
   like a day or more on 4 cores.
