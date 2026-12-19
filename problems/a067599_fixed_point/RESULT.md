@@ -4,6 +4,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
+supersede the novelty statements below.
+
 No fixed point found. With n = m·P^e (P the largest prime of n, e its exponent, m = n/P^e):
 
 - there is no n >= 2 with a(n) = n and m <= 10^7, when e >= 2 (any P), or when e = 1 and P has at

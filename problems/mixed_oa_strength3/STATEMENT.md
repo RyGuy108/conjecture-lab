@@ -117,6 +117,14 @@ one block of N / g runs, which must be an OA(N / g; 2^a; 2).
     seven two-level factors with a 5-level factor at 80 runs, below Pang et al.'s 10. Still
     unread: Pang et al.'s supplement Table S4 and the Hedayat–Sloane–Stufken book tables.
 
+### Literature recheck 2026-12-19
+
+Pang et al.'s supplement (Tables S1 and S4) was read in the second recheck: it lists OA(80;
+2^10 5^1; 3) and marks it "LP", defined as having the largest possible number of factors. No
+proof is given, and the explicit OA(80; 5^1 2^11; 3) here shows the label does not hold for
+this row. Chen-Niu-Shi (arXiv:2312.12234) reach 9 two-level factors. No 80-run array with 11 or
+more two-level factors found elsewhere.
+
 ## Target screen
 
 - **Why this target:** small finite existence questions in a classical table, with a trivial

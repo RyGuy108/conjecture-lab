@@ -4,6 +4,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
+supersede the novelty statements below.
+
 No prime a(n) for 12 <= n <= 30, where a(n) is the decimal digit sum of 2^(2^n)+1
 (formal-conjectures `OeisA108301.conjecture`, `FormalConjectures/OEIS/108301.lean`, stays open).
 New values beyond the OEIS b-file (n <= 27), each with a factor:

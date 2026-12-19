@@ -104,6 +104,11 @@ covers. The thesis's printed strings were re-checked to cover every subset. Not 
 Tabatabai's 2018 TU Graz thesis and Lonc-Traczyk-Truszczynski 1981. verify.py still compares
 against WIR Table 1.
 
+Also (second recheck the same day): the Weissenfels-Iurlano-Raidl paper (p. 11) attributes to
+Lonc, Traczyk and Truszczynski (1983, Data base file organization, pp. 247-270) the optimum
+C(n,3)+2 for 3 not dividing n and C(n,4)+3 for odd n != 7. So (13,3), (9,4), (11,4), (13,4) are
+known values; the six others claimed here are not covered by it.
+
 ## Target screen
 
 - **Why this target:** a 2026 table with explicit open entries, small finite instances, exact

@@ -47,6 +47,15 @@ misformalization found.
 - **What is known:** a(n) for n <= 27 (OEIS b-file); among them the primes are exactly n = 0, 1, 5, 6, 7, 11 (OEIS comment; the c5-k4 audit checks to n = 25; the n <= 27 values are re-checked here). Heuristic: a(n) ~ 4.5 · 0.30103 · 2^n, a(n) ≡ F_n ≡ 2 (mod 3), so a prime is expected now and then but nothing forces one.
 - **Verdict:** open (re-checked twice on 2026-12-13). No published value of a(n) for n >= 28 was found. Computing a(n) for n = 28, 29, ... is new data; a prime value would settle the formal-conjectures statement.
 
+### Literature recheck 2026-12-19
+
+"Nine Further Terms of OEIS A108301 and Their Compositeness" (anonymous, Pilcraft), Zenodo
+doi:10.5281/zenodo.24083898 (10 Nov 2026), reports a(28..33) cross-checked (GMP and libmpdec)
+and a(34..36) provisional, each with a nontrivial divisor. Its Table I values equal ours for n
+= 28..35 (e.g. a(34) = 23272411850, a(35) = 46544510552). So our terms are not new; our two
+chunked.py methods for a(34) and a(35) give the independent recomputation that preprint says is
+missing. GitHub DicksonWu654/conjecture-attempts also reports a null search for n = 28..31.
+
 ## Target screen
 
 - **Why this target:** an obscure `research open` existence question that one finite computation can settle: a(n) needs only one big-integer to decimal conversion, and a(n) itself is < 10^10, so its primality is proved by trial division.

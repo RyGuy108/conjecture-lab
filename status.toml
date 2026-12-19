@@ -11,7 +11,7 @@ verify = ["verify.py"]
 [problems.a067599_fixed_point]
 title = "A067599: a fixed point of the prime-factorization encoding"
 status = "partial"
-claim = "No n >= 2 with a(n) = n (OEIS A067599, exponent 1 written; formal-conjectures OeisA67599.conjecture stays open) of the form n = m*P^e, P the largest prime of n, with m <= 10^7, for e >= 2 (any P) and for e = 1 with P of at most 400 digits; hence no fixed point for 2 <= n <= 3*10^7. Re-derived by verify.py. New range (prior: no fixed point below 3*10^6, Hasler 2013, OEIS)."
+claim = "No n >= 2 with a(n) = n (OEIS A067599, exponent 1 written; formal-conjectures OeisA67599.conjecture stays open) of the form n = m*P^e, P the largest prime of n, with m <= 10^7, for e >= 2 (any P) and for e = 1 with P of at most 400 digits; hence no fixed point for 2 <= n <= 3*10^7. Re-derived by verify.py. The plain range is not new (literature recheck 2026-12-19): GitHub DicksonWu654/conjecture-attempts (Nov 2026) reports a direct sweep to 10^8 and constrained tuples to 10^19 - 1; our m*P^e family still reaches n far beyond 10^19 for small m. Prior OEIS range: below 3*10^6 (Hasler 2013)."
 verify = ["verify.py"]
 
 [problems.a113257_no_square]
@@ -85,7 +85,7 @@ status = "open"
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
 status = "partial"
-claim = "b(28) >= 59: explicit 59-point set in {0..27}^3 with no four coplanar, checked by verify.py (all 4-subsets, integer determinants); literature best 57 (Foden's 66-point set for n = 29 from the 2017 AZsPCs Tetrahedra contest, restricted to its best 28-box; the contest sets are published in its final report), not 56 as first stated"
+claim = "Not new (literature recheck 2026-12-19): b(28) >= 59 was published first by S. Park, 'A 59-point configuration for the no-four-in-plane problem in the 28 x 28 x 28 grid (OEIS A280537)', Zenodo record 23868353 (v2, 1 Nov 2026), before our set (13 Dec 2026). Ours is an independent 59-point set in {0..27}^3 with no four coplanar, checked by verify.py (all 4-subsets, integer determinants). Earlier best 57 (Foden's 66-point set for n = 29 from the 2016 AZsPCs Tetrahedra contest, restricted to a 28-box)."
 verify = ["verify.py"]
 
 [problems.cube_no_three_in_line]
@@ -109,7 +109,7 @@ verify = ["verify.py"]
 [problems.fermat_digit_sum_prime]
 title = "Prime digit sums of Fermat numbers beyond n = 11 (OEIS A108301)"
 status = "partial"
-claim = "No prime a(n) for 12 <= n <= 30, a(n) = decimal digit sum of 2^(2^n)+1 (formal-conjectures OeisA108301.conjecture); a(28..30) are new (OEIS to n = 27). Checked by verify.py (CPython str) against search.py (GMP). a(31..35) are also composite and new (31 and 32 odd, smallest prime factors 29 and 31; 33, 34 and 35 even; a(35) = 46,544,510,552): a(31), a(32) by search.py, checked by one manual verify.py run (646 s, over the checker's 600 s limit) and reproduced by both chunked.py methods (terms_31_32.json); a(33), a(34), a(35) each by two chunked.py methods (different splits, GMP vs CPython leaf conversion; a(35) by the three-part split, two runs with different cut points and chunk sizes) that agree and pass exact invariants (position-class digit sums against F_n mod 10^12-1, hence mod 9; last 40 digits; digit count) (terms_33.json, terms_34.json, terms_35.json). conjecture-lab check runs verify.py on n <= 30 only."
+claim = "Reproduction, not new (literature recheck 2026-12-19): the terms a(28..35) were published first in 'Nine Further Terms of OEIS A108301 and Their Compositeness' (anonymous, Pilcraft), Zenodo doi:10.5281/zenodo.24083898 (10 Nov 2026), with a(28..33) cross-checked and a(34..36) provisional; our values agree with it for every n = 28..35, so our two-method a(34), a(35) are an independent confirmation of its provisional terms. No prime a(n) for 12 <= n <= 35, a(n) = decimal digit sum of 2^(2^n)+1 (formal-conjectures OeisA108301.conjecture). n <= 30 checked by verify.py (CPython str) against search.py (GMP); a(31), a(32) by search.py, one manual verify.py run (646 s) and both chunked.py methods (terms_31_32.json); a(33), a(34), a(35) each by two chunked.py methods (different splits, GMP vs CPython leaf conversion) that agree and pass exact invariants (position-class digit sums against F_n mod 10^12-1, last 40 digits, digit count) (terms_33.json, terms_34.json, terms_35.json). conjecture-lab check runs verify.py on n <= 30 only."
 verify = ["verify.py"]
 
 [problems.fractran_bbf24]
@@ -162,7 +162,7 @@ verify = ["verify.py"]
 [problems.k_subset_superstrings]
 title = "Shortest k-subset superstrings (P_k^n-covers): open entries of the Weissenfels-Iurlano-Raidl table"
 status = "partial"
-claim = "Explicit universal cycles give P_k^n-covers of length C(n,k)+k-1, equal to the lower bound beta, so exact minima, for (n,k) = (9,4) 129, (9,5) 130, (10,4) 213, (10,6) 215, (11,4) 333, (11,5) 466, (12,5) 796, (13,3) 288, (13,4) 718, (13,5) 1291; best earlier strings: Weissenfels, TU Wien master's thesis (Aug 2026, Table 7) 131, 134, 217, 225, 342, 484, 821, 295, 733, 1336 (WIR Table 1: 136, 144, 229, 256, 359, 535, 930, 296, 790, 1498). Existence of these ucycles follows from known (partly unpublished) results for k <= 5, and for (10,6) from Jackson's computer-found cycle credited in Hurlbert, SIAM J. Discrete Math. 7 (1994) (read secondhand); ours are explicit printed constructions. Covers of length 264 for (10,5) and 508 for (12,4) improve the thesis's 265 and 509 (WIR: 294, 549; not shown optimal; beta 260, 504). Not new (literature recheck 2026-12-19): m(8,5) = 60 and m(8,6) = 37 are proved in the thesis, Table 4, by exhaustive search; our (9,6) cover of length 98 is beaten by the thesis's 93 (beta 91)."
+claim = "Explicit universal cycles give P_k^n-covers of length C(n,k)+k-1, equal to the lower bound beta, so exact minima, for (n,k) = (9,4) 129, (9,5) 130, (10,4) 213, (10,6) 215, (11,4) 333, (11,5) 466, (12,5) 796, (13,3) 288, (13,4) 718, (13,5) 1291; best earlier strings: Weissenfels, TU Wien master's thesis (Aug 2026, Table 7) 131, 134, 217, 225, 342, 484, 821, 295, 733, 1336 (WIR Table 1: 136, 144, 229, 256, 359, 535, 930, 296, 790, 1498). Existence of these ucycles follows from known (partly unpublished) results for k <= 5, and for (10,6) from Jackson's computer-found cycle credited in Hurlbert, SIAM J. Discrete Math. 7 (1994) (read secondhand); ours are explicit printed constructions. Covers of length 264 for (10,5) and 508 for (12,4) improve the thesis's 265 and 509 (WIR: 294, 549; not shown optimal; beta 260, 504). Not new (literature recheck 2026-12-19): the values for (13,3), (9,4), (11,4) and (13,4) follow from Lonc, Traczyk and Truszczynski (1983: C(n,3)+2 for 3 not dividing n, C(n,4)+3 for odd n != 7, as summarized in the Weissenfels-Iurlano-Raidl paper), so for those four our cycles are only explicit examples; m(8,5) = 60 and m(8,6) = 37 are proved in the thesis, Table 4, by exhaustive search; our (9,6) cover of length 98 is beaten by the thesis's 93 (beta 91)."
 verify = ["verify.py"]
 
 [problems.kuramoto_small_witness]
@@ -259,7 +259,7 @@ challenge_sha256 = "0cd0c6f50825fac1eb52e54de68c7f21ca8829912ea043044ec16b122062
 [problems.ramsey_c4c4k4k4]
 title = "Multicolour Ramsey number R(C4, C4, K4, K4), lower bound"
 status = "partial"
-claim = "New: R(C4, C4, K4, K4) >= 90, beating the published 87 (Xu, Shao, Radziszowski, Ars Combin. 90 (2009); Radziszowski survey DS1 rev. 18, April 2026, lists 87 <= R <= 177). Explicit 4-colouring of K_89 with no monochromatic C4 in colours 0, 1 and no monochromatic K4 in colours 2, 3, found by simulated annealing grown from the Paley(17) blow-up and checked exactly by verify.py (and by two brute-force checkers outside the repo). Not reviewed."
+claim = "New: R(C4, C4, K4, K4) >= 90, beating 88 from L. Boza's K87 colouring (Zenodo doi:10.5281/zenodo.23961944, 4 Nov 2026, which also gives the upper bound 173; found in the literature recheck of 2026-12-19). Before that: 87 (Xu, Shao, Radziszowski, Ars Combin. 90 (2009); Radziszowski survey DS1 rev. 18, April 2026, lists 87 <= R <= 177). Explicit 4-colouring of K_89 with no monochromatic C4 in colours 0, 1 and no monochromatic K4 in colours 2, 3, found by simulated annealing grown from the Paley(17) blow-up and checked exactly by verify.py (and by two brute-force checkers outside the repo). Not reviewed."
 verify = ["verify.py"]
 
 [problems.ring_loading_beta]
@@ -280,7 +280,7 @@ challenge_sha256 = "4181e97d71dd60dc591b82c151dc6a8c5681822ccf6910ca3406bdc32de3
 [problems.small_arithmetic_circuits]
 title = "Small Boolean circuits for SUM, MAJ and SORT"
 status = "partial"
-claim = "New XAIG (B2) upper bounds: SORT_12 <= 57, SORT_16 <= 81, MAJ_13 <= 41 gates (published 58, 82, 45 in Cirbo, arXiv:2412.14933); explicit circuits checked by verify.py on every input. MAJ_13 <= 42 already follows from the published MAJ_15 by fixing two inputs. Not optimal; no lower bounds."
+claim = "New XAIG (B2) upper bounds: SORT_12 <= 57, SORT_16 <= 81 gates (published 58, 82 in Cirbo, arXiv:2412.14933); explicit circuits checked by verify.py on every input. Also MAJ_13 <= 41 (published 45; 42 already follows from the published MAJ_15 by fixing two inputs), public here on 13 Dec 2026 (PR #18); D. Rebellato independently posted a 41-gate MAJ_13 circuit on Zenodo (record 25174387, 14 Dec 2026) by the same route (literature recheck 2026-12-19). Not optimal; no lower bounds."
 verify = ["verify.py"]
 
 [problems.small_folkman_numbers]

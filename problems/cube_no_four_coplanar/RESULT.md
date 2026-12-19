@@ -4,6 +4,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
+supersede the novelty statements below.
+
 **b(28) >= 59**: an explicit 59-point set in {0..27}^3 with no four coplanar (result.json, n = 28).
 The best value in the literature is b(28) >= 57: the 66-point set for n = 29 from the AZsPCs
 "Tetrahedra" contest (Foden) is published in the contest's final report
