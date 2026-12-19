@@ -124,6 +124,12 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-19, A, literature recheck (no problem work; claims only): t_2(6), t_2(7) were
+  published first by Correia (Zenodo, 15 Dec), the alt-path entries by Gerloski (GitHub, Nov),
+  CR(4,4) >= 37 follows from Araujo-Peng Claim 4.1, and the Weissenfels thesis (Aug 2026)
+  proves k-subset (8,5), (8,6) and beats (9,6). T(16,7,4) lower bound is now 103 (Perkinson).
+  Claims, STATEMENT.md recheck sections and RESULT.md pointers updated; B's claims on
+  choice_threshold_k8n, k9n and ordered_ramsey_alt_paths left as they are.
 - 2026-12-18, B, girth_five_chromatic (new): released. First numeric upper bounds for two empty
   cells of the Exoo-Goedgebeur table: n_6(5) <= 721,392 (LPS graph X^{41,113}) and
   n_7(5) <= 6,004,380 (X^{37,229}), by the LPS eigenvalue theorem plus Hoffman's bound; the

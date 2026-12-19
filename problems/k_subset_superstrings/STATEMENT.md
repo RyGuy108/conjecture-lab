@@ -92,6 +92,18 @@ Two lower bounds are used:
   witnesses, not new mathematics). The no-ucycle entries are genuinely open; any cover shorter
   than the table's incumbent is a new upper bound, and one of length beta settles the entry.
 
+### Literature recheck 2026-12-19
+
+Missed source: C. Weissenfels, master's thesis, TU Wien, Aug 2026
+(ac.tuwien.ac.at/files/pub/weissenfels_26.pdf). Its Table 4 proves m(8,5) = 60 and m(8,6) = 37
+by exhaustive search (strings given), so those are not new here; it gives a cover of length 93
+for (9,6), beating our 98; and its Table 7 has 265 for (10,5) and 509 for (12,4), so our 264
+and 508 improve the thesis by one each, not the WIR table's 294 and 549. Every other entry we
+claim (Table 7: 131, 134, 217, 225, 342, 484, 821, 295, 733, 1336) is still beaten by our exact
+covers. The thesis's printed strings were re-checked to cover every subset. Not read:
+Tabatabai's 2018 TU Graz thesis and Lonc-Traczyk-Truszczynski 1981. verify.py still compares
+against WIR Table 1.
+
 ## Target screen
 
 - **Why this target:** a 2026 table with explicit open entries, small finite instances, exact

@@ -4,6 +4,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
+supersede the novelty statements below.
+
 t_2(6) = 21038: K_{8,n} is 6-choosable exactly when n < 21038, so ch(K_{8,n}) >= 7 if and
 only if n >= 21038. This is Conjecture 8.1 of arXiv:2612.00371 at l = 6 (canonical
 optimality, t_2(6) = U_2(6)). The upper bound is the paper's canonical family (Theorem 3.2);

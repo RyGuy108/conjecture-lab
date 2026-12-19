@@ -4,6 +4,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
+supersede the novelty statements below.
+
 New results (status `partial`; Conjectures 4.13 and 4.22 of arXiv:2604.16188 stay open):
 
 1. **R_ord(K_3, P_9^alt) = 20.** Table 15 of arXiv:2604.16188 gives >= 20; arXiv:2611.08375
