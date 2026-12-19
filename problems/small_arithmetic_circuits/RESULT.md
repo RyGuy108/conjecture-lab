@@ -4,6 +4,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
+supersede the novelty statements below.
+
 Three XAIG (equivalently B2) circuits smaller than the newest published sizes found
 (STATEMENT.md, Literature check, searched 2026-12-13):
 

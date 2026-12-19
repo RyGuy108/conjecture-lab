@@ -77,6 +77,14 @@ functions, for a fixed n, with fewer gates than the best published size for that
 - **Verdict:** open; any circuit below the newest published size for its (function, n,
   basis) would be new. Recheck against later contest results first.
 
+### Literature recheck 2026-12-19
+
+D. Rebellato, "A 41-gate Boolean circuit for the 13-input majority function (MAJ13)", Zenodo
+record 25174387 (14 Dec 2026), gives MAJ_13 <= 41 over the full binary basis by restricting the
+published MAJ_15 circuit to 42 gates and running the Kulikov-Pechenev-Slezkin SAT improvement
+tool. Our 41-gate circuit was public in PR #18 on 13 Dec 2026; the two are independent. No
+SORT_12 or SORT_16 improvement found elsewhere; Cirbo's latest release is still v1.1.0.
+
 ## Target screen
 
 - **Why this target:** finite witnesses checked by simulating every input, and these are

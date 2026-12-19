@@ -49,6 +49,16 @@ t_2(6) = 19502 + 1536 = 21038.
   the matching lower bound t_2(6) >= 21038, so t_2(6) = 21038, using the paper's structure
   theorems as published and cited.
 
+### Literature recheck 2026-12-19
+
+T. Correia, "The third choice-number threshold and DP-coloring of complete bipartite graphs",
+Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026; v2.0 doi:10.5281/zenodo.25260769),
+proves Conjecture 8.1 of arXiv:2612.00371 for every l >= 6, gives t_2(6) = 21038 and t_2(7) =
+363671, and classifies three extremal families at l = 6. It predates this problem (added
+2026-12-17), so the value here is an independent reproduction, not new. The record is
+unrefereed and AI-assisted; its PDF was not read here (Zenodo records, the author's page and
+GitHub README were). arXiv:2612.00371 still has only v1.
+
 ## Target screen
 
 - **Why this target:** the first open case of a fresh, named conjecture, and the next threshold

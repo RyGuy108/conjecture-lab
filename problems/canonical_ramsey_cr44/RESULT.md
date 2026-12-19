@@ -4,6 +4,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
+supersede the novelty statements below.
+
 **CR(4,4) >= 37**, by an explicit colouring of K_36 with no orderable K_4 and no rainbow K_4
 (result.json): the lexicographic blow-up GK_6[GK_6] of the 1-factorization GK_6 of K_6 (35
 colours). This is a direct corollary of a known construction, not a new idea: GK_6 is a CR(3,4)

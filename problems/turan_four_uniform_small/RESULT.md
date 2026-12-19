@@ -4,6 +4,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
+supersede the novelty statements below.
+
 **T(16,7,4) <= 107**, one below the 108 in Sidorenko's table (arXiv:2009.12955, Section 6;
 lower bound 99). `result.json` holds 107 4-subsets of {1, ..., 16} such that every 7-subset
 contains one of them. Equivalently, C(16,12,9) <= 107 for covering designs.

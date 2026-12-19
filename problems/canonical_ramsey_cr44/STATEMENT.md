@@ -68,6 +68,14 @@ possible; each shows CR(4,4) >= n + 1. No Lean challenge.
   CR(4,4) >= 37, an improvement on the printed 26 that is a direct corollary of a known
   construction, not a new idea. A colouring on 37 or more vertices would be genuinely new.
 
+### Literature recheck 2026-12-19
+
+Araujo and Peng (arXiv:2409.11574, Electron. J. Combin. 32(2) P2.41), Claim 4.1, give ER(3,
+l+1, r) >= (ER(3, l, r) - 1)(ER(3, 3, r) - 1) + 1, and the paper notes CR(l, r) >= ER(3, l, r).
+With ER(3, 3, 4) = CR(3, 4) = 7 this gives CR(4, 4) >= 37 directly, so the bound here is a
+corollary of their claim; the number 37 is not printed there. arXiv:2511.04364 is still v1 and
+still prints 26. Nothing above 37 found.
+
 ## Target screen
 
 - **Why this target:** the only non-exact entry of Table 4 in a recent paper, with a wide gap

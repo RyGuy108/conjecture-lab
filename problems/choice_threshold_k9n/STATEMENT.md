@@ -46,6 +46,13 @@ t_2(7) = 341796 + 21875 = 363671.
   matching lower bound t_2(7) >= 363671, so t_2(7) = 363671, using the paper's structure
   theorems as published and cited.
 
+### Literature recheck 2026-12-19
+
+T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026; v2.0
+doi:10.5281/zenodo.25260769), proves Conjecture 8.1 of arXiv:2612.00371 for every l >= 6 and
+gives t_2(7) = 363671. It predates this problem (added 2026-12-18), so the value here is an
+independent reproduction, not new. Unrefereed; its PDF was not read here.
+
 ## Target screen
 
 - **Why this target:** the next case of a fresh, named conjecture, and the next threshold of

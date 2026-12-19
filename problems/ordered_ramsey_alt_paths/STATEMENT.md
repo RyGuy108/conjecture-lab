@@ -88,6 +88,16 @@ P_7^alt) (>= 22, conjectured 23) and R_ord(K_4, P_8^alt) (>= 26, conjectured 27)
   2026-12-13 (rechecked 2026-12-14) no source found gives R_ord(K_3, P_9^alt) exactly or any K_4 vs P_7^alt bound
   above 22, so the results in RESULT.md are new as far as these searches go.
 
+### Literature recheck 2026-12-19
+
+D. Gerloski's GitHub repository DylanGerloski/ordered-ramsey-K3-P9alt (commits 19 and 28 Nov
+2026) claims R_ord(K_3, P_9^alt) = 20, with 256 SAT cubes whose proofs were checked by
+drat-trim, and gives a colouring of ordered K_22 showing R_ord(K_4, P_7^alt) >= 23; its README
+says the note was sent to the first author of arXiv:2604.16188 on 25 Nov 2026. Q. Wu, Zenodo
+doi:10.5281/zenodo.24854835 (5 Dec 2026), cites it and adds R_ord(K_3, P_10^alt) = 23. Both
+entries here are therefore independent reproductions. Citation fix: the K_3 cell (b = 9) is in
+Table 9 of arXiv:2604.16188, not Table 15, which covers 3 <= a, b <= 8.
+
 ## Target screen
 
 - **Why this target:** two named 2026 conjectures with explicit open table entries, and

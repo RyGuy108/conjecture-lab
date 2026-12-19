@@ -37,6 +37,14 @@ bounds: an explicit set S of G_n of size k shows b(n) >= k. No Lean challenge.
 - **Verdict:** open. Lower bounds for composite mid-range n look weakest (b(28) >= 56 while
   b(29) >= 66). Any explicit larger set is a new lower bound; this problem adds witnesses.
 
+### Literature recheck 2026-12-19
+
+S. Park, "A 59-point configuration for the no-four-in-plane problem in the 28 x 28 x 28 grid
+(OEIS A280537)", Zenodo record 23868353 (v1 with 58 points; v2 with 59 points, published 1 Nov
+2026), gives b(28) >= 59 with a configuration invariant under (x, y, z) -> (y, z, x). It
+predates our 59-point set (13 Dec 2026), so b(28) >= 59 is not new here. Missed earlier because
+the record is on Zenodo only and the OEIS entry does not link it.
+
 ## Target screen
 
 - **Why this target:** finite cases of an OEIS 'hard' sequence where the published bounds for

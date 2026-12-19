@@ -43,6 +43,14 @@ a colouring exactly and prints the implied bound.
   and Xu et al.'s 2018 book both point out that the gap is wide.
 - **Verdict:** open. A colouring of K_88 or larger is a new lower bound.
 
+### Literature recheck 2026-12-19
+
+L. Boza, "Multicolor Ramsey Numbers Involving C4: Improved Bounds and an Equality", Zenodo
+doi:10.5281/zenodo.23961944 (v1.0, 4 Nov 2026; certificates doi:10.5281/zenodo.23959832), gives
+an explicit 4-colouring of K87 built from Paley(17), so R(C4,C4,K4,K4) >= 88, and a new upper
+bound 173. Our K89 colouring (>= 90) still improves it by two. Missed in the first checks
+because it is on Zenodo only and postdates survey revision 18.
+
 ## Target screen
 
 - **Why this target:** a listed cell of the standard survey with a wide gap whose lower bound

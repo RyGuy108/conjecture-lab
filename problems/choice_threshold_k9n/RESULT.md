@@ -4,6 +4,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
+supersede the novelty statements below.
+
 t_2(7) = 363671: K_{9,n} is 7-choosable exactly when n < 363671, so ch(K_{9,n}) >= 8 if and
 only if n >= 363671. This is Conjecture 8.1 of arXiv:2612.00371 at l = 7 (canonical
 optimality, t_2(7) = U_2(7) = N(7,2) + 7 * 5^5 = 341796 + 21875). The upper bound is the

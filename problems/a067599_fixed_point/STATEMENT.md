@@ -69,6 +69,13 @@ Every fixed point n has exactly one such (m, P, e).
 - **Verdict:** open. Any search beyond 3·10^6 is new data; a witness would settle the
   formal-conjectures statement (it would still need review before `proved` here).
 
+### Literature recheck 2026-12-19
+
+GitHub DicksonWu654/conjecture-attempts (commits of Nov 2026) reports a null search for A067599
+fixed points by direct sweep over 2..10^8 and by constrained tuples over 10^8+1..10^19-1, so
+our plain range 2..3*10^7 is not new. Also related: Y. Yu, Zenodo records 24700086 and 24708239
+(30 Nov and 1 Dec 2026) on excluding 3-full and powerful fixed points. Not read in full here.
+
 ## Target screen
 
 - **Why this target:** an obscure `research open` existence question with an exactly checkable

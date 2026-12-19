@@ -61,6 +61,15 @@ bound T(n,k,r) <= b is proved by an explicit family of b blocks.
   For n = 17..20 no published value was found; RESULT.md records first explicit upper bounds
   (140, 180, 228, 285), against lower bounds 130, 168, 213, 267 from the KNS inequality.
 
+### Literature recheck 2026-12-19
+
+Z. L. Perkinson posted T(13,7,4) = 39 (Zenodo doi:10.5281/zenodo.24642574, 28 Nov 2026) and
+T(14,7,4) = 56 (doi:10.5281/zenodo.24758323, 2 Dec 2026, PDF read), both unrefereed; by
+averaging, the second gives T(15,7,4) >= 77 and T(16,7,4) >= 103, so the open range at n = 16
+is now 103..107, and the KNS lower bounds for n = 17..20 become 135, 174, 221, 277. No upper
+bound below 108 for n = 16 and no value for n >= 17 found (La Jolla frozen since March 2026;
+Leaps in Bounds covers k <= 8 only). Sidorenko's arXiv:2009.12955 is still v2 (Feb 2021).
+
 ## Target screen
 
 - **Why this target:** a finite case in a maintained table (Sidorenko's, copied by Wikipedia)

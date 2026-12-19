@@ -124,6 +124,17 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-19, A, second recheck (claims only): b(28) >= 59 was published first by Park (Zenodo,
+  1 Nov); A108301 a(28..35) by an anonymous Zenodo preprint (10 Nov; ours confirm its provisional
+  a(34), a(35)); the A067599 plain range is beaten (direct sweep to 10^8 on GitHub); Rebellato
+  posted MAJ_13 <= 41 a day after our PR #18; Lonc et al. 1983 give four k-subset values. B's
+  claims on fermat_digit_sum_prime, a067599_fixed_point and small_arithmetic_circuits kept.
+- 2026-12-19, A, literature recheck (no problem work; claims only): t_2(6), t_2(7) were
+  published first by Correia (Zenodo, 15 Dec), the alt-path entries by Gerloski (GitHub, Nov),
+  CR(4,4) >= 37 follows from Araujo-Peng Claim 4.1, and the Weissenfels thesis (Aug 2026)
+  proves k-subset (8,5), (8,6) and beats (9,6). T(16,7,4) lower bound is now 103 (Perkinson).
+  Claims, STATEMENT.md recheck sections and RESULT.md pointers updated; B's claims on
+  choice_threshold_k8n, k9n and ordered_ramsey_alt_paths left as they are.
 - 2026-12-18, B, girth_five_chromatic (new): released. First numeric upper bounds for two empty
   cells of the Exoo-Goedgebeur table: n_6(5) <= 721,392 (LPS graph X^{41,113}) and
   n_7(5) <= 6,004,380 (X^{37,229}), by the LPS eigenvalue theorem plus Hoffman's bound; the

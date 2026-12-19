@@ -4,6 +4,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
+supersede the novelty statements below.
+
 Explicit universal cycles for the k-subsets of [n], hence P_k^n-covers of length
 C(n,k) + k - 1, for eleven entries that Table 1 of Weissenfels, Iurlano, Raidl (WIR, EUROCAST 2026
 preprint) lists as open. Each length equals the trivial lower bound C(n,k) + k - 1 and also the
