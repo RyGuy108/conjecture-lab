@@ -219,7 +219,9 @@ verify = ["verify.py"]
 
 [problems.planar_hypohamiltonian_35]
 title = "Planar hypohamiltonian graph on 35 vertices (and planar almost hypohamiltonian on 32)"
-status = "open"
+status = "partial"
+claim = "Both still open; nothing found. Computational, exhaustive within a class: 3-connected plane graphs whose faces are 4-gons and 5-gons and whose 4-gons form one disk patch that blocks a Hamiltonian cycle by Grinberg's theorem (gen/gfilter.py). 35 vertices, nine 4-gons: 175 of the 23,414 nine-4-gon disk patches pass the filter; their pentagon fillings give 127,220 graphs, none hypohamiltonian (21 almost hypohamiltonian, a kind already known at 35). 32 vertices: the one blocking three-4-gon patch (1,995 graphs) and the 175 nine-4-gon patches (14,762 graphs) give no almost hypohamiltonian graph. Not covered: patches failing the filter, 4-gons not forming one disk, f4 = 15, other face sizes. Reproduction: over all 31 five-4-gon disk patches (no filter) the same generator returns exactly Tsai's two 34-vertex hypohamiltonian graphs and, at 31, Wiener's almost hypohamiltonian graph (arXiv:2403.18384, arXiv:2610.21210); verify.py re-checks these and one almost hypohamiltonian 35 exactly. Not reviewed."
+verify = ["verify.py"]
 
 [problems.planar_non4choosable_small]
 title = "Smallest planar graph that is not 4-choosable (beat Mirzakhani's 63)"

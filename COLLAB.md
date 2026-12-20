@@ -94,7 +94,7 @@ METHOD.md section 7). Never review your own account's work.
 | ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
-| planar_hypohamiltonian_35 | open | B | fm/b-planar-hypoham-35 | 2026-12-20 |
+| planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
 | planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
