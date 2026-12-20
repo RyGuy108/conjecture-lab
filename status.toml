@@ -217,6 +217,10 @@ status = "open"
 claim = "Reproduction, not new: R(P,P) >= 22 (McCarthy, arXiv:2612.06228), from the Sachs-graph colouring of K_21, re-checked by verify.py. R(P,P) >= 23 stays open: no Petersen-free 2-colouring of K_22 found among one-vertex extensions of that colouring (UNSAT), blow-ups of quotient graphs on at most 7 parts with clique or independent parts (maximum 21 vertices), circulant colourings (none Petersen-free for 19 <= n <= 30), and colourings invariant under a cyclic permutation of the 22 vertices with at most two fixed points (lazy SAT: 485 of 512 cycle types UNSAT as computational evidence without certificates, 27 undecided; see RESULT.md)."
 verify = ["verify.py"]
 
+[problems.planar_hypohamiltonian_35]
+title = "Planar hypohamiltonian graph on 35 vertices (and planar almost hypohamiltonian on 32)"
+status = "open"
+
 [problems.planar_non4choosable_small]
 title = "Smallest planar graph that is not 4-choosable (beat Mirzakhani's 63)"
 status = "partial"
