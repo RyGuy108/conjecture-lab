@@ -95,3 +95,8 @@ Not reviewed.
   program over families invariant under Z_3 (five 3-cycles and a fixed point; 610 orbit
   variables) ran 30 minutes with HiGHS: best 108, LP bound 62. Vertex deletion from the
   n = 17 families gives only 107 (largest degree at most 35 in the 140- to 142-block families).
+- 2026-12-20, integer programs (HiGHS, 40 s per group) over families invariant under 68
+  permutation groups: for T(17,7,4), Z_17 (one 17-cycle) gives 170 blocks, far above the
+  recorded 140. For the neighbouring cell T(16,6,4) (screened, not part of this claim),
+  groups of orders 3 to 12,288 (cyclic, Z_2^k, products and wreath-type subgroups of S_16)
+  give 220 blocks at best, solved to optimality for 49 of them; none gives 219.
