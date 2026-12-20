@@ -80,3 +80,78 @@ def test_inverse_bound_encloses_inverse() -> None:
     for i in range(n):
         for j in range(n):
             assert _contains(inv[i][j], M[i][n + j])
+
+
+def _exact_sym(test: str, Z: list[Fraction]) -> tuple[list[Fraction], list[list[Fraction]]]:
+    """_sym_values evaluated on point intervals, read back as exact rationals (the inputs are
+    dyadic with few bits, so at 128 bits every operation is exact)."""
+    verify.configure(128)
+    g, dg = verify._sym_values(test, [verify.iv_frac(z) for z in Z])
+    for iv in g + [v for row in dg for v in row]:
+        assert iv[0] == iv[1]
+    return [Fraction(v[0], verify.ONE) for v in g], [[Fraction(v[0], verify.ONE) for v in row] for row in dg]
+
+
+def _reflect(line: tuple[Fraction, Fraction], v: tuple[Fraction, Fraction]) -> tuple[Fraction, Fraction]:
+    a, b = line
+    n2 = a * a + b * b
+    d = (v[0] * a + v[1] * b) / n2
+    return (2 * d * a - v[0], 2 * d * b - v[1])
+
+
+def test_reflection_conditions_vanish_exactly_on_fixed_states() -> None:
+    rng = random.Random(11)
+
+    def r() -> Fraction:
+        return Fraction(rng.randrange(-64, 65), 16)
+
+    for _ in range(200):
+        line = (r(), r())
+        if line == (0, 0):
+            continue
+        # Syzygy: all bodies on the line through the origin, velocities perpendicular to it.
+        a1, a2 = r(), r()
+        q1, q2 = (a1 * line[0], a1 * line[1]), (a2 * line[0], a2 * line[1])
+        b1, b2 = r(), r()
+        v1, v2 = (-b1 * line[1], b1 * line[0]), (-b2 * line[1], b2 * line[0])
+        g, _ = _exact_sym("syzygy", [*q1, *q2, *v1, *v2])
+        assert g == [0, 0, 0]
+        # Isosceles: q1 on the line, q3 = S q2, v1 perpendicular, v3 = -S v2.
+        q1 = (a1 * line[0], a1 * line[1])
+        n2 = line[0] * line[0] + line[1] * line[1]  # scale so the reflections stay dyadic
+        q2 = (n2 * r(), n2 * r())
+        sq2 = _reflect(line, q2)
+        q1 = (-(q2[0] + sq2[0]), -(q2[1] + sq2[1]))  # q1 = -(q2 + q3), automatically on the line
+        v2 = (n2 * r(), n2 * r())
+        sv2 = _reflect(line, v2)
+        v1 = (sv2[0] - v2[0], sv2[1] - v2[1])  # v1 = -(v2 + v3) with v3 = -S v2
+        if q1 == (0, 0):
+            continue
+        g, _ = _exact_sym("isosceles", [*q1, *q2, *v1, *v2])
+        assert g == [0, 0, 0]
+
+
+def test_reflection_conditions_detect_asymmetric_states_and_gradients_are_exact() -> None:
+    rng = random.Random(13)
+
+    def r() -> Fraction:
+        return Fraction(rng.randrange(-64, 65), 16)
+
+    for test in ("syzygy", "isosceles"):
+        nonzero = 0
+        for _ in range(100):
+            Z = [r() for _ in range(8)]
+            H = [r() * Fraction(1, 4) for _ in range(8)]
+            g0, _ = _exact_sym(test, Z)
+            g1, _ = _exact_sym(test, [z + h for z, h in zip(Z, H)])
+            # G is quadratic, so G(Z + H) - G(Z) = DG(Z + H/2) H exactly.
+            _, dgm = _exact_sym(test, [z + h * Fraction(1, 2) for z, h in zip(Z, H)])
+            for k in range(3):
+                assert g1[k] - g0[k] == sum(dgm[k][j] * H[j] for j in range(8))
+            nonzero += any(v != 0 for v in g0)
+        assert nonzero >= 95
+
+
+def test_verify_rejects_malformed_reflection_inputs(tmp_path: Path) -> None:
+    for name in ("syzygy_with_components.json", "unknown_test.json"):
+        assert verify.main([str(HERE / "controls" / "verify" / "bad" / name)]) == 1
