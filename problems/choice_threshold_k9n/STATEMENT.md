@@ -53,6 +53,20 @@ doi:10.5281/zenodo.25260769), proves Conjecture 8.1 of arXiv:2612.00371 for ever
 gives t_2(7) = 363671. It predates this problem (added 2026-12-18), so the value here is an
 independent reproduction, not new. Unrefereed; its PDF was not read here.
 
+### Literature check 2026-12-20 (extremal families)
+
+- alphaXiv discover_papers, keywords "choice number", "complete bipartite", "extremal list
+  assignments", "canonical optimality" (question: has anyone classified the families attaining
+  t_2(l) at l = 6 or 7, Problem 8.4 of arXiv:2612.00371?): only arXiv:2612.00371 and unrelated
+  list-colouring papers.
+- Web search `Correia "third choice-number threshold" extremal families classification t_2(7)
+  363671`: arXiv:2612.00371 and unrelated papers.
+- Zenodo record 10.5281/zenodo.25260769 (Correia v2.0), record page read 2026-12-20: its abstract
+  says it "includes a classification of left families that addresses the corresponding part of
+  Problem 8.4". The PDF was not read (a second fetch was rate-limited), so whether it already
+  lists the three extremal families at l = 7 is not known here. The count in RESULT.md is at
+  least an independent check and may be a reproduction.
+
 ## Target screen
 
 - **Why this target:** the next case of a fresh, named conjecture, and the next threshold of

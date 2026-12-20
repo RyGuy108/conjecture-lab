@@ -9,7 +9,8 @@ Exit 0 only if every orbit in the input is certified.
 
 What is proved for each orbit (Agekyan-Anosova coordinates, G = 1, unit masses, bodies 2 and
 3 at rest at (-1/2, 0) and (1/2, 0), body 1 at rest at (x, y)): there are (x*, y*, T*) with
-|x* - x0| <= rho, |y* - y0| <= rho, |T*/2 - T0/2| <= rho_T such that the motion starting at
+|x* - x0| <= rho, |y* - y0| <= rho and |T*/2 - T0/2| <= rho_T (test "brake", the default)
+or |T*/4 - T0/4| <= rho_T (tests "syzygy" and "isosceles") such that the motion starting at
 rest from (x*, y*) is collision-free for all time, is not constant, and is periodic with
 period T* (not necessarily the least period). (x0, y0, T0) are the decimal strings in the
 input, read as exact rationals; rho = 2^-radius_exp and rho_T = 2^-radius_T_exp.
@@ -20,6 +21,18 @@ The argument (RESULT.md has the full write-up):
      vanish at tau, and the coefficient of the fourth in the angular momentum is nonzero
      there, then all velocities vanish at tau. By time reversal q(tau + s) = q(tau - s), so
      the state at 2 tau equals the state at 0, and the motion is periodic with period 2 tau.
+  1'. Reflection lemma (tests "syzygy" and "isosceles", tau near T0/4). Let S be the
+     reflection in a line through the centre of mass, and let P be the identity (syzygy) or
+     the swap of bodies 2 and 3 (isosceles; the masses are equal). If the motion is
+     collision-free on [0, tau] and its state at tau is fixed by the reversing symmetry
+     (q, v) -> (P S q, -P S v), then by uniqueness q(t) = P S q(2 tau - t), so the motion
+     extends collision-free to [0, 2 tau] and v(2 tau) = -P S v(0) = 0; by step 1's time
+     reversal at 2 tau it is periodic with period 4 tau. The fixed-state conditions are
+     three equations (see _sym_values): syzygy, q1 x q2 = 0, v1 . (q1 - q2) = 0,
+     v2 . (q1 - q2) = 0 (bodies on a line through the origin, velocities perpendicular to
+     it; q1 != q2 since collisions are excluded); isosceles, q1 . (q1 + 2 q2) = 0,
+     v1 . q1 = 0, q1 x (v1 + 2 v2) = 0 with q1 != 0 checked (body 1 on the line, bodies 2
+     and 3 mirror images in it, v1 perpendicular to it, v3 = -S v2).
   2. Validated flow. A Taylor method in fixed-point interval arithmetic on Python integers
      (every rounding directed outward). Each step finds an a priori box W with
      X + [0, h] f(W) inside int(W), which proves the flow exists on [0, h] and stays in W;
@@ -28,7 +41,8 @@ The argument (RESULT.md has the full write-up):
      QR method). The derivative of the step map over the hull is enclosed by a low-order
      Taylor expansion of the variational equation, with its remainder bounded through a
      Gronwall bound; by the mean value theorem each step holds pointwise in u.
-  3. Brouwer test. With w = (x, y, tau), the three chosen velocity components satisfy
+  3. Brouwer test. With w = (x, y, tau), the three chosen velocity components (or the three
+     reflection conditions, bounded by the mean value theorem on the box hull) satisfy
      F(w) = F0 + Cf (w - w0) + e(w), e(w) in a box E. For a rational matrix Q with
      det Q != 0, if -Q (F0 + E) + (I - Q Cf) [-rho_w, rho_w] lies in the open box
      (-rho_w, rho_w), then G(w) = w - Q F(w) maps the closed parameter box into itself, so
@@ -489,10 +503,18 @@ def certify(orb: dict) -> dict:
     T0 = Fraction(orb["T"])
     rho = Fraction(1, 2 ** int(orb["radius_exp"]))
     rho_t = Fraction(1, 2 ** int(orb["radius_T_exp"]))
-    comps = [int(c) for c in orb["components"]]
-    if len(set(comps)) != 3 or not all(0 <= c < 4 for c in comps):
-        raise Fail("components must be three distinct indices among 0..3 (v1x, v1y, v2x, v2y)")
-    tau0 = T0 * Fraction(1, 2)
+    test = orb.get("test", "brake")
+    if test == "brake":
+        comps = [int(c) for c in orb["components"]]
+        if len(set(comps)) != 3 or not all(0 <= c < 4 for c in comps):
+            raise Fail("components must be three distinct indices among 0..3 (v1x, v1y, v2x, v2y)")
+        tau0 = T0 * Fraction(1, 2)
+    elif test in ("syzygy", "isosceles"):
+        if "components" in orb:
+            raise Fail("components belong to the brake test only")
+        tau0 = T0 * Fraction(1, 4)
+    else:
+        raise Fail("test must be brake, syzygy or isosceles")
     if int(orb["radius_exp"]) < 2 or int(orb["radius_T_exp"]) < 2:
         raise Fail("radii must be at most 1/4")
     if not (tau0 > rho_t > 0 and rho > 0):
@@ -627,25 +649,10 @@ def certify(orb: dict) -> dict:
     if ms <= 0:
         raise Fail("collision not excluded near tau0")
     min_s = min(min_s, ms)
-    accel = force(W)
-    # Angular momentum L = (q1 - q3) x v1 + (q2 - q3) x v2 (q3 = -q1 - q2); the coefficient
-    # of the free component: v1x: -(q1y - q3y), v1y: q1x - q3x, v2x: -(q2y - q3y), v2y: q2x - q3x.
-    free = ({0, 1, 2, 3} - set(comps)).pop()
-    q3x = neg(add(W[0], W[2]))
-    q3y = neg(add(W[1], W[3]))
-    coeff = {0: sub(W[1], q3y), 1: sub(W[0], q3x), 2: sub(W[3], q3y), 3: sub(W[2], q3x)}[free]
-    if coeff[0] <= 0 <= coeff[1]:
-        raise Fail("nondegeneracy not shown")
-    sel = [4 + c for c in comps]
-    a_mid = [mid(accel[i]) for i in sel]
-    Cf = [[Fraction(C[i][0], ONE), Fraction(C[i][1], ONE), Fraction(am, ONE)] for i, am in zip(sel, a_mid)]
-    Fbox = []
-    for r, i in enumerate(sel):
-        v = pt(xh[i])
-        for j in range(8):
-            v = add(v, mul(pt(Bm[i][j]), R[j]))
-        v = add(v, mul(tt, sub(accel[i], pt(a_mid[r]))))
-        Fbox.append((Fraction(v[0], ONE), Fraction(v[1], ONE)))
+    if test == "brake":
+        Cf, Fbox = _brake_system(comps, W, xh, C, Bm, R, tt)
+    else:
+        Cf, Fbox = _symmetry_system(test, W, xh, C, Bm, R, tt)
     inv = _inv3(Cf)
     if inv is None:
         raise Fail("singular derivative")
@@ -673,6 +680,109 @@ def certify(orb: dict) -> dict:
     return {"steps": steps, "min_sq_dist": Fraction(min_s, ONE), "inclusion_ratio": worst}
 
 
+def _brake_system(comps, W, xh, C, Bm, R, tt):
+    """F = the three chosen velocity components at time tau, as F0 + Cf (w - w0) + E."""
+    accel = force(W)
+    # Angular momentum L = (q1 - q3) x v1 + (q2 - q3) x v2 (q3 = -q1 - q2); the coefficient
+    # of the free component: v1x: -(q1y - q3y), v1y: q1x - q3x, v2x: -(q2y - q3y), v2y: q2x - q3x.
+    free = ({0, 1, 2, 3} - set(comps)).pop()
+    q3x = neg(add(W[0], W[2]))
+    q3y = neg(add(W[1], W[3]))
+    coeff = {0: sub(W[1], q3y), 1: sub(W[0], q3x), 2: sub(W[3], q3y), 3: sub(W[2], q3x)}[free]
+    if coeff[0] <= 0 <= coeff[1]:
+        raise Fail("nondegeneracy not shown")
+    sel = [4 + c for c in comps]
+    a_mid = [mid(accel[i]) for i in sel]
+    Cf = [[Fraction(C[i][0], ONE), Fraction(C[i][1], ONE), Fraction(am, ONE)] for i, am in zip(sel, a_mid)]
+    Fbox = []
+    for r, i in enumerate(sel):
+        v = pt(xh[i])
+        for j in range(8):
+            v = add(v, mul(pt(Bm[i][j]), R[j]))
+        v = add(v, mul(tt, sub(accel[i], pt(a_mid[r]))))
+        Fbox.append((Fraction(v[0], ONE), Fraction(v[1], ONE)))
+    return Cf, Fbox
+
+
+def _sym_values(test, Z):
+    """G(Z) and its gradient (rows of length 8) on an interval state Z.
+
+    syzygy: G = (q1 x q2, v1 . d, v2 . d), d = q1 - q2. G = 0 means the bodies are collinear
+    and every velocity is perpendicular to their line.
+    isosceles: G = (q1 . (q1 + 2 q2), v1 . q1, q1 x (v1 + 2 v2)). With q1 != 0, G = 0 means
+    q3 is the mirror image of q2 in the line through q1, v1 is perpendicular to that line,
+    and v2, v3 are mirror images up to sign (-R v2 = v3).
+    """
+    q1x, q1y, q2x, q2y, v1x, v1y, v2x, v2y = Z
+    z = ZERO
+    if test == "syzygy":
+        dx, dy = sub(q1x, q2x), sub(q1y, q2y)
+        g = [sub(mul(q1x, q2y), mul(q1y, q2x)), add(mul(v1x, dx), mul(v1y, dy)), add(mul(v2x, dx), mul(v2y, dy))]
+        dg = [
+            [q2y, neg(q2x), neg(q1y), q1x, z, z, z, z],
+            [v1x, v1y, neg(v1x), neg(v1y), dx, dy, z, z],
+            [v2x, v2y, neg(v2x), neg(v2y), z, z, dx, dy],
+        ]
+    else:
+        wx = add(v1x, mul_int(v2x, 2))
+        wy = add(v1y, mul_int(v2y, 2))
+        g = [
+            add(mul(q1x, add(q1x, mul_int(q2x, 2))), mul(q1y, add(q1y, mul_int(q2y, 2)))),
+            add(mul(v1x, q1x), mul(v1y, q1y)),
+            sub(mul(q1x, wy), mul(q1y, wx)),
+        ]
+        dg = [
+            [mul_int(add(q1x, q2x), 2), mul_int(add(q1y, q2y), 2), mul_int(q1x, 2), mul_int(q1y, 2), z, z, z, z],
+            [v1x, v1y, z, z, q1x, q1y, z, z],
+            [wy, neg(wx), z, z, neg(q1y), q1x, mul_int(neg(q1y), 2), mul_int(q1x, 2)],
+        ]
+    return g, dg
+
+
+def _symmetry_system(test, W, xh, C, Bm, R, tt):
+    """F(w) = G(state at time tau) as F0 + Cf (w - w0) + E, by the mean value theorem on W.
+
+    The state at tau is X(tau, u) = xh + C (u - u0) + B r + (tau - tau0) phi with r in R and
+    phi in f(W) (componentwise mean value theorem in time; the solution stays in W for
+    |tau - tau0| <= rho_t). Every such state lies in W; Wx, the box hull of W and xh, is
+    convex, so G(X) - G(xh) = DG(xi) (X - xh) with xi in Wx, row by row. Split
+    DG(Wx) = DGm + (DG(Wx) - DGm), DGm dyadic: then
+    F(w) in G(xh) + DGm C (u - u0) + DGm phim (tau - tau0) + DGm B R + DGm (phi - phim) tt
+    + (DG(Wx) - DGm) (Wx - xh).
+    """
+    if test == "isosceles":
+        s1 = add(sqr(W[0]), sqr(W[1]))
+        if s1[0] <= 0:
+            raise Fail("nondegeneracy not shown (q1 may vanish)")
+    phi = force(W)
+    phim = [mid(v) for v in phi]
+    g0, _ = _sym_values(test, [pt(v) for v in xh])
+    Wx = [(min(W[k][0], xh[k]), max(W[k][1], xh[k])) for k in range(8)]
+    _, dgw = _sym_values(test, Wx)
+    BR = [ZERO] * 8
+    for k in range(8):
+        acc = ZERO
+        for j in range(8):
+            acc = add(acc, mul(pt(Bm[k][j]), R[j]))
+        BR[k] = acc
+    Cf = []
+    Fbox = []
+    for r in range(3):
+        dgm = [mid(dgw[r][k]) for k in range(8)]
+        Cf.append([
+            Fraction(sum(dgm[k] * C[k][0] for k in range(8)), ONE * ONE),
+            Fraction(sum(dgm[k] * C[k][1] for k in range(8)), ONE * ONE),
+            Fraction(sum(dgm[k] * phim[k] for k in range(8)), ONE * ONE),
+        ])
+        v = g0[r]
+        for k in range(8):
+            v = add(v, mul(pt(dgm[k]), BR[k]))
+            v = add(v, mul(pt(dgm[k]), mul(tt, sub(phi[k], pt(phim[k])))))
+            v = add(v, mul(sub(dgw[r][k], pt(dgm[k])), sub(Wx[k], pt(xh[k]))))
+        Fbox.append((Fraction(v[0], ONE), Fraction(v[1], ONE)))
+    return Cf, Fbox
+
+
 def _det3(m):
     return (
         m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1])
@@ -694,16 +804,23 @@ def _inv3(m):
     return out
 
 
+def _pow10(e: int) -> Fraction:
+    if e >= 0:
+        return Fraction(10**e)
+    ne = 0 - e
+    return Fraction(1, 10**ne)
+
+
 def _dec(q: Fraction, up: bool) -> str:
     """q > 0 to four significant digits, rounded down (or up), without floating point."""
     if q <= 0:
         return "0"
     e = 0
-    while q * 10**e < 1000:
+    while q * _pow10(e) < 1000:
         e += 1
-    while q * 10**e >= 10000:
+    while q * _pow10(e) >= 10000:
         e -= 1
-    v = q * 10**e
+    v = q * _pow10(e)
     n = v.numerator // v.denominator
     if up and n * v.denominator != v.numerator:
         n += 1

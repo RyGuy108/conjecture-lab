@@ -75,6 +75,51 @@
     2
    ],
    "min_sq_dist_at_least": "3/100000000"
+  },
+  {
+   "name": "selfdual_4",
+   "source": "arXiv:2308.16159 Table 2, self-dual orbit 4",
+   "x": "0.19608584373815407759186511872283212e0",
+   "y": "0.12660087703751815111408497535170496e0",
+   "T": "0.19217736055334080320628254532331719e1",
+   "bits": 192,
+   "order": 24,
+   "var_order": 12,
+   "step_tol_bits": 150,
+   "radius_exp": 90,
+   "radius_T_exp": 90,
+   "test": "syzygy",
+   "min_sq_dist_at_least": "1/100000000"
+  },
+  {
+   "name": "selfdual_6",
+   "source": "arXiv:2308.16159 Table 2, self-dual orbit 6",
+   "x": "0.18896979078998075365597202763735798e0",
+   "y": "0.10009595939299847925976966044966423e0",
+   "T": "0.18986434607202684769707963605898842e1",
+   "bits": 192,
+   "order": 24,
+   "var_order": 12,
+   "step_tol_bits": 150,
+   "radius_exp": 90,
+   "radius_T_exp": 90,
+   "test": "syzygy",
+   "min_sq_dist_at_least": "7/1000000000"
+  },
+  {
+   "name": "selfdual_7",
+   "source": "arXiv:2308.16159 Table 2, self-dual orbit 7",
+   "x": "0.15490107430442084270412195964824131e0",
+   "y": "0.64608703728749114087928822042577474e0",
+   "T": "0.47578526770531448171326235767256789e1",
+   "bits": 192,
+   "order": 24,
+   "var_order": 12,
+   "step_tol_bits": 140,
+   "radius_exp": 90,
+   "radius_T_exp": 90,
+   "test": "isosceles",
+   "min_sq_dist_at_least": "1/2000000000"
   }
  ]
 }

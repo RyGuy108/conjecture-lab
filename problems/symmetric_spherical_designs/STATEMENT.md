@@ -21,6 +21,19 @@ where these are smaller than the smallest size proved so far:
 | group | O | T | O | O | O | T | I | O | T | I | T | T | O | T | O |
 | smallest proved before | 122 | 222 | 266 | 314 | 366 | 422 | 438 | 482 | 546 | 614 | 686 | 762 | 842 | 926 | 1014 |
 
+Added 2026-12-20, beyond Gräf's sizes up to t = 44: for 46 <= t <= 54 the smallest proved size
+found is (t+1)^2 (interval proofs of Chen, Frommer and Lang and later work, as reported by
+the survey arXiv:2601.11963). Prove that T-symmetric designs exist with N = 12k, where 2k is
+the number of T-invariant products of degree 1..t (the size at which the T-system is square):
+
+| t | 46 | 48 | 49 | 50 | 52 | 53 | 54 |
+|---|---|---|---|---|---|---|---|
+| N (square T-system) | 1104 | 1200 | 1248 | 1296 | 1404 | 1452 | 1512 |
+| smallest proved before, (t+1)^2 | 2209 | 2401 | 2500 | 2601 | 2809 | 2916 | 3025 |
+
+These N were not compared with Gräf's table for t >= 45 (it lists symmetric sizes up to
+t = 124; its point files could not be downloaded). t = 47 and 51 have no square T-system.
+
 Each design proved here is a union of k generic orbits of the chiral tetrahedral group T
 (order 12) or the chiral octahedral group O (order 24), N = |G| k, or, for t = 29 and 34,
 k generic orbits of the chiral icosahedral group I (order 60) plus the 12 icosahedron
@@ -36,6 +49,15 @@ vertices, N = 60k + 12. The icosahedral cases use exact arithmetic in Q(sqrt 5).
   2026" (survey, Xu-Xu, Chen-Frommer-Lang; arXiv:2607.15386 is about design curves, not point
   sets). The searches recorded in `tetrahedral_spherical_designs/STATEMENT.md` (2026-12-17)
   also cover these sizes.
+  2026-12-20 refresh: alphaXiv "Rigorous computer-assisted existence proofs of spherical
+  t-designs on S^2 with about t^2/2 points (symmetric designs, Krawczyk, interval Newton)";
+  web "rigorous proof spherical t-designs S^2 interval arithmetic N = t^2/2 points certified
+  2025 2026" and "dmytrozahor spherical-designs-certified". Nothing new at these sizes; the
+  survey arXiv:2601.11963 (v2, 2 Oct 2026, section 2.3, read 2026-12-20) lists interval
+  proofs only with N = (t+1)^2 (t <= 100, Chen-Frommer-Lang; up to 160 in later work), and
+  dmytrozahor's certified designs stop at t = 45 (1038 points); so for t >= 46 the smallest
+  proved size found is (t+1)^2. Womersley computed numerical designs near t^2/2 up to t = 180
+  and Gräf up to t = 1000 (survey, section 3); none proved.
 - **Sources (opened unless said otherwise):**
   - Gräf, table of spherical designs on S^2 (TU Chemnitz), read 2026-12-18: the sizes and
     group labels in the table above (numerical designs). The point files could not be
@@ -58,7 +80,8 @@ vertices, N = 60k + 12. The icosahedral cases use exact arithmetic in Q(sqrt 5).
 - **What is known:** at the sizes in the table only numerical designs were known (Gräf;
   Hardin-Sloane up to t = 21; Womersley); the smallest proved sizes are in the last row.
 - **Verdict:** open at these sizes as far as these searches found. This problem adds proofs
-  for t = 15, 20, 22, 24, 26, 28, 30, 32, 36, 40, 44 (new, if nothing was missed). Not
+  for every size in both tables (new, if nothing was missed). For t >= 46 it roughly halves
+  the smallest proved size. Not
   checked: journals not indexed by alphaXiv or the web search, and Gräf's own papers for any
   verification remark. Nothing here shows the sizes are minimal.
 

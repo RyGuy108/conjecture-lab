@@ -1,4 +1,4 @@
-"""Tests for problems/choice_threshold_k9n: verify.py and verify_types.py accept the record and reject near misses."""
+"""Tests for problems/choice_threshold_k9n: the verify scripts accept the record and reject near misses."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import gzip
 import json
 from pathlib import Path
 
-from problems.choice_threshold_k9n import search, verify, verify_types
+from problems.choice_threshold_k9n import search, verify, verify_dp, verify_extremal, verify_types
 
 HERE = Path(__file__).parent
 
@@ -23,8 +23,17 @@ def test_verify_types_accepts_recorded_result() -> None:
     assert verify_types.main([]) == 0
 
 
+def test_verify_dp_accepts_recorded_result() -> None:
+    assert verify_dp.main([]) == 0
+
+
+def test_verify_extremal_accepts_recorded_result() -> None:
+    assert verify_extremal.main([]) == 0
+
+
 def test_controls() -> None:
-    for script, module in (("verify", verify), ("verify_types", verify_types)):
+    for script, module in (("verify", verify), ("verify_types", verify_types),
+                           ("verify_dp", verify_dp), ("verify_extremal", verify_extremal)):
         for f in _files("good", script):
             assert module.main([str(f)]) == 0, f
         for f in _files("bad", script):

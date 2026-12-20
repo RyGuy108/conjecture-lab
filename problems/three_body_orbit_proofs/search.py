@@ -5,8 +5,10 @@ Run from the repo root:
     uv run python problems/three_body_orbit_proofs/search.py all --out result.json
 
 For each named seed it tries the parameter presets in order (precision, Taylor orders, box
-radii, the three velocity components of the brake test) and keeps the first that verify.py's
-certify() accepts. Seeds that no preset certifies are reported and left out of the output.
+radii, and for the brake test at T/2 the three velocity components) and keeps the first that
+verify.py's certify() accepts. Seeds listed in SYMMETRY use the reflection test at T/4
+instead of the brake test at T/2 (verify.py's docstring and RESULT.md state the lemma).
+Seeds that no preset certifies are reported and left out of the output.
 Runs the seeds in parallel processes. The seeds are copied from Hristov, Hristova,
 Dmitrašinović and Tanikawa, arXiv:2308.16159, Tables 1 and 2 (35 significant digits).
 """
@@ -74,6 +76,12 @@ SEEDS = {
     ),
 }
 
+# Reflection-type self-dual orbits: the symmetry that fixes the state at T/4 (a float check
+# showed the conditions vanish there; verify.py proves it). Self-dual 5 also has the syzygy
+# symmetry; it stays recorded with the brake test, and controls/verify/good/selfdual_5_syzygy.json
+# checks it the other way.
+SYMMETRY = {"selfdual_4": "syzygy", "selfdual_6": "syzygy", "selfdual_7": "isosceles"}
+
 # Cheapest first. order and var_order are the Taylor orders of the flow and of its derivative.
 PRESETS = [
     {"bits": 192, "order": 24, "var_order": 12, "step_tol_bits": 140, "radius_exp": 90, "radius_T_exp": 90},
@@ -96,20 +104,25 @@ def short_lower_bound(q: Fraction) -> Fraction:
 def attempt(name: str) -> tuple[str, dict | None, list[str]]:
     x, y, T, source = SEEDS[name]
     notes = []
+    test = SYMMETRY.get(name)
     for preset in PRESETS:
-        for comps in COMPONENTS:
-            orb = {"name": name, "source": source, "x": x, "y": y, "T": T, **preset, "components": comps}
+        for comps in [None] if test else COMPONENTS:
+            orb = {"name": name, "source": source, "x": x, "y": y, "T": T, **preset}
+            if test:
+                orb["test"] = test
+            else:
+                orb["components"] = comps
             t0 = time.monotonic()
             try:
                 res = verify.certify(orb)
             except (verify.Fail, ArithmeticError) as exc:
-                notes.append(f"{name} {preset} {comps}: {exc} ({time.monotonic() - t0:.0f} s)")
+                notes.append(f"{name} {preset} {comps or test}: {exc} ({time.monotonic() - t0:.0f} s)")
                 if "nondegeneracy" in str(exc) or "singular" in str(exc):
                     continue  # another choice of components may work
                 break  # a different preset is needed
             lb = short_lower_bound(res["min_sq_dist"])
             orb["min_sq_dist_at_least"] = f"{lb.numerator}/{lb.denominator}"
-            notes.append(f"{name}: certified with {preset} {comps} in {time.monotonic() - t0:.0f} s")
+            notes.append(f"{name}: certified with {preset} {comps or test} in {time.monotonic() - t0:.0f} s")
             return name, orb, notes
     return name, None, notes
 
