@@ -75,8 +75,8 @@ verify = ["verify.py"]
 [problems.choice_threshold_k9n]
 title = "Choice number of K_{9,n}: the 7-choosability threshold t_2(7)"
 status = "partial"
-claim = "Reproduction, not new: t_2(7) = 363671 was published first by T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026; v2.0 doi:10.5281/zenodo.25260769), which proves Conjecture 8.1 of arXiv:2612.00371 for every l >= 6 (literature recheck 2026-12-19; unrefereed, not checked here). Our independent check: K_{9,363671} is not 7-choosable (canonical family with an explicit completion, every minimal hitting set checked), and every family of nine 7-lists has cov >= 363671 by the paper's Thms 2.2, 4.2, 7.3, 7.6 plus full type C/T/S sweeps and integer certificates; needs an independent review to become proved"
-verify = ["verify.py", "verify_types.py"]
+claim = "Reproduction, not new: t_2(7) = 363671 was published first by T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026; v2.0 doi:10.5281/zenodo.25260769), which proves Conjecture 8.1 of arXiv:2612.00371 for every l >= 6 (literature recheck 2026-12-19; unrefereed, not checked here). Our independent check: K_{9,363671} is not 7-choosable (canonical family with an explicit completion, every minimal hitting set checked), and every family of nine 7-lists has cov >= 363671 by the paper's Thms 2.2, 4.2, 7.3, 7.6 plus full type C/T/S sweeps and integer certificates; exactly three families attain it up to isomorphism (F_0, (0,1,0),(1,1,0)^6 and (0,0,0),(1,1,0)^6; all three 363671-list assignments checked), so the extremal family is not unique at l = 7. Correia's abstract mentions a classification of left families for Problem 8.4 of arXiv:2612.00371; its PDF was not read, so this count may reproduce it. Second methods: a block DP for every type C weight (no eq. (18)) and a brute-force check of all 7^9 small-side colourings for each extremal assignment (independent/allcolourings.c, local run); needs an independent review to become proved"
+verify = ["verify.py", "verify_types.py", "verify_dp.py", "verify_extremal.py"]
 
 [problems.constant_weight_codes]
 title = "Constant-weight codes: new lower bounds in Brouwer's table"

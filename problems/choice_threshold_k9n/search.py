@@ -39,6 +39,7 @@ import gzip
 import itertools
 import json
 import math
+import sys
 from fractions import Fraction
 from pathlib import Path
 
@@ -360,6 +361,74 @@ def completion(lists):
     return forced + sorted(extra)
 
 
+def completion_one_off(lists):
+    """Completion of (0,1,0),(1,1,0)^6: A misses block 0 and has an outside colour x instead.
+
+    Its MHS of size 8 are of two kinds. (I) {a_i, d_i} (i = 1..6) plus a non-centre colour of
+    every other block: 6 * 6 * 5^5 sets; dropping the block-0 colour leaves 6 * 5^5 7-sets, each
+    in 6 of them. (II) x plus a transversal of the seven blocks with no A-colour and at least
+    one D-colour: 7 * 6^6 - 6 * 5^6 sets. Drop the block-0 colour when blocks 1..6 already hold a
+    D-colour (6^6 - 5^6 7-sets, each in 7 MHS); otherwise the transversal is d_0 plus non-centre
+    colours of blocks 1..6, and dropping the block-1 colour leaves 5^5 7-sets, each in 5 MHS."""
+    a, d = set(lists[0]), set(lists[1])
+    blocks = [set(x) for x in lists[2:]]
+    (x,) = a - set().union(*blocks)
+    cen_a = {i: min(a & b) for i, b in enumerate(blocks) if a & b}
+    cen_d = {i: min(d & b) for i, b in enumerate(blocks)}
+    assert sorted(cen_a) == list(range(1, L))
+    other = [sorted(b - a - d) for b in blocks]
+    forced = sorted(sorted(t) for t in mhs(lists) if len(t) == L)
+    extra = []
+    for i in range(1, L):
+        rest = [h for h in range(1, L) if h != i]
+        for xs in itertools.product(*(other[h] for h in rest)):
+            extra.append(sorted([cen_a[i], cen_d[i], *xs]))
+    for xs in itertools.product(*([cen_d[h]] + other[h] for h in range(1, L))):
+        if any(c in d for c in xs):
+            extra.append(sorted([x, *xs]))
+    for xs in itertools.product(*(other[h] for h in range(2, L))):
+        extra.append(sorted([x, cen_d[0], *xs]))
+    return forced + sorted(extra)
+
+
+def completion_isolated(lists):
+    """Completion of (0,0,0),(1,1,0)^6: one block B is isolated, so every MHS is T + {b} with b
+    in B and T an MHS of the other eight lists. Take T + {b} when |T| = 6, T itself when
+    |T| = 7, and when |T| = 8 (a non-centre transversal of the six other blocks plus the two
+    outside colours) drop the colour of one fixed block, covering a line of 5 such T at once."""
+    iso = [i for i, x in enumerate(lists)
+           if all(not set(x) & set(y) for k, y in enumerate(lists) if k != i)]
+    core = [x for i, x in enumerate(lists) if i != iso[0]]
+    block = lists[iso[0]]
+    rest = [x for x in core if sum(bool(set(x) & set(y)) for y in core) == 3]  # blocks meet A, D, self
+    hs = mhs(core)
+    out = [sorted(t | {b}) for t in hs if len(t) == L - 1 for b in block]
+    out += [sorted(t) for t in hs if len(t) == L]
+    out += sorted({tuple(sorted(t - set(rest[0]))) for t in hs if len(t) == L + 1})
+    assert all(len(t) in (L - 1, L, L + 1) for t in hs)
+    return sorted(list(x) for x in out)
+
+
+def extremal() -> int:
+    """Write extremal.json.gz: a 363671-list completion for each certified type C family whose
+    certified bound is exactly 363671, other than F_0 (in assignment.json.gz)."""
+    with gzip.open(HERE / "certificates.json.gz", "rt") as f:
+        certs = json.load(f)["families"]
+    out = []
+    for c in certs:
+        if c["bound"] != TARGET or all(list(x) == [1, 1, 0] for x in c["trip"]):
+            continue
+        fam = c["lists"]
+        isolated = any(list(x) == [0, 0, 0] for x in c["trip"])
+        large = completion_isolated(fam) if isolated else completion_one_off(fam)
+        print(f"  {c['trip']} j={c['j']}: h7 = {c['h7']}, completion with {len(large)} lists")
+        assert len(large) == TARGET and len({tuple(x) for x in large}) == TARGET
+        out.append({"trip": c["trip"], "j": c["j"], "small_side": fam, "large_side": large})
+    with gzip.open(HERE / "extremal.json.gz", "wt") as f:
+        json.dump({"target": TARGET, "families": out}, f, separators=(",", ":"))
+    return 0
+
+
 def main() -> int:
     cfgs = list(configs_c())
     surv = [(t, j, w) for t, j in cfgs if (w := weight_c(t, j)) < TARGET * L * L]
@@ -398,4 +467,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(extremal() if sys.argv[1:] == ["extremal"] else main())
