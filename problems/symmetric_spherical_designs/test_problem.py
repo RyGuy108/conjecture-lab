@@ -22,6 +22,7 @@ EXPECTED = {
     ("T", 32): 540,
     ("T", 36): 684,
     ("T", 38): 756,
+    ("T", 42): 924,
     ("O", 40): 840,
     ("O", 44): 1008,
     ("I", 29): 432,
@@ -87,3 +88,19 @@ def test_sphere_means_agree() -> None:
                 q = verify.pmul(q, verify.ppow(gens[r], e[r]))
             ref[e] = verify.sphere_mean(q) * (-1) ** e[2]
         assert dict(zip(search.exps(g, t), search.means(g, t))) == ref
+
+
+def test_harmonic_residual_vanishes_on_a_certificate() -> None:
+    # search_harmonic.py's Weyl sums: zero (to rounding) on the proved 20-design, not at t = 21
+    from problems.symmetric_spherical_designs import search_harmonic as H
+
+    c = json.loads((HERE / "certificates" / "T20.json").read_text())
+    X = [n / 2 ** c["den_log2"] for n in c["uv_num"]]
+    import numpy as np
+
+    M = search.matrices("T")
+    r20, J = H.residual(np.array(X), 20, M)
+    assert float(np.abs(r20).max()) < 1e-9
+    assert np.linalg.matrix_rank(J) == len(X)
+    r21, _ = H.residual(np.array(X), 21, M)
+    assert float(np.abs(r21).max()) > 1e-3

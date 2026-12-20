@@ -36,6 +36,12 @@ vertices, N = 60k + 12. The icosahedral cases use exact arithmetic in Q(sqrt 5).
   2026" (survey, Xu-Xu, Chen-Frommer-Lang; arXiv:2607.15386 is about design curves, not point
   sets). The searches recorded in `tetrahedral_spherical_designs/STATEMENT.md` (2026-12-17)
   also cover these sizes.
+  2026-12-20 refresh: alphaXiv "Rigorous computer-assisted existence proofs of spherical
+  t-designs on S^2 with about t^2/2 points (symmetric designs, Krawczyk, interval Newton)";
+  web "rigorous proof spherical t-designs S^2 interval arithmetic N = t^2/2 points certified
+  2025 2026" and "dmytrozahor spherical-designs-certified". Nothing new at these sizes; the
+  survey arXiv:2601.11963 (v2, 2 Oct 2026, section 2.3, read 2026-12-20) lists interval
+  proofs only with N = (t+1)^2 (t <= 100, Chen-Frommer-Lang; up to 160 in later work).
 - **Sources (opened unless said otherwise):**
   - Gräf, table of spherical designs on S^2 (TU Chemnitz), read 2026-12-18: the sizes and
     group labels in the table above (numerical designs). The point files could not be
@@ -58,7 +64,7 @@ vertices, N = 60k + 12. The icosahedral cases use exact arithmetic in Q(sqrt 5).
 - **What is known:** at the sizes in the table only numerical designs were known (Gräf;
   Hardin-Sloane up to t = 21; Womersley); the smallest proved sizes are in the last row.
 - **Verdict:** open at these sizes as far as these searches found. This problem adds proofs
-  for t = 15, 20, 22, 24, 26, 28, 30, 32, 36, 40, 44 (new, if nothing was missed). Not
+  for every size in the table (new, if nothing was missed). Not
   checked: journals not indexed by alphaXiv or the web search, and Gräf's own papers for any
   verification remark. Nothing here shows the sizes are minimal.
 
