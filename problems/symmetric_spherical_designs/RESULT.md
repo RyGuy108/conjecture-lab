@@ -14,9 +14,9 @@ icosahedron vertices (N = 60k + 12, k = 7 and 10); the others are orbits of the 
 octahedral group O (N = 24k). Certificates: `certificates/<G><t>.json`.
 
 Beyond the table (added 2026-12-20): T-symmetric t-designs exist with N = 1104, 1200, 1248,
-1296, 1404, 1452, 1512, 1620, 1680, 1740, 1860 points for t = 46, 48, 49, 50, 52, 53, 54, 56,
-57, 58, 60 (k = 92 to 155 T-orbits). The smallest proved size found for these t is
-(t+1)^2 = 2209 to 3721, so these about halve it. t = 49, 53 and 57 are odd degrees. Jacobian condition numbers in the harmonic basis are 400 to
+1296, 1404, 1452, 1512 points for t = 46, 48, 49, 50, 52, 53, 54 (k = 92 to 126 T-orbits).
+The smallest proved size found for these t is (t+1)^2 = 2209 to 3025, so these about halve
+it. t = 49 and 53 are odd degrees. Jacobian condition numbers in the harmonic basis are 400 to
 1700.
 
 t = 29 is an odd degree: 432 points against 438 proved before. The 612-point 34-design is
@@ -39,10 +39,10 @@ step and Krawczyk test then pass. Nothing about minimality.
   icosahedral ones: vertices left out, a moved point, I data labelled O).
 - `uv run python problems/symmetric_spherical_designs/search_harmonic.py T 42 4 3` reproduces
   `certificates/T42.json` (start 0, about 70 s; see `sessions/2026-12-20-t42-harmonic-basis.md`).
-- t = 46 to 60: `uv run python problems/symmetric_spherical_designs/search_harmonic.py T t 8 S`
+- t = 46 to 54: `uv run python problems/symmetric_spherical_designs/search_harmonic.py T t 8 S`
   with seed S = 1000 + t (first passing start: 3 for t = 46, 0 for 48 and 49, 1 for 50, 52
-  and 54, 2 for 53, 0 for 56 and 57, 1 for 58, 4 for 60; each start 10 s to 3 min,
-  search-side Krawczyk 2 to 13 min). verify.py takes 34 s (t = 46) to 89 s (t = 60) each.
+  and 54, 2 for 53; each start 10 s to 3 min, search-side Krawczyk 2 to 4 min).
+  verify.py takes 34 s (t = 46) to 74 s (t = 54) each.
 - search.py ran its own Krawczyk test (mpmath.iv, 400 bits, box 2^-90 in stereographic
   coordinates) before writing each certificate.
 - verify.py also accepts the six T certificates of PR #58 (checked by hand in this session),
@@ -67,8 +67,9 @@ None yet. Status stays `partial` until the other account (or Ryan) reviews.
 - t = 42 in the invariant-product basis (2026-12-18): two solutions found by energy
   minimization (residual about 1e-25) but with Jacobian condition number about 1e17; Newton in
   80 digits wandered. Fixed on 2026-12-20 by working in the orthonormal harmonic basis.
-- t = 56 to 60 were held out of PR #89 for CI time and added in a follow-up once PR #89's
-  pytest job finished in 34 of its 60 minutes. O-symmetric starts at t = 46 to 51 failed (8
+- t = 56, 57, 58, 60 (1620, 1680, 1740, 1860 points) were proved the same way and are in
+  `tetrahedral_spherical_designs_high`: one verify.py run over all certificates here would
+  pass the records check's 600 s limit. O-symmetric starts at t = 46 to 51 failed (8
   tries); T works at every t tried.
 - Group counts that would give smaller sizes (e.g. I with 180 points at t = 19, I with 300 at
   t = 24) were not tried; Gräf's table lists none of them, which suggests no real solutions.

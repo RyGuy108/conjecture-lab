@@ -21,18 +21,18 @@ where these are smaller than the smallest size proved so far:
 | group | O | T | O | O | O | T | I | O | T | I | T | T | O | T | O |
 | smallest proved before | 122 | 222 | 266 | 314 | 366 | 422 | 438 | 482 | 546 | 614 | 686 | 762 | 842 | 926 | 1014 |
 
-Added 2026-12-20, beyond Gräf's sizes up to t = 44: for 46 <= t <= 60 the smallest proved size
+Added 2026-12-20, beyond Gräf's sizes up to t = 44: for 46 <= t <= 54 the smallest proved size
 found is (t+1)^2 (interval proofs of Chen, Frommer and Lang and later work, as reported by
 the survey arXiv:2601.11963). Prove that T-symmetric designs exist with N = 12k, where 2k is
 the number of T-invariant products of degree 1..t (the size at which the T-system is square):
 
-| t | 46 | 48 | 49 | 50 | 52 | 53 | 54 | 56 | 57 | 58 | 60 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| N (square T-system) | 1104 | 1200 | 1248 | 1296 | 1404 | 1452 | 1512 | 1620 | 1680 | 1740 | 1860 |
-| smallest proved before, (t+1)^2 | 2209 | 2401 | 2500 | 2601 | 2809 | 2916 | 3025 | 3249 | 3364 | 3481 | 3721 |
+| t | 46 | 48 | 49 | 50 | 52 | 53 | 54 |
+|---|---|---|---|---|---|---|---|
+| N (square T-system) | 1104 | 1200 | 1248 | 1296 | 1404 | 1452 | 1512 |
+| smallest proved before, (t+1)^2 | 2209 | 2401 | 2500 | 2601 | 2809 | 2916 | 3025 |
 
 These N were not compared with Gräf's table for t >= 45 (it lists symmetric sizes up to
-t = 124; its point files could not be downloaded). t = 47, 51, 55 and 59 have no square T-system.
+t = 124; its point files could not be downloaded). t = 47 and 51 have no square T-system.
 
 Each design proved here is a union of k generic orbits of the chiral tetrahedral group T
 (order 12) or the chiral octahedral group O (order 24), N = |G| k, or, for t = 29 and 34,
