@@ -106,7 +106,7 @@ def lm(X: np.ndarray, t: int, M: np.ndarray, maxit: int = 3000):
             lam *= 4
         if f < 1e-22 or lam > 1e10:
             break
-    for _ in range(6):  # Gauss-Newton polish
+    for _ in range(6 if f < 1e-18 else 0):  # Gauss-Newton polish, only near a solution
         r, J = residual(X, t, M)
         X = X + np.linalg.lstsq(J, -r, rcond=None)[0]
     r, J = residual(X, t, M)

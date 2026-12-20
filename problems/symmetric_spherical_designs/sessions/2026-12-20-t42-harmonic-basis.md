@@ -39,3 +39,10 @@ last quarter for checking results and writing the outcome and next question belo
 
 Do T-symmetric designs at about t^2/2 points exist provably for t >= 46, where the smallest
 proved size found is (t+1)^2?
+
+## Follow-up (same day): t = 46 to 58
+
+The next question was tried at once. `search_harmonic.py T t 8 1000+t` found and certified
+T-symmetric designs at t = 46, 48, 49, 50, 52, 53, 54, 56, 57, 58 (N = 12k at the square
+T-system), all passing verify.py (34 to 74 s each). Only t <= 54 is committed, for CI time;
+see RESULT.md. O-symmetric starts at t = 46 to 51 failed. t = 60: numerical solution only.
