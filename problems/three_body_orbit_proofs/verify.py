@@ -805,7 +805,10 @@ def _inv3(m):
 
 
 def _pow10(e: int) -> Fraction:
-    return Fraction(10**e) if e >= 0 else Fraction(1, 10 ** (-e))
+    if e >= 0:
+        return Fraction(10**e)
+    ne = 0 - e
+    return Fraction(1, 10**ne)
 
 
 def _dec(q: Fraction, up: bool) -> str:
