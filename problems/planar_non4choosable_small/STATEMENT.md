@@ -25,6 +25,11 @@ colouring (N <= 62), or a stated special case: no such graph inside a named cons
   "planar graph not 4-choosable fewer than 63 vertices": the AAAI 2026 paper and the Maple
   `MirzakhaniGraph` page, nothing smaller. OEIS not searched (no sequence indexed by this
   number as far as we know). OpenAlex not searched (its connection had lapsed in this session).
+  Refreshed 2026-12-20: alphaXiv `discover_papers` with keywords "not 4-choosable", "planar
+  graph", "Mirzakhani" (recency first): nothing improving 63. Web search "smallest
+  non-4-choosable planar graph fewer than 63 vertices 2026": the AAAI 2026 paper, Martin's
+  arXiv note, the dynamic survey and Seka's 2026 thesis (below), nothing smaller. OpenAlex
+  again not searched (connection still lapsed).
 - **Sources:**
   - M. Mirzakhani, Bull. Inst. Combin. Appl. 17 (1996) 15-18. Not opened (not online here);
     the structure below is taken from Martin, then reconstructed and checked by verify.py.
@@ -38,6 +43,11 @@ colouring (N <= 62), or a stated special case: no such graph inside a named cons
     every planar graph on at most 26 vertices is 4-choosable.
   - Maple `GraphTheory:-SpecialGraphs:-MirzakhaniGraph` help page, opened 2026-12-18:
     63 vertices, 183 edges (a triangulation), chromatic number 3.
+  - D. Seka, "Enumerating Graphs with respect to their Choosability", diploma thesis, TU Wien,
+    15 May 2026 (repositum.tuwien.at, handle 20.500.12708/228822). Opened 2026-12-20 (first
+    100,000 characters): its chapter 6 is the AAAI 2026 paper; it generates the triangulations
+    with minimum degree 4 with plantri to search for 4-NS-oblivious graphs, and states "We were
+    unable to improve Mirzakhani's 63-vertex graph". No forcing-disk search like ours.
   - The list-colouring survey arXiv:2606.31702 still states 63 as the record (cited by the
     lab's re-evaluation note of 2026-12-18; not re-opened here).
 - **What is known:** 27 <= N <= 63 (lower: Nelsen plus the AAAI 2026 Nullstellensatz result;
