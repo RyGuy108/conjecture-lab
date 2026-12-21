@@ -107,7 +107,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
-| ordered_ramsey_k4_minus_edge | open | B | fm/b-ordered-diamond | 2026-12-21 |
+| ordered_ramsey_k4_minus_edge | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
@@ -143,6 +143,11 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-21, B, ordered_ramsey_k4_minus_edge: released. All six orderings of K4 minus an edge
+  settled with LRAT-checked CaDiCaL proofs: D12 = D34 = 12, D23 = 13, D13 = D24 = 14, D14 = 15
+  (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6 and correcting Overman et al.'s
+  D13 entry; R(D13, D14) >= 15. Next: certify Overman et al.'s off-diagonal table (screen shows
+  (D13, D23) = 14 against their 15); drat-trim not run on the proofs.
 - 2026-12-21, C, mixed_oa_strength3: released. Beat four open 96-run rows of Murray-Nguyen (2006)
   Table 4 via mixed doubling + column merging on OA(48; 3*2^9; 3): OA(96; 3*2^18; 3) (>16),
   OA(96; 4*3*2^11; 3) (>9), OA(96; 6*4*2^10; 3) (>8), OA(96; 4^2*3*2^8; 3) (>7); also read

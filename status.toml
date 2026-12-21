@@ -269,7 +269,9 @@ verify = ["verify.py", "verify_unsat.py"]
 
 [problems.ordered_ramsey_k4_minus_edge]
 title = "Ordered Ramsey numbers of the orderings of K4 minus an edge"
-status = "open"
+status = "partial"
+claim = "R_ord(D12) = R_ord(D34) = 12, R_ord(D23) = 13, R_ord(D13) = R_ord(D24) = 14 and R_ord(D14) = 15, where D<ab> is K_4 minus the edge {a, b} on the ordered vertices 1 < 2 < 3 < 4: this closes the three open K_4^- cells of arXiv:2511.04364 Table 6 ([14,17], [15,16], [13,14]) and checks the uncertified Minisat table of Overman, Alm, Coffey, Langhoff (Australas. J. Combin. 88 (2024)), confirming D12, D34, D23, D24 and D14 and correcting its D13 entry (printed 15; it also contradicts reflection and their Theorem 3.5). Also R_ord(D13, D14) >= 15 (their table prints 14). Lower bounds: explicit colourings checked over all 4-subsets by verify.py. Upper bounds: CaDiCaL 1.7.3 UNSAT on CNFs rebuilt and hashed by verify_unsat.py (colour-swap unit only; D14 at N = 15 split into 64 cubes), 69 text LRAT proofs (2.26 GB, kept outside the repo, SHA-256 in unsat.json) all accepted by this repo's lrat_check.c and check_lrat.py; drat-trim and cake_lpr not run. Not reviewed."
+verify = ["verify.py", "verify_unsat.py"]
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"

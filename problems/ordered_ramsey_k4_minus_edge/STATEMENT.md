@@ -1,42 +1,79 @@
 # Ordered Ramsey numbers of the orderings of K4 minus an edge
 
 - **Field:** math
-- **Source:** <where the statement comes from: paper, problem list, or URL>
+- **Source:** D. Brosch, B. Lidický, S. Miyasaki, D. Puges, "Lower and Upper Bounds for Small
+  Canonical and Ordered Ramsey Numbers", arXiv:2511.04364 (v1, Nov 2025), Table 6, row K_4^-;
+  W. Overman, J. F. Alm, K. Coffey, C. Langhoff, "Some ordered Ramsey numbers of graphs on four
+  vertices", Australas. J. Combin. 88(3) (2024) 266–281 (arXiv:1805.09518), Section 6, Table 1.
 - **Added:** 2026-12-21
 
 ## Statement
 
-<The precise statement. Define every symbol, the domain of each variable, and edge cases
-(for example whether x = y is allowed). The Lean challenge must say exactly this; name it here.>
+For 1 <= a < b <= 4 let D<ab> be the ordered graph on the vertices 1 < 2 < 3 < 4 whose edges
+are all six pairs except {a, b} (an ordering of K_4 minus an edge, the "diamond"). An ordered
+graph H on [4] has a copy in a red/blue colouring of the ordered complete graph K_N (vertices
+1 < ... < N) if there is an increasing map f: [4] -> [N] with {f(p), f(q)} of the same colour
+for every edge {p, q} of H. For ordered graphs H1, H2 the ordered Ramsey number R_ord(H1, H2) is
+the least N such that every red/blue colouring of the ordered K_N has a red copy of H1 or a blue
+copy of H2; R_ord(H) = R_ord(H, H).
+
+Reversing the vertex order maps D12 <-> D34, D13 <-> D24 and fixes D14 and D23, so there are
+four diagonal values up to reflection. Task: determine R_ord(D<ab>) for all six orderings, with
+checkable certificates (explicit colourings for lower bounds, LRAT-certified SAT refutations
+for upper bounds). Off-diagonal values R_ord(D<ab>, D<cd>) are recorded only where noted.
+No Lean challenge.
 
 ## Literature check
 
-<Done before any other work. Replace this text with the four parts below (AGENTS.md,
-"Literature record").>
-
-- **Searches:** <date, where (the places listed in METHOD.md, "Check prior art"), the
-  exact query, and what it found, including searches that found nothing>
-- **Sources:** <authors, title, venue, year, DOI/arXiv id/URL; for each, whether you opened
-  it or are repeating someone else's citation (say whose), and the date you read it>
-- **What is known:** <who proved or disproved what, partial results, the best computational
-  bounds, each with its source>
-- **Verdict:** <open, settled, or partly settled, and what this problem adds: a new result,
-  a reproduction of a known one, or a check of a stated special case>
+- **Searches (2026-12-21):** web search `ordered Ramsey number "K_4^-" OR "K4 minus an edge"
+  ordering exact value 2026` (found arXiv:2511.04364, arXiv:1805.09518 and its AJC version,
+  arXiv:2604.16188, arXiv:2611.08375, and R(K_4-e, K_7) papers on unordered numbers); alphaXiv
+  full-text queries of arXiv:2511.04364 (all tables), arXiv:1805.09518, the AJC 88(3) PDF,
+  arXiv:2604.16188 and arXiv:2611.08375 for K_4^- / diamond orderings; this repo's problems
+  (grep for K4^-, diamond: only hypergraph_ramsey_k4e_k5, unrelated) and the claims board
+  (`conjecture-lab claims`: no branch on it).
+- **Sources (all opened 2026-12-21):**
+  - Overman, Alm, Coffey, Langhoff, AJC 88(3) (2024) 266–281 (arXiv:1805.09518v2). Hand upper
+    bounds 17 (ordering A), 15 (ordering B) and 14 (ordering C, Theorem 3.5, whose proof uses
+    the pattern with the edge {1, 3} missing). Section 6 (Minisat, no certificates) gives
+    Table 1 of r_<(K_4 - e, K_4 - e) by missing edge: diagonal 1-2: 12, 1-3: 15, 1-4: 15,
+    2-3: 13, 2-4: 14, 3-4: 12, and off-diagonal values, e.g. (1-3, 1-4): 14. The diagonal
+    entries 1-3 (15) and 2-4 (14) contradict the reflection symmetry D13 <-> D24, and the
+    entry 1-3 = 15 also contradicts their own Theorem 3.5 and the sentence after it ("14 is
+    indeed the correct Ramsey number").
+  - Brosch, Lidický, Miyasaki, Puges, arXiv:2511.04364 v1 (6 Nov 2025). Abstract: they
+    determine R_ord(G) "for all graphs G on up to four vertices except K_4^-". Table 6, row
+    K_4^-: 12, [14, 17], [15, 16], [13, 14] (lower bounds from [8] and Overman et al., upper
+    bounds from ordered flag algebras). So they treat three of the four classes as open.
+  - Bašić, Damnjanović, Stevanović, Stošić, arXiv:2604.16188 (Apr 2026) and Kucheriya, Petr,
+    Yan, arXiv:2611.08375 (Nov 2026): SAT and proofs for paths, cycles, stars, cliques,
+    nested matchings; nothing on K_4^-.
+- **What is known:** R_ord(D12) = R_ord(D34) = 12 (Overman et al., consistent everywhere).
+  For the other classes the published record is the Brosch et al. table: D13/D24 in [14, 17],
+  D14 in [15, 16], D23 in [13, 14]; Overman et al.'s uncertified SAT table claims 15/14, 15
+  and 13, with the 15/14 pair inconsistent.
+- **Verdict:** partly settled in print without certificates. This problem gives certified
+  values for all six orderings: a reproduction for D12, D34 and D23 (agreeing with Overman et
+  al.), a correction for D13 (the printed 15 is wrong; the value is 14, matching their 2-4
+  entry and their Theorem 3.5), and the first certified value for D14 (agreeing with their
+  printed 15). It closes the three open K_4^- cells of arXiv:2511.04364 Table 6. It also
+  records one off-diagonal colouring that contradicts a printed off-diagonal value.
 
 ## Target screen
 
-<Fill in before the first session. Replace this text with the four parts below (METHOD.md,
-"Screen the target"). Any size of target is fine, including a special case or an obscure
-variant, as long as the scope is stated honestly.>
-
-- **Why this target:** <what makes it worth doing: a named conjecture, a special case or
-  variant, a finite case, a reproduction for practice; say which>
-- **Best known and the gap:** <the strongest prior result and exactly what it leaves open>
-- **What would count:** <a full resolution, and the partial results that would still be
-  worth recording, each stated precisely>
-- **First attack:** <one concrete approach, and why it might work here>
+- **Why this target:** the only row of Table 6 of a recent paper left open, with a short and
+  inconsistent prior record; a small, SAT-sized obscure case.
+- **Best known and the gap:** [14, 17], [15, 16], [13, 14] (Brosch et al.); uncertified point
+  values (Overman et al.).
+- **What would count:** exact values with explicit colourings (verify.py) and LRAT-checked
+  refutations (verify_unsat.py plus two independent LRAT checkers); partial: any single cell.
+- **First attack:** direct CNF (one variable per edge, two clauses per 4-subset, colour-swap
+  unit) with CaDiCaL; cube-and-conquer on a few edges if a case is slow.
 
 ## Plan
 
-<The approach: search space and encoding, what a counterexample would look like, how
-verify.py will re-check a result independently, and what Lean can check.>
+search.py builds the CNFs, finds the lower-bound colourings with CaDiCaL (python-sat) and
+writes result.json and the cube CNFs. verify.py re-checks each colouring over all 4-subsets
+with separate code. verify_unsat.py rebuilds every refuted CNF with its own code and checks its
+SHA-256 against unsat.json; the LRAT proofs are made by the CaDiCaL binary and checked outside
+CI by lrat_check.c and check_lrat.py (copied from problems/ordered_ramsey_five_vertex).
