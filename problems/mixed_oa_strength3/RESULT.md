@@ -4,53 +4,71 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-An OA(80; 5 · 2^11; 3) exists: one five-level factor and 11 two-level factors in 80 runs,
+An OA(80; 5 · 2^12; 3) exists: one five-level factor and 12 two-level factors in 80 runs,
 strength 3. The published best is 10 two-level factors (Pang, Wang, Lin and Liu, Ann.
-Statist. 49(5), 2021), so the open range for this row moves from 11..15 to 12..15. The array
-is the second entry of `result.json` (80 rows, 12 columns, first column the five-level
-factor); it is the expansion of the five signed 16-run regular blocks in the second entry of
+Statist. 49(5), 2021), so the open range for this row moves from 11..15 to 13..15. The array
+is the third entry of `result.json` (80 rows, 13 columns, first column the five-level
+factor); it is the expansion of the five signed 16-run regular blocks in the third entry of
 `blocks.json`:
 
 | block (level of the 5-level factor) | column vectors v in F_2^4 (as integers) and signs |
 |---|---|
-| 0 | 5+ 6+ 7+ 8+ 9+ 10+ 11+ 12+ 13+ 14+ 15+ |
-| 1 | 14+ 3− 9− 8+ 6− 7− 12+ 4− 13− 2− 1+ |
-| 2 | 1− 12+ 5− 2− 3+ 11− 4+ 13+ 8− 6+ 10− |
-| 3 | 2+ 5− 10+ 9− 3− 13− 8− 1+ 7+ 12− 14− |
-| 4 | 12+ 9+ 14+ 6+ 8− 2− 11− 5+ 10− 13− 1+ |
+| 0 | 5+ 6+ 7+ 8+ 9+ 10+ 11+ 12+ 13+ 14+ 15+ 4+ |
+| 1 | 14+ 3− 9− 8+ 6− 7− 12+ 4− 13− 2− 1+ 11− |
+| 2 | 1− 12+ 5− 2− 3+ 11− 4+ 13+ 8− 6+ 10− 15+ |
+| 3 | 2+ 5− 10+ 9− 3− 13− 8− 1+ 7+ 12− 14− 6− |
+| 4 | 12+ 9+ 14+ 6+ 8− 2− 11− 5+ 10− 13− 1+ 15− |
 
 Row u (0..15) of block b has two-level entry <u, v> + (1 if the sign is − else 0) mod 2 in
-each column. Within each block the 11 vectors are distinct, so each block is an
-OA(16; 2^11; 2); for three two-level columns whose vectors sum to 0 in some block, the signed
-occurrences cancel across the five blocks, which is exactly strength 3.
+each column. Within each block the 12 vectors are distinct, so each block is an
+OA(16; 2^12; 2); for three two-level columns whose vectors sum to 0 in some block, the signed
+occurrences cancel across the five blocks, which is exactly strength 3. Block 0 misses the
+line {1, 2, 3} of PG(3, 2); the 80 rows are distinct and 195 of the 495 sets of four
+two-level columns are unbalanced, so the strength is exactly 3.
+
+The first eleven columns are the earlier OA(80; 5 · 2^11; 3) of this repo (second entry,
+kept): the twelfth column was found by an exhaustive search over the 8^5 choices of one
+unused vector and one sign per block (`tabu/extend.py`); exactly two choices work, and they
+differ only by complementing the new column, so up to that they are one extension. Neither
+extends to 13 columns (exhaustive, checked in `test_problem.py`).
 
 The earlier best known value, OA(80; 5 · 2^10; 3), is also reproduced (first entry of
 `result.json`, flagged `"reproduction": true`).
 
-Not claimed: anything about 12 or more two-level factors at 80 runs, or about the 96- and
+Not claimed: anything about 13 or more two-level factors at 80 runs, or about the 96- and
 72-run rows.
 
 ## How it was checked
 
 - `uv run python problems/mixed_oa_strength3/verify.py problems/mixed_oa_strength3/result.json`
   takes nothing from `search.py`: it reads each explicit array, checks shape and symbol
-  ranges, and counts every 3-subset of columns with `collections.Counter` (220 triples for the
-  12-column array), requiring each level combination to appear exactly N / (product of levels)
-  times, and that 11 > best_known = 10. Output: `ok: OA(80; 5*2^10; 3) (reproduction)` and
-  `ok: OA(80; 5*2^11; 3)`, exit 0.
+  ranges, and counts every 3-subset of columns with `collections.Counter` (286 triples for the
+  13-column array), requiring each level combination to appear exactly N / (product of levels)
+  times, and that 12 > best_known = 10. Output: `ok: OA(80; 5*2^10; 3) (reproduction)`,
+  `ok: OA(80; 5*2^11; 3)` and `ok: OA(80; 5*2^12; 3)`, exit 0.
 - Two more checks outside the repo, written separately, agreed: a pure-Python brute-force
   strength checker, and a NumPy check with `np.unique` over every column triple (it also
   found 80 distinct rows, 12 distinct columns, and that 160 of the 495 column 4-sets are not
   balanced, so the array has strength exactly 3).
-- Controls: `controls/verify/good/oa80_5_2x11.json` passes; the near misses
-  `a11_one_bit_flipped`, `a11_column_negated_in_one_block` (still strength 2, fails strength
-  3), `a11_block_label_swapped` and `a11_best_known_claimed_11` all exit 1, as do the eleven
-  earlier bad controls.
-- `uv run pytest -q problems/mixed_oa_strength3` (66 tests) checks that `result.json` is
-  exactly what `search.py record` rebuilds from `blocks.json`, that verify.py agrees with the
-  block criterion on 60 random inputs, and that the only non-reproduction entry is
-  (80 runs, 11 two-level factors, best known 10).
-- Search: `uv run --with python-sat python problems/mixed_oa_strength3/search.py sat 5 4 11
+- Controls: `controls/verify/good/oa80_5_2x11.json` and `oa80_5_2x12.json` pass; the near
+  misses `a12_one_bit_flipped`, `a12_new_column_negated_in_block0` (still strength 2, fails
+  strength 3), `a12_new_column_wrong_vector` (block 0's new column read as <u, 2>),
+  `a12_best_known_claimed_12`, `a11_one_bit_flipped`, `a11_column_negated_in_one_block`,
+  `a11_block_label_swapped` and `a11_best_known_claimed_11` all exit 1, as do the eleven
+  earlier bad controls (`make_controls.py` rebuilds them all).
+- The 12-column array was also checked directly in Python on 2026-12-21: verify.check_entry
+  on the expansion returned no error, all 80 rows distinct, 195 of 495 two-level 4-sets
+  unbalanced.
+- `PYTHONPATH=src python3 -m pytest -q problems/mixed_oa_strength3` (67 tests, 2 SAT tests
+  skipped without python-sat) checks that `result.json` is exactly what `search.py record`
+  rebuilds from `blocks.json`, that verify.py agrees with the block criterion on 60 random
+  inputs, that the non-reproduction entries are (80, 11, best 10) and (80, 12, best 10), and
+  that `tabu/extend.py` finds exactly two one-column extensions of the 11-column entry, the
+  12-column entry among them, and none of size 13.
+- Search for a = 12: `python3 problems/mixed_oa_strength3/tabu/extend.py
+  problems/mixed_oa_strength3/blocks.json 1 2` (pure Python, about 30 s): "a = 12: 2
+  extensions", then "a = 13: 0 extensions". The search for a = 11 is below.
+- Search for a = 11: `uv run --with python-sat python problems/mixed_oa_strength3/search.py sat 5 4 11
   --fix 5,6,7,8,9,10,11,12,13,14,15` (python-sat 1.9.dev27, CaDiCaL 1.9.5) returned the
   blocks after about 77 minutes on one core. Block 0's point set is fixed to the complement
   of {1, 2, 3, 4} (a 4-set of PG(3, 2) containing a line), one of the three GL(4, 2) types of
@@ -76,3 +94,23 @@ None yet. The status is `partial`, which needs no review receipt; a reviewer re-
   the complement of {1,2,3,4} and, separately, of {1,2,4,7} ran about 40 minutes each with no
   answer; the third orbit type ({1,2,4,8}) and a = 12 local search (5 minutes, no zero) were
   not pursued further. Undecided, not UNSAT.
+- 2026-12-21 (session `nonregular-blocks`, all runs under `nice -n 10`, one process; about
+  37 minutes of search in total):
+  - `tabu/tabu.c` (tabu search over pool designs, column choices and signs; pools from
+    `tabu/gen_pool.py`: 400 random greedy OA(16; 2^15; 2) and all their renormalisations fell into 4 classes by a
+    J3/J4 invariant): reproduces a = 10 at 80 runs in about 4 s
+    with regular blocks only, but with the mixed pool (non-regular 16-run blocks, J3 = ±8)
+    found no a = 10 in 60 s, no a = 11 (regular) in 120 s, and no a = 12 (regular) in 240 s
+    (best cost 64). Random a = 10 solutions (about 20) never extended to 11.
+  - `tabu/lns.c` (delete r columns of a solution, re-extend exhaustively, queue every
+    solution of the same size): from the 12-column array, r = 2, 3, 4 met no other
+    12-column solution (up to column order and complementation) and no 13; r = 5 met 144
+    other 12-column solutions in 240 s, none extending to 13; r = 4 from 25 of those (300 s):
+    no 13. So OA(80; 5 · 2^13; 3) is undecided, not ruled out, even for regular blocks.
+  - 96 runs, 3 · 2^17, regular 32-run blocks: `lns` from three copies of the 16 odd-weight
+    vectors of F_2^5 (the known a = 16), r = 1 (180 s, 154 solutions explored, 77110 queued)
+    and r = 2 (80 s): no 17. (A first run of `lns` printed a 17-column "solution" that
+    verify.py rejected; it came from a state-sharing bug in the recursion, fixed before the
+    runs above; every queued solution is now re-checked triple by triple.)
+  - 72 runs, 3 · 2^13: not searched this session (the 24-run pool held only the Paley and
+    H2 x Paley(12) classes).

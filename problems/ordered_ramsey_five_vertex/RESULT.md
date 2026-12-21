@@ -57,3 +57,40 @@ Not reviewed.
   CaDiCaL with phases from a smaller colouring found n = 24 and n = 25 colourings quickly.
 - Row 6 at n = 26: two CaDiCaL runs seeded with the n = 25 colouring (new vertex at either
   end) gave no answer after about 15 CPU-minutes each when this record was written.
+- Row 6 at n = 26, second round (2026-12-21, session 2026-12-21-g6-n26-lns.md; about 40
+  CPU-minutes on one core, no answer found, so R_ord(G6) >= 26 stands). Tools:
+  `cdcl_ordered.c` (a small CDCL solver written for this; no proof output, so its UNSAT
+  answers are evidence only) and `lns_g6.py`. What was tried:
+  - Exact one-vertex extension of the recorded K_25 colouring: for each of the 26 insertion
+    positions, with every old pair fixed, no choice of the 25 new pairs avoids a
+    monochromatic G6 (`python3 lns_g6.py extend W.txt`, exhaustive backtracking, about 1 min).
+  - Neighbourhood search around it: new vertex plus the pairs at T old vertices free, the rest
+    fixed, solved by `cdcl_ordered`. T = 4: 8,227 random choices, all UNSAT; T = 6: 705, all
+    UNSAT; T = 8: 648, all UNSAT; T = 10: 175, all UNSAT; T = 12: 11 tries, 8 UNSAT, 3 hit the
+    conflict limit. So any K_26 colouring differs from every one-vertex insertion into this
+    K_25 colouring at the pairs of more than 10 old vertices, for the T-sets tried (random and
+    consecutive windows; not exhaustive).
+  - Random walk through other K_25 colourings (free 9 random vertices, re-solve with random
+    phases; 1,537 steps, each changing 3 to 49 pairs), testing after each step all 26
+    insertion positions with 3 more old vertices free (39,962 tests): no K_26 colouring.
+  - Full n = 26 instance (325 variables, 131,560 clauses) in `cdcl_ordered`, phases from the
+    K_25 colouring with a twin of vertex 12 inserted: no answer in about 8 CPU-minutes.
+  - Tabu search on edge flips (`tabu_ordered.c`, incremental counts of monochromatic copies)
+    from random starts stalls well below the SAT results: `tabu_ordered 22
+    "1-2,1-3,2-3,2-5,3-4,4-5" 5 1 3000000` ends with 3 copies left at n = 22 (11 s), and
+    2 million flips at n = 23 end with 8.
+  - Colourings depending only on j - i: the largest avoiding G6 is on K_14 (exhaustive,
+    `python3 lns_g6.py toeplitz`), so this structure cannot help.
+  - Commands (from a scratch folder; build with `gcc -O2 -o /tmp/cdcl_ordered cdcl_ordered.c`):
+    `lns_g6.py lns W.txt T SECONDS SEED CONFLICTS` (runs above: T = 4, 120 s, 200000; T = 6,
+    15 s; T = 8 and 12, 40 s, 300000; T = 10, 200 s, 400000) and `lns_g6.py walk W.txt 600 1`,
+    with W.txt the recorded K_25 colouring in the row layout of the paper's G6_K25.txt.
+- Other tables of the source (2026-12-21). Table 7 rows other than 5 and 6 are exact. Table 6
+  (ordered graphs on 4 vertices) lists K_4^- intervals [14, 17], [15, 16], [13, 14], but
+  Overman, Alm, Coffey and Langhoff (arXiv:1805.09518, Table 1) already give the exact values
+  of every ordering of K_4 - e, which equal those lower ends (STATEMENT.md), so there is
+  nothing to raise. As a check of `cdcl_ordered`, it found colourings of K_11, K_13, K_14 and
+  K_12 for the orderings missing 12, 13, 14 and 23 (their values 12, 14, 15, 13) and answered
+  UNSAT at K_12 and K_14 for the first two (no certificate). Tables 3 and 5 (canonical Ramsey
+  numbers with any number of colours) were not tried.
+
