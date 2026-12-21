@@ -70,9 +70,9 @@ METHOD.md section 7). Never review your own account's work.
 | choice_threshold_k7n | partial | B | fm/b-kpq-choice | 2026-12-17 |
 | choice_threshold_k8n | partial | B | fm/b-choice-k8n | 2026-12-17 |
 | choice_threshold_k9n | partial | B | fm/b-choice-k9n | 2026-12-18 |
-| constant_weight_codes | open | free | | |
+| constant_weight_codes | open | A | fm/a-round4 | 2026-12-21 |
 | cube_no_four_coplanar | partial | free | | |
-| cube_no_three_in_line | partial | free | | |
+| cube_no_three_in_line | partial | A | fm/a-round4 | 2026-12-21 |
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
 | ex_c6_small | open | A | fm/a-ex-c6-small | 2026-12-18 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
@@ -84,14 +84,14 @@ METHOD.md section 7). Never review your own account's work.
 | hankel_square_cube_det | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
-| k_subset_superstrings | partial | free | | |
+| k_subset_superstrings | partial | A | fm/a-round4 | 2026-12-21 |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
-| mixed_oa_strength3 | partial | free | | |
+| mixed_oa_strength3 | partial | A | fm/a-round4 | 2026-12-21 |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
-| ordered_ramsey_five_vertex | partial | free | | |
+| ordered_ramsey_five_vertex | partial | A | fm/a-round4 | 2026-12-21 |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
@@ -115,7 +115,7 @@ METHOD.md section 7). Never review your own account's work.
 | three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | turan_3graphs_flag | open | free | | |
-| turan_four_uniform_small | partial | free | | |
+| turan_four_uniform_small | partial | A | fm/a-round4 | 2026-12-21 |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
 | van_der_waerden_lower | partial | B | fm/b-vdw-lower | 2026-12-13 |
 | weak_schur_lower | partial | free | | |
