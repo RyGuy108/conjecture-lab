@@ -11,8 +11,8 @@ and optionally "note": str. Words are integers 0 <= w < 2^n, strictly increasing
 For every entry the script checks, with integers only, that the words form an r-identifying
 code of F_2^n: for every x in F_2^n the set I(x) = {w in words : d(x, w) <= r} is nonempty, and
 no two x share the same I(x). It then checks that "table_2010" is the upper bound printed in
-Charon, Cohen, Hudry, Lobstein, Eur. J. Combin. 31 (2010) 491-501, Tables 2-5 (copied below
-by hand from that paper, not from any other file here), and that "relation" says correctly
+Charon, Cohen, Hudry, Lobstein, Eur. J. Combin. 31 (2010) 491-501, Tables 1-5 (copied below
+by hand from that paper, not from any other file here; Table 1 is r = 1), and that "relation" says correctly
 whether the code is "below", "equal" to or "above" that value.
 
 Exit 0 only if every entry passes. This script does not import search.py or any other code
@@ -27,8 +27,11 @@ from pathlib import Path
 
 RECORDED = Path(__file__).with_name("result.json")
 
-# Upper bounds on M_r(n) in Tables 2-5 of Charon-Cohen-Hudry-Lobstein, EJC 31 (2010).
+# Upper bounds on M_r(n) in Tables 1-5 of Charon-Cohen-Hudry-Lobstein, EJC 31 (2010).
+# For r = 1, n = 11 the table has no new value and lists the previous bound 352.
 TABLE_2010: dict[tuple[int, int], int] = {
+    (1, 2): 3, (1, 3): 4, (1, 4): 7, (1, 5): 10, (1, 6): 19, (1, 7): 32, (1, 8): 61,
+    (1, 9): 112, (1, 10): 208, (1, 11): 352, (1, 12): 684,
     (2, 3): 7, (2, 4): 6, (2, 5): 6, (2, 6): 8, (2, 7): 14, (2, 8): 21, (2, 9): 32,
     (2, 10): 57, (2, 11): 100, (2, 12): 177,
     (3, 4): 15, (3, 5): 10, (3, 6): 7, (3, 7): 8, (3, 8): 13, (3, 9): 17, (3, 10): 25,

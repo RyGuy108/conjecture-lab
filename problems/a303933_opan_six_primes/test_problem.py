@@ -21,7 +21,9 @@ def test_verify_accepts_recorded_result() -> None:
 def test_recorded_values() -> None:
     r = json.loads((HERE / "result.json").read_text())
     assert r["six_prime_exponent_cap"]["6"]["count"] == 403420620395
-    assert r["a6_lower_bound"] == 25643213398757
+    assert r["a6_lower_bound"] == 57331229367038
+    assert r["six_prime_v3_at_most_9"] == sum(s["count"] for s in r["six_prime_by_v3"].values())
+    assert all(u["caphit"] == 0 for u in r["uncapped"].values())
     assert r["a6_lower_bound"] < r["published"]["A303933_6_unverified_Liddy_2018"]
 
 

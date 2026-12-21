@@ -44,6 +44,12 @@ No Lean challenge: this is a finite count, checked by programs.
   Trigodil/opan-verify, shu195/odd-weird-sqfree-bound; README of Trigodil/opan-verify read:
   scripts for a MathOverflow question, no counts). DataCite (api.datacite.org) is blocked
   from this session (HTTP 403), so Zenodo/figshare were not searched through it.
+  Refresh (2026-12-21, round 6): web search "odd primitive abundant numbers six distinct
+  prime factors count verified 2026" found the same sources (Liddy–Riedl report, Amato et
+  al. on arXiv and its JNT copy at libra.unine.ch, read: it says the omega = 6 count "was
+  announced in 2018 by Liddy" and gives no value, and does not contain 59687996404445; OEIS
+  A303933; Zelinsky arXiv:2005.12118; Liddy's archive page, now also at
+  sforcey.github.io/sf34/opans0_6.html). No independent check of a(6) found.
 - **Sources:**
   - OEIS A303933, https://oeis.org/A303933 (read 2026-12-21).
   - J. P. Liddy and J. M. Riedl, "An algorithm to determine all odd primitive abundant

@@ -1,0 +1,391 @@
+{
+ "problem": "a063880_primitive_omega",
+ "definition": "F(n) = prod_{p^e || n} sigma(p^e)/(p^e+1); primitive terms of A063880 = powerful n with F(n) = 2",
+ "claim": {
+  "k4_two_exponent_max": 14,
+  "statement": "no powerful n with exactly 4 distinct primes and F(n) = 2 that is odd or has 2 <= v_2(n) <= 14; k = 2: only 108 (v_2 <= 60 or odd); k = 3: none (odd or 2 <= v_2 <= 22); k = 5: none (odd, or 2 <= v_2 <= 6)"
+ },
+ "rerun": [
+  {
+   "k": 2,
+   "odd": true,
+   "two_exponents": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+   ],
+   "solutions": [
+    {
+     "2": 2,
+     "3": 3
+    }
+   ]
+  },
+  {
+   "k": 3,
+   "odd": true,
+   "two_exponents": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "solutions": []
+  },
+  {
+   "k": 4,
+   "odd": true,
+   "two_exponents": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "solutions": []
+  },
+  {
+   "k": 3,
+   "odd": true,
+   "two_exponents": [],
+   "target": "19629743171493/12497237995220",
+   "planted": {
+    "3": 2,
+    "7": 5,
+    "29": 6
+   },
+   "solutions": [
+    {
+     "3": 2,
+     "7": 5,
+     "29": 6
+    }
+   ]
+  },
+  {
+   "k": 4,
+   "odd": false,
+   "two_exponents": [
+    2
+   ],
+   "target": "89054469716348015/47839103486016941",
+   "planted": {
+    "2": 2,
+    "7": 3,
+    "13": 6,
+    "19": 9
+   },
+   "solutions": [
+    {
+     "2": 2,
+     "7": 3,
+     "13": 6,
+     "19": 9
+    }
+   ]
+  }
+ ],
+ "large_runs": [
+  {
+   "k": 4,
+   "two_exponents": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "odd": true,
+   "solutions": [],
+   "nodes": 2917050,
+   "leaf_tests": 0,
+   "refinements": 1205011,
+   "max_prime_tested": 1160598508463,
+   "seconds": 56
+  },
+  {
+   "k": 4,
+   "two_exponents": [
+    12
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 4846593,
+   "leaf_tests": 0,
+   "refinements": 1748719,
+   "max_prime_tested": 27026605491577,
+   "seconds": 92
+  },
+  {
+   "k": 4,
+   "two_exponents": [
+    13
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 15337375,
+   "leaf_tests": 0,
+   "refinements": 6284525,
+   "max_prime_tested": 1457551169881,
+   "seconds": 256
+  },
+  {
+   "k": 4,
+   "two_exponents": [
+    14
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 49515538,
+   "leaf_tests": 0,
+   "refinements": 20146029,
+   "max_prime_tested": 14387237773807,
+   "seconds": 679
+  }
+ ],
+ "other_runs": [
+  {
+   "k": 2,
+   "two_exponents": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+   ],
+   "odd": true,
+   "solutions": [
+    {
+     "2": 2,
+     "3": 3
+    }
+   ],
+   "nodes": 61,
+   "leaf_tests": 0,
+   "refinements": 0,
+   "max_prime_tested": 768614336404564651,
+   "seconds": 1
+  },
+  {
+   "k": 3,
+   "two_exponents": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "odd": true,
+   "solutions": [],
+   "nodes": 707410,
+   "leaf_tests": 0,
+   "refinements": 160338,
+   "max_prime_tested": 390938958961,
+   "seconds": 17
+  },
+  {
+   "k": 5,
+   "two_exponents": [],
+   "odd": true,
+   "solutions": [],
+   "nodes": 65260,
+   "leaf_tests": 0,
+   "refinements": 30513,
+   "max_prime_tested": 10748747,
+   "seconds": 1
+  },
+  {
+   "k": 5,
+   "two_exponents": [
+    2
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 2009,
+   "leaf_tests": 0,
+   "refinements": 891,
+   "max_prime_tested": 156913,
+   "seconds": 1
+  },
+  {
+   "k": 5,
+   "two_exponents": [
+    3
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 66114,
+   "leaf_tests": 0,
+   "refinements": 28670,
+   "max_prime_tested": 592216411,
+   "seconds": 1
+  },
+  {
+   "k": 5,
+   "two_exponents": [
+    4
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 1918424,
+   "leaf_tests": 0,
+   "refinements": 472477,
+   "max_prime_tested": 2836532917321,
+   "seconds": 44
+  },
+  {
+   "k": 5,
+   "two_exponents": [
+    5
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 1392476,
+   "leaf_tests": 0,
+   "refinements": 657061,
+   "max_prime_tested": 107168221067,
+   "seconds": 12
+  },
+  {
+   "k": 5,
+   "two_exponents": [
+    6
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 7605475,
+   "leaf_tests": 0,
+   "refinements": 3251602,
+   "max_prime_tested": 1864537699763,
+   "seconds": 81
+  }
+ ],
+ "tool": "search.py (Python 3.13.18, exact integers), 2026-12-21"
+}
