@@ -126,5 +126,5 @@ No Lean challenge: the claims are finite computations, checked by verify scripts
 - Lower bounds: witnesses.json holds explicit colourings; verify.py checks every k x k
   submatrix directly.
 - Upper bounds: unsat.json records the CNF hash and LRAT proof hash; verify_unsat.py rebuilds
-  the CNF with its own code. The LRAT proofs are checked with this repo's own checker
-  (computational evidence, since drat-trim is not installed here).
+  the CNF with its own code. The LRAT proofs are checked with drat-trim's lrat-check (an
+  established checker; drat_trim_lrat_check.log) and with this repo's own lrat_check.c.

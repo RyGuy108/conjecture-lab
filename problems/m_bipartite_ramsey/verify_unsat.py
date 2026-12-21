@@ -12,9 +12,9 @@ Input: JSON {"unsat": [entry, ...]} (non-empty), each entry
 This script rebuilds, with its own code (not search.py), the DIMACS text of the CNF below and
 requires its variable count, clause count and SHA-256 to equal the record. If the environment
 variable BRM_LRAT_DIR names a folder holding br<m>_<n>_<s><t><encoding>.lrat, it also checks
-that file's size and SHA-256. The proofs are kept outside the repo; RESULT.md says which LRAT
-checker accepted each one (the lrat_checks field). Those checkers are this repo's own code, so
-an entry is computational evidence, not a proof (AGENTS.md).
+that file's size and SHA-256. The proofs are kept outside the repo; the lrat_checks field says
+which LRAT checkers accepted each one: drat-trim's lrat-check (an established checker; see
+drat_trim_lrat_check.log) and this repo's own lrat_check.c. This script does not run a checker.
 
 The CNF. Primary variables v(a, b) = a*n + b + 1 for rows a in [0, m), columns b in [0, n);
 true means edge (a, b) is red. Fresh variables are numbered m*n + 1, m*n + 2, ... in the order

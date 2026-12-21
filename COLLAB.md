@@ -74,7 +74,7 @@ METHOD.md section 7). Never review your own account's work.
 | choice_threshold_k7n | partial | B | fm/b-kpq-choice | 2026-12-17 |
 | choice_threshold_k8n | partial | B | fm/b-choice-k8n | 2026-12-17 |
 | choice_threshold_k9n | partial | B | fm/b-choice-k9n | 2026-12-18 |
-| chromatic_gallai_ramsey_cliques | partial | A | fm/a-lrat-certify | 2026-12-21 |
+| chromatic_gallai_ramsey_cliques | partial | free | | |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
@@ -95,9 +95,9 @@ METHOD.md section 7). Never review your own account's work.
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| m_bipartite_ramsey | partial | A | fm/a-lrat-certify | 2026-12-21 |
+| m_bipartite_ramsey | partial | free | | |
 | matmul_small_formats | open | free | | |
-| mixed_oa_strength3 | partial | A | fm/a-lrat-certify | 2026-12-21 |
+| mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
@@ -112,7 +112,7 @@ METHOD.md section 7). Never review your own account's work.
 | rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ramsey_c4c4k4k4 | partial | A | fm/a-round3-ramsey-c4 | 2026-12-18 |
-| regular_induced_six_lower | partial | A | fm/a-lrat-certify | 2026-12-21 |
+| regular_induced_six_lower | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
@@ -137,6 +137,9 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-21, A, LRAT certification: released m_bipartite_ramsey, chromatic_gallai_ramsey_cliques,
+  regular_induced_six_lower, mixed_oa_strength3. drat-trim lrat-check (commit 2e3b2dc, reinstalled on
+  Ryan's yes) accepted all 392 refutations; claims now cite it. Statuses stay partial (no review).
 - 2026-12-21, A, m_bipartite_ramsey: released. BR_m(K33,K33) = 23 for m = 9..12 and 17 for
   m = 13..16; BR_9(K22,K55) = 25; BR_6, BR_7(K33,K44) = 86, 74 (upper bounds LRAT-checked only by the
   repo's checker, so evidence). Next: drat-trim/cake_lpr on the proofs; Yang-Wu-Deng 2020 unread.

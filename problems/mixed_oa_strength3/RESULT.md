@@ -48,8 +48,10 @@ lines through p, resp. q, other than pq), so the five blocks supply at most 60 <
 Deleting columns keeps blocks regular, so a = 14 and 15 are ruled out too. The script checks the
 finite part by enumerating every 13-subset (and more generally prints the bound
 C(a, 2) <= g · max P(A) for other (g, m)). Independently, CaDiCaL 1.7.3 refutes the symmetry-broken
-CNF for a = 13 (`sat/regular_sat.py`, 214 s), with a text LRAT proof accepted by this repo's own
-LRAT checker (computational evidence; no established checker was run).
+CNF for a = 13 (`sat/regular_sat.py`, 214 s), with a text LRAT proof accepted by drat-trim's
+`lrat-check` (an established checker; `drat_trim_lrat_check.log`) and by this repo's own LRAT
+checker, so the SAT cross-check is also a checked certificate for the a = 13 case, given the
+encoder's symmetry-breaking argument.
 
 The same lemma gives, for OA(96; 3 · 2^a; 3) with three regular 32-run blocks, a <= 23 (the
 general upper bound is 31; the best known is 16), but nothing about the general row.
@@ -107,11 +109,18 @@ general.
   LRAT proof of 1,563,592,976 bytes (SHA-256 52fb9fe2...918adb3, kept outside the repo), accepted
   by `sat/lrat_check.c` (a verbatim copy of problems/ordered_ramsey_alt_paths/lrat_check.c, this
   repo's own checker; `gcc -O2`) in 25 s: `s VERIFIED: empty clause 2760160 derived (46405
-  formula clauses, 2713755 additions, 0 RAT, 2693995 deletions)`. The CNF encodes the block
-  criterion with symmetry breaking (block 0 the complement of {1, 2}, all signs +; blocks 1..4
+  formula clauses, 2713755 additions, 0 RAT, 2693995 deletions)`. On 2026-12-21 the CNF was
+  rebuilt with the command above (same SHA-256, ca3a3af91c85...e95d89c), the proof's full
+  SHA-256 checked (52fb9fe20bc0...918adb3, 1,563,592,976 bytes), and drat-trim's `lrat-check`
+  (github.com/marijnheule/drat-trim, commit 2e3b2dc, built by its Makefile; an established
+  checker) run on both: `nice -n 10 timeout 7200 lrat-check a13.cnf a13.lrat` printed
+  `c VERIFIED` in 31.5 s (`drat_trim_lrat_check.log`). cake_lpr was not run. The CNF encodes the
+  block criterion with symmetry breaking (block 0 the complement of {1, 2}, all signs +; blocks 1..4
   in first-appearance echelon form with unit-vector columns positive; blocks 1..4 in lex order;
-  each step justified in the encoder's docstring), so this is evidence for the same statement as
-  the counting proof, not an independent proof of it.
+  each step justified in the encoder's docstring). The checked certificate shows this CNF is
+  unsatisfiable; that it rules out every regular-block OA(80; 5^1 2^13; 3) rests on the
+  encoder's reductions (reviewed nowhere yet), so it is a second route to the statement of the
+  counting proof, which stays the primary argument.
 - Encoder controls (same encoder, same solver): a = 12 with block 0 the complement of the line
   {1, 2, 3} is SAT in 5 s and the decoded array passes `verify.py` (round 4's encoding needed
   40 minutes per case without an answer); the recorded 12-column array, put in the canonical
