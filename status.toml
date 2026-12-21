@@ -215,6 +215,12 @@ status = "partial"
 claim = "Not a record: R(6,6;4) >= 633, from a PGL(2,631)-invariant 2-colouring of the 4-subsets of PG(1,631) (632 points), verified exactly (verify.py; second check in C; third check from scratch via 2-transitivity), is beaten by K. Hashimoto's R(6,6;4) >= 685 (PSL(2,683) colouring, Zenodo doi:10.5281/zenodo.24462206, Nov 2026), which crosscheck_hashimoto685.c confirms exhaustively; his record also has a 632-point colouring that predates ours. Reproduced, not new: R(6,6;4) >= 601 (PGL(2,599)), R(5,5;4) >= 49 (PGL(2,47)), R(4,5;3) >= 38 (G(37,10) on Z_37). No improvement of R(5,5;4), R(5,6;4) or R(4,5;3) in the invariant families searched (UNSAT without certificates, family-only; RESULT.md)."
 verify = ["verify.py"]
 
+[problems.icosahedral_spherical_designs_odd]
+title = "Rigorous icosahedral spherical t-designs on S^2 at about t^2/2 points for t = 47, 55, 61"
+status = "partial"
+claim = "Spherical t-designs on S^2 exist with 1152, 1572 and 1932 points for t = 47, 55, 61, each k generic orbits of the chiral icosahedral group I plus the 12 icosahedron vertices (N = 60k + 12 at the square I-invariant system), where the smallest proved size found is (t+1)^2 = 2304, 3136, 3844 (survey arXiv:2601.11963, searched 2026-12-20 and 2026-12-21; zbMATH and MathSciNet not searched). Starts from Levenberg-Marquardt on orthonormal harmonic Weyl sums. Proof: a Krawczyk test around dyadic rational points, run by search.py (mpmath.iv) and independently by verify.py (a copy of symmetric_spherical_designs/verify.py: group by closure, Molien and rank check of the invariant basis, exact means in Q(sqrt 5), integer interval arithmetic, no floating point). Nothing about minimality. Not reviewed."
+verify = ["verify.py"]
+
 [problems.k_subset_superstrings]
 title = "Shortest k-subset superstrings (P_k^n-covers): open entries of the Weissenfels-Iurlano-Raidl table"
 status = "partial"
