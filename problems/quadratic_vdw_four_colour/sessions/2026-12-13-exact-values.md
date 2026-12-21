@@ -35,7 +35,7 @@ DSatur backtracking search re-proves every upper bound in about 2 s in total (at
 nodes, for j = 2), so verify.py carries the upper bounds itself
 (`uv run python problems/quadratic_vdw_four_colour/verify.py`). Backtracking and SAT never
 disagreed. CaDiCaL 1.9.5 LRAT proofs for all 15 UNSAT instances were checked by the repo's
-own check_lrat.py as a cross-check (kept under /home/claude/runs/qvdw/lrat/, not committed).
+own check_lrat.py as a cross-check (kept under ~/runs/qvdw/lrat/, not committed).
 Unchecked prior art: github.com/zaprice/polyvdw (2020) could not be opened.
 
 ## Next question

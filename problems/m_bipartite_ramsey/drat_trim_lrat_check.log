@@ -8,7 +8,7 @@
 #   variable count, clause count and SHA-256 equal unsat.json before the check. The rebuilt CNF
 #   was written to a temporary file outside the repo and deleted afterwards.
 # Proof: the CaDiCaL 1.7.3 text LRAT file br<m>_<n>_<s><t><enc>.lrat kept outside the repo
-#   (/home/claude/work/r9_scratch_brm/lrat*/); size and SHA-256 equal unsat.json before the check.
+#   (~/work/r9_scratch_brm/lrat*/); size and SHA-256 equal unsat.json before the check.
 # Command, one core: nice -n 10 timeout 7200 lrat-check BR.cnf BR.lrat
 # Columns: id | CNF SHA-256 | proof bytes | proof SHA-256 | result | lrat-check verification time | wall
 U4_15_23 | 578a5746d7bcb6a57f3719c944b885914bddc989240722f16e2ed63004cf7959 | 10769 | 29686a78a8d21d86f23eb3e822b53bc035a0e3eb649bc6106bf9f5bf2a7af4a1 | c VERIFIED | 0.04 secs | 0.0 s

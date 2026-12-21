@@ -39,13 +39,13 @@ Secondary: note whether any of the 13 BBf(23) holdouts (`sz23_13.txt`) is tracta
   session. Downloaded via raw.githubusercontent.com from int-y1/BBFractran: `README.md`,
   `holdout/README.md`, `holdout/sz22_3.txt`, `holdout/sz23_13.txt`, `holdout/sz24_2117.txt`,
   `holdout/sz24_1096_eqv_2117_unofficial.txt`, `holdout/sz24_2002_hydra_unofficial.txt`,
-  `holdout/champions.txt` into `/home/claude/dl-fractran_bbf24/` (sha256 recorded in
+  `holdout/champions.txt` into `~/dl-fractran_bbf24/` (sha256 recorded in
   RESULT.md). `holdout/sz23_13_unofficial.txt` (linked from the wiki) now returns 404; the
   holdout README says it was renamed to `sz23_13.txt` on 16 Oct 2026. GitHub API access to
   the repo is not enabled in this session, so commit dates were not checked.
   Refresh (2026-12-13, before the status change): re-downloaded `holdout/README.md` and
   `holdout/sz24_2117.txt` (raw.githubusercontent.com) to
-  `/home/claude/dl-fractran_bbf24/refresh-2026-12-13/`. The list sha256 is unchanged
+  `~/dl-fractran_bbf24/refresh-2026-12-13/`. The list sha256 is unchanged
   (9c001dec...), it still has 2117 lines, and P is line 328. The README's newest size-24
   entry is still Nov 6, 2026. Web search `Fractran "14/15, 1/66, 9/2, 121/3, 5/7, 10/11"`
   returned only general Fractran pages (wiki Fractran and Fenrir pages, Wikipedia,

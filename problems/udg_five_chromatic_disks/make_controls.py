@@ -1,6 +1,6 @@
 """Write the verify.py controls (Moser spindle format controls and near misses).
 
-Run: /home/claude/tools-venv/bin/python problems/udg_five_chromatic_disks/make_controls.py
+Run: python3 problems/udg_five_chromatic_disks/make_controls.py
 """
 import sys, json, copy, hashlib
 from pathlib import Path

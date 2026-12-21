@@ -47,7 +47,7 @@ search in about 0.1 s, so 682 is easy to reach; 683 was not reached in any searc
 ## Searches for 683 edges (no example found; evidence only)
 
 All runs on one core of a shared machine (often at about half a core), 2026-12-14; scripts
-in `extra/`, logs under /home/claude/runs/r5-q8-c4/ on that machine (not committed).
+in `extra/`, logs under ~/runs/r5-q8-c4/ on that machine (not committed).
 
 1. **Unrestricted weighted local search** (`c4free_ls.c`, target |R| = 341, i.e. 683 edges):
    10 seeds (1..10) x 120 s wall each (about 160M to 215M steps per seed). Every seed reaches |R| = 342 (682 edges) within about 400,000 steps; at

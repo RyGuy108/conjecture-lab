@@ -6,7 +6,7 @@ K = Q(√3, √5, √11), cuts it to a closed disk, tests 4-colourability with C
 verify.py re-checks.
 
 Run from the repo root (python-sat comes from the tools venv, not the repo env):
-    PY=/home/claude/tools-venv/bin/python
+    PY=python3   # a Python with python-sat; set UDG_RUNS for the scratch directory
     $PY problems/udg_five_chromatic_disks/search.py cut R_NUM R_DEN
     $PY problems/udg_five_chromatic_disks/search.py shrink R_NUM R_DEN OUT.json PROOF.lrat [SEED]
 
@@ -21,12 +21,13 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import random
 import sys
 import time
 from pathlib import Path
 
-RUNS = Path('/home/claude/runs/udg')
+RUNS = Path(os.environ.get('UDG_RUNS', Path.home() / 'runs' / 'udg'))
 
 D = 96
 PRIMES = (3, 5, 11)

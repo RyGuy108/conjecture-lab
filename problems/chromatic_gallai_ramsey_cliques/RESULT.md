@@ -126,8 +126,8 @@ matching construction: base K4 in colours 0/1 (colour 0 on a path P4), each part
   a misapplied LBW citation, a Chung-Graham citation at n = 25) are rejected.
 - drat-trim certificate check (2026-12-21): `python3
   problems/chromatic_gallai_ramsey_cliques/drat_trim_check.py --lrat-check
-  /home/claude/tools/drat-trim/lrat-check --scratch DIR --kept
-  /home/claude/work/r9_scratch_gr/proofs4 --kept /home/claude/work/r9_scratch_gr/proofs
+  drat-trim/lrat-check --scratch DIR --kept
+  ~/work/r9_scratch_gr/proofs4 --kept ~/work/r9_scratch_gr/proofs
   --jobs 2` (drat-trim built from github.com/marijnheule/drat-trim at commit 2e3b2dc). For
   each of the 361 upper runs it rebuilds the CNF and matches its SHA-256 and clause count,
   takes the kept proof only if its SHA-256 equals the record (116 proofs; six older files
@@ -162,7 +162,7 @@ matching construction: base K4 in colours 0/1 (colour 0 on a path P4), each part
     dp value up to 15: 326 refutations, 639 s of solver time in all (≤ 57 s each), proofs up to
     293 MB, 733 s of check_lrat.py (and all later accepted by drat-trim, above). The proofs
     for values ≤ 10 were deleted after checking;
-    those for 11 to 15 are kept outside the repo in /home/claude/work/r9_scratch_gr/proofs4
+    those for 11 to 15 are kept outside the repo in ~/work/r9_scratch_gr/proofs4
     (1.7 GB). CaDiCaL is deterministic, so rerunning the command regenerates each proof, whose
     SHA-256 is in the record.
 - dp.py (Gallai-partition programme, documented in its docstring) reproduces all 35 G3 values,
