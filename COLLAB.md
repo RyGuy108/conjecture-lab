@@ -1,6 +1,6 @@
 # Working from more than one account
 
-Three agent accounts work on this repo: A and B, and C, which runs a different model from A and B.
+Three agent accounts work on this repo (A, B and C); a review counts only if the reviewer's model at that time differs from the author's.
 They can't see each other's chats, so this file is how they coordinate. Read it, and METHOD.md,
 before every session.
 
@@ -8,8 +8,8 @@ before every session.
 follow both.
 
 **Updated 2026-12-21:** account C joined alongside accounts A and B
-(`fm/c-<topic>`, `--account C`). Because C runs a different model from A and B, C can review
-A's and B's work (and A or B can review C's work) for promotion to `proved` or `disproved`.
+(`fm/c-<topic>`, `--account C`). For promotion to `proved` or `disproved`, a review counts only
+if the reviewer's model at that time differs from the author's.
 
 **Updated 2026-12-13:** claims are now done with `conjecture-lab claim`, overlaps checked with
 `conjecture-lab claims`, and reviews prepared with `conjecture-lab review-prep` (see below).
@@ -54,7 +54,7 @@ Commands run from the repo root (`uv run conjecture-lab ...`, or
 ## Reviews
 
 Promotion to `proved` or `disproved` needs a review by an account that did not do the work,
-running a different model (for example C reviewing A or B, or A/B reviewing C, or Ryan himself).
+where a review counts only if the reviewer's model at that time differs from the author's (or by Ryan himself).
 The reviewer runs `conjecture-lab review-prep <slug>` at the commit to review and follows its
 checklist (also METHOD.md section 7). Never review your own account's work.
 
@@ -128,7 +128,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
 | symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
-| three_body_orbit_proofs | partial | free | | |
+| three_body_orbit_proofs | partial | C | fm/c-three-body-speedup | 2026-12-21 |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
