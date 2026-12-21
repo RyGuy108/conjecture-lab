@@ -7,7 +7,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 **Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
 supersede the novelty statements below.
 
-### Round 2026-12-21 (account G): explicit universal cycle for `(18, 4)` (Rudoy's first `k = 4` base case)
+### Round 2026-12-21 (account C): explicit universal cycle for `(18, 4)` (Rudoy's first `k = 4` base case)
 
 Rudoy (Electron. J. Combin. 20(2), 2013, #P18, arXiv:1209.4662) proved that universal cycles
 for the 4-subsets of `[18]` and `[26]` imply universal cycles for all `n >= 18`, `n = 2 mod 8`.
@@ -216,7 +216,7 @@ None yet.
 
 ## Dead ends
 
-- Round 2026-12-21 (account G, `euler_orient.c`, `euler_sat.py`, `sat_ucycle.py`):
+- Round 2026-12-21 (account C, `euler_orient.c`, `euler_sat.py`, `sat_ucycle.py`):
   - **`(26, 4)` (Rudoy's second base case):** `euler_orient.c` with `g = 25+1` (`m = 598, V = 624`;
     seeds 1..6 at `tabu=6+6` for 5M iters, plus tenures `0..35` and a 2-step lookahead variant) and
     with `g = 23+1+1+1` (`m = 650, V = 678`; seeds 1..3 at `tabu=5+5`) repeatedly reached `imb = 2`

@@ -31,7 +31,7 @@ free fall from (x, y) is collision-free, not an equilibrium, and periodic with p
 | selfdual_43 | `sd_80.txt`, self-dual 43 | syzygy at T/4 | as far as checked | 1/100000 |
 | selfdual_47 | `sd_80.txt`, self-dual 47 | syzygy at T/4 | as far as checked | 3/500000000 |
 
-Round 2026-12-21 (account G) added the 10 new orbits (`sol_15`, `sol_17`, `sol_19`, and
+Round 2026-12-21 (account C) added the 10 new orbits (`sol_15`, `sol_17`, `sol_19`, and
 `selfdual_15`, `23`, `24`, `29`, `33`, `43`, `47`), accelerated the exact-integer Taylor
 convolution inner loops in `verify.py` (bringing `selfdual_1` from ~2-4 min down to ~15 s and
 re-verifying all 17 orbits comfortably within the 10-minute budget), and added the `isosceles_12`
@@ -161,7 +161,7 @@ Not reviewed.
 
 ## Dead ends
 
-- (2026-12-21, account G) Additional `sol_80.txt` / `sd_80.txt` seeds tested at 192 bits with
+- (2026-12-21, account C) Additional `sol_80.txt` / `sd_80.txt` seeds tested at 192 bits with
   presets `(order=28, var_order=10, tol=2^-140)` and `(order=28, var_order=12, tol=2^-150)`
   that did not certify there (tighter close encounters / need higher precision or regularization):
   `sol_10`, `sol_12`, `selfdual_14` (`isosceles_12`), `selfdual_44` (`isosceles`), and
