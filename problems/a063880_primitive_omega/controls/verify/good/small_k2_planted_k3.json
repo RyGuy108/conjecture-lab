@@ -1,0 +1,57 @@
+{
+ "claim": {
+  "k4_two_exponent_max": 2
+ },
+ "rerun": [
+  {
+   "k": 2,
+   "odd": true,
+   "two_exponents": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "solutions": [
+    {
+     "2": 2,
+     "3": 3
+    }
+   ]
+  },
+  {
+   "k": 3,
+   "odd": true,
+   "two_exponents": [],
+   "target": "26961/14134",
+   "planted": {
+    "3": 9,
+    "7": 5,
+    "11": 2
+   },
+   "solutions": [
+    {
+     "3": 9,
+     "7": 5,
+     "11": 2
+    }
+   ]
+  }
+ ],
+ "large_runs": [
+  {
+   "k": 4,
+   "odd": true,
+   "two_exponents": [
+    2
+   ],
+   "solutions": [],
+   "nodes": 33
+  }
+ ]
+}

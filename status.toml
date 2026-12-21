@@ -8,6 +8,12 @@ status = "partial"
 claim = "a(29) = 551 and a(35) = 805 (OEIS A013927, Winkler's sorting pairs in bins): explicit solutions with exactly ceil(n(2n-1)/3) moves, Winkler's lower bound, replayed exactly by verify.py. New terms (OEIS and arXiv:2612.11309 list n <= 23, 25, 27, and 2^k + 1). a(24) and a(26), stated open in arXiv:2612.11309, remain open; no solution of the phase-A skeleton exists for even n tried."
 verify = ["verify.py"]
 
+[problems.a063880_primitive_omega]
+title = "OEIS A063880: no other primitive term with few distinct primes"
+status = "partial"
+claim = "Conjecture (OEIS A063880, Eldar 2024; formal-conjectures unique_primitive_108) not settled. Exact exhaustive search, every exponent of an odd prime unbounded: no powerful n with sigma(n) = 2 usigma(n) (equivalently no primitive term) other than 108 with exactly 4 distinct primes that is odd or has 2 <= v_2(n) <= 14; hence any other 4-prime primitive term has v_2 >= 15, all odd primes > 21844 and n > 3.5*10^30. Also none with 3 primes (odd or v_2 <= 22) and none with 5 primes (odd, or 2 <= v_2 <= 6); 108 is the only one with 2 primes (odd or v_2 <= 60). Even k = 4 for 7 <= v_2 <= 14 and even k = 5 are new as far as found; k = 3 and odd k = 4, 5 reproduce unreviewed claims of GitHub Math-Eray/001. verify.py re-runs k <= 3 (v_2 <= 18) and k = 4 (odd, v_2 <= 9) with separate code; larger runs are recorded with node counts, not repeated."
+verify = ["verify.py"]
+
 [problems.a067599_fixed_point]
 title = "A067599: a fixed point of the prime-factorization encoding"
 status = "partial"
@@ -26,6 +32,12 @@ status = "partial"
 claim = "a(n) = sum_{i<=n} (i^2)^((n-i+1)^2) (OEIS A113257) is not a square for 2 <= n <= 10^10 (formal-conjectures OeisA113257.conjecture2 stays open); certified by per-n moduli for n <= 100000 and a periodic sieve over the prime powers 64, 729, 25, 49 and primes 11..131 for n <= 10^10, re-checked by verify.py. No covering congruence found. New range (prior: unreviewed audit, n <= 2500)."
 verify = ["verify.py"]
 
+[problems.a182510_xor_zeros]
+title = "OEIS A182510: zeros and sign balance of a(n) = (a(n-1) XOR n) - a(n-2)"
+status = "partial"
+claim = "a(0)=0, a(1)=1, a(n) = (a(n-1) XOR n) - a(n-2) (OEIS A182510) has no zero for 54 < n <= 5*10^11 (only 0, 6, 11, 23, 36, 42, 48, 54), and pos - neg over 0..m is <= 0 at m = 460828375387, the last such m <= 5*10^11 (D(5*10^11) = 1437), so formal-conjectures OeisA182510.conjecture2 fails at n = 460828375388; both conjectures stay open. One C scan (__int128, states every 10^9); verify.py redoes n <= 10^7 and 10^5-step windows after every checkpoint. Prior range: unreviewed AI note, no zero for n <= 5*10^10; sign data new."
+verify = ["verify.py"]
+
 [problems.a245211_divisor_moments]
 title = "Fixed points of sums of d*tau(d) over proper divisors (A245211, A245212), finite check"
 status = "partial"
@@ -35,7 +47,7 @@ verify = ["verify.py"]
 [problems.a303933_opan_six_primes]
 title = "OEIS A303933: odd primitive abundant numbers with 6 distinct prime factors"
 status = "partial"
-claim = "a(6) not settled. Exact counts of odd primitive abundant numbers with 6 distinct prime factors and every exponent <= E: 14172, 44129480, 675601771, 4710298166, 35174945279, 403420620395 for E = 1..6 (E >= 2: no published count found), and the lower bound a(6) >= 25643213398757 (exact count of a subset of the E <= 8 class); Liddy's unverified 59687996404445 is not contradicted. Reproductions with the same program: a(3) = 8, a(4) = 576 (exponents <= 60), a(5) = 3913172 (exponents <= 30 and <= 45; no proof here that larger exponents add nothing), odd squarefree counts for omega = 5, 6, 7 and the published odd PAN totals for Omega = 5..8 (Amato et al. 2019) from omega-splits not published separately, e.g. omega = 6: 1840607 at Omega = 7 and 3928104 at Omega = 8. Exact GMP tests at the last prime, prime counts by sieve table, Lucy and Meissel; verify.py recounts the small classes from the definition in Python and checks all sums and the recorded interval counts. Not submitted to OEIS."
+claim = "a(6) not settled. New: a proved stop rule for every exponent loop (recursive exact existence test, proof in RESULT.md), so the enumerator needs no exponent cap; with it a(3) = 8, a(4) = 576 and a(5) = 3913172 are reproduced with no cap and no loop cut (reproductions of OEIS / Diciunas 2017; a(3), a(4) also re-derived uncapped by verify.py in Python). New exact counts of odd primitive abundant N with omega(N) = 6 and 3^e exactly dividing N, no cap on other exponents, for e = 1..9 (22110180, 4639134556, 24431434521, 4029058011, 84896668663, 463098136606, 50568605969342, 5693462411277, 488044443882), total 57331229367038, hence a(6) >= 57331229367038; this neither confirms nor contradicts Liddy's unverified 59687996404445 (it would need e >= 10 to add 2356767037407). Prime counts above 2^32 by a batched Meissel/sieve program checked against known pi(10^k) and round-5 counts. Round 5 (kept): exact counts with every exponent <= E: 14172, 44129480, 675601771, 4710298166, 35174945279, 403420620395 for E = 1..6; odd squarefree counts for omega = 5, 6, 7 and the Omega = 5..8 totals of Amato et al. (2019) reproduced from omega-splits, e.g. omega = 6: 1840607 at Omega = 7 and 3928104 at Omega = 8. Not submitted to OEIS."
 verify = ["verify.py"]
 
 [problems.a399762_mesirov_sweet]
@@ -170,7 +182,7 @@ verify = ["verify.py"]
 [problems.hypercube_identifying_codes]
 title = "Small r-identifying codes in the binary hypercube Q_n"
 status = "partial"
-claim = "M_4(9) <= 13 and M_5(11) <= 16, one below the 2010 table of Charon, Cohen, Hudry, Lobstein (Eur. J. Combin. 31 (2010) 491-501, Tables 4 and 5: 14 and 17), by explicit codes found by simulated annealing and checked by verify.py over all of F_2^n. Neither is reachable by a linear code (13 words is not a power of two; an exhaustive search finds no 5-identifying linear [11,4] code), so neither can be among Ranto's linear codes (Des. Codes Cryptogr. 60 (2011), abstract only read); M_5(11) <= 16 also gives D_5(12) <= 16 for discriminating codes. Not claimed new: linear [9,4] codes give M_3(9) <= 16 and M_5(9) <= 16 (table 17), probably already in Ranto 2011; M_4(10) <= 16 and M_5(10) <= 16 tie the table. No code one below the 2010 value found in any other cell 2 <= r <= 5, n <= 11 (about 50 minutes of annealing). Not reviewed."
+claim = "M_4(9) <= 13 and M_5(11) <= 16, one below the 2010 table of Charon, Cohen, Hudry, Lobstein (Eur. J. Combin. 31 (2010) 491-501, Tables 4 and 5: 14 and 17), by explicit codes found by simulated annealing and checked by verify.py over all of F_2^n. Neither is reachable by a linear code (13 words is not a power of two; an exhaustive search finds no 5-identifying linear [11,4] code), so neither can be among Ranto's linear codes (Des. Codes Cryptogr. 60 (2011), abstract only read); a second prior-art pass (2026-12-21: the 2024 survey, Exoo-Junnila-Laihonen-Ranto EJC 2010, Dhanalakshmi-Durairajan 2019) found no source with these or smaller values. M_5(11) <= 16 also gives D_5(12) <= 16 for discriminating codes. Not claimed new: linear [9,4] codes give M_3(9) <= 16 and M_5(9) <= 16 (table 17), probably already in Ranto 2011; M_4(10) <= 16 and M_5(10) <= 16 tie the table. No code one below the newest table read found in any other cell 2 <= r <= 5, n <= 11, nor for r = 1 at n = 8, 9, 10 (Table 1: 61, 112, 208), by annealing on unrestricted codes and on codes invariant under subgroups of Aut(Q_n) (about 95 minutes in all). Not reviewed."
 verify = ["verify.py"]
 
 [problems.hypergraph_ramsey_k4e_k5]
@@ -365,6 +377,12 @@ verify = ["verify.py"]
 title = "Site animals on the rhombille and kisrhombille node graphs (OEIS A378416, A379178)"
 status = "partial"
 claim = "New to OEIS A378416/A379178, but derivable from published data, not a new enumeration (literature recheck 2026-12-17): OEIS A343398 (rhombille, to n = 20, Bert Dobbelaere 2025) and A344213 (kisrhombille, to n = 16, Dobbelaere 2025) count the same node sets up to rotation and reflection, and burnside.py converts the fixed counts below into those free counts exactly for every n (Burnside over p6m, symmetric animals counted separately). Terms of A378416 (fixed site animals on the rhombille/dice node graph): a(17..20) = 6088153317, 25925200860, 110715903838, 474051035790; and of A379178 (kisrhombille node graph): a(14..16) = 40482709263, 263515632497, 1722320092124 (OEIS has 16 and 13 terms, J. Peters 2024; re-read 2026-12-17). Each new term counted by two independently written C programs (Redelmeier on a periodic incidence table; geometric enumeration rooted at the maximum node) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(1..9) and a(1..7) by a third method (pure Python); the Burnside match with Dobbelaere's independent free counts is a further check. Not submitted to OEIS."
+verify = ["verify.py"]
+
+[problems.total_collapse_primes]
+title = "Total-collapse primes: complete lists beyond 10^6"
+status = "partial"
+claim = "Complete lists of Igor Zhuk's total-collapse primes, whose OEIS entries say completeness above 10^6 is not established: A401667 (K(u) = (u^3 - 7u)/6 onto {-1, 0, 1}) to 10^8, A400024 (V_8(x)^2 onto {1}) to 10^8, A400025 (V_9(x)^2 onto {0}) to 10^8, and A402158 ((z + 2)P(z) + z onto {-2}) to 5*10^7. No new terms: each list equals the OEIS data up to the bound; new is completeness on (10^6, bound]. Every excluded prime has a certificate (an orbit start reaching a cycle outside the target, or an explicit QR/root obstruction; codes_*.xz), every term was traversed in full by the C scan. verify.py re-checks coverage, every certificate below 10^5, every escape, 300 random certificates per family above, and terms <= 2*10^6 in full; --all-lemmas re-checks all lemma exclusions of the first three families. Orbit certificates above 10^5 not sampled rest on the C scan. Not reviewed."
 verify = ["verify.py"]
 
 [problems.turan_3graphs_flag]
