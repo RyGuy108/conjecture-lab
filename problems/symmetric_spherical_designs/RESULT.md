@@ -13,11 +13,12 @@ the smallest size proved before (122, 222, 266, 314, 366, 422, 438, 482, 546, 61
 icosahedron vertices (N = 60k + 12, k = 7 and 10); the others are orbits of the chiral
 octahedral group O (N = 24k). Certificates: `certificates/<G><t>.json`.
 
-Beyond the table (added 2026-12-20): T-symmetric t-designs exist with N = 1104, 1200, 1248,
-1296, 1404, 1452, 1512 points for t = 46, 48, 49, 50, 52, 53, 54 (k = 92 to 126 T-orbits).
-The smallest proved size found for these t is (t+1)^2 = 2209 to 3025, so these about halve
-it. t = 49 and 53 are odd degrees. Jacobian condition numbers in the harmonic basis are 400 to
-1700.
+Beyond the table: T-symmetric designs for t = 46, 48, 49, 50, 52, 53, 54 (1104 to 1512
+points) were proved here on 2026-12-20 (PR #89) and moved on 2026-12-21, unchanged, to
+`tetrahedral_spherical_designs_46_50` and `tetrahedral_spherical_designs_52_54`: this
+problem's single verify run over 29 certificates took about 600 s on CI and timed out twice.
+Higher degrees are in `tetrahedral_spherical_designs_high` and
+`icosahedral_spherical_designs_odd`.
 
 t = 29 is an odd degree: 432 points against 438 proved before. The 612-point 34-design is
 not a 35-design (checked numerically).
@@ -39,10 +40,6 @@ step and Krawczyk test then pass. Nothing about minimality.
   icosahedral ones: vertices left out, a moved point, I data labelled O).
 - `uv run python problems/symmetric_spherical_designs/search_harmonic.py T 42 4 3` reproduces
   `certificates/T42.json` (start 0, about 70 s; see `sessions/2026-12-20-t42-harmonic-basis.md`).
-- t = 46 to 54: `uv run python problems/symmetric_spherical_designs/search_harmonic.py T t 8 S`
-  with seed S = 1000 + t (first passing start: 3 for t = 46, 0 for 48 and 49, 1 for 50, 52
-  and 54, 2 for 53; each start 10 s to 3 min, search-side Krawczyk 2 to 4 min).
-  verify.py takes 34 s (t = 46) to 74 s (t = 54) each.
 - search.py ran its own Krawczyk test (mpmath.iv, 400 bits, box 2^-90 in stereographic
   coordinates) before writing each certificate.
 - verify.py also accepts the six T certificates of PR #58 (checked by hand in this session),
