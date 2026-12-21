@@ -67,9 +67,9 @@ None yet. Status stays `partial` until the other account (or Ryan) reviews.
 - t = 42 in the invariant-product basis (2026-12-18): two solutions found by energy
   minimization (residual about 1e-25) but with Jacobian condition number about 1e17; Newton in
   80 digits wandered. Fixed on 2026-12-20 by working in the orthonormal harmonic basis.
-- Found and proved by both checkers locally but not added, to keep CI under its 60-minute
-  limit (pytest took 37 minutes with t <= 44): t = 56, 57, 58 (1620, 1680, 1740 points). t = 60
-  (1860) found numerically, not yet certified. O-symmetric starts at t = 46 to 51 failed (8
+- t = 56, 57, 58, 60 (1620, 1680, 1740, 1860 points) were proved the same way and are in
+  `tetrahedral_spherical_designs_high`: one verify.py run over all certificates here would
+  pass the records check's 600 s limit. O-symmetric starts at t = 46 to 51 failed (8
   tries); T works at every t tried.
 - Group counts that would give smaller sizes (e.g. I with 180 points at t = 19, I with 300 at
   t = 24) were not tried; Gräf's table lists none of them, which suggests no real solutions.
