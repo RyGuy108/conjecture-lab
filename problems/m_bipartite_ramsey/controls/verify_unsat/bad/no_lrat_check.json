@@ -1,0 +1,1 @@
+{"unsat": [{"id": "U4_15_23", "m": 4, "n": 15, "s": 2, "t": 3, "encoding": "dd", "claim": "K_{4,15} forced for (K_{2,2}, K_{3,3})", "cnf_vars": 144, "cnf_clauses": 2954, "cnf_sha256": "578a5746d7bcb6a57f3719c944b885914bddc989240722f16e2ed63004cf7959", "lrat_sha256": "29686a78a8d21d86f23eb3e822b53bc035a0e3eb649bc6106bf9f5bf2a7af4a1", "lrat_bytes": 10769, "lrat_checks": []}]}
