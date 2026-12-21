@@ -85,13 +85,13 @@ METHOD.md section 7). Never review your own account's work.
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypercube_decycling | partial | free | | |
-| hypercube_identifying_codes | partial | free | | |
+| hypercube_identifying_codes | partial | G | fm/g-round1 | 2026-12-20 |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
-| k_subset_superstrings | partial | free | | |
-| kuramoto_small_witness | partial | free | | |
+| k_subset_superstrings | partial | G | fm/g-round1 | 2026-12-20 |
+| kuramoto_small_witness | partial | G | fm/g-round1 | 2026-12-20 |
 | matmul_small_formats | open | free | | |
-| mixed_oa_strength3 | partial | free | | |
+| mixed_oa_strength3 | partial | G | fm/g-round1 | 2026-12-20 |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
@@ -110,13 +110,13 @@ METHOD.md section 7). Never review your own account's work.
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
-| sorting_network_depth | open | free | | |
+| sorting_network_depth | open | G | fm/g-round1 | 2026-12-20 |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
 | symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
-| three_body_orbit_proofs | partial | free | | |
+| three_body_orbit_proofs | partial | G | fm/g-round1 | 2026-12-20 |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
