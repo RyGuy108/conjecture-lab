@@ -4,7 +4,7 @@ there a P_k^n-cover of length L whose first k symbols are 0..k-1? Prunes only by
 with an injective window relabelled 0..k-1, so "no cover" for L means m(n,k) > L.
 
 Run (numba is in the tools venv, not the repo env):
-    /home/claude/tools-venv/bin/python -I problems/k_subset_superstrings/exhaust_dfs.py N K L [L ...]
+    python3 -I problems/k_subset_superstrings/exhaust_dfs.py N K L [L ...]
 Computational evidence only: no certificate is produced."""
 import sys, time
 import numpy as np

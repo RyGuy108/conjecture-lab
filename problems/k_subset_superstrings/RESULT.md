@@ -7,6 +7,78 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 **Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
 supersede the novelty statements below.
 
+### Round 2026-12-21 (account C): explicit universal cycle for `(18, 4)` (Rudoy's first `k = 4` base case)
+
+Rudoy (Electron. J. Combin. 20(2), 2013, #P18, arXiv:1209.4662) proved that universal cycles
+for the 4-subsets of `[18]` and `[26]` imply universal cycles for all `n >= 18`, `n = 2 mod 8`.
+An explicit universal cycle for `(18, 4)` of length `C(18, 4) = 3060` (linear `P_4^18`-cover of
+length `3063 = C(18, 4) + 3`, hence exact minimum `m(18, 4) = 3063`) is now in `blocks.json`
+and `result.json`:
+
+- **Symmetry & block:** `g = (0 15 13 11 9 7 5 3 1 16 14 12 10 8 6 4 2)(17)` (order 17, fixing 17;
+  `15 16 0 1 2 ... 14 17`), block length `m = 180`.
+- **Method (`euler_orient.c`):** instead of symbol-by-symbol DFS (which stalled above block
+  length ~100), we orient each `<g>`-orbit of `k`-subsets as a directed edge in the quotient
+  `(k-1)`-tuple graph `Q = D(n, k) / <g>`, run tabu search to balance in-degree and out-degree
+  at every vertex (`imb = 0`) with a single connected component and monodromy `R` coprime to
+  `ord(g)`, then extract the exact block `B` via Hierholzer's algorithm.
+- **Exact reproduction (`clang -O3 -o euler_orient problems/k_subset_superstrings/euler_orient.c`):**
+  `./euler_orient 18 4 1 2000000 5 5 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 0 17`
+  solves at iteration `959,505` (`euler_hits = 1`, monodromy `R = 15`, under 5 s on one core).
+- **Verification & controls:** `uv run python problems/k_subset_superstrings/search.py` rebuilds
+  `result.json` including `(18, 4)` (length 3063, beta 3063); `verify.py` accepts it (all 3,060
+  cyclic 4-windows pairwise distinct) plus new good control `controls/verify/good/ucycle_18_4.json`
+  and rejects new bad controls `ucycle_18_4_swapped.json` and `ucycle_18_4_bad_symbol.json`.
+  `uv run pytest -q problems/k_subset_superstrings` passes (23 tests, 0.34 s).
+- **Novelty:** Jackson claimed unpublished computer-aided constructions for `k = 4, n = 2 mod 8`
+  (cited in Jackson-Stevens-Hurlbert 2009); our 2026-12-21 literature recheck found no published
+  explicit `(18, 4)` universal cycle in print, so this is the first explicit printed `(18, 4)`
+  universal cycle found and settles the first of Rudoy's two base cases (leaving `(26, 4)` open).
+
+### Round 2026-12-21: entries beyond the WIR table (k >= 6, k = n - 3)
+
+Weissenfels's thesis (Table 7) lists beam-search covers for every n = 8..16, k = 3..n-2.
+Four more entries of that table now have explicit universal cycles, hence exact minima
+m(n,k) = C(n,k) + k - 1 (the trivial bound, which equals beta when n divides C(n,k)):
+
+| (n,k) | thesis Table 7 | C(n,k)+k-1 | g (cycle = B g(B) ...) | block length |
+| --- | --- | --- | --- | --- |
+| (10,7) | 133 | 126 | (0 1 2 3 4)(5 6 7 8 9) | 24 |
+| (11,6) | 485 | 467 | (0 1 2 3 4 5 6), 7..10 fixed | 66 |
+| (11,8) | 185 | 172 | (0 1 ... 10) | 15 |
+| (12,6) | 972 | 929 | (0 1 ... 10), 11 fixed | 84 |
+
+Blocks are in blocks.json, the cycles and covers in result.json; verify.py checks them like the
+other entries (its alphabet now runs 0-9, a-z, so n <= 36).
+
+Status against the literature (STATEMENT.md, recheck 2026-12-21): we found no published
+universal cycle, explicit or by an existence theorem, for (10,7), (11,8) or (12,6): published existence
+results cover k <= 5 (partly unpublished), k = 6 with gcd(n,6) = 1 and n large (Hurlbert 1994),
+(10,6) (Jackson, by computer), and all large n for fixed k (Glock-Joos-Kühn-Osthus 2020, no
+explicit n_0); k = n - 1 is trivial and k = n - 2 is impossible (Stevens et al. 2002). So, as far
+as our searches go, (10,7) and (11,8) are the first non-trivial (k <= n - 3) universal cycles
+for 7- and 8-subsets (both have k = n - 3; the only smaller k = n - 3 case with a ucycle that
+we know is (8,5), in this repo and in Jackson's unpublished k = 5 work; (7,4) was not
+examined); m(10,7) = 126 and
+m(11,8) = 172 are new; (12,6) is a k = 6 case with gcd(n,6) > 1, which Hurlbert's theorem does
+not cover and Dębski-Lonc (2016) list as open, so its ucycle and m(12,6) = 929 are new as far as
+we found; and m(11,6) = 467 is new as a value (thesis: 485), with existence of a
+(11,6) ucycle possibly covered by Hurlbert 1994 if his bound on n reaches 11 (not read).
+
+Search: `ucycle_dfs2.c`, a copy of `ucycle_dfs.c` that indexes k-subsets by colex rank so that
+n <= 31 (and has optional Warnsdorff ordering, WARN=1 or 2, which did not help here). Commands
+(gcc -O2 -o u2 ucycle_dfs2.c; one core, run under nice):
+`u2 10 7 1 100000 100000 1 2 3 4 0 6 7 8 9 5` (88 restarts, 4.5 s),
+`u2 11 6 1 200000 100000 1 2 3 4 5 6 0 7 8 9 10` (94 restarts, 11 s),
+`u2 11 8 1 2000000 100 1 2 3 4 5 6 7 8 9 10 0` (3 restarts, 1.4 s),
+`u2 12 6 11 2000000 100000 1 2 3 4 5 6 7 8 9 10 0 11` (35 restarts, 68 s).
+All four were re-run from the committed source and reproduce the recorded blocks.
+Which permutations act freely on k-subsets was listed by a scratch script (cycle type lambda acts
+freely iff for no power g^j, 0 < j < ord(g), do some cycle lengths of g^j sum to k).
+
+Not found in this round (randomized DFS, about 30 min of one core in total; no claim): see Dead
+ends.
+
 Explicit universal cycles for the k-subsets of [n], hence P_k^n-covers of length
 C(n,k) + k - 1, for eleven entries that Table 1 of Weissenfels, Iurlano, Raidl (WIR, EUROCAST 2026
 preprint) lists as open. Each length equals the trivial lower bound C(n,k) + k - 1 and also the
@@ -119,10 +191,13 @@ checks the six solved entries and brute-forces m(n,k) >= beta for (4,2), (5,2), 
   also verify, and a padded non-optimal (8,5) cover that still beats the table); 9 bad (one subset
   missing after a one-symbol change, a cycle window with a repeated symbol, wrong length field,
   "equals beta" claimed for a longer string, no improvement over the table, symbol out of range,
-  float length, a truncated cover, a cycle that does not match its cover).
+  float length, a truncated cover, a cycle that does not match its cover). Added 2026-12-21: one
+  good control (the (10,7), (11,8), (12,6) entries) and three bad ones (an (11,8) cycle with two
+  adjacent symbols swapped, a symbol 'b' = 11 in an n = 11 cover, a (10,7) cover one symbol
+  short that still claims the trivial bound).
 - `uv run python problems/k_subset_superstrings/search.py` rebuilds result.json exactly from
   blocks.json (and re-checks each expanded cycle with its own code).
-- `uv run pytest problems/k_subset_superstrings` (16 tests, including a brute-force cross-check of
+- `uv run pytest problems/k_subset_superstrings` (20 tests as of 2026-12-21, including a brute-force cross-check of
   the window checker on 200 random strings).
 - Search: `ucycle_dfs.c` (gcc -O2), randomized DFS over the block B with restarts. Run times on one
   core: under 1 s for every case except (13,4) (2 restarts) and (12,5) (37 restarts of 5M nodes,
@@ -140,6 +215,33 @@ checks the six solved entries and brute-forces m(n,k) >= beta for (4,2), (5,2), 
 None yet.
 
 ## Dead ends
+
+- Round 2026-12-21 (account C, `euler_orient.c`, `euler_sat.py`, `sat_ucycle.py`):
+  - **`(26, 4)` (Rudoy's second base case):** `euler_orient.c` with `g = 25+1` (`m = 598, V = 624`;
+    seeds 1..6 at `tabu=6+6` for 5M iters, plus tenures `0..35` and a 2-step lookahead variant) and
+    with `g = 23+1+1+1` (`m = 650, V = 678`; seeds 1..3 at `tabu=5+5`) repeatedly reached `imb = 2`
+    (within one vertex pair of Eulerian!) without hitting `imb = 0`. `euler_sat.py` (`cadical300`,
+    `max_deg = 2` and `max_deg = 1`) timed out after 60-120 s; SAT-LNS around an `imb = 2` state
+    (`free = 20, 40, 60, 90`) was UNSAT in 0.01-0.06 s and timed out at `free = 130` (60 s).
+  - **`(15, 4)` and `(14, 5)`:** `euler_orient.c` on `(15, 4)` with `g = 15-cycle` and `13+1+1` hit
+    `imb = 0` hundreds of thousands of times without simultaneously being connected with coprime
+    monodromy; `euler_sat.py 15 4 15 --max-deg 2` timed out at 30 s. On `(14, 5)` (`13+1` and
+    `14-cycle`), `euler_orient.c` reached `imb = 4` and `imb = 6` in 1M iters without hitting `0`.
+
+- Round 2026-12-21 (ucycle_dfs2.c, randomized DFS with restarts, nothing found; about 30 min of
+  one core in total, so these say only that the symmetric classes are hard for this DFS, not
+  that they are empty): (11,7) with g = 11-cycle (40 s at 20k-100k nodes per restart; one
+  45 s run with no node limit did not finish) and 5+5+1 (80 s); (12,7) with 12-cycle (130 s),
+  11+1 (90 s), 6+6 (50 s); (12,6) with 7+1+1+1+1+1 (50 s); (13,6) and (13,7) with 13-cycle
+  (40 s) and 11+1+1 (50 s); (13,8) with 13-cycle (130 s) and 11+1+1 (50 s); (13,9) with
+  13-cycle (130 s); (14,11) with 14-cycle (40 s plus a 45 s unlimited run), 13+1 and 7+7 (40 s
+  each); (16,13) with 16-cycle (45 s unlimited run), 14+2 and 8+8 (40 s each); (10,7) with
+  2+2+2+2+2 (40 s); (18,4) with g = 17-cycle + fixed point (block 180; 60 s with WARN=1, 120 s
+  at 5M nodes per restart). (18,4) and (26,4) matter because Rudoy (EJC 2013) shows that ucycles
+  for the 4-subsets of [18] and [26] give ucycles for all n >= 18, n = 2 mod 8; the DFS stalls at
+  block lengths above about 100, so these need a better method (not attempted further).
+  Warnsdorff ordering (WARN=1) found nothing in any run; the successes all came with plain random
+  order.
 
 - g-invariant DFS for (8,5) with g an 8-cycle, a 7-cycle plus a fixed point, or
   (0 1 2 3)(4 5 6 7): 100 to 200 restarts each, all exhausted without a cycle (each restart is a

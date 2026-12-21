@@ -53,27 +53,127 @@ def expand(g: int, m: int, blocks: list[list[list[int]]]) -> list[list[int]]:
     return rows
 
 
+def double_oa(rows: list[list[int]], n_nonbin: int = 1) -> list[list[int]]:
+    """Mixed doubling: [G, X, X; G, X, 1-X] turns OA(N; G*2^a; 3) into OA(2N; G*2^(2a); 3)."""
+    top = [r[:n_nonbin] + r[n_nonbin:] + r[n_nonbin:] for r in rows]
+    bot = [r[:n_nonbin] + r[n_nonbin:] + [1 - x for x in r[n_nonbin:]] for r in rows]
+    return top + bot
+
+
+def expand_double_merge(
+    base_rows: list[list[int]],
+    base_levels: list[int],
+    merges: list[list],
+    keep_bin: list[int],
+) -> tuple[list[int], list[list[int]]]:
+    """Double a base OA(N; G*2^a; 3), then merge specified column groups and keep binary columns."""
+    n_nonbin = sum(1 for s in base_levels if s != 2)
+    doubled = double_oa(base_rows, n_nonbin=n_nonbin)
+    d_levels = base_levels[:n_nonbin] + [2] * (2 * (len(base_levels) - n_nonbin))
+    out_levels = [lvl for lvl, _ in merges] + [2] * len(keep_bin)
+    out_rows = []
+    for r in doubled:
+        row = []
+        for expected_lvl, cols in merges:
+            val = 0
+            prod = 1
+            for c in cols:
+                val = val * d_levels[c] + r[c]
+                prod *= d_levels[c]
+            assert prod == expected_lvl
+            row.append(val)
+        for b_idx in keep_bin:
+            row.append(r[n_nonbin + b_idx])
+        out_rows.append(row)
+    return out_levels, out_rows
+
+
 def record() -> dict:
+    raw = json.loads(BLOCKS.read_text())
+    bases = raw.get("bases", {})
     out = []
-    for e in json.loads(BLOCKS.read_text())["entries"]:
-        g, m, a = e["g"], e["m"], len(e["blocks"][0])
-        entry = {
-            "N": g << m,
-            "levels": [g] + [2] * a,
-            "best_known": e["best_known"],
-            "source": e["source"],
-            "array": expand(g, m, e["blocks"]),
-        }
+    for e in raw["entries"]:
+        if e.get("kind") == "double_merge":
+            base_rows = [[int(ch) for ch in line] for line in bases[e["base"]]]
+            levels, array = expand_double_merge(base_rows, e["base_levels"], e["merges"], e["keep_bin"])
+            entry = {
+                "N": len(array),
+                "levels": levels,
+                "best_known": e["best_known"],
+                "source": e["source"],
+                "array": array,
+            }
+        else:
+            g, m, a = e["g"], e["m"], len(e["blocks"][0])
+            entry = {
+                "N": g << m,
+                "levels": [g] + [2] * a,
+                "best_known": e["best_known"],
+                "source": e["source"],
+                "array": expand(g, m, e["blocks"]),
+            }
         if e.get("reproduction"):
             entry["reproduction"] = True
         out.append(entry)
     return {"arrays": out}
 
 
-def sat(g: int, m: int, a: int, fix: list[int] | None = None) -> list[list[list[int]]] | None:
+def _add_agl_symbreak(pool, cnf, Z_b, S_b, m: int, a: int, break_signs: bool = True) -> None:
+    """Break independent AGL(m, 2) symmetry on one block via first-appearance RREF."""
+    for t in range(m):
+        cnf.append([Z_b[0][t]] if t == 0 else [-Z_b[0][t]])
+        if a >= 2:
+            cnf.append([Z_b[1][t]] if t == 1 else [-Z_b[1][t]])
+    if break_signs:
+        cnf.append([-S_b[0]])
+        if a >= 2:
+            cnf.append([-S_b[1]])
+    seen = [[None] * m for _ in range(a)]
+    for c in range(a):
+        for t in range(m):
+            if c == 0:
+                seen[0][t] = Z_b[0][t]
+            else:
+                v = pool.id(("seen", id(Z_b), c, t))
+                cnf.extend([[-seen[c - 1][t], v], [-Z_b[c][t], v], [-v, seen[c - 1][t], Z_b[c][t]]])
+                seen[c][t] = v
+            if c >= 1 and t >= 1:
+                cnf.append([-Z_b[c][t], seen[c - 1][t - 1]])
+                for tp in range(m):
+                    if tp != t:
+                        cnf.append([-Z_b[c][t], seen[c - 1][t], -Z_b[c][tp]])
+                if break_signs:
+                    cnf.append([-Z_b[c][t], seen[c - 1][t], -S_b[c]])
+
+
+def _add_lex_le(pool, cnf, A: list[int], B: list[int]) -> None:
+    eq = None
+    for a_lit, b_lit in zip(A, B):
+        if eq is None:
+            cnf.append([-a_lit, b_lit])
+            eq = pool.id(("leq", a_lit, b_lit))
+            cnf.extend([[-eq, -a_lit, b_lit], [-eq, a_lit, -b_lit], [eq, a_lit, b_lit], [eq, -a_lit, -b_lit]])
+        else:
+            cnf.append([-eq, -a_lit, b_lit])
+            neq = pool.id(("leq", eq, a_lit, b_lit))
+            cnf.extend([
+                [-neq, eq], [-neq, -a_lit, b_lit], [-neq, a_lit, -b_lit],
+                [neq, -eq, a_lit, b_lit], [neq, -eq, -a_lit, -b_lit],
+            ])
+            eq = neq
+
+
+def sat(
+    g: int,
+    m: int,
+    a: int,
+    fix: list[int] | None = None,
+    agl: bool = True,
+    solver_name: str = "cadical300",
+) -> list[list[list[int]]] | None:
     from pysat.card import CardEnc, EncType
     from pysat.formula import CNF, IDPool
-    from pysat.solvers import Solver
+    from pysat.solvers import Solver, SolverNames
 
     pool, cnf, seen = IDPool(), CNF(), set()
 
@@ -115,7 +215,15 @@ def sat(g: int, m: int, a: int, fix: list[int] | None = None) -> list[list[list[
         for c in range(min(m, a)):
             for t in range(m):
                 cnf.append([Z[0][c][t]] if t == c else [-Z[0][c][t]])
-    with Solver(name="cadical195", bootstrap_with=cnf.clauses) as s:
+    if agl:
+        for b in range(1, g):
+            _add_agl_symbreak(pool, cnf, Z[b], S[b], m, a, break_signs=True)
+        for b in range(1, g - 1):
+            bits_b = [Z[b][c][t] for c in range(2, a) for t in range(m - 1, -1, -1)] + [S[b][c] for c in range(2, a)]
+            bits_n = [Z[b + 1][c][t] for c in range(2, a) for t in range(m - 1, -1, -1)] + [S[b + 1][c] for c in range(2, a)]
+            _add_lex_le(pool, cnf, bits_b, bits_n)
+    sname = solver_name if hasattr(SolverNames, solver_name) else "cadical195"
+    with Solver(name=sname, bootstrap_with=cnf.clauses) as s:
         if not s.solve():
             return None
         M = {lit for lit in s.get_model() if lit > 0}

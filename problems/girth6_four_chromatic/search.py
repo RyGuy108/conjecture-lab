@@ -1,7 +1,6 @@
 """Search for a small 4-chromatic graph of girth at least 6 (search side; nothing here is trusted).
 
-Run from the repo root (python-sat is needed for `sample` and `prove`; the lab used
-/home/claude/tools-venv/bin/python, which has it):
+Run from the repo root (python-sat is needed for `sample` and `prove`; use a Python that has it):
 
     python problems/girth6_four_chromatic/search.py sample S R CAP SAMPLES SEED [NODES] [MINCAP]
     python problems/girth6_four_chromatic/search.py prove CANDIDATES.jsonl INDEX OUT.json S

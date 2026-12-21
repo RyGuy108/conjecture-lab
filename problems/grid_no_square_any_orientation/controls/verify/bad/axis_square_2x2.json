@@ -1,0 +1,12 @@
+{
+ "witnesses": [
+  {
+   "n": 2,
+   "claim_size": 4,
+   "rows": [
+    "XX",
+    "XX"
+   ]
+  }
+ ]
+}

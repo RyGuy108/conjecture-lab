@@ -1,0 +1,126 @@
+{
+ "note": "graphs: the 8 order-27 witnesses of Dyson-McKay (McKay's sample regsub_eq6.27some.g6; their complements are the other 8 of the 16). refutations: LRAT proofs (CaDiCaL 1.7.3) that no graph in R_6(28) contains C_5[C_5] induced, nor C_5[C_5] minus a vertex (vertex-transitive, so one base), and that no witness extends by one vertex.",
+ "graphs": [
+  {
+   "class": "R6",
+   "n": 27,
+   "graph6": "ZG?GWWIAWN_~S?K?N@zo^]BxwNRo]Zne@vr@\\{oRne@M}WBb}N_b|N_B~~~w"
+  },
+  {
+   "class": "R6",
+   "n": 27,
+   "graph6": "ZGCOOK^Fw~ByFr??G?H?A^o\\~@r}Bj@~`_~pWN{R@~`KF}B~o^?~o]_B~~~w"
+  },
+  {
+   "class": "R6",
+   "n": 27,
+   "graph6": "ZGCOw{]FOx`^@~??G?H?A^@|{FzwNrwNh{FrW}[BFr_k^MAW}[AW}[@b~~~w"
+  },
+  {
+   "class": "R6",
+   "n": 27,
+   "graph6": "ZGCOw{]FOx`^@~??G?H?A^@|{FzwNrwNh{FrW}[BFr_k^MAW}[AW}[@r~~~w"
+  },
+  {
+   "class": "R6",
+   "n": 27,
+   "graph6": "ZGCOw{]FOx`^@~??N_zwN^@x{FRwMZFq@bx@W}ORFq@K^GBo?^~g?^~B~~~w"
+  },
+  {
+   "class": "R6",
+   "n": 27,
+   "graph6": "ZI\\zr`p[R`MB\\?[_d~w~~B_oMBG[EO[EGMBB?^BwBw^_N`}?^By?^Bxn~~~w"
+  },
+  {
+   "class": "R6",
+   "n": 27,
+   "graph6": "ZJXAIHAOY_H@N~N~f@`oXMBGwKPoWWN`{Fo~@{NoN`|?}Fr~~_?~~O?F~~~g"
+  },
+  {
+   "class": "R6",
+   "n": 27,
+   "graph6": "ZJXAIHAOY_H@N~^~F@`oXMBGwKPoWWN`{Fo~@{NoN`|?}Fr~~_?n~o?F~~~g"
+  }
+ ],
+ "refutations": [
+  {
+   "base": {
+    "kind": "c5c5"
+   },
+   "n": 28,
+   "lrat": "proofs/c5c5_plus3_n28.lrat.gz"
+  },
+  {
+   "base": {
+    "kind": "graph6",
+    "graph6": "Whf~~vx~GN_~@|@{_~G?^?B{?Ng?^G?^fw?^}?F~o?}~?Bx"
+   },
+   "n": 28,
+   "lrat": "proofs/c5c5_minus1_plus4_n28.lrat.gz"
+  },
+  {
+   "base": {
+    "kind": "graph6",
+    "graph6": "ZG?GWWIAWN_~S?K?N@zo^]BxwNRo]Zne@vr@\\{oRne@M}WBb}N_b|N_B~~~w"
+   },
+   "n": 28,
+   "lrat": "proofs/known27_1_plus1.lrat.gz"
+  },
+  {
+   "base": {
+    "kind": "graph6",
+    "graph6": "ZGCOOK^Fw~ByFr??G?H?A^o\\~@r}Bj@~`_~pWN{R@~`KF}B~o^?~o]_B~~~w"
+   },
+   "n": 28,
+   "lrat": "proofs/known27_2_plus1.lrat.gz"
+  },
+  {
+   "base": {
+    "kind": "graph6",
+    "graph6": "ZGCOw{]FOx`^@~??G?H?A^@|{FzwNrwNh{FrW}[BFr_k^MAW}[AW}[@b~~~w"
+   },
+   "n": 28,
+   "lrat": "proofs/known27_3_plus1.lrat.gz"
+  },
+  {
+   "base": {
+    "kind": "graph6",
+    "graph6": "ZGCOw{]FOx`^@~??G?H?A^@|{FzwNrwNh{FrW}[BFr_k^MAW}[AW}[@r~~~w"
+   },
+   "n": 28,
+   "lrat": "proofs/known27_4_plus1.lrat.gz"
+  },
+  {
+   "base": {
+    "kind": "graph6",
+    "graph6": "ZGCOw{]FOx`^@~??N_zwN^@x{FRwMZFq@bx@W}ORFq@K^GBo?^~g?^~B~~~w"
+   },
+   "n": 28,
+   "lrat": "proofs/known27_5_plus1.lrat.gz"
+  },
+  {
+   "base": {
+    "kind": "graph6",
+    "graph6": "ZI\\zr`p[R`MB\\?[_d~w~~B_oMBG[EO[EGMBB?^BwBw^_N`}?^By?^Bxn~~~w"
+   },
+   "n": 28,
+   "lrat": "proofs/known27_6_plus1.lrat.gz"
+  },
+  {
+   "base": {
+    "kind": "graph6",
+    "graph6": "ZJXAIHAOY_H@N~N~f@`oXMBGwKPoWWN`{Fo~@{NoN`|?}Fr~~_?~~O?F~~~g"
+   },
+   "n": 28,
+   "lrat": "proofs/known27_7_plus1.lrat.gz"
+  },
+  {
+   "base": {
+    "kind": "graph6",
+    "graph6": "ZJXAIHAOY_H@N~^~F@`oXMBGwKPoWWN`{Fo~@{NoN`|?}Fr~~_?n~o?F~~~g"
+   },
+   "n": 28,
+   "lrat": "proofs/known27_8_plus1.lrat.gz"
+  }
+ ]
+}

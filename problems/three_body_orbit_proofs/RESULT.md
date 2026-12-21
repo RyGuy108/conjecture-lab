@@ -5,11 +5,11 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 ## Outcome
 
 Computer-assisted existence proofs, checked by verify.py in exact integer arithmetic, for
-seven equal-mass free-fall periodic orbits of Hristov, Hristova, Dmitrašinović and Tanikawa
-(arXiv:2308.16159). For each seed (x0, y0, T0) in result.json there are (x, y, T) with
-|x - x0|, |y - y0| <= 2^-90 and |T/k - T0/k| <= 2^-90 (k = 2 for the brake test, k = 4 for
-the reflection tests) such that the free fall from (x, y) is collision-free, not an
-equilibrium, and periodic with period T:
+**seventeen** equal-mass free-fall periodic orbits of Hristov, Hristova, Dmitrašinović and Tanikawa
+(arXiv:2308.16159 and its companion 80-digit tables `sol_80.txt` and `sd_80.txt`). For each seed
+(x0, y0, T0) in result.json there are (x, y, T) with |x - x0|, |y - y0| <= 2^-90 and
+|T/k - T0/k| <= 2^-90 (k = 2 for the brake test, k = 4 for the reflection tests) such that the
+free fall from (x, y) is collision-free, not an equilibrium, and periodic with period T:
 
 | name | source | test | new? | every squared pair distance, all time, at least |
 |---|---|---|---|---|
@@ -20,21 +20,61 @@ equilibrium, and periodic with period T:
 | selfdual_4 | Table 2, self-dual 4 | syzygy at T/4 | as far as checked | 1/100000000 |
 | selfdual_6 | Table 2, self-dual 6 | syzygy at T/4 | as far as checked | 7/1000000000 |
 | selfdual_7 | Table 2, self-dual 7 | isosceles at T/4 | as far as checked | 1/2000000000 |
+| sol_15 | `sol_80.txt` row 15 (same orbit as row 14) | brake at T/2 | as far as checked | 1/125000000 |
+| sol_17 | `sol_80.txt` row 17 (same orbit as row 16) | brake at T/2 | as far as checked | 9/100000000 |
+| sol_19 | `sol_80.txt` row 19 (same orbit as row 18) | brake at T/2 | as far as checked | 7/100000000 |
+| selfdual_15 | `sd_80.txt`, self-dual 15 | syzygy at T/4 | as far as checked | 9/1000000 |
+| selfdual_23 | `sd_80.txt`, self-dual 23 | syzygy at T/4 | as far as checked | 1/100000 |
+| selfdual_24 | `sd_80.txt`, self-dual 24 | syzygy at T/4 | as far as checked | 1/100000000 |
+| selfdual_29 | `sd_80.txt`, self-dual 29 | syzygy at T/4 | as far as checked | 1/100000 |
+| selfdual_33 | `sd_80.txt`, self-dual 33 | syzygy at T/4 | as far as checked | 9/1000000000 |
+| selfdual_43 | `sd_80.txt`, self-dual 43 | syzygy at T/4 | as far as checked | 1/100000 |
+| selfdual_47 | `sd_80.txt`, self-dual 47 | syzygy at T/4 | as far as checked | 3/500000000 |
+
+Round 2026-12-21 (account C) added the 10 new orbits (`sol_15`, `sol_17`, `sol_19`, and
+`selfdual_15`, `23`, `24`, `29`, `33`, `43`, `47`), accelerated the exact-integer Taylor
+convolution inner loops in `verify.py` (bringing `selfdual_1` from ~2-4 min down to ~15 s and
+re-verifying all 17 orbits comfortably within the 10-minute budget), and added the `isosceles_12`
+reflection test (body 3 on the symmetry axis, swapping bodies 1 and 2; tested in `test_problem.py`
+and bad control `selfdual_1_isosceles_12.json`).
 
 Self-dual 5 is also certified by the syzygy test at T/4 (good control
-controls/verify/good/selfdual_5_syzygy.json), a second route to the same orbit.
+controls/verify/good/selfdual_5_syzygy.json), a second route to the same orbit; self-dual 15 is
+also recorded as good control `controls/verify/good/selfdual_15_syzygy.json`.
 
 "As far as checked" means: not among the orbits certified in the sources listed in
-STATEMENT.md (searched 2026-12-18 and 2026-12-20); MathSciNet, zbMATH and a full
+STATEMENT.md (searched 2026-12-18, 2026-12-20, and 2026-12-21); MathSciNet, zbMATH and a full
 cross-match of sol_80.txt against the certified records' files were not searched. Nothing
 is claimed about uniqueness, least period or stability. The reflection lemma (step 1'
-below) was added on 2026-12-20 and is not reviewed.
+below) was added on 2026-12-20 (extended with `isosceles_12` on 2026-12-21) and is not reviewed.
 
 ## How it was checked
 
-`uv run python problems/three_body_orbit_proofs/verify.py` re-runs every proof from the
-seeds and parameters in result.json (in parallel, one process per orbit; 2 to 5 minutes per
-orbit on one core of the 4-core machine used here). `search.py` chooses the parameters:
+`uv run python problems/three_body_orbit_proofs/verify.py problems/three_body_orbit_proofs/result.json`
+re-runs every proof from the seeds and parameters in result.json (in parallel, one process
+per orbit; under 1 to about 5 minutes per orbit on one core of the 4-core machine used here). CI runs
+the recorded result in five parts, each in one process, so that every run stays well inside
+`conjecture-lab check`'s 600 s limit per run when four runs share the runner:
+`verify.py` with no arguments checks selfdual_1, table1_ic2 and table1_ic4, and
+`verify_selfdual_4.py` ... `verify_selfdual_7.py` (symbolic links to verify.py, all listed in
+status.toml) check one orbit each, chosen by the name the script runs under (verify.py's
+PARTS). Each part run first checks that PARTS assigns every recorded orbit to exactly one
+part, and test_problem.py checks that status.toml lists every part. The part scripts' own
+controls (controls/verify_selfdual_*/) are copies of verify.py's cheap ones. Measured
+2026-12-21 with all 32 runs of this problem four at a time on the 4-core machine: verify.py
+282 s, verify_selfdual_5.py 284 s, verify_selfdual_6.py 187 s, verify_selfdual_4.py 163 s,
+verify_selfdual_7.py 141 s, every control under 130 s (wall time, about equal to CPU
+time); every good control accepted and every bad one rejected. (Until
+2026-12-21 a single run checked all seven orbits in parallel and timed out under CI load.
+The interval dot products in taylor, fundamental, matmul and matvec were then rewritten as
+one loop each, dot and dot_w, with the sign cases of each product split finer than in mul;
+each case still takes the exact minimum and maximum of the endpoint products and rounds
+each product as mul does, so the integers are exactly those of the old per-term mul and
+add. test_problem.py checks this on random intervals; separately, taylor, fundamental,
+matmul and matvec gave identical output to the old code on random inputs, and the whole
+proof of selfdual_1 gave the identical step count, distance bound and inclusion ratio.
+About 30% less CPU time.)
+`search.py` chooses the parameters:
 `uv run python problems/three_body_orbit_proofs/search.py selfdual_1 table1_ic2 table1_ic4 selfdual_5`
 (2026-12-18) and `... search.py selfdual_4`, `selfdual_6`, `selfdual_7` (2026-12-20, one
 seed per run so one core is used; the outputs were merged into result.json). Seeds in
@@ -121,6 +161,12 @@ Not reviewed.
 
 ## Dead ends
 
+- (2026-12-21, account C) Additional `sol_80.txt` / `sd_80.txt` seeds tested at 192 bits with
+  presets `(order=28, var_order=10, tol=2^-140)` and `(order=28, var_order=12, tol=2^-150)`
+  that did not certify there (tighter close encounters / need higher precision or regularization):
+  `sol_10`, `sol_12`, `selfdual_14` (`isosceles_12`), `selfdual_44` (`isosceles`), and
+  `selfdual_45` (`isosceles`). They remain in `search.py` for future higher-precision or
+  regularized runs.
 - (2026-12-18, superseded on 2026-12-20 by the reflection test at T/4, which proves
   self-dual 4, 6 and 7 at 192 bits in about 2 to 4 minutes each.) Self-dual 4 (Table 2):
   certified by the brake test with 256 bits, order 32, variational order

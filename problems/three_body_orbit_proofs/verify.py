@@ -1,16 +1,24 @@
 """Re-check existence proofs for equal-mass planar three-body free-fall periodic orbits.
 
 Run from the repo root:
-    uv run python problems/three_body_orbit_proofs/verify.py            # the recorded result
-    uv run python problems/three_body_orbit_proofs/verify.py PATH       # another input, e.g. a control
+    uv run python problems/three_body_orbit_proofs/verify.py            # part of the recorded result
+    uv run python problems/three_body_orbit_proofs/verify.py PATH       # every orbit of PATH, e.g. a control
     uv run python problems/three_body_orbit_proofs/verify.py PATH NAME  # one orbit of PATH only
 
 Exit 0 only if every orbit in the input is certified.
 
+The recorded result (result.json) is checked in parts so that each run stays well inside the
+per-run time limit of `conjecture-lab check`: verify_selfdual_4.py, verify_selfdual_5.py,
+verify_selfdual_6.py and verify_selfdual_7.py are symbolic links to this file, and a run
+with no arguments checks, in one process, the orbits that PARTS assigns to the name it was
+run under. Each such run first checks that PARTS splits the recorded orbits exactly (every
+orbit in one part, every part script present), so together the five runs re-check every
+orbit. `verify.py result.json` re-checks all of them in one run (one process per orbit).
+
 What is proved for each orbit (Agekyan-Anosova coordinates, G = 1, unit masses, bodies 2 and
 3 at rest at (-1/2, 0) and (1/2, 0), body 1 at rest at (x, y)): there are (x*, y*, T*) with
 |x* - x0| <= rho, |y* - y0| <= rho and |T*/2 - T0/2| <= rho_T (test "brake", the default)
-or |T*/4 - T0/4| <= rho_T (tests "syzygy" and "isosceles") such that the motion starting at
+or |T*/4 - T0/4| <= rho_T (tests "syzygy", "isosceles", and "isosceles_12") such that the motion starting at
 rest from (x*, y*) is collision-free for all time, is not constant, and is periodic with
 period T* (not necessarily the least period). (x0, y0, T0) are the decimal strings in the
 input, read as exact rationals; rho = 2^-radius_exp and rho_T = 2^-radius_T_exp.
@@ -21,18 +29,21 @@ The argument (RESULT.md has the full write-up):
      vanish at tau, and the coefficient of the fourth in the angular momentum is nonzero
      there, then all velocities vanish at tau. By time reversal q(tau + s) = q(tau - s), so
      the state at 2 tau equals the state at 0, and the motion is periodic with period 2 tau.
-  1'. Reflection lemma (tests "syzygy" and "isosceles", tau near T0/4). Let S be the
-     reflection in a line through the centre of mass, and let P be the identity (syzygy) or
-     the swap of bodies 2 and 3 (isosceles; the masses are equal). If the motion is
-     collision-free on [0, tau] and its state at tau is fixed by the reversing symmetry
-     (q, v) -> (P S q, -P S v), then by uniqueness q(t) = P S q(2 tau - t), so the motion
-     extends collision-free to [0, 2 tau] and v(2 tau) = -P S v(0) = 0; by step 1's time
-     reversal at 2 tau it is periodic with period 4 tau. The fixed-state conditions are
-     three equations (see _sym_values): syzygy, q1 x q2 = 0, v1 . (q1 - q2) = 0,
-     v2 . (q1 - q2) = 0 (bodies on a line through the origin, velocities perpendicular to
-     it; q1 != q2 since collisions are excluded); isosceles, q1 . (q1 + 2 q2) = 0,
-     v1 . q1 = 0, q1 x (v1 + 2 v2) = 0 with q1 != 0 checked (body 1 on the line, bodies 2
-     and 3 mirror images in it, v1 perpendicular to it, v3 = -S v2).
+  1'. Reflection lemma (tests "syzygy", "isosceles", and "isosceles_12", tau near T0/4).
+     Let S be the reflection in a line through the centre of mass, and let P be the identity
+     (syzygy), the swap of bodies 2 and 3 (isosceles), or the swap of bodies 1 and 2
+     (isosceles_12; the masses are equal). If the motion is collision-free on [0, tau] and
+     its state at tau is fixed by the reversing symmetry (q, v) -> (P S q, -P S v), then by
+     uniqueness q(t) = P S q(2 tau - t), so the motion extends collision-free to [0, 2 tau]
+     and v(2 tau) = -P S v(0) = 0; by step 1's time reversal at 2 tau it is periodic with
+     period 4 tau. The fixed-state conditions are three equations (see _sym_values):
+     syzygy, q1 x q2 = 0, v1 . (q1 - q2) = 0, v2 . (q1 - q2) = 0 (bodies on a line through
+     the origin, velocities perpendicular to it; q1 != q2 since collisions are excluded);
+     isosceles, q1 . (q1 + 2 q2) = 0, v1 . q1 = 0, q1 x (v1 + 2 v2) = 0 with q1 != 0 checked
+     (body 1 on the line, bodies 2 and 3 mirror images in it, v1 perpendicular to it,
+     v3 = -S v2); isosceles_12, (q1 + q2) . (q1 - q2) = 0, (v1 + v2) . (q1 + q2) = 0,
+     (q1 + q2) x (v1 - v2) = 0 with q3 = -(q1 + q2) != 0 checked (body 3 on the line,
+     bodies 1 and 2 mirror images in it, v3 perpendicular to it, v2 = -S v1).
   2. Validated flow. A Taylor method in fixed-point interval arithmetic on Python integers
      (every rounding directed outward). Each step finds an a priori box W with
      X + [0, h] f(W) inside int(W), which proves the flow exists on [0, h] and stays in W;
@@ -61,6 +72,17 @@ from math import isqrt
 from pathlib import Path
 
 RECORDED = Path(__file__).with_name("result.json")
+# Which recorded orbits a run with no arguments checks, by the script name it runs under.
+PARTS = {
+    "verify.py": ("selfdual_1", "table1_ic2", "table1_ic4"),
+    "verify_selfdual_4.py": ("selfdual_4",),
+    "verify_selfdual_5.py": ("selfdual_5",),
+    "verify_selfdual_6.py": ("selfdual_6",),
+    "verify_selfdual_7.py": ("selfdual_7",),
+    "verify_sol_15_19.py": ("sol_15", "sol_17", "sol_19"),
+    "verify_selfdual_15_29.py": ("selfdual_15", "selfdual_23", "selfdual_24", "selfdual_29"),
+    "verify_selfdual_33_47.py": ("selfdual_33", "selfdual_43", "selfdual_47"),
+}
 
 # ---------------------------------------------------------------------------------------
 # Fixed-point interval arithmetic. A number is an int n meaning n * 2^-P; an interval is a
@@ -112,18 +134,173 @@ def neg(a):
 def mul(a, b):
     a0, a1 = a
     b0, b1 = b
-    if a0 >= 0 and b0 >= 0:
-        lo, hi = a0 * b0, a1 * b1
-    elif a1 <= 0 and b1 <= 0:
-        lo, hi = a1 * b1, a0 * b0
-    elif a0 >= 0 and b1 <= 0:
-        lo, hi = a1 * b0, a0 * b1
-    elif a1 <= 0 and b0 >= 0:
-        lo, hi = a0 * b1, a1 * b0
+    if a0 >= 0:
+        if b0 >= 0:
+            lo, hi = a0 * b0, a1 * b1
+        elif b1 <= 0:
+            lo, hi = a1 * b0, a0 * b1
+        else:
+            lo, hi = a1 * b0, a1 * b1
+    elif a1 <= 0:
+        if b0 >= 0:
+            lo, hi = a0 * b1, a1 * b0
+        elif b1 <= 0:
+            lo, hi = a1 * b1, a0 * b0
+        else:
+            lo, hi = a0 * b1, a0 * b0
     else:
-        p = (a0 * b0, a0 * b1, a1 * b0, a1 * b1)
-        lo, hi = min(p), max(p)
+        if b0 >= 0:
+            lo, hi = a0 * b1, a1 * b1
+        elif b1 <= 0:
+            lo, hi = a1 * b0, a0 * b0
+        else:
+            p1, p2 = a0 * b1, a1 * b0
+            lo = p1 if p1 < p2 else p2
+            q1, q2 = a0 * b0, a1 * b1
+            hi = q1 if q1 > q2 else q2
     return (lo >> P, -((-hi) >> P))
+
+
+def _conv(xs, ys, k: int):
+    """Enclose sum_{i=0..k} xs[i] * ys[k - i] with a single outward rounding."""
+    p = P
+    slo = 0
+    shi = 0
+    for i in range(k + 1):
+        a0, a1 = xs[i]
+        b0, b1 = ys[k - i]
+        if a0 >= 0:
+            if b0 >= 0:
+                slo += a0 * b0
+                shi += a1 * b1
+            elif b1 <= 0:
+                slo += a1 * b0
+                shi += a0 * b1
+            else:
+                slo += a1 * b0
+                shi += a1 * b1
+        elif a1 <= 0:
+            if b0 >= 0:
+                slo += a0 * b1
+                shi += a1 * b0
+            elif b1 <= 0:
+                slo += a1 * b1
+                shi += a0 * b0
+            else:
+                slo += a0 * b1
+                shi += a0 * b0
+        else:
+            if b0 >= 0:
+                slo += a0 * b1
+                shi += a1 * b1
+            elif b1 <= 0:
+                slo += a1 * b0
+                shi += a0 * b0
+            else:
+                p1 = a0 * b1
+                p2 = a1 * b0
+                slo += p1 if p1 < p2 else p2
+                q1 = a0 * b0
+                q2 = a1 * b1
+                shi += q1 if q1 > q2 else q2
+    return (slo >> p, -((-shi) >> p))
+
+
+def _self_conv(xs, k: int):
+    """Enclose sum_{i=0..k} xs[i] * xs[k - i] using symmetry and a single outward rounding."""
+    p = P
+    slo = 0
+    shi = 0
+    for i in range((k + 1) >> 1):
+        a0, a1 = xs[i]
+        b0, b1 = xs[k - i]
+        if a0 >= 0:
+            if b0 >= 0:
+                slo += a0 * b0
+                shi += a1 * b1
+            elif b1 <= 0:
+                slo += a1 * b0
+                shi += a0 * b1
+            else:
+                slo += a1 * b0
+                shi += a1 * b1
+        elif a1 <= 0:
+            if b0 >= 0:
+                slo += a0 * b1
+                shi += a1 * b0
+            elif b1 <= 0:
+                slo += a1 * b1
+                shi += a0 * b0
+            else:
+                slo += a0 * b1
+                shi += a0 * b0
+        else:
+            if b0 >= 0:
+                slo += a0 * b1
+                shi += a1 * b1
+            elif b1 <= 0:
+                slo += a1 * b0
+                shi += a0 * b0
+            else:
+                p1 = a0 * b1
+                p2 = a1 * b0
+                slo += p1 if p1 < p2 else p2
+                q1 = a0 * b0
+                q2 = a1 * b1
+                shi += q1 if q1 > q2 else q2
+    slo <<= 1
+    shi <<= 1
+    if not (k & 1):
+        a0, a1 = xs[k >> 1]
+        if a0 >= 0:
+            slo += a0 * a0
+            shi += a1 * a1
+        elif a1 <= 0:
+            slo += a1 * a1
+            shi += a0 * a0
+        else:
+            m = -a0 if -a0 > a1 else a1
+            shi += m * m
+    return (slo >> p, -((-shi) >> p))
+
+
+def _wconv(s, u, k: int, ci: int, ck: int):
+    """Enclose sum_{i=1..k} -(ci * i + ck * k) * s[i] * u[k - i] with one outward rounding."""
+    p = P
+    slo = 0
+    shi = 0
+    base = ck * k
+    for i in range(1, k + 1):
+        a0, a1 = s[i]
+        b0, b1 = u[k - i]
+        if a0 >= 0:
+            if b0 >= 0:
+                lo, hi = a0 * b0, a1 * b1
+            elif b1 <= 0:
+                lo, hi = a1 * b0, a0 * b1
+            else:
+                lo, hi = a1 * b0, a1 * b1
+        elif a1 <= 0:
+            if b0 >= 0:
+                lo, hi = a0 * b1, a1 * b0
+            elif b1 <= 0:
+                lo, hi = a1 * b1, a0 * b0
+            else:
+                lo, hi = a0 * b1, a0 * b0
+        else:
+            if b0 >= 0:
+                lo, hi = a0 * b1, a1 * b1
+            elif b1 <= 0:
+                lo, hi = a1 * b0, a0 * b0
+            else:
+                p1, p2 = a0 * b1, a1 * b0
+                lo = p1 if p1 < p2 else p2
+                q1, q2 = a0 * b0, a1 * b1
+                hi = q1 if q1 > q2 else q2
+        w = ci * i + base
+        slo -= w * hi
+        shi -= w * lo
+    return (slo >> p, -((-shi) >> p))
 
 
 def sqr(a):
@@ -141,6 +318,79 @@ def mul_int(a, k: int):
     if k >= 0:
         return (a[0] * k, a[1] * k)
     return (a[1] * k, a[0] * k)
+
+
+def dot(xs, ys):
+    """sum_i mul(xs[i], ys[i]): each product rounded outward exactly as mul does, then added.
+
+    The same integers as folding add(acc, mul(x, y)) from ZERO, without a call per term. The
+    sign cases are split further than in mul, but each case gives the exact minimum and
+    maximum of the four endpoint products, as mul does.
+    """
+    p = P
+    lo = 0
+    hi = 0
+    for (a0, a1), (b0, b1) in zip(xs, ys):
+        if a0 >= 0:
+            if b0 >= 0:
+                pl, ph = a0 * b0, a1 * b1
+            elif b1 <= 0:
+                pl, ph = a1 * b0, a0 * b1
+            else:
+                pl, ph = a1 * b0, a1 * b1
+        elif a1 <= 0:
+            if b1 <= 0:
+                pl, ph = a1 * b1, a0 * b0
+            elif b0 >= 0:
+                pl, ph = a0 * b1, a1 * b0
+            else:
+                pl, ph = a0 * b1, a0 * b0
+        elif b0 >= 0:
+            pl, ph = a0 * b1, a1 * b1
+        elif b1 <= 0:
+            pl, ph = a1 * b0, a0 * b0
+        else:
+            pl, ph = min(a0 * b1, a1 * b0), max(a0 * b0, a1 * b1)
+        lo += pl >> p
+        hi -= (-ph) >> p
+    return (lo, hi)
+
+
+def dot_w(xs, ys, ws):
+    """sum_i mul_int(mul(xs[i], ys[i]), ws[i]), each term rounded exactly as those do."""
+    p = P
+    lo = 0
+    hi = 0
+    for (a0, a1), (b0, b1), w in zip(xs, ys, ws):
+        if a0 >= 0:
+            if b0 >= 0:
+                pl, ph = a0 * b0, a1 * b1
+            elif b1 <= 0:
+                pl, ph = a1 * b0, a0 * b1
+            else:
+                pl, ph = a1 * b0, a1 * b1
+        elif a1 <= 0:
+            if b1 <= 0:
+                pl, ph = a1 * b1, a0 * b0
+            elif b0 >= 0:
+                pl, ph = a0 * b1, a1 * b0
+            else:
+                pl, ph = a0 * b1, a0 * b0
+        elif b0 >= 0:
+            pl, ph = a0 * b1, a1 * b1
+        elif b1 <= 0:
+            pl, ph = a1 * b0, a0 * b0
+        else:
+            pl, ph = min(a0 * b1, a1 * b0), max(a0 * b0, a1 * b1)
+        rl = pl >> p
+        rh = -((-ph) >> p)
+        if w >= 0:
+            lo += rl * w
+            hi += rh * w
+        else:
+            lo += rh * w
+            hi += rl * w
+    return (lo, hi)
 
 
 def div_int(a, d: int):
@@ -184,28 +434,13 @@ ZERO = (0, 0)
 
 
 def matvec(M, v):
-    out = []
-    for row in M:
-        acc = ZERO
-        for a, b in zip(row, v):
-            acc = add(acc, mul(a, b))
-        out.append(acc)
-    return out
+    return [dot(row, v) for row in M]
 
 
 def matmul(A, B):
     m = len(B)
-    p = len(B[0])
-    out = []
-    for row in A:
-        orow = []
-        for j in range(p):
-            acc = ZERO
-            for k in range(m):
-                acc = add(acc, mul(row[k], B[k][j]))
-            orow.append(acc)
-        out.append(orow)
-    return out
+    cols = [[B[k][j] for k in range(m)] for j in range(len(B[0]))]
+    return [[dot(row[:m], col) for col in cols] for row in A]
 
 
 # ---------------------------------------------------------------------------------------
@@ -257,21 +492,10 @@ def taylor(y0, order: int, var_order: int = -1):
                 inv_s0[j] = recip(s)
                 uj.append(recip(mul(s, sqrt_iv(s))))
             else:
-                acc = ZERO
-                for i in range(k + 1):
-                    acc = add(acc, add(mul(dxs[i], dxs[k - i]), mul(dys[i], dys[k - i])))
-                sj.append(acc)
-                acc = ZERO
-                for i in range(1, k + 1):
-                    acc = add(acc, mul_int(mul(sj[i], uj[k - i]), -(i + 2 * k)))
-                uj.append(div_int(mul(acc, inv_s0[j]), 2 * k))
-            gx = ZERO
-            gy = ZERO
-            for i in range(k + 1):
-                gx = add(gx, mul(dxs[i], uj[k - i]))
-                gy = add(gy, mul(dys[i], uj[k - i]))
-            pgx[j].append(gx)
-            pgy[j].append(gy)
+                sj.append(add(_self_conv(dxs, k), _self_conv(dys, k)))
+                uj.append(div_int(mul(_wconv(sj, uj, k, 1, 2), inv_s0[j]), 2 * k))
+            pgx[j].append(_conv(dxs, uj, k))
+            pgy[j].append(_conv(dys, uj, k))
         if k < ext:
             f = (
                 add(pgx[0][k], pgx[1][k]),
@@ -290,32 +514,16 @@ def taylor(y0, order: int, var_order: int = -1):
         s = ps[j]
         u5 = [mul(pu[j][0], inv_s0[j])]
         for k in range(1, var_order + 1):
-            acc = ZERO
-            for i in range(1, k + 1):
-                acc = add(acc, mul_int(mul(s[i], u5[k - i]), -(3 * i + 2 * k)))
-            u5.append(div_int(mul(acc, inv_s0[j]), 2 * k))
+            u5.append(div_int(mul(_wconv(s, u5, k, 3, 2), inv_s0[j]), 2 * k))
         dx, dy = pdx[j], pdy[j]
-        xx, xy, yy = [], [], []
-        for k in range(var_order + 1):
-            a1 = ZERO
-            a2 = ZERO
-            a3 = ZERO
-            for i in range(k + 1):
-                a1 = add(a1, mul(dx[i], dx[k - i]))
-                a2 = add(a2, mul(dx[i], dy[k - i]))
-                a3 = add(a3, mul(dy[i], dy[k - i]))
-            xx.append(a1)
-            xy.append(a2)
-            yy.append(a3)
+        xx = [_self_conv(dx, k) for k in range(var_order + 1)]
+        xy = [_conv(dx, dy, k) for k in range(var_order + 1)]
+        yy = [_self_conv(dy, k) for k in range(var_order + 1)]
         Bj = []
         for k in range(var_order + 1):
-            t1 = ZERO
-            t2 = ZERO
-            t3 = ZERO
-            for i in range(k + 1):
-                t1 = add(t1, mul(u5[i], xx[k - i]))
-                t2 = add(t2, mul(u5[i], xy[k - i]))
-                t3 = add(t3, mul(u5[i], yy[k - i]))
+            t1 = _conv(u5, xx, k)
+            t2 = _conv(u5, xy, k)
+            t3 = _conv(u5, yy, k)
             u3 = pu[j][k]
             Bj.append((sub(u3, mul_int(t1, 3)), neg(mul_int(t2, 3)), sub(u3, mul_int(t3, 3))))
         Bser.append(Bj)
@@ -348,24 +556,94 @@ def force(y):
 def fundamental(H, K: int):
     """Taylor coefficients P_0..P_K of M with M' = A(y(t)) M, M(0) = I,
     A = [[0, I], [H, 0]]: P_{k+1} = (A P)_k / (k + 1)."""
-    n = 8
-    Pk = [[[iv_int(1) if i == j else ZERO for j in range(n)] for i in range(n)]]
+    p = P
+    one_iv = (ONE, ONE)
+    Q = [[[one_iv if i == c else ZERO for c in range(8)] for i in range(4)]]
+    V = [[[one_iv if 4 + i == c else ZERO for c in range(8)] for i in range(4)]]
     for k in range(K):
-        prev = Pk[k]
-        new = [[ZERO] * n for _ in range(n)]
-        for c in range(n):
-            for i in range(4):
-                new[i][c] = div_int(prev[4 + i][c], k + 1)
-            for i in range(4):
-                acc = ZERO
-                for j in range(k + 1):
-                    Hj = H[j][i]
-                    Pm = Pk[k - j]
-                    for l in range(4):
-                        acc = add(acc, mul(Hj[l], Pm[l][c]))
-                new[4 + i][c] = div_int(acc, k + 1)
-        Pk.append(new)
-    return Pk
+        kp1 = k + 1
+        d = kp1 << p
+        Vk = V[k]
+        if k == 0:
+            Q.append([row[:] for row in Vk])
+        else:
+            Q.append([[div_int(Vk[i][c], kp1) for c in range(8)] for i in range(4)])
+        Vk1 = []
+        Hk = H[k]
+        Hkm1 = H[k - 1] if k >= 1 else None
+        for i in range(4):
+            slo = [0] * 8
+            shi = [0] * 8
+            # j = k uses Q[0] = [I_4, 0]
+            Hki = Hk[i]
+            for c in range(4):
+                a0, a1 = Hki[c]
+                slo[c] = a0 << p
+                shi[c] = a1 << p
+            # j = k - 1 uses Q[1] = [0, I_4]
+            if Hkm1 is not None:
+                Hkm1i = Hkm1[i]
+                for c in range(4):
+                    a0, a1 = Hkm1i[c]
+                    slo[4 + c] = a0 << p
+                    shi[4 + c] = a1 << p
+            for j in range(k - 1):
+                Hji = H[j][i]
+                Qm = Q[k - j]
+                for l in range(4):
+                    a0, a1 = Hji[l]
+                    if not (a0 or a1):
+                        continue
+                    Qrow = Qm[l]
+                    if a0 >= 0:
+                        for c in range(8):
+                            b0, b1 = Qrow[c]
+                            if not (b0 or b1):
+                                continue
+                            if b0 >= 0:
+                                slo[c] += a0 * b0
+                                shi[c] += a1 * b1
+                            elif b1 <= 0:
+                                slo[c] += a1 * b0
+                                shi[c] += a0 * b1
+                            else:
+                                slo[c] += a1 * b0
+                                shi[c] += a1 * b1
+                    elif a1 <= 0:
+                        for c in range(8):
+                            b0, b1 = Qrow[c]
+                            if not (b0 or b1):
+                                continue
+                            if b0 >= 0:
+                                slo[c] += a0 * b1
+                                shi[c] += a1 * b0
+                            elif b1 <= 0:
+                                slo[c] += a1 * b1
+                                shi[c] += a0 * b0
+                            else:
+                                slo[c] += a0 * b1
+                                shi[c] += a0 * b0
+                    else:
+                        for c in range(8):
+                            b0, b1 = Qrow[c]
+                            if not (b0 or b1):
+                                continue
+                            if b0 >= 0:
+                                slo[c] += a0 * b1
+                                shi[c] += a1 * b1
+                            elif b1 <= 0:
+                                slo[c] += a1 * b0
+                                shi[c] += a0 * b0
+                            else:
+                                p1 = a0 * b1
+                                p2 = a1 * b0
+                                slo[c] += p1 if p1 < p2 else p2
+                                q1 = a0 * b0
+                                q2 = a1 * b1
+                                shi[c] += q1 if q1 > q2 else q2
+            Vk1.append([(slo[c] // d, -((-shi[c]) // d)) for c in range(8)])
+        V.append(Vk1)
+    return [Q[k] + V[k] for k in range(K + 1)]
 
 
 def mul_frac(a, q: Fraction):
@@ -509,12 +787,12 @@ def certify(orb: dict) -> dict:
         if len(set(comps)) != 3 or not all(0 <= c < 4 for c in comps):
             raise Fail("components must be three distinct indices among 0..3 (v1x, v1y, v2x, v2y)")
         tau0 = T0 * Fraction(1, 2)
-    elif test in ("syzygy", "isosceles"):
+    elif test in ("syzygy", "isosceles", "isosceles_12"):
         if "components" in orb:
             raise Fail("components belong to the brake test only")
         tau0 = T0 * Fraction(1, 4)
     else:
-        raise Fail("test must be brake, syzygy or isosceles")
+        raise Fail("test must be brake, syzygy, isosceles or isosceles_12")
     if int(orb["radius_exp"]) < 2 or int(orb["radius_T_exp"]) < 2:
         raise Fail("radii must be at most 1/4")
     if not (tau0 > rho_t > 0 and rho > 0):
@@ -558,6 +836,15 @@ def certify(orb: dict) -> dict:
             if e > 80:
                 raise Fail("step size underflow")
         h_frac = Fraction(1, 2**e)
+        if e > 0:
+            limN = P - tol + (e + 2) * N
+            limN1 = P - tol + (e + 2) * (N - 1)
+            for m_num in (7, 6, 5):
+                if (lastmag == 0 or (lastmag * (m_num**N) - 1).bit_length() <= limN) and (
+                    prevmag == 0 or (prevmag * (m_num ** (N - 1)) - 1).bit_length() <= limN1
+                ):
+                    h_frac = Fraction(m_num, 1 << (e + 2))
+                    break
         while True:
             last = h_frac >= tau0 - t_done
             if last:
@@ -712,6 +999,9 @@ def _sym_values(test, Z):
     isosceles: G = (q1 . (q1 + 2 q2), v1 . q1, q1 x (v1 + 2 v2)). With q1 != 0, G = 0 means
     q3 is the mirror image of q2 in the line through q1, v1 is perpendicular to that line,
     and v2, v3 are mirror images up to sign (-R v2 = v3).
+    isosceles_12: G = (|q1|^2 - |q2|^2, (v1 + v2) . (q1 + q2), (q1 + q2) x (v1 - v2)).
+    With q3 = -(q1 + q2) != 0, G = 0 means q2 is the mirror image of q1 in the line through
+    q3, v3 is perpendicular to that line, and v1, v2 are mirror images up to sign (-S v1 = v2).
     """
     q1x, q1y, q2x, q2y, v1x, v1y, v2x, v2y = Z
     z = ZERO
@@ -723,7 +1013,7 @@ def _sym_values(test, Z):
             [v1x, v1y, neg(v1x), neg(v1y), dx, dy, z, z],
             [v2x, v2y, neg(v2x), neg(v2y), z, z, dx, dy],
         ]
-    else:
+    elif test == "isosceles":
         wx = add(v1x, mul_int(v2x, 2))
         wy = add(v1y, mul_int(v2y, 2))
         g = [
@@ -735,6 +1025,20 @@ def _sym_values(test, Z):
             [mul_int(add(q1x, q2x), 2), mul_int(add(q1y, q2y), 2), mul_int(q1x, 2), mul_int(q1y, 2), z, z, z, z],
             [v1x, v1y, z, z, q1x, q1y, z, z],
             [wy, neg(wx), z, z, neg(q1y), q1x, mul_int(neg(q1y), 2), mul_int(q1x, 2)],
+        ]
+    else:
+        sx, sy = add(q1x, q2x), add(q1y, q2y)
+        wx, wy = add(v1x, v2x), add(v1y, v2y)
+        ux, uy = sub(v1x, v2x), sub(v1y, v2y)
+        g = [
+            sub(add(sqr(q1x), sqr(q1y)), add(sqr(q2x), sqr(q2y))),
+            add(mul(wx, sx), mul(wy, sy)),
+            sub(mul(sx, uy), mul(sy, ux)),
+        ]
+        dg = [
+            [mul_int(q1x, 2), mul_int(q1y, 2), mul_int(neg(q2x), 2), mul_int(neg(q2y), 2), z, z, z, z],
+            [wx, wy, wx, wy, sx, sy, sx, sy],
+            [uy, neg(ux), uy, neg(ux), neg(sy), sx, sy, neg(sx)],
         ]
     return g, dg
 
@@ -754,6 +1058,10 @@ def _symmetry_system(test, W, xh, C, Bm, R, tt):
         s1 = add(sqr(W[0]), sqr(W[1]))
         if s1[0] <= 0:
             raise Fail("nondegeneracy not shown (q1 may vanish)")
+    elif test == "isosceles_12":
+        s3 = add(sqr(add(W[0], W[2])), sqr(add(W[1], W[3])))
+        if s3[0] <= 0:
+            raise Fail("nondegeneracy not shown (q3 may vanish)")
     phi = force(W)
     phim = [mid(v) for v in phi]
     g0, _ = _sym_values(test, [pt(v) for v in xh])
@@ -846,6 +1154,21 @@ def _run_one(orb) -> tuple[str, bool, str]:
     )
 
 
+def _part(orbits: list, script: str) -> list:
+    """The recorded orbits that a run with no arguments under the name `script` checks."""
+    if script not in PARTS:
+        raise ValueError(f"{script} is not a part script")
+    names = [o.get("name") if isinstance(o, dict) else None for o in orbits]
+    assigned = [n for part in PARTS.values() for n in part]
+    if len(set(names)) != len(names) or sorted(assigned) != sorted(names):
+        raise ValueError("PARTS does not split the recorded orbits exactly")
+    here = Path(__file__).parent
+    missing = [s for s in PARTS if not here.joinpath(s).is_file()]
+    if missing:
+        raise ValueError(f"part scripts missing: {', '.join(missing)}")
+    return [o for o in orbits if o["name"] in PARTS[script]]
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     path = Path(args[0]) if args else RECORDED
@@ -859,11 +1182,18 @@ def main(argv: list[str] | None = None) -> int:
     if not isinstance(orbits, list) or not orbits:
         print("verify.py: no orbits", file=sys.stderr)
         return 1
-    todo = [o for o in orbits if not only or (isinstance(o, dict) and o.get("name") == only)]
+    if args:
+        todo = [o for o in orbits if not only or (isinstance(o, dict) and o.get("name") == only)]
+    else:
+        try:
+            todo = _part(orbits, Path(__file__).name)
+        except ValueError as exc:
+            print(f"verify.py: {exc}", file=sys.stderr)
+            return 1
     if not todo:
         print("verify.py: no such orbit", file=sys.stderr)
         return 1
-    workers = min(len(todo), os.cpu_count() or 1)
+    workers = min(len(todo), os.cpu_count() or 1) if args else 1
     if workers > 1:
         with ProcessPoolExecutor(max_workers=workers) as pool:
             results = list(pool.map(_run_one, todo))

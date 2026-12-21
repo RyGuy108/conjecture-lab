@@ -113,7 +113,7 @@ Partial. Recorded so far:
   pigeonhole proof is accepted and three corrupted copies rejected. On the a = 34 proof, 20
   corrupted copies (4 each: hint dropped, literal dropped, hint renumbered, an early step
   claiming the empty clause, one literal's sign flipped so the clause is not implied) were
-  rejected by both checkers (script and log: `/home/claude/runs/rado-ext/corrupt.py`,
+  rejected by both checkers (script and log: `~/runs/rado-ext/corrupt.py`,
   `corrupt34.log` on the machine used; not committed).
 - Checks of the checker on real proofs (2026-12-13): twelve corrupted copies of the a = 34
   proof (a hint dropped, a literal dropped, a hint renumbered, an early empty clause) were all

@@ -8,10 +8,22 @@ status = "partial"
 claim = "a(29) = 551 and a(35) = 805 (OEIS A013927, Winkler's sorting pairs in bins): explicit solutions with exactly ceil(n(2n-1)/3) moves, Winkler's lower bound, replayed exactly by verify.py. New terms (OEIS and arXiv:2612.11309 list n <= 23, 25, 27, and 2^k + 1). a(24) and a(26), stated open in arXiv:2612.11309, remain open; no solution of the phase-A skeleton exists for even n tried."
 verify = ["verify.py"]
 
+[problems.a063880_primitive_omega]
+title = "OEIS A063880: no other primitive term with few distinct primes"
+status = "partial"
+claim = "Conjecture (OEIS A063880, Eldar 2024; formal-conjectures unique_primitive_108) not settled. Exact exhaustive search, every exponent of an odd prime unbounded: no powerful n with sigma(n) = 2 usigma(n) (equivalently no primitive term) other than 108 with exactly 4 distinct primes that is odd or has 2 <= v_2(n) <= 16 (v_2 = 15, 16 by search_fast.c, a node-for-node C port of search.py whose counters equal search.py on v_2 = 12, 13, 14); hence any other 4-prime primitive term has v_2 >= 17, all odd primes > 87380 and n > 5.8*10^34. Also none with 3 primes (odd or v_2 <= 22) and none with 5 primes (odd, or 2 <= v_2 <= 7); 108 is the only one with 2 primes (odd or v_2 <= 60). Even k = 4 for 7 <= v_2 <= 16 and even k = 5 are new as far as found; k = 3 and odd k = 4, 5 reproduce unreviewed claims of GitHub Math-Eray/001. verify.py re-runs k <= 3 (v_2 <= 18) and k = 4 (odd, v_2 <= 9) with separate code and checks the 2-adic lemma (some odd exponent = 3 mod 4) on all terms below 200000; larger runs are recorded with node counts, not repeated."
+verify = ["verify.py"]
+
 [problems.a067599_fixed_point]
 title = "A067599: a fixed point of the prime-factorization encoding"
 status = "partial"
 claim = "No n >= 2 with a(n) = n (OEIS A067599, exponent 1 written; formal-conjectures OeisA67599.conjecture stays open) of the form n = m*P^e, P the largest prime of n, with m <= 10^7, for e >= 2 (any P) and for e = 1 with P of at most 400 digits; hence no fixed point for 2 <= n <= 3*10^7. Re-derived by verify.py. The plain range is not new (literature recheck 2026-12-19): GitHub DicksonWu654/conjecture-attempts (Nov 2026) reports a direct sweep to 10^8 and constrained tuples to 10^19 - 1; our m*P^e family still reaches n far beyond 10^19 for small m. Prior OEIS range: below 3*10^6 (Hasler 2013)."
+verify = ["verify.py"]
+
+[problems.a083753_palindrome_divisors]
+title = "OEIS A083753: smallest palindrome with exactly n divisors"
+status = "partial"
+claim = "OEIS A083753 (data stops at n = 45): every composite n in 46..100 except the odd n 49, 51, 55, 57, 65, 69, 77, 85, 87, 91, 93, 95, 99 is settled, 31 new values (largest a(94) = 2382157605121755571215067512832 = 2^46 * 33852495635098813); verify.py re-checks each value's palindromicity and divisor count and, for 30 of them, minimality in Python (forced-shape enumeration: tau(P) = n forces p^t | P for small p; squares for n = 63, 81). a(75) = 12321224243244944234242212321 = 111001010100111^2 is minimal by the C scan of all palindromic squares below 10^32 only. The 13 odd n left (49, 51, 55, 57, 65, 69, 77, 85, 87, 91, 93, 95, 99) have no palindrome with n divisors below 10^40 (C list of all palindromic squares to 40 digits, roots factored in verify.py; to 10^45 if the OEIS A002779 b-file, which agrees to 40 digits, is complete), and a(49), a(91) are 0 or above 10^96 (C list of palindromic 6th powers). Zeros at prime n not claimed."
 verify = ["verify.py"]
 
 [problems.a113257_no_square]
@@ -20,10 +32,22 @@ status = "partial"
 claim = "a(n) = sum_{i<=n} (i^2)^((n-i+1)^2) (OEIS A113257) is not a square for 2 <= n <= 10^10 (formal-conjectures OeisA113257.conjecture2 stays open); certified by per-n moduli for n <= 100000 and a periodic sieve over the prime powers 64, 729, 25, 49 and primes 11..131 for n <= 10^10, re-checked by verify.py. No covering congruence found. New range (prior: unreviewed audit, n <= 2500)."
 verify = ["verify.py"]
 
+[problems.a182510_xor_zeros]
+title = "OEIS A182510: zeros and sign balance of a(n) = (a(n-1) XOR n) - a(n-2)"
+status = "partial"
+claim = "a(0)=0, a(1)=1, a(n) = (a(n-1) XOR n) - a(n-2) (OEIS A182510) has no zero for 54 < n <= 5*10^11 (only 0, 6, 11, 23, 36, 42, 48, 54), and pos - neg over 0..m is <= 0 at m = 460828375387, the last such m <= 5*10^11 (D(5*10^11) = 1437), so formal-conjectures OeisA182510.conjecture2 fails at n = 460828375388; both conjectures stay open. One C scan (__int128, states every 10^9); verify.py redoes n <= 10^7 and 10^5-step windows after every checkpoint. Prior range: unreviewed AI note, no zero for n <= 5*10^10; sign data new."
+verify = ["verify.py"]
+
 [problems.a245211_divisor_moments]
 title = "Fixed points of sums of d*tau(d) over proper divisors (A245211, A245212), finite check"
 status = "partial"
 claim = "No solution of A245211(n) = n other than 21, of A245212(n) = sigma(n) other than powers of 2, or of A245212(n) = 0, for n <= 10^10 (C sieve; verify.py redoes n <= 10^6). Lemma (proof in RESULT.md): any other A245211 fixed point is odd, prime to 3, and every p^e || n has p > e*tau(n/p^e); two-prime solutions p^a q^b (p<q) have b <= a and b = 1 only for 21. Exact enumeration (verify.py): 21 is the only fixed point with tau(n) <= 31, and with omega(n) = 2, tau(n) <= 1000. Prior ranges 10^4 (b-files) and 10^7 (A245212 = 0); the lemmas re-derive parts of stronger unrefereed results (Liu 2026; formal-conjectures #8382), see STATEMENT.md."
+verify = ["verify.py"]
+
+[problems.a303933_opan_six_primes]
+title = "OEIS A303933: odd primitive abundant numbers with 6 distinct prime factors"
+status = "partial"
+claim = "a(6) not settled. Round 8: explicit six-prime odd primitive abundant numbers with a large exponent of 3, e.g. 3^51 * 5^5 * 17^7 * 251 * 570407 * 3235871116301 (6 primes, checked against the definition, primes by deterministic Miller-Rabin); 7181 such N with 3^e || N, e >= 10, covering e = 10..43, 45 and 51, recorded and re-checked by verify.py. So the exponent of 3 in six-prime OPANs reaches at least 51 (Liddy-Riedl list 3^38 ... as the largest N; these N are smaller, no contradiction), and by the round-6 window lemma no stop test of that kind can end the exponent loop of 3 below 52. Lower bound a(6) >= 57331229374219 (exact e = 1..9 slices 57331229367038 plus the 7181 explicit N with e >= 10). The slice e = 10 did not finish (the exponent loop of 5 under 3^10 does not stop with the current test); Liddy's unverified 59687996404445 is neither confirmed nor contradicted. Round 6 (kept): a proved stop rule for every exponent loop, a(3) = 8, a(4) = 576 and a(5) = 3913172 reproduced with no exponent cap (reproductions of OEIS / Diciunas 2017); exact counts with 3^e || N for e = 1..9: 22110180, 4639134556, 24431434521, 4029058011, 84896668663, 463098136606, 50568605969342, 5693462411277, 488044443882. Round 5 (kept): exact counts with every exponent <= E: 14172, 44129480, 675601771, 4710298166, 35174945279, 403420620395 for E = 1..6; Omega splits reproducing Amato et al. (2019) Table 2. Not submitted to OEIS."
 verify = ["verify.py"]
 
 [problems.a399762_mesirov_sweet]
@@ -78,9 +102,17 @@ status = "partial"
 claim = "Reproduction, not new: t_2(7) = 363671 was published first by T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026; v2.0 doi:10.5281/zenodo.25260769), which proves Conjecture 8.1 of arXiv:2612.00371 for every l >= 6 (literature recheck 2026-12-19; unrefereed, not checked here). Our independent check: K_{9,363671} is not 7-choosable (canonical family with an explicit completion, every minimal hitting set checked), and every family of nine 7-lists has cov >= 363671 by the paper's Thms 2.2, 4.2, 7.3, 7.6 plus full type C/T/S sweeps and integer certificates; exactly three families attain it up to isomorphism (F_0, (0,1,0),(1,1,0)^6 and (0,0,0),(1,1,0)^6; all three 363671-list assignments checked), so the extremal family is not unique at l = 7. Correia's abstract mentions a classification of left families for Problem 8.4 of arXiv:2612.00371; its PDF was not read, so this count may reproduce it. Second methods: a block DP for every type C weight (no eq. (18)) and a brute-force check of all 7^9 small-side colourings for each extremal assignment (independent/allcolourings.c, local run); needs an independent review to become proved"
 verify = ["verify.py", "verify_types.py", "verify_dp.py", "verify_extremal.py"]
 
+[problems.chromatic_gallai_ramsey_cliques]
+title = "Chromatic Gallai-Ramsey numbers for cliques (Budden-Poudel)"
+status = "partial"
+claim = "gr^3_{1,2}(K3,K3,K3; K_i,K_j,K_k) for all i,j,k >= 2 (35 cells up to symmetry, arguments >= 6 saturate): e.g. (4,5,6) = 8, (5,5,5) = 9, (5,5,6) = (6,6,6) = 11. Four colours: gr^4_{1,2}(K3 x 4; K5 x 6) = 17 and gr^4_{1,2} for 262 of the 276 cells with arguments in {3,...,6}; gr^4_{1,3}(K3 x 4; ...) for all 70 cells with arguments in {3,...,7} and on the diagonal q^4 = 3,4,6,8,10,12,26 for q = 3..8, 11; lower bounds only for the other 14 gr^4_{1,2} cells and gr^4_{1,3}(9^4) >= 17, (10^4) >= 19. Lower bounds by explicit colourings checked exactly by verify.py; upper bounds by CaDiCaL 1.7.3 LRAT refutations, all 361 accepted by drat-trim's lrat-check (commit 2e3b2dc, 2026-12-21, hashes matched to the records; drat_trim_lrat.json), so certified by independently checked certificates, except n = 26 cells (gr_4(K3) = 26, Chung-Graham 1983) and the K5 diagonal (gr^2_4(K5) = 17, Li-Broersma-Wang 2022, plus a hand argument in RESULT.md). New values; no prior computation found."
+verify = ["verify.py"]
+
 [problems.constant_weight_codes]
 title = "Constant-weight codes: new lower bounds in Brouwer's table"
-status = "open"
+status = "partial"
+claim = "Reproduction, no record: explicit group-invariant codes giving A(23,8,7) >= 253, A(24,8,8) >= 759, A(26,8,6) >= 130 (all three exact, known values) and A(27,8,6) >= 130 (the lower bound in Brouwer's table, read 2026-12-20), plus A(28,8,7) >= 273, below the table's 321. Checked pairwise by verify.py. Prescribed-automorphism searches (d = 8, n = 27, 28, w = 6, 7, 13, 14; groups listed in RESULT.md) found no code above the table on 2026-12-20. Not reviewed."
+verify = ["verify.py"]
 
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
@@ -91,7 +123,7 @@ verify = ["verify.py"]
 [problems.cube_no_three_in_line]
 title = "Cube no-three-in-line: large point sets in the n×n×n grid"
 status = "partial"
-claim = "Explicit sets with no three collinear give a(12) >= 179 and a(13) >= 205 (cited best a(13) >= 169 = 13^2, arXiv:2609.25133; none stated for n = 12); a(8) >= 94 reproduced. Checked by verify.py (all triples, integer cross products); own tabu search (c3l_ls.c) also reproduces a(5) = 40, a(6) = 64, a(9) >= 116, a(10) >= 138, a(11) >= 164 (arXiv:2609.25133 values)."
+claim = "Explicit sets with no three collinear give a(12) >= 194 and a(13) >= 222 (symmetric tabu, 2026-12-21; earlier 179 and 205; cited best a(13) >= 169 = 13^2, arXiv:2609.25133; none stated for n = 12), and easy first bounds a(14) >= 242, a(15) >= 266, a(16) >= 296, a(17) >= 314, a(18) >= 344 (none stated except a(17) >= 289 = 17^2; literature check 2026-12-21); a(8) >= 94 reproduced; a(9) >= 117 (Usta, Zenodo 25362645) not reached. Checked by verify.py (all triples, integer cross products); own tabu search (c3l_ls.c) also reproduces a(5) = 40, a(6) = 64, a(9) >= 116, a(10) >= 138, a(11) >= 164 (arXiv:2609.25133 values)."
 verify = ["verify.py"]
 
 [problems.cyclic_ramsey_nested_matching]
@@ -135,6 +167,18 @@ status = "partial"
 claim = "n_6(5) <= 721,392 and n_7(5) <= 6,004,380: the LPS Ramanujan graphs X^{41,113} (girth 6) and X^{37,229} (girth 7) have chromatic number at least 5 by the LPS eigenvalue theorem (Combinatorica 1988) and Hoffman's bound. verify.py checks the construction, its hypotheses, order, degree, girth and the integer form of the Hoffman inequality; the eigenvalue bound itself is cited, not computed. Exoo-Goedgebeur (DMTCS 2019, Table 1) list no upper bound for these cells; first numeric bounds as far as checked, a direct evaluation of known theory, far above the lower bounds 33 and 66."
 verify = ["verify.py"]
 
+[problems.grid_l_three_colour]
+title = "Three-colour L-problem: colour the n x n grid with no monochromatic L"
+status = "partial"
+claim = "Open question not settled: no L-free 3-colouring of the 21 x 21 grid found, so 21 <= R_3(L) <= 493 (arXiv:2312.01159, arXiv:2502.05162) stands. Checked: an L-free 3-colouring of the 20 x 20 grid found here by local search (reproduction of the known R_3(L) >= 21, verify.py); L-free 3-colourings symmetric under the anti-diagonal reflection exist for n <= 11 and for no n >= 12 (exhaustive search at n = 12 in verify_sym.py, plus a subgrid argument). Evidence only: weighted local search reached 2 monochromatic L's at best at n = 21 in about 16 core-minutes, and CaDiCaL could not repair its near misses."
+verify = ["verify.py", "verify_sym.py"]
+
+[problems.grid_no_square_any_orientation]
+title = "OEIS A240443: largest square-free subsets of the n x n grid"
+status = "partial"
+claim = "Explicit sets with no four points forming a square in any orientation give a(n) >= 58, 67, 76, 86, 95, 106 for n = 11..16 (reproductions of the 2016 bounds of R. Israel and P. Karpov in OEIS A240443; none beaten) and a(n) >= 116, 127, 139, 150, 163, 174, 187, 199 for n = 17..24 (first explicit bounds found; easy farming by tabu search, likely not optimal), re-checked by verify.py (every pair as a side and as a diagonal, plain ints)."
+verify = ["verify.py"]
+
 [problems.halving_lines_lower]
 title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
 status = "partial"
@@ -145,6 +189,18 @@ verify = ["verify.py"]
 title = "Nonzero determinants of square-sum and cube-sum 0/1 Hankel matrices (A228624), finite check"
 status = "partial"
 claim = "For n <= 10000 (i, j = 1..n): det[i+j square] = 0 exactly for n in {1,2,4,6,7,11,14,15,21} and det[i+j cube] = 0 exactly for 126 n, the largest 176; all other n have det != 0 (mod 2^31-1). Checked by verify.py (Berlekamp-Massey with a Hankel lemma proved in RESULT.md, exact integer kernel vectors). Squares extend the OEIS b-file (n <= 400); cubes: first checked range found. Sun's conjectures (n > 21, n > 176) stay open; C evidence only (unverified) to n <= 200000."
+verify = ["verify.py"]
+
+[problems.hypercube_decycling]
+title = "Decycling number of the hypercube Q_n for n = 9..13"
+status = "partial"
+claim = "Reproduction, no new bound: explicit induced forests give decycling(Q_n) <= 14, 28, 56, 112 for n = 5..8 (the exact values of Beineke-Vandell 1996) and <= 236, 472, 952, 3840 for n = 9, 10, 11, 13, equal to Pike's bounds 2^(n-1) - A(n,4) (Graphs Combin. 2003); for n = 12 only <= 1920, 16 weaker than Pike's 1904. Checked by verify.py (union-find and an edge/component count). About 40 minutes of annealing on Q_9..Q_12 and on quotient Cayley graphs Cay(F_2^8, S), Cay(F_2^9, S) found no larger forest (no 277-vertex forest in Q_9). Not reviewed."
+verify = ["verify.py"]
+
+[problems.hypercube_identifying_codes]
+title = "Small r-identifying codes in the binary hypercube Q_n"
+status = "partial"
+claim = "Four nonlinear codes beat the 2010 table of Charon, Cohen, Hudry, Lobstein (Eur. J. Combin. 31 (2010) 491-501, Tables 2-5, and newIdentifyingNcube.html), all checked by verify.py over all of F_2^n: M_2(11) <= 96 (table 100, 4 below; union of 6 cosets of a 4-dim subspace), M_2(12) <= 176 (table 177, 1 below; union of 11 cosets of a 4-dim subspace), M_4(9) <= 13 (table 14), and M_5(11) <= 16 (table 17; also gives D_5(12) <= 16). None is reachable by a linear code (96, 176, 13 are not powers of two; exhaustive search finds no 5-identifying linear [11,4] code), so none can be among Ranto's linear codes (Des. Codes Cryptogr. 60 (2011), abstract only read); a second prior-art pass (2026-12-21) found no source with smaller values. Not claimed new (likely reproductions of Ranto 2011): linear codes give M_3(9) <= 16, M_5(9) <= 16 (table 17), M_3(12) <= 64 (table 67; also D_3(13) <= 64), and M_4(12) <= 32 (table 33); linear [10,4] codes tie the table at M_4(10) = M_5(10) = 16. No improvement found for r = 1 at n = 8, 9, 10 (Table 1: 61, 112, 208). Not reviewed."
 verify = ["verify.py"]
 
 [problems.hypergraph_ramsey_k4e_k5]
@@ -162,7 +218,7 @@ verify = ["verify.py"]
 [problems.k_subset_superstrings]
 title = "Shortest k-subset superstrings (P_k^n-covers): open entries of the Weissenfels-Iurlano-Raidl table"
 status = "partial"
-claim = "Explicit universal cycles give P_k^n-covers of length C(n,k)+k-1, equal to the lower bound beta, so exact minima, for (n,k) = (9,4) 129, (9,5) 130, (10,4) 213, (10,6) 215, (11,4) 333, (11,5) 466, (12,5) 796, (13,3) 288, (13,4) 718, (13,5) 1291; best earlier strings: Weissenfels, TU Wien master's thesis (Aug 2026, Table 7) 131, 134, 217, 225, 342, 484, 821, 295, 733, 1336 (WIR Table 1: 136, 144, 229, 256, 359, 535, 930, 296, 790, 1498). Existence of these ucycles follows from known (partly unpublished) results for k <= 5, and for (10,6) from Jackson's computer-found cycle credited in Hurlbert, SIAM J. Discrete Math. 7 (1994) (read secondhand); ours are explicit printed constructions. Covers of length 264 for (10,5) and 508 for (12,4) improve the thesis's 265 and 509 (WIR: 294, 549; not shown optimal; beta 260, 504). Not new (literature recheck 2026-12-19): the values for (13,3), (9,4), (11,4) and (13,4) follow from Lonc, Traczyk and Truszczynski (1983: C(n,3)+2 for 3 not dividing n, C(n,4)+3 for odd n != 7, as summarized in the Weissenfels-Iurlano-Raidl paper), so for those four our cycles are only explicit examples; m(8,5) = 60 and m(8,6) = 37 are proved in the thesis, Table 4, by exhaustive search; our (9,6) cover of length 98 is beaten by the thesis's 93 (beta 91)."
+claim = "Explicit universal cycles give P_k^n-covers of length C(n,k)+k-1, equal to the lower bound beta, so exact minima, for (n,k) = (9,4) 129, (9,5) 130, (10,4) 213, (10,6) 215, (10,7) 126, (11,4) 333, (11,5) 466, (11,6) 467, (11,8) 172, (12,5) 796, (12,6) 929, (13,3) 288, (13,4) 718, (13,5) 1291, and (18,4) 3063 (Rudoy EJC 2013's first open k = 4 base case; length-3060 universal cycle found by quotient-graph tabu + Hierholzer, first explicit printed (18,4) ucycle found in our 2026-12-21 search; Jackson claimed unpublished computer constructions for k = 4, n = 2 mod 8; (26,4) stays open). Best earlier strings for n <= 13: Weissenfels, TU Wien master's thesis (Aug 2026, Table 7) 131, 134, 217, 225, 133, 342, 484, 485, 185, 821, 972, 295, 733, 1336 (WIR Table 1, k <= 6 and n <= 13: 136, 144, 229, 256, -, 359, 535, -, -, 930, -, 296, 790, 1498). New as far as our searches found (recheck 2026-12-21): (10,7) and (11,8), k = n-3 >= 7, and (12,6), k = 6 with gcd(n,6) > 1, where no published existence result or explicit cycle applies (Glock-Joos-Kuhn-Osthus 2020 only for large n); the value m(11,6) = 467 (existence may follow from Hurlbert 1994 if his bound reaches 11, not read); and the explicit printed (18,4) cycle. Not new in existence: (13,3), (9,4), (11,4), (13,4) (Jackson 1993; Lonc-Traczyk-Truszczynski 1983), (10,4) and k = 5 (Jackson unpublished, Jackson-Stevens-Hurlbert 2009), and (10,6) (Jackson, credited in Hurlbert 1994). Covers of length 264 for (10,5) and 508 for (12,4) improve the thesis's 265 and 509 (WIR: 294, 549; not shown optimal; beta 260, 504). m(8,5) = 60 and m(8,6) = 37 are proved in the thesis, Table 4; our (9,6) cover of length 98 is beaten by the thesis's 93 (beta 91)."
 verify = ["verify.py"]
 
 [problems.kuramoto_small_witness]
@@ -171,6 +227,12 @@ status = "partial"
 claim = "Exact witnesses (verify.py): mu > 2/3 at N = 44 (mu = 29/43, twisted state on C_22(+-{1..7})[K_2]); mu > 17/25 at N = 195 (mu = 66/97, 13-class Cayley state on Z_195); mu > 0.681 at N = 208 (mu = 47/69). These are least orders among homomorphic Cayley states (Cay(A, C), A finite abelian, phases 2 pi chi(x)): verify.py certifies none with mu > 2/3 for N <= 43, > 17/25 for N <= 194, > 0.681 for N <= 207. Not minimal over all graphs. No witness with mu > 11/16 below the public record N = 80,002 found."
 verify = ["verify.py"]
 
+[problems.m_bipartite_ramsey]
+title = "m-bipartite Ramsey numbers BR_m(K_{s,s}, K_{t,t})"
+status = "partial"
+claim = "BR_m(K_{3,3}, K_{3,3}) = 23 for m = 9..12 and = 17 for m = 13..16 (published only 17 <= BR_10 <= 23, Olejniczak 2019; so BR_9 = BR_10 as conjectured there); BR_9(K_{2,2}, K_{5,5}) = 25 and 21 <= BR_10(K_{2,2}, K_{5,5}) <= 22; BR_6(K_{3,3}, K_{4,4}) = 86, BR_7 = 74, 51 <= BR_8 <= 60. New as far as the sources read show (Yang-Wu-Deng 2020, an ILP paper with 55 new s-bipartite values, could not be opened). Also reproduces every published value: K_{2,2} vs K_{3,3} (m = 4..8), K_{3,3} vs K_{3,3} (m = 5..8), K_{2,2} vs K_{4,4} (m = 5..13), K_{2,2} vs K_{5,5} (m = 6..8), K_{2,2} vs K_{6,6} (m = 7, 8). Lower bounds: explicit colourings checked exhaustively by verify.py. Upper bounds: CaDiCaL 1.7.3 UNSAT on double-lex symmetry-broken CNFs rebuilt and hashed by verify_unsat.py, with text LRAT proofs (kept outside the repo, up to 1.0 GB for K_{13,17}; sizes and SHA-256 in unsat.json) all accepted by drat-trim's lrat-check (commit 2e3b2dc, an established checker; drat_trim_lrat_check.log, 2026-12-21) and by this repo's own lrat_check.c, so every upper bound is proved by an independently checked certificate. Not reviewed."
+verify = ["verify.py", "verify_unsat.py"]
+
 [problems.matmul_small_formats]
 title = "Fast matrix multiplication schemes in small formats"
 status = "open"
@@ -178,7 +240,7 @@ status = "open"
 [problems.mixed_oa_strength3]
 title = "Strength-3 mixed orthogonal arrays at 72, 80 and 96 runs: more two-level factors"
 status = "partial"
-claim = "New: an OA(80; 5^1 2^11; 3) (one 5-level and 11 two-level factors, strength 3), explicit in result.json, all 220 column triples counted by verify.py; published best 10 (Pang, Wang, Lin, Liu, Ann. Statist. 2021), upper bound 15 (Murray-Nguyen), so 12..15 stay open. Also reproduces OA(80; 5^1 2^10; 3). Nothing claimed for the 96- and 72-run rows. Niu-Chen-Gao-Pang, Discrete Math. 348 (2025) 114264, read 2026-12-17 (Table 2 smallest run size 144, no 80-run array). Also read 2026-12-17 (Ryan's library copies, as reported): Zhang-Pang-Chen, Discrete Math. 345 (2022) 113041, Table 2 (80 runs, 10^1 2^7, i.e. 5^1 2^7 at most); doi:10.1007/s10473-026-0424-7 Table 6, ROA^2(80, 8, 5^1 2^7, 3); three more 2023-2024 papers with no 80-run match. Not yet read: Pang et al. 2021 Supplement Table S4; the Hedayat-Sloane-Stufken tables."
+claim = "New explicit strength-3 mixed OAs beating five open rows, all checked by exact triple counting in verify.py: OA(80; 5^1 2^12; 3) (published best 10, Pang et al. Ann. Statist. 2021; open 13..15 in general), plus four 96-run rows beating Murray-Nguyen (2006) Table 4 via mixed doubling and column merging on OA(48; 3^1 2^9; 3): OA(96; 3^1 2^18; 3) (published best 16; open 19..31), OA(96; 4^1 3^1 2^11; 3) (best 9; open 12..21), OA(96; 6^1 4^1 2^10; 3) (best 8; open 11..12), and OA(96; 4^2 3^1 2^8; 3) (best 7; open 9..18). Within the class where all five 16-run blocks are regular designs, 12 is the maximum at 80 runs: regular_bound.py proves no such OA(80; 5^1 2^13; 3) exists (5*12 < 78; finite counts checked by enumeration), and, as a cross-check, CaDiCaL 1.7.3 refutes the symmetry-broken CNF with a 1.56 GB LRAT proof accepted by drat-trim's lrat-check (commit 2e3b2dc; drat_trim_lrat_check.log, 2026-12-21) and by this repo's own checker; non-regular blocks and 72: 3^1 2^13 stay open. Also reproduces OA(80; 5^1 2^10; 3). Literature rechecked 2026-12-21 including full read of arXiv:2612.25934v1, Brouwer, Nguyen 2005/2008, Murray-Nguyen, and Eendebak-Schoen; Hedayat-Sloane-Stufken tables not read. Not reviewed."
 verify = ["verify.py"]
 
 [problems.naw_bcc_walks]
@@ -202,7 +264,7 @@ verify = ["verify.py", "verify_unsat.py"]
 [problems.ordered_ramsey_five_vertex]
 title = "Ordered Ramsey numbers of two 5-vertex ordered graphs (Table 7 of arXiv:2511.04364)"
 status = "partial"
-claim = "R_ord(G5) = 19 and R_ord(G6) >= 26 for rows 5 and 6 of Table 7 of arXiv:2511.04364 (published 19..30 and 24..33). New upper bound for G5: the CNF for ordered K_19 (pair (1,2) fixed red by colour symmetry) is UNSAT; verify_unsat.py rebuilds the CNF and checks its hash, and the 407 MB LRAT proof (kept outside the repo, reproducible byte for byte by prove_unsat.py) was checked by drat-trim lrat-check and by this folder's lrat_check.c and check_lrat.py. New lower bound for G6: a 2-colouring of ordered K_25 with no monochromatic increasing G6, checked by verify.py over all 5-subsets; the G5 lower bound 19 is reproduced the same way at n = 18. The G6 upper bound 33 is not improved. Literature: arXiv, Zenodo and GitHub searches and the paper's citations on 2026-12-17 found no later value for either row. Not reviewed."
+claim = "R_ord(G5) = 19 and R_ord(G6) >= 26 for rows 5 and 6 of Table 7 of arXiv:2511.04364 (published 19..30 and 24..33). New upper bound for G5: the CNF for ordered K_19 (pair (1,2) fixed red by colour symmetry) is UNSAT; verify_unsat.py rebuilds the CNF and checks its hash, and the 407 MB LRAT proof (kept outside the repo, reproducible byte for byte by prove_unsat.py) was checked by drat-trim lrat-check and by this folder's lrat_check.c and check_lrat.py. New lower bound for G6: a 2-colouring of ordered K_25 with no monochromatic increasing G6, checked by verify.py over all 5-subsets; the G5 lower bound 19 is reproduced the same way at n = 18. The G6 upper bound 33 is not improved, and a 2026-12-21 search (exact one-vertex extensions of the K_25 colouring, neighbourhood and random-walk search with an uncertified CDCL solver, about 40 CPU-minutes) found no K_26 colouring, and a second 2026-12-21 run of CaDiCaL 1.7.3 (about 83 CPU-minutes: the full n = 26 CNF in --unsat mode with an LRAT proof and in --sat mode, cubes on the pairs at vertex 1, runs phase-seeded from the K_25 colouring) gave no answer either way, so nothing is claimed about n = 26; a third 2026-12-21 round (about 90 CPU-minutes) showed that reversal is not a symmetry and that colour swap is the only symmetry of the CNF, found no K_26 colouring among reversal- or shift-invariant colourings (largest found: K_20 and K_21), and with a lookahead cuber and adaptive cube-and-conquer refuted 21% of one of 1,024 depth-10 cubes (LRAT proofs checked only by this folder's checker, so evidence only), which extrapolates to some 4,000 CPU-hours for all of n = 26. Literature: arXiv, Zenodo and GitHub searches and the paper's citations on 2026-12-17, refreshed on arXiv, GitHub, zerothesis.com, OpenAlex citations and alphaXiv on 2026-12-21, found no later value for either row (one citing 2026 thesis could not be opened). Not reviewed."
 verify = ["verify.py", "verify_unsat.py"]
 
 [problems.percolation_threshold_bounds]
@@ -266,6 +328,12 @@ challenge_sha256 = "0cd0c6f50825fac1eb52e54de68c7f21ca8829912ea043044ec16b122062
 title = "Multicolour Ramsey number R(C4, C4, K4, K4), lower bound"
 status = "partial"
 claim = "New: R(C4, C4, K4, K4) >= 90, beating 88 from L. Boza's K87 colouring (Zenodo doi:10.5281/zenodo.23961944, 4 Nov 2026, which also gives the upper bound 173; found in the literature recheck of 2026-12-19). Before that: 87 (Xu, Shao, Radziszowski, Ars Combin. 90 (2009); Radziszowski survey DS1 rev. 18, April 2026, lists 87 <= R <= 177). Explicit 4-colouring of K_89 with no monochromatic C4 in colours 0, 1 and no monochromatic K4 in colours 2, 3, found by simulated annealing grown from the Paley(17) blow-up and checked exactly by verify.py (and by two brute-force checkers outside the repo). Not reviewed."
+verify = ["verify.py"]
+
+[problems.regular_induced_six_lower]
+title = "Graphs with no regular induced subgraph on six vertices: lower bounds for N_6 and N_{>=6}"
+status = "partial"
+claim = "No new bound: N_6 >= 28 and N_{>=6} >= 21 stand (Dyson-McKay, arXiv:2604.08215). Reproduced: McKay's 8 sample graphs of R_6(27) (and so their complements) checked by verify.py. Proved by independently checked certificates: no graph on 28 vertices with no regular induced 6-vertex subgraph contains C_5[C_5], or C_5[C_5] minus a vertex, as an induced subgraph; none of the known order-27 witnesses extends by one vertex (CaDiCaL 1.7.3 LRAT proofs in proofs/, accepted by drat-trim's lrat-check, commit 2e3b2dc, on the CNF verify.py builds itself, drat_trim_lrat_check.log, 2026-12-21; also by verify.py's own checker). Uncertified CaDiCaL UNSAT (evidence only): the same for C_5[C_5] minus any 2 or 3 vertices (all 4 and 8 orbits), for every one-vertex deletion of the 16 witnesses, and for the 28 Cayley graphs of Z_25 and Z_5 x Z_5 in R_6(25). Exhaustive enumeration: no Cayley graph of any group of order 26, 27 or 28 has the R_6 property, and none of order 21 (Z_21, Z_7:Z_3) has it, so none is in R_{>=6}(21). Simulated annealing found nothing at n = 28 (R_6) or n = 21 (R_{>=6}). Not reviewed."
 verify = ["verify.py"]
 
 [problems.ring_loading_beta]
@@ -332,13 +400,19 @@ verify = ["verify.py"]
 [problems.three_body_orbit_proofs]
 title = "Existence proofs for numerically found three-body periodic orbits"
 status = "partial"
-claim = "Computer-assisted existence proofs (validated Taylor integration and a Brouwer test, all in exact integer arithmetic in verify.py) for six equal-mass planar free-fall periodic orbits of Hristov, Hristova, Dmitrasinovic and Tanikawa (arXiv:2308.16159): Table 1 i.c. 2, Table 1 i.c. 4 and Table 2 self-dual orbit 5 (brake conditions at T/2), and Table 2 self-dual orbits 4, 6 and 7 (reflection-symmetry conditions at T/4: syzygy for 4 and 6, isosceles for 7, with the reversing-symmetry lemma proved in RESULT.md). For each, a collision-free periodic free fall exists with initial position within 2^-90 of the paper's 35-digit values and half period (brake) or quarter period (reflection) within 2^-90. New as far as checked: not among the orbits certified by Takimoto (2026) or the certification records searched on 2026-12-18 and 2026-12-20; MathSciNet and zbMATH not searched. Self-dual orbit 1 is also re-proved as a control (already certified by Takimoto). Existence only: no uniqueness, least period or stability. Not reviewed."
-verify = ["verify.py"]
+claim = "Computer-assisted existence proofs (validated Taylor integration and a Brouwer test, all in exact integer arithmetic in verify.py and its seven split symlinks) for sixteen equal-mass planar free-fall periodic orbits of Hristov, Hristova, Dmitrasinovic and Tanikawa (arXiv:2308.16159 and companion 80-digit tables sol_80.txt and sd_80.txt): Table 1 i.c. 2, Table 1 i.c. 4, sol_80.txt rows 15, 17, 19 and Table 2 self-dual orbit 5 (brake conditions at T/2), and Table 2 self-dual orbits 4, 6, 7 plus sd_80.txt self-dual orbits 15, 23, 24, 29, 33, 43, 47 (reflection-symmetry conditions at T/4: syzygy for 4, 6, 15, 23, 24, 29, 33, 43, 47 and isosceles for 7, with the reversing-symmetry lemma proved in RESULT.md). For each, a collision-free periodic free fall exists with initial position within 2^-90 of the catalogue values and half period (brake) or quarter period (reflection) within 2^-90. New as far as checked: not among the orbits certified by Takimoto (2026) or the certification records searched on 2026-12-18, 2026-12-20 and 2026-12-21; MathSciNet and zbMATH not searched. Self-dual orbit 1 is also re-proved as a control (already certified by Takimoto). Existence only: no uniqueness, least period or stability. Not reviewed."
+verify = ["verify.py", "verify_selfdual_4.py", "verify_selfdual_5.py", "verify_selfdual_6.py", "verify_selfdual_7.py", "verify_sol_15_19.py", "verify_selfdual_15_29.py", "verify_selfdual_33_47.py"]
 
 [problems.tiling_site_animals]
 title = "Site animals on the rhombille and kisrhombille node graphs (OEIS A378416, A379178)"
 status = "partial"
 claim = "New to OEIS A378416/A379178, but derivable from published data, not a new enumeration (literature recheck 2026-12-17): OEIS A343398 (rhombille, to n = 20, Bert Dobbelaere 2025) and A344213 (kisrhombille, to n = 16, Dobbelaere 2025) count the same node sets up to rotation and reflection, and burnside.py converts the fixed counts below into those free counts exactly for every n (Burnside over p6m, symmetric animals counted separately). Terms of A378416 (fixed site animals on the rhombille/dice node graph): a(17..20) = 6088153317, 25925200860, 110715903838, 474051035790; and of A379178 (kisrhombille node graph): a(14..16) = 40482709263, 263515632497, 1722320092124 (OEIS has 16 and 13 terms, J. Peters 2024; re-read 2026-12-17). Each new term counted by two independently written C programs (Redelmeier on a periodic incidence table; geometric enumeration rooted at the maximum node) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(1..9) and a(1..7) by a third method (pure Python); the Burnside match with Dobbelaere's independent free counts is a further check. Not submitted to OEIS."
+verify = ["verify.py"]
+
+[problems.total_collapse_primes]
+title = "Total-collapse primes: complete lists beyond 10^6"
+status = "partial"
+claim = "Complete lists of Igor Zhuk's total-collapse primes, whose OEIS entries say completeness above 10^6 is not established: A401667 (K(u) = (u^3 - 7u)/6 onto {-1, 0, 1}) to 10^8, A400024 (V_8(x)^2 onto {1}) to 10^8, A400025 (V_9(x)^2 onto {0}) to 10^8, and A402158 ((z + 2)P(z) + z onto {-2}) to 5*10^7. No new terms: each list equals the OEIS data up to the bound; new is completeness on (10^6, bound]. Every excluded prime has a certificate (an orbit start reaching a cycle outside the target, or an explicit QR/root obstruction; codes_*.xz), every term was traversed in full by the C scan. verify.py re-checks coverage, every certificate below 10^5, every escape, 300 random certificates per family above, and terms <= 2*10^6 in full; --all-lemmas re-checks all lemma exclusions of the first three families. Orbit certificates above 10^5 not sampled rest on the C scan. Not reviewed."
 verify = ["verify.py"]
 
 [problems.turan_3graphs_flag]
@@ -348,7 +422,7 @@ status = "open"
 [problems.turan_four_uniform_small]
 title = "Small Turán numbers of complete 4-graphs: T(16,7,4) (Sidorenko 2021 table)"
 status = "partial"
-claim = "T(16,7,4) <= 107, one below the 108 of Sidorenko's table (arXiv:2009.12955, Section 6), by an explicit family of 107 4-subsets of [16] meeting every 7-subset (equivalently C(16,12,9) <= 107; t = 9 is outside the La Jolla covering tables). Lower bound: 99 in Sidorenko's table; 103 by averaging from Z. L. Perkinson's T(14,7,4) = 56 (Zenodo doi:10.5281/zenodo.24758323, 2 Dec 2026, unrefereed; found in the literature recheck of 2026-12-19). Also explicit families giving T(17,7,4) <= 140, T(18,7,4) <= 180, T(19,7,4) <= 228, T(20,7,4) <= 285, where searches on 2026-12-18 and 2026-12-19 found no published values (first explicit bounds, not improvements; the KNS inequality gives lower bounds 130, 168, 213, 267 from 99, or 135, 174, 221, 277 from Perkinson's 103). All checked by verify.py over every 7-subset. The table's upper bounds for n = 8..15 are only reproduced; 106 at n = 16 not found. Not reviewed."
+claim = "T(16,7,4) <= 107, one below the 108 of Sidorenko's table (arXiv:2009.12955, Section 6), by an explicit family of 107 4-subsets of [16] meeting every 7-subset (equivalently C(16,12,9) <= 107; t = 9 is outside the La Jolla covering tables). Lower bound: 99 in Sidorenko's table; 103 by averaging from Z. L. Perkinson's T(14,7,4) = 56 (Zenodo doi:10.5281/zenodo.24758323, 2 Dec 2026, unrefereed; found in the literature recheck of 2026-12-19). Also explicit families giving T(17,7,4) <= 140, T(18,7,4) <= 180, T(19,7,4) <= 228, T(20,7,4) <= 285, where searches on 2026-12-18 and 2026-12-19 found no published values (first explicit bounds, not improvements; the KNS inequality gives lower bounds 130, 168, 213, 267 from 99, or 135, 174, 221, 277 from Perkinson's 103). All checked by verify.py over every 7-subset. The table's upper bounds for n = 8..15 are only reproduced; 106 at n = 16 not found. Also first explicit bounds beyond Sidorenko's k = 6 table (which stops at n = 16, 190..220): T(17,6,4) <= 298, T(18,6,4) <= 388, T(19,6,4) <= 493, T(20,6,4) <= 634, checked by verify.py (KNS lower bounds 249, 321, 407, 509; no published value found on 2026-12-21). By vertex deletion, T(n-1,7,4) <= floor((n-4) T(n,7,4)/n), so the n = 17..20 values for k = 7 cannot drop without T(16,7,4) <= 106. Group-invariant searches matched but did not beat the table at T(16,7,4) (108), T(15,6,4) (161), T(16,6,4) (220) and T(17,5,4) (644). Not reviewed."
 verify = ["verify.py"]
 
 [problems.udg_five_chromatic_disks]

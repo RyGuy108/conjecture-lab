@@ -63,8 +63,8 @@ bound.
     0.522197-0.526873, (3,12^2) bond 0.739773-0.741125, hexagonal site upper 0.743359.
   - Wierman, Yu, Huang, EJC 22 (2015) P2.52 (abstract): kagome bond 0.522394 < p_c < 0.526750.
   - Wierman, J. Phys. A 55 (2022) 224017 (abstract): hexagonal site 0.656246 < p_c < 0.739695.
-  - Niedbala Giraudin, hexagon:2611.00065v1 (Nov 2026; record says primarily AI-generated with
-    Claude, not checked by any human): 0.556921 <= p_c <= 0.6463. Upper bound: substitution
+  - Niedbala Giraudin, hexagon:2611.00065v1 (Nov 2026; record says primarily AI-generated and
+    not checked by any human): 0.556921 <= p_c <= 0.6463. Upper bound: substitution
     method, 4x4 tiles, two stages LG(0.50001) -> H(0.5755) -> S(0.6463), exact max-flow on D4
     orbits; partition counts 16977/13823 and 12061/8051. Cites Ashton (2026), p_c >= 0.5567.
   - Xu, hexagon:2611.01212v1 (Nov 2026; primarily AI-generated, Codex): claims 0.592234 < p_c <

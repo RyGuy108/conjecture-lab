@@ -1,0 +1,19 @@
+{
+ "orbits": [
+  {
+   "name": "selfdual_1",
+   "source": "arXiv:2308.16159 Table 2, self-dual orbit 1 (control: certified by Takimoto 2026 as Euler row 1)",
+   "x": "0.26853656879186094505164950733431843e-2",
+   "y": "0.42051392341346323788698432377477461e0",
+   "T": "0.17803915330283836111234811629291376e1",
+   "bits": 192,
+   "order": 28,
+   "var_order": 10,
+   "step_tol_bits": 140,
+   "radius_exp": 90,
+   "radius_T_exp": 90,
+   "min_sq_dist_at_least": "9/100000",
+   "test": "isosceles_12"
+  }
+ ]
+}
