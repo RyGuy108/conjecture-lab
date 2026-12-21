@@ -1,0 +1,144 @@
+{
+ "problem": "a303933_opan_six_primes",
+ "definition": "odd N, omega(N)=k, sigma(N)>2N and sigma(N/p)<2N/p for every prime p|N",
+ "published": {
+  "A303933": {
+   "3": 8,
+   "4": 576,
+   "5": 3913172
+  },
+  "A303933_6_unverified_Liddy_2018": 59687996404445,
+  "AHMP2019_table1_odd_squarefree_by_omega": {
+   "5": 87,
+   "6": 14172,
+   "7": 101053625,
+   "8": 3475496953795289
+  },
+  "AHMP2019_table2_odd_by_Omega": {
+   "5": 121,
+   "6": 15772,
+   "7": 102896101,
+   "8": 3475842606319962
+  }
+ },
+ "reproductions": [
+  {
+   "k": 3,
+   "ecap": 60,
+   "count": 8
+  },
+  {
+   "k": 4,
+   "ecap": 20,
+   "count": 575
+  },
+  {
+   "k": 4,
+   "ecap": 60,
+   "count": 576
+  },
+  {
+   "k": 5,
+   "ecap": 30,
+   "count": 3913172
+  },
+  {
+   "k": 5,
+   "ecap": 45,
+   "count": 3913172
+  }
+ ],
+ "exponent_cap_growth_k5": {
+  "8": 3478405,
+  "12": 3879421,
+  "20": 3913134,
+  "30": 3913172,
+  "45": 3913172
+ },
+ "squarefree": {
+  "5": 87,
+  "6": 14172,
+  "7": 101053625
+ },
+ "by_omega_and_Omega": {
+  "5": {
+   "3": 3,
+   "4": 31,
+   "5": 87
+  },
+  "6": {
+   "3": 1,
+   "4": 19,
+   "5": 1580,
+   "6": 14172
+  },
+  "7": {
+   "3": 0,
+   "4": 50,
+   "5": 1819,
+   "6": 1840607,
+   "7": 101053625
+  },
+  "8": {
+   "3": 4,
+   "4": 137,
+   "5": 6323,
+   "6": 3928104,
+   "7": 345648590105
+  }
+ },
+ "omega8_Omega8_from_table1": 3475496953795289,
+ "six_prime_exponent_cap": {
+  "1": {
+   "table_part": 14172,
+   "pi_part": 0,
+   "count": 14172
+  },
+  "2": {
+   "table_part": 44129480,
+   "pi_part": 0,
+   "count": 44129480
+  },
+  "3": {
+   "table_part": 675601771,
+   "pi_part": 0,
+   "count": 675601771
+  },
+  "4": {
+   "table_part": 4492291034,
+   "pi_part": 218007132,
+   "count": 4710298166
+  },
+  "5": {
+   "table_part": 18864061704,
+   "pi_part": 16310883575,
+   "count": 35174945279
+  },
+  "6": {
+   "table_part": 205062261545,
+   "pi_part": 198358358850,
+   "count": 403420620395
+  }
+ },
+ "k7_Omega8_parts": {
+  "table_part": 217693940832,
+  "pi_part": 127954649273
+ },
+ "six_prime_lower_bounds": {
+  "7": {
+   "table_part": 17048891784084,
+   "capped_pi_part_2^34": 8354401440790,
+   "lower_bound": 25403293224874,
+   "big_intervals": 37252,
+   "estimate_li": "5.098e13 (float, not a result)"
+  },
+  "8": {
+   "table_part": 17219705986174,
+   "capped_pi_part_2^34": 8423507412583,
+   "lower_bound": 25643213398757,
+   "big_intervals": 38170,
+   "estimate_li": "5.137e13 (float, not a result)"
+  }
+ },
+ "a6_lower_bound": 25643213398757
+}

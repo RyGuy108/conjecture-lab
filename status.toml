@@ -16,7 +16,9 @@ verify = ["verify.py"]
 
 [problems.a083753_palindrome_divisors]
 title = "OEIS A083753: smallest palindrome with exactly n divisors"
-status = "open"
+status = "partial"
+claim = "OEIS A083753 (data stops at n = 45): every composite n in 46..100 except the odd n 49, 51, 55, 57, 65, 69, 77, 85, 87, 91, 93, 95, 99 is settled, 31 new values (largest a(94) = 2382157605121755571215067512832 = 2^46 * 33852495635098813); verify.py re-checks each value's palindromicity and divisor count and, for 30 of them, minimality in Python (forced-shape enumeration: tau(P) = n forces p^t | P for small p; squares for n = 63, 81). a(75) = 12321224243244944234242212321 = 111001010100111^2 is minimal by the C scan of all palindromic squares below 10^32 only. The 13 odd n left have no palindrome with n divisors below 10^32 (C only). Zeros at prime n not claimed."
+verify = ["verify.py"]
 
 [problems.a113257_no_square]
 title = "No square in OEIS A113257 beyond a(1) = 1, finite range"
@@ -32,7 +34,9 @@ verify = ["verify.py"]
 
 [problems.a303933_opan_six_primes]
 title = "OEIS A303933: odd primitive abundant numbers with 6 distinct prime factors"
-status = "open"
+status = "partial"
+claim = "a(6) not settled. Exact counts of odd primitive abundant numbers with 6 distinct prime factors and every exponent <= E: 14172, 44129480, 675601771, 4710298166, 35174945279, 403420620395 for E = 1..6 (E >= 2: no published count found), and the lower bound a(6) >= 25643213398757 (exact count of a subset of the E <= 8 class); Liddy's unverified 59687996404445 is not contradicted. Reproductions with the same program: a(3) = 8, a(4) = 576 (exponents <= 60), a(5) = 3913172 (exponents <= 30 and <= 45; no proof here that larger exponents add nothing), odd squarefree counts for omega = 5, 6, 7 and the published odd PAN totals for Omega = 5..8 (Amato et al. 2019) from omega-splits not published separately, e.g. omega = 6: 1840607 at Omega = 7 and 3928104 at Omega = 8. Exact GMP tests at the last prime, prime counts by sieve table, Lucy and Meissel; verify.py recounts the small classes from the definition in Python and checks all sums and the recorded interval counts. Not submitted to OEIS."
+verify = ["verify.py"]
 
 [problems.a399762_mesirov_sweet]
 title = "A399762 and A398229: Mesirov-Sweet continuant counts over GF(2), new terms"
@@ -101,7 +105,7 @@ verify = ["verify.py"]
 [problems.cube_no_three_in_line]
 title = "Cube no-three-in-line: large point sets in the n×n×n grid"
 status = "partial"
-claim = "Explicit sets with no three collinear give a(12) >= 194 and a(13) >= 222 (symmetric tabu, 2026-12-21; earlier 179 and 205; cited best a(13) >= 169 = 13^2, arXiv:2609.25133; none stated for n = 12); a(8) >= 94 reproduced. Checked by verify.py (all triples, integer cross products); own tabu search (c3l_ls.c) also reproduces a(5) = 40, a(6) = 64, a(9) >= 116, a(10) >= 138, a(11) >= 164 (arXiv:2609.25133 values)."
+claim = "Explicit sets with no three collinear give a(12) >= 194 and a(13) >= 222 (symmetric tabu, 2026-12-21; earlier 179 and 205; cited best a(13) >= 169 = 13^2, arXiv:2609.25133; none stated for n = 12), and easy first bounds a(14) >= 242, a(15) >= 266, a(16) >= 296, a(17) >= 314, a(18) >= 344 (none stated except a(17) >= 289 = 17^2; literature check 2026-12-21); a(8) >= 94 reproduced; a(9) >= 117 (Usta, Zenodo 25362645) not reached. Checked by verify.py (all triples, integer cross products); own tabu search (c3l_ls.c) also reproduces a(5) = 40, a(6) = 64, a(9) >= 116, a(10) >= 138, a(11) >= 164 (arXiv:2609.25133 values)."
 verify = ["verify.py"]
 
 [problems.cyclic_ramsey_nested_matching]
@@ -159,11 +163,15 @@ verify = ["verify.py"]
 
 [problems.hypercube_decycling]
 title = "Decycling number of the hypercube Q_n for n = 9..13"
-status = "open"
+status = "partial"
+claim = "Reproduction, no new bound: explicit induced forests give decycling(Q_n) <= 14, 28, 56, 112 for n = 5..8 (the exact values of Beineke-Vandell 1996) and <= 236, 472, 952, 3840 for n = 9, 10, 11, 13, equal to Pike's bounds 2^(n-1) - A(n,4) (Graphs Combin. 2003); for n = 12 only <= 1920, 16 weaker than Pike's 1904. Checked by verify.py (union-find and an edge/component count). About 40 minutes of annealing on Q_9..Q_12 and on quotient Cayley graphs Cay(F_2^8, S), Cay(F_2^9, S) found no larger forest (no 277-vertex forest in Q_9). Not reviewed."
+verify = ["verify.py"]
 
 [problems.hypercube_identifying_codes]
 title = "Small r-identifying codes in the binary hypercube Q_n"
-status = "open"
+status = "partial"
+claim = "M_4(9) <= 13 and M_5(11) <= 16, one below the 2010 table of Charon, Cohen, Hudry, Lobstein (Eur. J. Combin. 31 (2010) 491-501, Tables 4 and 5: 14 and 17), by explicit codes found by simulated annealing and checked by verify.py over all of F_2^n. Neither is reachable by a linear code (13 words is not a power of two; an exhaustive search finds no 5-identifying linear [11,4] code), so neither can be among Ranto's linear codes (Des. Codes Cryptogr. 60 (2011), abstract only read); M_5(11) <= 16 also gives D_5(12) <= 16 for discriminating codes. Not claimed new: linear [9,4] codes give M_3(9) <= 16 and M_5(9) <= 16 (table 17), probably already in Ranto 2011; M_4(10) <= 16 and M_5(10) <= 16 tie the table. No code one below the 2010 value found in any other cell 2 <= r <= 5, n <= 11 (about 50 minutes of annealing). Not reviewed."
+verify = ["verify.py"]
 
 [problems.hypergraph_ramsey_k4e_k5]
 title = "3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14, 15 or 16"

@@ -77,3 +77,11 @@ search.py builds the quadric sets {(x, y, x^2 - e y^2 mod p)} (e a non-square mo
 C local searches noline_ls.c (`--ls`, account A) and c3l_ls.c (`--tabu`, account B), and records
 the quadric sets plus every set in data/ls_*.txt and data/tabu_*.txt into result.json;
 verify.py re-checks every triple's cross product with plain ints.
+
+### Literature check 2026-12-21 (n = 14..18)
+
+OEIS A399138 (modified 2026-12-20): bounds for n <= 11 only. Nishida, arXiv:2612.00585v1: a(7) >= 74
+only. Kudriashov, Zenodo 23938075 v1.7: n <= 11. DataCite: Usta, Zenodo 25362645 (18 Dec 2026),
+a(9) >= 117 and upper bounds for n = 9..11; Zenodo 25446418 (20 Dec 2026), a(7) <= 82. GitHub
+(iwasborninbali/a399138-witnesses, umitkaanusta/no-three-in-cube and others): n <= 11. MathWorld
+(16 Dec 2026): n = 7, 8. No stated bound for n = 14..18 beyond p^2 at n = 17 and monotonicity.

@@ -4,6 +4,21 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+Round 4, session 2026-12-21 (sessions/2026-12-21-sym-tabu-12-18.md), c3l_ls.c under the order-12
+group S3 x central inversion (`-g 120/000 -g 102/000 -g 012/111`), run after the 194 / 222 sets:
+
+- **New (easy) bounds:** a(14) >= 242, a(15) >= 266, a(16) >= 296, a(17) >= 314, a(18) >= 344
+  (data/tabu_n14..18_k*.txt). The 2026-12-21 literature check (STATEMENT.md) found no stated
+  bound for n in 14..18 except a(17) >= 289 (p^2, arXiv:2609.25133 Prop. 3.1) and monotonicity.
+  These n had simply not been searched; at n >= 14 every run stopped improving after about 55 s
+  and a/n^2 falls to 1.06 at n = 18, so the bounds are surely far from optimal.
+- The same session reproduced the 194-point set at n = 12 exactly and found 218 at n = 13
+  (seed 4), below the 222 recorded above, so 218 is not kept.
+- Side finding: a(9) >= 117 (Usta, Zenodo 25362645, 18 Dec 2026) beats the 116 reproduced here.
+- Commands (gcc -O2, one core): `c3l_ls <n> <seed> <secs> out -t 5 -g 120/000 -g 102/000 -g 012/111`
+  with (n, seed, secs) = (14, 1, 45), (15, 1, 240), (16, 2, 45), (17, 1, 60), (18, 1, 30); the
+  n = 18 set is the first best at step 1825 and is deterministic for that seed.
+
 Session 2026-12-21 (symmetric tabu, sessions/2026-12-21-symmetric-tabu-12-13.md):
 
 - **New bounds:** a(12) >= 194 and a(13) >= 222, from `c3l_ls.c` with the order-12 group (axis
@@ -93,6 +108,11 @@ central inversion x -> n-1-x (order 12). The n = 11 set has layer counts
 None yet.
 
 ## Dead ends
+
+- Round 4 (2026-12-21, c3l_ls.c, -t 5 unless stated): n = 14 (35-45 s each): seeds 2, 3: 236, 242;
+  weights 1/1: 242, 2/1: 218; tenure 3: 230, 10: 236; kick 30000/6: 242; groups C3 x inversion
+  230, S3 234, D3 230, D4h 216, Th 224, Oh 224. n = 15 seeds 1-3: 266, 266, 260; n = 16 seeds
+  1-3: 290, 296, 296. n = 12 from the 194 set (90-150 s, two groups): no gain.
 
 - Symmetric orbit search (GENS = r2, c3, inv, r4, r2+sw), n = 8, 100 s each: 88-90, below plain tabu+ILS.
 - n = 7: tabu 300 s + ILS 240 s stop at 73 < 74. n = 8: tabu at K = 95 for 300 s from the 94 never valid.

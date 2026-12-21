@@ -1,14 +1,43 @@
-"""Tests for problems/a303933_opan_six_primes: the search finds what it reports and verify.py re-checks it."""
+"""Tests for problems/a303933_opan_six_primes: the C enumerator reproduces the small recorded
+counts and verify.py re-checks the record independently."""
 
 from __future__ import annotations
 
+import json
+import shutil
+from pathlib import Path
+
 import pytest
 
-from problems.a303933_opan_six_primes import search, verify  # noqa: F401
+from problems.a303933_opan_six_primes import search, verify
 
-# Remove this skip once search.py and verify.py are implemented.
-pytestmark = pytest.mark.skip(reason="problem scripts not implemented yet")
+HERE = Path(__file__).parent
 
 
 def test_verify_accepts_recorded_result() -> None:
-    assert verify.main() == 0
+    assert verify.main([str(HERE / "result.json")]) == 0
+
+
+def test_recorded_values() -> None:
+    r = json.loads((HERE / "result.json").read_text())
+    assert r["six_prime_exponent_cap"]["6"]["count"] == 403420620395
+    assert r["a6_lower_bound"] == 25643213398757
+    assert r["a6_lower_bound"] < r["published"]["A303933_6_unverified_Liddy_2018"]
+
+
+@pytest.mark.parametrize("path", sorted((HERE / "controls" / "verify" / "good").glob("*.json")))
+def test_good_controls(path: Path) -> None:
+    assert verify.main([str(path)]) == 0
+
+
+@pytest.mark.parametrize("path", sorted((HERE / "controls" / "verify" / "bad").glob("*.json")))
+def test_bad_controls(path: Path) -> None:
+    assert verify.main([str(path)]) == 1
+
+
+@pytest.mark.skipif(
+    shutil.which("gcc") is None or not Path("/usr/lib/x86_64-linux-gnu/libgmp.so.10").exists(),
+    reason="gcc or libgmp.so.10 not available",
+)
+def test_enumerator_reproduces_small_counts() -> None:
+    assert search.main(["--quick"]) == 0
