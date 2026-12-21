@@ -1,0 +1,80 @@
+{
+ "note": "search_fast.c on k = 5 classes already run with search.py; every counter equals data/k5_a2.json .. k5_a6.json",
+ "runs": [
+  {
+   "k": 5,
+   "target": "2",
+   "two_exponents": [
+    2
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 2009,
+   "leaf_tests": 0,
+   "refinements": 891,
+   "max_prime_tested": 156913,
+   "seconds": 1,
+   "program": "search_fast.c"
+  },
+  {
+   "k": 5,
+   "target": "2",
+   "two_exponents": [
+    3
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 66114,
+   "leaf_tests": 0,
+   "refinements": 28670,
+   "max_prime_tested": 592216411,
+   "seconds": 1,
+   "program": "search_fast.c"
+  },
+  {
+   "k": 5,
+   "target": "2",
+   "two_exponents": [
+    4
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 1918424,
+   "leaf_tests": 0,
+   "refinements": 472477,
+   "max_prime_tested": 2836532917321,
+   "seconds": 3,
+   "program": "search_fast.c"
+  },
+  {
+   "k": 5,
+   "target": "2",
+   "two_exponents": [
+    5
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 1392476,
+   "leaf_tests": 0,
+   "refinements": 657061,
+   "max_prime_tested": 107168221067,
+   "seconds": 2,
+   "program": "search_fast.c"
+  },
+  {
+   "k": 5,
+   "target": "2",
+   "two_exponents": [
+    6
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 7605475,
+   "leaf_tests": 0,
+   "refinements": 3251602,
+   "max_prime_tested": 1864537699763,
+   "seconds": 9,
+   "program": "search_fast.c"
+  }
+ ]
+}

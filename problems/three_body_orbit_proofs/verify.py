@@ -1,11 +1,19 @@
 """Re-check existence proofs for equal-mass planar three-body free-fall periodic orbits.
 
 Run from the repo root:
-    uv run python problems/three_body_orbit_proofs/verify.py            # the recorded result
-    uv run python problems/three_body_orbit_proofs/verify.py PATH       # another input, e.g. a control
+    uv run python problems/three_body_orbit_proofs/verify.py            # part of the recorded result
+    uv run python problems/three_body_orbit_proofs/verify.py PATH       # every orbit of PATH, e.g. a control
     uv run python problems/three_body_orbit_proofs/verify.py PATH NAME  # one orbit of PATH only
 
 Exit 0 only if every orbit in the input is certified.
+
+The recorded result (result.json) is checked in parts so that each run stays well inside the
+per-run time limit of `conjecture-lab check`: verify_selfdual_4.py, verify_selfdual_5.py,
+verify_selfdual_6.py and verify_selfdual_7.py are symbolic links to this file, and a run
+with no arguments checks, in one process, the orbits that PARTS assigns to the name it was
+run under. Each such run first checks that PARTS splits the recorded orbits exactly (every
+orbit in one part, every part script present), so together the five runs re-check every
+orbit. `verify.py result.json` re-checks all of them in one run (one process per orbit).
 
 What is proved for each orbit (Agekyan-Anosova coordinates, G = 1, unit masses, bodies 2 and
 3 at rest at (-1/2, 0) and (1/2, 0), body 1 at rest at (x, y)): there are (x*, y*, T*) with
@@ -61,6 +69,14 @@ from math import isqrt
 from pathlib import Path
 
 RECORDED = Path(__file__).with_name("result.json")
+# Which recorded orbits a run with no arguments checks, by the script name it runs under.
+PARTS = {
+    "verify.py": ("selfdual_1", "table1_ic2", "table1_ic4"),
+    "verify_selfdual_4.py": ("selfdual_4",),
+    "verify_selfdual_5.py": ("selfdual_5",),
+    "verify_selfdual_6.py": ("selfdual_6",),
+    "verify_selfdual_7.py": ("selfdual_7",),
+}
 
 # ---------------------------------------------------------------------------------------
 # Fixed-point interval arithmetic. A number is an int n meaning n * 2^-P; an interval is a
@@ -143,6 +159,79 @@ def mul_int(a, k: int):
     return (a[1] * k, a[0] * k)
 
 
+def dot(xs, ys):
+    """sum_i mul(xs[i], ys[i]): each product rounded outward exactly as mul does, then added.
+
+    The same integers as folding add(acc, mul(x, y)) from ZERO, without a call per term. The
+    sign cases are split further than in mul, but each case gives the exact minimum and
+    maximum of the four endpoint products, as mul does.
+    """
+    p = P
+    lo = 0
+    hi = 0
+    for (a0, a1), (b0, b1) in zip(xs, ys):
+        if a0 >= 0:
+            if b0 >= 0:
+                pl, ph = a0 * b0, a1 * b1
+            elif b1 <= 0:
+                pl, ph = a1 * b0, a0 * b1
+            else:
+                pl, ph = a1 * b0, a1 * b1
+        elif a1 <= 0:
+            if b1 <= 0:
+                pl, ph = a1 * b1, a0 * b0
+            elif b0 >= 0:
+                pl, ph = a0 * b1, a1 * b0
+            else:
+                pl, ph = a0 * b1, a0 * b0
+        elif b0 >= 0:
+            pl, ph = a0 * b1, a1 * b1
+        elif b1 <= 0:
+            pl, ph = a1 * b0, a0 * b0
+        else:
+            pl, ph = min(a0 * b1, a1 * b0), max(a0 * b0, a1 * b1)
+        lo += pl >> p
+        hi -= (-ph) >> p
+    return (lo, hi)
+
+
+def dot_w(xs, ys, ws):
+    """sum_i mul_int(mul(xs[i], ys[i]), ws[i]), each term rounded exactly as those do."""
+    p = P
+    lo = 0
+    hi = 0
+    for (a0, a1), (b0, b1), w in zip(xs, ys, ws):
+        if a0 >= 0:
+            if b0 >= 0:
+                pl, ph = a0 * b0, a1 * b1
+            elif b1 <= 0:
+                pl, ph = a1 * b0, a0 * b1
+            else:
+                pl, ph = a1 * b0, a1 * b1
+        elif a1 <= 0:
+            if b1 <= 0:
+                pl, ph = a1 * b1, a0 * b0
+            elif b0 >= 0:
+                pl, ph = a0 * b1, a1 * b0
+            else:
+                pl, ph = a0 * b1, a0 * b0
+        elif b0 >= 0:
+            pl, ph = a0 * b1, a1 * b1
+        elif b1 <= 0:
+            pl, ph = a1 * b0, a0 * b0
+        else:
+            pl, ph = min(a0 * b1, a1 * b0), max(a0 * b0, a1 * b1)
+        rl = pl >> p
+        rh = -((-ph) >> p)
+        if w >= 0:
+            lo += rl * w
+            hi += rh * w
+        else:
+            lo += rh * w
+            hi += rl * w
+    return (lo, hi)
+
+
 def div_int(a, d: int):
     """a / d for an int d > 0."""
     return (a[0] // d, cdiv(a[1], d))
@@ -184,28 +273,13 @@ ZERO = (0, 0)
 
 
 def matvec(M, v):
-    out = []
-    for row in M:
-        acc = ZERO
-        for a, b in zip(row, v):
-            acc = add(acc, mul(a, b))
-        out.append(acc)
-    return out
+    return [dot(row, v) for row in M]
 
 
 def matmul(A, B):
     m = len(B)
-    p = len(B[0])
-    out = []
-    for row in A:
-        orow = []
-        for j in range(p):
-            acc = ZERO
-            for k in range(m):
-                acc = add(acc, mul(row[k], B[k][j]))
-            orow.append(acc)
-        out.append(orow)
-    return out
+    cols = [[B[k][j] for k in range(m)] for j in range(len(B[0]))]
+    return [[dot(row[:m], col) for col in cols] for row in A]
 
 
 # ---------------------------------------------------------------------------------------
@@ -257,21 +331,12 @@ def taylor(y0, order: int, var_order: int = -1):
                 inv_s0[j] = recip(s)
                 uj.append(recip(mul(s, sqrt_iv(s))))
             else:
-                acc = ZERO
-                for i in range(k + 1):
-                    acc = add(acc, add(mul(dxs[i], dxs[k - i]), mul(dys[i], dys[k - i])))
-                sj.append(acc)
-                acc = ZERO
-                for i in range(1, k + 1):
-                    acc = add(acc, mul_int(mul(sj[i], uj[k - i]), -(i + 2 * k)))
+                sj.append(add(dot(dxs, dxs[::-1]), dot(dys, dys[::-1])))
+                acc = dot_w(sj[1:], uj[::-1], [-(i + 2 * k) for i in range(1, k + 1)])
                 uj.append(div_int(mul(acc, inv_s0[j]), 2 * k))
-            gx = ZERO
-            gy = ZERO
-            for i in range(k + 1):
-                gx = add(gx, mul(dxs[i], uj[k - i]))
-                gy = add(gy, mul(dys[i], uj[k - i]))
-            pgx[j].append(gx)
-            pgy[j].append(gy)
+            ur = uj[::-1]
+            pgx[j].append(dot(dxs, ur))
+            pgy[j].append(dot(dys, ur))
         if k < ext:
             f = (
                 add(pgx[0][k], pgx[1][k]),
@@ -290,32 +355,22 @@ def taylor(y0, order: int, var_order: int = -1):
         s = ps[j]
         u5 = [mul(pu[j][0], inv_s0[j])]
         for k in range(1, var_order + 1):
-            acc = ZERO
-            for i in range(1, k + 1):
-                acc = add(acc, mul_int(mul(s[i], u5[k - i]), -(3 * i + 2 * k)))
+            acc = dot_w(s[1 : k + 1], u5[::-1], [-(3 * i + 2 * k) for i in range(1, k + 1)])
             u5.append(div_int(mul(acc, inv_s0[j]), 2 * k))
         dx, dy = pdx[j], pdy[j]
         xx, xy, yy = [], [], []
         for k in range(var_order + 1):
-            a1 = ZERO
-            a2 = ZERO
-            a3 = ZERO
-            for i in range(k + 1):
-                a1 = add(a1, mul(dx[i], dx[k - i]))
-                a2 = add(a2, mul(dx[i], dy[k - i]))
-                a3 = add(a3, mul(dy[i], dy[k - i]))
-            xx.append(a1)
-            xy.append(a2)
-            yy.append(a3)
+            dxk = dx[k::-1]
+            dyk = dy[k::-1]
+            xx.append(dot(dx[: k + 1], dxk))
+            xy.append(dot(dx[: k + 1], dyk))
+            yy.append(dot(dy[: k + 1], dyk))
         Bj = []
         for k in range(var_order + 1):
-            t1 = ZERO
-            t2 = ZERO
-            t3 = ZERO
-            for i in range(k + 1):
-                t1 = add(t1, mul(u5[i], xx[k - i]))
-                t2 = add(t2, mul(u5[i], xy[k - i]))
-                t3 = add(t3, mul(u5[i], yy[k - i]))
+            uk = u5[: k + 1]
+            t1 = dot(uk, xx[k::-1])
+            t2 = dot(uk, xy[k::-1])
+            t3 = dot(uk, yy[k::-1])
             u3 = pu[j][k]
             Bj.append((sub(u3, mul_int(t1, 3)), neg(mul_int(t2, 3)), sub(u3, mul_int(t3, 3))))
         Bser.append(Bj)
@@ -350,20 +405,22 @@ def fundamental(H, K: int):
     A = [[0, I], [H, 0]]: P_{k+1} = (A P)_k / (k + 1)."""
     n = 8
     Pk = [[[iv_int(1) if i == j else ZERO for j in range(n)] for i in range(n)]]
+    # The sum over j and l of H[j][i][l] P_{k-j}[l][c] as one dot product: hcat[i] holds
+    # the rows H[0][i], ..., H[k][i] end to end, tcat[c] the top halves of column c of
+    # P_k, ..., P_0 end to end.
+    hcat = [[] for _ in range(4)]
+    tcat = [[] for _ in range(n)]
     for k in range(K):
         prev = Pk[k]
         new = [[ZERO] * n for _ in range(n)]
+        for i in range(4):
+            hcat[i].extend(H[k][i])
         for c in range(n):
+            tcat[c] = [prev[l][c] for l in range(4)] + tcat[c]
             for i in range(4):
                 new[i][c] = div_int(prev[4 + i][c], k + 1)
             for i in range(4):
-                acc = ZERO
-                for j in range(k + 1):
-                    Hj = H[j][i]
-                    Pm = Pk[k - j]
-                    for l in range(4):
-                        acc = add(acc, mul(Hj[l], Pm[l][c]))
-                new[4 + i][c] = div_int(acc, k + 1)
+                new[4 + i][c] = div_int(dot(hcat[i], tcat[c]), k + 1)
         Pk.append(new)
     return Pk
 
@@ -846,6 +903,21 @@ def _run_one(orb) -> tuple[str, bool, str]:
     )
 
 
+def _part(orbits: list, script: str) -> list:
+    """The recorded orbits that a run with no arguments under the name `script` checks."""
+    if script not in PARTS:
+        raise ValueError(f"{script} is not a part script")
+    names = [o.get("name") if isinstance(o, dict) else None for o in orbits]
+    assigned = [n for part in PARTS.values() for n in part]
+    if len(set(names)) != len(names) or sorted(assigned) != sorted(names):
+        raise ValueError("PARTS does not split the recorded orbits exactly")
+    here = Path(__file__).parent
+    missing = [s for s in PARTS if not here.joinpath(s).is_file()]
+    if missing:
+        raise ValueError(f"part scripts missing: {', '.join(missing)}")
+    return [o for o in orbits if o["name"] in PARTS[script]]
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     path = Path(args[0]) if args else RECORDED
@@ -859,11 +931,18 @@ def main(argv: list[str] | None = None) -> int:
     if not isinstance(orbits, list) or not orbits:
         print("verify.py: no orbits", file=sys.stderr)
         return 1
-    todo = [o for o in orbits if not only or (isinstance(o, dict) and o.get("name") == only)]
+    if args:
+        todo = [o for o in orbits if not only or (isinstance(o, dict) and o.get("name") == only)]
+    else:
+        try:
+            todo = _part(orbits, Path(__file__).name)
+        except ValueError as exc:
+            print(f"verify.py: {exc}", file=sys.stderr)
+            return 1
     if not todo:
         print("verify.py: no such orbit", file=sys.stderr)
         return 1
-    workers = min(len(todo), os.cpu_count() or 1)
+    workers = min(len(todo), os.cpu_count() or 1) if args else 1
     if workers > 1:
         with ProcessPoolExecutor(max_workers=workers) as pool:
             results = list(pool.map(_run_one, todo))

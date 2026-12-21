@@ -4,7 +4,48 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-Partial. a(6) is still not settled. Round 6 (session `2026-12-21-general-stop-rule`) adds:
+Partial. a(6) is still not settled. Round 8 (session `2026-12-21-v3-slices-10-up`) adds:
+
+- **The exponent of 3 goes well past 38, so the slices do not end near e = 43.** An explicit
+  six-prime odd PAN with 3^51 exactly dividing it:
+
+      N = 3^51 * 5^5 * 17^7 * 251 * 570407 * 3235871116301
+
+  (h(N) > 2, h(N/p) < 2 for each of its six primes, and 3^50 * 5^5 * ... is deficient; all
+  six bases prime by deterministic Miller-Rabin with bases 2..41, valid below 3.3e24). With
+  `witnesses.py`, 7181 such N with 3^e || N, e >= 10, are recorded in
+  `data/witnesses_v3_ge10.txt.gz`; they cover every e = 10..43 and also e = 45 and 51
+  (counts per e in result.json). Construction: if R is a product of five prime powers
+  (primes >= 5) with h(R) > 4/3 and h(R/t) < 4/3 for every prime t | R, then 3^e R with e the
+  least exponent making h(3^e) h(R) > 2 is primitive abundant (h(N/3) < 2 by minimality and
+  h(N/t) < (3/2)(4/3) = 2); R is built greedily so that h(R) lands just above 4/3, and every
+  N is then re-tested against the definition.
+- **Consequence for the stop rule.** By Lemma 1 (below), the five prime powers R of that N
+  are a witness of the window problem for the prime 3 at every E <= 51, so no stop test
+  based on Lemma 1 can end the loop over the exponent of 3 below E = 52. Round 6's "the test
+  gives up for e >= 43" is therefore not only a precision limit: up to E = 51 the correct
+  answer is "exists". Making the prime loops multi-precision would not, by itself, end the
+  slice sequence near 43, and the true end is unknown (at least 51).
+- **Lower bound** a(6) >= 57331229367038 + 7181 = **57331229374219** (the e = 1..9 slices of
+  round 6 plus the explicit N with e >= 10, which no counted slice contains). verify.py
+  re-checks every witness with its own code. This is a small step; its point is the
+  existence of large e, not the size of the bound.
+- **No new slice.** The slice e = 10 did not finish (see Dead ends): under 3^10 the loop
+  over the exponent of 5 runs past 5^43 without a stop (the test answers "exists" or gives
+  up), while the running count has not changed since 5^28. Each slice from e = 10 on costs
+  more than 20 CPU minutes here, and there are at least 42 of them.
+- **Comparison with Liddy:** still neither confirmed nor contradicted. Liddy's unverified
+  59687996404445 needs the N with 3^10 | N to contribute 2356767037407; what is shown here is
+  that this part is at least 7181 and spread over at least the exponents 10..43, 45, 51.
+  No estimate of the e >= 10 part is offered: the slices are far from monotone (e = 7 is 30
+  times e = 6), so extrapolating from e = 8, 9 would mean nothing. Liddy–Riedl list
+  3^38 5^28 17^16 257^8 65537^4 4294967291^2 as the largest six-prime OPAN (largest N);
+  the N above are smaller numbers (3^51 ... is about 10^57), so this is no contradiction
+  either.
+
+### Round 6 results (kept)
+
+Round 6 (session `2026-12-21-general-stop-rule`) added:
 
 - **A proved stop rule for every exponent loop** (`opan2.c`, proof below). The enumerator
   now runs with no exponent cap: every loop ends by a proved stop or because the prefix is
@@ -103,6 +144,26 @@ Partial. a(6) is not settled here. What was established, all by exact integer co
   Liddy's unverified 59687996404445; nothing here contradicts that value.
 
 ## How it was checked
+
+### Round 8: explicit large-e witnesses and the e = 10 attempt
+
+Commands and run times (nice -n 10, shared 4-core box, 2026-12-21):
+
+    python3 problems/a303933_opan_six_primes/witnesses.py OUT.txt   # 7181 N with e >= 10, largest e = 51 (21 s)
+    gzip -9 OUT.txt  ->  data/witnesses_v3_ge10.txt.gz              # 48 KB; witnesses.py reproduces it byte for byte
+    python3 problems/a303933_opan_six_primes/verify.py               # all checks, now with the witnesses (48 s)
+    E1MIN=10 E1MAX=10 PROGRESS=2 ./opan2 6 0 0 32 B_e10.txt          # stopped by hand after 5^43 (428 CPU s), see Dead ends
+
+verify.py checks each witness line independently: six distinct primes in increasing order
+starting with 3, exponent of 3 at least 10, every base prime by deterministic Miller-Rabin
+(bases 2..41, and every base must be below 3.3e24), sigma(N) > 2N and p sigma(N/p) < 2N for
+each prime p (a perfect value would stop the check), no repeated line, and the counts per e,
+the largest e and the number beyond the counted slices equal the record; then
+a6_lower_bound = slice total + that number. New bad controls: the witnesses counted twice,
+a wrong largest e, an extra claimed witness. The test `test_greedy_witness_with_3_to_the_51`
+rebuilds the e = 51 example and checks that 3^50 with the same R is deficient.
+
+Total compute this round: about 60 CPU minutes, most of it the unfinished e = 10, 11 runs.
 
 ### Round 6: the stop rule and the uncapped runs
 
@@ -249,6 +310,20 @@ Total compute used: about 35 CPU minutes.
 Not reviewed yet.
 
 ## Dead ends
+
+- Round 8: slices e = 10 and 11 of the uncapped enumeration (`E1MIN=E1MAX=10`, `11`,
+  `./opan2 6 0 0 32`), run in parallel, did not finish in 21 CPU minutes each and were
+  stopped; their interval files are incomplete and nothing from them is counted. A rerun of
+  e = 10 with progress per (3^10, p^a) showed why: with 5 as the second prime the exponent
+  loop runs through 5^43 (428 CPU s) with no stop, the stop test answering "exists" (prime
+  searches in intervals wider than 4e6 beyond the 2^32 table) or giving up on its work
+  budget, while the running count stays at 21537090833 (table part only) from 5^28 on.
+  Finishing even this slice needs a sharper stop test for the second prime, not more time.
+- Round 8: making the stop test for 3 multi-precision was not pursued once the explicit
+  3^51 example showed that the test must answer "exists" up to E = 51 (Outcome). A longer
+  greedy search (exploration only, probable primes up to 10^80, one base prime and three
+  greedy primes) found nothing beyond e = 31, so the largest exponent of 3 is open (at
+  least 51).
 
 - Screening prototype (long double, pi table to 5e7, no primitivity at intermediate levels,
   no exponent stop) stalled; replaced by the exact program here.

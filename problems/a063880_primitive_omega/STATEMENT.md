@@ -61,6 +61,15 @@ No Lean challenge: the claims are finite enumerations checked by programs.
   - DataCite `https://api.datacite.org/dois?query=A063880`: 0 records.
   - `gh api` on formal-conjectures was refused here (repository not attached); the raw file
     was read instead.
+  - Recheck 2026-12-21 (round 8, before raising the bound to v_2 <= 16): OEIS A063880 page
+    through a fetch tool (no new comment; Eldar's 10^18 bound still the latest); the
+    formal-conjectures page for OEIS/63880 (rendered docs; no new solved declaration seen);
+    web searches "A063880 primitive term 108 sigma(n)=2*usigma(n) four distinct primes" and
+    "\"A063880\" unitary divisors 108 only primitive proof even powerful core" (only the OEIS,
+    formal-conjectures and unrelated unitary-divisor pages); Math-Eray/001 README and
+    `docs/A063880.md` (raw file): still no claim for even cores with four primes beyond
+    exponents <= 6 ("evidence, not proof"); it states a 2-adic identity for all members, which
+    is the lemma T2 of RESULT.md.
 - **Sources:**
   - OEIS A063880, https://oeis.org/A063880 (read 2026-12-21). Eldar, Aug 31 2024: primitive
     terms are powerful; other terms are m*s with m primitive, s squarefree coprime to m;
@@ -83,7 +92,7 @@ No Lean challenge: the claims are finite enumerations checked by programs.
   and unreviewed (Math-Eray/001): only 108 among cores with <= 3 primes (Lean); no odd core
   with <= 5 primes (computer); even cores with 4 primes checked only with exponents <= 6.
   Nothing in a journal or on arXiv was found.
-- **Verdict:** open. The even four-prime case is the first case nobody claims. This problem
+- **Verdict:** open (rechecked 2026-12-21, round 8). The even four-prime case is the first case nobody claims. This problem
   adds an independent exact enumeration with an explicit pruning argument: k = 3 for
   v_2 = 0 and 2 <= v_2 <= A (a check of part of the Math-Eray claim), odd k = 4 (independent
   check of the Math-Eray claim), and even k = 4 with 2 <= v_2 <= A and every other exponent

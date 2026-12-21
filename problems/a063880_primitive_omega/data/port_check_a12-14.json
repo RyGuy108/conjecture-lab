@@ -1,0 +1,50 @@
+{
+ "note": "search_fast.c on classes already run with search.py; every counter must equal data/k4_a12.json .. k4_a14.json",
+ "runs": [
+  {
+   "k": 4,
+   "target": "2",
+   "two_exponents": [
+    12
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 4846593,
+   "leaf_tests": 0,
+   "refinements": 1748719,
+   "max_prime_tested": 27026605491577,
+   "seconds": 6,
+   "program": "search_fast.c"
+  },
+  {
+   "k": 4,
+   "target": "2",
+   "two_exponents": [
+    13
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 15337375,
+   "leaf_tests": 0,
+   "refinements": 6284525,
+   "max_prime_tested": 1457551169881,
+   "seconds": 20,
+   "program": "search_fast.c"
+  },
+  {
+   "k": 4,
+   "target": "2",
+   "two_exponents": [
+    14
+   ],
+   "odd": false,
+   "solutions": [],
+   "nodes": 49515538,
+   "leaf_tests": 0,
+   "refinements": 20146029,
+   "max_prime_tested": 14387237773807,
+   "seconds": 75,
+   "program": "search_fast.c"
+  }
+ ]
+}

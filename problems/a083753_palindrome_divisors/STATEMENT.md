@@ -44,6 +44,19 @@ No Lean challenge: this is a finite computation, checked by verify.py.
     gfis/OEIS-mat `bfcheck/www_teo/bextra_combine.txt` (below). `gh search code
     "4015104 698896"` and `gh search repos "palindrome divisors"`: nothing relevant.
   - 2026-12-21, DataCite API (Zenodo, figshare): blocked here (proxy 403); not searched.
+  - 2026-12-21 (round 8), WebFetch of https://oeis.org/A002779 and its b-file
+    /A002779/b002779.txt (palindromic squares; curl to oeis.org blocked, read through the fetch
+    tool) -> b-file n = 1..1940, the last term has 45 digits; credited to Hans Havermann (via
+    Feng Yuan) and T. D. Noe (from P. De Geest, to 485). No completeness claim on the page.
+  - 2026-12-21, WebSearch `Feng Yuan "Palindromic Square Numbers" search digits complete list`
+    -> Feng Yuan's MSDN blog post "A 53-digit Palindromic Square Number" (method not described,
+    no completeness claim), an IIT Delhi preprint on palindromic squares of palindromes,
+    ProofWiki, Wikipedia.
+  - 2026-12-21, WebSearch `palindromic fifth powers sixth powers none search up to 10^ digits
+    conjecture Simmons palindromic powers k>=5` -> Wikipedia "Palindromic number" (Simmons's
+    conjecture, no search bound given), ProofWiki "Are there any Palindromic Fifth Powers?",
+    OEIS A348429, A348319, A186080; no stated search bound for palindromic 6th powers found.
+  - 2026-12-21, WebFetch https://oeis.org/A090315 for Wasserman's ranges (below).
 - **Sources (opened 2026-12-21):**
   - OEIS A083753: data a(1..45), b-file n = 1..45 (synthesized from the data), author
     Murthy and Srikanth 2003; a(11)-a(42) Consiglio and Greathouse 2012; a(43)-a(45)
@@ -51,6 +64,19 @@ No Lean challenge: this is a finite computation, checked by verify.py.
     a 5th or higher power" (checked to 10^48 by Wasserman, per A090315); a(21), a(33), a(35),
     a(39) are listed as 0 but "have not been proven to be 0; if positive they are >= 10^31".
   - OEIS A090315 (Wasserman's 2005 ranges, for a related sequence), read for the 10^48 figure.
+    Re-read 2026-12-21: "I have checked for a(21) up to 10^13, a(46) up to 10^14, a(33) up to
+    10^18, a(39) up to 10^20, a(35) up to 10^30 and the rest (7, 11, ..., 43) up to at least
+    10^48" (D. Wasserman, Nov 01 2005); A090315 asks for k with k and its reversal both having
+    n divisors, so this is not a search of palindromic 6th powers.
+  - OEIS A002779 b-file (read 2026-12-21; above): lines 951..1940, its terms with 39..45 digits,
+    transcribed to `data/a002779_b951_1940.txt`. Its cumulative positions at 32..38 digits
+    (486, 639, 640, 738, 741, 950, 950) and its 39..40-digit terms agree exactly with
+    palsq.c/palsq2.c here.
+  - Feng Yuan, "A 53-digit Palindromic Square Number", MSDN blog archive
+    (https://learn.microsoft.com/en-us/archive/blogs/fyuan/a-53-digit-palindromic-square-number),
+    read 2026-12-21: a 53-digit palindromic square from a multicore search; no ranges claimed.
+  - Wikipedia, "Palindromic number" (read 2026-12-21): Simmons's conjecture (no palindromic
+    n^k, k > 4, n > 1), attributed to Klamkin, *Problems in applied mathematics* (1990), p. 520.
   - formal-conjectures `FormalConjectures/OEIS/83753.lean` (scratch copy from the earlier
     screen): defines `a` exactly as above; its only open theorem is the k >= 5 power conjecture.
   - gfis/OEIS-mat `bfcheck/www_teo/bextra_combine.txt` (raw GitHub, via fetch; the GitHub API
@@ -64,6 +90,10 @@ No Lean challenge: this is a finite computation, checked by verify.py.
 - **What is known:** a(1..45) (OEIS, with the conditional zeros). Nothing published for
   n > 45. The gfis/OEIS-mat line suggests someone tabulated small values (below ~10^6) for
   some n > 45; those values agree with this problem's search where they overlap.
+- **What is known (squares):** the A002779 b-file lists palindromic squares through 45 digits
+  (no completeness statement on the page). Factoring its roots (here) gives no square with an
+  open odd divisor count; completeness of that list is the b-file's, not checked here beyond 40
+  digits.
 - **Verdict:** open for n > 45. New terms here would be new to OEIS (the eight small values
   above may have been computed before in that unpublished table; recorded as possible
   prior computation).
@@ -92,6 +122,11 @@ No Lean challenge: this is a finite computation, checked by verify.py.
   divisible by M (meet in the middle: outer digits vs inner digits, residues mod M), each
   factored; reports the least with tau = n for the targets.
 - `palsq.c`: all palindromic squares below 10^L, each root factored, tau = prod(2e+1).
+- `palsq2.c` (round 8): all palindromic squares with 33..44 digits by a depth-first search on
+  the root's low digits (they fix the square's last digits, hence its first digits, hence an
+  interval for the root), about 10^(L/4) nodes; roots factored in Python.
+- `palpow.c` (round 8): the same search for k-th powers, k = 3..9; k = 6 covers n = 49, 91,
+  whose every shape is a 6th power.
 - verify.py re-derives each term's tau by its own factorisation (trial division,
   Miller-Rabin, Pollard rho on Python ints) and checks palindromicity. Minimality is either
   re-checked by an independent Python enumeration (all palindromes below the term when that

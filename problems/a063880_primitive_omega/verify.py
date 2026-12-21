@@ -17,7 +17,17 @@ What it checks (exact arithmetic only: int and fractions.Fraction):
    2 <= v_2 <= 7); planted-target classes (target F(n0) for a known n0) check that the
    enumerator does find solutions.
 3. The recorded large runs (k = 4 up to v_2 = A) are checked for shape and consistency only:
-   they are too slow to repeat here (RESULT.md gives the commands and times).
+   they are too slow to repeat here (RESULT.md gives the commands and times). Runs made with
+   the C port search_fast.c must be backed by "port_check" records: the port's counters on
+   k = 4, v_2 = 12, 13, 14 must equal, field by field, the recorded search.py runs.
+4. The 2-adic lemma of RESULT.md ("Theory"): v_2(f(q, e)) = -1 for even e and v_2(e+1) - 1
+   for odd e (odd primes q, a grid), f(2, a) has odd numerator and denominator, and every
+   term n <= 200000 of A063880 (found from its divisors) has sum of these over its odd primes
+   equal to 1, so an odd prime exponent = 3 (mod 4).
+5. The two-prime identity of RESULT.md ("Theory"): for planted q1 < q2 < q3 and exponents,
+   with f(q2,e2) f(q3,e3) = (w+u)/w and y = 1/(f - 1) = A/H in lowest terms,
+   (u y2 - w)(u y3 - w) = w(w + u), and s = P2'/H3', t = P3'/H2' are integers with
+   s t = w(w + u).
 
 Exit 0 only if every check passes. Does not import search.py or anything else in this folder.
 """
@@ -127,6 +137,104 @@ def _gcd(a: int, b: int) -> int:
     while b:
         a, b = b, a % b
     return a
+
+
+def v2(x: int) -> int:
+    x = abs(x)
+    c = 0
+    while x % 2 == 0:
+        x //= 2
+        c += 1
+    return c
+
+
+def c_two(e: int) -> int:
+    """The 2-adic contribution claimed in RESULT.md: -1 for even e, v_2(e+1) - 1 for odd e."""
+    return -1 if e % 2 == 0 else v2(e + 1) - 1
+
+
+def check_two_adic() -> list[str]:
+    errs = []
+    for q in [p for p in range(3, 200) if prime(p)]:
+        for e in range(1, 41):
+            got = v2(sigma_pp(q, e)) - v2(q**e + 1)
+            if got != c_two(e):
+                errs.append(f"v_2(f({q},{e})) = {got}, lemma says {c_two(e)}")
+    for a in range(1, 61):
+        if (2 ** (a + 1) - 1) % 2 == 0 or (2**a + 1) % 2 == 0:
+            errs.append(f"f(2,{a}) not odd/odd")
+    # every term n <= N0 of A063880, from a smallest-prime-factor table
+    n0 = 200000
+    spf = list(range(n0 + 1))
+    i = 2
+    while i * i <= n0:
+        if spf[i] == i:
+            for j in range(i * i, n0 + 1, i):
+                if spf[j] == j:
+                    spf[j] = i
+        i += 1
+    terms = []
+    for n in range(2, n0 + 1):
+        m = n
+        fac = {}
+        while m > 1:
+            p = spf[m]
+            fac[p] = fac.get(p, 0) + 1
+            m //= p
+        sig = 1
+        usig = 1
+        for p, e in fac.items():
+            sig *= sigma_pp(p, e)
+            usig *= p**e + 1
+        if sig == 2 * usig:
+            terms.append(n)
+            tot = sum(c_two(e) for p, e in fac.items() if p != 2)
+            if tot != 1 or not any(e % 4 == 3 for p, e in fac.items() if p != 2):
+                errs.append(f"term {n} breaks the 2-adic lemma")
+    if terms[:3] != [108, 540, 756] or len(terms) < 50:
+        errs.append(f"unexpected term list start {terms[:5]}")
+    return errs
+
+
+def check_two_prime_identity() -> list[str]:
+    errs = []
+    ps = [p for p in range(3, 400) if prime(p)]
+    state = 20261221  # a fixed linear congruential sequence picks the planted cases
+    for _ in range(60):
+        picks = []
+        for _ in range(4):
+            state = (state * 6364136223846793005 + 1442695040888963407) % 2**64
+            picks.append(state >> 33)
+        q2 = ps[picks[0] % (len(ps) - 1)]
+        q3 = ps[picks[0] % (len(ps) - 1) + 1 + picks[1] % (len(ps) - 1 - picks[0] % (len(ps) - 1))]
+        e2, e3 = 2 + picks[2] % 7, 2 + picks[3] % 7
+        r2 = F(q2, e2) * F(q3, e3)
+        w = r2.denominator
+        u = r2.numerator - w
+        nn = w * (w + u)
+        ys = []
+        for q, e in ((q2, e2), (q3, e3)):
+            x = F(q, e) - 1
+            ys.append(Fraction(x.denominator, x.numerator))  # 1/x in lowest terms
+        y2, y3 = ys
+        if (u * y2 - w) * (u * y3 - w) != nn:
+            errs.append(f"identity fails at {(q2, e2, q3, e3)}")
+            continue
+        a2, h2, a3, h3 = y2.numerator, y2.denominator, y3.numerator, y3.denominator
+        g2, g3 = _gcd(u, h2), _gcd(u, h3)
+        p2, p3 = u * a2 - w * h2, u * a3 - w * h3
+        if p2 % g2 or p3 % g3 or h2 % g2 or h3 % g3:
+            errs.append("gcd step fails")
+            continue
+        p2s, p3s, h2s, h3s = p2 // g2, p3 // g3, h2 // g2, h3 // g3
+        if _gcd(p2s, h2s) != 1 or _gcd(p3s, h3s) != 1:
+            errs.append("coprimality step fails")
+        if p2s % h3s or p3s % h2s:
+            errs.append(f"divisibility fails at {(q2, e2, q3, e3)}")
+            continue
+        if (p2s // h3s) * (p3s // h2s) != nn:
+            errs.append(f"s t != w(w+u) at {(q2, e2, q3, e3)}")
+    return errs
 
 
 class Enum:
@@ -275,6 +383,25 @@ def check_record(data: dict) -> list[str]:
             errs.append(f"large run malformed: {run.get('two_exponents')}")
         if any(not isinstance(a, int) for a in run["two_exponents"]):
             errs.append("large run exponent not an integer")
+    by_a = {}
+    for run in data["large_runs"]:
+        if not run["odd"] and len(run["two_exponents"]) == 1:
+            by_a[run["two_exponents"][0]] = run
+    if any(run.get("program") == "search_fast.c" for run in data["large_runs"]):
+        ports = data.get("port_check", [])
+        seen = set()
+        for pc in ports:
+            (a,) = pc["two_exponents"]
+            ref = by_a.get(a)
+            if ref is None or ref.get("program") == "search_fast.c":
+                errs.append(f"port check for v_2 = {a} has no search.py run to compare with")
+                continue
+            for key in ("k", "odd", "solutions", "nodes", "leaf_tests", "refinements", "max_prime_tested"):
+                if pc[key] != ref[key]:
+                    errs.append(f"port check v_2 = {a}: {key} {pc[key]} != search.py {ref[key]}")
+            seen.add(a)
+        if not {12, 13, 14} <= seen:
+            errs.append("port runs recorded without port checks at v_2 = 12, 13, 14")
     covered = sorted(a for run in data["large_runs"] for a in run["two_exponents"])
     amax = data["claim"]["k4_two_exponent_max"]
     if covered != list(range(2, amax + 1)):
@@ -290,7 +417,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         text = path.read_text()
         data = json.loads(text, parse_float=lambda s: (_ for _ in ()).throw(ValueError("float")))
-        errs = check_facts() + check_record(data)
+        errs = check_facts() + check_two_adic() + check_two_prime_identity() + check_record(data)
     except (ValueError, KeyError, TypeError, RuntimeError) as exc:
         print(f"verify.py: {path}: {exc}", file=sys.stderr)
         return 1
