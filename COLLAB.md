@@ -69,7 +69,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | a113257_no_square | partial | free | | |
 | a182510_xor_zeros | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
-| a303933_opan_six_primes | partial | free | | |
+| a303933_opan_six_primes | partial | A | fm/a-round10 | 2026-12-21 |
 | a399762_mesirov_sweet | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
 | a402762_unimodular_pm1 | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
 | bb6_holdouts | open | free | | |
@@ -105,6 +105,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
+| octahedron_ramsey_k222 | open | A | fm/a-round10 | 2026-12-21 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
@@ -124,6 +125,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
+| sumfree_partition_cyclic | open | A | fm/a-round10 | 2026-12-21 |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
 | symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |

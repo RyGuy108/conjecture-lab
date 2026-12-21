@@ -255,6 +255,10 @@ status = "partial"
 claim = "New term of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non-contiguous adjacencies): a(16) = 24724822825740 (OEIS has a(0..15), S. A. Irvine 2020; re-read 2026-12-17). Counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; the primitive lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..7) by a third method (pure Python). Earlier fcc series: Ishinabe, Phys. Rev. A 41 (1990) 2919, Table I, to 14 steps (read 2026-12-17; 12 times its values equals a(1) and a(3..14) here; its N = 2 entry counts all 132 two-step SAWs), and Torrie-Whittington, J. Phys. A 10 (1977) 1345, to 12; a(16) new as far as checked. Not submitted to OEIS."
 verify = ["verify.py"]
 
+[problems.octahedron_ramsey_k222]
+title = "Two-colour Ramsey number of the octahedron K_{2,2,2}"
+status = "open"
+
 [problems.ordered_ramsey_alt_paths]
 title = "Small ordered Ramsey numbers of cliques and monotone cycles versus alternating paths"
 status = "partial"
@@ -372,6 +376,10 @@ title = "Spencer discrepancy constant (Tao C_10c): lower bound from small matric
 status = "partial"
 claim = "Reproduction, not new: C_10c >= 5/sqrt(8) from the 8 x 8 Hamming-code matrix over {-1,0,1} of Huang et al. (arXiv:2610.24944, page 10c of Tao's list), re-checked exactly over all 2^7 sign classes by verify.py. No matrix beating 5/sqrt(8) found by 300 s tabu searches at n = 13 (entries in (1/2)Z, (1/4)Z), 14, 15 (ternary and (1/2)Z), 18, 19, 20 (ternary); see RESULT.md."
 verify = ["verify.py"]
+
+[problems.sumfree_partition_cyclic]
+title = "Partitions of cyclic groups into sum-free sets (OEIS A396815, A396816)"
+status = "open"
 
 [problems.sun_2ab_prime_cycles]
 title = "Cycles of 1..n with every 2ab-1 (or 2ab+1) prime, finite check"
