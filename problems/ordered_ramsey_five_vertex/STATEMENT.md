@@ -49,6 +49,37 @@ p = [2, 1, 3, 4, 5]; edges {1,2}, {2,3}, {2,4}, {2,5}; table value 13).
     (threshold graphs; induced, unordered). Nothing on G5 or G6.
   - Not searched: OEIS (no sequence involved), MathSciNet, zbMATH (the source is a 2025
     preprint), DataCite (blocked from this machine).
+- **Searches (2026-12-21, refresh before the n = 26 session):**
+  - alphaXiv search "ordered Ramsey" (recency): arXiv:2611.08375, arXiv:2604.16188 (Basic,
+    Damnjanovic, Stevanovic, Stosic; classes monotone paths and cycles, alternating paths,
+    stars, complete graphs, nested matchings, per its abstract), the source, the survey
+    arXiv:2502.02155, arXiv:2609.08157, arXiv:2609.28075, arXiv:2609.38828, arXiv:2608.02299,
+    arXiv:2609.16767. None gives a value for G5 or G6.
+  - GitHub REST search, repositories "ordered ramsey" (sorted by update) and "2511.04364", code
+    "2511.04364" and "Brosch Lidicky ordered": newest hits lflowers01/non-nested-matching
+    (2026-12-18, matchings), linh-math-proofs/girao-janzer-janzer-2401-02360-p41 (powers of
+    paths), DylanGerloski/ordered-ramsey-K3-P9alt (alternating paths), the authors' own
+    repositories and this repo. Nothing on G5 or G6. (Ivan-Damnjanovic/ord-ram-num could not be
+    opened from this session.)
+  - WebSearch "ordered Ramsey number five vertices house graph lower bound 2026": the source,
+    the survey, arXiv:1702.01878, arXiv:2412.17599, arXiv:2605.04105 (hypergraph r_4(5,n);
+    opened, not about ordered graphs). Nothing on G5 or G6.
+  - zerothesis.com (fetched 2026-12-21): no ordered Ramsey entry. Leaps in Bounds,
+    DataCite, Semantic Scholar and the arXiv API: not reachable from this machine on
+    2026-12-21 (proxy refused or robots.txt unreadable), so not checked this round.
+- **Searches (2026-12-21, second refresh, before the CaDiCaL n = 26 session):**
+  - OpenAlex works citing arXiv:2511.04364 (W4416025953), newest first: four.
+    arXiv:2604.16188 and arXiv:2608.22350 (both above); Lidický and Pfender, "Bounds on Small
+    Ramsey Numbers by Semidefinite Programming", SIAM Review 2026 (doi 10.1137/25m1827554;
+    not opened, only its OpenAlex record); I. Damnjanović, "Some results in spectral and
+    extremal graph theory", doctoral thesis, University of Primorska, 2026-11-05 (OpenAlex
+    W7225607399; abstract read: its third part gets RL lower bounds on ordered and cyclic
+    Ramsey numbers and computes small two-colour ordered Ramsey numbers "for various classes
+    of graphs" with a SAT solver; the full text could not be opened from this machine, proxy
+    refused repozitorij.upr.si). Nothing seen gives a value for G5 or G6; the thesis is the
+    one source that could, and is unchecked.
+  - alphaXiv search "ordered Ramsey" (recency): the same papers as the first refresh plus
+    arXiv:2610.28299 (ordered trees, asymptotic). Nothing on G5 or G6.
 - **Sources (opened 2026-12-17):**
   - Brosch, Lidický, Miyasaki, Puges, arXiv:2511.04364 (PDF, read through a fetch tool's
     summary): Table 7 gives ordered Ramsey bounds for ten ordered graphs on 5 vertices: an ILP
@@ -63,9 +94,16 @@ p = [2, 1, 3, 4, 5]; edges {1,2}, {2,3}, {2,4}, {2,5}; table value 13).
   - G. Kucheriya, J. Petr, J. Yan, "New results on cyclic and ordered Ramsey numbers",
     arXiv:2611.08375 (Nov 2026; fetch summary): about cliques, monotone paths, nested
     matchings and alternating paths; nothing on G5 or G6; does not cite arXiv:2511.04364.
+  - W. Overman, J. F. Alm, K. Coffey, C. Langhoff, "Some ordered Ramsey numbers of graphs
+    on four vertices", arXiv:1805.09518v2 (2019; full text read 2026-12-21): Table 1 gives,
+    by Minisat, the ordered Ramsey numbers of every ordering of K_4 - e; the diagonal values
+    (missing edge 12, 13, 14, 23, 24, 34) are 12, 14, 15, 13, 14, 12. So the K_4^- intervals
+    [14, 17], [15, 16], [13, 14] in Table 6 of the source are already settled at their lower
+    ends, and no construction can raise them (checked for the other-tables part of the
+    2026-12-21 session).
 - **What is known:** 19 <= R_ord(G5) <= 30 and 24 <= R_ord(G6) <= 33 (source, Table 7).
-- **Verdict:** open as far as these searches go. This problem adds R_ord(G5) = 19 and
-  R_ord(G6) >= 26 (RESULT.md).
+- **Verdict:** open as far as these searches go (last refreshed 2026-12-21). This problem adds
+  R_ord(G5) = 19 and R_ord(G6) >= 26 (RESULT.md).
 
 ## Target screen
 

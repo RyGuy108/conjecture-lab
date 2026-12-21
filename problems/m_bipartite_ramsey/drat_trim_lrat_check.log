@@ -1,0 +1,34 @@
+# drat-trim lrat-check on the 20 m-bipartite Ramsey UNSAT proofs (2026-12-21)
+# Tool: lrat-check from github.com/marijnheule/drat-trim, commit 2e3b2dc0ecf938addbd779d42877b6ed69d9a985,
+#   built by its Makefile rule: gcc lrat-check.c -std=c99 -DLONGTYPE -O2 -o lrat-check
+#   (binary SHA-256 01029a7fd2de71ef89f95e64f716b6d49d4e6f9704d995dea94e4f7ea41aaebb; a rebuild with that rule gives the same bytes)
+#   (the established checker used for problems/ordered_ramsey_five_vertex's G5 proof on 2026-12-19).
+#   lrat-check prints 'c VERIFIED' only when every added clause checks and the empty clause is derived.
+# CNF: rebuilt for each entry by verify_unsat.dimacs (this folder's verify_unsat.py, not search.py);
+#   variable count, clause count and SHA-256 equal unsat.json before the check. The rebuilt CNF
+#   was written to a temporary file outside the repo and deleted afterwards.
+# Proof: the CaDiCaL 1.7.3 text LRAT file br<m>_<n>_<s><t><enc>.lrat kept outside the repo
+#   (~/work/r9_scratch_brm/lrat*/); size and SHA-256 equal unsat.json before the check.
+# Command, one core: nice -n 10 timeout 7200 lrat-check BR.cnf BR.lrat
+# Columns: id | CNF SHA-256 | proof bytes | proof SHA-256 | result | lrat-check verification time | wall
+U4_15_23 | 578a5746d7bcb6a57f3719c944b885914bddc989240722f16e2ed63004cf7959 | 10769 | 29686a78a8d21d86f23eb3e822b53bc035a0e3eb649bc6106bf9f5bf2a7af4a1 | c VERIFIED | 0.04 secs | 0.0 s
+U5_12_23 | 7b5e86a72f69a25a6521bfb61b4e8dca07542a67411fd5c4a5298dc642cdede6 | 14001 | 2980d8719f6636bee4ab72a71ba0d67e988c33b8db95e4ba3bf2cff729418b3c | c VERIFIED | 0.03 secs | 0.0 s
+U7_9_23 | 84953c1fd6aa38b4096e837b22cae3fd035baa9d3d32363478aa8d43848c91fc | 107644 | 8f8271e62ce0847420a918a2b570a09cbb3c0a4f16f8a76fee678fc437481b61 | c VERIFIED | 0.02 secs | 0.0 s
+U5_26_24 | babe3e809c275382ce978491a14ba79177271a548e78078a651a157d567b999e | 49885 | 344d5beced635300c227a1b523e802da0311c77770bf94e2625a595a4881f5d4 | c VERIFIED | 0.02 secs | 0.0 s
+U6_22_24 | 6966a6e84aa77f18bd3a914ee3022ce452957e096f555d98a974362089183ac2 | 49679 | 415ef4d6e258454b16a25a36514d36d032bdb9b8d923418cc7ec80d4baadb3d0 | c VERIFIED | 0.03 secs | 0.0 s
+U8_16_24 | ed3545c6ebd7ab50452a12afd077092d84c9423a7a4dc94d7218ab3c15d06b77 | 2966011 | ec92f32f211618aa441bf78113fe3af98e1f7bea218fe9643ac3837b48cd943a | c VERIFIED | 0.08 secs | 0.1 s
+U9_14_24 | 413d0c45933ea0fca92f55508b8191101cae6e7cef275e909519fc65654a0b76 | 6108668 | c6183d6747ac44c6c54088b5d69615b632525890182be65d6c23255e89b8ba78 | c VERIFIED | 0.14 secs | 0.1 s
+U6_40_25 | a85a152560d377a1a316b760936d837dd6cd36cacb158ba0bc574bbfb83d099e | 124424 | a6f02117910491745b692e3046019d608d20e56a47f7191911a290bd911201ae | c VERIFIED | 0.03 secs | 0.0 s
+U7_30_25 | e9e3e6445722e4d5085c9443ef8a14071f0b07407a2b4ef8b53bf4c06ab90c3d | 276207 | 9c9c12c2f48247205956b1c631dc2b14ecc644ff0a9aa1fbb558a18b76a51e74 | c VERIFIED | 0.03 secs | 0.0 s
+U9_25_25 | 393fad118093671b9bdccf0fedcf7834b1906005cea342b9103fe090d9ed241a | 9878448 | fc65bafd47744416495b8c161696e5d9fc0a8bc504a0463c639e62e2ab733d57 | c VERIFIED | 0.22 secs | 0.2 s
+U10_22_25 | 8eea0a897deeec95a4c71c219d1db8b6abfcc68ad6b7b796401595c3a111b428 | 312509468 | 59e8070672a23577a6cd2c4a063a04ccbbfe7a4c156736e43309774eb36aeca5 | c VERIFIED | 6.54 secs | 6.5 s
+U7_57_26 | 9ae357ee7337e1175146623b4e9e20136db2cde459b63ac9a2ee80cb2b881d97 | 118615 | 9a215f4f883e7774c2a0d76e21fe309a5279bf0d4605971f9de8a652ce989d03 | c VERIFIED | 0.04 secs | 0.0 s
+U8_45_26 | de732c2028b2a2f830c37c654165270c79f7cc9ae8df31b3ec5bc2f5897cc1e8 | 499752 | 23229f95601e5f7fe1f2cea1690ad3307e00d6df27c99aa3d382885db8760b67 | c VERIFIED | 0.05 secs | 0.1 s
+U5_41_33 | b4b6a023dcd67ec3f303b74675e93d522e1134e74d47bbb09979414ddc6e0a5c | 55299 | 4c248ea1cc9443eed0b5e9427b78124396b7f399ac63d4fed0f98c27d5286fd5 | c VERIFIED | 0.02 secs | 0.0 s
+U7_29_33 | bf1d539335f4b74bd30a2ab08ab0ab22cc58bb5d11cb87b53d31807945b4e8c8 | 6445664 | 73d4cd5616096148772d2126d67df2db01182397d61c8c510956d600f3c9737b | c VERIFIED | 0.34 secs | 0.3 s
+U9_23_33 | 7ee2fca75c15884cbb2c835918369a8f0b775e40975f6aad114927a84f14c566 | 111711235 | 983166cbd91ebc8480f389ddb245b2121e0bfa4d5991d7c325fbcd4c0e9c6319 | c VERIFIED | 2.72 secs | 2.7 s
+U13_17_33 | e26614428e94d6ca1feb7a8dea00010f4c411158a53e0a8a0ff64aa7a18d93ca | 1014372479 | fe89460bc545402ae90c92c7e9ceef2868b59fbcbc97df927e5dbfa81d7761bf | c VERIFIED | 23.36 secs | 23.4 s
+U6_86_34 | a40b6b1651bf90b7eff46bbe4cf92bcdee5c1990ea4c44bd8e86c842659f7bb2 | 410330 | c705600e1ebce94f137543904166cb9f148272752224169f81bbc631568ba631 | c VERIFIED | 0.03 secs | 0.0 s
+U7_74_34 | 57ef398c1bb669fb2054c51faf9437fda09e49d0521df345563fc66d460b0ceb | 4198900 | 54c6b49f418636cbafd026b5bce25e2fe069440d689f14d7e5d7de9fdb848864 | c VERIFIED | 0.16 secs | 0.2 s
+U8_60_34 | 9880d71b4392183ee710551ffed7e588580308538ce12c403502f87eb63a5fb2 | 197439356 | eea56678fceeed245ee9f18b6b23f4ff692520256cb1b56c3f25e07d4a58bacd | c VERIFIED | 5.09 secs | 5.1 s
+# Summary: 20 of 20 proofs: c VERIFIED (exit 0). Largest: U13_17_33 (K_{13,17}, 1,014,372,479 bytes), 23.4 s, peak RSS about 105 MB.

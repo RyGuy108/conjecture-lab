@@ -70,6 +70,37 @@ is now 103..107, and the KNS lower bounds for n = 17..20 become 135, 174, 221, 2
 bound below 108 for n = 16 and no value for n >= 17 found (La Jolla frozen since March 2026;
 Leaps in Bounds covers k <= 8 only). Sidorenko's arXiv:2009.12955 is still v2 (Feb 2021).
 
+### Literature check 2026-12-21 (k = 5 and k = 6 entries)
+
+- **Sources opened:** Sidorenko arXiv:2009.12955 (PDF through a fetch tool, and the ar5iv HTML):
+  T(n,5,4) table, exact up to n = 16 (Markström), 627..644 at n = 17 and 807..828 at n = 18;
+  T(n,6,4) table, exact up to n = 12, 74..79 at n = 13 (Gordon's tables), 104..115, 142..161,
+  190..220 at n = 14, 15, 16, the last three from the Section 5.3 construction (two copies of
+  Z_2^2 + Z_2, 16 vertices, delete one or two vertices for n = 15, 14). The table stops at
+  n = 16. Wikipedia "Turán number" (stored copy of 2026-12-07) shows the same T(n,6,4) and
+  T(n,7,4) tables.
+- **Searches (2026-12-21):** WebSearch `"T(16,6,4)" OR "T(15,6,4)" OR "T(17,6,4)" Turán number
+  4-graph upper bound` (extended): Sidorenko's paper, Wikipedia, unrelated Turán papers.
+  WebSearch `Turán system T(n,6,4) small values covering design C(17,13,11) OR "C(16,12,10)" OR
+  "C(15,11,9)" 2026` (extended): general covering-design papers (arXiv:1205.4994,
+  arXiv:1306.5636, Gordon-Stinson handbook chapter), nothing with these parameters.
+  DataCite API (api.datacite.org/dois, sorted by creation date) queries "Turán number 4-graph",
+  "Perkinson Turán", `"Turán system" OR "Turan number T(" OR "covering design"` and
+  `"complete 4-graph" OR "T(16,7,4)" OR "T(16,6,4)" OR "T(17,5,4)"`: Perkinson's T(13,7,4) = 39
+  records (already known), many recent Zenodo covering-design records with t <= 8 (Faust,
+  VerifyHash, Yuan, 19-21 Dec 2026; none with k = v - 4 and t >= 9), Eriksson
+  doi:10.5281/zenodo.24841250 (4 Dec 2026, lower bounds for T(n,5,4) with n >= 44, flag
+  algebras), Pullagurla doi:10.5281/zenodo.24832679 and Mérola Corrêa doi:10.5281/zenodo.23605788
+  (densities only). No upper bound below the table for any T(n,5,4), T(n,6,4) or T(n,7,4), and
+  no value of T(n,6,4) for n >= 17. GitHub repository search ("turan number 4-graph", "turan
+  system covering", "sidorenko turan"): nothing.
+- **Not reachable from this machine on 2026-12-21:** ljcr.dmgordon.org, zenodo.org, arxiv.org
+  (direct), oeis.org, leapsinbounds.org (proxy refused). La Jolla covers t <= 8, so
+  C(n, n-4, n-6) = T(n,6,4) is outside it for n >= 15 and C(n, n-4, n-5) = T(n,5,4) for n >= 14.
+- **Verdict:** the k = 6 table entries 161 and 220 and the k = 5 entries 644 and 828 look
+  unimproved; T(n,6,4) for n = 17..20 has no published value found, so RESULT.md's bounds there
+  are first explicit bounds, not improvements.
+
 ## Target screen
 
 - **Why this target:** a finite case in a maintained table (Sidorenko's, copied by Wikipedia)

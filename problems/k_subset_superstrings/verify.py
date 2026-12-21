@@ -4,8 +4,8 @@ Run from the repo root:
     uv run python problems/k_subset_superstrings/verify.py            # the recorded result
     uv run python problems/k_subset_superstrings/verify.py PATH       # another input, e.g. a control
 
-Input: JSON {"entries": [...]}; each entry has n, k, cover (a string over 0-9 then a, b, c for
-10, 11, 12), length, relation, and optionally cycle. For each entry this script checks, with
+Input: JSON {"entries": [...]}; each entry has n, k, cover (a string over 0-9 then a, b, c, ...
+for 10, 11, 12, ...; n <= 36), length, relation, and optionally cycle. For each entry this script checks, with
 integer arithmetic only:
 
 - every symbol of `cover` lies in [n], and len(cover) == length;
@@ -41,7 +41,7 @@ WIR_OPEN = {
     (13, 3): (296, 288), (13, 4): (790, 718), (13, 5): (1498, 1291),
 }
 
-DIGITS = "0123456789abc"
+DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz"  # symbol x is DIGITS[x]; n <= 36
 
 
 def ceil_div(a: int, b: int) -> int:
@@ -85,7 +85,7 @@ def covered_sets(seq: list[int], k: int, cyclic: bool) -> list[tuple[int, ...]]:
 
 def check_entry(e: dict) -> str | None:
     n, k = e.get("n"), e.get("k")
-    if type(n) is not int or type(k) is not int or not (1 <= k <= n <= 13):
+    if type(n) is not int or type(k) is not int or not (1 <= k <= n <= 36):
         return "bad n or k"
     s = decode(e.get("cover"), n)
     if s is None:

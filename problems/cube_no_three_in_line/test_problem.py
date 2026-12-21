@@ -69,3 +69,12 @@ def test_tabu_small_n_is_valid(tmp_path: Path) -> None:
     f = tmp_path / "w.json"
     f.write_text(json.dumps({"witnesses": [w]}))
     assert verify.main([str(f)]) == 0
+
+
+def test_round4_n14_to_18_records() -> None:
+    data = json.loads((HERE / "result.json").read_text())
+    best: dict[int, int] = {}
+    for w in data["witnesses"]:
+        best[w["n"]] = max(best.get(w["n"], 0), w["claim_size"])
+    for n, k in {12: 194, 13: 222, 14: 242, 15: 266, 16: 296, 17: 314, 18: 344}.items():
+        assert best[n] >= k

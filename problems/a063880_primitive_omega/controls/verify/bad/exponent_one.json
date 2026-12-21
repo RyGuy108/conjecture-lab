@@ -1,0 +1,33 @@
+{
+ "claim": {
+  "k4_two_exponent_max": 2
+ },
+ "rerun": [
+  {
+   "k": 2,
+   "odd": true,
+   "two_exponents": [
+    1,
+    2,
+    3
+   ],
+   "solutions": [
+    {
+     "2": 2,
+     "3": 3
+    }
+   ]
+  }
+ ],
+ "large_runs": [
+  {
+   "k": 4,
+   "odd": true,
+   "two_exponents": [
+    2
+   ],
+   "solutions": [],
+   "nodes": 33
+  }
+ ]
+}

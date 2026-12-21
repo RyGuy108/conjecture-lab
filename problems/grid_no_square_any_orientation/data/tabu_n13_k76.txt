@@ -1,0 +1,14 @@
+13 76
+.X...XXX..XXX
+XXXX..X.XX..X
+X..XX.X.X.XX.
+XX....X....XX
+X...XX..X....
+X....X.X.X.X.
+.X.XX......XX
+X..X......XX.
+XXX..X.....XX
+X.........X.X
+.XX.XX.X.XX.X
+X..X...XXX.XX
+X..XXXX..X..X

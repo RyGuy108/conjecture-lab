@@ -1,0 +1,46 @@
+{
+ "values": [
+  {
+   "family": "gr3_12",
+   "params": [
+    4,
+    5,
+    5
+   ],
+   "value": 7
+  }
+ ],
+ "runs": [
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    4,
+    5,
+    5
+   ],
+   "n": 6,
+   "colouring": "022112211012122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    4,
+    5,
+    5
+   ],
+   "n": 7,
+   "sym": false,
+   "clauses": 477,
+   "cnf_sha256": "b6814ed8ed0730acb134026afcabbc45251f1a3f7035e6509e46f7e0190dc33c",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "ae45d10f2ca3a2703ee2f0012d26fe305f30d336f9d40cd25899832dd7528383",
+   "lrat_bytes": 226016,
+   "lrat_checked": true,
+   "check_seconds": 1
+  }
+ ]
+}

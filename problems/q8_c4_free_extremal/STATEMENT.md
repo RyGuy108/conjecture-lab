@@ -98,7 +98,7 @@ scope here unless it is cheap.
 - **First attack:** the hitting-set form (is tau_8 <= 341?) with a weighted local search
   (NuMVC-style square weights) in C, then exact 0-1 programs restricted to edge sets invariant
   under subgroups of Aut(Q_8). Screening probe (2026-12-14, before the session, about
-  2 minutes, C code under /home/claude/runs/r5-q8-c4/): the local search reaches 24, 56, 132,
+  2 minutes, C code under ~/runs/r5-q8-c4/): the local search reaches 24, 56, 132,
   304 for n = 4..7 in under a second and a 682-edge odd-square set of Q_8 in 0.1 s, but no
   683 in 300M steps (its 341-edge partial covers left at least 6 squares unmet).
 - **Risk:** 682 may be the answer (the paper's upper bound may only be a limit of its method);

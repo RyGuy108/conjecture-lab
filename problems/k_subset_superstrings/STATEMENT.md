@@ -109,6 +109,67 @@ Lonc, Traczyk and Truszczynski (1983, Data base file organization, pp. 247-270) 
 C(n,3)+2 for 3 not dividing n and C(n,4)+3 for odd n != 7. So (13,3), (9,4), (11,4), (13,4) are
 known values; the six others claimed here are not covered by it.
 
+### Literature recheck 2026-12-21 (existence of universal cycles; entries beyond the WIR table)
+
+Searches (2026-12-21): web (tinyfish search) for Hurlbert's 1994 abstract; "Rudoy inductive
+approach universal cycles k-subsets"; "Lanius universal cycles k-subsets Wellesley";
+'"universal cycles" k-subsets "k = n-3" OR "(n-3)-subsets"'; '"universal cycle" "7-subsets" OR
+"8-subsets" OR "6-subsets"'; alphaXiv discover_papers "universal cycles k-subsets" (found
+arXiv:2603.11954, 2603.11934, 2610.26579; none uses the standard window representation for new
+existence results); DataCite (via a fetch of api.datacite.org, queries '"universal cycle"
+subsets' and '"universal cycles" k-subsets': only the thesis and arXiv items below, plus
+Zenodo 10.5281/zenodo.24806705 and 24797020, which by title are about other objects); GitHub
+`gh search repos "universal cycle"` (only Christoph-TU/k-subset-ucycles is on topic; seen
+2026-12-17). Lanius's thesis page (repository.wellesley.edu/object/ir332) is behind a bot check
+and was not read; Leaps in Bounds and zerothesis are not reachable from here.
+
+Sources opened 2026-12-21:
+- Y. Rudoy, "An inductive approach to constructing universal cycles on the k-subsets of [n]",
+  Electron. J. Combin. 20(2) (2013) #P18, arXiv:1209.4662v2 (introduction and main theorem
+  read): Jackson (1993) proved ucycles exist for k = 3, all n >= 8 with 3 not dividing n, and
+  for k = 4, all odd n >= 9; Hurlbert (1994, Theorem 1.2 there): k in {3, 4, 6} and n
+  "sufficiently large" and coprime to k; Jackson claims unpublished results finishing k = 4 and
+  k = 5. Rudoy's main theorem: if ucycles exist for the 4-subsets of [18] and of [26], they exist
+  for every n >= 18 with n = 2 mod 8 (so the n = 2 mod 8 case of k = 4 is, in print, conditional).
+- B. Jackson, B. Stevens, G. Hurlbert, "Research problems on Gray codes and universal cycles",
+  Discrete Math. 309 (2009) 5341-5348, Problem 476 (read from glennhurlbert.github.io): the CDG
+  conjecture is known for k <= 5 and for k = 6 with gcd(n,6) = 1; Jackson's unpublished
+  computer constructions cover k = 4, n = 2 mod 8, n >= 10, and k = 5, gcd(n,5) = 1, n >= 8;
+  Stevens et al. (2002): no ucycle for k = n - 2, n > 3.
+- C. Campbell, L. Janik-Jones, J. Sawada, arXiv:2603.11954 (Mar 2026): efficient ucycles for
+  k-subsets in a *difference* representation, not the standard one used here; it repeats that
+  standard-representation ucycles are known for k = 3, 4, 6 [Jac93, Hur94] and for large n by
+  Glock-Joos-Kühn-Osthus (2020), and cites Lanius 2012 (honors thesis, not read).
+- Hurlbert 1994, SIAM abstract page (epubs.siam.org): "Ucycles for k = 3, 4, 6 and large n
+  relatively prime to k are exhibited". The explicit threshold for k = 6 was not read.
+- A. Weissenfels, master's thesis, TU Wien (Aug 2026), doi:10.34726/hss.2026.138060, Table 7
+  (beam-search lengths for all n = 8..16, k = 3..n-2) and Table 4 (IDDFS lower bounds), read
+  through a text extraction of ac.tuwien.ac.at/files/pub/weissenfels_26.pdf; Section 3 cites only
+  Jackson 1993 and Hurlbert 1994 for existence. Table 7 values used here: (10,7) 133 (bound
+  126), (11,6) 485 (467), (11,7) 357 (336), (11,8) 185 (172), (12,6) 972 (929), (12,7) 842
+  (798), (13,6) 1780 (1721), (13,7) 1819 (1722), (13,8) 1381 (1294), (13,9) 794 (723), (14,11)
+  427 (374), (16,13) 702 (572); n = 16, k = 7..11 did not finish.
+
+What this means for the claimed entries: (13,3) is covered by Jackson 1993 (published) and
+(9,4), (11,4), (13,4) by Jackson 1993 as well as Lonc-Traczyk-Truszczynski 1983; (10,4) and
+the k = 5 entries by Jackson's unpublished computer work only; (10,6) by Jackson's computer cycle
+credited in Hurlbert 1994. For the new entries: (11,6) has gcd(11,6) = 1, so Hurlbert 1994 may
+cover its existence if his "sufficiently large" reaches n = 11 (not checked); (10,7) and (11,8)
+have k >= 7 and k = n - 3, and we found no published existence result or explicit cycle for them
+(Glock et al. 2020 give existence only for n large, with no explicit bound). Note k = n - 1 is
+trivial (the cycle 0 1 ... n-1), so "k >= 7" is meant for k <= n - 3.
+
+### Literature recheck 2026-12-21 (second pass: Rudoy k=4 base cases and open thesis Table 7 cases)
+
+Searches (2026-12-21, web search):
+- `"universal cycles" "18, 4" OR "26, 4" OR "Rudoy" "k-subsets"` -> returned Y. Rudoy, EJC 20(2) (2013) #P18 (arXiv:1209.4662), confirming his theorem is conditional on explicit ucycles for 4-subsets of [18] and [26].
+- `"universal cycle" "4-subsets" "18" OR "26" "Rudoy" OR "Hurlbert" OR "Jackson"`, `"Universal cycles" "4-subsets" "18" "26" -Rudoy`, `"An inductive approach to constructing Universal Cycles" OR "1209.4662" cited OR "18" "26"` -> no later published paper found exhibiting explicit (18,4) or (26,4) universal cycles to close Rudoy's base cases.
+- `"universal cycles" "k-subsets" "11, 7" OR "14, 11" OR "16, 13" OR "Weissenfels" OR "Glock"`, `"universal cycle" "k-subsets" "14, 11" OR "16, 13" OR "12, 7" OR "13, 7" OR "13, 8" OR "13, 9"`, `"universal cycle" "k-subsets" "n = 11" OR "n = 12" OR "n = 13" OR "n = 14" OR "n = 16" "7-subsets" OR "8-subsets" OR "9-subsets" OR "11-subsets" OR "13-subsets"` -> no published explicit universal cycles found for any of (11,7), (12,7), (13,6), (13,7), (13,8), (13,9), (14,11), (16,13) beyond asymptotic existence (Glock et al. 2020) and Hurlbert (1994) for k=6, gcd(n,6)=1, n sufficiently large.
+- `"weissenfels_26.pdf" OR "10.34726/hss.2026.138060" "Table 7" OR "(14, 5)" OR "(14, 6)" OR "(14, 8)" OR "(15, 7)"` -> confirmed Weissenfels (TU Wien thesis, Aug 2026, doi:10.34726/hss.2026.138060) is the latest published benchmark table for P_k^n-covers.
+- `"Hurlbert" "On universal cycles for k-subsets" "k = 6" "sufficiently large" OR "n >="` -> confirmed Hurlbert (1994) proves k=3,4,6 for sufficiently large n coprime to k; exact threshold for k=6 not available in abstract/summaries.
+
+Verdict unchanged: (18,4) and (26,4) remain unpublished base cases of Rudoy's 2013 inductive theorem (Jackson claimed unpublished computer constructions for k=4, n=2 mod 8); (11,7), (12,7), (13,7), (13,8), (13,9), (14,11), (16,13), (14,6), (14,8), (15,7) have no published explicit ucycles or explicit-n existence results; (13,6) has gcd(13,6)=1 so Hurlbert 1994 may cover existence if his threshold reaches 13.
+
 ## Target screen
 
 - **Why this target:** a 2026 table with explicit open entries, small finite instances, exact

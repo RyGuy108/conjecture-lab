@@ -13,12 +13,19 @@ independently and loads none of that code.
 
 from __future__ import annotations
 
+import importlib.util
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE.parent / "symmetric_spherical_designs"))
-import search_harmonic  # noqa: E402
+# loaded under a private name, without touching sys.path (other problems import their own
+# top-level `search`)
+_spec = importlib.util.spec_from_file_location(
+    "_symmetric_spherical_designs_search_harmonic",
+    HERE.parent / "symmetric_spherical_designs" / "search_harmonic.py",
+)
+search_harmonic = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(search_harmonic)
 
 
 def main(argv: list[str] | None = None) -> int:

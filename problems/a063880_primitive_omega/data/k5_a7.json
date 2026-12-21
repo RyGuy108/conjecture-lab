@@ -1,0 +1,15 @@
+{
+ "k": 5,
+ "target": "2",
+ "two_exponents": [
+  7
+ ],
+ "odd": false,
+ "solutions": [],
+ "nodes": 38165457,
+ "leaf_tests": 0,
+ "refinements": 17559346,
+ "max_prime_tested": 5375995595203,
+ "seconds": 47,
+ "program": "search_fast.c"
+}

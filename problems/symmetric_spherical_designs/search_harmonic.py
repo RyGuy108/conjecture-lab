@@ -23,16 +23,26 @@ test with mpmath.iv). Writes certificates/<G><t>.json; verify.py re-checks it in
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).parent))
-import search as S  # noqa: E402
-
 HERE = Path(__file__).parent
+
+
+def _load(name: str, path: Path):
+    """import a file under a private module name, without touching sys.path: other
+    problems import their own top-level `search`, which a sys.path entry here would shadow."""
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+S = _load("_symmetric_spherical_designs_search", HERE / "search.py")
 
 
 def harmonics(P: np.ndarray, t: int) -> np.ndarray:

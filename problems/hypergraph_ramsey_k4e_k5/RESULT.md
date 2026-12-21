@@ -138,7 +138,7 @@ depth 10 (every split vertex 4..13 available).
   breaking and cube cover of the cube-and-conquer run (section above), the R(K4^-, K4; 3) <= 8
   lemma with lrat_check.c (needs gcc), and one cube solved end to end.
 - Cycle types at n = 14 (2026-12-17; first run with the scratch scripts in
-  /home/claude/runs/hyper-k4e-k5/scripts, same CNF as `search.py cycletypes 14 60`): for one
+  ~/runs/hyper-k4e-k5/scripts, same CNF as `search.py cycletypes 14 60`): for one
   permutation of each cycle type, the CNF of invariant colourings has 18 to 298 orbit
   variables. UNSAT in under 0.5 s each: all 134 types except these 8, which hit the 60 s
   limit: [3,3,3,3,1,1] (124 variables), [2^7] (182), [2^6,1^2] (188), [2^5,1^4] (194),
@@ -149,7 +149,7 @@ depth 10 (every split vertex 4..13 available).
   code finds colourings at n = 13 for Z_13 and for Z_12 with a fixed point. Re-run from the
   repo with `python problems/hypergraph_ramsey_k4e_k5/search.py cycletypes 14 20` (tools venv,
   about 4 minutes): the same 126 UNSAT and the same 8 TIMEOUT.
-- Simulated annealing (scratch script /home/claude/runs/hyper-k4e-k5/scripts/anneal.py, not
+- Simulated annealing (scratch script ~/runs/hyper-k4e-k5/scripts/anneal.py, not
   in the repo; numba, one core): cost = sum over 4-sets of max(red - 2, 0) + number of
   all-blue 5-sets. n = 13: 45 of 45 restarts reach 0. n = 14: best 6 (in about half of the
   restarts), never below, over 79 restarts; one best colouring is the bad control

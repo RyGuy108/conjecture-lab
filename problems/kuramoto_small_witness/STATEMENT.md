@@ -34,14 +34,15 @@ are checked in exact rational arithmetic.
   - 2026-12-12, GitHub `gh search repos "kuramoto 11/16"` and `"kuramoto witness"` -> only ssiddhantsood/kuramoto-11-16-witness.
   - 2026-12-12, DataCite `kuramoto critical connectivity` -> not reachable (proxy 403); not searched.
   - 2026-12-13, web search: `smallest Cayley graph stable twisted state Kuramoto minimum degree 0.68 abelian group` -> Medvedev-Tang, "Stability of twisted states in the Kuramoto model on Cayley and random graphs", arXiv:1407.3990 (title only; arxiv.org blocked by proxy, not opened), plus sources above. No table of least orders for homomorphic Cayley states found.
-- **Sources (opened 2026-12-12):**
+  - 2026-12-21, web search: `"kuramoto" "global synchronization" "11/16" OR "0.6875" OR "0.6818" OR "15/22" OR "Canale" 2024 OR 2025 OR 2026`, `"dense" "kuramoto" "stable" "unsynchronized" OR "twisted" "connectivity threshold" 2024 OR 2025 OR 2026`, `site:hexagonmath.org "kuramoto"`, and `"kuramoto" "witness" "11/16" OR "0.6875" "github" OR "arxiv" 2026` -> confirmed O'Keeffe arXiv:2610.21271 (mu_0 = 0.6929077...), and found late-2026 upper-bound preprints on hexagonmath.org (I. Besevic, `hexagon:2612.00700v1`, mu <= 0.702, and `hexagon:2612.00800v1`, mu_c <= mu_g <= 0.699, Lean 4 verified; search summaries only, full PDFs not opened). No smaller finite witness below N = 80,002 for mu > 11/16, nor smaller finite-order tables for mu > 2/3 or 17/25, turned up.
+- **Sources (opened 2026-12-12; refreshed 2026-12-21):**
   - K. P. O'Keeffe, "Beyond 11/16: dense Kuramoto networks that resist synchrony", arXiv:2610.21271 (2026). Split state S7(s), mu_0 = 0.6929077...; certified member has n > 9e84; no small order given.
   - K. P. O'Keeffe, "Below 3/4: the critical connectivity of Kuramoto networks is at most 0.717", arXiv:2611.40684 (2026). No explicit small graphs.
   - E. A. Canale, "From weighted to unweighted graphs in synchronizing graph theory", arXiv:2209.06362 (2022), abstract page only; the 11/16 eight-cluster state is known to us via O'Keeffe's description.
   - A. Townsend, M. Stillman, S. H. Strogatz, "Dense networks that do not synchronize and sparse ones that do", arXiv:1906.10627 (Chaos 30, 083142, 2020), abstract: mu_c >= 0.6828 via circulants.
   - M. Kassabov, S. H. Strogatz, A. Townsend, arXiv:2105.11406 (Chaos 31, 073135, 2021): only as cited by O'Keeffe and the search result.
   - ssiddhantsood/kuramoto-11-16-witness: README.md, records/README.md, records/n80002/README.md, KURAMOTO_SYSTEM_CONTRACT.md (raw files).
-- **What is known:** mu_c in [0.6929077..., 0.717] (O'Keeffe). Finite witnesses with mu > 11/16: first N = 460,800, current public record N = 80,002 with mu = 55018/80001 (record repo; six clique fibers, transcendental phases certified by interval arithmetic). No smaller witness above 11/16 found in the sources above.
+- **What is known:** mu_c in [0.6929077..., 0.717] (O'Keeffe; late-2026 hexagonmath.org preprints `2612.00700v1` / `2612.00800v1` claim Lean-verified upper bounds 0.702 and 0.699). Finite witnesses with mu > 11/16: first N = 460,800, current public record N = 80,002 with mu = 55018/80001 (record repo; six clique fibers, transcendental phases certified by interval arithmetic). No smaller witness above 11/16 found in the sources above.
 - **Verdict:** open as a finite-record question. A witness with mu > 11/16 and N < 80,002 would be new relative to the record repo; side thresholds are recorded as finite examples.
 
 ## Target screen
