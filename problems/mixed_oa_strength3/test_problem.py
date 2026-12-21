@@ -72,5 +72,20 @@ def test_sat_with_fixed_block0() -> None:
 def test_new_entry_beats_best_known() -> None:
     arrays = json.loads(search.RESULT.read_text())["arrays"]
     new = [e for e in arrays if not e.get("reproduction")]
-    assert [(e["N"], len(e["levels"]) - 1, e["best_known"]) for e in new] == [(80, 11, 10)]
+    assert [(e["N"], len(e["levels"]) - 1, e["best_known"]) for e in new] == [(80, 11, 10), (80, 12, 10)]
     assert all(verify.check_entry(e) is None for e in new)
+
+
+def test_a12_is_an_exhaustive_one_column_extension_of_a11() -> None:
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location("extend", Path(search.__file__).with_name("tabu") / "extend.py")
+    ext = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ext)
+    entries = json.loads(search.BLOCKS.read_text())["entries"]
+    found = ext.extensions(5, 4, entries[1]["blocks"])
+    assert len(found) == 2 and entries[2]["blocks"] in found
+    assert all(j_criterion(5, 4, f) for f in found)
+    # neither 12-column extension extends to 13 columns
+    assert all(not ext.extensions(5, 4, f) for f in found)

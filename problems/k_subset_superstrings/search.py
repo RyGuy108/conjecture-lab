@@ -15,7 +15,8 @@ cycle B g(B) ... from ucycle_dfs.c with WASTE set); the latter are cut open at t
 gives the shortest linear cover after trimming redundant end symbols.
 
 Helper programs in this folder (search side only; verify.py trusts none of them):
-ucycle_dfs.c (g-invariant cycles, optional WASTE), cover_anneal.c (annealing on linear covers),
+ucycle_dfs.c (g-invariant cycles, optional WASTE), ucycle_dfs2.c (the same without WASTE, k-subsets
+indexed by colex rank so n <= 31; used for the 2026-12-21 entries), cover_anneal.c (annealing on linear covers),
 cover_dfs.c (complete or randomized DFS with a waste budget), exhaust_dfs.py (separate
 exhaustive search), palin_dfs.c (reversal-symmetric covers, a dead end so far) and sat_cover.py
 (plain SAT encoding, too weak so far). RESULT.md gives the exact commands.
@@ -34,12 +35,20 @@ from pathlib import Path
 HERE = Path(__file__).parent
 BLOCKS = HERE / "blocks.json"
 RESULT = HERE / "result.json"
-DIGITS = "0123456789abc"
+DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz"
 
 WIR_INCUMBENT = {
     (8, 5): 65, (8, 6): 38, (9, 4): 136, (9, 5): 144, (9, 6): 102, (10, 4): 229, (10, 5): 294,
     (10, 6): 256, (11, 4): 359, (11, 5): 535, (12, 4): 549, (12, 5): 930, (13, 3): 296,
     (13, 4): 790, (13, 5): 1498,
+}
+
+
+# Table 7 of Weissenfels, TU Wien master's thesis (Aug 2026): best beam-search lengths for the
+# entries added here beyond the WIR table (for comparison only; verify.py does not use these).
+THESIS_TABLE7 = {
+    (10, 7): 133, (11, 6): 485, (11, 7): 357, (11, 8): 185, (12, 6): 972, (12, 7): 842,
+    (13, 6): 1780, (13, 7): 1819, (13, 8): 1381, (13, 9): 794, (14, 11): 427, (16, 13): 702,
 }
 
 
@@ -125,6 +134,8 @@ def build(out: Path) -> int:
             e["relation"] = "equals_beta" if len(cover) == beta(n, k) else "improves_table"
             e["cover"] = rec["cover"]
         e["table_incumbent"] = WIR_INCUMBENT.get((n, k))
+        if (n, k) in THESIS_TABLE7:
+            e["thesis_table7"] = THESIS_TABLE7[(n, k)]
         e["beta"] = beta(n, k)
         entries.append(e)
     entries.sort(key=lambda e: (e["n"], e["k"]))

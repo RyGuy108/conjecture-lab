@@ -125,13 +125,37 @@ proof is given, and the explicit OA(80; 5^1 2^11; 3) here shows the label does n
 this row. Chen-Niu-Shi (arXiv:2312.12234) reach 9 two-level factors. No 80-run array with 11 or
 more two-level factors found elsewhere.
 
+### Literature recheck 2026-12-21 (before claiming OA(80; 5 · 2^12; 3))
+
+- OpenAlex: the 22 works since 2025 citing Pang, Wang, Lin and Liu 2021 (W3213989527), listed
+  2026-12-21. Read for 80-, 72- or 96-run strength-3 arrays: arXiv:2608.07125 (Niu, Chen, Tian,
+  Lei, nested OAs; only strength-3 example is OA(16; 4 · 2^3; 3)); the review
+  par.nsf.gov/servlets/purl/10630840 (Lin and Stufken; strength-3 catalogue only for N <= 64).
+  Titles only (no 80-run mixed strength-3 tables expected from the title/abstract): Discrete
+  Math. 2026 doi:10.1016/j.disc.2026.115424 and Des. Codes Cryptogr. 2026
+  doi:10.1007/s10623-026-01882-2 (repeated rows), arXiv:2607.02027 (grouped OAs), Stat. Probab.
+  Lett. 2026 doi:10.1016/j.spl.2026.111062. Not read: arXiv:2612.25934 (Niu, Lei, Tian, "New
+  results on nested orthogonal arrays", December 2026): the fetch service's rate limit for
+  arxiv.org stopped two tries.
+- DataCite, query "mixed orthogonal arrays" sorted by creation (21 records, newest
+  2026-12-15) and "orthogonal array" AND "strength 3" (1 record): nothing on strength-3 mixed
+  arrays at 72, 80 or 96 runs (the 2026 Zenodo records are strength 2).
+- WebSearch: "OA(80" with "2^12"/"5^1" and strength 3; "80 runs" strength three five-level
+  "twelve"; Zenodo mixed strength 3 80 runs 2026; "OA(96" ... "3^1" 17 factors; "OA(72" 3-level
+  strength 3: no array beating 10 (80), 16 (96) or 12 (72), and no proof that 10 is maximal.
+- GitHub (gh search repos/code, "mixed orthogonal array strength 3", "OA(80" "strength 3",
+  "orthogonal array 80 runs"): only this repository.
+- Verdict: OA(80; 5 · 2^12; 3) new as far as these sources show (beats the published 10 and
+  this repo's 11 of 2026-12-17). Pang et al.'s "LP" label for 10 was already contradicted by
+  the 11.
+
 ## Target screen
 
 - **Why this target:** small finite existence questions in a classical table, with a trivial
   exact check, and no AI-agent activity found in 2026 (unlike codetables.de, covering
   designs or constant-weight codes).
 - **Best known and the gap:** see the table (before this record): 80: 5 · 2^a had 11..15 open
-  (now 12..15, see RESULT.md), 96: 3 · 2^a has
+  (now 13..15, see RESULT.md), 96: 3 · 2^a has
   17..31 open, 72: 3 · 2^a has 13..23 open.
 - **What would count:** an explicit array beating a row, or a proof that a row's best known
   value is maximal. Partial: an exact reproduction of a best known value by a new method,
