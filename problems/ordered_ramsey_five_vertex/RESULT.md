@@ -114,6 +114,78 @@ Not reviewed.
     pilot_k8.jsonl 0 0`, the same with `170 170`, `python3 cube_g6.py G6_N26.cnf 24 30
     pilot_k24.jsonl 0 0 sample=4:1`; `python3 seed_flip.py result.json 13 G6_N26.cnf
     G6_N26_flip13.cnf flip13.json`, then `cadical --sat G6_N26_flip13.cnf` (same with 19).
+- Row 6 at n = 26, fourth round (2026-12-21, session 2026-12-21-g6-n26-lookahead-cubes.md;
+  about 90 CPU-minutes, at most two processes under `nice -n 10`, CaDiCaL 1.7.3). No answer,
+  so R_ord(G6) >= 26 stands and nothing is claimed about n = 26. Every UNSAT below is
+  computational evidence only: the LRAT proofs were checked by this folder's `lrat_check.c`,
+  not by an established checker, and they cover parts of the search space, not all of it.
+  - Symmetry (`python3 symmetry_g6.py 26`, 2 s). Reversal i -> n + 1 - i maps G6 to
+    {12, 14, 23, 34, 35, 45}, which is not G6, and it maps none of the 65,780 clause
+    variable-sets of the CNF onto one of them, so reversal (with or without colour swap) is
+    not a symmetry of the problem: it turns G6-free colourings into colourings free of the
+    reversed graph. Colour refinement on the hypergraph of clause variable-sets (one 6-set of
+    pairs per increasing 5-subset) is discrete on the 323 pairs that occur in some clause and
+    that hypergraph is connected; the pairs {1,25} and {1,26} occur in no clause (a copy uses
+    {t_1, t_b} only with t_b = t_2 or t_3 <= 24), so they are free. Hence, apart from those two
+    free variables, the CNF's literal-automorphism group is {identity, colour swap} (argument
+    in the script's docstring), and the unit clause on one pair already breaks it completely.
+    No sound symmetry reduction beyond the one in use exists for this encoding. The one
+    freedom is which pair gets the unit: any pair is sound, since exactly one of a colouring
+    and its colour swap has that pair red. `conquer_g6.py cnf 26 13 14 OUT` moves the unit to
+    {13,14} (SHA-256 56bf36e8...84b58; otherwise the same clauses as search.build(26, 6)).
+  - Structured classes (`struct_g6.py`, CaDiCaL, 30 to 60 s limits; all answers came well
+    inside the limit except one). Colourings invariant under reversal must avoid both G6 and
+    its reversal; the largest such K_n has n = 20 (n = 21, 22, 23, 24 UNSAT in 3 to 12 s each;
+    a reversal-invariant colouring of K_{n+2} restricts to one of K_n by deleting both ends, so
+    n >= 21 is out). Reversal with colour swap is impossible (the pair {i, n + 1 - i} is its
+    own image). Colourings invariant under the shift (i, j) -> (i + P, j + P): largest K_n is
+    15, 16, 18, 18, 19, 19, 21 for P = 2, 3, 4, 5, 6, 8, 10 (next n UNSAT); P = 12: SAT at
+    21, n = 22 undecided in 30 s. Both: P = 2, 4, 6 give 14, 14, 16. None reaches 26, so these
+    classes cannot give R_ord(G6) >= 27. (UNSAT answers here are about the classes only and
+    have no certificates.)
+  - Lookahead cuber `cube_la.c` (unit propagation, failed literals to a fixpoint, march-style
+    product score of weighted shortened clauses, branching on the best pair; complete binary
+    tree checked by `conquer_g6.py tree`). On the n = 26 CNF it branches first on pairs next
+    to the unit pair: with the unit at {1,2} on {1,3}, {2,3}, {3,4}, ...; with the unit at
+    {13,14} on {12,13}, {11,12}, {11,13}, {10,11}, ... (middle pairs). Depth-10 trees: 1,024
+    cubes each, no failed literal (`./cube_la CNF 10 0`, 12 s; cube files SHA-256 de1c57a9...
+    for the unit at {1,2}, f45bc498... for {13,14}). Four random depth-10 cubes of each, 60 s
+    each with --unsat: none decided.
+  - Tree size. Random root-to-leaf paths of the pure lookahead tree (`./cube_la CNF 120 0
+    SEED`, 30 seeds 101..130 per CNF) end refuted by failed literals at depth 17 to 34 (unit
+    at {1,2}; median 25) and 20 to 35 (unit at {13,14}; median 24). Knuth's estimator gives
+    about 2^30 and 2^32 leaves, so the lookahead alone is hopeless (about 14 ms per node).
+    Prefix cubes of three paths at depths 12, 15, 18, 21 with a 20 s limit: unit at {1,2}:
+    decided at depth 18 (0.8 s) on one path, at 21 on another, not by 21 on the third; unit at
+    {13,14}: decided at depth 15 (17 s and 0.8 s) on two paths, at 21 (5.8 s) on the third.
+  - Adaptive cube-and-conquer under one depth-10 cube (`conquer_g6.py adapt`: CaDiCaL
+    --unsat with an 8 s limit; an undecided cube is split 4 levels deeper by `cube_la`, the
+    split's tree checked; an UNSAT cube is re-run with --lrat=true --binary=false and its
+    proof checked by `lrat_check.c`, then deleted). Logs, with times in tenths of a second,
+    are in `runs/`; `python3 conquer_g6.py summary runs/<file>` rebuilds the tree.
+    - Unit at {13,14}, cube 129 of the depth-10 file ({12,13} red, {11,12} red, {11,13}
+      blue, {10,11} red, {10,12} red, {9,11} red, {9,10} red, {9,12} red, {13,15} red,
+      {14,15} blue): 3,010 job-seconds (1,538 s of it in CaDiCaL's first runs), 890 solver
+      runs, 831 UNSAT cubes (depth 18 to 30), every proof accepted by `lrat_check.c`, no SAT
+      cube. Refuted: 865/4096 (21.1%) of the cube, including (through their subtrees) 3 of the
+      4 depth-14 subcubes that were reached; 51 cubes were left open
+      (`runs/g6_n26_mid_unit_cube129.jsonl`).
+    - Unit at {1,2}, cube 129 of its depth-10 file ({1,3} red, {2,3} red, {3,4} blue, {3,5}
+      red, {3,6} red, {5,6} red, {6,7} red, {2,5} red, {1,5} red, {5,8} blue): 1,215
+      job-seconds, 525 runs, 486 UNSAT cubes (depth 22 to 42), all proofs accepted; refuted
+      0.43% of the cube (`runs/g6_n26_unit12_cube129.jsonl`). So the middle unit refuted about
+      20 times more of a cube per second.
+    - Extrapolation (one cube, so only an order of magnitude): at the middle unit's rate one
+      depth-10 cube takes about 14,000 job-seconds (4 CPU-hours) and the whole instance about
+      1,024 times that, some 4,000 CPU-hours. That is far beyond a session's budget; a full
+      n = 26 refutation needs a cluster-scale run, and its LRAT proofs would still need an
+      established checker to count as proof.
+  - Commands (from /home/claude/work/r8_scratch_g6; build `gcc -O2 -o cube_la cube_la.c` and
+    `gcc -O2 -o lrat_check lrat_check.c`): `python3 conquer_g6.py cnf 26 13 14
+    G6_N26_u1314.cnf`; `./cube_la G6_N26_u1314.cnf 10 0 > B10.cubes`; `python3 conquer_g6.py
+    adapt G6_N26_u1314.cnf B10.cubes 129 8 4 3000 B10_129_adapt.jsonl ./cube_la
+    --lrat=./lrat_check --proofdir=proofs` (and the same with G6_N26.cnf, A10.cubes, limit
+    1200); `python3 struct_g6.py rev 21 60 rev21` (likewise for the other classes).
 - Other tables of the source (2026-12-21). Table 7 rows other than 5 and 6 are exact. Table 6
   (ordered graphs on 4 vertices) lists K_4^- intervals [14, 17], [15, 16], [13, 14], but
   Overman, Alm, Coffey and Langhoff (arXiv:1805.09518, Table 1) already give the exact values

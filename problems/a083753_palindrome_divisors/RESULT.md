@@ -5,9 +5,20 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 ## Outcome
 
 31 new values of A083753 (OEIS data stops at n = 45). Every composite n in 46..100 is settled
-except the odd n 49, 51, 55, 57, 65, 69, 77, 85, 87, 91, 93, 95, 99, for which no palindrome
-below 10^32 has n divisors (C evidence only). Prime n (zero if no palindrome > 1 is a 5th or
-higher power, an open conjecture) are not claimed.
+except the odd n 49, 51, 55, 57, 65, 69, 77, 85, 87, 91, 93, 95, 99. Lower bounds for these
+(round 8):
+
+| n | no palindrome below | how |
+| --- | --- | --- |
+| 51, 55, 57, 65, 69, 77, 85, 87, 93, 95, 99 | 10^40 | every palindromic square below 10^40 listed (palsq.c to 32 digits, palsq2.c 33..40), roots factored |
+| same | 10^45 | conditional: the OEIS A002779 b-file's squares (through 45 digits), roots factored; holds if that b-file is complete |
+| 49, 91 | 10^96 | every palindromic 6th power below 10^96 listed (palpow.c): only 1 |
+
+So each of these a(n) is 0 or > 10^40 (C search; > 10^45 if the A002779 b-file is complete),
+and a(49), a(91) are 0 or > 10^96 (C search). For 49 and 91 every shape of P is a 6th power
+(exponents 48 or 6,6; 90 or 12,6), so zero there would follow from the open conjecture that no
+palindrome > 1 is a 5th or higher power. Prime n (zero under the same conjecture) are not
+claimed.
 
 | n | a(n) | factorisation | minimality in verify.py |
 | --- | --- | --- | --- |
@@ -61,14 +72,35 @@ How minimality is backed, per method (verify.py, Python integers only):
 - **squares** (63, 81): tau(P) odd iff P is a square; every x with x^2 < a(n) is checked.
 - **c_squares** (75): rests on palsq.c, which lists all palindromic squares below 10^32
   (485 of them); a(75) is the only one with 75 divisors. Not re-checked in Python (the root
-  range is 10^14). palsq.c's prefix method agrees with a plain root scan for 14..17 digits.
+  range is 10^14). palsq.c's prefix method agrees with a plain root scan for 14..17 digits,
+  and palsq2.c (a different method) reproduces its 485 squares exactly.
+- **bounds** (open odd n, `bounds` in result.json): verify.py checks each bound's n (odd,
+  composite, not a term), that "c_squares" bounds do not exceed the recorded scans (all
+  lengths 1..40 have a finished `count` line), and, with its own factorisation, that no
+  recorded palindromic square (1..40 digits) and no b-file square (39..45 digits) has a
+  bounded divisor count; the b-file's 39..40-digit terms must equal palsq2.c's list. For
+  "c_sixth_powers" it checks from n alone that every exponent pattern is a 6th power.
+  Completeness of the C lists is not re-checked in Python (about 10^10 search nodes).
 
-Odd n left open: every palindrome with an odd number of divisors is a square, and no
-palindromic square below 10^32 has 49, 51, 55, 57, 65, 69, 77, 85, 87, 91, 93, 95 or 99
-divisors (palsq.c). For 49 and 91 every shape is a 6th or higher power, so a(49) = a(91) = 0
-would follow from the open k >= 5 power conjecture. Side note: the same scan has no
-palindromic square below 10^32 with 21, 33, 35 or 39 divisors, so the OEIS remark "if
-positive, a(21), a(33), a(35), a(39) >= 10^31" holds to 10^32 (C only; not part of the claim).
+Odd n left open: every palindrome with an odd number of divisors is a square. Round 8 listed
+every palindromic square with 33..40 digits (palsq2.c; 596 squares: 153, 1, 98, 3, 209, 0,
+132, 0 per length) and factored each root: none has 49, 51, 55, 57, 65, 69, 77, 85, 87, 91,
+93, 95 or 99 divisors (nor 21, 33, 35, 39). Cross-check with OEIS A002779's b-file (read
+2026-12-21): its cumulative positions at 32..38 digits (486, 639, 640, 738, 741, 950, 950,
+index 1 being 0) equal ours, and its 132 terms with 39 digits and none with 40 equal
+palsq2.c's list exactly. Its 990 terms with 39..45 digits (transcribed in
+`data/a002779_b951_1940.txt`) have roots that factor to no open divisor count either; their
+divisor counts are 3^a 5^b 7^c 11^d with tau in {3, 9, 15, ..., 164025} (75 once). If that
+b-file is complete through 45 digits, the bound is 10^45.
+
+For n = 49 and 91, palpow.c (k = 6) lists every palindromic 6th power with 1..96 digits: only
+1 (C only). This is a check of the k = 6 case of Simmons's conjecture below 10^96; we found no
+stated search bound for 6th powers to compare with (D. Wasserman's 10^48 in A090315 is for
+numbers with a prime divisor count whose reversal has the same count, not for 6th powers).
+
+Side note: no palindromic square below 10^40 (C) or in the b-file to 45 digits has 21, 33,
+35 or 39 divisors, so the OEIS remark "if positive, a(21), a(33), a(35), a(39) >= 10^31"
+extends to 10^40 (not part of the claim).
 
 Reproduction of OEIS: the exhaustive C scan of all palindromes with <= 14 digits gives every
 listed value a(1..45) below 10^14 and no palindrome below 10^14 for the zero entries.
@@ -81,7 +113,12 @@ listed value a(1..45) below 10^14 and no palindrome below 10^14 for the zero ent
   `data/`. Then `python3 problems/a083753_palindrome_divisors/search.py collect` writes
   `result.json` and asserts that every prime q with q^e below each structured value is covered
   and that no candidate was left unfactored.
-- `python3 problems/a083753_palindrome_divisors/verify.py` (CPython 3.13, 76 s): all 31 terms.
+- Round 8: `palsq2 33 40` (gcc 13.3 -O2; 1514 s wall, about 20 CPU minutes, under nice on a
+  shared, overloaded 4-core machine) -> `data/palsq2_L33_40.txt`; `palpow 6 1 96` (244 s) ->
+  `data/palpow_k6_L1_96.txt`; `search.py collect` adds the 28 bounds to `result.json` (terms
+  unchanged).
+- `python3 problems/a083753_palindrome_divisors/verify.py` (CPython 3.13, 80 s): all 31 terms
+  and 28 bounds.
 - Controls: good `small_mixed`, `forced_92_76_58`, `c_squares_75`; bad: non-minimal values
   for 46, 48 (shape and scan), 63 and 81 (squares), wrong tau, non-palindrome, squares for
   even n, scan above 10^9, c_exhaustive above its bound, c_squares for even n or above its
@@ -91,6 +128,14 @@ listed value a(1..45) below 10^14 and no palindrome below 10^14 for the zero ent
   against brute force; OEIS a(1..45) reproduced (Python below 10^7, C data below 10^14);
   prefix/residue listing against brute force; the shape lemma on every palindrome below 10^6;
   palmod and palsq against Python for <= 9 digits; recorded result and controls.
+- Round 8 tests (pytest): palsq2 against a plain root scan (1..14 digits) and palsq's record
+  (15..24 digits); palsq2's exact test above 2^128 on sparse roots; palpow against a root scan
+  for k = 3..6 (to 4k digits); recorded cumulative counts against the A002779 b-file
+  positions. During the session: palsq2 reproduced palsq's 485 squares (1..32 digits) exactly;
+  palsq2's quick and exact tests agreed with Python on 9001 roots of 15..22 digits (1133
+  palindromic squares of 29..43 digits, near misses, random); palpow found every palindromic
+  cube to 45 digits and 4th power to 60 digits among roots with digits 0..2 (62 and 15), and
+  its two versions agree there (55 cubes to 42 digits, 15 4th powers to 60).
 - Tests of the C programs during the session: palmod meet-in-the-middle against a plain scan
   of every palindrome (17, 18 digits; q = 2, 3, 5, 7), against multiples k*q^e and the prefix
   scan (13..18 digits); palsq prefix method against the root scan (14..17 digits).
@@ -111,6 +156,18 @@ None yet.
   10^10 steps); palindromic squares with a prescribed shape (e.g. p^2 q^16 for n = 51) are
   heuristically far rarer than squares in general, so these values, if nonzero, are probably
   far beyond reach.
+- Round 8: palsq.c replaced for long squares by palsq2.c (depth-first on the root's low
+  digits, prefix interval pruning, about 10^(L/4) nodes; 41 digits would take about 30 more
+  CPU minutes, so the run stopped at 40). A first palsq2 version used a leaf rule that the
+  +-1 widening could never meet, so it expanded to depth L/2 (51 s at 32 digits instead of
+  4 s); fixed by pruning on the unwidened integer range.
+- Not run (next): a shape-targeted square search. Every open odd n other than 49 forces
+  p^a | root for a prime p (a = 8 for 51, 85; 9 for 57, 95; 11 for 69; 14 for 87; 15 for 93;
+  6 for 65; 5 for 55, 77, 99). Restricting the root's low digits (p = 2, 5) or its residue
+  mod p^a at the leaves (other p) cuts the work by about sum_p p^(-a/2) (2 and 5: 2^-a, 5^-a),
+  i.e. about 60x for a = 8 and 3000x for a = 15, which would reach roughly 47 and 54 digits.
+- Ranges searched (round 8): all palindromic squares 33..40 digits; all palindromic 6th
+  powers to 96 digits; palindromic cubes to 45 and 4th powers to 60 digits (tests only).
 - Ranges searched: all palindromes <= 14 digits; all palindromic squares <= 32 digits;
   palindromes of 15..L digits divisible by q^e for (q, e, L) = (2, 22, 17), (3, 22, 17),
   (5, 22, 17), (2, 30, 26), (3, 30, 19), (3, 36, 23), (2, 40, 32), (3, 40, 27), (3, 42, 29),

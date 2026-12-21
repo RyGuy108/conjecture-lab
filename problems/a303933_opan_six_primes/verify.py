@@ -21,7 +21,11 @@ Exit 0 only if every check passes:
 6. round 6, no exponent cap: a(3) and a(4) are recounted from scratch with this file's own
    Python version of the stop rule (no cap; reaching the safety cap is a failure); the
    recorded uncapped runs report no capped loop; the six-prime slices by the exponent of 3
-   add up (table part + pi part, slices to the total, the total to a6_lower_bound).
+   add up (table part + pi part, slices to the total, the total to a6_lower_bound);
+7. round 8: every explicit six-prime N in data/witnesses_v3_ge10.txt.gz (3^e || N, e >= 10)
+   is re-tested against the definition with deterministic Miller-Rabin for its primes, the
+   recorded counts per e match, and a6_lower_bound = slice total + the witnesses with e
+   beyond the counted slices.
 Exact integer arithmetic only.
 """
 
@@ -339,6 +343,67 @@ def check_v3_file(path: Path, slices: dict) -> None:
     need(set(sums) <= set(slices), "data file has an unrecorded slice")
 
 
+MR_SAFE = 3317044064679887385961981  # bases 2..41: deterministic below this
+
+
+def is_prime_41(n: int) -> bool:
+    """Deterministic Miller-Rabin with bases 2..41 (valid for n < MR_SAFE)."""
+    need(n < MR_SAFE, f"{n} is too large for the deterministic test")
+    if n < 2:
+        return False
+    bases = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41)
+    for p in bases:
+        if n % p == 0:
+            return n == p
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    for a in bases:
+        x = pow(a, d, n)
+        if x in (1, n - 1):
+            continue
+        for _ in range(s - 1):
+            x = x * x % n
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
+
+
+def check_witnesses(path: Path, rec: dict, last_slice: int) -> int:
+    """Round 8: explicit six-prime odd PAN with 3^e || N, e >= 10. Returns how many have
+    e > last_slice (these are not in any counted slice)."""
+    seen: set[tuple] = set()
+    prime_ok: dict[int, bool] = {}
+    by_e: dict[str, int] = {}
+    with gzip.open(path, "rt") as fh:
+        for ln in fh:
+            if not ln.strip():
+                continue
+            fac = []
+            for tok in ln.split():
+                b, x = tok.split("^")
+                fac.append((int(b), int(x)))
+            ps = [p for p, _ in fac]
+            need(len(fac) == 6 and ps == sorted(set(ps)) and ps[0] == 3, f"witness {ln.strip()}: not 3 < p2 < ... < p6")
+            need(all(x >= 1 for _, x in fac) and fac[0][1] >= 10, f"witness {ln.strip()}: exponent")
+            for p in ps:
+                if p not in prime_ok:
+                    prime_ok[p] = is_prime_41(p)
+                need(prime_ok[p], f"witness {ln.strip()}: composite base {p}")
+            need(is_opan(fac), f"witness {ln.strip()}: not primitive abundant")
+            key = tuple(fac)
+            need(key not in seen, f"witness {ln.strip()}: repeated")
+            seen.add(key)
+            by_e[str(fac[0][1])] = by_e.get(str(fac[0][1]), 0) + 1
+    need(len(seen) == rec["count"], "witness count differs from the record")
+    need(by_e == rec["count_by_v3"], "witness counts by e differ from the record")
+    need(max(int(e) for e in by_e) == rec["max_v3"], "largest witness exponent differs from the record")
+    return sum(c for e, c in by_e.items() if int(e) > last_slice)
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     path = Path(args[0]) if args else RECORDED
@@ -389,7 +454,7 @@ def main(argv: list[str] | None = None) -> int:
             need(u["count"] == a[k], f"uncapped k={k} differs from the published a({k})")
             need(u["caphit"] == 0, f"uncapped k={k}: a loop reached the safety cap")
         slices = r["six_prime_by_v3"]
-        need(sorted(int(e) for e in slices) == list(range(1, 10)), "slices e = 1..9 expected")
+        need(sorted(int(e) for e in slices) == list(range(1, len(slices) + 1)) and len(slices) >= 9, "slices e = 1..n (n >= 9) expected")
         tot = 0
         for e, sl in slices.items():
             need(sl["table_part"] + sl["pi_part"] == sl["count"], f"slice {e} parts")
@@ -399,7 +464,11 @@ def main(argv: list[str] | None = None) -> int:
         need(r["six_prime_v3_at_most_9"] == tot, "slices do not add up to the recorded total")
         need(tot >= prev, "the slice total is below the capped lower bound")
         need(tot < PUBLISHED["A303933_6_unverified_Liddy_2018"], "slice total above Liddy's value (would contradict it)")
-        need(r["a6_lower_bound"] == max(prev, tot), "a6_lower_bound is not the largest lower bound")
+        wit = r["explicit_v3_witnesses"]
+        extra = check_witnesses(HERE.joinpath("data", "witnesses_v3_ge10.txt.gz"), wit, max(int(e) for e in slices))
+        need(wit["beyond_counted_slices"] == extra, "witnesses beyond the counted slices: count differs")
+        need(r["a6_lower_bound"] == max(prev, tot + extra), "a6_lower_bound is not the largest lower bound")
+        need(r["a6_lower_bound"] < PUBLISHED["A303933_6_unverified_Liddy_2018"], "lower bound above Liddy's value (would contradict it)")
 
         data = HERE.joinpath("data")
         check_counts_file(data.joinpath("pi_counts_k6_E4.txt"), cap["4"]["pi_part"])

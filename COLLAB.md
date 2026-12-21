@@ -58,13 +58,13 @@ METHOD.md section 7). Never review your own account's work.
 | Problem | Status | Claimed by | Branch | Since |
 | --- | --- | --- | --- | --- |
 | a013927_sorting_pairs | partial | A | fm/a-round2-sorting-pairs | 2026-12-17 |
-| a063880_primitive_omega | partial | A | fm/a-round8 | 2026-12-21 |
+| a063880_primitive_omega | partial | free | | |
 | a067599_fixed_point | partial | B | fm/b-formal-conj | 2026-12-13 |
-| a083753_palindrome_divisors | partial | A | fm/a-round8 | 2026-12-21 |
+| a083753_palindrome_divisors | partial | free | | |
 | a113257_no_square | partial | free | | |
 | a182510_xor_zeros | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
-| a303933_opan_six_primes | partial | A | fm/a-round8 | 2026-12-21 |
+| a303933_opan_six_primes | partial | free | | |
 | a399762_mesirov_sweet | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
 | a402762_unimodular_pm1 | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
 | bb6_holdouts | open | free | | |
@@ -97,7 +97,7 @@ METHOD.md section 7). Never review your own account's work.
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
-| ordered_ramsey_five_vertex | partial | A | fm/a-round8 | 2026-12-21 |
+| ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
@@ -118,7 +118,7 @@ METHOD.md section 7). Never review your own account's work.
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
 | symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
-| three_body_orbit_proofs | partial | A | fm/a-round8 | 2026-12-21 |
+| three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
@@ -132,6 +132,19 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-21, A, a063880_primitive_omega: released. k = 4 now closed for odd and 2 <= v_2 <= 16,
+  k = 5 for v_2 <= 7 (C port search_fast.c checked node-for-node against search.py). Next: use the
+  T3 divisor identity in the two-prime step.
+- 2026-12-21, A, a303933_opan_six_primes: released. Explicit six-prime OPANs with 3^e for every
+  e = 10..43, 45, 51, so slice-by-slice counting can't stop near e = 43; a(6) >= 57331229374219.
+  Next: a sharper existence test for the second prime.
+- 2026-12-21, A, a083753_palindrome_divisors: released. All 13 open odd n have a(n) = 0 or
+  > 10^40 (palsq2.c); a(49), a(91) = 0 or > 10^96 (palpow.c). Next: shape-forced root searches.
+- 2026-12-21, A, ordered_ramsey_five_vertex: released. Colour swap is the only CNF symmetry; a
+  lookahead cube-and-conquer refuted 21% of one depth-10 cube (evidence); full n = 26 estimated at
+  about 4000 CPU-hours.
+- 2026-12-21, A, three_body_orbit_proofs: released. verify.py split into five runs by name
+  (symlinks) plus an exact speed-up, so each finishes in under 300 s with four running at once.
 - 2026-12-21, A, mixed_oa_strength3: released. Counting proof (regular_bound.py) that 12 is the
   most two-level columns when all five 16-run blocks are regular; CaDiCaL UNSAT agrees (LRAT
   checked only by the repo's own checker). 13..15 stay open with non-regular blocks.

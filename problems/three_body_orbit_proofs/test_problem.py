@@ -1,6 +1,6 @@
 """Tests for problems/three_body_orbit_proofs: search.py records what verify.py certifies.
 
-`conjecture-lab check` runs verify.py on every recorded orbit; these tests use the control
+`conjecture-lab check` runs verify.py and its part scripts on every recorded orbit; these tests use the control
 orbit (self-dual 1, about half a minute) and fast checks of the interval arithmetic.
 """
 
@@ -155,3 +155,58 @@ def test_reflection_conditions_detect_asymmetric_states_and_gradients_are_exact(
 def test_verify_rejects_malformed_reflection_inputs(tmp_path: Path) -> None:
     for name in ("syzygy_with_components.json", "unknown_test.json"):
         assert verify.main([str(HERE / "controls" / "verify" / "bad" / name)]) == 1
+
+
+def test_dot_products_match_folded_mul() -> None:
+    rng = random.Random(7)
+    verify.configure(96)
+    one = verify.ONE
+
+    def iv() -> tuple[int, int]:
+        a = rng.randrange(-4 * one, 4 * one)
+        w = rng.choice([0, 1, rng.randrange(one), rng.randrange(8 * one)])
+        kind = rng.randrange(3)
+        return (a, a + w) if kind == 0 else (a - w, a) if kind == 1 else (a - w, a + w)
+
+    for _ in range(300):
+        n = rng.randrange(0, 12)
+        xs = [iv() for _ in range(n)]
+        ys = [iv() for _ in range(n)]
+        ws = [rng.randrange(-60, 60) for _ in range(n)]
+        acc, accw = verify.ZERO, verify.ZERO
+        for x, y, w in zip(xs, ys, ws):
+            acc = verify.add(acc, verify.mul(x, y))
+            accw = verify.add(accw, verify.mul_int(verify.mul(x, y), w))
+        assert verify.dot(xs, ys) == acc
+        assert verify.dot_w(xs, ys, ws) == accw
+
+
+def test_parts_cover_recorded_orbits_and_are_listed() -> None:
+    import tomllib
+
+    status = tomllib.loads((HERE.parents[1] / "status.toml").read_text(encoding="utf-8"))
+    assert status["problems"]["three_body_orbit_proofs"]["verify"] == list(verify.PARTS)
+    for script in verify.PARTS:
+        path = HERE / script
+        assert path.read_bytes() == (HERE / "verify.py").read_bytes()
+        if script != "verify.py":
+            assert path.is_symlink() and path.resolve() == (HERE / "verify.py").resolve()
+    orbits = json.loads((HERE / "result.json").read_text())["orbits"]
+    seen = [o["name"] for script in verify.PARTS for o in verify._part(orbits, script)]
+    assert sorted(seen) == sorted(o["name"] for o in orbits)
+
+
+def test_part_rejects_incomplete_split() -> None:
+    orbits = json.loads((HERE / "result.json").read_text())["orbits"]
+    extra = dict(orbits[0], name="not_assigned")
+    for bad in (orbits[1:], orbits + [extra], orbits + [orbits[0]]):
+        try:
+            verify._part(bad, "verify.py")
+        except ValueError:
+            continue
+        raise AssertionError("an incomplete split was accepted")
+    try:
+        verify._part(orbits, "verify_other.py")
+    except ValueError:
+        return
+    raise AssertionError("an unknown part script was accepted")
