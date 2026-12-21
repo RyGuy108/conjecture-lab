@@ -1,0 +1,24 @@
+# drat-trim lrat-check on the 10 LRAT proofs in proofs/ (2026-12-21)
+# Tool: lrat-check from github.com/marijnheule/drat-trim, commit 2e3b2dc0ecf938addbd779d42877b6ed69d9a985,
+#   built by its Makefile rule: gcc lrat-check.c -std=c99 -DLONGTYPE -O2 -o lrat-check
+#   (binary SHA-256 01029a7fd2de71ef89f95e64f716b6d49d4e6f9704d995dea94e4f7ea41aaebb; a rebuild with that rule gives the same bytes)
+#   This is the established checker used for problems/ordered_ramsey_five_vertex's G5 proof on 2026-12-19.
+#   lrat-check prints 'c VERIFIED' only when every added clause checks and the empty clause is derived.
+# CNF: for each refutation in result.json, the clause list built by this folder's verify.py
+#   (lex_c5c5 or decode, then build_cnf; not search.py), written as DIMACS ('p cnf V C', one clause
+#   per line in build_cnf's order) to a temporary file outside the repo, deleted afterwards.
+#   Clause ids in the proofs refer to that order, the same order verify.py's own checker uses.
+# Proof: proofs/NAME.lrat.gz (CaDiCaL 1.7.3 text LRAT), gunzipped to a temporary file.
+# Command, one core: nice -n 10 timeout 3600 lrat-check NAME.cnf NAME.lrat
+# Columns: proof | base, n | CNF vars, clauses | CNF SHA-256 | .lrat.gz SHA-256 | LRAT bytes | LRAT SHA-256 | result | verification time
+proofs/c5c5_plus3_n28.lrat.gz | c5c5, n=28 | 78, 172000 | dc5d21ee43f26ef1ea7d49797ccc7c839f6023ea7ee14eac9086b7b65a2f9744 | 65e56765f13aa139a123995c7698eef2c1f1a6ad41d9efbf957633966dff38e3 | 571146 | 55dcafaf686c82d5d5e8b58291c333c0bd855e8888d285d774b407bdf7a86da2 | c VERIFIED | 0.17 secs
+proofs/c5c5_minus1_plus4_n28.lrat.gz | graph6, n=28 | 102, 397244 | e894582885b605b23e1561ab3ce9f212adedec7cd456fea4b86956c1a097d556 | 48cdf1cf746c1db694b3b24bc78b85e411a2f7f2cdd9c75b448b6c678cac9985 | 3718678 | 3253d38fab8a0527d80a8742760eb97d7dd853b8fdb8c9027e8354b0d929ef97 | c VERIFIED | 0.54 secs
+proofs/known27_1_plus1.lrat.gz | graph6, n=28 | 27, 6985 | 4f1ec993c5cc4dcfc50704e238cae5fe6b2cbec045de32e39cc7d5ffef75fa2a | c13c7e9a4828201845908791c4b3282092921c39db6ec2f096a56aafb9164932 | 10303 | 2efc74bbcdae50da5a3fe976946e766b130026819914c8980a242a065a326795 | c VERIFIED | 0.02 secs
+proofs/known27_2_plus1.lrat.gz | graph6, n=28 | 27, 6965 | 482aad534449c18c3762945fa57f4f75dc6fb53fbc335144009bc9621975cc21 | 4338fa7e31a64deee4eda2432a0c641cf6964819b63dd8e6c0adc7a8a67ab095 | 11197 | 3b6a17173772d89b7909d998af931b1fa29f810252269e85f0d8e87d31389395 | c VERIFIED | 0.02 secs
+proofs/known27_3_plus1.lrat.gz | graph6, n=28 | 27, 6486 | 5e7e4e8f102f5d7086d802274f55fb86fbae032b538a9c699865002823b46300 | 5803ee5a688bbe161b01b4179f50955bc170a44d26046c2c2a9e6c57035fbec6 | 11011 | c2ce004c1b42edce8df372419cd9c79c9ada119ebc8ebc0d78362d33614e1b92 | c VERIFIED | 0.02 secs
+proofs/known27_4_plus1.lrat.gz | graph6, n=28 | 27, 6477 | 6b83261b2983a65e4f4c631e9a211b6669829b251ffa532c0176b31fd4fe086f | e85571b98b00dfd37c9954d88ffbd8225498b66f5d91058d7ada57acb9a847d0 | 11494 | f2f3c9444ce3856e0b5379b799aaee19c8cb7eafc7f0cbb1106eaae502525811 | c VERIFIED | 0.02 secs
+proofs/known27_5_plus1.lrat.gz | graph6, n=28 | 27, 6961 | 886afbfe6ee8e184b802184cae23e6d0e90a3a3558a2c227caa0143cbb84759e | ce1c2ff0cf4b5277020c4815f55f8c69d7a276a246e823a7b4c902970a4d9b85 | 9413 | 2aceb89d68563e1b79ffb5e8b014d0e2e9d7f26200998606a86a0ade46c5d45d | c VERIFIED | 0.02 secs
+proofs/known27_6_plus1.lrat.gz | graph6, n=28 | 27, 6000 | 8dd040eeae386eee5dd67221f50fe47f0f5b5be7f22c05c72f9eeb91b22c4e1d | 707fdcb152027b43e7f0576777e21b221965d17f98639bb0a58364f232c17614 | 14951 | 1e6b4188672d11a1dc5d26be313072ba15b2f91f6e5fbc0cba5bcc87b94fbe6e | c VERIFIED | 0.02 secs
+proofs/known27_7_plus1.lrat.gz | graph6, n=28 | 27, 7065 | 0c3f659cd5672fc2366e7bafabc91b720ba20bfb40f71d5875aead4582b0fad0 | 8b90d6d064a032eadf72df7f0ec5ce222b4627a92caa1f847f1ba906b1c0761c | 11931 | 7fea3fa3acbbc8aa40f07fc94d183495b26231fbba94393571865fd6d4169165 | c VERIFIED | 0.02 secs
+proofs/known27_8_plus1.lrat.gz | graph6, n=28 | 27, 7069 | 5f4ae3ee210e4db3ce46542c82ce4d7c08e4ccca0ba4da49f359932cf1f20ab0 | 012399e8d56ae5bb8bd5f2437ea33876d7109b460b2d87760ca33a5c78b38d6a | 10687 | 1d9912d63a5d2426ce8edbaa8ca5d6eef1a28c921957c5cb9e129c67e9220da0 | c VERIFIED | 0.03 secs
+# Summary: 10 of 10 proofs: c VERIFIED (exit 0); under 1 s each.

@@ -6,9 +6,12 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 Notation as in STATEMENT.md. Every lower bound below is an explicit colouring that verify.py
 re-checks exactly. Every upper bound is either a CaDiCaL 1.7.3 refutation with a text LRAT
-proof accepted by this folder's own `check_lrat.py` (computational evidence: drat-trim and
-cake_lpr are not installed here), or a cited published result (marked *). New computations,
-not reproductions, except where a cited value is reached.
+proof, or a cited published result (marked *). All 361 refutations were accepted on
+2026-12-21 by drat-trim's `lrat-check` (github.com/marijnheule/drat-trim, commit 2e3b2dc, an
+established checker), after their CNF and proof SHA-256 were matched to the records
+(`drat_trim_lrat.json`), so these upper bounds are certified by independently checked
+certificates (AGENTS.md); they were also accepted earlier by this folder's own
+`check_lrat.py`. New computations, not reproductions, except where a cited value is reached.
 
 **Three colours: the complete table.** G3(i, j, k) for 2 ≤ i ≤ j ≤ k ≤ 6 (35 cells, all with
 witness and LRAT refutation); by symmetry and saturation (STATEMENT.md facts 1, 3) this is
@@ -121,11 +124,33 @@ matching construction: base K4 in colours 0/1 (colour 0 on a path P4), each part
   less, wrong SHA, clause count off by one, unchecked proof, SAT result, swapped params, an
   unjustified symmetry unit, a value one too high, wrong params, C5[C5] against 2-coloured K5,
   a misapplied LBW citation, a Chung-Graham citation at n = 25) are rejected.
-- `python3 -m pytest problems/chromatic_gallai_ramsey_cliques/test_problem.py` (13 tests,
-  about 25 s): brute force over all colourings agrees with four small G3 cells; search.py's CNF
+- drat-trim certificate check (2026-12-21): `python3
+  problems/chromatic_gallai_ramsey_cliques/drat_trim_check.py --lrat-check
+  /home/claude/tools/drat-trim/lrat-check --scratch DIR --kept
+  /home/claude/work/r9_scratch_gr/proofs4 --kept /home/claude/work/r9_scratch_gr/proofs
+  --jobs 2` (drat-trim built from github.com/marijnheule/drat-trim at commit 2e3b2dc). For
+  each of the 361 upper runs it rebuilds the CNF and matches its SHA-256 and clause count,
+  takes the kept proof only if its SHA-256 equals the record (116 proofs; six older files
+  with the same names were proofs of the CNFs without the `sort0` clauses and were not
+  used), otherwise regenerates it with the recorded CaDiCaL command (245 proofs, 10 s of
+  solver time; every regenerated proof had the recorded size and SHA-256, so CaDiCaL 1.7.3 is
+  deterministic here), and runs `nice -n 10 timeout 3600 lrat-check CNF PROOF`. Result: 361
+  of 361 `c VERIFIED`, 45 s of checking in all (≤ 6 s each; the largest is the 293 MB
+  G4_13(8^4) proof at n = 12), 33 s wall time on 2 cores (times in ms in the log; three
+  runs gave 33 to 40 s). Regenerated proofs were deleted
+  after checking; the per-cell table (record, CNF SHA-256, proof SHA-256 and bytes, kept or
+  regenerated, check time, result) is `drat_trim_lrat.json`. On a regenerated G3(5,5,5) n = 9
+  proof, lrat-check rejected a truncated proof, a proof missing the empty clause, a step with
+  a dropped hint and a step with a dropped literal.
+- `python3 -m pytest problems/chromatic_gallai_ramsey_cliques/test_problem.py` (15 tests,
+  about 5 s): brute force over all colourings agrees with four small G3 cells; search.py's CNF
   equals verify.py's rebuild; the symmetry rules agree; constructions; dp.py agrees with all 35
   G3 cells; a dp.py witness verifies; a fresh LRAT run is accepted by check_lrat.py and a
-  corrupted or truncated proof is rejected; controls; records and monotonicity of the G3 table.
+  corrupted or truncated proof is rejected; controls; records and monotonicity of the G3 table;
+  `drat_trim_lrat.json` has a VERIFIED row with the recorded hashes for each of the 361 upper
+  runs; with `DRAT_TRIM_LRAT_CHECK` set to drat-trim's `lrat-check`, one refutation is
+  regenerated with its recorded hash and accepted and a proof with a dropped hint is rejected
+  (skipped otherwise).
 - Commands that produced the records (CaDiCaL 1.7.3, `--lrat=true --binary=false`, under
   `nice -n 10` and `timeout`):
   - `python3 search.py table3 --out DIR`: 35 cells in 45 s total; solver ≤ 6 s per cell,
@@ -135,7 +160,8 @@ matching construction: base K4 in colours 0/1 (colour 0 on a path P4), each part
     the 26-cells 90 to 123 s each) and {3..7}^4 (70 cells, 12 s); then `search.py
     upper-sorted FAMILY N PARAMS` (the CNF with the vertex-0 sorting clauses, `sort0`) at each
     dp value up to 15: 326 refutations, 639 s of solver time in all (≤ 57 s each), proofs up to
-    293 MB, 733 s of check_lrat.py. The proofs for values ≤ 10 were deleted after checking;
+    293 MB, 733 s of check_lrat.py (and all later accepted by drat-trim, above). The proofs
+    for values ≤ 10 were deleted after checking;
     those for 11 to 15 are kept outside the repo in /home/claude/work/r9_scratch_gr/proofs4
     (1.7 GB). CaDiCaL is deterministic, so rerunning the command regenerates each proof, whose
     SHA-256 is in the record.

@@ -10,7 +10,9 @@ a record of candidate classes that contain no graph of R_6(28) or R_{>=6}(21):
 1. **Reproduction.** The 8 order-27 graphs in McKay's sample `regsub_eq6.27some.g6`
    (`known_r6_27.g6`) are in R_6(27). Their complements, also in R_6(27), are the other 8 of
    Dyson-McKay's 16. Checked by verify.py over all C(27,6) 6-sets.
-2. **Certified (LRAT, checked by verify.py's own checker):**
+2. **Proved by independently checked certificates** (CaDiCaL 1.7.3 LRAT proofs, accepted by
+   drat-trim's `lrat-check`, an established checker, on the CNF verify.py builds; also by
+   verify.py's own checker; see `drat_trim_lrat_check.log`):
    - No graph in R_6(28) contains C_5[C_5] as an induced subgraph
      (`proofs/c5c5_plus3_n28.lrat.gz`).
    - No graph in R_6(28) contains C_5[C_5] minus a vertex as an induced subgraph. C_5[C_5]
@@ -45,6 +47,13 @@ All runs on 2026-12-21, 4 shared cores, gcc, Python 3.13, CaDiCaL 1.7.3 (`/usr/b
   propagation over the given hints. A clause is written only for an assignment that makes some
   6-set regular, so each clause holds in every graph of R_6(28) containing the base. The empty
   clause therefore proves the base is excluded, whatever the clause order. About 17 s.
+- drat-trim check (2026-12-21): for each of the 10 refutations in `result.json`, verify.py's own
+  `build_cnf` clause list was written as DIMACS in that order (the order the proofs' clause ids
+  refer to), the proof gunzipped, and `nice -n 10 timeout 3600 lrat-check X.cnf X.lrat` run with
+  drat-trim's `lrat-check` (github.com/marijnheule/drat-trim, commit 2e3b2dc, built by its
+  Makefile; an established checker): `c VERIFIED` for all 10, 0.17 s for C_5[C_5] + 3, 0.54 s for
+  C_5[C_5] - v + 4, about 0.02 s each for the witness extensions. CNF and proof SHA-256 values
+  are in `drat_trim_lrat_check.log`. cake_lpr was not run.
 - Cayley screen: `python3 problems/regular_induced_six_lower/search.py cayley ORDER 6`
   for ORDER 16..28 (order 28: 14.6 s, D_14 has 2^21 connection sets; all orders together
   under a minute). The groups are built in search.py (GROUPS) and tested for closure in
