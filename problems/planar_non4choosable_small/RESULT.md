@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-No graph below 63 vertices was found; the record 27 <= N <= 63 stands. Two things are
+No graph below 63 vertices was found; the record 27 <= N <= 63 stands. Three things are
 recorded:
 
 1. **Reproduction (exact).** Mirzakhani's 63-vertex planar graph with its 4-list assignment,
@@ -19,6 +19,24 @@ recorded:
    4-colour palette minus one colour, hub lists = the whole palette: all 2,143 such disks up to
    symmetry (boundary sizes 4 to 15) were rejected. The same search at 17 vertices finds exactly
    one gadget, Mirzakhani's block (boundary 12-cycle, a central hub in a square, four side hubs).
+3. **Negative result for all near-triangulated disks (computational, exhaustive; 2026-12-20).**
+   No forcing disk with at most 16 vertices exists among disks whose boundary is a cycle (every
+   boundary vertex adjacent to the apex) and whose inner faces are all triangles, in the same
+   palette model (boundary lists = palette minus one colour, interior lists = the whole palette),
+   with no restriction on how interior vertices are joined. This contains the family of item 2.
+   Every such disk Q is G - z for a sphere triangulation G = Q + z; a smallest gadget has no
+   boundary vertex of degree <= 2 and no interior vertex of degree <= 3 in Q (that vertex can be
+   coloured last and deleted, leaving a smaller near-triangulated disk), so G has minimum degree
+   >= 4 apart from z. A boundary of length 3 never works: Q has a 4-colouring (four colour
+   theorem), it gives the boundary triangle three distinct colours, and some permutation of the palette (Hall's theorem, lists of
+   size 3 on 3 vertices) moves all three off their forbidden colours. So it suffices to test every
+   vertex of every triangulation with minimum degree 4 on at most 17 vertices (plantri -m4):
+   6 to 15 vertices: 1 + 1 + 2 + 5 + 12 + 34 + 130 + 525 + 2,472 + 12,400 graphs; 16 vertices:
+   65,619 graphs (1,049,904 disks); 17 vertices: 357,504 graphs (6,077,568 disks). None is a gadget.
+   Positive controls: the same program finds Mirzakhani's block when given it, with its
+   forbidding pattern up to symmetry, and finds the same block (checked isomorphic) among
+   plantri's 18-vertex triangulations when only apexes of degree 12 are tested (that run was
+   stopped after 10 of its 30 parts, once the block was found).
 
 The block (local labels, `search.py`): boundary 12-cycle 0..11, central hub 12 joined to
 0, 3, 6, 9; side hubs 13..16 in the quadrilaterals (0,1,2,3), (3,4,5,6), (6,7,8,9), (9,10,11,0).
@@ -48,6 +66,23 @@ palette (all 24 solutions found by `gadget_search/gadget2all.c`).
   (2,143 in all; about 2 CPU-hours, most of it m = 13 and 14). `sh run_family1.sh 17` finds
   Mirzakhani's block at m = 12, a positive control.
 
+- Full disk search (session `sessions/2026-12-20-plantri-full-disks.md`):
+  `cd gadget_search && PLANTRI=/path/to/plantri sh run_plantri.sh 17` (plantri 4.5, built with
+  `gcc -O3 -o plantri plantri.c` from the public mirror github.com/mishun/plantri, commit
+  09745ae; its counts 233, 1249 and 7595 for 10 to 12 vertices match the published ones).
+  `tri_gadget.c` enumerates all proper 4-colourings of Q (one per palette orbit), then searches
+  the forbidding pattern f lazily: it solves the hitting-set problem on a few colouring orbits,
+  tests the f it finds against every colouring (f misses a palette image of a colouring exactly
+  when some permutation sends each colour class off the colours f gives it), adds the orbit of a
+  missed colouring and repeats. Two exact hitting-set routines are in the file: `dfs()` (vertex by
+  vertex with a counting bound; used for N <= 16 and for 58 of the 60 parts at N = 17) and
+  `dpll()` (clause-driven with unit propagation, the default; used for parts 13 and 27 at N = 17,
+  where dfs() stalled on disks with 14 boundary vertices). Both give the same answers on N <= 16
+  (N = 16 was run with each: 65,619 graphs, no gadget) and on the controls. Run time: about 8 core-minutes up to N = 16, about 1.5 core-hours for
+  N = 17 (60 parts, `plantri -m4 17 r/60`). `test_problem.py::test_tri_gadget_controls` runs the positive
+  control (Mirzakhani's block plus apex, written by `faces2planarcode.py`) and a negative one
+  (octahedron) without plantri.
+
 ## Review
 
 None yet; `partial` needs no receipt.
@@ -64,6 +99,7 @@ None yet; `partial` needs no receipt.
 - CP-SAT counterexample-guided search for list assignments on general disks (OR-Tools 9.15):
   too slow, timed out at 300 s without re-finding the known 17-vertex block. Not committed.
 - Not tried: schemes other than the apex construction (for example graphs where no vertex sees
-  all four blocks), gadgets where two apex colours share one disk, and a full enumeration of
-  near-triangulated disks with up to 16 vertices. plantri (not available on this machine)
-  would make that enumeration practical.
+  all four blocks), gadgets where two apex colours share one disk, and lists outside the palette
+  model (boundary 3-lists and interior 4-lists drawn from more than four colours). The full
+  near-triangulated disk enumeration with up to 16 vertices was done on 2026-12-20 (Outcome,
+  item 3): no gadget.

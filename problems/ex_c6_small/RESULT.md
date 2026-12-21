@@ -66,3 +66,12 @@ about 5 CPU-hours in total. "Best" is the most edges in a C6-free graph the run 
   constructions from the K4 and K5 blocks that make up the graphs found (in the 37- and
   38-vertex graphs, all edges but at most one lie in a triangle), the Afzaly-McKay graph files themselves
   (not downloadable from this machine).
+- 2026-12-20, tabu search at a fixed edge count (`c6_tabu.c`: keep exactly E edges, delete an
+  edge on a 6-cycle and add the non-edge closing the fewest 6-cycles in G - e, exact counts of
+  length-5 paths, tenure 10, 1,000 candidates per move). Control: from random starts it
+  reaches ex(20) = 48; short first runs from random starts at n = 30 and 37 stopped at 72 and
+  90 edges (below the known values), so it is weaker than annealing from scratch. At the targets, one core, 10 minutes each from the recorded graphs plus greedy edges:
+  n = 38 with 99 edges, n = 39 with 102 and n = 40 with 106 never got below 2 six-cycles;
+  n = 41 with 109 never below 4 (about 90,000 to 130,000 moves each).
+- Not run (planned, stopped by the machine restart): SAT large-neighbourhood search freeing
+  all pairs at 3 or 4 vertices with lazy 6-cycle cuts.
