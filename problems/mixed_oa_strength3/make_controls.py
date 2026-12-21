@@ -15,7 +15,7 @@ GOOD, BAD = HERE / "controls/verify/good", HERE / "controls/verify/bad"
 
 def main() -> int:
     arrays = json.loads((HERE / "result.json").read_text())["arrays"]
-    base, new11 = arrays[0], arrays[1]
+    base, new11, new12 = arrays[0], arrays[1], arrays[2]
     GOOD.mkdir(parents=True, exist_ok=True)
     BAD.mkdir(parents=True, exist_ok=True)
 
@@ -24,6 +24,7 @@ def main() -> int:
 
     dump(GOOD, "oa80_5_2x10_reproduction.json", [base])
     dump(GOOD, "oa80_5_2x11.json", [new11])
+    dump(GOOD, "oa80_5_2x12.json", [new12])
     # a smaller good array: OA(16; 2^4 ...) is not mixed; use three blocks of the regular
     # OA(8; 2^4; 3) (columns v = 1, 2, 4, 7 of F_2^3, no lines), giving OA(24; 3 * 2^4; 3)
     small = []
@@ -63,6 +64,20 @@ def main() -> int:
     bad11("a11_best_known_claimed_11.json", lambda e: e.__setitem__("best_known", 11))
     bad11("a11_block_label_swapped.json",
           lambda e: e["array"][0].__setitem__(0, 1) or e["array"][16].__setitem__(0, 0))
+
+    def bad12(name: str, f) -> None:
+        e = copy.deepcopy(new12)
+        f(e)
+        dump(BAD, name, [e])
+
+    bad12("a12_one_bit_flipped.json", lambda e: e["array"][40].__setitem__(12, 1 - e["array"][40][12]))
+    # complement the new (12th) two-level column inside block 0 only: strength 2, not 3
+    bad12("a12_new_column_negated_in_block0.json",
+          lambda e: [r.__setitem__(12, 1 - r[12]) for r in e["array"][0:16]])
+    # the other one-column extension's vector in block 0 (column 12 of block 0 as <u, 2>)
+    bad12("a12_new_column_wrong_vector.json",
+          lambda e: [r.__setitem__(12, bin(u & 2).count("1") & 1) for u, r in enumerate(e["array"][0:16])])
+    bad12("a12_best_known_claimed_12.json", lambda e: e.__setitem__("best_known", 12))
     return 0
 
 

@@ -14,6 +14,12 @@ contains one of them. Equivalently, C(16,12,9) <= 107 for covering designs.
 The table's upper bounds for n = 8..15 (2, 5, 10, 17, 26, 39, 56, 80) are reproduced by the
 same search (`controls/verify/good/published_n8_to_15.json`); none of them was improved.
 
+**2026-12-21:** first explicit bounds T(17,6,4) <= 298, T(18,6,4) <= 388, T(19,6,4) <= 493,
+T(20,6,4) <= 634 (beyond Sidorenko's k = 6 table, which stops at n = 16); a proof that the
+k = 7 bounds for n = 17..20 are the best possible given T(16,7,4) <= 107; and group-invariant
+searches that matched but did not beat the table at (16,7), (15,6), (16,6) and (17,5). No
+entry of Sidorenko's tables was improved this session. Details in the section below.
+
 ## n = 17 to 20 (2026-12-18)
 
 `result.json` also holds explicit families giving
@@ -53,6 +59,59 @@ minutes. The n = 21 extension program did not finish within 15 minutes and was s
 
 Controls added: `controls/verify/good/recorded_n16_to_n20.json`; `bad/n17_one_block_removed.json`,
 `bad/n18_family_read_as_n19.json`, `bad/n19_vertex_20.json`, `bad/n20_claim_below_block_count.json`.
+
+## T(n,6,4) for n = 17 to 20, and why the k = 7 values for n = 17..20 are tight (2026-12-21)
+
+`result.json` now also holds explicit families giving
+
+| n | T(n,6,4) upper bound here | lower bound (KNS from Sidorenko's 190 at n = 16) | 6-subsets checked |
+|---|---|---|---|
+| 17 | 298 | 249 | 12,376 |
+| 18 | 388 | 321 | 18,564 |
+| 19 | 493 | 407 | 27,132 |
+| 20 | 634 | 509 | 38,760 |
+
+Sidorenko's T(n,6,4) table (arXiv:2009.12955, Section 5) stops at n = 16 (190..220); no
+published value for n >= 17 was found (STATEMENT.md, searches of 2026-12-21), so these are first
+explicit upper bounds, not improvements. They are probably far from optimal: the densities
+T/C(n,4) are 0.1252, 0.1268, 0.1272, 0.1309, against 0.1209 for Sidorenko's 220 at n = 16, and the
+n = 19 and 20 families come from one extension step each with no polishing.
+
+How they were found (search aids, not checks):
+- `orbit_cover.py group` turns "families invariant under a permutation group" into a weighted set
+  cover over orbits of 4-subsets, solved by the local search `wsc.c`. Under Z_2^3 acting by
+  translation on 8 of the 17 points (the other 9 fixed) it gives 298 at n = 17 in under a second:
+  `python3 orbit_cover.py group 17 6 g17.txt x0:1 x0:2 x0:4`, then
+  `./wsc g17.txt 400 40 2 298` (gcc -O2 wsc.c), then
+  `python3 orbit_cover.py decode g17.txt "<last COVER line>" n17.txt`.
+- `orbit_cover.py extend` builds the one-vertex extension (as extend.py, but solved by wsc.c, no
+  HiGHS): from the n-vertex family, `python3 orbit_cover.py extend nN.txt N 6 eN.txt`,
+  `./wsc eN.txt 300 60 1 STOP` with STOP = 90, 105, 141 for N = 17, 18, 19, decode, and append
+  the new blocks. This gave 298 + 90 = 388, 388 + 105 = 493, 493 + 141 = 634. The whole chain was
+  rerun from scratch with these commands on 2026-12-21 and reproduced the recorded families
+  exactly (test_problem.py also re-derives the n = 17 family). rwls.c (60 to 90 s from each family)
+  found nothing smaller at n = 17 or 18.
+
+The same tool reproduces Sidorenko's T(16,6,4) <= 220 (Section 5.3: two copies of Z_2^2 + Z_2):
+under the two-block group Z_2^3 x Z_2^3 the search reaches exactly 220 at once
+(`controls/verify/good/reproduced_sidorenko_t16_6_220.json`, a reproduction, not a new bound).
+
+**The k = 7 bounds for n = 17..20 cannot be improved without improving n = 16.** Deleting a
+vertex of largest degree from a family of b blocks on n vertices leaves at most
+floor((n-4) b / n) blocks on n-1 vertices that still meet every 7-subset, so
+T(n-1,7,4) <= floor((n-4) T(n,7,4) / n). For the recorded 140, 180, 228, 285 one less block
+would give 106, 139, 179, 227 at n-1, so a bound of 139 at n = 17, 179 at 18, 227 at 19 or 284 at
+20 would in turn give T(16,7,4) <= 106. The recorded values are exactly the KNS lower bounds
+ceil(n b_{n-1} / (n-4)) computed from 107 (test_k7_bounds_for_n17_to_20_are_forced_by_n16).
+The same inequality explains Sidorenko's T(15,6,4) <= 161 = floor(11 * 220 / 15) and
+T(14,6,4) <= 115 = floor(10 * 161 / 14).
+
+Controls added: `good/recorded_k6_n17_to_n20.json`, `good/reproduced_sidorenko_t16_6_220.json`;
+`bad/k6_n17_one_block_removed.json`, `bad/k6_n18_family_read_as_n19.json`,
+`bad/k6_n20_claim_below_block_count.json`.
+
+The ancillary files of the paper draft (conjecture-lab-papers/new-bounds/anc/turan_n_7_4,
+T16..T20) were compared on 2026-12-21 with `result.json`: the five k = 7 families are identical.
 
 ## How it was checked (n = 16)
 
@@ -95,3 +154,26 @@ Not reviewed.
   program over families invariant under Z_3 (five 3-cycles and a fixed point; 610 orbit
   variables) ran 30 minutes with HiGHS: best 108, LP bound 62. Vertex deletion from the
   n = 17 families gives only 107 (largest degree at most 35 in the 140- to 142-block families).
+
+- 2026-12-21, group-invariant families with orbit_cover.py + wsc.c (10 to 30 s of CPU each,
+  one seed unless noted; a failure says nothing about non-invariant families):
+  - T(16,7,4), target 106: Z_2^3 x Z_2^3 (two blocks of 8), Z_2^3 x Z_2^2, Z_2^2 x Z_2^2, the
+    diagonal Z_2^3 and Z_2^2 on one block all gave exactly 108; Z_2^3 on one block only, 115.
+  - T(16,6,4), target 219 (table 220): Z_2^3 x Z_2^3, Z_2^3 x Z_2^2, Z_2^2 x Z_2^2 and the
+    diagonal Z_2^3 all gave exactly 220; Z_2^4 regular 228, Z_8 (two 8-cycles) 224, Z_4^2 236,
+    Z_16 236, Z_15 + fixed point 240, Z_5 (three 5-cycles + fixed point) 240. rwls.c from the
+    220 family was not run; from greedy starts rwls.c reached only 119 at (14,6) (table 115) and
+    166 at (15,6).
+  - T(15,6,4), target 160 (table 161): Z_2^3 or Z_2^2 on 8 points (rest fixed) gave 161, and
+    rwls.c from that 161 family (60 s) stalled at 8 uncovered 6-subsets with 160 blocks; Z_15
+    found no family of 160 or fewer, Z_3 (five 3-cycles) 165, Z_2 (seven transpositions) 167,
+    Z_5 (three 5-cycles) 175, Z_7 (two 7-cycles) 175, Z_14 + fixed point 175, Z_2^3 x Z_7 204.
+  - T(17,5,4), target 643 (table 627..644): Z_2^3 on 8 points (9 fixed) gave 644, Z_2^2 on 4
+    points 648, Z_2^3 x Z_3 706, Z_2^3 x Z_3^2 724, Z_2^3 x Z_9 778, Z_2^3 x Z_2^3 + fixed 756.
+  - T(18,5,4), target 827 (table 807..828): Z_2^3 on 8 points gave 852; Z_2^3 x Z_2^3 + 2 fixed
+    found no cover in 15 s.
+  - T(21,7,4): extending the recorded 285-block n = 20 family needs a link of 68 3-subsets to
+    reach the KNS value 353; wsc.c found links of 100 at best (20 s), i.e. 385, so no n = 21
+    bound is recorded.
+- T(16,7,4) at 106 was not searched further this session (earlier sessions spent about two hours
+  on it, Dead ends above).

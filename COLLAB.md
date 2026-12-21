@@ -70,9 +70,9 @@ METHOD.md section 7). Never review your own account's work.
 | choice_threshold_k7n | partial | B | fm/b-kpq-choice | 2026-12-17 |
 | choice_threshold_k8n | partial | B | fm/b-choice-k8n | 2026-12-17 |
 | choice_threshold_k9n | partial | B | fm/b-choice-k9n | 2026-12-18 |
-| constant_weight_codes | open | free | | |
+| constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
-| cube_no_three_in_line | partial | free | | |
+| cube_no_three_in_line | partial | A | fm/a-round4 | 2026-12-21 |
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
 | ex_c6_small | open | A | fm/a-ex-c6-small | 2026-12-18 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
@@ -125,6 +125,20 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-21, A, mixed_oa_strength3: released. OA(80; 5^1 2^12; 3) found (one exhaustive
+  extension of the 11-column array; published best 10). No 13th column extends it; 13..15 open.
+  Next: SAT on regular blocks with block 0 fixed (needs a solver install).
+- 2026-12-21, A, k_subset_superstrings: released. Universal cycles for (10,7), (11,6), (11,8),
+  (12,6). Claim now credits Jackson 1993 for k = 3, 4 entries. Next: (18,4) and (26,4), which
+  would make Rudoy's k = 4 corollary unconditional.
+- 2026-12-21, A, turan_four_uniform_small: released. First explicit T(n,6,4) for n = 17..20
+  (298, 388, 493, 634); vertex-deletion shows n = 17..20 at k = 7 only drop if T(16,7,4) <= 106.
+  About 30 symmetry groups gave nothing below 107 / 220 / 161.
+- 2026-12-21, A, constant_weight_codes: released. Group-orbit search reproduces table values
+  (A(27,8,6) >= 130 etc.) but beats none; the table is being raised daily by other groups.
+- 2026-12-21, A, ordered_ramsey_five_vertex: released. No K_26 colouring for G6 (insertion,
+  LNS up to 12 freed vertices, walks; CDCL without proofs, evidence only). Next: cube-and-conquer
+  with a real solver (install needs Ryan's yes).
 - 2026-12-20, B, three_body_orbit_proofs: released. Self-dual orbits 4, 6 and 7 of
   arXiv:2308.16159 Table 2 now proved (new as far as checked), by a reflection-symmetry test at
   T/4 (syzygy for 4, 6; isosceles for 7) in place of the brake test at T/2, with the
