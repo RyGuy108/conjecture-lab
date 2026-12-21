@@ -177,3 +177,8 @@ Not reviewed.
     bound is recorded.
 - T(16,7,4) at 106 was not searched further this session (earlier sessions spent about two hours
   on it, Dead ends above).
+- 2026-12-20, integer programs (HiGHS, 40 s per group) over families invariant under 68
+  permutation groups: for T(17,7,4), Z_17 (one 17-cycle) gives 170 blocks, far above the
+  recorded 140. For the neighbouring cell T(16,6,4) (screened, not part of this claim),
+  groups of orders 3 to 12,288 (cyclic, Z_2^k, products and wreath-type subgroups of S_16)
+  give 220 blocks at best, solved to optimality for 49 of them; none gives 219.

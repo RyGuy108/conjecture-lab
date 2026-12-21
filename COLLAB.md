@@ -84,7 +84,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
-| ex_c6_small | open | A | fm/a-ex-c6-small | 2026-12-18 |
+| ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
@@ -128,6 +128,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
 | symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
+| tetrahedral_spherical_designs_high | partial | A | fm/a-designs-56-58 | 2026-12-20 |
 | three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
@@ -142,6 +143,11 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-20, B, ex_c6_small and turan_four_uniform_small (dead ends only): released
+  ex_c6_small. Tabu search at fixed edge count (c6_tabu.c) stalled 2 six-cycles short at
+  n = 38, 39, 40 and 4 short at n = 41. Invariant integer programs give 170 for T(17,7,4)
+  under Z_17 and 220 at best for the neighbouring cell T(16,6,4). Next for ex(n, C6): SAT
+  neighbourhood search from the 2-six-cycle graphs.
 - 2026-12-21, C, mixed_oa_strength3: released. Beat four open 96-run rows of Murray-Nguyen (2006)
   Table 4 via mixed doubling + column merging on OA(48; 3*2^9; 3): OA(96; 3*2^18; 3) (>16),
   OA(96; 4*3*2^11; 3) (>9), OA(96; 6*4*2^10; 3) (>8), OA(96; 4^2*3*2^8; 3) (>7); also read
