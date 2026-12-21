@@ -58,11 +58,13 @@ METHOD.md section 7). Never review your own account's work.
 | Problem | Status | Claimed by | Branch | Since |
 | --- | --- | --- | --- | --- |
 | a013927_sorting_pairs | partial | A | fm/a-round2-sorting-pairs | 2026-12-17 |
+| a063880_primitive_omega | open | A | fm/a-round6 | 2026-12-21 |
 | a067599_fixed_point | partial | B | fm/b-formal-conj | 2026-12-13 |
 | a083753_palindrome_divisors | partial | free | | |
 | a113257_no_square | partial | free | | |
+| a182510_xor_zeros | open | A | fm/a-round6 | 2026-12-21 |
 | a245211_divisor_moments | partial | free | | |
-| a303933_opan_six_primes | partial | free | | |
+| a303933_opan_six_primes | partial | A | fm/a-round6 | 2026-12-21 |
 | a399762_mesirov_sweet | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
 | a402762_unimodular_pm1 | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
 | bb6_holdouts | open | free | | |
@@ -85,7 +87,7 @@ METHOD.md section 7). Never review your own account's work.
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypercube_decycling | partial | free | | |
-| hypercube_identifying_codes | partial | free | | |
+| hypercube_identifying_codes | partial | A | fm/a-round6 | 2026-12-21 |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | k_subset_superstrings | partial | free | | |
@@ -118,6 +120,7 @@ METHOD.md section 7). Never review your own account's work.
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
 | three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
+| total_collapse_primes | open | A | fm/a-round6 | 2026-12-21 |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |

@@ -8,6 +8,10 @@ status = "partial"
 claim = "a(29) = 551 and a(35) = 805 (OEIS A013927, Winkler's sorting pairs in bins): explicit solutions with exactly ceil(n(2n-1)/3) moves, Winkler's lower bound, replayed exactly by verify.py. New terms (OEIS and arXiv:2612.11309 list n <= 23, 25, 27, and 2^k + 1). a(24) and a(26), stated open in arXiv:2612.11309, remain open; no solution of the phase-A skeleton exists for even n tried."
 verify = ["verify.py"]
 
+[problems.a063880_primitive_omega]
+title = "OEIS A063880: no other primitive term with few distinct primes"
+status = "open"
+
 [problems.a067599_fixed_point]
 title = "A067599: a fixed point of the prime-factorization encoding"
 status = "partial"
@@ -25,6 +29,10 @@ title = "No square in OEIS A113257 beyond a(1) = 1, finite range"
 status = "partial"
 claim = "a(n) = sum_{i<=n} (i^2)^((n-i+1)^2) (OEIS A113257) is not a square for 2 <= n <= 10^10 (formal-conjectures OeisA113257.conjecture2 stays open); certified by per-n moduli for n <= 100000 and a periodic sieve over the prime powers 64, 729, 25, 49 and primes 11..131 for n <= 10^10, re-checked by verify.py. No covering congruence found. New range (prior: unreviewed audit, n <= 2500)."
 verify = ["verify.py"]
+
+[problems.a182510_xor_zeros]
+title = "OEIS A182510: zeros and sign balance of a(n) = (a(n-1) XOR n) - a(n-2)"
+status = "open"
 
 [problems.a245211_divisor_moments]
 title = "Fixed points of sums of d*tau(d) over proper divisors (A245211, A245212), finite check"
@@ -366,6 +374,10 @@ title = "Site animals on the rhombille and kisrhombille node graphs (OEIS A37841
 status = "partial"
 claim = "New to OEIS A378416/A379178, but derivable from published data, not a new enumeration (literature recheck 2026-12-17): OEIS A343398 (rhombille, to n = 20, Bert Dobbelaere 2025) and A344213 (kisrhombille, to n = 16, Dobbelaere 2025) count the same node sets up to rotation and reflection, and burnside.py converts the fixed counts below into those free counts exactly for every n (Burnside over p6m, symmetric animals counted separately). Terms of A378416 (fixed site animals on the rhombille/dice node graph): a(17..20) = 6088153317, 25925200860, 110715903838, 474051035790; and of A379178 (kisrhombille node graph): a(14..16) = 40482709263, 263515632497, 1722320092124 (OEIS has 16 and 13 terms, J. Peters 2024; re-read 2026-12-17). Each new term counted by two independently written C programs (Redelmeier on a periodic incidence table; geometric enumeration rooted at the maximum node) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(1..9) and a(1..7) by a third method (pure Python); the Burnside match with Dobbelaere's independent free counts is a further check. Not submitted to OEIS."
 verify = ["verify.py"]
+
+[problems.total_collapse_primes]
+title = "Total-collapse primes: complete lists beyond 10^6"
+status = "open"
 
 [problems.turan_3graphs_flag]
 title = "Turán densities of small 3-graphs by flag-algebra certificates"
