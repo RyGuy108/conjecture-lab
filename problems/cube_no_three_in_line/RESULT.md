@@ -4,6 +4,12 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+Session 2026-12-21 (symmetric tabu, sessions/2026-12-21-symmetric-tabu-12-13.md):
+
+- **New bounds:** a(12) >= 194 and a(13) >= 222, from `c3l_ls.c` with the order-12 group (axis
+  permutations plus central inversion). These replace the 179 and 205 sets below (kept in
+  result.json). Witnesses data/tabu_n12_k194.txt and data/tabu_n13_k222.txt; verify.py passes.
+
 Session 2026-12-13 (local search, sessions/2026-12-13-local-search-7-10.md):
 
 - **New (easy) bounds:** a(13) >= 205 (cited: a(13) >= 169 = 13^2, arXiv:2609.25133 Prop. 3.1) and
