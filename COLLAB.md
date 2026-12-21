@@ -74,6 +74,7 @@ METHOD.md section 7). Never review your own account's work.
 | choice_threshold_k7n | partial | B | fm/b-kpq-choice | 2026-12-17 |
 | choice_threshold_k8n | partial | B | fm/b-choice-k8n | 2026-12-17 |
 | choice_threshold_k9n | partial | B | fm/b-choice-k9n | 2026-12-18 |
+| chromatic_gallai_ramsey_cliques | partial | free | | |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
@@ -84,6 +85,8 @@ METHOD.md section 7). Never review your own account's work.
 | generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
 | girth_five_chromatic | partial | free | | |
+| grid_l_three_colour | partial | free | | |
+| grid_no_square_any_orientation | partial | free | | |
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypercube_decycling | partial | free | | |
@@ -92,6 +95,7 @@ METHOD.md section 7). Never review your own account's work.
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
+| m_bipartite_ramsey | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
@@ -108,6 +112,7 @@ METHOD.md section 7). Never review your own account's work.
 | rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ramsey_c4c4k4k4 | partial | A | fm/a-round3-ramsey-c4 | 2026-12-18 |
+| regular_induced_six_lower | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
@@ -132,6 +137,17 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-21, A, m_bipartite_ramsey: released. BR_m(K33,K33) = 23 for m = 9..12 and 17 for
+  m = 13..16; BR_9(K22,K55) = 25; BR_6, BR_7(K33,K44) = 86, 74 (upper bounds LRAT-checked only by the
+  repo's checker, so evidence). Next: drat-trim/cake_lpr on the proofs; Yang-Wu-Deng 2020 unread.
+- 2026-12-21, A, chromatic_gallai_ramsey_cliques: released. Full 3-colour table and 4-colour (1,2)
+  and (1,3) tables of Budden-Poudel's clique versions; 5^6 = 17. UNSAT halves are evidence only.
+- 2026-12-21, A, grid_no_square_any_orientation: released. 2016 bounds for n = 11..16 reproduced,
+  not beaten; first bounds a(17..24) >= 116..199 (easy). DataCite not checked (blocked).
+- 2026-12-21, A, grid_l_three_colour: released. No 21 x 21 colouring (best 2 monochromatic L's);
+  anti-diagonal-symmetric colourings exist exactly for n <= 11 (proved).
+- 2026-12-21, A, regular_induced_six_lower: released. No new bound; graphs in R_6(28) cannot contain
+  C_5[C_5] or C_5[C_5] minus a vertex (LRAT); no Cayley graph of order 21, 26..28 works.
 - 2026-12-21, A, a063880_primitive_omega: released. k = 4 now closed for odd and 2 <= v_2 <= 16,
   k = 5 for v_2 <= 7 (C port search_fast.c checked node-for-node against search.py). Next: use the
   T3 divisor identity in the two-prime step.

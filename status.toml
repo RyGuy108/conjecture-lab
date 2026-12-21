@@ -102,6 +102,12 @@ status = "partial"
 claim = "Reproduction, not new: t_2(7) = 363671 was published first by T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026; v2.0 doi:10.5281/zenodo.25260769), which proves Conjecture 8.1 of arXiv:2612.00371 for every l >= 6 (literature recheck 2026-12-19; unrefereed, not checked here). Our independent check: K_{9,363671} is not 7-choosable (canonical family with an explicit completion, every minimal hitting set checked), and every family of nine 7-lists has cov >= 363671 by the paper's Thms 2.2, 4.2, 7.3, 7.6 plus full type C/T/S sweeps and integer certificates; exactly three families attain it up to isomorphism (F_0, (0,1,0),(1,1,0)^6 and (0,0,0),(1,1,0)^6; all three 363671-list assignments checked), so the extremal family is not unique at l = 7. Correia's abstract mentions a classification of left families for Problem 8.4 of arXiv:2612.00371; its PDF was not read, so this count may reproduce it. Second methods: a block DP for every type C weight (no eq. (18)) and a brute-force check of all 7^9 small-side colourings for each extremal assignment (independent/allcolourings.c, local run); needs an independent review to become proved"
 verify = ["verify.py", "verify_types.py", "verify_dp.py", "verify_extremal.py"]
 
+[problems.chromatic_gallai_ramsey_cliques]
+title = "Chromatic Gallai-Ramsey numbers for cliques (Budden-Poudel)"
+status = "partial"
+claim = "gr^3_{1,2}(K3,K3,K3; K_i,K_j,K_k) for all i,j,k >= 2 (35 cells up to symmetry, arguments >= 6 saturate): e.g. (4,5,6) = 8, (5,5,5) = 9, (5,5,6) = (6,6,6) = 11. Four colours: gr^4_{1,2}(K3 x 4; K5 x 6) = 17 and gr^4_{1,2} for 262 of the 276 cells with arguments in {3,...,6}; gr^4_{1,3}(K3 x 4; ...) for all 70 cells with arguments in {3,...,7} and on the diagonal q^4 = 3,4,6,8,10,12,26 for q = 3..8, 11; lower bounds only for the other 14 gr^4_{1,2} cells and gr^4_{1,3}(9^4) >= 17, (10^4) >= 19. Lower bounds by explicit colourings checked exactly by verify.py; upper bounds by CaDiCaL 1.7.3 LRAT refutations checked only by the folder's own check_lrat.py (computational evidence), except n = 26 cells (gr_4(K3) = 26, Chung-Graham 1983) and the K5 diagonal (gr^2_4(K5) = 17, Li-Broersma-Wang 2022, plus a hand argument in RESULT.md). New values; no prior computation found."
+verify = ["verify.py"]
+
 [problems.constant_weight_codes]
 title = "Constant-weight codes: new lower bounds in Brouwer's table"
 status = "partial"
@@ -161,6 +167,18 @@ status = "partial"
 claim = "n_6(5) <= 721,392 and n_7(5) <= 6,004,380: the LPS Ramanujan graphs X^{41,113} (girth 6) and X^{37,229} (girth 7) have chromatic number at least 5 by the LPS eigenvalue theorem (Combinatorica 1988) and Hoffman's bound. verify.py checks the construction, its hypotheses, order, degree, girth and the integer form of the Hoffman inequality; the eigenvalue bound itself is cited, not computed. Exoo-Goedgebeur (DMTCS 2019, Table 1) list no upper bound for these cells; first numeric bounds as far as checked, a direct evaluation of known theory, far above the lower bounds 33 and 66."
 verify = ["verify.py"]
 
+[problems.grid_l_three_colour]
+title = "Three-colour L-problem: colour the n x n grid with no monochromatic L"
+status = "partial"
+claim = "Open question not settled: no L-free 3-colouring of the 21 x 21 grid found, so 21 <= R_3(L) <= 493 (arXiv:2312.01159, arXiv:2502.05162) stands. Checked: an L-free 3-colouring of the 20 x 20 grid found here by local search (reproduction of the known R_3(L) >= 21, verify.py); L-free 3-colourings symmetric under the anti-diagonal reflection exist for n <= 11 and for no n >= 12 (exhaustive search at n = 12 in verify_sym.py, plus a subgrid argument). Evidence only: weighted local search reached 2 monochromatic L's at best at n = 21 in about 16 core-minutes, and CaDiCaL could not repair its near misses."
+verify = ["verify.py", "verify_sym.py"]
+
+[problems.grid_no_square_any_orientation]
+title = "OEIS A240443: largest square-free subsets of the n x n grid"
+status = "partial"
+claim = "Explicit sets with no four points forming a square in any orientation give a(n) >= 58, 67, 76, 86, 95, 106 for n = 11..16 (reproductions of the 2016 bounds of R. Israel and P. Karpov in OEIS A240443; none beaten) and a(n) >= 116, 127, 139, 150, 163, 174, 187, 199 for n = 17..24 (first explicit bounds found; easy farming by tabu search, likely not optimal), re-checked by verify.py (every pair as a side and as a diagonal, plain ints)."
+verify = ["verify.py"]
+
 [problems.halving_lines_lower]
 title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
 status = "partial"
@@ -208,6 +226,12 @@ title = "Small dense Kuramoto networks with a stable unsynchronized state"
 status = "partial"
 claim = "Exact witnesses (verify.py): mu > 2/3 at N = 44 (mu = 29/43, twisted state on C_22(+-{1..7})[K_2]); mu > 17/25 at N = 195 (mu = 66/97, 13-class Cayley state on Z_195); mu > 0.681 at N = 208 (mu = 47/69). These are least orders among homomorphic Cayley states (Cay(A, C), A finite abelian, phases 2 pi chi(x)): verify.py certifies none with mu > 2/3 for N <= 43, > 17/25 for N <= 194, > 0.681 for N <= 207. Not minimal over all graphs. No witness with mu > 11/16 below the public record N = 80,002 found."
 verify = ["verify.py"]
+
+[problems.m_bipartite_ramsey]
+title = "m-bipartite Ramsey numbers BR_m(K_{s,s}, K_{t,t})"
+status = "partial"
+claim = "BR_m(K_{3,3}, K_{3,3}) = 23 for m = 9..12 and = 17 for m = 13..16 (published only 17 <= BR_10 <= 23, Olejniczak 2019; so BR_9 = BR_10 as conjectured there); BR_9(K_{2,2}, K_{5,5}) = 25 and 21 <= BR_10(K_{2,2}, K_{5,5}) <= 22; BR_6(K_{3,3}, K_{4,4}) = 86, BR_7 = 74, 51 <= BR_8 <= 60. New as far as the sources read show (Yang-Wu-Deng 2020, an ILP paper with 55 new s-bipartite values, could not be opened). Also reproduces every published value: K_{2,2} vs K_{3,3} (m = 4..8), K_{3,3} vs K_{3,3} (m = 5..8), K_{2,2} vs K_{4,4} (m = 5..13), K_{2,2} vs K_{5,5} (m = 6..8), K_{2,2} vs K_{6,6} (m = 7, 8). Lower bounds: explicit colourings checked exhaustively by verify.py. Upper bounds: CaDiCaL 1.7.3 UNSAT on double-lex symmetry-broken CNFs rebuilt and hashed by verify_unsat.py, with text LRAT proofs (kept outside the repo, up to 1.0 GB for K_{13,17}) accepted only by this repo's own lrat_check.c (three also by check_lrat.py), so every upper bound is computational evidence, not a certified proof. Not reviewed."
+verify = ["verify.py", "verify_unsat.py"]
 
 [problems.matmul_small_formats]
 title = "Fast matrix multiplication schemes in small formats"
@@ -304,6 +328,12 @@ challenge_sha256 = "0cd0c6f50825fac1eb52e54de68c7f21ca8829912ea043044ec16b122062
 title = "Multicolour Ramsey number R(C4, C4, K4, K4), lower bound"
 status = "partial"
 claim = "New: R(C4, C4, K4, K4) >= 90, beating 88 from L. Boza's K87 colouring (Zenodo doi:10.5281/zenodo.23961944, 4 Nov 2026, which also gives the upper bound 173; found in the literature recheck of 2026-12-19). Before that: 87 (Xu, Shao, Radziszowski, Ars Combin. 90 (2009); Radziszowski survey DS1 rev. 18, April 2026, lists 87 <= R <= 177). Explicit 4-colouring of K_89 with no monochromatic C4 in colours 0, 1 and no monochromatic K4 in colours 2, 3, found by simulated annealing grown from the Paley(17) blow-up and checked exactly by verify.py (and by two brute-force checkers outside the repo). Not reviewed."
+verify = ["verify.py"]
+
+[problems.regular_induced_six_lower]
+title = "Graphs with no regular induced subgraph on six vertices: lower bounds for N_6 and N_{>=6}"
+status = "partial"
+claim = "No new bound: N_6 >= 28 and N_{>=6} >= 21 stand (Dyson-McKay, arXiv:2604.08215). Reproduced: McKay's 8 sample graphs of R_6(27) (and so their complements) checked by verify.py. LRAT proofs from CaDiCaL 1.7.3, checked by verify.py's own LRAT checker on a CNF it builds itself (not drat-trim or cake_lpr, so computational evidence under AGENTS.md): no graph on 28 vertices with no regular induced 6-vertex subgraph contains C_5[C_5], or C_5[C_5] minus a vertex, as an induced subgraph; none of the known order-27 witnesses extends by one vertex. Uncertified CaDiCaL UNSAT (evidence only): the same for C_5[C_5] minus any 2 or 3 vertices (all 4 and 8 orbits), for every one-vertex deletion of the 16 witnesses, and for the 28 Cayley graphs of Z_25 and Z_5 x Z_5 in R_6(25). Exhaustive enumeration: no Cayley graph of any group of order 26, 27 or 28 has the R_6 property, and none of order 21 (Z_21, Z_7:Z_3) has it, so none is in R_{>=6}(21). Simulated annealing found nothing at n = 28 (R_6) or n = 21 (R_{>=6}). Not reviewed."
 verify = ["verify.py"]
 
 [problems.ring_loading_beta]
