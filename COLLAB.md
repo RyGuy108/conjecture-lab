@@ -132,6 +132,12 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-21, A, mixed_oa_strength3: released. Counting proof (regular_bound.py) that 12 is the
+  most two-level columns when all five 16-run blocks are regular; CaDiCaL UNSAT agrees (LRAT
+  checked only by the repo's own checker). 13..15 stay open with non-regular blocks.
+- 2026-12-21, A, ordered_ramsey_five_vertex: released. CaDiCaL 1.7.3 gave no answer on G6 at
+  n = 26 in about 83 CPU-minutes (plain, --sat, seeded, small cube splits). Next: a lookahead
+  cuber and a larger budget.
 - 2026-12-21, A, a182510_xor_zeros: released. No zero for 54 < n <= 5*10^11; sign balance D
   last <= 0 at n = 460828375387, so formal-conjectures conjecture2 needs a threshold past that.
 - 2026-12-21, A, total_collapse_primes: released. A401667, A400024, A400025 complete to 10^8 and

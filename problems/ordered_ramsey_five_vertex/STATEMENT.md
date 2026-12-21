@@ -67,6 +67,19 @@ p = [2, 1, 3, 4, 5]; edges {1,2}, {2,3}, {2,4}, {2,5}; table value 13).
   - zerothesis.com (fetched 2026-12-21): no ordered Ramsey entry. Leaps in Bounds,
     DataCite, Semantic Scholar and the arXiv API: not reachable from this machine on
     2026-12-21 (proxy refused or robots.txt unreadable), so not checked this round.
+- **Searches (2026-12-21, second refresh, before the CaDiCaL n = 26 session):**
+  - OpenAlex works citing arXiv:2511.04364 (W4416025953), newest first: four.
+    arXiv:2604.16188 and arXiv:2608.22350 (both above); Lidický and Pfender, "Bounds on Small
+    Ramsey Numbers by Semidefinite Programming", SIAM Review 2026 (doi 10.1137/25m1827554;
+    not opened, only its OpenAlex record); I. Damnjanović, "Some results in spectral and
+    extremal graph theory", doctoral thesis, University of Primorska, 2026-11-05 (OpenAlex
+    W7225607399; abstract read: its third part gets RL lower bounds on ordered and cyclic
+    Ramsey numbers and computes small two-colour ordered Ramsey numbers "for various classes
+    of graphs" with a SAT solver; the full text could not be opened from this machine, proxy
+    refused repozitorij.upr.si). Nothing seen gives a value for G5 or G6; the thesis is the
+    one source that could, and is unchecked.
+  - alphaXiv search "ordered Ramsey" (recency): the same papers as the first refresh plus
+    arXiv:2610.28299 (ordered trees, asymptotic). Nothing on G5 or G6.
 - **Sources (opened 2026-12-17):**
   - Brosch, Lidický, Miyasaki, Puges, arXiv:2511.04364 (PDF, read through a fetch tool's
     summary): Table 7 gives ordered Ramsey bounds for ten ordered graphs on 5 vertices: an ILP

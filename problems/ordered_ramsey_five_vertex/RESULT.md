@@ -85,6 +85,35 @@ Not reviewed.
     `lns_g6.py lns W.txt T SECONDS SEED CONFLICTS` (runs above: T = 4, 120 s, 200000; T = 6,
     15 s; T = 8 and 12, 40 s, 300000; T = 10, 200 s, 400000) and `lns_g6.py walk W.txt 600 1`,
     with W.txt the recorded K_25 colouring in the row layout of the paper's G6_K25.txt.
+- Row 6 at n = 26, third round (2026-12-21, session 2026-12-21-g6-n26-cadical.md; CaDiCaL
+  1.7.3 at /usr/bin/cadical, two processes at a time under `nice -n 10`, about 83 CPU-minutes
+  in all). No answer, so R_ord(G6) >= 26 stands and nothing is claimed about n = 26. CNF:
+  `search.build(26, 6)` written by `search.write_dimacs` (325 variables, 131,561 clauses,
+  SHA-256 b8bb947d...bf02d). Runs:
+  - `cadical --unsat --lrat=true --binary=false G6_N26.cnf G6_N26.lrat` (timeout 1560 s): no
+    answer after 1,534 s and 22,462,951 conflicts. The partial LRAT file (4.6 GB) was deleted.
+    The LRAT route itself was checked on the controls: CaDiCaL 1.7.3 proofs for rows 1 and 7
+    at n = 14 and 13 are accepted by `lrat_check.c` (1,537 and 199 additions).
+  - `cadical --sat --seed=1 G6_N26.cnf` (timeout 1560 s): no answer after 1,537 s and
+    17,640,857 conflicts.
+  - Cube probes with `cube_g6.py` (`--unsat` mode): splitting on the colours of the pairs
+    {1,3}, ..., {1,10} (K = 8), cubes 0 and 170 at 60 s each; and on the whole row of vertex 1
+    (K = 24), 4 random cubes (`sample=4:1`) at 30 s each. None of the 6 cubes was decided, so
+    fixing all 25 pairs at vertex 1 does not make the instance easy and this split is not a
+    workable cube-and-conquer plan within this budget (2^8 cubes at more than 60 s each).
+  - Phase seeding with `seed_flip.py`: the recorded K_25 colouring with a twin of vertex 13
+    (and, separately, of vertex 19) inserted after it, made the initial phase by flipping
+    literal polarities (152 and 154 variables flipped; the seed breaks only the copies that
+    contain both twins, 114 clauses for T = 13). `cadical --sat` on each, timeout 720 s: no
+    answer after 707 s (8.2 and 8.3 million conflicts).
+  - Calibration: unseeded CaDiCaL does not find a K_25 colouring either (n = 25, which is SAT
+    by `result.json`): `cadical --sat --seed=1` and `cadical --seed=0` on `search.build(25, 6)`
+    gave no answer in 110 s each. So unseeded runs that time out say nothing about UNSAT at
+    n = 26.
+  - Commands, from a scratch folder holding G6_N26.cnf: `python3 cube_g6.py G6_N26.cnf 8 60
+    pilot_k8.jsonl 0 0`, the same with `170 170`, `python3 cube_g6.py G6_N26.cnf 24 30
+    pilot_k24.jsonl 0 0 sample=4:1`; `python3 seed_flip.py result.json 13 G6_N26.cnf
+    G6_N26_flip13.cnf flip13.json`, then `cadical --sat G6_N26_flip13.cnf` (same with 19).
 - Other tables of the source (2026-12-21). Table 7 rows other than 5 and 6 are exact. Table 6
   (ordered graphs on 4 vertices) lists K_4^- intervals [14, 17], [15, 16], [13, 14], but
   Overman, Alm, Coffey and Langhoff (arXiv:1805.09518, Table 1) already give the exact values
