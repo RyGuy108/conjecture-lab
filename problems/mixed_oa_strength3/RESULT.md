@@ -4,6 +4,51 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+Five open rows of the strength-3 mixed orthogonal array table (Murray–Nguyen 2006, Table 4;
+Brouwer's strength-3 tables; Pang, Wang, Lin and Liu 2021) are improved by explicit arrays in
+`result.json` (expanded from `blocks.json` by `search.py record`):
+
+| Row | Published best | New here | Upper bound | Open range now | Entry in `result.json` |
+|---|---|---|---|---|---|
+| `OA(80; 5 · 2^a; 3)` | 10 (Pang et al. 2021) | **12** | 15 | 13..15 | entry 2 (entry 1: a = 11) |
+| `OA(96; 3 · 2^a; 3)` | 16 (Murray–Nguyen 2006; Brouwer) | **18** | 31 | 19..31 | entry 3 |
+| `OA(96; 4 · 3 · 2^a; 3)` | 9 (Murray–Nguyen 2006) | **11** | 21 | 12..21 | entry 4 |
+| `OA(96; 6 · 4 · 2^a; 3)` | 8 (Murray–Nguyen 2006) | **10** | 12 | 11..12 | entry 5 |
+| `OA(96; 4 · 4 · 3 · 2^a; 3)` | 7 (Murray–Nguyen 2006) | **8** | 18 | 9..18 | entry 6 |
+
+### 96-run arrays (entries 3–6 of `result.json`)
+
+**Mixed doubling observation.** If `A = [G | X]` is any `OA(N; s_1 ··· s_r · 2^a; 3)` with
+non-binary columns `G` and binary columns `X in {0, 1}^(N × a)`, then the `2N × (r + 2a)` array
+`D = [G, X, X; G, X, 1 - X]` is an `OA(2N; s_1 ··· s_r · 2^(2a); 3)`. (Proof: triples with at
+least one column from `G` and two binary columns from the same half duplicate `A`, while mixed
+`A_i, B_j` pairs cancel in `±1` form inside each `G`-block for all `i, j`, including `i = j`;
+purely binary triples cancel identically whenever the count of `B`-columns is odd and reduce to
+`2 * J_3(X) = 0` or `2 * sum(x_k) = 0` when even.)
+
+Applying mixed doubling to the known `OA(48; 3 · 2^9; 3)` (`48.1.9.1` from Nguyen 2005, PhD
+thesis, Appendix A.1; Brouwer, Cohen and Nguyen 2006, *J. Statist. Plann. Inference* 136,
+Appendix Construction `X_3`; stored as `"oa48_3_2x9"` in `blocks.json` and independently verified
+by `verify.check_entry`) immediately gives **`OA(96; 3 · 2^18; 3)`** (entry 3, 96 distinct rows,
+340/3060 binary 4-sets unbalanced, strength exactly 3).
+
+Replacing compatible column pairs of this `OA(96; 3 · 2^18; 3)` by higher-level factors (denoting
+the 3-level column `g` = col 0 and the 18 binary columns `b_0..b_17` = cols 1..18) yields three
+further arrays beating Murray–Nguyen Table 4 (all 96 distinct rows, strength exactly 3):
+
+- **`OA(96; 4 · 3 · 2^11; 3)`** (entry 4): merge `2*b_0 + b_1 -> 4-level`, keep `g` and
+  `b_c` for `c in [4, 6, 8, 9, 11, 12, 13, 14, 15, 16, 17]` (40/330 binary 4-sets unbalanced).
+- **`OA(96; 6 · 4 · 2^10; 3)`** (entry 5): merge `2*g + b_1 -> 6-level` and `2*b_0 + b_4 -> 4-level`,
+  keep `b_c` for `c in [6, 8, 10, 11, 12, 13, 14, 15, 16, 17]` (46/210 binary 4-sets unbalanced).
+- **`OA(96; 4 · 4 · 3 · 2^8; 3)`** (entry 6): merge `2*b_0 + b_1 -> 4-level` and
+  `2*b_9 + b_13 -> 4-level`, keep `g` and `b_c` for `c in [6, 8, 11, 12, 14, 15, 16, 17]`
+  (13/70 binary 4-sets unbalanced).
+
+(Mixed doubling applied to `OA(40; 5 · 2^6; 3)` also gives an independent 0.06 s construction
+of `OA(80; 5 · 2^12; 3)`.)
+
+### 80-run arrays (entries 0–2 of `result.json`)
+
 An OA(80; 5 · 2^12; 3) exists: one five-level factor and 12 two-level factors in 80 runs,
 strength 3. The published best is 10 two-level factors (Pang, Wang, Lin and Liu, Ann.
 Statist. 49(5), 2021), so the open range for this row moves from 11..15 to 13..15. The array
@@ -35,17 +80,30 @@ extends to 13 columns (exhaustive, checked in `test_problem.py`).
 The earlier best known value, OA(80; 5 · 2^10; 3), is also reproduced (first entry of
 `result.json`, flagged `"reproduction": true`).
 
-Not claimed: anything about 13 or more two-level factors at 80 runs, or about the 96- and
-72-run rows.
+Not claimed: anything about `a >= 13` at 80 runs (`5 · 2^a`) in general (only computational
+evidence of UNSAT within regular 16-run blocks, no DRAT certificate), `OA(96; 6 · 4 · 4 · 2^a; 3)`
+beyond 6, `OA(72; 3 · 2^a; 3)` beyond 12, or maximality for any of the five improved rows.
 
 ## How it was checked
 
-- `uv run python problems/mixed_oa_strength3/verify.py problems/mixed_oa_strength3/result.json`
-  takes nothing from `search.py`: it reads each explicit array, checks shape and symbol
-  ranges, and counts every 3-subset of columns with `collections.Counter` (286 triples for the
-  13-column array), requiring each level combination to appear exactly N / (product of levels)
-  times, and that 12 > best_known = 10. Output: `ok: OA(80; 5*2^10; 3) (reproduction)`,
-  `ok: OA(80; 5*2^11; 3)` and `ok: OA(80; 5*2^12; 3)`, exit 0.
+- `uv run python problems/mixed_oa_strength3/search.py record` rebuilds `result.json`
+  deterministically from `blocks.json`.
+- `uv run python problems/mixed_oa_strength3/verify.py` (exact integers only, zero imports
+  from `search.py`, brute-force `collections.Counter` over every column triple) outputs:
+  `ok: OA(80; 5*2^10; 3) (reproduction)`, `ok: OA(80; 5*2^11; 3)`, `ok: OA(80; 5*2^12; 3)`,
+  `ok: OA(96; 3*2^18; 3)`, `ok: OA(96; 4*3*2^11; 3)`, `ok: OA(96; 6*4*2^10; 3)`,
+  `ok: OA(96; 4*4*3*2^8; 3)` (exit 0).
+- Controls: `uv run python problems/mixed_oa_strength3/make_controls.py` generates 8 good
+  controls (`oa24_3_2x4`, `oa80_5_2x10_reproduction`, `oa80_5_2x11`, `oa80_5_2x12`,
+  `oa96_3_2x18`, `oa96_4_3_2x11`, `oa96_6_4_2x10`, `oa96_4_4_3_2x8`) and 25 bad controls
+  (including 6 new near-misses for the 96-run arrays: single bit flip, bottom-half column
+  negation preserving strength 2 while breaking strength 3, inflated `best_known`, single
+  4-level/6-level entry perturbation); every good control exits 0 and every bad control exits 1.
+- `uv run pytest -q problems/mixed_oa_strength3` (68 passed in 0.48 s, PySAT 1.9.dev25 with
+  `cadical300`) checks `result.json == search.record()`, the `J`-characteristic equivalence on
+  60 random instances, base `oa48_3_2x9` validity, `double_oa` strength-3 preservation, both
+  SAT unit tests, all 6 non-reproduction entries beating `best_known`, and the exhaustive
+  `a = 11 -> 12 -> 13` extension test.
 - Two more checks outside the repo, written separately, agreed: a pure-Python brute-force
   strength checker, and a NumPy check with `np.unique` over every column triple (it also
   found 80 distinct rows, 12 distinct columns, and that 160 of the 495 column 4-sets are not
@@ -114,3 +172,33 @@ None yet. The status is `partial`, which needs no review receipt; a reviewer re-
     runs above; every queued solution is now re-checked triple by triple.)
   - 72 runs, 3 · 2^13: not searched this session (the 24-run pool held only the Paley and
     H2 x Paley(12) classes).
+- 2026-12-21 (session `sat-lns-96-80-72`, PySAT 1.9.dev25 `cadical300`, 1–2 cores):
+  - **Regular-block `OA(80; 5 · 2^13; 3)` — UNSAT (computational evidence, no DRAT proof):**
+    adding independent per-block `AGL(m, 2)` first-appearance RREF symmetry breaking plus
+    block-lexicographic ordering on blocks `1..4` sped up `a = 11` from 77 min to 11.47 s and
+    found `a = 12` (fixing block 0 to `{4..15}`) in 69.84 s. For `a = 13`, all 13-subsets of
+    `PG(3, 2)` form a single `GL(4, 2)` orbit (`F_2^4 \ {0, 1, 2}`); `cadical300` returned
+    UNSAT on the 25,008-variable, 76,539-clause CNF in 390.95 s. SAT-LNS fixing `k = 6, 7, 8`
+    columns of entry 2 returned UNSAT in 0.10–0.76 s per trial; `k = 4, 5` hit UNSAT or 200k
+    conflict budget in 1.3–11 s. Also, linear-algebra nullspace checks showed that neither
+    entry 2 (`null_dim = 0`) nor the doubled `OA(80; 5 · 2^12; 3)` from `OA(40; 5 · 2^6; 3)`
+    (`null_dim = 4`) admits any arbitrary (even non-regular) single-column `±1` extension.
+    Non-regular 16-run blocks remain open for `OA(80; 5 · 2^13; 3)`.
+  - **Regular-block `OA(48; 3 · 2^9; 3)` — UNSAT (computational evidence, no DRAT proof):**
+    all 5 `GL(4, 2)` orbits of 9-subsets of `PG(3, 2)` returned UNSAT under `cadical300` with
+    `AGL(4, 2)` symmetry breaking in 0.014–0.021 s each (0.09 s total), showing why all three
+    `OA(48; 3 · 2^9; 3)` designs require non-regular 16-run blocks (`|J_3| = 8` allowing
+    `±16 ∓ 8 ∓ 8 = 0`).
+  - **Nullspace single-column extensions of the four new 96-run arrays:** none of the three
+    non-isomorphic `OA(48; 3 · 2^9; 3)` designs (`48.1.9.1/2/3`) has a non-trivial nullspace
+    (`null_dim = 0`), so their doubled `OA(96; 3 · 2^18; 3)` arrays have no `±1` 19th column.
+    `OA(96; 4 · 3 · 2^11; 3)` (`null_dim = 6`), `OA(96; 6 · 4 · 2^10; 3)` (`null_dim = 4`),
+    and `OA(96; 4 · 4 · 3 · 2^8; 3)` (`null_dim = 4`) all have 0 `±1` single-column extensions.
+  - **`OA(96; 6 · 4 · 4 · 2^a; 3)` via column merging on doubled `OA(48; 3 · 2^9; 3)`:**
+    exhaustive clique search over all three `48.1.9.{1,2,3}` doubled arrays reached at most
+    `a = 5` (below published best 6).
+  - **`OA(72; 3 · 2^13; 3)` via `tabu.c` on an expanded 28-design `H_24` pool:** quad-switching
+    `H_2 x Paley(11)` produced 28 distinct `|J_3|` profiles of `OA(24; 2^23; 2)` including
+    designs with `|J_3| = 16` (up to 60 triples). Running `tabu.c` (30 s, 248k iters) dropped
+    best cost from 80 (2-design pool) to 34, but did not reach 0 (and did not reproduce
+    `a = 12` in 10 s). Undecided.

@@ -16,6 +16,7 @@ GOOD, BAD = HERE / "controls/verify/good", HERE / "controls/verify/bad"
 def main() -> int:
     arrays = json.loads((HERE / "result.json").read_text())["arrays"]
     base, new11, new12 = arrays[0], arrays[1], arrays[2]
+    oa96_3, oa96_43, oa96_64, oa96_443 = arrays[3], arrays[4], arrays[5], arrays[6]
     GOOD.mkdir(parents=True, exist_ok=True)
     BAD.mkdir(parents=True, exist_ok=True)
 
@@ -25,6 +26,10 @@ def main() -> int:
     dump(GOOD, "oa80_5_2x10_reproduction.json", [base])
     dump(GOOD, "oa80_5_2x11.json", [new11])
     dump(GOOD, "oa80_5_2x12.json", [new12])
+    dump(GOOD, "oa96_3_2x18.json", [oa96_3])
+    dump(GOOD, "oa96_4_3_2x11.json", [oa96_43])
+    dump(GOOD, "oa96_6_4_2x10.json", [oa96_64])
+    dump(GOOD, "oa96_4_4_3_2x8.json", [oa96_443])
     # a smaller good array: OA(16; 2^4 ...) is not mixed; use three blocks of the regular
     # OA(8; 2^4; 3) (columns v = 1, 2, 4, 7 of F_2^3, no lines), giving OA(24; 3 * 2^4; 3)
     small = []
@@ -78,6 +83,24 @@ def main() -> int:
     bad12("a12_new_column_wrong_vector.json",
           lambda e: [r.__setitem__(12, bin(u & 2).count("1") & 1) for u, r in enumerate(e["array"][0:16])])
     bad12("a12_best_known_claimed_12.json", lambda e: e.__setitem__("best_known", 12))
+
+    def bad_of(src: dict, name: str, f) -> None:
+        e = copy.deepcopy(src)
+        f(e)
+        dump(BAD, name, [e])
+
+    bad_of(oa96_3, "oa96_3_2x18_one_bit_flipped.json",
+           lambda e: e["array"][50].__setitem__(10, 1 - e["array"][50][10]))
+    # complement one binary column in the bottom 48 rows only: still strength 2, breaks strength 3
+    bad_of(oa96_3, "oa96_3_2x18_bottom_half_negated.json",
+           lambda e: [r.__setitem__(1, 1 - r[1]) for r in e["array"][48:96]])
+    bad_of(oa96_3, "oa96_3_2x18_best_known_18.json", lambda e: e.__setitem__("best_known", 18))
+    bad_of(oa96_43, "oa96_4_3_2x11_one_entry_changed.json",
+           lambda e: e["array"][12].__setitem__(0, (e["array"][12][0] + 1) % 4))
+    bad_of(oa96_64, "oa96_6_4_2x10_one_entry_changed.json",
+           lambda e: e["array"][7].__setitem__(0, (e["array"][7][0] + 1) % 6))
+    bad_of(oa96_443, "oa96_4_4_3_2x8_one_bit_flipped.json",
+           lambda e: e["array"][80].__setitem__(5, 1 - e["array"][80][5]))
     return 0
 
 

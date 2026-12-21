@@ -37,6 +37,8 @@ def test_recorded_claims_are_below_the_2010_table() -> None:
     below = {(e["r"], e["n"]): len(e["words"]) for e in data["codes"] if e["relation"] == "below"}
     assert below[(4, 9)] == 13
     assert below[(5, 11)] == 16
+    assert below[(2, 11)] == 96
+    assert below[(2, 12)] == 176
 
 
 def brute_identifying(n: int, r: int, code: set[int]) -> bool:

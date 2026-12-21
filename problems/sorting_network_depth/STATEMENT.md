@@ -29,24 +29,59 @@ listed best depth for that n, or size below the listed best size at some listed 
     papers plus arXiv:1410.2736 and 1806.00305; no 2026 improvement found.
   - WebSearch "Bert Dobbelaere SorterHunter smallest and fastest sorting networks list":
     found the live table (above).
-- **Sources opened (read 2026-12-13, through a fetch tool's summary):**
-  - C. Wang, "Depth-13 Sorting Networks for 28 Channels", arXiv:2511.04107v2. Reflection-
-    symmetric search: a 16-channel and a 12-channel 5-layer prefix, greedy layer 6, MiniSat
-    for layers 7 to 13. Under 20 minutes on a Mac mini M2 with 16 GB. Reports no improvement
-    for n = 18, and says the bounds for 18, 27 and 28 "might not be tight".
-  - B. Dobbelaere, table above (no update date shown). Depth proven optimal for n ≤ 17
-    (n = 13..16 depth 9 [BZ14], n = 17 depth 10 [CCEMS16]); for 18 ≤ n ≤ 40 only the lower
-    bound 10. No size proven optimal for n ≥ 13. The author invites improvements.
-- **What is known (from Dobbelaere's table, best (size, depth) pairs):** n = 18: (77, 12),
-  (78, 11); 19: (85, 12), (87, 11); 20: (91, 12), (93, 11); 21: (99, 15), (100, 12);
-  22: (106, 13), (107, 12); 23: (114, 14), (115, 13), (116, 12); 24: (120, 13), (122, 12);
-  25: (130, 15), (131, 13); 26: (138, 15), (139, 14), (141, 13); 27: (147, 16), (148, 14),
-  (152, 13); 28: (155, 14), (159, 13); 29: (164, 15), (165, 14); 30: (172, 14);
-  31: (180, 14); 32: (185, 14); 33: (199, 15); 34: (209, 16), (213, 15); 35: (220, 16);
+- **Searches (2026-12-21, live refresh before experiments):**
+  - Keenable `fetch_page_content` (`max_age_hours: 0`) on
+    `https://bertdobbelaere.github.io/sorting_networks_extended.html` and
+    `https://bertdobbelaere.github.io/sorting_networks.html`: confirmed live page update
+    timestamp `Sat Dec 19 12:57:40 2026`; all listed `(size, depth)` upper-bound pairs
+    for `n = 18..40` are unchanged from 2026-12-13.
+  - Keenable `fetch_page_content` (`max_age_hours: 0`) on
+    `https://arxiv.org/abs/2511.04107` and `https://arxiv.org/html/2511.04107v2`:
+    confirmed C. Wang (2025-11-06) reflection-symmetric 5-layer prefix (16-channel Van
+    Voorhis + 12-channel pruned prefix) + greedy layer 6 (beam width 64) + MiniSat
+    layers 7..13, yielding depth-13 networks for `n = 28` (159 comparators) and `n = 27`
+    (152 comparators).
+  - Keenable `search_web_pages` (`published_after: 2025-01-01`) `"new sorting network depth or size upper bound record 2025 2026 channels SAT SorterHunter"` and `"sorting network" "bertdobbelaere" OR "SorterHunter" OR "leapsinbounds" OR "zerothesis" 2025 2026 record depth size`:
+    - Checked `https://leapsinbounds.org/constants/sorting-network-depth-27` and
+      `sorting-network-depth-28` (both list `<= 13`, Wang25, matching Dobbelaere's table).
+    - Checked `https://zerothesis.com/challenges/sorting-network-depth` (lists best-known
+      depths for `n = 18..24` from Dobbelaere's table, no newer depth records).
+    - Found T. S. Tomar (2026-12-04, Zenodo `https://zenodo.org/records/24845910`),
+      "Sorting networks on 13 to 20 inputs need 45, 50, 55, 60, 66, 71, 76 and 81
+      comparators": improves *size lower bounds* (`S(13)=45`, `S(16)=60`, `S(18) >= 71`,
+      `S(19) >= 76`, `S(20) >= 81`), no upper-bound change for `n = 18..40`.
+    - Found asymptotic `O(N log N)` papers (`hexagonmath.org/2612.03801v1`, `2612.03792v1`,
+      `2612.02561v1`, Dec 2026) improving large-`N` bounds (`N = 256`, `2^20`, etc.), no
+      change for `n = 18..40`.
+- **Sources opened (read 2026-12-13 and re-verified live 2026-12-21):**
+  - C. Wang, "Depth-13 Sorting Networks for 28 Channels", arXiv:2511.04107v2 (2025-11-06;
+    read 2026-12-21). Reflection-symmetric search: a 16-channel and a 12-channel 5-layer
+    prefix, greedy layer 6 (top 64), MiniSat for layers 7 to 13. Under 20 minutes on a
+    Mac mini M2 with 16 GB. Reports no improvement for `n = 18`, and says the bounds for
+    18, 27 and 28 "might not be tight".
+  - B. Dobbelaere, "Smallest and fastest sorting networks for a given number of inputs",
+    `https://bertdobbelaere.github.io/sorting_networks_extended.html` and
+    `sorting_networks.html` (page updated `Sat Dec 19 12:57:40 2026`; read live
+    2026-12-21). Depth proven optimal for `n <= 17` (`n = 13..16` depth 9 [BZ14], `n = 17`
+    depth 10 [CCEMS16]); for `18 <= n <= 40` only the depth lower bound 10 is proven.
+    Size optimality proven for `n <= 12` in Dobbelaere's table (and `n = 13, 16` in
+    Tomar 2026 preprint above). The author invites improvements.
+  - T. S. Tomar, "Sorting networks on 13 to 20 inputs need 45, 50, 55, 60, 66, 71, 76 and
+    81 comparators", Zenodo record 24845910 (2026-12-04; abstract/snippet read 2026-12-21).
+- **What is known (from Dobbelaere's live table, updated 2026-12-19, read 2026-12-21, best
+  `(size, depth)` Pareto pairs):** n = 18: (77, 12), (78, 11); 19: (85, 12), (87, 11);
+  20: (91, 12), (93, 11); 21: (99, 15), (100, 12); 22: (106, 13), (107, 12);
+  23: (114, 14), (115, 13), (116, 12); 24: (120, 13), (122, 12);
+  25: (130, 15), (131, 13); 26: (138, 15), (139, 14), (141, 13);
+  27: (147, 16), (148, 14), (152, 13); 28: (155, 14), (159, 13);
+  29: (164, 15), (165, 14); 30: (172, 14); 31: (180, 14); 32: (185, 14);
+  33: (199, 15); 34: (209, 16), (213, 15); 35: (220, 16);
   36: (227, 18), (228, 16); 37: (240, 17), (243, 16); 38: (249, 18), (250, 17), (251, 16);
-  39: (259, 17), (262, 16); 40: (265, 17), (269, 16). Depth lower bound 10 for all of these.
-- **Verdict:** open. Any network beating a listed pair would be new; recheck the live table
-  before claiming, since it changes.
+  39: (259, 17), (262, 16); 40: (265, 17), (269, 16). Depth lower bound 10 for all of
+  these.
+- **Verdict:** open. Any network beating a listed `(size, depth)` Pareto pair (strictly
+  smaller depth than best listed, or strictly smaller size at or below a listed depth)
+  would be new; recheck the live table before claiming, since it changes.
 
 ## Target screen
 

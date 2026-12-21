@@ -149,14 +149,69 @@ more two-level factors found elsewhere.
   this repo's 11 of 2026-12-17). Pang et al.'s "LP" label for 10 was already contradicted by
   the 11.
 
+### Literature recheck 2026-12-21 (arXiv:2612.25934, 96/72/80 runs, and OA(96; 3 · 2^18; 3))
+
+- **arXiv:2612.25934v1** (X. Niu, J. Lei, Z. Tian, "New results on nested orthogonal arrays",
+  submitted 2026-12-16; full HTML read 2026-12-21 via Keenable): constructs infinite families
+  of nested orthogonal arrays via difference schemes, resolvable OAs, and direct products.
+  Table 1 uses known small OAs (including OA(40; 5^1 2^6; 3), OA(48; 3^1 2^9; 3), and
+  OA(72; 3^2 2^12; 3)) as constituents for NOAs of run sizes 192–576; none of
+  OA(80; 5^1 2^a; 3), OA(96; 3^1 2^a; 3), or OA(72; 3^1 2^a; 3) appear.
+- **Brouwer's tables and Brouwer–Cohen–Nguyen (2006)** (read 2026-12-21 via Keenable):
+  `3oa-1.html`, `3oa-2.html`, and `https://aeb.win.tue.nl/preprints/oa3.pdf` (A. E. Brouwer,
+  A. M. Cohen, M. V. M. Nguyen, JSPI 136 (2006) 3268–3280) settle N ≤ 64, giving the explicit
+  appendix matrix Construction `(X_3)` for `OA(48; 3 · 2^9; 3)` (Section 4.2.3: "There are
+  precisely 3 such designs") and `OA(40; 5 · 2^6; 3)` (`a <= 6`). M. V. M. Nguyen's PhD thesis
+  (TU Eindhoven, 2005, `pure.tue.nl/ws/files/2120259/200512795.pdf`, Appendix A.1, read
+  2026-12-21) lists all three non-isomorphic `OA(48; 3 · 2^9; 3)` arrays (`48.1.9.1`,
+  `48.1.9.2`, `48.1.9.3`). For N = 96, Brouwer's `3oa-1.html` and Murray–Nguyen (2006) still
+  list only `a = 16` (`"a = 17 ?"`).
+- **Chen & Lei (2017)** (G. Z. Chen, J. G. Lei, "Constructions of mixed orthogonal arrays of
+  strength three", *Sci. Sin. Math.* 47(4) (2017) 545–564; PDF fetched 2026-12-21): constructs
+  strength-3 MOAs from strength-3 difference matrices and Hadamard matrices; no array for
+  `OA(96; 3 · 2^a; 3)`, `OA(80; 5 · 2^a; 3)`, or `OA(72; 3 · 2^a; 3)`.
+- **Canberra 2017 thesis** ("Enumeration of Strength Three Orthogonal Arrays and Their
+  Application in Engineering Parameter Design", `researchsystem.canberra.edu.au/.../33689472`,
+  Tables 4.1–4.2, read 2026-12-21): confirms `OA(40; 5 · 2^6; 3)` is unique (1 class, `a = 7`
+  has 0), `OA(72; 3 · 2^12; 3)` has ≥ 1 and `a = 13` has ≥ 0 (running), `OA(80; 5 · 2^a; 3)`
+  only reached `a = 3`, and N = 96 was not attempted.
+- **Doubling literature & 96-run rows recheck (2026-12-21):**
+  - Murray–Nguyen (2006/2008) Table 4 (re-read verbatim via Keenable): `96: 3·2^a` has `a <= 16`
+    (upper 31, `"a = 17 ?"`), `96: 4·3·2^a` has `a <= 9` (upper 21, `"a = 10 ?"`),
+    `96: 6·4·2^a` has `a <= 8` (upper 12, `"a = 9 ?"`), `96: 4^2·3·2^a` has `a <= 7` (upper 18,
+    `"a = 8 ?"`), `96: 6·4^2·2^a` has `a <= 6` (upper 9, `"a = 7 ?"`).
+  - Nguyen (2008, *J. Statist. Plann. Inference* 138, 220–233; read excerpts via Keenable):
+    highlights `OA(96; 6·4^2·2^5; 3)`, `OA(80; 5·4·2^6; 3)`, and `OA(96; 4^2·2^20; 3)`.
+  - Eendebak–Schoen `oapage` and `oapackage/series.html` (re-read 2026-12-21): no 96-run
+    series for `6·4·2^a`, `4·3·2^a`, `4^2·3·2^a`, or `6·4^2·2^a`; `96: 3·2^a` only counted to
+    `a = 4`.
+  - IEICE Trans. Fundamentals E101.A(8) (2018) `doi:10.1587/transfun.e101.a.1267` (read via
+    Keenable): constructs `OA(96; 6·4·2^6; 3)` (below Murray–Nguyen's 8).
+  - Searched Google and Keenable for `"OA(96"` with `"2^17"`/`"2^18"`/`"3^1"`, `"4" "3" "2^10..12"`,
+    `"6" "4" "2^9..10"`, `"4^2" "3" "2^8"`, `"OA(72"` with `"2^13"`/`"3^1"`, `"OA(80"` with
+    `"2^13"`, Hedayat–Sloane–Stufken (1999), Chen & Cheng (2006) (*Ann. Statist.* 34, 546–558,
+    pure two-level doubling `[X, X; X, -X]`), Xu & Cheng (2008) (*Ann. Statist.* 36, 445–457),
+    and 2025–2026 preprints (`arXiv:2603.18568`, `arXiv:2607.02027`, `arXiv:2608.07125`,
+    `arXiv:2610.22775`, `arXiv:2612.20554`, `arXiv:2612.25934`). No published construction
+    beating 16 (`96: 3·2^a`), 9 (`96: 4·3·2^a`), 8 (`96: 6·4·2^a`), 7 (`96: 4^2·3·2^a`),
+    10 (`80: 5·2^a`), or 12 (`72: 3·2^a`) was found. Note that mixed doubling
+    `[G, X, X; G, X, 1-X]` applied to `OA(48; 3·2^9; 3)` gives `OA(96; 3·2^18; 3)` (and
+    applied to `OA(40; 5·2^6; 3)` gives an independent `OA(80; 5·2^12; 3)`), and column
+    merging on `OA(96; 3·2^18; 3)` yields `OA(96; 4·3·2^11; 3)`, `OA(96; 6·4·2^10; 3)`, and
+    `OA(96; 4·4·3·2^8; 3)`.
+- **Verdict:** `OA(96; 3 · 2^18; 3)`, `OA(96; 4 · 3 · 2^11; 3)`, `OA(96; 6 · 4 · 2^10; 3)`, and
+  `OA(96; 4 · 4 · 3 · 2^8; 3)` are all new as far as these sources show, beating Murray–Nguyen
+  (2006) Table 4 on four of its five open 96-run rows.
+
 ## Target screen
 
 - **Why this target:** small finite existence questions in a classical table, with a trivial
   exact check, and no AI-agent activity found in 2026 (unlike codetables.de, covering
   designs or constant-weight codes).
 - **Best known and the gap:** see the table (before this record): 80: 5 · 2^a had 11..15 open
-  (now 13..15, see RESULT.md), 96: 3 · 2^a has
-  17..31 open, 72: 3 · 2^a has 13..23 open.
+  (now 13..15, see RESULT.md), 96: 3 · 2^a had 17..31 open (now 19..31), 96: 4 · 3 · 2^a had
+  10..21 open (now 12..21), 96: 6 · 4 · 2^a had 9..12 open (now 11..12), 96: 4 · 4 · 3 · 2^a
+  had 8..18 open (now 9..18), 96: 6 · 4 · 4 · 2^a has 7..9 open, 72: 3 · 2^a has 13..23 open.
 - **What would count:** an explicit array beating a row, or a proof that a row's best known
   value is maximal. Partial: an exact reproduction of a best known value by a new method,
   and nonexistence within a stated restricted class (for example arrays whose blocks are

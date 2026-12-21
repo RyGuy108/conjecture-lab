@@ -85,13 +85,13 @@ METHOD.md section 7). Never review your own account's work.
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypercube_decycling | partial | free | | |
-| hypercube_identifying_codes | partial | G | fm/g-round1 | 2026-12-20 |
+| hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
-| k_subset_superstrings | partial | G | fm/g-round1 | 2026-12-20 |
-| kuramoto_small_witness | partial | G | fm/g-round1 | 2026-12-20 |
+| k_subset_superstrings | partial | free | | |
+| kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
-| mixed_oa_strength3 | partial | G | fm/g-round1 | 2026-12-20 |
+| mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
@@ -110,13 +110,13 @@ METHOD.md section 7). Never review your own account's work.
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
-| sorting_network_depth | open | G | fm/g-round1 | 2026-12-20 |
+| sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
 | symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
-| three_body_orbit_proofs | partial | G | fm/g-round1 | 2026-12-20 |
+| three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
@@ -129,6 +129,30 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-21, G, mixed_oa_strength3: released. Beat four open 96-run rows of Murray-Nguyen (2006)
+  Table 4 via mixed doubling + column merging on OA(48; 3*2^9; 3): OA(96; 3*2^18; 3) (>16),
+  OA(96; 4*3*2^11; 3) (>9), OA(96; 6*4*2^10; 3) (>8), OA(96; 4^2*3*2^8; 3) (>7); also read
+  arXiv:2612.25934v1 in full and got cadical300 UNSAT (391 s, unique orbit, no DRAT proof) for
+  regular-block OA(80; 5*2^13; 3). Next: SAT over Hall's non-regular H_16 classes for 80: 5*2^13,
+  or SAT over |J_3|=16 H_24 designs for 72: 3*2^13.
+- 2026-12-21, G, three_body_orbit_proofs: released. Accelerated verify.py's exact-integer Taylor
+  inner loops, added isosceles_12 reflection test, and proved 10 new arXiv:2308.16159 orbits
+  (sol_15, 17, 19; selfdual_15, 23, 24, 29, 33, 43, 47 -> 16 new + 1 control total). Next:
+  Levi-Civita/Sundman regularization for tighter close encounters (sol_10, 12, selfdual_14, 44, 45).
+- 2026-12-21, G, hypercube_identifying_codes: released. Coset-union annealing (coset.c) gave two
+  new nonlinear codes beating EJC 2010: M_2(11) <= 96 (table 100, 4 below) and M_2(12) <= 176
+  (table 177, 1 below), plus linear M_3(12) <= 64 and M_4(12) <= 32 (likely Ranto 2011 repros).
+  Next: longer coset runs at M_2(10) = 56 (reached cost 8) and M_2(12) = 168 (cost 16).
+- 2026-12-21, G, k_subset_superstrings: released. Quotient-graph tabu + Hierholzer (euler_orient.c)
+  found an explicit (18, 4) universal cycle (length 3060, cover 3063 = exact minimum), settling
+  Rudoy's first open k = 4 base case. Next: close (26, 4) (reached imb = 2 in euler_orient.c) to
+  make Rudoy's k = 4 theorem unconditional.
+- 2026-12-21, G, sorting_network_depth: released (still open). Live-refreshed Dobbelaere's table
+  (2026-12-19), implemented exact bit-parallel verify.py with 2 good and 10 bad controls and 13
+  passing tests; search cut short by quota. Next: windowed SAT size-shrink on n = 27 (152, 13) and
+  n = 28 (159, 13), and Wang-style depth search for n = 25, 26 (depth 12) and n = 29, 30 (depth 13).
+- 2026-12-21, G, kuramoto_small_witness: released (claim unchanged). Refreshed literature check
+  (2026-12-21); search cut short by quota. Next: unequal-size blow-ups with exact Krawczyk/LDL^T.
 - 2026-12-21, A, hypercube_identifying_codes: released. M_4(9) <= 13 and M_5(11) <= 16 (one
   below the 2010 Charon-Hudry-Lobstein table; not linear codes). Next: read Ranto (DCC 2011)
   tables; tabu at M_4(11) = 19 and M_5(8) = 20.

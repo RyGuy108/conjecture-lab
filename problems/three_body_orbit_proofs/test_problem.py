@@ -56,6 +56,26 @@ def test_interval_operations_enclose_exact_results() -> None:
             assert lo * lo <= b <= hi * hi
 
 
+def test_convolution_helpers_enclose_exact_results() -> None:
+    verify.configure(64)
+    rng = random.Random(7)
+    for k in range(10):
+        for _ in range(50):
+            xs_q = [Fraction(rng.randrange(-200, 201), 16) for _ in range(k + 1)]
+            ys_q = [Fraction(rng.randrange(-200, 201), 16) for _ in range(k + 1)]
+            # Widen intervals so some straddle zero.
+            xs = [(verify.iv_frac(q)[0] - rng.randrange(0, verify.ONE), verify.iv_frac(q)[1] + rng.randrange(0, verify.ONE)) for q in xs_q]
+            ys = [(verify.iv_frac(q)[0] - rng.randrange(0, verify.ONE), verify.iv_frac(q)[1] + rng.randrange(0, verify.ONE)) for q in ys_q]
+            exact_conv = sum(xs_q[i] * ys_q[k - i] for i in range(k + 1))
+            exact_self = sum(xs_q[i] * xs_q[k - i] for i in range(k + 1))
+            assert _contains(verify._conv(xs, ys, k), exact_conv)
+            assert _contains(verify._self_conv(xs, k), exact_self)
+            if k >= 1:
+                for ci, ck in ((1, 2), (3, 2)):
+                    exact_w = sum(-(ci * i + ck * k) * xs_q[i] * ys_q[k - i] for i in range(1, k + 1))
+                    assert _contains(verify._wconv(xs, ys, k, ci, ck), exact_w)
+
+
 def test_inverse_bound_encloses_inverse() -> None:
     verify.configure(96)
     rng = random.Random(5)
@@ -129,6 +149,16 @@ def test_reflection_conditions_vanish_exactly_on_fixed_states() -> None:
             continue
         g, _ = _exact_sym("isosceles", [*q1, *q2, *v1, *v2])
         assert g == [0, 0, 0]
+        # Isosceles_12: q3 on the line, q2 = S q1, v3 perpendicular, v2 = -S v1.
+        q1_12 = (n2 * r(), n2 * r())
+        q2_12 = _reflect(line, q1_12)
+        if (q1_12[0] + q2_12[0], q1_12[1] + q2_12[1]) == (0, 0):
+            continue
+        v1_12 = (n2 * r(), n2 * r())
+        sv1_12 = _reflect(line, v1_12)
+        v2_12 = (-sv1_12[0], -sv1_12[1])
+        g, _ = _exact_sym("isosceles_12", [*q1_12, *q2_12, *v1_12, *v2_12])
+        assert g == [0, 0, 0]
 
 
 def test_reflection_conditions_detect_asymmetric_states_and_gradients_are_exact() -> None:
@@ -137,7 +167,7 @@ def test_reflection_conditions_detect_asymmetric_states_and_gradients_are_exact(
     def r() -> Fraction:
         return Fraction(rng.randrange(-64, 65), 16)
 
-    for test in ("syzygy", "isosceles"):
+    for test in ("syzygy", "isosceles", "isosceles_12"):
         nonzero = 0
         for _ in range(100):
             Z = [r() for _ in range(8)]

@@ -7,6 +7,34 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 **Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
 supersede the novelty statements below.
 
+### Round 2026-12-21 (account G): explicit universal cycle for `(18, 4)` (Rudoy's first `k = 4` base case)
+
+Rudoy (Electron. J. Combin. 20(2), 2013, #P18, arXiv:1209.4662) proved that universal cycles
+for the 4-subsets of `[18]` and `[26]` imply universal cycles for all `n >= 18`, `n = 2 mod 8`.
+An explicit universal cycle for `(18, 4)` of length `C(18, 4) = 3060` (linear `P_4^18`-cover of
+length `3063 = C(18, 4) + 3`, hence exact minimum `m(18, 4) = 3063`) is now in `blocks.json`
+and `result.json`:
+
+- **Symmetry & block:** `g = (0 15 13 11 9 7 5 3 1 16 14 12 10 8 6 4 2)(17)` (order 17, fixing 17;
+  `15 16 0 1 2 ... 14 17`), block length `m = 180`.
+- **Method (`euler_orient.c`):** instead of symbol-by-symbol DFS (which stalled above block
+  length ~100), we orient each `<g>`-orbit of `k`-subsets as a directed edge in the quotient
+  `(k-1)`-tuple graph `Q = D(n, k) / <g>`, run tabu search to balance in-degree and out-degree
+  at every vertex (`imb = 0`) with a single connected component and monodromy `R` coprime to
+  `ord(g)`, then extract the exact block `B` via Hierholzer's algorithm.
+- **Exact reproduction (`clang -O3 -o euler_orient problems/k_subset_superstrings/euler_orient.c`):**
+  `./euler_orient 18 4 1 2000000 5 5 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 0 17`
+  solves at iteration `959,505` (`euler_hits = 1`, monodromy `R = 15`, under 5 s on one core).
+- **Verification & controls:** `uv run python problems/k_subset_superstrings/search.py` rebuilds
+  `result.json` including `(18, 4)` (length 3063, beta 3063); `verify.py` accepts it (all 3,060
+  cyclic 4-windows pairwise distinct) plus new good control `controls/verify/good/ucycle_18_4.json`
+  and rejects new bad controls `ucycle_18_4_swapped.json` and `ucycle_18_4_bad_symbol.json`.
+  `uv run pytest -q problems/k_subset_superstrings` passes (23 tests, 0.34 s).
+- **Novelty:** Jackson claimed unpublished computer-aided constructions for `k = 4, n = 2 mod 8`
+  (cited in Jackson-Stevens-Hurlbert 2009); our 2026-12-21 literature recheck found no published
+  explicit `(18, 4)` universal cycle in print, so this is the first explicit printed `(18, 4)`
+  universal cycle found and settles the first of Rudoy's two base cases (leaving `(26, 4)` open).
+
 ### Round 2026-12-21: entries beyond the WIR table (k >= 6, k = n - 3)
 
 Weissenfels's thesis (Table 7) lists beam-search covers for every n = 8..16, k = 3..n-2.
@@ -187,6 +215,18 @@ checks the six solved entries and brute-forces m(n,k) >= beta for (4,2), (5,2), 
 None yet.
 
 ## Dead ends
+
+- Round 2026-12-21 (account G, `euler_orient.c`, `euler_sat.py`, `sat_ucycle.py`):
+  - **`(26, 4)` (Rudoy's second base case):** `euler_orient.c` with `g = 25+1` (`m = 598, V = 624`;
+    seeds 1..6 at `tabu=6+6` for 5M iters, plus tenures `0..35` and a 2-step lookahead variant) and
+    with `g = 23+1+1+1` (`m = 650, V = 678`; seeds 1..3 at `tabu=5+5`) repeatedly reached `imb = 2`
+    (within one vertex pair of Eulerian!) without hitting `imb = 0`. `euler_sat.py` (`cadical300`,
+    `max_deg = 2` and `max_deg = 1`) timed out after 60-120 s; SAT-LNS around an `imb = 2` state
+    (`free = 20, 40, 60, 90`) was UNSAT in 0.01-0.06 s and timed out at `free = 130` (60 s).
+  - **`(15, 4)` and `(14, 5)`:** `euler_orient.c` on `(15, 4)` with `g = 15-cycle` and `13+1+1` hit
+    `imb = 0` hundreds of thousands of times without simultaneously being connected with coprime
+    monodromy; `euler_sat.py 15 4 15 --max-deg 2` timed out at 30 s. On `(14, 5)` (`13+1` and
+    `14-cycle`), `euler_orient.c` reached `imb = 4` and `imb = 6` in 1M iters without hitting `0`.
 
 - Round 2026-12-21 (ucycle_dfs2.c, randomized DFS with restarts, nothing found; about 30 min of
   one core in total, so these say only that the symmetric classes are hard for this DFS, not
