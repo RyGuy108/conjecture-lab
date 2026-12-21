@@ -1,0 +1,1351 @@
+{
+ "values": [
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    2,
+    2
+   ],
+   "value": 2
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    2,
+    3
+   ],
+   "value": 2
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    2,
+    4
+   ],
+   "value": 2
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    2,
+    5
+   ],
+   "value": 2
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    2,
+    6
+   ],
+   "value": 2
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    3,
+    3
+   ],
+   "value": 3
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    3,
+    4
+   ],
+   "value": 3
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    3,
+    5
+   ],
+   "value": 3
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    3,
+    6
+   ],
+   "value": 3
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    4,
+    4
+   ],
+   "value": 3
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    4,
+    5
+   ],
+   "value": 3
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    4,
+    6
+   ],
+   "value": 3
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    5,
+    5
+   ],
+   "value": 3
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    5,
+    6
+   ],
+   "value": 3
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    2,
+    6,
+    6
+   ],
+   "value": 3
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    3,
+    3,
+    3
+   ],
+   "value": 3
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    3,
+    3,
+    4
+   ],
+   "value": 4
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    3,
+    3,
+    5
+   ],
+   "value": 5
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    3,
+    3,
+    6
+   ],
+   "value": 6
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    3,
+    4,
+    4
+   ],
+   "value": 5
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    3,
+    4,
+    5
+   ],
+   "value": 5
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    3,
+    4,
+    6
+   ],
+   "value": 6
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    3,
+    5,
+    5
+   ],
+   "value": 5
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    3,
+    5,
+    6
+   ],
+   "value": 6
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    3,
+    6,
+    6
+   ],
+   "value": 6
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    4,
+    4,
+    4
+   ],
+   "value": 5
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    4,
+    4,
+    5
+   ],
+   "value": 6
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    4,
+    4,
+    6
+   ],
+   "value": 7
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    4,
+    5,
+    5
+   ],
+   "value": 7
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    4,
+    5,
+    6
+   ],
+   "value": 8
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    4,
+    6,
+    6
+   ],
+   "value": 8
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    5,
+    5,
+    5
+   ],
+   "value": 9
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    5,
+    5,
+    6
+   ],
+   "value": 11
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    5,
+    6,
+    6
+   ],
+   "value": 11
+  },
+  {
+   "family": "gr3_12",
+   "params": [
+    6,
+    6,
+    6
+   ],
+   "value": 11
+  }
+ ],
+ "runs": [
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    2,
+    2
+   ],
+   "n": 2,
+   "sym": true,
+   "clauses": 8,
+   "cnf_sha256": "e6c87fc2f19cdd39342dbf50024676e32852ec32bdcc6710dc0a13ecf0ca13ce",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "24f47b986f5942d9f462be7898f15758c91ee1ed264538791fcc3256ccc34600",
+   "lrat_bytes": 39,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    2,
+    3
+   ],
+   "n": 2,
+   "sym": false,
+   "clauses": 6,
+   "cnf_sha256": "1178091640bbed33e3368ae6341a6365f6e53f83c3e3609242c1a2276234127b",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "ab6a8aeda71e9119c1cb37ff6cda1b0151e401aec70c004608d3f0f0a409d059",
+   "lrat_bytes": 36,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    2,
+    4
+   ],
+   "n": 2,
+   "sym": false,
+   "clauses": 6,
+   "cnf_sha256": "1178091640bbed33e3368ae6341a6365f6e53f83c3e3609242c1a2276234127b",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "ab6a8aeda71e9119c1cb37ff6cda1b0151e401aec70c004608d3f0f0a409d059",
+   "lrat_bytes": 36,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    2,
+    5
+   ],
+   "n": 2,
+   "sym": false,
+   "clauses": 6,
+   "cnf_sha256": "1178091640bbed33e3368ae6341a6365f6e53f83c3e3609242c1a2276234127b",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "ab6a8aeda71e9119c1cb37ff6cda1b0151e401aec70c004608d3f0f0a409d059",
+   "lrat_bytes": 36,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    2,
+    6
+   ],
+   "n": 2,
+   "sym": false,
+   "clauses": 6,
+   "cnf_sha256": "1178091640bbed33e3368ae6341a6365f6e53f83c3e3609242c1a2276234127b",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "ab6a8aeda71e9119c1cb37ff6cda1b0151e401aec70c004608d3f0f0a409d059",
+   "lrat_bytes": 36,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    2,
+    3,
+    3
+   ],
+   "n": 2,
+   "colouring": "2"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    3,
+    3
+   ],
+   "n": 3,
+   "sym": false,
+   "clauses": 26,
+   "cnf_sha256": "05fe02b90bb4dfba5db5d40fba2cac788c3cb966e40466c5e29e96a167186413",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "858325bae9266e48510073bd68b875f917eb80d5eb9c8c19e198676c8d28601c",
+   "lrat_bytes": 92,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    2,
+    3,
+    4
+   ],
+   "n": 2,
+   "colouring": "2"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    3,
+    4
+   ],
+   "n": 3,
+   "sym": false,
+   "clauses": 25,
+   "cnf_sha256": "087ceef44395e60081c60e9fb118b04345f95f8773599a50ae5575a555cadf20",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "2ea64dea73a3227f1a00c71b8a399a63b897a62036ceae48f846d91039d6c340",
+   "lrat_bytes": 92,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    2,
+    3,
+    5
+   ],
+   "n": 2,
+   "colouring": "2"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    3,
+    5
+   ],
+   "n": 3,
+   "sym": false,
+   "clauses": 25,
+   "cnf_sha256": "087ceef44395e60081c60e9fb118b04345f95f8773599a50ae5575a555cadf20",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "2ea64dea73a3227f1a00c71b8a399a63b897a62036ceae48f846d91039d6c340",
+   "lrat_bytes": 92,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    2,
+    3,
+    6
+   ],
+   "n": 2,
+   "colouring": "2"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    3,
+    6
+   ],
+   "n": 3,
+   "sym": false,
+   "clauses": 25,
+   "cnf_sha256": "087ceef44395e60081c60e9fb118b04345f95f8773599a50ae5575a555cadf20",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "2ea64dea73a3227f1a00c71b8a399a63b897a62036ceae48f846d91039d6c340",
+   "lrat_bytes": 92,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    2,
+    4,
+    4
+   ],
+   "n": 2,
+   "colouring": "2"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    4,
+    4
+   ],
+   "n": 3,
+   "sym": false,
+   "clauses": 24,
+   "cnf_sha256": "8d8abeab3c4a35e1ccb2cdbea57078207c759db8a22630725b304043356c8ccb",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "66145d17b3ebd01fc3a15910910c475de0ffa27352d6dde345c5821e30c45cee",
+   "lrat_bytes": 92,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    2,
+    4,
+    5
+   ],
+   "n": 2,
+   "colouring": "2"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    4,
+    5
+   ],
+   "n": 3,
+   "sym": false,
+   "clauses": 24,
+   "cnf_sha256": "8d8abeab3c4a35e1ccb2cdbea57078207c759db8a22630725b304043356c8ccb",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "66145d17b3ebd01fc3a15910910c475de0ffa27352d6dde345c5821e30c45cee",
+   "lrat_bytes": 92,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    2,
+    4,
+    6
+   ],
+   "n": 2,
+   "colouring": "2"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    4,
+    6
+   ],
+   "n": 3,
+   "sym": false,
+   "clauses": 24,
+   "cnf_sha256": "8d8abeab3c4a35e1ccb2cdbea57078207c759db8a22630725b304043356c8ccb",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "66145d17b3ebd01fc3a15910910c475de0ffa27352d6dde345c5821e30c45cee",
+   "lrat_bytes": 92,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    2,
+    5,
+    5
+   ],
+   "n": 2,
+   "colouring": "2"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    5,
+    5
+   ],
+   "n": 3,
+   "sym": false,
+   "clauses": 24,
+   "cnf_sha256": "8d8abeab3c4a35e1ccb2cdbea57078207c759db8a22630725b304043356c8ccb",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "66145d17b3ebd01fc3a15910910c475de0ffa27352d6dde345c5821e30c45cee",
+   "lrat_bytes": 92,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    2,
+    5,
+    6
+   ],
+   "n": 2,
+   "colouring": "2"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    5,
+    6
+   ],
+   "n": 3,
+   "sym": false,
+   "clauses": 24,
+   "cnf_sha256": "8d8abeab3c4a35e1ccb2cdbea57078207c759db8a22630725b304043356c8ccb",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "66145d17b3ebd01fc3a15910910c475de0ffa27352d6dde345c5821e30c45cee",
+   "lrat_bytes": 92,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    2,
+    6,
+    6
+   ],
+   "n": 2,
+   "colouring": "2"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    2,
+    6,
+    6
+   ],
+   "n": 3,
+   "sym": false,
+   "clauses": 24,
+   "cnf_sha256": "8d8abeab3c4a35e1ccb2cdbea57078207c759db8a22630725b304043356c8ccb",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "66145d17b3ebd01fc3a15910910c475de0ffa27352d6dde345c5821e30c45cee",
+   "lrat_bytes": 92,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    3,
+    3,
+    3
+   ],
+   "n": 2,
+   "colouring": "0"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    3,
+    3,
+    3
+   ],
+   "n": 3,
+   "sym": true,
+   "clauses": 25,
+   "cnf_sha256": "b3a32ae69eae3c26c88f8ba2ec64562e4d03068f28622680f8d8b4cb9bb26bd1",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "0f022e6fe256ffdcdb3c00b8cb1438623a8653fb25a2912951fad0929dc030c4",
+   "lrat_bytes": 141,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    3,
+    3,
+    4
+   ],
+   "n": 3,
+   "colouring": "221"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    3,
+    3,
+    4
+   ],
+   "n": 4,
+   "sym": false,
+   "clauses": 69,
+   "cnf_sha256": "c250cb6095d848ec4c69fe8f908106a0abbc74a878c654d5ee7b01a395ab0594",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "775b9dcd4686e7070731997dade4829c94b66db4e7a170228b534db446f90e67",
+   "lrat_bytes": 742,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    3,
+    3,
+    5
+   ],
+   "n": 4,
+   "colouring": "211122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    3,
+    3,
+    5
+   ],
+   "n": 5,
+   "sym": false,
+   "clauses": 151,
+   "cnf_sha256": "5f27f048f63eceba17c4d19e8a10b29a9f494845b2644cc9b11a8c71fe7fbea4",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "44274904e274f65d53d023cbb62913db4b8fa1ab262e976339e1f554a4eda92c",
+   "lrat_bytes": 1800,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    3,
+    3,
+    6
+   ],
+   "n": 5,
+   "colouring": "2121211122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    3,
+    3,
+    6
+   ],
+   "n": 6,
+   "sym": false,
+   "clauses": 280,
+   "cnf_sha256": "1d0f7c3aeece03066cac07c19f5f3134e819b900830807f6f10dfafe8e3ad548",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "838cf50482814d3d23a56dfbe478452fc953e8f0c078be1825995edf0723d212",
+   "lrat_bytes": 1081,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    3,
+    4,
+    4
+   ],
+   "n": 4,
+   "colouring": "220122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    3,
+    4,
+    4
+   ],
+   "n": 5,
+   "sym": false,
+   "clauses": 150,
+   "cnf_sha256": "f0a10187dbab64f95a28d2c46e946eb442d2afd122e057fd1aedb67e924a8d6a",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "f0209c700c144c5ee27a80622f3e932ee051d2b77b0a69adc73b3d73aa08bdc9",
+   "lrat_bytes": 2086,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    3,
+    4,
+    5
+   ],
+   "n": 4,
+   "colouring": "211122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    3,
+    4,
+    5
+   ],
+   "n": 5,
+   "sym": false,
+   "clauses": 146,
+   "cnf_sha256": "ddc64e17401192d83caf7c51777fb866c48db45a3dde48d68fa6267cb0ba1214",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "280c7457f5b6c932be59d4cb6eaeea6157a9d2b558ade6a6d1e64aa40d335e2a",
+   "lrat_bytes": 2437,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    3,
+    4,
+    6
+   ],
+   "n": 5,
+   "colouring": "2121211122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    3,
+    4,
+    6
+   ],
+   "n": 6,
+   "sym": false,
+   "clauses": 275,
+   "cnf_sha256": "f75ed6d80618f31662e5753ad3a8966d2c2153cf12adc8fc89d2d79bbf963e5e",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "80b98b06b4d5562b8b47739e9d264809ed1a211c594305faf23e5fc891c570b9",
+   "lrat_bytes": 1039,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    3,
+    5,
+    5
+   ],
+   "n": 4,
+   "colouring": "211122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    3,
+    5,
+    5
+   ],
+   "n": 5,
+   "sym": false,
+   "clauses": 142,
+   "cnf_sha256": "0fdd7846b479e534c1ef41c1d9686359479a730063008f82c595b0a6df948f9a",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "a5c281129e0263108cd64b9209b655bdbf8c17ebbfa071a610e7a0c3d272ea3c",
+   "lrat_bytes": 3068,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    3,
+    5,
+    6
+   ],
+   "n": 5,
+   "colouring": "2121211122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    3,
+    5,
+    6
+   ],
+   "n": 6,
+   "sym": false,
+   "clauses": 266,
+   "cnf_sha256": "a5386f5c3d58f74b7f0791c914e7d9b42a59fab5bf578bb4033f55eb01cd6017",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "c8edf53734bb676294eeaf859b2084c6219b1a791893b59945fd7a097fcb61fe",
+   "lrat_bytes": 1039,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    3,
+    6,
+    6
+   ],
+   "n": 5,
+   "colouring": "2121211122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    3,
+    6,
+    6
+   ],
+   "n": 6,
+   "sym": false,
+   "clauses": 260,
+   "cnf_sha256": "bd783763fbb38073c1478f9c9943de8727da3c9a433e9eb0fc88a8d8e22e2d4a",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "5e1304955fe4bff02de686b22562c30ed7c093d3be55e3d79af8e3a8a60fced2",
+   "lrat_bytes": 1039,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    4,
+    4,
+    4
+   ],
+   "n": 4,
+   "colouring": "000112"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    4,
+    4,
+    4
+   ],
+   "n": 5,
+   "sym": true,
+   "clauses": 146,
+   "cnf_sha256": "062c495f6eb2c36e30f61566642a250b4864e14c053a4516c3bab4d07fde504e",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "59a7f44ea9546a408c2a7944b9d962135641cc7b57b31bcf22ad1b0b30c49904",
+   "lrat_bytes": 5743,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    4,
+    4,
+    5
+   ],
+   "n": 5,
+   "colouring": "2211012122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    4,
+    4,
+    5
+   ],
+   "n": 6,
+   "sym": false,
+   "clauses": 276,
+   "cnf_sha256": "b60f497d6de464ab3b342d8082eea4cf0cdb05053c56b6632d9c3d85f6f6727b",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "32e9b27cdd67a3952f78f5371a5605559a3e668d5de7750942d7201ceaa03703",
+   "lrat_bytes": 58857,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    4,
+    4,
+    6
+   ],
+   "n": 6,
+   "colouring": "211212211012122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    4,
+    4,
+    6
+   ],
+   "n": 7,
+   "sym": false,
+   "clauses": 469,
+   "cnf_sha256": "a6277cf70972039ddb5296243044ce6d5b0251407147cbf3415917853e245600",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "f526655d27a3bcb4c5a864cb614f7642ed77a43fb18dcb495702d6d4aec108fd",
+   "lrat_bytes": 115198,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    4,
+    5,
+    5
+   ],
+   "n": 6,
+   "colouring": "022112211012122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    4,
+    5,
+    5
+   ],
+   "n": 7,
+   "sym": false,
+   "clauses": 476,
+   "cnf_sha256": "b6814ed8ed0730acb134026afcabbc45251f1a3f7035e6509e46f7e0190dc33c",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "ae45d10f2ca3a2703ee2f0012d26fe305f30d336f9d40cd25899832dd7528383",
+   "lrat_bytes": 226016,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    4,
+    5,
+    6
+   ],
+   "n": 7,
+   "colouring": "221121022112211012122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    4,
+    5,
+    6
+   ],
+   "n": 8,
+   "sym": false,
+   "clauses": 742,
+   "cnf_sha256": "9629e7fabe9495e29cbf3e73f920a99ed453e4e4b5555ab72c7eb59e02601aec",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "bdf9974f15d533c1ed94a9ebcb5b5d092d8f5ddf6607c044bb8f8eef42967e33",
+   "lrat_bytes": 649297,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    4,
+    6,
+    6
+   ],
+   "n": 7,
+   "colouring": "221121022112211012122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    4,
+    6,
+    6
+   ],
+   "n": 8,
+   "sym": false,
+   "clauses": 686,
+   "cnf_sha256": "8738007169223aa1151b7854c67f1220544809443af3f44aefcec837f5fa8383",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "737cd141295c9884de02829b9e16328494cf5ab8be2f53aa139e0eab20358da6",
+   "lrat_bytes": 834609,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    5,
+    5,
+    5
+   ],
+   "n": 8,
+   "colouring": "1022220122220222211002012122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    5,
+    5,
+    5
+   ],
+   "n": 9,
+   "sym": true,
+   "clauses": 1279,
+   "cnf_sha256": "d824dcd6f3d467b7acd5ef2e8cd3424795dca6074bcf7fa7954330bc0f38f303",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 1,
+   "lrat_sha256": "21e224ebad6c4e0e55d4f4940664dc8702249fc6b0f907b139bf123380b4d4e8",
+   "lrat_bytes": 1052579,
+   "lrat_checked": true,
+   "check_seconds": 1
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    5,
+    5,
+    6
+   ],
+   "n": 10,
+   "colouring": "102212211111222202212211021121211211102012122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    5,
+    5,
+    6
+   ],
+   "n": 11,
+   "sym": false,
+   "clauses": 2629,
+   "cnf_sha256": "6a5c460a74e90ae48133f32f042d81503b73aeea70f3771b7a4ec7e9b5563d35",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 3,
+   "lrat_sha256": "7aebdd4e8ce990a1c0db44e549a6582ca12366860ab58afa378ab3c18ea6835c",
+   "lrat_bytes": 13906423,
+   "lrat_checked": true,
+   "check_seconds": 4
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    5,
+    6,
+    6
+   ],
+   "n": 10,
+   "colouring": "111122220022122112212211021121211211102012122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    5,
+    6,
+    6
+   ],
+   "n": 11,
+   "sym": false,
+   "clauses": 2167,
+   "cnf_sha256": "016f05acf6ba80a611e764af0edcf7d3e83851f47a05d94713c816e2f1fec6b3",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 6,
+   "lrat_sha256": "a638facf89b14317c03cb205d4a754cd5a9cfb71d2df4ea67d23c7dc0a182daa",
+   "lrat_bytes": 26282615,
+   "lrat_checked": true,
+   "check_seconds": 7
+  },
+  {
+   "kind": "lower",
+   "family": "gr3_12",
+   "params": [
+    6,
+    6,
+    6
+   ],
+   "n": 10,
+   "colouring": "001222221102222211222220222220101021002012122"
+  },
+  {
+   "kind": "upper",
+   "family": "gr3_12",
+   "params": [
+    6,
+    6,
+    6
+   ],
+   "n": 11,
+   "sym": true,
+   "clauses": 1706,
+   "cnf_sha256": "dcd619fb1c3129cd46e07f9500c37909be454c857e4f60be0e7204f84e6493f3",
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3 (--lrat=true --binary=false)",
+   "solver_seconds": 4,
+   "lrat_sha256": "11821aa4d6fd2de77d532c36c7d71d1ad8911fe54745c80ecd8667b4858d528e",
+   "lrat_bytes": 15634032,
+   "lrat_checked": true,
+   "check_seconds": 4
+  }
+ ]
+}

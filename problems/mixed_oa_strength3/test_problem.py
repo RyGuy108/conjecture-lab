@@ -114,3 +114,131 @@ def test_a12_is_an_exhaustive_one_column_extension_of_a11() -> None:
     assert all(j_criterion(5, 4, f) for f in found)
     # neither 12-column extension extends to 13 columns
     assert all(not ext.extensions(5, 4, f) for f in found)
+
+
+# --- regular-block bound and DIMACS encoder (session regular-sat-a13) ---
+
+def _load(name: str, rel: str):
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location(name, Path(search.__file__).parent / rel)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_regular_bound_rules_out_13() -> None:
+    rb = _load("regular_bound", "regular_bound.py")
+    assert rb.main() == 0
+    assert rb.max_P(4, 12) == 18 and rb.max_P(4, 13) == 12
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_regular_bound_lemma_on_random_solutions_of_small_cases(seed: int) -> None:
+    """The lemma's parity statement holds on every array that meets the criterion: for each
+    pair of columns, the third point is a column in an even number of blocks."""
+    rng = random.Random(seed)
+    g, m, a = 3, 3, 4
+    while True:
+        blocks = [[[v, rng.choice([1, -1])] for v in rng.sample(range(1, 2**m), a)] for _ in range(g)]
+        if j_criterion(g, m, blocks):
+            break
+    for i, j in itertools.combinations(range(a), 2):
+        cnt = sum(1 for bl in blocks if bl[i][0] ^ bl[j][0] in {v for v, _ in bl})
+        assert cnt % 2 == 0
+
+
+def _propagate_and_check(n: int, clauses: list[list[int]]) -> bool:
+    """Unit propagation to a fixpoint; True iff it assigns every variable occurring in the
+    clauses without conflict and all clauses are satisfied (all auxiliary variables of the
+    encoding are functionally defined, so a full solution propagates completely)."""
+    val: dict[int, bool] = {}
+    changed = True
+    while changed:
+        changed = False
+        for cl in clauses:
+            unk, sat = [], False
+            for l in cl:
+                v = val.get(abs(l))
+                if v is None:
+                    unk.append(l)
+                elif v == (l > 0):
+                    sat = True
+                    break
+            if sat:
+                continue
+            if not unk:
+                return False
+            if len(unk) == 1:
+                val[abs(unk[0])] = unk[0] > 0
+                changed = True
+    return all(any(val.get(abs(l)) == (l > 0) for l in cl) for cl in clauses)
+
+
+def test_encoder_admits_the_recorded_12_column_solution() -> None:
+    rs = _load("regular_sat", "sat/regular_sat.py")
+    bl = json.loads(search.BLOCKS.read_text())["entries"][2]["blocks"]
+    order = sorted(range(12), key=lambda c: bl[0][c][0])
+    bl = [[b[c] for c in order] for b in bl]
+    cb = rs.canon(4, bl)
+    assert rs.j_ok(cb) and [v for v, _ in cb[0]] == list(range(4, 16))
+    E, Z, S = rs.build(5, 4, 12, [1, 2, 3], units=cb, pairparity=True)
+    assert _propagate_and_check(E.n, E.clauses)
+
+
+def test_encoder_rejects_a_corrupted_solution() -> None:
+    rs = _load("regular_sat", "sat/regular_sat.py")
+    bl = json.loads(search.BLOCKS.read_text())["entries"][2]["blocks"]
+    order = sorted(range(12), key=lambda c: bl[0][c][0])
+    cb = rs.canon(4, [[b[c] for c in order] for b in bl])
+    c = next(c for c in range(12) if cb[2][c][0] & (cb[2][c][0] - 1))  # a non-unit column
+    cb[2][c][1] *= -1
+    assert not rs.j_ok(cb)
+    E, Z, S = rs.build(5, 4, 12, [1, 2, 3], units=cb)
+    assert not _propagate_and_check(E.n, E.clauses)
+
+
+def _cadical():
+    import shutil
+
+    exe = shutil.which("cadical")
+    if exe is None:
+        pytest.skip("cadical not installed")
+    return exe
+
+
+@pytest.mark.parametrize(
+    "g,m,a,missing,expect",
+    [(5, 3, 6, "1", 10), (5, 3, 7, "-", 20), (3, 3, 6, "1", 20), (3, 4, 12, "1,2,3", 20),
+     (3, 4, 12, "1,2,4", 20), (3, 5, 16, "contains:1,2,4,8,16", 10)],
+)
+def test_small_cases_with_cadical(tmp_path, g, m, a, missing, expect) -> None:
+    import subprocess
+
+    exe = _cadical()
+    rs = _load("regular_sat", "sat/regular_sat.py")
+    cnf, out = tmp_path / "f.cnf", tmp_path / "f.out"
+    assert rs.main(["encode", str(g), str(m), str(a), missing, str(cnf), "--pairparity"]) == 0
+    with open(out, "w") as fh:
+        rc = subprocess.run([exe, "-q", str(cnf)], stdout=fh, timeout=120).returncode
+    assert rc == expect
+    if rc == 10:
+        contains = [int(x) for x in missing[9:].split(",")] if missing.startswith("contains:") else None
+        miss = None if contains else ([] if missing == "-" else [int(x) for x in missing.split(",")])
+        E, Z, S = rs.build(g, m, a, miss, None, contains, True)
+        model = {int(x) for line in open(out) if line.startswith("v ") for x in line.split()[1:] if int(x) > 0}
+        blocks = rs.decode(g, m, a, Z, S, model)
+        entry = {"N": g << m, "levels": [g] + [2] * a, "best_known": 0, "array": search.expand(g, m, blocks)}
+        assert verify.check_entry(entry) is None
+
+
+def test_P_formula_on_all_small_subsets() -> None:
+    rb = _load("regular_bound", "regular_bound.py")
+    for m in (3, 4):
+        pts = range(1, 1 << m)
+        for k in range(0, 5):
+            for M in itertools.combinations(pts, k):
+                A = set(pts) - set(M)
+                assert rb.P(A) == k * ((1 << (m - 1)) - k) + 3 * rb.lines_in(M)
+                assert rb.P(A) <= rb.P_upper(m, len(A))

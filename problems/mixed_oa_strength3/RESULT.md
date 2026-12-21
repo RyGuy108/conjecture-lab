@@ -80,9 +80,28 @@ extends to 13 columns (exhaustive, checked in `test_problem.py`).
 The earlier best known value, OA(80; 5 · 2^10; 3), is also reproduced (first entry of
 `result.json`, flagged `"reproduction": true`).
 
-Not claimed: anything about `a >= 13` at 80 runs (`5 · 2^a`) in general (only computational
-evidence of UNSAT within regular 16-run blocks, no DRAT certificate), `OA(96; 6 · 4 · 4 · 2^a; 3)`
-beyond 6, `OA(72; 3 · 2^a; 3)` beyond 12, or maximality for any of the five improved rows.
+**Regular-block class settled (2026-12-21, session `regular-sat-a13`): no OA(80; 5 · 2^13; 3)
+has all five 16-run blocks regular**, so within that class 12 is the maximum and the array above
+is optimal. Proof (`regular_bound.py`): fix two two-level columns i, j. In block b the point
+v_bi + v_bj equals v_bk for at most one column k, so sum over k of L_b(ijk) is 1 or 0 according
+as v_bi + v_bj is a column point of block b or not (L_b(ijk) = 1 if {i, j, k} is a line in
+block b). Cancellation of ±1 terms makes sum over b of L_b(ijk) even for every k, so the number
+of blocks in which v_bi + v_bj is a column point is even, at most 4 of the 5; hence every one of
+the C(13, 2) = 78 pairs has its third point missing from some block. A block with 13 columns
+misses 2 points p, q of PG(3, 2), and exactly 12 column pairs sum to p or q (6 on each of the
+lines through p, resp. q, other than pq), so the five blocks supply at most 60 < 78 such pairs.
+Deleting columns keeps blocks regular, so a = 14 and 15 are ruled out too. The script checks the
+finite part by enumerating every 13-subset (and more generally prints the bound
+C(a, 2) <= g · max P(A) for other (g, m)). Independently, CaDiCaL 1.7.3 refutes the symmetry-broken
+CNF for a = 13 (`sat/regular_sat.py`, 214 s), with a text LRAT proof accepted by this repo's own
+LRAT checker (computational evidence; no established checker was run).
+
+The same lemma gives, for OA(96; 3 · 2^a; 3) with three regular 32-run blocks, a <= 23 (the
+general upper bound is 31; the best known is 16), but nothing about the general row.
+
+Not claimed: anything about 13 or more two-level factors at 80 runs with non-regular blocks
+(any of the five blocks a non-regular OA(16; 2^13; 2)), or about the 96- and 72-run rows in
+general.
 
 ## How it was checked
 
@@ -133,6 +152,31 @@ beyond 6, `OA(72; 3 · 2^a; 3)` beyond 12, or maximality for any of the five imp
   4-set; the other two types ({1,2,4,7}, {1,2,4,8}) were stopped unfinished once this one
   returned.
 
+- Regular-block class, a = 13 (2026-12-21): `python3 problems/mixed_oa_strength3/regular_bound.py`
+  (pure Python, under 1 s) prints `g=5 m=4 a=13: C(a,2)=78, 5*maxP=60 (ruled out)` (and the same
+  for a = 14, 15), and exits 0; `test_problem.py` also checks the identity
+  P(A) = k (2^(m-1) - k) + 3 l(M) on every small subset and the lemma's parity statement on
+  random solutions of a small case.
+- Solver cross-check: `python3 problems/mixed_oa_strength3/sat/regular_sat.py encode 5 4 13 1,2
+  a13.cnf` (9,156 variables, 46,405 clauses, SHA-256 ca3a3af9...e95d89c), then
+  `cadical a13.cnf` (CaDiCaL 1.7.3, one core, nice 10): `s UNSATISFIABLE` in 214 s (2,186,271
+  conflicts). With `--lrat=true --binary=false a13.cnf a13.lrat`: UNSATISFIABLE in 236 s, text
+  LRAT proof of 1,563,592,976 bytes (SHA-256 52fb9fe2...918adb3, kept outside the repo), accepted
+  by `sat/lrat_check.c` (a verbatim copy of problems/ordered_ramsey_alt_paths/lrat_check.c, this
+  repo's own checker; `gcc -O2`) in 25 s: `s VERIFIED: empty clause 2760160 derived (46405
+  formula clauses, 2713755 additions, 0 RAT, 2693995 deletions)`. The CNF encodes the block
+  criterion with symmetry breaking (block 0 the complement of {1, 2}, all signs +; blocks 1..4
+  in first-appearance echelon form with unit-vector columns positive; blocks 1..4 in lex order;
+  each step justified in the encoder's docstring), so this is evidence for the same statement as
+  the counting proof, not an independent proof of it.
+- Encoder controls (same encoder, same solver): a = 12 with block 0 the complement of the line
+  {1, 2, 3} is SAT in 5 s and the decoded array passes `verify.py` (round 4's encoding needed
+  40 minutes per case without an answer); the recorded 12-column array, put in the canonical
+  form, satisfies the CNF by unit propagation alone (test); flipping one of its signs does not
+  (test); small cases agree with the counting bound (40 runs, 5 · 2^6 SAT and 5 · 2^7 UNSAT;
+  24 runs 3 · 2^6 UNSAT; 48 runs 3 · 2^12 UNSAT for both 3-point types), see `test_problem.py`
+  (skipped where cadical is not installed).
+
 ## Review
 
 None yet. The status is `partial`, which needs no review receipt; a reviewer re-running
@@ -172,6 +216,17 @@ None yet. The status is `partial`, which needs no review receipt; a reviewer re-
     runs above; every queued solution is now re-checked triple by triple.)
   - 72 runs, 3 · 2^13: not searched this session (the 24-run pool held only the Paley and
     H2 x Paley(12) classes).
+- 2026-12-21 (session `regular-sat-a13`): 96 runs, 3 · 2^17 with three regular 32-run blocks,
+  `sat/regular_sat.py encode 3 5 17 contains:1,2,3,4,8,16 --pairparity` (17,024 variables,
+  83,064 clauses; block 0 any sorted 17-set containing the line {1, 2, 3} and the unit vectors,
+  blocks 1, 2 in echelon form and lex order, plus the implied pair-parity clauses):
+  CaDiCaL 1.7.3 default ran 1,800 s wall (7.84 M conflicts) and `--sat --seed=2` 1,500 s
+  (7.64 M conflicts), both under nice 10, both stopped by timeout without an answer. Undecided,
+  not UNSAT. The counting lemma alone allows a <= 23 for this class.
+- The round-4 note that a = 13 at 80 runs needs a SAT run is answered by the counting proof in
+  Outcome; the SAT run agrees (UNSAT). A first LRAT run was stopped after about 90 s to free a
+  core and rerun later; it is not counted.
+
 - 2026-12-21 (session `sat-lns-96-80-72`, PySAT 1.9.dev25 `cadical300`, 1–2 cores):
   - **Regular-block `OA(80; 5 · 2^13; 3)` — UNSAT (computational evidence, no DRAT proof):**
     adding independent per-block `AGL(m, 2)` first-appearance RREF symmetry breaking plus

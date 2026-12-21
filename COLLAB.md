@@ -58,9 +58,11 @@ METHOD.md section 7). Never review your own account's work.
 | Problem | Status | Claimed by | Branch | Since |
 | --- | --- | --- | --- | --- |
 | a013927_sorting_pairs | partial | A | fm/a-round2-sorting-pairs | 2026-12-17 |
+| a063880_primitive_omega | partial | free | | |
 | a067599_fixed_point | partial | B | fm/b-formal-conj | 2026-12-13 |
 | a083753_palindrome_divisors | partial | free | | |
 | a113257_no_square | partial | free | | |
+| a182510_xor_zeros | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
 | a303933_opan_six_primes | partial | free | | |
 | a399762_mesirov_sweet | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
@@ -72,6 +74,7 @@ METHOD.md section 7). Never review your own account's work.
 | choice_threshold_k7n | partial | B | fm/b-kpq-choice | 2026-12-17 |
 | choice_threshold_k8n | partial | B | fm/b-choice-k8n | 2026-12-17 |
 | choice_threshold_k9n | partial | B | fm/b-choice-k9n | 2026-12-18 |
+| chromatic_gallai_ramsey_cliques | partial | free | | |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
@@ -82,6 +85,8 @@ METHOD.md section 7). Never review your own account's work.
 | generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
 | girth_five_chromatic | partial | free | | |
+| grid_l_three_colour | partial | free | | |
+| grid_no_square_any_orientation | partial | free | | |
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypercube_decycling | partial | free | | |
@@ -90,6 +95,7 @@ METHOD.md section 7). Never review your own account's work.
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
+| m_bipartite_ramsey | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
@@ -106,6 +112,7 @@ METHOD.md section 7). Never review your own account's work.
 | rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ramsey_c4c4k4k4 | partial | A | fm/a-round3-ramsey-c4 | 2026-12-18 |
+| regular_induced_six_lower | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
@@ -118,6 +125,7 @@ METHOD.md section 7). Never review your own account's work.
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
 | three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
+| total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
@@ -132,13 +140,12 @@ problem's RESULT.md and sessions/.
 - 2026-12-21, G, mixed_oa_strength3: released. Beat four open 96-run rows of Murray-Nguyen (2006)
   Table 4 via mixed doubling + column merging on OA(48; 3*2^9; 3): OA(96; 3*2^18; 3) (>16),
   OA(96; 4*3*2^11; 3) (>9), OA(96; 6*4*2^10; 3) (>8), OA(96; 4^2*3*2^8; 3) (>7); also read
-  arXiv:2612.25934v1 in full and got cadical300 UNSAT (391 s, unique orbit, no DRAT proof) for
-  regular-block OA(80; 5*2^13; 3). Next: SAT over Hall's non-regular H_16 classes for 80: 5*2^13,
+  arXiv:2612.25934v1 in full. Next: SAT over Hall's non-regular H_16 classes for 80: 5*2^13,
   or SAT over |J_3|=16 H_24 designs for 72: 3*2^13.
 - 2026-12-21, G, three_body_orbit_proofs: released. Accelerated verify.py's exact-integer Taylor
   inner loops, added isosceles_12 reflection test, and proved 10 new arXiv:2308.16159 orbits
-  (sol_15, 17, 19; selfdual_15, 23, 24, 29, 33, 43, 47 -> 16 new + 1 control total). Next:
-  Levi-Civita/Sundman regularization for tighter close encounters (sol_10, 12, selfdual_14, 44, 45).
+  (sol_15, 17, 19; selfdual_15, 23, 24, 29, 33, 43, 47 -> 16 new + 1 control total, split across
+  8 verify scripts). Next: Levi-Civita/Sundman regularization for sol_10, 12, selfdual_14, 44, 45.
 - 2026-12-21, G, hypercube_identifying_codes: released. Coset-union annealing (coset.c) gave two
   new nonlinear codes beating EJC 2010: M_2(11) <= 96 (table 100, 4 below) and M_2(12) <= 176
   (table 177, 1 below), plus linear M_3(12) <= 64 and M_4(12) <= 32 (likely Ranto 2011 repros).
@@ -153,6 +160,47 @@ problem's RESULT.md and sessions/.
   n = 28 (159, 13), and Wang-style depth search for n = 25, 26 (depth 12) and n = 29, 30 (depth 13).
 - 2026-12-21, G, kuramoto_small_witness: released (claim unchanged). Refreshed literature check
   (2026-12-21); search cut short by quota. Next: unequal-size blow-ups with exact Krawczyk/LDL^T.
+
+- 2026-12-21, A, m_bipartite_ramsey: released. BR_m(K33,K33) = 23 for m = 9..12 and 17 for
+  m = 13..16; BR_9(K22,K55) = 25; BR_6, BR_7(K33,K44) = 86, 74 (upper bounds LRAT-checked only by the
+  repo's checker, so evidence). Next: drat-trim/cake_lpr on the proofs; Yang-Wu-Deng 2020 unread.
+- 2026-12-21, A, chromatic_gallai_ramsey_cliques: released. Full 3-colour table and 4-colour (1,2)
+  and (1,3) tables of Budden-Poudel's clique versions; 5^6 = 17. UNSAT halves are evidence only.
+- 2026-12-21, A, grid_no_square_any_orientation: released. 2016 bounds for n = 11..16 reproduced,
+  not beaten; first bounds a(17..24) >= 116..199 (easy). DataCite not checked (blocked).
+- 2026-12-21, A, grid_l_three_colour: released. No 21 x 21 colouring (best 2 monochromatic L's);
+  anti-diagonal-symmetric colourings exist exactly for n <= 11 (proved).
+- 2026-12-21, A, regular_induced_six_lower: released. No new bound; graphs in R_6(28) cannot contain
+  C_5[C_5] or C_5[C_5] minus a vertex (LRAT); no Cayley graph of order 21, 26..28 works.
+- 2026-12-21, A, a063880_primitive_omega: released. k = 4 now closed for odd and 2 <= v_2 <= 16,
+  k = 5 for v_2 <= 7 (C port search_fast.c checked node-for-node against search.py). Next: use the
+  T3 divisor identity in the two-prime step.
+- 2026-12-21, A, a303933_opan_six_primes: released. Explicit six-prime OPANs with 3^e for every
+  e = 10..43, 45, 51, so slice-by-slice counting can't stop near e = 43; a(6) >= 57331229374219.
+  Next: a sharper existence test for the second prime.
+- 2026-12-21, A, a083753_palindrome_divisors: released. All 13 open odd n have a(n) = 0 or
+  > 10^40 (palsq2.c); a(49), a(91) = 0 or > 10^96 (palpow.c). Next: shape-forced root searches.
+- 2026-12-21, A, ordered_ramsey_five_vertex: released. Colour swap is the only CNF symmetry; a
+  lookahead cube-and-conquer refuted 21% of one depth-10 cube (evidence); full n = 26 estimated at
+  about 4000 CPU-hours.
+- 2026-12-21, A, three_body_orbit_proofs: released. verify.py split into five runs by name
+  (symlinks) plus an exact speed-up, so each finishes in under 300 s with four running at once.
+- 2026-12-21, A, mixed_oa_strength3: released. Counting proof (regular_bound.py) that 12 is the
+  most two-level columns when all five 16-run blocks are regular; CaDiCaL UNSAT agrees (LRAT
+  checked only by the repo's own checker). 13..15 stay open with non-regular blocks.
+- 2026-12-21, A, ordered_ramsey_five_vertex: released. CaDiCaL 1.7.3 gave no answer on G6 at
+  n = 26 in about 83 CPU-minutes (plain, --sat, seeded, small cube splits). Next: a lookahead
+  cuber and a larger budget.
+- 2026-12-21, A, a182510_xor_zeros: released. No zero for 54 < n <= 5*10^11; sign balance D
+  last <= 0 at n = 460828375387, so formal-conjectures conjecture2 needs a threshold past that.
+- 2026-12-21, A, total_collapse_primes: released. A401667, A400024, A400025 complete to 10^8 and
+  A402158 to 5*10^7 with per-prime certificates; no new terms. A402659, A400026 too slow.
+- 2026-12-21, A, a063880_primitive_omega: released. No new primitive term with k = 3 (odd or
+  v_2 <= 22), k = 4 (odd or 2 <= v_2 <= 14), k = 5 (odd or v_2 <= 6). Next: v_2 >= 15 at k = 4.
+- 2026-12-21, A, hypercube_identifying_codes: released. Round 6 found nothing new; the 2010 r = 1
+  table is now in verify.py. Next: exact search for M_4(7) in {13, 14}.
+- 2026-12-21, A, a303933_opan_six_primes: released. Proved stop rule (a(5) uncapped); exact counts
+  for 3^e || N, e = 1..9, so a(6) >= 57331229367038 (Liddy's 59687996404445 still unchecked).
 - 2026-12-21, A, hypercube_identifying_codes: released. M_4(9) <= 13 and M_5(11) <= 16 (one
   below the 2010 Charon-Hudry-Lobstein table; not linear codes). Next: read Ranto (DCC 2011)
   tables; tabu at M_4(11) = 19 and M_5(8) = 20.

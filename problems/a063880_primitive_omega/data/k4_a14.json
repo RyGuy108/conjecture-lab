@@ -1,0 +1,14 @@
+{
+ "k": 4,
+ "target": "2",
+ "two_exponents": [
+  14
+ ],
+ "odd": false,
+ "solutions": [],
+ "nodes": 49515538,
+ "leaf_tests": 0,
+ "refinements": 20146029,
+ "max_prime_tested": 14387237773807,
+ "seconds": 679
+}

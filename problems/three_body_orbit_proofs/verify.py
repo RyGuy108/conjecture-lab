@@ -1,11 +1,19 @@
 """Re-check existence proofs for equal-mass planar three-body free-fall periodic orbits.
 
 Run from the repo root:
-    uv run python problems/three_body_orbit_proofs/verify.py            # the recorded result
-    uv run python problems/three_body_orbit_proofs/verify.py PATH       # another input, e.g. a control
+    uv run python problems/three_body_orbit_proofs/verify.py            # part of the recorded result
+    uv run python problems/three_body_orbit_proofs/verify.py PATH       # every orbit of PATH, e.g. a control
     uv run python problems/three_body_orbit_proofs/verify.py PATH NAME  # one orbit of PATH only
 
 Exit 0 only if every orbit in the input is certified.
+
+The recorded result (result.json) is checked in parts so that each run stays well inside the
+per-run time limit of `conjecture-lab check`: verify_selfdual_4.py, verify_selfdual_5.py,
+verify_selfdual_6.py and verify_selfdual_7.py are symbolic links to this file, and a run
+with no arguments checks, in one process, the orbits that PARTS assigns to the name it was
+run under. Each such run first checks that PARTS splits the recorded orbits exactly (every
+orbit in one part, every part script present), so together the five runs re-check every
+orbit. `verify.py result.json` re-checks all of them in one run (one process per orbit).
 
 What is proved for each orbit (Agekyan-Anosova coordinates, G = 1, unit masses, bodies 2 and
 3 at rest at (-1/2, 0) and (1/2, 0), body 1 at rest at (x, y)): there are (x*, y*, T*) with
@@ -64,6 +72,17 @@ from math import isqrt
 from pathlib import Path
 
 RECORDED = Path(__file__).with_name("result.json")
+# Which recorded orbits a run with no arguments checks, by the script name it runs under.
+PARTS = {
+    "verify.py": ("selfdual_1", "table1_ic2", "table1_ic4"),
+    "verify_selfdual_4.py": ("selfdual_4",),
+    "verify_selfdual_5.py": ("selfdual_5",),
+    "verify_selfdual_6.py": ("selfdual_6",),
+    "verify_selfdual_7.py": ("selfdual_7",),
+    "verify_sol_15_19.py": ("sol_15", "sol_17", "sol_19"),
+    "verify_selfdual_15_29.py": ("selfdual_15", "selfdual_23", "selfdual_24", "selfdual_29"),
+    "verify_selfdual_33_47.py": ("selfdual_33", "selfdual_43", "selfdual_47"),
+}
 
 # ---------------------------------------------------------------------------------------
 # Fixed-point interval arithmetic. A number is an int n meaning n * 2^-P; an interval is a
@@ -301,6 +320,79 @@ def mul_int(a, k: int):
     return (a[1] * k, a[0] * k)
 
 
+def dot(xs, ys):
+    """sum_i mul(xs[i], ys[i]): each product rounded outward exactly as mul does, then added.
+
+    The same integers as folding add(acc, mul(x, y)) from ZERO, without a call per term. The
+    sign cases are split further than in mul, but each case gives the exact minimum and
+    maximum of the four endpoint products, as mul does.
+    """
+    p = P
+    lo = 0
+    hi = 0
+    for (a0, a1), (b0, b1) in zip(xs, ys):
+        if a0 >= 0:
+            if b0 >= 0:
+                pl, ph = a0 * b0, a1 * b1
+            elif b1 <= 0:
+                pl, ph = a1 * b0, a0 * b1
+            else:
+                pl, ph = a1 * b0, a1 * b1
+        elif a1 <= 0:
+            if b1 <= 0:
+                pl, ph = a1 * b1, a0 * b0
+            elif b0 >= 0:
+                pl, ph = a0 * b1, a1 * b0
+            else:
+                pl, ph = a0 * b1, a0 * b0
+        elif b0 >= 0:
+            pl, ph = a0 * b1, a1 * b1
+        elif b1 <= 0:
+            pl, ph = a1 * b0, a0 * b0
+        else:
+            pl, ph = min(a0 * b1, a1 * b0), max(a0 * b0, a1 * b1)
+        lo += pl >> p
+        hi -= (-ph) >> p
+    return (lo, hi)
+
+
+def dot_w(xs, ys, ws):
+    """sum_i mul_int(mul(xs[i], ys[i]), ws[i]), each term rounded exactly as those do."""
+    p = P
+    lo = 0
+    hi = 0
+    for (a0, a1), (b0, b1), w in zip(xs, ys, ws):
+        if a0 >= 0:
+            if b0 >= 0:
+                pl, ph = a0 * b0, a1 * b1
+            elif b1 <= 0:
+                pl, ph = a1 * b0, a0 * b1
+            else:
+                pl, ph = a1 * b0, a1 * b1
+        elif a1 <= 0:
+            if b1 <= 0:
+                pl, ph = a1 * b1, a0 * b0
+            elif b0 >= 0:
+                pl, ph = a0 * b1, a1 * b0
+            else:
+                pl, ph = a0 * b1, a0 * b0
+        elif b0 >= 0:
+            pl, ph = a0 * b1, a1 * b1
+        elif b1 <= 0:
+            pl, ph = a1 * b0, a0 * b0
+        else:
+            pl, ph = min(a0 * b1, a1 * b0), max(a0 * b0, a1 * b1)
+        rl = pl >> p
+        rh = -((-ph) >> p)
+        if w >= 0:
+            lo += rl * w
+            hi += rh * w
+        else:
+            lo += rh * w
+            hi += rl * w
+    return (lo, hi)
+
+
 def div_int(a, d: int):
     """a / d for an int d > 0."""
     return (a[0] // d, cdiv(a[1], d))
@@ -342,28 +434,13 @@ ZERO = (0, 0)
 
 
 def matvec(M, v):
-    out = []
-    for row in M:
-        acc = ZERO
-        for a, b in zip(row, v):
-            acc = add(acc, mul(a, b))
-        out.append(acc)
-    return out
+    return [dot(row, v) for row in M]
 
 
 def matmul(A, B):
     m = len(B)
-    p = len(B[0])
-    out = []
-    for row in A:
-        orow = []
-        for j in range(p):
-            acc = ZERO
-            for k in range(m):
-                acc = add(acc, mul(row[k], B[k][j]))
-            orow.append(acc)
-        out.append(orow)
-    return out
+    cols = [[B[k][j] for k in range(m)] for j in range(len(B[0]))]
+    return [[dot(row[:m], col) for col in cols] for row in A]
 
 
 # ---------------------------------------------------------------------------------------
@@ -1077,6 +1154,21 @@ def _run_one(orb) -> tuple[str, bool, str]:
     )
 
 
+def _part(orbits: list, script: str) -> list:
+    """The recorded orbits that a run with no arguments under the name `script` checks."""
+    if script not in PARTS:
+        raise ValueError(f"{script} is not a part script")
+    names = [o.get("name") if isinstance(o, dict) else None for o in orbits]
+    assigned = [n for part in PARTS.values() for n in part]
+    if len(set(names)) != len(names) or sorted(assigned) != sorted(names):
+        raise ValueError("PARTS does not split the recorded orbits exactly")
+    here = Path(__file__).parent
+    missing = [s for s in PARTS if not here.joinpath(s).is_file()]
+    if missing:
+        raise ValueError(f"part scripts missing: {', '.join(missing)}")
+    return [o for o in orbits if o["name"] in PARTS[script]]
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     path = Path(args[0]) if args else RECORDED
@@ -1090,11 +1182,18 @@ def main(argv: list[str] | None = None) -> int:
     if not isinstance(orbits, list) or not orbits:
         print("verify.py: no orbits", file=sys.stderr)
         return 1
-    todo = [o for o in orbits if not only or (isinstance(o, dict) and o.get("name") == only)]
+    if args:
+        todo = [o for o in orbits if not only or (isinstance(o, dict) and o.get("name") == only)]
+    else:
+        try:
+            todo = _part(orbits, Path(__file__).name)
+        except ValueError as exc:
+            print(f"verify.py: {exc}", file=sys.stderr)
+            return 1
     if not todo:
         print("verify.py: no such orbit", file=sys.stderr)
         return 1
-    workers = min(len(todo), os.cpu_count() or 1)
+    workers = min(len(todo), os.cpu_count() or 1) if args else 1
     if workers > 1:
         with ProcessPoolExecutor(max_workers=workers) as pool:
             results = list(pool.map(_run_one, todo))

@@ -140,5 +140,143 @@
    "estimate_li": "5.137e13 (float, not a result)"
   }
  },
- "a6_lower_bound": 25643213398758
+ "a6_lower_bound": 25643213405939,
+ "uncapped": {
+  "3": {
+   "count": 8,
+   "caphit": 0,
+   "exist_unknown": 0,
+   "exist_calls": 15
+  },
+  "4": {
+   "count": 576,
+   "caphit": 0,
+   "exist_unknown": 0,
+   "exist_calls": 750
+  },
+  "5": {
+   "count": 3913172,
+   "caphit": 0,
+   "exist_unknown": 0,
+   "exist_calls": 259892
+  }
+ },
+ "six_prime_by_v3": {
+  "1": {
+   "table_part": 22110180,
+   "pi_part": 0,
+   "count": 22110180,
+   "big_intervals": 0,
+   "caphit": 0,
+   "exist_unknown": 0
+  },
+  "2": {
+   "table_part": 2619729404,
+   "pi_part": 2019405152,
+   "count": 4639134556,
+   "big_intervals": 45,
+   "caphit": 0,
+   "exist_unknown": 8
+  },
+  "3": {
+   "table_part": 12638936312,
+   "pi_part": 11792498209,
+   "count": 24431434521,
+   "big_intervals": 343,
+   "caphit": 0,
+   "exist_unknown": 142
+  },
+  "4": {
+   "table_part": 3313849581,
+   "pi_part": 715208430,
+   "count": 4029058011,
+   "big_intervals": 3,
+   "caphit": 0,
+   "exist_unknown": 0
+  },
+  "5": {
+   "table_part": 26417893388,
+   "pi_part": 58478775275,
+   "count": 84896668663,
+   "big_intervals": 509,
+   "caphit": 0,
+   "exist_unknown": 152
+  },
+  "6": {
+   "table_part": 196160016044,
+   "pi_part": 266938120562,
+   "count": 463098136606,
+   "big_intervals": 1385,
+   "caphit": 0,
+   "exist_unknown": 294
+  },
+  "7": {
+   "table_part": 16835701274459,
+   "pi_part": 33732904694883,
+   "count": 50568605969342,
+   "big_intervals": 36377,
+   "caphit": 0,
+   "exist_unknown": 1132
+  },
+  "8": {
+   "table_part": 431146785879,
+   "pi_part": 5262315625398,
+   "count": 5693462411277,
+   "big_intervals": 6279,
+   "caphit": 0,
+   "exist_unknown": 2682
+  },
+  "9": {
+   "table_part": 158011462724,
+   "pi_part": 330032981158,
+   "count": 488044443882,
+   "big_intervals": 1542,
+   "caphit": 0,
+   "exist_unknown": 613
+  }
+ },
+ "six_prime_v3_at_most_9": 57331229367038,
+ "explicit_v3_witnesses": {
+  "count": 7181,
+  "max_v3": 51,
+  "count_by_v3": {
+   "10": 404,
+   "11": 440,
+   "12": 492,
+   "13": 612,
+   "14": 621,
+   "15": 552,
+   "16": 514,
+   "17": 386,
+   "18": 331,
+   "19": 264,
+   "20": 217,
+   "21": 253,
+   "22": 232,
+   "23": 234,
+   "24": 208,
+   "25": 166,
+   "26": 192,
+   "27": 205,
+   "28": 207,
+   "29": 180,
+   "30": 166,
+   "31": 112,
+   "32": 59,
+   "33": 29,
+   "34": 13,
+   "35": 12,
+   "36": 7,
+   "37": 7,
+   "38": 9,
+   "39": 11,
+   "40": 18,
+   "41": 13,
+   "42": 8,
+   "43": 5,
+   "45": 1,
+   "51": 1
+  },
+  "beyond_counted_slices": 7181
+ }
 }

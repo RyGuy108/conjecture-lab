@@ -89,6 +89,43 @@ def test_c_programs_match_python() -> None:
         assert small == [x * x for x in range(1, 31623) if verify.is_pal(x * x)]
 
 
+def test_palsq2_and_palpow_match_python() -> None:
+    if shutil.which("gcc") is None:
+        return
+    with tempfile.TemporaryDirectory() as t:
+        exe = search.build(Path(t))
+        # palsq2 (both-ends search) against a plain root scan, 1..14 digits
+        out = subprocess.run([str(exe["palsq2"]), "1", "14"], capture_output=True, text=True, check=True).stdout
+        got = sorted(int(w[3]) for w in (x.split() for x in out.split("\n")) if w and w[0] == "sq")
+        assert got == [x * x for x in range(1, 10**7) if verify.is_pal(x * x)]
+        # palsq2 against palsq's recorded list for 15..24 digits
+        out = subprocess.run([str(exe["palsq2"]), "15", "24"], capture_output=True, text=True, check=True).stdout
+        got = sorted(int(w[3]) for w in (x.split() for x in out.split("\n")) if w and w[0] == "sq")
+        rec = sorted(L_x_P[2] for L_x_P in verify.read_squares()[0] if 15 <= L_x_P[0] <= 24)
+        assert got == rec
+        # palsq2's exact test above 2^128 (self-test mode): palindromic squares with sparse roots
+        xs = [10**20 + 1, 10**20 + 10**10 + 1, 2 * 10**20 + 2, 10**21 + 10**7 + 1, 10**21 + 10**7 + 2]
+        r = subprocess.run([str(exe["palsq2"]), "-"], input="\n".join(map(str, xs)) + "\n",
+                           capture_output=True, text=True, check=True)
+        flags = [int(w.split()[2]) for w in r.stderr.strip().split("\n")]
+        assert flags == [int(verify.is_pal(x * x)) for x in xs]
+        # palpow against a plain root scan for k = 3..6
+        for k in (3, 4, 5, 6):
+            lmax = 4 * k
+            out = subprocess.run([str(exe["palpow"]), str(k), "1", str(lmax)], capture_output=True, text=True, check=True).stdout
+            got = sorted(int(w[3]) for w in (x.split() for x in out.split("\n")) if w and w[0] == "pow")
+            want = [x for x in range(1, 10**4 + 2) if len(str(x**k)) <= lmax and verify.is_pal(x**k)]
+            assert got == want, k
+
+
+def test_recorded_squares_agree_with_a002779_bfile_counts() -> None:
+    # cumulative positions in the A002779 b-file (index 1 is 0), read 2026-12-21: the last term
+    # with 32, 33, 35, 37 digits is at 486, 639, 738, 950; 34 digits: 640; 36: 739..741
+    sq, done = verify.read_squares()
+    cum = {L: 1 + sum(1 for M, _, _ in sq if M <= L) for L in done}
+    assert (cum[32], cum[33], cum[34], cum[35], cum[36], cum[37], cum[38]) == (486, 639, 640, 738, 741, 950, 950)
+
+
 def test_verify_accepts_recorded_result() -> None:
     assert verify.main([]) == 0
 

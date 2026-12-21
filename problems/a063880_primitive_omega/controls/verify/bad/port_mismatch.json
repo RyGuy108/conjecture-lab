@@ -1,0 +1,138 @@
+{
+ "claim": {
+  "k4_two_exponent_max": 15
+ },
+ "rerun": [
+  {
+   "k": 2,
+   "odd": true,
+   "two_exponents": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "solutions": [
+    {
+     "2": 2,
+     "3": 3
+    }
+   ]
+  }
+ ],
+ "large_runs": [
+  {
+   "k": 4,
+   "odd": true,
+   "two_exponents": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "solutions": [],
+   "nodes": 2917050,
+   "leaf_tests": 0,
+   "refinements": 0,
+   "max_prime_tested": 0
+  },
+  {
+   "k": 4,
+   "odd": false,
+   "two_exponents": [
+    12
+   ],
+   "solutions": [],
+   "nodes": 4846593,
+   "leaf_tests": 0,
+   "refinements": 1748719,
+   "max_prime_tested": 27026605491577
+  },
+  {
+   "k": 4,
+   "odd": false,
+   "two_exponents": [
+    13
+   ],
+   "solutions": [],
+   "nodes": 15337375,
+   "leaf_tests": 0,
+   "refinements": 6284525,
+   "max_prime_tested": 1457551169881
+  },
+  {
+   "k": 4,
+   "odd": false,
+   "two_exponents": [
+    14
+   ],
+   "solutions": [],
+   "nodes": 49515538,
+   "leaf_tests": 0,
+   "refinements": 20146029,
+   "max_prime_tested": 14387237773807
+  },
+  {
+   "k": 4,
+   "odd": false,
+   "two_exponents": [
+    15
+   ],
+   "solutions": [],
+   "nodes": 229683739,
+   "leaf_tests": 0,
+   "refinements": 94472832,
+   "max_prime_tested": 1210214510531461,
+   "program": "search_fast.c"
+  }
+ ],
+ "port_check": [
+  {
+   "k": 4,
+   "odd": false,
+   "two_exponents": [
+    12
+   ],
+   "solutions": [],
+   "nodes": 4846593,
+   "leaf_tests": 0,
+   "refinements": 1748719,
+   "max_prime_tested": 27026605491577
+  },
+  {
+   "k": 4,
+   "odd": false,
+   "two_exponents": [
+    13
+   ],
+   "solutions": [],
+   "nodes": 15337376,
+   "leaf_tests": 0,
+   "refinements": 6284525,
+   "max_prime_tested": 1457551169881
+  },
+  {
+   "k": 4,
+   "odd": false,
+   "two_exponents": [
+    14
+   ],
+   "solutions": [],
+   "nodes": 49515538,
+   "leaf_tests": 0,
+   "refinements": 20146029,
+   "max_prime_tested": 14387237773807
+  }
+ ]
+}

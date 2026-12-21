@@ -1,0 +1,40 @@
+{
+ "claim": {
+  "k4_two_exponent_max": 2
+ },
+ "rerun": [
+  {
+   "k": 4,
+   "odd": false,
+   "two_exponents": [
+    5
+   ],
+   "target": "69490965330423/30059476092844",
+   "planted": {
+    "2": 5,
+    "11": 2,
+    "17": 4,
+    "23": 5
+   },
+   "solutions": [
+    {
+     "2": 5,
+     "11": 2,
+     "17": 4,
+     "23": 5
+    }
+   ]
+  }
+ ],
+ "large_runs": [
+  {
+   "k": 4,
+   "odd": true,
+   "two_exponents": [
+    2
+   ],
+   "solutions": [],
+   "nodes": 33
+  }
+ ]
+}

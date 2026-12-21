@@ -1,0 +1,29 @@
+{
+ "witnesses": [
+  {
+   "n": 9,
+   "claim_size": 42,
+   "rows": [
+    "XX.XXX.XX",
+    "..XX..XX.",
+    "..X..XX.X",
+    "X.X...X.X",
+    "X......XX",
+    ".XX....X.",
+    "X...X.XXX",
+    "X.X.XX..X",
+    "XXXX.XXX."
+   ]
+  },
+  {
+   "n": 4,
+   "claim_size": 4,
+   "rows": [
+    ".X..",
+    "...X",
+    "X...",
+    "..X."
+   ]
+  }
+ ]
+}

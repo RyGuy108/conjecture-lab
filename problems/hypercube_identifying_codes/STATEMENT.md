@@ -13,7 +13,8 @@ words). C is *r-identifying* if the sets I_r(C; x) = B_r(x) ∩ C, for x in F^n,
 nonempty and pairwise distinct (x ≠ y implies I_r(C; x) ≠ I_r(C; y)). Such codes exist exactly
 when r < n (B_r(x) = F^n for r >= n). M_r(n) is the least size of an r-identifying code in F^n.
 
-The targets are the cells 2 <= r <= 5, r + 1 <= n <= 11. An upper bound M_r(n) <= K is proved
+The targets are the cells 2 <= r <= 5, r + 1 <= n <= 11, and (added in the second session)
+r = 1, 8 <= n <= 10. An upper bound M_r(n) <= K is proved
 by an explicit r-identifying code of K words, checked by going through all 2^n words. Words
 are written as integers 0 <= w < 2^n (bit i of w is coordinate i; coordinate order does not
 matter, since permuting coordinates preserves identification).
@@ -78,6 +79,40 @@ show D_{2p+1}(n+1) = M_{2p+1}(n), so every bound for odd r here is also a bound 
       Table 1 still cites EJC 2010), clawRxiv 2603.00076 (2026, boundary non-monotonicity at
       n <= 5 only), and leapsinbounds.org / zerothesis.com (no binary hypercube M_r(n), r >= 2
       records found).
+  - **Round 6 recheck (2026-12-21, second session):**
+    - Springer page of Ranto, DCC 60 (2011) (tinyfish fetch): abstract and reference list only
+      (paywalled); alphaXiv has no copy; api.semanticscholar.org is not reachable from this
+      environment; the Turku coding-theory group's publication list
+      (math.utu.fi/projects/fundim/ct/pub.html) lists the paper without a preprint link. **Full
+      text still not read.**
+    - HAL copy of the 2020 chapter (hal.science/hal-02916929v1/document): served an Anubis bot
+      check again; not worked.
+    - Exoo-Junnila-Laihonen-Ranto, EJC 31 (2010) 813-827 (ScienceDirect open archive, opened in
+      a browser): its sections are lower bounds for (r, <= 1)- and (r, <= l)-identifying codes,
+      and constructions only for (r, <= 2)-codes; its one table (Table 1) is of lower bounds for
+      r = 2, 3. No upper bound on M_r(n) for l = 1.
+    - Exoo-Laihonen-Ranto, DAM 156 (2008) 2250-2263 (ScienceDirect, abstract): a new lower bound
+      for r >= 2, M_1(6) = 19 by computer, asymptotics and direct sums for (r, <= l)-codes; no
+      small upper bounds for r >= 2 per the abstract.
+    - Exoo-Junnila-Laihonen-Ranto, AAM 42 (2009) 277-289 (ScienceDirect, abstract): product
+      bounds such as M_{1+r}(n+m) <= 4 M_1(m) M_r(n), M_1(n+1) <= (2 + eps_n) M_1(n), and
+      constructions of "the best known 1-identifying codes of certain lengths".
+    - Charon-Cohen-Hudry-Lobstein, EJC 31 (2010), **Table 1 (r = 1)**, re-read on
+      ScienceDirect in a browser, with the 112-word code printed in its Section 3.1.
+    - Hudry-Junnila-Lobstein survey (arXiv:2402.08264v3, Section 3.3, read with alphaXiv): "For
+      n >= 8, the smallest cardinalities of 1-IdCs remain unknown: the best known lower bounds
+      follow by Theorem 3.6 and the best constructions have been given in [EJC 2010]"; for
+      r >= 2 "the best known constructions are mainly due to [EJC 2010], although progress has
+      also been made in [AAM 2009] and [DAM 2008]". It cites no newer table; for
+      (r, <= l)-codes it names Dhanalakshmi-Durairajan (2019) for "incremental improvements".
+    - Dhanalakshmi-Durairajan, Indian J. Pure Appl. Math. 50 (2019) 531-547, **full text**
+      (insa.nic.in PDF): improves only M_5(23) (to 5230) and (2, <= l)-codes for l >= 6 at
+      n >= 20; nothing for n <= 12.
+    - Shinde-Mane, arXiv:2603.19031 (2026, read with alphaXiv): quotes Ranto 2011 only as
+      "further investigations into binary r-identifying codes"; no values.
+    - OpenAlex search_works "identifying codes binary hypercube upper bound construction",
+      2011 onward: Dhanalakshmi-Durairajan (DMAA 2019), Herva-Laihonen-Lehtila (local codes,
+      2024), an open-packing paper (2026); nothing new on M_r(n).
 - **Sources (opened 2026-12-21 unless stated):**
   - I. Charon, G. Cohen, O. Hudry, A. Lobstein, "New identifying codes in the binary Hamming
     space", Eur. J. Combin. 31 (2010) 491-501, doi:10.1016/j.ejc.2009.03.032. Full HTML text
@@ -117,7 +152,12 @@ show D_{2p+1}(n+1) = M_{2p+1}(n), so every bound for odd r here is also a bound 
   - Not opened: Exoo-Laihonen-Ranto, DAM 156 (2008) 2250-2263 and IEEE IT 53 (2007) (r = 1, 2;
     the EJC 2010 Table 2 already lists their r = 2 values as "previous"); Exoo-Junnila-
     Laihonen-Ranto, EJC 31 (2010) 813-827 (lower bounds and (r, <= 2)-codes per its abstract).
-- **What is known:** EJC 2010 Tables 2-5 (upper bounds; lower bounds in parentheses):
+- **What is known:** EJC 2010 Table 1 (r = 1; lower bound from Karpovsky-Chakrabarty-Levitin
+  Th. 3 / Blass-Honkala-Litsyn, upper bound new in 2010 unless marked; previous bound in
+  brackets): M_1(8) in [56, 61] (62), M_1(9) in [101, 112] (114), M_1(10) in [183, 208] (214),
+  M_1(11) in [337, 352] (no new value; 352 from Exoo-Laihonen-Ranto, IEEE IT 2007),
+  M_1(12) in [623, 684] (696). The 2024 survey still names these 2010 codes as the best known.
+  EJC 2010 Tables 2-5 (upper bounds; lower bounds in parentheses):
 
   | n | r = 2 | r = 3 | r = 4 | r = 5 |
   |---|---|---|---|---|
@@ -135,6 +175,8 @@ show D_{2p+1}(n+1) = M_{2p+1}(n), so every bound for odd r here is also a bound 
   2^k-word linear code beats it, and this problem checks exactly which cells those could be.
   This problem adds explicit codes for every cell (reproductions of the table where not
   better) and, where a code beats both the 2010 table and every linear code, an improved bound.
+  The second-session recheck (2026-12-21) found no newer table for r = 1 or r >= 2 in the
+  sources it could open; the 2024 survey still cites the 2010 codes as the best known.
 
 ## Target screen
 

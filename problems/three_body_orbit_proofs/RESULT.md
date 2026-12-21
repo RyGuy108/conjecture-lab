@@ -50,9 +50,31 @@ below) was added on 2026-12-20 (extended with `isosceles_12` on 2026-12-21) and 
 
 ## How it was checked
 
-`uv run python problems/three_body_orbit_proofs/verify.py` re-runs every proof from the
-seeds and parameters in result.json (in parallel, one process per orbit; 2 to 5 minutes per
-orbit on one core of the 4-core machine used here). `search.py` chooses the parameters:
+`uv run python problems/three_body_orbit_proofs/verify.py problems/three_body_orbit_proofs/result.json`
+re-runs every proof from the seeds and parameters in result.json (in parallel, one process
+per orbit; under 1 to about 5 minutes per orbit on one core of the 4-core machine used here). CI runs
+the recorded result in five parts, each in one process, so that every run stays well inside
+`conjecture-lab check`'s 600 s limit per run when four runs share the runner:
+`verify.py` with no arguments checks selfdual_1, table1_ic2 and table1_ic4, and
+`verify_selfdual_4.py` ... `verify_selfdual_7.py` (symbolic links to verify.py, all listed in
+status.toml) check one orbit each, chosen by the name the script runs under (verify.py's
+PARTS). Each part run first checks that PARTS assigns every recorded orbit to exactly one
+part, and test_problem.py checks that status.toml lists every part. The part scripts' own
+controls (controls/verify_selfdual_*/) are copies of verify.py's cheap ones. Measured
+2026-12-21 with all 32 runs of this problem four at a time on the 4-core machine: verify.py
+282 s, verify_selfdual_5.py 284 s, verify_selfdual_6.py 187 s, verify_selfdual_4.py 163 s,
+verify_selfdual_7.py 141 s, every control under 130 s (wall time, about equal to CPU
+time); every good control accepted and every bad one rejected. (Until
+2026-12-21 a single run checked all seven orbits in parallel and timed out under CI load.
+The interval dot products in taylor, fundamental, matmul and matvec were then rewritten as
+one loop each, dot and dot_w, with the sign cases of each product split finer than in mul;
+each case still takes the exact minimum and maximum of the endpoint products and rounds
+each product as mul does, so the integers are exactly those of the old per-term mul and
+add. test_problem.py checks this on random intervals; separately, taylor, fundamental,
+matmul and matvec gave identical output to the old code on random inputs, and the whole
+proof of selfdual_1 gave the identical step count, distance bound and inclusion ratio.
+About 30% less CPU time.)
+`search.py` chooses the parameters:
 `uv run python problems/three_body_orbit_proofs/search.py selfdual_1 table1_ic2 table1_ic4 selfdual_5`
 (2026-12-18) and `... search.py selfdual_4`, `selfdual_6`, `selfdual_7` (2026-12-20, one
 seed per run so one core is used; the outputs were merged into result.json). Seeds in

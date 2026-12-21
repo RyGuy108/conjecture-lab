@@ -1,0 +1,21 @@
+20 150
+.XXX.XXXXXX....XX.XX
+X.X.X...X.X.X...X..X
+..X.XX....XX...X.X..
+......X.X...X....X.X
+X.....X.......X...XX
+.X.X...X....XXX....X
+XX.XXXX.X.....XX..X.
+.XX.X.X.......X....X
+XX.............XX.XX
+..X.............X..X
+XXXX...........X.XXX
+....X.X.....X.X....X
+..X.XX....XXX.X..XX.
+.XX.X......X..X....X
+X..XX.....XX..X...XX
+.XX........XX....X.X
+XX.....X.XXX.X..XX.X
+X...X..X..X......XX.
+.XXXXXX..X......XX..
+XX.X..XXXX..XX.X.XXX

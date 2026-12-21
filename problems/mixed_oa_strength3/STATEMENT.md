@@ -149,6 +149,18 @@ more two-level factors found elsewhere.
   this repo's 11 of 2026-12-17). Pang et al.'s "LP" label for 10 was already contradicted by
   the 11.
 
+### Literature recheck 2026-12-21 (session regular-sat-a13)
+
+- OpenAlex: works since 2026 citing Pang, Wang, Lin and Liu 2021 (W3213989527), newest first:
+  the same 11 works as in the recheck above (newest Stat. Probab. Lett. doi:10.1016/j.spl.2026.111062
+  and arXiv:2612.25934); no new one. OpenAlex keyword search "orthogonal arrays" strength 3
+  "regular" blocks nonexistence 80 runs five-level, since 2024: no results.
+- DataCite: the API (api.datacite.org) was not reachable from this session (proxy refused);
+  the morning's DataCite search is the latest.
+- Nothing found that proves a bound below 15 for OA(80; 5 · 2^a; 3), in general or for
+  regular blocks, or that gives an array with 13 two-level factors. arXiv:2612.25934 (nested
+  OAs) is still unread.
+
 ### Literature recheck 2026-12-21 (arXiv:2612.25934, 96/72/80 runs, and OA(96; 3 · 2^18; 3))
 
 - **arXiv:2612.25934v1** (X. Niu, J. Lei, Z. Tian, "New results on nested orthogonal arrays",

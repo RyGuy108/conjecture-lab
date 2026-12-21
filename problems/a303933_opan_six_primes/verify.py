@@ -16,14 +16,25 @@ Exit 0 only if every check passes:
    k=3 (cap 60), k=4 (cap 20), squarefree k=5 and k=6, and the Omega = 5, 6, 7 entries
    for k <= 5;
 5. the per-interval prime counts in data/ add up to the recorded pi parts, and every
-   interval of length <= 300000 is recounted with a deterministic Miller-Rabin test.
+   interval of length <= 300000 (round 5 files) or <= 1000 (the round 6 file of 46483
+   intervals) is recounted with a deterministic Miller-Rabin test;
+6. round 6, no exponent cap: a(3) and a(4) are recounted from scratch with this file's own
+   Python version of the stop rule (no cap; reaching the safety cap is a failure); the
+   recorded uncapped runs report no capped loop; the six-prime slices by the exponent of 3
+   add up (table part + pi part, slices to the total, the total to a6_lower_bound);
+7. round 8: every explicit six-prime N in data/witnesses_v3_ge10.txt.gz (3^e || N, e >= 10)
+   is re-tested against the definition with deterministic Miller-Rabin for its primes, the
+   recorded counts per e match, and a6_lower_bound = slice total + the witnesses with e
+   beyond the counted slices.
 Exact integer arithmetic only.
 """
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
+from fractions import Fraction
 import sys
 from pathlib import Path
 
@@ -147,6 +158,129 @@ def recount(k: int, ecap: int, omega_total: int | None, primes: list[int]) -> in
     return count
 
 
+# ---------------- uncapped recount with the stop rule ----------------
+
+def h_pow(p: int, e: int) -> Fraction:
+    return Fraction(sig_pow(p, e), p**e)
+
+
+def quo(a: Fraction, b: Fraction) -> Fraction:
+    """a divided by b for positive Fractions, without the / operator."""
+    return a * Fraction(b.denominator, b.numerator)
+
+
+def exists(m: int, qmin: int, lo: Fraction, up: Fraction, vb: Fraction, primes: list[int]) -> bool:
+    """Is there R = m prime powers, distinct primes > qmin, with lo < h(R) < up and
+    h(R/t) < vb for every prime t | R (R/t: exponent of t lowered by one)?
+    False only when certainly none; True when one exists or the prime list runs out."""
+    if up <= 1 or vb <= 1:
+        return False
+    if lo <= 1:
+        return True  # m huge primes: h(R) and every h(R/t) are just above 1
+    w = min(up, vb)
+    for idx, t in enumerate(primes):
+        if t <= qmin:
+            continue
+        if idx + m > len(primes):
+            return True  # out of primes: no conclusion
+        bound = Fraction(1)
+        for q in primes[idx : idx + m]:
+            bound *= Fraction(q, q - 1)
+        if bound <= lo:
+            return False  # h(R) < bound for every R whose least prime is >= t
+        if m == 1:
+            f = 1
+            while h_pow(t, f) <= lo:
+                f += 1
+            if h_pow(t, f) < up and h_pow(t, f - 1) < vb:
+                return True
+            continue
+        if Fraction(t + 1, t) >= w:
+            continue
+        f = 1
+        while True:
+            h1, h0 = h_pow(t, f), h_pow(t, f - 1)
+            if h1 >= up or h1 >= vb:
+                break
+            up2, vb2 = min(quo(vb, h0), quo(up, h1)), quo(vb, h1)
+            if f >= 2 and not exists(m - 1, t, lo * Fraction(t - 1, t), up2, vb2, primes):
+                break  # no exponent >= f of t can be completed
+            if exists(m - 1, t, quo(lo, h1), up2, vb2, primes):
+                return True
+            f += 1
+            if f > 400:
+                return True
+    return True
+
+
+def count_uncapped(k: int, primes: list[int], hard_cap: int = 400) -> int:
+    """Count odd primitive abundant N with k distinct primes and no exponent cap: every exponent
+    loop ends by abundance of the prefix or by the stop rule exists(...) = False (STATEMENT.md /
+    RESULT.md); reaching hard_cap is a failure, not a cap."""
+    count = 0
+
+    def is_opan_last(s, n, fac):
+        # every prefix divisor test is done by the caller; check N/p deficient for all p
+        for p, e in fac:
+            sd = s // sig_pow(p, e) * sig_pow(p, e - 1)
+            nd = n // p
+            if sd == 2 * nd:
+                raise Fail("perfect divisor met")
+            if sd > 2 * nd:
+                return False
+        return True
+
+    def rec(fac, s, n, start):
+        nonlocal count
+        r = k - len(fac)
+        if r == 1:
+            d = 2 * n - s
+            for t in primes[start:]:
+                if t * d >= 2 * n:
+                    return
+                f = 1
+                while True:  # least f with N abundant; exists because t/(t-1) > 2n/s
+                    a, b = s * sig_pow(t, f), 2 * n * t**f
+                    if a == b:
+                        raise Fail("perfect number met")
+                    if a > b:
+                        break
+                    f += 1
+                    if f > hard_cap:
+                        raise Fail("last exponent cap reached")
+                s2, n2 = s * sig_pow(t, f), n * t**f
+                if is_opan_last(s2, n2, fac + [(t, f)]):
+                    count += 1
+            raise Fail("prime list too short")
+        for idx in range(start, len(primes) - r):
+            p = primes[idx]
+            num, den = s, n
+            for q in primes[idx : idx + r]:
+                num *= q
+                den *= q - 1
+            if num <= 2 * den:
+                return
+            q_inf = Fraction(s * p, n * (p - 1))
+            e = 1
+            while True:
+                s2, n2 = s * sig_pow(p, e), n * p**e
+                if s2 == 2 * n2:
+                    raise Fail("perfect prefix")
+                if s2 > 2 * n2:
+                    break
+                if e >= 2 and not exists(r - 1, p, quo(Fraction(2), q_inf), Fraction(2 * n * p ** (e - 1), s * sig_pow(p, e - 1)),
+                                         Fraction(2 * n2, s2), primes):
+                    break
+                rec(fac + [(p, e)], s2, n2, idx + 1)
+                e += 1
+                if e > hard_cap:
+                    raise Fail("exponent cap reached")
+        raise Fail("prime list too short")
+
+    rec([], 1, 1, 0)
+    return count
+
+
 # ---------------- prime-count spot checks ----------------
 
 def is_prime(n: int) -> bool:
@@ -186,6 +320,88 @@ def check_counts_file(path: Path, expected_total: int) -> None:
         total += c
     need(total == expected_total, f"{path.name}: total {total} != recorded {expected_total}")
     need(lines[-1][-1] == f"count={expected_total}", f"{path.name}: TOTAL line mismatch")
+
+
+def check_v3_file(path: Path, slices: dict) -> None:
+    """Round 6 interval file: lines 'e lo hi count' for the slice 3^e || N."""
+    sums: dict[str, int] = {}
+    nums: dict[str, int] = {}
+    with gzip.open(path, "rt") as fh:
+        for ln in fh:
+            if not ln.strip():
+                continue
+            e, lo, hi, c = (int(x) for x in ln.split())
+            need(0 <= lo < hi and hi > 2**32 and 0 <= c <= hi - lo, f"{path.name}: bad interval")
+            if hi - lo <= 1000:
+                got = sum(1 for m in range(lo + 1, hi + 1) if (m & 1) and is_prime(m))
+                need(got == c, f"{path.name}: ({lo},{hi}] has {got} primes, recorded {c}")
+            sums[str(e)] = sums.get(str(e), 0) + c
+            nums[str(e)] = nums.get(str(e), 0) + 1
+    for e, sl in slices.items():
+        need(sl["pi_part"] == sums.get(e, 0), f"slice {e}: pi part differs from the data file")
+        need(sl["big_intervals"] == nums.get(e, 0), f"slice {e}: interval count differs from the data file")
+    need(set(sums) <= set(slices), "data file has an unrecorded slice")
+
+
+MR_SAFE = 3317044064679887385961981  # bases 2..41: deterministic below this
+
+
+def is_prime_41(n: int) -> bool:
+    """Deterministic Miller-Rabin with bases 2..41 (valid for n < MR_SAFE)."""
+    need(n < MR_SAFE, f"{n} is too large for the deterministic test")
+    if n < 2:
+        return False
+    bases = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41)
+    for p in bases:
+        if n % p == 0:
+            return n == p
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    for a in bases:
+        x = pow(a, d, n)
+        if x in (1, n - 1):
+            continue
+        for _ in range(s - 1):
+            x = x * x % n
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
+
+
+def check_witnesses(path: Path, rec: dict, last_slice: int) -> int:
+    """Round 8: explicit six-prime odd PAN with 3^e || N, e >= 10. Returns how many have
+    e > last_slice (these are not in any counted slice)."""
+    seen: set[tuple] = set()
+    prime_ok: dict[int, bool] = {}
+    by_e: dict[str, int] = {}
+    with gzip.open(path, "rt") as fh:
+        for ln in fh:
+            if not ln.strip():
+                continue
+            fac = []
+            for tok in ln.split():
+                b, x = tok.split("^")
+                fac.append((int(b), int(x)))
+            ps = [p for p, _ in fac]
+            need(len(fac) == 6 and ps == sorted(set(ps)) and ps[0] == 3, f"witness {ln.strip()}: not 3 < p2 < ... < p6")
+            need(all(x >= 1 for _, x in fac) and fac[0][1] >= 10, f"witness {ln.strip()}: exponent")
+            for p in ps:
+                if p not in prime_ok:
+                    prime_ok[p] = is_prime_41(p)
+                need(prime_ok[p], f"witness {ln.strip()}: composite base {p}")
+            need(is_opan(fac), f"witness {ln.strip()}: not primitive abundant")
+            key = tuple(fac)
+            need(key not in seen, f"witness {ln.strip()}: repeated")
+            seen.add(key)
+            by_e[str(fac[0][1])] = by_e.get(str(fac[0][1]), 0) + 1
+    need(len(seen) == rec["count"], "witness count differs from the record")
+    need(by_e == rec["count_by_v3"], "witness counts by e differ from the record")
+    need(max(int(e) for e in by_e) == rec["max_v3"], "largest witness exponent differs from the record")
+    return sum(c for e, c in by_e.items() if int(e) > last_slice)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -232,15 +448,38 @@ def main(argv: list[str] | None = None) -> int:
             need(lb["table_part"] + lb["capped_pi_part_2^34"] == lb["lower_bound"], f"lower bound {e} sum")
             need(lb["lower_bound"] >= prev, f"lower bound {e} below the previous count")
             prev = lb["lower_bound"]
-        need(r["a6_lower_bound"] == prev, "a6_lower_bound is not the largest lower bound")
+        unc = r["uncapped"]
+        need(set(unc) == {"3", "4", "5"}, "uncapped runs: k = 3, 4, 5 expected")
+        for k, u in unc.items():
+            need(u["count"] == a[k], f"uncapped k={k} differs from the published a({k})")
+            need(u["caphit"] == 0, f"uncapped k={k}: a loop reached the safety cap")
+        slices = r["six_prime_by_v3"]
+        need(sorted(int(e) for e in slices) == list(range(1, len(slices) + 1)) and len(slices) >= 9, "slices e = 1..n (n >= 9) expected")
+        tot = 0
+        for e, sl in slices.items():
+            need(sl["table_part"] + sl["pi_part"] == sl["count"], f"slice {e} parts")
+            need(sl["caphit"] == 0, f"slice {e}: a loop reached the safety cap")
+            tot += sl["count"]
+        need(slices["1"]["pi_part"] == 0 and slices["1"]["big_intervals"] == 0, "slice 1 has no intervals")
+        need(r["six_prime_v3_at_most_9"] == tot, "slices do not add up to the recorded total")
+        need(tot >= prev, "the slice total is below the capped lower bound")
+        need(tot < PUBLISHED["A303933_6_unverified_Liddy_2018"], "slice total above Liddy's value (would contradict it)")
+        wit = r["explicit_v3_witnesses"]
+        extra = check_witnesses(HERE.joinpath("data", "witnesses_v3_ge10.txt.gz"), wit, max(int(e) for e in slices))
+        need(wit["beyond_counted_slices"] == extra, "witnesses beyond the counted slices: count differs")
+        need(r["a6_lower_bound"] == max(prev, tot + extra), "a6_lower_bound is not the largest lower bound")
+        need(r["a6_lower_bound"] < PUBLISHED["A303933_6_unverified_Liddy_2018"], "lower bound above Liddy's value (would contradict it)")
 
         data = HERE.joinpath("data")
         check_counts_file(data.joinpath("pi_counts_k6_E4.txt"), cap["4"]["pi_part"])
         check_counts_file(data.joinpath("pi_counts_k6_E5.txt"), cap["5"]["pi_part"])
         check_counts_file(data.joinpath("pi_counts_k6_E6.txt"), cap["6"]["pi_part"])
         check_counts_file(data.joinpath("pi_counts_k7_Omega8.txt"), kp["pi_part"])
+        check_v3_file(data.joinpath("pi_counts_k6_v3_2to9.txt.gz"), slices)
 
         primes = odd_primes(40000)
+        need(count_uncapped(3, primes) == a["3"], "uncapped recount a(3)")
+        need(count_uncapped(4, primes) == a["4"], "uncapped recount a(4)")
         need(recount(3, 60, None, primes) == a["3"], "recount a(3)")
         need(recount(4, 20, None, primes) == a["4"], "recount a(4) with cap 20")
         need(recount(5, 1, None, primes) == r["squarefree"]["5"], "recount squarefree k=5")

@@ -4,6 +4,105 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+Partial. a(6) is still not settled. Round 8 (session `2026-12-21-v3-slices-10-up`) adds:
+
+- **The exponent of 3 goes well past 38, so the slices do not end near e = 43.** An explicit
+  six-prime odd PAN with 3^51 exactly dividing it:
+
+      N = 3^51 * 5^5 * 17^7 * 251 * 570407 * 3235871116301
+
+  (h(N) > 2, h(N/p) < 2 for each of its six primes, and 3^50 * 5^5 * ... is deficient; all
+  six bases prime by deterministic Miller-Rabin with bases 2..41, valid below 3.3e24). With
+  `witnesses.py`, 7181 such N with 3^e || N, e >= 10, are recorded in
+  `data/witnesses_v3_ge10.txt.gz`; they cover every e = 10..43 and also e = 45 and 51
+  (counts per e in result.json). Construction: if R is a product of five prime powers
+  (primes >= 5) with h(R) > 4/3 and h(R/t) < 4/3 for every prime t | R, then 3^e R with e the
+  least exponent making h(3^e) h(R) > 2 is primitive abundant (h(N/3) < 2 by minimality and
+  h(N/t) < (3/2)(4/3) = 2); R is built greedily so that h(R) lands just above 4/3, and every
+  N is then re-tested against the definition.
+- **Consequence for the stop rule.** By Lemma 1 (below), the five prime powers R of that N
+  are a witness of the window problem for the prime 3 at every E <= 51, so no stop test
+  based on Lemma 1 can end the loop over the exponent of 3 below E = 52. Round 6's "the test
+  gives up for e >= 43" is therefore not only a precision limit: up to E = 51 the correct
+  answer is "exists". Making the prime loops multi-precision would not, by itself, end the
+  slice sequence near 43, and the true end is unknown (at least 51).
+- **Lower bound** a(6) >= 57331229367038 + 7181 = **57331229374219** (the e = 1..9 slices of
+  round 6 plus the explicit N with e >= 10, which no counted slice contains). verify.py
+  re-checks every witness with its own code. This is a small step; its point is the
+  existence of large e, not the size of the bound.
+- **No new slice.** The slice e = 10 did not finish (see Dead ends): under 3^10 the loop
+  over the exponent of 5 runs past 5^43 without a stop (the test answers "exists" or gives
+  up), while the running count has not changed since 5^28. Each slice from e = 10 on costs
+  more than 20 CPU minutes here, and there are at least 42 of them.
+- **Comparison with Liddy:** still neither confirmed nor contradicted. Liddy's unverified
+  59687996404445 needs the N with 3^10 | N to contribute 2356767037407; what is shown here is
+  that this part is at least 7181 and spread over at least the exponents 10..43, 45, 51.
+  No estimate of the e >= 10 part is offered: the slices are far from monotone (e = 7 is 30
+  times e = 6), so extrapolating from e = 8, 9 would mean nothing. Liddy–Riedl list
+  3^38 5^28 17^16 257^8 65537^4 4294967291^2 as the largest six-prime OPAN (largest N);
+  the N above are smaller numbers (3^51 ... is about 10^57), so this is no contradiction
+  either.
+
+### Round 6 results (kept)
+
+Round 6 (session `2026-12-21-general-stop-rule`) added:
+
+- **A proved stop rule for every exponent loop** (`opan2.c`, proof below). The enumerator
+  now runs with no exponent cap: every loop ends by a proved stop or because the prefix is
+  abundant, and the run reports `caphit` (loops cut by the safety cap of 3000) and
+  `exist_unknown` (stop tests that gave up and answered "exists", which only lets a loop
+  run on). `caphit` is 0 in every run quoted here, so no count rests on a cap;
+  `exist_unknown` is 0 for k <= 5 and small but nonzero for k = 6 (per slice below).
+- **Proved reproductions** (known values, not new): with no cap at all, a(3) = 8,
+  a(4) = 576 and a(5) = 3913172 (5.4 s for a(5); 259892 stop tests, none unsure). The
+  a(5) value of Diciunas (2017, per OEIS) is now reproduced without any assumption on
+  exponents. verify.py re-derives a(3) and a(4) uncapped with its own Python version of
+  the rule. By-product: the stop test alone shows that no five-prime odd PAN has 3^25 | N
+  (`STOPSCAN`, below).
+- **New exact counts by the exponent of 3** (omega(N) = 6, 3^e exactly divides N, no cap on
+  any other exponent):
+
+  | e | table part (s <= 2^32) | pi part (s > 2^32) | count | intervals > 2^32 |
+  |---|---|---|---|---|
+  | 1 | 22110180 | 0 | 22110180 | 0 |
+  | 2 | 2619729404 | 2019405152 | 4639134556 | 45 |
+  | 3 | 12638936312 | 11792498209 | 24431434521 | 343 |
+  | 4 | 3313849581 | 715208430 | 4029058011 | 3 |
+  | 5 | 26417893388 | 58478775275 | 84896668663 | 509 |
+  | 6 | 196160016044 | 266938120562 | 463098136606 | 1385 |
+  | 7 | 16835701274459 | 33732904694883 | 50568605969342 | 36377 |
+  | 8 | 431146785879 | 5262315625398 | 5693462411277 | 6279 |
+  | 9 | 158011462724 | 330032981158 | 488044443882 | 1542 |
+  | 1..9 | 17666032057971 | 39665197309067 | **57331229367038** | 46483 |
+
+  Run statistics for the slices (recorded run): caphit = 0 in every slice; stop tests
+  that gave up (answered "exists", so the loop just ran on): 0, 8, 142, 0, 152, 294, 1132,
+  2682, 613 for e = 1..9, out of 220773594 stop tests; 219569868 five-prime prefixes;
+  largest exponents reached at prefix positions 2..5: 31, 22, 16, 10; 1402 CPU s.
+
+  Every six-prime odd PAN has 3 as its least prime (5/4 · 7/6 · ... · 19/18 < 2), so the
+  last row is the exact number of six-prime odd PAN with 3^10 not dividing N, and a new
+  lower bound **a(6) >= 57331229367038** (round 5: 25643213398757).
+- **Comparison with Liddy:** Liddy's unverified a(6) = 59687996404445 would need the
+  numbers with 3^10 | N to contribute exactly 2356767037407. The slices for e = 8, 9 are
+  5.7e12 and 4.9e11, but the slices are far from monotone (e = 4 is below e = 3, e = 7 is
+  30 times e = 6), so nothing here confirms or contradicts the value. Our partial count
+  does not exceed it (57331229367038 < 59687996404445), so there is no contradiction.
+- **Batched prime counting** (`pisweep.c`): all interval endpoints are sorted; pi at an
+  endpoint is Meissel's formula (with an extra exact leaf phi(y, b) = pi(y) - b + 1 + P2(y, b)
+  when p_(b+1)^3 > y) or, when the previous endpoint is close (gap <= x/5000), the previous
+  value plus a sieve count of the gap. The 46483 intervals above (46467 distinct endpoints,
+  4987 Meissel evaluations, 41480 sieved gaps, largest endpoint about 2.9e14) took 216 s,
+  against about 8 intervals/s for round 5's picount.
+- **What blocks the full a(6) here:** (i) time: the slices for e = 5..9 took 200-280 CPU s
+  each and the enumeration would have to run to e near 40 (Liddy lists 3^38 5^28 17^16
+  257^8 65537^4 4294967291^2); (ii) the stop test for 3 itself: run alone (`STOPSCAN`) it
+  proves nothing for e >= 43 because the windows then need primes beyond 2^62 inside the
+  test, which this version does not handle (it answers "unsure", which is safe but never
+  stops). See Dead ends.
+
+### Round 5 results (kept)
+
 Partial. a(6) is not settled here. What was established, all by exact integer computation:
 
 - **Reproductions** (known values, not new): with every exponent <= 60 the program finds
@@ -45,6 +144,111 @@ Partial. a(6) is not settled here. What was established, all by exact integer co
   Liddy's unverified 59687996404445; nothing here contradicts that value.
 
 ## How it was checked
+
+### Round 8: explicit large-e witnesses and the e = 10 attempt
+
+Commands and run times (nice -n 10, shared 4-core box, 2026-12-21):
+
+    python3 problems/a303933_opan_six_primes/witnesses.py OUT.txt   # 7181 N with e >= 10, largest e = 51 (21 s)
+    gzip -9 OUT.txt  ->  data/witnesses_v3_ge10.txt.gz              # 48 KB; witnesses.py reproduces it byte for byte
+    python3 problems/a303933_opan_six_primes/verify.py               # all checks, now with the witnesses (48 s)
+    E1MIN=10 E1MAX=10 PROGRESS=2 ./opan2 6 0 0 32 B_e10.txt          # stopped by hand after 5^43 (428 CPU s), see Dead ends
+
+verify.py checks each witness line independently: six distinct primes in increasing order
+starting with 3, exponent of 3 at least 10, every base prime by deterministic Miller-Rabin
+(bases 2..41, and every base must be below 3.3e24), sigma(N) > 2N and p sigma(N/p) < 2N for
+each prime p (a perfect value would stop the check), no repeated line, and the counts per e,
+the largest e and the number beyond the counted slices equal the record; then
+a6_lower_bound = slice total + that number. New bad controls: the witnesses counted twice,
+a wrong largest e, an extra claimed witness. The test `test_greedy_witness_with_3_to_the_51`
+rebuilds the e = 51 example and checks that 3^50 with the same R is deficient.
+
+Total compute this round: about 60 CPU minutes, most of it the unfinished e = 10, 11 runs.
+
+### Round 6: the stop rule and the uncapped runs
+
+Notation: h(n) = sigma(n)/n is multiplicative, h(p^e) = sigma(p^e)/p^e increases with e
+towards p/(p-1) =: h(p^inf), and for R = prod t^(f_t), R/t lowers the exponent of t by one.
+N is primitive abundant iff h(N) > 2 and h(N/t) < 2 for every prime t | N (STATEMENT.md).
+
+*Lemma 1 (window).* Let P be a product of prime powers, q a prime above all primes of P,
+E >= 2, and N = P q^e R primitive abundant with e >= E, where R has m distinct primes, all
+> q. Put L = 2/h(P q^inf), U = 2/h(P q^(E-1)), V = 2/h(P q^E). Then L < h(R) < U and
+h(R/t) < V for every prime t | R.
+Proof. h(N) > 2 and h(P q^e) < h(P q^inf) give h(R) > L. h(N/q) < 2 gives
+h(R) < 2/h(P q^(e-1)) <= U since e - 1 >= E - 1. For t | R, h(N/t) = h(P q^e) h(R/t) < 2 gives
+h(R/t) < 2/h(P q^e) <= V. QED.
+
+*Lemma 2 (the test).* `exist(m, qmin; L, U, V)` in opan2.c answers "none" only if there is
+no R with m distinct primes, all > qmin, L < h(R) < U and h(R/t) < V for all t | R.
+Proof, by induction on m; every step either returns "exists" (always safe) or discards
+candidates that cannot be witnesses:
+1. U <= 1 or V <= 1: impossible, since h(R) > 1 and h(R/t) >= 1. (If L <= 1 it answers
+   "exists": m huge primes work.)
+2. m = 1, R = s^f. The three conditions are monotone in f, so only the least f with
+   h(s^f) > L matters. For s < x = 1/(L-1) that f is 1 and the condition is
+   1/(U-1) < s < x: a prime in an integer interval, decided by Bertrand's postulate, the
+   sieve table, a deterministic Miller–Rabin scan (< 2^64) or the next probable prime
+   (GMP's probable-prime test never rejects a prime). For s >= x + 1, s/(s-1) <= L and no f
+   works. The only other candidate is s0 = ceil(x), tested exactly.
+3. m >= 2, s the least prime of R with exponent f, R2 = R/s^f (m-1 primes, all > s).
+   Then h(s) <= h(s^f) < h(R) < U and h(s^f) <= h(R/t) < V for t | R2, so s > 1/(min(U,V)-1)
+   and the f-loop may stop once h(s^f) >= min(U, V). h(R) < prod of p/(p-1) over the m
+   consecutive primes from s (or (s/(s-1))^m beyond the table), and this bound decreases
+   in s, so the s-loop stops once it is <= L. R2 satisfies the same problem with
+   (L/h(s^f), min(U/h(s^f), V/h(s^(f-1))), V/h(s^f)) and qmin = s. For every f >= F it also
+   satisfies the problem with (L (s-1)/s, min(V/h(s^(F-1)), U/h(s^F)), V/h(s^F)); if that
+   "tail" test says "none", no exponent >= F of s works and the f-loop stops.
+4. Work budget exceeded, a prime loop past 2^62, an exponent past 4000: answer "exists".
+All comparisons are exact GMP integer comparisons of cross-multiplied fractions. QED.
+
+*Stop rule.* In the enumeration, for the prime q at prefix position j and exponent E >= 2
+(after the exact check that the prefix with q^E is deficient), if exist(K-1-j, q; L, U, V)
+says "none", then by Lemmas 1 and 2 no OPAN extends the prefix with q^e, e >= E, and the
+loop over e stops. The other loops end as in round 5: the prime loop by the long double
+bound with a safe margin, the exponent loop when the prefix becomes abundant (now also
+checked exactly), the last prime as before (its forced exponent >= 2 found by an unbounded
+exact loop). Termination is observed, not assumed: a run counts loops that reach the
+safety cap 3000 (`caphit`) and stop tests that gave up (`exist_unknown`); an "unsure" test
+only lets the loop continue, so it never affects the count, while a `caphit` would make the
+count a lower bound. (Why the loops can end at all: a limit case h(P q^inf ...) = 2 with an
+infinite exponent would need q | 2(q-1), impossible for odd q; this explains termination
+but is not used in any count.)
+
+Checks of opan2 against the round-5 program: the capped counts agree with the rule on and
+off (k = 5, caps 8, 12, 20: 3478405, 3879421, 3913134; k = 6, caps 2, 3: 44129480,
+675601771), and the Omega classes (k = 4, 5, 6 at Omega = 7, 8: 50, 1819, 1840607, 137, 6323)
+match the recorded splits.
+
+Commands and run times (nice -n 10, shared 4-core box, load about 5, 2026-12-21):
+
+    gcc -O2 -o opan2 opan2.c -lm -l:libgmp.so.10; gcc -O2 -o pisweep pisweep.c -lm
+    ./opan2 3 0 0 28; ./opan2 4 0 0 28                    # 8, 576, uncapped (< 1 s each)
+    ./opan2 5 0 0 30                                       # 3913172, caphit=0, exist_unknown=0 (5.4 s)
+    STOPSCAN=60 ./opan2 5 0 0 27                           # stop for 3 at E = 25: no five-prime OPAN has 3^25 | N
+    E1MIN=1 E1MAX=9 PROGRESS=1 ./opan2 6 0 0 32 B6.txt     # the e = 1..9 slices, table parts and intervals (about 1300 CPU s)
+    ./pisweep B6.txt 32                                    # pi parts (216 CPU s)
+    ./pisweep --check 32                                   # pi(10^k), k <= 14, against known values
+    python3 problems/a303933_opan_six_primes/search.py --quick
+    python3 problems/a303933_opan_six_primes/verify.py
+
+Validation of pisweep: pi(10^k) for k = 0..12 (table 2^30) and up to 10^14 (table 2^32)
+equal the known values; a sieve count of (10^k - 10^6, 10^k] equals the Meissel
+difference at each k; on round 5's 461 E = 6 intervals (data/pi_counts_k6_E6.txt, counted
+there by both Lucy and Meissel) every interval count is the same (total 198358358850).
+The slice counts were produced twice (one run killed after e = 9 without its final
+statistics, then the recorded rerun with per-slice statistics); both runs gave the same
+table parts and the same interval list.
+
+data/pi_counts_k6_v3_2to9.txt.gz lists every interval beyond 2^32 with its slice e and
+prime count. verify.py checks that these add up to the recorded pi parts, that the parts
+add up to the slice counts and the slices to the total, and recounts every interval of
+length <= 1000 (4451 of them) by Miller–Rabin. The long intervals rest on pisweep.
+
+Total compute this round: about 65 CPU minutes (two aborted full runs, the stop scan for
+k = 6, the e = 1..9 run twice, pisweep, tests).
+
+### Round 5
 
 Programs (this folder): `opan.c` (enumerator), `pcount.c` (segmented sieve + Lucy_Hedgehog
 pi), `picount.c` (2^T sieve table + Meissel's formula; `cap` mode for lower bounds).
@@ -97,7 +301,7 @@ verify.py (independent, Python integers only, no code from this folder) re-count
 omega <= 5 by testing every candidate N against the definition; checks the record's sums
 against the published tables, that the capped counts increase, the lower-bound sums, and
 recounts every interval of length <= 300000 in data/pi_counts_*.txt by Miller–Rabin.
-Controls: controls/verify/good (the record), controls/verify/bad (10 near misses).
+Controls: controls/verify/good (the record), controls/verify/bad (15 near misses since round 6).
 
 Total compute used: about 35 CPU minutes.
 
@@ -106,6 +310,20 @@ Total compute used: about 35 CPU minutes.
 Not reviewed yet.
 
 ## Dead ends
+
+- Round 8: slices e = 10 and 11 of the uncapped enumeration (`E1MIN=E1MAX=10`, `11`,
+  `./opan2 6 0 0 32`), run in parallel, did not finish in 21 CPU minutes each and were
+  stopped; their interval files are incomplete and nothing from them is counted. A rerun of
+  e = 10 with progress per (3^10, p^a) showed why: with 5 as the second prime the exponent
+  loop runs through 5^43 (428 CPU s) with no stop, the stop test answering "exists" (prime
+  searches in intervals wider than 4e6 beyond the 2^32 table) or giving up on its work
+  budget, while the running count stays at 21537090833 (table part only) from 5^28 on.
+  Finishing even this slice needs a sharper stop test for the second prime, not more time.
+- Round 8: making the stop test for 3 multi-precision was not pursued once the explicit
+  3^51 example showed that the test must answer "exists" up to E = 51 (Outcome). A longer
+  greedy search (exploration only, probable primes up to 10^80, one base prime and three
+  greedy primes) found nothing beyond e = 31, so the largest exponent of 3 is open (at
+  least 51).
 
 - Screening prototype (long double, pi table to 5e7, no primitivity at intermediate levels,
   no exponent stop) stalled; replaced by the exact program here.
@@ -120,3 +338,15 @@ Not reviewed yet.
   over this session's budget. A batched sieve sweep to ~1e11 plus a faster pi (LMO) would do it.
 - The prefix counts grow with the cap (k = 6: 12.7M prefixes at E = 6, 58.6M at E = 8);
   a(6) itself needs exponents near 40 on the small primes, far beyond this budget.
+- (Round 5 item above, "No proof that the exponent caps are harmless": resolved in round 6
+  by the general stop rule; kept as history.)
+- Round 6: running the uncapped six-prime enumeration in one process with buffered output
+  and killing it loses the interval file; the runs now flush per slice (`PROGRESS=1`).
+- Round 6: the stop test for the prime 3 alone (`STOPSCAN=200 XWMAX=50000000 ./opan2 6 0 0 30`)
+  stops nothing for k = 6: for E = 43..62 it gives up (primes beyond 2^62 inside the test,
+  or the work budget), about 14 s per E, and was abandoned. A full a(6) needs the test's
+  prime loops in multi-precision (or a separate argument for huge last primes), and the
+  enumerator's prime table (2e8) may also be too short at large e.
+- Round 6: full a(6) by enumeration is about 200-300 CPU s per exponent of 3 here for
+  e >= 5; e up to about 40 would take two to three CPU hours plus prime counting with
+  endpoints well beyond 2.9e14. Not attempted beyond e = 9.

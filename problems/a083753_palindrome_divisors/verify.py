@@ -24,6 +24,21 @@ For every term this script checks, with its own code and Python integers only:
       "c_squares"  n is odd (so a palindrome with n divisors is a square); rests on the
                 recorded C scan of all palindromic squares below c_squares_below (palsq.c);
                 only that n is odd and a < c_squares_below are checked here.
+Optional "bounds": [{"n", "below", "min"}] records lower bounds for odd n with no term: no
+palindrome P < below has tau(P) = n. Checked here: n is odd and composite, 46 <= n <= 100, not a
+term, and by "min":
+      "c_squares"  below <= c_squares_below (rests on the C scans palsq.c, palsq2.c); in
+                addition every square these scans recorded (data/palsq_L1_32.txt,
+                data/palsq2_L33_40.txt) is re-checked here to be a palindromic square of its
+                stated length, its root is factored, and tau != n;
+      "bfile_squares"  below <= 10^45; rests on the OEIS A002779 b-file being complete through
+                45 digits (data/a002779_b951_1940.txt, its terms with 39..45 digits); checked
+                here: consecutive indices, each a palindromic square, increasing, the 39- and
+                40-digit terms equal palsq2.c's list exactly, and no root gives tau = n;
+      "c_sixth_powers"  below <= c_sixth_powers_below (palpow.c, k = 6), and every exponent
+                pattern of a P with tau(P) = n has all exponents divisible by 6 (so P is a 6th
+                power), checked here from n alone; the recorded hits (data/palpow_k6_*.txt) are
+                re-checked to be palindromic 6th powers with tau != n.
 Shape lemma: if tau(P) = n then the exponents of P, plus one, multiply to n. For one exponent
 multiset and a threshold t among its values, let S_t be the sum of the exponents >= t; the least
 prime p with exponent >= t has p^S_t <= P, so p^t | P with p <= P^(1/S_t). Any threshold per
@@ -250,9 +265,102 @@ def pal_list(below: int) -> list[int]:
     return out
 
 
+HERE = Path(__file__).parent
+
+
+def read_squares() -> tuple[list[tuple[int, int, int]], set[int]]:
+    """(L, x, P) for every square recorded by palsq.c (<= 32 digits) and palsq2.c (33..40), and
+    the set of lengths L whose scan finished (a "count L ..." line)."""
+    out, done = [], set()
+    for name in ("palsq_L1_32.txt", "palsq2_L33_40.txt"):
+        for line in HERE.joinpath("data", name).read_text().split("\n"):
+            w = line.split()
+            if w and w[0] == "sq":
+                out.append((int(w[1]), int(w[2]), int(w[3])))
+            if w and w[0] == "count":
+                done.add(int(w[1]))
+    return out, done
+
+
+def sq_tau(x: int) -> int:
+    t = 1
+    for e in factor(x).values():
+        t *= 2 * e + 1
+    return t
+
+
+def check_bounds(data: dict, term_ns: set[int]) -> list[str]:
+    bounds = data["bounds"]
+    assert isinstance(bounds, list) and bounds, "bounds"
+    log = []
+    seen = set()
+    for b in bounds:
+        assert isinstance(b, dict) and set(b) == {"n", "below", "min"}, f"bound keys {b}"
+        n, below, how = b["n"], b["below"], b["min"]
+        assert type(n) is int and type(below) is int and 46 <= n <= 100 and below > 1, f"bound {b}"
+        assert (n, how) not in seen, f"duplicate bound {b}"
+        seen.add((n, how))
+        assert n % 2 == 1 and not is_prime(n) and n not in term_ns, f"bound for n = {n}"
+        if how == "c_squares":
+            assert below <= data["c_squares_below"], f"bound {b} above c_squares_below"
+        elif how == "bfile_squares":
+            assert below <= 10**45, f"bound {b} above the b-file range"
+        elif how == "c_sixth_powers":
+            assert "c_sixth_powers_below" in data and below <= data["c_sixth_powers_below"], f"bound {b}"
+            assert all(e % 6 == 0 for ms in multisets(n) for e in ms), f"n = {n}: not every shape is a 6th power"
+        else:
+            raise AssertionError(f"bound method {how}")
+    ns = {how: {b["n"] for b in bounds if b["min"] == how} for how in ("c_squares", "bfile_squares", "c_sixth_powers")}
+    if ns["c_squares"] or ns["bfile_squares"]:
+        sq, done = read_squares()
+        top = max(done)
+        assert done == set(range(1, top + 1)), "recorded square scans have a gap"
+        if ns["c_squares"]:
+            assert data["c_squares_below"] <= 10**top, "c_squares_below beyond the recorded scans"
+        for L, x, P in sq:
+            assert P == x * x and is_pal(P) and len(str(P)) == L, f"recorded square {x}^2"
+            t = sq_tau(x)
+            assert t not in ns["c_squares"] | ns["bfile_squares"], f"{x}^2 has {t} divisors"
+        log.append(f"{len(sq)} recorded palindromic squares (all lengths 1..{top}): roots factored, none with tau in the bounds")
+    if ns["bfile_squares"]:
+        rows = []
+        for line in HERE.joinpath("data", "a002779_b951_1940.txt").read_text().split("\n"):
+            w = line.split()
+            if w and not w[0].startswith("#"):
+                rows.append((int(w[0]), int(w[1])))
+        assert rows[0][0] == 951 and len(rows) == 990, "b-file rows"
+        for k in range(1, len(rows)):
+            assert rows[k][0] == rows[k - 1][0] + 1 and rows[k][1] > rows[k - 1][1], "b-file order"
+        mine = sorted(P for L, x, P in read_squares()[0] if L in (39, 40))
+        theirs = [v for _, v in rows if len(str(v)) in (39, 40)]
+        assert mine == theirs, "b-file and palsq2.c disagree on 39..40 digits"
+        assert len(str(rows[0][1])) == 39 and len(str(rows[-1][1])) == 45, "b-file range"
+        for _, v in rows:
+            x = math.isqrt(v)
+            assert x * x == v and is_pal(v), f"b-file value {v}"
+            assert sq_tau(x) not in ns["bfile_squares"], f"b-file square {v} has a bounded tau"
+        log.append(f"{len(rows)} b-file squares (39..45 digits) checked; 39-40 digits equal palsq2.c's {len(mine)}")
+    if ns["c_sixth_powers"]:
+        hits = 0
+        for f in sorted(HERE.joinpath("data").glob("palpow_k6_*.txt")):
+            for line in f.read_text().split("\n"):
+                w = line.split()
+                if w and w[0] == "pow":
+                    x = int(w[3])
+                    assert w[1] == "6" and is_pal(x**6) and len(str(x**6)) == int(w[2]), f"recorded {line}"
+                    assert x == 1 or tau(x**6) not in ns["c_sixth_powers"], f"{x}^6"
+                    hits += 1
+        log.append(f"{hits} recorded palindromic 6th powers re-checked")
+    for b in bounds:
+        log.append(f"no palindrome below {b['below']} has {b['n']} divisors ({b['min']})")
+    return log
+
+
 def check(data: dict) -> list[str]:
     keys = {"sequence", "c_exhaustive_below", "c_squares_below", "terms"}
-    assert isinstance(data, dict) and set(data) == keys, "keys"
+    assert isinstance(data, dict) and keys <= set(data) <= keys | {"bounds", "c_sixth_powers_below"}, "keys"
+    if "c_sixth_powers_below" in data:
+        assert type(data["c_sixth_powers_below"]) is int and data["c_sixth_powers_below"] > 0, "c_sixth_powers_below"
     assert data["sequence"] == "A083753", "sequence"
     cb = data["c_exhaustive_below"]
     assert type(cb) is int and cb > 0, "c_exhaustive_below"
@@ -307,6 +415,8 @@ def check(data: dict) -> list[str]:
                 f"{first.get(t['n'])} < {t['a']} has {t['n']} divisors"
             )
         log.append(f"{len(scan)} terms: every palindrome below {top} factored")
+    if "bounds" in data:
+        log += check_bounds(data, set(ns))
     return log
 
 
