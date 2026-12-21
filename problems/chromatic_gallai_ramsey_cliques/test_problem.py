@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -146,3 +147,52 @@ def test_recorded_results() -> None:
             q = tuple(sorted(q))
             if q in value:
                 assert value[q] >= v
+
+
+def test_drat_trim_log_covers_every_refutation() -> None:
+    """drat_trim_lrat.json has one VERIFIED row, with the recorded CNF and proof hashes, for
+    every upper run in the records."""
+    log = json.loads((HERE / "drat_trim_lrat.json").read_text())
+    assert "2e3b2dc" in log["checker"]
+    rows = {(r["record"], r["family"], tuple(r["params"]), r["n"]): r for r in log["runs"]}
+    expected = 0
+    for name in ("table3.json", "four_colour.json"):
+        for run in json.loads((HERE / name).read_text())["runs"]:
+            if run["kind"] != "upper":
+                continue
+            expected += 1
+            row = rows[(name, run["family"], tuple(run["params"]), run["n"])]
+            assert row["cnf_sha256"] == run["cnf_sha256"]
+            assert row["lrat_sha256"] == run["lrat_sha256"]
+            assert row["cnf_matches"] and row["proof_matches"]
+            assert row["result"] == "VERIFIED"
+    assert expected == len(rows) == log["refutations"] == log["verified"] == 361
+
+
+LRAT_CHECK = os.environ.get("DRAT_TRIM_LRAT_CHECK")
+
+
+@pytest.mark.skipif(not (HAVE_CADICAL and LRAT_CHECK), reason="needs cadical and DRAT_TRIM_LRAT_CHECK")
+def test_drat_trim_check_one(tmp_path: Path) -> None:
+    """With DRAT_TRIM_LRAT_CHECK set to drat-trim's lrat-check: one recorded refutation is
+    regenerated with its recorded hash and accepted; a proof with a dropped hint is rejected."""
+    from problems.chromatic_gallai_ramsey_cliques import drat_trim_check as dtc
+    record, run = next(it for it in dtc.upper_runs()
+                       if it[1]["family"] == "gr3_12" and it[1]["params"] == [4, 4, 5])
+    row = dtc.check_one(record, run, LRAT_CHECK, [], tmp_path)
+    assert row["cnf_matches"] and row["proof_matches"] and row["result"] == "VERIFIED"
+    entry = search.upper("gr3_12", [4, 4, 5], 6, tmp_path, check=False)
+    proof = tmp_path / "gr3_12_4_4_5_n6.lrat"
+    lines = proof.read_text().splitlines()
+    for k, line in enumerate(lines):
+        t = line.split()
+        if t[1] != "d":
+            z = t.index("0", 1)
+            if len(t) - z > 3:
+                lines[k] = " ".join(t[:z + 1] + t[z + 2:])
+                break
+    bad = tmp_path / "bad.lrat"
+    bad.write_text("\n".join(lines) + "\n")
+    res = subprocess.run([LRAT_CHECK, str(tmp_path / "gr3_12_4_4_5_n6.cnf"), str(bad)],
+                         capture_output=True, text=True, check=False)
+    assert entry["result"] == "UNSAT" and res.returncode != 0

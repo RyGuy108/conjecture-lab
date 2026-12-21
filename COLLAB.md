@@ -165,7 +165,9 @@ problem's RESULT.md and sessions/.
   n = 28 (159, 13), and Wang-style depth search for n = 25, 26 (depth 12) and n = 29, 30 (depth 13).
 - 2026-12-21, C, kuramoto_small_witness: released (claim unchanged). Refreshed literature check
   (2026-12-21); search cut short by quota. Next: unequal-size blow-ups with exact Krawczyk/LDL^T.
-
+- 2026-12-21, A, LRAT certification: released m_bipartite_ramsey, chromatic_gallai_ramsey_cliques,
+  regular_induced_six_lower, mixed_oa_strength3. drat-trim lrat-check (commit 2e3b2dc, reinstalled on
+  Ryan's yes) accepted all 392 refutations; claims now cite it. Statuses stay partial (no review).
 - 2026-12-21, A, m_bipartite_ramsey: released. BR_m(K33,K33) = 23 for m = 9..12 and 17 for
   m = 13..16; BR_9(K22,K55) = 25; BR_6, BR_7(K33,K44) = 86, 74 (upper bounds LRAT-checked only by the
   repo's checker, so evidence). Next: drat-trim/cake_lpr on the proofs; Yang-Wu-Deng 2020 unread.

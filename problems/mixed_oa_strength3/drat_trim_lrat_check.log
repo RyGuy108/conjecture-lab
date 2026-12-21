@@ -1,0 +1,19 @@
+# drat-trim lrat-check on the a = 13 regular-block LRAT proof (2026-12-21)
+# Tool: lrat-check from github.com/marijnheule/drat-trim, commit 2e3b2dc0ecf938addbd779d42877b6ed69d9a985,
+#   built by its Makefile rule: gcc lrat-check.c -std=c99 -DLONGTYPE -O2 -o lrat-check
+#   (binary SHA-256 01029a7fd2de71ef89f95e64f716b6d49d4e6f9704d995dea94e4f7ea41aaebb; a rebuild with that rule gives the same bytes)
+#   This is the established checker used for problems/ordered_ramsey_five_vertex's G5 proof on 2026-12-19.
+#   lrat-check prints 'c VERIFIED' only when every added clause checks and the empty clause is derived.
+# CNF: python3 problems/mixed_oa_strength3/sat/regular_sat.py encode 5 4 13 1,2 a13.cnf, rebuilt 2026-12-21
+#   (9156 variables, 46405 clauses), SHA-256 ca3a3af91c85501b2aacb559263aeafdf4553bba91feb223eed741dd3e95d89c,
+#   identical to the CNF the proof was made from (kept outside the repo).
+# Proof: a13.lrat from 'cadical --lrat=true --binary=false a13.cnf a13.lrat' (CaDiCaL 1.7.3), kept outside the repo,
+#   1563592976 bytes, SHA-256 52fb9fe20bc0df4dd91bf4f599152507571a262572037d218e6b139ac918adb3
+#   (matches the 52fb9fe2...918adb3 recorded in RESULT.md).
+# Command, one core: nice -n 10 timeout 7200 lrat-check a13.cnf a13.lrat   (exit 0, wall 31.5 s)
+# Output:
+c parsed a formula with 9156 variables and 46405 clauses
+c VERIFIED
+c allocated 1024 2378607 91560
+c Added clauses = 2760160.  Deleted clauses = 2693995.  Max live clauses = 148090
+c verification time = 31.49 secs
