@@ -14,6 +14,10 @@ status = "partial"
 claim = "No n >= 2 with a(n) = n (OEIS A067599, exponent 1 written; formal-conjectures OeisA67599.conjecture stays open) of the form n = m*P^e, P the largest prime of n, with m <= 10^7, for e >= 2 (any P) and for e = 1 with P of at most 400 digits; hence no fixed point for 2 <= n <= 3*10^7. Re-derived by verify.py. The plain range is not new (literature recheck 2026-12-19): GitHub DicksonWu654/conjecture-attempts (Nov 2026) reports a direct sweep to 10^8 and constrained tuples to 10^19 - 1; our m*P^e family still reaches n far beyond 10^19 for small m. Prior OEIS range: below 3*10^6 (Hasler 2013)."
 verify = ["verify.py"]
 
+[problems.a083753_palindrome_divisors]
+title = "OEIS A083753: smallest palindrome with exactly n divisors"
+status = "open"
+
 [problems.a113257_no_square]
 title = "No square in OEIS A113257 beyond a(1) = 1, finite range"
 status = "partial"
@@ -25,6 +29,10 @@ title = "Fixed points of sums of d*tau(d) over proper divisors (A245211, A245212
 status = "partial"
 claim = "No solution of A245211(n) = n other than 21, of A245212(n) = sigma(n) other than powers of 2, or of A245212(n) = 0, for n <= 10^10 (C sieve; verify.py redoes n <= 10^6). Lemma (proof in RESULT.md): any other A245211 fixed point is odd, prime to 3, and every p^e || n has p > e*tau(n/p^e); two-prime solutions p^a q^b (p<q) have b <= a and b = 1 only for 21. Exact enumeration (verify.py): 21 is the only fixed point with tau(n) <= 31, and with omega(n) = 2, tau(n) <= 1000. Prior ranges 10^4 (b-files) and 10^7 (A245212 = 0); the lemmas re-derive parts of stronger unrefereed results (Liu 2026; formal-conjectures #8382), see STATEMENT.md."
 verify = ["verify.py"]
+
+[problems.a303933_opan_six_primes]
+title = "OEIS A303933: odd primitive abundant numbers with 6 distinct prime factors"
+status = "open"
 
 [problems.a399762_mesirov_sweet]
 title = "A399762 and A398229: Mesirov-Sweet continuant counts over GF(2), new terms"
@@ -146,6 +154,14 @@ title = "Nonzero determinants of square-sum and cube-sum 0/1 Hankel matrices (A2
 status = "partial"
 claim = "For n <= 10000 (i, j = 1..n): det[i+j square] = 0 exactly for n in {1,2,4,6,7,11,14,15,21} and det[i+j cube] = 0 exactly for 126 n, the largest 176; all other n have det != 0 (mod 2^31-1). Checked by verify.py (Berlekamp-Massey with a Hankel lemma proved in RESULT.md, exact integer kernel vectors). Squares extend the OEIS b-file (n <= 400); cubes: first checked range found. Sun's conjectures (n > 21, n > 176) stay open; C evidence only (unverified) to n <= 200000."
 verify = ["verify.py"]
+
+[problems.hypercube_decycling]
+title = "Decycling number of the hypercube Q_n for n = 9..13"
+status = "open"
+
+[problems.hypercube_identifying_codes]
+title = "Small r-identifying codes in the binary hypercube Q_n"
+status = "open"
 
 [problems.hypergraph_ramsey_k4e_k5]
 title = "3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14, 15 or 16"
