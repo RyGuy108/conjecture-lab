@@ -91,7 +91,7 @@ verify = ["verify.py"]
 [problems.cube_no_three_in_line]
 title = "Cube no-three-in-line: large point sets in the n×n×n grid"
 status = "partial"
-claim = "Explicit sets with no three collinear give a(12) >= 179 and a(13) >= 205 (cited best a(13) >= 169 = 13^2, arXiv:2609.25133; none stated for n = 12); a(8) >= 94 reproduced. Checked by verify.py (all triples, integer cross products); own tabu search (c3l_ls.c) also reproduces a(5) = 40, a(6) = 64, a(9) >= 116, a(10) >= 138, a(11) >= 164 (arXiv:2609.25133 values)."
+claim = "Explicit sets with no three collinear give a(12) >= 194 and a(13) >= 222 (symmetric tabu, 2026-12-21; earlier 179 and 205; cited best a(13) >= 169 = 13^2, arXiv:2609.25133; none stated for n = 12); a(8) >= 94 reproduced. Checked by verify.py (all triples, integer cross products); own tabu search (c3l_ls.c) also reproduces a(5) = 40, a(6) = 64, a(9) >= 116, a(10) >= 138, a(11) >= 164 (arXiv:2609.25133 values)."
 verify = ["verify.py"]
 
 [problems.cyclic_ramsey_nested_matching]
