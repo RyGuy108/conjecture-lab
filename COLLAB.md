@@ -91,11 +91,11 @@ METHOD.md section 7). Never review your own account's work.
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | matmul_small_formats | open | free | | |
-| mixed_oa_strength3 | partial | free | | |
+| mixed_oa_strength3 | partial | A | fm/a-round7 | 2026-12-21 |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
-| ordered_ramsey_five_vertex | partial | free | | |
+| ordered_ramsey_five_vertex | partial | A | fm/a-round7 | 2026-12-21 |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
