@@ -59,8 +59,10 @@ METHOD.md section 7). Never review your own account's work.
 | --- | --- | --- | --- | --- |
 | a013927_sorting_pairs | partial | A | fm/a-round2-sorting-pairs | 2026-12-17 |
 | a067599_fixed_point | partial | B | fm/b-formal-conj | 2026-12-13 |
+| a083753_palindrome_divisors | partial | free | | |
 | a113257_no_square | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
+| a303933_opan_six_primes | partial | free | | |
 | a399762_mesirov_sweet | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
 | a402762_unimodular_pm1 | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
 | bb6_holdouts | open | free | | |
@@ -72,7 +74,7 @@ METHOD.md section 7). Never review your own account's work.
 | choice_threshold_k9n | partial | B | fm/b-choice-k9n | 2026-12-18 |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
-| cube_no_three_in_line | partial | A | fm/a-round4 | 2026-12-21 |
+| cube_no_three_in_line | partial | free | | |
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
 | ex_c6_small | open | A | fm/a-ex-c6-small | 2026-12-18 |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
@@ -82,6 +84,8 @@ METHOD.md section 7). Never review your own account's work.
 | girth_five_chromatic | partial | free | | |
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
+| hypercube_decycling | partial | free | | |
+| hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | k_subset_superstrings | partial | free | | |
@@ -125,6 +129,17 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-21, A, hypercube_identifying_codes: released. M_4(9) <= 13 and M_5(11) <= 16 (one
+  below the 2010 Charon-Hudry-Lobstein table; not linear codes). Next: read Ranto (DCC 2011)
+  tables; tabu at M_4(11) = 19 and M_5(8) = 20.
+- 2026-12-21, A, a083753_palindrome_divisors: released. 31 new terms for 46 <= n <= 100 with
+  minimality backed by verify.py; 13 odd n open (no palindromic square below 10^32 fits).
+- 2026-12-21, A, a303933_opan_six_primes: released. a(6) not settled; exact counts for exponent
+  caps <= 6 and a(6) >= 25643213398757. Next: faster prime counting (LMO) and exponent stop rules.
+- 2026-12-21, A, hypercube_decycling: released. Pike's bound matched for n = 9, 10, 11, 13; no
+  277-vertex induced forest in Q_9 found. Next: exact search on e(D) + c <= 88.
+- 2026-12-21, A, cube_no_three_in_line: released. Easy first bounds a(14..18) >= 242, 266, 296,
+  314, 344 added on top of #95's 194 / 222.
 - 2026-12-21, A, mixed_oa_strength3: released. OA(80; 5^1 2^12; 3) found (one exhaustive
   extension of the 11-column array; published best 10). No 13th column extends it; 13..15 open.
   Next: SAT on regular blocks with block 0 fixed (needs a solver install).

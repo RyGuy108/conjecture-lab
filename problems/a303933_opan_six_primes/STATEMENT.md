@@ -1,0 +1,101 @@
+# OEIS A303933: odd primitive abundant numbers with 6 distinct prime factors
+
+- **Field:** number theory (abundant numbers, exhaustive enumeration)
+- **Source:** OEIS A303933 (Jacob Liddy, May 2018; keywords hard, more), https://oeis.org/A303933
+- **Added:** 2026-12-21
+
+## Statement
+
+For a positive integer N let h(N) = sigma(N)/N (sigma = sum of divisors). N is *abundant* if
+h(N) > 2, *perfect* if h(N) = 2 and *deficient* if h(N) < 2. N is *primitive abundant* if N
+is abundant and every proper divisor of N is deficient (OEIS A006038 / A188439 wording).
+A303933(n) is the number of odd primitive abundant N with exactly n distinct prime factors
+(omega(N) = n). Known: 0, 0, 8, 576, 3913172 for n = 1..5. The target is A303933(6).
+
+Working form used by the programs. Write N = p_1^e_1 ... p_k^e_k with odd primes
+p_1 < ... < p_k. Every proper divisor of N divides some N/p_i and h is strictly increasing
+under divisibility, so N is primitive abundant iff h(N) > 2 and h(N/p_i) < 2 for every i.
+With r(p, e) = h(p^(e-1))/h(p^e) = 1 - (p-1)/(p^(e+1)-1), this reads
+h(N) > 2 and h(N) * max_i r(p_i, e_i) < 2. Perfect divisors would need the exact value 2;
+the programs compare exactly and stop with an error if h = 2 ever occurs (so no outside
+result on odd perfect numbers is used).
+
+Restricted classes recorded here (all with omega(N) = k):
+- squarefree (all e_i = 1);
+- Omega(N) = sum e_i equal to a given m (finite for each m);
+- all e_i <= E for a given cap E (finite for each E).
+
+No Lean challenge: this is a finite count, checked by programs.
+
+## Literature check
+
+- **Searches (2026-12-21):** OEIS A303933 page (read through a fetch tool: data 0, 0, 8, 576,
+  3913172; comment of Jacob Liddy, Oct 16 2018: a(6) "possibly 59687996404445, but this is
+  at present unverified"; no formula or program); web search "A303933 odd primitive abundant
+  numbers with n distinct prime factors" (found the OEIS page, the Liddy–Riedl report, the
+  Amato–Hasler–Melfi–Parton JNT paper, Zelinsky arXiv:2005.12118, Amato et al.
+  arXiv:1803.00324); web search for the exact string "59687996404445" (no relevant hit);
+  web search "odd primitive abundant numbers six distinct prime factors count computation
+  Diciunas" (same sources, Liddy's archive page); GitHub code search "A303933" (Liddy's
+  archive page at math.uakron.edu, a dossier Arnav-M10/conjectures restating the five-prime
+  count, nothing with a six-prime count other than Liddy's), "59687996404445" (only
+  liddyjacob/paper intro.tex, Liddy's own report source); GitHub repo search "primitive
+  abundant" (liddyjacob/OPAN_Finder_Two 2018, atbolsh/primitive_abundant, bilalaytekin,
+  Trigodil/opan-verify, shu195/odd-weird-sqfree-bound; README of Trigodil/opan-verify read:
+  scripts for a MathOverflow question, no counts). DataCite (api.datacite.org) is blocked
+  from this session (HTTP 403), so Zenodo/figshare were not searched through it.
+- **Sources:**
+  - OEIS A303933, https://oeis.org/A303933 (read 2026-12-21).
+  - J. P. Liddy and J. M. Riedl, "An algorithm to determine all odd primitive abundant
+    numbers with d prime divisors", University of Akron Honors Research Projects 728 (2018),
+    https://ideaexchange.uakron.edu/honors_research_projects/728/, PDF via
+    https://core.ac.uk/download/232684326.pdf (read 2026-12-21 through a summarizing
+    reader). States |OPAN(6)| = 59687996404445 from an implementation; the largest 6-prime
+    OPAN listed is 3^38 5^28 17^16 257^8 65537^4 4294967291^2; the correctness proof of the
+    algorithm is marked "THIS PROOF NEEDS WORK" in the text, and no independent check is
+    described.
+  - Liddy's archive page, https://www.math.uakron.edu/~sf34/opans0_6.html (read 2026-12-21):
+    a ~500 MB zipped database of OPANs with 1 to 6 prime factors; no count, no verification
+    statement. Not downloaded.
+  - G. Amato, M. F. Hasler, G. Melfi, M. Parton, "Primitive abundant and weird numbers with
+    many prime factors", J. Number Theory 201 (2019) 436–459, arXiv:1802.07178 (read
+    2026-12-21 through a summarizing reader). Table 1: odd squarefree PAN with omega = 5, 6,
+    7, 8: 87, 14172, 101053625, 3475496953795289. Table 2: odd PAN by Omega (with
+    multiplicity) = 5, 6, 7, 8: 121, 15772, 102896101, 3475842606319962. No count of all odd
+    PAN by omega.
+  - V. Diciunas, "On the number of odd primitive abundant numbers with five and six distinct
+    prime factors", Vilnius Conference in Combinatorics and Number Theory, abstract book
+    p. 12 (2017): cited from OEIS A303933 and Amato et al., not opened.
+  - L. E. Dickson, Amer. J. Math. 35 (1913) 413–422 (finiteness for each omega): cited from
+    OEIS, not opened.
+- **What is known:** a(3) = 8, a(4) = 576 (OEIS), a(5) = 3913172 (Diciunas 2017, per OEIS).
+  a(6): only the unverified value 59687996404445 of Liddy (2018), from an algorithm whose
+  correctness proof is incomplete by its own text. Squarefree counts up to omega = 8 and
+  Omega-indexed counts up to Omega = 8 are published (Amato et al. 2019).
+- **Verdict:** a(6) is open (one unverified value). This problem adds an independent exact
+  program, reproductions of the published values it can reach, and exact counts for
+  restricted six-prime classes; a full a(6) only if the computation finishes with a
+  termination argument.
+
+## Target screen
+
+- **Why this target:** a "hard, more" OEIS term with a single unverified value; an
+  independent count, or verified restricted counts, is useful data.
+- **Best known and the gap:** a(5) known; a(6) unverified (59687996404445).
+- **What would count:** full a(6) with an exact program whose exponent loops provably
+  terminate; failing that, exact counts of six-prime odd PAN in finite classes (squarefree,
+  fixed Omega, bounded exponents), each cross-checked against published totals where
+  possible (e.g. Table 2 of Amato et al. for Omega = 7).
+- **First attack:** depth-first search over prime powers in increasing prime order with
+  exact rational pruning; at the last prime, exponent 1 gives an interval of primes counted
+  with a prime-counting function, and exponent >= 2 leaves at most two candidates near
+  1/(2/h - 1).
+
+## Plan
+
+search.py drives a C enumerator (opan.c): exact comparisons through GMP (linked from the
+system libgmp, prototypes declared by hand, no headers installed), a long double filter
+with an exact fallback, and prime counts by a sieve table plus Meissel–Lehmer above it.
+verify.py re-derives the small counts (k <= 4 and the six-prime classes with small Omega)
+from scratch with Python integers and Fraction by brute force over explicit candidates, and
+checks the recorded totals for internal consistency.
