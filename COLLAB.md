@@ -74,6 +74,7 @@ METHOD.md section 7). Never review your own account's work.
 | choice_threshold_k7n | partial | B | fm/b-kpq-choice | 2026-12-17 |
 | choice_threshold_k8n | partial | B | fm/b-choice-k8n | 2026-12-17 |
 | choice_threshold_k9n | partial | B | fm/b-choice-k9n | 2026-12-18 |
+| chromatic_gallai_ramsey_cliques | open | A | fm/a-round9 | 2026-12-21 |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
@@ -84,6 +85,8 @@ METHOD.md section 7). Never review your own account's work.
 | generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
 | girth_five_chromatic | partial | free | | |
+| grid_l_three_colour | open | A | fm/a-round9 | 2026-12-21 |
+| grid_no_square_any_orientation | open | A | fm/a-round9 | 2026-12-21 |
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypercube_decycling | partial | free | | |
@@ -92,6 +95,7 @@ METHOD.md section 7). Never review your own account's work.
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
+| m_bipartite_ramsey | open | A | fm/a-round9 | 2026-12-21 |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
@@ -108,6 +112,7 @@ METHOD.md section 7). Never review your own account's work.
 | rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ramsey_c4c4k4k4 | partial | A | fm/a-round3-ramsey-c4 | 2026-12-18 |
+| regular_induced_six_lower | open | A | fm/a-round9 | 2026-12-21 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |

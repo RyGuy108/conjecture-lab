@@ -102,6 +102,10 @@ status = "partial"
 claim = "Reproduction, not new: t_2(7) = 363671 was published first by T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026; v2.0 doi:10.5281/zenodo.25260769), which proves Conjecture 8.1 of arXiv:2612.00371 for every l >= 6 (literature recheck 2026-12-19; unrefereed, not checked here). Our independent check: K_{9,363671} is not 7-choosable (canonical family with an explicit completion, every minimal hitting set checked), and every family of nine 7-lists has cov >= 363671 by the paper's Thms 2.2, 4.2, 7.3, 7.6 plus full type C/T/S sweeps and integer certificates; exactly three families attain it up to isomorphism (F_0, (0,1,0),(1,1,0)^6 and (0,0,0),(1,1,0)^6; all three 363671-list assignments checked), so the extremal family is not unique at l = 7. Correia's abstract mentions a classification of left families for Problem 8.4 of arXiv:2612.00371; its PDF was not read, so this count may reproduce it. Second methods: a block DP for every type C weight (no eq. (18)) and a brute-force check of all 7^9 small-side colourings for each extremal assignment (independent/allcolourings.c, local run); needs an independent review to become proved"
 verify = ["verify.py", "verify_types.py", "verify_dp.py", "verify_extremal.py"]
 
+[problems.chromatic_gallai_ramsey_cliques]
+title = "Chromatic Gallai-Ramsey numbers for cliques (Budden-Poudel)"
+status = "open"
+
 [problems.constant_weight_codes]
 title = "Constant-weight codes: new lower bounds in Brouwer's table"
 status = "partial"
@@ -161,6 +165,14 @@ status = "partial"
 claim = "n_6(5) <= 721,392 and n_7(5) <= 6,004,380: the LPS Ramanujan graphs X^{41,113} (girth 6) and X^{37,229} (girth 7) have chromatic number at least 5 by the LPS eigenvalue theorem (Combinatorica 1988) and Hoffman's bound. verify.py checks the construction, its hypotheses, order, degree, girth and the integer form of the Hoffman inequality; the eigenvalue bound itself is cited, not computed. Exoo-Goedgebeur (DMTCS 2019, Table 1) list no upper bound for these cells; first numeric bounds as far as checked, a direct evaluation of known theory, far above the lower bounds 33 and 66."
 verify = ["verify.py"]
 
+[problems.grid_l_three_colour]
+title = "Three-colour L-problem: colour the n x n grid with no monochromatic L"
+status = "open"
+
+[problems.grid_no_square_any_orientation]
+title = "OEIS A240443: largest square-free subsets of the n x n grid"
+status = "open"
+
 [problems.halving_lines_lower]
 title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
 status = "partial"
@@ -208,6 +220,10 @@ title = "Small dense Kuramoto networks with a stable unsynchronized state"
 status = "partial"
 claim = "Exact witnesses (verify.py): mu > 2/3 at N = 44 (mu = 29/43, twisted state on C_22(+-{1..7})[K_2]); mu > 17/25 at N = 195 (mu = 66/97, 13-class Cayley state on Z_195); mu > 0.681 at N = 208 (mu = 47/69). These are least orders among homomorphic Cayley states (Cay(A, C), A finite abelian, phases 2 pi chi(x)): verify.py certifies none with mu > 2/3 for N <= 43, > 17/25 for N <= 194, > 0.681 for N <= 207. Not minimal over all graphs. No witness with mu > 11/16 below the public record N = 80,002 found."
 verify = ["verify.py"]
+
+[problems.m_bipartite_ramsey]
+title = "m-bipartite Ramsey numbers BR_m(K_{s,s}, K_{t,t})"
+status = "open"
 
 [problems.matmul_small_formats]
 title = "Fast matrix multiplication schemes in small formats"
@@ -305,6 +321,10 @@ title = "Multicolour Ramsey number R(C4, C4, K4, K4), lower bound"
 status = "partial"
 claim = "New: R(C4, C4, K4, K4) >= 90, beating 88 from L. Boza's K87 colouring (Zenodo doi:10.5281/zenodo.23961944, 4 Nov 2026, which also gives the upper bound 173; found in the literature recheck of 2026-12-19). Before that: 87 (Xu, Shao, Radziszowski, Ars Combin. 90 (2009); Radziszowski survey DS1 rev. 18, April 2026, lists 87 <= R <= 177). Explicit 4-colouring of K_89 with no monochromatic C4 in colours 0, 1 and no monochromatic K4 in colours 2, 3, found by simulated annealing grown from the Paley(17) blow-up and checked exactly by verify.py (and by two brute-force checkers outside the repo). Not reviewed."
 verify = ["verify.py"]
+
+[problems.regular_induced_six_lower]
+title = "Graphs with no regular induced subgraph on six vertices: lower bounds for N_6 and N_{>=6}"
+status = "open"
 
 [problems.ring_loading_beta]
 title = "Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate"
