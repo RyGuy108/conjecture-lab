@@ -1,7 +1,8 @@
 """Find T- or O-symmetric spherical t-designs with a well-conditioned residual, then certify.
 
 Run from the repo root:
-    uv run python problems/symmetric_spherical_designs/search_harmonic.py G t [STARTS] [SEED]
+    uv run python problems/symmetric_spherical_designs/search_harmonic.py G t [STARTS] [SEED] [OUT_DIR]
+    (OUT_DIR defaults to this problem's certificates/)
 
 Why this exists: search.py's Levenberg-Marquardt works on the invariant products
 g1^a g2^b h^c. At high degree those products are nearly linearly dependent on the sphere
@@ -22,16 +23,26 @@ test with mpmath.iv). Writes certificates/<G><t>.json; verify.py re-checks it in
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).parent))
-import search as S  # noqa: E402
-
 HERE = Path(__file__).parent
+
+
+def _load(name: str, path: Path):
+    """import a file under a private module name, without touching sys.path: other
+    problems import their own top-level `search`, which a sys.path entry here would shadow."""
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+S = _load("_symmetric_spherical_designs_search", HERE / "search.py")
 
 
 def harmonics(P: np.ndarray, t: int) -> np.ndarray:
@@ -118,6 +129,7 @@ def main(argv: list[str] | None = None) -> int:
     G, t = args[0], int(args[1])
     starts = int(args[2]) if len(args) > 2 else 8
     rng = np.random.default_rng(int(args[3]) if len(args) > 3 else 0)
+    out_dir = Path(args[4]) if len(args) > 4 else HERE / "certificates"
     E = S.exps(G, t)
     if len(E) % 2 or G not in ("T", "O"):
         print(f"{G} t = {t}: no square system with generic orbits only")
@@ -138,7 +150,8 @@ def main(argv: list[str] | None = None) -> int:
         cert = S.certify(G, t, X, E, k, S.targets(G, t))
         if cert:
             cert["search_krawczyk"] += "; start from search_harmonic.py"
-            out = HERE / "certificates" / f"{G}{t:02d}.json"
+            out_dir.mkdir(exist_ok=True)
+            out = out_dir / f"{G}{t:02d}.json"
             out.write_text(json.dumps(cert) + "\n")
             print(f"{G} t = {t}: certified, written {out.name}")
             return 0
