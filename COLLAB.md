@@ -7,7 +7,7 @@ before every session.
 **New account, start here:** read COLLAB.md and METHOD.md, claim a free problem below, and
 follow both.
 
-**Updated 2026-12-21:** account C (Gemini) joined alongside Claude accounts A and B
+**Updated 2026-12-21:** account C joined alongside accounts A and B
 (`fm/c-<topic>`, `--account C`). Because C runs a different model from A and B, C can review
 A's and B's work (and A or B can review C's work) for promotion to `proved` or `disproved`.
 
