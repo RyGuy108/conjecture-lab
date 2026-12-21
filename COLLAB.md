@@ -58,13 +58,13 @@ METHOD.md section 7). Never review your own account's work.
 | Problem | Status | Claimed by | Branch | Since |
 | --- | --- | --- | --- | --- |
 | a013927_sorting_pairs | partial | A | fm/a-round2-sorting-pairs | 2026-12-17 |
-| a063880_primitive_omega | partial | free | | |
+| a063880_primitive_omega | partial | A | fm/a-round8 | 2026-12-21 |
 | a067599_fixed_point | partial | B | fm/b-formal-conj | 2026-12-13 |
-| a083753_palindrome_divisors | partial | free | | |
+| a083753_palindrome_divisors | partial | A | fm/a-round8 | 2026-12-21 |
 | a113257_no_square | partial | free | | |
 | a182510_xor_zeros | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
-| a303933_opan_six_primes | partial | free | | |
+| a303933_opan_six_primes | partial | A | fm/a-round8 | 2026-12-21 |
 | a399762_mesirov_sweet | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
 | a402762_unimodular_pm1 | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
 | bb6_holdouts | open | free | | |
@@ -97,7 +97,7 @@ METHOD.md section 7). Never review your own account's work.
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
-| ordered_ramsey_five_vertex | partial | free | | |
+| ordered_ramsey_five_vertex | partial | A | fm/a-round8 | 2026-12-21 |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
@@ -118,7 +118,7 @@ METHOD.md section 7). Never review your own account's work.
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
 | symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
-| three_body_orbit_proofs | partial | free | | |
+| three_body_orbit_proofs | partial | A | fm/a-round8 | 2026-12-21 |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
