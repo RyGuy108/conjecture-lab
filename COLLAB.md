@@ -1,10 +1,15 @@
 # Working from more than one account
 
-Several agent accounts (A, B and others) work on this repo. They can't see each other's chats, so this
-file is how they coordinate. Read it, and METHOD.md, before every session.
+Three agent accounts work on this repo: A and B, and C, which runs a different model from A and B.
+They can't see each other's chats, so this file is how they coordinate. Read it, and METHOD.md,
+before every session.
 
 **New account, start here:** read COLLAB.md and METHOD.md, claim a free problem below, and
 follow both.
+
+**Updated 2026-12-21:** account C joined alongside accounts A and B
+(`fm/c-<topic>`, `--account C`). Because C runs a different model from A and B, C can review
+A's and B's work (and A or B can review C's work) for promotion to `proved` or `disproved`.
 
 **Updated 2026-12-13:** claims are now done with `conjecture-lab claim`, overlaps checked with
 `conjecture-lab claims`, and reviews prepared with `conjecture-lab review-prep` (see below).
@@ -35,9 +40,9 @@ Commands run from the repo root (`uv run conjecture-lab ...`, or
 1. `git pull` on main, then `conjecture-lab claims`. It shows the board, fetches every
    branch, and warns if a problem is claimed on two branches or changed on a branch with no
    claim. Pick a free problem nobody else is touching.
-2. Make your branch, `fm/<account>-<topic>` (e.g. `fm/b-rado-a34`), then
-   `conjecture-lab claim <slug> --account <A or B>`. It refuses a problem someone already
-   claimed. Commit COLLAB.md and push the branch right away, so the other account sees it.
+2. Make your branch, `fm/<account>-<topic>` (e.g. `fm/b-rado-a34`, `fm/c-round1`), then
+   `conjecture-lab claim <slug> --account <A, B, or C>`. It refuses a problem someone already
+   claimed. Commit COLLAB.md and push the branch right away, so the other accounts see it.
 3. Work in sessions as METHOD.md says. Run `conjecture-lab claims` again before opening a PR.
 4. Before opening a PR, merge main into your branch. If README.md or COLLAB.md conflicts,
    take main's copy and run `conjecture-lab status --write`; never hand-edit the status table
@@ -48,10 +53,10 @@ Commands run from the repo root (`uv run conjecture-lab ...`, or
 
 ## Reviews
 
-Promotion to `proved` or `disproved` needs a review by the account that did not do the work,
-running a different model (or Ryan himself). The reviewer runs
-`conjecture-lab review-prep <slug>` at the commit to review and follows its checklist (also
-METHOD.md section 7). Never review your own account's work.
+Promotion to `proved` or `disproved` needs a review by an account that did not do the work,
+running a different model (for example C reviewing A or B, or A/B reviewing C, or Ryan himself).
+The reviewer runs `conjecture-lab review-prep <slug>` at the commit to review and follows its
+checklist (also METHOD.md section 7). Never review your own account's work.
 
 ## Claims board
 
@@ -137,6 +142,29 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-21, C, mixed_oa_strength3: released. Beat four open 96-run rows of Murray-Nguyen (2006)
+  Table 4 via mixed doubling + column merging on OA(48; 3*2^9; 3): OA(96; 3*2^18; 3) (>16),
+  OA(96; 4*3*2^11; 3) (>9), OA(96; 6*4*2^10; 3) (>8), OA(96; 4^2*3*2^8; 3) (>7); also read
+  arXiv:2612.25934v1 in full. Next: SAT over Hall's non-regular H_16 classes for 80: 5*2^13,
+  or SAT over |J_3|=16 H_24 designs for 72: 3*2^13.
+- 2026-12-21, C, three_body_orbit_proofs: released. Accelerated verify.py's exact-integer Taylor
+  inner loops, added isosceles_12 reflection test, and proved 10 new arXiv:2308.16159 orbits
+  (sol_15, 17, 19; selfdual_15, 23, 24, 29, 33, 43, 47 -> 16 new + 1 control total, split across
+  8 verify scripts). Next: Levi-Civita/Sundman regularization for sol_10, 12, selfdual_14, 44, 45.
+- 2026-12-21, C, hypercube_identifying_codes: released. Coset-union annealing (coset.c) gave two
+  new nonlinear codes beating EJC 2010: M_2(11) <= 96 (table 100, 4 below) and M_2(12) <= 176
+  (table 177, 1 below), plus linear M_3(12) <= 64 and M_4(12) <= 32 (likely Ranto 2011 repros).
+  Next: longer coset runs at M_2(10) = 56 (reached cost 8) and M_2(12) = 168 (cost 16).
+- 2026-12-21, C, k_subset_superstrings: released. Quotient-graph tabu + Hierholzer (euler_orient.c)
+  found an explicit (18, 4) universal cycle (length 3060, cover 3063 = exact minimum), settling
+  Rudoy's first open k = 4 base case. Next: close (26, 4) (reached imb = 2 in euler_orient.c) to
+  make Rudoy's k = 4 theorem unconditional.
+- 2026-12-21, C, sorting_network_depth: released (still open). Live-refreshed Dobbelaere's table
+  (2026-12-19), implemented exact bit-parallel verify.py with 2 good and 10 bad controls and 13
+  passing tests; search cut short by quota. Next: windowed SAT size-shrink on n = 27 (152, 13) and
+  n = 28 (159, 13), and Wang-style depth search for n = 25, 26 (depth 12) and n = 29, 30 (depth 13).
+- 2026-12-21, C, kuramoto_small_witness: released (claim unchanged). Refreshed literature check
+  (2026-12-21); search cut short by quota. Next: unequal-size blow-ups with exact Krawczyk/LDL^T.
 - 2026-12-21, A, LRAT certification: released m_bipartite_ramsey, chromatic_gallai_ramsey_cliques,
   regular_induced_six_lower, mixed_oa_strength3. drat-trim lrat-check (commit 2e3b2dc, reinstalled on
   Ryan's yes) accepted all 392 refutations; claims now cite it. Statuses stay partial (no review).

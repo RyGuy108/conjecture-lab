@@ -51,8 +51,22 @@ def test_criterion_matches_brute_force(seed: int) -> None:
 
 
 def test_recorded_blocks_meet_the_criterion() -> None:
-    for e in json.loads(search.BLOCKS.read_text())["entries"]:
-        assert j_criterion(e["g"], e["m"], e["blocks"])
+    raw = json.loads(search.BLOCKS.read_text())
+    bases = raw.get("bases", {})
+    for e in raw["entries"]:
+        if e.get("kind") == "double_merge":
+            base_rows = [[int(ch) for ch in line] for line in bases[e["base"]]]
+            base_entry = {"N": len(base_rows), "levels": e["base_levels"], "best_known": 0, "array": base_rows}
+            assert verify.check_entry(base_entry) is None
+        else:
+            assert j_criterion(e["g"], e["m"], e["blocks"])
+
+
+def test_doubling_preserves_strength3() -> None:
+    # OA(24; 3 * 2^4; 3) -> doubled OA(48; 3 * 2^8; 3)
+    oa24 = [[b] + [bin(u & v).count("1") & 1 for v in (1, 2, 4, 7)] for b in range(3) for u in range(8)]
+    oa48 = search.double_oa(oa24, n_nonbin=1)
+    assert verify.check_entry({"N": 48, "levels": [3] + [2] * 8, "best_known": 0, "array": oa48}) is None
 
 
 def test_sat_reproduces_small_case() -> None:
@@ -72,7 +86,18 @@ def test_sat_with_fixed_block0() -> None:
 def test_new_entry_beats_best_known() -> None:
     arrays = json.loads(search.RESULT.read_text())["arrays"]
     new = [e for e in arrays if not e.get("reproduction")]
-    assert [(e["N"], len(e["levels"]) - 1, e["best_known"]) for e in new] == [(80, 11, 10), (80, 12, 10)]
+    summary = [
+        (e["N"], [s for s in e["levels"] if s != 2], sum(1 for s in e["levels"] if s == 2), e["best_known"])
+        for e in new
+    ]
+    assert summary == [
+        (80, [5], 11, 10),
+        (80, [5], 12, 10),
+        (96, [3], 18, 16),
+        (96, [4, 3], 11, 9),
+        (96, [6, 4], 10, 8),
+        (96, [4, 4, 3], 8, 7),
+    ]
     assert all(verify.check_entry(e) is None for e in new)
 
 

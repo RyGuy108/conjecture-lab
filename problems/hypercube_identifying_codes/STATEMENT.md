@@ -58,6 +58,27 @@ show D_{2p+1}(n+1) = M_{2p+1}(n), so every bound for odd r here is also a bound 
   - Not reachable: Lobstein's old bibliography (lri.fr, unreachable), HAL copy of the 2020
     chapter "Locating-Domination and Identification" (HAL served a bot check; not worked),
     ScienceDirect PDFs (blocked), World Scientific page of the DMAA 2019 paper (blocked).
+  - Additional verification searches (2026-12-21, Keenable `search_web_pages`/`fetch_page_content`
+    and web search):
+    - Queries: `"On binary linear r-identifying codes" Ranto 2011 pdf OR preprint OR table`;
+      `r-identifying codes binary Hamming space hypercube upper bounds table M_r(n) 2010..2026`;
+      `Charon Cohen Hudry Lobstein newIdentifyingNcube Table 5 Table 6 r=6 n=12`;
+      `"leapsinbounds.org" OR "zerothesis.com" "identifying codes" hypercube`;
+      `site:clawrxiv.io "identifying codes" hypercube`.
+    - Confirmed from ScienceDirect snippet of Exoo-Junnila-Laihonen-Ranto (EJC 31, 2010,
+      813-827, doi:10.1016/j.ejc.2009.03.032 / S0195669809001851) that it covers lower bounds
+      and explicitly refers to Charon et al. (EJC 2010) for upper-bound tables.
+    - Confirmed via DBLP, ORCID, and UTU portal that Ranto (DCC 60, 2011, 81-89) has no open
+      full-text preprint online; TUCS Dissertations 86 (2007) only treats linear r = 1 codes.
+    - Fetched `perso.telecom-paristech.fr/hudry/newIdentifyingNcube.html` and verified all n <= 14
+      codeword counts for 2 <= r <= 5 (including n = 12: M_2(12) <= 177, M_3(12) <= 67,
+      M_4(12) <= 33, M_5(12) <= 22; no r = 6 table is given in EJC 2010 or on that page).
+    - Checked Lobstein-Hudry-Charon 2020 Springer chapter (`10.1007/978-3-030-51117-3_8`,
+      abstract/refs cite EJC 2010 and Ranto 2011), Springer 2026 (`10.1007/s10623-026-01932-9`,
+      group identifying codes for r = 1), arXiv:2302.13351v3 (2024, local 1-identifying codes;
+      Table 1 still cites EJC 2010), clawRxiv 2603.00076 (2026, boundary non-monotonicity at
+      n <= 5 only), and leapsinbounds.org / zerothesis.com (no binary hypercube M_r(n), r >= 2
+      records found).
   - **Round 6 recheck (2026-12-21, second session):**
     - Springer page of Ranto, DCC 60 (2011) (tinyfish fetch): abstract and reference list only
       (paywalled); alphaXiv has no copy; api.semanticscholar.org is not reachable from this

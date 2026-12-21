@@ -91,15 +91,21 @@ three-dimensional orbits of Li and Liao.
     Takimoto's paper (above), arXiv 2611.41774 (brake orbits from rest: moment of inertia and
     side ordering, not periodic-orbit existence), 2612.22767 (computational hardness), and
     restricted-problem papers. Nothing new certifies orbits of arXiv:2308.16159.
+- **Searches (2026-12-21):**
+  - WebSearch `"2308.16159" "Table 1" "Table 2" Hristov free-fall orbits initial conditions`, `"arXiv:2308.16159" OR "2308.16159" certified OR "computer-assisted proof" OR "interval arithmetic" 2024 2025 2026`, and `"Takimoto" "euler_100_4860" OR "sd_80.txt" "Interval certification" three-body brake orbits`: confirmed Table 1 has only 4 i.c.s (2 distinct asymmetric orbits) and Table 2 has only 8 self-dual orbits; no new certification of arXiv:2308.16159 orbits appeared.
+  - Keenable web search `rigorous interval arithmetic computer-assisted proof equal-mass three-body free-fall brake periodic orbits Hristov 2308.16159 Takimoto` and `"sol_80.txt" OR "sd_80.txt" OR "3bodyfree" certified OR "interval arithmetic" OR "existence proof" OR "CAPD" OR "Arb"` and `site:zenodo.org "2308.16159" OR "sd_80.txt" OR "sol_80.txt" OR "free-fall" certified interval arithmetic three-body`: found arXiv:2612.31057 (Hristov, Hristova, Montgomery, Trettel, 2026-12-18: numerical survey of brake orbits, no rigorous proofs), arXiv:2612.12537 (uniqueness of figure-eight action minimiser), arXiv:2612.29181 (figure-eight Morse index), and gocheckyourself.org report gcy-p75-3body-dual-kam-v1 (2026-11-28: KAM certification for the 35-orbit / HHT 971 catalogue, not free-fall). No source certifies any asymmetric orbit from `sol_80.txt` or any reflection-type self-dual orbit from `sd_80.txt`.
+  - Keenable fetch of `https://arxiv.org/html/2308.16159v1`, `https://db2.fmi.uni-sofia.bg/3bodyfree/`, `https://db2.fmi.uni-sofia.bg/3bodyfree/sd_80.txt`, `https://db2.fmi.uni-sofia.bg/3bodyfree/sol_80.txt`, `https://db2.fmi.uni-sofia.bg/3bodyfree/table/data10.txt`..`data31.txt`, and `https://www.alphaxiv.org/abs/2612.interval-certification-three-body-brake-orbits`: obtained verbatim 80-digit initial conditions from `sol_80.txt` (rows 1-29) and `sd_80.txt` (rows 1-31) plus the self-dual symmetry/permutation table, and re-confirmed Takimoto (2026) only certifies rows 1-6 and 10-16 of the centrally symmetric Euler catalogue `euler_100_4860.txt` (disjoint from asymmetric orbits and reflection-type self-dual orbits).
 - **What is known:** existence proofs for the figure-eight and several choreographies
   (Kapela, Zgliczyński, Simó), for 13 orbits from Euler configurations including seven
   free-fall self-dual orbits (Takimoto 2026), and for dozens of orbits of the HHT and related
-  catalogues (Zenodo records above). The other free-fall orbits of arXiv:2308.16159 have
-  numerical evidence only, as far as these searches go.
+  catalogues (Zenodo records above). The other free-fall orbits of arXiv:2308.16159—in
+  particular all asymmetric orbits in `sol_80.txt` and all reflection-type self-dual orbits
+  in `sd_80.txt`—have numerical evidence only, as far as these searches go.
 - **Not searched:** MathSciNet, zbMATH, citation lists of arXiv:2308.16159, and a full
   cross-match of sol_80.txt against every orbit inside the certified records' files.
-- **Verdict:** proofs for free-fall orbits other than self-dual 1, 2, 3, 8, 9, 27, 28 look
-  open, as far as checked on 2026-12-18 and again on 2026-12-20.
+- **Verdict:** proofs for asymmetric free-fall orbits in `sol_80.txt` and reflection-type
+  self-dual orbits in `sd_80.txt` (as well as centrally symmetric ones outside Takimoto's
+  13 Euler rows) look open, as far as checked on 2026-12-18, 2026-12-20, and 2026-12-21.
 
 ## Target screen
 
