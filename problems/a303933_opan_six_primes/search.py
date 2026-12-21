@@ -30,7 +30,7 @@ HERE = Path(__file__).parent
 
 def build(tmp: Path) -> dict[str, Path]:
     out = {}
-    for name, extra in (("opan", ["-l:libgmp.so.10"]), ("pcount", []), ("picount", [])):
+    for name, extra in (("opan", ["-l:libgmp.so.10"]), ("opan2", ["-l:libgmp.so.10"]), ("pcount", []), ("picount", []), ("pisweep", [])):
         exe = tmp / name
         subprocess.run(["gcc", "-O2", "-o", str(exe), str(HERE / f"{name}.c"), "-lm", *extra], check=True)
         out[name] = exe
@@ -72,6 +72,19 @@ def quick() -> int:
             status = "ok" if got == want else "MISMATCH"
             ok &= got == want
             print(f"k={k} ecap={e} Omega={om or 'any'}: {got} (recorded {want}) {status}")
+        # opan2: no exponent cap at all; every loop must end by a proved stop (caphit = 0)
+        # and the existence test must never give up (exist_unknown = 0).
+        for k in (3, 4, 5):
+            p = subprocess.run([str(exe["opan2"]), str(k), "0", "0", "28"], capture_output=True, text=True)
+            m = re.search(r"count_small=(\d+) caphit=(\d+) exist_calls=(\d+) exist_unknown=(\d+).*big_intervals=(\d+)", p.stdout)
+            want = rec["published"]["A303933"][str(k)]
+            good = bool(m) and p.returncode == 0 and int(m.group(1)) == want and m.group(2) == "0" and m.group(4) == "0" and m.group(5) == "0"
+            ok &= good
+            print(f"opan2 k={k} uncapped: {m.group(1) if m else p.stdout!r} (published {want}) {'ok' if good else 'MISMATCH'}")
+        p = subprocess.run([str(exe["pisweep"]), "--check", "27"], capture_output=True, text=True)
+        good = p.returncode == 0 and "WRONG" not in p.stdout and "pi(10^12) = 37607912018 ok" in p.stdout
+        ok &= good
+        print(f"pisweep --check 27: {'ok' if good else 'FAILED'}")
         return 0 if ok else 1
 
 

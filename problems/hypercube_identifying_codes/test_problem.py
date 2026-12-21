@@ -90,3 +90,23 @@ def test_anneal_reproduces_small_table_values(tmp_path: Path) -> None:
         words = search.anneal(n, r, k, 2, seed=1)
         assert words is not None and len(words) == k
         assert verify.is_identifying(n, r, words) is None
+
+
+@needs_gcc
+def test_orbit_search_respects_the_group_and_reproduces_small_values() -> None:
+    # A code invariant under translation by 15 and 100 (a union of cosets of a 2-dim subspace):
+    # 16 words reach M_3(9) <= 16 as the linear codes do.
+    words = search.orbit(9, 3, 16, "t:15,100", "anneal", "1M", seed=1)
+    assert words is not None and len(words) == 16
+    assert verify.is_identifying(9, 3, words) is None
+    assert set(words) == {w ^ 15 for w in words} == {w ^ 100 for w in words}
+    # Tabu mode with no symmetry reproduces M_3(7) = 8.
+    words = search.orbit(7, 3, 8, "none", "tabu", "0.05M", seed=1)
+    assert words is not None and len(words) == 8 and verify.is_identifying(7, 3, words) is None
+
+
+def test_orbit_search_reports_failure_below_a_lower_bound() -> None:
+    # M_1(4) = 7 is exact (Blass-Honkala-Litsyn), so no 6-word 1-identifying code exists.
+    if shutil.which("gcc") is None:
+        pytest.skip("gcc not installed")
+    assert search.orbit(4, 1, 6, "none", "anneal", "0.2M", seed=1) is None

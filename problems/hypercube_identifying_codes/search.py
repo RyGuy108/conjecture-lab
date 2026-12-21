@@ -1,19 +1,24 @@
 """Search for small r-identifying codes in F_2^n: Small r-identifying codes in the binary hypercube Q_n.
 
-Two searches, both in C and both deterministic for given arguments:
+Three searches in C:
 
 - search.c: simulated annealing over K-subsets of F_2^n. The cost is the number of words with
   an empty identifying set plus the number of pairs of words with equal identifying sets,
   tracked through random 64-bit XOR signatures (so a reported success is re-checked exactly
   here, and again by verify.py).
+- search2.c: annealing or tabu search over unions of orbits of a subgroup G of Aut(Q_n)
+  (translations, cyclic shifts of coordinates, coordinate swaps; "none" for no symmetry), with
+  the same cost; deterministic when the budget is given in iterations ("2M"), wall-clock
+  scheduled when it is given in seconds.
 - linear.c: exhaustive search over linear codes [I_k | c_1 <= ... <= c_{n-k}] of dimension k,
   which covers every k-dimensional linear code up to coordinate permutation and GL(k, 2).
 
 Run from the repo root:
     uv run python problems/hypercube_identifying_codes/search.py anneal N R K MILLIONS SEED [OUT.json]
+    uv run python problems/hypercube_identifying_codes/search.py orbit N R K GROUP MODE BUDGET SEED [OUT.json]
     uv run python problems/hypercube_identifying_codes/search.py linear N R K_DIM
 
-`anneal` writes {"description", "codes": [entry]} in verify.py's format when it finds a code;
+`anneal` and `orbit` write {"description", "codes": [entry]} in verify.py's format when it finds a code;
 `linear` prints how many generator matrices were tried and how many give identifying codes.
 """
 
@@ -27,9 +32,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
-# Upper bounds of Charon-Cohen-Hudry-Lobstein, EJC 31 (2010), Tables 2-5, for the comparison
+# Upper bounds of Charon-Cohen-Hudry-Lobstein, EJC 31 (2010), Tables 1-5, for the comparison
 # field of a written entry (verify.py keeps its own copy and checks it).
 TABLE_2010 = {
+    (1, 8): 61, (1, 9): 112, (1, 10): 208, (1, 11): 352, (1, 12): 684,
     (2, 8): 21, (2, 9): 32, (2, 10): 57, (2, 11): 100, (2, 12): 177,
     (3, 7): 8, (3, 8): 13, (3, 9): 17, (3, 10): 25, (3, 11): 36, (3, 12): 67,
     (4, 7): 14, (4, 8): 13, (4, 9): 14, (4, 10): 16, (4, 11): 20, (4, 12): 33,
@@ -64,6 +70,19 @@ def anneal(n: int, r: int, k: int, millions: float, seed: int) -> list[int] | No
             return None
         words = sorted(int(x) for x in out.read_text().split())
     return words if identifying(n, r, words) else None
+
+
+def orbit(n: int, r: int, k: int, group: str, mode: str, budget: str, seed: int) -> list[int] | None:
+    """Return a sorted r-identifying code of at most k words found by search2.c, or None."""
+    with tempfile.TemporaryDirectory() as tmp:
+        exe = build("search2", Path(tmp))
+        out = Path(tmp) / "code.txt"
+        proc = subprocess.run([str(exe), str(n), str(r), str(k), group, mode, budget, str(seed), str(out)],
+                              capture_output=True, text=True)
+        if proc.returncode != 0 or not out.exists():
+            return None
+        words = sorted(int(x) for x in out.read_text().split())
+    return words if len(words) <= k and identifying(n, r, words) else None
 
 
 def linear(n: int, r: int, k: int) -> tuple[int, int, list[int] | None]:
@@ -103,6 +122,20 @@ def main(argv: list[str] | None = None) -> int:
         text = json.dumps({"description": "annealing output", "codes": [entry(n, r, words, note)]}) + "\n"
         if len(args) > 6:
             Path(args[6]).write_text(text)
+        else:
+            sys.stdout.write(text)
+        return 0
+    if args and args[0] == "orbit" and len(args) >= 8:
+        n, r, k = int(args[1]), int(args[2]), int(args[3])
+        group, mode, budget, seed = args[4], args[5], args[6], int(args[7])
+        words = orbit(n, r, k, group, mode, budget, seed)
+        if words is None:
+            print(f"no r-identifying code of <= {k} words found ({group}, {mode}, seed {seed})", file=sys.stderr)
+            return 1
+        note = f"search.py orbit {n} {r} {k} {group} {mode} {budget} {seed}"
+        text = json.dumps({"description": "orbit search output", "codes": [entry(n, r, words, note)]}) + "\n"
+        if len(args) > 8:
+            Path(args[8]).write_text(text)
         else:
             sys.stdout.write(text)
         return 0

@@ -58,9 +58,11 @@ METHOD.md section 7). Never review your own account's work.
 | Problem | Status | Claimed by | Branch | Since |
 | --- | --- | --- | --- | --- |
 | a013927_sorting_pairs | partial | A | fm/a-round2-sorting-pairs | 2026-12-17 |
+| a063880_primitive_omega | partial | free | | |
 | a067599_fixed_point | partial | B | fm/b-formal-conj | 2026-12-13 |
 | a083753_palindrome_divisors | partial | free | | |
 | a113257_no_square | partial | free | | |
+| a182510_xor_zeros | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
 | a303933_opan_six_primes | partial | free | | |
 | a399762_mesirov_sweet | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
@@ -118,6 +120,7 @@ METHOD.md section 7). Never review your own account's work.
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
 | three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
+| total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
@@ -129,6 +132,16 @@ METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-21, A, a182510_xor_zeros: released. No zero for 54 < n <= 5*10^11; sign balance D
+  last <= 0 at n = 460828375387, so formal-conjectures conjecture2 needs a threshold past that.
+- 2026-12-21, A, total_collapse_primes: released. A401667, A400024, A400025 complete to 10^8 and
+  A402158 to 5*10^7 with per-prime certificates; no new terms. A402659, A400026 too slow.
+- 2026-12-21, A, a063880_primitive_omega: released. No new primitive term with k = 3 (odd or
+  v_2 <= 22), k = 4 (odd or 2 <= v_2 <= 14), k = 5 (odd or v_2 <= 6). Next: v_2 >= 15 at k = 4.
+- 2026-12-21, A, hypercube_identifying_codes: released. Round 6 found nothing new; the 2010 r = 1
+  table is now in verify.py. Next: exact search for M_4(7) in {13, 14}.
+- 2026-12-21, A, a303933_opan_six_primes: released. Proved stop rule (a(5) uncapped); exact counts
+  for 3^e || N, e = 1..9, so a(6) >= 57331229367038 (Liddy's 59687996404445 still unchecked).
 - 2026-12-21, A, hypercube_identifying_codes: released. M_4(9) <= 13 and M_5(11) <= 16 (one
   below the 2010 Charon-Hudry-Lobstein table; not linear codes). Next: read Ranto (DCC 2011)
   tables; tabu at M_4(11) = 19 and M_5(8) = 20.
