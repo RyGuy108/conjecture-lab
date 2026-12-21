@@ -1,6 +1,6 @@
 """SAT search for a P_k^n-cover of length L (python-sat, CaDiCaL).
 
-Run: /home/claude/tools-venv/bin/python problems/k_subset_superstrings/sat_cover.py N K L [--suffix-injective] [--timeout S]
+Run: python3 problems/k_subset_superstrings/sat_cover.py N K L [--suffix-injective] [--timeout S]
 
 Encoding: x[p][a] (position p holds symbol a), exactly one symbol per position, the first window
 fixed to 0..k-1 (a shortest cover has an injective first window; relabel). For every k-subset A

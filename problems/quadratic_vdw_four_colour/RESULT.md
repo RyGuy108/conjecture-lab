@@ -72,7 +72,7 @@ exhaustive backtracking for [W]):
   W(6x^2 + x; 4) = 181, W(7x^2 + 2x; 4) = 202, W(6x^2 + 5x; 4) = 229,
   W(11x^2 + x; 4) = 295, W(6x^2 + 7x; 4) = 192, W(7x^2 + 6x; 4) = 241,
   W(9x^2 + 5x; 4) = 405, W(11x^2 + 3x; 4) = 333. Colourings kept in
-  /home/claude/runs/r5-qvdw-2/ (sweep_9.json, sweep2.jsonl) on the machine used.
+  ~/runs/r5-qvdw-2/ (sweep_9.json, sweep2.jsonl) on the machine used.
 - Not determined (the linear SAT search ran out of its 90 s cap): (e, f) = (8, 1), (7, 4),
   (8, 3), (9, 2), (10, 1), (8, 5), (9, 4), (10, 3), (11, 2), (12, 1), (13, 1).
 
@@ -110,7 +110,7 @@ definition is read as the paper reads it. Data: `result.json`.
 - `uv run pytest problems/quadratic_vdw_four_colour`: the record equals a fresh search; the
   two distance-set constructions agree; verify.py's backtracking agrees with brute force (2
   and 3 colours, n <= 10) and with the SAT solver (4 colours, 10 <= n <= 60) on random cases.
-- Cross-check, evidence only (not committed; /home/claude/runs/qvdw/lrat/ on the machine
+- Cross-check, evidence only (not committed; ~/runs/qvdw/lrat/ on the machine
   used): CaDiCaL 1.9.5 through python-sat with `lrat = 1`, `binary = 0` refuted all 15
   instances [W] (vertex 1 fixed to colour 0), and `problems/rado_three_colour_b11/check_lrat.py`
   (this repo's own checker, not an established one) verified every proof. Largest proof:

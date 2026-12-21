@@ -10,7 +10,7 @@ Fill in every field before the first search or proof attempt (METHOD.md, "Work i
 - **Question:** Do the 20 CaDiCaL 1.7.3 LRAT proofs behind the upper bounds (unsat.json) pass drat-trim's lrat-check, an established checker, on the CNFs verify_unsat.py rebuilds?
 - **Hypotheses:** The recorded CNF encoding is correct as argued in the verify script's docstring; the proof files are the ones recorded (checked by hash first).
 - **Why it matters:** AGENTS.md: a solver UNSAT counts as proof only with an independently checked certificate; until now only this repo's own checkers had run.
-- **First experiment:** Rebuild each CNF with verify_unsat.dimacs, compare size and SHA-256 with unsat.json, compare each proof file (/home/claude/work/r9_scratch_brm/lrat*/) with its recorded size and SHA-256, then run `nice -n 10 timeout 7200 lrat-check BR.cnf BR.lrat`.
+- **First experiment:** Rebuild each CNF with verify_unsat.dimacs, compare size and SHA-256 with unsat.json, compare each proof file (~/work/r9_scratch_brm/lrat*/) with its recorded size and SHA-256, then run `nice -n 10 timeout 7200 lrat-check BR.cnf BR.lrat`.
 - **Falsified if:** A hash mismatch, or lrat-check printing anything but `c VERIFIED`.
 - **Stop when:** Every recorded proof checked or recorded as not checked; 2-hour timeout per proof.
 - **Changed since earlier attempts:** First run of an established checker on these proofs (drat-trim commit 2e3b2dc, installed on Ryan's yes).

@@ -28,7 +28,7 @@ points need m > 10^7 or a prime P of more than 400 digits.
 ## How it was checked
 
 - `uv run python problems/a067599_fixed_point/search.py 10000000 400 --write` (CPython 3.13 in
-  /home/claude/tools-venv; about 5 min on one shared core): smallest-prime-factor sieve to 10^7;
+  a local virtualenv; about 5 min on one shared core): smallest-prime-factor sieve to 10^7;
   for each m, a(m) by string concatenation; e = 1 by the window and one modular test per L;
   e >= 2 for every e with m·(maxprime(m)+1)^(e-1) <= (10·a(m)+2)·10·e (a necessary size bound),
   per digit length L a sign test of the convex polynomial m·P^e - P·10^len(e) - a(m)·10^(L+len(e)) - e
