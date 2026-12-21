@@ -262,7 +262,7 @@ review predates receipts.
 
 ## Agent skills for each stage
 
-These Claude Code skills and agents fit each stage. They are installed in the maintainer's
+These agent skills and agents fit each stage. They are installed in the maintainer's
 environment, not vendored in this repo. Each was confirmed present when this README was
 written.
 

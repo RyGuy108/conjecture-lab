@@ -30,7 +30,7 @@ already gives a 773-vertex 5-chromatic unit-distance graph in a disk of radius 3
   checks the LRAT refutation step by step (RUP hints only). 17 s, under 1.5 GB.
 - Regenerate the record and its proof (python-sat 1.9.dev27, CaDiCaL 1.9.5, one core, about
   20 minutes up to the time limit of the deletion pass, then 52 s for the proof):
-  `/home/claude/tools-venv/bin/python problems/udg_five_chromatic_disks/search.py disk 1 1 3 2 0 OUT.json PROOF_DIR`.
+  `python3 problems/udg_five_chromatic_disks/search.py disk 1 1 3 2 0 OUT.json PROOF_DIR`.
   The recorded graph is the checkpoint of that run after 61 deletion tests (the run was
   stopped there by hand), finished with `write_record` (trimmed proof in PROOF_DIR/proof.lrat).
 - Controls: `controls/verify/good` (Moser spindle in K, in two disks; no proof supplied) and

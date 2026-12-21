@@ -1,6 +1,6 @@
 # Working from more than one account
 
-Three accounts work on this repo: two Claude accounts (A and B) and one Gemini account (C).
+Three agent accounts work on this repo: A and B, and C, which runs a different model from A and B.
 They can't see each other's chats, so this file is how they coordinate. Read it, and METHOD.md,
 before every session.
 
@@ -26,8 +26,8 @@ session.
 - Easy and obscure variants are welcome. Don't use unreviewed results as starting assumptions.
 - Agents: METHOD.md says one to three at a time. Ryan has since said more are fine when a
   problem splits well (2026-12-13). Mind the credits.
-- Pull requests: normal size, opened only on real progress, short descriptions. No AI credit
-  anywhere (no co-author trailer, no "Generated with" line, no session link).
+- Pull requests: normal size, opened only on real progress, short descriptions. No AI
+  credit anywhere (no co-author trailer, no "Generated with" line, no session link).
   Merge only on Ryan's yes.
 - Nothing goes outside this repo without Ryan's yes: no OEIS submissions, no PRs or issues on
   other repos (Tao's optimizationproblems, formal-conjectures, PNT+, bbchallenge), no posts.

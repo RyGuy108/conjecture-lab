@@ -121,7 +121,7 @@ None yet.
   non-square e is needed. No record search for n = 7..11 was run this session.
 - Account B, session 2026-12-13, one-flip tabu search `c3l_ls.c` on E = WN * sum_L max(0, cnt_L - 2)
   minus WD * |S| over orbits of a symmetry group (all runs one core, 40-150 s unless stated; run
-  logs under /home/claude/runs/cube-three/, not committed):
+  logs under ~/runs/cube-three/, not committed):
   - No symmetry: n = 7: 73 (240 s, 480 s); n = 8: 91-94 (tenure 2-50, weights 1/1, 2/1, 3/2,
     5/4; tenure about 5 best); n = 9: 112-114; n = 10: 134; n = 11: 158.
   - Groups (cyclic axis rotation C3; C3 x inversion; S3 permutations; S3 with odd

@@ -51,7 +51,7 @@ Upper bound R_ord(K_3, P_9^alt) <= 20 (`verify_unsat.py`, run by `conjecture-lab
 - Solver: `prove_unsat.py 3 9 20 OUT` (CaDiCaL 1.9.5 through python-sat 1.9.dev27, lrat=1,
   binary=0): UNSAT in 261 s; text LRAT proof of 759,292,178 bytes, SHA-256
   d29b22c1...13340. The proof is too large for the repo; it was kept at
-  /home/claude/runs/ordered-ramsey/cert/K3_P9_N20_dp.lrat on the work machine and is
+  ~/runs/ordered-ramsey/cert/K3_P9_N20_dp.lrat on the work machine and is
   should be reproduced by the same command (single-threaded CaDiCaL, same CNF and version).
 - Proof checks (2026-12-13): `lrat_check` (this folder's lrat_check.c, copied from branch
   fm/b-rado-ext commit 07463b3, gcc -O2) printed "s VERIFIED: empty clause 3128562 derived
@@ -71,7 +71,7 @@ Upper bound R_ord(K_3, P_9^alt) <= 20 (`verify_unsat.py`, run by `conjecture-lab
 
 R_ord(K_3, P_6^alt) <= 13 (2026-12-14): `prove_unsat.py 3 6 13 OUT` (dp CNF, 244 variables,
 1,077 clauses, SHA-256 644d62be...8dad): UNSAT in under 1 s, text LRAT proof of 349,886
-bytes (SHA-256 70eeb0c3...68d4, kept at /home/claude/runs/r5-ordram-k4/cert/); accepted by
+bytes (SHA-256 70eeb0c3...68d4, kept at ~/runs/r5-ordram-k4/cert/); accepted by
 lrat_check.c ("s VERIFIED: empty clause 4031 derived") and check_lrat.py ("VERIFIED").
 
 Cube-split records (added 2026-12-14, not yet used by `unsat.json`'s main claims):
@@ -111,7 +111,7 @@ All on one shared core, 2026-12-13, solver output only (no certificate) unless s
   neighbourhood must avoid a red K_3 and a blue P_6^alt and R_ord(K_3, P_6^alt) = 13), each
   with a written justification.
 - **R_ord(K_4, P_6^alt) <= 19 by cubes, 2026-12-14: not finished.** Driver (scripts under
-  /home/claude/runs/r5-ordram-k4/scripts/, not in the repo): cubes on the edges (0,18),
+  ~/runs/r5-ordram-k4/scripts/, not in the repo): cubes on the edges (0,18),
   (0,17), (1,18), then (0,16), (2,18), (1,17), ... (0-based), each solved by CaDiCaL 1.9.5
   with LRAT streamed through a FIFO into lrat_check.c, a SHA-256 and a gzip copy; a cube
   that hits a wall-clock limit is split on the next edge. On the plain dp CNF (limit 240 s):
@@ -124,7 +124,7 @@ All on one shared core, 2026-12-13, solver output only (no certificate) unless s
   lrat_check.c and by check_lrat.py (on the decompressed proof, hash rechecked). These are
   2 leaves of a tree whose other branches (all cubes with (0,18) or (0,17) red) were not
   started, so nothing is claimed. Proofs and the driver state are kept in
-  /home/claude/runs/r5-ordram-k4/{base_cubes,cubes}/ (about 340 MB gzip). Lessons: the
+  ~/runs/r5-ordram-k4/{base_cubes,cubes}/ (about 340 MB gzip). Lessons: the
   cubes with blue long edges at the corners already need 2 to 3 minutes each on a shared
   core, and the red-heavy branches are harder, so this needs many more cubes on several
   cores (estimate: several CPU-hours) or stronger implied constraints.

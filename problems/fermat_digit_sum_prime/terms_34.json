@@ -71,7 +71,7 @@
     "head_mpfr": true
    },
    "invariants_ok": true,
-   "command": "ulimit -v 6291456; OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /home/claude/tools-venv/bin/python problems/fermat_digit_sum_prime/chunked.py 34 A OUT.jsonl split SPOOL_DIR",
+   "command": "ulimit -v 6291456; OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 problems/fermat_digit_sum_prime/chunked.py 34 A OUT.jsonl split SPOOL_DIR",
    "date": "2026-12-13"
   },
   {
@@ -133,7 +133,7 @@
     "head_mpfr": true
    },
    "invariants_ok": true,
-   "command": "ulimit -v 6291456; OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /home/claude/tools-venv/bin/python problems/fermat_digit_sum_prime/chunked.py 34 B OUT.jsonl split SPOOL_DIR",
+   "command": "ulimit -v 6291456; OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 problems/fermat_digit_sum_prime/chunked.py 34 B OUT.jsonl split SPOOL_DIR",
    "date": "2026-12-13"
   }
  ],

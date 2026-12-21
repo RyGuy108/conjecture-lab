@@ -180,7 +180,7 @@ Not reviewed.
       1,024 times that, some 4,000 CPU-hours. That is far beyond a session's budget; a full
       n = 26 refutation needs a cluster-scale run, and its LRAT proofs would still need an
       established checker to count as proof.
-  - Commands (from /home/claude/work/r8_scratch_g6; build `gcc -O2 -o cube_la cube_la.c` and
+  - Commands (from ~/work/r8_scratch_g6; build `gcc -O2 -o cube_la cube_la.c` and
     `gcc -O2 -o lrat_check lrat_check.c`): `python3 conquer_g6.py cnf 26 13 14
     G6_N26_u1314.cnf`; `./cube_la G6_N26_u1314.cnf 10 0 > B10.cubes`; `python3 conquer_g6.py
     adapt G6_N26_u1314.cnf B10.cubes 129 8 4 3000 B10_129_adapt.jsonl ./cube_la
