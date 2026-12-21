@@ -179,6 +179,10 @@ status = "partial"
 claim = "Explicit sets with no four points forming a square in any orientation give a(n) >= 58, 67, 76, 86, 95, 106 for n = 11..16 (reproductions of the 2016 bounds of R. Israel and P. Karpov in OEIS A240443; none beaten) and a(n) >= 116, 127, 139, 150, 163, 174, 187, 199 for n = 17..24 (first explicit bounds found; easy farming by tabu search, likely not optimal), re-checked by verify.py (every pair as a side and as a diagonal, plain ints)."
 verify = ["verify.py"]
 
+[problems.half_manhattan_polygons]
+title = "Self-avoiding polygons on the half-Manhattan lattice (OEIS A336742)"
+status = "open"
+
 [problems.halving_lines_lower]
 title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
 status = "partial"
