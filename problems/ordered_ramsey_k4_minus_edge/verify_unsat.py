@@ -132,7 +132,7 @@ def check_entry(e: object) -> str | None:
         if hashlib.sha256(text).hexdigest() != c["cnf_sha256"]:
             return f"cube {m}: rebuilt CNF has a different SHA-256"
         if d:
-            p = Path(d) / f"{name}_N{n}_c{m}.lrat"
+            p = Path(d).joinpath(f"{name}_N{n}_c{m}.lrat")
             if p.exists():
                 if file_sha(p) != (c["lrat_bytes"], c["lrat_sha256"]):
                     return f"{p} does not match the recorded size and SHA-256"
