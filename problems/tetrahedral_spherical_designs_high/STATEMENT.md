@@ -3,8 +3,9 @@
 - **Field:** geometry / numerical analysis
 - **Source:** the gap between proved and numerical spherical designs on S^2 described in the
   survey An-Zhuang, arXiv:2601.11963 (sections 2.3 and 3). Continues
-  `symmetric_spherical_designs` (PRs #76, #87, #89), which covers t <= 54; these degrees are
-  a separate problem only so that their certificates get their own run of the records check.
+  `symmetric_spherical_designs` (t <= 44), `tetrahedral_spherical_designs_46_50` and
+  `tetrahedral_spherical_designs_52_54`; these degrees are a separate problem only so that
+  their certificates get their own run of the records check.
 - **Added:** 2026-12-20
 
 ## Statement

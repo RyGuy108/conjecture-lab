@@ -98,6 +98,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
+| icosahedral_spherical_designs_odd | partial | A | fm/a-designs-odd | 2026-12-21 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
@@ -130,6 +131,8 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
 | symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
+| tetrahedral_spherical_designs_46_50 | partial | A | fm/a-designs-odd | 2026-12-21 |
+| tetrahedral_spherical_designs_52_54 | partial | A | fm/a-designs-odd | 2026-12-21 |
 | tetrahedral_spherical_designs_high | partial | A | fm/a-designs-56-58 | 2026-12-20 |
 | three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |

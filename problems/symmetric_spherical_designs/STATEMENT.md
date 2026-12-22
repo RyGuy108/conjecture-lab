@@ -21,18 +21,9 @@ where these are smaller than the smallest size proved so far:
 | group | O | T | O | O | O | T | I | O | T | I | T | T | O | T | O |
 | smallest proved before | 122 | 222 | 266 | 314 | 366 | 422 | 438 | 482 | 546 | 614 | 686 | 762 | 842 | 926 | 1014 |
 
-Added 2026-12-20, beyond Gräf's sizes up to t = 44: for 46 <= t <= 54 the smallest proved size
-found is (t+1)^2 (interval proofs of Chen, Frommer and Lang and later work, as reported by
-the survey arXiv:2601.11963). Prove that T-symmetric designs exist with N = 12k, where 2k is
-the number of T-invariant products of degree 1..t (the size at which the T-system is square):
-
-| t | 46 | 48 | 49 | 50 | 52 | 53 | 54 |
-|---|---|---|---|---|---|---|---|
-| N (square T-system) | 1104 | 1200 | 1248 | 1296 | 1404 | 1452 | 1512 |
-| smallest proved before, (t+1)^2 | 2209 | 2401 | 2500 | 2601 | 2809 | 2916 | 3025 |
-
-These N were not compared with Gräf's table for t >= 45 (it lists symmetric sizes up to
-t = 124; its point files could not be downloaded). t = 47 and 51 have no square T-system.
+Designs beyond the table (t >= 46, where the smallest proved size found is (t+1)^2) are
+separate problems: `tetrahedral_spherical_designs_46_50`, `tetrahedral_spherical_designs_52_54`,
+`tetrahedral_spherical_designs_high` and `icosahedral_spherical_designs_odd`.
 
 Each design proved here is a union of k generic orbits of the chiral tetrahedral group T
 (order 12) or the chiral octahedral group O (order 24), N = |G| k, or, for t = 29 and 34,
@@ -80,8 +71,7 @@ vertices, N = 60k + 12. The icosahedral cases use exact arithmetic in Q(sqrt 5).
 - **What is known:** at the sizes in the table only numerical designs were known (Gräf;
   Hardin-Sloane up to t = 21; Womersley); the smallest proved sizes are in the last row.
 - **Verdict:** open at these sizes as far as these searches found. This problem adds proofs
-  for every size in both tables (new, if nothing was missed). For t >= 46 it roughly halves
-  the smallest proved size. Not
+  for every size in the table (new, if nothing was missed). Not
   checked: journals not indexed by alphaXiv or the web search, and Gräf's own papers for any
   verification remark. Nothing here shows the sizes are minimal.
 
