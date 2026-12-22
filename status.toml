@@ -439,6 +439,12 @@ status = "partial"
 claim = "Spherical t-designs on S^2 exist with 1980 and 2112 points for t = 62, 64, each k generic orbits of the chiral tetrahedral group T (N = 12k at the square T-invariant system), where the smallest proved size found is (t+1)^2 = 3969, 4225 (survey arXiv:2601.11963, searched 2026-12-20; zbMATH and MathSciNet not searched). Starts from Levenberg-Marquardt on orthonormal harmonic Weyl sums. Proof: a Krawczyk test around dyadic rational points, run by search.py (mpmath.iv) and independently by verify.py (a copy of symmetric_spherical_designs/verify.py: group by closure, Molien and rank check of the invariant basis, exact means, integer interval arithmetic, no floating point). Nothing about minimality. Not reviewed."
 verify = ["verify.py"]
 
+[problems.tetrahedral_spherical_designs_66]
+title = "Rigorous tetrahedral spherical t-designs on S^2 at about t^2/2 points for t = 66"
+status = "partial"
+claim = "Spherical t-designs on S^2 exist with 2244 points for t = 66, each k generic orbits of the chiral tetrahedral group T (N = 12k at the square T-invariant system), where the smallest proved size found is (t+1)^2 = 4489 (survey arXiv:2601.11963, searched 2026-12-20; zbMATH and MathSciNet not searched). Starts from Levenberg-Marquardt on orthonormal harmonic Weyl sums. Proof: a Krawczyk test around dyadic rational points, run by search.py (mpmath.iv) and independently by verify.py (a copy of symmetric_spherical_designs/verify.py: group by closure, Molien and rank check of the invariant basis, exact means, integer interval arithmetic, no floating point). Nothing about minimality. Not reviewed."
+verify = ["verify.py"]
+
 [problems.tetrahedral_spherical_designs_high]
 title = "Rigorous tetrahedral spherical t-designs on S^2 at about t^2/2 points for 56 <= t <= 60"
 status = "partial"
