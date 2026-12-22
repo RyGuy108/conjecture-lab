@@ -84,7 +84,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | choice_threshold_k7n | partial | B | fm/b-kpq-choice | 2026-12-17 |
 | choice_threshold_k8n | partial | B | fm/b-choice-k8n | 2026-12-17 |
 | choice_threshold_k9n | partial | B | fm/b-choice-k9n | 2026-12-18 |
-| chromatic_gallai_ramsey_cliques | partial | free | | |
+| chromatic_gallai_ramsey_cliques | partial | D | fm/d-audit-1 | 2026-12-22 |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
@@ -107,7 +107,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | icosahedral_spherical_designs_odd | partial | A | fm/a-designs-odd | 2026-12-21 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| m_bipartite_ramsey | partial | free | | |
+| m_bipartite_ramsey | partial | D | fm/d-audit-1 | 2026-12-22 |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
@@ -132,7 +132,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
-| sumfree_partition_cyclic | partial | free | | |
+| sumfree_partition_cyclic | partial | D | fm/d-audit-1 | 2026-12-22 |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
 | symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
