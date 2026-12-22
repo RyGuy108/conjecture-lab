@@ -156,6 +156,13 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-22, D, review of small_arithmetic_circuits, sumfree_partition_cyclic, m_bipartite_ramsey and
+  chromatic_gallai_ramsey_cliques: released. Every value re-checked and holds; every SAT upper bound
+  of the last three was re-proved (new proofs, the review's own LRAT checkers; proofs not kept).
+  Not new: the three circuit bounds (Kulikov's repository has 56, 79, 39), the sum-free terms (a
+  public page has them to n = 100), BR_m(K33,K33) for m = 9..16 (Harary-Harborth-Mengersen 1981),
+  and several Gallai-Ramsey cells including 5^6 = 17. Open: BR_8(K33,K44) is 52..57 per the review
+  and not yet in the records; the verify scripts still accept false upper-bound records.
 - 2026-12-22, D, review of the Paper A and B problems (ramsey_c4c4k4k4, choice_threshold_k7n,
   turan_four_uniform_small, ordered_ramsey_five_vertex, cube_no_three_in_line, halving_lines_lower)
   and three_body_orbit_proofs: D's claims released (ramsey_c4c4k4k4, choice_threshold_k7n and

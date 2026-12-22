@@ -174,6 +174,193 @@ matching construction: base K4 in colours 0/1 (colour 0 on a path P4), each part
 
 Not reviewed. The status is `partial`; any promotion needs a review receipt (AGENTS.md).
 
+### Review by account D (claude-fable-5-2), 2026-12-22
+
+Done by a claude-fable-5-2 subagent of account D (the text below); the main session then re-ran
+verify and the checker in docs/review-d (all exit 0) and applied the corrections to the record.
+
+Commit reviewed: 402a873. Authors: account A (Claude Opus) per COLLAB.md; the commits are
+under the repository owner's name. No receipt is written; the status stays `partial`.
+
+**Verdict per item**
+
+- Every recorded value (35 three-colour cells, 262 gr^4_{1,2} cells, 72 gr^4_{1,3} cells) and
+  every recorded lower bound (16): **the numbers hold.** Checked three ways by me: all
+  witnesses by my own checker; all 361 recorded formulas re-proved unsatisfiable with fresh
+  LRAT proofs accepted by my own LRAT checker; all 369 values and 16 bounds reproduced by my
+  own programme based on Gallai's structure theorem.
+- "Upper bounds ... certified by independently checked certificates": **holds**, on my
+  re-proof (361 of 361), not on the recorded drat-trim run, which I did not repeat and whose
+  proofs no longer exist.
+- "New values; no prior computation found": **partial.** No source gives these tables, but
+  several cells, including the ones the claim features, are immediate from published
+  results (below). The claim should say so.
+- gr^4_{1,2}(K3 x 4; K5 x 6) = 17 presented as a result of this work: **not new.** It is
+  Li-Broersma-Wang Theorem 1.11 together with the colouring in its own proof.
+
+**Not new, confirmed in the sources (opened 2026-12-22)**
+
+- G4_12(5^6) = 17. Li, Broersma, Wang, arXiv:2011.01592v2, Theorem 1.11: g^k_2(5) = 2^k + 1
+  for k >= 2. Its proof builds a Gallai k-colouring of K_{2^k} "in which there is neither a
+  monochromatic K3 nor a 2-colored K5" (Section 6), so for k = 4 both bounds of
+  G4_12(5^6) = 17 are in that paper. Budden-Wimbish 2022, Theorem 2.2, has the same
+  colouring ("every K3-subgraph is spanned by edges using exactly two colors").
+- G3(5,5,5) = 9: Budden-Wimbish 2022, Theorems 2.2 and 2.3, same remark (their K8 has no
+  monochromatic triangle).
+- G3(5,5,6) = G3(5,6,6) = G3(6,6,6) = 11 and the six gr^4_{1,2} cells with value 26: the
+  upper bound is gr_3(K3) = 11, gr_4(K3) = 26, and the lower bound is the classical extremal
+  colouring. My programme finds that every Gallai colouring of K10 in 3 colours with no
+  monochromatic K3 has pair-clique numbers (4,4,5) up to order, and every such 4-colouring
+  of K25 has (5,4,4,4,4,5) up to colour permutation and triple-clique numbers (10,10,10,10).
+  So these cells are read off the extremal colouring; "only their lower bounds are new"
+  (Outcome) overstates it.
+- Upper bounds equal to a published gr^3_2 value: G3 <= g, and by Budden-DeJonge
+  (arXiv:2610.41971, Theorems 3.3, 3.4, 4.1, 4.2) and arXiv:2611.40188, G3 = g at (2,2,k),
+  (2,3,k), (3,3,k), (3,4,4), (3,4,5), (3,4,6), (4,4,4), (4,4,5), (4,4,6), (4,5,5), (4,5,6),
+  (5,5,5). At these cells only the lower bound (a critical colouring with no monochromatic
+  triangle) is added here. I could not check whether the papers' critical colourings (given
+  as figures) already have that property, except for (5,5,5).
+- The side remark g(5,5,6) = 11 is implicit in the literature: the K10 of arXiv:2611.40188
+  Figure 7 (two red/green pentagons joined in blue, "the n = 6 coloring from" Budden-Wimbish
+  Theorem 2.4) has pair-clique numbers (4,4,5), and Wang-Zhang give g(5,5,6) <= 11.
+
+Cells for which I found no source and no one-line derivation: the three-colour cells below
+g, namely (3,5,5), (3,5,6), (3,6,6), (4,6,6) (and the trivial (2,j,k) = 3 for j >= 4), and
+the four-colour cells other than 5^6, the 26-cells and 11^4.
+
+**Commands re-run**
+
+- `python3 problems/chromatic_gallai_ramsey_cliques/verify.py`: exit 0, 1.7 s, 385 lines.
+- Controls: 2 of 2 good files accepted (exit 0), 15 of 15 bad files rejected (exit 1).
+- `uv run python -m pytest problems/chromatic_gallai_ramsey_cliques/test_problem.py`:
+  13 passed, 1 skipped, 1 failed (`test_upper_run_and_checker`). The failure is local:
+  `search.py` calls GNU `timeout`, which this macOS machine does not have, so the run
+  returns UNKNOWN. The test is skipped only when cadical is missing, not when `timeout` is.
+- drat-trim: not run (instruction). `drat_trim_lrat.json` was read, not re-established.
+
+**My own checks** (`docs/review-d/chromatic_gallai_ramsey_cliques_check.py`,
+`..._reprove.py`, `..._lrat.c`; none import from `problems/`)
+
+- A. Witnesses: 381 lower runs (380 distinct keys; 5^6 at n = 16 has two colourings), each
+  checked for exactly two colours on every triangle and for no forbidden clique. All pass.
+- B. Structure programme. From Gallai's theorem, a Gallai colouring with no monochromatic
+  K3 on >= 2 vertices is a one-colour join of two colourings that avoid that colour, or a
+  (P4, P4) or (C5, C5) base with blocks avoiding both base colours (derivation in the file's
+  docstring). The programme generates all 3558 profiles (n, largest S-coloured clique for
+  each colour set S); largest n by colours used is 2, 5, 10, 25. Result: 369 of 369 recorded
+  values agree, 350 of 350 `dp_table.json` cells agree, and the 16 lower-bound cells have
+  exact value equal to the recorded bound (16, 16, 16, 16, 17 x 6, 21 x 4; 9^4 = 17,
+  10^4 = 19). 14 s. This is a second proof route for every upper bound, valid as far as my
+  code is right; it is not a formal certificate.
+- C. Brute force over all 4-colourings of K_n with two colours on every triangle, n <= 6:
+  the profile sets equal those of B (1, 4, 6, 22, 43, 78 profiles). n >= 7 not run.
+- D. Re-proof of the recorded refutations. For each of the 361 upper runs the script
+  rebuilds the recorded formula (SHA-256 and clause count equal to the record, 361 of 361),
+  checks that its clauses are exactly the plain encoding of STATEMENT.md minus the clique
+  clauses of saturated arguments plus the symmetry clauses (361 of 361), has CaDiCaL 3.1.1
+  write a text LRAT proof (`--lrat=true --binary=false --factor=false`), and checks it with
+  my C checker (RUP steps only, hints in order, empty clause required). **361 of 361
+  accepted**; 662 s of solving, 44 s of checking, 395 s wall on 2 cores, 2.0 GB of proofs
+  in all (largest 343 MB, G4_13(8^4) at n = 12), deleted after checking. The proofs are new
+  (different solver version), so their hashes are not the recorded `lrat_sha256`. The
+  checker's self-test rejects a truncated proof, a dropped hint, a dropped literal and a
+  proof run against a formula with a clause removed.
+- Symmetry clauses, checked by hand: with `sort0`, permute vertices 1..n-1 so the colours at
+  vertex 0 are non-decreasing; with the unit as well, first apply a colour permutation that
+  fixes the cell and sends a colour present at vertex 0 to colour 0 (verify.py checks one
+  exists for every colour). Dropping clique clauses only weakens the formula. Sound.
+- E. Evidence only: with my plain encoding and no symmetry breaking, CaDiCaL gives SAT at
+  v - 1 and UNSAT at v for 270 of the 369 values within a 1200 s budget (stopped at value
+  10; two cells timed out).
+- Hand proof of G4_12(5^6) <= 17: read line by line; correct (it uses the no-monochromatic-K3
+  hypothesis, so it is weaker than the cited theorem, which does not need it).
+- RESULT.md tables against the JSON: 276 gr^4_{1,2} cells (255 unmarked, 7 `*`, 14 `+`) and
+  70 gr^4_{1,3} cells all agree; 276 is the number of orbits of {3..6}^6 under colour
+  permutations and every recorded cell is the canonical representative.
+
+**Near-misses tried on verify.py** (kept in scratch, not added to controls)
+
+Rejected: a rainbow triangle with no monochromatic one; colour symbol 3 in a three-colour
+run; value one too high; params lowered under a genuine witness; a lower bound one above its
+witness; `n: true`.
+**Accepted (defect):** an "upper" run for G3(5,5,5) at n = 8, a satisfiable formula, with the
+correct rebuilt SHA-256 and `result: "UNSAT", lrat_checked: true`, plus a 7-vertex witness:
+verify.py exits 0 and prints `gr3_12[5, 5, 5] = 8`. verify.py checks that the formula is the
+recorded one, not that it is unsatisfiable; the docstring says so, but the upper half of
+every value rests on what the record asserts. With the off-repo proofs gone, nothing in the
+repository lets a reader re-check an upper bound except by re-solving (script D does this).
+
+**Statement check**
+
+Definitions match arXiv:2612.23738 (opened): colourings need not use all colours; an
+S-coloured clique may use fewer colours; the three clique families are the ones named in its
+Conclusion. Counts in the claim (35; 262 of 276; 70; diagonal 3, 4, 6, 8, 10, 12, 26; the 16
+lower bounds) match the records and my programme. Direction and off-by-one are right: a
+colouring of K_{v-1} and a refutation at v.
+
+**Writing audit**
+
+- status.toml claim / README row: "New values; no prior computation found" and the featured
+  examples; see above. Proposed wording at the end.
+- STATEMENT.md line 119: "No source found computes G3, G4_12 or G4_13 for any clique
+  arguments" is wrong for 5^6 and (5,5,5); the two sources were cited "not opened here"
+  (lines 99-104).
+- STATEMENT.md lines 120-123: "refutations as solver evidence" is out of date against
+  RESULT.md and the claim.
+- RESULT.md line 14: "New computations, not reproductions, except where a cited value is
+  reached" omits the cells listed above.
+- RESULT.md lines 28-31: the comparison with g is incomplete: equality also at (3,3,k) and
+  the i = 2 cells with j <= 3; strictly smaller also at (3,6,6) (6 against g(3,6,6) = 7,
+  Budden-DeJonge Theorem 3.6).
+- RESULT.md lines 78-83: the K5 diagonal and the 26-cells are presented as closed here.
+- RESULT.md line 117: "381 witness colourings" is 381 runs, 380 distinct cells.
+- RESULT.md lines 127-144 and 163-167, and the claim: they point to proofs kept in
+  `~/work/r9_scratch_gr`, which no longer exist.
+- COLLAB.md line 232 ("UNSAT halves are evidence only") is superseded by line 225; fine in
+  sequence.
+- Timings and counts I could compare with the records agree (326 four-colour refutations,
+  639 s; 45 s and 47 s for the three-colour table; 57 s and 293 MB for 8^4; 245 regenerated,
+  116 kept; 45 s of checking; 15 tests).
+
+**Prior-art searches (2026-12-22)**
+
+- alphaXiv full text: arXiv:2612.23738, 2610.41971, 2611.40188, 2011.01592. alphaXiv search
+  "chromatic Gallai-Ramsey / weakened Gallai-Ramsey", newest first: those papers and
+  Budden-Gregory (books); nothing on the clique versions with a monochromatic K3.
+- Budden-Wimbish, Australas. J. Combin. 84 (2022) 375-387: full text read at the journal.
+- Web: `"chromatic Gallai-Ramsey" numbers complete graphs K_3 two-colored clique Budden`;
+  `"Gallai-Ramsey" "monochromatic" triangle "two-colored" clique chromatic Ramsey Chung Liu`:
+  nothing further.
+- DataCite: `chromatic Gallai-Ramsey` (5 records, none on these numbers), `Gallai-Ramsey
+  clique two-colored` (0), `Gallai-Ramsey K3 chromatic Budden` (0), `weakened Gallai-Ramsey`
+  (2, known). Zenodo `"Gallai-Ramsey"`: 2 records, unrelated.
+- Leaps in Bounds (front page, family list) and zerothesis.com (challenge list): no
+  Gallai-Ramsey family or challenge.
+
+**Not verified**
+
+- The recorded drat-trim run and the recorded proof hashes.
+- Chung-Graham 1983 itself (not opened); the formula was read in arXiv:2611.40188 and
+  arXiv:2011.01592 (Conjecture 1.6), and my programme reproduces 11 and 26.
+- Wang-Zhang 2026 and Budden's book (not available); the non-Gallai values of Chung-Liu 1978.
+- Whether the critical colourings drawn in arXiv:2610.41971 have monochromatic triangles.
+- Brute-force confirmation of the structure step for n >= 7.
+
+**Proposed claim**
+
+"gr^3_{1,2}(K3,K3,K3; K_i,K_j,K_k) for all i,j,k >= 2 (35 cells up to symmetry, arguments
+>= 6 saturate), gr^4_{1,2}(K3 x 4; ...) for 262 of the 276 cells with arguments in
+{3,...,6}, and gr^4_{1,3}(K3 x 4; ...) for all 70 cells with arguments in {3,...,7} and
+q^4 = 3,4,6,8,10,12,26 for q = 3..8, 11; lower bounds only for the other 14 gr^4_{1,2} cells
+and gr^4_{1,3}(9^4) >= 17, (10^4) >= 19. Lower bounds by explicit colourings checked by
+verify.py; upper bounds by 361 LRAT refutations (regenerate with
+docs/review-d/chromatic_gallai_ramsey_cliques_reprove.py; proofs are not kept), except the
+n = 26 cells (Chung-Graham 1983) and 5^6 = 17. Known before: 5^6 = 17 (Li-Broersma-Wang
+2022, Theorem 1.11 and its construction), (5,5,5) = 9 (Budden-Wimbish 2022), and the cells
+equal to gr_3(K3) = 11 or gr_4(K3) = 26 (extremal colouring); the three-colour upper bounds
+at cells where the value equals gr^3_2 follow from Budden-DeJonge 2026. No source found for
+the remaining cells, e.g. (3,5,5) = 5, (4,6,6) = 8 and the four-colour off-diagonal tables."
+
 ## Dead ends
 
 - Plain CNF (one symmetry unit, no sorting clauses) for G4_12(5^6) at n = 17: not refuted in
