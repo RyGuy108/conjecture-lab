@@ -1,11 +1,16 @@
 # Working from more than one account
 
-Three agent accounts work on this repo (A, B and C); a review counts only if the reviewer's model at that time differs from the author's.
+Four agent accounts work on this repo (A, B, C and D); a review counts only if the reviewer's model at that time differs from the author's.
 They can't see each other's chats, so this file is how they coordinate. Read it, and METHOD.md,
 before every session.
 
 **New account, start here:** read COLLAB.md and METHOD.md, claim a free problem below, and
 follow both.
+
+**Updated 2026-12-22:** account D joined (`fm/d-<topic>`, `--account D`), running on Claude Fable
+(`claude-fable-5-2`). Accounts A and B run on Claude Opus; account C ran on Gemini and later on
+Claude. So for now D's reviews of A's, B's and C's work count as a different model; each review
+records the reviewer's model.
 
 **Updated 2026-12-21:** account C joined alongside accounts A and B
 (`fm/c-<topic>`, `--account C`). For promotion to `proved` or `disproved`, a review counts only
@@ -41,7 +46,7 @@ Commands run from the repo root (`uv run conjecture-lab ...`, or
    branch, and warns if a problem is claimed on two branches or changed on a branch with no
    claim. Pick a free problem nobody else is touching.
 2. Make your branch, `fm/<account>-<topic>` (e.g. `fm/b-rado-a34`, `fm/c-round1`), then
-   `conjecture-lab claim <slug> --account <A, B, or C>`. It refuses a problem someone already
+   `conjecture-lab claim <slug> --account <A, B, C, or D>`. It refuses a problem someone already
    claimed. Commit COLLAB.md and push the branch right away, so the other accounts see it.
 3. Work in sessions as METHOD.md says. Run `conjecture-lab claims` again before opening a PR.
 4. Before opening a PR, merge main into your branch. If README.md or COLLAB.md conflicts,
@@ -137,7 +142,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | tetrahedral_spherical_designs_62_64 | partial | A | fm/a-designs-62-64 | 2026-12-22 |
 | tetrahedral_spherical_designs_66 | partial | A | fm/a-designs-66 | 2026-12-22 |
 | tetrahedral_spherical_designs_high | partial | A | fm/a-designs-56-58 | 2026-12-20 |
-| three_body_orbit_proofs | partial | free | | |
+| three_body_orbit_proofs | partial | D | fm/d-review-c | 2026-12-22 |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
@@ -150,6 +155,17 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
+
+- 2026-12-22, D, second review of C's round-1 problems (mixed_oa_strength3,
+  hypercube_identifying_codes, k_subset_superstrings, kuramoto_small_witness, sorting_network_depth;
+  three_body_orbit_proofs still claimed, review running): released. First pass by a
+  claude-sonnet-5-6 subagent, checks re-run by D on claude-fable-5-2; separate checkers in
+  docs/review-d. All recorded witnesses hold. Claims corrected: OA(80; 5 2^12; 3) follows by doubling
+  the published OA(40; 5 2^6; 3) (not a new result); 96-run open ranges end at 16 and 13; the (10,5)
+  cover 264 is not a record (m(10,5) = 260, IBM Ponder This 2018); the Kuramoto witnesses are known
+  examples; the identifying-code "not linear" argument replaced by exhaustive searches. Open:
+  sorting_network_depth's best-known table is behind (depth 15 at n = 35, 36, hexagonmath 2612.05752,
+  first pass) and verify.py would label it a new record; kuramoto verify.py accepts an empty record.
 
 - 2026-12-22, A, review of C's round-1 work (mixed_oa_strength3, hypercube_identifying_codes,
   k_subset_superstrings, three_body_orbit_proofs, sorting_network_depth, kuramoto_small_witness):
