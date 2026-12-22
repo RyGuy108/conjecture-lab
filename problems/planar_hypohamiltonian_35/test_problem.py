@@ -38,6 +38,9 @@ def test_recorded_runs() -> None:
     assert runs["control_34"]["hypo"] == 4 and runs["control_31"]["almost"] == 1
     assert runs["hypo_35_f4_9"]["hypo"] == 0
     assert runs["almost_32_f4_3"]["almost"] == 0 and runs["almost_32_f4_9"]["almost"] == 0
+    rest = runs["hypo_35_f4_9_rest"]
+    assert rest["cores_searched"] + runs["hypo_35_f4_9"]["cores_searched"] == rest["patches"] == 23414
+    assert rest["hypo"] == 0 and rest["almost"] == 0
 
 
 @pytest.mark.skipif(shutil.which("cc") is None, reason="needs a C compiler")
