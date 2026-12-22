@@ -87,7 +87,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | chromatic_gallai_ramsey_cliques | partial | free | | |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
-| cube_no_three_in_line | partial | D | fm/d-review-papers | 2026-12-22 |
+| cube_no_three_in_line | partial | free | | |
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
@@ -114,7 +114,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | octahedron_ramsey_k222 | partial | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
-| ordered_ramsey_five_vertex | partial | D | fm/d-review-papers | 2026-12-22 |
+| ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
@@ -142,11 +142,11 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | tetrahedral_spherical_designs_62_64 | partial | A | fm/a-designs-62-64 | 2026-12-22 |
 | tetrahedral_spherical_designs_66 | partial | A | fm/a-designs-66 | 2026-12-22 |
 | tetrahedral_spherical_designs_high | partial | A | fm/a-designs-56-58 | 2026-12-20 |
-| three_body_orbit_proofs | partial | D | fm/d-review-c | 2026-12-22 |
+| three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
-| turan_four_uniform_small | partial | D | fm/d-review-papers | 2026-12-22 |
+| turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
 | van_der_waerden_lower | partial | B | fm/b-vdw-lower | 2026-12-13 |
 | weak_schur_lower | partial | free | | |
@@ -156,6 +156,16 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-22, D, review of the Paper A and B problems (ramsey_c4c4k4k4, choice_threshold_k7n,
+  turan_four_uniform_small, ordered_ramsey_five_vertex, cube_no_three_in_line, halving_lines_lower)
+  and three_body_orbit_proofs: D's claims released (ramsey_c4c4k4k4, choice_threshold_k7n and
+  halving_lines_lower stayed on A's and B's stale board rows and were reviewed without a claim).
+  Every bound re-checked and holds. Corrected: halving_lines_lower is superseded (deleting points
+  from Chappell's public 38-point set gives h(34) >= 82, h(36) >= 90); t_3(4) lower bound is 36,
+  not 33; the Turan n = 17..20 bounds are not "first" (Sidorenko's constructions restrict to weaker
+  ones); ordered_ramsey_five_vertex's upper bound is checked off-CI only (verify_unsat.py matches a
+  CNF hash and accepts a false record), proof regenerated and accepted by drat-trim. Open: make
+  verify_unsat.py unable to accept a false bound; decide whether to record 82 and 90.
 - 2026-12-22, D, second review of C's round-1 problems (mixed_oa_strength3,
   hypercube_identifying_codes, k_subset_superstrings, kuramoto_small_witness, sorting_network_depth;
   three_body_orbit_proofs still claimed, review running): released. First pass by a
