@@ -1,0 +1,2 @@
+Program B, N = 36, 3 jobs in parallel: wall 61m10s, user 104m28s, sys 21m7s (whole run).
+Slowest strip: mode 1, s = 17, about 41 min CPU, peak about 6 GB.

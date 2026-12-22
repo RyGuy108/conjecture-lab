@@ -181,7 +181,9 @@ verify = ["verify.py"]
 
 [problems.half_manhattan_polygons]
 title = "Self-avoiding polygons on the half-Manhattan lattice (OEIS A336742)"
-status = "open"
+status = "partial"
+claim = "Fourteen new terms of OEIS A336742 (self-avoiding cycles of length 2n on the half-Manhattan lattice, E-W streets alternately one-way, N-S two-way): a(23..36) = 51894886362, 205420633520, 816624163018, 3259225963170, 13055466213540, 52473638492982, 211571974053146, 855561120573610, 3469258526739618, 14103914152082999, 57476669428988291, 234763278378049541, 960944812779609853, 3941343653030845464 (OEIS has a(0..22), S. A. Irvine 2020, by direct search; re-read 2026-12-21). Counted by two independently written finite-lattice transfer-matrix programs (parenthesis states with touch flags and a row-parity form of the rule; directed form with arc labels and inclusion-exclusion over strip heights) that agree and reproduce every published term and, with the rule off, the square-lattice polygon counts A002931; a separate checker session's own transfer matrix gives the same a(23..35). verify.py checks agreement and the OEIS terms and recounts a(0..13) by direct search on the directed lattice. No longer series found in the literature; new as far as checked. a(37), a(38) from one program only, not claimed. Not submitted to OEIS."
+verify = ["verify.py"]
 
 [problems.halving_lines_lower]
 title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"

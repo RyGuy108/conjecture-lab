@@ -92,7 +92,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | girth_five_chromatic | partial | free | | |
 | grid_l_three_colour | partial | free | | |
 | grid_no_square_any_orientation | partial | free | | |
-| half_manhattan_polygons | open | B | fm/b-hm-polygons | 2026-12-21 |
+| half_manhattan_polygons | partial | B | fm/b-hm-polygons | 2026-12-21 |
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypercube_decycling | partial | free | | |
