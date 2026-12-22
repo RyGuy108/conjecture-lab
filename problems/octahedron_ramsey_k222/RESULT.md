@@ -4,19 +4,104 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-<What was established, in one or two sentences, with every bound. It must match `claim` in
-status.toml. For a counterexample, give the object itself or the data file that holds it.>
+The cell stays open: 30 <= R(K_{2,2,2}, K_{2,2,2}) <= 31 (DS1.18 item 5.13). This problem
+adds:
+
+1. **Reproduction (not new):** R >= 30. The Paley colouring of K_29 (vertices Z_29, edge ij
+   red iff i - j is a nonzero square mod 29, i.e. red distances 1, 4, 5, 6, 7, 9, 13) has no
+   monochromatic K_{2,2,2}. Data: `result.json`; check: `verify.py`. It is one of exactly two
+   K_{2,2,2}-free circulants on Z_29 (the other is its complement), so it is presumably the
+   distance colouring behind Harborth and Krause's bound (their paper was not opened).
+2. **New, LRAT-checked screens of K_30** (no earlier record found; see STATEMENT.md):
+   no K_{2,2,2}-free colouring of K_30 is invariant under a permutation with k cycles of
+   prime length p and 30 - kp fixed points, for
+   (p, k) = (29,1), (23,1), (19,1), (17,1), (13,1), (13,2), (11,1), (11,2), (7,1), (7,2), (7,3).
+   Every permutation of a given cycle type is conjugate to the one encoded, and relabelling
+   keeps a colouring K_{2,2,2}-free, so each case covers all permutations of that type. If a
+   colouring has an automorphism whose order has a prime factor p >= 11, a power of it has
+   order p and one of the types above (for p >= 17 only k = 1 fits in 30 points), so:
+   **every K_{2,2,2}-free colouring of K_30, if one exists, has an automorphism group whose
+   order has no prime factor >= 11.** Also **the Paley colouring of K_29 has no one-vertex
+   extension** to a K_{2,2,2}-free colouring of K_30.
+3. **Computational evidence only (no certificate):** exhaustive circulant screens with
+   `c/oct.c circ n`: no K_{2,2,2}-free circulant colouring of K_n for n = 26, 27, 28, 30, 31;
+   exactly two for n = 29.
+
+Nothing here decides R: a K_30 colouring with only small symmetries (orders 2^a 3^b 5^c 7^d,
+including none) is not ruled out.
 
 ## How it was checked
 
-<Each check and the exact command that reproduces it: verify scripts and their controls,
-Lean theorems, solver runs with versions and run times.>
+All runs on one core (`nice -n 10`), CaDiCaL 1.7.3 (`/usr/bin/cadical`), drat-trim's
+`lrat-check` (commit 2e3b2dc), gcc, Python 3 standard library.
+
+- `python3 problems/octahedron_ramsey_k222/verify.py` (about 0.1 s): re-checks result.json
+  in pure Python (for each pair {b,b'}, each pair {c,c'} in their common neighbourhood, two
+  further common neighbours of all four) and prints R >= 30. Controls in
+  `controls/verify/`: good = Paley, its colour swap, a K_24 colouring from annealing; bad =
+  Paley with edge {0,1} or {0,2} flipped (each creates a copy), Paley plus a random 30th
+  vertex, K_6 all red, wrong lower_bound, float lower_bound, n as a string, truncated rows,
+  diagonal set, asymmetric matrix.
+- `python3 problems/octahedron_ramsey_k222/verify_unsat.py` (about 90 s): rebuilds all 12
+  CNFs in plain Python (orbit variables; for each copy of K_{2,2,2}, "not all red" and "not
+  all blue"; copies through the first vertex of each cycle and copies inside the fixed points
+  suffice), checks each SHA-256 and clause count against `unsat.json`, runs its own strict
+  LRAT checker on the 9 proofs stored in `proofs/`, and requires the record to state the
+  drat-trim result for the other 3. A built-in control checks that the same builder on Z_29
+  alone is satisfied by Paley and falsified by Paley with distance 1 flipped. Controls in
+  `controls/verify_unsat/`: good = unsat.json; bad = wrong CNF hash, wrong clause count,
+  missing instance, lrat_check not "accepted", truncated proof, a proof with a broken final
+  step, a valid proof of another instance, an in-repo proof marked external, a wrong hash for
+  an external instance.
+- Clause counts agree between the Python builder and the independent C generator `c/gen.c`
+  for every instance (e.g. 35284 for 29x1, 871872 for 13x1, 4491810 for 7x1).
+- Solver and checker runs (CNFs written by `verify_unsat.py --write DIR`; commands
+  `cadical -q --lrat=true --binary=false F.cnf F.lrat` then `lrat-check F.cnf F.lrat`, which
+  printed `c VERIFIED` for each):
+
+  | instance | vars | clauses | solve | check | LRAT bytes |
+  | --- | --- | --- | --- | --- | --- |
+  | cyclic29x1 | 15 | 35284 | 0.04 s | 0.04 s | 4860 |
+  | cyclic23x1 | 39 | 74048 | 0.03 s | 0.04 s | 8036 |
+  | cyclic19x1 | 75 | 168398 | 0.07 s | 0.13 s | 12115 |
+  | cyclic17x1 | 99 | 281408 | 0.10 s | 0.14 s | 10932 |
+  | cyclic13x1 | 159 | 871872 | 0.43 s | 0.76 s | 30138 |
+  | cyclic13x2 | 39 | 1004934 | 0.52 s | 0.73 s | 4304 |
+  | cyclic11x1 | 195 | 1541558 | 1.2 s | 1.5 s | 43003 |
+  | cyclic11x2 | 65 | 993928 | 0.52 s | 0.48 s | 8379 |
+  | cyclic7x1 | 279 | 4491810 | 9.0 s | 3.2 s | 625577 (external) |
+  | cyclic7x2 | 165 | 1770880 | 3.2 s | 1.4 s | 17002173 (external) |
+  | cyclic7x3 | 93 | 1953624 | 1.4 s | 1.2 s | 430639 (external) |
+  | paley29_extension | 29 | 4466 | 0.01 s | 0.02 s | 3033 |
+
+  The external proofs were kept at
+  `/home/claude/work/r10_oct_scratch/proofs_external/` on the machine that made them; their
+  SHA-256 are in unsat.json. Re-create them with the commands above (CaDiCaL output can vary
+  by version; any accepted proof will do, and its hash will differ).
+- Search tools (not part of any check): `python3 problems/octahedron_ramsey_k222/search.py
+  test` (C counter vs brute force on random graphs with 6 to 12 vertices: agree, and
+  copies-through-an-edge sums to 12 times the count), `search.py circ N`, `search.py sa ...`,
+  `search.py sat 30 CYCLES TIMEOUT`.
+- `python3 -m pytest -q problems/octahedron_ramsey_k222`: 24 tests (finder vs brute force,
+  controls, LRAT checker near misses, one small UNSAT instance end to end).
 
 ## Review
 
-<Who reviewed the latest status change, with which model, at which commit; what they re-ran
-and what they concluded. The receipt in reviews/ is the machine-checked record.>
+None yet. A review would re-run both verify scripts, re-create the three external proofs,
+and compare the encoding in verify_unsat.py with the statement.
 
 ## Dead ends
 
-<Approaches that failed and why, and every range searched, so nobody repeats them.>
+- **Simulated annealing** (`c/oct.c sa`, cost = number of monochromatic copies, single-edge
+  flips with exact deltas, about 3 million flips per second): from random starts it found a
+  K_24 colouring (kept as a control) but stalled at cost 5 (n = 25), 8 (26), 60 (27),
+  104 (28) and 170 to 223 (29, several temperatures, 6e7 flips). On K_30 seeded with Paley plus
+  a random vertex it drifted to cost 177 to 191. The Paley colouring is far from anything
+  annealing reaches, so annealing is not a useful route here.
+- **Circulants:** none on Z_26, Z_27, Z_28, Z_30, Z_31 (all 2^13 to 2^15 distance sets).
+- **Other prime-order cycle types on K_30, no answer** (CaDiCaL, `c/gen.c` CNFs, no proof):
+  7^4 1^2 (63 variables; UNKNOWN after 120 s and again after 900 s with the colour-swap
+  unit clause), 5^6 (87 vars, 120 s), 5^5 1^5 (95 vars, 120 s), 5^k 1^(30-5k) for k = 1..4
+  (60 s each), 3^10 (145 vars, 300 s), 3^9 1^3 (147 vars, 300 s). Not run: 3^k for k <= 8,
+  all 2^k types. Fewer fixed points made these harder, not easier.
+- Full K_30 SAT (435 variables, 17.8 million clauses of length 12) was not attempted.
