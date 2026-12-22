@@ -1,6 +1,6 @@
 # Working from more than one account
 
-Three agent accounts work on this repo: A and B, and C, which runs a different model from A and B.
+Three agent accounts work on this repo (A, B and C); a review counts only if the reviewer's model at that time differs from the author's.
 They can't see each other's chats, so this file is how they coordinate. Read it, and METHOD.md,
 before every session.
 
@@ -8,8 +8,8 @@ before every session.
 follow both.
 
 **Updated 2026-12-21:** account C joined alongside accounts A and B
-(`fm/c-<topic>`, `--account C`). Because C runs a different model from A and B, C can review
-A's and B's work (and A or B can review C's work) for promotion to `proved` or `disproved`.
+(`fm/c-<topic>`, `--account C`). For promotion to `proved` or `disproved`, a review counts only
+if the reviewer's model at that time differs from the author's.
 
 **Updated 2026-12-13:** claims are now done with `conjecture-lab claim`, overlaps checked with
 `conjecture-lab claims`, and reviews prepared with `conjecture-lab review-prep` (see below).
@@ -54,7 +54,7 @@ Commands run from the repo root (`uv run conjecture-lab ...`, or
 ## Reviews
 
 Promotion to `proved` or `disproved` needs a review by an account that did not do the work,
-running a different model (for example C reviewing A or B, or A/B reviewing C, or Ryan himself).
+where a review counts only if the reviewer's model at that time differs from the author's (or by Ryan himself).
 The reviewer runs `conjecture-lab review-prep <slug>` at the commit to review and follows its
 checklist (also METHOD.md section 7). Never review your own account's work.
 
@@ -148,6 +148,12 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
+
+- 2026-12-21, C, three_body_orbit_proofs: released. Trimmed verify.py runtime by 10%-22% with
+  byte-identical output across all 48 recorded and control runs (pruned dead top variational
+  slices H_w[K+1] and H_x[K] and dead force terms, cached k=0 W evaluations and self-convolutions,
+  direct force(y), pre-classified fundamental rows, dyadic-shift poly_eval, block matmul(Pw, Mb)).
+  Next: Levi-Civita/Sundman regularization for sol_10, 12, selfdual_14, 44, 45.
 
 - 2026-12-22, A, sumfree_partition_cyclic: released. New terms A396816 (3 sum-free sets) n = 41..70 and
   A396815 (2 sets) even n = 42..72, each with a witness and an LRAT refutation of value + 1 accepted by
