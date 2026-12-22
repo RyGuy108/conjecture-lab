@@ -84,7 +84,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
-| ex_c6_small | open | A | fm/a-ex-c6-small | 2026-12-18 |
+| ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
@@ -98,6 +98,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
+| icosahedral_spherical_designs_odd | partial | A | fm/a-designs-odd | 2026-12-21 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
@@ -105,6 +106,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
+| octahedron_ramsey_k222 | partial | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
@@ -124,11 +126,15 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
+| sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
 | symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
-| three_body_orbit_proofs | partial | C | fm/c-three-body-speedup | 2026-12-21 |
+| tetrahedral_spherical_designs_46_50 | partial | A | fm/a-designs-odd | 2026-12-21 |
+| tetrahedral_spherical_designs_52_54 | partial | A | fm/a-designs-odd | 2026-12-21 |
+| tetrahedral_spherical_designs_high | partial | A | fm/a-designs-56-58 | 2026-12-20 |
+| three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
@@ -142,6 +148,25 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-21, C, three_body_orbit_proofs: released. Trimmed verify.py runtime by 10%-22% with
+  byte-identical output across all 48 recorded and control runs (pruned dead top variational
+  slices H_w[K+1] and H_x[K] and dead force terms, cached k=0 W evaluations and self-convolutions,
+  direct force(y), pre-classified fundamental rows, dyadic-shift poly_eval, block matmul(Pw, Mb)).
+  Next: Levi-Civita/Sundman regularization for sol_10, 12, selfdual_14, 44, 45.
+
+- 2026-12-22, A, sumfree_partition_cyclic: released. New terms A396816 (3 sum-free sets) n = 41..70 and
+  A396815 (2 sets) even n = 42..72, each with a witness and an LRAT refutation of value + 1 accepted by
+  drat-trim; all published terms reproduced with proofs. Next: k = 2, n = 74 (stopped unfinished).
+- 2026-12-22, A, octahedron_ramsey_k222: released. R(K222,K222) stays 30..31 (DS1.18). Reproduced the
+  Paley(29) lower bound; drat-trim-checked: no K222-free colouring of K_30 has an automorphism of prime
+  order >= 11 (and several p = 7 types). Next: 2^k, 3^k, 5^k cycle types, which timed out at 900 s.
+- 2026-12-22, A, a303933_opan_six_primes: released. a(6) >= 59580612918660 by exact capped 3^e slices
+  e = 10..24; Liddy's unverified 59687996404445 neither confirmed nor ruled out. Next: lift the cap 40.
+- 2026-12-20, B, ex_c6_small and turan_four_uniform_small (dead ends only): released
+  ex_c6_small. Tabu search at fixed edge count (c6_tabu.c) stalled 2 six-cycles short at
+  n = 38, 39, 40 and 4 short at n = 41. Invariant integer programs give 170 for T(17,7,4)
+  under Z_17 and 220 at best for the neighbouring cell T(16,6,4). Next for ex(n, C6): SAT
+  neighbourhood search from the 2-six-cycle graphs.
 - 2026-12-21, C, mixed_oa_strength3: released. Beat four open 96-run rows of Murray-Nguyen (2006)
   Table 4 via mixed doubling + column merging on OA(48; 3*2^9; 3): OA(96; 3*2^18; 3) (>16),
   OA(96; 4*3*2^11; 3) (>9), OA(96; 6*4*2^10; 3) (>8), OA(96; 4^2*3*2^8; 3) (>7); also read
