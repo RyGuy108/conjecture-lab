@@ -96,11 +96,11 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypercube_decycling | partial | free | | |
-| hypercube_identifying_codes | partial | C | fm/c-round2 | 2026-12-21 |
+| hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | icosahedral_spherical_designs_odd | partial | A | fm/a-designs-odd | 2026-12-21 |
-| k_subset_superstrings | partial | C | fm/c-round2 | 2026-12-21 |
+| k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
 | matmul_small_formats | open | free | | |
@@ -125,7 +125,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
-| sorting_network_depth | open | C | fm/c-round2 | 2026-12-21 |
+| sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
@@ -148,6 +148,12 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
+
+- 2026-12-22, C, k_subset_superstrings, sorting_network_depth, hypercube_identifying_codes:
+  released unworked. C claimed all three for round 2 on fm/c-round2, then its account hit its
+  usage quota (about six days) before any work was pushed; the branch holds only the claim.
+  The next steps in C's 2026-12-21 notes below still stand: (26, 4) universal cycle, windowed SAT
+  for n = 27, 28, and longer coset runs at M_2(10) and M_2(12).
 
 - 2026-12-21, C, three_body_orbit_proofs: released. Trimmed verify.py runtime by 10%-22% with
   byte-identical output across all 48 recorded and control runs (pruned dead top variational
