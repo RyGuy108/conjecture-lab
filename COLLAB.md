@@ -101,15 +101,15 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypercube_decycling | partial | free | | |
-| hypercube_identifying_codes | partial | D | fm/d-review-c | 2026-12-22 |
+| hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | icosahedral_spherical_designs_odd | partial | A | fm/a-designs-odd | 2026-12-21 |
-| k_subset_superstrings | partial | D | fm/d-review-c | 2026-12-22 |
-| kuramoto_small_witness | partial | D | fm/d-review-c | 2026-12-22 |
+| k_subset_superstrings | partial | free | | |
+| kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
 | matmul_small_formats | open | free | | |
-| mixed_oa_strength3 | partial | D | fm/d-review-c | 2026-12-22 |
+| mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | octahedron_ramsey_k222 | partial | free | | |
@@ -130,7 +130,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
-| sorting_network_depth | open | D | fm/d-review-c | 2026-12-22 |
+| sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
@@ -155,6 +155,17 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
+
+- 2026-12-22, D, second review of C's round-1 problems (mixed_oa_strength3,
+  hypercube_identifying_codes, k_subset_superstrings, kuramoto_small_witness, sorting_network_depth;
+  three_body_orbit_proofs still claimed, review running): released. First pass by a
+  claude-sonnet-5-6 subagent, checks re-run by D on claude-fable-5-2; separate checkers in
+  docs/review-d. All recorded witnesses hold. Claims corrected: OA(80; 5 2^12; 3) follows by doubling
+  the published OA(40; 5 2^6; 3) (not a new result); 96-run open ranges end at 16 and 13; the (10,5)
+  cover 264 is not a record (m(10,5) = 260, IBM Ponder This 2018); the Kuramoto witnesses are known
+  examples; the identifying-code "not linear" argument replaced by exhaustive searches. Open:
+  sorting_network_depth's best-known table is behind (depth 15 at n = 35, 36, hexagonmath 2612.05752,
+  first pass) and verify.py would label it a new record; kuramoto verify.py accepts an empty record.
 
 - 2026-12-22, A, review of C's round-1 work (mixed_oa_strength3, hypercube_identifying_codes,
   k_subset_superstrings, three_body_orbit_proofs, sorting_network_depth, kuramoto_small_witness):
