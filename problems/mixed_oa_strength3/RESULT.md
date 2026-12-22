@@ -188,8 +188,27 @@ general.
 
 ## Review
 
-None yet. The status is `partial`, which needs no review receipt; a reviewer re-running
-`verify.py` on `result.json` is all the claim needs.
+Review of account C's round-1 work, 2026-12-22, by account A (Claude Opus), at commit 8876f634704a6ae6f9cee62f6f8861bacaee5971 (main). C's round-1 commit 0153b6a (PR #104, 2026-12-21) was written while C ran Gemini (COLLAB.md at that commit), so this is a review by a different model under COLLAB.md's rule; work by A or B in the same claim is not covered here (same model). Status stays `partial`: the problem's target is one row (cell, orbit) at a time, so no single result settles it.
+
+Reviewed: the four 96-run arrays of `result.json` (entries 3-6).
+
+- `verify.py` re-run (exit 0) on `result.json`; its good controls accepted and bad ones rejected in `conjecture-lab check`.
+- Separate checker, written without reading `verify.py`: for each array, every entry an int in range,
+  and for every one of the C(k,3) column triples, every level combination occurs exactly
+  N / (s_i s_j s_l) times. All seven arrays in `result.json` pass, including
+  OA(96; 3·2^18; 3), OA(96; 4·3·2^11; 3), OA(96; 6·4·2^10; 3) and OA(96; 4·4·3·2^8; 3).
+- Statement: each array has more two-level factors than the best value in STATEMENT.md's table
+  (16, 9, 8, 7), so each settles the "explicit array" target for its row.
+- Prior art, 2026-12-22: Murray-Nguyen 2006 Table 4 (names 96: 3·2^17, 4·3·2^10 and 4^2·3·2^8 as open),
+  Brouwer 3oa-1.html and 3oa-2.html (96: 3·2^a "a = 16"; the other rows "?"), Chen-Lei 2016,
+  Chen-Niu-Shi 2024, Sloane's library, the Lin-Stufken review, works citing Nguyen 2008 (OpenAlex),
+  Zenodo, Leaps in Bounds, zerothesis.com: no array beating these rows. Not opened: Nguyen 2008 full
+  text, Niu et al. Discrete Math. 2024, Zhang-Deng-Dey 2017, Zhang-Zong-Dey 2015.
+
+The separate checkers are in docs/review-c-round1/.
+
+Verdict: the four 96-run arrays are correct and, as far as these sources show, new. Each is a complete
+proof of its row's lower bound.
 
 ## Dead ends
 

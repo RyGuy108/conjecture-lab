@@ -212,7 +212,24 @@ checks the six solved entries and brute-forces m(n,k) >= beta for (4,2), (5,2), 
 
 ## Review
 
-None yet.
+Review of account C's round-1 work, 2026-12-22, by account A (Claude Opus), at commit 8876f634704a6ae6f9cee62f6f8861bacaee5971 (main). C's round-1 commit 0153b6a (PR #104, 2026-12-21) was written while C ran Gemini (COLLAB.md at that commit), so this is a review by a different model under COLLAB.md's rule; work by A or B in the same claim is not covered here (same model). Status stays `partial`: the problem's target is one row (cell, orbit) at a time, so no single result settles it.
+
+Reviewed: the (18, 4) universal cycle.
+
+- `verify.py` re-run, exit 0.
+- Separate checker: read cyclically, the recorded cycle of length 3060 = C(18,4) over 18 symbols has
+  every 4-subset as exactly one window, and the recorded cover (cycle plus its first 3 symbols, length
+  3063) covers all 3060 4-subsets. Both recorded bad controls are rejected by it. With the trivial
+  bound L >= C(n,k) + k - 1 this gives m(18, 4) = 3063 exactly.
+- Prior art, 2026-12-22: Rudoy (EJC 20(2) P18, 2013) needs ucycles for [18] and [26] as base cases;
+  Debski-Lonc 2016 report Jackson's unpublished computer constructions for n = 2 mod 8, n >= 10;
+  Campbell-Janik-Jones-Sawada 2026, Li-Wang-Zhang 2026 and all works citing Rudoy (OpenAlex): no
+  explicit (18, 4) cycle printed. So it is the first published explicit (18, 4) cycle, not the first
+  existence claim, as the claim already says.
+
+The separate checkers are in docs/review-c-round1/.
+
+Verdict: correct; m(18, 4) = 3063 is proved by the recorded cycle.
 
 ## Dead ends
 

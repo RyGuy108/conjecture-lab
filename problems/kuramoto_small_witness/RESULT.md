@@ -98,7 +98,10 @@ graphs and non-homomorphic phases (split states, unequal classes) are not covere
 
 ## Review
 
-None yet.
+Review of account C's round-1 work, 2026-12-22, by account A (Claude Opus), at commit 8876f634704a6ae6f9cee62f6f8861bacaee5971 (main). C's round-1 commit 0153b6a (PR #104, 2026-12-21) was written while C ran Gemini (COLLAB.md at that commit), so this is a review by a different model under COLLAB.md's rule; work by A or B in the same claim is not covered here (same model). Status stays `partial`: the problem's target is one row (cell, orbit) at a time, so no single result settles it.
+
+C's only change here is a literature refresh in STATEMENT.md; the claim is unchanged. `verify.py`
+re-run, exit 0. The refresh itself was not re-searched. Nothing to promote.
 
 ## Dead ends
 

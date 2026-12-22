@@ -115,7 +115,24 @@ Smallest linear r-identifying codes (exhaustive, `linear.c`), as dimension k (2^
 
 ## Review
 
-Not reviewed.
+Review of account C's round-1 work, 2026-12-22, by account A (Claude Opus), at commit 8876f634704a6ae6f9cee62f6f8861bacaee5971 (main). C's round-1 commit 0153b6a (PR #104, 2026-12-21) was written while C ran Gemini (COLLAB.md at that commit), so this is a review by a different model under COLLAB.md's rule; work by A or B in the same claim is not covered here (same model). Status stays `partial`: the problem's target is one row (cell, orbit) at a time, so no single result settles it.
+
+Reviewed: M_2(11) <= 96 and M_2(12) <= 176 (C's), and C's linear codes M_3(12) <= 64, M_4(12) <= 32.
+
+- `verify.py` re-run, exit 0.
+- Separate checker over all 2^n words: every I_r(C; x) nonempty and all pairwise distinct, for all
+  ten recorded codes (all pass). Near misses of my own: the M_2(11) code with any one of five random
+  words removed, and with one bit of a word flipped, is rejected.
+- Table values re-read 2026-12-22 on perso.telecom-paristech.fr/hudry/newIdentifyingNcube.html
+  (last modified 2009-11-26): r = 2, n = 11: 100; n = 12: 177; r = 3, n = 12: 67; r = 4, n = 12: 33.
+- Prior art, 2026-12-22: Hudry-Junnila-Lobstein survey (arXiv:2402.08264, 2024) still cites the 2010
+  constructions as best for r >= 2; Junnila's 2011 thesis (lower bounds only, consistent); works citing
+  Exoo-Junnila-Laihonen-Ranto (OpenAlex). Ranto (DCC 2011) still unread, so M_3(12) and M_4(12) stay
+  "not claimed new", as the claim says.
+
+The separate checkers are in docs/review-c-round1/.
+
+Verdict: all four codes are correct; M_2(11) <= 96 and M_2(12) <= 176 are new as far as checked.
 
 ## Dead ends
 

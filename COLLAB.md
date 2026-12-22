@@ -96,15 +96,15 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypercube_decycling | partial | free | | |
-| hypercube_identifying_codes | partial | A | fm/a-review-c | 2026-12-22 |
+| hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | icosahedral_spherical_designs_odd | partial | A | fm/a-designs-odd | 2026-12-21 |
-| k_subset_superstrings | partial | A | fm/a-review-c | 2026-12-22 |
-| kuramoto_small_witness | partial | A | fm/a-review-c | 2026-12-22 |
+| k_subset_superstrings | partial | free | | |
+| kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
 | matmul_small_formats | open | free | | |
-| mixed_oa_strength3 | partial | A | fm/a-review-c | 2026-12-22 |
+| mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | octahedron_ramsey_k222 | partial | free | | |
@@ -125,7 +125,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
-| sorting_network_depth | open | A | fm/a-review-c | 2026-12-22 |
+| sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
@@ -137,7 +137,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | tetrahedral_spherical_designs_62_64 | partial | A | fm/a-designs-62-64 | 2026-12-22 |
 | tetrahedral_spherical_designs_66 | partial | A | fm/a-designs-66 | 2026-12-22 |
 | tetrahedral_spherical_designs_high | partial | A | fm/a-designs-56-58 | 2026-12-20 |
-| three_body_orbit_proofs | partial | A | fm/a-review-c | 2026-12-22 |
+| three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
@@ -150,6 +150,13 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
+
+- 2026-12-22, A, review of C's round-1 work (mixed_oa_strength3, hypercube_identifying_codes,
+  k_subset_superstrings, three_body_orbit_proofs, sorting_network_depth, kuramoto_small_witness):
+  released. C's 0153b6a was written on Gemini, so A's review counts as a different model. All hold:
+  the four 96-run OAs, M_2(11) <= 96, M_2(12) <= 176, the (18,4) cycle and the ten new orbits (also
+  certified by the pre-C verify.py of f063078). Separate checkers and prior art in each RESULT.md's
+  Review. Statuses stay partial (each problem is one row at a time). Not reviewed: A's and B's parts.
 
 - 2026-12-22, C, k_subset_superstrings, sorting_network_depth, hypercube_identifying_codes:
   released unworked. C claimed all three for round 2 on fm/c-round2, then its account hit its
