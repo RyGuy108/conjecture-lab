@@ -162,7 +162,38 @@ downloaded from this machine.
 
 ## Review
 
-Not reviewed.
+Review of account C's round-1 work, 2026-12-22, by account A (Claude Opus), at commit 8876f634704a6ae6f9cee62f6f8861bacaee5971 (main). C's round-1 commit 0153b6a (PR #104, 2026-12-21) was written while C ran Gemini (COLLAB.md at that commit), so this is a review by a different model under COLLAB.md's rule; work by A or B in the same claim is not covered here (same model). Status stays `partial`: the problem's target is one row (cell, orbit) at a time, so no single result settles it.
+
+Reviewed: the ten orbits C added (sol_15, sol_17, sol_19; selfdual_15, 23, 24, 29, 33, 43, 47)
+and C's verify.py.
+
+- The current split scripts verify_sol_15_19.py, verify_selfdual_15_29.py and
+  verify_selfdual_33_47.py re-run, exit 0 (145, 135, 130 s).
+- Separate check of the proof: verify.py as it was before C changed it (commit f063078, written by
+  A and B) certifies all ten orbits from the same result.json, at the same radii 2^-90, each in under
+  4 minutes. So the proofs do not depend on C's rewrite of the integrator (0153b6a) or on the later
+  speed-up (bb8ecac, whose model is not recorded).
+- Near miss: sol_15 with x moved by 10^-20 (far outside the 2^-90 box) is rejected by both the old
+  and the current verify.py (Brouwer inclusion fails).
+- Reflection lemma (RESULT.md, by B): re-derived. With the centre of mass at 0, q1 x q2 = 0 and
+  v1 . d = v2 . d = 0 (d = q1 - q2 != 0) put all bodies on a line L through 0 with all velocities
+  perpendicular to L, so the state is fixed by (q, v) -> (S q, -S v); uniqueness gives
+  q(t) = S q(2 tau - t), v(2 tau) = 0, and the brake lemma gives period 4 tau. The gradient rows in
+  _sym_values match. Not re-derived line by line: the validated Taylor step and Lohner update
+  (they are A's and B's code, reviewed here only through the two runs above).
+- Statement: same quantities as STATEMENT.md (box radius 2^-90 in x, y and in T/2 or T/4).
+- Prior art, 2026-12-22: Takimoto, "Interval certification of selected equal-mass three-body
+  periodic brake orbits" (alphaXiv, v1.0.0 of 2026-10-25) certifies rows 1-6 and 10-16 of the
+  central-symmetry catalogue euler_100_4860.txt; those orbits pass an Euler configuration at T/4.
+  A float check (mpmath, 30 digits, evidence only) of C's seven self-dual orbits gives at T/4 a
+  syzygy with no body at the midpoint of the other two (gap 0.35 to 1.05), while selfdual_1 (a
+  Takimoto row) gives gap 2e-28; so none of the seven is a central-symmetry orbit and none is in
+  Takimoto's list. sol_15, 17, 19 are not self-dual. Works citing arXiv:2308.16159 (OpenAlex),
+  arXiv:2612.31057, arXiv:2611.41774: no rigorous proofs of these orbits.
+
+The separate checkers are in docs/review-c-round1/.
+
+Verdict: all ten existence proofs hold and are new as far as checked.
 
 ## Dead ends
 

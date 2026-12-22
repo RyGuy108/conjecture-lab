@@ -151,6 +151,13 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-22, A, review of C's round-1 work (mixed_oa_strength3, hypercube_identifying_codes,
+  k_subset_superstrings, three_body_orbit_proofs, sorting_network_depth, kuramoto_small_witness):
+  released. C's 0153b6a was written on Gemini, so A's review counts as a different model. All hold:
+  the four 96-run OAs, M_2(11) <= 96, M_2(12) <= 176, the (18,4) cycle and the ten new orbits (also
+  certified by the pre-C verify.py of f063078). Separate checkers and prior art in each RESULT.md's
+  Review. Statuses stay partial (each problem is one row at a time). Not reviewed: A's and B's parts.
+
 - 2026-12-22, C, k_subset_superstrings, sorting_network_depth, hypercube_identifying_codes:
   released unworked. C claimed all three for round 2 on fm/c-round2, then its account hit its
   usage quota (about six days) before any work was pushed; the branch holds only the claim.
