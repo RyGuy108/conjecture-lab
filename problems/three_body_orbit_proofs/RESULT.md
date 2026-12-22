@@ -36,7 +36,12 @@ Round 2026-12-21 (account C) added the 10 new orbits (`sol_15`, `sol_17`, `sol_1
 convolution inner loops in `verify.py` (bringing `selfdual_1` from ~2-4 min down to ~15 s and
 re-verifying all 17 orbits comfortably within the 10-minute budget), and added the `isosceles_12`
 reflection test (body 3 on the symmetry axis, swapping bodies 1 and 2; tested in `test_problem.py`
-and bad control `selfdual_1_isosceles_12.json`).
+and bad control `selfdual_1_isosceles_12.json`). A follow-up pass on 2026-12-21 (session
+`2026-12-21-verify-speedup.md`) further trimmed `verify.py` by 10%-22% with byte-for-byte identical
+output across all 48 recorded and control runs (pruning unused top variational slices `H_w[K+1]`
+and `H_x[K]` and unused `pgx/pgy` force terms, reusing `W`'s `k = 0` evaluation and `xx, yy`
+self-convolutions in `Bser`, direct `force(y)`, pre-classified `fundamental` rows, dyadic-shift
+polynomial evaluation, and block `matmul(Pw, Mb)`).
 
 Self-dual 5 is also certified by the syzygy test at T/4 (good control
 controls/verify/good/selfdual_5_syzygy.json), a second route to the same orbit; self-dual 15 is

@@ -1,7 +1,8 @@
-"""Find T- or O-symmetric spherical t-designs with a well-conditioned residual, then certify.
+"""Find T-, O- or I-symmetric spherical t-designs with a well-conditioned residual, then certify.
 
 Run from the repo root:
-    uv run python problems/symmetric_spherical_designs/search_harmonic.py G t [STARTS] [SEED]
+    uv run python problems/symmetric_spherical_designs/search_harmonic.py G t [STARTS] [SEED] [OUT_DIR]
+    (OUT_DIR defaults to this problem's certificates/)
 
 Why this exists: search.py's Levenberg-Marquardt works on the invariant products
 g1^a g2^b h^c. At high degree those products are nearly linearly dependent on the sphere
@@ -22,16 +23,26 @@ test with mpmath.iv). Writes certificates/<G><t>.json; verify.py re-checks it in
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).parent))
-import search as S  # noqa: E402
-
 HERE = Path(__file__).parent
+
+
+def _load(name: str, path: Path):
+    """import a file under a private module name, without touching sys.path: other
+    problems import their own top-level `search`, which a sys.path entry here would shadow."""
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+S = _load("_symmetric_spherical_designs_search", HERE / "search.py")
 
 
 def harmonics(P: np.ndarray, t: int) -> np.ndarray:
@@ -79,9 +90,12 @@ def _orbit_sums(X, t: int, M: np.ndarray) -> np.ndarray:
     return sum(harmonics(P @ g.T, t) for g in M).T  # (harmonics, k)
 
 
-def residual(X: np.ndarray, t: int, M: np.ndarray, h: float = 1e-30):
-    """Weyl sums r and their Jacobian w.r.t. the 2k stereographic coordinates."""
+def residual(X: np.ndarray, t: int, M: np.ndarray, h: float = 1e-30, fixed=None):
+    """Weyl sums r and their Jacobian w.r.t. the 2k stereographic coordinates.
+    fixed: points always in the design (for I, the 12 icosahedron vertices); no unknowns."""
     r = _orbit_sums(X.astype(float), t, M).sum(1)
+    if fixed is not None and len(fixed):
+        r = r + harmonics(np.asarray(fixed, float), t).sum(0)
     J = np.zeros((len(r), len(X)))
     for c in range(2):
         Xc = X.astype(complex)
@@ -90,14 +104,14 @@ def residual(X: np.ndarray, t: int, M: np.ndarray, h: float = 1e-30):
     return r, J
 
 
-def lm(X: np.ndarray, t: int, M: np.ndarray, maxit: int = 3000):
+def lm(X: np.ndarray, t: int, M: np.ndarray, maxit: int = 3000, fixed=None):
     lam = 1e-1
-    r, J = residual(X, t, M)
+    r, J = residual(X, t, M, fixed=fixed)
     f = r @ r
     for _ in range(maxit):
         A, g = J.T @ J, J.T @ r
         dX = np.linalg.solve(A + lam * np.diag(np.diag(A) + 1e-9), -g)
-        rn, Jn = residual(X + dX, t, M)
+        rn, Jn = residual(X + dX, t, M, fixed=fixed)
         fn = rn @ rn
         if fn < f:
             X, r, J, f = X + dX, rn, Jn, fn
@@ -107,9 +121,9 @@ def lm(X: np.ndarray, t: int, M: np.ndarray, maxit: int = 3000):
         if f < 1e-22 or lam > 1e10:
             break
     for _ in range(6 if f < 1e-18 else 0):  # Gauss-Newton polish, only near a solution
-        r, J = residual(X, t, M)
+        r, J = residual(X, t, M, fixed=fixed)
         X = X + np.linalg.lstsq(J, -r, rcond=None)[0]
-    r, J = residual(X, t, M)
+    r, J = residual(X, t, M, fixed=fixed)
     return X, float(r @ r), J
 
 
@@ -118,18 +132,20 @@ def main(argv: list[str] | None = None) -> int:
     G, t = args[0], int(args[1])
     starts = int(args[2]) if len(args) > 2 else 8
     rng = np.random.default_rng(int(args[3]) if len(args) > 3 else 0)
+    out_dir = Path(args[4]) if len(args) > 4 else HERE / "certificates"
     E = S.exps(G, t)
-    if len(E) % 2 or G not in ("T", "O"):
-        print(f"{G} t = {t}: no square system with generic orbits only")
+    if len(E) % 2 or G not in ("T", "O", "I"):
+        print(f"{G} t = {t}: no square system")
         return 1
     k = len(E) // 2
     M = S.matrices(G)
+    fixed = S.fixed_points(G)  # the 12 icosahedron vertices for I, none for T and O
     for trial in range(starts):
-        X, f, J = lm(S.to_uv(G, rng.normal(size=(k, 3))), t, M)
+        X, f, J = lm(S.to_uv(G, rng.normal(size=(k, 3))), t, M, fixed=fixed)
         md = S.min_distance(G, X)
         s = np.linalg.svd(J, compute_uv=False)
         print(
-            f"{G} t = {t}, N = {len(M) * k}, start {trial}: residual {f:.1e}, "
+            f"{G} t = {t}, N = {len(M) * k + len(fixed)}, start {trial}: residual {f:.1e}, "
             f"condition {s[0] / s[2 * k - 1]:.0f}, min distance {md:.4f}",
             flush=True,
         )
@@ -138,7 +154,8 @@ def main(argv: list[str] | None = None) -> int:
         cert = S.certify(G, t, X, E, k, S.targets(G, t))
         if cert:
             cert["search_krawczyk"] += "; start from search_harmonic.py"
-            out = HERE / "certificates" / f"{G}{t:02d}.json"
+            out_dir.mkdir(exist_ok=True)
+            out = out_dir / f"{G}{t:02d}.json"
             out.write_text(json.dumps(cert) + "\n")
             print(f"{G} t = {t}: certified, written {out.name}")
             return 0

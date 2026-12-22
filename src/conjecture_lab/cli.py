@@ -92,7 +92,9 @@ def cmd_check(root: Path, args: argparse.Namespace) -> int:
     # any listed verify script must hold; scripts run in parallel (each in its own process),
     # and errors are reported in problem order, exactly as a serial run would report them
     to_verify = [p for p, s in zip(problems, structural) if p.verify and not s]
-    jobs = max(1, int(os.environ.get("CONJECTURE_LAB_JOBS") or os.cpu_count() or 1))
+    # half as many workers as CPUs by default: with one per CPU, the long designs verify scripts
+    # sometimes ran past VERIFY_TIMEOUT on GitHub's 4-CPU runners
+    jobs = max(1, int(os.environ.get("CONJECTURE_LAB_JOBS") or (os.cpu_count() or 2) // 2))
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         verified = dict(zip((p.slug for p in to_verify),
                             pool.map(lambda p: records.run_verify(root, p), to_verify)))

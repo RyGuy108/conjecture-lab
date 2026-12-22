@@ -47,7 +47,7 @@ verify = ["verify.py"]
 [problems.a303933_opan_six_primes]
 title = "OEIS A303933: odd primitive abundant numbers with 6 distinct prime factors"
 status = "partial"
-claim = "a(6) not settled. Round 8: explicit six-prime odd primitive abundant numbers with a large exponent of 3, e.g. 3^51 * 5^5 * 17^7 * 251 * 570407 * 3235871116301 (6 primes, checked against the definition, primes by deterministic Miller-Rabin); 7181 such N with 3^e || N, e >= 10, covering e = 10..43, 45 and 51, recorded and re-checked by verify.py. So the exponent of 3 in six-prime OPANs reaches at least 51 (Liddy-Riedl list 3^38 ... as the largest N; these N are smaller, no contradiction), and by the round-6 window lemma no stop test of that kind can end the exponent loop of 3 below 52. Lower bound a(6) >= 57331229374219 (exact e = 1..9 slices 57331229367038 plus the 7181 explicit N with e >= 10). The slice e = 10 did not finish (the exponent loop of 5 under 3^10 does not stop with the current test); Liddy's unverified 59687996404445 is neither confirmed nor contradicted. Round 6 (kept): a proved stop rule for every exponent loop, a(3) = 8, a(4) = 576 and a(5) = 3913172 reproduced with no exponent cap (reproductions of OEIS / Diciunas 2017); exact counts with 3^e || N for e = 1..9: 22110180, 4639134556, 24431434521, 4029058011, 84896668663, 463098136606, 50568605969342, 5693462411277, 488044443882. Round 5 (kept): exact counts with every exponent <= E: 14172, 44129480, 675601771, 4710298166, 35174945279, 403420620395 for E = 1..6; Omega splits reproducing Amato et al. (2019) Table 2. Not submitted to OEIS."
+claim = "a(6) not settled. Round 10: new lower bound a(6) >= 59580612918660 (round 8: 57331229374219), the sum of the exact uncapped counts with 3^e || N for e = 1..9 (57331229367038), new exact counts of six-prime odd primitive abundant N with 3^e || N for e = 10..24 and every other exponent <= 40 (total 2249383550201; per e: 66786549562, 81308794094, 111627653380, 117944988669, 139224111660, 126472256317, 150548822648, 154962706060, 238794806151, 222233784266, 313900859777, 187882166512, 114619640437, 189708145232, 33368265436; recorded runs of opan2 + pisweep, caphit = 0, intervals beyond 2^32 recorded in data/), and the 1421 explicit round-8 witnesses with e > 24. Liddy's unverified 59687996404445 is 107383485785 above this bound: neither confirmed nor contradicted (the parts with e > 24 or another exponent > 40 are not counted). Round 8 (kept): explicit six-prime OPANs with a large exponent of 3, e.g. 3^51 * 5^5 * 17^7 * 251 * 570407 * 3235871116301; 7181 such N with 3^e || N, e >= 10 (e = 10..43, 45, 51), re-checked by verify.py; by the round-6 window lemma no stop test of that kind can end the exponent loop of 3 below 52. Round 6 (kept): a proved stop rule for every exponent loop; a(3) = 8, a(4) = 576, a(5) = 3913172 reproduced with no exponent cap (reproductions of OEIS / Diciunas 2017); exact counts with 3^e || N for e = 1..9: 22110180, 4639134556, 24431434521, 4029058011, 84896668663, 463098136606, 50568605969342, 5693462411277, 488044443882. Round 5 (kept): exact counts with every exponent <= E: 14172, 44129480, 675601771, 4710298166, 35174945279, 403420620395 for E = 1..6; Omega splits reproducing Amato et al. (2019) Table 2. Not submitted to OEIS."
 verify = ["verify.py"]
 
 [problems.a399762_mesirov_sweet]
@@ -179,6 +179,12 @@ status = "partial"
 claim = "Explicit sets with no four points forming a square in any orientation give a(n) >= 58, 67, 76, 86, 95, 106 for n = 11..16 (reproductions of the 2016 bounds of R. Israel and P. Karpov in OEIS A240443; none beaten) and a(n) >= 116, 127, 139, 150, 163, 174, 187, 199 for n = 17..24 (first explicit bounds found; easy farming by tabu search, likely not optimal), re-checked by verify.py (every pair as a side and as a diagonal, plain ints)."
 verify = ["verify.py"]
 
+[problems.half_manhattan_polygons]
+title = "Self-avoiding polygons on the half-Manhattan lattice (OEIS A336742)"
+status = "partial"
+claim = "Fourteen new terms of OEIS A336742 (self-avoiding cycles of length 2n on the half-Manhattan lattice, E-W streets alternately one-way, N-S two-way): a(23..36) = 51894886362, 205420633520, 816624163018, 3259225963170, 13055466213540, 52473638492982, 211571974053146, 855561120573610, 3469258526739618, 14103914152082999, 57476669428988291, 234763278378049541, 960944812779609853, 3941343653030845464 (OEIS has a(0..22), S. A. Irvine 2020, by direct search; re-read 2026-12-21). Counted by two independently written finite-lattice transfer-matrix programs (parenthesis states with touch flags and a row-parity form of the rule; directed form with arc labels and inclusion-exclusion over strip heights) that agree and reproduce every published term and, with the rule off, the square-lattice polygon counts A002931; a separate checker session's own transfer matrix gives the same a(23..35). verify.py checks agreement and the OEIS terms and recounts a(0..13) by direct search on the directed lattice. No longer series found in the literature; new as far as checked. a(37), a(38) from one program only, not claimed. Not submitted to OEIS."
+verify = ["verify.py"]
+
 [problems.halving_lines_lower]
 title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
 status = "partial"
@@ -206,13 +212,19 @@ verify = ["verify.py"]
 [problems.hypergraph_ramsey_k4e_k5]
 title = "3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14, 15 or 16"
 status = "open"
-claim = "Reproduction, not new: R(K4^(3)-e, K5^(3); 3) >= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give <= 16) from a 13-point colouring invariant under x -> x+1, x -> 3x on Z_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S_14 (8 timed out), and annealing never below 6 violations at n = 14. Partial cube-and-conquer of the full symmetry-broken n = 14 instance (cube_manifest.json, max depth 10): 47,435 cubes refuted, each with an LRAT proof checked by the repo's own lrat_check.c only (computational evidence, not proof), 208,542 cubes refuted by unit propagation, 5,663 cubes still open (5,662 untried, 1 undecided at the maximum depth), none SAT; n = 14 is not decided. The range 14 <= R <= 16 stays open."
+claim = "Reproduction, not new: R(K4^(3)-e, K5^(3); 3) >= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give <= 16) from a 13-point colouring invariant under x -> x+1, x -> 3x on Z_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S_14 (8 timed out), and annealing never below 6 violations at n = 14. Partial cube-and-conquer of the full symmetry-broken n = 14 instance (cube_manifest.json, max depth 10): 90,928 cubes refuted, each with an LRAT proof checked by the repo's own lrat_check.c only (computational evidence, not proof), 383,501 cubes refuted by unit propagation, 5,443 cubes still open (5,423 untried, 20 undecided at the maximum depth), none SAT; n = 14 is not decided. The range 14 <= R <= 16 stays open."
 verify = ["verify.py"]
 
 [problems.hypergraph_ramsey_lower]
 title = "Small hypergraph Ramsey numbers: new lower bounds"
 status = "partial"
 claim = "Not a record: R(6,6;4) >= 633, from a PGL(2,631)-invariant 2-colouring of the 4-subsets of PG(1,631) (632 points), verified exactly (verify.py; second check in C; third check from scratch via 2-transitivity), is beaten by K. Hashimoto's R(6,6;4) >= 685 (PSL(2,683) colouring, Zenodo doi:10.5281/zenodo.24462206, Nov 2026), which crosscheck_hashimoto685.c confirms exhaustively; his record also has a 632-point colouring that predates ours. Reproduced, not new: R(6,6;4) >= 601 (PGL(2,599)), R(5,5;4) >= 49 (PGL(2,47)), R(4,5;3) >= 38 (G(37,10) on Z_37). No improvement of R(5,5;4), R(5,6;4) or R(4,5;3) in the invariant families searched (UNSAT without certificates, family-only; RESULT.md)."
+verify = ["verify.py"]
+
+[problems.icosahedral_spherical_designs_odd]
+title = "Rigorous icosahedral spherical t-designs on S^2 at about t^2/2 points for t = 47, 55, 61"
+status = "partial"
+claim = "Spherical t-designs on S^2 exist with 1152, 1572 and 1932 points for t = 47, 55, 61, each k generic orbits of the chiral icosahedral group I plus the 12 icosahedron vertices (N = 60k + 12 at the square I-invariant system), where the smallest proved size found is (t+1)^2 = 2304, 3136, 3844 (survey arXiv:2601.11963, searched 2026-12-20 and 2026-12-21; zbMATH and MathSciNet not searched). Starts from Levenberg-Marquardt on orthonormal harmonic Weyl sums. Proof: a Krawczyk test around dyadic rational points, run by search.py (mpmath.iv) and independently by verify.py (a copy of symmetric_spherical_designs/verify.py: group by closure, Molien and rank check of the invariant basis, exact means in Q(sqrt 5), integer interval arithmetic, no floating point). Nothing about minimality. Not reviewed."
 verify = ["verify.py"]
 
 [problems.k_subset_superstrings]
@@ -254,6 +266,12 @@ title = "Neighbour-avoiding self-avoiding walks on the fcc lattice (OEIS A336907
 status = "partial"
 claim = "New term of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non-contiguous adjacencies): a(16) = 24724822825740 (OEIS has a(0..15), S. A. Irvine 2020; re-read 2026-12-17). Counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; the primitive lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..7) by a third method (pure Python). Earlier fcc series: Ishinabe, Phys. Rev. A 41 (1990) 2919, Table I, to 14 steps (read 2026-12-17; 12 times its values equals a(1) and a(3..14) here; its N = 2 entry counts all 132 two-step SAWs), and Torrie-Whittington, J. Phys. A 10 (1977) 1345, to 12; a(16) new as far as checked. Not submitted to OEIS."
 verify = ["verify.py"]
+
+[problems.octahedron_ramsey_k222]
+title = "Two-colour Ramsey number of the octahedron K_{2,2,2}"
+status = "partial"
+claim = "Reproduction plus new partial screens; the cell stays open (30 <= R(K222,K222) <= 31, DS1.18 item 5.13; lower bound Harborth-Krause 2006, upper bound Lidicky-Pfender arXiv:1704.03592). (1) Reproduction, not new: R(K222,K222) >= 30, from the Paley colouring of K_29 (red iff i - j is a nonzero square mod 29), checked by verify.py. (2) New (no earlier record found), LRAT-checked: no 2-colouring of K_30 without a monochromatic K_{2,2,2} is invariant under any permutation with k cycles of prime length p and 30 - kp fixed points, for (p,k) = (29,1), (23,1), (19,1), (17,1), (13,1), (13,2), (11,1), (11,2), (7,1), (7,2), (7,3); so no such colouring of K_30 has an automorphism whose order has a prime factor >= 11. Also the Paley colouring of K_29 has no one-vertex extension. Each CNF is rebuilt in plain Python by verify_unsat.py and matched by SHA-256; CaDiCaL 1.7.3 UNSAT with LRAT proofs accepted by drat-trim lrat-check (9 proofs in the repo, also re-checked by verify_unsat.py's own LRAT checker; the 3 proofs for p = 7, 0.4 to 17 MB, kept outside the repo with size and SHA-256 recorded). (3) Computational evidence only (C code, no certificate): no K_{2,2,2}-free circulant colouring of K_n for n = 26, 27, 28, 30, 31, and exactly two (Paley and its complement) for n = 29. Not shown: cycle types 7^4 1^2, 5^k 1^(30-5k), 3^k 1^(30-3k), 2^k 1^(30-2k) (CaDiCaL timed out or not run), and the general K_30 case; R is still 30 or 31."
+verify = ["verify.py", "verify_unsat.py"]
 
 [problems.ordered_ramsey_alt_paths]
 title = "Small ordered Ramsey numbers of cliques and monotone cycles versus alternating paths"
@@ -373,6 +391,12 @@ status = "partial"
 claim = "Reproduction, not new: C_10c >= 5/sqrt(8) from the 8 x 8 Hamming-code matrix over {-1,0,1} of Huang et al. (arXiv:2610.24944, page 10c of Tao's list), re-checked exactly over all 2^7 sign classes by verify.py. No matrix beating 5/sqrt(8) found by 300 s tabu searches at n = 13 (entries in (1/2)Z, (1/4)Z), 14, 15 (ternary and (1/2)Z), 18, 19, 20 (ternary); see RESULT.md."
 verify = ["verify.py"]
 
+[problems.sumfree_partition_cyclic]
+title = "Largest subsets of Z/nZ that split into two or three sum-free sets (OEIS A396815, A396816)"
+status = "partial"
+claim = "New terms (exact, finite range): A396816(n) = S_3(n) for n = 41..70 = 36, 39, 38, 40, 40, 40, 40, 44, 42, 45, 44, 48, 46, 48, 50, 52, 50, 52, 52, 55, 52, 53, 56, 56, 60, 60, 58, 59, 60, 65; A396815(n) = S_2(n) for even n = 42..72 = 28, 33, 32, 36, 40, 39, 36, 42, 40, 48, 41, 48, 48, 51, 56, 54. S_k(n) is the largest subset of Z/nZ split into k disjoint sum-free sets (x + y = z mod n, x = y allowed). Each value has a witness partition re-checked by verify.py and a CaDiCaL 1.7.3 refutation of value + 1 with an LRAT proof accepted by drat-trim lrat-check (verify_upper.py rebuilds each CNF and matches its SHA-256; proofs kept off-repo). Reproduction: all published terms (A396815 n <= 41, A396816 n <= 40) and A396815 odd n = 43..65 (published formula 2*A211316(n)), now also with checked LRAT upper bounds. Nothing claimed beyond these n."
+verify = ["verify.py", "verify_upper.py"]
+
 [problems.sun_2ab_prime_cycles]
 title = "Cycles of 1..n with every 2ab-1 (or 2ab+1) prime, finite check"
 status = "partial"
@@ -388,13 +412,43 @@ verify = ["verify.py", "verify_proof.py"]
 [problems.symmetric_spherical_designs]
 title = "Rigorous spherical t-designs on S^2 at Gräf's symmetric sizes for t >= 15"
 status = "partial"
-claim = "Spherical t-designs on S^2 exist with N points for (t, N) = (15, 120), (20, 216), (22, 264), (24, 312), (26, 360), (28, 420), (29, 432), (30, 480), (32, 540), (34, 612), (36, 684), (38, 756), (40, 840), (42, 924), (44, 1008): the sizes of M. Gräf's numerical symmetric designs, each below the smallest size proved before as far as a 2026-12-18 search found (122, 222, 266, 314, 366, 422, 438, 482, 546, 614, 686, 762, 842, 926, 1014; dmytrozahor/spherical-designs-certified). Also, beyond that table, T-symmetric t-designs with N = 1104, 1200, 1248, 1296, 1404, 1452, 1512 for t = 46, 48, 49, 50, 52, 53, 54, where the smallest proved size found is (t+1)^2 (survey arXiv:2601.11963, refreshed 2026-12-20). Each design is k generic orbits of the chiral tetrahedral group T (t = 20, 28, 32, 36, 38, 42, 46 to 54), the chiral icosahedral group I plus the 12 icosahedron vertices (t = 29, 34), or the octahedral group O (the rest); by Sobolev's theorem the design equations reduce to a square system in the invariant polynomials. Starting points from minimizing the design energy A_t, or (t >= 42) Levenberg-Marquardt on the orthonormal harmonic Weyl sums. Proof: a Krawczyk test around dyadic rational points, run by search.py (mpmath.iv, stereographic coordinates) and independently by verify.py (group by closure, Molien and rank check of the invariant basis, Cartesian coordinates with sphere equations, exact means in Q or Q(sqrt 5), integer interval arithmetic, no floating point). Nothing about minimality."
+claim = "Spherical t-designs on S^2 exist with N points for (t, N) = (15, 120), (20, 216), (22, 264), (24, 312), (26, 360), (28, 420), (29, 432), (30, 480), (32, 540), (34, 612), (36, 684), (38, 756), (40, 840), (42, 924), (44, 1008): the sizes of M. Gräf's numerical symmetric designs, each below the smallest size proved before as far as a 2026-12-18 search found (122, 222, 266, 314, 366, 422, 438, 482, 546, 614, 686, 762, 842, 926, 1014; dmytrozahor/spherical-designs-certified). Each design is k generic orbits of the chiral tetrahedral group T (t = 20, 28, 32, 36, 38, 42), the chiral icosahedral group I plus the 12 icosahedron vertices (t = 29, 34), or the octahedral group O (the rest); by Sobolev's theorem the design equations reduce to a square system in the invariant polynomials. Starting points from minimizing the design energy A_t, or (t = 42) Levenberg-Marquardt on the orthonormal harmonic Weyl sums. Proof: a Krawczyk test around dyadic rational points, run by search.py (mpmath.iv, stereographic coordinates) and independently by verify.py (group by closure, Molien and rank check of the invariant basis, Cartesian coordinates with sphere equations, exact means in Q or Q(sqrt 5), integer interval arithmetic, no floating point). Nothing about minimality."
 verify = ["verify.py"]
 
 [problems.tetrahedral_spherical_designs]
 title = "Rigorous existence of the smallest known spherical t-designs on S^2 (even t)"
 status = "partial"
 claim = "Spherical t-designs on S^2 exist with 36, 60, 84, 108, 144 and 180 points for t = 8, 10, 12, 14, 16, 18: the sizes of the best numerical designs (Hardin-Sloane 1996, Gräf), previously unproved as far as a 2026-12-17 search found (smallest proved sizes found: 42, 62, 86, 114, 146, 182, dmytrozahor/spherical-designs-certified, Dec 2026). Also t = 17 with 156 points (already proved by others). Each design is k orbits of the chiral tetrahedral group, N = 12k; by Sobolev's theorem the design equations reduce to a square system in the T-invariant polynomials. Proof: a Krawczyk test around dyadic rational points, run by search.py (mpmath.iv, stereographic coordinates) and re-run independently by verify.py (Cartesian coordinates with sphere equations, exact rational residuals, integer interval Jacobians, exact invariant-basis and distinctness checks, no floating point). Nothing is shown about minimality; t >= 20 not done."
+verify = ["verify.py"]
+
+[problems.tetrahedral_spherical_designs_46_50]
+title = "Rigorous tetrahedral spherical t-designs on S^2 at about t^2/2 points for 46 <= t <= 50"
+status = "partial"
+claim = "Spherical t-designs on S^2 exist with 1104, 1200, 1248 and 1296 points for t = 46, 48, 49, 50, each k generic orbits of the chiral tetrahedral group T (N = 12k at the square T-invariant system), where the smallest proved size found is (t+1)^2 = 2209, 2401, 2500, 2601 (survey arXiv:2601.11963, searched 2026-12-20; zbMATH and MathSciNet not searched). Moved unchanged from symmetric_spherical_designs (PR #89). Starts from Levenberg-Marquardt on orthonormal harmonic Weyl sums. Proof: a Krawczyk test around dyadic rational points, run by search.py (mpmath.iv) and independently by verify.py (a copy of symmetric_spherical_designs/verify.py: group by closure, Molien and rank check of the invariant basis, exact means, integer interval arithmetic, no floating point). Nothing about minimality. Not reviewed."
+verify = ["verify.py"]
+
+[problems.tetrahedral_spherical_designs_52_54]
+title = "Rigorous tetrahedral spherical t-designs on S^2 at about t^2/2 points for 52 <= t <= 54"
+status = "partial"
+claim = "Spherical t-designs on S^2 exist with 1404, 1452 and 1512 points for t = 52, 53, 54, each k generic orbits of the chiral tetrahedral group T (N = 12k at the square T-invariant system), where the smallest proved size found is (t+1)^2 = 2809, 2916, 3025 (survey arXiv:2601.11963, searched 2026-12-20; zbMATH and MathSciNet not searched). Moved unchanged from symmetric_spherical_designs (PR #89). Starts from Levenberg-Marquardt on orthonormal harmonic Weyl sums. Proof: a Krawczyk test around dyadic rational points, run by search.py (mpmath.iv) and independently by verify.py (a copy of symmetric_spherical_designs/verify.py: group by closure, Molien and rank check of the invariant basis, exact means, integer interval arithmetic, no floating point). Nothing about minimality. Not reviewed."
+verify = ["verify.py"]
+
+[problems.tetrahedral_spherical_designs_62_64]
+title = "Rigorous tetrahedral spherical t-designs on S^2 at about t^2/2 points for 62 <= t <= 64"
+status = "partial"
+claim = "Spherical t-designs on S^2 exist with 1980 and 2112 points for t = 62, 64, each k generic orbits of the chiral tetrahedral group T (N = 12k at the square T-invariant system), where the smallest proved size found is (t+1)^2 = 3969, 4225 (survey arXiv:2601.11963, searched 2026-12-20; zbMATH and MathSciNet not searched). Starts from Levenberg-Marquardt on orthonormal harmonic Weyl sums. Proof: a Krawczyk test around dyadic rational points, run by search.py (mpmath.iv) and independently by verify.py (a copy of symmetric_spherical_designs/verify.py: group by closure, Molien and rank check of the invariant basis, exact means, integer interval arithmetic, no floating point). Nothing about minimality. Not reviewed."
+verify = ["verify.py"]
+
+[problems.tetrahedral_spherical_designs_66]
+title = "Rigorous tetrahedral spherical t-designs on S^2 at about t^2/2 points for t = 66"
+status = "partial"
+claim = "Spherical t-designs on S^2 exist with 2244 points for t = 66, each k generic orbits of the chiral tetrahedral group T (N = 12k at the square T-invariant system), where the smallest proved size found is (t+1)^2 = 4489 (survey arXiv:2601.11963, searched 2026-12-20; zbMATH and MathSciNet not searched). Starts from Levenberg-Marquardt on orthonormal harmonic Weyl sums. Proof: a Krawczyk test around dyadic rational points, run by search.py (mpmath.iv) and independently by verify.py (a copy of symmetric_spherical_designs/verify.py: group by closure, Molien and rank check of the invariant basis, exact means, integer interval arithmetic, no floating point). Nothing about minimality. Not reviewed."
+verify = ["verify.py"]
+
+[problems.tetrahedral_spherical_designs_high]
+title = "Rigorous tetrahedral spherical t-designs on S^2 at about t^2/2 points for 56 <= t <= 60"
+status = "partial"
+claim = "Spherical t-designs on S^2 exist with 1620, 1680, 1740 and 1860 points for t = 56, 57, 58, 60, each k generic orbits of the chiral tetrahedral group T (N = 12k at the square T-invariant system), where the smallest proved size found is (t+1)^2 = 3249, 3364, 3481, 3721 (survey arXiv:2601.11963, searched 2026-12-20; zbMATH and MathSciNet not searched). Starts from Levenberg-Marquardt on orthonormal harmonic Weyl sums. Proof: a Krawczyk test around dyadic rational points, run by search.py (mpmath.iv) and independently by verify.py (a copy of symmetric_spherical_designs/verify.py: group by closure, Molien and rank check of the invariant basis, exact means, integer interval arithmetic, no floating point). Nothing about minimality. Not reviewed."
 verify = ["verify.py"]
 
 [problems.three_body_orbit_proofs]

@@ -136,7 +136,7 @@
    "estimate_li": "5.137e13 (float, not a result)"
   }
  },
- "a6_lower_bound": 57331229374219,
+ "a6_lower_bound": 59580612918660,
  "uncapped": {
   "3": {
    "count": 8,
@@ -273,6 +273,186 @@
    "45": 1,
    "51": 1
   },
-  "beyond_counted_slices": 7181
- }
+  "beyond_counted_slices": 1421,
+  "inside_capped_slices": 5760
+ },
+ "six_prime_v3_capped": {
+  "cap_other_exponents": 40,
+  "slices": {
+   "10": {
+    "table_part": 21941048204,
+    "pi_part": 44845501358,
+    "count": 66786549562,
+    "big_intervals": 615,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 111,
+    "prefixes": 59896000,
+    "exist_calls": 60157072
+   },
+   "11": {
+    "table_part": 24908874481,
+    "pi_part": 56399919613,
+    "count": 81308794094,
+    "big_intervals": 833,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 416,
+    "prefixes": 62508519,
+    "exist_calls": 62772084
+   },
+   "12": {
+    "table_part": 32879081975,
+    "pi_part": 78748571405,
+    "count": 111627653380,
+    "big_intervals": 479,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 85,
+    "prefixes": 60787753,
+    "exist_calls": 61038120
+   },
+   "13": {
+    "table_part": 40562759652,
+    "pi_part": 77382229017,
+    "count": 117944988669,
+    "big_intervals": 496,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 150,
+    "prefixes": 63106580,
+    "exist_calls": 63360157
+   },
+   "14": {
+    "table_part": 38383691156,
+    "pi_part": 100840420504,
+    "count": 139224111660,
+    "big_intervals": 1406,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 125,
+    "prefixes": 67668194,
+    "exist_calls": 67926402
+   },
+   "15": {
+    "table_part": 37151681583,
+    "pi_part": 89320574734,
+    "count": 126472256317,
+    "big_intervals": 1972,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 159,
+    "prefixes": 71491146,
+    "exist_calls": 71757324
+   },
+   "16": {
+    "table_part": 30699495243,
+    "pi_part": 119849327405,
+    "count": 150548822648,
+    "big_intervals": 520,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 151,
+    "prefixes": 63217656,
+    "exist_calls": 63475072
+   },
+   "17": {
+    "table_part": 27232776018,
+    "pi_part": 127729930042,
+    "count": 154962706060,
+    "big_intervals": 714,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 149,
+    "prefixes": 62879289,
+    "exist_calls": 63131266
+   },
+   "18": {
+    "table_part": 17225012158,
+    "pi_part": 221569793993,
+    "count": 238794806151,
+    "big_intervals": 654,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 131,
+    "prefixes": 63837746,
+    "exist_calls": 64093061
+   },
+   "19": {
+    "table_part": 14384519443,
+    "pi_part": 207849264823,
+    "count": 222233784266,
+    "big_intervals": 683,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 233,
+    "prefixes": 66931921,
+    "exist_calls": 67193532
+   },
+   "20": {
+    "table_part": 8986946568,
+    "pi_part": 304913913209,
+    "count": 313900859777,
+    "big_intervals": 748,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 172,
+    "prefixes": 67512628,
+    "exist_calls": 67776729
+   },
+   "21": {
+    "table_part": 4087896868,
+    "pi_part": 183794269644,
+    "count": 187882166512,
+    "big_intervals": 1154,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 352,
+    "prefixes": 70132558,
+    "exist_calls": 70400536
+   },
+   "22": {
+    "table_part": 1713301918,
+    "pi_part": 112906338519,
+    "count": 114619640437,
+    "big_intervals": 1036,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 255,
+    "prefixes": 67841823,
+    "exist_calls": 68104129
+   },
+   "23": {
+    "table_part": 787916961,
+    "pi_part": 188920228271,
+    "count": 189708145232,
+    "big_intervals": 1044,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 257,
+    "prefixes": 67595600,
+    "exist_calls": 67858042
+   },
+   "24": {
+    "table_part": 344137377,
+    "pi_part": 33024128059,
+    "count": 33368265436,
+    "big_intervals": 1084,
+    "caphit": 0,
+    "s0_big": 0,
+    "exist_unknown": 274,
+    "prefixes": 68161484,
+    "exist_calls": 68426142
+   }
+  },
+  "total": 2249383550201,
+  "nostop_check_e10_cap10": {
+   "table_part": 18451663933,
+   "pi_part": 24857769609,
+   "intervals_with_stop": 112,
+   "intervals_without_stop": 126,
+   "primes_in_extra_intervals": 0
+  }
+ },
+ "a6_lower_bound_minus_liddy": -107383485785
 }
