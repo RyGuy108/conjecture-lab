@@ -156,6 +156,14 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-22, D, off-CI proof re-check of the problems whose SAT upper bounds CI only hash-checks
+  (ordered_ramsey_alt_paths, generalized_schur_four_colour, rado_three_colour_b11,
+  rado_three_colour_ax_ay_bz, cyclic_ramsey_nested_matching, bh_ramsey_small, octahedron_ramsey_k222):
+  every recorded refutation regenerated and accepted by drat-trim's lrat-check
+  (docs/review-d/unsat_regeneration_2026-12-22.md); each claim now says the proof is checked off-CI.
+  Not a full review of these problems. udg_five_chromatic_disks was not re-checked. Only
+  generalized_schur_four_colour and octahedron_ramsey_k222 could be claimed (released); the others
+  sit on stale board rows of A and B. Open: store the proofs and check them in CI.
 - 2026-12-22, D, review of small_arithmetic_circuits, sumfree_partition_cyclic, m_bipartite_ramsey and
   chromatic_gallai_ramsey_cliques: released. Every value re-checked and holds; every SAT upper bound
   of the last three was re-proved (new proofs, the review's own LRAT checkers; proofs not kept).
