@@ -19,10 +19,13 @@ Both questions stay open; nothing was found. Recorded:
      - the other 23,239 patches: 127,229,525 graphs, 1,467,178 non-Hamiltonian and
        3-connected, none hypohamiltonian and none almost hypohamiltonian. The closest have
        3 vertices whose removal leaves a non-Hamiltonian graph (39 patches reach 3).
-   - **32 vertices, almost hypohamiltonian:** three 4-gons (the only blocking three-4-gon
-     patch, three 4-gons round a cubic vertex): 1,995 graphs, none almost hypohamiltonian
-     (best: 2 bad vertices). Nine 4-gons, the 175 patches that pass the filter: 14,762
-     graphs, none. The other nine-4-gon patches were not run at 32.
+   - **32 vertices, almost hypohamiltonian (2026-12-22):** three 4-gons (the only blocking
+     three-4-gon patch, three 4-gons round a cubic vertex): 1,995 graphs, none almost
+     hypohamiltonian (best: 2 bad vertices). Nine 4-gons, all 23,414 patches: 16,874,388
+     graphs, 153,622 of them non-Hamiltonian and 3-connected, **none almost
+     hypohamiltonian** (and none hypohamiltonian). By the filter: the 175 blocking patches
+     gave 14,762 graphs (best 4 bad vertices); the other 23,239 gave 16,859,626 graphs
+     (best 4 bad vertices, 40 patches reach 4).
 2. **Reproduction (exact).** With five 4-gons and all 31 five-4-gon disk patches (no
    filter), the same generator returns at 34 vertices exactly Tsai's two hypohamiltonian
    graphs (House of Graphs 51071 and 51073, each found once per labelling of its core) and at
@@ -32,8 +35,10 @@ Both questions stay open; nothing was found. Recorded:
 
 So a planar hypohamiltonian graph on 35 vertices, if one exists, has a face other than a
 4-gon or 5-gon, or its 4-gons do not form one disk, or it has 3 or 15 4-gons (3 is ruled
-out by Durias et al., Section 4.1, among 4/5-face graphs). Not covered for 32: the nine-4-gon
-patches that fail the filter, f4 = 15, non-disk 4-gons, other face sizes.
+out by Durias et al., Section 4.1, among 4/5-face graphs). Likewise a planar almost
+hypohamiltonian graph on 32 vertices, if one exists, has another face size, 4-gons not
+forming one disk, f4 = 15, or three 4-gons in a non-blocking patch (f4 must be 0 mod 3 at
+32; only f4 = 3, 9, 15 are odd and small).
 
 ## How it was checked
 
@@ -44,7 +49,9 @@ patches that fail the filter, f4 = 15, non-disk 4-gons, other face sizes.
 - `uv run python problems/planar_hypohamiltonian_35/search.py sweep DIR` runs the 23,239
   patches that fail the filter (case `hypo_35_f4_9_rest`), one record per patch in DIR, and
   skips patches already in DIR, so it can be stopped and restarted. It took about 19 hours
-  of wall time on 4 cores (2026-12-21/22, with two restarts). The run here used an
+  of wall time on 4 cores (2026-12-21/22, with two restarts).
+  `search.py sweep32 DIR` does the same at 32 vertices (case `almost_32_f4_9_rest`, about
+  30 minutes on 4 cores, 2026-12-22), also through the shell driver and the same binary. The run here used an
   equivalent shell driver calling the same `gen/fill.c` binary with the same arguments; its
   per-patch logs were turned into DIR records and `search.py sweep` built the
   `runs.json` entry from them. `runs.json` keeps per-patch counts only for patches whose

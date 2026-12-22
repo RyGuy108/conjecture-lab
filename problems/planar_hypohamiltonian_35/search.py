@@ -7,6 +7,7 @@ Run from the repo root (needs a C compiler):
     uv run python problems/planar_hypohamiltonian_35/search.py control    # 31 and 34 only
     uv run python problems/planar_hypohamiltonian_35/search.py sweep DIR  # the long run, REST
                                                                           # (resumable, logs in DIR)
+    uv run python problems/planar_hypohamiltonian_35/search.py sweep32 DIR  # REST32, at 32
 
 Steps (code in gen/):
 1. gen/patches.py K lists every disk patch of K quadrilaterals up to plane isomorphism
@@ -48,6 +49,8 @@ CASES = [
 ]
 # the long run (about 5 hours on 4 cores): every nine-4-gon core that FAILS the filter
 REST = ("hypo_35_f4_9_rest", 9, 35, 16, "rest")
+# the same at 32 vertices, for almost hypohamiltonian graphs (about 30 minutes on 4 cores)
+REST32 = ("almost_32_f4_9_rest", 9, 32, 14, "rest")
 
 
 def build(work: Path) -> Path:
@@ -111,10 +114,10 @@ def summarize(recs: list[dict], keep_per_core) -> dict:
     }
 
 
-def sweep(outdir: Path) -> int:
+def sweep(outdir: Path, case: tuple = REST) -> int:
     """The long run, resumable: one log per core in outdir; finished cores are skipped.
     Adds the case to runs.json (and its witnesses to witnesses.jsonl) once every core is done."""
-    name, k, nv, p, filt = REST
+    name, k, nv, p, filt = case
     outdir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -150,8 +153,9 @@ def sweep(outdir: Path) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
-    if args and args[0] == "sweep":
-        return sweep(Path(args[1]) if len(args) > 1 else HERE / "sweep_logs")
+    if args and args[0] in ("sweep", "sweep32"):
+        case = REST if args[0] == "sweep" else REST32
+        return sweep(Path(args[1]) if len(args) > 1 else HERE / f"{args[0]}_logs", case)
     cases = [c for c in CASES if not args or (args[0] == "control" and c[0].startswith("control"))]
     runs = {}
     witnesses = []
@@ -204,6 +208,6 @@ def assemble() -> dict:
 
 if __name__ == "__main__":
     rc = main()
-    if rc == 0 and (not sys.argv[1:] or sys.argv[1] == "sweep"):
+    if rc == 0 and (not sys.argv[1:] or sys.argv[1] in ("sweep", "sweep32")):
         (HERE / "result.json").write_text(json.dumps(assemble()) + "\n")
     raise SystemExit(rc)
