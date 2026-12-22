@@ -96,11 +96,11 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypercube_decycling | partial | free | | |
-| hypercube_identifying_codes | partial | free | | |
+| hypercube_identifying_codes | partial | C | fm/c-round2 | 2026-12-21 |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | icosahedral_spherical_designs_odd | partial | A | fm/a-designs-odd | 2026-12-21 |
-| k_subset_superstrings | partial | free | | |
+| k_subset_superstrings | partial | C | fm/c-round2 | 2026-12-21 |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
 | matmul_small_formats | open | free | | |
@@ -125,7 +125,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
-| sorting_network_depth | open | free | | |
+| sorting_network_depth | open | C | fm/c-round2 | 2026-12-21 |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
