@@ -1,0 +1,1 @@
+{"definition": "S_k(n) = max |A|, A a subset of Z/nZ split into k pairwise disjoint sum-free sets (no x + y = z mod n inside a part, x = y allowed); A396815(n) = S_2(n), A396816(n) = S_3(n)", "witnesses": []}

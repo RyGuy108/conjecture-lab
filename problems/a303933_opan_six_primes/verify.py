@@ -25,7 +25,13 @@ Exit 0 only if every check passes:
 7. round 8: every explicit six-prime N in data/witnesses_v3_ge10.txt.gz (3^e || N, e >= 10)
    is re-tested against the definition with deterministic Miller-Rabin for its primes, the
    recorded counts per e match, and a6_lower_bound = slice total + the witnesses with e
-   beyond the counted slices.
+   beyond the counted slices;
+8. round 10: the capped slices (3^e || N for e = 10..n, every other exponent <= the cap)
+   add up (table part + pi part, slices to their total), their intervals beyond 2^32 in
+   data/pi_counts_k6_v3_capped.txt.gz add up to the pi parts (short ones recounted), the
+   witnesses that fall in a capped slice are counted once (in the slice), and
+   a6_lower_bound = uncapped slice total + capped slice total + the witnesses in no counted
+   class.
 Exact integer arithmetic only.
 """
 
@@ -114,9 +120,9 @@ def is_opan(fac: list[tuple[int, int]]) -> bool:
     return True
 
 
-def recount(k: int, ecap: int, omega_total: int | None, primes: list[int]) -> int:
+def recount(k: int, ecap: int, omega_total: int | None, primes: list[int], v3: int | None = None) -> int:
     """Count odd primitive abundant N with k distinct primes, exponents <= ecap
-    (and Omega(N) = omega_total if given), scanning every candidate."""
+    (and Omega(N) = omega_total if given; and 3^v3 || N if v3 is given), scanning every candidate."""
     count = 0
     np_ = len(primes)
 
@@ -151,7 +157,11 @@ def recount(k: int, ecap: int, omega_total: int | None, primes: list[int]) -> in
                 s2, n2 = s * sig_pow(p, e), n * p**e
                 if s2 >= 2 * n2:
                     break  # a non-deficient proper divisor
+                if v3 is not None and p == 3 and e != v3:
+                    continue
                 rec(fac + [(p, e)], s2, n2, idx + 1)
+            if v3 is not None and not fac:
+                return  # p = 3 was the first prime; N without 3 are not in a 3^v3 class
         raise Fail("prime list too short in recount")
 
     rec([], 1, 1, 0)
@@ -372,10 +382,12 @@ def is_prime_41(n: int) -> bool:
     return True
 
 
-def check_witnesses(path: Path, rec: dict, last_slice: int) -> int:
-    """Round 8: explicit six-prime odd PAN with 3^e || N, e >= 10. Returns how many have
-    e > last_slice (these are not in any counted slice)."""
+def check_witnesses(path: Path, rec: dict, last_slice: int, capped: dict | None = None, cap: int = 0) -> tuple[int, int]:
+    """Round 8: explicit six-prime odd PAN with 3^e || N, e >= 10. Returns (number in no
+    counted class, number inside a round-10 capped slice). A witness is in a counted class if
+    e <= last_slice (uncapped slices) or e is a capped slice and every other exponent <= cap."""
     seen: set[tuple] = set()
+    n_free = n_capped = 0
     prime_ok: dict[int, bool] = {}
     by_e: dict[str, int] = {}
     with gzip.open(path, "rt") as fh:
@@ -398,10 +410,17 @@ def check_witnesses(path: Path, rec: dict, last_slice: int) -> int:
             need(key not in seen, f"witness {ln.strip()}: repeated")
             seen.add(key)
             by_e[str(fac[0][1])] = by_e.get(str(fac[0][1]), 0) + 1
+            e0 = fac[0][1]
+            if e0 <= last_slice:
+                continue
+            if capped is not None and str(e0) in capped and max(x for _, x in fac[1:]) <= cap:
+                n_capped += 1
+            else:
+                n_free += 1
     need(len(seen) == rec["count"], "witness count differs from the record")
     need(by_e == rec["count_by_v3"], "witness counts by e differ from the record")
     need(max(int(e) for e in by_e) == rec["max_v3"], "largest witness exponent differs from the record")
-    return sum(c for e, c in by_e.items() if int(e) > last_slice)
+    return n_free, n_capped
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -464,11 +483,26 @@ def main(argv: list[str] | None = None) -> int:
         need(r["six_prime_v3_at_most_9"] == tot, "slices do not add up to the recorded total")
         need(tot >= prev, "the slice total is below the capped lower bound")
         need(tot < PUBLISHED["A303933_6_unverified_Liddy_2018"], "slice total above Liddy's value (would contradict it)")
+        last = max(int(e) for e in slices)
+        cs = r["six_prime_v3_capped"]
+        ccap = cs["cap_other_exponents"]
+        csl = cs["slices"]
+        need(ccap >= 1 and sorted(int(e) for e in csl) == list(range(last + 1, last + 1 + len(csl))), "capped slices must follow the uncapped ones")
+        ctot = 0
+        for e, sl in csl.items():
+            need(sl["table_part"] + sl["pi_part"] == sl["count"], f"capped slice {e} parts")
+            need(sl["caphit"] == 0 and sl["s0_big"] == 0, f"capped slice {e}: incomplete run")
+            need(int(e) <= ccap, f"capped slice {e}: the cap would cut the exponent of 3")
+            ctot += sl["count"]
+        need(cs["total"] == ctot, "capped slices do not add up to the recorded total")
         wit = r["explicit_v3_witnesses"]
-        extra = check_witnesses(HERE.joinpath("data", "witnesses_v3_ge10.txt.gz"), wit, max(int(e) for e in slices))
-        need(wit["beyond_counted_slices"] == extra, "witnesses beyond the counted slices: count differs")
-        need(r["a6_lower_bound"] == max(prev, tot + extra), "a6_lower_bound is not the largest lower bound")
-        need(r["a6_lower_bound"] < PUBLISHED["A303933_6_unverified_Liddy_2018"], "lower bound above Liddy's value (would contradict it)")
+        extra, inside = check_witnesses(HERE.joinpath("data", "witnesses_v3_ge10.txt.gz"), wit, last, csl, ccap)
+        need(wit["beyond_counted_slices"] == extra, "witnesses beyond the counted classes: count differs")
+        need(wit["inside_capped_slices"] == inside, "witnesses inside the capped slices: count differs")
+        for e, sl in csl.items():
+            need(sl["count"] >= wit["count_by_v3"].get(e, 0), f"capped slice {e} has fewer N than its witnesses")
+        need(r["a6_lower_bound"] == max(prev, tot + ctot + extra), "a6_lower_bound is not the largest lower bound")
+        need(r["a6_lower_bound_minus_liddy"] == r["a6_lower_bound"] - PUBLISHED["A303933_6_unverified_Liddy_2018"], "comparison with Liddy's value is wrong")
 
         data = HERE.joinpath("data")
         check_counts_file(data.joinpath("pi_counts_k6_E4.txt"), cap["4"]["pi_part"])
@@ -476,6 +510,7 @@ def main(argv: list[str] | None = None) -> int:
         check_counts_file(data.joinpath("pi_counts_k6_E6.txt"), cap["6"]["pi_part"])
         check_counts_file(data.joinpath("pi_counts_k7_Omega8.txt"), kp["pi_part"])
         check_v3_file(data.joinpath("pi_counts_k6_v3_2to9.txt.gz"), slices)
+        check_v3_file(data.joinpath("pi_counts_k6_v3_capped.txt.gz"), csl)
 
         primes = odd_primes(40000)
         need(count_uncapped(3, primes) == a["3"], "uncapped recount a(3)")

@@ -50,6 +50,25 @@ No Lean challenge: this is a finite count, checked by programs.
   announced in 2018 by Liddy" and gives no value, and does not contain 59687996404445; OEIS
   A303933; Zelinsky arXiv:2005.12118; Liddy's archive page, now also at
   sforcey.github.io/sf34/opans0_6.html). No independent check of a(6) found.
+  Refresh (2026-12-21, round 10): OEIS A303933 re-read (data still 0, 0, 8, 576, 3913172;
+  a(6) only in Liddy's 2018 comment as "possibly 59687996404445 ... unverified"; no
+  extension); web search "A303933" / "odd primitive abundant numbers" six distinct prime
+  factors (same sources as before); web search for the exact string "59687996404445" (no
+  relevant hit); GitHub code search "A303933" (only this repo) and repo search "primitive
+  abundant" (same repos as before); DataCite now reachable: query "primitive abundant" (no
+  record with a six-prime count) and query "A303933" (four versions of one Zenodo record,
+  R. Kawane, "Unconditional Prime-Factor Lower Bounds for Odd Weird Numbers and Sharp
+  Multi-Band Criteria for Primitive Weird Numbers in Erdős Problem 470", 10.5281/zenodo.24899810
+  and versions, Dec 2026; its abstract, read through a fetch tool, says a "768-bit dual-bound
+  symbolic closure ... certifies all 59,687,996,404,445 six-prime odd primitive abundant
+  numbers pseudoperfect"; it does not say how the list was obtained or whether the count
+  was enumerated independently of Liddy's database, the PDF was not opened, and it is an
+  unreviewed preprint, so it is recorded as a second statement of Liddy's value, not as a
+  verification); alphaXiv search "odd primitive abundant numbers" (Amato et al. 1802.07178;
+  P. Wallisch, arXiv:2612.17714, Dec 2026, read: Theorem B says (a+1)^2 <= tau(N) for every
+  p^a || N in an odd primitive nondeficient N; unreviewed, not used in any count here; no
+  count of six-prime OPAN; and an unrelated 2612 note on divisor sums). Verdict unchanged:
+  no independent count of a(6) found.
 - **Sources:**
   - OEIS A303933, https://oeis.org/A303933 (read 2026-12-21).
   - J. P. Liddy and J. M. Riedl, "An algorithm to determine all odd primitive abundant

@@ -4,7 +4,53 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-Partial. a(6) is still not settled. Round 8 (session `2026-12-21-v3-slices-10-up`) adds:
+Partial. a(6) is still not settled. Round 10 (session `2026-12-21-v3-10-capped`) adds:
+
+- **New exact counts with a large exponent of 3** (omega(N) = 6, 3^e exactly divides N, every
+  other exponent <= 40; this class is finite, so its count needs no stop rule; the round-6
+  rule stays on and only saves time):
+
+  | e | table part (s <= 2^32) | pi part (s > 2^32) | count | intervals > 2^32 | unsure stop tests |
+  |---|---|---|---|---|---|
+  | 10 | 21941048204 | 44845501358 | 66786549562 | 615 | 111 |
+  | 11 | 24908874481 | 56399919613 | 81308794094 | 833 | 416 |
+  | 12 | 32879081975 | 78748571405 | 111627653380 | 479 | 85 |
+  | 13 | 40562759652 | 77382229017 | 117944988669 | 496 | 150 |
+  | 14 | 38383691156 | 100840420504 | 139224111660 | 1406 | 125 |
+  | 15 | 37151681583 | 89320574734 | 126472256317 | 1972 | 159 |
+  | 16 | 30699495243 | 119849327405 | 150548822648 | 520 | 151 |
+  | 17 | 27232776018 | 127729930042 | 154962706060 | 714 | 149 |
+  | 18 | 17225012158 | 221569793993 | 238794806151 | 654 | 131 |
+  | 19 | 14384519443 | 207849264823 | 222233784266 | 683 | 233 |
+  | 20 | 8986946568 | 304913913209 | 313900859777 | 748 | 172 |
+  | 21 | 4087896868 | 183794269644 | 187882166512 | 1154 | 352 |
+  | 22 | 1713301918 | 112906338519 | 114619640437 | 1036 | 255 |
+  | 23 | 787916961 | 188920228271 | 189708145232 | 1044 | 257 |
+  | 24 | 344137377 | 33024128059 | 33368265436 | 1084 | 274 |
+  | 10..24 | 301289139605 | 1948094410596 | **2249383550201** | 13438 | 3020 |
+
+  caphit = 0 and s0_big = 0 in every run; 983568897 five-prime prefixes in all. These
+  classes are disjoint from the uncapped slices e = 1..9.
+- **New lower bound a(6) >= 59580612918660** = 57331229367038 (slices e = 1..9) +
+  2249383550201 (capped slices e = 10..24) + 1421 (round-8 witnesses in neither: e > 24).
+  The 5760 witnesses with e <= 24 all have every other exponent <= 23, so they lie
+  inside the capped slices and are counted once. (Round 8: 57331229374219.)
+- **Comparison with Liddy:** the new bound is 107383485785 below Liddy's unverified
+  59687996404445, so still no contradiction. Of the 2356767037407 that Liddy's value needs
+  from 3^10 | N, the capped slices e = 10..24 supply 2249383550201 (95.4%). The slices
+  are far from monotone (e = 20: 313900859777; e = 21: 187882166512, e = 22: 114619640437, e = 23: 189708145232, e = 24: 33368265436),
+  so whether the rest (e > 24, and exponents above 40 on the other primes) fits in the
+  remaining 107383485785 is open; no extrapolation is claimed.
+- **Cap check:** at e = 10 the table parts for caps 10, 14, 18, 40 are 18451663933,
+  21864249871, 21940849501, 21941048204 (exploration runs), so the cap 40 cuts little there;
+  how much it cuts at larger e is not measured.
+- **Stop rule on/off at e = 10, cap 10:** the same table part 18451663933; without the rule
+  the run makes 14 more intervals beyond 2^32 (126 against 112), and pisweep finds 0 primes
+  in all 14, so the counts agree (falsification check of the rule, passed).
+
+### Round 8 results (kept)
+
+Round 8 (session `2026-12-21-v3-slices-10-up`) added:
 
 - **The exponent of 3 goes well past 38, so the slices do not end near e = 43.** An explicit
   six-prime odd PAN with 3^51 exactly dividing it:
@@ -26,7 +72,7 @@ Partial. a(6) is still not settled. Round 8 (session `2026-12-21-v3-slices-10-up
   gives up for e >= 43" is therefore not only a precision limit: up to E = 51 the correct
   answer is "exists". Making the prime loops multi-precision would not, by itself, end the
   slice sequence near 43, and the true end is unknown (at least 51).
-- **Lower bound** a(6) >= 57331229367038 + 7181 = **57331229374219** (the e = 1..9 slices of
+- **Lower bound** (round 8; superseded by round 10) a(6) >= 57331229367038 + 7181 = **57331229374219** (the e = 1..9 slices of
   round 6 plus the explicit N with e >= 10, which no counted slice contains). verify.py
   re-checks every witness with its own code. This is a small step; its point is the
   existence of large e, not the size of the bound.
@@ -144,6 +190,39 @@ Partial. a(6) is not settled here. What was established, all by exact integer co
   Liddy's unverified 59687996404445; nothing here contradicts that value.
 
 ## How it was checked
+
+### Round 10: capped slices e = 10..24
+
+Commands and run times (nice -n 10, one process at a time, 2026-12-21/22; scratch outside the
+repo, interval files merged into data/pi_counts_k6_v3_capped.txt.gz, 13438 lines "e lo hi count"):
+
+    gcc -O2 -o opan2 opan2.c -lm -l:libgmp.so.10; gcc -O2 -o pisweep pisweep.c -lm
+    E1MIN=e E1MAX=e ./opan2 6 40 0 32 B_e.txt      # e = 10..24, one run each, 282-361 CPU s each (about 81 CPU min)
+    ./pisweep B_e.txt 32                           # e = 10..24, 19-34 CPU s each (about 6 CPU min); largest endpoint about 5.0e12
+    ./pisweep --check 32                           # pi(10^k) up to 10^14 and the sieve checks: all ok (30 s)
+    E1MIN=10 E1MAX=10 ./opan2 6 C 0 32 B.txt       # C = 10, 14, 18: exploration of the cap (50, 91, 125 s)
+    NOSTOP=1 E1MIN=10 E1MAX=10 ./opan2 6 10 0 32   # stop rule off: same table part, 14 extra intervals, 0 primes in them (480 s)
+    python3 problems/a303933_opan_six_primes/verify.py   # 30 s
+
+The cap applies to every exponent (ECAP), so with e <= 40 it is the class "3^e || N, every
+other exponent <= 40". Each run's own statistics (count, caphit = 0, s0_big = 0, prefixes,
+stop calls, unsure stop tests) are in result.json; the interval list of each run was matched
+line by line against pisweep's output before merging. verify.py checks that the capped
+slices follow e = 9 without gaps, that parts add up to slices and slices to the recorded
+total, that the data file's intervals add up to each pi part (every interval of length
+<= 1000 recounted by Miller-Rabin), that each slice holds at least its witnesses, how many
+witnesses lie inside a capped slice (5760) or outside every counted class (1421), and that
+a6_lower_bound is the sum and its difference from Liddy's value is recorded correctly. New
+bad controls: a capped slice off by one, a capped pi part not matching the data, a capped
+slice with caphit = 1, a wrong capped total, a wrong sign of the comparison with Liddy, and
+the witnesses inside the capped slices counted a second time. A new test runs opan2 in the
+same mode (E1MIN = E1MAX = e, cap) for k = 4 (cap 8, e = 1..8) and k = 5 (cap 2, e = 1..2)
+and compares every slice with verify.py's brute-force count restricted to 3^e || N.
+The capped counts themselves rest on the recorded runs (they cannot be re-run inside
+verify's time limit), as the round-6 slices do.
+
+Total compute this round: about 100 CPU minutes (81 for the slices, 8 for the stop-off
+check, 6 for pisweep, the rest cap exploration and tests), above the 75 planned.
 
 ### Round 8: explicit large-e witnesses and the e = 10 attempt
 
@@ -311,6 +390,9 @@ Not reviewed yet.
 
 ## Dead ends
 
+- Round 10: the uncapped slice e = 10 was not retried (round 8 showed that the exponent loop
+  of 5 does not stop with the current test); capping the other exponents was used instead,
+  so the slices e >= 10 are lower bounds for their uncapped versions, not exact.
 - Round 8: slices e = 10 and 11 of the uncapped enumeration (`E1MIN=E1MAX=10`, `11`,
   `./opan2 6 0 0 32`), run in parallel, did not finish in 21 CPU minutes each and were
   stopped; their interval files are incomplete and nothing from them is counted. A rerun of

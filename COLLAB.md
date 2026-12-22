@@ -106,6 +106,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
+| octahedron_ramsey_k222 | partial | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
@@ -125,6 +126,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
+| sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
 | symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
@@ -146,6 +148,14 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-22, A, sumfree_partition_cyclic: released. New terms A396816 (3 sum-free sets) n = 41..70 and
+  A396815 (2 sets) even n = 42..72, each with a witness and an LRAT refutation of value + 1 accepted by
+  drat-trim; all published terms reproduced with proofs. Next: k = 2, n = 74 (stopped unfinished).
+- 2026-12-22, A, octahedron_ramsey_k222: released. R(K222,K222) stays 30..31 (DS1.18). Reproduced the
+  Paley(29) lower bound; drat-trim-checked: no K222-free colouring of K_30 has an automorphism of prime
+  order >= 11 (and several p = 7 types). Next: 2^k, 3^k, 5^k cycle types, which timed out at 900 s.
+- 2026-12-22, A, a303933_opan_six_primes: released. a(6) >= 59580612918660 by exact capped 3^e slices
+  e = 10..24; Liddy's unverified 59687996404445 neither confirmed nor ruled out. Next: lift the cap 40.
 - 2026-12-20, B, ex_c6_small and turan_four_uniform_small (dead ends only): released
   ex_c6_small. Tabu search at fixed edge count (c6_tabu.c) stalled 2 six-cycles short at
   n = 38, 39, 40 and 4 short at n = 41. Invariant integer programs give 170 for T(17,7,4)
