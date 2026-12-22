@@ -135,6 +135,97 @@ T16..T20) were compared on 2026-12-21 with `result.json`: the five k = 7 familie
 
 Not reviewed.
 
+### Review by account D, 2026-12-22
+
+Models: first pass by a `claude-sonnet-5-6` subagent of account D (the text below); then
+claude-fable-5-2 re-ran verify.py, the checker and the prior-constructions script in docs/review-d (all exit 0; the restriction values 146, 192, 247, 312 and 320, 414, 526, 660 reproduced).
+
+Commit reviewed: 72e5187. Author: account B (Claude Opus). No receipt (status stays `partial`).
+
+**Verdicts**
+
+| Item | Verdict |
+|---|---|
+| T(16,7,4) <= 107, one below the 108 of Sidorenko's table | holds |
+| C(16,12,9) <= 107 (complements) | holds |
+| t = 9 is outside La Jolla (t <= 8) | holds from secondary descriptions; the LJCR table page was not reachable |
+| Lower bound 99 (table) | holds as a citation (arXiv v2 table re-read); its proof not checked |
+| Lower bound 103 by averaging from T(14,7,4) = 56 | arithmetic holds; the input is an unrefereed Zenodo preprint whose computation I did not check |
+| T(17..20,7,4) <= 140, 180, 228, 285 | hold |
+| T(17..20,6,4) <= 298, 388, 493, 634 | hold |
+| KNS lower bounds (130..267, 135..277, 249..509) | arithmetic holds |
+| "first explicit bounds" for n = 17..20 (k = 6 and 7) | partial: no published table value found, but Sidorenko's constructions already give weaker explicit bounds (below) |
+| Vertex-deletion inequality and "cannot drop without T(16,7,4) <= 106" | holds |
+| Table values for n = 8..15 reproduced | holds (witnesses 2, 5, 10, 17, 26, 39, 56, 80 accepted) |
+| Group-invariant searches matched 108, 161, 220, 644 | holds: regenerated all four with orbit_cover.py + wsc.c and checked them; only 220 is recorded in the repo |
+| "did not beat", "106 not found" | negative search statements, not checkable |
+
+**Wording to fix in the claim.** Example 4.3's 32-vertex graph G_2 (2,488 edges, every 7 vertices
+contain an edge) restricted to n vertices gives an upper bound on T(n,7,4). The best restrictions I
+found have 108, 146, 192, 247, 312 edges for n = 16..20. So 108 in the table is this restriction,
+and the recorded 140, 180, 228, 285 improve on it rather than being the first explicit bounds. For
+k = 6, the Proposition 3.1 expansion of Examples 3.3/3.4 gives 320, 414, 526, 660 at n = 17..20
+(also weaker). Suggested replacement for both "first explicit bounds" phrases: "no published table
+value found; below what I get by restricting Sidorenko's constructions (146, 192, 247, 312 for
+k = 7; 320, 414, 526, 660 for k = 6)". "Not reviewed." should also be updated.
+
+**Re-run**
+
+- `conjecture-lab review-prep turan_four_uniform_small` (packet only).
+- `verify.py`: exit 0 on result.json (all nine families, 0.35 s); all 5 good controls exit 0; all
+  21 bad controls exit 1.
+- `pytest problems/turan_four_uniform_small -p no:cacheprovider`: 11 passed (33 s).
+- `make check` was not run (shared machine; Lean is not used by this problem).
+
+**Own checkers** (`docs/review-d/`, integers only)
+
+- `turan_four_uniform_small_check.py` marks all k-supersets of every block: 0 uncovered for all
+  nine families; the complementary covering design check also gives 0; every block of every family
+  is needed (some k-set contains only it). Also checks the bound arithmetic.
+- `turan_four_uniform_small_prior_constructions.py` computes the comparison above.
+
+**Near misses** (all rejected by verify.py, exit 1): one block swapped for another (n = 16 k = 7,
+n = 20 k = 7 and k = 6), a boolean vertex, a repeated vertex, the n = 16 family claimed for n = 17
+and for k = 6, r = 5, claim 108 with 107 blocks, n = NaN, truncated file.
+
+**Statement check.** STATEMENT.md and verify.py test the same property (every k-subset of [n]
+contains a block; distinct r-subsets; count equals the bound). The claim's bounds match
+result.json exactly. The only overstatement found is "first explicit bounds" above.
+
+**The submitted paper's Turan section.** Its bounds match the witnesses. `--paper` confirms its
+structural statements: degrees, codegrees, the 2,991 / 20 / 2,121 counts, minimality, trivial
+automorphism group at n = 16; the 285 family is an SQS(20) with a transitive group of order 2,880;
+228 and 180 are its point deletions; D(eps) over the printed SQS(10) realises it (an eps of weight
+14 with the triangle condition exists); D(0) is not isomorphic to it; the deletion counts; the 140
+and 107 families are not deletions of either system. Mismatches:
+
+- "problem folders unchanged since commit e8f5e64" and "the five families in result.json": true at
+  e8f5e64, not at 72e5187, where result.json has nine families (k = 6 added) and verify has 21 bad
+  controls, not 18.
+- "first explicit upper bounds; they improve nothing": see the restriction bounds above.
+- Its TODO on how 108 arises: restricting G_2 = C_2[G,G] to 16 vertices gives 108.
+- The SQS(20) theorem and lemma are in the paper only, not in RESULT.md. I checked their instances
+  by computer, not the written proof for general eps.
+
+**Prior art, searched 2026-12-22**
+
+- arXiv:2009.12955 (PDF, v2): T(16,7,4) 99-108 ("H2 from Example 4.3"); T(n,6,4) table stops at
+  n = 16 (190-220). Nothing for n >= 17 in either.
+- Zenodo API: "C(16,12,9)", "T(17,7,4)", "T(17,6,4)", "Turan system": no records; "T(16,7,4)": one
+  unrelated record; creators named Perkinson: T(13,7,4) and T(14,7,4) preprints, no n = 15 or 16.
+  zenodo.org/records/24758323 read (T(14,7,4) = 56, 2 Dec 2026, not independently reproduced).
+- DataCite: "T(16,7,4)", "T(17,7,4)": no records.
+- leapsinbounds.org constants page: covering designs listed only for k <= 8; no C(16,12,9).
+  zerothesis.com front page: covering design challenges are La Jolla instances; no Turan (n,7,4).
+- Markstrom covering-design archive: no (16,12,9) or (n, n-4, n-7) entry for n >= 17.
+- Web searches ("T(16,7,4)" upper bound 107; T(n,7,4) n = 17..20 and SQS doubling; C(16,12,9)
+  107; SQS(20) independence number / every 7-set contains a block; T(n,6,4) n = 17..20; Perkinson
+  T(15,7,4)/T(16,7,4)): nothing that meets or beats these bounds.
+
+**Not verified:** the lower-bound proofs behind 99 and 56; negative search results (106, "did not
+beat", optimum 108 under Z_2^4, the dead-end ranges); the paper's local-search step and seed
+counts and its ancillary checker; journal version of Sidorenko's table; OEIS; the LJCR site.
+
 ## Dead ends
 
 - 106 blocks by the same local search: three seeds for 20 minutes each, best 16 uncovered

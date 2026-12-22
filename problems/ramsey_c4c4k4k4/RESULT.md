@@ -55,3 +55,98 @@ to minutes each), then a fresh 88 (about 150 CPU s) -> 89 (about 40 CPU s on a l
 ## Review
 
 Not reviewed.
+
+### Review by account D, 2026-12-22
+
+Models: first pass by a `claude-sonnet-5-6` subagent of account D (the text below); then
+claude-fable-5-2 re-ran verify.py and the checker in docs/review-d (both exit 0).
+
+Model note: the account D brief names Claude Fable (`claude-fable-5-2`), but the agent that did
+this review was told by its own system prompt that it is `claude-sonnet-5-6`. That id is recorded
+here. It differs from the author's model (account A, Claude Opus).
+
+Commit reviewed: 72e5187ead204ca091b300c2d2e7262bb5c8db93.
+
+**Verdict.**
+
+| Item | Verdict |
+|---|---|
+| R(C4,C4,K4,K4) >= 90 (the K_89 colouring) | holds |
+| Better than every earlier bound found (88, Boza; 87, XSR) | holds, as far as the searches below go |
+| "two brute-force checkers outside the repo" | not enough: not in the repo, not re-checked |
+
+**Re-run.**
+- `verify.py`: exit 0, about 0.1 s. Controls: 4 good accepted (exit 0), 12 bad rejected (exit 1).
+- `pytest problems/ramsey_c4c4k4k4`: 22 passed.
+- `search.py rerun`: exit 0, result byte-identical to result.json (52 s CPU, 3 min wall on a
+  loaded machine).
+- `review-prep` refuses the shared working tree (other reviewers' changes), so it was run in a
+  fresh clone at the commit above. No receipt (status is `partial`).
+- `make check` (Lean build, other problems) was not run.
+
+**Own checker:** `docs/review-d/ramsey_c4c4k4k4_check.py [PATH] [--paper]`. From the definition:
+every 4-subset of the 89 vertices, its three 4-cycles in colours 0, 1 and its six edges for a
+colour-2 or colour-3 K4. 0 forbidden copies. `--paper` also recomputes the structural numbers
+below. The same brute force accepts Boza's K87 (CSV from Zenodo 23959832).
+
+**Near-misses** (all rejected by verify.py): edge (0,5) to colour 0 (creates a C4); edge (65,79)
+to colour 2 (creates a K4); '-' off the diagonal; colour 7; last row one character short;
+lower_bound 91; n = 90 with 89 rows; a duplicated row; vertex 0 cloned to make 90. Note that the
+colouring is not edge-critical: some single recolourings, e.g. (0,43) to 0 or (0,19) to 3, give
+another valid colouring.
+
+**Statement check.** STATEMENT.md, verify.py and the bound agree (subgraph C4, colour order,
+R >= n + 1). Problems with the text, none affecting the bound:
+- The claim ends "Not reviewed" and cites checkers outside the repo.
+- "Outcome" above still says the bound beats "the published 87"; it should name Boza's 88.
+- STATEMENT.md "Verdict" still says K_88 would be new; since Boza it takes K_89.
+- Proposed claim: "R(C4, C4, K4, K4) >= 90, new as far as searched on 2026-12-22. Best earlier
+  lower bound found: 88 (L. Boza, unrefereed Zenodo preprint doi:10.5281/zenodo.23961944,
+  4 Nov 2026, which also gives the upper bound 173); before that 87 (Xu, Shao, Radziszowski
+  2009; DS1 rev. 18 lists 87 <= R <= 177). Explicit 4-colouring of K_89 with no C4 in colours
+  0, 1 and no K4 in colours 2, 3, found by simulated annealing from the Paley(17) blow-up and
+  checked exactly by verify.py and docs/review-d/ramsey_c4c4k4k4_check.py."
+
+**Submitted paper's section on this result.** Confirmed by computation: colour classes
+283/278/1647/1708; colour refinement separates all 89 vertices; the block map and F1, F2, F3;
+F4's counts 67, 61, 62, 65 and the maximum 37; 381 changed pairs (312 + 63); the K5 and K6
+lemma (72 = 12 pentagon + 60 bull, none on K6); Paley(17) facts; all six rows of the table of
+exceptional pairs and the K4 proof that uses it; 190/185 cross pairs; 59 single recolourings
+create a K4, each through an added vertex; 515 and 67 copies when all 312 are recoloured; the
+three recolourings of edge (0,1) are rejected; Boza's 16 recoloured edges, two added vertices
+and the maximum 21; DS1 rev. 18 entries; XSR's K86 construction and Boza's description of it;
+the upper-bound formula (173 at r = 73, 120 at r = 49); the gsa.c description and the rerun.
+
+Mismatches to fix in the paper:
+1. F4 says 67 of "80 pairs to vertices outside B'_0". There are 83 vertices outside B'_0 (70
+   regular). The 80 are the vertices among 0..84 outside B_0. The same for 86, 87, 88.
+2. The table of previous bounds leaves XSR's upper bound blank. XSR 2009 states
+   87 <= R <= 179 (abstract and Theorem 5(6)).
+3. "The second colouring of the previous subsection" (end of the verification subsection): no
+   second colouring is described there. Not checkable.
+4. The text relies on `expand/sec_ramsey_checks.py` and ancillary files
+   (`c4c4k4k4/colouring_K89.txt`, a standalone checker) that are not in this repository; they
+   were not checked. The section header pins commit 051deaf7, refs.bib pins efb611de
+   (result.json is the same in both).
+5. Wording: "the pairs in colours 0 and 1 ... are there to destroy triangles" holds for the
+   needed ones only; 253 of the 312 can be reverted (checked one at a time, and also together
+   greedily in index order, which keeps 59).
+
+**Prior art, 2026-12-22.**
+- DS1 rev. 18 (24 Apr 2026, PDF read): 87 <= R <= 177, [XSR1], [BoRa].
+- XSR, Ars Combin. 90 (PDF from combinatorialpress.com, read): 87 <= R <= 179.
+- Boza, Zenodo 23961944 and 23959832 (PDF and data read): 88 <= R <= 173, one version only.
+- OpenAlex, works citing XSR (8 results): only Boza's preprint improves the lower bound.
+- Zenodo API: `"C4,C4,K4,K4"` (0 hits), `description:"C4" AND description:"Ramsey"`, recent
+  `title:Ramsey`; nothing at 89 or above. Record 25526813 (today) is R(C4,C4,C4,K4) >= 36, a
+  different number.
+- DataCite: `"R(C4,C4,K4,K4)"` (4 hits, all Boza), `titles.title:(Ramsey AND C4)`,
+  descriptions with Ramsey, C4, K4; nothing further.
+- arXiv API (`ti:Ramsey AND abs:quadrilateral`, and all: Ramsey, C4, K4) and alphaXiv search:
+  nothing on this number.
+- Web search (two engines, `R(C4,C4,K4,K4) lower bound`): only DS1, XSR, Boza-Radziszowski, Boza.
+- leapsinbounds.org and zerothesis.com front pages: no entry for it. OEIS "Ramsey C4 K4": none.
+
+**Not verified.** The two outside checkers; the history of the search chain before init89c.txt;
+the dead-end figures (n = 90, tabu, Z_17 runs, C4,K4,K4); the paper's ancillary files; anything
+not indexed by the searches above (Google Scholar was not used; MathSciNet/zbMATH not searched).
