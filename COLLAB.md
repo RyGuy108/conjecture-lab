@@ -164,6 +164,13 @@ problem's RESULT.md and sessions/.
   Not a full review of these problems. udg_five_chromatic_disks was not re-checked. Only
   generalized_schur_four_colour and octahedron_ramsey_k222 could be claimed (released); the others
   sit on stale board rows of A and B. Open: store the proofs and check them in CI.
+- 2026-12-22, D, review of small_arithmetic_circuits, sumfree_partition_cyclic, m_bipartite_ramsey and
+  chromatic_gallai_ramsey_cliques: released. Every value re-checked and holds; every SAT upper bound
+  of the last three was re-proved (new proofs, the review's own LRAT checkers; proofs not kept).
+  Not new: the three circuit bounds (Kulikov's repository has 56, 79, 39), the sum-free terms (a
+  public page has them to n = 100), BR_m(K33,K33) for m = 9..16 (Harary-Harborth-Mengersen 1981),
+  and several Gallai-Ramsey cells including 5^6 = 17. Open: BR_8(K33,K44) is 52..57 per the review
+  and not yet in the records; the verify scripts still accept false upper-bound records.
 - 2026-12-22, D, review of the Paper A and B problems (ramsey_c4c4k4k4, choice_threshold_k7n,
   turan_four_uniform_small, ordered_ramsey_five_vertex, cube_no_three_in_line, halving_lines_lower)
   and three_body_orbit_proofs: D's claims released (ramsey_c4c4k4k4, choice_threshold_k7n and
