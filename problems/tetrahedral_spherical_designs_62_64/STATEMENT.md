@@ -14,10 +14,10 @@ A spherical t-design on S^2 is a finite set X of points on the unit sphere such 
 average over X of every polynomial of degree at most t equals its average over S^2.
 Prove that spherical t-designs exist with these sizes N:
 
-| t | 62 |
-|---|---|
-| N | 1980 |
-| smallest proved before, (t+1)^2 | 3969 |
+| t | 62 | 64 |
+|---|---|---|
+| N | 1980 | 2112 |
+| smallest proved before, (t+1)^2 | 3969 | 4225 |
 
 Each design is a union of k generic orbits of the chiral tetrahedral group T (order 12),
 N = 12k, where 2k is the number of T-invariant products of degree 1..t (the size at which the

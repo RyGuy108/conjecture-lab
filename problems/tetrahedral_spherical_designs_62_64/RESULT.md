@@ -4,20 +4,20 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-Spherical t-designs on S^2 exist with 1980 points for t = 62, each k
-generic orbits of the chiral tetrahedral group T (k = 165). The smallest proved
-size found before is (t+1)^2 = 3969.
+Spherical t-designs on S^2 exist with 1980 and 2112 points for t = 62 and 64, each k
+generic orbits of the chiral tetrahedral group T (k = 165 and 176). The smallest proved
+size found before is (t+1)^2 = 3969 and 4225.
 Certificates: `certificates/T<t>.json`. Nothing about minimality.
 
 ## How it was checked
 
 - `uv run python problems/tetrahedral_spherical_designs_62_64/verify.py` re-checks all certificates
-  (137 s on the machine used here). Controls in `controls/verify/` are copies of
+  (137 s and 193 s on the machine used here). Controls in `controls/verify/` are copies of
   `symmetric_spherical_designs`' (2 good, 13 bad).
 - `uv run python problems/tetrahedral_spherical_designs_62_64/search.py t 8 S` with seed S = 1000 + t found
-  and certified them (first passing start: 2 for t = 62). The search-side Krawczyk test
+  and certified them (first passing start: 2 for t = 62; 0 for t = 64). The search-side Krawczyk test
   (mpmath.iv, 400 bits, box 2^-90 in stereographic coordinates) passed before each
-  certificate was written (16 min).
+  certificate was written (16 min and 19 min).
 - `uv run pytest problems/tetrahedral_spherical_designs_62_64`.
 
 ## Review

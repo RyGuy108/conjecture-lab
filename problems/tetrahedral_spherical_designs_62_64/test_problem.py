@@ -10,7 +10,7 @@ import pytest
 from problems.tetrahedral_spherical_designs_62_64 import search, verify  # noqa: F401
 
 HERE = Path(__file__).parent
-EXPECTED = {("T", 62): 1980}
+EXPECTED = {("T", 62): 1980, ("T", 64): 2112}
 
 
 def test_certificates_present() -> None:
