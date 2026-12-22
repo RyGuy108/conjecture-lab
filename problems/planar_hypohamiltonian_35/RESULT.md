@@ -8,16 +8,21 @@ Both questions stay open; nothing was found. Recorded:
 
 1. **Negative searches (computational, exhaustive within the class; not proofs).** Class:
    3-connected plane graphs with minimum degree 3 whose faces are all 4-gons and 5-gons and
-   whose f4 4-gons form one disk-shaped patch (the core), the rest 5-gons, with the core one
-   of those that block a Hamiltonian cycle by Grinberg's theorem (`gen/gfilter.py`).
-   - **35 vertices, nine 4-gons:** 23,414 nine-4-gon disk patches; 175 pass the Grinberg
-     filter; filling their outsides gives 127,220 graphs, 97,530 of them non-Hamiltonian and
-     3-connected, **none hypohamiltonian**. 21 are almost hypohamiltonian (21 isomorphism
-     classes); almost hypohamiltonian planar graphs on 35 vertices were already known
-     (Durias et al., Cor. 2.24), so these are not new as a kind.
+   whose f4 4-gons form one disk-shaped patch (the core), the rest 5-gons.
+   - **35 vertices, nine 4-gons, every core (2026-12-22):** all 23,414 nine-4-gon disk
+     patches. Their pentagon fillings give 127,356,745 graphs, 1,564,708 of them
+     non-Hamiltonian and 3-connected, and **none is hypohamiltonian**. Split by the Grinberg
+     filter (`gen/gfilter.py`):
+     - the 175 patches that pass it: 127,220 graphs, none hypohamiltonian, 21 almost
+       hypohamiltonian (21 isomorphism classes; almost hypohamiltonian planar graphs on 35
+       vertices were already known, Durias et al., Cor. 2.24, so not new as a kind);
+     - the other 23,239 patches: 127,229,525 graphs, 1,467,178 non-Hamiltonian and
+       3-connected, none hypohamiltonian and none almost hypohamiltonian. The closest have
+       3 vertices whose removal leaves a non-Hamiltonian graph (39 patches reach 3).
    - **32 vertices, almost hypohamiltonian:** three 4-gons (the only blocking three-4-gon
      patch, three 4-gons round a cubic vertex): 1,995 graphs, none almost hypohamiltonian
-     (best: 2 bad vertices). Nine 4-gons (the same 175 cores): 14,762 graphs, none.
+     (best: 2 bad vertices). Nine 4-gons, the 175 patches that pass the filter: 14,762
+     graphs, none. The other nine-4-gon patches were not run at 32.
 2. **Reproduction (exact).** With five 4-gons and all 31 five-4-gon disk patches (no
    filter), the same generator returns at 34 vertices exactly Tsai's two hypohamiltonian
    graphs (House of Graphs 51071 and 51073, each found once per labelling of its core) and at
@@ -25,17 +30,30 @@ Both questions stay open; nothing was found. Recorded:
    within this class those are the only examples at 34 and 31. Durias et al. searched only
    Tsai's configuration with degree-4 attaching vertices, at 28 and 31.
 
-Not covered, so the questions stay open: 4-gon cores that fail the Grinberg filter (they
-need a non-Grinberg reason to be non-Hamiltonian; a 40-core random sample at 35 gave 162,406
-graphs and none hypohamiltonian, and all 23,239 such cores would take about 14 CPU-hours
-times 4 here), 4-gons not forming one disk, f4 = 15, and faces other than 4- and 5-gons.
+So a planar hypohamiltonian graph on 35 vertices, if one exists, has a face other than a
+4-gon or 5-gon, or its 4-gons do not form one disk, or it has 3 or 15 4-gons (3 is ruled
+out by Durias et al., Section 4.1, among 4/5-face graphs). Not covered for 32: the nine-4-gon
+patches that fail the filter, f4 = 15, non-disk 4-gons, other face sizes.
 
 ## How it was checked
 
-- `uv run python problems/planar_hypohamiltonian_35/search.py` rebuilds every run above
-  (needs `cc`) and writes `runs.json` (totals and per-core counts for every core with a
-  non-Hamiltonian completion) and `witnesses.jsonl` (every completed graph with at most one
-  bad vertex, as oriented faces). About 25 minutes on 4 cores.
+- `uv run python problems/planar_hypohamiltonian_35/search.py` rebuilds every run in
+  `CASES` (needs `cc`) and writes `runs.json` (totals and per-core counts for every core
+  with a non-Hamiltonian completion) and `witnesses.jsonl` (every completed graph with at
+  most one bad vertex, as oriented faces). About 25 minutes on 4 cores.
+- `uv run python problems/planar_hypohamiltonian_35/search.py sweep DIR` runs the 23,239
+  patches that fail the filter (case `hypo_35_f4_9_rest`), one record per patch in DIR, and
+  skips patches already in DIR, so it can be stopped and restarted. It took about 19 hours
+  of wall time on 4 cores (2026-12-21/22, with two restarts). The run here used an
+  equivalent shell driver calling the same `gen/fill.c` binary with the same arguments; its
+  per-patch logs were turned into DIR records and `search.py sweep` built the
+  `runs.json` entry from them. `runs.json` keeps per-patch counts only for patches whose
+  best graph has at most 3 bad vertices, plus a histogram of the best value per patch.
+- `gen/fill.c` was sped up for the long run (edges of a new face are added as its
+  vertices are chosen, so the degree bound prunes early): about 6 times faster, with
+  identical output on the 31- and 34-vertex controls and on 37 nine-4-gon patches (25 from
+  the long run, 12 of the 175). The earlier cases in `runs.json` were produced by the
+  previous version.
 - `result.json` (from `search.assemble()`) holds the four Tsai graphs as found, Wiener's
   graph and one of the 35-vertex almost hypohamiltonian graphs. `verify.py` re-checks each
   with separate plain code: sphere map, face sizes, minimum degree 3, 3-connectivity, no

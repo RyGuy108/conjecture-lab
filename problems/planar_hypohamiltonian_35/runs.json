@@ -3286,5 +3286,404 @@
     "best_bad": 13
    }
   ]
+ },
+ "hypo_35_f4_9_rest": {
+  "quads": 9,
+  "vertices": 35,
+  "pentagons": 16,
+  "patches": 23414,
+  "cores_searched": 23239,
+  "grinberg_filter": "cores that fail it",
+  "complete": 127229525,
+  "nonham_3conn": 1467178,
+  "hypo": 0,
+  "almost": 0,
+  "best_bad": 3,
+  "cores_by_best_bad": {
+   "3": 39,
+   "4": 18,
+   "5": 21,
+   "6": 93,
+   "7": 159,
+   "8": 122,
+   "9": 161,
+   "10": 279,
+   "11": 804,
+   "12": 935,
+   "13": 805,
+   "14": 1105,
+   "15": 1557,
+   "16": 1457,
+   "17": 1353,
+   "18": 1930,
+   "19": 372,
+   "20": 339,
+   "21": 252,
+   "22": 184,
+   "23": 296,
+   "24": 278,
+   "25": 272,
+   "26": 350,
+   "27": 93,
+   "28": 151,
+   "29": 65,
+   "30": 24,
+   "31": 6,
+   "32": 5,
+   "999": 9714
+  },
+  "per_core": [
+   {
+    "core": "p9_00095",
+    "complete": 879,
+    "nonham_3conn": 32,
+    "nonham_not3conn": 29,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00096",
+    "complete": 349,
+    "nonham_3conn": 32,
+    "nonham_not3conn": 9,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00103",
+    "complete": 879,
+    "nonham_3conn": 32,
+    "nonham_not3conn": 29,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00105",
+    "complete": 349,
+    "nonham_3conn": 32,
+    "nonham_not3conn": 9,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00110",
+    "complete": 349,
+    "nonham_3conn": 32,
+    "nonham_not3conn": 9,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00117",
+    "complete": 2182,
+    "nonham_3conn": 190,
+    "nonham_not3conn": 161,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00121",
+    "complete": 879,
+    "nonham_3conn": 32,
+    "nonham_not3conn": 29,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00125",
+    "complete": 879,
+    "nonham_3conn": 32,
+    "nonham_not3conn": 29,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00128",
+    "complete": 2182,
+    "nonham_3conn": 190,
+    "nonham_not3conn": 161,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00131",
+    "complete": 2182,
+    "nonham_3conn": 190,
+    "nonham_not3conn": 161,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00132",
+    "complete": 998,
+    "nonham_3conn": 111,
+    "nonham_not3conn": 54,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00142",
+    "complete": 998,
+    "nonham_3conn": 111,
+    "nonham_not3conn": 54,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00179",
+    "complete": 998,
+    "nonham_3conn": 111,
+    "nonham_not3conn": 54,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00184",
+    "complete": 2182,
+    "nonham_3conn": 190,
+    "nonham_not3conn": 161,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00188",
+    "complete": 998,
+    "nonham_3conn": 111,
+    "nonham_not3conn": 54,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00189",
+    "complete": 879,
+    "nonham_3conn": 32,
+    "nonham_not3conn": 29,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00195",
+    "complete": 1912,
+    "nonham_3conn": 50,
+    "nonham_not3conn": 109,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00197",
+    "complete": 998,
+    "nonham_3conn": 111,
+    "nonham_not3conn": 54,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00199",
+    "complete": 998,
+    "nonham_3conn": 111,
+    "nonham_not3conn": 54,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00204",
+    "complete": 349,
+    "nonham_3conn": 32,
+    "nonham_not3conn": 9,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00215",
+    "complete": 4209,
+    "nonham_3conn": 384,
+    "nonham_not3conn": 400,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00227",
+    "complete": 349,
+    "nonham_3conn": 32,
+    "nonham_not3conn": 9,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00230",
+    "complete": 998,
+    "nonham_3conn": 111,
+    "nonham_not3conn": 54,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00231",
+    "complete": 349,
+    "nonham_3conn": 32,
+    "nonham_not3conn": 9,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00234",
+    "complete": 2182,
+    "nonham_3conn": 190,
+    "nonham_not3conn": 161,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00237",
+    "complete": 2182,
+    "nonham_3conn": 190,
+    "nonham_not3conn": 161,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00242",
+    "complete": 2182,
+    "nonham_3conn": 190,
+    "nonham_not3conn": 161,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00291",
+    "complete": 1571,
+    "nonham_3conn": 67,
+    "nonham_not3conn": 26,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00361",
+    "complete": 1571,
+    "nonham_3conn": 36,
+    "nonham_not3conn": 26,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00381",
+    "complete": 1571,
+    "nonham_3conn": 36,
+    "nonham_not3conn": 26,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00418",
+    "complete": 1571,
+    "nonham_3conn": 70,
+    "nonham_not3conn": 26,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00419",
+    "complete": 1571,
+    "nonham_3conn": 67,
+    "nonham_not3conn": 26,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00425",
+    "complete": 1571,
+    "nonham_3conn": 67,
+    "nonham_not3conn": 26,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00514",
+    "complete": 1571,
+    "nonham_3conn": 75,
+    "nonham_not3conn": 26,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00577",
+    "complete": 3669,
+    "nonham_3conn": 203,
+    "nonham_not3conn": 123,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00613",
+    "complete": 3402,
+    "nonham_3conn": 58,
+    "nonham_not3conn": 98,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00624",
+    "complete": 3669,
+    "nonham_3conn": 199,
+    "nonham_not3conn": 132,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00626",
+    "complete": 1571,
+    "nonham_3conn": 70,
+    "nonham_not3conn": 26,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   },
+   {
+    "core": "p9_00639",
+    "complete": 3967,
+    "nonham_3conn": 1288,
+    "nonham_not3conn": 211,
+    "hypo": 0,
+    "almost": 0,
+    "best_bad": 3
+   }
+  ]
  }
 }

@@ -30,6 +30,7 @@ static unsigned char adj[MAXV][MAXV];
 static int deg[MAXV];
 static int Qrem, Prem;           /* remaining 4- and 5-faces */
 static int E2total;              /* final 2E */
+static int Tsum;                 /* sum over all NV slots of max(deg,3) */
 static int jobs = 1, job = 0, splitdepth = 0;
 static long long splitcount = 0;
 static long long ncomplete = 0, nnotham = 0, nnot3c = 0, nhypo = 0, nalmost = 0;
@@ -190,6 +191,10 @@ static void complete(void)
 /* ---------------- generation ---------------- */
 static int maxsize_ok(void)
 {
+    return Tsum <= E2total;
+}
+static int maxsize_ok_slow(void)
+{
     /* sum of max(deg,3) over existing vertices + 3 per future vertex <= 2E */
     int s = 0;
     for (int i = 0; i < nv; i++) s += deg[i] < 3 ? 3 : deg[i];
@@ -197,106 +202,117 @@ static int maxsize_ok(void)
     return s <= E2total;
 }
 
-static void addedge(int a, int b) { adj[a][b] = adj[b][a] = 1; deg[a]++; deg[b]++; }
-static void deledge(int a, int b) { adj[a][b] = adj[b][a] = 0; deg[a]--; deg[b]--; }
+static void addedge(int a, int b) { adj[a][b] = adj[b][a] = 1; Tsum += (deg[a] >= 3) + (deg[b] >= 3); deg[a]++; deg[b]++; }
+static void deledge(int a, int b) { adj[a][b] = adj[b][a] = 0; deg[a]--; deg[b]--; Tsum -= (deg[a] >= 3) + (deg[b] >= 3); }
 
 static void fill(State *st, int depth);
 
-/* place face F given by sequence ys (boundary index or -1 for new) */
-static void place(State *st, int r, int k, int *ys, int depth)
+/* place face F given by sequence ys; all edges of F are already in the graph */
+static void place(State *st, int r, int k, int *ys, int nnew, int depth)
 {
     int L = st->len[r];
     unsigned char *B = st->v[r];
-    /* build face cycle: positions 0..k-1 : b0, b1, y1..y_{k-2} */
     int cyc[8], isb[8], bidx[8];
-    cyc[0] = B[0]; isb[0] = 1; bidx[0] = L;   /* b0 as index L at the end */
+    cyc[0] = B[0]; isb[0] = 1; bidx[0] = L;
     cyc[1] = B[1]; isb[1] = 1; bidx[1] = 1;
-    int nnew = 0;
+    int t = 0;
     for (int j = 0; j < k - 2; j++) {
-        if (ys[j] < 0) { cyc[2 + j] = nv + nnew; nnew++; isb[2 + j] = 0; bidx[2 + j] = -1; }
+        if (ys[j] < 0) { cyc[2 + j] = nv + t; t++; isb[2 + j] = 0; bidx[2 + j] = -1; }
         else { cyc[2 + j] = B[ys[j]]; isb[2 + j] = 1; bidx[2 + j] = ys[j]; }
     }
-    if (nv + nnew > NV) return;
-    /* edges: (cyc[i], cyc[i+1]) for i=1..k-1 (wrapping to cyc[0]); edge 0-1 exists */
-    int ea[8], eb[8], ne = 0;
-    for (int i = 1; i < k; i++) {
-        int a = cyc[i], b = cyc[(i + 1) % k];
-        int ia = isb[i] ? (i == 0 ? 0 : bidx[i]) : -1;
-        int ib = isb[(i + 1) % k] ? bidx[(i + 1) % k] : -1;
-        if (ia >= 0 && ib >= 0) {
-            if (ib == ia + 1) continue; /* boundary edge (also covers L-1 -> L=b0) */
-            if (a < nv && b < nv && adj[a][b]) goto undo; /* would be double edge */
+    int oldnv = nv;
+    nv += nnew;
+    State ns;
+    ns.nreg = 0;
+    int ok = 1;
+    int pos = 1;
+    /* new sub-regions first (into the tail of ns after copying others later) */
+    int tmpn = 0, tmplen[8];
+    unsigned char tmpv[8][MAXL];
+    while (pos < k) {
+        int q = pos + 1;
+        while (q < k && !isb[q]) q++;
+        int ia = bidx[pos];
+        int ib = (q == k) ? L : bidx[q];
+        int nn = q - pos - 1;
+        if (!(nn == 0 && ib == ia + 1)) {
+            int m = 0;
+            unsigned char *R = tmpv[tmpn];
+            for (int u = ia; u <= ib; u++) R[m++] = B[u % L];
+            for (int u = q - 1; u > pos; u--) R[m++] = cyc[u];
+            if (m < 3) { ok = 0; break; }
+            tmplen[tmpn++] = m;
         }
-        ea[ne] = a; eb[ne] = b; ne++;
-        addedge(a, b);
+        pos = q;
     }
-    {
-        int oldnv = nv;
-        for (int j = 0; j < nnew; j++) deg[nv + j] = deg[nv + j]; /* already counted via addedge */
-        nv += nnew;
-        if (!maxsize_ok()) { nv = oldnv; goto undo; }
-        /* build new state */
-        State ns;
-        ns.nreg = 0;
+    if (ok && st->nreg - 1 + tmpn > MAXR) ok = 0;
+    if (ok) {
+        for (int i = 0; i < k && ok; i++) if (isb[i]) {
+            int x = cyc[i];
+            if (deg[x] >= 3) continue;
+            int found = 0;
+            for (int q2 = 0; q2 < tmpn && !found; q2++)
+                for (int u = 0; u < tmplen[q2]; u++) if (tmpv[q2][u] == x) { found = 1; break; }
+            for (int q2 = 0; q2 < st->nreg && !found; q2++) if (q2 != r)
+                for (int u = 0; u < st->len[q2]; u++) if (st->v[q2][u] == x) { found = 1; break; }
+            if (!found) ok = 0;
+        }
+    }
+    if (ok) {
         for (int q = 0; q < st->nreg; q++) if (q != r) {
             ns.len[ns.nreg] = st->len[q];
             memcpy(ns.v[ns.nreg], st->v[q], st->len[q]);
             ns.nreg++;
         }
-        /* walk F from position 1 (b1) through to position k (b0, index L) */
-        int pos = 1;
-        int ok = 1;
-        while (pos < k) {
-            /* pos is a boundary vertex; find next boundary vertex position */
-            int q = pos + 1;
-            while (q < k && !isb[q]) q++;
-            int ia = bidx[pos];
-            int ib = (q == k) ? L : bidx[q];
-            int nn = q - pos - 1;
-            if (!(nn == 0 && ib == ia + 1)) {
-                if (ns.nreg >= MAXR) { ok = 0; break; }
-                int m = 0;
-                unsigned char *R = ns.v[ns.nreg];
-                for (int t = ia; t <= ib; t++) R[m++] = B[t % L];
-                for (int t = q - 1; t > pos; t--) R[m++] = cyc[t];
-                if (m < 3) { ok = 0; break; }
-                ns.len[ns.nreg] = m;
-                ns.nreg++;
-            }
-            pos = q;
+        for (int q = 0; q < tmpn; q++) {
+            ns.len[ns.nreg] = tmplen[q];
+            memcpy(ns.v[ns.nreg], tmpv[q], tmplen[q]);
+            ns.nreg++;
         }
-        if (ok) {
-            /* closure check: boundary vertices of F not in any region need deg>=3 */
-            for (int i = 0; i < k && ok; i++) if (isb[i]) {
-                int x = cyc[i], found = 0;
-                for (int q2 = 0; q2 < ns.nreg && !found; q2++)
-                    for (int t = 0; t < ns.len[q2]; t++) if (ns.v[q2][t] == x) { found = 1; break; }
-                if (!found && deg[x] < 3) ok = 0;
-            }
-        }
-        if (ok) {
-            if (k == 4) Qrem--; else Prem--;
-            fsz[nfaces] = k;
-            for (int t = 0; t < k; t++) fcyc[nfaces][t] = cyc[t];
-            nfaces++;
-            fill(&ns, depth + 1);
-            nfaces--;
-            if (k == 4) Qrem++; else Prem++;
-        }
-        nv = oldnv;
+        if (k == 4) Qrem--; else Prem--;
+        fsz[nfaces] = k;
+        for (int u = 0; u < k; u++) fcyc[nfaces][u] = cyc[u];
+        nfaces++;
+        fill(&ns, depth + 1);
+        nfaces--;
+        if (k == 4) Qrem++; else Prem++;
     }
-undo:
-    for (int i = 0; i < ne; i++) deledge(ea[i], eb[i]);
+    nv = oldnv;
 }
 
-static void gen(State *st, int r, int k, int *ys, int j, int last, int nnew, int depth)
+/* choose y_j; prevv/prevb: previous F vertex and its boundary index (-1 if new).
+   Edges of F are added as they are fixed, so the degree bound prunes early. */
+static void gen(State *st, int r, int k, int *ys, int j, int last, int nnew, int depth, int prevv, int prevb)
 {
     int L = st->len[r];
-    if (j == k - 2) { place(st, r, k, ys, depth); return; }
-    if (nv + nnew < NV) { ys[j] = -1; gen(st, r, k, ys, j + 1, last, nnew + 1, depth); }
+    unsigned char *B = st->v[r];
+    if (j == k - 2) {
+        int b0 = B[0];
+        if (prevb == L - 1) { place(st, r, k, ys, nnew, depth); return; }
+        if (prevb >= 0 && adj[prevv][b0]) return;
+        addedge(prevv, b0);
+        if (Tsum <= E2total) place(st, r, k, ys, nnew, depth);
+        deledge(prevv, b0);
+        return;
+    }
+    if (nv + nnew < NV) {
+        int id = nv + nnew;
+        ys[j] = -1;
+        addedge(prevv, id);
+        if (Tsum <= E2total) gen(st, r, k, ys, j + 1, last, nnew + 1, depth, id, -1);
+        deledge(prevv, id);
+    }
     for (int m = last + 1; m < L; m++) {
+        int v = B[m];
         ys[j] = m;
-        gen(st, r, k, ys, j + 1, m, nnew, depth);
+        if (prevb >= 0 && m == prevb + 1) {
+            gen(st, r, k, ys, j + 1, m, nnew, depth, v, m);
+            continue;
+        }
+        if (prevb >= 0 && adj[prevv][v]) continue;
+        addedge(prevv, v);
+        if (Tsum <= E2total) gen(st, r, k, ys, j + 1, m, nnew, depth, v, m);
+        deledge(prevv, v);
     }
 }
 
@@ -317,8 +333,8 @@ static void fill(State *st, int depth)
     int r = 0;
     for (int q = 1; q < st->nreg; q++) if (st->len[q] < st->len[r]) r = q;
     int ys[8];
-    if (Qrem > 0) gen(st, r, 4, ys, 0, 1, 0, depth);
-    if (Prem > 0) gen(st, r, 5, ys, 0, 1, 0, depth);
+    if (Qrem > 0) gen(st, r, 4, ys, 0, 1, 0, depth, st->v[r][1], 1);
+    if (Prem > 0) gen(st, r, 5, ys, 0, 1, 0, depth, st->v[r][1], 1);
 }
 
 int main(int argc, char **argv)
@@ -346,6 +362,8 @@ int main(int argc, char **argv)
     }
     fclose(f);
     /* core faces: Euler for the core disk: F_core = 1 - n + m ; count core edge ends */
+    Tsum = 0;
+    for (int i = 0; i < NV; i++) Tsum += deg[i] < 3 ? 3 : deg[i];
     int fcore = 1 - n + m;
     (void)coreq;
     /* final 2E = 2*(core edges) + new edge ends... use Euler on sphere:
