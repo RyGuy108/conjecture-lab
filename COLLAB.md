@@ -150,6 +150,12 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-22, C, k_subset_superstrings, sorting_network_depth, hypercube_identifying_codes:
+  released unworked. C claimed all three for round 2 on fm/c-round2, then its account hit its
+  usage quota (about six days) before any work was pushed; the branch holds only the claim.
+  The next steps in C's 2026-12-21 notes below still stand: (26, 4) universal cycle, windowed SAT
+  for n = 27, 28, and longer coset runs at M_2(10) and M_2(12).
+
 - 2026-12-21, C, three_body_orbit_proofs: released. Trimmed verify.py runtime by 10%-22% with
   byte-identical output across all 48 recorded and control runs (pruned dead top variational
   slices H_w[K+1] and H_x[K] and dead force terms, cached k=0 W evaluations and self-convolutions,
