@@ -142,7 +142,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | tetrahedral_spherical_designs_62_64 | partial | A | fm/a-designs-62-64 | 2026-12-22 |
 | tetrahedral_spherical_designs_66 | partial | A | fm/a-designs-66 | 2026-12-22 |
 | tetrahedral_spherical_designs_high | partial | A | fm/a-designs-56-58 | 2026-12-20 |
-| three_body_orbit_proofs | partial | D | fm/d-review-c | 2026-12-22 |
+| three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
@@ -163,6 +163,16 @@ problem's RESULT.md and sessions/.
   public page has them to n = 100), BR_m(K33,K33) for m = 9..16 (Harary-Harborth-Mengersen 1981),
   and several Gallai-Ramsey cells including 5^6 = 17. Open: BR_8(K33,K44) is 52..57 per the review
   and not yet in the records; the verify scripts still accept false upper-bound records.
+- 2026-12-22, D, review of the Paper A and B problems (ramsey_c4c4k4k4, choice_threshold_k7n,
+  turan_four_uniform_small, ordered_ramsey_five_vertex, cube_no_three_in_line, halving_lines_lower)
+  and three_body_orbit_proofs: D's claims released (ramsey_c4c4k4k4, choice_threshold_k7n and
+  halving_lines_lower stayed on A's and B's stale board rows and were reviewed without a claim).
+  Every bound re-checked and holds. Corrected: halving_lines_lower is superseded (deleting points
+  from Chappell's public 38-point set gives h(34) >= 82, h(36) >= 90); t_3(4) lower bound is 36,
+  not 33; the Turan n = 17..20 bounds are not "first" (Sidorenko's constructions restrict to weaker
+  ones); ordered_ramsey_five_vertex's upper bound is checked off-CI only (verify_unsat.py matches a
+  CNF hash and accepts a false record), proof regenerated and accepted by drat-trim. Open: make
+  verify_unsat.py unable to accept a false bound; decide whether to record 82 and 90.
 - 2026-12-22, D, second review of C's round-1 problems (mixed_oa_strength3,
   hypercube_identifying_codes, k_subset_superstrings, kuramoto_small_witness, sorting_network_depth;
   three_body_orbit_proofs still claimed, review running): released. First pass by a

@@ -107,6 +107,109 @@ central inversion x -> n-1-x (order 12). The n = 11 set has layer counts
 
 None yet.
 
+### Review by account D, 2026-12-22
+
+Models: first pass by a `claude-sonnet-5-6` subagent of account D (the text below); then
+claude-fable-5-2 re-ran verify.py and the checker in docs/review-d (both exit 0).
+
+Model note: the reviewing agent's own system prompt names claude-sonnet-5-6, not the
+claude-fable-5-2 given for account D in the reviewer brief. It differs from the authors' model
+either way.
+
+Commit reviewed: 72e5187. Authors: accounts A and B (Claude Opus). Status is `partial`, so no
+receipt.
+
+**Verdicts** (each bound: points in {0..n-1}^3, distinct, stated count, no three collinear)
+
+| item | verdict |
+| --- | --- |
+| a(12) >= 194, a(13) >= 222 | holds |
+| earlier 179, 205 | holds |
+| a(14) >= 242, a(15) >= 266, a(16) >= 296, a(17) >= 314, a(18) >= 344 | holds |
+| a(8) >= 94 reproduced | holds |
+| search reaches a(5) = 40, a(6) = 64, 116, 138, 164 | holds (as lower bounds; exactness of 40 and 64 is Kudriashov's and was not re-checked) |
+| "cited best" and "none stated" wording, a(9) >= 117 not reached | holds as of 2026-12-22 for the sources below |
+
+No change to the `claim` string is needed.
+
+**Re-run**
+
+- `verify.py`: exit 0, all 19 witnesses (27 s on a loaded machine).
+- Controls: 2 good exit 0; 6 bad exit 1, each for the intended reason.
+- `pytest problems/cube_no_three_in_line`: 15 passed (47 s).
+- `make check` / `conjecture-lab check` for the whole repository: not run to completion.
+- `c3l_ls.c` (gcc -O2, one process at a time, the recorded seeds, stopped at the target):
+  reached 40, 64, 94, 116, 138, 164, 194, 222, 242, 266, 296, 314, 344 for n = 5, 6, 8..18.
+  For n = 12, 13, 14, 16, 17, 18 the set equals the recorded one; for n = 15 it is a different
+  266-point set. n = 13 took 198 s here; n = 18 reached 344 at step 1825, as recorded.
+
+**Own checker** (`docs/review-d/cube_no_three_in_line_check.py`): each pair of points is mapped
+to the line through it (primitive direction, moment p x d); a line name seen twice is a
+collinear triple. It passes on all 16 data files and all 19 entries of result.json, finds
+every claimed size, and finds each data file in result.json. It also passes on the quadric
+sets for p = 3..23. With `--structure` it recomputes, for the 194 and 222 sets: stabiliser of
+order 12 equal to S3 x inversion; 20 and 22 orbits (182 and 231 units); layer profiles; depth
+counts; axis-line splits (68,58,18) and (87,48,34); no empty cell blocked 0 or 1 times, 6 and
+24 blocked twice; no cell freed by removing one point; 577 and 865 directions; 109732 and
+177601 grid lines. All agree with the paper section.
+
+**Near misses**, all rejected by verify.py (exit 1): 194 set plus a 195th point on the line of
+two members; 222 set claiming 223; 344 set declared n = 17; 344 set with the last point moved
+to a collinear position at ratio 3/2 from two others; truncated result.json; boolean
+coordinate.
+
+**Statement check.** STATEMENT.md and verify.py define the same property (collinear in R^3, all
+triples, exact integers). The claim matches it. STATEMENT.md's "Verdict" paragraph still
+names 179 and 205 (stale, not an overclaim).
+
+**Paper section (submitted), mismatches with the repository data**
+
+1. "The bound [2n^2] is attained only for n <= 2" is not supported. It follows from known
+   values or upper bounds for n = 3..7 and 9..11; for n = 8 and n >= 12 nothing found rules it
+   out, and the section's own remarks say no upper bound below 2n^2 is known for n >= 12.
+2. Methods table: cube "search time 300 s, 360 s" are the noline_ls.c runs that gave 179 and
+   205. The recorded 194 and 222 sets came from c3l_ls.c, at 1.9 s (n = 12, seed 1) and
+   127.5 s (n = 13, seed 1) according to the session note (run limits 480 s).
+3. "Kudriashov determined a(1..6) with DRAT-certified proofs": arXiv:2609.25133 section 3.6
+   says the n = 6 bound rests on one solver and its split instances have no stored
+   certificates. STATEMENT.md says the same ("SAT with DRAT for n <= 5").
+4. Methods: "the score is the number of collinear triples". c3l_ls.c minimises
+   3 * sum over lines of max(0, cnt - 2) - 2|S|, as the cube section itself says.
+5. Minor: "so improving those bounds needs less symmetry" should be "needs a set outside that
+   class" (another group would also do). Methods says all repository checkers finish in under
+   three seconds; the cube section says 3.3 s.
+
+Checked and matching: the bounds, point counts, the two point tables and the orbit
+representatives (equal to the data files), layer profiles, triple and comparison counts, the
+orbit lemma, the quadric construction and its proof, the previous bounds 74, 94, 117, 138,
+164, 169, the control counts (3 good, 13 bad) and the 14 witnesses at the paper's commit
+efb611d.
+
+**Prior art** (2026-12-22)
+
+- OEIS A399138 page and text search: terms to a(6); comments give a(7) >= 74, a(8) >= 94;
+  nothing for n >= 9 beyond p^2.
+- arXiv:2609.25133v1 (still v1): a(7..11) >= 73, 94, 116, 138, 164 and a(p) >= p^2.
+- arXiv:2612.00585v1 (Nishida): only a(7) >= 74.
+- Zenodo API and DataCite, queries "no-three-in-line" and "A399138": Usta 25362645 (PDF
+  opened: a(9) >= 117, upper bounds n = 9..11, nothing for n >= 12); 23938075 v1.7 (n <= 11);
+  25446419 and 25471019 (upper bounds 82, 80 at n = 7); 25500254 is the submitted paper
+  itself. No bound found for n = 12..18.
+- GitHub repository and code search ("no-three-in-line", "A399138"), READMEs of
+  umitkaanusta/no-three-in-cube, alexzah-droid/no-three-in-line-3d-drat (n = 8 only),
+  iwasborninbali/a399138-witnesses (n <= 11): nothing for n >= 12.
+- Web search for 194/222 and for n = 12, 13; Wolfram Community thread 27121: nothing.
+- Leaps in Bounds (home page, D(13) page, search): planar no-three-in-line only.
+  zerothesis.com (home, /api/problems): planar n = 75, 77..80 only.
+- Al Zimmermann: the related contest found (Non-Coplanar Points, 2016) forbids four coplanar
+  points, a different problem. No three-collinear cube contest found by search; the full
+  contest list was not reachable.
+
+**Not verified:** the paper's ancillary scripts, negative tests and third and fourth checkers
+(not seen); its run table (seeds 2..4, the plain runs, "four identical 194 sets", 5400
+core-seconds; no logs in the repository); the noline_ls.c runs; the dead-end runs; the planar
+background citations (2n points for n <= 60, Guy-Kelly, Hall et al.); upper bounds of others.
+
 ## Dead ends
 
 - Round 4 (2026-12-21, c3l_ls.c, -t 5 unless stated): n = 14 (35-45 s each): seeds 2, 3: 236, 242;

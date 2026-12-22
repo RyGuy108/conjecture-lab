@@ -41,7 +41,10 @@ not known: t_5(2) = 2, t_4(3) = 7, t_2(5) = 1451, t_1(6) = 31031, t_0(7) = 82354
     A Dynamic Survey", arXiv:2606.31702 (Jun 2026), opened 2026-12-17, Section 6 and Table 1:
     lists K_{7,q} as open for 8 <= q <= 31031 (written before arXiv:2612.00371).
 - **What is known:** ch(K_{7,n}) <= 5 for n < 1451 and ch(K_{7,n}) >= 4 for n >= 7.
-  Lower bound t_3(4) >= floor(256/8) + 1 = 33 (ineq. (11) of arXiv:2612.00371). Upper bound
+  Lower bound t_3(4) >= ceil(256 / (8 (1 - 3/28))) = ceil(35.84) = 36 (the refined bound
+  t_k(l) >= ceil(l^l / (2^k (1 - k/(l(l+k))))) at the end of the proof of Theorem 6.2 of
+  arXiv:2612.00371; its ineq. (11) alone gives only floor(256/8) + 1 = 33, which this record
+  quoted until the review of 2026-12-22). Upper bound
   t_3(4) <= t_2(4) = 122, since K_{7,n} contains K_{6,n}. The paper's canonical block family
   B_3 (4 disjoint blocks and 3 disjoint transversal centres) is not evaluated there for
   (k, l) = (3, 4); computed here it needs 104 lists.
@@ -51,7 +54,7 @@ not known: t_5(2) = 2, t_4(3) = 7, t_2(5) = 1451, t_1(6) = 31031, t_0(7) = 82354
 
 - **Why this target:** the last missing step of ch(K_{7,n}), a finite covering problem on 7
   lists of size 4, small enough for exact computation on one machine.
-- **Best known and the gap:** 33 <= t_3(4) <= 122 before this work.
+- **Best known and the gap:** 36 <= t_3(4) <= 122 before this work.
 - **What would count:** the exact value (needs a lower-bound proof, for example the
   incidence enumeration of arXiv:2612.00371 Sec. 5 at m = 7); partial: any better upper or
   lower bound, stated as a bound.

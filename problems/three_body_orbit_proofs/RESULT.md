@@ -195,6 +195,93 @@ The separate checkers are in docs/review-c-round1/.
 
 Verdict: all ten existence proofs hold and are new as far as checked.
 
+### Review by account D, 2026-12-22
+
+Models: first pass by a `claude-sonnet-5-6` subagent of account D (the text below); then
+claude-fable-5-2 re-ran all eight verify scripts (each exit 0, 132 to 229 s) and the checker in
+docs/review-d (exit 0, 385 s).
+
+Commit reviewed: 349484c22784202192c005b74be4779e941fcaca (the folder is unchanged at 8f386be).
+Authors: the integrator and reflection lemma by accounts A and B (Claude Opus); ten orbits and
+the integrator rewrite by account C (Gemini, later Claude); the model of commit bb8ecac is not
+recorded. Status stays `partial`; no receipt.
+
+**Verdict.** Holds for all sixteen claimed orbits (table1_ic2, table1_ic4, sol_15, sol_17,
+sol_19, selfdual_4, 5, 6, 7, 15, 23, 24, 29, 33, 43, 47) and for the control selfdual_1:
+existence, collision-free, periodic, within 2^-90 in x, y and T/2 or T/4. "New" holds only as
+far as searched (below). This rests on one rigorous integrator (verify.py), audited by reading;
+no second validated integrator was written.
+
+**Re-run.** All 8 verify scripts exit 0 (165 to 482 s each, three at a time on a heavily loaded
+8-core machine, load about 200). All 40 control runs behaved (good exit 0, bad non-zero; at most
+121 s). `pytest problems/three_body_orbit_proofs`: 12 passed.
+
+**Code audit of verify.py (current version, read in full).** Checked: interval mul, sqr,
+sqrt, reciprocal and each inlined convolution round outward with correct sign cases; the
+a priori box test (X + t f(W) in int W, t containing 0) and its refinements are valid; 0 stays
+in the Lohner box R, so the midpoint xh is in the convex hull X used by the mean value theorem;
+the order-(N+1) Lagrange term is taken on W; the variational remainder P_(K+1)(W) M(tau) with the
+scaled-norm Gronwall bound and its block structure is correct; the rigorous inverse of the
+nearly orthogonal basis is correct; the Brouwer test checks exactly -Q(F0+E) + (I - QCf)box
+inside the open box with det Q != 0; collisions are excluded by the lower bound on s over every
+step box and the final box; seeds are read as exact rationals.
+A scratch test (not committed) checked containment of exact values for the kernels test_problem.py
+does not cover (_conv_rev, _conv2_rev, _conv3_rev, _self_conv2, _wconv_rev, _poly_eval_h,
+fundamental, _matmul_pw_mb) on random intervals: no failure.
+I read the diff from f063078 for removed checks and found none that weakens the proof: the
+current code is sound on its own reading. I did not re-run the old version.
+
+**Lemma, re-derived.** L = q1 x v1 + q2 x v2 + q3 x v3 is zero; three vanishing velocity
+components and a nonzero coefficient of the fourth give all velocities zero (q3 = -q1 - q2). For
+S a reflection through the centre of mass and P a body swap, q~(t) = PS q(2s - t) solves the
+equations with the same state at s when PS q(s) = q(s) and -PS v(s) = v(s); so v(2s) = 0 and the
+period is 4s. The syzygy and isosceles equations in _sym_values are equivalent to that fixed
+state under the stated nondegeneracy, and the gradient rows are correct.
+
+**Own checker** (`docs/review-d/three_body_orbit_proofs_check.py`, shares no code with
+verify.py; three bodies in the original frame; fixed-point integers, not validated, so evidence
+only): 17/17 OK. From each recorded seed the Newton correction on the symmetry conditions is at
+most 3e-35 (2^-90 is 8e-28); from the corrected point the orbit returns to rest at its initial
+positions after a full period (error at most 1e-35); the 12-component symmetry residual is at
+most 1e-43; step-end pair distances are consistent with the certified bounds.
+
+**Catalogue values.** result.json compared with `sd_80.txt` and `sol_80.txt` (fetched
+2026-12-22): the ten 80-digit seeds are exact matches at the stated rows; the seven 35-digit
+seeds agree within 5e-35. The sixteen claimed orbits have distinct T* values.
+
+**Near misses, all rejected:** selfdual_1 (recorded 2^-90 entry) with x + 1e-26 or T + 1e-25;
+selfdual_15 with y - 1e-26; table1_ic4 under the syzygy test; selfdual_4 with T doubled; on the
+good control, T halved, radius_exp = 1, a distance bound 1/100, a missing y, component index 4.
+(On the good control, whose radius is 2^-60, shifts of 1e-24 are accepted, correctly.)
+
+**Statement.** The claim matches what is checked. Notes: verify.py does not itself require
+radius_exp = 90 or compare seeds with the catalogue, so "within 2^-90 of the catalogue values"
+rests on result.json (checked here). The claim's last sentence ("the other six orbits are not
+reviewed") is now out of date. "How it was checked" still says the database files could not be
+downloaded, although the ten later seeds come from them.
+
+**Prior art, 2026-12-22.**
+- alphaXiv discover_papers (computer-assisted existence proofs of free-fall brake orbits): only
+  Takimoto's paper certifies such orbits; arXiv:2612.31057 is new and numerical.
+- TinyFish search "certified existence proof free-fall three-body periodic orbits interval
+  arithmetic Zenodo 2026" and '"sd_80" OR "self-dual" free-fall ... CAPD 2026 syzygy brake
+  certificate': no certification of these orbits.
+- Takimoto (alphaXiv page; Zenodo API shows one version, 10.5281/zenodo.23830274): rows 1-6 and
+  10-16 of an Euler-configuration list. My checker finds at T/4 no body at the midpoint of the
+  other two for any of the sixteen (gap at least 8e-3; 0 for selfdual_1), so none is one of those.
+- Zenodo API "three-body" AND "free-fall" and "brake orbits" AND "three-body"; DataCite
+  "three-body" AND "free-fall", and titles "three-body" AND brake: unequal-mass, stability or
+  numerical records and Takimoto; 10.5281/zenodo.25532882 certifies one unequal-mass orbit;
+  10.5281/zenodo.24593127 (periodic orbits with masses (1,1,m3)) and 10.5281/zenodo.25329603
+  (HHT stable orbits) pages do not mention free fall.
+- OpenAlex "free-fall three-body periodic orbits computer-assisted proof": nothing.
+- leapsinbounds.org and zerothesis.com front pages: no three-body entry.
+- The arXiv API query and one DataCite query returned nothing usable.
+
+**Not verified:** MathSciNet, zbMATH, citation lists of arXiv:2308.16159, the orbit lists inside
+other records' files; uniqueness, least period, stability (not claimed); no independent validated
+integrator or Lean proof; CPython integer and Fraction arithmetic are trusted.
+
 ## Dead ends
 
 - (2026-12-21, account C) Additional `sol_80.txt` / `sd_80.txt` seeds tested at 192 bits with
