@@ -87,7 +87,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | chromatic_gallai_ramsey_cliques | partial | free | | |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
-| cube_no_three_in_line | partial | free | | |
+| cube_no_three_in_line | partial | D | fm/d-review-papers | 2026-12-22 |
 | cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
@@ -114,7 +114,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | octahedron_ramsey_k222 | partial | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
-| ordered_ramsey_five_vertex | partial | free | | |
+| ordered_ramsey_five_vertex | partial | D | fm/d-review-papers | 2026-12-22 |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
@@ -146,7 +146,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
-| turan_four_uniform_small | partial | free | | |
+| turan_four_uniform_small | partial | D | fm/d-review-papers | 2026-12-22 |
 | udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
 | van_der_waerden_lower | partial | B | fm/b-vdw-lower | 2026-12-13 |
 | weak_schur_lower | partial | free | | |
