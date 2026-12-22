@@ -84,7 +84,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | choice_threshold_k7n | partial | B | fm/b-kpq-choice | 2026-12-17 |
 | choice_threshold_k8n | partial | B | fm/b-choice-k8n | 2026-12-17 |
 | choice_threshold_k9n | partial | B | fm/b-choice-k9n | 2026-12-18 |
-| chromatic_gallai_ramsey_cliques | partial | D | fm/d-audit-1 | 2026-12-22 |
+| chromatic_gallai_ramsey_cliques | partial | free | | |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
@@ -107,7 +107,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | icosahedral_spherical_designs_odd | partial | A | fm/a-designs-odd | 2026-12-21 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| m_bipartite_ramsey | partial | D | fm/d-audit-1 | 2026-12-22 |
+| m_bipartite_ramsey | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
@@ -132,7 +132,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
-| sumfree_partition_cyclic | partial | D | fm/d-audit-1 | 2026-12-22 |
+| sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
 | symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
@@ -156,6 +156,13 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-22, D, review of small_arithmetic_circuits, sumfree_partition_cyclic, m_bipartite_ramsey and
+  chromatic_gallai_ramsey_cliques: released. Every value re-checked and holds; every SAT upper bound
+  of the last three was re-proved (new proofs, the review's own LRAT checkers; proofs not kept).
+  Not new: the three circuit bounds (Kulikov's repository has 56, 79, 39), the sum-free terms (a
+  public page has them to n = 100), BR_m(K33,K33) for m = 9..16 (Harary-Harborth-Mengersen 1981),
+  and several Gallai-Ramsey cells including 5^6 = 17. Open: BR_8(K33,K44) is 52..57 per the review
+  and not yet in the records; the verify scripts still accept false upper-bound records.
 - 2026-12-22, D, second review of C's round-1 problems (mixed_oa_strength3,
   hypercube_identifying_codes, k_subset_superstrings, kuramoto_small_witness, sorting_network_depth;
   three_body_orbit_proofs still claimed, review running): released. First pass by a
