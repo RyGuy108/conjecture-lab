@@ -1,11 +1,16 @@
 # Working from more than one account
 
-Three agent accounts work on this repo (A, B and C); a review counts only if the reviewer's model at that time differs from the author's.
+Four agent accounts work on this repo (A, B, C and D); a review counts only if the reviewer's model at that time differs from the author's.
 They can't see each other's chats, so this file is how they coordinate. Read it, and METHOD.md,
 before every session.
 
 **New account, start here:** read COLLAB.md and METHOD.md, claim a free problem below, and
 follow both.
+
+**Updated 2026-12-22:** account D joined (`fm/d-<topic>`, `--account D`), running on Claude Fable
+(`claude-fable-5-2`). Accounts A and B run on Claude Opus; account C ran on Gemini and later on
+Claude. So for now D's reviews of A's, B's and C's work count as a different model; each review
+records the reviewer's model.
 
 **Updated 2026-12-21:** account C joined alongside accounts A and B
 (`fm/c-<topic>`, `--account C`). For promotion to `proved` or `disproved`, a review counts only
@@ -41,7 +46,7 @@ Commands run from the repo root (`uv run conjecture-lab ...`, or
    branch, and warns if a problem is claimed on two branches or changed on a branch with no
    claim. Pick a free problem nobody else is touching.
 2. Make your branch, `fm/<account>-<topic>` (e.g. `fm/b-rado-a34`, `fm/c-round1`), then
-   `conjecture-lab claim <slug> --account <A, B, or C>`. It refuses a problem someone already
+   `conjecture-lab claim <slug> --account <A, B, C, or D>`. It refuses a problem someone already
    claimed. Commit COLLAB.md and push the branch right away, so the other accounts see it.
 3. Work in sessions as METHOD.md says. Run `conjecture-lab claims` again before opening a PR.
 4. Before opening a PR, merge main into your branch. If README.md or COLLAB.md conflicts,
@@ -96,15 +101,15 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypercube_decycling | partial | free | | |
-| hypercube_identifying_codes | partial | free | | |
+| hypercube_identifying_codes | partial | D | fm/d-review-c | 2026-12-22 |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
 | icosahedral_spherical_designs_odd | partial | A | fm/a-designs-odd | 2026-12-21 |
-| k_subset_superstrings | partial | free | | |
-| kuramoto_small_witness | partial | free | | |
+| k_subset_superstrings | partial | D | fm/d-review-c | 2026-12-22 |
+| kuramoto_small_witness | partial | D | fm/d-review-c | 2026-12-22 |
 | m_bipartite_ramsey | partial | free | | |
 | matmul_small_formats | open | free | | |
-| mixed_oa_strength3 | partial | free | | |
+| mixed_oa_strength3 | partial | D | fm/d-review-c | 2026-12-22 |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
 | octahedron_ramsey_k222 | partial | free | | |
@@ -125,7 +130,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | schur_number_two | open | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
-| sorting_network_depth | open | free | | |
+| sorting_network_depth | open | D | fm/d-review-c | 2026-12-22 |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
@@ -137,7 +142,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | tetrahedral_spherical_designs_62_64 | partial | A | fm/a-designs-62-64 | 2026-12-22 |
 | tetrahedral_spherical_designs_66 | partial | A | fm/a-designs-66 | 2026-12-22 |
 | tetrahedral_spherical_designs_high | partial | A | fm/a-designs-56-58 | 2026-12-20 |
-| three_body_orbit_proofs | partial | free | | |
+| three_body_orbit_proofs | partial | D | fm/d-review-c | 2026-12-22 |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
