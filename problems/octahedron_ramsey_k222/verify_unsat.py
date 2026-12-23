@@ -19,10 +19,11 @@ The CNFs (built here in plain Python, independently of c/gen.c; true = red):
   Paley-only and have none (checked here too).
 
 CNF text is canonical: literals of a clause sorted by variable, clauses sorted and unique,
-header "p cnf V C". Exit 0 only if both rebuilt CNFs have the SHA-256 recorded in the record
-and the record states that drat-trim's lrat-check accepted an LRAT proof for each (the proofs
-are small and kept in proofs/; this script also re-checks each one with its own plain
-  LRAT checker, after checking its size and SHA-256 against the record). A built-in
+header "p cnf V C". Exit 0 only if every rebuilt CNF has the SHA-256 recorded in the record
+and the record states that an LRAT checker accepted a proof for each. Proofs kept in proofs/
+are re-checked here with this script's own plain LRAT checker, after checking their size and
+SHA-256 against the record; for the larger proofs kept outside the repo (EXTERNAL) only the
+recorded off-CI check is read, so CI would accept a false record for those. A built-in
 control checks that the same builder, run on Z_29 without the extra vertex, is satisfied by
 the Paley colouring and falsified by a flipped one.
 """
@@ -195,7 +196,10 @@ def self_test() -> str | None:
 
 
 # prime-order cycle types (p, k): k cycles of length p, the other 30 - k*p vertices fixed
-TYPES = ((29, 1), (23, 1), (19, 1), (17, 1), (13, 1), (13, 2), (11, 1), (11, 2), (7, 1), (7, 2), (7, 3))
+TYPES = (
+    (29, 1), (23, 1), (19, 1), (17, 1), (13, 1), (13, 2), (11, 1), (11, 2),
+    (7, 1), (7, 2), (7, 3), (7, 4), (5, 5),
+)
 
 
 def lrat_check(cnf_text: str, proof_text: str) -> str | None:
@@ -255,9 +259,9 @@ def lrat_check(cnf_text: str, proof_text: str) -> str | None:
 
 
 NAMES = [f"cyclic{p}x{k}" for p, k in TYPES] + ["paley29_extension"]
-# instances whose LRAT proofs (0.4 MB to 17 MB) are kept outside the repo; for these the
-# script rebuilds and hashes the CNF only, and the drat-trim check is recorded in unsat.json
-EXTERNAL = {"cyclic7x1", "cyclic7x2", "cyclic7x3"}
+# instances whose LRAT proofs (0.4 MB to 352 MB) are kept outside the repo; for these the
+# script rebuilds and hashes the CNF only, and the off-CI proof check is recorded in unsat.json
+EXTERNAL = {"cyclic7x1", "cyclic7x2", "cyclic7x3", "cyclic7x4", "cyclic5x5"}
 
 
 def build_one(name: str) -> str:
@@ -308,7 +312,7 @@ def check_instance(name: str, rec: dict, text: str) -> str | None:
     if rec["cnf_clauses"] != text.count("\n") - 1:
         return f"{name}: clause count does not match"
     if rec["lrat_file"] == "external":
-        return None  # proof too large for the repo; checked by drat-trim (see unsat.json)
+        return None  # proof too large for the repo; checked off-CI (see unsat.json)
     proof = Path(__file__).parent.joinpath(rec["lrat_file"]).read_text()
     err = lrat_check(text, proof)
     if err:
@@ -345,8 +349,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(
         f"OK {path}: all {len(NAMES)} CNFs rebuilt and match the record; the "
-        f"{len(NAMES) - len(EXTERNAL)} in-repo LRAT proofs re-check here, and the drat-trim "
-        f"checks of the {len(EXTERNAL)} external ones are as recorded"
+        f"{len(NAMES) - len(EXTERNAL)} in-repo LRAT proofs re-check here, and the off-CI "
+        f"proof checks of the {len(EXTERNAL)} external ones are as recorded"
     )
     return 0
 

@@ -15,19 +15,21 @@ adds:
 2. **New, LRAT-checked screens of K_30** (no earlier record found; see STATEMENT.md):
    no K_{2,2,2}-free colouring of K_30 is invariant under a permutation with k cycles of
    prime length p and 30 - kp fixed points, for
-   (p, k) = (29,1), (23,1), (19,1), (17,1), (13,1), (13,2), (11,1), (11,2), (7,1), (7,2), (7,3).
+   (p, k) = (29,1), (23,1), (19,1), (17,1), (13,1), (13,2), (11,1), (11,2), (7,1), (7,2), (7,3),
+   (7,4), (5,5). The last two were added on 2026-12-23 (account B).
    Every permutation of a given cycle type is conjugate to the one encoded, and relabelling
    keeps a colouring K_{2,2,2}-free, so each case covers all permutations of that type. If a
    colouring has an automorphism whose order has a prime factor p >= 11, a power of it has
-   order p and one of the types above (for p >= 17 only k = 1 fits in 30 points), so:
+   order p and one of the types above (for p >= 17 only k = 1 fits in 30 points, and for
+   p = 7 the types 7^1 to 7^4 are all of them), so:
    **every K_{2,2,2}-free colouring of K_30, if one exists, has an automorphism group whose
-   order has no prime factor >= 11.** Also **the Paley colouring of K_29 has no one-vertex
+   order has no prime factor >= 7.** For p = 5 only the type 5^5 1^5 is settled. Also **the Paley colouring of K_29 has no one-vertex
    extension** to a K_{2,2,2}-free colouring of K_30.
 3. **Computational evidence only (no certificate):** exhaustive circulant screens with
    `c/oct.c circ n`: no K_{2,2,2}-free circulant colouring of K_n for n = 26, 27, 28, 30, 31;
    exactly two for n = 29.
 
-Nothing here decides R: a K_30 colouring with only small symmetries (orders 2^a 3^b 5^c 7^d,
+Nothing here decides R: a K_30 colouring with only small symmetries (orders 2^a 3^b 5^c,
 including none) is not ruled out.
 
 ## How it was checked
@@ -72,11 +74,16 @@ All runs on one core (`nice -n 10`), CaDiCaL 1.7.3 (`/usr/bin/cadical`), drat-tr
   | cyclic7x1 | 279 | 4491810 | 9.0 s | 3.2 s | 625577 (external) |
   | cyclic7x2 | 165 | 1770880 | 3.2 s | 1.4 s | 17002173 (external) |
   | cyclic7x3 | 93 | 1953624 | 1.4 s | 1.2 s | 430639 (external) |
+  | cyclic7x4 | 63 | 2393734 | 1018 s | 6 s / 90 s | 258132924 (external) |
+  | cyclic5x5 | 95 | 3327380 | 897 s | 6 s / 68 s | 351495735 (external) |
   | paley29_extension | 29 | 4466 | 0.01 s | 0.02 s | 3033 |
 
-  The external proofs were kept at
-  `/home/claude/work/r10_oct_scratch/proofs_external/` on the machine that made them; their
-  SHA-256 are in unsat.json. Re-create them with the commands above (CaDiCaL output can vary
+  The cyclic7x1 to cyclic7x3 proofs were kept at
+  `/home/claude/work/r10_oct_scratch/proofs_external/` on the machine that made them and
+  checked by drat-trim. The cyclic7x4 and cyclic5x5 proofs (2026-12-23) were kept at
+  `/home/claude/work/oct/` and checked by lrat_check.c and check_lrat.py from
+  problems/ordered_ramsey_five_vertex (check times above, C then Python); drat-trim was not
+  run on them. All SHA-256 are in unsat.json. Re-create them with the commands above (CaDiCaL output can vary
   by version; any accepted proof will do, and its hash will differ).
 - Search tools (not part of any check): `python3 problems/octahedron_ramsey_k222/search.py
   test` (C counter vs brute force on random graphs with 6 to 12 vertices: agree, and
@@ -92,6 +99,10 @@ and compare the encoding in verify_unsat.py with the statement.
 
 ## Dead ends
 
+- 7^4 1^2 and 5^5 1^5 were listed here as UNKNOWN after 900 s and 120 s; with no time limit
+  CaDiCaL refuted them in about 17 and 15 minutes (2026-12-23), and they moved to the
+  results above.
+
 - **Simulated annealing** (`c/oct.c sa`, cost = number of monochromatic copies, single-edge
   flips with exact deltas, about 3 million flips per second): from random starts it found a
   K_24 colouring (kept as a control) but stalled at cost 5 (n = 25), 8 (26), 60 (27),
@@ -100,8 +111,7 @@ and compare the encoding in verify_unsat.py with the statement.
   annealing reaches, so annealing is not a useful route here.
 - **Circulants:** none on Z_26, Z_27, Z_28, Z_30, Z_31 (all 2^13 to 2^15 distance sets).
 - **Other prime-order cycle types on K_30, no answer** (CaDiCaL, `c/gen.c` CNFs, no proof):
-  7^4 1^2 (63 variables; UNKNOWN after 120 s and again after 900 s with the colour-swap
-  unit clause), 5^6 (87 vars, 120 s), 5^5 1^5 (95 vars, 120 s), 5^k 1^(30-5k) for k = 1..4
+  5^6 (87 vars, 120 s; a longer run is noted in sessions/), 5^k 1^(30-5k) for k = 1..4
   (60 s each), 3^10 (145 vars, 300 s), 3^9 1^3 (147 vars, 300 s). Not run: 3^k for k <= 8,
   all 2^k types. Fewer fixed points made these harder, not easier.
 - Full K_30 SAT (435 variables, 17.8 million clauses of length 12) was not attempted.

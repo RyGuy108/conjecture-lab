@@ -117,7 +117,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
-| octahedron_ramsey_k222 | partial | B | fm/b-octahedron-cycles | 2026-12-23 |
+| octahedron_ramsey_k222 | partial | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
@@ -162,6 +162,11 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, B, octahedron_ramsey_k222: released. Cycle types 7^4 1^2 and 5^5 1^5 refuted
+  on K_30 (CaDiCaL, about 15 minutes each, LRAT proofs of 258 and 351 MB kept outside the repo,
+  accepted by lrat_check.c and check_lrat.py; drat-trim not run). So no K_{2,2,2}-free colouring
+  of K_30 has an automorphism with a prime factor >= 7. Unreviewed. Next: 5^6 (still running
+  after an hour), then 5^k 1^(30-5k) for k <= 4.
 - 2026-12-23, B, ordered_ramsey_k4_minus_edge: released. All 15 off-diagonal pairs certified
   (9 classes up to reflection; 4 single CNFs and 5 x 64 cubes, 324 LRAT proofs accepted by
   lrat_check.c, 30 of them also by check_lrat.py). Every one of the 21 values equals Overman
