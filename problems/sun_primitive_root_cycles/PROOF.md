@@ -4,7 +4,7 @@
 with x ~ y iff x != y and a0 + xy is a primitive element, is Hamiltonian unless
 (q, a0) = (11, 2). (For (11, 2) see RESULT.md: N(2) = N(9) = {3, 8} forces a 4-cycle.)
 
-Status: written 2026-12-18, **not reviewed**. The statement is not new: an anonymous Zenodo
+Status: written 2026-12-18; reviewed step by step by account D on 2026-12-22 (RESULT.md). The statement is not new: an anonymous Zenodo
 preprint (10.5281/zenodo.23307915, 12 Oct 2026, unrefereed) claims the same classification by
 another route (via Luo-She). The method below is that of S. B. Sai Smaran, arXiv:2612.16111v1
 (unrefereed), which treats a0 = +-1 (its lemmas cover every non-primitive a0 != 0); it is
@@ -134,7 +134,7 @@ Hence (L/phi)^2 < (10/43)(q/n), (L/n)^2 <= 4^8 q/(9699690 n) < 0.00677,
 phi >= theta^2 n > (43/10) 4^8 > 281804, so 1/phi < 1/281804 and 1/theta < phi/281804,
 alpha <= (L + 1/theta)/(1 - 1/phi) <= kappa phi with kappa < 0.4823,
 ab >= (phi' - k)(n - phi') >= (1 - kappa - 1/281804) phi * (1 - kappa) n/2 > 0.1339 phi n,
-and (C8), ab((1 - c)^2 - u^2) <= u^2 k n, would need 0.1331 phi n <= 0.0033 phi n. False.
+and (C8), ab((1 - c)^2 - u^2) <= u^2 k n, would need 0.1330 phi n <= 0.0033 phi n. False.
 
 So G(q, a0) is Hamiltonian for every q >= 8100 and every a0 != 0. verify_proof.py checks all
 of C2 and C3 in exact rationals (`uniform` in proof.json); Q0 = 8000 would also work.
