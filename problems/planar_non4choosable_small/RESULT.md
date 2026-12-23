@@ -121,7 +121,132 @@ palette (all 24 solutions found by `gadget_search/gadget2all.c`).
 
 ## Review
 
-None yet; `partial` needs no receipt.
+### Review by account D, 2026-12-23
+
+Reviewer: account D, model `claude-fable-5-2`. Commit reviewed:
+`78ab5cb43e4c464701bc0bb4132a22dbff047638`. Author: account B (Claude Opus). The argument was
+re-derived by the reviewer and every computation of item 4 was redone with separate code.
+
+**Verdict: HOLDS WITH CORRECTIONS** for item 4 (any lists) and item 1 (the 63-vertex graph).
+Items 2 and 3 (the palette model) are special cases of item 4 and were not rechecked separately;
+the two statements about 17 vertices in item 2 (only Mirzakhani's block in that family, its
+pattern unique) were not rechecked. The corrections are to wording only: what exactly is proved,
+and what "the scheme cannot go below 63" assumes. Status stays `partial`.
+
+**What is proved, stated without "forcing disk".** Theorem: *every planar graph on at most 17
+vertices has a proper colouring from any lists in which one chosen vertex z has at least one
+colour and every other vertex at least four.* It is sharp: Mirzakhani's 17-vertex block plus the
+apex has 18 vertices and fails. Consequence for the apex scheme: if G is planar, z has list
+{1,2,3,4}, and for each colour c some set B_c of vertices cannot be coloured once z has colour c,
+then each B_c has at least 17 vertices; if in addition the four sets share at most 6 vertices in
+all (in Mirzakhani's graph consecutive blocks share an edge), G has at least 1 + 4*17 - 6 = 63
+vertices. That overlap condition is an assumption of the scheme, not something proved; nothing
+here limits constructions whose blocks overlap more, or that are not built round one vertex.
+
+**Reduction, re-derived.** Induction on the number N of vertices, for N <= 17. A planar graph
+with at least 3 vertices is a spanning subgraph of a triangulation of the sphere, and adding
+edges only removes colourings, so let T be a triangulation. If some vertex v other than z has
+degree at most 3, colour T - v (planar, so inside a triangulation on N - 1 vertices, done by
+induction) and give v one of its four colours not used on its at most three neighbours. So every
+vertex other than z has degree at least 4, and z has degree at least 3 (T is a simple
+triangulation on at least 4 vertices). Hence it is enough to treat (a) every vertex z of every
+triangulation with minimum degree at least 4 on 6 to 17 vertices, and (b) every z of degree 3 in
+a triangulation on 5 to 17 vertices in which every other vertex has degree at least 4. These are
+exactly the "m4" and "deg3" runs. The record's argument (smallest forcing disk) is this one; the
+boundary-of-length-3 case is covered by (b), as it says.
+
+**Why a nonzero residue certifies a pair.** For Q = T - z let P = prod over edges (x_u - x_v).
+Alon's Combinatorial Nullstellensatz: if the coefficient of prod x_v^{e_v} in P is nonzero, with
+sum e_v = deg P, then Q can be coloured from any lists with |L(v)| > e_v. With e_v <= 2 on the
+neighbours of z (they may lose z's colour) and e_v <= 3 elsewhere this gives the colouring
+needed. In a triangulation |E(Q)| = 3n - 3 - m (n = N - 1, m = deg z) and the caps add up to
+3n - m, so e is the cap vector lowered by 3 in all: three kinds, and ns_disk.c tries all of
+them. The coefficient is computed by the interpolation formula (coefficient = sum over the grid
+of P(a) / prod of differences), which is Lagrange interpolation one variable at a time and holds
+over every field when deg P <= sum e_v; here there is equality, which needs T to be a
+triangulation. The integer coefficient reduces to the coefficient of P mod p, so a nonzero
+residue mod p = 2^61 - 1 proves it nonzero. A zero residue proves nothing, which is why the 19
+other pairs need a separate argument. I read ns_disk.c line by line against this: the weights,
+the three kinds, the modular arithmetic and the use of all 24 colour permutations (valid because
+Q contains a triangle, so every colouring uses at least 3 colours) are right. It does not check
+that its input is a triangulation; plantri's output is.
+
+**The 19 pairs.** Each disk has 3 or 4 hubs (vertices with more neighbours than colours), every
+other vertex has exactly as many neighbours as colours, and the rest of the disk is four
+triangles. I re-derived the two facts hubsat.py uses. (1) A triangle whose three lists have at
+least 2 colours each has no colouring only if they are one and the same 2-set. (2) For hub sets
+({x}, {y}, {x,y}): if (p, q) is blocked then L(a) = S + p, L(b) = S + q, L(c) = S + p + q with
+p, q distinct and outside S; a second blocked pair (p', q') with p' != p would need p' in S and
+then q' = p', which is excluded; so p' = p, S' = S and q' = q. For hub sets ({x,y}, {x,w},
+{y,w}): the three values are distinct and outside S, so S is the intersection of the three
+lists and each value is determined. So each triangle blocks at most one pattern, and hubsat.py's
+model (hub lists, one pattern per triangle, one clause per hub colouring) is satisfiable
+whenever a bad list assignment exists; its symmetry-breaking clauses hold after renaming colours
+in order of first appearance. So UNSAT proves the disk colourable from every list assignment.
+
+**Plantri input.** The record used plantri 4.5 from an unofficial mirror. I could not reach
+McKay's site either (the host is refused from here), and used plantri 5.8 (March 2026) from the
+SageMath mirror at mirrors.mit.edu, whose SHA-256
+`e78a944116fec9f2c9f5e484206276cc2b0043bae803e9815f4b2683614629b8` equals the checksum recorded
+in SageMath's own repository (build/pkgs/plantri/checksums.ini). Its counts for 5 to 17
+vertices equal the tables in plantri-guide.txt shipped with it (all triangulations: 1, 2, 5,
+14, 50, 233, 1249, 7595, 49566, 339722, 2406841, 17490241, 129664753; minimum degree 4: 1, 1,
+2, 5, 12, 34, 130, 525, 2472, 12400, 65619, 357504). That plantri is complete is taken from its
+authors; the counts are the only check on it here.
+
+**Separate code and what it found** (`docs/review-d/planar_ns_check.c`,
+`docs/review-d/planar_non4choosable_check.py`).
+- Full rerun of both runs with my own C program, which checks from the rotation system that
+  every graph is a simple triangulation of the sphere, works with the polynomial of Q on the grid
+  {0,1,2} / {0,1,2,3} (a different set of colourings from ns_disk.c) and modulo 2^31 - 1: 438,705
+  + 149,960,272 graphs, 7,357,033 + 4,471,026 = 11,828,059 pairs, every row of
+  `gadget_search/ns_summary.txt` reproduced (graphs, pairs, pairs certified by lowering one
+  vertex by 3, pairs left over), and the same 19 pairs left over, the same lines apart from the
+  graph numbers (11 disks up to isomorphism). Run twice, about 50 minutes on 4 to 5 cores each.
+- My C program against an exact expansion of the polynomial in Python on all 237 pairs with at
+  most 10 vertices: the number of nonzero coefficients of each of the three kinds agrees pair
+  by pair.
+- The 19 pairs by exhaustive search, no SAT solver: every system of hub lists up to renaming
+  colours, every proper hub colouring, and a search over which triangle blocks it. All 19 are
+  colourable from every list assignment. The lemma is also checked by brute force over lists.
+- The 19 pairs again by SAT with my own encoding (no symmetry breaking), CaDiCaL 3.1.1 with
+  LRAT proofs, each proof accepted by cake_lpr (`s VERIFIED UNSAT`, 19 of 19; proofs 10 to 442
+  MB, not kept; the CNFs are rebuilt by `planar_non4choosable_check.py cnf`). This answers the
+  record's "not proof-logged" for the statement, with my CNFs rather than hubsat.py's.
+- `hubsat.py` and `tri_lemma.py` re-run: 19 of 19 colourable, exit 0.
+- Item 1: `verify.py` exit 0; controls 2 accepted, 8 rejected. My own check of result.json
+  (triangulation from the triangles alone; for each apex colour the block has no colouring)
+  agrees.
+
+**Near misses of mine.** Mirzakhani's block plus apex gets no certificate from my C program (all
+three kinds of coefficient vanish, as they must), my exhaustive search finds a bad list
+assignment for the block, plain backtracking confirms it has no colouring, and each of its 56
+single-colour changes makes the block colourable. With one colour fewer at one hub, all 72
+variants of the 19 disks become bad, each confirmed by backtracking. K_{2,4} with 2-lists is
+found bad and K_{2,3} good. My CNF for Mirzakhani's block is satisfiable. Planar code with one
+direction of an edge removed, an edge removed, or two neighbours swapped in a rotation is
+refused by my C program, as is minimum-degree-3 input in m4 mode. In result.json, replacing one
+colour of any one non-apex list (62 of 62) is rejected.
+
+**Prior art, 2026-12-23.** alphaXiv search (non-4-choosable planar graph, Mirzakhani,
+precoloured vertex, Combinatorial Nullstellensatz, near-triangulation); web searches "planar
+graph not 4-choosable smallest precolored vertex lists of size 4 Mirzakhani gadget 17 vertices",
+"near-triangulation outer cycle lists size 3 inner lists size 4 not colorable smallest", and
+"Mirzakhani 63 vertices non-4-choosable planar graph smaller / improved / lower bound" (since
+June 2026); GitHub repository and code search. Nothing on precoloured-vertex bounds or on a
+graph below 63. Opened: Martin, arXiv:1709.07540v3 (the construction: apex with list {1,2,3,4},
+a 42-gon, blocks on 12 consecutive vertices overlapping in two). Not read: Mirzakhani's 1996
+paper (not online) and the full text of Kirchweger, Peitl, Seka, Szeider, "Graph Choosability
+via SAT: Beyond the Nullstellensatz", AAAI 2026 (the publisher's page refuses automated access;
+abstract only: a 27-vertex planar graph that is 4-choosable but not provably so by the
+Nullstellensatz). So "new" here means only that these searches found no earlier source.
+
+**Not checked.** Items 2 and 3 on their own, and the 17-vertex statements of item 2. plantri's
+completeness beyond its counts. ns_disk.c was read, not re-run. Nothing here is run in CI
+except verify.py, its controls and the two small tri_gadget controls.
+
+**Reviewer's own statements, which need a check by a different model:** the theorem and its
+consequence as worded above, and the two programs in `docs/review-d`.
 
 ## Dead ends
 
