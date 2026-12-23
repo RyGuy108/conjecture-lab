@@ -49,7 +49,7 @@ No Lean challenge.
   They give S(2,2,2,c) for 5 <= c <= 17 (137, 175, 203, ...), S(2,2,3,c) for 3 <= c <= 14 (101,
   143, 155, ...), S(2,2,4,c), S(2,2,5,c), S(2,2,6,6), S(2,2,6,7) and some lower bounds. Their
   S(2,3,b,c) rows did not extract from the PDF, so our 135 for (3,4,4,4) is not yet matched.
-  Every value in this problem therefore reproduces theirs. Pointed out by another account-B
+  Every other value in this problem reproduces theirs. Pointed out by another account-B
   scouting session; our original searches below missed this conference abstract.
 - **Sources (all opened 2026-12-17):**
   - T. Ahmed, D. Schaal, "On generalized Schur numbers", preprint (no venue stated in the PDF),
@@ -68,7 +68,7 @@ No Lean challenge.
   4-colour value. We found no off-diagonal 4-colour value beyond (3,3,3,4) and (3,3,3,5).
 - **Verdict (revised 2026-12-17):** reproduction; see the prior art above. Original verdict: open. Every off-diagonal case other than (3,3,3,4) and (3,3,3,5) has, as far as
   these searches show, no published value or computed bound better than the general formula.
-  This problem adds explicit lower bounds (new) and SAT evidence for exact values; the
+  This problem adds explicit colourings and refutations with stored, checked proofs; the
   (3,3,3,4) and (3,3,3,5) runs are reproductions of Ahmed-Schaal.
 
 ## Target screen

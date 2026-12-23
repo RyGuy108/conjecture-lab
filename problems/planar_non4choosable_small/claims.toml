@@ -1,0 +1,29 @@
+# What this problem establishes; format in README.md. Nothing below 63 is claimed. NOT claimed: the
+# palette-model and dissection searches (items 2 and 3 of RESULT.md), including that Mirzakhani's block
+# is the only 17-vertex gadget and its pattern unique, which the reviewer did not repeat.
+
+[[claim]]
+id = "planar_non4choosable_upper"
+quantity = "min order of a planar graph that is not 4-choosable"
+kind = "upper"
+value = "63"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/n" }
+novelty = "none"
+previous_best = "<= 63"
+previous_best_source = "Mirzakhani 1996 (not opened), as described in D. Martin, arXiv:1709.07540v3 (opened 2026-12-18)"
+
+[[claim]]
+id = "precoloured_vertex_order_lower"
+quantity = "min order of a planar graph with no proper colouring from some lists of size 1 at one vertex and 4 at every other"
+kind = "lower"
+value = "18"
+method = "written-proof"
+check = "off-ci"
+rests_on = "a proof with a large computation: reduction to (triangulation, apex) pairs, proved in RESULT.md (Review); Alon's Combinatorial Nullstellensatz (cited); completeness of plantri (cited); computations on 11,828,059 pairs run outside CI by gadget_search/ns_disk.c and hubsat.py and redone by account D with docs/review-d (RESULT.md, Review); the proofs are not stored"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published value for this quantity"

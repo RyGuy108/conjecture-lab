@@ -142,6 +142,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"verify.py: OK {name} (good colouring of K_{{{w['m']},{w['n']}}}; "
               f"K_{{{u['m']},{val}}} forced per unsat.json)")
     print(f"verify.py: {len(ws)} witnesses, {len(vs)} values checked")
+    for w in ws:
+        print(f"CLAIM: BR_{w['m']}(K_{{{w['s']},{w['s']}}},K_{{{w['t']},{w['t']}}}) >= {w['n'] + 1}")
+    for v in vs:
+        print(f"CLAIM: BR_{v['m']}(K_{{{v['s']},{v['s']}}},K_{{{v['t']},{v['t']}}}) >= {v['value']}")
     return 0
 
 

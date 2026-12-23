@@ -13,16 +13,16 @@ the pair into the exact value. Every UNSAT half has a text LRAT proof accepted b
 `lrat-check` (an established checker; `drat_trim_lrat_check.log`) on the CNF that
 verify_unsat.py rebuilds, so every upper bound below is proved by an independently checked
 certificate (AGENTS.md), given the encoding argument in verify_unsat.py's docstring. The
-results are not yet reviewed.
+results were reviewed on 2026-12-22 (see Review).
 
 | pair | m | value | status |
 | --- | --- | --- | --- |
-| K_{3,3}, K_{3,3} | 9, 10, 11, 12 | **23** | new as far as the sources read show (published: 17 <= BR_10 <= 23, conjecture BR_9 = BR_10) |
-| K_{3,3}, K_{3,3} | 13, 14, 15, 16 | **17** | new as far as the sources read show |
-| K_{2,2}, K_{5,5} | 9 | **25** | new as far as the sources read show |
-| K_{2,2}, K_{5,5} | 10 | 21 <= BR_10 <= 22 | new bounds (K_{10,21} undecided in 300 s) |
-| K_{3,3}, K_{4,4} | 6 | **86** | new as far as found; elementary (see below) |
-| K_{3,3}, K_{4,4} | 7 | **74** | new as far as found |
+| K_{3,3}, K_{3,3} | 9, 10, 11, 12 | **23** | known: Harary-Harborth-Mengersen 1981, Theorem 6 (see Review) |
+| K_{3,3}, K_{3,3} | 13, 14, 15, 16 | **17** | known: Harary-Harborth-Mengersen 1981, Theorem 6 (see Review) |
+| K_{2,2}, K_{5,5} | 9 | **25** | no earlier source found |
+| K_{2,2}, K_{5,5} | 10 | 21 <= BR_10 <= 22 | bounds; no earlier source found (K_{10,21} undecided in 300 s) |
+| K_{3,3}, K_{4,4} | 6 | **86** | elementary (see below); not found printed |
+| K_{3,3}, K_{4,4} | 7 | **74** | no earlier source found |
 | K_{3,3}, K_{4,4} | 8 | 52 <= BR_8 <= 57 | bounds; no earlier source found (51 and 60 from the SAT runs; 52 and 57 from the review of 2026-12-22, recorded in bounds.json) |
 | K_{2,2}, K_{3,3} | 4; 5, 6; 7, 8 | 15; 12; 9 | reproduction (Bi-Chartrand-Zhang 2018) |
 | K_{3,3}, K_{3,3} | 5, 6; 7, 8 | 41; 29 | reproduction (Bi-Chartrand-Zhang 2019) |
@@ -37,7 +37,7 @@ convention used here (least n, no n >= m condition) BR_m(K_{3,3}, K_{3,3}) = 13 
 17 <= m <= 22; under the Bi-Chartrand-Zhang convention those values are m itself. This is a
 corollary, not tabulated in result.json.
 
-"New" is relative to the sources in STATEMENT.md; one source that may contain values of this
+"No earlier source found" is relative to the searches in STATEMENT.md and the Review; one source that may contain values of this
 kind, Yang-Wu-Deng 2020 ("55 new exact values" of s-bipartite Ramsey numbers by ILP, in
 Chinese), could not be opened, so it is unchecked.
 

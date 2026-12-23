@@ -180,6 +180,10 @@ def main(argv: list[str] | None = None) -> int:
             return fail(msg)
         print(f"verify_unsat.py: OK {e['claim']} ({len(e['cubes'])} cube CNF(s) rebuilt and "
               f"matched; LRAT checked by: {'; '.join(e['lrat_checks'])})")
+    for e in entries:
+        red = e["ordering"] if "ordering" in e else e["red_avoids"]
+        blue = e["ordering"] if "ordering" in e else e["blue_avoids"]
+        print(f"CLAIM: R_ord({red},{blue}) <= {e['n']}")
     return 0
 
 

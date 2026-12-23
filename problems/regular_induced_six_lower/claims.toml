@@ -1,0 +1,60 @@
+# What this problem establishes; format in README.md. No new bound. NOT claimed: N_{>=6} >= 21 (no
+# order-20 graph is recorded); the complements of the 8 witnesses (by closure under complement);
+# the uncertified CaDiCaL answers, the Cayley screens (one program, no second check) and the
+# annealing runs.
+
+[[claim]]
+id = "n6_lower"
+quantity = "N_6"
+kind = "lower"
+value = "28"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/graphs/0/n", plus = 1 } }
+novelty = "none"
+previous_best = ">= 28"
+previous_best_source = "Dyson and McKay, arXiv:2604.08215v1, Theorem 1.2 (opened 2026-12-21)"
+
+[[claim]]
+id = "no_c5c5_in_r6_28"
+kind = "nonexistence"
+statement = "no graph in R_6(28) contains C_5[C_5] as an induced subgraph"
+value = ""
+method = "lrat"
+check = "ci-own-checker"
+verify = "verify.py"
+record = "result.json"
+rests_on = "that each CNF clause holds in every graph of R_6(28) containing the base, argued in the docstring of verify.py and RESULT.md"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published form of this statement"
+
+[[claim]]
+id = "no_c5c5_minus_vertex_in_r6_28"
+kind = "nonexistence"
+statement = "no graph in R_6(28) contains C_5[C_5] minus a vertex as an induced subgraph"
+value = ""
+method = "lrat"
+check = "ci-own-checker"
+verify = "verify.py"
+record = "result.json"
+rests_on = "that each CNF clause holds in every graph of R_6(28) containing the base, argued in the docstring of verify.py and RESULT.md; C_5[C_5] is vertex-transitive, so one deleted vertex covers all (RESULT.md)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published form of this statement"
+
+[[claim]]
+id = "recorded_witnesses_do_not_extend"
+kind = "nonexistence"
+statement = "none of the 8 recorded graphs of R_6(27) is an induced subgraph of a graph in R_6(28)"
+value = ""
+method = "lrat"
+check = "ci-own-checker"
+verify = "verify.py"
+record = "result.json"
+rests_on = "that each CNF clause holds in every graph of R_6(28) containing the base, argued in the docstring of verify.py and RESULT.md"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: Dyson-McKay, arXiv:2604.08215, state that the known order-27 graphs do not extend (no number to compare)"

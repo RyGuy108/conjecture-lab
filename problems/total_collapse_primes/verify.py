@@ -453,6 +453,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     for fam in fams:
         print(f"verify.py: OK {fam['oeis']}: the terms p <= {fam['hi']} are {fam['terms']}")
+    for fam in fams:
+        bound = min(fam["hi"], CERT_BOUND)
+        low = ", ".join(str(t) for t in fam["terms"] if t <= bound)
+        print(f"CLAIM: {fam['oeis']}: the total-collapse primes p <= {bound} are {low} and no others")
     return 0
 
 

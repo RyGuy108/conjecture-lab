@@ -218,6 +218,9 @@ def main(argv: list[str] | None = None) -> int:
             return fail(f"{g.get('name')}: {err}")
         print(f"verify.py: {g.get('name')}: n={g['n']} {g['kind']} OK")
     print(f"verify.py: all {len(graphs)} graphs pass")
+    kinds = {"hypohamiltonian": "hypohamiltonian", "almost": "almost hypohamiltonian"}
+    for kind, n in sorted({(g["kind"], g["n"]) for g in graphs}):
+        print(f"CLAIM: there is a planar {kinds[kind]} graph on {n} vertices")
     return 0
 
 

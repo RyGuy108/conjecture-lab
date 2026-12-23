@@ -101,7 +101,8 @@ Smallest linear r-identifying codes (exhaustive, `linear.c`), as dimension k (2^
     after 713,876 iterations, about 30 s).
 - Linear codes: `gcc -O2 -o linear problems/hypercube_identifying_codes/linear.c` then
   `./linear 11 5 4` (0 identifying of 170,544, 0.25 s), `./linear 11 4 4` (0 of 170,544),
-  `./linear 11 3 5` (0 of 2,324,784, 10 s), `./linear 9 3 4` and `./linear 9 5 4` (150 of
+  `./linear 11 3 5` (0 of 2,324,784, 10 s), `./linear 9 4 3` (0 of 1,716) and `./linear 11 2 6`
+  (0 of 10,424,128, 9 s; these two and `11 5 4` are kept in `linear_searches.json`), `./linear 9 3 4` and `./linear 9 5 4` (150 of
   15,504), `./linear 10 4 4` and `./linear 10 5 4` (175 of 54,264).
 - `search2.c` (round 6) searches over unions of orbits of a chosen subgroup of Aut(Q_n), by
   annealing or by tabu search, with the same cost; `search.py orbit N R K GROUP MODE BUDGET

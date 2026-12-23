@@ -1,0 +1,45 @@
+# What this problem establishes; format in README.md. All three are reproductions of known kinds.
+# Not claimed: every none-found result at 35 and 32 vertices, the graph counts, and that the
+# 31- and 34-vertex graphs are the only ones in the class (one program's runs, not reviewed).
+
+[[claim]]
+id = "hypo34"
+kind = "existence"
+statement = "there is a planar hypohamiltonian graph on 34 vertices"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "a connected 2-cell embedding with V - E + F = 2 lies on the sphere (standard)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md records published examples of this kind and order (Tsai 2025; Durias et al., arXiv:2610.21210, opened 2026-12-20); no number to compare"
+
+[[claim]]
+id = "almost31"
+kind = "existence"
+statement = "there is a planar almost hypohamiltonian graph on 31 vertices"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "a connected 2-cell embedding with V - E + F = 2 lies on the sphere (standard)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md records published examples of this kind and order (Tsai 2025; Durias et al., arXiv:2610.21210, opened 2026-12-20); no number to compare"
+
+[[claim]]
+id = "almost35"
+kind = "existence"
+statement = "there is a planar almost hypohamiltonian graph on 35 vertices"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "a connected 2-cell embedding with V - E + F = 2 lies on the sphere (standard)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md records published examples of this kind and order (Tsai 2025; Durias et al., arXiv:2610.21210, opened 2026-12-20); no number to compare"

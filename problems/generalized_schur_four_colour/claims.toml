@@ -1,0 +1,282 @@
+# What this problem establishes; format in README.md. S(4;a,b,c,d) is the least n with no good
+# 4-colouring (STATEMENT.md). Reproductions; nothing here is claimed as new. Not claimed: an upper
+# bound or exact value for (3,3,4,5), and that any published table was matched for (3,4,4,4).
+
+[[claim]]
+id = "s4_3334_lower"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 3, d = 4 }
+kind = "lower"
+value = "77"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/records/0/lower_bound", a = "/records/0/t/0", b = "/records/0/t/1", c = "/records/0/t/2", d = "/records/0/t/3" }
+novelty = "none"
+previous_best = "= 77"
+previous_best_source = "Ahmed-Schaal, On generalized Schur numbers, preprint (opened 2026-12-17)"
+
+[[claim]]
+id = "s4_3334_upper"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 3, d = 4 }
+kind = "upper"
+value = "77"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = "/runs/0/n", a = "/runs/0/t/0", b = "/runs/0/t/1", c = "/runs/0/t/2", d = "/runs/0/t/3" }
+rests_on = "CNF soundness (value precedence; auxiliary sum encoding for (3,3,3,6) and (3,3,3,7)) proved in the verify_upper.py docstring and RESULT.md"
+novelty = "none"
+previous_best = "= 77"
+previous_best_source = "Ahmed-Schaal, On generalized Schur numbers, preprint (opened 2026-12-17)"
+
+[[claim]]
+id = "s4_3334_exact"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 3, d = 4 }
+kind = "exact"
+value = "77"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s4_3334_lower", "s4_3334_upper"]
+novelty = "none"
+previous_best = "= 77"
+previous_best_source = "Ahmed-Schaal, On generalized Schur numbers, preprint (opened 2026-12-17)"
+
+[[claim]]
+id = "s4_3335_lower"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 3, d = 5 }
+kind = "lower"
+value = "107"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/records/1/lower_bound", a = "/records/1/t/0", b = "/records/1/t/1", c = "/records/1/t/2", d = "/records/1/t/3" }
+novelty = "none"
+previous_best = "= 107"
+previous_best_source = "Ahmed-Schaal, On generalized Schur numbers, preprint (opened 2026-12-17)"
+
+[[claim]]
+id = "s4_3335_upper"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 3, d = 5 }
+kind = "upper"
+value = "107"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = "/runs/1/n", a = "/runs/1/t/0", b = "/runs/1/t/1", c = "/runs/1/t/2", d = "/runs/1/t/3" }
+rests_on = "CNF soundness (value precedence; auxiliary sum encoding for (3,3,3,6) and (3,3,3,7)) proved in the verify_upper.py docstring and RESULT.md"
+novelty = "none"
+previous_best = "= 107"
+previous_best_source = "Ahmed-Schaal, On generalized Schur numbers, preprint (opened 2026-12-17)"
+
+[[claim]]
+id = "s4_3335_exact"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 3, d = 5 }
+kind = "exact"
+value = "107"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s4_3335_lower", "s4_3335_upper"]
+novelty = "none"
+previous_best = "= 107"
+previous_best_source = "Ahmed-Schaal, On generalized Schur numbers, preprint (opened 2026-12-17)"
+
+[[claim]]
+id = "s4_3336_lower"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 3, d = 6 }
+kind = "lower"
+value = "137"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/records/2/lower_bound", a = "/records/2/t/0", b = "/records/2/t/1", c = "/records/2/t/2", d = "/records/2/t/3" }
+novelty = "none"
+previous_best = "= 137"
+previous_best_source = "Ahmed, Boza, Revuelta, Sanz, XIII EAMD 2023, as S(2,a,b,c) (opened 2026-12-17 through a fetch tool summary)"
+
+[[claim]]
+id = "s4_3336_upper"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 3, d = 6 }
+kind = "upper"
+value = "137"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = "/runs/2/n", a = "/runs/2/t/0", b = "/runs/2/t/1", c = "/runs/2/t/2", d = "/runs/2/t/3" }
+rests_on = "CNF soundness (value precedence; auxiliary sum encoding for (3,3,3,6) and (3,3,3,7)) proved in the verify_upper.py docstring and RESULT.md"
+novelty = "none"
+previous_best = "= 137"
+previous_best_source = "Ahmed, Boza, Revuelta, Sanz, XIII EAMD 2023, as S(2,a,b,c) (opened 2026-12-17 through a fetch tool summary)"
+
+[[claim]]
+id = "s4_3336_exact"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 3, d = 6 }
+kind = "exact"
+value = "137"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s4_3336_lower", "s4_3336_upper"]
+novelty = "none"
+previous_best = "= 137"
+previous_best_source = "Ahmed, Boza, Revuelta, Sanz, XIII EAMD 2023, as S(2,a,b,c) (opened 2026-12-17 through a fetch tool summary)"
+
+[[claim]]
+id = "s4_3337_lower"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 3, d = 7 }
+kind = "lower"
+value = "175"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/records/3/lower_bound", a = "/records/3/t/0", b = "/records/3/t/1", c = "/records/3/t/2", d = "/records/3/t/3" }
+novelty = "none"
+previous_best = "= 175"
+previous_best_source = "Ahmed, Boza, Revuelta, Sanz, XIII EAMD 2023, as S(2,a,b,c) (opened 2026-12-17 through a fetch tool summary)"
+
+[[claim]]
+id = "s4_3337_upper"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 3, d = 7 }
+kind = "upper"
+value = "175"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = "/runs/3/n", a = "/runs/3/t/0", b = "/runs/3/t/1", c = "/runs/3/t/2", d = "/runs/3/t/3" }
+rests_on = "CNF soundness (value precedence; auxiliary sum encoding for (3,3,3,6) and (3,3,3,7)) proved in the verify_upper.py docstring and RESULT.md"
+novelty = "none"
+previous_best = "= 175"
+previous_best_source = "Ahmed, Boza, Revuelta, Sanz, XIII EAMD 2023, as S(2,a,b,c) (opened 2026-12-17 through a fetch tool summary)"
+
+[[claim]]
+id = "s4_3337_exact"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 3, d = 7 }
+kind = "exact"
+value = "175"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s4_3337_lower", "s4_3337_upper"]
+novelty = "none"
+previous_best = "= 175"
+previous_best_source = "Ahmed, Boza, Revuelta, Sanz, XIII EAMD 2023, as S(2,a,b,c) (opened 2026-12-17 through a fetch tool summary)"
+
+[[claim]]
+id = "s4_3344_lower"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 4, d = 4 }
+kind = "lower"
+value = "101"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/records/4/lower_bound", a = "/records/4/t/0", b = "/records/4/t/1", c = "/records/4/t/2", d = "/records/4/t/3" }
+novelty = "none"
+previous_best = "= 101"
+previous_best_source = "Ahmed, Boza, Revuelta, Sanz, XIII EAMD 2023, as S(2,a,b,c) (opened 2026-12-17 through a fetch tool summary)"
+
+[[claim]]
+id = "s4_3344_upper"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 4, d = 4 }
+kind = "upper"
+value = "101"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = "/runs/4/n", a = "/runs/4/t/0", b = "/runs/4/t/1", c = "/runs/4/t/2", d = "/runs/4/t/3" }
+rests_on = "CNF soundness (value precedence; auxiliary sum encoding for (3,3,3,6) and (3,3,3,7)) proved in the verify_upper.py docstring and RESULT.md"
+novelty = "none"
+previous_best = "= 101"
+previous_best_source = "Ahmed, Boza, Revuelta, Sanz, XIII EAMD 2023, as S(2,a,b,c) (opened 2026-12-17 through a fetch tool summary)"
+
+[[claim]]
+id = "s4_3344_exact"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 4, d = 4 }
+kind = "exact"
+value = "101"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s4_3344_lower", "s4_3344_upper"]
+novelty = "none"
+previous_best = "= 101"
+previous_best_source = "Ahmed, Boza, Revuelta, Sanz, XIII EAMD 2023, as S(2,a,b,c) (opened 2026-12-17 through a fetch tool summary)"
+
+[[claim]]
+id = "s4_3345_lower"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 3, c = 4, d = 5 }
+kind = "lower"
+value = "143"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/records/5/lower_bound", a = "/records/5/t/0", b = "/records/5/t/1", c = "/records/5/t/2", d = "/records/5/t/3" }
+novelty = "none"
+previous_best = "= 143"
+previous_best_source = "Ahmed, Boza, Revuelta, Sanz, XIII EAMD 2023, as S(2,a,b,c) (opened 2026-12-17 through a fetch tool summary)"
+
+[[claim]]
+id = "s4_3444_lower"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 4, c = 4, d = 4 }
+kind = "lower"
+value = "135"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/records/6/lower_bound", a = "/records/6/t/0", b = "/records/6/t/1", c = "/records/6/t/2", d = "/records/6/t/3" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: the Ahmed-Boza-Revuelta-Sanz row did not extract, so no published value is matched (2026-12-17)"
+
+[[claim]]
+id = "s4_3444_upper"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 4, c = 4, d = 4 }
+kind = "upper"
+value = "135"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = "/runs/5/n", a = "/runs/5/t/0", b = "/runs/5/t/1", c = "/runs/5/t/2", d = "/runs/5/t/3" }
+rests_on = "CNF soundness (value precedence; auxiliary sum encoding for (3,3,3,6) and (3,3,3,7)) proved in the verify_upper.py docstring and RESULT.md"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: the Ahmed-Boza-Revuelta-Sanz row did not extract, so no published value is matched (2026-12-17)"
+
+[[claim]]
+id = "s4_3444_exact"
+quantity = "S(4;a,b,c,d)"
+parameters = { a = 3, b = 4, c = 4, d = 4 }
+kind = "exact"
+value = "135"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s4_3444_lower", "s4_3444_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: the Ahmed-Boza-Revuelta-Sanz row did not extract, so no published value is matched (2026-12-17)"

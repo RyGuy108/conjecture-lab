@@ -96,6 +96,8 @@ def main(argv: list[str] | None = None) -> int:
             return fail(msg)
         print(f"verify.py: OK {e['claim']} (colouring of ordered K_{e['n']}, "
               f"every 4-subset checked)")
+    for e in entries:
+        print(f"CLAIM: R_ord({e['red_avoids']},{e['blue_avoids']}) >= {e['n'] + 1}")
     return 0
 
 

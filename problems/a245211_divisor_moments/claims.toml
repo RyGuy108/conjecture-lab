@@ -1,0 +1,112 @@
+# What this problem establishes; format in README.md. None is claimed as new. Not claimed: the omega = 2
+# range 1000 < tau <= 3000 (one run of search.py), the C checksums above 10^6, and other authors' results.
+
+[[claim]]
+id = "sieve_1e6"
+kind = "range"
+statement = "A245211(n) = n only for n = 21, A245212(n) = sigma(n) only for powers of 2 and A245212(n) = 0 never, for every n up to 1000000"
+value = "1000000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/sieve_N" }
+novelty = "none"
+previous_best = ">= 10000"
+previous_best_source = "OEIS A245211, A245212 b-files (STATEMENT.md; opened 2026-12-13)"
+
+[[claim]]
+id = "q1_1e10"
+kind = "range"
+statement = "A245211(n) = n only for n = 21, for every n up to 10000000000"
+value = "10000000000"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/c_sieve_runs/1/hi" }
+rests_on = "recorded C sieve (search.py), reproduced by the separate sieve docs/review-d/a245211_divisor_moments_sieve.c (RESULT.md, Review); verify.py does not repeat the range above 10^6"
+novelty = "none"
+previous_best = ">= 1000000000"
+previous_best_source = "STATEMENT.md (opened 2026-12-23): umaia1234/agentic-conjectures, exact check of A245211(n) = n to 10^9"
+
+[[claim]]
+id = "q2_1e10"
+kind = "range"
+statement = "A245212(n) = sigma(n) only for powers of 2, for every n up to 10000000000"
+value = "10000000000"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/c_sieve_runs/1/hi" }
+rests_on = "recorded C sieve (search.py), reproduced by the separate sieve docs/review-d/a245211_divisor_moments_sieve.c (RESULT.md, Review); verify.py does not repeat the range above 10^6"
+novelty = "none"
+previous_best = ">= 10000"
+previous_best_source = "OEIS A245212 b-file (STATEMENT.md; opened 2026-12-13); a public check of odd part <= 10^8 is a different range"
+
+[[claim]]
+id = "q3_1e10"
+kind = "range"
+statement = "A245212(n) = 0 never, for every n up to 10000000000"
+value = "10000000000"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/c_sieve_runs/1/hi" }
+rests_on = "recorded C sieve (search.py), reproduced by the separate sieve docs/review-d/a245211_divisor_moments_sieve.c (RESULT.md, Review); verify.py does not repeat the range above 10^6"
+novelty = "none"
+previous_best = ">= 10000000"
+previous_best_source = "OEIS A245212 comment (STATEMENT.md; opened 2026-12-13)"
+
+[[claim]]
+id = "tau31"
+kind = "range"
+statement = "the only fixed point of A245211 with at least two distinct primes is 21, for tau(n) up to 31"
+value = "31"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/tree_max_tau" }
+rests_on = "completeness of the exponent-pattern tree (RESULT.md, Tree, proved); prime powers are never fixed points (Lemma 1, RESULT.md, proved), so this covers every n with tau(n) <= 31"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (opened 2026-12-23): umaia1234/agentic-conjectures, exact check of A245211(n) = n to 10^9 (a range in n, not in tau)"
+
+[[claim]]
+id = "omega2"
+kind = "range"
+statement = "the only fixed point of A245211 with exactly two distinct primes is 21, for tau(n) up to 1000"
+value = "1000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/omega2_max_tau" }
+rests_on = "completeness of the exponent-pattern tree (RESULT.md, Tree, proved)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published bound in tau(n)"
+
+[[claim]]
+id = "lemma1"
+kind = "nonexistence"
+statement = "no n other than 21 with A245211(n) = n is even, divisible by 3, or has some p^e exactly dividing n with p <= e*tau(n/p^e)"
+value = ""
+method = "written-proof"
+check = "off-ci"
+rests_on = "Lemma 1 (RESULT.md, Proofs, proved; re-derived in Review by account D)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: Liu (Zenodo 22882458) and formal-conjectures issue #8382 subsume these lemmas"
+
+[[claim]]
+id = "lemma2"
+kind = "nonexistence"
+statement = "no n = p^a q^b with p < q primes and A245211(n) = n has b > a, or has b = 1 and n other than 21"
+value = ""
+method = "written-proof"
+check = "off-ci"
+rests_on = "Lemma 2, which uses Lemma 1 (RESULT.md, Proofs, proved; re-derived in Review by account D)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: Liu (Zenodo 22882458) and formal-conjectures issue #8382 subsume these lemmas"

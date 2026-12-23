@@ -262,6 +262,15 @@ def main(argv: list[str] | None = None) -> int:
         hi = r["hi"]
     print(f"C sieve record covers 1..{hi} (not recomputed here)")
     print("OK")
+    if q1 == [21] and q2 == [] and q3 == []:
+        print(f"CLAIM: A245211(n) = n only for n = {q1[0]}, A245212(n) = sigma(n) only for powers of 2 "
+              f"and A245212(n) = 0 never, for every n up to {data['sieve_N']}")
+    if [n_of(s) for s in t] == [21]:
+        print(f"CLAIM: the only fixed point of A245211 with at least two distinct primes is {n_of(t[0])}, "
+              f"for tau(n) up to {data['tree_max_tau']}")
+    if [n_of(s) for s in t2] == [21]:
+        print(f"CLAIM: the only fixed point of A245211 with exactly two distinct primes is {n_of(t2[0])}, "
+              f"for tau(n) up to {data['omega2_max_tau']}")
     return 0
 
 

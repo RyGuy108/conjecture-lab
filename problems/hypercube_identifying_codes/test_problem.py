@@ -77,6 +77,14 @@ def test_small_exact_values_have_identifying_codes() -> None:
 
 
 @needs_gcc
+def test_recorded_linear_searches_repeat() -> None:
+    searches = json.loads((HERE / "linear_searches.json").read_text())["searches"]
+    small = [s for s in searches if s["tried"] < 10**6]  # the [11,6] search takes 9 s
+    assert len(searches) == 3 and len(small) == 2
+    for s in small:
+        assert search.linear(s["n"], s["r"], s["k"])[:2] == (s["tried"], s["identifying"]) == (s["tried"], 0)
+
+
 def test_linear_search_finds_16_word_codes_for_n9_and_none_for_n11() -> None:
     tried, found, first = search.linear(9, 5, 4)
     assert found == 150 and first is not None and len(first) == 16

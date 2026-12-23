@@ -237,17 +237,27 @@ def check_file(path):
         assert v - 1 == 1 or (fam, params, v - 1) in lowers, f"no witness for {fam} {params} > {v - 1}"
         assert (fam, params, v) in uppers, f"no refutation for {fam} {params} <= {v}"
         print(f"{path.name}: {fam}{list(params)} = {v}")
+    return data
 
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
     paths = [Path(args[0])] if args else RECORDS
     try:
+        checked = []
         for p in paths:
-            check_file(p)
+            checked.append(check_file(p))
     except (AssertionError, KeyError, TypeError, ValueError, IndexError) as e:
         print(f"verify.py: FAILED: {e}", file=sys.stderr)
         return 1
+    names = {"gr3_12": "gr^3_{1,2}(K3,K3,K3;", "gr4_12": "gr^4_{1,2}(K3x4;", "gr4_13": "gr^4_{1,3}(K3x4;"}
+    for data in checked:
+        for run in data["runs"]:
+            if run["kind"] == "cited":
+                continue  # a cited bound is not checked here
+            cell = names[run["family"]] + ",".join(f"K_{q}" for q in run["params"]) + ")"
+            bound = f">= {run['n'] + 1}" if run["kind"] == "lower" else f"<= {run['n']}"
+            print(f"CLAIM: {cell} {bound}")
     return 0
 
 

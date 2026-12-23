@@ -11,7 +11,7 @@ proof, or a cited published result (marked *). All 361 refutations were accepted
 established checker), after their CNF and proof SHA-256 were matched to the records
 (`drat_trim_lrat.json`), so these upper bounds are certified by independently checked
 certificates (AGENTS.md); they were also accepted earlier by this folder's own
-`check_lrat.py`. New computations, not reproductions, except where a cited value is reached.
+`check_lrat.py`. Some of these cells were known before (see Review).
 
 **Three colours: the complete table.** G3(i, j, k) for 2 ≤ i ≤ j ≤ k ≤ 6 (35 cells, all with
 witness and LRAT refutation); by symmetry and saturation (STATEMENT.md facts 1, 3) this is
@@ -80,7 +80,7 @@ range 13..26 for the K5 diagonal is closed at 17: the lower bound is the blow-up
 (checked by verify.py); the upper bound is published (gr^2_4(K5) = 17, Li-Broersma-Wang 2022,
 as cited in arXiv:2611.40188: every Gallai 4-colouring of K17 already has a 2-coloured K5), and
 it also follows from the short argument below. The 26-cells reach gr_4(K3) = 26 (Chung-Graham),
-so only their lower bounds are new; the witnesses are DP blow-ups.
+and they are read off its extremal colouring (see Review); the witnesses are DP blow-ups.
 
 **Four colours, (1,3).** All 70 cells with q0..q3 in {3, …, 7} (witness + LRAT), and the
 diagonal:

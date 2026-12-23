@@ -1,0 +1,115 @@
+# What this problem establishes; format in README.md. verify.py covers in full only p <= 100000: above
+# that it samples orbit certificates and accepts some false ones (RESULT.md, Review), so the complete
+# lists are off-ci. Equality with the OEIS data and the absence of new terms are not checked by a script.
+
+[[claim]]
+id = "a401667_to_1e5"
+kind = "nonexistence"
+statement = "A401667: the total-collapse primes p <= 100000 are 5, 7, 13, 19, 31, 47, 59, 73, 151, 331, 401 and no others"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "reduction: a cycle outside the invariant target excludes p (STATEMENT.md, proved); the basin argument from root counts for A400024 and A400025 lemma codes (RESULT.md, lemmas, proved)"
+novelty = "none"
+previous_best = ">= 1000000"
+previous_best_source = "OEIS entry of the family: completeness established to 10^6 (STATEMENT.md; opened 2026-12-21, rechecked 2026-12-23)"
+
+[[claim]]
+id = "a401667_complete"
+kind = "range"
+statement = "A401667: the total-collapse primes are exactly 5, 7, 13, 19, 31, 47, 59, 73, 151, 331, 401, 1943069, 83584483, checked for every prime up to 100000000"
+value = "100000000"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/families/0/hi" }
+rests_on = "the C scan tc.c; every recorded certificate re-checked by docs/review-d/total_collapse_primes_check.c (RESULT.md, Review; that program has no second-model review); reduction: a cycle outside the invariant target excludes p (STATEMENT.md, proved); the basin argument from root counts for A400024 and A400025 lemma codes (RESULT.md, lemmas, proved)"
+novelty = "none"
+previous_best = ">= 1000000"
+previous_best_source = "OEIS entry of the family: completeness established to 10^6 (STATEMENT.md; opened 2026-12-21, rechecked 2026-12-23)"
+
+[[claim]]
+id = "a400024_to_1e5"
+kind = "nonexistence"
+statement = "A400024: the total-collapse primes p <= 100000 are 3, 5, 13, 17, 23, 47, 71, 89, 193, 313, 863, 1103, 1777 and no others"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "reduction: a cycle outside the invariant target excludes p (STATEMENT.md, proved); the basin argument from root counts for A400024 and A400025 lemma codes (RESULT.md, lemmas, proved)"
+novelty = "none"
+previous_best = ">= 1000000"
+previous_best_source = "OEIS entry of the family: completeness established to 10^6 (STATEMENT.md; opened 2026-12-21, rechecked 2026-12-23)"
+
+[[claim]]
+id = "a400024_complete"
+kind = "range"
+statement = "A400024: the total-collapse primes are exactly 3, 5, 13, 17, 23, 47, 71, 89, 193, 313, 863, 1103, 1777, 107183, 84814153, checked for every prime up to 100000000"
+value = "100000000"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/families/1/hi" }
+rests_on = "the C scan tc.c; every recorded certificate re-checked by docs/review-d/total_collapse_primes_check.c (RESULT.md, Review; that program has no second-model review); reduction: a cycle outside the invariant target excludes p (STATEMENT.md, proved); the basin argument from root counts for A400024 and A400025 lemma codes (RESULT.md, lemmas, proved)"
+novelty = "none"
+previous_best = ">= 1000000"
+previous_best_source = "OEIS entry of the family: completeness established to 10^6 (STATEMENT.md; opened 2026-12-21, rechecked 2026-12-23)"
+
+[[claim]]
+id = "a400025_to_1e5"
+kind = "nonexistence"
+statement = "A400025: the total-collapse primes p <= 100000 are 2, 11, 73, 1297, 6733, 7393 and no others"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "reduction: a cycle outside the invariant target excludes p (STATEMENT.md, proved); the basin argument from root counts for A400024 and A400025 lemma codes (RESULT.md, lemmas, proved)"
+novelty = "none"
+previous_best = ">= 1000000"
+previous_best_source = "OEIS entry of the family: completeness established to 10^6 (STATEMENT.md; opened 2026-12-21, rechecked 2026-12-23)"
+
+[[claim]]
+id = "a400025_complete"
+kind = "range"
+statement = "A400025: the total-collapse primes are exactly 2, 11, 73, 1297, 6733, 7393, 658871, 1295447, checked for every prime up to 100000000"
+value = "100000000"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/families/2/hi" }
+rests_on = "the C scan tc.c; every recorded certificate re-checked by docs/review-d/total_collapse_primes_check.c (RESULT.md, Review; that program has no second-model review); reduction: a cycle outside the invariant target excludes p (STATEMENT.md, proved); the basin argument from root counts for A400024 and A400025 lemma codes (RESULT.md, lemmas, proved)"
+novelty = "none"
+previous_best = ">= 1000000"
+previous_best_source = "OEIS entry of the family: completeness established to 10^6 (STATEMENT.md; opened 2026-12-21, rechecked 2026-12-23)"
+
+[[claim]]
+id = "a402158_to_1e5"
+kind = "nonexistence"
+statement = "A402158: the total-collapse primes p <= 100000 are 3, 7, 17, 233, 1373, 1531, 5861, 27427, 52937 and no others"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "reduction: a cycle outside the invariant target excludes p (STATEMENT.md, proved); the basin argument from root counts for A400024 and A400025 lemma codes (RESULT.md, lemmas, proved)"
+novelty = "none"
+previous_best = ">= 1000000"
+previous_best_source = "OEIS entry of the family: completeness established to 10^6 (STATEMENT.md; opened 2026-12-21, rechecked 2026-12-23)"
+
+[[claim]]
+id = "a402158_complete"
+kind = "range"
+statement = "A402158: the total-collapse primes are exactly 3, 7, 17, 233, 1373, 1531, 5861, 27427, 52937, 125287, checked for every prime up to 50000000"
+value = "50000000"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/families/3/hi" }
+rests_on = "the C scan tc.c; every recorded certificate re-checked by docs/review-d/total_collapse_primes_check.c (RESULT.md, Review; that program has no second-model review); reduction: a cycle outside the invariant target excludes p (STATEMENT.md, proved); the basin argument from root counts for A400024 and A400025 lemma codes (RESULT.md, lemmas, proved)"
+novelty = "none"
+previous_best = ">= 1000000"
+previous_best_source = "OEIS entry of the family: completeness established to 10^6 (STATEMENT.md; opened 2026-12-21, rechecked 2026-12-23)"

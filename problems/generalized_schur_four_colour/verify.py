@@ -84,6 +84,8 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"S(4; {','.join(map(str, rec['t']))}) >= {rec['lower_bound']}: "
               f"colouring of [1, {rec['n']}] checked")
+    for rec in recs:
+        print(f"CLAIM: S(4;{','.join(map(str, rec['t']))}) >= {rec['lower_bound']}")
     return 0
 
 

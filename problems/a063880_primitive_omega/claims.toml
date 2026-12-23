@@ -1,0 +1,113 @@
+# What this problem establishes; format in README.md. verify.py repeats only the small classes (claims
+# *_rerun); it does not read other_runs or data/, and checks large_runs for shape only.
+# Not claimed: the 2-adic lemma check below 200000, and the two-prime case for every v_2.
+
+[[claim]]
+id = "k2_rerun"
+kind = "nonexistence"
+statement = "there is no powerful n other than 108 with exactly 2 distinct primes and sigma(n) = 2 usigma(n) that is odd or has 2 <= v_2(n) <= 40"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "completeness of the branch and bound (RESULT.md, Pruning argument F1-F3 and B1-B6, proved; verify.py checks the facts on a grid only)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23)"
+
+[[claim]]
+id = "k3_rerun"
+kind = "nonexistence"
+statement = "there is no powerful n with exactly 3 distinct primes and sigma(n) = 2 usigma(n) that is odd or has 2 <= v_2(n) <= 18"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "completeness of the branch and bound (RESULT.md, Pruning argument F1-F3 and B1-B6, proved; verify.py checks the facts on a grid only)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23)"
+
+[[claim]]
+id = "k4_rerun"
+kind = "nonexistence"
+statement = "there is no powerful n with exactly 4 distinct primes and sigma(n) = 2 usigma(n) that is odd or has 2 <= v_2(n) <= 9"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "completeness of the branch and bound (RESULT.md, Pruning argument F1-F3 and B1-B6, proved; verify.py checks the facts on a grid only)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23)"
+
+[[claim]]
+id = "k2_range"
+kind = "range"
+statement = "there is no powerful n other than 108 with exactly 2 distinct primes and sigma(n) = 2 usigma(n) that is odd or has 2 <= v_2(n) <= 60"
+value = "60"
+method = "exhaustive"
+check = "off-ci"
+record = "data/k2_odd_a2-60.json"
+bind = { value = "/two_exponents/58" }
+rests_on = "recorded runs not repeated by verify.py; every class re-run by docs/review-d/a063880_primitive_omega_check.py and .c (RESULT.md, Review); completeness of the branch and bound (RESULT.md, Pruning argument F1-F3 and B1-B6, proved; verify.py checks the facts on a grid only)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23)"
+
+[[claim]]
+id = "k3_range"
+kind = "range"
+statement = "there is no powerful n with exactly 3 distinct primes and sigma(n) = 2 usigma(n) that is odd or has 2 <= v_2(n) <= 22"
+value = "22"
+method = "exhaustive"
+check = "off-ci"
+record = "data/k3_odd_a2-22.json"
+bind = { value = "/two_exponents/20" }
+rests_on = "recorded runs not repeated by verify.py; every class re-run by docs/review-d/a063880_primitive_omega_check.py and .c (RESULT.md, Review); completeness of the branch and bound (RESULT.md, Pruning argument F1-F3 and B1-B6, proved; verify.py checks the facts on a grid only)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23)"
+
+[[claim]]
+id = "k4_range"
+kind = "range"
+statement = "there is no powerful n with exactly 4 distinct primes and sigma(n) = 2 usigma(n) that is odd or has 2 <= v_2(n) <= 16"
+value = "16"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/claim/k4_two_exponent_max" }
+rests_on = "recorded runs not repeated by verify.py; v_2 = 15, 16 by the port search_fast.c; every class re-run by docs/review-d/a063880_primitive_omega_check.py and .c (RESULT.md, Review); completeness of the branch and bound (RESULT.md, Pruning argument F1-F3 and B1-B6, proved; verify.py checks the facts on a grid only)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23)"
+
+[[claim]]
+id = "k5_range"
+kind = "range"
+statement = "there is no powerful n with exactly 5 distinct primes and sigma(n) = 2 usigma(n) that is odd or has 2 <= v_2(n) <= 7"
+value = "7"
+method = "exhaustive"
+check = "off-ci"
+record = "data/k5_a7.json"
+bind = { value = "/two_exponents/0" }
+rests_on = "recorded runs not repeated by verify.py; v_2 = 7 by the port search_fast.c; every class re-run by docs/review-d/a063880_primitive_omega_check.py and .c (RESULT.md, Review); completeness of the branch and bound (RESULT.md, Pruning argument F1-F3 and B1-B6, proved; verify.py checks the facts on a grid only)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23)"
+
+[[claim]]
+id = "k4_size"
+kind = "nonexistence"
+statement = "no primitive term of A063880 other than 108 with exactly 4 distinct primes is below 5.8*10^34"
+value = ""
+method = "written-proof"
+check = "off-ci"
+rests_on = "claim k4_range (so v_2 >= 17); primitive terms are the powerful ones (RESULT.md, Pruning argument, proved); the size bound on the odd primes (RESULT.md, Outcome and Review, proved)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md records only Eldar's bound: no other primitive term below 10^18 (opened 2026-12-21)"

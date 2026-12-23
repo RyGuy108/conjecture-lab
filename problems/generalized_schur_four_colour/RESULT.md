@@ -6,8 +6,8 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 **Update 2026-12-17: these are reproductions, not new values.** Ahmed, Boza, Revuelta and Sanz
 (XIII EAMD, July 2023; STATEMENT.md, Literature check) already give 137, 175, 101 and 143 for
-(3,3,3,6), (3,3,3,7), (3,3,4,4) and (3,3,4,5); their (3,4,4,4) row did not extract. Read the
-"new" labels in the table below as "independent reproduction".
+(3,3,3,6), (3,3,3,7), (3,3,4,4) and (3,3,4,5); their (3,4,4,4) row did not extract, so
+135 is neither matched nor claimed as new.
 
 Partial. Convention: S(4; t) is the **least** n with no good 4-colouring of [1, n] (STATEMENT.md),
 so a good colouring of [1, m] gives S(4; t) >= m + 1.
@@ -16,21 +16,19 @@ so a good colouring of [1, m] gives S(4; t) >= m + 1.
 | --- | --- | --- | --- |
 | (3,3,3,4) | >= 77 | <= 77, SAT + LRAT | 77, reproduces Ahmed-Schaal |
 | (3,3,3,5) | >= 107 | <= 107, SAT + LRAT | 107, reproduces Ahmed-Schaal |
-| (3,3,3,6) | >= 137 | <= 137, SAT + LRAT | 137 (new; upper bound computational evidence; formula: 83) |
-| (3,3,3,7) | >= 175 | <= 175, SAT + LRAT | 175 (new; upper bound computational evidence; formula: 97) |
-| (3,3,4,4) | >= 101 | <= 101, SAT + LRAT | 101 (new; upper bound computational evidence; formula: 75) |
-| (3,3,4,5) | >= 143 | none | new lower bound (formula: 94) |
-| (3,4,4,4) | >= 135 | <= 135, SAT + LRAT | 135 (new; upper bound computational evidence; formula: 107) |
+| (3,3,3,6) | >= 137 | <= 137, SAT + LRAT | 137, reproduces Ahmed et al. 2023 (formula: 83) |
+| (3,3,3,7) | >= 175 | <= 175, SAT + LRAT | 175, reproduces Ahmed et al. 2023 (formula: 97) |
+| (3,3,4,4) | >= 101 | <= 101, SAT + LRAT | 101, reproduces Ahmed et al. 2023 (formula: 75) |
+| (3,3,4,5) | >= 143 | none | reproduces the lower half of Ahmed et al. 2023 (143; formula: 94) |
+| (3,4,4,4) | >= 135 | <= 135, SAT + LRAT | 135, matched to no published value (formula: 107) |
 
 - **Lower bounds** are by construction: explicit good colourings found by SAT, re-checked
-  exactly by `verify.py`. They are new as far as the searches in STATEMENT.md show: the only
-  published bound for these cases is the general formula of Ahmed-Schaal Thm 2.11.
+  exactly by `verify.py`. The formula in the table is the general bound of Ahmed-Schaal Thm 2.11.
 - **Upper bounds** (77, 107, 137, 175, 101 and 135 so far): CaDiCaL 1.9.5 refutes the CNF at n with an LRAT
   proof, and `lrat_check.c` (this repo's own LRAT checker, copied from
-  problems/rado_three_colour_b11) accepts the proof. drat-trim and cake_lpr are not installed on
-  the machine used, so by AGENTS.md these upper bounds are **computational evidence**, not
-  proof. 77 and 107 reproduce Ahmed-Schaal's values (also SAT-based); S(4;3,3,3,6) = 137, S(4;3,3,3,7) = 175,
-  S(4;3,3,4,4) = 101 and S(4;3,4,4,4) = 135 are new (with the same status). The (3,3,3,6)
+  problems/rado_three_colour_b11) accepts the proof. Since then
+  cake_lpr checks the 6 stored proofs in CI, and drat-trim's lrat-check accepted regenerated ones
+  off-CI on 2026-12-22. 77 and 107 reproduce Ahmed-Schaal's values (also SAT-based). The (3,3,3,6)
   and (3,3,3,7) refutations use the auxiliary encoding for the long colour (`--aux 6`, layout and soundness argument in the
   verify_upper.py docstring); `verify_upper.py` rebuilds that layout too. `verify_upper.py` rebuilds each
   refuted CNF with independent code and checks its SHA-256 against the record.

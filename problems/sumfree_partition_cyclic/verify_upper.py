@@ -154,6 +154,8 @@ def main(argv: list[str] | None = None) -> int:
     if failures:
         return 1
     print(f"verify_upper: OK: {len(runs)} refuted CNFs rebuilt and matched ({path.name})")
+    for run in runs:
+        print(f"CLAIM: S_{run['k']}({run['n']}) <= {run['m'] - 1}")
     return 0
 
 
