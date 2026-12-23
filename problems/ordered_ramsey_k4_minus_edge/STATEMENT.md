@@ -47,20 +47,25 @@ No Lean challenge.
     the (1-3, 1-4) entry 14. Every entry of the table agrees with the values certified here.)
   - Brosch, Lidický, Miyasaki, Puges, arXiv:2511.04364 v1 (6 Nov 2025). Abstract: they
     determine R_ord(G) "for all graphs G on up to four vertices except K_4^-". Table 6, row
-    K_4^-: 12, [14, 17], [15, 16], [13, 14] (lower bounds from [8] and Overman et al., upper
-    bounds from ordered flag algebras). So they treat three of the four classes as open.
+    K_4^-: 12, [14, 17], [15, 16], [13, 14] with, in Section 4.3: "The lower bounds shown here
+    are the known exact Ramsey numbers, proven in [8] and [48]" ([48] is Overman et al., [8] is
+    Balko, Cibulka, Král, Kynčl 2015, not opened here); the upper ends are their flag-algebra
+    bounds. So they treat 12, 14, 15, 13 as known. (Corrected 2026-12-23 in review: this entry
+    used to say they treat three classes as open.)
   - Bašić, Damnjanović, Stevanović, Stošić, arXiv:2604.16188 (Apr 2026) and Kucheriya, Petr,
     Yan, arXiv:2611.08375 (Nov 2026): SAT and proofs for paths, cycles, stars, cliques,
     nested matchings; nothing on K_4^-.
 - **What is known:** Overman et al. printed all 21 values (diagonal and off-diagonal) from
-  uncertified Minisat runs. Brosch et al., a year later, list three diagonal classes as open
-  intervals: D13/D24 in [14, 17], D14 in [15, 16], D23 in [13, 14].
+  uncertified Minisat runs. Brosch et al., a year later, cite those diagonal
+  values as known and report flag-algebra upper bounds that do not reach three of them: 17 for
+  D13/D24, 16 for D14, 14 for D23.
 - **Verdict:** settled in print without certificates. This problem is a certified
   reproduction: explicit colourings for every lower bound and LRAT-checked refutations for
   every upper bound, for all six diagonal values and all fifteen off-diagonal pairs (nine up
-  to reflection). Every value agrees with Overman et al.'s Table 1. What is new is only the
-  certificates; they also close the three open K_4^- cells of arXiv:2511.04364 Table 6 at the
-  values Overman et al. printed.
+  to reflection). Every value agrees with Overman et al.'s Table 1. arXiv:2511.04364
+  already cites the diagonal values as known. What this record adds is the certificates. None
+  were found in the searches listed here; MathSciNet, zbMATH and Google Scholar were not
+  searched, and Balko et al. 2015 was not opened.
 
 ### Literature recheck 2026-12-22
 
@@ -77,8 +82,11 @@ cjnott1999/ordered-ramsey, marismmm/Ordered-Ramsey-numbers-utility; none names K
 diamond in its description); web searches for `"ordered Ramsey" diamond "K_4^-"` and for works
 citing Overman et al. (nothing beyond the sources above). Repository contents outside this
 repo were not opened. No source gives certified values, and none gives a value that differs
-from the ones here (after the 2026-12-23 correction above, none at all). Not reviewed by a
-second model.
+from the ones here (after the 2026-12-23 correction above, none at all).
+
+Added in review, 2026-12-23: OpenAlex lists of works citing Overman et al. (2) and Brosch et al.
+(4), and one alphaXiv search ("ordered Ramsey number, K_4 minus an edge, diamond, SAT"): nothing
+on ordered K_4^-.
 
 ## Target screen
 
@@ -90,6 +98,9 @@ second model.
   refutations (verify_unsat.py plus two independent LRAT checkers); partial: any single cell.
 - **First attack:** direct CNF (one variable per edge, two clauses per 4-subset, colour-swap
   unit) with CaDiCaL; cube-and-conquer on a few edges if a case is slow.
+- **Correction (2026-12-23, review):** "left open" and "inconsistent prior record" above were
+  this record's own misreadings. Overman et al. printed the values and Brosch et al. cite them as
+  known; the target is a certification of known values.
 
 ## Plan
 
