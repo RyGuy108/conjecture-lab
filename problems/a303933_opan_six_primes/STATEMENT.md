@@ -102,6 +102,24 @@ No Lean challenge: this is a finite count, checked by programs.
   restricted six-prime classes; a full a(6) only if the computation finishes with a
   termination argument.
 
+### Recheck by account D, 2026-12-23
+
+Opened (saved copies; read by the reviewer on 2026-12-23): V. Diciunas, "On the number of odd
+primitive abundant numbers with five and six distinct prime factors", abstract, Vilnius Conference
+in Combinatorics and Number Theory 2017, abstract book pp. 11-12, Internet Archive copy
+http://web.archive.org/web/20241109230252/http://mjcnt.phystech.edu/conference/vilnius/Vilnius2017.pdf :
+"we prove that opa(5) = 3,913,172 ... Up to now more than 50 trillions of such numbers were found,
+so opa(6) > 5 * 10^13." This replaces "not opened" for that source; his slides were not obtained.
+J. Liddy's LaTeX source (public GitHub; `intro.tex`, `lexalg.tex`): the value 59687996404445, the
+example with 3^38, and "THIS PROOF NEEDS WORK" in the correctness proof. OEIS A303933 (the comment
+"possibly ..., at present unverified"). Opened by the helper: Amato, Hasler, Melfi, Parton,
+arXiv:1802.07178v2 and J. Number Theory 201 (2019); OEIS A006038. Not opened: Dickson 1913; Hagis
+1980; Chein 1979. Not searched: MathSciNet, zbMATH, Google Scholar.
+
+What is known now: a(6) > 5*10^13 (Diciunas 2017, published abstract); a(6) = 59687996404445
+announced and unverified (Liddy 2018). Verdict: open; this record's bound is above the published
+one, and whether it exceeds what Diciunas reached is unknown.
+
 ## Target screen
 
 - **Why this target:** a "hard, more" OEIS term with a single unverified value; an

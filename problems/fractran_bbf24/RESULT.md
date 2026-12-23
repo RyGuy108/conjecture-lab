@@ -135,7 +135,87 @@ What was found (evidence, not a decision):
 
 ## Review
 
-None. The macro lemma (status `partial`) is awaiting a separate review.
+### Review by account D, 2026-12-23
+
+Reviewer: account D, model `claude-fable-5-2`. Commit reviewed: 78ab5cb43e4c464701bc0bb4132a22dbff047638
+(this folder is the same on main at c75a3d3). Written by another account; the author's model is not
+recorded in this folder. No receipt: the status stays `partial`.
+
+Who did what. A helper session of the same model re-ran the repository's checks, wrote the separate
+checker in `docs/review-d/` and drafted findings. The lead reviewer re-derived every lemma below by
+hand, ran short programs of their own (not in the repository), fed the verify script near misses of
+their own, opened the sources marked "read by the reviewer", and decided the verdict. Runs are marked
+"helper" or "reviewer".
+
+**Verdict: HOLDS WITH CORRECTIONS.** The macro lemma holds for all (n, e). The correction: the macro
+rules were already on the bbchallenge wiki, which the literature record missed.
+
+Re-derived (reviewer), on exponent vectors (a, b, c, d, e) of (2, 3, 5, 7, 11).
+- Loop induction (the step left in prose): if at every iteration j < K and every position i the
+  guard of the i-th rule holds and the guards of all earlier rules fail, the run repeats the block K
+  times and ends at v + K D. Two nested inductions on j and i; nothing hidden.
+- One end is enough: every register is affine in j, so a bound that holds at j = 0 and j = K - 1
+  holds between. This is what `run_trace` relies on when it checks both ends.
+- The two blocks, by hand: (9/2, 14/15, 14/15) at (a, 0, c, d, e) with a >= 1, c >= 2 gives
+  (a+1, 0, c-2, d+2, e); (9/2, 1/66, 1/66) at (a, 0, 0, d, e) with a >= 3, e >= 2 gives
+  (a-3, 0, 0, d, e-2). Then the odd step, the case e = 0, the tails and the last phase
+  (5/7 n times, then 10/11 once, or a halt at 5^n).
+- Coverage: R = min(floor(A0/3), floor(E0/2)) is the unique number of rounds, which splits all
+  (A0, E0) into seven shapes; with parity of n and the case "n odd, e = 0" that is the 15 cases.
+- Halting exactly on 3e = n + 2, and e = n(n+2) mod 7 along the orbit of S(1, 3).
+
+Runs.
+- Helper: `verify.py` exit 0; controls 3 good accepted, 18 bad rejected; pytest 11 passed.
+- Helper, separate code: `docs/review-d/fractran_bbf24_check.py` (own closed form and case
+  generator, a different proof of "non-negative for all parameters", the record's split tree
+  re-walked: 29 leaves) exit 0; `docs/review-d/fractran_bbf24_direct.c`: plain rule-by-rule
+  simulation, no lemma, 2*10^11 steps with no halt, every one of 356,751 macro steps equal to the
+  closed form; the map iterated 10^11 times with no halt (1.57*10^22 steps), same final state as the
+  record's `macro257.c`. Both off-CI, one run each.
+- Reviewer, own program: plain simulation from S(n, e) for all 0 <= n, e < 130 equals the reviewer's
+  own closed form (state and step count) at all 16,900 points, and halts exactly on 3e = n + 2
+  (43 points). Orbit from 2: the 20,001st firing of 10/11 is step 628,669,494 in state
+  S(20001, 28813); e = n(n+2) mod 7 at every point; no halt.
+
+Near misses (reviewer): case E3 with one 5/7 firing too many; case E5 with the end state off by one;
+case O0 with the run of 121/3 placed before the run of 9/2: exit 1 each ("macro_lemma failed"). The
+15 cases in reverse order (true): exit 0. The helper's (same net effect with the rule order
+violated; a boundary case widened; each of the 12 comparison splits with the equality moved) are all
+rejected.
+
+Prior art (fetched by the reviewer on 2026-12-23).
+- bbchallenge wiki, page "Fractran", section "Size 24: Time Vampire", added 2026-11-14 by S. Ligocki
+  (revision 10695; "fix error in time vampire" 2026-11-20): the program [14/15, 1/66, 9/2, 121/3,
+  5/7, 10/11], "discovered by Jason Yuen ... analyzed by Shawn Ligocki", with S(d, e) = [0, 0, 0, d,
+  e]: S(d, 0) halts; S(d, e) -> S(d+1, 2d - 6e + 12) if 1 <= e <= d/3 + 1; S(3k, e) -> S(3k+1,
+  e-k-2), S(3k+1, e) -> S(3k+2, e-k), S(3k+2, e) -> S(3k+3, e-k+2) if e >= k + 2. And: "Jacob
+  Mandelson has simulated this out to config S(328 049 602 068 474, 354 891 313 199 578)".
+- The reviewer's program confirms that these rules are this record's map under
+  S_wiki(d, e) = S(d+1, e-1), on 0 <= d, e < 200 (no mismatch); the helper's checker proves it per
+  case for all parameters.
+- So the macro map, the halting condition and a far longer run with no halt were public a month
+  before this record. STATEMENT.md says a search for the program "returned only general Fractran
+  pages ... none treating this program"; that was wrong.
+- What the wiki section does not give: a proof, step counts, the mod 7 invariant, the residue
+  statement. Its sources are Discord messages, which could not be read; these parts are "not found
+  elsewhere", not "new".
+
+Claim changed: it now names the wiki as the source of the rules and the wiki's simulation, and
+describes the lemma as a re-derivation with a machine check. Stale sentence in "Outcome" above ("The
+status.toml claim still says coverage is prose") is the author's text and is left.
+
+Stronger than recorded (helper, re-checked by hand by the reviewer for the four wiki rules):
+e - n(n+2) mod 7 is conserved by every macro step, not only preserved at 0.
+
+Least sure: the symbolic engine of `verify.py` (sound by reading: a form with non-negative
+coefficients and constant >= c is >= c) is the only thing between the finite checks and "for all
+parameters"; the reviewer did not write a second symbolic engine, the helper did.
+
+What could become `proved`: nothing as the problem stands (no holdout decided, no Lean statement).
+The macro lemma could be its own problem with a frozen statement; missing: that statement, a Lean
+proof or an accepted certificate (the symbolic check plus the two prose lemmas), and a literature
+record naming the wiki. Needs a review by a different model: both programs in `docs/review-d/`, the
+reworded claim, the conserved-quantity statement.
 
 ## Dead ends
 

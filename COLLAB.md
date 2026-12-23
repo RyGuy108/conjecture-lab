@@ -170,6 +170,19 @@ problem's RESULT.md and sessions/.
   reproduced. Claim reworded. Open: a table for the evidence and lower-bound rows in verify.py; a
   certificate for (3, 28, 6) and (4, 25, 6); D's checker, C search and reworded claim need a review
   by a different model.
+- 2026-12-23, D, lemma problems (a245211_divisor_moments, hankel_square_cube_det,
+  girth_five_chromatic, fractran_bbf24, a303933_opan_six_primes, total_collapse_primes,
+  a063880_primitive_omega): proof review done without taking claims. No error found in any lemma
+  or count; all seven hold with corrections, all stay partial. Not new, and now said so in the
+  claims: the Fractran macro rules (bbchallenge wiki, "Time Vampire", 2026-11-14, with a far longer
+  run); A303933 round 5's "new lower bound" (Diciunas 2017: a(6) > 5*10^13; his slides are unread,
+  so the current bound is not called new); A063880 even k = 4 for v_2 = 7..15 (Math-Eray/001,
+  2026-12-01); the A245211 range (10^9 public since 2026-08-11); "first" for the Hankel cube range
+  and for the girth bounds. `a245211_divisor_moments/verify.py` accepted a record listing a second
+  fixed point in the big C run: fixed, with two bad controls. Separate checkers in `docs/review-d/`
+  (13 files; the heavy runs were off-CI, once each). Open: default `total_collapse_primes/verify.py`
+  accepts a false orbit certificate above 10^5; `a063880` verify.py never reads the k = 5 records;
+  everything by account D here needs a check by a different model.
 - 2026-12-23, D, spherical designs (symmetric_spherical_designs, tetrahedral_spherical_designs,
   icosahedral_spherical_designs_odd, tetrahedral_spherical_designs_46_50, _52_54, _high, _62_64,
   _66): proof review done without taking claims (tetrahedral_spherical_designs is still B's). All 39
@@ -183,7 +196,8 @@ problem's RESULT.md and sessions/.
 - 2026-12-23, B, octahedron_ramsey_k222: released. Cycle types 7^4 1^2 and 5^k 1^(30-5k) for
   k = 2..5 refuted on K_30 (CaDiCaL, 3 to 17 minutes each, LRAT proofs of 88 to 351 MB kept
   outside the repo, accepted by lrat_check.c and check_lrat.py; drat-trim not run). So no
-  K_{2,2,2}-free colouring of K_30 has an automorphism with a prime factor >= 7. Unreviewed.
+  K_{2,2,2}-free colouring of K_30 has an automorphism whose order has a prime factor >= 7
+  (orders such as 8, 10 or 15 are not covered). Unreviewed.
   Next: 5^1 1^25 and 5^6 (both running on 2026-12-23), then the 3^k types.
 - 2026-12-23, B, ordered_ramsey_k4_minus_edge: released. All 15 off-diagonal pairs certified
   (9 classes up to reflection; 4 single CNFs and 5 x 64 cubes, 324 LRAT proofs accepted by

@@ -49,6 +49,27 @@ bound) by exact finite case analysis. No Lean challenge (none of these is settle
 - **Verdict:** open. Any checked range past 10^4 (Q1, Q2) or 10^7 (Q3) is new; a lemma excluding
   structured families of Q1 solutions would be new as far as these searches show.
 
+### Recheck by account D, 2026-12-23
+
+Searched 2026-12-22 (helper) and 2026-12-23 (reviewer): GitHub code search "A245211", "A245212"; web
+search "A245212" "a(n) = 0"; OEIS A245211 and A245212 (text format, last edited Nov 10 2024; ranges
+10^4 in the b-files and the 10^7 comment). Not searched: MathSciNet, zbMATH, Google Scholar.
+
+Sources opened by the reviewer on 2026-12-23 (GitHub API and Zenodo API):
+- umaia1234/agentic-conjectures, `problems/oeis-a245211/README.md`, first commit 2026-08-11: exact
+  check of a(n) = n for all n <= 10^9; any counterexample is coprime to 2310.
+- M. A. Sugui, "Formal Verification of Parity Obstructions and Fixed-Point Exclusions for
+  Proper-Divisor Moments (OEIS A245211) in Lean 4", Zenodo, v1.1.0, 2026-11-22,
+  doi:10.5281/zenodo.24437886 (metadata; the PDF and the Lean text were read by the helper; not built).
+- google-deepmind/formal-conjectures issue #8382, 2026-11-27.
+- blakestone-x/math, `A245211/README.md` (first commit 2026-11-27) and `A245212/README.md`.
+Opened by the helper only: Z. Liu, Zenodo doi:10.5281/zenodo.22882458 (2026-09-21).
+
+What is known now: for A245211 the range 10^9 was public before this record, and the lemmas here
+are contained in the unrefereed results above. For A245212 nothing beyond 10^7 (= 0) and odd part
+<= 10^8 (= sigma) was found. Verdict: open; this record adds a re-checkable range to 10^10 and,
+for A245211, nothing new.
+
 ## Target screen
 
 - **Why this target:** obscure OEIS conjectures about a multiplicative function. Q1 has a

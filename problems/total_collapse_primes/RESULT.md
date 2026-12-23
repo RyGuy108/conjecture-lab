@@ -103,7 +103,83 @@ below 10^6, the recorded result and the controls.
 
 ## Review
 
-None yet.
+### Review by account D, 2026-12-23
+
+Reviewer: account D, model `claude-fable-5-2`. Commit reviewed: 78ab5cb43e4c464701bc0bb4132a22dbff047638
+(this folder is the same on main at c75a3d3). Written by another account; the author's model is not
+recorded in this folder. No receipt: the status stays `partial`.
+
+Who did what. A helper session of the same model re-ran the repository's checks, wrote the separate
+checker in `docs/review-d/` and drafted findings. The lead reviewer re-derived every lemma below by
+hand, ran short programs of their own (not in the repository), fed the verify script near misses of
+their own, opened the sources marked "read by the reviewer", and decided the verdict. Runs are marked
+"helper" or "reviewer".
+
+**Verdict: HOLDS WITH CORRECTIONS.** The four lists are complete to their bounds as far as two
+separate programs and the lemmas show. The correction: the claim understated how much of that rests
+on runs outside CI.
+
+Re-derived (reviewer).
+- Reduction: with a target set A closed under f, every x reaches A iff every periodic point lies in
+  A. So one orbit that closes a cycle outside A excludes p.
+- A401667, 13 a square: r^2 = 13 gives K(r) = r, and r is not 0 or +-1 for p > 13.
+- A401667, 19 and -5 squares: u = (a + s)/2 with a^2 = 19, s^2 = -5 satisfies u^2 - au + 6 = 0,
+  hence u^4 - 7u^2 + 36 = 0, K(u) = -6/u and K(-6/u) = u; u = +-1 would need 49 = 19.
+- A400024, p = 7 mod 12: with x = y + 1/y, V_8(x) = y^8 + y^-8; V_8 = 1 forces order 48, V_8 = -1
+  forces order 3, 6, 12 or 24; 12 divides neither p - 1 nor p + 1, so only x = +-1; T = -1 is
+  impossible because -1 is not a square. The basin of 1 is {1, -1}.
+- A400025, 3 not a square: V_3(w) = w(w^2 - 3) vanishes only at 0, so only 0 maps to 0.
+- A402158: a root r of P is a fixed point of T, and P(-2) = -11, so r is not -2 for p other than 11.
+- Certificate kinds: every prime has exactly one code (term, lemma, orbit start, escape); no
+  "unknown" outcome exists in `tc.c`.
+
+Runs.
+- Helper: `verify.py` exit 0 (25 s); controls 1 good accepted, 9 bad rejected; pytest 5 passed;
+  `verify.py --all-lemmas` for all four families exit 0 (830 s); `verify.py --terms` exit 0 (139 s);
+  `tc` re-run for all four families with codes, escapes and terms identical to the record. This file
+  says above that `--all-lemmas` for A402158 and `--terms` were not run; they have been now, off-CI.
+- Helper, separate code: `docs/review-d/total_collapse_primes_check.py` and `.c` (plain remainder
+  arithmetic, no code from `tc.c`). Every prime below 2*10^5 decided from the definition for all
+  four families: the terms are the listed ones. Every recorded code re-checked over the whole range:
+  A402158 (3,001,132 primes), A401667 (5,761,453 primes) and A400025 (5,761,453 primes): 0 failures,
+  every term traversed in full, every orbit and escape certificate walked around its cycle; lemma
+  codes by an explicit periodic point (A402158, A401667) or by the lemma condition at every such
+  prime and an explicit cycle at every 16th (A400025). A400024: 5,761,453 primes, 0 failures, checked the same way as A400025.
+- Reviewer, own program: every prime below 8000 decided from the definition for all four families:
+  the terms equal the OEIS data, and no prime that meets a lemma condition is a term (617, 252, 508
+  and 574 primes). The two large terms in full, by squaring the map 27 times so that every x is
+  sent to a periodic point: p = 83584483 (A401667) and p = 84814153 (A400024), 0 points outside the
+  target; control p = 83584499: 83,584,462 points outside.
+
+Near misses (reviewer): the term 401 left out; a false term 1009 added; the bound of A400025 raised
+by 1000 with the same codes: exit 1 each. A true copy: exit 0. Helper's findings, which stand: the
+default `verify.py` **accepts** a false orbit certificate above 10^5 (p = 50000617, A400025) and a
+record in which the term 83584483 is replaced by the non-term 83584499. It samples 300 of about 5.7
+million primes per family above 10^5, and the sample is seeded by the codes file itself.
+
+What rested on the C scan alone in the record as written: 10,627,981 orbit certificates above
+10^5; 1,709,237 lemma codes of A402158 above 10^5 (the claim named only the orbit certificates); the
+full traversal of 83584483 and 84814153.
+
+Prior art (helper; OEIS entries read 2026-12-23): the four entries still say "completeness of the
+list above 10^6 is not established". The author's repository (Nondual-Observer/
+total-collapse-primes-oeis, 2026-12-15) gives the exact bound 10^6 for these four cards and 10^8 for
+four other cards with the same code. Nothing found that settles (10^6, bound] for these four.
+Not opened by anyone here: the Zenodo PDF (10.5281/zenodo.23856837), Vasiga-Shallit 2004, OEIS
+history pages. Not searched: MathSciNet, zbMATH, Google Scholar. The lead reviewer did not re-open
+these pages; this paragraph is first pass.
+
+Claim changed: it now says what CI checks, what was run once outside CI, and what rested on the C
+scan alone; "re-checks all lemma exclusions" became "re-tests the lemma condition".
+
+Least sure: the 10.6 million orbit certificates above 10^5 are checked by two C programs (the
+search and the helper's), both by Claude models, each run once here; CI protects about 600 of them.
+
+What could become `proved`: the statement is finite, and every part now has a check by code other
+than the search. Missing: a verify script in the repository that covers every certificate (a compiled
+checker driven by `verify.py`, after review by a different model), or a lower bound that Python can
+check in full; then a frozen statement and a receipt. Needs a review by a different model: both
+programs in `docs/review-d/`, the reworded claim.
 
 ## Dead ends
 
