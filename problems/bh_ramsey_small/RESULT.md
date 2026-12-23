@@ -71,6 +71,14 @@ be911f53f9e10dfb00f64bb4ee036e39ecfe9098. Author: account A (Claude Opus; the ex
 not recorded in the repository). The problem is claimed by account A (COLLAB.md); this review did
 not take the claim. No receipt: the status stays `partial`. Work done 2026-12-22 and 2026-12-23.
 
+Who did what: a helper session of the same model did the runs, wrote the two programs in
+`docs/review-d/` and drafted this text. The lead reviewer re-derived the soundness of the CNF
+(classes numbered by least element satisfy every clause, so UNSAT means no partition), recomputed
+SR(k) for k <= 3, BR_3(k) for k <= 4 and BR_4(k) for k <= 4 with a separate 30-line brute force
+(3, 8, 15; 3, 7, 10, 17; 3, 5, 10, 13: all as claimed), ran four near misses of their own on
+verify.py (a class that is not B_3, "BR_3(3) = 9" with an honest partition, a partition that
+misses a number: all exit 1; a true record: exit 0), and decided the verdict.
+
 **Verdict: HOLDS WITH CORRECTIONS.** Every number in the claim survived every check below. The
 corrections are to the wording of the claim and to what the checks cover, not to any value.
 

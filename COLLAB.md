@@ -162,6 +162,14 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, D, bh_ramsey_small: reviewed at be911f5 (still claimed by A; D did not take it). Holds
+  with corrections; status stays partial. All 14 exact values re-derived by two programs of D's; the
+  five SAT refutations re-checked off-CI (cake_lpr on LRAT, drat-trim on regenerated DRAT);
+  BR_3(6) = 28 and BR_4(6) = 25 confirmed by D's own C search, still evidence. Findings: verify.py
+  does not pin the k >= 6 numbers; no check reads sat_runs.json; the recorded proof hashes cannot be
+  reproduced. Claim reworded. Open: a table for the evidence and lower-bound rows in verify.py; a
+  certificate for (3, 28, 6) and (4, 25, 6); D's checker, C search and reworded claim need a review
+  by a different model.
 - 2026-12-23, B, octahedron_ramsey_k222: released. Cycle types 7^4 1^2 and 5^k 1^(30-5k) for
   k = 2..5 refuted on K_30 (CaDiCaL, 3 to 17 minutes each, LRAT proofs of 88 to 351 MB kept
   outside the repo, accepted by lrat_check.c and check_lrat.py; drat-trim not run). So no
