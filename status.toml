@@ -285,6 +285,12 @@ status = "partial"
 claim = "R_ord(G5) = 19 and R_ord(G6) >= 26 for rows 5 and 6 of Table 7 of arXiv:2511.04364 (published 19..30 and 24..33). New upper bound for G5: the CNF for ordered K_19 (pair (1,2) fixed red by colour symmetry) is UNSAT; the proof is checked off-CI: CI's verify_unsat.py only rebuilds the CNF and matches its hash, and it would accept a record with a false bound; the 407 MB LRAT proof is not stored (prove_unsat.py regenerates it) and was checked by drat-trim lrat-check and by this folder's lrat_check.c and check_lrat.py. Re-checked off-CI on 2026-12-22 by account D: proof regenerated twice (python-sat CaDiCaL 1.9.5 and CaDiCaL 3.1.1) and accepted by drat-trim lrat-check. New lower bound for G6: a 2-colouring of ordered K_25 with no monochromatic increasing G6, checked by verify.py over all 5-subsets; the G5 lower bound 19 is reproduced the same way at n = 18. The G6 upper bound 33 is not improved, and a 2026-12-21 search (exact one-vertex extensions of the K_25 colouring, neighbourhood and random-walk search with an uncertified CDCL solver, about 40 CPU-minutes) found no K_26 colouring, and a second 2026-12-21 run of CaDiCaL 1.7.3 (about 83 CPU-minutes: the full n = 26 CNF in --unsat mode with an LRAT proof and in --sat mode, cubes on the pairs at vertex 1, runs phase-seeded from the K_25 colouring) gave no answer either way, so nothing is claimed about n = 26; a third 2026-12-21 round (about 90 CPU-minutes) showed that reversal is not a symmetry and that, apart from the pairs {1,25} and {1,26}, which occur in no clause, colour swap is the only symmetry of the CNF, found no K_26 colouring among reversal- or shift-invariant colourings (largest found: K_20 and K_21), and with a lookahead cuber and adaptive cube-and-conquer refuted 21% of one of 1,024 depth-10 cubes (LRAT proofs checked only by this folder's checker, so evidence only), which extrapolates to some 4,000 CPU-hours for all of n = 26. Literature: arXiv, Zenodo and GitHub searches and the paper's citations on 2026-12-17, refreshed on arXiv, GitHub, zerothesis.com, OpenAlex citations and alphaXiv on 2026-12-21, found no later value for either row (one citing 2026 thesis could not be opened). Reviewed on 2026-12-22 by account D (RESULT.md)."
 verify = ["verify.py", "verify_unsat.py"]
 
+[problems.ordered_ramsey_k4_minus_edge]
+title = "Ordered Ramsey numbers of the orderings of K4 minus an edge"
+status = "partial"
+claim = "R_ord(D12) = R_ord(D34) = 12, R_ord(D23) = 13, R_ord(D13) = R_ord(D24) = 14 and R_ord(D14) = 15, where D<ab> is K_4 minus the edge {a, b} on the ordered vertices 1 < 2 < 3 < 4: this closes the three open K_4^- cells of arXiv:2511.04364 Table 6 ([14,17], [15,16], [13,14]) and checks the uncertified Minisat table of Overman, Alm, Coffey, Langhoff (Australas. J. Combin. 88 (2024)), confirming D12, D34, D23, D24 and D14 and correcting its D13 entry (printed 15; it also contradicts reflection and their Theorem 3.5). Also R_ord(D13, D14) >= 15 (their table prints 14). Literature rechecked 2026-12-22 (arXiv, GitHub): the values 12, 13, 15 were printed first by Overman et al.; new here are the certificates and the D13 correction. Lower bounds: explicit colourings checked over all 4-subsets by verify.py. Upper bounds: CaDiCaL 1.7.3 UNSAT on CNFs rebuilt and hashed by verify_unsat.py (colour-swap unit only; D14 at N = 15 split into 64 cubes), 69 text LRAT proofs (2.26 GB, kept outside the repo, SHA-256 in unsat.json) all accepted by this repo's lrat_check.c and check_lrat.py; drat-trim and cake_lpr not run. Not reviewed."
+verify = ["verify.py", "verify_unsat.py"]
+
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
 status = "partial"
@@ -362,12 +368,14 @@ verify = ["verify.py"]
 
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"
-status = "open"
+status = "proved"
+claim = "S(2) = 4, a reproduction of a classical result (Schur 1916; OEIS A045652), nothing new: the 2-coloring {1, 4}, {2, 3} of {1, ..., 4} has no monochromatic x + y = z (x = y allowed), and no 2-coloring of {1, ..., n} has that property for any n >= 5. Proved in Lean 4 as the frozen Claim (kernel decide for n = 4 and n = 5, a restriction lemma for n > 5); verify.py re-checks the witness and all 32 colorings of {1, ..., 5} without a solver."
 verify = ["verify.py"]
 lean_module = "ConjectureLab.Problems.SchurNumberTwo"
 lean_theorems = ["ConjectureLab.Problems.SchurNumberTwo.schurNumber_two"]
 challenge = "ConjectureLab/Challenges/SchurNumberTwo.lean"
 challenge_sha256 = "4181e97d71dd60dc591b82c151dc6a8c5681822ccf6910ca3406bdc32de39472"
+review = "reviews/schur_number_two/proved.toml"
 
 [problems.small_arithmetic_circuits]
 title = "Small Boolean circuits for SUM, MAJ and SORT"

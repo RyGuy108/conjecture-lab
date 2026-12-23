@@ -120,6 +120,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | octahedron_ramsey_k222 | partial | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
+| ordered_ramsey_k4_minus_edge | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | free | | |
@@ -132,7 +133,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | ramsey_c4c4k4k4 | partial | A | fm/a-round3-ramsey-c4 | 2026-12-18 |
 | regular_induced_six_lower | partial | free | | |
 | ring_loading_beta | partial | free | | |
-| schur_number_two | open | free | | |
+| schur_number_two | proved | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
 | sorting_network_depth | open | free | | |
@@ -161,6 +162,14 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-21, B, ordered_ramsey_k4_minus_edge: released. All six orderings of K4 minus an edge
+  settled with LRAT-checked CaDiCaL proofs: D12 = D34 = 12, D23 = 13, D13 = D24 = 14, D14 = 15
+  (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6 and correcting Overman et al.'s
+  D13 entry; R(D13, D14) >= 15. Next: certify Overman et al.'s off-diagonal table (screen shows
+  (D13, D23) = 14 against their 15); drat-trim not run on the proofs.
+- 2026-12-22, D, turan_four_uniform_small: released. The five k = 7 bounds (107 to 285) follow
+  from Linek's 2007 lemma on the evenly doubled SQS(10) by deleting points; the record now says
+  so. They are not stated as Turan bounds in any source found.
 - 2026-12-23, B, planar_hypohamiltonian_35 (PRs 90, 116, 122): released. Self-written
   generator (gen/) fills every disk patch of 4-gons with pentagons. No hypohamiltonian graph
   on 35 vertices among all 23,414 nine-4-gon patches (127.4 million graphs), and no almost
@@ -168,9 +177,6 @@ problem's RESULT.md and sessions/.
   patch. Partial, not reviewed: needs a different model to re-check the searches (plantri
   would give an independent generator). Open: other face sizes, 4-gons in more than one
   patch, 15 4-gons, at 32 the two non-blocking three-4-gon patches.
-- 2026-12-22, D, turan_four_uniform_small: released. The five k = 7 bounds (107 to 285) follow
-  from Linek's 2007 lemma on the evenly doubled SQS(10) by deleting points; the record now says
-  so. They are not stated as Turan bounds in any source found.
 - 2026-12-22, D, k_subset_superstrings: released. The audit of the paper found a 507-letter cover
   for (12,4) by the same block method (two adjacent repeated windows), in docs/review-d with a
   checker. RESULT.md's "only four 3-cycles can beat the 11-cycle" is therefore wrong. Open: put 507

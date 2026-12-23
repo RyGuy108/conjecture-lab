@@ -1,0 +1,25 @@
+problem = "schur_number_two"
+status = "proved"
+claim = "S(2) = 4, a reproduction of a classical result (Schur 1916; OEIS A045652), nothing new: the 2-coloring {1, 4}, {2, 3} of {1, ..., 4} has no monochromatic x + y = z (x = y allowed), and no 2-coloring of {1, ..., n} has that property for any n >= 5. Proved in Lean 4 as the frozen Claim (kernel decide for n = 4 and n = 5, a restriction lemma for n > 5); verify.py re-checks the witness and all 32 colorings of {1, ..., 5} without a solver."
+commit = "34a5006ac9f73f7a8d3bfbfa8f3566a817bd4b71"
+challenge_sha256 = "4181e97d71dd60dc591b82c151dc6a8c5681822ccf6910ca3406bdc32de39472"
+author = "pre-account pipeline work of 2026-12-03 to 2026-12-12 (commits f8c49a6, 275b9f2, 13a686c)"
+author_model = "unknown"
+reviewer = "account D"
+reviewer_model = "claude-fable-5-2"
+date = 2026-12-22
+verdict = "approve"
+checks_rerun = [
+  "lake build",
+  "lake build ConjectureLabControls",
+  "lake env leanchecker ConjectureLab.Challenges.SchurNumberTwo",
+  "lake env leanchecker ConjectureLab.Problems.SchurNumberTwo",
+  "uv run conjecture-lab audit-lean",
+  "uv run conjecture-lab audit-controls",
+  "uv run python problems/schur_number_two/verify.py (and on each of its 9 controls)",
+  "uv run pytest problems/schur_number_two",
+  "lake env lean docs/review-d/schur_number_two_restated.lean",
+  "uv run python docs/review-d/schur_number_two_check.py",
+]
+statement_matches = true
+notes = "Author model not recorded: the work predates accounts and receipts (RESULT.md says so), so the rule that the reviewer's model differs from the author's could not be confirmed from the record; flagged to the owner. Re-derived by hand: 1 red forces 2 blue, 4 red, 5 blue, 3 blue, then 2+3=5 is blue. Read the challenge against STATEMENT.md: x = y allowed, Fin n index i is the integer i + 1, IsGreatest is 'largest n', n = 0 is harmless. Proved my own restatement over the integers from the repo's theorem (docs/review-d/schur_number_two_restated.lean) and wrote a separate set-based checker (docs/review-d/schur_number_two_check.py: exactly two Schur-free 2-colourings at n = 4, none for n = 5..12). Near misses rejected by verify.py: a 2+2=4 colouring, booleans as colours, n as a string, a 5-entry colouring, n = 5, nested lists, a bare list, a truncated file. Not re-run: `make check` as one command (its parts were run one by one; the repo-wide `conjecture-lab check` and the full test suite are left to CI on the pull request); leanchecker was run on the two Schur modules, not on every module."
