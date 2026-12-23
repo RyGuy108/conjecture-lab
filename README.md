@@ -202,7 +202,7 @@ the scripts, so it does not break CI. Then:
    | `status` | `open`, `partial`, `proved`, `disproved`, or `withdrawn` |
    | `claim` | exactly what is established, with every bound; required unless `open` |
    | `verify` | scripts in the problem folder that re-check the claim; each must exit 0 |
-   | `sat_proofs` | how the problem's SAT refutations are checked: `ci`, `ci-scheduled`, `off-ci`, or `unchecked`; required when a record pins a CNF or proof hash (see [Stored SAT proofs](#stored-sat-proofs)) |
+   | `sat_proofs` | how the problem's SAT refutations are checked: `ci`, `ci-scheduled`, `off-ci`, `ci-own-checker`, or `unchecked`; required when a record pins a CNF or proof hash (see [Stored SAT proofs](#stored-sat-proofs)) |
    | `non_cnf_hash_keys` | JSON keys whose 64-hex values are not hashes of refuted CNFs (a data file's hash, an encoded number) |
    | `lean_module` | e.g. `ConjectureLab.Problems.MyProblem` |
    | `lean_theorems` | fully qualified theorems whose type is exactly the challenge's `Claim` |
