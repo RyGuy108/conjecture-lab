@@ -76,7 +76,10 @@ forming one disk, f4 = 15, or three 4-gons in a non-blocking patch (f4 must be 0
 
 ## Review
 
-Not reviewed.
+Not reviewed. The none-found results at 35 and 32 rest on the generator, not on verify.py,
+so they stay computational evidence until a reviewer on a different model has re-run or
+re-derived the searches (for example with an independent generator such as plantri) and
+written a receipt. verify.py checks only the recorded graphs.
 
 ## Dead ends
 
