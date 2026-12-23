@@ -84,6 +84,7 @@ title = "Unordered canonical Ramsey number CR(4,4): lower bound"
 status = "open"
 claim = "Corollary, not new: CR(4,4) >= 37 (orderable K_4 vs rainbow K_4, Richer's unordered canonical Ramsey number) by an explicit 35-colour colouring of K_36, the lexicographic blow-up GK_6[GK_6] of the 1-factorization of K_6, checked by verify.py. It follows in two lines from Araujo-Peng (arXiv:2409.11574, Electron. J. Combin. 32(2) P2.41), Claim 4.1, ER(3,l+1,r) >= (ER(3,l,r)-1)(ER(3,3,r)-1)+1, with CR(l,r) >= ER(3,l,r) and ER(3,3,4) = CR(3,4) = 7 (literature recheck 2026-12-19); the number 37 itself is not printed there, and arXiv:2511.04364 Table 4 still prints 26 (upper bound 45). No colouring of K_37 found: for one-vertex extension, drop-k-add-k+1 (k <= 6), module partitions, Cayley and group-invariant families CaDiCaL answered UNSAT each time; this is evidence, not a result. Not reviewed. The UNSAT answers are unchecked: no certificate."
 verify = ["verify.py"]
+sat_proofs = "unchecked"
 
 [problems.choice_threshold_k7n]
 title = "Choice number of K_{7,n}: the 4-choosability threshold t_3(4)"
@@ -227,6 +228,7 @@ title = "Small hypergraph Ramsey numbers: new lower bounds"
 status = "partial"
 claim = "Not a record: R(6,6;4) >= 633, from a PGL(2,631)-invariant 2-colouring of the 4-subsets of PG(1,631) (632 points), verified exactly (verify.py; second check in C; third check from scratch via 2-transitivity), is beaten by K. Hashimoto's R(6,6;4) >= 685 (PSL(2,683) colouring, Zenodo doi:10.5281/zenodo.24462206, Nov 2026), which crosscheck_hashimoto685.c confirms exhaustively; his record also has a 632-point colouring that predates ours. Reproduced, not new: R(6,6;4) >= 601 (PGL(2,599)), R(5,5;4) >= 49 (PGL(2,47)), R(4,5;3) >= 38 (G(37,10) on Z_37). No improvement of R(5,5;4), R(5,6;4) or R(4,5;3) was found in the invariant families searched: the solver answered UNSAT there, which is evidence about those families only and not a result (RESULT.md). The UNSAT answers are unchecked: no certificate."
 verify = ["verify.py"]
+sat_proofs = "unchecked"
 
 [problems.icosahedral_spherical_designs_odd]
 title = "Rigorous icosahedral spherical t-designs on S^2 at about t^2/2 points for t = 47, 55, 61"
@@ -262,6 +264,7 @@ title = "Strength-3 mixed orthogonal arrays at 72, 80 and 96 runs: more two-leve
 status = "partial"
 claim = "Explicit strength-3 mixed OAs, all checked by exact triple counting in verify.py. 80 runs, superseded by known work: OA(80; 5^1 2^12; 3) (published best 10, Pang et al. Ann. Statist. 2021; open 13..15) is not a new result, because it follows in one step by doubling [G X X; G X 1-X] the OA(40; 5^1 2^6; 3) printed as construction X1 in Brouwer-Cohen-Nguyen (J. Statist. Plann. Inference 2006), the array Pang et al. start from (review 2026-12-22, docs/review-d/mixed_oa_doubling_x1.py); the doubling was not found stated for this row. 96 runs: four rows beating Murray-Nguyen (2006) Table 4 via the same mixed doubling and column merging on OA(48; 3^1 2^9; 3): OA(96; 3^1 2^18; 3) (published best 16; open 19..31), OA(96; 4^1 3^1 2^11; 3) (best 9; open 12..16), OA(96; 6^1 4^1 2^10; 3) (best 8; open 11..12), and OA(96; 4^2 3^1 2^8; 3) (best 7; open 9..13); the upper ends 16 and 13 are the 24-run strength-2 maxima of Schoen-Eendebak-Nguyen (J. Combin. Des. 2010). Within the class where all five 16-run blocks are regular designs, 12 is the maximum at 80 runs: regular_bound.py proves no such OA(80; 5^1 2^13; 3) exists (5*12 < 78; finite counts checked by enumeration), and, as a cross-check, CaDiCaL 1.7.3 refutes the symmetry-broken CNF with a 1.56 GB LRAT proof accepted by drat-trim's lrat-check (commit 2e3b2dc; drat_trim_lrat_check.log, 2026-12-21) and by this repo's own checker; non-regular blocks and 72: 3^1 2^13 stay open. Also reproduces OA(80; 5^1 2^10; 3). Literature rechecked 2026-12-21 including full read of arXiv:2612.25934v1, Brouwer, Nguyen 2005/2008, Murray-Nguyen, and Eendebak-Schoen; Hedayat-Sloane-Stufken tables not read. Every array and the regular-block bound were reviewed on 2026-12-22 by account D (a second separate triple-count check and re-derivation, RESULT.md Review); the LRAT proof was not re-checked. SAT refutation: checked off-CI by drat-trim's lrat-check (2026-12-21); the LRAT proof is not stored and cake_lpr was not run."
 verify = ["verify.py"]
+sat_proofs = "off-ci"
 
 [problems.naw_bcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"
@@ -299,8 +302,9 @@ sat_proofs = "off-ci"
 [problems.ordered_ramsey_k4_minus_edge]
 title = "Ordered Ramsey numbers of the orderings of K4 minus an edge"
 status = "partial"
-claim = "Certified reproduction: every ordered Ramsey number R_ord(H1, H2) with H1, H2 orderings of K_4 minus an edge (D<ab> = all pairs of 1 < 2 < 3 < 4 except {a, b}). Diagonal: R_ord(D12) = R_ord(D34) = 12, R_ord(D23) = 13, R_ord(D13) = R_ord(D24) = 14, R_ord(D14) = 15. Off-diagonal, nine pairs up to reflection: (D12, D13) = (D12, D14) = (D12, D24) = (D13, D23) = (D14, D23) = 14, (D12, D23) = (D12, D34) = 13, (D13, D14) = (D13, D24) = 15. Every value equals the uncertified Minisat Table 1 of Overman, Alm, Coffey, Langhoff (Australas. J. Combin. 88 (2024)); the certificates are what is new, and they close the three open K_4^- cells of arXiv:2511.04364 Table 6 ([14,17], [15,16], [13,14]). Correction 2026-12-23: an earlier version of this claim misread that table and said its D13 entry and its (D13, D14) entry were wrong; both agree. Lower bounds: 21 explicit colourings (all 6 diagonal and 15 off-diagonal cases) checked over all 4-subsets by verify.py. Upper bounds: CaDiCaL 1.7.3 UNSAT on CNFs rebuilt and hashed by verify_unsat.py (colour-swap unit for diagonal cases only; D14 at N = 15 and five off-diagonal pairs split into 64 cubes each; mirror pairs by reversing the vertex order), 393 text LRAT proofs (34.5 GB, kept outside the repo, SHA-256 in unsat.json) all accepted by this repo's lrat_check.c, and 99 of them (all 69 diagonal, the 4 single off-diagonal CNFs, 26 of the 64 (D12, D24) cubes) also by check_lrat.py; drat-trim and cake_lpr not run. Literature rechecked 2026-12-22. Not reviewed."
+claim = "Certified reproduction: every ordered Ramsey number R_ord(H1, H2) with H1, H2 orderings of K_4 minus an edge (D<ab> = all pairs of 1 < 2 < 3 < 4 except {a, b}). Diagonal: R_ord(D12) = R_ord(D34) = 12, R_ord(D23) = 13, R_ord(D13) = R_ord(D24) = 14, R_ord(D14) = 15. Off-diagonal, nine pairs up to reflection: (D12, D13) = (D12, D14) = (D12, D24) = (D13, D23) = (D14, D23) = 14, (D12, D23) = (D12, D34) = 13, (D13, D14) = (D13, D24) = 15. Every value equals the uncertified Minisat Table 1 of Overman, Alm, Coffey, Langhoff (Australas. J. Combin. 88 (2024)); the certificates are what is new, and they close the three open K_4^- cells of arXiv:2511.04364 Table 6 ([14,17], [15,16], [13,14]). Correction 2026-12-23: an earlier version of this claim misread that table and said its D13 entry and its (D13, D14) entry were wrong; both agree. Lower bounds: 21 explicit colourings (all 6 diagonal and 15 off-diagonal cases) checked over all 4-subsets by verify.py. Upper bounds: CaDiCaL 1.7.3 UNSAT on CNFs rebuilt and hashed by verify_unsat.py (colour-swap unit for diagonal cases only; D14 at N = 15 and five off-diagonal pairs split into 64 cubes each; mirror pairs by reversing the vertex order), 393 text LRAT proofs (34.5 GB, kept outside the repo, SHA-256 in unsat.json) all checked off-CI by this repo's lrat_check.c (accepted), and 99 of them (all 69 diagonal, the 4 single off-diagonal CNFs, 26 of the 64 (D12, D24) cubes) also by check_lrat.py; drat-trim and cake_lpr not run. Literature rechecked 2026-12-22. Not reviewed."
 verify = ["verify.py", "verify_unsat.py"]
+sat_proofs = "off-ci"
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
@@ -314,6 +318,7 @@ title = "Ramsey number of the Petersen graph: lower bound R(P,P) >= 23?"
 status = "open"
 claim = "Reproduction, not new: R(P,P) >= 22 (McCarthy, arXiv:2612.06228), from the Sachs-graph colouring of K_21, re-checked by verify.py. R(P,P) >= 23 stays open: no Petersen-free 2-colouring of K_22 found among one-vertex extensions of that colouring (solver answer UNSAT), blow-ups of quotient graphs on at most 7 parts with clique or independent parts (maximum 21 vertices), circulant colourings (none Petersen-free for 19 <= n <= 30), and colourings invariant under a cyclic permutation of the 22 vertices with at most two fixed points (lazy SAT: the solver answered UNSAT for 485 of 512 cycle types, 27 undecided; see RESULT.md). The UNSAT answers are unchecked: no certificate, so they are evidence and not results."
 verify = ["verify.py"]
+sat_proofs = "unchecked"
 
 [problems.planar_hypohamiltonian_35]
 title = "Planar hypohamiltonian graph on 35 vertices (and planar almost hypohamiltonian on 32)"
@@ -373,6 +378,7 @@ title = "Graphs with no regular induced subgraph on six vertices: lower bounds f
 status = "partial"
 claim = "No new bound: N_6 >= 28 and N_{>=6} >= 21 stand (Dyson-McKay, arXiv:2604.08215). Reproduced: McKay's 8 sample graphs of R_6(27) (and so their complements) checked by verify.py. Proved by independently checked certificates: no graph on 28 vertices with no regular induced 6-vertex subgraph contains C_5[C_5], or C_5[C_5] minus a vertex, as an induced subgraph; none of the known order-27 witnesses extends by one vertex (CaDiCaL 1.7.3 LRAT proofs in proofs/, accepted by drat-trim's lrat-check, commit 2e3b2dc, on the CNF verify.py builds itself, drat_trim_lrat_check.log, 2026-12-21; also by verify.py's own checker). Uncertified CaDiCaL UNSAT (evidence only): the same for C_5[C_5] minus any 2 or 3 vertices (all 4 and 8 orbits), for every one-vertex deletion of the 16 witnesses, and for the 28 Cayley graphs of Z_25 and Z_5 x Z_5 in R_6(25). Exhaustive enumeration: no Cayley graph of any group of order 26, 27 or 28 has the R_6 property, and none of order 21 (Z_21, Z_7:Z_3) has it, so none is in R_{>=6}(21). Simulated annealing found nothing at n = 28 (R_6) or n = 21 (R_{>=6}). Not reviewed. SAT refutations: the 10 LRAT proofs in proofs/ are checked in CI by this repository's own checker, not cake_lpr; cake_lpr also accepted all 10 off-CI on 2026-12-23 (on the CNFs verify.py builds). The uncertified UNSAT answers are unchecked."
 verify = ["verify.py"]
+sat_proofs = "ci-own-checker"
 
 [problems.ring_loading_beta]
 title = "Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate"
@@ -402,6 +408,7 @@ title = "Small Folkman numbers for arrowing K2 and K3"
 status = "partial"
 claim = "Reproductions only, no table entry improved: Fv(3,3;C4) <= 63 (the graph G8 of arXiv:2605.16542) and Fv(3,3;J4) <= 45 (a Z_15-invariant 45-vertex graph found independently here; the paper's bound is 45), each checked by verify.py (brute-force forbidden-subgraph check, exhaustive search over 2-colourings). Structured searches (circulants, polycirculants on 2 to 6 blocks, repairs of G8) found no C4-free arrowing graph on <= 62 vertices or J4-free one on <= 44 in the ranges listed in RESULT.md (SAT-based). The UNSAT answers behind 'found no' are unchecked: no certificate, so this is evidence and not a result."
 verify = ["verify.py"]
+sat_proofs = "unchecked"
 
 [problems.sorting_network_depth]
 title = "Sorting networks: new depth or size records for 18 to 40 channels"
@@ -515,6 +522,7 @@ title = "Van der Waerden numbers: new lower bounds"
 status = "partial"
 claim = "Reproduction only, no new bound: W(4,4) > 1048 (Rabung's power-residue colouring, p = 349; Monroe 2018 table) as an explicit 4-colouring of {1..1048} checked by verify.py (all 4-term progressions, integers). No length-1049 colouring found among coset colourings with free multiples (primes 263 <= m < 450, subgroup index t <= 120: 181 UNSAT, 30 UNKNOWN), and likewise none of length 2255 for W(5,4) > 2254 (primes 563 <= m < 900, t <= 150: 278 UNSAT, 50 UNKNOWN). The UNSAT answers are CaDiCaL's and unchecked: no certificate, so 'none found' here is evidence and not a result."
 verify = ["verify.py"]
+sat_proofs = "unchecked"
 
 [problems.weak_schur_lower]
 title = "Weak Schur numbers WS(7), WS(8), WS(9): lower bounds from S(6) >= 538"
