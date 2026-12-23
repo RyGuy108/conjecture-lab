@@ -162,6 +162,11 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, B, octahedron_ramsey_k222: released. Cycle types 7^4 1^2 and 5^k 1^(30-5k) for
+  k = 2..5 refuted on K_30 (CaDiCaL, 3 to 17 minutes each, LRAT proofs of 88 to 351 MB kept
+  outside the repo, accepted by lrat_check.c and check_lrat.py; drat-trim not run). So no
+  K_{2,2,2}-free colouring of K_30 has an automorphism with a prime factor >= 7. Unreviewed.
+  Next: 5^1 1^25 and 5^6 (both running on 2026-12-23), then the 3^k types.
 - 2026-12-23, B, ordered_ramsey_k4_minus_edge: released. All 15 off-diagonal pairs certified
   (9 classes up to reflection; 4 single CNFs and 5 x 64 cubes, 324 LRAT proofs accepted by
   lrat_check.c, 30 of them also by check_lrat.py). Every one of the 21 values equals Overman
@@ -175,6 +180,11 @@ problem's RESULT.md and sessions/.
   cannot go below 63. The any-lists result is unreviewed and needs a check by a different
   model. Open: constructions without a universal apex (pieces sharing more than an edge, or
   one piece forcing two apex colours).
+- 2026-12-23, D, m_bipartite_ramsey: released. 52 <= BR_8(K_{3,3}, K_{4,4}) <= 57 is now in the
+  records: `bounds.json` (the K_{8,51} colouring from the review of 2026-12-22 and the counting
+  weights 4/19, 3/19), checked exactly by the new `verify_bounds.py` with 2 good and 12 bad
+  controls. Written by the same account that reviewed the problem, so this part needs a check by
+  a different model. Open: the exact value in 52..57.
 - 2026-12-21, B, ordered_ramsey_k4_minus_edge: released. All six orderings of K4 minus an edge
   settled with LRAT-checked CaDiCaL proofs: D12 = D34 = 12, D23 = 13, D13 = D24 = 14, D14 = 15
   (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6; R(D13, D14) >= 15.
@@ -367,6 +377,12 @@ problem's RESULT.md and sessions/.
   T/4 (syzygy for 4, 6; isosceles for 7) in place of the brake test at T/2, with the
   reversing-symmetry lemma proved in RESULT.md. 192 bits, about 4 minutes each; all seven
   orbits re-verify in under 4 minutes on 4 cores. Next: the remaining Table 1 rows.
+- 2026-12-23, D, planar_non4choosable_small: review done without taking B's claim. The any-lists
+  result holds: every (triangulation, apex) pair was redone with separate code (plantri 5.8, own C
+  program, the same 19 pairs left over), and the 19 were settled by exhaustive search and by SAT with
+  cake_lpr-checked proofs. Claim reworded: every planar graph on at most 17 vertices is colourable with
+  one vertex precoloured and 4-lists elsewhere; the bound 63 needs the blocks to share at most 6
+  vertices. Checkers in `docs/review-d/planar_*`. The reviewer's wording needs a look by another model.
 - 2026-12-19, A, second recheck (claims only): b(28) >= 59 was published first by Park (Zenodo,
   1 Nov); A108301 a(28..35) by an anonymous Zenodo preprint (10 Nov; ours confirm its provisional
   a(34), a(35)); the A067599 plain range is beaten (direct sweep to 10^8 on GitHub); Rebellato
