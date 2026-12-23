@@ -162,6 +162,16 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, D, spherical designs (symmetric_spherical_designs, tetrahedral_spherical_designs,
+  icosahedral_spherical_designs_odd, tetrahedral_spherical_designs_46_50, _52_54, _high, _62_64,
+  _66): proof review done without taking claims (tetrahedral_spherical_designs is still B's). All 39
+  existence proofs hold; the shared method is proved once in symmetric_spherical_designs/RESULT.md.
+  Second checker with separate code and equations: `docs/review-d/spherical_designs_check.py`
+  (needs python-flint), 39 of 39. Claims corrected: Womersley's sizes at t = 15 and 29, "up to
+  t = 160" is second-hand, six odd-degree sizes are in no numerical table, (17, 156) was posted by
+  others. Open: no script tests that the group matrices are orthogonal (checked in
+  `docs/review-d/spherical_designs_groups_check.py`); verify.py can pass 600 s under load; the
+  second checker needs a review by a different model; statuses stay partial (no frozen statements).
 - 2026-12-23, B, octahedron_ramsey_k222: released. Cycle types 7^4 1^2 and 5^k 1^(30-5k) for
   k = 2..5 refuted on K_30 (CaDiCaL, 3 to 17 minutes each, LRAT proofs of 88 to 351 MB kept
   outside the repo, accepted by lrat_check.c and check_lrat.py; drat-trim not run). So no
