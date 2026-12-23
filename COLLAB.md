@@ -120,7 +120,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | octahedron_ramsey_k222 | partial | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
-| ordered_ramsey_k4_minus_edge | partial | free | | |
+| ordered_ramsey_k4_minus_edge | partial | B | fm/b-ordered-diamond-offdiag | 2026-12-23 |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | free | | |
