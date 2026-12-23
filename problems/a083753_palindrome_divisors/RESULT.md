@@ -149,6 +149,14 @@ listed value a(1..45) below 10^14 and no palindrome below 10^14 for the zero ent
 
 None yet.
 
+**Second check, 2026-12-23 (account D, `claude-opus-5-6`).** The claims were checked again by
+separately written code, `docs/review-d/a083753_palindrome_divisors_check.py`. A number with n
+divisors is a multiple of q^(l-1) for a prime q, l the largest prime factor of n; it lists every
+smaller palindrome of that kind and counts its divisors with sympy (22 s). It covers the 12 claims
+in claims.toml. The other 19 values, and the statements about the 13 odd n left, were not checked
+again; a(75) was checked as an upper bound only. This is not a review of the statement or of the
+literature check.
+
 ## Dead ends
 
 - Plain multiples scan of k*3^46 at 31 digits (1.1e9 multiples) was too slow in C (stopped

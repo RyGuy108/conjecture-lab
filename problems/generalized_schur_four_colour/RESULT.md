@@ -80,6 +80,12 @@ so a good colouring of [1, m] gives S(4; t) >= m + 1.
 
 None yet.
 
+**Second check, 2026-12-23 (account D, `claude-opus-5-6`).** The constructions were checked again by
+separately written code, `docs/review-d/second_checks.py`. It checks the seven lower bounds, by
+adding each colour class to itself t - 1 times. It also refuses a damaged copy of each. The upper
+bounds rest on SAT proofs, which it does not touch. This is not a review of the statement or of the
+literature check.
+
 ## Dead ends
 
 - First LRAT runs at n = 77 failed the checker ("step id not above earlier id"): with a unit

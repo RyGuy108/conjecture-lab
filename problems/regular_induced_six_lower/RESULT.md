@@ -78,6 +78,12 @@ All runs on 2026-12-21, 4 shared cores, gcc, Python 3.13, CaDiCaL 1.7.3 (`/usr/b
 
 Not reviewed.
 
+**Second check, 2026-12-23 (account D, `claude-opus-5-6`).** The constructions were checked again by
+separately written code, `docs/review-d/second_checks.py`. It checks N_6 >= 28 only: all 296,010
+six-sets of each of the eight graphs. It also refuses a damaged copy of each. The three statements
+that rest on LRAT proofs were not checked again. This is not a review of the statement or of the
+literature check.
+
 ## Dead ends
 
 - Simulated annealing from random graphs (`regsa.c`, cost = regular 6-sets, random edge

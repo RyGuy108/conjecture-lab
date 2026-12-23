@@ -73,6 +73,12 @@ or an OEIS-style comment (data plus heuristic), not as a theorem.
 
 None yet.
 
+**Second check, 2026-12-23 (account D, `claude-opus-5-6`).** The claims were checked again by
+separately written code, `docs/review-d/sun_2ab_prime_cycles_check.py` (with its C program). It
+replays every step of both chains up to 10^6, tests each new pair with its own primality test, walks
+the last ring, and tries all cycles for n = 4 (20 s). It also refuses a damaged copy of each. This
+is not a review of the statement or of the literature check.
+
 ## Dead ends
 
 - None needed: insertion with the least a never failed beyond n = 22. Posa rotation search

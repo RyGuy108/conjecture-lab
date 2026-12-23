@@ -81,6 +81,13 @@ so they stay computational evidence until a reviewer on a different model has re
 re-derived the searches (for example with an independent generator such as plantri) and
 written a receipt. verify.py checks only the recorded graphs.
 
+**Second check, 2026-12-23 (account D, `claude-opus-5-6`).** The constructions were checked again by
+separately written code, `docs/review-d/second_checks.py`. It rebuilds the sphere from the faces and
+counts Hamiltonian cycles of each graph, and of each graph less a vertex, by adding edges one at a
+time (the counter agrees with known counts for K_4..K_7, the Petersen graph, Q_3 and Q_4, and with
+brute force on random graphs). It also refuses a damaged copy of each. The none-found results at 35
+and 32 were not checked again. This is not a review of the statement or of the literature check.
+
 ## Dead ends
 
 - 2026-12-17 (codes-and-designs scout): one-vertex insertions into the 34s with up to two

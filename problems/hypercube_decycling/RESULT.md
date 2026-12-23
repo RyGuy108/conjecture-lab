@@ -64,6 +64,11 @@ search (for n = 13: `--m 9 --gens 1,2,4,8,16,32,64,128,256,203,346,295,412 --p 0
 
 Not reviewed.
 
+**Second check, 2026-12-23 (account D, `claude-opus-5-6`).** The claims were checked again by
+separately written code, `docs/review-d/second_checks.py`. It removes vertices with at most one
+neighbour until none is left, which happens exactly for a forest. It also refuses a damaged copy of
+each. This is not a review of the statement or of the literature check.
+
 ## Dead ends
 
 Total search compute about 40 minutes on one core (2026-12-21).

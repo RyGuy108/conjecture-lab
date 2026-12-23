@@ -39,6 +39,12 @@ here stay as checked examples; Saint's graphs were not re-checked here.
 
 None yet.
 
+**Second check, 2026-12-23 (account D, `claude-opus-5-6`).** The claims were checked again by
+separately written code, `docs/review-d/second_checks.py`. It builds each Cayley graph from the
+identity and finds the girth from that one vertex, which is enough because the group moves it to
+every other. It also refuses a damaged copy of each. This is not a review of the statement or of the
+literature check.
+
 ## Dead ends
 
 - Girth 9 below 3960: random generating triples (600k trials each) over about 300 groups SL, PSL, GL

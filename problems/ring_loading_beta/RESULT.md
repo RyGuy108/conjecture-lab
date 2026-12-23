@@ -61,6 +61,11 @@ Account B (2026-12-13):
 
 None yet.
 
+**Second check, 2026-12-23 (account D, `claude-opus-5-6`).** The claims were checked again by
+separately written code, `docs/review-d/second_checks.py`. For each possible total S it walks the
+reachable prefix sums, instead of listing the 2^14 sign choices. It also refuses a damaged copy of
+each. This is not a review of the statement or of the literature check.
+
 ## Dead ends
 
 Search space (exact alpha on integer numerators over N; moves: change u_i or v_i by up to 2,
