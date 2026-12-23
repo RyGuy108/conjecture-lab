@@ -13,8 +13,8 @@ What it checks (exact arithmetic only: int and fractions.Fraction):
 2. A separate enumerator (its own refinement policy: always split the cell with the smallest
    lower bound; its own bound for the last prime) re-runs every class listed under "rerun"
    in the input and must return exactly the recorded solutions. For the recorded result these
-   are k = 2 (must find 108 only), k = 3 (odd and 2 <= v_2 <= 14), k = 4 (odd and
-   2 <= v_2 <= 7); planted-target classes (target F(n0) for a known n0) check that the
+   are k = 2 (must find 108 only), k = 3 (odd and 2 <= v_2 <= 18), k = 4 (odd and
+   2 <= v_2 <= 9); planted-target classes (target F(n0) for a known n0) check that the
    enumerator does find solutions.
 3. The recorded large runs (k = 4 up to v_2 = A) are checked for shape and consistency only:
    they are too slow to repeat here (RESULT.md gives the commands and times). Runs made with
@@ -426,6 +426,19 @@ def main(argv: list[str] | None = None) -> int:
     if errs:
         return 1
     print(f"verify.py: {path}: OK")
+    for cls in data["rerun"]:  # every class here was enumerated by check_record
+        two = cls["two_exponents"]
+        if Fraction(cls.get("target", "2")) != 2 or not cls["odd"] or not two or two != list(range(2, two[-1] + 1)):
+            continue
+        found = []
+        for sol in parse_solutions(cls["solutions"]):
+            n = 1
+            for p, e in sol.items():
+                n *= p**e
+            found.append(str(n))
+        other = f"other than {', '.join(found)} " if found else ""
+        print(f"CLAIM: there is no powerful n {other}with exactly {cls['k']} distinct primes and "
+              f"sigma(n) = 2 usigma(n) that is odd or has 2 <= v_2(n) <= {two[-1]}")
     return 0
 
 

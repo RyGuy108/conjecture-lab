@@ -139,6 +139,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"verify.py: {failed} of {len(codes)} entries failed", file=sys.stderr)
         return 1
     print(f"verify.py: all {len(codes)} codes are r-identifying and match the 2010 table comparison")
+    for e in codes:
+        r, n, size = e["r"], e["n"], len(e["words"])
+        print(f"CLAIM: there is a code of length {n} with {size} words that is {r}-identifying, so M_{r}({n}) <= {size}")
     return 0
 
 

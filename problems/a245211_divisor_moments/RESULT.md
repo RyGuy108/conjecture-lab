@@ -20,7 +20,8 @@ A245212(n) = sigma(n); Q3 is A245212(n) = 0 (STATEMENT.md).
    tau(n) <= 3000 (259 s, not re-run by verify.py).
 
 Every claimed item except the C range above 10^6 and the omega = 2 range 1000 < tau <= 3000
-is re-checked by verify.py.
+is re-checked by verify.py. The two lemmas are proved below; verify.py checks only the finite cases
+of Lemma 2.
 
 ## Proofs
 

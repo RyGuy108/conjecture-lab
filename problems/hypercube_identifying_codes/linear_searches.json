@@ -1,0 +1,26 @@
+{
+ "description": "Exhaustive searches for a linear r-identifying [n,k] code by linear.c (./linear n r k): generator matrices tried and identifying codes found.",
+ "searches": [
+  {
+   "n": 9,
+   "r": 4,
+   "k": 3,
+   "tried": 1716,
+   "identifying": 0
+  },
+  {
+   "n": 11,
+   "r": 5,
+   "k": 4,
+   "tried": 170544,
+   "identifying": 0
+  },
+  {
+   "n": 11,
+   "r": 2,
+   "k": 6,
+   "tried": 10424128,
+   "identifying": 0
+  }
+ ]
+}
