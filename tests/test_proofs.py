@@ -881,8 +881,11 @@ def test_an_asset_that_unpacks_to_more_than_stated_is_cut_off(tmp_path: Path) ->
 )
 def test_only_exit_0_with_exactly_the_verified_line_counts(tmp_path: Path, body: str, verdict: str | None) -> None:
     checker = Path(nt.stub_checker(tmp_path, body))
-    said = proofs.run_checker(checker, (), tmp_path / "f.cnf", tmp_path / "p.lrat", timeout=1)
-    assert said is None if verdict is None else verdict in said
+    # Only the case about the limit gets a short one: on a busy machine starting the stub alone
+    # can take over a second, and the other cases would then report the limit instead.
+    timeout = 1 if verdict == "ran past 1 s" else 60
+    said = proofs.run_checker(checker, (), tmp_path / "f.cnf", tmp_path / "p.lrat", timeout=timeout)
+    assert (said is None) if verdict is None else (said is not None and verdict in said), said
 
 
 def test_checker_arguments_come_before_the_files(tmp_path: Path) -> None:
