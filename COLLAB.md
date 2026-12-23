@@ -193,6 +193,14 @@ problem's RESULT.md and sessions/.
   others. Open: no script tests that the group matrices are orthogonal (checked in
   `docs/review-d/spherical_designs_groups_check.py`); verify.py can pass 600 s under load; the
   second checker needs a review by a different model; statuses stay partial (no frozen statements).
+- 2026-12-23, D, stored SAT proofs: releases `proofs-2026-12` and `proofs-2026-12-part2` hold 675
+  CNF and LRAT pairs (zstd) of 12 problems. `proofs/manifest.json` lists the 510 small ones; every
+  pull request downloads them and checks each with cake_lpr built from pinned sources
+  (`conjecture-lab check-proofs`). The 165 large ones are uploaded but not in the manifest yet, so
+  no claim says `ci` or `ci-scheduled` yet. Every problem that reports a SAT refutation now has
+  `sat_proofs` in status.toml (`off-ci`, `unchecked`, or `ci-own-checker`) and the matching words in
+  its claim. Next: add the large proofs (8 Rado b = 11 proofs need more than 10 GB of cake_lpr heap
+  and will stay off-CI), then relabel the fully covered problems.
 - 2026-12-23, B, octahedron_ramsey_k222: released. Cycle types 7^4 1^2 and 5^k 1^(30-5k) for
   k = 2..5 refuted on K_30 (CaDiCaL, 3 to 17 minutes each, LRAT proofs of 88 to 351 MB kept
   outside the repo, accepted by lrat_check.c and check_lrat.py; drat-trim not run). So no

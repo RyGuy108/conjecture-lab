@@ -1,6 +1,6 @@
 # Run from the repo root. `make check` runs everything CI runs.
 
-.PHONY: setup build controls test records audit check new freeze status
+.PHONY: setup build controls test records proofs audit check new freeze status
 
 setup: ## Python environment and Mathlib build cache
 	uv sync
@@ -18,11 +18,16 @@ test: ## pytest: tooling tests and every problem's search/verify tests
 records: ## status.toml, README table, receipts, verify scripts and their controls
 	uv run conjecture-lab check
 
+proofs: ## negative tests, then every pr-tier stored SAT proof (needs cake_lpr and zstd; see README)
+	uv run python negative_tests.py
+	uv run conjecture-lab check-proofs --tier pr; code=$$?; \
+	if [ $$code -eq 3 ]; then echo "stored proofs are not published yet: none was checked"; else exit $$code; fi
+
 audit: build ## project-wide axiom audit, frozen statements, and the audit's own controls
 	uv run conjecture-lab audit-lean
 	uv run conjecture-lab audit-controls
 
-check: test records audit
+check: test records proofs audit
 
 new: ## make new SLUG=my_problem TITLE="..." [LEAN=1]
 	uv run conjecture-lab new $(SLUG) --title "$(TITLE)" $(if $(LEAN),--lean)
