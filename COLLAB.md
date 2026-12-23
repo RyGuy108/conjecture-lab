@@ -162,6 +162,11 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, B, octahedron_ramsey_k222: released. Cycle types 7^4 1^2 and 5^k 1^(30-5k) for
+  k = 2..5 refuted on K_30 (CaDiCaL, 3 to 17 minutes each, LRAT proofs of 88 to 351 MB kept
+  outside the repo, accepted by lrat_check.c and check_lrat.py; drat-trim not run). So no
+  K_{2,2,2}-free colouring of K_30 has an automorphism with a prime factor >= 7. Unreviewed.
+  Next: 5^1 1^25 and 5^6 (both running on 2026-12-23), then the 3^k types.
 - 2026-12-23, B, ordered_ramsey_k4_minus_edge: released. All 15 off-diagonal pairs certified
   (9 classes up to reflection; 4 single CNFs and 5 x 64 cubes, 324 LRAT proofs accepted by
   lrat_check.c, 30 of them also by check_lrat.py). Every one of the 21 values equals Overman
