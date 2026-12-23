@@ -120,10 +120,11 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | octahedron_ramsey_k222 | partial | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
+| ordered_ramsey_k4_minus_edge | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
-| planar_non4choosable_small | partial | B | fm/b-planar-plantri | 2026-12-20 |
+| planar_non4choosable_small | partial | B | fm/b-planar-anylists | 2026-12-23 |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
@@ -132,7 +133,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | ramsey_c4c4k4k4 | partial | A | fm/a-round3-ramsey-c4 | 2026-12-18 |
 | regular_induced_six_lower | partial | free | | |
 | ring_loading_beta | partial | free | | |
-| schur_number_two | open | free | | |
+| schur_number_two | proved | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
 | sorting_network_depth | open | free | | |
@@ -164,6 +165,11 @@ problem's RESULT.md and sessions/.
 - 2026-12-22, D, sun_primitive_root_cycles: proof review done without taking A's claim. PROOF.md
   Parts A to E hold (date, count and rounding corrections only); a separate checker is in
   `docs/review-d/`. Status stays partial: no frozen statement, and the result is not new.
+- 2026-12-21, B, ordered_ramsey_k4_minus_edge: released. All six orderings of K4 minus an edge
+  settled with LRAT-checked CaDiCaL proofs: D12 = D34 = 12, D23 = 13, D13 = D24 = 14, D14 = 15
+  (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6 and correcting Overman et al.'s
+  D13 entry; R(D13, D14) >= 15. Next: certify Overman et al.'s off-diagonal table (screen shows
+  (D13, D23) = 14 against their 15); drat-trim not run on the proofs.
 - 2026-12-22, D, turan_four_uniform_small: released. The five k = 7 bounds (107 to 285) follow
   from Linek's 2007 lemma on the evenly doubled SQS(10) by deleting points; the record now says
   so. They are not stated as Turan bounds in any source found.
