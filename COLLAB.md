@@ -156,6 +156,10 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-22, D, k_subset_superstrings: released. The audit of the paper found a 507-letter cover
+  for (12,4) by the same block method (two adjacent repeated windows), in docs/review-d with a
+  checker. RESULT.md's "only four 3-cycles can beat the 11-cycle" is therefore wrong. Open: put 507
+  in the records with controls, get it reviewed, and redo the search with adjacent windows allowed.
 - 2026-12-22, D, off-CI proof re-check of the problems whose SAT upper bounds CI only hash-checks
   (ordered_ramsey_alt_paths, generalized_schur_four_colour, rado_three_colour_b11,
   rado_three_colour_ax_ay_bz, cyclic_ramsey_nested_matching, bh_ramsey_small, octahedron_ramsey_k222):
