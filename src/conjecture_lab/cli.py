@@ -87,14 +87,24 @@ def cmd_status(root: Path, args: argparse.Namespace) -> int:
     return 0
 
 
+def _part(text: str) -> tuple[int, int]:
+    """`2/3` is the second of three parts."""
+    number, _, count = text.partition("/")
+    if not (number.isdecimal() and count.isdecimal() and 1 <= int(number) <= int(count)):
+        raise argparse.ArgumentTypeError(f"{text!r} is not K/N with 1 <= K <= N")
+    return int(number), int(count)
+
+
 def cmd_check(root: Path, args: argparse.Namespace) -> int:
     problems = _load(root)
+    number, count = args.part
+    in_part = {p.slug for p in problems[number - 1 :: count]}
     errors = records.check_layout(root, problems)
     errors.extend(proofs.check_manifest(root, problems))
     structural = [records.check_problem(root, problem) for problem in problems]
     # any listed verify script must hold; scripts run in parallel (each in its own process),
     # and errors are reported in problem order, exactly as a serial run would report them
-    to_verify = [p for p, s in zip(problems, structural) if p.verify and not s]
+    to_verify = [p for p, s in zip(problems, structural) if p.verify and not s and p.slug in in_part]
     # half as many workers as CPUs by default: with one per CPU, the long designs verify scripts
     # sometimes ran past VERIFY_TIMEOUT on GitHub's 4-CPU runners
     jobs = max(1, int(os.environ.get("CONJECTURE_LAB_JOBS") or (os.cpu_count() or 2) // 2))
@@ -111,6 +121,8 @@ def cmd_check(root: Path, args: argparse.Namespace) -> int:
     if pending := [p for p in problems if p.claims]:
         unreviewed = sum(p.claims == claims.PENDING_NEW for p in pending)
         print(f"{len(pending)} problem(s) have no {claims.CLAIMS} yet; {unreviewed} of them call something new, unreviewed")
+    if count > 1:
+        print(f"part {number}/{count}: ran the verify scripts of {len(to_verify)} problem(s) only; the other parts run the rest")
     return _report(errors, f"checked {len(problems)} problem(s), {settled} settled: ok")
 
 
@@ -371,6 +383,10 @@ def main(argv: list[str] | None = None) -> int:
     check = sub.add_parser(
         "check",
         help="records, receipts, README table, and verify scripts with their controls",
+    )
+    check.add_argument(
+        "--part", type=_part, default=(1, 1), metavar="K/N",
+        help="run the verify scripts of every N-th problem only, starting at the K-th (all other checks still run)",
     )
     check.set_defaults(func=cmd_check)
 
