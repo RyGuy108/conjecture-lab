@@ -18,9 +18,11 @@ the least N such that every red/blue colouring of the ordered K_N has a red copy
 copy of H2; R_ord(H) = R_ord(H, H).
 
 Reversing the vertex order maps D12 <-> D34, D13 <-> D24 and fixes D14 and D23, so there are
-four diagonal values up to reflection. Task: determine R_ord(D<ab>) for all six orderings, with
-checkable certificates (explicit colourings for lower bounds, LRAT-certified SAT refutations
-for upper bounds). Off-diagonal values R_ord(D<ab>, D<cd>) are recorded only where noted.
+four diagonal values up to reflection. Task: determine R_ord(D<ab>) for all six orderings and
+R_ord(D<ab>, D<cd>) for all fifteen pairs of different orderings, with checkable certificates
+(explicit colourings for lower bounds, LRAT-certified SAT refutations for upper bounds).
+Reflection maps (H1, H2) to (mirror H1, mirror H2), and R_ord(H1, H2) = R_ord(H2, H1) by
+swapping colours, so nine off-diagonal pairs suffice for the upper bounds.
 No Lean challenge.
 
 ## Literature check
@@ -36,11 +38,13 @@ No Lean challenge.
   - Overman, Alm, Coffey, Langhoff, AJC 88(3) (2024) 266–281 (arXiv:1805.09518v2). Hand upper
     bounds 17 (ordering A), 15 (ordering B) and 14 (ordering C, Theorem 3.5, whose proof uses
     the pattern with the edge {1, 3} missing). Section 6 (Minisat, no certificates) gives
-    Table 1 of r_<(K_4 - e, K_4 - e) by missing edge: diagonal 1-2: 12, 1-3: 15, 1-4: 15,
-    2-3: 13, 2-4: 14, 3-4: 12, and off-diagonal values, e.g. (1-3, 1-4): 14. The diagonal
-    entries 1-3 (15) and 2-4 (14) contradict the reflection symmetry D13 <-> D24, and the
-    entry 1-3 = 15 also contradicts their own Theorem 3.5 and the sentence after it ("14 is
-    indeed the correct Ramsey number").
+    Table 1, an upper-triangular table of r_<(K_4 - e, K_4 - e) by missing edge, rows and
+    columns in the order 1-2, 1-3, 1-4, 2-3, 2-4, 3-4; row i lists the columns from i on:
+    1-2: 12 14 14 13 14 13; 1-3: 14 15 14 15 14; 1-4: 15 14 15 14; 2-3: 13 14 13; 2-4: 14 14;
+    3-4: 12. So the diagonal is 12, 14, 15, 13, 14, 12, consistent with reflection and with
+    their Theorem 3.5. (Correction 2026-12-23: the first version of this record misread this
+    table, taking row 1-3 to start at column 1-2, and wrongly said the D13 entry was 15 and
+    the (1-3, 1-4) entry 14. Every entry of the table agrees with the values certified here.)
   - Brosch, Lidický, Miyasaki, Puges, arXiv:2511.04364 v1 (6 Nov 2025). Abstract: they
     determine R_ord(G) "for all graphs G on up to four vertices except K_4^-". Table 6, row
     K_4^-: 12, [14, 17], [15, 16], [13, 14] (lower bounds from [8] and Overman et al., upper
@@ -48,16 +52,15 @@ No Lean challenge.
   - Bašić, Damnjanović, Stevanović, Stošić, arXiv:2604.16188 (Apr 2026) and Kucheriya, Petr,
     Yan, arXiv:2611.08375 (Nov 2026): SAT and proofs for paths, cycles, stars, cliques,
     nested matchings; nothing on K_4^-.
-- **What is known:** R_ord(D12) = R_ord(D34) = 12 (Overman et al., consistent everywhere).
-  For the other classes the published record is the Brosch et al. table: D13/D24 in [14, 17],
-  D14 in [15, 16], D23 in [13, 14]; Overman et al.'s uncertified SAT table claims 15/14, 15
-  and 13, with the 15/14 pair inconsistent.
-- **Verdict:** partly settled in print without certificates. This problem gives certified
-  values for all six orderings: a reproduction for D12, D34 and D23 (agreeing with Overman et
-  al.), a correction for D13 (the printed 15 is wrong; the value is 14, matching their 2-4
-  entry and their Theorem 3.5), and the first certified value for D14 (agreeing with their
-  printed 15). It closes the three open K_4^- cells of arXiv:2511.04364 Table 6. It also
-  records one off-diagonal colouring that contradicts a printed off-diagonal value.
+- **What is known:** Overman et al. printed all 21 values (diagonal and off-diagonal) from
+  uncertified Minisat runs. Brosch et al., a year later, list three diagonal classes as open
+  intervals: D13/D24 in [14, 17], D14 in [15, 16], D23 in [13, 14].
+- **Verdict:** settled in print without certificates. This problem is a certified
+  reproduction: explicit colourings for every lower bound and LRAT-checked refutations for
+  every upper bound, for all six diagonal values and all fifteen off-diagonal pairs (nine up
+  to reflection). Every value agrees with Overman et al.'s Table 1. What is new is only the
+  certificates; they also close the three open K_4^- cells of arXiv:2511.04364 Table 6 at the
+  values Overman et al. printed.
 
 ### Literature recheck 2026-12-22
 
@@ -73,17 +76,16 @@ ordered-ramsey-K3-P9alt, lvgeek200110-hub/OrderedRamseyZ3, Ivan-Damnjanovic/ord-
 cjnott1999/ordered-ramsey, marismmm/Ordered-Ramsey-numbers-utility; none names K_4^- or the
 diamond in its description); web searches for `"ordered Ramsey" diamond "K_4^-"` and for works
 citing Overman et al. (nothing beyond the sources above). Repository contents outside this
-repo were not opened. Verdict unchanged: no source gives certified values, and none gives a
-value that differs from the ones here except Overman et al.'s D13 entry. What is new here is
-the certificates and the D13 correction, not the values 12, 13 and 15, which Overman et al.
-printed first. Not reviewed by a second model.
+repo were not opened. No source gives certified values, and none gives a value that differs
+from the ones here (after the 2026-12-23 correction above, none at all). Not reviewed by a
+second model.
 
 ## Target screen
 
 - **Why this target:** the only row of Table 6 of a recent paper left open, with a short and
   inconsistent prior record; a small, SAT-sized obscure case.
 - **Best known and the gap:** [14, 17], [15, 16], [13, 14] (Brosch et al.); uncertified point
-  values (Overman et al.).
+  values for all 21 pairs (Overman et al.).
 - **What would count:** exact values with explicit colourings (verify.py) and LRAT-checked
   refutations (verify_unsat.py plus two independent LRAT checkers); partial: any single cell.
 - **First attack:** direct CNF (one variable per edge, two clauses per 4-subset, colour-swap
@@ -95,4 +97,5 @@ search.py builds the CNFs, finds the lower-bound colourings with CaDiCaL (python
 writes result.json and the cube CNFs. verify.py re-checks each colouring over all 4-subsets
 with separate code. verify_unsat.py rebuilds every refuted CNF with its own code and checks its
 SHA-256 against unsat.json; the LRAT proofs are made by the CaDiCaL binary and checked outside
-CI by lrat_check.c and check_lrat.py (copied from problems/ordered_ramsey_five_vertex).
+CI by lrat_check.c, and some of them also by check_lrat.py (both copied from
+problems/ordered_ramsey_five_vertex; RESULT.md says which).
