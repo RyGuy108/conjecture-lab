@@ -30,6 +30,12 @@ colouring (N <= 62), or a stated special case: no such graph inside a named cons
   non-4-choosable planar graph fewer than 63 vertices 2026": the AAAI 2026 paper, Martin's
   arXiv note, the dynamic survey and Seka's 2026 thesis (below), nothing smaller. OpenAlex
   again not searched (connection still lapsed).
+  Refreshed 2026-12-23: alphaXiv `discover_papers` with keywords "non-4-choosable", "planar",
+  "list coloring", "Combinatorial Nullstellensatz" (question: computer searches for small planar
+  graphs that are not 4-choosable, or near-triangulations with 3-lists outside and 4-lists inside
+  that are not colourable); web search "non-4-choosable planar graph construction smaller forcing
+  gadget lower bound apex 4-choosable Mirzakhani improvement 2025 2026". Nothing on forcing
+  disks or on lower bounds for the apex construction; nothing improving 63.
 - **Sources:**
   - M. Mirzakhani, Bull. Inst. Combin. Appl. 17 (1996) 15-18. Not opened (not online here);
     the structure below is taken from Martin, then reconstructed and checked by verify.py.

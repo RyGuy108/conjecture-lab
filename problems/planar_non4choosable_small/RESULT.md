@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-No graph below 63 vertices was found; the record 27 <= N <= 63 stands. Three things are
+No graph below 63 vertices was found; the record 27 <= N <= 63 stands. Four things are
 recorded:
 
 1. **Reproduction (exact).** Mirzakhani's 63-vertex planar graph with its 4-list assignment,
@@ -38,6 +38,38 @@ recorded:
    plantri's 18-vertex triangulations when only apexes of degree 12 are tested (that run was
    stopped after 10 of its 30 parts, once the block was found).
 
+4. **Negative result for any lists (computational, exhaustive, NOT REVIEWED; 2026-12-23).**
+   Dropping the palette model: no near-triangulated forcing disk with at most 16 vertices exists
+   for any list assignment (apex precoloured, every other vertex a 4-list of arbitrary colours).
+   Any forcing disk whose boundary is the apex's link can be completed to a near-triangulated one
+   by adding edges inside its faces, which only removes colourings, so inside the apex scheme of
+   item 2 every forcing disk has at least 17 vertices and the scheme cannot give fewer than
+   1 + 4*17 - 6 = 63 vertices. Method, for every pair (G, z) of item 3's
+   reduction (every vertex of every plantri -m4 triangulation on 6 to 17 vertices: 7,357,033
+   pairs) and also every degree-3 apex (boundary length 3; every plantri triangulation on 5 to 17
+   vertices whose other degrees are >= 4: 4,471,026 pairs; the palette argument for length 3 does
+   not apply to general lists):
+   - `ns_disk.c` looks for a Combinatorial Nullstellensatz certificate: a nonzero coefficient of
+     a monomial with exponent 0 at z and <= 3 elsewhere in the graph polynomial of G, which proves
+     G colourable from every list assignment with |L(z)| = 1 and |L(v)| = 4 (Alon). Coefficients
+     are computed from the proper 4-colourings of Q with the Karasev-Petrov / Lason formula, modulo
+     the prime 2^61 - 1 (a nonzero residue proves a nonzero coefficient). All but 19 pairs got a
+     certificate (table: `gadget_search/ns_summary.txt`).
+   - The 19 uncertified pairs (`gadget_search/ns_uncertified.txt`: 4 pairs with 15-vertex disks,
+     all one disk up to isomorphism, and 15 pairs with 16-vertex disks, 10 distinct disks up to
+     isomorphism; 11 distinct disks in all) were each decided exactly by `hubsat.py`: colour the high-degree
+     vertices D first; every other vertex has list size equal to its degree and Q - D is a union of
+     triangles (plus single vertices), so by the degree-choosability theorem (Erdos-Rubin-Taylor,
+     Borodin) a triangle stays uncolourable only if its three reduced lists are one 2-set;
+     `tri_lemma.py` checks that each triangle shape that occurs then blocks at most one pattern on
+     its hubs; a SAT model (python-sat, CaDiCaL) of hub lists over as many colours as hub list
+     places, with one clause per hub colouring, is unsatisfiable for all 19. Not proof-logged.
+   Controls: Mirzakhani's block gets no certificate at its apex (as it must, being a gadget), and
+   hubsat.py finds a bad list assignment for it; ns_disk.c agrees with an exact polynomial
+   expansion (`ns_brute.py`) on every triangulation with 5 to 9 vertices; the plantri counts match
+   the published ones. As far as the 2026-12-23 searches found, this is new; it has not been
+   checked by a reviewer or a second model.
+
 The block (local labels, `search.py`): boundary 12-cycle 0..11, central hub 12 joined to
 0, 3, 6, 9; side hubs 13..16 in the quadrilaterals (0,1,2,3), (3,4,5,6), (6,7,8,9), (9,10,11,0).
 With palette {a,b,c,d} indexed 0..3, boundary vertex i forbids colour f(i) for
@@ -66,6 +98,10 @@ palette (all 24 solutions found by `gadget_search/gadget2all.c`).
   (2,143 in all; about 2 CPU-hours, most of it m = 13 and 14). `sh run_family1.sh 17` finds
   Mirzakhani's block at m = 12, a positive control.
 
+- Any-list search (session `sessions/2026-12-23-any-lists-nullstellensatz.md`):
+  `cd gadget_search && PLANTRI=/path/to/plantri sh run_ns.sh 17` (about 3.5 core-hours; plantri
+  provenance and checksums in `gadget_search/PLANTRI.md`), then `python3 tri_lemma.py`.
+  `uv run pytest problems/planar_non4choosable_small` runs the controls.
 - Full disk search (session `sessions/2026-12-20-plantri-full-disks.md`):
   `cd gadget_search && PLANTRI=/path/to/plantri sh run_plantri.sh 17` (plantri 4.5, built with
   `gcc -O3 -o plantri plantri.c` from the public mirror github.com/mishun/plantri, commit
@@ -99,7 +135,9 @@ None yet; `partial` needs no receipt.
 - CP-SAT counterexample-guided search for list assignments on general disks (OR-Tools 9.15):
   too slow, timed out at 300 s without re-finding the known 17-vertex block. Not committed.
 - Not tried: schemes other than the apex construction (for example graphs where no vertex sees
-  all four blocks), gadgets where two apex colours share one disk, and lists outside the palette
-  model (boundary 3-lists and interior 4-lists drawn from more than four colours). The full
+  all four blocks) and gadgets where two apex colours share one disk. Lists outside the palette
+  model were done on 2026-12-23 (Outcome, item 4). A first attempt at them, a plain
+  counterexample-guided SAT search over list assignments on the open 15-vertex disk, ran out of
+  time beyond 4 colours; the hub decomposition in hubsat.py replaced it. The full
   near-triangulated disk enumeration with up to 16 vertices was done on 2026-12-20 (Outcome,
   item 3): no gadget.
