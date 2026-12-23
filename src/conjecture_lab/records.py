@@ -9,7 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from conjecture_lab import lean, receipts
+from conjecture_lab import lean, proofs, receipts
 from conjecture_lab.manifest import (
     LEAN_CHALLENGE_PREFIX,
     LEAN_PROBLEM_PREFIX,
@@ -35,6 +35,13 @@ _FLOAT_MODULES = frozenset({"cmath", "decimal", "numpy", "scipy", "statistics", 
 _EXACT_MATH = frozenset({"comb", "factorial", "gcd", "isqrt", "lcm", "perm", "prod"})
 _LITERATURE_PLACEHOLDER = "<Done before any other work."
 _SCREEN_PLACEHOLDER = "<Fill in before the first session."
+# How the README table words `sat_proofs`.
+SAT_PROOFS_LABEL = {
+    "ci": "checked in CI (cake_lpr)",
+    "ci-scheduled": "checked in CI (cake_lpr; the large ones weekly)",
+    "off-ci": "checked off-CI",
+    "unchecked": "unchecked",
+}
 SESSION_NAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 # The fields of a session's Contract section (templates/SESSION.md.tmpl, METHOD.md).
 SESSION_FIELDS = (
@@ -112,6 +119,7 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
             errors.extend(f"{name}: {e}" for e in verify_independence(path))
             errors.extend(f"{name}: {e}" for e in exact_arithmetic(path))
     errors.extend(f"{name}: {e}" for e in float_free_data(problem.path))
+    errors.extend(proofs.check_problem(root, problem))
     errors.extend(_check_lean_fields(root, problem))
 
     if problem.status != "open":
@@ -427,6 +435,8 @@ def status_table(problems: list[Problem]) -> str:
     ]
     for p in problems:
         checks = [f"`{v}`" for v in p.verify]
+        if p.sat_proofs:
+            checks.append(f"SAT proofs: {SAT_PROOFS_LABEL[p.sat_proofs]}")
         if p.lean_theorems:
             checks.append("Lean " + ", ".join(f"`{t.rsplit('.', 1)[-1]}`" for t in p.lean_theorems))
         review = f"[receipt]({p.review})" if p.review else "none"

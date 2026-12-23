@@ -71,6 +71,7 @@ title = "Small B_h-Ramsey numbers BR_3(k) and BR_4(k)"
 status = "partial"
 claim = "BR_3(k) = 3, 7, 10, 17, 21 and BR_4(k) = 3, 5, 10, 13, 18 for k = 1..5 (BR_h(k): least n such that [1, n] has no partition into k B_h sets): explicit partitions and an exhaustive search, both re-checked by verify.py; the upper bounds are also UNSAT by CaDiCaL 3.1.1 with LRAT proofs verified by drat-trim lrat-check (sat_runs.json). Computational evidence (lower bounds checked by verify.py; upper bounds by exhaustive search, not re-run by verify.py): BR_4(6) = 25 and BR_3(6) = 28 (each by two independent exhaustive searches: search_dfs.c, and search_ordered.c / search.py's method). Lower bounds by explicit partitions checked by verify.py: BR_3(k) >= 35, 41, 46, 52 and BR_4(k) >= 29, 33, 37, 41 for k = 7..10. SR(k) = 3, 8, 15, 25 (k <= 4, arXiv:2309.08553) reproduced as a control. No values for h >= 3 found in the literature searched (arXiv:2111.08076 defines BR_h); OEIS not checked. The upper bounds for k <= 5 are checked in CI by verify.py's own exhaustive search; the SAT refutations are a second check, recorded only for k = 4 (h = 2, 3, 4) and k = 5 (h = 3, 4), and their proofs are not stored. Re-checked off-CI on 2026-12-22 by account D: those five refutations regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
 verify = ["verify.py"]
+sat_proofs = "off-ci"
 
 [problems.cage_degree6_girth9_10]
 title = "Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10"
@@ -107,6 +108,7 @@ title = "Chromatic Gallai-Ramsey numbers for cliques (Budden-Poudel)"
 status = "partial"
 claim = "gr^3_{1,2}(K3,K3,K3; K_i,K_j,K_k) for all i,j,k >= 2 (35 cells up to symmetry, arguments >= 6 saturate), gr^4_{1,2}(K3 x 4; ...) for 262 of the 276 cells with arguments in {3,...,6}, and gr^4_{1,3}(K3 x 4; ...) for all 70 cells with arguments in {3,...,7} and q^4 = 3,4,6,8,10,12,26 for q = 3..8, 11; lower bounds only for the other 14 gr^4_{1,2} cells and gr^4_{1,3}(9^4) >= 17, (10^4) >= 19. Lower bounds by explicit colourings checked exactly by verify.py. Upper bounds are checked off-CI: 361 LRAT refutations, except the n = 26 cells (Chung-Graham 1983) and gr^4_{1,2}(K5 x 6) = 17; CI's verify.py only rebuilds each CNF and matches its hash, and would accept a forged run; the original proofs (accepted by drat-trim's lrat-check on 2026-12-21, drat_trim_lrat.json) are lost. Re-checked off-CI on 2026-12-22 by account D: all 361 regenerated (CaDiCaL 3.1.1) and accepted by the review's own LRAT checker (docs/review-d/chromatic_gallai_ramsey_cliques_reprove.py; proofs not kept). Known before, per that review: gr^4_{1,2}(K5 x 6) = 17 (Li-Broersma-Wang, arXiv:2011.01592, Theorem 1.11 and its construction), (5,5,5) = 9 (Budden-Wimbish 2022), the cells equal to gr_3(K3) = 11 or gr_4(K3) = 26 (extremal colourings), and the three-colour upper bounds at cells whose value equals gr^3_2 (Budden-DeJonge 2026). No source found for the remaining cells, e.g. (3,5,5), (4,6,6) and the four-colour off-diagonal tables. Reviewed on 2026-12-22 by account D (RESULT.md)."
 verify = ["verify.py"]
+sat_proofs = "off-ci"
 
 [problems.constant_weight_codes]
 title = "Constant-weight codes: new lower bounds in Brouwer's table"
@@ -131,6 +133,7 @@ title = "Small cyclic Ramsey numbers of nested matchings"
 status = "partial"
 claim = "New: R_cyc(NM_2k,K_l)=kl for (k,l)=(5,4),(4,6),(3,8),(6,4),(5,5),(7,4); reproduced (prior art, literature recheck 2026-12-17): the l = 3 values (7,3),(8,3),(9,3),(10,3) and the l = 3 lower bound R_cyc(NM_2k,K_3) >= 3k for all k, published earlier by D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (v1.1.0, 2026-12-08; k = 7..9 with LRAT and Lean 4 proofs, k = 10 by SAT with LRAT only, lower bound proved in Lean for every k). All values: (k,l)=(5,4),(7,3),(4,6),(3,8),(8,3),(6,4),(5,5),(7,4),(9,3),(10,3), i.e. R_cyc(NM_10,K_4)=20, R_cyc(NM_14,K_3)=21, R_cyc(NM_8,K_6)=R_cyc(NM_6,K_8)=R_cyc(NM_16,K_3)=R_cyc(NM_12,K_4)=24, R_cyc(NM_10,K_5)=25, R_cyc(NM_14,K_4)=28, R_cyc(NM_18,K_3)=27, R_cyc(NM_20,K_3)=30 (so every Table 28 cell of arXiv:2604.16188 with kl<=25 equals kl, and R_cyc(NM_2k,K_3)=3k for k<=10; no counterexample to its Conj. 4.36 there; no value > kl found); Conj. 4.32 upper bound holds at (k,l)=(6,5),(8,4): R_cyc(NM_12,MP_5)=22, R_cyc(NM_16,MP_4)=23. Lower bound R_cyc(NM_2k,K_l) >= kl: for 1<=k<=10, 2<=l<=10 by explicit colourings of K_(kl-1) checked by verify.py; for all k>=1, l>=2 by a short proof in RESULT.md (unreviewed; not found stated in arXiv:2604.16188 or arXiv:2611.08375; the l = 3 case is in the Zenodo record above). Upper bounds: CaDiCaL 1.9.5 UNSAT (direct or interval-DP encoding, some with dihedral lex-leader clauses), LRAT proofs checked by this repo's own checkers (check_lrat.py and/or lrat_check.c, not drat-trim; lrat_check.c only for (4,6),(7,4),(10,3)). Reproduced R_cyc(NM_6,K_3)=9, R_cyc(NM_4,K_4)=8, R_cyc(NM_6,MP_4)=10 (arXiv:2604.16188). CI checks only that each refuted CNF matches its recorded hash; the proofs are checked off-CI and are not stored. Re-checked off-CI on 2026-12-22 by account D: all 15 refutations regenerated (CaDiCaL 1.9.5, byte-identical to the recorded proofs) and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
 verify = ["verify.py"]
+sat_proofs = "off-ci"
 
 [problems.ex_c6_small]
 title = "Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds"
@@ -149,17 +152,20 @@ title = "Fractran busy beaver BBf(24): deciding holdouts"
 status = "partial"
 claim = "No holdout decided. Lemma for [14/15, 1/66, 9/2, 121/3, 5/7, 10/11]: the macro map S(n,e) = 2*5^n*11^e -> S(n+1, f(n,e)) is given as 15 parametric cases with exact rule traces and step counts, each checked for all parameter values by verify.py, which also checks that the cases cover all (n,e) (29-leaf split tree), that halting is exactly the line 3e = n+2, and the invariant e = n(n+2) mod 7; only the loop induction step is argued in prose (RESULT.md). No residue-class set mod M <= 1000 rules out halting. Exact iteration: no halt within 628,669,494 steps. Awaiting review."
 verify = ["verify.py"]
+non_cnf_hash_keys = ["holdout_list_sha256"]
 
 [problems.generalized_schur_four_colour]
 title = "Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)"
 status = "partial"
 claim = "Reproduction, not new: every value here was already published by Ahmed, Boza, Revuelta and Sanz, 'Valores exactos del numero de Schur S(2,a,b,c)', XIII EAMD, Cadiz, July 2023 (their S(2,2,2,5) = 137, S(2,2,2,6) = 175, S(2,2,3,3) = 101, S(2,2,3,4) = 143 in the shifted convention a = t - 1; their (2,3,3,3) row did not extract, so 135 is not yet matched to their table), found after this work was done. Least-n convention. Lower bounds by explicit good colourings checked by verify.py: S(4;3,3,3,6) >= 137, S(4;3,3,3,7) >= 175, S(4;3,3,4,4) >= 101, S(4;3,3,4,5) >= 143, S(4;3,4,4,4) >= 135. Upper bounds by SAT (CaDiCaL 1.9.5, UNSAT at n) with LRAT proofs checked only by this repo's lrat_check.c, so computational evidence: S(4;3,3,3,6) <= 137, S(4;3,3,3,7) <= 175, S(4;3,3,4,4) <= 101, S(4;3,4,4,4) <= 135, and Ahmed-Schaal's S(4;3,3,3,4) = 77 and S(4;3,3,3,5) = 107 (colourings of [1,76] and [1,106] checked by verify.py). verify_upper.py rebuilds each refuted CNF and matches its hash. No checked upper bound for (3,3,4,5). CI checks only that each refuted CNF matches its recorded hash; the proofs are checked off-CI and are not stored. Re-checked off-CI on 2026-12-22 by account D: all six refutations regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
 verify = ["verify.py", "verify_upper.py"]
+sat_proofs = "off-ci"
 
 [problems.girth6_four_chromatic]
 title = "Smallest 4-chromatic graph of girth 6"
 status = "open"
 verify = ["verify.py"]
+sat_proofs = "unchecked"
 
 [problems.girth_five_chromatic]
 title = "First explicit upper bounds for the smallest 5-chromatic graphs of girth 6 and 7"
@@ -212,8 +218,9 @@ verify = ["verify.py"]
 [problems.hypergraph_ramsey_k4e_k5]
 title = "3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14, 15 or 16"
 status = "open"
-claim = "Reproduction, not new: R(K4^(3)-e, K5^(3); 3) >= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give <= 16) from a 13-point colouring invariant under x -> x+1, x -> 3x on Z_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S_14 (8 timed out), and annealing never below 6 violations at n = 14. Partial cube-and-conquer of the full symmetry-broken n = 14 instance (cube_manifest.json, max depth 10): 102,620 cubes refuted, each with an LRAT proof checked by the repo's own lrat_check.c only (computational evidence, not proof), 429,501 cubes refuted by unit propagation, 5,270 cubes still open (5,246 untried, 24 undecided at the maximum depth), none SAT; n = 14 is not decided. The range 14 <= R <= 16 stays open."
+claim = "Reproduction, not new: R(K4^(3)-e, K5^(3); 3) >= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give <= 16) from a 13-point colouring invariant under x -> x+1, x -> 3x on Z_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S_14 (8 timed out), and annealing never below 6 violations at n = 14. Partial cube-and-conquer of the full symmetry-broken n = 14 instance (cube_manifest.json, max depth 10): 102,620 cubes refuted, each with an LRAT proof checked by the repo's own lrat_check.c only (computational evidence, not proof), 429,501 cubes refuted by unit propagation, 5,270 cubes still open (5,246 untried, 24 undecided at the maximum depth), none SAT; n = 14 is not decided. The range 14 <= R <= 16 stays open. The cube refutations are unchecked by any established checker (drat-trim's lrat-check, cake_lpr), and their proofs are not stored."
 verify = ["verify.py"]
+sat_proofs = "unchecked"
 
 [problems.hypergraph_ramsey_lower]
 title = "Small hypergraph Ramsey numbers: new lower bounds"
@@ -244,6 +251,7 @@ title = "m-bipartite Ramsey numbers BR_m(K_{s,s}, K_{t,t})"
 status = "partial"
 claim = "BR_9(K_{2,2}, K_{5,5}) = 25, 21 <= BR_10(K_{2,2}, K_{5,5}) <= 22 and BR_7(K_{3,3}, K_{4,4}) = 74: no earlier source found (searches of 2026-12-22 in RESULT.md). BR_6(K_{3,3}, K_{4,4}) = 86 (elementary: the counting bound) and 51 <= BR_8(K_{3,3}, K_{4,4}) <= 60; the review of 2026-12-22 narrows this to 52..57 (K_{8,51} colouring in docs/review-d, counting argument in RESULT.md; not yet in the records). Not new, per that review: BR_m(K_{3,3}, K_{3,3}) = 23 for m = 9..12 and 17 for m = 13..16 are in Harary-Harborth-Mengersen, Glasgow Math. J. 22 (1981), Theorem 6 (from Irving 1978 and Harborth-Nitzschke 1980; m <= 10 also in Yang-Wu-Deng 2020). Other reproductions: K_{3,3} vs K_{3,3} (m = 5..8), K_{2,2} vs K_{3,3} (m = 4..8), K_{2,2} vs K_{4,4} (m = 5..13), K_{2,2} vs K_{5,5} (m = 6..8), K_{2,2} vs K_{6,6} (m = 7, 8). Lower bounds: explicit colourings checked exhaustively by verify.py. Upper bounds are checked off-CI: CI's verify_unsat.py only rebuilds each double-lex symmetry-broken CNF and matches its hash, and would accept a record with a false bound; the original LRAT proofs (accepted by drat-trim's lrat-check on 2026-12-21, drat_trim_lrat_check.log) are lost. Re-checked off-CI on 2026-12-22 by account D: all 20 refutations regenerated (CaDiCaL 3.1.1) and accepted by the review's own LRAT checker (docs/review-d; proofs not kept). Reviewed on 2026-12-22 by account D (RESULT.md)."
 verify = ["verify.py", "verify_unsat.py"]
+sat_proofs = "off-ci"
 
 [problems.matmul_small_formats]
 title = "Fast matrix multiplication schemes in small formats"
@@ -272,24 +280,28 @@ title = "Two-colour Ramsey number of the octahedron K_{2,2,2}"
 status = "partial"
 claim = "Reproduction plus new partial screens; the cell stays open (30 <= R(K222,K222) <= 31, DS1.18 item 5.13; lower bound Harborth-Krause 2006, upper bound Lidicky-Pfender arXiv:1704.03592). (1) Reproduction, not new: R(K222,K222) >= 30, from the Paley colouring of K_29 (red iff i - j is a nonzero square mod 29), checked by verify.py. (2) New (no earlier record found), LRAT-checked: no 2-colouring of K_30 without a monochromatic K_{2,2,2} is invariant under any permutation with k cycles of prime length p and 30 - kp fixed points, for (p,k) = (29,1), (23,1), (19,1), (17,1), (13,1), (13,2), (11,1), (11,2), (7,1), (7,2), (7,3); so no such colouring of K_30 has an automorphism whose order has a prime factor >= 11. Also the Paley colouring of K_29 has no one-vertex extension. Each CNF is rebuilt in plain Python by verify_unsat.py and matched by SHA-256; CaDiCaL 1.7.3 UNSAT with LRAT proofs accepted by drat-trim lrat-check (9 proofs in the repo, also re-checked by verify_unsat.py's own LRAT checker; the 3 proofs for p = 7, 0.4 to 17 MB, kept outside the repo with size and SHA-256 recorded). (3) Computational evidence only (C code, no certificate): no K_{2,2,2}-free circulant colouring of K_n for n = 26, 27, 28, 30, 31, and exactly two (Paley and its complement) for n = 29. Not shown: cycle types 7^4 1^2, 5^k 1^(30-5k), 3^k 1^(30-3k), 2^k 1^(30-2k) (CaDiCaL timed out or not run), and the general K_30 case; R is still 30 or 31. The three p = 7 refutations are checked off-CI (CI matches their CNF hashes only; proofs not stored). Re-checked off-CI on 2026-12-22 by account D: all three regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
 verify = ["verify.py", "verify_unsat.py"]
+sat_proofs = "off-ci"
 
 [problems.ordered_ramsey_alt_paths]
 title = "Small ordered Ramsey numbers of cliques and monotone cycles versus alternating paths"
 status = "partial"
 claim = "Reproduction, not new (literature recheck 2026-12-19): both entries were posted first by D. Gerloski, GitHub DylanGerloski/ordered-ramsey-K3-P9alt (commits 19 and 28 Nov 2026; 256 SAT cubes checked by drat-trim; also a K_22 colouring for K_4 vs P_7^alt), cited by Q. Wu, Zenodo doi:10.5281/zenodo.24854835 (5 Dec 2026). The cells are in arXiv:2604.16188 Table 9 (K_3, b = 9) and Table 15. Our independent check, as Conjecture 4.22 predicts: (1) R_ord(K_3, P_9^alt) = 20 (table: >= 20). Lower bound: a colouring of ordered K_19, checked by brute force in verify.py. Upper bound: the CNF for N = 20 (dp encoding, rebuilt independently by verify_unsat.py) is UNSAT by CaDiCaL 1.9.5 with a 759 MB LRAT proof (kept outside the repo, SHA-256 in unsat.json) accepted by two LRAT checkers written in this repo (lrat_check.c and check_lrat.py); drat-trim and cake_lpr were not run. (2) R_ord(K_4, P_7^alt) >= 23 (table: >= 22), from a colouring of ordered K_22 checked by verify.py; no upper bound. Also a reproduction: R_ord(K_3, P_6^alt) <= 13 (table: 13), dp CNF UNSAT with an LRAT proof accepted by the same two checkers. R_ord(K_4, P_6^alt) <= 19 is not shown (a cube split was started, not finished). Conjectures 4.13 and 4.22 stay open. CI checks only that each refuted CNF matches its recorded hash; the proofs are checked off-CI and are not stored. Re-checked off-CI on 2026-12-22 by account D: both refutations (N = 13 and N = 20) regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
 verify = ["verify.py", "verify_unsat.py"]
+sat_proofs = "off-ci"
 
 [problems.ordered_ramsey_five_vertex]
 title = "Ordered Ramsey numbers of two 5-vertex ordered graphs (Table 7 of arXiv:2511.04364)"
 status = "partial"
 claim = "R_ord(G5) = 19 and R_ord(G6) >= 26 for rows 5 and 6 of Table 7 of arXiv:2511.04364 (published 19..30 and 24..33). New upper bound for G5: the CNF for ordered K_19 (pair (1,2) fixed red by colour symmetry) is UNSAT; the proof is checked off-CI: CI's verify_unsat.py only rebuilds the CNF and matches its hash, and it would accept a record with a false bound; the 407 MB LRAT proof is not stored (prove_unsat.py regenerates it) and was checked by drat-trim lrat-check and by this folder's lrat_check.c and check_lrat.py. Re-checked off-CI on 2026-12-22 by account D: proof regenerated twice (python-sat CaDiCaL 1.9.5 and CaDiCaL 3.1.1) and accepted by drat-trim lrat-check. New lower bound for G6: a 2-colouring of ordered K_25 with no monochromatic increasing G6, checked by verify.py over all 5-subsets; the G5 lower bound 19 is reproduced the same way at n = 18. The G6 upper bound 33 is not improved, and a 2026-12-21 search (exact one-vertex extensions of the K_25 colouring, neighbourhood and random-walk search with an uncertified CDCL solver, about 40 CPU-minutes) found no K_26 colouring, and a second 2026-12-21 run of CaDiCaL 1.7.3 (about 83 CPU-minutes: the full n = 26 CNF in --unsat mode with an LRAT proof and in --sat mode, cubes on the pairs at vertex 1, runs phase-seeded from the K_25 colouring) gave no answer either way, so nothing is claimed about n = 26; a third 2026-12-21 round (about 90 CPU-minutes) showed that reversal is not a symmetry and that, apart from the pairs {1,25} and {1,26}, which occur in no clause, colour swap is the only symmetry of the CNF, found no K_26 colouring among reversal- or shift-invariant colourings (largest found: K_20 and K_21), and with a lookahead cuber and adaptive cube-and-conquer refuted 21% of one of 1,024 depth-10 cubes (LRAT proofs checked only by this folder's checker, so evidence only), which extrapolates to some 4,000 CPU-hours for all of n = 26. Literature: arXiv, Zenodo and GitHub searches and the paper's citations on 2026-12-17, refreshed on arXiv, GitHub, zerothesis.com, OpenAlex citations and alphaXiv on 2026-12-21, found no later value for either row (one citing 2026 thesis could not be opened). Reviewed on 2026-12-22 by account D (RESULT.md)."
 verify = ["verify.py", "verify_unsat.py"]
+sat_proofs = "off-ci"
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
 status = "partial"
 claim = "Reproduction, not a record: p_c(site, Z^2) <= 0.64614 (= 32307/50000) by Wierman's substitution method on 4x4 tiles in two stages, LG at 0.50001 -> H at 0.5754 -> S at 0.64614 (LG = line graph of Z^2, p_c = 1/2), every partition law and the coupling checked in exact integers by verify.py from a flow certificate. Below the peer-reviewed 0.666894 (Wierman-Oberly 2024); same chain as the unreviewed AI-generated hexagon:2611.00065v1 (0.6463; its counts and 2x2 calibration reproduced here); not better than later unreviewed AI-agent claims (0.6275, hexagon:2612.00400v2; Lean-checked 0.6198, dsnsgithub/percolation-lean). No lower bound obtained (published 0.556, van den Berg-Ermakov 1996). Not reviewed."
 verify = ["verify.py"]
+non_cnf_hash_keys = ["flow"]
 
 [problems.petersen_ramsey_lower]
 title = "Ramsey number of the Petersen graph: lower bound R(P,P) >= 23?"
@@ -332,12 +344,14 @@ title = "Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29"
 status = "partial"
 claim = "R3(15, b) >= 15^3 b for b = 26, 28, 29 by explicit colourings checked by verify.py; R3(15, b) <= 15^3 b for the same b as computational evidence (subset SAT, CaDiCaL 1.9.5, LRAT proofs checked only by the folder's own check_lrat.py). So R3(15, 26) = 87750, R3(15, 28) = 94500, R3(15, 29) = 97875 as Conjecture 1.2 of arXiv:2505.12085 predicts; these b are outside the paper's Table 2 (b <= 25). CI checks only that each refuted CNF matches its recorded hash; the proofs are checked off-CI and are not stored. Re-checked off-CI on 2026-12-22 by account D: all 36 recorded refutations, including b = 26, 28, 29, regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
 verify = ["verify.py"]
+sat_proofs = "off-ci"
 
 [problems.rado_three_colour_b11]
 title = "Three-colour Rado number of ax + 11y = 11z"
 status = "partial"
 claim = "R3(a) = a^3 + a^2 + 23a + 1 for 17 <= a <= 32, a != 22: upper bound by SAT (CaDiCaL 1.7.3, LRAT proofs verified by drat-trim lrat-check), lower bound by Theorem 1.3 of arXiv:2505.12085. For 34 <= a <= 52, a != 44, computational evidence for the same value: the instance restricted to S = {1} u {x <= N(a): x = 1 mod a or 11 | x} (4,853 integers at a = 34, 15,664 at a = 52) is UNSAT by CaDiCaL 1.9.5, with LRAT proofs checked only by two checkers written in this repo (check_lrat.py and lrat_check.c; drat-trim not run); verify_subset.py checks each CNF is a sub-instance. a = 22, 33, 44 are outside the hypotheses. Open for every a >= 53. An unreviewed preprint (doi:10.5281/zenodo.25131076, December 2026) claims a proof of the formula for all a; not checked here. CI checks only that each refuted CNF matches its recorded hash; the proofs are checked off-CI and are not stored. Re-checked off-CI on 2026-12-22 by account D: all 48 refutations (full instances a = 17..32, subset instances a = 17..52) regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
 verify = ["verify.py", "verify_subset.py"]
+sat_proofs = "off-ci"
 lean_module = "ConjectureLab.Problems.RadoThreeColourB11"
 challenge = "ConjectureLab/Challenges/RadoThreeColourB11.lean"
 challenge_sha256 = "0cd0c6f50825fac1eb52e54de68c7f21ca8829912ea043044ec16b122062221b"
@@ -396,6 +410,7 @@ title = "Largest subsets of Z/nZ that split into two or three sum-free sets (OEI
 status = "partial"
 claim = "Exact values (finite range), beyond the OEIS data as of 2026-12-22 but not first: the same values, for all n <= 100, are on jeffdoesmath.com/research (H. Narasimhan; dated 2026-12-17 in the page source, four days before this work; proofs not published there; found in the review of 2026-12-22). Independent confirmation here, with witnesses and LRAT proofs: A396816(n) = S_3(n) for n = 41..70 = 36, 39, 38, 40, 40, 40, 40, 44, 42, 45, 44, 48, 46, 48, 50, 52, 50, 52, 52, 55, 52, 53, 56, 56, 60, 60, 58, 59, 60, 65; A396815(n) = S_2(n) for even n = 42..72 = 28, 33, 32, 36, 40, 39, 36, 42, 40, 48, 41, 48, 48, 51, 56, 54. S_k(n) is the largest subset of Z/nZ split into k disjoint sum-free sets (x + y = z mod n, x = y allowed). Each value has a witness partition re-checked by verify.py and a CaDiCaL 1.7.3 refutation of value + 1 with an LRAT proof accepted by drat-trim lrat-check (verify_upper.py rebuilds each CNF and matches its SHA-256; proofs kept off-repo). Reproduction: all published terms (A396815 n <= 41, A396816 n <= 40) and A396815 odd n = 43..65 (published formula 2*A211316(n)), now also with checked LRAT upper bounds. Nothing claimed beyond these n. CI checks only that each refuted CNF matches its recorded hash; the proofs are checked off-CI and not stored. Re-checked off-CI on 2026-12-22 by account D: all 120 refutations re-proved from a separately written CNF (CaDiCaL 3.1.1) and accepted by the review's own LRAT checker (docs/review-d; drat-trim not run in the review). Reviewed on 2026-12-22 by account D (RESULT.md)."
 verify = ["verify.py", "verify_upper.py"]
+sat_proofs = "off-ci"
 
 [problems.sun_2ab_prime_cycles]
 title = "Cycles of 1..n with every 2ab-1 (or 2ab+1) prime, finite check"
@@ -468,6 +483,7 @@ title = "Total-collapse primes: complete lists beyond 10^6"
 status = "partial"
 claim = "Complete lists of Igor Zhuk's total-collapse primes, whose OEIS entries say completeness above 10^6 is not established: A401667 (K(u) = (u^3 - 7u)/6 onto {-1, 0, 1}) to 10^8, A400024 (V_8(x)^2 onto {1}) to 10^8, A400025 (V_9(x)^2 onto {0}) to 10^8, and A402158 ((z + 2)P(z) + z onto {-2}) to 5*10^7. No new terms: each list equals the OEIS data up to the bound; new is completeness on (10^6, bound]. Every excluded prime has a certificate (an orbit start reaching a cycle outside the target, or an explicit QR/root obstruction; codes_*.xz), every term was traversed in full by the C scan. verify.py re-checks coverage, every certificate below 10^5, every escape, 300 random certificates per family above, and terms <= 2*10^6 in full; --all-lemmas re-checks all lemma exclusions of the first three families. Orbit certificates above 10^5 not sampled rest on the C scan. Not reviewed."
 verify = ["verify.py"]
+non_cnf_hash_keys = ["codes_sha256"]
 
 [problems.turan_3graphs_flag]
 title = "Turán densities of small 3-graphs by flag-algebra certificates"
@@ -484,6 +500,7 @@ title = "5-chromatic unit-distance graphs in small disks"
 status = "partial"
 claim = "Reproduction, no record: a unit-distance graph on 1,649 points of Q(sqrt3, sqrt5, sqrt11), a subgraph of Heule's V1939 u theta_4(V1939) (arXiv:1805.12181), strictly inside the disk of centre (1, 0) and radius 3/2, with 8,645 exact unit edges and a proper 5-colouring (checked by verify.py). Non-4-colourability is computational evidence: CaDiCaL 1.9.5 UNSAT with a trimmed 133 MB LRAT proof (not committed) accepted by verify.py's own RUP checker, not by drat-trim. So m(3/2) <= 1,649, weaker than the 773 of arXiv:2611.06269; no 5-chromatic subgraph of W found in any disk of radius 5/4 tried. Not re-checked in the review of 2026-12-22: the proof is not stored, so non-4-colourability is unchecked in CI and has no established-checker run."
 verify = ["verify.py"]
+sat_proofs = "unchecked"
 
 [problems.van_der_waerden_lower]
 title = "Van der Waerden numbers: new lower bounds"
