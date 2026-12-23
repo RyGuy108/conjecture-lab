@@ -173,7 +173,8 @@ problem's RESULT.md and sessions/.
 - 2026-12-23, B, octahedron_ramsey_k222: released. Cycle types 7^4 1^2 and 5^k 1^(30-5k) for
   k = 2..5 refuted on K_30 (CaDiCaL, 3 to 17 minutes each, LRAT proofs of 88 to 351 MB kept
   outside the repo, accepted by lrat_check.c and check_lrat.py; drat-trim not run). So no
-  K_{2,2,2}-free colouring of K_30 has an automorphism with a prime factor >= 7. Unreviewed.
+  K_{2,2,2}-free colouring of K_30 has an automorphism whose order has a prime factor >= 7
+  (orders such as 8, 10 or 15 are not covered). Unreviewed.
   Next: 5^1 1^25 and 5^6 (both running on 2026-12-23), then the 3^k types.
 - 2026-12-23, B, ordered_ramsey_k4_minus_edge: released. All 15 off-diagonal pairs certified
   (9 classes up to reflection; 4 single CNFs and 5 x 64 cubes, 324 LRAT proofs accepted by
