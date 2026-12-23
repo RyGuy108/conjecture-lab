@@ -59,6 +59,25 @@ No Lean challenge.
   printed 15). It closes the three open K_4^- cells of arXiv:2511.04364 Table 6. It also
   records one off-diagonal colouring that contradicts a printed off-diagonal value.
 
+### Literature recheck 2026-12-22
+
+Asked for by Ryan before calling any value new. Searches: alphaXiv full-text search for
+ordered Ramsey numbers of small ordered graphs, K_4^- and the diamond (newest first; the
+2026 hits are on matchings, forests, trees, paths and hypergraphs); full-text queries of
+Damnjanović–Đorđević arXiv:2607.06817 (reflective and dihedral numbers; paths, cycles, stars,
+cliques, nested matchings only), Kucheriya–Lo–Petr–Sgueglia–Yan arXiv:2603.12358 (alternating
+paths) and Balko's survey arXiv:2502.02155 (no small K_4^- values); Balko's ordered-Ramsey data
+page at Charles University (paths and C_4 orderings only, last updated 2015); GitHub repository
+search `ordered ramsey` (sorted by update: lflowers01/non-nested-matching, DylanGerloski/
+ordered-ramsey-K3-P9alt, lvgeek200110-hub/OrderedRamseyZ3, Ivan-Damnjanovic/ord-ram-num,
+cjnott1999/ordered-ramsey, marismmm/Ordered-Ramsey-numbers-utility; none names K_4^- or the
+diamond in its description); web searches for `"ordered Ramsey" diamond "K_4^-"` and for works
+citing Overman et al. (nothing beyond the sources above). Repository contents outside this
+repo were not opened. Verdict unchanged: no source gives certified values, and none gives a
+value that differs from the ones here except Overman et al.'s D13 entry. What is new here is
+the certificates and the D13 correction, not the values 12, 13 and 15, which Overman et al.
+printed first. Not reviewed by a second model.
+
 ## Target screen
 
 - **Why this target:** the only row of Table 6 of a recent paper left open, with a short and
