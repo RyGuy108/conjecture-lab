@@ -102,70 +102,11 @@ agrees with the values here.
 
 ## Review
 
-**Draft, 2026-12-23. The verdict is proposed and not signed: Ryan has not yet decided who signs
-it.** (Ryan, 2026-12-22: keep these results marked unreviewed until a different model has checked
-them.)
-
-Drafted by account D's reviewer, model `claude-fable-5-2`, at commit
-a7ea06fa836383441f67b8d18cdd59dcc65e029e (this folder is identical there to main a65a5cd, the
-version the long runs used). Author: account B (Claude Opus; exact model id not recorded). No
-receipt; the status stays `partial`.
-
-**Proposed verdict: HOLDS WITH CORRECTIONS.** All 21 values hold. The corrections are to wording:
-the record said it closes three cells that arXiv:2511.04364 leaves open, and that paper calls the
-values known; it did not say that verify_unsat.py checks no proof; and two sentences were out of
-date.
-
-**The argument, re-derived by hand.**
-
-- UNSAT gives the upper bound: the variables are the pairs of 1..N, one each; the clause of a
-  4-subset in a colour is false exactly when that subset is a copy in that colour; all C(N, 4)
-  subsets are present. So models are avoiding colourings. The value also needs monotonicity
-  (restrict a colouring to fewer vertices).
-- Colour-swap unit: exchanging colours maps the colourings avoiding (H, H) to themselves, so one
-  with {1, 2} red exists if any does. For H1 != H2 it maps them to the colourings avoiding
-  (H2, H1), a different set, so the unit is not justified there; the 324 off-diagonal CNFs have
-  none.
-- Cubes: an assignment satisfies the six units of exactly one of the 64 cubes, so refuting every
-  "base + cube" refutes the base. verify_unsat.py requires all 64.
-- 21 cells: reflection sends D<ab> to D<(5-b)(5-a)>, colour exchange swaps the roles. The 6
-  diagonal entries are recorded; the 9 recorded off-diagonal entries and their 6 reflections are
-  the 15 pairs of distinct orderings (3 pairs are their own mirror image). Lower bounds are
-  recorded directly for all 21.
-
-**What was run.**
-
-- `docs/review-d/ordered_ramsey_k4_minus_edge_check.py`, separate code: 21 colourings; 393 CNFs
-  rebuilt, equal to the pinned hashes and to the definition plus the listed units; the 21 cells
-  covered; both symmetries on all colourings of K_5 and K_6. A second program by account D agrees.
-- All 393 CNFs proved again (see "Proofs, second pass" above). The records of that run were audited
-  against its logs: 393 distinct instances, every hash equal to its pin, no missing verdict.
-- Repeated from CNFs built afresh, each accepted by drat-trim, lrat-check and cake_lpr: D23 N = 13,
-  (D12, D13) N = 14, D14 cube 25, and cubes of (D12, D24), (D12, D34), (D13, D14), (D13, D24),
-  (D14, D23): 8 of 8. The 69 stored diagonal proofs: cake_lpr accepts 69 of 69.
-- The checkers can refuse: a cube's proof given with the neighbouring cube's CNF, 6 of 6 refused.
-  (cake_lpr exits 0 when it refuses, so only its "s VERIFIED UNSAT" line counts.)
-- This folder's scripts: verify.py 21 OK, verify_unsat.py 15 OK, controls 2 + 3 good accepted and
-  11 + 11 bad rejected, 19 tests passed.
-
-**Near misses.** Six false bounds, each with the CNF hash that verify_unsat.py itself would build:
-R_ord(D12) <= 11, R_ord(D13) <= 13, R_ord(D14) <= 14, R_ord(D12, D13) <= 13, R_ord(D34, D24) <= 13,
-R_ord(D13, D24) <= 14 (64 cubes). For each, CaDiCaL finds a model and the decoded colouring avoids
-both patterns. verify_unsat.py accepts all six with exit 0, even with the proof field reading "no
-proof exists". It rejects the same claim carrying the hash of the true N.
-
-**Literature.** Read: Overman et al., journal pages 279 to 281 (all 21 entries of Table 1 equal the
-values here); Brosch et al., Sections 1 and 4.3 with Table 6. Not opened: Balko, Cibulka, Král,
-Kynčl 2015; Neidinger and West 2019; Lidický and Pfender, SIAM Review 2026; Damnjanović's thesis;
-arXiv:2608.22350; the GitHub repositories named in STATEMENT.md. Not searched: MathSciNet, zbMATH,
-Google Scholar.
-
-**Least sure.** The 324 off-diagonal refutations: each was checked by three checkers in one run
-whose proofs were then deleted; 6 of them were repeated.
-
-**Missing before `proved`:** a frozen statement; stored proofs for the off-diagonal CNFs; a bad
-control for "false bound, honest hash"; a receipt; the unread literature. The diagonal values are
-nearest, since their proofs are stored and checked in CI.
+No verdict yet. Ryan (2026-12-22): keep these results marked unreviewed until a different model
+has checked them. A review by account D is drafted and waits for a signature; the draft is in
+commit 850a468 of this file. The wording errors it found are already corrected above and in
+`status.toml` (2026-12-23). Its separate checker is
+`docs/review-d/ordered_ramsey_k4_minus_edge_check.py`.
 
 ## Dead ends
 
