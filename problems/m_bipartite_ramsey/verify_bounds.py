@@ -113,6 +113,10 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"verify_bounds.py: OK {e['lower']} <= BR_{e['m']}(K_{{{e['s']},{e['s']}}}, "
               f"K_{{{e['t']},{e['t']}}}) <= {e['upper']}")
+    for e in entries:
+        name = f"BR_{e['m']}(K_{{{e['s']},{e['s']}}},K_{{{e['t']},{e['t']}}})"
+        print(f"CLAIM: {name} >= {e['lower']}")
+        print(f"CLAIM: {name} <= {e['upper']}")
     return 0
 
 

@@ -117,10 +117,10 @@ built here, since cache.mathlib.org is refused on this machine).
   - For four colours, gr^2_4(K5) = 17 (Li-Broersma-Wang, as cited above) gives
     G4_12(5, …, 5) ≤ 17, and gr_4(K3) = 26 gives every G4_12 and G4_13 value ≤ 26.
   - No source found computes G3, G4_12 or G4_13 for any clique arguments.
-- **Verdict:** open (named as a next step in December 2026). This problem adds the first
-  computed values: a complete G3 table and four-colour cells, as new computations (with
-  witnesses checked exactly and refutations as solver evidence), plus reproductions of the
-  saturation values that follow from Chung-Graham.
+- **Verdict:** open (named as a next step in December 2026). This problem adds a
+  complete G3 table and four-colour cells (with witnesses checked exactly and refutations with
+  stored, checked proofs), and reproduces the saturation values that follow from Chung-Graham.
+  The review of 2026-12-22 found some of the cells known (RESULT.md).
 
 ## Target screen
 

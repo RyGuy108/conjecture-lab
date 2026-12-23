@@ -69,8 +69,10 @@ challenge: the claims are finite computations.
   S_2 is published for n <= 41. S_3(n) = n - 1 for n <= 14 and S_3 is published for n <= 40,
   computed by SAT without certificates (Towell). Lower bounds: S_k(n) >= (n/d) S_k(d) for d | n
   (preimage of a partition of Z/dZ), and S_3(n) >= S_2(n).
-- **Verdict:** open beyond the published data (A396815: even n >= 42; A396816: n >= 41). This
-  problem adds new terms (witness + LRAT-certified upper bound each), and re-derives the
+- **Verdict:** open beyond the published data (A396815: even n >= 42; A396816: n >= 41). The
+  review of 2026-12-22 found the same values for all n <= 100 on jeffdoesmath.com/research, without
+  published proofs, so they are not new. This
+  problem adds a witness and an LRAT-certified upper bound for each, and re-derives the
   published terms with certificates where the runs are cheap (a reproduction for those n).
 
 ## Target screen
@@ -79,7 +81,7 @@ challenge: the claims are finite computations.
   (A396816 a(41)); each term is a finite SAT question.
 - **Best known and the gap:** A396815 known to n = 41, A396816 to n = 40, neither with
   checkable impossibility proofs.
-- **What would count:** new terms S_2(n) (even n >= 42) and S_3(n) (n >= 41), each with a
+- **What would count (as set before the work):** new terms S_2(n) (even n >= 42) and S_3(n) (n >= 41), each with a
   witness re-checked by verify.py and an LRAT refutation of size value + 1 accepted by
   drat-trim's lrat-check. Partial value: lower bounds alone where the refutation does not finish.
 - **First attack:** CNF with variables "i has colour c" and "i is used", one clause per colour

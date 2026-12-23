@@ -95,9 +95,10 @@ No Lean challenge: the claims are finite computations, checked by verify scripts
   BR_9(K_{2,2}, K_{6,6}) <= 43 (DeepMind formalization).
 - **Verdict:** partly settled. BR_m(K_{3,3}, K_{3,3}) for 9 <= m <= 16, BR_m(K_{2,2}, K_{5,5})
   for 9 <= m <= 16 and BR_m(K_{2,2}, K_{6,6}) for m >= 9 are open in every source read; the
-  one unread source (Yang-Wu-Deng 2020) might contain some of them, so any value found here is
-  "new as far as the sources read show", with that paper named as unchecked. The published
-  rows are reproductions.
+  one unread source (Yang-Wu-Deng 2020) might contain some of them, so that paper is
+  named as unchecked. The published rows are reproductions. Corrected on 2026-12-22: the
+  K_{3,3} values for 9 <= m <= 16 were published by Harary, Harborth and Mengersen, Glasgow
+  Math. J. 22 (1981), Theorem 6 (RESULT.md, Review), so they are not open.
 
 ## Target screen
 
@@ -123,7 +124,7 @@ No Lean challenge: the claims are finite computations, checked by verify scripts
   each lexicographically non-decreasing), valid because the group S_m x S_n permuting rows
   and columns maps good colourings to good colourings and every orbit has a doubly
   lex-ordered member (Lubiw 1987; Flener et al. 2002).
-- Lower bounds: witnesses.json holds explicit colourings; verify.py checks every k x k
+- Lower bounds: result.json holds explicit colourings; verify.py checks every k x k
   submatrix directly.
 - Upper bounds: unsat.json records the CNF hash and LRAT proof hash; verify_unsat.py rebuilds
   the CNF with its own code. The LRAT proofs are checked with drat-trim's lrat-check (an

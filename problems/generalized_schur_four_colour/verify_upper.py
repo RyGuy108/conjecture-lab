@@ -152,6 +152,8 @@ def main(argv: list[str] | None = None) -> int:
         enc = f" (auxiliary encoding for t >= {run['aux']})" if run.get("aux") else ""
         print(f"S(4; {','.join(map(str, run['t']))}): CNF{enc} at n = {run['n']} rebuilt, "
               f"{run['clauses']} clauses, SHA-256 matches; recorded UNSAT with checked LRAT")
+    for run in runs:
+        print(f"CLAIM: S(4;{','.join(map(str, run['t']))}) <= {run['n']}")
     return 0
 
 

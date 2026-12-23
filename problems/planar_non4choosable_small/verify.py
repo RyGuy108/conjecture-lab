@@ -10,8 +10,8 @@ Input JSON: n (vertices 0..n-1), apex, lists (n lists of 4 distinct integer colo
 Checks, all exact:
 1. Every list has exactly 4 distinct integer colours.
 2. The faces are a triangulation of the sphere: each directed edge occurs in exactly one face,
-   its reverse in exactly one other, the faces round each vertex form a single cycle, and
-   V - E + F = 2. The graph checked below is the set of face edges, so it is planar.
+   its reverse in exactly one other, the faces round each vertex form a single cycle, the
+   graph is connected, and V - E + F = 2. The graph checked below is the set of face edges, so it is planar.
 3. For each colour c in the apex's list, the subgraph induced on S (apex not in S) has no proper
    colouring from the lists, where every neighbour of the apex in S loses c. Any list colouring
    of the whole graph with the apex coloured c would restrict to one, so none exists.
@@ -76,7 +76,14 @@ def sphere_triangulation(n: int, faces: list) -> set[tuple[int, int]] | None:
                 break
         if steps != len(s):
             return None
-    if n - len(edges) + len(faces) != 2:
+    # connected: without this, a sphere beside a torus also has V - E + F = 2
+    reached, todo = {0}, [0]
+    while todo:
+        for b in succ[todo.pop()]:
+            if b not in reached:
+                reached.add(b)
+                todo.append(b)
+    if len(reached) != n or n - len(edges) + len(faces) != 2:
         return None
     return edges
 
@@ -140,6 +147,7 @@ def main(argv: list[str] | None = None) -> int:
             return fail(f"apex colour {c}: its block can be coloured")
     print(f"verify.py: OK: planar triangulation on {n} vertices, {len(edges)} edges, with 4-lists "
           f"and no proper list colouring (checked for all {len(lists[apex])} apex colours)")
+    print(f"CLAIM: min order of a planar graph that is not 4-choosable <= {n}")
     return 0
 
 

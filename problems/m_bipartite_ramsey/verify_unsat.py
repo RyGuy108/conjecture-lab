@@ -235,6 +235,8 @@ def main(argv: list[str] | None = None) -> int:
         seen.add(e["id"])
         print(f"verify_unsat.py: OK {e['claim']} (CNF rebuilt and matches; "
               f"LRAT checked by: {'; '.join(e['lrat_checks'])})")
+    for e in entries:
+        print(f"CLAIM: BR_{e['m']}(K_{{{e['s']},{e['s']}}},K_{{{e['t']},{e['t']}}}) <= {e['n']}")
     return 0
 
 

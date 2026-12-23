@@ -1,0 +1,285 @@
+# What this problem establishes; format in README.md. BR_m as in STATEMENT.md (least n). Only
+# headline cases are claimed, none as new. Not claimed: the other values in result.json (m = 10..12
+# and 14..16 for (3,3), and the other reproductions), or that the counting bound alone gives 86.
+
+[[claim]]
+id = "br9_25_lower"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 9, s = 2, t = 5 }
+kind = "lower"
+value = "25"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/values/29/value", m = "/values/29/m", s = "/values/29/s", t = "/values/29/t" }
+novelty = "none"
+previous_best = ">= 17"
+previous_best_source = "STATEMENT.md, literature check of 2026-12-21"
+
+[[claim]]
+id = "br9_25_upper"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 9, s = 2, t = 5 }
+kind = "upper"
+value = "25"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/9/n", m = "/unsat/9/m", s = "/unsat/9/s", t = "/unsat/9/t" }
+rests_on = "CNF soundness proved in the verify_unsat.py docstring, using the doubly lexicographic ordering theorem (Lubiw 1987; Flener et al. 2002) and the sequential counter (Sinz 2005), cited"
+novelty = "none"
+previous_best = "<= 30"
+previous_best_source = "STATEMENT.md, literature check of 2026-12-21"
+
+[[claim]]
+id = "br9_25_exact"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 9, s = 2, t = 5 }
+kind = "exact"
+value = "25"
+method = "lrat"
+check = "ci-scheduled"
+from = ["br9_25_lower", "br9_25_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives only 17 <= BR_m <= 30 for m >= 9"
+
+[[claim]]
+id = "br7_34_lower"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 7, s = 3, t = 4 }
+kind = "lower"
+value = "74"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/values/33/value", m = "/values/33/m", s = "/values/33/s", t = "/values/33/t" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published value or bound for this case"
+
+[[claim]]
+id = "br7_34_upper"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 7, s = 3, t = 4 }
+kind = "upper"
+value = "74"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/18/n", m = "/unsat/18/m", s = "/unsat/18/s", t = "/unsat/18/t" }
+rests_on = "CNF soundness proved in the verify_unsat.py docstring, using the doubly lexicographic ordering theorem (Lubiw 1987; Flener et al. 2002) and the sequential counter (Sinz 2005), cited"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published value or bound for this case"
+
+[[claim]]
+id = "br7_34_exact"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 7, s = 3, t = 4 }
+kind = "exact"
+value = "74"
+method = "lrat"
+check = "ci-scheduled"
+from = ["br7_34_lower", "br7_34_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published value or bound for this case"
+
+[[claim]]
+id = "br6_34_lower"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 6, s = 3, t = 4 }
+kind = "lower"
+value = "86"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/values/32/value", m = "/values/32/m", s = "/values/32/s", t = "/values/32/t" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published value or bound for this case"
+
+[[claim]]
+id = "br6_34_upper"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 6, s = 3, t = 4 }
+kind = "upper"
+value = "86"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/17/n", m = "/unsat/17/m", s = "/unsat/17/s", t = "/unsat/17/t" }
+rests_on = "CNF soundness proved in the verify_unsat.py docstring, using the doubly lexicographic ordering theorem (Lubiw 1987; Flener et al. 2002) and the sequential counter (Sinz 2005), cited"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published value or bound for this case"
+
+[[claim]]
+id = "br6_34_exact"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 6, s = 3, t = 4 }
+kind = "exact"
+value = "86"
+method = "lrat"
+check = "ci-scheduled"
+from = ["br6_34_lower", "br6_34_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published value or bound for this case"
+
+[[claim]]
+id = "br9_33_lower"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 9, s = 3, t = 3 }
+kind = "lower"
+value = "23"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/values/9/value", m = "/values/9/m", s = "/values/9/s", t = "/values/9/t" }
+novelty = "none"
+previous_best = "= 23"
+previous_best_source = "Harary, Harborth, Mengersen, Glasgow Math. J. 22 (1981), Theorem 6 (found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "br9_33_upper"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 9, s = 3, t = 3 }
+kind = "upper"
+value = "23"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/15/n", m = "/unsat/15/m", s = "/unsat/15/s", t = "/unsat/15/t" }
+rests_on = "CNF soundness proved in the verify_unsat.py docstring, using the doubly lexicographic ordering theorem (Lubiw 1987; Flener et al. 2002) and the sequential counter (Sinz 2005), cited"
+novelty = "none"
+previous_best = "= 23"
+previous_best_source = "Harary, Harborth, Mengersen, Glasgow Math. J. 22 (1981), Theorem 6 (found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "br9_33_exact"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 9, s = 3, t = 3 }
+kind = "exact"
+value = "23"
+method = "lrat"
+check = "ci-scheduled"
+from = ["br9_33_lower", "br9_33_upper"]
+novelty = "none"
+previous_best = "= 23"
+previous_best_source = "Harary, Harborth, Mengersen, Glasgow Math. J. 22 (1981), Theorem 6 (found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "br13_33_lower"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 13, s = 3, t = 3 }
+kind = "lower"
+value = "17"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/values/13/value", m = "/values/13/m", s = "/values/13/s", t = "/values/13/t" }
+novelty = "none"
+previous_best = "= 17"
+previous_best_source = "Harary, Harborth, Mengersen, Glasgow Math. J. 22 (1981), Theorem 6 (found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "br13_33_upper"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 13, s = 3, t = 3 }
+kind = "upper"
+value = "17"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/16/n", m = "/unsat/16/m", s = "/unsat/16/s", t = "/unsat/16/t" }
+rests_on = "CNF soundness proved in the verify_unsat.py docstring, using the doubly lexicographic ordering theorem (Lubiw 1987; Flener et al. 2002) and the sequential counter (Sinz 2005), cited"
+novelty = "none"
+previous_best = "= 17"
+previous_best_source = "Harary, Harborth, Mengersen, Glasgow Math. J. 22 (1981), Theorem 6 (found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "br13_33_exact"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 13, s = 3, t = 3 }
+kind = "exact"
+value = "17"
+method = "lrat"
+check = "ci-scheduled"
+from = ["br13_33_lower", "br13_33_upper"]
+novelty = "none"
+previous_best = "= 17"
+previous_best_source = "Harary, Harborth, Mengersen, Glasgow Math. J. 22 (1981), Theorem 6 (found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "br10_25_lower"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 10, s = 2, t = 5 }
+kind = "lower"
+value = "21"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/witnesses/10/n", plus = 1 }, m = "/witnesses/10/m", s = "/witnesses/10/s", t = "/witnesses/10/t" }
+novelty = "none"
+previous_best = ">= 17"
+previous_best_source = "STATEMENT.md, literature check of 2026-12-21"
+
+[[claim]]
+id = "br10_25_upper"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 10, s = 2, t = 5 }
+kind = "upper"
+value = "22"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/10/n", m = "/unsat/10/m", s = "/unsat/10/s", t = "/unsat/10/t" }
+rests_on = "CNF soundness proved in the verify_unsat.py docstring, using the doubly lexicographic ordering theorem (Lubiw 1987; Flener et al. 2002) and the sequential counter (Sinz 2005), cited"
+novelty = "none"
+previous_best = "<= 30"
+previous_best_source = "STATEMENT.md, literature check of 2026-12-21"
+
+[[claim]]
+id = "br8_34_lower"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 8, s = 3, t = 4 }
+kind = "lower"
+value = "52"
+method = "witness"
+check = "ci"
+verify = "verify_bounds.py"
+record = "bounds.json"
+bind = { value = "/bounds/0/lower", m = "/bounds/0/m", s = "/bounds/0/s", t = "/bounds/0/t" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published value or bound for this case"
+
+[[claim]]
+id = "br8_34_upper"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 8, s = 3, t = 4 }
+kind = "upper"
+value = "57"
+method = "witness"
+check = "ci"
+verify = "verify_bounds.py"
+record = "bounds.json"
+bind = { value = "/bounds/0/upper", m = "/bounds/0/m", s = "/bounds/0/s", t = "/bounds/0/t" }
+rests_on = "the counting argument proved in the verify_bounds.py docstring and RESULT.md"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published value or bound for this case"

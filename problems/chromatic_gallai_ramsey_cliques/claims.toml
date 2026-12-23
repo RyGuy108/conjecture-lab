@@ -1,0 +1,402 @@
+# What this problem establishes; format in README.md. Only 11 headline cells are claimed, none as
+# new, out of the tables in table3.json and four_colour.json. Not claimed: the upper bound or exact
+# value of any cell resting on a citation (gr^4_{1,2}(K5 x 6) = 17, the n = 26 cells), and the
+# extension to all clique sizes by saturation. The lower bounds are colourings; they say
+# method = "lrat" only because the record that holds them also pins CNF hashes.
+
+[[claim]]
+id = "gr3_12_3_5_5_lower"
+quantity = "gr^3_{1,2}(K3,K3,K3;K_i,K_j,K_k)"
+parameters = { i = 3, j = 5, k = 5 }
+kind = "lower"
+value = "5"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "table3.json"
+bind = { value = { at = "/runs/39/n", plus = 1 }, i = "/runs/39/params/0", j = "/runs/39/params/1", k = "/runs/39/params/2" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr3_12_3_5_5_upper"
+quantity = "gr^3_{1,2}(K3,K3,K3;K_i,K_j,K_k)"
+parameters = { i = 3, j = 5, k = 5 }
+kind = "upper"
+value = "5"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "table3.json"
+bind = { value = "/runs/40/n", i = "/runs/40/params/0", j = "/runs/40/params/1", k = "/runs/40/params/2" }
+rests_on = "arguments above 5 (two colours) or 10 (three colours) add no clauses, by saturation (STATEMENT.md fact 3, proved; gr_3(K3) = 11 is Chung-Graham 1983, cited); symmetry clauses justified in the verify.py docstring"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr3_12_3_5_5_exact"
+quantity = "gr^3_{1,2}(K3,K3,K3;K_i,K_j,K_k)"
+parameters = { i = 3, j = 5, k = 5 }
+kind = "exact"
+value = "5"
+method = "lrat"
+check = "ci-scheduled"
+from = ["gr3_12_3_5_5_lower", "gr3_12_3_5_5_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr3_12_4_6_6_lower"
+quantity = "gr^3_{1,2}(K3,K3,K3;K_i,K_j,K_k)"
+parameters = { i = 4, j = 6, k = 6 }
+kind = "lower"
+value = "8"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "table3.json"
+bind = { value = { at = "/runs/55/n", plus = 1 }, i = "/runs/55/params/0", j = "/runs/55/params/1", k = "/runs/55/params/2" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr3_12_4_6_6_upper"
+quantity = "gr^3_{1,2}(K3,K3,K3;K_i,K_j,K_k)"
+parameters = { i = 4, j = 6, k = 6 }
+kind = "upper"
+value = "8"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "table3.json"
+bind = { value = "/runs/56/n", i = "/runs/56/params/0", j = "/runs/56/params/1", k = "/runs/56/params/2" }
+rests_on = "arguments above 5 (two colours) or 10 (three colours) add no clauses, by saturation (STATEMENT.md fact 3, proved; gr_3(K3) = 11 is Chung-Graham 1983, cited); symmetry clauses justified in the verify.py docstring"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr3_12_4_6_6_exact"
+quantity = "gr^3_{1,2}(K3,K3,K3;K_i,K_j,K_k)"
+parameters = { i = 4, j = 6, k = 6 }
+kind = "exact"
+value = "8"
+method = "lrat"
+check = "ci-scheduled"
+from = ["gr3_12_4_6_6_lower", "gr3_12_4_6_6_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_12_4_4_4_4_4_4_lower"
+quantity = "gr^4_{1,2}(K3x4;K_a,K_b,K_c,K_d,K_e,K_f)"
+parameters = { a = 4, b = 4, c = 4, d = 4, e = 4, f = 4 }
+kind = "lower"
+value = "6"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = { at = "/runs/420/n", plus = 1 }, a = "/runs/420/params/0", b = "/runs/420/params/1", c = "/runs/420/params/2", d = "/runs/420/params/3", e = "/runs/420/params/4", f = "/runs/420/params/5" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_12_4_4_4_4_4_4_upper"
+quantity = "gr^4_{1,2}(K3x4;K_a,K_b,K_c,K_d,K_e,K_f)"
+parameters = { a = 4, b = 4, c = 4, d = 4, e = 4, f = 4 }
+kind = "upper"
+value = "6"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = "/runs/421/n", a = "/runs/421/params/0", b = "/runs/421/params/1", c = "/runs/421/params/2", d = "/runs/421/params/3", e = "/runs/421/params/4", f = "/runs/421/params/5" }
+rests_on = "arguments above 5 (two colours) or 10 (three colours) add no clauses, by saturation (STATEMENT.md fact 3, proved; gr_3(K3) = 11 is Chung-Graham 1983, cited); symmetry clauses justified in the verify.py docstring"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_12_4_4_4_4_4_4_exact"
+quantity = "gr^4_{1,2}(K3x4;K_a,K_b,K_c,K_d,K_e,K_f)"
+parameters = { a = 4, b = 4, c = 4, d = 4, e = 4, f = 4 }
+kind = "exact"
+value = "6"
+method = "lrat"
+check = "ci-scheduled"
+from = ["gr4_12_4_4_4_4_4_4_lower", "gr4_12_4_4_4_4_4_4_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_4_4_4_4_lower"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 4, b = 4, c = 4, d = 4 }
+kind = "lower"
+value = "4"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = { at = "/runs/608/n", plus = 1 }, a = "/runs/608/params/0", b = "/runs/608/params/1", c = "/runs/608/params/2", d = "/runs/608/params/3" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_4_4_4_4_upper"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 4, b = 4, c = 4, d = 4 }
+kind = "upper"
+value = "4"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = "/runs/609/n", a = "/runs/609/params/0", b = "/runs/609/params/1", c = "/runs/609/params/2", d = "/runs/609/params/3" }
+rests_on = "arguments above 5 (two colours) or 10 (three colours) add no clauses, by saturation (STATEMENT.md fact 3, proved; gr_3(K3) = 11 is Chung-Graham 1983, cited); symmetry clauses justified in the verify.py docstring"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_4_4_4_4_exact"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 4, b = 4, c = 4, d = 4 }
+kind = "exact"
+value = "4"
+method = "lrat"
+check = "ci-scheduled"
+from = ["gr4_13_4_4_4_4_lower", "gr4_13_4_4_4_4_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_5_5_5_5_lower"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 5, b = 5, c = 5, d = 5 }
+kind = "lower"
+value = "6"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = { at = "/runs/648/n", plus = 1 }, a = "/runs/648/params/0", b = "/runs/648/params/1", c = "/runs/648/params/2", d = "/runs/648/params/3" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_5_5_5_5_upper"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 5, b = 5, c = 5, d = 5 }
+kind = "upper"
+value = "6"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = "/runs/649/n", a = "/runs/649/params/0", b = "/runs/649/params/1", c = "/runs/649/params/2", d = "/runs/649/params/3" }
+rests_on = "arguments above 5 (two colours) or 10 (three colours) add no clauses, by saturation (STATEMENT.md fact 3, proved; gr_3(K3) = 11 is Chung-Graham 1983, cited); symmetry clauses justified in the verify.py docstring"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_5_5_5_5_exact"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 5, b = 5, c = 5, d = 5 }
+kind = "exact"
+value = "6"
+method = "lrat"
+check = "ci-scheduled"
+from = ["gr4_13_5_5_5_5_lower", "gr4_13_5_5_5_5_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_6_6_6_6_lower"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 6, b = 6, c = 6, d = 6 }
+kind = "lower"
+value = "8"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = { at = "/runs/668/n", plus = 1 }, a = "/runs/668/params/0", b = "/runs/668/params/1", c = "/runs/668/params/2", d = "/runs/668/params/3" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_6_6_6_6_upper"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 6, b = 6, c = 6, d = 6 }
+kind = "upper"
+value = "8"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = "/runs/669/n", a = "/runs/669/params/0", b = "/runs/669/params/1", c = "/runs/669/params/2", d = "/runs/669/params/3" }
+rests_on = "arguments above 5 (two colours) or 10 (three colours) add no clauses, by saturation (STATEMENT.md fact 3, proved; gr_3(K3) = 11 is Chung-Graham 1983, cited); symmetry clauses justified in the verify.py docstring"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_6_6_6_6_exact"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 6, b = 6, c = 6, d = 6 }
+kind = "exact"
+value = "8"
+method = "lrat"
+check = "ci-scheduled"
+from = ["gr4_13_6_6_6_6_lower", "gr4_13_6_6_6_6_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_7_7_7_7_lower"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 7, b = 7, c = 7, d = 7 }
+kind = "lower"
+value = "10"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = { at = "/runs/676/n", plus = 1 }, a = "/runs/676/params/0", b = "/runs/676/params/1", c = "/runs/676/params/2", d = "/runs/676/params/3" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_7_7_7_7_upper"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 7, b = 7, c = 7, d = 7 }
+kind = "upper"
+value = "10"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = "/runs/677/n", a = "/runs/677/params/0", b = "/runs/677/params/1", c = "/runs/677/params/2", d = "/runs/677/params/3" }
+rests_on = "arguments above 5 (two colours) or 10 (three colours) add no clauses, by saturation (STATEMENT.md fact 3, proved; gr_3(K3) = 11 is Chung-Graham 1983, cited); symmetry clauses justified in the verify.py docstring"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_7_7_7_7_exact"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 7, b = 7, c = 7, d = 7 }
+kind = "exact"
+value = "10"
+method = "lrat"
+check = "ci-scheduled"
+from = ["gr4_13_7_7_7_7_lower", "gr4_13_7_7_7_7_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_8_8_8_8_lower"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 8, b = 8, c = 8, d = 8 }
+kind = "lower"
+value = "12"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = { at = "/runs/678/n", plus = 1 }, a = "/runs/678/params/0", b = "/runs/678/params/1", c = "/runs/678/params/2", d = "/runs/678/params/3" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_8_8_8_8_upper"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 8, b = 8, c = 8, d = 8 }
+kind = "upper"
+value = "12"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = "/runs/679/n", a = "/runs/679/params/0", b = "/runs/679/params/1", c = "/runs/679/params/2", d = "/runs/679/params/3" }
+rests_on = "arguments above 5 (two colours) or 10 (three colours) add no clauses, by saturation (STATEMENT.md fact 3, proved; gr_3(K3) = 11 is Chung-Graham 1983, cited); symmetry clauses justified in the verify.py docstring"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_8_8_8_8_exact"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 8, b = 8, c = 8, d = 8 }
+kind = "exact"
+value = "12"
+method = "lrat"
+check = "ci-scheduled"
+from = ["gr4_13_8_8_8_8_lower", "gr4_13_8_8_8_8_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_9_9_9_9_lower"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 9, b = 9, c = 9, d = 9 }
+kind = "lower"
+value = "17"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = { at = "/runs/680/n", plus = 1 }, a = "/runs/680/params/0", b = "/runs/680/params/1", c = "/runs/680/params/2", d = "/runs/680/params/3" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_13_10_10_10_10_lower"
+quantity = "gr^4_{1,3}(K3x4;K_a,K_b,K_c,K_d)"
+parameters = { a = 10, b = 10, c = 10, d = 10 }
+kind = "lower"
+value = "19"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = { at = "/runs/681/n", plus = 1 }, a = "/runs/681/params/0", b = "/runs/681/params/1", c = "/runs/681/params/2", d = "/runs/681/params/3" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md (literature check of 2026-12-21): no source found computing this value"
+
+[[claim]]
+id = "gr4_12_5_5_5_5_5_5_lower"
+quantity = "gr^4_{1,2}(K3x4;K_a,K_b,K_c,K_d,K_e,K_f)"
+parameters = { a = 5, b = 5, c = 5, d = 5, e = 5, f = 5 }
+kind = "lower"
+value = "17"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "four_colour.json"
+bind = { value = { at = "/runs/520/n", plus = 1 }, a = "/runs/520/params/0", b = "/runs/520/params/1", c = "/runs/520/params/2", d = "/runs/520/params/3", e = "/runs/520/params/4", f = "/runs/520/params/5" }
+novelty = "none"
+previous_best = "= 17"
+previous_best_source = "Li, Broersma, Wang, arXiv:2011.01592, Theorem 1.11 and its construction (found in the review of 2026-12-22, RESULT.md)"

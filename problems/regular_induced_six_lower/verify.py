@@ -212,8 +212,9 @@ def check_refutation(entry, base_dir: Path):
     if not (m < n <= m + 4):
         return "need 1 to 4 free vertices"
     nvars, clauses = build_cnf(m, rows, n)
-    p = base_dir.joinpath(entry["lrat"]).resolve()
-    if base_dir.resolve() not in p.parents or not p.is_file():
+    name = Path(entry["lrat"])  # proofs/ itself may be a link, as in a claim probe
+    p = base_dir.joinpath(name)
+    if name.is_absolute() or ".." in name.parts or not p.is_file():
         return f"missing proof {entry['lrat']}"
     opener = gzip.open if p.suffix == ".gz" else open
     with opener(p, "rt") as f:
@@ -264,7 +265,34 @@ def main(argv: list[str] | None = None) -> int:
             print(f"FAIL: refutation {r.get('lrat') if isinstance(r, dict) else r}: {bad}")
             return 1
         print(f"ok: no graph in R_6({r['n']}) contains {r['base']['kind']} base ({r['lrat']})")
+    print_claims(data)
     return 0
+
+
+def print_claims(data: dict) -> None:
+    """CLAIM lines for entries that have all passed the checks in main."""
+    graphs = [g for g in data.get("graphs", []) if g["class"] == "R6"]
+    if graphs:
+        print(f"CLAIM: N_6 >= {max(g['n'] for g in graphs) + 1}")
+    _, c5c5 = lex_c5c5()
+    minus_one = []  # C_5[C_5] with one vertex deleted, the others kept in order
+    for x in range(25):
+        keep = [i for i in range(25) if i != x]
+        minus_one.append([sum(1 << b for b, j in enumerate(keep) if c5c5[i] >> j & 1) for i in keep])
+    extended = set()
+    for r in data.get("refutations", []):
+        base, n = r["base"], r["n"]
+        if base["kind"] == "c5c5":
+            print(f"CLAIM: no graph in R_6({n}) contains C_5[C_5] as an induced subgraph")
+            continue
+        m, rows = decode(base["graph6"])
+        if m == 24 and rows in minus_one:
+            print(f"CLAIM: no graph in R_6({n}) contains C_5[C_5] minus a vertex as an induced subgraph")
+        if n == m + 1 and base["graph6"] in {g["graph6"] for g in graphs}:
+            extended.add((m, base["graph6"]))
+    for m in sorted({m for m, _ in extended}):
+        count = sum(1 for k, _ in extended if k == m)
+        print(f"CLAIM: none of the {count} recorded graphs of R_6({m}) is an induced subgraph of a graph in R_6({m + 1})")
 
 
 if __name__ == "__main__":

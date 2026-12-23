@@ -1,0 +1,577 @@
+# What this problem establishes; format in README.md. Nothing is new: every value is printed in
+# Overman et al., Table 1. Claimed: the 4 diagonal and 9 off-diagonal values up to reflection. NOT
+# claimed, though recorded and certified: the mirror cases (D34,D34), (D24,D24), (D34,D24),
+# (D34,D14), (D34,D23), (D34,D13), (D24,D14), (D24,D23). The upper bounds are off-ci because
+# `sat_proofs` is off-ci; verify_unsat.py rebuilds the CNFs and checks no proof.
+
+[[claim]]
+id = "r_d12_d12_lower"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D12" }
+kind = "lower"
+value = "12"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/0/n", plus = 1 }, G = "/lower_bounds/0/red_avoids", H = "/lower_bounds/0/blue_avoids" }
+novelty = "none"
+previous_best = "= 12"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d12_upper"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D12" }
+kind = "upper"
+value = "12"
+method = "lrat"
+check = "off-ci"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/0/n", G = "/unsat/0/ordering" }
+rests_on = "the covering of the colourings by the recorded cubes and the colour-swap symmetry behind the unit clause, both argued in the docstring of verify_unsat.py; LRAT proofs checked outside verify_unsat.py (RESULT.md, How it was checked)"
+novelty = "none"
+previous_best = "= 12"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d12"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D12" }
+kind = "exact"
+value = "12"
+method = "lrat"
+check = "off-ci"
+from = ["r_d12_d12_lower", "r_d12_d12_upper"]
+novelty = "none"
+previous_best = "= 12"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d13_d13_lower"
+quantity = "R_ord(G,H)"
+parameters = { G = "D13", H = "D13" }
+kind = "lower"
+value = "14"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/1/n", plus = 1 }, G = "/lower_bounds/1/red_avoids", H = "/lower_bounds/1/blue_avoids" }
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d13_d13_upper"
+quantity = "R_ord(G,H)"
+parameters = { G = "D13", H = "D13" }
+kind = "upper"
+value = "14"
+method = "lrat"
+check = "off-ci"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/3/n", G = "/unsat/3/ordering" }
+rests_on = "the covering of the colourings by the recorded cubes and the colour-swap symmetry behind the unit clause, both argued in the docstring of verify_unsat.py; LRAT proofs checked outside verify_unsat.py (RESULT.md, How it was checked)"
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d13_d13"
+quantity = "R_ord(G,H)"
+parameters = { G = "D13", H = "D13" }
+kind = "exact"
+value = "14"
+method = "lrat"
+check = "off-ci"
+from = ["r_d13_d13_lower", "r_d13_d13_upper"]
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d14_d14_lower"
+quantity = "R_ord(G,H)"
+parameters = { G = "D14", H = "D14" }
+kind = "lower"
+value = "15"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/2/n", plus = 1 }, G = "/lower_bounds/2/red_avoids", H = "/lower_bounds/2/blue_avoids" }
+novelty = "none"
+previous_best = "= 15"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d14_d14_upper"
+quantity = "R_ord(G,H)"
+parameters = { G = "D14", H = "D14" }
+kind = "upper"
+value = "15"
+method = "lrat"
+check = "off-ci"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/5/n", G = "/unsat/5/ordering" }
+rests_on = "the covering of the colourings by the recorded cubes and the colour-swap symmetry behind the unit clause, both argued in the docstring of verify_unsat.py; LRAT proofs checked outside verify_unsat.py (RESULT.md, How it was checked)"
+novelty = "none"
+previous_best = "= 15"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d14_d14"
+quantity = "R_ord(G,H)"
+parameters = { G = "D14", H = "D14" }
+kind = "exact"
+value = "15"
+method = "lrat"
+check = "off-ci"
+from = ["r_d14_d14_lower", "r_d14_d14_upper"]
+novelty = "none"
+previous_best = "= 15"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d23_d23_lower"
+quantity = "R_ord(G,H)"
+parameters = { G = "D23", H = "D23" }
+kind = "lower"
+value = "13"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/3/n", plus = 1 }, G = "/lower_bounds/3/red_avoids", H = "/lower_bounds/3/blue_avoids" }
+novelty = "none"
+previous_best = "= 13"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d23_d23_upper"
+quantity = "R_ord(G,H)"
+parameters = { G = "D23", H = "D23" }
+kind = "upper"
+value = "13"
+method = "lrat"
+check = "off-ci"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/2/n", G = "/unsat/2/ordering" }
+rests_on = "the covering of the colourings by the recorded cubes and the colour-swap symmetry behind the unit clause, both argued in the docstring of verify_unsat.py; LRAT proofs checked outside verify_unsat.py (RESULT.md, How it was checked)"
+novelty = "none"
+previous_best = "= 13"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d23_d23"
+quantity = "R_ord(G,H)"
+parameters = { G = "D23", H = "D23" }
+kind = "exact"
+value = "13"
+method = "lrat"
+check = "off-ci"
+from = ["r_d23_d23_lower", "r_d23_d23_upper"]
+novelty = "none"
+previous_best = "= 13"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d13_lower"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D13" }
+kind = "lower"
+value = "14"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/7/n", plus = 1 }, G = "/lower_bounds/7/red_avoids", H = "/lower_bounds/7/blue_avoids" }
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d13_upper"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D13" }
+kind = "upper"
+value = "14"
+method = "lrat"
+check = "off-ci"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/6/n", G = "/unsat/6/red_avoids", H = "/unsat/6/blue_avoids" }
+rests_on = "the covering of the colourings by the recorded cubes, argued in the docstring of verify_unsat.py; LRAT proofs checked outside verify_unsat.py (RESULT.md, How it was checked)"
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d13"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D13" }
+kind = "exact"
+value = "14"
+method = "lrat"
+check = "off-ci"
+from = ["r_d12_d13_lower", "r_d12_d13_upper"]
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d14_lower"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D14" }
+kind = "lower"
+value = "14"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/8/n", plus = 1 }, G = "/lower_bounds/8/red_avoids", H = "/lower_bounds/8/blue_avoids" }
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d14_upper"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D14" }
+kind = "upper"
+value = "14"
+method = "lrat"
+check = "off-ci"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/7/n", G = "/unsat/7/red_avoids", H = "/unsat/7/blue_avoids" }
+rests_on = "the covering of the colourings by the recorded cubes, argued in the docstring of verify_unsat.py; LRAT proofs checked outside verify_unsat.py (RESULT.md, How it was checked)"
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d14"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D14" }
+kind = "exact"
+value = "14"
+method = "lrat"
+check = "off-ci"
+from = ["r_d12_d14_lower", "r_d12_d14_upper"]
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d23_lower"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D23" }
+kind = "lower"
+value = "13"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/9/n", plus = 1 }, G = "/lower_bounds/9/red_avoids", H = "/lower_bounds/9/blue_avoids" }
+novelty = "none"
+previous_best = "= 13"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d23_upper"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D23" }
+kind = "upper"
+value = "13"
+method = "lrat"
+check = "off-ci"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/8/n", G = "/unsat/8/red_avoids", H = "/unsat/8/blue_avoids" }
+rests_on = "the covering of the colourings by the recorded cubes, argued in the docstring of verify_unsat.py; LRAT proofs checked outside verify_unsat.py (RESULT.md, How it was checked)"
+novelty = "none"
+previous_best = "= 13"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d23"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D23" }
+kind = "exact"
+value = "13"
+method = "lrat"
+check = "off-ci"
+from = ["r_d12_d23_lower", "r_d12_d23_upper"]
+novelty = "none"
+previous_best = "= 13"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d24_lower"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D24" }
+kind = "lower"
+value = "14"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/10/n", plus = 1 }, G = "/lower_bounds/10/red_avoids", H = "/lower_bounds/10/blue_avoids" }
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d24_upper"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D24" }
+kind = "upper"
+value = "14"
+method = "lrat"
+check = "off-ci"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/10/n", G = "/unsat/10/red_avoids", H = "/unsat/10/blue_avoids" }
+rests_on = "the covering of the colourings by the recorded cubes, argued in the docstring of verify_unsat.py; LRAT proofs checked outside verify_unsat.py (RESULT.md, How it was checked)"
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d24"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D24" }
+kind = "exact"
+value = "14"
+method = "lrat"
+check = "off-ci"
+from = ["r_d12_d24_lower", "r_d12_d24_upper"]
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d34_lower"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D34" }
+kind = "lower"
+value = "13"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/11/n", plus = 1 }, G = "/lower_bounds/11/red_avoids", H = "/lower_bounds/11/blue_avoids" }
+novelty = "none"
+previous_best = "= 13"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d34_upper"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D34" }
+kind = "upper"
+value = "13"
+method = "lrat"
+check = "off-ci"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/11/n", G = "/unsat/11/red_avoids", H = "/unsat/11/blue_avoids" }
+rests_on = "the covering of the colourings by the recorded cubes, argued in the docstring of verify_unsat.py; LRAT proofs checked outside verify_unsat.py (RESULT.md, How it was checked)"
+novelty = "none"
+previous_best = "= 13"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d12_d34"
+quantity = "R_ord(G,H)"
+parameters = { G = "D12", H = "D34" }
+kind = "exact"
+value = "13"
+method = "lrat"
+check = "off-ci"
+from = ["r_d12_d34_lower", "r_d12_d34_upper"]
+novelty = "none"
+previous_best = "= 13"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d13_d14_lower"
+quantity = "R_ord(G,H)"
+parameters = { G = "D13", H = "D14" }
+kind = "lower"
+value = "15"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/6/n", plus = 1 }, G = "/lower_bounds/6/red_avoids", H = "/lower_bounds/6/blue_avoids" }
+novelty = "none"
+previous_best = "= 15"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d13_d14_upper"
+quantity = "R_ord(G,H)"
+parameters = { G = "D13", H = "D14" }
+kind = "upper"
+value = "15"
+method = "lrat"
+check = "off-ci"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/12/n", G = "/unsat/12/red_avoids", H = "/unsat/12/blue_avoids" }
+rests_on = "the covering of the colourings by the recorded cubes, argued in the docstring of verify_unsat.py; LRAT proofs checked outside verify_unsat.py (RESULT.md, How it was checked)"
+novelty = "none"
+previous_best = "= 15"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d13_d14"
+quantity = "R_ord(G,H)"
+parameters = { G = "D13", H = "D14" }
+kind = "exact"
+value = "15"
+method = "lrat"
+check = "off-ci"
+from = ["r_d13_d14_lower", "r_d13_d14_upper"]
+novelty = "none"
+previous_best = "= 15"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d13_d23_lower"
+quantity = "R_ord(G,H)"
+parameters = { G = "D13", H = "D23" }
+kind = "lower"
+value = "14"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/12/n", plus = 1 }, G = "/lower_bounds/12/red_avoids", H = "/lower_bounds/12/blue_avoids" }
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d13_d23_upper"
+quantity = "R_ord(G,H)"
+parameters = { G = "D13", H = "D23" }
+kind = "upper"
+value = "14"
+method = "lrat"
+check = "off-ci"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/9/n", G = "/unsat/9/red_avoids", H = "/unsat/9/blue_avoids" }
+rests_on = "the covering of the colourings by the recorded cubes, argued in the docstring of verify_unsat.py; LRAT proofs checked outside verify_unsat.py (RESULT.md, How it was checked)"
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d13_d23"
+quantity = "R_ord(G,H)"
+parameters = { G = "D13", H = "D23" }
+kind = "exact"
+value = "14"
+method = "lrat"
+check = "off-ci"
+from = ["r_d13_d23_lower", "r_d13_d23_upper"]
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d13_d24_lower"
+quantity = "R_ord(G,H)"
+parameters = { G = "D13", H = "D24" }
+kind = "lower"
+value = "15"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/13/n", plus = 1 }, G = "/lower_bounds/13/red_avoids", H = "/lower_bounds/13/blue_avoids" }
+novelty = "none"
+previous_best = "= 15"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d13_d24_upper"
+quantity = "R_ord(G,H)"
+parameters = { G = "D13", H = "D24" }
+kind = "upper"
+value = "15"
+method = "lrat"
+check = "off-ci"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/13/n", G = "/unsat/13/red_avoids", H = "/unsat/13/blue_avoids" }
+rests_on = "the covering of the colourings by the recorded cubes, argued in the docstring of verify_unsat.py; LRAT proofs checked outside verify_unsat.py (RESULT.md, How it was checked)"
+novelty = "none"
+previous_best = "= 15"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d13_d24"
+quantity = "R_ord(G,H)"
+parameters = { G = "D13", H = "D24" }
+kind = "exact"
+value = "15"
+method = "lrat"
+check = "off-ci"
+from = ["r_d13_d24_lower", "r_d13_d24_upper"]
+novelty = "none"
+previous_best = "= 15"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d14_d23_lower"
+quantity = "R_ord(G,H)"
+parameters = { G = "D14", H = "D23" }
+kind = "lower"
+value = "14"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/14/n", plus = 1 }, G = "/lower_bounds/14/red_avoids", H = "/lower_bounds/14/blue_avoids" }
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d14_d23_upper"
+quantity = "R_ord(G,H)"
+parameters = { G = "D14", H = "D23" }
+kind = "upper"
+value = "14"
+method = "lrat"
+check = "off-ci"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/14/n", G = "/unsat/14/red_avoids", H = "/unsat/14/blue_avoids" }
+rests_on = "the covering of the colourings by the recorded cubes, argued in the docstring of verify_unsat.py; LRAT proofs checked outside verify_unsat.py (RESULT.md, How it was checked)"
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"
+
+[[claim]]
+id = "r_d14_d23"
+quantity = "R_ord(G,H)"
+parameters = { G = "D14", H = "D23" }
+kind = "exact"
+value = "14"
+method = "lrat"
+check = "off-ci"
+from = ["r_d14_d23_lower", "r_d14_d23_upper"]
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Overman, Alm, Coffey, Langhoff, Australas. J. Combin. 88(3) (2024), arXiv:1805.09518v2, Table 1, Minisat without certificates (opened 2026-12-21)"

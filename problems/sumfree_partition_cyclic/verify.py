@@ -92,6 +92,8 @@ def main(argv: list[str] | None = None) -> int:
     if failures:
         return 1
     print(f"verify: OK: {len(entries)} witnesses re-checked ({path.name})")
+    for e in entries:
+        print(f"CLAIM: S_{e['k']}({e['n']}) >= {e['value']}")
     return 0
 
 

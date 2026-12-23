@@ -38,7 +38,7 @@ recorded:
    plantri's 18-vertex triangulations when only apexes of degree 12 are tested (that run was
    stopped after 10 of its 30 parts, once the block was found).
 
-4. **Negative result for any lists (computational, exhaustive, NOT REVIEWED; 2026-12-23).**
+4. **Negative result for any lists (computational, exhaustive; 2026-12-23, reviewed the same day, see Review).**
    Dropping the palette model: no near-triangulated forcing disk with at most 16 vertices exists
    for any list assignment (apex precoloured, every other vertex a 4-list of arbitrary colours).
    Any forcing disk whose boundary is the apex's link can be completed to a near-triangulated one
@@ -67,8 +67,8 @@ recorded:
    Controls: Mirzakhani's block gets no certificate at its apex (as it must, being a gadget), and
    hubsat.py finds a bad list assignment for it; ns_disk.c agrees with an exact polynomial
    expansion (`ns_brute.py`) on every triangulation with 5 to 9 vertices; the plantri counts match
-   the published ones. As far as the 2026-12-23 searches found, this is new; it has not been
-   checked by a reviewer or a second model.
+   the published ones. The 2026-12-23 searches found no earlier source. Account D redid every
+   pair with separate code (see Review).
 
 The block (local labels, `search.py`): boundary 12-cycle 0..11, central hub 12 joined to
 0, 3, 6, 9; side hubs 13..16 in the quadrilaterals (0,1,2,3), (3,4,5,6), (6,7,8,9), (9,10,11,0).

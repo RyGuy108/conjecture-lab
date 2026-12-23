@@ -1,0 +1,488 @@
+# What this problem establishes; format in README.md. S_k(n) as defined in STATEMENT.md.
+# Only 11 headline values are claimed. Not claimed here: the other values listed in status.toml
+# (k = 3, n = 41..70 and even k = 2, n = 42..72 beyond those below), the reproductions of
+# published terms and of odd n, and any priority.
+
+[[claim]]
+id = "s3_41_lower"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 41 }
+kind = "lower"
+value = "36"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/107/value", k = "/witnesses/107/k", n = "/witnesses/107/n" }
+novelty = "none"
+previous_best = "= 36"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_41_upper"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 41 }
+kind = "upper"
+value = "36"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = { at = "/runs/90/m", plus = -1 }, k = "/runs/90/k", n = "/runs/90/n" }
+rests_on = "CNF soundness argument (colour precedence, sequential counter) proved in the verify_upper.py docstring"
+novelty = "none"
+previous_best = "= 36"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_41_exact"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 41 }
+kind = "exact"
+value = "36"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s3_41_lower", "s3_41_upper"]
+novelty = "none"
+previous_best = "= 36"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_42_lower"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 42 }
+kind = "lower"
+value = "39"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/108/value", k = "/witnesses/108/k", n = "/witnesses/108/n" }
+novelty = "none"
+previous_best = "= 39"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_42_upper"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 42 }
+kind = "upper"
+value = "39"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = { at = "/runs/91/m", plus = -1 }, k = "/runs/91/k", n = "/runs/91/n" }
+rests_on = "CNF soundness argument (colour precedence, sequential counter) proved in the verify_upper.py docstring"
+novelty = "none"
+previous_best = "= 39"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_42_exact"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 42 }
+kind = "exact"
+value = "39"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s3_42_lower", "s3_42_upper"]
+novelty = "none"
+previous_best = "= 39"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_50_lower"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 50 }
+kind = "lower"
+value = "45"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/116/value", k = "/witnesses/116/k", n = "/witnesses/116/n" }
+novelty = "none"
+previous_best = "= 45"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_50_upper"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 50 }
+kind = "upper"
+value = "45"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = { at = "/runs/99/m", plus = -1 }, k = "/runs/99/k", n = "/runs/99/n" }
+rests_on = "CNF soundness argument (colour precedence, sequential counter) proved in the verify_upper.py docstring"
+novelty = "none"
+previous_best = "= 45"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_50_exact"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 50 }
+kind = "exact"
+value = "45"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s3_50_lower", "s3_50_upper"]
+novelty = "none"
+previous_best = "= 45"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_60_lower"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 60 }
+kind = "lower"
+value = "55"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/126/value", k = "/witnesses/126/k", n = "/witnesses/126/n" }
+novelty = "none"
+previous_best = "= 55"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_60_upper"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 60 }
+kind = "upper"
+value = "55"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = { at = "/runs/109/m", plus = -1 }, k = "/runs/109/k", n = "/runs/109/n" }
+rests_on = "CNF soundness argument (colour precedence, sequential counter) proved in the verify_upper.py docstring"
+novelty = "none"
+previous_best = "= 55"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_60_exact"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 60 }
+kind = "exact"
+value = "55"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s3_60_lower", "s3_60_upper"]
+novelty = "none"
+previous_best = "= 55"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_61_lower"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 61 }
+kind = "lower"
+value = "52"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/127/value", k = "/witnesses/127/k", n = "/witnesses/127/n" }
+novelty = "none"
+previous_best = "= 52"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_61_upper"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 61 }
+kind = "upper"
+value = "52"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = { at = "/runs/110/m", plus = -1 }, k = "/runs/110/k", n = "/runs/110/n" }
+rests_on = "CNF soundness argument (colour precedence, sequential counter) proved in the verify_upper.py docstring"
+novelty = "none"
+previous_best = "= 52"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_61_exact"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 61 }
+kind = "exact"
+value = "52"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s3_61_lower", "s3_61_upper"]
+novelty = "none"
+previous_best = "= 52"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_70_lower"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 70 }
+kind = "lower"
+value = "65"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/136/value", k = "/witnesses/136/k", n = "/witnesses/136/n" }
+novelty = "none"
+previous_best = "= 65"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_70_upper"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 70 }
+kind = "upper"
+value = "65"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = { at = "/runs/119/m", plus = -1 }, k = "/runs/119/k", n = "/runs/119/n" }
+rests_on = "CNF soundness argument (colour precedence, sequential counter) proved in the verify_upper.py docstring"
+novelty = "none"
+previous_best = "= 65"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s3_70_exact"
+quantity = "S_k(n)"
+parameters = { k = 3, n = 70 }
+kind = "exact"
+value = "65"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s3_70_lower", "s3_70_upper"]
+novelty = "none"
+previous_best = "= 65"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_42_lower"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 42 }
+kind = "lower"
+value = "28"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/40/value", k = "/witnesses/40/k", n = "/witnesses/40/n" }
+novelty = "none"
+previous_best = "= 28"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_42_upper"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 42 }
+kind = "upper"
+value = "28"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = { at = "/runs/36/m", plus = -1 }, k = "/runs/36/k", n = "/runs/36/n" }
+rests_on = "CNF soundness argument (colour precedence, sequential counter) proved in the verify_upper.py docstring"
+novelty = "none"
+previous_best = "= 28"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_42_exact"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 42 }
+kind = "exact"
+value = "28"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s2_42_lower", "s2_42_upper"]
+novelty = "none"
+previous_best = "= 28"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_50_lower"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 50 }
+kind = "lower"
+value = "40"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/48/value", k = "/witnesses/48/k", n = "/witnesses/48/n" }
+novelty = "none"
+previous_best = "= 40"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_50_upper"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 50 }
+kind = "upper"
+value = "40"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = { at = "/runs/44/m", plus = -1 }, k = "/runs/44/k", n = "/runs/44/n" }
+rests_on = "CNF soundness argument (colour precedence, sequential counter) proved in the verify_upper.py docstring"
+novelty = "none"
+previous_best = "= 40"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_50_exact"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 50 }
+kind = "exact"
+value = "40"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s2_50_lower", "s2_50_upper"]
+novelty = "none"
+previous_best = "= 40"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_60_lower"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 60 }
+kind = "lower"
+value = "48"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/58/value", k = "/witnesses/58/k", n = "/witnesses/58/n" }
+novelty = "none"
+previous_best = "= 48"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_60_upper"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 60 }
+kind = "upper"
+value = "48"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = { at = "/runs/54/m", plus = -1 }, k = "/runs/54/k", n = "/runs/54/n" }
+rests_on = "CNF soundness argument (colour precedence, sequential counter) proved in the verify_upper.py docstring"
+novelty = "none"
+previous_best = "= 48"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_60_exact"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 60 }
+kind = "exact"
+value = "48"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s2_60_lower", "s2_60_upper"]
+novelty = "none"
+previous_best = "= 48"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_62_lower"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 62 }
+kind = "lower"
+value = "41"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/60/value", k = "/witnesses/60/k", n = "/witnesses/60/n" }
+novelty = "none"
+previous_best = "= 41"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_62_upper"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 62 }
+kind = "upper"
+value = "41"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = { at = "/runs/56/m", plus = -1 }, k = "/runs/56/k", n = "/runs/56/n" }
+rests_on = "CNF soundness argument (colour precedence, sequential counter) proved in the verify_upper.py docstring"
+novelty = "none"
+previous_best = "= 41"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_62_exact"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 62 }
+kind = "exact"
+value = "41"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s2_62_lower", "s2_62_upper"]
+novelty = "none"
+previous_best = "= 41"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_72_lower"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 72 }
+kind = "lower"
+value = "54"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/67/value", k = "/witnesses/67/k", n = "/witnesses/67/n" }
+novelty = "none"
+previous_best = "= 54"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_72_upper"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 72 }
+kind = "upper"
+value = "54"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_upper.py"
+record = "upper_bounds.json"
+bind = { value = { at = "/runs/63/m", plus = -1 }, k = "/runs/63/k", n = "/runs/63/n" }
+rests_on = "CNF soundness argument (colour precedence, sequential counter) proved in the verify_upper.py docstring"
+novelty = "none"
+previous_best = "= 54"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"
+
+[[claim]]
+id = "s2_72_exact"
+quantity = "S_k(n)"
+parameters = { k = 2, n = 72 }
+kind = "exact"
+value = "54"
+method = "lrat"
+check = "ci-scheduled"
+from = ["s2_72_lower", "s2_72_upper"]
+novelty = "none"
+previous_best = "= 54"
+previous_best_source = "H. Narasimhan, jeffdoesmath.com/research, values for n <= 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)"

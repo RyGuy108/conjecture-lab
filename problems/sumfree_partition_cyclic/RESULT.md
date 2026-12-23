@@ -9,7 +9,7 @@ Exact values of S_k(n) (definition in STATEMENT.md), each with a witness re-chec
 proof drat-trim's `lrat-check` accepted (`verify_upper.py` rebuilds every refuted CNF and
 matches its hash).
 
-**New terms of A396816 (k = 3), n = 41..70:**
+**A396816 (k = 3) beyond the OEIS data, n = 41..70 (known, see Review):**
 
 | n | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -72,7 +72,7 @@ drat-trim `lrat-check` (`/home/claude/tools/drat-trim/lrat-check`), Python 3.13.
 - `PYTHONPATH=src python3 -m pytest -q problems/sumfree_partition_cyclic`: brute force
   reproduces the published terms for small n (k = 2: n <= 10, k = 3: n <= 8); verify.py agrees
   with brute force on 500 random colourings; the two CNF builders agree; random good
-  colourings satisfy the CNF under the assignment of the soundness argument; every new term
+  colourings satisfy the CNF under the assignment of the soundness argument; every term beyond the OEIS data
   has a run.
 - Totals for the 120 refutations (upper_bounds.json): 804 s of solving, 169 s of checking.
   Slowest: k = 3, n = 61, m = 53 (122 s, 496 MB proof, checked in 9 s); n = 62 (94 s, 477 MB),
