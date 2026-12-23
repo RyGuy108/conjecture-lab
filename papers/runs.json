@@ -1,0 +1,38 @@
+{
+ "cube_no_three_in_line/verify.py": {
+  "date": "2026-12-23",
+  "machine": "Apple M1 Pro, Python 3.13.18",
+  "script_sha256": "837ff346d5f1aa35f06d77e8e95cefe908b57bad3b0e17521bf7d3ffe8506a84",
+  "seconds": 16
+ },
+ "k_subset_superstrings/verify.py": {
+  "date": "2026-12-23",
+  "machine": "Apple M1 Pro, Python 3.13.18",
+  "script_sha256": "d7d791699727a2cf21c6aab877b9d4d2439ceed5ad85e546393d023a3ec0e90f",
+  "seconds": 0
+ },
+ "mixed_oa_strength3/verify.py": {
+  "date": "2026-12-23",
+  "machine": "Apple M1 Pro, Python 3.13.18",
+  "script_sha256": "6de7e1ca75bd89d945a59236e4fb120ac86814b655332d11eff5530fe429dbce",
+  "seconds": 0
+ },
+ "ordered_ramsey_five_vertex/verify.py": {
+  "date": "2026-12-23",
+  "machine": "Apple M1 Pro, Python 3.13.18",
+  "script_sha256": "d035effa42d872dcfeae1263c42ad59c31787370561651e63e146f1302b85146",
+  "seconds": 0
+ },
+ "ordered_ramsey_five_vertex/verify_unsat.py": {
+  "date": "2026-12-23",
+  "machine": "Apple M1 Pro, Python 3.13.18",
+  "script_sha256": "808695fee3dcb4faa5c3315083ff01e90b9559832be77e53e83ab3ac21d47a53",
+  "seconds": 0
+ },
+ "turan_four_uniform_small/verify.py": {
+  "date": "2026-12-23",
+  "machine": "Apple M1 Pro, Python 3.13.18",
+  "script_sha256": "0c6e965fb3718a61071e32a3f2e14af07bcef9bef3d07369c58fdc85aa0cbb8b",
+  "seconds": 0
+ }
+}

@@ -80,9 +80,9 @@ def test_times_are_logged_and_go_stale_with_the_script(demo) -> None:
     root, problems, _ = demo
     assert paper.time_checks(root, problems, lambda script: records._run(root, script)) == []
     run = json.loads((root / paper.RUNS).read_text())["demo/verify.py"]
-    assert run["seconds"] == 1 and f"Python {sys.version_info[0]}." in run["machine"]
+    assert run["seconds"] == 0 and f"Python {sys.version_info[0]}." in run["machine"]
     paper.write(root, problems)
-    assert r"\claim@timed{demo/w_lower}{1\,s}" in (root / paper.STYLE).read_text()
+    assert r"\claim@timed{demo/w_lower}{under 1\,s}" in (root / paper.STYLE).read_text()
     assert paper.check(root, problems) == []
     (problems[0].path / "verify.py").write_text("print('changed')\n")
     assert "changed since it was timed" in paper.check(root, problems)[0]

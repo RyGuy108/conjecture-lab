@@ -107,7 +107,8 @@ def render(root: Path, problems: list[Problem]) -> str:
             new = f"\\@namedef{{claim@new@{key}}}{{}}" if claim.novelty == "new-reviewed" else ""
             lines.append(f"\\claim@def{{{key}}}{{{claim.value}}}{{{text}}}%\n  {{{previous}}}%\n  {{{checked}}}{{{new}}}")
             if run := runs.get(f"{problem.slug}/{claim.verify}"):
-                lines.append(f"\\claim@timed{{{key}}}{{{run['seconds']}\\,s}}{{{escape(run['machine'])}}}")
+                took = f"{run['seconds']}\\,s" if run["seconds"] else "under 1\\,s"
+                lines.append(f"\\claim@timed{{{key}}}{{{took}}}{{{escape(run['machine'])}}}")
             rows.append(f"{text} & {previous} & {checked} \\\\")
         if rows:
             lines.append(f"\\@namedef{{claim@rows@{problem.slug}}}{{%\n  " + "\n  ".join(rows) + "}")
@@ -168,7 +169,7 @@ def time_checks(root: Path, problems: list[Problem], run: Callable[[Path], tuple
                 errors.append(f"{problem.slug}: {script} exited {code}, so it was not timed\n{output}")
                 continue
             runs[f"{problem.slug}/{script}"] = {
-                "seconds": max(1, round(seconds)),
+                "seconds": round(seconds) if seconds >= 1 else 0,  # 0: under a second
                 "machine": machine(),
                 "date": dt.date.today().isoformat(),
                 "script_sha256": _script_hash(problem, script),
