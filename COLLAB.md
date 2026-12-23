@@ -12,6 +12,9 @@ follow both.
 Claude. So for now D's reviews of A's, B's and C's work count as a different model; each review
 records the reviewer's model.
 
+**Updated 2026-12-22:** merge your own PRs once CI is green on their current head; Ryan's yes
+is no longer needed for that (Rules, below).
+
 **Updated 2026-12-21:** account C joined alongside accounts A and B
 (`fm/c-<topic>`, `--account C`). For promotion to `proved` or `disproved`, a review counts only
 if the reviewer's model at that time differs from the author's.
@@ -33,7 +36,9 @@ session.
   problem splits well (2026-12-13). Mind the credits.
 - Pull requests: normal size, opened only on real progress, short descriptions. No AI
   credit anywhere (no co-author trailer, no "Generated with" line, no session link).
-  Merge only on Ryan's yes.
+  Merge your own PR yourself once CI is green on its current head, without asking Ryan
+  (his rule, 2026-12-22). A merge never changes a status: `proved` and `disproved` still need
+  a review by another model (Reviews, below).
 - Nothing goes outside this repo without Ryan's yes: no OEIS submissions, no PRs or issues on
   other repos (Tao's optimizationproblems, formal-conjectures, PNT+, bbchallenge), no posts.
 
@@ -162,6 +167,10 @@ problem's RESULT.md and sessions/.
   (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6 and correcting Overman et al.'s
   D13 entry; R(D13, D14) >= 15. Next: certify Overman et al.'s off-diagonal table (screen shows
   (D13, D23) = 14 against their 15); drat-trim not run on the proofs.
+- 2026-12-22, D, k_subset_superstrings: released. The audit of the paper found a 507-letter cover
+  for (12,4) by the same block method (two adjacent repeated windows), in docs/review-d with a
+  checker. RESULT.md's "only four 3-cycles can beat the 11-cycle" is therefore wrong. Open: put 507
+  in the records with controls, get it reviewed, and redo the search with adjacent windows allowed.
 - 2026-12-22, D, off-CI proof re-check of the problems whose SAT upper bounds CI only hash-checks
   (ordered_ramsey_alt_paths, generalized_schur_four_colour, rado_three_colour_b11,
   rado_three_colour_ax_ay_bz, cyclic_ramsey_nested_matching, bh_ramsey_small, octahedron_ramsey_k222):
