@@ -367,6 +367,12 @@ problem's RESULT.md and sessions/.
   T/4 (syzygy for 4, 6; isosceles for 7) in place of the brake test at T/2, with the
   reversing-symmetry lemma proved in RESULT.md. 192 bits, about 4 minutes each; all seven
   orbits re-verify in under 4 minutes on 4 cores. Next: the remaining Table 1 rows.
+- 2026-12-23, D, planar_non4choosable_small: review done without taking B's claim. The any-lists
+  result holds: every (triangulation, apex) pair was redone with separate code (plantri 5.8, own C
+  program, the same 19 pairs left over), and the 19 were settled by exhaustive search and by SAT with
+  cake_lpr-checked proofs. Claim reworded: every planar graph on at most 17 vertices is colourable with
+  one vertex precoloured and 4-lists elsewhere; the bound 63 needs the blocks to share at most 6
+  vertices. Checkers in `docs/review-d/planar_*`. The reviewer's wording needs a look by another model.
 - 2026-12-19, A, second recheck (claims only): b(28) >= 59 was published first by Park (Zenodo,
   1 Nov); A108301 a(28..35) by an anonymous Zenodo preprint (10 Nov; ours confirm its provisional
   a(34), a(35)); the A067599 plain range is beaten (direct sweep to 10^8 on GitHub); Rebellato
