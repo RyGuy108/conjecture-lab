@@ -91,16 +91,114 @@ only computed here for l = 6.
   - the type S sweep from scratch (supports, minimal covers, numpy evaluation).
 - Controls in `controls/verify/`: the assignment with colours relabelled and one certificate
   (good); a large-side list removed, a 5-colour list, a certificate weight raised past the
-  capacity, a certificate family with the wrong configuration (bad).
+  capacity, a certificate family with the wrong configuration, and (added in the review of
+  2026-12-22) a certificate whose stored bound is not the one its weights give (bad).
 - `uv run --with highspy python problems/choice_threshold_k8n/search.py` rebuilds both data
   files (HiGHS 1.x; about 10 minutes, mostly the type C LPs).
 
 ## Review
 
-None yet. `proved` needs a review receipt from a different reviewer on a different model, or a
-person. A reviewer should in particular re-check that Theorems 7.3 and 7.6 of arXiv:2612.00371
-apply at l = 6 as used (Table 3, row l = 6) and that the type C and T parametrisations cover
-every family of those types.
+The request the authors left here, kept for the record: re-check that Theorems 7.3 and 7.6 of
+arXiv:2612.00371 apply at l = 6 as used (Table 3, row l = 6) and that the type C and T
+parametrisations cover every family of those types.
+
+### Review by account D, 2026-12-22
+
+Reviewer: account D, model `claude-fable-5-2`. Commit reviewed:
+`78dbcd372b49b7855d68d8b39ad51bb353645080`. Author: account B (Claude Opus). The argument was
+re-derived by the reviewer; scripts were only re-run.
+
+**Verdict: HOLDS WITH CORRECTIONS.** t_2(6) = 21038, and exactly three 8-list families attain
+it. Nothing in the argument changed. The corrections: two places where verify.py trusted more
+than it checked (below), and the novelty wording, since the three families are Theorem B of
+Correia's preprint. Status stays `partial`: there is no frozen statement.
+
+**Statement against proof.** t_2(6) is the least n with K_{8,n} not 6-choosable. Upper bound:
+one 6-list assignment of K_{8,21038} with no proper colouring (more vertices on the large side
+only add constraints). Lower bound: for every assignment of 6-lists to K_{8,n} that cannot be
+coloured, n >= 21038. Both directions are covered; lists have exactly 6 colours, and repeated
+small-side lists are allowed (they are families with two equal lists, of type C).
+
+**What I re-derived by hand, so that nothing rests on the preprint's word.**
+- Lemma 2.1: a colouring of the small side uses a hitting set, which contains a minimal one;
+  conversely a minimal hitting set T with no large-side list inside it gives a colouring (small
+  side from T, each large vertex from its list minus T).
+- Theorem 2.2, cov >= 6^6 W: in the random extension from an l-set C, each minimal hitting set
+  T containing C is reached with probability at least 6^(|C|-|T|), because a proper subset of a
+  minimal hitting set misses a list and the first missed list meets T. Summing over a completion
+  gives the bound. It needs every list to have exactly 6 colours, which holds.
+- Deficits add and weights multiply over intersection components; a non-trivial component has
+  deficit at least 1 (Lemma 6.1). So an admissible family (deficit at most 2) is one of: no
+  non-trivial component; one of deficit 1; two of deficit 1; one of deficit 2.
+- Lemma 7.1: a connected family of deficit 1 has no colour in three lists and matching number
+  1, so it is a star or a triangle; the star weight 1 - z prod(1 - s_i/l) and the triangle
+  weight follow from the private-list test, case by case; the bounds sigma(r) and 11/16 follow
+  (the triangle identity is a polynomial identity, checked exactly on a grid that determines it).
+- Table 3, row l = 6, in exact fractions: (b) 205, (c) 11, (d) 16, as printed. I use it in the
+  direct form: a family whose deficit is not in one component of deficit 2 has
+  cov >= 6^6 min(1, L_b, L_c, L_d) = 21565.3 > 21038. This does not need "extremal".
+- Lemma 7.4 from the Tutte-Berge formula (|S| = 2 gives C; |S| = 1 gives C or T; S empty gives
+  at most 5 vertices), and by brute force for every connected graph on at most 7 vertices.
+- Type C covers every family with a vertex cover of two lists: the other six lists are pairwise
+  disjoint (isolated lists included), and the family is fixed up to isomorphism by the multiset
+  of (|A∩B_i|, |D∩B_i|, |A∩D∩B_i|) and the number j of common colours outside the blocks. I
+  re-derived eq. (18): a minimal hitting set either has two colours in one block (one in A only,
+  one in D only, the rest outside A and D), or is a block transversal plus 0, 1 or 2 outside
+  colours according to which of A, D it misses.
+- Type T: the leaves are disjoint from the triangle and from each other; if a leaf meets the
+  centre, a colour common to the three triangle lists would give a hitting set of 5 colours, so
+  there is none; if no leaf meets the centre the component has at most 4 lists and is of type S.
+  The enumeration (pair sizes, split of the six triangle classes by membership in the centre,
+  outside colours, leaf intersections) therefore covers every case. I re-derived identity (25).
+- Type S: only cov >= 6^6 W is used (Theorem 2.2), not the equality of Theorem 4.2. A core on 5
+  lists needs 3 colours to hit, so no colour lies in 4 lists and no two supports cover all five.
+
+**Code against proof.** verify.py's three enumerations are the three types as described; its
+certificate check is sound (weights only on minimal hitting sets larger than 6, every 6-set's
+load, forced sets counted separately: no forced set lies inside a larger minimal hitting set).
+Two gaps, both fixed in this review, neither affecting the recorded data:
+1. `check_extremal` read each certificate's stored `bound`, which nothing recomputed. A
+   certificate now fails unless its stored bound equals h_6 + ceil(total / capacity). New bad
+   control: `controls/verify/bad/certificate_false_bound.json`.
+2. The classification needs strict inequalities: a configuration with 6^6 W exactly 21038 could
+   tie. The type C survivor test is now `<=` and the type T and S tests now fail on equality.
+   No configuration is near: the next type C value above the six survivors is 21151.
+
+**Re-run.** `verify.py` exit 0 (2 min 32 s) at the reviewed commit, and again after the two
+fixes; controls: 2 good accepted, 7 bad rejected (6 old, 1 new).
+
+**Separate checker.** `docs/review-d/choice_threshold_check.py --l 6` (own enumerations, own
+hitting-set code by the private-list test on all choice functions, numpy integers; exit 0,
+about a minute). It reproduces: 5 type C classes up to swapping A and D with 6^6 W <= 21038 (the six
+recorded configurations), eq. (18) equal to brute force on a sample and on all survivors; all
+six certificates with every load and every bound recomputed (21038, 21038, 21038, 21151, 21151,
+21294); the three 21038-list assignments against every colouring of the small side (colour sets
+of all 6^8 choice functions, no hitting-set theory); type T: 13,510 configurations, minimum
+87725/4; type S: 1,122,945 vectors, minimum 21972. One cross-check outside this repo's data:
+restricted to colours in at most two lists and a component on at most 6 lists, my type C sweep
+gives the minimum 21840, the value arXiv:2612.00371 Remark 4.6 reports for that search.
+
+**Near misses of mine, rejected by `verify.py`:** a large-side list replaced by another 6-set;
+one list replaced by a duplicate; the second transversal moved by one colour; a list with a
+repeated colour; a certificate row entered twice, a float weight, capacity lowered by 1, h_6
+raised by 1, a wrong configuration, and a stored bound lowered to 21038.
+
+**Prior art, 2026-12-22.** I read Correia's paper in its public LaTeX source
+(github.com/Toolbloxindex/solved-problems, `research/abpng-list-dp-bipartite-coloring/paper.tex`,
+commit 5d2cfbc of 2026-12-16; the Zenodo record page for v2.0 shows 16 Dec 2026, and its PDF
+download was refused from here). Theorem A there is t_2(n) = U(n) for every n >= 6. Theorem B is
+that exactly three left families attain it for n >= 6: n disjoint blocks with two disjoint
+transversals, and the same with the representative of one block replaced by a fresh colour in
+one or in both transversals. These are the three families here. So both the value and the
+classification are reproductions. I did not check Correia's proof.
+
+**Not checked.** `search.py` and the linear programmes that produced the certificates (only
+the certificates). Lemma 7.4 by computer beyond 7 vertices (the proof covers it). Theorem 4.2
+(not needed for the result).
+
+**Reviewer's own changes, which need a check by a different model:** the two changes to the
+verify scripts above, the new bad control, and `docs/review-d/choice_threshold_check.py`. Tests after
+the changes: `pytest problems/choice_threshold_k8n problems/choice_threshold_k9n`, 12 passed.
 
 ## Dead ends
 

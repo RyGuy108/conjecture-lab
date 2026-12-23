@@ -236,6 +236,9 @@ def check_certificate(cert) -> str | None:
     bound = h6 + -(-total // cap)
     if bound < TARGET:
         return f"certified bound {bound} < {TARGET}"
+    if cert.get("bound") != bound:
+        # the extremal-family step reads this field, so it must be the bound just computed
+        return f"certificate records bound {cert.get('bound')}, its weights and capacity give {bound}"
     return None
 
 
@@ -369,7 +372,7 @@ def check_lower(certs, record) -> str | None:
     cfgs = type_c_configs()
     if len(cfgs) != record["type_c"]["configurations"]:
         return f"type C: {len(cfgs)} configurations, result.json says {record['type_c']['configurations']}"
-    survivors = {canon_c(t, j) for t, j in cfgs if type_c_weight(t, j) < TARGET}
+    survivors = {canon_c(t, j) for t, j in cfgs if type_c_weight(t, j) <= TARGET}
     certified = {canon_c([tuple(x) for x in c["trip"]], c["j"]) for c in certs}
     if survivors != certified:
         return f"type C: survivors of the weight bound {sorted(survivors)} differ from the certified {sorted(certified)}"
@@ -401,14 +404,14 @@ def check_lower(certs, record) -> str | None:
         best = val if best is None else min(best, val)
     if count != record["type_t"]["configurations"]:
         return f"type T: {count} configurations, result.json says {record['type_t']['configurations']}"
-    if best < TARGET:
-        return f"type T: minimum 6^6 W = {best} < {TARGET}"
+    if best <= TARGET:  # a tie would be a possible extremal family
+        return f"type T: minimum 6^6 W = {best} <= {TARGET}"
     # type S sweep
     n, best_s, _ = type_s_min()
     if n != record["type_s"]["vectors"]:
         return f"type S: {n} vectors, result.json says {record['type_s']['vectors']}"
-    if best_s < TARGET:
-        return f"type S: minimum 6^6 W = {best_s} < {TARGET}"
+    if best_s <= TARGET:  # a tie would be a possible extremal family
+        return f"type S: minimum 6^6 W = {best_s} <= {TARGET}"
     return None
 
 

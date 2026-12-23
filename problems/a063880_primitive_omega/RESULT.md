@@ -217,7 +217,93 @@ python3 -m pytest problems/a063880_primitive_omega -q
 
 ## Review
 
-Not reviewed.
+### Review by account D, 2026-12-23
+
+Reviewer: account D, model `claude-fable-5-2`. Commit reviewed: 78ab5cb43e4c464701bc0bb4132a22dbff047638
+(this folder is the same on main at c75a3d3). Written by another account; the author's model is not
+recorded in this folder. No receipt: the status stays `partial`.
+
+Who did what. A helper session of the same model re-ran the repository's checks, wrote the separate
+checker in `docs/review-d/` and drafted findings. The lead reviewer re-derived every lemma below by
+hand, ran short programs of their own (not in the repository), fed the verify script near misses of
+their own, opened the sources marked "read by the reviewer", and decided the verdict. Runs are marked
+"helper" or "reviewer".
+
+**Verdict: HOLDS WITH CORRECTIONS.** The lemmas, the search's completeness argument and every class
+in the claim hold. The corrections are to novelty: most of what was called new was already claimed
+in public repositories.
+
+Re-derived (reviewer), with f(p, e) = sigma(p^e)/(p^e + 1) and L(p) = p/(p-1).
+- L(p) - f(p, e) = (p+1)/((p-1)(p^e+1)), so f(p, .) increases strictly to L(p); f(p, 1) = 1;
+  1/(p+1) < f(p, e) - 1 < 1/(p-1) for e >= 2.
+- Primitive terms are exactly the powerful terms (a prime with exponent 1 can be removed; a proper
+  divisor of a powerful term has a strictly smaller product).
+- 2-adic lemma: for odd q, v_2(sigma(q^e)) - v_2(q^e + 1) is -1 for even e and v_2(e+1) - 1 for odd
+  e (lifting the exponent), and f(2, a) is odd over odd; the sum over odd primes is 1, so some odd
+  prime has exponent 3 mod 4. Correct, for every term.
+- Size of the odd primes: the odd factors multiply to 1 + 3/M, M = 2^(a+1) - 1, so 3q + 4 > 2^(a+1)
+  for every odd prime q. For a >= 17: q > 87380, and n >= 2^17 (87383 * 87403 * 87407)^2 >
+  5.8*10^34 (primes and product recomputed by the reviewer).
+- Completeness of the search (B1 to B6 in "Pruning argument"): every candidate lies in exactly one
+  branch, every discarded branch is empty by a strict inequality in the right direction, every
+  acceptance is an exact equality. Read against `search.py`; no reversed or non-strict test found.
+- Two primes, every v_2 (helper's derivation, re-checked by the reviewer): from
+  q^e (M + 3 - 3q) = qM + 3q - 3 one gets D q (q^(e-1) - 1) = 3(q-1)(q+1) with D = M + 3 - 3q, so
+  q = 3 and D(3^(e-1) - 1) = 8: only e = 3, M = 7, n = 108. So the limit "v_2 <= 60" for two primes
+  is not needed.
+
+Runs.
+- Helper: `verify.py` exit 0; controls 3 good accepted, 8 bad rejected; pytest 15 passed, 2 skipped
+  (the two tests that build the C port need a Linux GMP path and never run on macOS).
+- Helper, separate code (`docs/review-d/a063880_primitive_omega_check.py` and `.c`, its own branch
+  and bound with a different split rule): every class of the claim re-run with no solution other
+  than 108: k = 2 (v_2 <= 60), k = 3 (v_2 <= 22), k = 4 (odd, v_2 <= 16; v_2 = 16: 843,122,739
+  nodes, largest prime tested 243816614109454849), k = 5 (odd, v_2 <= 7). The repository's port
+  `search_fast.c`, built by hand, gives the recorded counters for v_2 = 12..16 and k = 5, v_2 = 7.
+- Reviewer, own program: all 1128 terms n <= 400000 by plain divisor sums: the only primitive term
+  and the only powerful term is 108, and every term has an odd prime with exponent 3 mod 4. Every
+  powerful n <= 10^13 (any number of primes): sigma = 2 usigma only at 108.
+
+Near misses (reviewer): 108 written as 2^2 3^4; a second, false solution 2^2 5^2; the non-powerful
+term 540 as a three-prime solution: exit 1 each. A true extra class (three primes, v_2 <= 5, no
+solution): exit 0. Helper's findings, which stand: `verify.py` never reads `other_runs` (all k = 5
+statements, k = 3 for v_2 = 19..22, k = 2 for v_2 = 41..60), and a `large_runs` entry is checked for
+shape only, so an invented run for v_2 = 16 is accepted.
+
+Prior art (fetched by the reviewer on 2026-12-23).
+- Math-Eray/001, `docs/A063880-k3-small-a-and-233.md`, committed 2026-12-01: "Theorem 1 (No k = 3
+  Even Core with a <= 15)" for n = 2^a q_1^e_1 q_2^e_2 q_3^e_3 with 3 not dividing n, all exponents,
+  by an exact C and GMP search; "Corollary 1: every k = 3 even core satisfies a >= 16". That
+  repository counts the odd primes, so this is four distinct primes. For a >= 3 the size bound above
+  excludes 3 | n, so Theorem 1 covers this record's class for v_2 = 7..15 completely. The literature
+  record of 2026-12-21 missed it.
+- Same repository, `docs/A063880.md`: "every core with at most three primes equals 108", "fully
+  formalized in Lean" (not built here); "No core consists of exactly four odd primes"; no odd member
+  with at most 5 primes.
+- chy4pro/automath, `notes/proofs/a63880_v2.md` and `a63880_v3.md`, committed 2026-09-25, not cited
+  in this record: Theorem A (two primes, every exponent of 2), a search for at most three primes and
+  v_2 <= 21, Lemma Z4 (the bound 3p + 4 > 2^(a+1), same proof), Theorem F and Corollary F1 (6 | n
+  and at most 5 primes forces 108).
+- All of these are unrefereed repositories; none of their code was run here. Not searched:
+  MathSciNet, zbMATH, Google Scholar.
+- What was not found elsewhere: four primes with v_2 = 16, and five primes with 3 not dividing n and
+  2 <= v_2 <= 7.
+
+Claim changed: the novelty sentence, as above; the claim now says which runs `verify.py` does not
+read. Smaller findings: `search_fast.c` line 547 can wrap silently if a last-prime window ends within
+2 of 2^64 (the helper's instrumented copy shows the largest value reached at v_2 = 16 is 71% of
+2^64, so it did not happen; the port should not be used for v_2 = 17 as written); the docstring of
+`verify.py` names older re-run ranges; this file says 2 good and 6 bad controls where there are 3
+and 8; the documented link flag `-l:libgmp.so.10` works on Linux only (`-lgmp` elsewhere).
+
+Least sure: the classes k = 4, v_2 = 15, 16 and k = 5, v_2 = 7 rest on two C programs (the port and
+the helper's), both by Claude models, run once each here.
+
+What could become `proved`: nothing for the conjecture. "No powerful 4-prime term with v_2 <= 16"
+could be its own problem; missing: a frozen statement, a check in the repository that covers the
+range (verify.py stops at v_2 = 9, the port is not built in CI), a corrected literature record and a
+receipt. The two-prime case for every v_2 is provable by hand (above) and is not new. Needs a review
+by a different model: both programs in `docs/review-d/`, the two-prime derivation, the reworded claim.
 
 ## Dead ends
 

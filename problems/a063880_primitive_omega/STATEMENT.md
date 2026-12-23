@@ -98,6 +98,23 @@ No Lean challenge: the claims are finite enumerations checked by programs.
   check of the Math-Eray claim), and even k = 4 with 2 <= v_2 <= A and every other exponent
   unbounded (new as far as found).
 
+### Recheck by account D, 2026-12-23
+
+Opened by the reviewer (GitHub API, 2026-12-23): Math-Eray/001,
+`docs/A063880-k3-small-a-and-233.md` (one commit, 2026-12-01), "Theorem 1 (No k = 3 Even Core with
+a <= 15)": no n = 2^a q_1^e_1 q_2^e_2 q_3^e_3 with 3 not dividing n, a in 2..15, any exponents. That
+repository counts the odd primes, so this is the four-prime even case, and for a >= 3 no four-prime
+term is divisible by 3. The 2026-12-21 recheck above ("still no claim for even cores with four primes
+beyond exponents <= 6") missed it. Same repository, `docs/A063880.md`: at most three primes for
+every exponent of 2, stated as formalized in Lean (not built here). chy4pro/automath,
+`notes/proofs/a63880_v2.md` and `a63880_v3.md` (one commit, 2026-09-25), not cited before: Theorem A
+(two primes), a search for at most three primes and v_2 <= 21, Lemma Z4 (3p + 4 > 2^(a+1)),
+Theorem F and Corollary F1 (6 | n, at most 5 primes). All unrefereed; none of their code was run.
+Not searched: MathSciNet, zbMATH, Google Scholar.
+
+Verdict: open. Not found elsewhere: four primes with v_2 = 16; five primes with 3 not dividing n and
+v_2 <= 7. Everything else in this record reproduces earlier public claims.
+
 ## Target screen
 
 - **Why this target:** a named open conjecture (formal-conjectures `unique_primitive_108`);

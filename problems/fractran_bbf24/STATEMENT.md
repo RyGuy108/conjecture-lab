@@ -67,6 +67,21 @@ Secondary: note whether any of the 13 BBf(23) holdouts (`sz23_13.txt`) is tracta
   can settle; anything decided here is new relative to the 6 Nov 2026 list but has not been
   compared with any Discord discussion after that date (not readable from here).
 
+### Recheck by account D, 2026-12-23
+
+Opened by the reviewer (raw page text and page history, 2026-12-23): bbchallenge wiki, "Fractran",
+https://wiki.bbchallenge.org/wiki/Fractran, section "Size 24: Time Vampire". Added in revision
+10695 (2026-11-14, user Sligocki, "Add Time Vampire [14/15, 1/66, 9/2, 121/3, 5/7, 10/11]"),
+changed in 10834 (2026-11-15) and 11296 (2026-11-20, "fix error in time vampire"). It gives the macro
+rules in the form S(d, e) = [0, 0, 0, d, e] and reports a simulation to
+S(328 049 602 068 474, 354 891 313 199 578) by Jacob Mandelson. Its references are Discord messages,
+not readable here. The statement above that searches "returned only general Fractran pages ... none
+treating this program" was wrong: the section was on the page on those dates. Opened by the helper:
+int-y1/BBFractran `holdout/README.md` ("TODO: Investigate ... more"; no macro rule).
+
+Verdict: the macro rules and the open status are known (wiki); this record adds a proof that a
+script checks, step counts and a modular invariant, none of which was found elsewhere.
+
 ## Target screen
 
 - **Why this target:** a live open finite case of a community busy beaver effort; deciding

@@ -72,6 +72,13 @@ T-invariant design system is square). t = 55 and 59 have no square T-system. Com
   these searches found, is the existence proof at these sizes: the smallest proved sizes
   found before are (t+1)^2 = 3249, 3364, 3481 and 3721. Nothing about minimality.
 
+### Recheck by account D, 2026-12-23
+
+Searches, sources opened and sources not read are listed once, for all eight spherical-design
+problems, in `problems/symmetric_spherical_designs/STATEMENT.md` (Recheck by account D, 2026-12-23).
+For this problem: Gräf's table has (56, 1620), (58, 1740), (60, 1860) (group T); at t = 57 Womersley lists 1683 and 1656 antipodal, so 1680 is in no table read. No proof at these sizes was found; zbMATH Open, Google Scholar and full
+MathSciNet were not searched.
+
 ## Target screen
 
 - **Why this target:** the same gap as `symmetric_spherical_designs`, at degrees where the

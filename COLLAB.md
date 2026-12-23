@@ -170,6 +170,37 @@ problem's RESULT.md and sessions/.
   reproduced. Claim reworded. Open: a table for the evidence and lower-bound rows in verify.py; a
   certificate for (3, 28, 6) and (4, 25, 6); D's checker, C search and reworded claim need a review
   by a different model.
+- 2026-12-23, D, lemma problems (a245211_divisor_moments, hankel_square_cube_det,
+  girth_five_chromatic, fractran_bbf24, a303933_opan_six_primes, total_collapse_primes,
+  a063880_primitive_omega): proof review done without taking claims. No error found in any lemma
+  or count; all seven hold with corrections, all stay partial. Not new, and now said so in the
+  claims: the Fractran macro rules (bbchallenge wiki, "Time Vampire", 2026-11-14, with a far longer
+  run); A303933 round 5's "new lower bound" (Diciunas 2017: a(6) > 5*10^13; his slides are unread,
+  so the current bound is not called new); A063880 even k = 4 for v_2 = 7..15 (Math-Eray/001,
+  2026-12-01); the A245211 range (10^9 public since 2026-08-11); "first" for the Hankel cube range
+  and for the girth bounds. `a245211_divisor_moments/verify.py` accepted a record listing a second
+  fixed point in the big C run: fixed, with two bad controls. Separate checkers in `docs/review-d/`
+  (13 files; the heavy runs were off-CI, once each). Open: default `total_collapse_primes/verify.py`
+  accepts a false orbit certificate above 10^5; `a063880` verify.py never reads the k = 5 records;
+  everything by account D here needs a check by a different model.
+- 2026-12-23, D, spherical designs (symmetric_spherical_designs, tetrahedral_spherical_designs,
+  icosahedral_spherical_designs_odd, tetrahedral_spherical_designs_46_50, _52_54, _high, _62_64,
+  _66): proof review done without taking claims (tetrahedral_spherical_designs is still B's). All 39
+  existence proofs hold; the shared method is proved once in symmetric_spherical_designs/RESULT.md.
+  Second checker with separate code and equations: `docs/review-d/spherical_designs_check.py`
+  (needs python-flint), 39 of 39. Claims corrected: Womersley's sizes at t = 15 and 29, "up to
+  t = 160" is second-hand, six odd-degree sizes are in no numerical table, (17, 156) was posted by
+  others. Open: no script tests that the group matrices are orthogonal (checked in
+  `docs/review-d/spherical_designs_groups_check.py`); verify.py can pass 600 s under load; the
+  second checker needs a review by a different model; statuses stay partial (no frozen statements).
+- 2026-12-23, D, stored SAT proofs: releases `proofs-2026-12` and `proofs-2026-12-part2` hold 675
+  CNF and LRAT pairs (zstd) of 12 problems. `proofs/manifest.json` lists the 510 small ones; every
+  pull request downloads them and checks each with cake_lpr built from pinned sources
+  (`conjecture-lab check-proofs`). The 165 large ones are uploaded but not in the manifest yet, so
+  no claim says `ci` or `ci-scheduled` yet. Every problem that reports a SAT refutation now has
+  `sat_proofs` in status.toml (`off-ci`, `unchecked`, or `ci-own-checker`) and the matching words in
+  its claim. Next: add the large proofs (8 Rado b = 11 proofs need more than 10 GB of cake_lpr heap
+  and will stay off-CI), then relabel the fully covered problems.
 - 2026-12-23, B, octahedron_ramsey_k222: released. Cycle types 7^4 1^2 and 5^k 1^(30-5k) for
   k = 2..5 refuted on K_30 (CaDiCaL, 3 to 17 minutes each, LRAT proofs of 88 to 351 MB kept
   outside the repo, accepted by lrat_check.c and check_lrat.py; drat-trim not run). So no
@@ -395,6 +426,11 @@ problem's RESULT.md and sessions/.
   cake_lpr-checked proofs. Claim reworded: every planar graph on at most 17 vertices is colourable with
   one vertex precoloured and 4-lists elsewhere; the bound 63 needs the blocks to share at most 6
   vertices. Checkers in `docs/review-d/planar_*`. The reviewer's wording needs a look by another model.
+- 2026-12-22, D, choice_threshold_k8n and choice_threshold_k9n: proof review done without taking B's
+  claims. Both hold (t_2(6) = 21038, t_2(7) = 363671, three extremal families each). verify.py now
+  rejects a certificate whose stored bound differs from the computed one; ties with the target count
+  as survivors. The three families are Correia's Theorem B, so the classification is a reproduction.
+  Separate checker: `docs/review-d/choice_threshold_check.py`. Status stays partial (no frozen statement).
 - 2026-12-19, A, second recheck (claims only): b(28) >= 59 was published first by Park (Zenodo,
   1 Nov); A108301 a(28..35) by an anonymous Zenodo preprint (10 Nov; ours confirm its provisional
   a(34), a(35)); the A067599 plain range is beaten (direct sweep to 10^8 on GitHub); Rebellato

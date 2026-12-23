@@ -1,16 +1,17 @@
 """`conjecture-lab` command line: new, session, freeze, status, check, claims, claim, release,
-review-prep, audit-lean, audit-controls."""
+review-prep, audit-lean, audit-controls, check-proofs, proofs-manifest, checker-pin."""
 
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from conjecture_lab import collab, controls, manifest, records, review, scaffold
+from conjecture_lab import collab, controls, manifest, proofs, records, review, scaffold
 
 
 def _report(errors: list[str], ok_message: str) -> int:
@@ -88,6 +89,7 @@ def cmd_status(root: Path, args: argparse.Namespace) -> int:
 def cmd_check(root: Path, args: argparse.Namespace) -> int:
     problems = _load(root)
     errors = records.check_layout(root, problems)
+    errors.extend(proofs.check_manifest(root, problems))
     structural = [records.check_problem(root, problem) for problem in problems]
     # any listed verify script must hold; scripts run in parallel (each in its own process),
     # and errors are reported in problem order, exactly as a serial run would report them
@@ -187,6 +189,131 @@ def cmd_audit_controls(root: Path, args: argparse.Namespace) -> int:
     return _report(errors, "Lean audit controls: every positive control passes, every negative control is caught")
 
 
+def cmd_check_proofs(root: Path, args: argparse.Namespace) -> int:
+    if args.list_problems:
+        try:
+            stored = proofs.load_manifest(root)
+        except proofs.ProofsError as exc:
+            print(f"error: {proofs.MANIFEST}: {exc}", file=sys.stderr)
+            return 1
+        if not stored.published:
+            print(f'error: {proofs.MANIFEST} has "published": false: no proof is stored yet', file=sys.stderr)
+            return proofs.EXIT_UNPUBLISHED
+        print(json.dumps(stored.problems()))
+        return 0
+    base = proofs.NOT_COMPARED
+    if args.changed_since:
+        try:
+            base = proofs.base_manifest(root, args.changed_since)
+        except proofs.ProofsError as exc:
+            print(f"error: {exc}; no stored proof was checked", file=sys.stderr)
+            return 1
+    report = proofs.run_check(
+        root,
+        tier=args.tier,
+        problem=args.problem,
+        base=base,
+        assets_dir=Path(args.assets_dir).resolve() if args.assets_dir else None,
+        cache=Path(args.cache).resolve() if args.cache else None,
+        checker=args.checker,
+        timeout=args.timeout,
+        check_jobs=args.jobs,
+        # flushed: a CI log shows each proof as it is checked, and keeps them if the job is cut off
+        out=lambda line: print(line, flush=True),
+    )
+    for error in report.errors:
+        print(f"error: {error}", file=sys.stderr)
+    if report.unpublished:
+        return proofs.EXIT_UNPUBLISHED
+    if not report.ok:
+        print(
+            f"error: {report.verified} of {report.selected} selected stored proof(s) verified",
+            file=sys.stderr,
+        )
+        return 1
+    scope = f"tier {args.tier}" + (f", {args.problem}" if args.problem else "")
+    if args.changed_since:
+        scope += f", plus {report.changed} added or changed since {args.changed_since}"
+    print(f"checked {report.selected} stored proof(s) ({scope}) with cake_lpr: all verified")
+    if args.changed_since:
+        print(
+            f"{report.present} other stored proof(s): both assets are there with the recorded "
+            "size; not re-checked here"
+        )
+    return 0
+
+
+def cmd_proofs_manifest(root: Path, args: argparse.Namespace) -> int:
+    path = root / proofs.MANIFEST
+    if args.coverage or args.list_assets:
+        try:
+            stored = proofs.load_manifest(root)
+        except proofs.ProofsError as exc:
+            print(f"error: {proofs.MANIFEST}: {exc}", file=sys.stderr)
+            return 1
+        if args.coverage:
+            print("\n".join(proofs.coverage(_load(root), stored)))
+            return 0
+        stage = Path(args.from_stage).resolve() if args.from_stage else None
+        missing = 0
+        for release, problem, name in stored.assets():
+            where = stage / problem / name if stage else Path(name)
+            if stage and not where.is_file():
+                print(f"error: {where} is not in the stage folder", file=sys.stderr)
+                missing += 1
+            print(f"{release}\t{where}")
+        return 1 if missing else 0
+    if not args.from_stage:
+        print("error: give --from-stage DIR, --coverage or --list-assets", file=sys.stderr)
+        return 1
+    try:
+        existing = proofs.load_manifest(root) if path.is_file() else None
+        checker = (
+            proofs.pin_checker(Path(args.checker_src).resolve(), args.checker_repository)
+            if args.checker_src
+            else None
+        )
+        build = proofs.build_manifest(
+            root,
+            Path(args.from_stage).resolve(),
+            _load(root),
+            existing=existing,
+            checker=checker,
+            pr_max_bytes=args.pr_max_bytes,
+            prune=args.prune,
+            release=args.release,
+            base_url=args.base_url,
+        )
+    except proofs.ProofsError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    for note in build.notes:
+        print(f"note: {note}")
+    for line in proofs.tier_summary(build.manifest):
+        print(line)
+    text = proofs.render_manifest(build.manifest)
+    if path.is_file() and path.read_text(encoding="utf-8") == text:
+        print(f"{proofs.MANIFEST} is up to date ({len(build.manifest.entries)} proofs)")
+    else:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        print(f"wrote {proofs.MANIFEST} ({len(build.manifest.entries)} proofs)")
+    return 0
+
+
+def cmd_checker_pin(root: Path, args: argparse.Namespace) -> int:
+    try:
+        stored = proofs.load_manifest(root)
+    except proofs.ProofsError as exc:
+        print(f"error: {proofs.MANIFEST}: {exc}", file=sys.stderr)
+        return 1
+    if not args.verify:
+        print(f"{stored.checker['repository']} {stored.checker['commit']}")
+        return 0
+    errors = proofs.verify_checker_sources(stored, Path(args.verify).resolve())
+    return _report(errors, f"checker sources match the hashes pinned in {proofs.MANIFEST}")
+
+
 def cmd_lean_modules(root: Path, args: argparse.Namespace) -> int:
     names = records.lean_modules(root)
     if args.controls:
@@ -264,6 +391,74 @@ def main(argv: list[str] | None = None) -> int:
         "--controls", action="store_true", help="also print the audit's control modules"
     )
     modules.set_defaults(func=cmd_lean_modules)
+
+    check_proofs = sub.add_parser(
+        "check-proofs",
+        help="re-check stored SAT refutation proofs (proofs/manifest.json) with cake_lpr",
+    )
+    check_proofs.add_argument(
+        "--tier", choices=("pr", "all"), default="all",
+        help="pr: the small proofs every pull request checks; all: every stored proof (default)",
+    )
+    check_proofs.add_argument("--problem", help="only this problem's proofs")
+    check_proofs.add_argument(
+        "--changed-since", metavar="REF",
+        help="also check every stored proof added or changed since the merge base of REF and "
+             "HEAD, whatever its tier, and confirm that both assets of every other stored "
+             "proof exist with the recorded size",
+    )
+    check_proofs.add_argument(
+        "--assets-dir", help="take the assets from DIR (or DIR/<problem>/) instead of downloading"
+    )
+    check_proofs.add_argument(
+        "--cache", help=f"where downloaded assets are kept (default: {proofs.DEFAULT_CACHE}/)"
+    )
+    check_proofs.add_argument(
+        "--checker", help=f"cake_lpr executable (default: ${proofs.CHECKER_ENV}, then cake_lpr on PATH)"
+    )
+    check_proofs.add_argument(
+        "--timeout", type=int, default=3 * 3600, help="seconds allowed per proof (default: 10800)"
+    )
+    check_proofs.add_argument(
+        "--jobs", type=int, default=1,
+        help="proofs checked at a time (default: 1); each checker may use 4 GiB of memory",
+    )
+    check_proofs.add_argument(
+        "--list-problems", action="store_true",
+        help="print the problems with stored proofs as a JSON list, and check nothing",
+    )
+    check_proofs.set_defaults(func=cmd_check_proofs)
+
+    build = sub.add_parser(
+        "proofs-manifest", help="write proofs/manifest.json from a folder of staged proofs"
+    )
+    build.add_argument("--from-stage", help="folder with one <problem>/ per problem")
+    build.add_argument(
+        "--coverage", action="store_true",
+        help="change nothing: say, per problem, what is pinned, what is stored, and what sat_proofs could say",
+    )
+    build.add_argument(
+        "--list-assets", action="store_true",
+        help="change nothing: print '<release>TAB<asset>' for every asset (with --from-stage, the staged file's path)",
+    )
+    build.add_argument("--checker-src", help="cake_lpr checkout to pin (commit and source hashes)")
+    build.add_argument("--checker-repository", default="https://github.com/tanyongkiam/cake_lpr")
+    build.add_argument("--release", help="tag of the first release that holds the assets")
+    build.add_argument("--base-url", help="https://github.com/<owner>/<repo>/releases/download/")
+    build.add_argument(
+        "--pr-max-bytes", type=int,
+        help="largest CNF plus proof, uncompressed, in the pr tier (default: keep the manifest's)",
+    )
+    build.add_argument(
+        "--prune", action="store_true", help="drop entries of problems that are not in the stage folder"
+    )
+    build.set_defaults(func=cmd_proofs_manifest)
+
+    pin = sub.add_parser(
+        "checker-pin", help="print the pinned checker's repository and commit, or verify a checkout"
+    )
+    pin.add_argument("--verify", metavar="DIR", help="check DIR's sources against the pinned hashes")
+    pin.set_defaults(func=cmd_checker_pin)
 
     args = parser.parse_args(argv)
     try:
