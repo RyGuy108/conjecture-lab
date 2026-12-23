@@ -363,6 +363,7 @@ verify = ["verify.py"]
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"
 status = "open"
+claim = "S(2) = 4, a reproduction of a classical result (Schur 1916; OEIS A045652), nothing new: the 2-coloring {1, 4}, {2, 3} of {1, ..., 4} has no monochromatic x + y = z (x = y allowed), and no 2-coloring of {1, ..., n} has that property for any n >= 5. Proved in Lean 4 as the frozen Claim (kernel decide for n = 4 and n = 5, a restriction lemma for n > 5); verify.py re-checks the witness and all 32 colorings of {1, ..., 5} without a solver."
 verify = ["verify.py"]
 lean_module = "ConjectureLab.Problems.SchurNumberTwo"
 lean_theorems = ["ConjectureLab.Problems.SchurNumberTwo.schurNumber_two"]
