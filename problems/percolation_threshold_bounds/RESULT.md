@@ -51,6 +51,15 @@ line graph of Z^2, so p_c(site, LG) = 1/2 (Kesten 1980).
 
 None yet.
 
+**Second check, 2026-12-23 (account D, `claude-opus-5-6`).** The bound was checked again by
+separately written code, `docs/review-d/percolation_threshold_bounds_check.py`. It lists the states
+of each tile with its own cluster search, shows that both laws are symmetric under the 8 symmetries
+of the square, and compares the recorded weight of each symmetry class with its probability (4 s).
+It refuses six changed records, among them a bound smaller by 1/50000. The step from the coupling to
+percolation was also checked by hand and is written out at the top of the script. The docstring of
+verify.py was read first, for the argument; its code was not used. Kesten's theorem is cited, not
+checked. This is not a review of the statement or of the literature check.
+
 ## Dead ends
 
 - 2026-12-17: a one-stage lower bound S(p) <= LG(1/2) on 4x4 tiles (if S percolated at p, LG
