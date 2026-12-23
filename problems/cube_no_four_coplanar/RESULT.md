@@ -46,6 +46,11 @@ by monotonicity from the unpublished contest set for n = 23; beats the paper's o
 
 None yet.
 
+**Second check, 2026-12-23 (account D, `claude-opus-5-6`).** The claims were checked again by
+separately written code, `docs/review-d/second_checks.py`. It lists the plane through every three
+points and checks that none comes up twice. It also refuses a damaged copy of each. This is not a
+review of the statement or of the literature check.
+
 ## Dead ends
 
 - Sanity reproductions: the same search reaches the known optima b(4) = 10, b(5) = 13, b(6) = 16,

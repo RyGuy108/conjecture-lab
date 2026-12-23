@@ -64,6 +64,12 @@ Per-n certificates (first session):
 
 None yet.
 
+**Second check, 2026-12-23 (account D, `claude-opus-5-6`).** The claims were checked again by
+separately written code, `docs/review-d/a113257_no_square_check.c`. It proves every n with 2 <= n <=
+10^10 with odd primes only (3 to 151 were needed), a different list of moduli from the recorded one,
+and reads no record. Its tables agree with term-by-term sums for n <= 400, and a planted square is
+reported (22 s). This is not a review of the statement or of the literature check.
+
 ## Dead ends
 
 - Per-n search (first session) covered n = 2..100000 only; it is O(N^2) (81 s at 10^5); 10^6 would need the grouped

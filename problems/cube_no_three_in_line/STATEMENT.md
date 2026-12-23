@@ -32,6 +32,13 @@ Trivially a(n) <= 2n^2. This record is about explicit lower bounds (witness sets
   Opened: arXiv:2609.25133 (PDF), OEIS A399138, MathWorld "No-Three-in-a-Line Problem", seqfan
   thread. Not readable: arXiv abs page of 2612.00585 (fetch service rate limit, two tries);
   the GitHub witness repositories (GitHub access not enabled for that session).
+- **Searches (2026-12-23, account D):** N. Nishida, arXiv:2612.00585v1 (opened, all pages but 5; Section 5 gives only
+  a(7) >= 74); OEIS A399138 (opened: nothing for n = 12, 13); web search "no three in line n x n x n grid cube
+  lower bound 12x12x12 13x13x13 points no three collinear record" (no bound for n = 12, 13). Opened from it:
+  README of github.com/iwasborninbali/oeis-A399138 (n <= 11 only); A. Ghosal, R. Goenka, P. Keevash, "On subsets
+  of lattice cubes avoiding affine and spherical degeneracies" (arXiv:2509.06935v1, asymptotic bounds only). E. Pegg,
+  "The Min and Max of the No-3-in-line problem", Wolfram Community, June 2026 (linked from A399138; the thread's text
+  is about the plane, its notebook was not opened).
 - **Sources:** A. Kudriashov, "Certified computations on no-three-in-line problems: exact
   values and witnesses in the cube, and the Guy-Kelly count in the plane", arXiv:2609.25133
   v1 (Sep 2026; read 2026-12-12 and 2026-12-13; possibly AI-assisted, numbers treated as
@@ -41,7 +48,7 @@ Trivially a(n) <= 2n^2. This record is about explicit lower bounds (witness sets
   R. Pratt, L. Brown; read 2026-12-13). Por and Wood, Algorithmica 47 (2007) 481-488 (cited by
   A399138; the Monash PDF opened 2026-12-13, asymptotic bounds only). arXiv:2606.26399 (opened
   2026-12-13; 2D only); arXiv:2607.05255 (search result; 2D only). N. Nishida, arXiv:2612.00585 [cs.DM] (cited by
-  A399138 and MathWorld; not opened).
+  A399138 and MathWorld; opened 2026-12-22 and 2026-12-23).
 - **What is known:** a(1..6) = 1, 8, 16, 28, 40, 64 (SAT with DRAT for n <= 5; n = 6 one
   solver; arXiv:2609.25133). Lower bounds: a(7) >= 74 (OEIS comment by Zihan Zhuang, Dec 02
   2026, with a GitHub witness; MathWorld attributes a 74-point set to Nishida 2026,
@@ -52,8 +59,8 @@ Trivially a(n) <= 2n^2. This record is about explicit lower bounds (witness sets
   bounds a(7) <= 90 / <= 97 are named in OEIS link titles (not opened). a(p) >= p^2 for primes
   p (quadric graph; Por-Wood). For n = 12 no bound is stated anywhere found (only a(12) >= a(11)
   >= 164 by monotonicity); for n = 13 the stated bound is a(13) >= 169 = 13^2 (2609.25133,
-  Prop. 3.1). Nothing newer than these for n = 8..11 was found; Nishida's paper may contain
-  bounds for other n that could not be read here.
+  Prop. 3.1). Nothing newer than these for n = 8..11 was found; Nishida's paper has
+  no bound for another n.
 - **Verdict:** open for n >= 7. Account A's local search (noline_ls.c, session
   2026-12-13-local-search-7-10) gives explicit sets with a(12) >= 179 and a(13) >= 205, above
   every bound found for those n, and reproduces a(8) >= 94. Account B's one-flip tabu search

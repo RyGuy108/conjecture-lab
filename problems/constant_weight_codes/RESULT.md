@@ -47,6 +47,11 @@ method reached for that cell.
 None yet. Nothing is claimed beyond reproductions, so no review is needed for the current
 status.
 
+**Second check, 2026-12-23 (account D, `claude-opus-5-6`).** The claims were checked again by
+separately written code, `docs/review-d/second_checks.py`. It checks that no (w - d/2 + 1)-set of
+positions lies in two words, instead of comparing words. It also refuses a damaged copy of each.
+This is not a review of the statement or of the literature check.
+
 ## Dead ends
 
 Brouwer's table (aeb.win.tue.nl/codes/Andw.html) could only be read through a fetch tool's

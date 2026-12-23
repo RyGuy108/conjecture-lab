@@ -65,6 +65,11 @@ Runs (2026-12-21):
 
 None yet (status `partial`; no review receipt needed for this status).
 
+**Second check, 2026-12-23 (account D, `claude-opus-5-6`).** The constructions were checked again by
+separately written code, `docs/review-d/second_checks.py`. It checks R_3(L) >= 21 only. It also
+refuses a damaged copy of each. The two statements about anti-diagonal-symmetric colourings were not
+checked again. This is not a review of the statement or of the literature check.
+
 ## Dead ends
 
 - **Local search at n = 21:** best 2 monochromatic L's in every run (table above, about 16

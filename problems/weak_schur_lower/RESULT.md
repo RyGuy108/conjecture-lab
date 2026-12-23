@@ -38,6 +38,11 @@ Ageron et al.'s wider templates, which we have not built.
 
 None yet.
 
+**Second check, 2026-12-23 (account D, `claude-opus-5-6`).** The claims were checked again by
+separately written code, `docs/review-d/second_checks.py`. It shifts each colour class against
+itself. It also refuses a damaged copy of each. This is not a review of the statement or of the
+literature check.
+
 ## Dead ends
 
 - Extending the WS(7) colouring to [1, 2155]: tabu search over all of [1, 2155] (recolour one
