@@ -44,6 +44,7 @@ SAT_PROOFS_LABEL = {
     ),
     "off-ci": "checked off-CI",
     "unchecked": "unchecked",
+    "ci-own-checker": "checked in CI by this repository's own checker, not cake_lpr",
 }
 SESSION_NAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 # The fields of a session's Contract section (templates/SESSION.md.tmpl, METHOD.md).

@@ -160,7 +160,10 @@ def test_a_pinned_hash_needs_sat_proofs_or_a_declaration(tmp_path: Path) -> None
     root, _ = coupled(tmp_path, key="blob_digest")
     assert any("does not say how the SAT refutations are checked" in e and "blob_digest" in e
                for e in errors_for(root, sat_proofs=""))
-    assert errors_for(root, sat_proofs="", non_cnf_hash_keys=("blob_digest",)) == []
+    plain = "a table of digests, checked by verify.py"
+    assert errors_for(root, sat_proofs="", non_cnf_hash_keys=("blob_digest",), claim=plain) == []
+    # the fixture's own claim says "unsatisfiable", which asks for the field by itself
+    assert any("its claim says 'unsatisfiab'" in e for e in errors_for(root, sat_proofs="", non_cnf_hash_keys=("blob_digest",)))
     # with the hash set aside there is nothing left for `ci` to match
     assert any("no record pins a CNF hash" in e for e in errors_for(root, non_cnf_hash_keys=("blob_digest",)))
 
@@ -215,6 +218,90 @@ def test_ci_needs_a_verify_script_that_names_each_record(tmp_path: Path) -> None
     # ... but a hash found only in an unnamed record is not
     (root / "problems" / nt.SLUG / "unsat.json").write_text(json.dumps({"unsat": record["unsat"][1:]}))
     assert any("no listed verify script names runs.jsonl" in e for e in errors_for(root))
+
+
+# A refutation that no JSON record pins -----------------------------------------------------------
+
+
+def unpinned(tmp_path: Path, claim: str, **fields: object) -> Path:
+    """A checkout with one problem whose .json record pins no hash at all."""
+    root = nt.make_repo(tmp_path)
+    nt.add_problem(root, [], sat_proofs="", claim=claim, **fields)
+    return root
+
+
+@pytest.mark.parametrize(
+    ("claim", "words"),
+    [
+        ("12 is the maximum: CaDiCaL refutes the CNF with a 1.56 GB LRAT proof accepted by drat-trim's lrat-check", "'drat', 'lrat'"),
+        ("no colouring of K_37 found: every family tried is UNSAT (uncertified CaDiCaL, computational evidence)", "'unsat'"),
+        ("the CNF for n = 5 is unsatisfiable", "'unsatisfiab'"),
+        ("Unsatisfiability of the n = 5 instance was reported by the solver", "'unsatisfiab'"),
+        ("no arrowing graph on <= 62 vertices found in the ranges searched (SAT-based, no certificates)", "'no certificate', 'sat-based'"),
+        ("no improvement in the families searched (solver answers without certificates)", "'without certificate'"),
+        ("a DRAT proof exists", "'drat'"),
+    ],
+)
+def test_a_claim_that_reports_a_refutation_needs_sat_proofs(tmp_path: Path, claim: str, words: str) -> None:
+    root = unpinned(tmp_path, claim)
+    # the hashes of such a run are often in a log, which is not read as a record
+    (root / "problems" / nt.SLUG / "check.log").write_text(f"a13.lrat | {H1} | {H2} | c VERIFIED\n")
+    found = errors_for(root)
+    assert len(found) == 1 and found[0].startswith(f"{nt.SLUG}: its claim says {words}"), found
+    assert "does not say how the SAT refutations are checked" in found[0]
+    assert "ci, ci-scheduled, off-ci, unchecked" in found[0]
+    # any value settles it, on that value's own terms
+    assert errors_for(root, sat_proofs="unchecked", claim=claim + "; the answers are unchecked") == []
+    assert errors_for(root, sat_proofs="off-ci", claim=claim + "; checked off-CI by drat-trim") == []
+    assert any("must contain the words 'unchecked'" in e for e in errors_for(root, sat_proofs="unchecked", claim=claim))
+
+
+@pytest.mark.parametrize(
+    "claim",
+    [
+        "an explicit colouring of {1..1048}, checked by verify.py",
+        "weighted local search reached 2 monochromatic L's at best, and CaDiCaL could not repair its near misses",
+        "the constraints stay unsatisfied in 3 of 10 runs; a quadratic bound; unsaturated graphs only",
+        "certificates for the lower bound are in certificates.json",
+        "",
+    ],
+)
+def test_a_claim_with_no_refutation_in_it_needs_nothing(tmp_path: Path, claim: str) -> None:
+    assert errors_for(unpinned(tmp_path, claim)) == []
+
+
+def test_a_proof_file_in_the_folder_needs_sat_proofs_whatever_the_claim_says(tmp_path: Path) -> None:
+    root = unpinned(tmp_path, "no new bound; the known witnesses do not extend by one vertex")
+    folder = root / "problems" / nt.SLUG
+    assert errors_for(root) == []
+    (folder / "controls" / "verify" / "bad").mkdir(parents=True)
+    (folder / "controls" / "verify" / "bad" / "truncated.lrat").write_text("1 0\n")  # a control input
+    assert errors_for(root) == []
+    (folder / "proofs").mkdir()
+    (folder / "proofs" / "known27_1_plus1.LRAT.gz").write_bytes(b"x")
+    (folder / "drat_trim_check.log").write_text("c VERIFIED\n")
+    found = errors_for(root)
+    assert len(found) == 1 and "does not say how the SAT refutations are checked" in found[0]
+    assert "it holds drat_trim_check.log, proofs/known27_1_plus1.LRAT.gz" in found[0]
+    assert errors_for(root, sat_proofs="unchecked", claim="evidence only; the refutation is unchecked") == []
+
+
+def test_ci_own_checker_is_said_in_the_claim_and_needs_a_verify_script(tmp_path: Path) -> None:
+    root = unpinned(tmp_path, "no witness extends: LRAT proofs in proofs/")
+    said = "LRAT proofs in proofs/, checked in CI by this repository's own checker, not cake_lpr"
+    assert errors_for(root, sat_proofs="ci-own-checker", claim=said) == []
+    assert any(
+        "must contain the words 'own checker, not cake_lpr'" in e
+        for e in errors_for(root, sat_proofs="ci-own-checker", claim="LRAT proofs, checked by verify.py's own checker")
+    )
+    found = errors_for(root, sat_proofs="ci-own-checker", claim=said, verify=())
+    assert len(found) == 1 and "lists no verify script" in found[0]
+    # it claims nothing about stored proofs, so the manifest and its `published` flag do not enter
+    assert not (root / proofs.MANIFEST).exists()
+    problem = dataclasses.replace(manifest.load(root)[0], sat_proofs="ci-own-checker", claim=said)
+    assert "SAT proofs: checked in CI by this repository's own checker, not cake_lpr |" in records.status_table([problem])
+    manifest.write(root, [problem])
+    assert manifest.load(root)[0].sat_proofs == "ci-own-checker"
 
 
 # Link (a), run: the verify script ties each pinned hash to the record's parameters --------------

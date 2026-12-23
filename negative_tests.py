@@ -108,7 +108,8 @@ def add_problem(
     runs = [{**parameters(digest), key: digest, **(extra or {})} for digest in pinned]
     (path / "unsat.json").write_text(json.dumps({"unsat": runs}, indent=1) + "\n")
     (path / "verify.py").write_text(VERIFY)
-    add_mismatch_control(path)
+    if runs:
+        add_mismatch_control(path)
     fields.setdefault("verify", ("verify.py",))
     problem = manifest.Problem(
         slug=slug, path=path, title="Demo bound", status="partial", claim=claim,

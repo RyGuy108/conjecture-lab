@@ -14,7 +14,7 @@ LEAN_PROBLEM_PREFIX = "ConjectureLab.Problems."
 LEAN_CHALLENGE_PREFIX = "ConjectureLab.Challenges."
 CLAIM_NAME = "Claim"
 # How a problem's SAT refutations (its UNSAT upper bounds) are checked; see proofs.py.
-SAT_PROOFS = ("ci", "ci-scheduled", "off-ci", "unchecked")
+SAT_PROOFS = ("ci", "ci-scheduled", "off-ci", "unchecked", "ci-own-checker")
 
 HEADER = """\
 # The single source of truth for problem status. Every folder in problems/ has one table here.

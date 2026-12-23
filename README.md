@@ -250,7 +250,7 @@ this.
 | Command | What it checks | CI job |
 | --- | --- | --- |
 | `uv run pytest` | CLI tests and every problem's `test_problem.py` | python |
-| `uv run conjecture-lab check` | `status.toml` matches `problems/`; each record is complete for its status (claim, literature record, target screen, frozen challenge, controls); each session has a dated name and a filled-in contract; `verify.py` imports no other problem code and uses exact arithmetic; data holds no floats; every listed verify script exits 0, accepts its good controls, and rejects its bad ones; a problem whose records pin a CNF hash says how its SAT refutations are checked (`sat_proofs`), and says `ci` only if every pinned hash has a stored proof in `proofs/manifest.json` and a verify script, run on the record, accepts it and rejects the same hash beside other parameters; review receipts hold for their commit; the README table is current; COLLAB.md's claims board lists every problem with its current status | records |
+| `uv run conjecture-lab check` | `status.toml` matches `problems/`; each record is complete for its status (claim, literature record, target screen, frozen challenge, controls); each session has a dated name and a filled-in contract; `verify.py` imports no other problem code and uses exact arithmetic; data holds no floats; every listed verify script exits 0, accepts its good controls, and rejects its bad ones; a problem whose records pin a CNF hash, whose claim reports a SAT refutation, or whose folder holds an LRAT or DRAT file says how its SAT refutations are checked (`sat_proofs`), and says `ci` only if every pinned hash has a stored proof in `proofs/manifest.json` and a verify script, run on the record, accepts it and rejects the same hash beside other parameters; review receipts hold for their commit; the README table is current; COLLAB.md's claims board lists every problem with its current status | records |
 | `uv run python negative_tests.py` | the proof checks reject a tampered proof, a truncated proof, a proof of another CNF, a wrong CNF under the recorded hash, a false bound with a made-up proof, a valid proof stored under a hash that the record gives other parameters for, an asset that differs from the manifest, a pinned hash with no stored proof, and a missing or always-yes checker; one good fixture passes | proofs (and python, through `tests/test_negative.py`) |
 | `uv run conjecture-lab check-proofs --tier pr --changed-since <base>` | downloads each pr-tier stored proof and each stored proof added or changed since the merge base with `<base>`, whatever its tier, with its CNF, checks sizes and SHA-256, and has cake_lpr verify the proof; confirms that both assets of every other stored proof exist with the recorded size | proofs |
 | `uv run conjecture-lab check-proofs --tier all --problem <slug>` | the same for every stored proof of one problem, the large ones included | `proofs.yml`, weekly and by hand |
@@ -292,6 +292,7 @@ README table shows it in the Checks column:
 | `ci-scheduled` | the same for the small proofs; the large ones (tier `scheduled`) are checked by cake_lpr in the pull request that adds or changes them and after that only by the weekly job, not on each pull request, which confirms no more than that their assets still exist | every pinned CNF hash has an entry, at least one of tier `scheduled`; otherwise as for `ci` |
 | `off-ci` | the proofs were checked outside CI by a named established checker (drat-trim's lrat-check, cake_lpr) | the claim contains the words `checked off-CI` |
 | `unchecked` | no check by an established checker is recorded | the claim contains the words `unchecked` |
+| `ci-own-checker` | the proofs are files in the repository, and the problem's verify script checks them on every pull request with a checker written in this repository, not with cake_lpr or another established checker | the claim contains the words `own checker, not cake_lpr`, and the problem lists a verify script |
 
 **Which hashes count.** In a problem's `.json` and `.jsonl` files outside `controls/`, every
 run of exactly 64 hex digits with at least one letter is a pinned hash, whether it is a
@@ -302,7 +303,21 @@ excused) or its key is one the problem lists in `non_cnf_hash_keys`. So renaming
 `cnf_sha256` changes nothing; the only way to set a hash aside is a declaration in
 `status.toml`, where a reviewer sees it. `non_cnf_hash_keys` may not list a key named for a
 CNF or a proof. A problem with any pinned CNF or proof hash must set `sat_proofs`, and a
-record that cannot be read as JSON is an error. For `ci` and `ci-scheduled`, a JSON object
+record that cannot be read as JSON is an error.
+
+**A refutation that no record pins.** A hash can sit in a log, or nowhere. So a problem
+must also set `sat_proofs` when either of these holds, whatever its records contain:
+
+- its claim in `status.toml` contains, in any case and not inside a longer word, `LRAT`,
+  `DRAT`, `UNSAT` (alone, or as `unsatisfiable`, `unsatisfiability`), `SAT-based`,
+  `no certificate` or `without certificate`;
+- its folder holds, outside `controls/`, a file with `lrat` or `drat` in its name (a proof,
+  a checker, a checker's log).
+
+The value must then be the true one, on that value's own terms: `unchecked` for solver
+answers reported as evidence, `off-ci` for a proof an established checker accepted outside
+CI, `ci-own-checker` for proofs in the repository that only the problem's verify script
+checks. For `ci` and `ci-scheduled`, a JSON object
 that holds a proof hash must hold a CNF hash too, and each pinned hash must be in at least
 one record whose file name a listed verify script contains: a stored proof says only that
 the CNF with that hash is unsatisfiable, and the verify script is what ties the hash to the
@@ -339,9 +354,11 @@ Limits of that rule, which a reviewer has to cover:
   `.jsonl`.
 - It does not read `controls/` (control inputs are not what a claim rests on). A verify
   script that takes its default record from `controls/` would escape it.
-- An UNSAT run that records no hash at all is not seen, so `ci` means "every pinned hash
-  has a checked proof", not "every sentence of the claim does". Declare `sat_proofs` by
-  hand for a problem whose refutations pin nothing.
+- An UNSAT run that records no hash is seen only through the words of the claim and the
+  names of the files (above). One that is described only in RESULT.md, or in other words
+  ("infeasible", "no solution exists"), is not seen: declare `sat_proofs` by hand for it.
+  And `ci` means "every pinned hash has a checked proof", not "every sentence of the claim
+  does".
 - The tie to the parameters is shown on the controls the problem supplies: one
   parameter-mismatch control for a record is enough, not one for each hash, and a script
   could reject it for another reason than the hash (a second changed field, a special

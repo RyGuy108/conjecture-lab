@@ -47,7 +47,7 @@ from dataclasses import replace as dataclasses_replace
 from pathlib import Path
 
 from conjecture_lab.manifest import MANIFEST as STATUS_MANIFEST
-from conjecture_lab.manifest import Problem
+from conjecture_lab.manifest import SAT_PROOFS, Problem
 
 MANIFEST = "proofs/manifest.json"
 SCHEMA = 1
@@ -59,8 +59,15 @@ VERIFIED_LINE = "s VERIFIED UNSAT"
 LRAT_CHECK_LINE = "c VERIFIED"
 CHECKER_ENV = "CONJECTURE_LAB_CAKE_LPR"
 ZSTD_ENV = "CONJECTURE_LAB_ZSTD"
-# The words a claim must contain when its SAT refutations are not checked in CI.
-CLAIM_WORDS = {"off-ci": "checked off-CI", "unchecked": "unchecked"}
+# The words a claim must contain when its SAT refutations are not checked in CI by cake_lpr.
+CLAIM_WORDS = {
+    "off-ci": "checked off-CI",
+    "unchecked": "unchecked",
+    "ci-own-checker": "own checker, not cake_lpr",
+}
+# The value for proofs kept in the repository and checked on every pull request by the
+# problem's own verify script, a checker written here and not a formally verified one.
+OWN_CHECKER = "ci-own-checker"
 # Keys that hold the hash of a proof, not of a formula. A value under one of these needs no
 # stored proof of its own, but it does show that the problem records a SAT refutation.
 PROOF_HASH_KEYS = frozenset({"lrat_sha256", "drat_sha256"})
@@ -94,6 +101,13 @@ _COMMIT_RE = re.compile(r"[0-9a-f]{40}")
 _CHECKER_ARG_RE = re.compile(r"--CML_(?:HEAP|STACK)_SIZE=[1-9][0-9]{0,6}")
 _BASE_URL_RE = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/releases/download/")
 _TAG_RE = re.compile(r"[\w.-]+")
+# Signs that a problem reports a SAT refutation although no JSON record pins a hash: these
+# words in its claim (not inside a longer word; UNSAT alone or as unsatisfiable,
+# unsatisfiability), or a file outside controls/ named for an LRAT or DRAT proof.
+_REFUTATION_WORDS_RE = re.compile(
+    r"(?i)(?<![a-z])(lrat|drat|unsat(?![a-z])|unsatisfiab|sat-based|no certificate|without certificate)"
+)
+_PROOF_FILE_RE = re.compile(r"(?i)lrat|drat")
 _MAX_LISTED = 5
 
 # One stored proof, in the order the manifest writes its keys. The first nineteen are the
@@ -322,6 +336,33 @@ def pinned_hashes(problem_path: Path, non_cnf_keys: Iterable[str] = ()) -> Pinne
         for data in documents:
             walk(data, None, [0, 0], name, False)
     return pinned
+
+
+def refutation_signs(problem: Problem) -> list[str]:
+    """What, outside the hashes in its JSON records, shows that a problem reports a SAT
+    refutation: its claim in status.toml uses one of the words of `_REFUTATION_WORDS_RE`
+    (LRAT, DRAT, UNSAT, unsatisfiable, SAT-based, no certificate, without certificate), or
+    its folder holds, outside controls/, a file with `lrat` or `drat` in its name (a proof,
+    a checker, a checker's log). A hash may sit in a log or a text file, or nowhere; these
+    two signs do not depend on where it is.
+
+    The rule reads the claim, not RESULT.md: a refutation mentioned only there is not seen.
+    """
+    signs: list[str] = []
+    words = sorted({match.group(1).lower() for match in _REFUTATION_WORDS_RE.finditer(problem.claim)})
+    if words:
+        signs.append("its claim says " + ", ".join(repr(word) for word in words))
+    files = sorted(
+        path.relative_to(problem.path).as_posix()
+        for path in problem.path.rglob("*")
+        if path.is_file()
+        and _PROOF_FILE_RE.search(path.name)
+        and path.relative_to(problem.path).parts[0] != CONTROLS_DIR
+        and "__pycache__" not in path.parts
+    )
+    if files:
+        signs.append("it holds " + _listed(files))
+    return signs
 
 
 def unverified_records(problem: Problem, pinned: Pinned) -> list[str]:
@@ -561,9 +602,15 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
                 found.append(f"{pinned.proof_hashes} proof hash(es)")
             errors.append(
                 f"{name}: its records hold {' and '.join(found)}, but status.toml does not "
-                "say how the SAT refutations are checked: set sat_proofs to ci, ci-scheduled, "
-                "off-ci or unchecked. If a key holds something other than the hash of a "
+                f"say how the SAT refutations are checked: set sat_proofs to one of {', '.join(SAT_PROOFS)}. "
+                "If a key holds something other than the hash of a "
                 "refuted CNF, list that key in non_cnf_hash_keys"
+            )
+        elif signs := refutation_signs(problem):
+            errors.append(
+                f"{name}: {' and '.join(signs)}, so it reports a SAT refutation, but "
+                "status.toml does not say how the SAT refutations are checked: set sat_proofs "
+                f"to one of {', '.join(SAT_PROOFS)}"
             )
         return errors
 
@@ -573,6 +620,11 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
             errors.append(
                 f"{name}: sat_proofs = {mode!r}, so the claim must contain the words "
                 f"{words!r} and say what that covers"
+            )
+        if mode == OWN_CHECKER and not problem.verify:
+            errors.append(
+                f"{name}: sat_proofs = {mode!r}, but status.toml lists no verify script for "
+                "it, so nothing checks its proofs in CI"
             )
         return errors
 
