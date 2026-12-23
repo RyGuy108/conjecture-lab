@@ -93,19 +93,6 @@
    "lrat_check": "accepted",
    "checker": "drat-trim lrat-check (commit 2e3b2dc): c VERIFIED; also the plain checker in verify_unsat.py"
   },
-  "paley29_extension": {
-   "meaning": "one-vertex extensions of the Paley colouring of K_29: none",
-   "cnf_vars": 29,
-   "cnf_sha256": "6e632c63aac1944b1d371bc4fd284e95f80d9e50cd739baf84bb68e5f81fb23a",
-   "cnf_clauses": 4466,
-   "result": "UNSAT",
-   "solver": "CaDiCaL 1.7.3: cadical -q --lrat=true --binary=false FILE.cnf FILE.lrat",
-   "lrat_file": "proofs/paley29_extension.lrat",
-   "lrat_bytes": 3033,
-   "lrat_sha256": "ecb17f41e72ae22cfc626c9df59d3c6185da9f181ccd9f6e99695c256933d65f",
-   "lrat_check": "accepted",
-   "checker": "drat-trim lrat-check (commit 2e3b2dc): c VERIFIED; also the plain checker in verify_unsat.py"
-  },
   "cyclic7x1": {
    "meaning": "K_30 colourings invariant under a permutation of prime order 7 with 1 cycle(s) of length 7 and 23 fixed points: none",
    "cnf_vars": 279,
@@ -147,6 +134,89 @@
    "lrat_sha256": "0c3362c1865a680005808cd30764fe48e46cd36e085af36a7e46c00ebf8e493d",
    "lrat_check": "accepted",
    "checker": "drat-trim lrat-check (commit 2e3b2dc): c VERIFIED"
+  },
+  "cyclic7x4": {
+   "meaning": "K_30 colourings invariant under a permutation of prime order 7 with 4 cycle(s) of length 7 and 2 fixed points: none",
+   "cnf_vars": 63,
+   "cnf_sha256": "d0afb423ada679b57cf8285aac21ab869bd72be5a9d94182130ea0ebfd87bb81",
+   "cnf_clauses": 2393734,
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3: cadical -q --lrat=true --binary=false FILE.cnf FILE.lrat",
+   "lrat_file": "external",
+   "lrat_kept_at": "/home/claude/work/oct/cyclic7x4.lrat (outside the repo)",
+   "lrat_bytes": 258132924,
+   "lrat_sha256": "c36aeb6d5f82e419c12d1833b90303500f008de2321bdb65934dea5a4dc96e1d",
+   "lrat_check": "accepted",
+   "checker": "lrat_check.c (problems/ordered_ramsey_five_vertex; gcc -O2): s VERIFIED; check_lrat.py (same folder): VERIFIED; drat-trim not run"
+  },
+  "cyclic5x5": {
+   "meaning": "K_30 colourings invariant under a permutation of prime order 5 with 5 cycle(s) of length 5 and 5 fixed points: none",
+   "cnf_vars": 95,
+   "cnf_sha256": "8fda563e6156085a6920a9723d71d3c022b6ef332fc9a7a36c97a4aa61cb0806",
+   "cnf_clauses": 3327380,
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3: cadical -q --lrat=true --binary=false FILE.cnf FILE.lrat",
+   "lrat_file": "external",
+   "lrat_kept_at": "/home/claude/work/oct/cyclic5x5.lrat (outside the repo)",
+   "lrat_bytes": 351495735,
+   "lrat_sha256": "ecac298840d1824f3820dc5179a75d228c88bca7393ecf5d1039c026a4c11035",
+   "lrat_check": "accepted",
+   "checker": "lrat_check.c (problems/ordered_ramsey_five_vertex; gcc -O2): s VERIFIED; check_lrat.py (same folder): VERIFIED; drat-trim not run"
+  },
+  "cyclic5x4": {
+   "meaning": "K_30 colourings invariant under a permutation of prime order 5 with 4 cycle(s) of length 5 and 10 fixed points: none",
+   "cnf_vars": 123,
+   "cnf_sha256": "f74a2ee42a4fa073b9ff0b3e1f730af1b2fac7deb2c1159c8618ea614ce56e46",
+   "cnf_clauses": 2986958,
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3: cadical -q --lrat=true --binary=false FILE.cnf FILE.lrat",
+   "lrat_file": "external",
+   "lrat_kept_at": "/home/claude/work/oct/cyclic5x4.lrat (outside the repo)",
+   "lrat_bytes": 200603710,
+   "lrat_sha256": "0d399a3bc061251e1aa6a1083a6d2f82da667ebff7e03d8a4e11807bd1579baa",
+   "lrat_check": "accepted",
+   "checker": "lrat_check.c (problems/ordered_ramsey_five_vertex; gcc -O2): s VERIFIED; check_lrat.py (same folder): VERIFIED; drat-trim not run"
+  },
+  "cyclic5x3": {
+   "meaning": "K_30 colourings invariant under a permutation of prime order 5 with 3 cycle(s) of length 5 and 15 fixed points: none",
+   "cnf_vars": 171,
+   "cnf_sha256": "47eceabdcc3b6a2fb365020e589b32395016f34984c072e7beee6651422b74fc",
+   "cnf_clauses": 2772144,
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3: cadical -q --lrat=true --binary=false FILE.cnf FILE.lrat",
+   "lrat_file": "external",
+   "lrat_kept_at": "/home/claude/work/oct/cyclic5x3.lrat (outside the repo)",
+   "lrat_bytes": 88191047,
+   "lrat_sha256": "8184e4cca9e3117ae374394f1f41a0d626a204809f4434011ed43faa951833ff",
+   "lrat_check": "accepted",
+   "checker": "lrat_check.c (problems/ordered_ramsey_five_vertex; gcc -O2): s VERIFIED; check_lrat.py (same folder): VERIFIED; drat-trim not run"
+  },
+  "cyclic5x2": {
+   "meaning": "K_30 colourings invariant under a permutation of prime order 5 with 2 cycle(s) of length 5 and 20 fixed points: none",
+   "cnf_vars": 239,
+   "cnf_sha256": "984caebe2662125d9bb8a9ba670c6cdb981048c7cf514309e572fda495e8fde7",
+   "cnf_clauses": 3563278,
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3: cadical -q --lrat=true --binary=false FILE.cnf FILE.lrat",
+   "lrat_file": "external",
+   "lrat_kept_at": "/home/claude/work/oct/cyclic5x2.lrat (outside the repo)",
+   "lrat_bytes": 100398285,
+   "lrat_sha256": "bcd2fc801a53808779257c6d2265d5801ee20d09f39ed652bdde01f49a01c85b",
+   "lrat_check": "accepted",
+   "checker": "lrat_check.c (problems/ordered_ramsey_five_vertex; gcc -O2): s VERIFIED; check_lrat.py (same folder): VERIFIED; drat-trim not run"
+  },
+  "paley29_extension": {
+   "meaning": "one-vertex extensions of the Paley colouring of K_29: none",
+   "cnf_vars": 29,
+   "cnf_sha256": "6e632c63aac1944b1d371bc4fd284e95f80d9e50cd739baf84bb68e5f81fb23a",
+   "cnf_clauses": 4466,
+   "result": "UNSAT",
+   "solver": "CaDiCaL 1.7.3: cadical -q --lrat=true --binary=false FILE.cnf FILE.lrat",
+   "lrat_file": "proofs/paley29_extension.lrat",
+   "lrat_bytes": 3033,
+   "lrat_sha256": "ecb17f41e72ae22cfc626c9df59d3c6185da9f181ccd9f6e99695c256933d65f",
+   "lrat_check": "accepted",
+   "checker": "drat-trim lrat-check (commit 2e3b2dc): c VERIFIED; also the plain checker in verify_unsat.py"
   }
  }
 }
