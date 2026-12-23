@@ -31,6 +31,8 @@ def write_problem(root: Path, slug: str = "demo", files: dict[str, str] | None =
         target.write_text(text)
     fields.setdefault("title", "Demo")
     fields.setdefault("status", "open")
+    if fields["status"] in ("partial", "proved", "disproved") and "claims.toml" not in (files or {}):
+        fields.setdefault("claims", "pending")
     problem = Problem(slug=slug, path=path, **fields)
     manifest.write(root, [*manifest.load(root), problem])
     return next(p for p in manifest.load(root) if p.slug == slug)

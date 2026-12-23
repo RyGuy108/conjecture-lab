@@ -181,6 +181,7 @@ def main(argv: list[str] | None = None) -> int:
         f"verify.py: {path}: OK: {n} vertices, {forbidden}-free, {len(tris)} triangles, "
         f"every 2-colouring has a monochromatic triangle ({nodes} search nodes)"
     )
+    print(f"CLAIM: Fv(3,3;{forbidden}) <= {n}")
     return 0
 
 

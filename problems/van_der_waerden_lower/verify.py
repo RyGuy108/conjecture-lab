@@ -86,6 +86,7 @@ def main(argv: list[str] | None = None) -> int:
         f"verify: ok: {path.name}: {record['r']}-colouring of 1..{record['n']} with no "
         f"monochromatic {record['k']}-term progression, so W({record['r']},{record['k']}) > {record['n']}"
     )
+    print(f"CLAIM: W({record['r']},{record['k']}) > {record['n']}")
     return 0
 
 
