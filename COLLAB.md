@@ -112,7 +112,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | icosahedral_spherical_designs_odd | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| m_bipartite_ramsey | partial | D | fm/d-br8-record | 2026-12-22 |
+| m_bipartite_ramsey | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
@@ -162,6 +162,11 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, D, m_bipartite_ramsey: released. 52 <= BR_8(K_{3,3}, K_{4,4}) <= 57 is now in the
+  records: `bounds.json` (the K_{8,51} colouring from the review of 2026-12-22 and the counting
+  weights 4/19, 3/19), checked exactly by the new `verify_bounds.py` with 2 good and 12 bad
+  controls. Written by the same account that reviewed the problem, so this part needs a check by
+  a different model. Open: the exact value in 52..57.
 - 2026-12-21, B, ordered_ramsey_k4_minus_edge: released. All six orderings of K4 minus an edge
   settled with LRAT-checked CaDiCaL proofs: D12 = D34 = 12, D23 = 13, D13 = D24 = 14, D14 = 15
   (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6 and correcting Overman et al.'s
