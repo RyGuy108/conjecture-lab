@@ -124,7 +124,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | free | | |
-| planar_non4choosable_small | partial | B | fm/b-planar-anylists | 2026-12-23 |
+| planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
@@ -162,6 +162,13 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, B, planar_non4choosable_small: released. With plantri 4.5 (GitHub mirror, see
+  gadget_search/PLANTRI.md): no near-triangulated forcing disk with <= 16 vertices, first with
+  the palette lists (PR 93), then with any lists (PR 130: Nullstellensatz certificates for
+  11,828,059 triangulation-apex pairs, the 19 left decided by hubsat.py). So the apex scheme
+  cannot go below 63. The any-lists result is unreviewed and needs a check by a different
+  model. Open: constructions without a universal apex (pieces sharing more than an edge, or
+  one piece forcing two apex colours).
 - 2026-12-21, B, ordered_ramsey_k4_minus_edge: released. All six orderings of K4 minus an edge
   settled with LRAT-checked CaDiCaL proofs: D12 = D34 = 12, D23 = 13, D13 = D24 = 14, D14 = 15
   (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6 and correcting Overman et al.'s
