@@ -90,9 +90,9 @@ jobs:
     name: stored SAT proofs (cake_lpr) and negative tests
     runs-on: ubuntu-latest
     # A pull request that adds or changes large proofs checks them here, so this job can run
-    # far longer than the pr tier alone (the whole store is about 1.9 GB to download and a
-    # quarter of an hour of cake_lpr).
-    timeout-minutes: 60
+    # far longer than the pr tier alone. The whole store is about 5.7 GB to download and about
+    # an hour of cake_lpr, three at a time below (4 GiB of heap each, 16 GB on the runner).
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -129,9 +129,9 @@ jobs:
           mkdir -p .proof-cache
           code=0
           if [ -n "$BASE_SHA" ]; then
-            uv run --locked conjecture-lab check-proofs --tier pr --changed-since "$BASE_SHA" --cache .proof-cache || code=$?
+            uv run --locked conjecture-lab check-proofs --tier pr --changed-since "$BASE_SHA" --jobs 3 --cache .proof-cache || code=$?
           else
-            uv run --locked conjecture-lab check-proofs --tier pr --cache .proof-cache || code=$?
+            uv run --locked conjecture-lab check-proofs --tier pr --jobs 3 --cache .proof-cache || code=$?
           fi
           if [ "$code" -eq 3 ]; then
             if grep -qE '^sat_proofs = "ci(-scheduled)?"' status.toml; then

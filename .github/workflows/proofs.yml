@@ -57,10 +57,10 @@ jobs:
         env:
           PROBLEM: ${{ matrix.problem }}
         # No cache: each run downloads the release assets again, which also shows they are
-        # still there. One CNF and one proof are unpacked at a time.
+        # still there. Two pairs are unpacked and checked at a time.
         run: |
           df -h "$RUNNER_TEMP"
-          uv run --locked conjecture-lab check-proofs --tier all --problem "$PROBLEM" --cache "$RUNNER_TEMP/proof-cache"
+          uv run --locked conjecture-lab check-proofs --tier all --problem "$PROBLEM" --jobs 2 --cache "$RUNNER_TEMP/proof-cache"
 
   all:
     name: every stored proof verified
