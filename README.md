@@ -248,6 +248,25 @@ folder except RESULT.md, the Lean module, the challenge) changed since that comm
 receipt cannot be reused for work its reviewer did not see. CI checks out full history for
 this.
 
+## Numbers in papers
+
+`make paper-data` writes `papers/claims.sty` from the claim files, and `conjecture-lab check` fails when
+it is out of date. A paper loads it with `\usepackage{claims}` and names a claim as
+`<problem>/<claim id>`; a name that does not exist is a LaTeX error.
+
+| Macro | Prints |
+| --- | --- |
+| `\claimvalue{...}` | the value alone, for use in a formula |
+| `\claimtext{...}` | the statement, such as W(4,4) > 1048 |
+| `\claimprevious{...}` | the previous best, or "none found" |
+| `\claimchecked{...}` | how it is checked: in CI, outside CI, by which checker, or not at all |
+| `\claimrows{<problem>}` | table rows for all the problem's claims: statement, previous best, how checked |
+| `\claimnew{...}{text}` | the text, only if the claim is `new-reviewed`; otherwise a LaTeX error |
+| `\claimtime{...}`, `\claimmachine{...}` | how long its verify script took, and on what |
+
+Times come from `papers/runs.json`, which `conjecture-lab time-checks <problem>...` writes; run it on an
+idle machine. The check fails when a script has changed since it was timed.
+
 ## Claim files and novelty
 
 A problem with status `partial`, `proved` or `disproved` states what it establishes in
