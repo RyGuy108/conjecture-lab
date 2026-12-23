@@ -65,7 +65,7 @@ DEFAULT_PR_TIER_MAX_BYTES = 32_000_000
 # GitHub's limits: "Up to 1000 release assets may be associated with a single release" and
 # "Each file included in a release must be under 2 GiB" (docs.github.com, About releases).
 # With two assets per proof, a release holds 500 proofs; the builder spills the rest into
-# <release>-2, <release>-3, ...
+# <release>-part2, <release>-part3, ... (a bare -2 after a year-month tag reads as a date)
 MAX_RELEASE_ASSETS = 1000
 MAX_ASSET_BYTES = 2**31 - 1
 # check-proofs exit status when the manifest says the assets are not uploaded yet.
@@ -473,15 +473,15 @@ def check_manifest(root: Path, problems: list[Problem]) -> list[str]:
 
 
 def release_index(base: str, tag: str) -> int | None:
-    """1 for the base release, n for `<base>-n` (n >= 2), None for any other tag."""
+    """1 for the base release, n for `<base>-part<n>` (n >= 2), None for any other tag."""
     if tag == base:
         return 1
-    match = re.fullmatch(re.escape(base) + r"-([1-9][0-9]*)", tag) if base else None
+    match = re.fullmatch(re.escape(base) + r"-part([1-9][0-9]*)", tag) if base else None
     return int(match.group(1)) if match and int(match.group(1)) >= 2 else None
 
 
 def release_tag(base: str, index: int) -> str:
-    return base if index == 1 else f"{base}-{index}"
+    return base if index == 1 else f"{base}-part{index}"
 
 
 def tier_for(cnf_bytes: int, lrat_bytes: int, args: Iterable[str], pr_max_bytes: int) -> str:
@@ -657,7 +657,7 @@ def parse_manifest(data: object) -> ProofManifest:
         per_release[e.release] = per_release.get(e.release, 0) + 2
         if release_index(release, e.release) is None:
             errors.append(
-                f"{e.tag}: release {e.release!r} is not {release!r} or {release}-2, {release}-3, ..."
+                f"{e.tag}: release {e.release!r} is not {release!r} or {release}-part2, {release}-part3, ..."
             )
     for tag, count in sorted(per_release.items()):
         if count > MAX_RELEASE_ASSETS:
@@ -812,7 +812,7 @@ def build_manifest(
 
     A release holds at most `max_release_assets` assets. A proof that the existing manifest
     already lists keeps its release (it may be uploaded there); a new one goes to the first
-    of <release>, <release>-2, <release>-3, ... that has room.
+    of <release>, <release>-part2, <release>-part3, ... that has room.
     """
     if not stage.is_dir():
         raise ProofsError(f"stage folder {stage} does not exist")

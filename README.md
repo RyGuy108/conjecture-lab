@@ -332,7 +332,7 @@ problem, the CNF hash, the record that pins it, the uncompressed and compressed 
 SHA-256 of both files, the solver, the checker runs made when it was staged, the release
 that holds its two assets, and its tier. GitHub allows 1000 assets per release and 2 GiB
 per asset, so a release holds 500 proofs: the first 500 go to the release named in
-`release`, the next to `<release>-2`, then `<release>-3`. A proof keeps the release it was
+`release`, the next to `<release>-part2`, then `<release>-part3`. A proof keeps the release it was
 first given. Top-level keys:
 
 | Key | Meaning |

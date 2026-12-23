@@ -276,8 +276,8 @@ def mutate(path: str, value: object):
         (mutate("compression", "gzip"), "compression must be"),
         (mutate("base_url", "https://example.com/proofs/"), "base_url must be"),
         (mutate("base_url", nt.BASE_URL + nt.RELEASE + "/"), "base_url must be"),
-        (mutate("release", "another-tag"), "release 'proofs-test' is not 'another-tag' or another-tag-2"),
-        (mutate("proofs.0.release", "proofs-test-1"), "release 'proofs-test-1' is not 'proofs-test' or proofs-test-2"),
+        (mutate("release", "another-tag"), "release 'proofs-test' is not 'another-tag' or another-tag-part2"),
+        (mutate("proofs.0.release", "proofs-test-2"), "release 'proofs-test-2' is not 'proofs-test' or proofs-test-part2"),
         (mutate("proofs.0.release", "../x"), "release must be a release tag"),
         (mutate("proofs.0.lrat_asset_bytes", 2**31), "a release asset must be under 2 GiB"),
         (mutate("pr_tier_max_bytes", 0), "pr_tier_max_bytes must be a positive integer"),
@@ -321,20 +321,20 @@ def test_manifest_must_be_sorted_without_duplicates(tmp_path: Path) -> None:
 def test_a_release_holds_at_most_1000_assets(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     root, stage = staged(tmp_path)
     assert proofs.MAX_RELEASE_ASSETS == 1000 and proofs.release_index("r", "r") == 1
-    assert [proofs.release_index("r", tag) for tag in ("r-2", "r-10", "r-1", "r-02", "q", "r-")] == [2, 10, None, None, None, None]
+    assert [proofs.release_index("r", tag) for tag in ("r-part2", "r-part10", "r-part1", "r-part02", "q", "r-2")] == [2, 10, None, None, None, None]
     one = build(root, stage).manifest
     assert {e.release for e in one.entries} == {nt.RELEASE}
-    # with room for one proof per release, the second goes to <release>-2 ...
+    # with room for one proof per release, the second goes to <release>-part2 ...
     split = build(root, stage, max_release_assets=2)
-    assert [e.release for e in split.manifest.entries] == [nt.RELEASE, f"{nt.RELEASE}-2"]
-    assert any("proofs-test-2 holds 2" in note for note in split.notes)
-    assert split.manifest.url(split.manifest.entries[1], "x.zst") == f"{nt.BASE_URL}{nt.RELEASE}-2/x.zst"
+    assert [e.release for e in split.manifest.entries] == [nt.RELEASE, f"{nt.RELEASE}-part2"]
+    assert any("proofs-test-part2 holds 2" in note for note in split.notes)
+    assert split.manifest.url(split.manifest.entries[1], "x.zst") == f"{nt.BASE_URL}{nt.RELEASE}-part2/x.zst"
     # ... a proof already listed keeps its release, and a new one fills the first gap
     nt.add_problem(root, [H1], slug="aaa_first")
     nt.stage_pair(stage, SCHUR5, SCHUR5_PROOF, slug="aaa_first")
     grown = build(root, stage, existing=split.manifest, max_release_assets=2).manifest
     assert [(e.problem, e.release) for e in grown.entries] == [
-        ("aaa_first", f"{nt.RELEASE}-3"), (nt.SLUG, nt.RELEASE), (nt.SLUG, f"{nt.RELEASE}-2"),
+        ("aaa_first", f"{nt.RELEASE}-part3"), (nt.SLUG, nt.RELEASE), (nt.SLUG, f"{nt.RELEASE}-part2"),
     ]
     # and a manifest that overfills a release does not load
     monkeypatch.setattr(proofs, "MAX_RELEASE_ASSETS", 2)
