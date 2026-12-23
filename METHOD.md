@@ -121,9 +121,10 @@ is what a claim of novelty needs on top of them.
 entry per claim: the quantity, its parameters, whether the claim is an upper bound, a lower
 bound, an exact value or something else, the value, whether the inequality is strict, the
 previous best with the source it was read in, how the claim is checked (`ci`, `ci-scheduled`,
-`off-ci`, `unchecked` and so on), and its novelty level. `conjecture-lab check` reads the value out
-of the recorded certificate and fails if it differs from the claim file, or if the verify script
-accepts a copy of the record with a better value. README.md gives the format.
+`off-ci`, `unchecked` and so on), and its novelty level. Where a script checks the claim,
+`conjecture-lab check` fails if the value differs from the recorded one, if the script does not
+print the claim, or if it accepts a copy of the record with a better value. README.md gives the
+format.
 
 **Levels.** Every claim has one of three:
 
@@ -171,7 +172,7 @@ work, on a different model from the author's, redoes both parts from scratch:
 The gate rests on the redone search, not on the reviewer's model name: a receipt without the
 reviewer's own committed record is refused, whatever model wrote it. The check cannot tell
 whether the reviewer looked at the author's record first, so step 1 is on their word. A receipt
-covers one claim as written. Any change to the claim's entry voids it.
+covers one claim as written. Any change to the claim's entry other than its level voids it.
 
 **Freshness.** Searches age. Before a paper is submitted or a record is deposited anywhere,
 every claim in it has its novelty search rerun within the seven days before:

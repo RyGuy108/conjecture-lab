@@ -3,7 +3,6 @@
 
 [[claim]]
 id = "w44_lower"
-statement = "W(4,4) > 1048"
 quantity = "W(r,k)"
 parameters = { r = 4, k = 4 }
 kind = "lower"

@@ -108,8 +108,9 @@ def cmd_check(root: Path, args: argparse.Namespace) -> int:
     errors.extend(records.check_readme(root, problems))
     errors.extend(collab.check_board(root, problems))
     settled = sum(p.settled for p in problems)
-    if pending := sum(p.claims == claims.PENDING for p in problems):
-        print(f"{pending} problem(s) have no {claims.CLAIMS} yet (claims = {claims.PENDING!r})")
+    if pending := [p for p in problems if p.claims]:
+        unreviewed = sum(p.claims == claims.PENDING_NEW for p in pending)
+        print(f"{len(pending)} problem(s) have no {claims.CLAIMS} yet; {unreviewed} of them call something new, unreviewed")
     return _report(errors, f"checked {len(problems)} problem(s), {settled} settled: ok")
 
 

@@ -1,8 +1,8 @@
 """claims.toml and novelty.toml: what a problem establishes, in a form a script can check.
 
 `problems/<slug>/claims.toml` has one `[[claim]]` per established statement. The check ties
-each claim to the recorded data (`bind`), and `probe` shows that the verify script would
-notice a better value than the one recorded. `novelty.toml` records the searches and one-step
+each claim to the recorded data (`bind`). `probe` runs the verify script on that data: it must
+print the claim's statement, and must reject the data with a better value. `novelty.toml` records the searches and one-step
 constructions behind a claim that something is new, and a receipt in `reviews/<slug>/` records
 that another account redid them blind (METHOD.md section 10).
 """
@@ -21,15 +21,27 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from pathlib import Path
 
-from conjecture_lab import receipts
+from conjecture_lab import proofs, receipts
 from conjecture_lab.manifest import MANIFEST, SAT_PROOFS, Problem
 
 CLAIMS = "claims.toml"
 NOVELTY = "novelty.toml"
-PENDING = "pending"  # `claims` in status.toml: this problem has no claims.toml yet
+# `claims` in status.toml, for a problem with no claims.toml yet; the second when its claim
+# calls something new, which nobody has reviewed
+PENDING = "pending"
+PENDING_NEW = "pending-new"
 
 KINDS = ("upper", "lower", "exact", "range", "existence", "nonexistence")
 VALUELESS = frozenset({"existence", "nonexistence"})
+WORDED = VALUELESS | {"range"}  # kinds whose statement is written out, not built from the fields
+RELATION = {
+    ("upper", False): "<=",
+    ("upper", True): "<",
+    ("lower", False): ">=",
+    ("lower", True): ">",
+    ("exact", False): "=",
+}
+UNBOUND = ("lean", "written-proof")  # methods with no data for a script to read
 METHODS = ("witness", "exhaustive", "lrat", "lean", "written-proof")
 LEVELS = ("none", "candidate", "new-reviewed")
 LEVEL_LABEL = {"none": "nothing new claimed", "candidate": "candidate", "new-reviewed": "new (reviewed)"}
@@ -53,8 +65,6 @@ CONSTRUCTIONS = ("doubling", "product", "direct-sum", "recursive", "deletion", "
 
 _REQUIRED: dict[str, type] = {
     "id": str,
-    "statement": str,
-    "quantity": str,
     "kind": str,
     "value": str,
     "method": str,
@@ -64,6 +74,8 @@ _REQUIRED: dict[str, type] = {
     "previous_best_source": str,
 }
 _OPTIONAL: dict[str, type] = {
+    "statement": str,
+    "quantity": str,
     "parameters": dict,
     "strict": bool,
     "verify": str,
@@ -73,13 +85,16 @@ _OPTIONAL: dict[str, type] = {
     "no_probe": str,
 }
 _ID_RE = re.compile(r"[a-z][a-z0-9_]*")
-_VALUE_RE = re.compile(r"-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?")
+_VALUE_RE = re.compile(r"-?(?:0|[1-9][0-9]{0,999})(?:/[1-9][0-9]{0,999})?")
+_RECORD_RE = re.compile(r"[\w.-]+(?:/[\w.-]+)*")
 _COMMIT_RE = re.compile(r"[0-9a-f]{40}")
-# Words that say a result is new, unless a "not", "not a", "no" or "nothing" stands right before.
+# Words that say a result is new, unless a negation stands within the four words before them in
+# the same clause ("not claimed as new", "neither new nor exact").
 _NEW_RE = re.compile(
-    r"(?i)(?<!\bnot )(?<!\bnot a )(?<!\bno )(?<!\bnothing )\b(?:new|novel|first(?= (?:known|explicit|proof|"
-    r"example|construction|exact|published)))\b"
+    r"(?i)\b(?:new(?:ly)?|novel|first-ever|previously (?:unknown|unrecorded)|improv(?:e|es|ed|ing)|"
+    r"first(?= (?:known|explicit|proof|example|construction|exact|published|certified|lower|upper|bounds?|values?)))\b"
 )
+_NOT_RE = re.compile(r"(?i)^(?:not?|nothing|never|neither|nor|none|without|cannot|\w+n't)$")
 
 
 class ClaimsError(Exception):
@@ -89,8 +104,6 @@ class ClaimsError(Exception):
 @dataclass(frozen=True)
 class Claim:
     id: str
-    statement: str
-    quantity: str
     kind: str
     value: str
     method: str
@@ -98,6 +111,8 @@ class Claim:
     novelty: str
     previous_best: str
     previous_best_source: str
+    statement: str = ""
+    quantity: str = ""
     parameters: dict = field(default_factory=dict)
     strict: bool = False
     verify: str = ""
@@ -112,14 +127,41 @@ class Claim:
         return hashlib.sha256(json.dumps(entry, sort_keys=True).encode()).hexdigest()
 
 
+    def in_words(self) -> str:
+        """What the claim says. For a bound or an exact value this is built from the fields, so
+        the direction, the strictness, the parameters and the value cannot disagree with it."""
+        if self.kind in WORDED:
+            return self.statement
+        return f"{_instance(self.quantity, self.parameters)} {RELATION[self.kind, self.strict]} {self.value}"
+
+
+def _instance(quantity: str, parameters: dict) -> str:
+    """`W(r,k)` with r = 4 and k = 3 is `W(4,3)`."""
+    if not parameters:
+        return quantity
+    names = "|".join(sorted(map(re.escape, parameters), key=len, reverse=True))
+    return re.sub(
+        rf"(?<![A-Za-z0-9])(?:{names})(?![A-Za-z0-9])", lambda m: str(parameters[m.group()]), quantity
+    )
+
+
+def says_new(text: str) -> str:
+    """The first word in `text` that calls something new and is not negated, or ""."""
+    for match in _NEW_RE.finditer(text):
+        clause = re.split(r"[.;:,()]\s|[()]", text[: match.start()])[-1]
+        if not any(_NOT_RE.match(word) for word in clause.split()[-4:]):
+            return match.group(0)
+    return ""
+
+
 def _is_int(value: object) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
 
 
-def _toml(text: str, where: str) -> dict:
+def _toml(source: Path | bytes, where: str) -> dict:
     try:
-        return tomllib.loads(text)
-    except tomllib.TOMLDecodeError as exc:
+        return tomllib.loads((source if isinstance(source, bytes) else source.read_bytes()).decode("utf-8"))
+    except ValueError as exc:  # not UTF-8, not TOML, or an integer too long to read
         raise ClaimsError(f"{where} is not valid TOML: {exc}") from exc
 
 
@@ -130,8 +172,8 @@ def _pointer_error(spec: object) -> str | None:
     """A `bind` entry is a JSON pointer, or { at = pointer, plus = int } when the record
     holds, say, n and the claim is n + 1."""
     if isinstance(spec, dict):
-        if set(spec) != {"at", "plus"} or not _is_int(spec["plus"]):
-            return "must be a JSON pointer or { at = \"/pointer\", plus = <int> }"
+        if set(spec) != {"at", "plus"} or spec["plus"] not in (1, -1) or not _is_int(spec["plus"]):
+            return "must be a JSON pointer or { at = \"/pointer\", plus = 1 or -1 }"
         spec = spec["at"]
     if not isinstance(spec, str) or not spec.startswith("/"):
         return "must be a JSON pointer starting with '/'"
@@ -139,8 +181,8 @@ def _pointer_error(spec: object) -> str | None:
 
 
 def _worded(statement: str, value: str) -> re.Match | None:
-    """Where a statement gives the value: it must be the last number in it, as in
-    "T(16,7,4) <= 107", so that a parameter is never taken for the bound."""
+    """Where a statement gives the value: the last number in it, as in "T(16,7,4) <= 107", so
+    that a parameter is never taken for the bound."""
     numbers = list(re.finditer(r"(?<![\w.])-?\d+(?:/\d+)?(?![\w/]|\.\d)", statement))
     return numbers[-1] if numbers and numbers[-1].group() == value else None
 
@@ -163,9 +205,14 @@ def _entry_errors(raw: object) -> list[str]:
             errors.append(f"`{key}` must be one of {', '.join(allowed)}, got {raw[key]!r}")
     if not _ID_RE.fullmatch(raw["id"]):
         errors.append(f"`id` must match {_ID_RE.pattern}")
-    for key in ("statement", "quantity"):
-        if not raw[key].strip() or "\n" in raw[key]:
-            errors.append(f"`{key}` must be one non-empty line")
+    needed, other = ("statement", "quantity") if raw["kind"] in WORDED else ("quantity", "statement")
+    if not raw.get(needed, "").strip() or "\n" in raw[needed]:
+        errors.append(f"kind {raw['kind']!r} needs `{needed}`, one non-empty line")
+    if other in raw:
+        errors.append(f"kind {raw['kind']!r} takes no `{other}`" + (
+            "; its statement is built from the other fields" if other == "statement" else ""))
+    if raw["kind"] == "range" and not _worded(raw.get("statement", ""), raw["value"]):
+        errors.append("a range claim's `statement` must end in its value: the last number checked")
     if raw["kind"] in VALUELESS:
         if raw["value"]:
             errors.append(f"kind {raw['kind']!r} has no value; leave `value` empty")
@@ -180,26 +227,39 @@ def _entry_errors(raw: object) -> list[str]:
     for name, value in raw.get("parameters", {}).items():
         if not (_is_int(value) or isinstance(value, str)):
             errors.append(f"parameter `{name}` must be an integer or a string")
+        elif _instance(raw.get("quantity", ""), {name: "\0"}) == raw.get("quantity", ""):
+            errors.append(f"parameter `{name}` does not occur in `quantity`")
     for name, spec in raw.get("bind", {}).items():
         if name not in ("value", "statement") and name not in raw.get("parameters", {}):
             errors.append(f"`bind.{name}` names neither `value`, `statement` nor a parameter")
-        if name == "statement" and (isinstance(spec, dict) or not _worded(raw["statement"], raw["value"])):
-            errors.append("`bind.statement` is a plain pointer, for a statement whose last number is the value")
+        if name != "value" and isinstance(spec, dict):
+            errors.append(f"`bind.{name}` must be a plain pointer; only the value may be off by one")
         if problem := _pointer_error(spec):
             errors.append(f"`bind.{name}` {problem}")
+    places = [str(_split(s)[0]) for s in raw.get("bind", {}).values() if not _pointer_error(s)]
+    if len(set(places)) < len(places):
+        errors.append("`bind` uses one pointer twice; the value and each parameter need their own")
+    if raw["method"] in UNBOUND and (used := [k for k in ("bind", "record", "verify", "no_probe") if k in raw]):
+        errors.append(f"method {raw['method']!r} is not checked by a script, so leave out {', '.join(used)}")
+    if raw.get("record") and (not _RECORD_RE.fullmatch(raw["record"]) or ".." in raw["record"].split("/")):
+        errors.append("`record` must be a path inside the problem folder")
+    if raw["method"] == "witness" and raw["kind"] in ("exact", "nonexistence", "range"):
+        errors.append(f"one witness does not show a claim of kind {raw['kind']!r}")
+    if raw["method"] == "lrat" and raw["kind"] == "exact":
+        errors.append("a refutation gives one bound; an exact value names both bounds in `from`")
     if not all(isinstance(part, str) for part in raw.get("from", [])):
         errors.append("`from` must list claim ids")
     return errors
 
 
-def parse(text: str, where: str = CLAIMS) -> list[Claim]:
-    data = _toml(text, where)
+def parse(source: Path | bytes, where: str = CLAIMS) -> list[Claim]:
+    data = _toml(source, where)
     if set(data) != {"claim"} or not isinstance(data["claim"], list) or not data["claim"]:
         raise ClaimsError(f"{where} must hold one or more [[claim]] tables and nothing else")
     errors, claims = [], []
     for number, raw in enumerate(data["claim"], 1):
         found = _entry_errors(raw)
-        label = raw.get("id") if isinstance(raw, dict) and raw.get("id") else f"entry {number}"
+        label = raw["id"] if isinstance(raw, dict) and isinstance(raw.get("id"), str) else f"entry {number}"
         errors += [f"{where} {label}: {e}" for e in found]
         if not found:
             fields = {k: v for k, v in raw.items() if k != "from"}
@@ -214,7 +274,7 @@ def parse(text: str, where: str = CLAIMS) -> list[Claim]:
 def load(problem: Problem) -> list[Claim] | None:
     """The problem's claims, or None when it has no claims.toml."""
     path = problem.path / CLAIMS
-    return parse(path.read_text(encoding="utf-8")) if path.is_file() else None
+    return parse(path) if path.is_file() else None
 
 
 def resolve(document: object, pointer: str) -> object:
@@ -252,7 +312,7 @@ def _record_path(problem: Problem, claim: Claim) -> Path | None:
 
 
 def _binding_errors(problem: Problem, claim: Claim) -> list[str]:
-    if claim.method in ("lean", "written-proof") or (claim.kind == "exact" and claim.parts):
+    if claim.method in UNBOUND or claim.parts:
         return []
     if not claim.record:
         return ["needs `record`: the data file its value is read from"]
@@ -270,7 +330,7 @@ def _binding_errors(problem: Problem, claim: Claim) -> list[str]:
     errors = []
     for name, spec in claim.bind.items():
         pointer, plus = _split(spec)
-        claimed = getattr(claim, name) if name in ("value", "statement") else claim.parameters[name]
+        claimed = {"value": claim.value, "statement": claim.in_words(), **claim.parameters}[name]
         try:
             recorded = resolve(document, pointer)
         except KeyError:
@@ -280,6 +340,13 @@ def _binding_errors(problem: Problem, claim: Claim) -> list[str]:
             shown = f"{str(recorded)[:80]!r}" + (f" + {plus}" if plus else "")
             errors.append(f"says {name} = {claimed!r}, but {claim.record} holds {shown} at {pointer}")
     return errors
+
+
+def _refutation_records(problem: Problem) -> set[str]:
+    """The records that pin hashes of refuted CNFs or of their proofs."""
+    pinned = proofs.pinned_hashes(problem.path, problem.non_cnf_hash_keys)
+    places = [place for where in pinned.cnf.values() for place in where] + pinned.proof_only
+    return {place.split(": ", 1)[0] for place in places}
 
 
 def _check_errors(problem: Problem, claim: Claim, by_id: dict[str, Claim]) -> list[str]:
@@ -298,9 +365,9 @@ def _check_errors(problem: Problem, claim: Claim, by_id: dict[str, Claim]) -> li
                 errors.append(f"is {claim.value}, but {part.id} gives {part.value}")
             if part.quantity != claim.quantity or part.parameters != claim.parameters:
                 errors.append(f"and {part.id} are not about the same quantity and parameters")
-        weakest = min(parts, key=lambda p: CHECK_RANK[p.check])
-        if CHECK_RANK[claim.check] > CHECK_RANK[weakest.check]:
-            errors.append(f"says check = {claim.check!r}, but {weakest.id} is only {weakest.check!r}")
+        for part in parts:
+            if claim.check != part.check and CHECK_RANK[claim.check] >= CHECK_RANK[part.check]:
+                errors.append(f"says check = {claim.check!r}, but {part.id} is only {part.check!r}")
         return errors
     if claim.method == "lrat":
         label = problem.sat_proofs
@@ -310,11 +377,13 @@ def _check_errors(problem: Problem, claim: Claim, by_id: dict[str, Claim]) -> li
             errors.append(f"says check = {claim.check!r}, but `sat_proofs` in {MANIFEST} is {label!r}")
     elif claim.check in ("ci-scheduled", "ci-own-checker"):
         errors.append(f"check = {claim.check!r} is only for method 'lrat'")
+    elif claim.record and claim.record in _refutation_records(problem):
+        errors.append(f"reads {claim.record}, which pins CNF or proof hashes, so its method is 'lrat'")
     if claim.method == "written-proof" and claim.check.startswith("ci"):
         errors.append("a written proof is not checked in CI; say off-ci (a named reviewer read it) or unchecked")
-    if claim.method == "lean" and claim.check == "ci" and not problem.lean_theorems:
-        errors.append(f"says Lean checks it, but {MANIFEST} lists no `lean_theorems`")
-    if claim.method not in ("lean", "written-proof") and claim.check.startswith("ci") and not claim.verify:
+    if claim.method == "lean" and claim.check == "ci" and not (problem.lean_theorems and problem.challenge_sha256):
+        errors.append(f"says Lean checks it, but {MANIFEST} lists no `lean_theorems` for a frozen challenge")
+    if claim.method not in UNBOUND and claim.check.startswith("ci") and not claim.verify:
         errors.append(f"check = {claim.check!r} needs `verify`: the script that checks it")
     return errors
 
@@ -325,18 +394,25 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
     if not problem.path.is_dir():
         return []
     path = problem.path / CLAIMS
-    if problem.claims not in ("", PENDING):
-        return [f"{name}: `claims` in {MANIFEST} may only be {PENDING!r}"]
+    if problem.claims not in ("", PENDING, PENDING_NEW):
+        return [f"{name}: `claims` in {MANIFEST} may only be {PENDING!r} or {PENDING_NEW!r}"]
+    word = says_new(problem.claim)
     if not path.is_file():
-        if problem.status in ("partial", "proved", "disproved") and problem.claims != PENDING:
+        claimed = problem.status in ("partial", "proved", "disproved")
+        wanted = PENDING_NEW if word else PENDING if claimed else ""
+        # an author may choose the stronger mark for a claim that says "new" in other words
+        if problem.claims != wanted and not (claimed and problem.claims == PENDING_NEW):
+            reason = f"the claim says {word!r}" if word else f"status {problem.status} needs {CLAIMS}"
             return [
-                f"{name}: status {problem.status} needs {CLAIMS} (README.md gives the format); "
-                f"until it is written, set claims = {PENDING!r} in {MANIFEST}"
+                f"{name}: {reason} and there is no {CLAIMS} (README.md gives the format); until it is "
+                f"written, set claims = {wanted!r} in {MANIFEST}"
+                if wanted
+                else f"{name}: nothing is claimed, so drop `claims` from {MANIFEST}"
             ]
         return []
     errors = []
-    if problem.claims == PENDING:
-        errors.append(f"{name}: has {CLAIMS}, so drop claims = {PENDING!r} from {MANIFEST}")
+    if problem.claims:
+        errors.append(f"{name}: has {CLAIMS}, so drop claims = {problem.claims!r} from {MANIFEST}")
     try:
         claims = load(problem) or []
     except ClaimsError as exc:
@@ -346,85 +422,116 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
         found = [*_binding_errors(problem, claim), *_check_errors(problem, claim, by_id)]
         errors += [f"{name}: claim {claim.id} {e}" for e in found]
     errors += [f"{name}: {e}" for e in _novelty_errors(root, problem, claims)]
-    if (word := _NEW_RE.search(problem.claim)) and not any(c.novelty == "new-reviewed" for c in claims):
+    if word and not any(c.novelty == "new-reviewed" for c in claims):
         errors.append(
-            f"{name}: the claim in {MANIFEST} says {word.group(0)!r}, but no claim in {CLAIMS} is "
+            f"{name}: the claim in {MANIFEST} says {word!r}, but no claim in {CLAIMS} is "
             "new-reviewed (METHOD.md section 10)"
         )
     return errors
 
 
-# Probes: would the verify script notice a better value? ---------------------------------
+# Probes: what does the verify script say about the record, and about a better one? --------
 
 
-def _better(claim: Claim, recorded: object, in_words: bool) -> object:
-    """The recorded value, or the number in the recorded statement, moved one step in the
-    direction that would make a stronger claim."""
-    step = -1 if claim.kind == "upper" else 1
+def _better(claim: Claim, recorded: object, in_words: bool, up: bool) -> object:
+    """The recorded value, or the number in the recorded statement, moved up or down: an integer
+    by one, a fraction a/b by 1/(1000 b)."""
+    def moved(value: Fraction) -> Fraction:
+        step = Fraction(1, 1 if value.denominator == 1 else 1000 * value.denominator)
+        return value + step if up else value - step
+
     if in_words:
         place = _worded(recorded, claim.value)
-        return f"{recorded[:place.start()]}{Fraction(claim.value) + step}{recorded[place.end():]}"
+        return f"{recorded[:place.start()]}{moved(Fraction(claim.value))}{recorded[place.end():]}"
     if isinstance(recorded, int):
-        return recorded + step
-    return str(Fraction(recorded) + step)
+        return int(moved(Fraction(recorded)))
+    return str(moved(Fraction(recorded)))
+
+
+def _replaced(document: object, pointer: str, value: object) -> object:
+    doctored = copy.deepcopy(document)
+    parent, _, last = pointer.rpartition("/")
+    holder = resolve(doctored, parent) if parent else doctored
+    holder[int(last) if isinstance(holder, list) else last.replace("~1", "/").replace("~0", "~")] = value
+    return doctored
+
+
+def _says(output: str, statement: str) -> bool:
+    """The statement stands in the output, not as part of a longer one ("> 10480")."""
+    return bool(re.search(rf"(?<!\w){re.escape(statement)}(?!\w|[./]\d)", output))
 
 
 def probe(root: Path, problem: Problem, run: Callable[..., tuple[int, str]]) -> list[str]:
-    """For each claim a verify script checks: the script accepts a copy of the record and
-    rejects the same copy with a value one better than recorded. `run(script, path)` returns
-    the exit code and output. The unchanged copy runs first, so that a rejection cannot come
-    from the file merely standing in another folder."""
+    """What each claim's verify script does with the claim's record. `run(script, path)` returns
+    the exit code and the output. The script must
+
+    - accept a copy of the record and print the claim's statement, which ties the direction,
+      strictness, parameters and value to what the script says it checked;
+    - reject the copy with the value one better than recorded (both ways for an exact value), by
+      saying no and not by crashing. A range claim is not tried: the next case may well hold.
+    """
     try:
         claims = load(problem) or []
     except ClaimsError:
         return []  # reported by check_problem
     errors: list[str] = []
-    copies: dict[tuple[str, str], bool] = {}
+    accepted: dict[tuple[str, str], str | None] = {}
     with tempfile.TemporaryDirectory(prefix="claim-probe-") as tmp:
+
+        def try_copy(claim: Claim, folder: str, document: bytes) -> tuple[int, str]:
+            target = Path(tmp) / folder / Path(claim.record).name
+            target.parent.mkdir()
+            target.write_bytes(document)
+            return run(problem.path / claim.verify, str(target))
+
         for claim in claims:
             path = _record_path(problem, claim)
-            name = "value" if "value" in claim.bind else "statement"
-            if not claim.verify or claim.no_probe or name not in claim.bind or path is None:
+            if not claim.verify or path is None:
                 continue
             where = f"{problem.slug}: claim {claim.id}"
-            script = problem.path / claim.verify
-            document = json.loads(path.read_text(encoding="utf-8"))
-            pointer, _ = _split(claim.bind[name])
-            try:
-                better = _better(claim, resolve(document, pointer), name == "statement")
-            except (KeyError, ValueError, TypeError, AttributeError):
-                continue  # reported by check_problem
             key = (claim.verify, claim.record)
-            if key not in copies:
-                same = Path(tmp) / f"{len(copies)}-same" / path.name
-                same.parent.mkdir()
-                same.write_text(json.dumps(document), encoding="utf-8")
-                code, output = run(script, str(same))
-                copies[key] = code == 0
+            if key not in accepted:
+                code, output = try_copy(claim, f"{len(accepted)}-same", path.read_bytes())
+                accepted[key] = output if code == 0 else None
                 if code != 0:
-                    errors.append(
-                        f"{where}: {claim.verify} rejects an unchanged copy of {claim.record}, so it "
-                        f"cannot be tested with a wrong value\n{output}".rstrip()
-                    )
-            if not copies[key]:
+                    errors.append(f"{where}: {claim.verify} rejects a copy of {claim.record}\n{output}".rstrip())
+            if accepted[key] is None:
                 continue
-            doctored = copy.deepcopy(document)
-            parent, _, last = pointer.rpartition("/")
-            holder = resolve(doctored, parent) if parent else doctored
-            holder[int(last) if isinstance(holder, list) else last.replace("~1", "/").replace("~0", "~")] = better
-            wrong = Path(tmp) / f"{claim.id}-better" / path.name
-            wrong.parent.mkdir()
-            wrong.write_text(json.dumps(doctored), encoding="utf-8")
-            code, _ = run(script, str(wrong))
-            if code == 0:
+            if not _says(accepted[key], claim.in_words()):
                 errors.append(
-                    f"{where}: {claim.verify} accepts {claim.record} with {better!r} at {pointer}, one "
-                    "better than recorded, so it does not check this claim"
+                    f"{where}: {claim.verify} accepts {claim.record} but does not print "
+                    f"{claim.in_words()!r}, so nothing shows that this is what it checked"
                 )
+                continue
+            name = "value" if "value" in claim.bind else "statement"
+            if claim.no_probe or name not in claim.bind or claim.kind in WORDED:
+                continue
+            pointer, _ = _split(claim.bind[name])
+            for up in {"upper": (False,), "lower": (True,), "exact": (True, False)}[claim.kind]:
+                try:
+                    document = json.loads(path.read_text(encoding="utf-8"))
+                    better = _better(claim, resolve(document, pointer), name == "statement", up)
+                except (KeyError, ValueError, TypeError, AttributeError, ArithmeticError):
+                    break  # reported by check_problem
+                doctored = json.dumps(_replaced(document, pointer, better)).encode()
+                code, output = try_copy(claim, f"{claim.id}-{'up' if up else 'down'}", doctored)
+                shown = f"{claim.record} with {better!r} at {pointer}"
+                if code == 0:
+                    errors.append(f"{where}: {claim.verify} accepts {shown}, so it does not check this claim")
+                elif code < 0 or "Traceback (most recent call last)" in output:
+                    errors.append(f"{where}: {claim.verify} crashes or times out on {shown} instead of rejecting it")
     return errors
 
 
 # Novelty --------------------------------------------------------------------------------
+
+
+def _text(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _is_date(value: object) -> bool:
+    return isinstance(value, dt.date) and not isinstance(value, dt.datetime)
 
 
 def _entries_errors(record: dict, key: str, field_name: str, required: tuple[str, ...], text_keys: tuple[str, ...]) -> list[str]:
@@ -436,17 +543,17 @@ def _entries_errors(record: dict, key: str, field_name: str, required: tuple[str
     errors, seen = [], set()
     for row in rows:
         name = row.get(field_name)
-        if name not in required:
+        if not isinstance(name, str) or name not in required:
             errors.append(f"unknown {field_name} {name!r} (one of {', '.join(required)})")
             continue
         extra = sorted(set(row) - {field_name, "not_applicable", "reaches", *text_keys})
         if extra:
             errors.append(f"{name}: unknown keys {', '.join(extra)}")
         if "not_applicable" in row:
-            if not str(row["not_applicable"]).strip() or any(k in row for k in text_keys):
+            if not _text(row["not_applicable"]) or any(k in row for k in (*text_keys, "reaches")):
                 errors.append(f"{name}: not_applicable needs a reason and stands alone")
         else:
-            errors += [f"{name}: missing `{k}`" for k in text_keys if not str(row.get(k, "")).strip()]
+            errors += [f"{name}: missing `{k}`" for k in text_keys if not _text(row.get(k))]
             if key == "construction" and row.get("reaches") not in ("yes", "no"):
                 errors.append(f"{name}: `reaches` must say yes or no: does it reach the claimed value?")
         seen.add(name)
@@ -464,8 +571,8 @@ def record_errors(record: object) -> list[str]:
         f"unknown key `{k}`"
         for k in sorted(set(record) - {"claim", "date", "account", "model", "search", "construction"})
     ]
-    errors += [f"missing `{k}`" for k in ("claim", "account", "model") if not str(record.get(k, "")).strip()]
-    if not isinstance(record.get("date"), dt.date):
+    errors += [f"missing `{k}`" for k in ("claim", "account", "model") if not _text(record.get(k))]
+    if not _is_date(record.get("date")):
         errors.append("`date` must be a TOML date")
     elif record["date"] > dt.date.today():
         errors.append("`date` is in the future")
@@ -479,34 +586,51 @@ def _reaching(record: dict) -> list[str]:
 
 
 def load_records(path: Path) -> list[dict]:
+    """The complete novelty records in a file; anything less raises ClaimsError."""
     if not path.is_file():
         return []
-    data = _toml(path.read_text(encoding="utf-8"), path.name)
+    data = _toml(path, path.name)
     if set(data) - {"record"} or not isinstance(data.get("record", []), list):
         raise ClaimsError(f"{path.name} must hold [[record]] tables and nothing else")
+    errors = []
+    for record in data.get("record", []):
+        label = record.get("claim") if isinstance(record, dict) else None
+        errors += [f"{path.name} {label}: {e}" for e in record_errors(record)]
+    if errors:
+        raise ClaimsError("\n".join(errors))
     return data.get("record", [])
+
+
+def _beats(claim: Claim) -> bool:
+    """Whether the value improves on `previous_best`, which has the same form as the value."""
+    if not claim.previous_best or claim.kind in VALUELESS:
+        return True
+    value, before = Fraction(claim.value), Fraction(claim.previous_best)
+    return value < before if claim.kind == "upper" else value != before if claim.kind == "exact" else value > before
 
 
 def _novelty_errors(root: Path, problem: Problem, claims: list[Claim]) -> list[str]:
     try:
         records = load_records(problem.path / NOVELTY)
     except ClaimsError as exc:
-        return [str(exc)]
-    errors = []
+        return str(exc).splitlines()
     ids = {c.id for c in claims}
-    for record in records:
-        label = record.get("claim") if isinstance(record, dict) else None
-        if label not in ids:
-            errors.append(f"{NOVELTY} has a record for {label!r}, which is not a claim in {CLAIMS}")
-        errors += [f"{NOVELTY} {label}: {e}" for e in record_errors(record)]
-    if errors:
-        return errors
+    errors = [
+        f"{NOVELTY} has a record for {r['claim']!r}, which is not a claim in {CLAIMS}"
+        for r in records
+        if r["claim"] not in ids
+    ]
     for claim in claims:
         if claim.novelty == "none":
             continue
         own = [r for r in records if r["claim"] == claim.id]
         if not own:
             errors.append(f"claim {claim.id} is {claim.novelty!r} and needs a record in {NOVELTY}")
+        if not _beats(claim):
+            errors.append(
+                f"claim {claim.id} does not improve on its previous_best {claim.previous_best}, so its "
+                "novelty must be 'none'"
+            )
         for record in own:
             if kinds := _reaching(record):
                 errors.append(
@@ -548,14 +672,14 @@ def _receipt_errors(root: Path, problem: Problem, claim: Claim, own: list[dict])
     if not (root / where).is_file():
         return [f"novelty 'new-reviewed' needs the receipt {where}"]
     try:
-        data = _toml((root / where).read_text(encoding="utf-8"), where)
+        data = _toml(root / where, where)
     except ClaimsError as exc:
         return [str(exc)]
     errors = [f"{where}: unknown key `{k}`" for k in sorted(set(data) - set(_RECEIPT))]
     errors += [
         f"{where}: `{k}` must be a non-empty {kind.__name__}"
         for k, kind in _RECEIPT.items()
-        if not isinstance(data.get(k), kind) or data[k] == ""
+        if not (_is_date(data.get(k)) if kind is dt.date else _text(data.get(k)))
     ]
     if errors:
         return errors
@@ -571,21 +695,30 @@ def _receipt_errors(root: Path, problem: Problem, claim: Claim, own: list[dict])
         errors.append(f"{where}: the reviewer must not be the author")
     if _same_name(data["reviewer_model"], data["author_model"]) and not _same_name(data["reviewer_model"], receipts.HUMAN):
         errors.append(f"{where}: a different model (or a person) must redo the search")
-    if not any(_same_name(r["account"], data["author_account"]) for r in own):
-        errors.append(f"{where}: {NOVELTY} has no record by the author account {data['author_account']!r}")
+    if not any(_by(r, data, "author") for r in own):
+        errors.append(
+            f"{where}: {NOVELTY} has no record by the author, account {data['author_account']!r} on "
+            f"{data['author_model']!r}"
+        )
+    if any(_same_name(r["account"], data["reviewer_account"]) for r in own):
+        errors.append(f"{where}: the reviewer wrote a record in {NOVELTY}, so their search was not blind")
 
     blind = root / data["blind_record"]
     if not blind.resolve().is_relative_to((root / "reviews" / problem.slug).resolve()) or not blind.is_file():
         return [*errors, f"{where}: blind_record must be a file in reviews/{problem.slug}/"]
     try:
-        redone = [r for r in load_records(blind) if isinstance(r, dict) and r.get("claim") == claim.id]
+        redone = [r for r in load_records(blind) if r["claim"] == claim.id]
     except ClaimsError as exc:
-        return [*errors, str(exc)]
+        return [*errors, *str(exc).splitlines()]
     if len(redone) != 1:
         return [*errors, f"{data['blind_record']} must hold exactly one record for {claim.id}"]
-    errors += [f"{data['blind_record']}: {e}" for e in record_errors(redone[0])]
-    if not _same_name(str(redone[0].get("account", "")), data["reviewer_account"]):
-        errors.append(f"{data['blind_record']} is not by the reviewer account {data['reviewer_account']!r}")
+    if not _by(redone[0], data, "reviewer"):
+        errors.append(
+            f"{data['blind_record']} is not by the reviewer, account {data['reviewer_account']!r} on "
+            f"{data['reviewer_model']!r}"
+        )
+    if data["date"] < redone[0]["date"]:
+        errors.append(f"{where} is dated before the reviewer's own search")
     if kinds := _reaching(redone[0]):
         errors.append(f"{data['blind_record']}: {', '.join(kinds)} reaches the value, so the claim is not new")
 
@@ -594,12 +727,33 @@ def _receipt_errors(root: Path, problem: Problem, claim: Claim, own: list[dict])
             errors.append(f"{where}: `{key}` must be a full 40-character commit hash")
         elif receipts._git(root, "merge-base", "--is-ancestor", data[key], "HEAD").returncode != 0:
             errors.append(f"{where}: {key} {data[key][:12]} is not in this branch's history")
-    if not errors:
-        shown = receipts._git(root, "show", f"{data['blind_commit']}:{data['blind_record']}")
-        if shown.returncode != 0 or shown.stdout != blind.read_text(encoding="utf-8"):
-            errors.append(f"{data['blind_record']} is not as the reviewer committed it in {data['blind_commit'][:12]}")
-        elif receipts._git(root, "cat-file", "-e", f"{data['blind_commit']}:{where}").returncode == 0:
-            errors.append(f"{where}: the blind record must be committed before the receipt")
+    return errors or _history_errors(root, problem, claim, data, where)
+
+
+def _by(record: dict, data: dict, role: str) -> bool:
+    return _same_name(record["account"], data[f"{role}_account"]) and _same_name(record["model"], data[f"{role}_model"])
+
+
+def _history_errors(root: Path, problem: Problem, claim: Claim, data: dict, where: str) -> list[str]:
+    """What git can show: the reviewed commit holds this claim, and the reviewer's record was
+    written once, in `blind_commit`, before any receipt existed."""
+    blind, since = data["blind_record"], data["blind_commit"]
+    errors = []
+    shown = receipts._git(root, "show", f"{data['commit']}:problems/{problem.slug}/{CLAIMS}")
+    try:
+        reviewed = parse(shown.stdout.encode()) if shown.returncode == 0 else []
+    except ClaimsError:
+        reviewed = []
+    if claim.sha256() not in {c.sha256() for c in reviewed}:
+        errors.append(f"{where}: commit {data['commit'][:12]} does not hold this claim")
+    touched = receipts._git(root, "log", "--format=%H", "HEAD", "--", blind).stdout.split()
+    if touched != [since] or receipts._git(root, "diff", "--quiet", since, "--", blind).returncode != 0:
+        errors.append(
+            f"{blind} must be as it was first committed, in {since[:12]}, and never changed; "
+            "a record written again needs a new file name"
+        )
+    if receipts._git(root, "log", "--format=%H", since, "--", where).stdout.strip():
+        errors.append(f"{where}: the blind record must be committed before the receipt")
     return errors
 
 
@@ -611,9 +765,9 @@ def stale(root: Path, problems: list[Problem], days: int, today: dt.date) -> lis
             if claim.novelty == "none":
                 continue
             records = load_records(problem.path / NOVELTY)
-            for blind in sorted((root / "reviews" / problem.slug).glob("novelty-*-blind.toml")):
+            for blind in sorted((root / "reviews" / problem.slug).glob("novelty-*-blind*.toml")):
                 records = records + load_records(blind)
-            dates = [r["date"] for r in records if r.get("claim") == claim.id and isinstance(r.get("date"), dt.date)]
+            dates = [r["date"] for r in records if r["claim"] == claim.id]
             if not dates:
                 lines.append(f"{problem.slug} {claim.id}: no novelty search on record")
             elif (age := (today - max(dates)).days) > days:
@@ -623,10 +777,12 @@ def stale(root: Path, problems: list[Problem], days: int, today: dt.date) -> lis
 
 def novelty_label(problem: Problem) -> str:
     """The README cell: the highest level any claim has."""
+    if problem.claims == PENDING_NEW:
+        return "called new, not reviewed"
     try:
         claims = load(problem)
     except ClaimsError:
         return "claim file unreadable"
     if not claims:
-        return "no claim file yet" if problem.status in ("partial", "proved", "disproved") else "none"
+        return "no claim file yet" if problem.claims == PENDING else "none"
     return LEVEL_LABEL[max((c.novelty for c in claims), key=LEVELS.index)]

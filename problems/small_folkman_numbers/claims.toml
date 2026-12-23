@@ -3,7 +3,6 @@
 
 [[claim]]
 id = "fv33_c4_upper"
-statement = "Fv(3,3;C4) <= 63"
 quantity = "Fv(3,3;H)"
 parameters = { H = "C4" }
 kind = "upper"
@@ -19,7 +18,6 @@ previous_best_source = "Hassan, Radziszowski, Van Overberghe, arXiv:2605.16542, 
 
 [[claim]]
 id = "fv33_j4_upper"
-statement = "Fv(3,3;J4) <= 45"
 quantity = "Fv(3,3;H)"
 parameters = { H = "J4" }
 kind = "upper"
