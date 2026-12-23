@@ -67,6 +67,17 @@ independent reproduction, not new. Unrefereed; its PDF was not read here.
   lists the three extremal families at l = 7 is not known here. The count in RESULT.md is at
   least an independent check and may be a reproduction.
 
+### Literature recheck 2026-12-22 (review by account D)
+
+Correia's paper was read in its public LaTeX source (github.com/Toolbloxindex/solved-problems,
+`research/abpng-list-dp-bipartite-coloring/paper.tex`, commit 5d2cfbc of 2026-12-16; the Zenodo
+page of v2.0, doi:10.5281/zenodo.25260769, shows 16 Dec 2026, and its PDF download was refused
+from the reviewer's network). Theorem A: t_2(n) = n^n - 2(n-1)^n + (n-2)^n + n(n-2)^(n-2) for
+every n >= 6. Theorem B: for n >= 6 exactly three left families attain it, up to isomorphism: n
+disjoint blocks with two disjoint transversals, and the same with the representative of one
+block replaced by a fresh colour in one or in both transversals. These are the three families
+found here, so the classification is a reproduction as well. Correia's proof was not checked.
+
 ## Target screen
 
 - **Why this target:** the next case of a fresh, named conjecture, and the next threshold of

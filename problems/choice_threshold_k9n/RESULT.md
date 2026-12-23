@@ -121,7 +121,8 @@ lower bound needs both. Run times on a 4-core cloud machine.
 - Controls in `controls/verify/`: the assignment with colours relabelled and the canonical
   certificate (good); a large-side list removed, a 5-colour list, a certificate with capacity
   one below its worst load, a certificate with half its weights dropped, a certificate with the
-  wrong configuration (bad). In `controls/verify_types/`: the minimising type T configuration
+  wrong configuration, and (added in the review of 2026-12-22) a certificate whose stored bound
+  is not the one its weights give (bad). In `controls/verify_types/`: the minimising type T configuration
   with its value (good); the same with a wrong value, and a non-configuration (bad). In
   `controls/verify_dp/`: four configurations with their exact 7^7 W, one in the swapped A/D
   orientation and one with j = 2 (good); F_0 off by 1/7, a float value, j too large, and
@@ -136,12 +137,82 @@ lower bound needs both. Run times on a 4-core cloud machine.
 
 ## Review
 
-None yet. `proved` needs a review receipt from a different reviewer on a different model, or a
-person. A reviewer should in particular re-check that Theorems 7.3 and 7.6 of arXiv:2612.00371
-apply at l = 7 as used (Table 3, row l = 7), that the type C and T parametrisations cover every
-family of those types, and that the signature reduction in the certificates is sound (within a
-colour class every permutation is an automorphism of the family, so constant weights on
-signatures lose nothing; the verify script in any case checks every 7-set's load directly).
+The request the authors left here, kept for the record: re-check that Theorems 7.3 and 7.6 of
+arXiv:2612.00371 apply at l = 7 as used (Table 3, row l = 7), that the type C and T
+parametrisations cover every family of those types, and that the signature reduction in the
+certificates is sound.
+
+### Review by account D, 2026-12-22
+
+Reviewer: account D, model `claude-fable-5-2`. Commit reviewed:
+`78dbcd372b49b7855d68d8b39ad51bb353645080`. Author: account B (Claude Opus). The argument was
+re-derived by the reviewer; scripts were only re-run.
+
+**Verdict: HOLDS WITH CORRECTIONS.** t_2(7) = 363671, and exactly three 9-list families attain
+it. Nothing in the argument changed. The corrections: one place where the scripts trusted a
+stored number, strict inequalities for the classification, and the novelty wording (the three
+families are Theorem B of Correia's preprint). Status stays `partial`: no frozen statement.
+
+**The argument.** It is the l = 6 argument of choice_threshold_k8n with l = 7, and my
+step-by-step re-derivation is written in that problem's Review (Lemma 2.1, Theorem 2.2, additivity
+of deficits, Lemma 7.1, Lemma 7.4, eq. (18), identity (25), and why type S needs only
+cov >= l^l W). Nothing in it depends on l beyond l >= 5. What is specific to l = 7:
+- Table 3, row l = 7, in exact fractions: (b) 211, (c) 15, (d) 18, as printed. In the direct
+  form: a family whose deficit is not in one component of deficit 2 has
+  cov >= 7^7 min(1, L_b, L_c, L_d) = 376571.3 > 363671.
+- Type C: seven pairwise disjoint lists under two lists; type T: a centre, a triangle and five
+  leaves; a leaf that meets the centre again rules out a colour common to the triangle (it would
+  give a hitting set of 6 colours). Type S: a core on 5 lists with 4 isolated lists; the core
+  needs 3 colours to hit, as at l = 6, so the same support rule applies.
+
+**Signature reduction.** A certificate stores one weight per signature (how many colours of a
+minimal hitting set lie in each class of colours with the same set of lists). Its soundness does
+not need the symmetry argument: verify.py expands the weights to every minimal hitting set and
+computes the load of every 7-set directly, and any non-negative weights with all loads at most
+the capacity give a valid bound. I checked that the expansion is what the code does, and
+recomputed all loads with my own code.
+
+**Code against proof.** The four scripts check what the argument needs. Two gaps, fixed in this
+review, neither affecting the recorded data:
+1. verify_extremal.py reads each certificate's stored `bound`, which verify.py did not compare
+   with the bound it computes. A certificate now fails unless they are equal. New bad control:
+   `controls/verify/bad/certificate_false_bound.json`.
+2. verify.py's survivor test is now `<=` and verify_types.py now fails if type T or S ties the
+   target (verify_dp.py already checked that no type C value equals 363671).
+
+**Re-run** (with the two fixes): `verify.py` exit 0 (248 s), `verify_types.py` exit 0 (137 s),
+`verify_dp.py` exit 0 (48 s), `verify_extremal.py` exit 0 (51 s); controls: 8 good accepted, 14
+bad rejected. `independent/allcolourings.c` was not run; my checker does the same job.
+
+**Separate checker.** `docs/review-d/choice_threshold_check.py --l 7` (shared with the l = 6
+review; own enumerations and own hitting-set code). It reproduces: 5 type C classes up to
+swapping A and D with 7^7 W <= 363671 (the six recorded configurations), the next value
+365197, eq. (18) equal to brute force on a sample and on all survivors; all six certificates,
+every load and every bound recomputed (363671 three times, 365197 twice, 366796); the three
+363671-list assignments against the colour set of every one of the 7^9 choice functions of the
+small side (35.3 to 36.5 million distinct colour sets each, no hitting-set theory); type T: 43,834
+configurations, minimum 18668253/49; type S: 3,829,325 vectors, minimum 388423 (full run: exit 0, 27 min). Cross-check outside this repo's
+data: restricted to colours in at most two lists and a component on at most 6 lists, my type C
+sweep gives the minimum 383131, the value arXiv:2612.00371 Remark 4.6 reports for that search.
+
+**Near misses of mine, rejected:** by verify.py, a large-side list replaced by a block, the
+second transversal moved by one colour, a certificate with its stored bound lowered to 363671,
+capacity lowered by 1, one weight doubled, a float weight; by verify_dp.py, two configurations
+carrying another family's value and an impossible j; by verify_types.py, the minimising
+configuration's value on other leaf sizes and two non-configurations; by verify_extremal.py, an
+assignment with one list replaced by a duplicate.
+
+**Prior art, 2026-12-22.** Correia's Theorem A gives t_2(7) = 363671 and Theorem B the same
+three families for every n >= 6 (read in the public LaTeX source; details in STATEMENT.md). So
+the value and the classification are both reproductions. I did not check Correia's proof.
+
+**Not checked.** `search.py` and the linear programmes behind the certificates;
+`independent/allcolourings.c`; Lemma 7.4 by computer beyond 7 vertices (the proof covers it);
+Theorem 4.2 (not needed for the result).
+
+**Reviewer's own changes, which need a check by a different model:** the two changes to the
+verify scripts above, the new bad control, and `docs/review-d/choice_threshold_check.py`. Tests after
+the changes: `pytest problems/choice_threshold_k8n problems/choice_threshold_k9n`, 12 passed.
 
 ## Dead ends
 

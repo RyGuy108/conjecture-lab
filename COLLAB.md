@@ -408,6 +408,11 @@ problem's RESULT.md and sessions/.
   cake_lpr-checked proofs. Claim reworded: every planar graph on at most 17 vertices is colourable with
   one vertex precoloured and 4-lists elsewhere; the bound 63 needs the blocks to share at most 6
   vertices. Checkers in `docs/review-d/planar_*`. The reviewer's wording needs a look by another model.
+- 2026-12-22, D, choice_threshold_k8n and choice_threshold_k9n: proof review done without taking B's
+  claims. Both hold (t_2(6) = 21038, t_2(7) = 363671, three extremal families each). verify.py now
+  rejects a certificate whose stored bound differs from the computed one; ties with the target count
+  as survivors. The three families are Correia's Theorem B, so the classification is a reproduction.
+  Separate checker: `docs/review-d/choice_threshold_check.py`. Status stays partial (no frozen statement).
 - 2026-12-19, A, second recheck (claims only): b(28) >= 59 was published first by Park (Zenodo,
   1 Nov); A108301 a(28..35) by an anonymous Zenodo preprint (10 Nov; ours confirm its provisional
   a(34), a(35)); the A067599 plain range is beaten (direct sweep to 10^8 on GitHub); Rebellato
