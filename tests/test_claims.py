@@ -20,10 +20,10 @@ from pathlib import Path
 path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("result.json")
 data = json.loads(path.read_text())
 ok = len(data["word"]) == data["n"] and data["k"] == 3
-print(f"W({data['k']}) >= {data['n'] + 1}" if ok else "rejected")
+print(f"CLAIM: W({data['k']}) >= {data['n'] + 1}" if ok else "rejected")
 sys.exit(0 if ok else 1)
 """
-CARELESS = "print('W(3) >= 9')\n"
+CARELESS = "print('CLAIM: W(3) >= 9')\n"
 RECORD = {"n": 8, "k": 3, "word": "01100110"}
 BASE = {
     "id": "w_lower",
@@ -37,7 +37,7 @@ BASE = {
     "record": "result.json",
     "bind": {"value": {"at": "/n", "plus": 1}, "k": "/k"},
     "novelty": "none",
-    "previous_best": "8",
+    "previous_best": "> 7",
     "previous_best_source": "Someone 1970 (opened 2026-12-23)",
 }
 
@@ -61,6 +61,8 @@ def table(name: str, entry: dict) -> str:
 
 
 def entry(**changes: object) -> dict:
+    if changes.get("kind") == "upper":
+        changes.setdefault("previous_best", "<= 10")
     return {k: v for k, v in {**BASE, **changes}.items() if v is not None}
 
 
@@ -104,6 +106,8 @@ def test_a_claim_of_something_new_is_marked_until_there_is_a_claim_file(repo: Pa
     assert errors(repo, claim=text, claims="pending-new") == ""
     assert errors(repo, claims="pending-new") == ""  # the stronger mark is always allowed
     assert "drop `claims`" in errors(repo, status="open", claim="", claims="pending")
+    assert "says 'new'" in errors(repo, title="Demo: new bounds", claims="pending")
+    assert errors(repo, status="withdrawn", claim="Withdrawn: the new bound was known") == ""
 
 
 def test_a_claim_file_or_the_pending_mark_is_required_once_something_is_claimed(repo: Path) -> None:
@@ -131,14 +135,20 @@ def test_a_claim_file_or_the_pending_mark_is_required_once_something_is_claimed(
         ({"kind": "nonexistence", "statement": "none", "quantity": None, "value": ""}, "one witness does not show"),
         ({"kind": "existence", "quantity": None, "value": ""}, "needs `statement`"),
         ({"value": "1" * 5000}, "`value` must be an integer"),
-        ({"record": "a\u0001.json"}, "must be a path inside"),
+        ({"record": "a\u0001.json"}, "must be a plain path inside"),
+        ({"record": "./result.json"}, "must be a plain path inside"),
+        ({"parameters": {"value": 3}, "quantity": "W(value)"}, "may not be called `value`"),
+        ({"previous_best": "8"}, "a relation and a value"),
+        ({"previous_best": "<= 8"}, "bounds the other side"),
+        ({"check": "off-ci", "verify": None, "bind": {"value": {"at": "/n", "plus": 1}}}, "must also name k"),
+        ({"bind": {"value": "/n/" + "1" * 5000}}, "nothing at"),
         ({"method": "lean"}, "leave out bind, record, verify"),
         ({"id": 7}, "`id` must be str"),
         ({"bind": {"value": "/m"}}, "nothing at /m"),
         ({"bind": {"value": "n"}}, "must be a JSON pointer"),
         ({"bind": {"value": "/n", "r": "/k"}}, "names neither `value`, `statement` nor a parameter"),
         ({"record": "other.json"}, "is not a file in the problem folder"),
-        ({"record": "../../status.toml"}, "must be a path inside"),
+        ({"record": "../../status.toml"}, "must be a plain path inside"),
         ({"record": None}, "needs `record`"),
         ({"verify": "other.py"}, "is not listed under `verify`"),
         ({"verify": None}, "needs `verify`"),
@@ -173,7 +183,7 @@ def test_ids_are_unique_and_the_file_holds_only_claims(repo: Path) -> None:
     problem = make(repo, entry())
     (problem.path / "claims.toml").write_text("x = 1\n")
     assert "[[claim]] tables and nothing else" in "\n".join(records.check_problem(repo, problem))
-    for text in (b"[[claim]\n", b"\xff", b"x = " + b"1" * 5000):
+    for text in (b"[[claim]\n", b"\xff", b"x = " + b"1" * 5000, b"x = " + b"[" * 100000):
         (problem.path / "claims.toml").write_bytes(text)
         assert "not valid TOML" in "\n".join(records.check_problem(repo, problem))
 
@@ -253,14 +263,29 @@ def test_the_script_must_print_what_the_claim_says(repo: Path, changes: dict) ->
     assert len(found) == 1 and "does not print" in found[0]
 
 
-def test_a_longer_number_is_not_the_statement() -> None:
-    assert claims._says("ok: W(3) >= 9.", "W(3) >= 9") and claims._says("W(3) >= 9 (checked)", "W(3) >= 9")
-    assert not any(claims._says(f"{x}", "W(3) >= 9") for x in ("W(3) >= 90", "W(3) >= 9/2", "W(3) >= 9.5", "VW(3) >= 9"))
+def test_only_the_whole_claim_line_counts() -> None:
+    assert claims._says("ok\nCLAIM: W(3) >= 9\nCLAIM: W(4) >= 5\n", "W(3) >= 9")
+    for line in ("W(3) >= 9", "NOT SHOWN: W(3) >= 9", "CLAIM: W(3) >= 90", "CLAIM: W(3) >= 9 - 2",
+                 "CLAIM: assuming GRH, W(3) >= 9", "no CLAIM: W(3) >= 9", "CLAIM: 2*W(3) >= 9"):
+        assert not claims._says(line, "W(3) >= 9")
+
+
+def test_the_copy_of_a_record_stands_beside_the_files_it_stood_beside(repo: Path) -> None:
+    script = VERIFY.replace("ok = len", "assert path.with_name('other.txt').read_text() == 'x'\nok = len")
+    problem = make(repo, entry(), verify=script)
+    (problem.path / "other.txt").write_text("x")
+    assert run(repo, problem) == []
+
+
+def test_a_record_may_not_stand_under_a_second_name(repo: Path) -> None:
+    problem = make(repo, entry(record="link.json"))
+    (problem.path / "link.json").symlink_to(problem.path / "result.json")
+    assert "is not a file in the problem folder" in "\n".join(claims.check_problem(repo, problem))
 
 
 def test_an_existence_claim_or_one_with_no_probe_still_runs_its_script_on_its_record(repo: Path) -> None:
     there = entry(kind="existence", value="", quantity=None, parameters=None, bind=None, statement="An odd one exists")
-    assert "does not print 'An odd one exists'" in run(repo, make(repo, there))[0]
+    assert "does not print the line 'CLAIM: An odd one exists'" in run(repo, make(repo, there))[0]
     problem = make(repo, entry(record="x.json", value="1000001", no_probe="slow"))
     (problem.path / "x.json").write_text(json.dumps({"n": 10**6, "k": 3}))
     assert records.check_problem(repo, problem) == []
@@ -271,7 +296,7 @@ def test_a_crash_or_a_timeout_is_not_a_rejection(repo: Path, monkeypatch) -> Non
     crash = VERIFY.replace("ok = len", '{8: 1}[data["n"]]\nok = len')
     assert "crashes or times out" in run(repo, make(repo, entry(), verify=crash))[0]
     problem = make(repo, entry())
-    ran = iter([(0, "W(3) >= 9"), (-1, "timed out after 600s")])
+    ran = iter([(0, "CLAIM: W(3) >= 9"), (-1, "timed out after 600s")])
     assert "crashes or times out" in claims.probe(repo, problem, lambda script, path: next(ran))[0]
 
 
@@ -282,12 +307,33 @@ def test_an_exact_value_is_tried_both_ways_and_a_range_not_at_all(repo: Path) ->
     assert ["with 9 at" in found[0], "with 7 at" in found[1]] == [True, True]
     upto = entry(kind="range", method="exhaustive", quantity=None, parameters=None, value="8",
                  statement="it holds for all m <= 8", bind={"value": "/n"})
-    assert run(repo, make(repo, upto, verify="print('it holds for all m <= 8')\n")) == []
+    assert run(repo, make(repo, upto, verify="print('CLAIM: it holds for all m <= 8')\n")) == []
 
 
-def test_a_fraction_is_moved_by_a_small_step() -> None:
-    claim = claims.parse(table("claim", entry(kind="upper", value="1/3")).encode())[0]
-    assert claims._better(claim, "1/3", False, False) == str(claims.Fraction(1, 3) - claims.Fraction(1, 3000))
+def test_a_fraction_is_moved_by_one_in_its_last_place(repo: Path) -> None:
+    claim = claims.parse(table("claim", entry(value="17680/10000")).encode())[0]
+    assert claims._better(claim, "17680/10000", False, True) == "17681/10000"
+    # a bound rounded down from sqrt(25/8) is a correct claim, and its script must be able to pass
+    script = """\
+import json, sys
+from fractions import Fraction
+from pathlib import Path
+path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("result.json")
+c = json.loads(path.read_text())["c"]
+if Fraction(c) ** 2 > Fraction(25, 8):
+    sys.exit(1)
+print(f"CLAIM: C >= {c}")
+"""
+    rounded = entry(quantity="C", parameters=None, value="17677/10000", bind={"value": "/c"}, previous_best="")
+    problem = make(repo, rounded, verify=script)
+    (problem.path / "result.json").write_text(json.dumps({"c": "17677/10000"}))
+    assert records.check_problem(repo, problem) == [] and run(repo, problem) == []
+
+
+@pytest.mark.parametrize("method", ["exhaustive", "lrat", "witness"])
+def test_an_exact_value_from_two_bounds_takes_any_method(method: str) -> None:
+    exact = entry(kind="exact", method=method, check="off-ci", record=None, bind=None, verify=None)
+    assert claims.parse(table("claim", {**exact, "from": ["a", "b"]}).encode())[0].parts == ("a", "b")
 
 
 def test_probe_moves_an_upper_bound_down(repo: Path) -> None:
@@ -326,13 +372,35 @@ def test_check_runs_the_probe(repo: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    ("kind", "best", "ok"),
-    [("lower", "8", True), ("lower", "9", False), ("lower", "1000", False), ("upper", "8", False),
-     ("upper", "10", True), ("lower", "", True)],
+    ("changes", "best", "ok"),
+    [
+        ({}, "", True),
+        ({}, "> 7", True),
+        ({}, ">= 8", True),
+        ({}, "> 8", False),  # for whole numbers, the same as >= 9
+        ({}, ">= 9", False),
+        ({}, ">= 1000", False),
+        ({}, "= 9", False),
+        ({"strict": True}, ">= 9", True),
+        ({"strict": True}, "> 9", False),
+        ({"value": "9/1"}, "> 8/1", True),  # a real quantity
+        ({"value": "9/1"}, "> 9/1", False),
+        ({"value": "9/1", "strict": True}, ">= 9/1", True),
+        ({"kind": "upper"}, "<= 10", True),
+        ({"kind": "upper"}, "< 10", False),
+        ({"kind": "upper"}, "<= 9", False),
+        ({"kind": "exact", "method": "exhaustive"}, ">= 9", True),  # the bound was known, the value not
+        ({"kind": "exact", "method": "exhaustive"}, "= 9", False),
+    ],
 )
-def test_a_value_that_does_not_beat_the_previous_best_is_not_new(repo: Path, kind: str, best: str, ok: bool) -> None:
-    found = errors(repo, entry(kind=kind, novelty="candidate", previous_best=best), novelty=novelty_record())
-    assert ("does not improve on its previous_best" not in found) is ok
+def test_a_claim_above_none_says_more_than_the_previous_best(changes: dict, best: str, ok: bool) -> None:
+    claim = claims.parse(table("claim", entry(previous_best=best, **changes)).encode())[0]
+    assert claims._beats(claim) is ok
+
+
+def test_a_claim_that_does_not_beat_the_previous_best_is_not_new(repo: Path) -> None:
+    found = errors(repo, entry(novelty="candidate", previous_best=">= 9"), novelty=novelty_record())
+    assert "does not improve on its previous_best" in found
 
 
 def novelty_record(claim: str = "w_lower", account: str = "D", model: str = "model-a", date: dt.date = TODAY, **rows) -> str:
@@ -469,7 +537,7 @@ def test_a_blind_review_by_another_account_and_model_makes_a_claim_new(reviewed)
         ({"reviewer_account": "D"}, "the reviewer must not be the author"),
         ({"reviewer_model": "Model A"}, "a different model"),
         ({"author_account": "B"}, "no record by the author"),
-        ({"blind_record": "problems/demo/novelty.toml"}, "must be a file in reviews/demo/"),
+        ({"blind_record": "problems/demo/novelty.toml"}, "must be a file (no link) in reviews/demo/"),
         ({"blind_record": None}, "`blind_record` must be a non-empty str"),
         ({"blind_commit": "0" * 40}, "not in this branch's history"),
         ({"commit": "abc"}, "full 40-character"),
@@ -506,7 +574,66 @@ def test_the_blind_record_must_be_complete_unchanged_and_committed_first(reviewe
     blind.write_text(text + "\n# rewritten after reading the author's record\n")
     git(repo, "commit", "-qam", "blind record rewritten")
     found = check(blind_commit=git(repo, "rev-parse", "HEAD"))
-    assert "committed before the receipt" in found and "never changed" in found
+    assert "committed before the first receipt" in found and "never changed" in found
+
+
+def test_a_rewrite_hidden_behind_a_merge_is_seen(reviewed) -> None:
+    repo, check = reviewed
+    trunk = git(repo, "branch", "--show-current")
+    check(verdict="not-new")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "receipt: not new")
+    git(repo, "checkout", "-qb", "side", "HEAD~2")
+    (repo / BLIND).parent.mkdir(parents=True, exist_ok=True)
+    (repo / BLIND).write_text(novelty_record(account="A", model="model-b", oeis={"query": "W", "found": "zero"}))
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "another blind record")
+    side = git(repo, "rev-parse", "HEAD")
+    git(repo, "merge", "-q", "-X", "ours", "-m", "merge", trunk)
+    found = check(blind_commit=side)
+    assert "never changed" in found and "before the first receipt" in found
+
+
+def test_a_changed_claim_can_be_reviewed_again_under_a_new_file_name(reviewed) -> None:
+    repo, check = reviewed
+    assert check() == ""
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "receipt")
+    claim = entry(novelty="new-reviewed", previous_best=">= 8")
+    (repo / "problems/demo/claims.toml").write_text(table("claim", claim))
+    assert "covers another version" in check()
+    again = "reviews/demo/novelty-w_lower-blind-2.toml"
+    (repo / again).write_text(novelty_record(account="A", model="model-b"))
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "claim changed, searched again")
+    head = git(repo, "rev-parse", "HEAD")
+    digest = claims.parse(table("claim", claim).encode())[0].sha256()
+    assert check(claim_sha256=digest, commit=head, blind_commit=head, blind_record=again) == ""
+
+
+def test_a_linked_blind_record_a_shallow_clone_and_an_edited_author_record_are_refused(reviewed, tmp_path) -> None:
+    repo, check = reviewed
+    link = repo / "reviews/demo/novelty-w_lower-blind-link.toml"
+    link.symlink_to(repo / BLIND)
+    assert "(no link)" in check(blind_record="reviews/demo/novelty-w_lower-blind-link.toml")
+    link.unlink()
+    mine = repo / "problems/demo/novelty.toml"
+    text = mine.read_text()
+    later = novelty_record(account="A", model="model-b", date=TODAY)
+    mine.write_text(text.replace('found = "nothing"', 'found = "Smith 2007 has it"', 1))
+    assert "is not the one in commit" in check()
+    mine.write_text(text + later)
+    assert "so their search was not blind" in check()
+    mine.write_text(text)
+    assert check() == ""
+    (repo / ".git/shallow").write_text(git(repo, "rev-parse", "HEAD") + "\n")
+    assert "needs the full git history" in check()
+
+
+def test_new_needs_a_check(reviewed) -> None:
+    repo, check = reviewed
+    (repo / "problems/demo/claims.toml").write_text(table("claim", entry(novelty="new-reviewed", check="unchecked")))
+    assert "is unchecked, so it cannot be new-reviewed" in check()
 
 
 def test_the_reviewed_commit_must_hold_the_claim_and_the_reviewer_not_the_authors_record(reviewed) -> None:

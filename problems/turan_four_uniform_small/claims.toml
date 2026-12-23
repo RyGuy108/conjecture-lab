@@ -15,7 +15,7 @@ verify = "verify.py"
 record = "result.json"
 bind = { statement = "/upper_bounds/0/claim", n = "/upper_bounds/0/n", k = "/upper_bounds/0/k", r = "/upper_bounds/0/r" }
 novelty = "none"
-previous_best = "108"
+previous_best = "<= 108"
 previous_best_source = "A. Sidorenko, arXiv:2009.12955v2, Section 6 (opened 2026-12-17)"
 
 [[claim]]

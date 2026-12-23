@@ -13,7 +13,7 @@ verify = "verify.py"
 record = "result.json"
 bind = { value = "/n", statement = "/claim", H = "/forbidden" }
 novelty = "none"
-previous_best = "63"
+previous_best = "<= 63"
 previous_best_source = "Hassan, Radziszowski, Van Overberghe, arXiv:2605.16542, graph G8 (opened 2026-12-13)"
 
 [[claim]]
@@ -28,5 +28,5 @@ verify = "verify.py"
 record = "controls/verify/good/j4_45_z15_three_blocks.json"
 bind = { value = "/n", statement = "/claim", H = "/forbidden" }
 novelty = "none"
-previous_best = "45"
+previous_best = "<= 45"
 previous_best_source = "Hassan, Radziszowski, Van Overberghe, arXiv:2605.16542, graph HoG 51236 (opened 2026-12-13)"

@@ -178,9 +178,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"verify.py: {path}: 2-colouring with no monochromatic triangle: {good}", file=sys.stderr)
         return 1
     print(
-        f"verify.py: {path}: OK: Fv(3,3;{forbidden}) <= {n}: {n} vertices, {forbidden}-free, {len(tris)} triangles, "
+        f"verify.py: {path}: OK: {n} vertices, {forbidden}-free, {len(tris)} triangles, "
         f"every 2-colouring has a monochromatic triangle ({nodes} search nodes)"
     )
+    print(f"CLAIM: Fv(3,3;{forbidden}) <= {n}")
     return 0
 
 

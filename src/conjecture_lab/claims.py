@@ -14,6 +14,7 @@ import datetime as dt
 import hashlib
 import json
 import re
+import subprocess
 import tempfile
 import tomllib
 from collections.abc import Callable
@@ -86,6 +87,7 @@ _OPTIONAL: dict[str, type] = {
 }
 _ID_RE = re.compile(r"[a-z][a-z0-9_]*")
 _VALUE_RE = re.compile(r"-?(?:0|[1-9][0-9]{0,999})(?:/[1-9][0-9]{0,999})?")
+_BEST_RE = re.compile(rf"(<=|<|>=|>|=) ({_VALUE_RE.pattern})")  # "> 1048"
 _RECORD_RE = re.compile(r"[\w.-]+(?:/[\w.-]+)*")
 _COMMIT_RE = re.compile(r"[0-9a-f]{40}")
 # Words that say a result is new, unless a negation stands within the four words before them in
@@ -161,7 +163,7 @@ def _is_int(value: object) -> bool:
 def _toml(source: Path | bytes, where: str) -> dict:
     try:
         return tomllib.loads((source if isinstance(source, bytes) else source.read_bytes()).decode("utf-8"))
-    except ValueError as exc:  # not UTF-8, not TOML, or an integer too long to read
+    except (ValueError, RecursionError) as exc:  # not UTF-8, not TOML, or too long or deep to read
         raise ClaimsError(f"{where} is not valid TOML: {exc}") from exc
 
 
@@ -218,8 +220,11 @@ def _entry_errors(raw: object) -> list[str]:
             errors.append(f"kind {raw['kind']!r} has no value; leave `value` empty")
     elif not _VALUE_RE.fullmatch(raw["value"]):
         errors.append('`value` must be an integer or a fraction written "a/b"')
-    if raw["previous_best"] and not _VALUE_RE.fullmatch(raw["previous_best"]):
-        errors.append('`previous_best` must be empty, an integer or a fraction written "a/b"')
+    best = _BEST_RE.fullmatch(raw["previous_best"])
+    if raw["previous_best"] and not best:
+        errors.append('`previous_best` must be empty or a relation and a value, such as "> 1048" or "= 9"')
+    if best and (wrong := {"upper": ">", "lower": "<"}.get(raw["kind"])) and best[1].startswith(wrong):
+        errors.append(f"`previous_best` {raw['previous_best']!r} bounds the other side")
     if raw["previous_best"] and not raw["previous_best_source"].strip():
         errors.append("`previous_best` needs `previous_best_source`: where it was read, and when")
     if raw.get("strict") and raw["kind"] not in ("upper", "lower"):
@@ -227,6 +232,8 @@ def _entry_errors(raw: object) -> list[str]:
     for name, value in raw.get("parameters", {}).items():
         if not (_is_int(value) or isinstance(value, str)):
             errors.append(f"parameter `{name}` must be an integer or a string")
+        elif name in ("value", "statement"):
+            errors.append(f"a parameter may not be called `{name}`")
         elif _instance(raw.get("quantity", ""), {name: "\0"}) == raw.get("quantity", ""):
             errors.append(f"parameter `{name}` does not occur in `quantity`")
     for name, spec in raw.get("bind", {}).items():
@@ -241,11 +248,13 @@ def _entry_errors(raw: object) -> list[str]:
         errors.append("`bind` uses one pointer twice; the value and each parameter need their own")
     if raw["method"] in UNBOUND and (used := [k for k in ("bind", "record", "verify", "no_probe") if k in raw]):
         errors.append(f"method {raw['method']!r} is not checked by a script, so leave out {', '.join(used)}")
-    if raw.get("record") and (not _RECORD_RE.fullmatch(raw["record"]) or ".." in raw["record"].split("/")):
-        errors.append("`record` must be a path inside the problem folder")
-    if raw["method"] == "witness" and raw["kind"] in ("exact", "nonexistence", "range"):
+    if raw.get("record") and (
+        not _RECORD_RE.fullmatch(raw["record"]) or {".", ".."} & set(raw["record"].split("/"))
+    ):
+        errors.append("`record` must be a plain path inside the problem folder")
+    if raw["method"] == "witness" and raw["kind"] in ("exact", "nonexistence", "range") and "from" not in raw:
         errors.append(f"one witness does not show a claim of kind {raw['kind']!r}")
-    if raw["method"] == "lrat" and raw["kind"] == "exact":
+    if raw["method"] == "lrat" and raw["kind"] == "exact" and "from" not in raw:
         errors.append("a refutation gives one bound; an exact value names both bounds in `from`")
     if not all(isinstance(part, str) for part in raw.get("from", [])):
         errors.append("`from` must list claim ids")
@@ -282,7 +291,7 @@ def resolve(document: object, pointer: str) -> object:
     node = document
     for raw in pointer.split("/")[1:]:
         token = raw.replace("~1", "/").replace("~0", "~")
-        if isinstance(node, list) and re.fullmatch(r"0|[1-9][0-9]*", token) and int(token) < len(node):
+        if isinstance(node, list) and re.fullmatch(r"0|[1-9][0-9]{0,17}", token) and int(token) < len(node):
             node = node[int(token)]
         elif isinstance(node, dict) and token in node:
             node = node[token]
@@ -307,8 +316,9 @@ def _same(recorded: object, plus: int, claimed: object) -> bool:
 
 def _record_path(problem: Problem, claim: Claim) -> Path | None:
     path = problem.path / claim.record
-    inside = claim.record and path.resolve().is_relative_to(problem.path.resolve())
-    return path if inside and path.is_file() else None
+    # a link would let one record stand under two names
+    plain = claim.record and path.resolve() == problem.path.resolve() / claim.record
+    return path if plain and path.is_file() else None
 
 
 def _binding_errors(problem: Problem, claim: Claim) -> list[str]:
@@ -321,6 +331,8 @@ def _binding_errors(problem: Problem, claim: Claim) -> list[str]:
         return [f"record {claim.record!r} is not a file in the problem folder"]
     if claim.kind not in VALUELESS and not {"value", "statement"} & set(claim.bind):
         return ["needs `bind.value` (or `bind.statement`): where the record holds the value"]
+    if not claim.verify and (loose := sorted(set(claim.parameters) - set(claim.bind))):
+        return [f"has no script to print it, so `bind` must also name {', '.join(loose)}"]
     if not claim.bind:
         return []
     try:
@@ -396,13 +408,13 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
     path = problem.path / CLAIMS
     if problem.claims not in ("", PENDING, PENDING_NEW):
         return [f"{name}: `claims` in {MANIFEST} may only be {PENDING!r} or {PENDING_NEW!r}"]
-    word = says_new(problem.claim)
+    word = "" if problem.status == "withdrawn" else says_new(problem.claim) or says_new(problem.title)
     if not path.is_file():
         claimed = problem.status in ("partial", "proved", "disproved")
         wanted = PENDING_NEW if word else PENDING if claimed else ""
         # an author may choose the stronger mark for a claim that says "new" in other words
         if problem.claims != wanted and not (claimed and problem.claims == PENDING_NEW):
-            reason = f"the claim says {word!r}" if word else f"status {problem.status} needs {CLAIMS}"
+            reason = f"its title or claim says {word!r}" if word else f"status {problem.status} needs {CLAIMS}"
             return [
                 f"{name}: {reason} and there is no {CLAIMS} (README.md gives the format); until it is "
                 f"written, set claims = {wanted!r} in {MANIFEST}"
@@ -424,7 +436,7 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
     errors += [f"{name}: {e}" for e in _novelty_errors(root, problem, claims)]
     if word and not any(c.novelty == "new-reviewed" for c in claims):
         errors.append(
-            f"{name}: the claim in {MANIFEST} says {word!r}, but no claim in {CLAIMS} is "
+            f"{name}: the title or claim in {MANIFEST} says {word!r}, but no claim in {CLAIMS} is "
             "new-reviewed (METHOD.md section 10)"
         )
     return errors
@@ -434,18 +446,16 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
 
 
 def _better(claim: Claim, recorded: object, in_words: bool, up: bool) -> object:
-    """The recorded value, or the number in the recorded statement, moved up or down: an integer
-    by one, a fraction a/b by 1/(1000 b)."""
-    def moved(value: Fraction) -> Fraction:
-        step = Fraction(1, 1 if value.denominator == 1 else 1000 * value.denominator)
-        return value + step if up else value - step
+    """The recorded value, or the number in the recorded statement, moved up or down by one unit
+    of its last place: an integer by 1, a fraction written a/b by 1/b."""
+    def moved(value: str) -> str:
+        top, _, bottom = value.partition("/")
+        return str(int(top) + (1 if up else -1)) + (f"/{bottom}" if bottom else "")
 
     if in_words:
         place = _worded(recorded, claim.value)
-        return f"{recorded[:place.start()]}{moved(Fraction(claim.value))}{recorded[place.end():]}"
-    if isinstance(recorded, int):
-        return int(moved(Fraction(recorded)))
-    return str(moved(Fraction(recorded)))
+        return f"{recorded[:place.start()]}{moved(claim.value)}{recorded[place.end():]}"
+    return int(moved(str(recorded))) if isinstance(recorded, int) else moved(recorded)
 
 
 def _replaced(document: object, pointer: str, value: object) -> object:
@@ -457,15 +467,16 @@ def _replaced(document: object, pointer: str, value: object) -> object:
 
 
 def _says(output: str, statement: str) -> bool:
-    """The statement stands in the output, not as part of a longer one ("> 10480")."""
-    return bool(re.search(rf"(?<!\w){re.escape(statement)}(?!\w|[./]\d)", output))
+    """The output has the line `CLAIM: <statement>` and nothing more on it, so that neither
+    "NOT SHOWN: W(3) >= 9" nor "W(3) >= 90" counts."""
+    return f"CLAIM: {statement}" in (line.rstrip() for line in output.splitlines())
 
 
 def probe(root: Path, problem: Problem, run: Callable[..., tuple[int, str]]) -> list[str]:
     """What each claim's verify script does with the claim's record. `run(script, path)` returns
     the exit code and the output. The script must
 
-    - accept a copy of the record and print the claim's statement, which ties the direction,
+    - accept a copy of the record and print the line `CLAIM: <statement>`, which ties the direction,
       strictness, parameters and value to what the script says it checked;
     - reject the copy with the value one better than recorded (both ways for an exact value), by
       saying no and not by crashing. A range claim is not tried: the next case may well hold.
@@ -479,8 +490,14 @@ def probe(root: Path, problem: Problem, run: Callable[..., tuple[int, str]]) -> 
     with tempfile.TemporaryDirectory(prefix="claim-probe-") as tmp:
 
         def try_copy(claim: Claim, folder: str, document: bytes) -> tuple[int, str]:
-            target = Path(tmp) / folder / Path(claim.record).name
+            """The document under the record's name, beside links to the files that stand beside
+            the record, since a script may read those too."""
+            record = problem.path / claim.record
+            target = Path(tmp) / folder / record.name
             target.parent.mkdir()
+            for sibling in record.parent.iterdir():
+                if sibling.name != record.name:
+                    (target.parent / sibling.name).symlink_to(sibling.resolve())
             target.write_bytes(document)
             return run(problem.path / claim.verify, str(target))
 
@@ -499,8 +516,8 @@ def probe(root: Path, problem: Problem, run: Callable[..., tuple[int, str]]) -> 
                 continue
             if not _says(accepted[key], claim.in_words()):
                 errors.append(
-                    f"{where}: {claim.verify} accepts {claim.record} but does not print "
-                    f"{claim.in_words()!r}, so nothing shows that this is what it checked"
+                    f"{where}: {claim.verify} accepts {claim.record} but does not print the line "
+                    f"'CLAIM: {claim.in_words()}', so nothing shows that this is what it checked"
                 )
                 continue
             name = "value" if "value" in claim.bind else "statement"
@@ -586,27 +603,43 @@ def _reaching(record: dict) -> list[str]:
 
 
 def load_records(path: Path) -> list[dict]:
+    return parse_records(path, path.name) if path.is_file() else []
+
+
+def parse_records(source: Path | bytes, where: str) -> list[dict]:
     """The complete novelty records in a file; anything less raises ClaimsError."""
-    if not path.is_file():
-        return []
-    data = _toml(path, path.name)
+    data = _toml(source, where)
     if set(data) - {"record"} or not isinstance(data.get("record", []), list):
-        raise ClaimsError(f"{path.name} must hold [[record]] tables and nothing else")
+        raise ClaimsError(f"{where} must hold [[record]] tables and nothing else")
     errors = []
     for record in data.get("record", []):
         label = record.get("claim") if isinstance(record, dict) else None
-        errors += [f"{path.name} {label}: {e}" for e in record_errors(record)]
+        errors += [f"{where} {label}: {e}" for e in record_errors(record)]
     if errors:
         raise ClaimsError("\n".join(errors))
     return data.get("record", [])
 
 
 def _beats(claim: Claim) -> bool:
-    """Whether the value improves on `previous_best`, which has the same form as the value."""
+    """Whether the claim says more than `previous_best`. Two whole numbers are taken to bound a
+    whole-number quantity, where "> 8" and ">= 9" say the same; "8/1" stands for a real 8."""
     if not claim.previous_best or claim.kind in VALUELESS:
         return True
-    value, before = Fraction(claim.value), Fraction(claim.previous_best)
-    return value < before if claim.kind == "upper" else value != before if claim.kind == "exact" else value > before
+    relation, before = _BEST_RE.fullmatch(claim.previous_best).groups()
+    if claim.kind == "exact":
+        return relation != "="
+    if claim.kind == "range":
+        return Fraction(claim.value) > Fraction(before)
+    if relation == "=":
+        return False
+    sign = 1 if claim.kind == "lower" else -1
+    whole = "/" not in claim.value + before
+
+    def strength(value: str, strict: bool) -> tuple[Fraction, bool]:
+        shifted = sign * Fraction(value) + (strict and whole)
+        return shifted, strict and not whole
+
+    return strength(claim.value, claim.strict) > strength(before, relation in ("<", ">"))
 
 
 def _novelty_errors(root: Path, problem: Problem, claims: list[Claim]) -> list[str]:
@@ -637,6 +670,8 @@ def _novelty_errors(root: Path, problem: Problem, claims: list[Claim]) -> list[s
                     f"claim {claim.id} is reached by a one-step construction ({', '.join(kinds)}), "
                     "so its novelty must be 'none'"
                 )
+        if claim.novelty == "new-reviewed" and claim.check == "unchecked":
+            errors.append(f"claim {claim.id} is unchecked, so it cannot be new-reviewed")
         if claim.novelty == "new-reviewed":
             errors += [f"claim {claim.id}: {e}" for e in _receipt_errors(root, problem, claim, own)]
     return errors
@@ -700,12 +735,11 @@ def _receipt_errors(root: Path, problem: Problem, claim: Claim, own: list[dict])
             f"{where}: {NOVELTY} has no record by the author, account {data['author_account']!r} on "
             f"{data['author_model']!r}"
         )
-    if any(_same_name(r["account"], data["reviewer_account"]) for r in own):
-        errors.append(f"{where}: the reviewer wrote a record in {NOVELTY}, so their search was not blind")
 
     blind = root / data["blind_record"]
-    if not blind.resolve().is_relative_to((root / "reviews" / problem.slug).resolve()) or not blind.is_file():
-        return [*errors, f"{where}: blind_record must be a file in reviews/{problem.slug}/"]
+    folder = root.resolve() / "reviews" / problem.slug
+    if blind.resolve() != folder / blind.name or data["blind_record"] != f"reviews/{problem.slug}/{blind.name}" or not blind.is_file():
+        return [*errors, f"{where}: blind_record must be a file (no link) in reviews/{problem.slug}/"]
     try:
         redone = [r for r in load_records(blind) if r["claim"] == claim.id]
     except ClaimsError as exc:
@@ -717,43 +751,65 @@ def _receipt_errors(root: Path, problem: Problem, claim: Claim, own: list[dict])
             f"{data['blind_record']} is not by the reviewer, account {data['reviewer_account']!r} on "
             f"{data['reviewer_model']!r}"
         )
+    if any(_same_name(r["account"], data["reviewer_account"]) and r["date"] <= redone[0]["date"] for r in own):
+        errors.append(f"{where}: the reviewer had already written in {NOVELTY}, so their search was not blind")
     if data["date"] < redone[0]["date"]:
         errors.append(f"{where} is dated before the reviewer's own search")
     if kinds := _reaching(redone[0]):
         errors.append(f"{data['blind_record']}: {', '.join(kinds)} reaches the value, so the claim is not new")
 
+    if receipts._git(root, "rev-parse", "--is-shallow-repository").stdout.strip() != "false":
+        return [*errors, f"{where}: a novelty receipt needs the full git history (git fetch --unshallow)"]
     for key in ("commit", "blind_commit"):
         if not _COMMIT_RE.fullmatch(data[key]):
             errors.append(f"{where}: `{key}` must be a full 40-character commit hash")
         elif receipts._git(root, "merge-base", "--is-ancestor", data[key], "HEAD").returncode != 0:
             errors.append(f"{where}: {key} {data[key][:12]} is not in this branch's history")
-    return errors or _history_errors(root, problem, claim, data, where)
+    return errors or _history_errors(root, problem, claim, data, where, own)
 
 
 def _by(record: dict, data: dict, role: str) -> bool:
     return _same_name(record["account"], data[f"{role}_account"]) and _same_name(record["model"], data[f"{role}_model"])
 
 
-def _history_errors(root: Path, problem: Problem, claim: Claim, data: dict, where: str) -> list[str]:
-    """What git can show: the reviewed commit holds this claim, and the reviewer's record was
-    written once, in `blind_commit`, before any receipt existed."""
+def _history_errors(root: Path, problem: Problem, claim: Claim, data: dict, where: str, own: list[dict]) -> list[str]:
+    """What git can show: the reviewed commit holds this claim and the author's record, and the
+    reviewer's record was written once, in `blind_commit`, before any receipt for this claim."""
+
+    def git(*args: str) -> subprocess.CompletedProcess[str]:
+        return receipts._git(root, *args)
+
+    def commits(path: str) -> list[str]:
+        """Every commit in HEAD's history that touched the path, on any side of any merge."""
+        return git("log", "--full-history", "--no-merges", "--format=%H", "HEAD", "--", path).stdout.split()
+
     blind, since = data["blind_record"], data["blind_commit"]
     errors = []
-    shown = receipts._git(root, "show", f"{data['commit']}:problems/{problem.slug}/{CLAIMS}")
+    folder = f"{data['commit']}:problems/{problem.slug}"
     try:
-        reviewed = parse(shown.stdout.encode()) if shown.returncode == 0 else []
+        reviewed = {c.sha256() for c in parse(git("show", f"{folder}/{CLAIMS}").stdout.encode())}
     except ClaimsError:
-        reviewed = []
-    if claim.sha256() not in {c.sha256() for c in reviewed}:
+        reviewed = set()
+    if claim.sha256() not in reviewed:
         errors.append(f"{where}: commit {data['commit'][:12]} does not hold this claim")
-    touched = receipts._git(root, "log", "--format=%H", "HEAD", "--", blind).stdout.split()
-    if touched != [since] or receipts._git(root, "diff", "--quiet", since, "--", blind).returncode != 0:
+    try:
+        seen = [r for r in parse_records(git("show", f"{folder}/{NOVELTY}").stdout.encode(), NOVELTY) if r["claim"] == claim.id]
+    except ClaimsError:
+        seen = []
+    if not seen or any(r not in own for r in seen):
+        errors.append(f"{where}: the author's record in {NOVELTY} is not the one in commit {data['commit'][:12]}")
+    if commits(blind) != [since] or git("diff", "--quiet", since, "--", blind).returncode != 0:
         errors.append(
-            f"{blind} must be as it was first committed, in {since[:12]}, and never changed; "
-            "a record written again needs a new file name"
+            f"{blind} must be as it was first committed, in {since[:12]}, and never changed, renamed or "
+            "squashed; a search done again needs a new file name"
         )
-    if receipts._git(root, "log", "--format=%H", since, "--", where).stdout.strip():
-        errors.append(f"{where}: the blind record must be committed before the receipt")
+    for commit in commits(where):
+        if git("merge-base", "--is-ancestor", since, commit).returncode == 0:
+            continue
+        # an older receipt is fine when it was for another version of the claim
+        if claim.sha256() in git("show", f"{commit}:{where}").stdout:
+            errors.append(f"{where}: the blind record must be committed before the first receipt for this claim")
+            break
     return errors
 
 

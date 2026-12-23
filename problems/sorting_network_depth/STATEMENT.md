@@ -1,4 +1,4 @@
-# Sorting networks: new depth or size records for 18 to 40 channels
+# Sorting networks: depth and size for 18 to 40 channels
 
 - **Field:** computer science (sorting networks, SAT)
 - **Source:** B. Dobbelaere, "Smallest and fastest sorting networks for a given number of

@@ -1,4 +1,4 @@
-# Van der Waerden numbers: new lower bounds
+# Van der Waerden numbers: lower bounds
 
 - **Field:** math (Ramsey theory)
 - **Source:** Y. Mouhib, "More lower bounds for Hales–Jewett and van der Waerden numbers",
