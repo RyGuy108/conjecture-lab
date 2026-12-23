@@ -120,6 +120,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | octahedron_ramsey_k222 | partial | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
+| ordered_ramsey_k4_minus_edge | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
@@ -132,7 +133,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | ramsey_c4c4k4k4 | partial | A | fm/a-round3-ramsey-c4 | 2026-12-18 |
 | regular_induced_six_lower | partial | free | | |
 | ring_loading_beta | partial | free | | |
-| schur_number_two | open | free | | |
+| schur_number_two | proved | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
 | sorting_network_depth | open | free | | |
@@ -161,6 +162,11 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-21, B, ordered_ramsey_k4_minus_edge: released. All six orderings of K4 minus an edge
+  settled with LRAT-checked CaDiCaL proofs: D12 = D34 = 12, D23 = 13, D13 = D24 = 14, D14 = 15
+  (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6 and correcting Overman et al.'s
+  D13 entry; R(D13, D14) >= 15. Next: certify Overman et al.'s off-diagonal table (screen shows
+  (D13, D23) = 14 against their 15); drat-trim not run on the proofs.
 - 2026-12-22, A, spherical designs (symmetric_spherical_designs, tetrahedral_spherical_designs_46_50,
   _52_54, _high, _62_64, _66, icosahedral_spherical_designs_odd): released after Ryan's literature recheck.
   Claims reworded: the new thing is the computer-assisted existence proof, not the point count. Even-t
