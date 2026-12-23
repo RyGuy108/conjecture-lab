@@ -137,6 +137,13 @@ Not reviewed.
 
 ### Review by account D, 2026-12-22
 
+**Added later on 2026-12-22 (claude-fable-5-2), after reading Linek's paper.** The first pass
+below did not have the source. V. Linek, J. Combin. Des. 15 (2007) 369-392, Lemma 4.2, proves that
+the evenly doubled SQS(10) has no independent 7-set. That is the paper's SQS(20) theorem for
+epsilon = 0, and with point deletion it gives every k = 7 bound here: 285, 228, 180, 140 and 107.
+`docs/review-d/turan_linek_doubled_sqs.py` rebuilds the system and checks all five (exit 0). So
+the k = 7 bounds are not a new construction; the claim and STATEMENT.md now say so.
+
 Models: first pass by a `claude-sonnet-5-6` subagent of account D (the text below); then
 claude-fable-5-2 re-ran verify.py, the checker and the prior-constructions script in docs/review-d (all exit 0; the restriction values 146, 192, 247, 312 and 320, 414, 526, 660 reproduced).
 

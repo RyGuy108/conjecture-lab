@@ -161,6 +161,9 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-22, D, turan_four_uniform_small: released. The five k = 7 bounds (107 to 285) follow
+  from Linek's 2007 lemma on the evenly doubled SQS(10) by deleting points; the record now says
+  so. They are not stated as Turan bounds in any source found.
 - 2026-12-22, D, k_subset_superstrings: released. The audit of the paper found a 507-letter cover
   for (12,4) by the same block method (two adjacent repeated windows), in docs/review-d with a
   checker. RESULT.md's "only four 3-cycles can beat the 11-cycle" is therefore wrong. Open: put 507
