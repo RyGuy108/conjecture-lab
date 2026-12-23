@@ -117,7 +117,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | ordered_ramsey_five_vertex | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
-| planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
+| planar_hypohamiltonian_35 | partial | free | | |
 | planar_non4choosable_small | partial | B | fm/b-planar-plantri | 2026-12-20 |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
@@ -156,6 +156,13 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, B, planar_hypohamiltonian_35 (PRs 90, 116, 122): released. Self-written
+  generator (gen/) fills every disk patch of 4-gons with pentagons. No hypohamiltonian graph
+  on 35 vertices among all 23,414 nine-4-gon patches (127.4 million graphs), and no almost
+  hypohamiltonian graph on 32 among the nine-4-gon patches and the blocking three-4-gon
+  patch. Partial, not reviewed: needs a different model to re-check the searches (plantri
+  would give an independent generator). Open: other face sizes, 4-gons in more than one
+  patch, 15 4-gons, at 32 the two non-blocking three-4-gon patches.
 - 2026-12-22, D, off-CI proof re-check of the problems whose SAT upper bounds CI only hash-checks
   (ordered_ramsey_alt_paths, generalized_schur_four_colour, rado_three_colour_b11,
   rado_three_colour_ax_ay_bz, cyclic_ramsey_nested_matching, bh_ramsey_small, octahedron_ramsey_k222):
