@@ -1,4 +1,4 @@
-"""Rebuild the two K_30 CNFs whose LRAT proofs were checked, and compare with unsat.json.
+"""Rebuild the 17 K_30 CNFs whose LRAT proofs were checked, and compare with unsat.json.
 
 Run from the repo root:
     uv run python problems/octahedron_ramsey_k222/verify_unsat.py            # unsat.json
@@ -7,11 +7,10 @@ Run from the repo root:
 
 The CNFs (built here in plain Python, independently of c/gen.c; true = red):
 
-* "cyclic29": colourings of K_30 invariant under the permutation fixing vertex 29 and
-  rotating 0..28 (i -> i+1 mod 29). Variable d (1..14) is the colour of the edges {i, j} of
-  Z_29 with circular distance d; variable 15 is the colour of every edge {i, 29}. Every copy
-  of K_{2,2,2} gives two clauses: not all its variables red, not all blue. Every orbit of
-  copies under the rotation has a member through vertex 0, so copies through 0 suffice.
+* "cyclic<p>x<k>": colourings of K_30 invariant under the permutation that rotates k blocks
+  of p consecutive vertices and fixes the rest (TYPES lists the 16 pairs). A variable is the
+  colour of one orbit of edges. Every copy of K_{2,2,2} gives two clauses: not all its
+  variables red, not all blue. build_prime says which copies suffice.
 * "paley29_extension": one-vertex extensions of the Paley colouring of K_29 (red iff i - j
   is a nonzero square mod 29). Variable i + 1 (i = 0..28) is the colour of edge {i, 29}.
   For each copy through vertex 29 whose 8 edges inside Z_29 are all red (all blue), the
@@ -22,8 +21,9 @@ CNF text is canonical: literals of a clause sorted by variable, clauses sorted a
 header "p cnf V C". Exit 0 only if every rebuilt CNF has the SHA-256 recorded in the record
 and the record states that an LRAT checker accepted a proof for each. Proofs kept in proofs/
 are re-checked here with this script's own plain LRAT checker, after checking their size and
-SHA-256 against the record; for the larger proofs kept outside the repo (EXTERNAL) only the
-recorded off-CI check is read, so CI would accept a false record for those. A built-in
+SHA-256 against the record. For the larger ones (EXTERNAL) this script checks no proof: it
+only ties the CNF hash to the cycle type, and `conjecture-lab check-proofs` runs cake_lpr on
+the stored proof of that hash (proofs/manifest.json). A built-in
 control checks that the same builder, run on Z_29 without the extra vertex, is satisfied by
 the Paley colouring and falsified by a flipped one.
 """
@@ -258,9 +258,10 @@ def lrat_check(cnf_text: str, proof_text: str) -> str | None:
     return "proof ends without the empty clause"
 
 
-NAMES = [f"cyclic{p}x{k}" for p, k in TYPES] + ["paley29_extension"]
-# instances whose LRAT proofs (0.4 MB to 352 MB) are kept outside the repo; for these the
-# script rebuilds and hashes the CNF only, and the off-CI proof check is recorded in unsat.json
+# the small one first, so that a bad record of it fails at once
+NAMES = ["paley29_extension"] + [f"cyclic{p}x{k}" for p, k in TYPES]
+# instances whose LRAT proofs (0.4 MB to 352 MB) are not in the repo; for these the script
+# rebuilds and hashes the CNF only, and cake_lpr checks the proof stored for that hash
 EXTERNAL = {
     "cyclic7x1", "cyclic7x2", "cyclic7x3", "cyclic7x4", "cyclic5x5", "cyclic5x4", "cyclic5x3",
     "cyclic5x2",
@@ -315,7 +316,7 @@ def check_instance(name: str, rec: dict, text: str) -> str | None:
     if rec["cnf_clauses"] != text.count("\n") - 1:
         return f"{name}: clause count does not match"
     if rec["lrat_file"] == "external":
-        return None  # proof too large for the repo; checked off-CI (see unsat.json)
+        return None  # proof too large for the repo; the stored one is checked by check-proofs
     proof = Path(__file__).parent.joinpath(rec["lrat_file"]).read_text()
     err = lrat_check(text, proof)
     if err:
@@ -352,8 +353,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(
         f"OK {path}: all {len(NAMES)} CNFs rebuilt and match the record; the "
-        f"{len(NAMES) - len(EXTERNAL)} in-repo LRAT proofs re-check here, and the off-CI "
-        f"proof checks of the {len(EXTERNAL)} external ones are as recorded"
+        f"{len(NAMES) - len(EXTERNAL)} in-repo LRAT proofs re-check here; the "
+        f"proofs of the other {len(EXTERNAL)} are not checked by this script"
     )
     return 0
 

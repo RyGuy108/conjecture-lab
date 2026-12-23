@@ -1,0 +1,549 @@
+#!/usr/bin/env python3
+"""Reviewer's separate check of problems/octahedron_ramsey_k222 (account D).
+
+    uv run python docs/review-d/octahedron_ramsey_k222_check.py            # the record
+    uv run python docs/review-d/octahedron_ramsey_k222_check.py PATH       # another unsat.json
+    options: --only NAME[,NAME...]   --jobs N   --skip-sanity
+
+It loads no code from problems/. It reads only data: unsat.json, the nine LRAT files in
+problems/octahedron_ramsey_k222/proofs/ and proofs/manifest.json. Integer arithmetic only.
+
+What it does, and how it differs from the record's verify_unsat.py:
+
+1. Cycle types. Lists every (p, k) with p prime, 7 <= p <= 30, k >= 1, k*p <= 30, and requires
+   each to be an instance of the record. Lists the six types with p = 5 and says which are
+   in the record.
+2. CNFs from the full definition. For sigma = k cycles of length p on consecutive blocks and
+   30 - k*p fixed points, a variable is an orbit of <sigma> on vertex pairs (numbered in the
+   order in which a scan of the pairs (u, v), u < v, first meets each orbit). EVERY copy of
+   K_{2,2,2} in K_30 is enumerated: all 15 * C(30,6) = 8,906,625 choices of three disjoint
+   pairs. The record's builder instead takes only the 6-sets through the first vertex of
+   each cycle, plus the 6-sets inside the fixed points. Each copy gives the set of variables
+   of its 12 edges; the clauses are "not all red" and "not all blue" for each distinct set.
+   The CNF is written in the record's canonical text (literals by variable, clauses sorted
+   as integer tuples, no duplicates) and its SHA-256, variable count and clause count are
+   compared with unsat.json. Equal hashes mean the record's CNF, built with the shortcut,
+   is clause for clause the full-definition CNF.
+3. paley29_extension from the full definition: all copies of K_30 again; those inside Z_29
+   must not be one colour under the Paley colouring (this is the K_29 check), and each copy
+   through vertex 29 whose 8 inner edges are one colour gives a clause on its 4 edges at 29.
+4. The nine LRAT proofs kept in the repo are checked against the CNFs built here with this
+   file's own LRAT checker (unit propagation in hint order; RAT steps rejected). The eight
+   others are NOT checked here. An instance marked "external" passes only if
+   proofs/manifest.json has a stored proof for its CNF hash (`conjecture-lab check-proofs`
+   checks that proof with cake_lpr); so a record that adds an unproved type (for example
+   5^1 1^25) as "external" is rejected.
+5. Controls that the code can say no: the same builder on K_29 with the rotation of order 29
+   has exactly two models among all 2^14 assignments, the Paley colouring and its
+   complement, and each decoded model is re-checked by a separate direct search; on K_30
+   with the same rotation none of the 2^15 assignments is a model (an exhaustive
+   confirmation of instance cyclic29x1 that uses no solver); on small cases (K_13 and K_17
+   rotations, K_9 with one 7-cycle, K_11 with two 5-cycles) the CNF is satisfied by an
+   assignment exactly when the decoded colouring has no one-colour copy by the direct
+   search, for every assignment; a truncated proof and a proof of another instance are
+   rejected.
+
+Exit 0 only if every check passes.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+import time
+from itertools import combinations, starmap
+from math import comb
+from operator import or_
+from pathlib import Path
+
+HERE = Path(__file__).resolve()
+PROBLEM = HERE.parents[2] / "problems" / "octahedron_ramsey_k222"
+RECORD = PROBLEM / "unsat.json"
+N = 30
+
+
+MANIFEST = HERE.parents[2] / "proofs" / "manifest.json"
+
+
+def stored_proofs() -> set[str]:
+    """CNF hashes of this problem that have a stored proof. This file does not check those
+    proofs: `uv run conjecture-lab check-proofs --problem octahedron_ramsey_k222` does, with
+    cake_lpr. An "external" instance without one is rejected."""
+    return {
+        e["cnf_sha256"] for e in json.loads(MANIFEST.read_text())["proofs"]
+        if e["problem"] == PROBLEM.name
+    }
+
+
+# ---------------------------------------------------------------- cycle types
+
+def is_prime(m: int) -> bool:
+    return m >= 2 and all(m % d for d in range(2, m) if d * d <= m)
+
+
+def prime_types(lo: int, hi: int, n: int) -> list[tuple[int, int]]:
+    """All (p, k): p prime, lo <= p <= hi, k >= 1, k * p <= n."""
+    return [(p, k) for p in range(lo, hi + 1) if is_prime(p) for k in range(1, n // p + 1)]
+
+
+# ---------------------------------------------------------------- orbits
+
+def rotation(p: int, k: int, n: int) -> list[int]:
+    perm = list(range(n))
+    for j in range(k):
+        for i in range(p):
+            perm[j * p + i] = j * p + (i + 1) % p
+    return perm
+
+
+def orbit_variables(n: int, perm: list[int]) -> tuple[int, list[list[int]]]:
+    """var[u][v] in 1..nv: the orbit of {u, v} under the group generated by perm."""
+    var = [[0] * n for _ in range(n)]
+    nv = 0
+    for u in range(n):
+        for v in range(u + 1, n):
+            if var[u][v]:
+                continue
+            nv += 1
+            a, b = u, v
+            while not var[a][b]:
+                var[a][b] = var[b][a] = nv
+                a, b = perm[a], perm[b]
+    # the labelling must be invariant
+    for u in range(n):
+        for v in range(n):
+            if u != v and var[u][v] != var[perm[u]][perm[v]]:
+                raise AssertionError("orbit labelling is not invariant")
+    return nv, var
+
+
+# ---------------------------------------------------------------- copies
+
+def copy_mask_batches(n: int, bit: list[list[int]]):
+    """Every copy of K_{2,2,2} in K_n exactly once, as the OR of bit[x][y] over its 12
+    edges. Yields (number of copies in the batch, iterator of masks).
+
+    A copy is three disjoint pairs. Write them as {a, a2}, {b, b2}, {c, c2} with a the least
+    of the six vertices, b the least of the other four, and c < c2 the last two."""
+    for a in range(n):
+        ba = bit[a]
+        for a2 in range(a + 1, n):
+            ba2 = bit[a2]
+            for b in range(a + 1, n):
+                if b == a2:
+                    continue
+                bb = bit[b]
+                qa = ba[b] | ba2[b]
+                for b2 in range(b + 1, n):
+                    if b2 == a2:
+                        continue
+                    bb2 = bit[b2]
+                    q = qa | ba[b2] | ba2[b2]
+                    row = [q | ba[v] | ba2[v] | bb[v] | bb2[v]
+                           for v in range(b + 1, n) if v != a2 and v != b2]
+                    if len(row) >= 2:
+                        yield comb(len(row), 2), starmap(or_, combinations(row, 2))
+
+
+def variable_sets(n: int, var: list[list[int]]) -> set[int]:
+    """The distinct variable sets of all copies in K_n, as bit masks (bit i-1 = variable i)."""
+    bit = [[(1 << (x - 1)) if x else 0 for x in row] for row in var]
+    out: set[int] = set()
+    seen = 0
+    for cnt, masks in copy_mask_batches(n, bit):
+        seen += cnt
+        out.update(masks)
+    if seen != 15 * comb(n, 6):
+        raise AssertionError(f"enumerated {seen} copies, expected {15 * comb(n, 6)}")
+    return out
+
+
+def bits_of(m: int) -> tuple[int, ...]:
+    out = []
+    while m:
+        low = m & -m
+        out.append(low.bit_length())
+        m ^= low
+    return tuple(out)
+
+
+def canonical_cnf(nv: int, sets: list[tuple[int, ...]]) -> tuple[list[tuple[int, ...]], str]:
+    """Clauses (all-negative and all-positive for each variable set) in canonical order,
+    and the canonical text."""
+    pos = sorted(sets)
+    neg = sorted(tuple(-x for x in t) for t in sets)
+    clauses = neg + pos
+    lines = [f"p cnf {nv} {len(clauses)}"]
+    lines.extend(" ".join(map(str, c)) + " 0" for c in clauses)
+    return clauses, "\n".join(lines) + "\n"
+
+
+def build_cyclic(p: int, k: int, n: int):
+    nv, var = orbit_variables(n, rotation(p, k, n))
+    masks = variable_sets(n, var)
+    clauses, text = canonical_cnf(nv, [bits_of(m) for m in masks])
+    return nv, var, masks, clauses, text
+
+
+# ---------------------------------------------------------------- Paley extension
+
+def squares_mod(p: int) -> set[int]:
+    return {(x * x) % p for x in range(1, p)}
+
+
+def build_extension():
+    """One-vertex extensions of the Paley colouring of K_29, from all copies in K_30.
+    Returns (error or None, number of one-colour copies inside Z_29, clauses, text)."""
+    p = 29
+    sq = squares_mod(p)
+    bit = [[0] * N for _ in range(N)]
+    nxt = p
+    red = blue = 0
+    for u in range(p):
+        bit[u][p] = bit[p][u] = 1 << u  # variable u + 1
+    for u in range(p):
+        for v in range(u + 1, p):
+            bit[u][v] = bit[v][u] = 1 << nxt
+            if (v - u) % p in sq:
+                red |= 1 << nxt
+            else:
+                blue |= 1 << nxt
+            nxt += 1
+    at = (1 << p) - 1
+    mono_inside = 0
+    seen = 0
+    negs: set[int] = set()
+    poss: set[int] = set()
+    for cnt, masks in copy_mask_batches(N, bit):
+        seen += cnt
+        for m in masks:
+            if not m & blue:
+                if m & at:
+                    negs.add(m & at)
+                else:
+                    mono_inside += 1
+            elif not m & red:
+                if m & at:
+                    poss.add(m & at)
+                else:
+                    mono_inside += 1
+    if seen != 15 * comb(N, 6):
+        raise AssertionError("copy count")
+    clauses = sorted([tuple(-x for x in bits_of(m)) for m in negs] + [bits_of(m) for m in poss])
+    if any(len(c) != 4 for c in clauses):
+        raise AssertionError("an extension clause does not have 4 literals")
+    lines = [f"p cnf {p} {len(clauses)}"]
+    lines.extend(" ".join(map(str, c)) + " 0" for c in clauses)
+    return mono_inside, clauses, "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------- direct search (separate code)
+
+def has_one_colour_copy(n: int, red: list[list[bool]]) -> bool:
+    """Direct search on a colouring given as a matrix. Not used to build any CNF.
+    A colour class G has K_{2,2,2} iff there are disjoint pairs {a, a2}, {b, b2} with all
+    four cross pairs in G and at least two further vertices joined in G to all four."""
+    for colour in (True, False):
+        nb = [0] * n
+        for u in range(n):
+            for v in range(n):
+                if u != v and red[u][v] == colour:
+                    nb[u] |= 1 << v
+        for a in range(n):
+            for a2 in range(a + 1, n):
+                common2 = nb[a] & nb[a2]
+                rest = [v for v in range(n) if common2 >> v & 1]
+                for i, b in enumerate(rest):
+                    for b2 in rest[i + 1:]:
+                        c4 = common2 & nb[b] & nb[b2]
+                        if c4 & (c4 - 1):
+                            return True
+    return False
+
+
+def decode(n: int, var: list[list[int]], assign: int) -> list[list[bool]]:
+    return [[u != v and bool(assign >> (var[u][v] - 1) & 1) for v in range(n)] for u in range(n)]
+
+
+def models(nv: int, masks: set[int]) -> list[int]:
+    """All assignments (bit i-1 = variable i is red) with no variable set all red or all blue."""
+    order = sorted(masks, key=lambda m: (bin(m).count("1"), m))
+    out = []
+    for a in range(1 << nv):
+        for m in order:
+            x = m & a
+            if x == 0 or x == m:
+                break
+        else:
+            out.append(a)
+    return out
+
+
+# ---------------------------------------------------------------- LRAT
+
+def lrat_refutes(clauses: list[tuple[int, ...]], proof: str) -> str | None:
+    """None if the proof derives the empty clause from the clauses (ids 1.. in list order)
+    by unit propagation over the hints in order; otherwise the reason."""
+    live: dict[int, tuple[int, ...]] = {}
+    norig = len(clauses)
+    gone: set[int] = set()
+
+    def get(i: int):
+        if i in live:
+            return live[i]
+        if 1 <= i <= norig and i not in gone:
+            return clauses[i - 1]
+        return None
+
+    last = norig
+    for lineno, line in enumerate(proof.split("\n"), 1):
+        tok = line.split()
+        if not tok:
+            continue
+        try:
+            if tok[1] == "d":
+                ids = [int(x) for x in tok[2:]]
+                if not ids or ids[-1] != 0:
+                    return f"line {lineno}: deletion not ended by 0"
+                for i in ids[:-1]:
+                    if i in live:
+                        del live[i]
+                    else:
+                        gone.add(i)
+                continue
+            nums = [int(x) for x in tok]
+        except (ValueError, IndexError):
+            return f"line {lineno}: not an LRAT line"
+        cid, body = nums[0], nums[1:]
+        if cid <= last:
+            return f"line {lineno}: clause id {cid} is not new"
+        if body.count(0) != 2 or body[-1] != 0:
+            return f"line {lineno}: expected literals, 0, hints, 0"
+        z = body.index(0)
+        lits, hints = body[:z], body[z + 1:-1]
+        false = set(lits)          # literals assumed false
+        true: set[int] = set()
+        conflict = False
+        for h in hints:
+            if h <= 0:
+                return f"line {lineno}: RAT hint, not supported"
+            c = get(h)
+            if c is None:
+                return f"line {lineno}: hint {h} is not a live clause"
+            unit = 0
+            open_lits = 0
+            for x in c:
+                if x in true:
+                    return f"line {lineno}: hint {h} is satisfied"
+                if x not in false:
+                    open_lits += 1
+                    unit = x
+            if open_lits == 0:
+                conflict = True
+                break
+            if open_lits > 1:
+                return f"line {lineno}: hint {h} is not unit"
+            true.add(unit)
+            false.add(-unit)
+        if not conflict:
+            return f"line {lineno}: hints end without a conflict"
+        if not lits:
+            return None
+        live[cid] = tuple(lits)
+        last = cid
+    return "no empty clause derived"
+
+
+# ---------------------------------------------------------------- per-instance work
+
+def instance_names(types) -> list[str]:
+    return [f"cyclic{p}x{k}" for p, k in types]
+
+
+def check_one(job):
+    """Runs in a worker. Returns (name, list of error strings, info dict)."""
+    name, rec = job
+    t0 = time.time()
+    errs: list[str] = []
+    info: dict = {}
+    if name == "paley29_extension":
+        mono, clauses, text = build_extension()
+        nv = 29
+        info["one_colour_copies_in_paley29"] = mono
+        if mono:
+            errs.append(f"the Paley colouring of K_29 has {mono} one-colour copies")
+    else:
+        p, k = (int(x) for x in name[len("cyclic"):].split("x"))
+        nv, _var, masks, clauses, text = build_cyclic(p, k, N)
+        info["variable_sets"] = len(masks)
+    sha = hashlib.sha256(text.encode()).hexdigest()
+    info.update(vars=nv, clauses=len(clauses), sha256=sha)
+    if rec.get("result") != "UNSAT":
+        errs.append("record does not say UNSAT")
+    if rec.get("cnf_vars") != nv:
+        errs.append(f"variables: record {rec.get('cnf_vars')}, full definition {nv}")
+    if rec.get("cnf_clauses") != len(clauses):
+        errs.append(f"clauses: record {rec.get('cnf_clauses')}, full definition {len(clauses)}")
+    if rec.get("cnf_sha256") != sha:
+        errs.append(f"CNF SHA-256: record {rec.get('cnf_sha256')}, full definition {sha}")
+    lf = rec.get("lrat_file")
+    if lf == "external":
+        if sha in stored_proofs():
+            info["proof"] = "not in the repo: NOT CHECKED HERE (stored; check-proofs checks it)"
+        else:
+            errs.append("proof not in the repo, and proofs/manifest.json has none for this CNF")
+    else:
+        path = PROBLEM / str(lf)
+        try:
+            raw = path.read_bytes()
+        except OSError as e:
+            errs.append(f"proof file: {e}")
+            raw = None
+        if raw is not None:
+            if len(raw) != rec.get("lrat_bytes") or hashlib.sha256(raw).hexdigest() != rec.get("lrat_sha256"):
+                errs.append("proof file does not have the recorded size and SHA-256")
+            why = lrat_refutes(clauses, raw.decode("ascii", "replace"))
+            if why:
+                errs.append(f"LRAT proof rejected: {why}")
+            else:
+                info["proof"] = f"{lf}: accepted by this file's LRAT checker"
+            if not errs and name == "paley29_extension":
+                # the checker must be able to say no
+                cut = raw.decode().rstrip("\n").rsplit("\n", 1)[0] + "\n"
+                if lrat_refutes(clauses, cut) is None:
+                    errs.append("control: truncated proof accepted")
+                other = (PROBLEM / "proofs" / "cyclic29x1.lrat")
+                if other.is_file() and lrat_refutes(clauses, other.read_text()) is None:
+                    errs.append("control: proof of another instance accepted")
+    info["seconds"] = int(time.time() - t0)
+    return name, errs, info
+
+
+# ---------------------------------------------------------------- sanity controls
+
+def sanity() -> list[str]:
+    errs: list[str] = []
+    # (a) K_29 with the rotation of order 29: exactly Paley and its complement
+    p = 29
+    nv, var = orbit_variables(p, rotation(p, 1, p))
+    masks = variable_sets(p, var)
+    ms = models(nv, masks)
+    sq = squares_mod(p)
+    paley = 0
+    for d in range(1, p):
+        if d in sq:
+            paley |= 1 << (var[0][d] - 1)
+    full = (1 << nv) - 1
+    print(f"  K_29, rotation of order 29: {nv} variables, {2 * len(masks)} clauses, "
+          f"{len(ms)} models among {1 << nv} assignments")
+    if sorted(ms) != sorted({paley, full ^ paley}):
+        errs.append("K_29 rotation: models are not exactly Paley and its complement")
+    for a in ms:
+        if has_one_colour_copy(p, decode(p, var, a)):
+            errs.append("K_29 rotation: a model fails the direct search")
+    flipped = paley ^ 1
+    if flipped in ms or not has_one_colour_copy(p, decode(p, var, flipped)):
+        errs.append("K_29 rotation: Paley with one distance flipped is not rejected")
+    # (b) K_30 with the same rotation and one fixed point: no model, by exhaustion
+    nv, var = orbit_variables(N, rotation(29, 1, N))
+    masks = variable_sets(N, var)
+    ms = models(nv, masks)
+    print(f"  K_30, type 29^1 1^1: {nv} variables, {2 * len(masks)} clauses, "
+          f"{len(ms)} models among {1 << nv} assignments (exhaustive, no solver)")
+    if ms:
+        errs.append("K_30 type 29^1 1^1 has a model")
+    # (c) CNF model <=> direct search, for every assignment of small cases
+    for (pp, kk, nn) in ((13, 1, 13), (17, 1, 17), (7, 1, 9), (5, 2, 11)):
+        nv, var = orbit_variables(nn, rotation(pp, kk, nn))
+        masks = variable_sets(nn, var)
+        good = set(models(nv, masks))
+        bad = 0
+        for a in range(1 << nv):
+            if (a in good) == has_one_colour_copy(nn, decode(nn, var, a)):
+                bad += 1
+        print(f"  K_{nn}, {kk} cycle(s) of length {pp}: {nv} variables, {len(good)} models of "
+              f"{1 << nv}; CNF and direct search disagree on {bad} assignments")
+        if bad:
+            errs.append(f"K_{nn} ({pp}^{kk}): CNF and direct search disagree")
+        if not good or len(good) == 1 << nv:
+            errs.append(f"K_{nn} ({pp}^{kk}): control is one-sided")
+    return errs
+
+
+# ---------------------------------------------------------------- main
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("record", nargs="?", default=str(RECORD))
+    ap.add_argument("--only", default="")
+    ap.add_argument("--jobs", type=int, default=1)
+    ap.add_argument("--skip-sanity", action="store_true")
+    args = ap.parse_args(argv)
+    try:
+        data = json.loads(Path(args.record).read_text())
+        inst = data["instances"]
+        if not isinstance(inst, dict):
+            raise TypeError("instances is not an object")
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print(f"REJECT {args.record}: cannot read the record: {e}")
+        return 1
+    errors: list[str] = []
+
+    big = prime_types(7, N, N)
+    five = prime_types(5, 5, N)
+    print(f"cycle types p^k, p prime >= 7, k*p <= 30: {big}")
+    expected_big = [(7, 1), (7, 2), (7, 3), (7, 4), (11, 1), (11, 2), (13, 1), (13, 2),
+                    (17, 1), (19, 1), (23, 1), (29, 1)]
+    if big != expected_big:
+        errors.append("the list of types with p >= 7 is not the expected one")
+    missing = [n for n in instance_names(big) if n not in inst]
+    if missing:
+        errors.append(f"types with p >= 7 missing from the record: {missing}")
+    print(f"types with p = 5: {five}; in the record: "
+          f"{[t for t in five if instance_names([t])[0] in inst]}; not in the record: "
+          f"{[t for t in five if instance_names([t])[0] not in inst]}")
+    known = set(instance_names(big + five)) | {"paley29_extension"}
+    extra = sorted(set(inst) - known)
+    if extra:
+        errors.append(f"instances this checker cannot interpret: {extra}")
+    if "paley29_extension" not in inst:
+        errors.append("paley29_extension missing from the record")
+
+    names = [n for n in inst if n in known]
+    if args.only:
+        names = [n for n in names if n in set(args.only.split(","))]
+    for n in names:
+        if not isinstance(inst[n], dict):
+            errors.append(f"{n}: not an object")
+    jobs = [(n, inst[n]) for n in names if isinstance(inst[n], dict)]
+    if args.jobs > 1:
+        from multiprocessing import Pool
+        with Pool(args.jobs) as pool:
+            results = pool.map(check_one, jobs, chunksize=1)
+    else:
+        results = [check_one(j) for j in jobs]
+    unchecked = []
+    for name, errs, info in results:
+        print(f"{name}: {info}")
+        errors.extend(f"{name}: {e}" for e in errs)
+        if "NOT CHECKED" in str(info.get("proof", "")):
+            unchecked.append(name)
+
+    if not args.skip_sanity:
+        print("controls:")
+        errors.extend(sanity())
+
+    if errors:
+        for e in errors:
+            print(f"REJECT {args.record}: {e}")
+        return 1
+    print(f"OK {args.record}: {len(results)} CNFs rebuilt from all 8906625 copies and equal to "
+          f"the record (variables, clauses, SHA-256); in-repo proofs accepted; proofs NOT "
+          f"checked here (stored, for check-proofs): {unchecked}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

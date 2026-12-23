@@ -56,6 +56,22 @@ exhaustive search over pairs and prints the implied lower bound n + 1.
     number: is R(K_{2,2,2}, K_{2,2,2}) 30 or 31?" (snippet read: restates DS1 5.13, no
     attempt); google-deepmind/formal-conjectures ErdosProblems/579.lean (Ramsey-Turán, not
     this cell); plasma-ai/erdos wiki (size-linearity, not this cell).
+- **Searches (2026-12-23, account D):** nothing newer than 30..31, and no earlier symmetry,
+  circulant or SAT screen of K_30 or K_29 for this cell.
+  - Web: `"octahedron" Ramsey number R(K_{2,2,2},K_{2,2,2}) 30 31`; `K_{2,2,2}-free 2-coloring
+    K_29 K_30 circulant SAT search Ramsey octahedron symmetry 2025 2026`; `Ramsey number of the
+    octahedron "30" Paley graph 29 K_{2,2,2}`; `Harborth Krause "Distance Ramsey numbers"
+    Utilitas Mathematica 70 2006 octahedron`. The DS1 page lists no revision after 18.
+  - OpenAlex full text since 2015, `Ramsey AND (octahedron OR "K_{2,2,2}" OR "K(2,2,2)")`: 289
+    hits, only the first 30 titles read; and the titles of 41 works since 2021 that cite Lidický
+    and Pfender. alphaXiv discover (Ramsey number, octahedron, K_{2,2,2}, since 2021); OEIS
+    `octahedron ramsey`; GitHub repositories `octahedron ramsey`, `K222 ramsey`: nothing.
+  - The V3R1T4S note found on 2026-12-21 is a public list of open tasks. It names "no circulant,
+    2-block or 3-block polycirculant graph on 30 vertices works" as a partial goal, so others may
+    be working on such screens.
+  - Not read: the expanded version of Lidický and Pfender, SIAM Review 68 (2026) 385-403,
+    doi:10.1137/25M1827554 (the site refused the fetch), and the full text of Harborth and
+    Krause. Not searched: MathSciNet, Google Scholar.
 - **Sources:**
   - S. P. Radziszowski, Small Ramsey Numbers, Electron. J. Combin. DS1.18 (2026),
     doi:10.37236/21; opened 2026-12-21 (through the fetch service), items 5.13, 3.3.1, 5.5.
@@ -63,13 +79,15 @@ exhaustive search over pairs and prints the implied lower bound n + 1.
     Math. 35 (2021), arXiv:1704.03592 (v2, 11 Sep 2020); opened 2026-12-21. Theorem 7 table:
     "R(K2,2,2,K2,2,2) 30 [24] 31"; appendix: flag-algebra bound 31.9106 at order 9.
   - H. Harborth, S. Krause, "Distance Ramsey numbers", Util. Math. 70 (2006) 197-200: the
-    lower bound 30, cited as [24] by Lidický-Pfender and [HaKr2] by DS1; not opened here
-    (no online copy found).
+    lower bound 30, cited as [24] by Lidický-Pfender and [HaKr2] by DS1; only the publisher's
+    abstract and the zbMATH review (Zbl 1112.05069) opened, 2026-12-23. The abstract names
+    R(K_{2,2,2}) among the improved bounds and says that distance colourings are more general
+    than circulant ones; it does not give the colouring.
   - H. Harborth, I. Mengersen, "Ramsey numbers in octahedron graphs", Discrete Math. 231
     (2001) 241-246, doi:10.1016/S0012-365X(00)00320-4; abstract opened 2026-12-21; a
     different problem (host graph K_2n - nK_2).
 - **What is known:** 30 <= R(K_{2,2,2}, K_{2,2,2}) <= 31. Lower bound by Harborth and Krause
-  (2006) from distance (circulant) colourings, i.e. a colouring of K_29; upper bound 31 by
+  (2006) from a distance colouring of K_29 (circulant or not is not known here); upper bound 31 by
   Lidický and Pfender (flag algebras, 2017/2021). No later change found (DS1.18, Apr 2026,
   still lists 30-31).
 - **Verdict:** open (one bit: a K_{2,2,2}-free colouring of K_30 would give 31, a proof that
@@ -79,7 +97,7 @@ exhaustive search over pairs and prints the implied lower bound n + 1.
 ## Target screen
 
 - **Why this target:** a named, listed open cell of DS1 with a gap of one; the lower bound
-  comes from a restricted (circulant) family, so a wider search on K_30 has a real chance.
+  comes from a restricted (distance colouring) family, so a wider search on K_30 has a real chance.
 - **Best known and the gap:** 30 <= R <= 31. Nothing is recorded about K_30 colourings.
 - **What would count:** a K_{2,2,2}-free colouring of K_30 (R = 31, new) or an LRAT-checked
   UNSAT proof for K_30 (R = 30, new). Partial: an independent reproduction of R >= 30, and

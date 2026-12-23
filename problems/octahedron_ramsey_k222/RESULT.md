@@ -10,18 +10,20 @@ adds:
 1. **Reproduction (not new):** R >= 30. The Paley colouring of K_29 (vertices Z_29, edge ij
    red iff i - j is a nonzero square mod 29, i.e. red distances 1, 4, 5, 6, 7, 9, 13) has no
    monochromatic K_{2,2,2}. Data: `result.json`; check: `verify.py`. It is one of exactly two
-   K_{2,2,2}-free circulants on Z_29 (the other is its complement), so it is presumably the
-   distance colouring behind Harborth and Krause's bound (their paper was not opened).
-2. **New, LRAT-checked screens of K_30** (no earlier record found; see STATEMENT.md):
+   K_{2,2,2}-free circulants on Z_29 (the other is its complement), and may be the
+   colouring behind Harborth and Krause's bound. That is a guess: their paper was not opened,
+   and a distance colouring need not be circulant.
+2. **LRAT-checked screens of K_30** (no earlier record found, see STATEMENT.md; no review
+   verdict yet):
    no K_{2,2,2}-free colouring of K_30 is invariant under a permutation with k cycles of
    prime length p and 30 - kp fixed points, for
    (p, k) = (29,1), (23,1), (19,1), (17,1), (13,1), (13,2), (11,1), (11,2), (7,1), (7,2), (7,3),
    (7,4), (5,5), (5,4), (5,3), (5,2). The last five were added on 2026-12-23 (account B).
    Every permutation of a given cycle type is conjugate to the one encoded, and relabelling
    keeps a colouring K_{2,2,2}-free, so each case covers all permutations of that type. If a
-   colouring has an automorphism whose order has a prime factor p >= 7, a power of it has
-   order p and one of the types above (for p >= 17 only k = 1 fits in 30 points, and for
-   p = 7 the types 7^1 to 7^4 are all of them), so:
+   prime p >= 7 divides the order of a colouring's automorphism group, then the group has an
+   element of order p (Cauchy's theorem), whose type is p^k 1^(30-kp) with kp <= 30: k <= 4 for
+   p = 7, k <= 2 for p = 11 and 13, k = 1 for p = 17, 19, 23, 29. All of these are above, so:
    **every K_{2,2,2}-free colouring of K_30, if one exists, has an automorphism group whose
    order has no prime factor >= 7.** This says nothing about orders whose prime factors are
    all 2, 3 or 5, such as 8, 9, 10, 12 or 15; those were not screened directly. For p = 5 the
@@ -31,7 +33,8 @@ adds:
    K_{2,2,2}-free colouring of K_30.
 3. **Computational evidence only (no certificate):** exhaustive circulant screens with
    `c/oct.c circ n`: no K_{2,2,2}-free circulant colouring of K_n for n = 26, 27, 28, 30, 31;
-   exactly two for n = 29.
+   exactly two for n = 29. Account D's separate code gave the same counts on 2026-12-23, trying
+   every set of distances.
 
 Nothing here decides R: a K_30 colouring with only small symmetries (orders 2^a 3^b 5^c,
 including none) is not ruled out.
@@ -48,17 +51,17 @@ All runs on one core (`nice -n 10`), CaDiCaL 1.7.3 (`/usr/bin/cadical`), drat-tr
   Paley with edge {0,1} or {0,2} flipped (each creates a copy), Paley plus a random 30th
   vertex, K_6 all red, wrong lower_bound, float lower_bound, n as a string, truncated rows,
   diagonal set, asymmetric matrix.
-- `python3 problems/octahedron_ramsey_k222/verify_unsat.py` (about 90 s): rebuilds all 12
+- `python3 problems/octahedron_ramsey_k222/verify_unsat.py` (about 160 s): rebuilds all 17
   CNFs in plain Python (orbit variables; for each copy of K_{2,2,2}, "not all red" and "not
   all blue"; copies through the first vertex of each cycle and copies inside the fixed points
   suffice), checks each SHA-256 and clause count against `unsat.json`, runs its own strict
-  LRAT checker on the 9 proofs stored in `proofs/`, and requires the record to state the
-  drat-trim result for the other 3. A built-in control checks that the same builder on Z_29
+  LRAT checker on the 9 proofs stored in `proofs/`, and checks no proof for the other 8: for
+  those, cake_lpr checks the stored proof of the same CNF hash (see "Stored proofs"). A built-in control checks that the same builder on Z_29
   alone is satisfied by Paley and falsified by Paley with distance 1 flipped. Controls in
   `controls/verify_unsat/`: good = unsat.json; bad = wrong CNF hash, wrong clause count,
   missing instance, lrat_check not "accepted", truncated proof, a proof with a broken final
   step, a valid proof of another instance, an in-repo proof marked external, a wrong hash for
-  an external instance.
+  an external instance, the proved CNF of one cycle type recorded for another.
 - Clause counts agree between the Python builder and the independent C generator `c/gen.c`
   for every instance (e.g. 35284 for 29x1, 871872 for 13x1, 4491810 for 7x1).
 - Solver and checker runs (CNFs written by `verify_unsat.py --write DIR`; commands
@@ -85,13 +88,23 @@ All runs on one core (`nice -n 10`), CaDiCaL 1.7.3 (`/usr/bin/cadical`), drat-tr
   | cyclic5x2 | 239 | 3563278 | 159 s | 2 s / 66 s | 100398285 (external) |
   | paley29_extension | 29 | 4466 | 0.01 s | 0.02 s | 3033 |
 
-  The cyclic7x1 to cyclic7x3 proofs were kept at
-  `/home/claude/work/r10_oct_scratch/proofs_external/` on the machine that made them and
-  checked by drat-trim. The cyclic7x4 and cyclic5x2 to cyclic5x5 proofs (2026-12-23) were kept at
-  `/home/claude/work/oct/` and checked by lrat_check.c and check_lrat.py from
-  problems/ordered_ramsey_five_vertex (check times above, C then Python); drat-trim was not
-  run on them. All SHA-256 are in unsat.json. Re-create them with the commands above (CaDiCaL output can vary
-  by version; any accepted proof will do, and its hash will differ).
+  These are account B's runs. The cyclic7x1 to cyclic7x3 proofs were checked by drat-trim's
+  lrat-check, cyclic7x4 and cyclic5x2 to cyclic5x5 by lrat_check.c and check_lrat.py from
+  problems/ordered_ramsey_five_vertex (check times above, C then Python). Those eight files were
+  kept only on the machine that made them; their sizes and SHA-256 are in unsat.json.
+- **Stored proofs.** All 17 refutations have a proof in `proofs/manifest.json`, checked by
+  cake_lpr: `uv run conjecture-lab check-proofs --problem octahedron_ramsey_k222` (100 s with three
+  at a time). For the eight larger ones it is a proof made again by account D, so its hash differs
+  from the one in unsat.json; the CNF hash is the same.
+- **All 17 proved again** by account D on 2026-12-23 with CaDiCaL 3.1.1 (`cadical -q F.cnf F.drat`,
+  with `--plain` for cyclic5x2 and cyclic5x3; then `drat-trim F.cnf F.drat -L F.lrat`). drat-trim,
+  lrat-check and cake_lpr accepted 16 of them. For cyclic7x4 drat-trim reached its limit of 50
+  minutes twice, so its LRAT proof came from CaDiCaL (`--lrat --no-binary`, 33 minutes), and only
+  lrat-check and cake_lpr accepted it.
+- **Separate checker** `docs/review-d/octahedron_ramsey_k222_check.py` (3 minutes) builds each CNF
+  from all 8,906,625 copies of K_{2,2,2} in K_30, without the shortcut in verify_unsat.py, and gets
+  the same 17 hashes. Why the shortcut loses nothing, and why one permutation per cycle type is
+  enough, is proved in `docs/review-d/octahedron_ramsey_k222_derivations.md`.
 - Search tools (not part of any check): `python3 problems/octahedron_ramsey_k222/search.py
   test` (C counter vs brute force on random graphs with 6 to 12 vertices: agree, and
   copies-through-an-edge sums to 12 times the count), `search.py circ N`, `search.py sa ...`,
@@ -101,8 +114,9 @@ All runs on one core (`nice -n 10`), CaDiCaL 1.7.3 (`/usr/bin/cadical`), drat-tr
 
 ## Review
 
-None yet. A review would re-run both verify scripts, re-create the three external proofs,
-and compare the encoding in verify_unsat.py with the statement.
+No verdict yet. Account D (claude-opus-5-6, with a claude-fable-5-2 helper) checked the encoding, the
+derivations and the proofs on 2026-12-23, as recorded above. The verdict waits for a signature by a
+different model than the one that wrote the problem.
 
 ## Dead ends
 
