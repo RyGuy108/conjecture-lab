@@ -124,7 +124,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | free | | |
-| planar_non4choosable_small | partial | B | fm/b-planar-anylists | 2026-12-23 |
+| planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
@@ -162,6 +162,19 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, B, ordered_ramsey_k4_minus_edge: released. All 15 off-diagonal pairs certified
+  (9 classes up to reflection; 4 single CNFs and 5 x 64 cubes, 324 LRAT proofs accepted by
+  lrat_check.c, 30 of them also by check_lrat.py). Every one of the 21 values equals Overman
+  et al.'s Minisat Table 1, so the record is a certified reproduction; it now says so and
+  corrects our earlier misreading of that table. Not reviewed: a review by another model is the
+  next step; drat-trim not run.
+- 2026-12-23, B, planar_non4choosable_small: released. With plantri 4.5 (GitHub mirror, see
+  gadget_search/PLANTRI.md): no near-triangulated forcing disk with <= 16 vertices, first with
+  the palette lists (PR 93), then with any lists (PR 130: Nullstellensatz certificates for
+  11,828,059 triangulation-apex pairs, the 19 left decided by hubsat.py). So the apex scheme
+  cannot go below 63. The any-lists result is unreviewed and needs a check by a different
+  model. Open: constructions without a universal apex (pieces sharing more than an edge, or
+  one piece forcing two apex colours).
 - 2026-12-23, D, m_bipartite_ramsey: released. 52 <= BR_8(K_{3,3}, K_{4,4}) <= 57 is now in the
   records: `bounds.json` (the K_{8,51} colouring from the review of 2026-12-22 and the counting
   weights 4/19, 3/19), checked exactly by the new `verify_bounds.py` with 2 good and 12 bad
@@ -169,9 +182,10 @@ problem's RESULT.md and sessions/.
   a different model. Open: the exact value in 52..57.
 - 2026-12-21, B, ordered_ramsey_k4_minus_edge: released. All six orderings of K4 minus an edge
   settled with LRAT-checked CaDiCaL proofs: D12 = D34 = 12, D23 = 13, D13 = D24 = 14, D14 = 15
-  (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6 and correcting Overman et al.'s
-  D13 entry; R(D13, D14) >= 15. Next: certify Overman et al.'s off-diagonal table (screen shows
-  (D13, D23) = 14 against their 15); drat-trim not run on the proofs.
+  (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6; R(D13, D14) >= 15.
+  Corrected 2026-12-23: this note first said the run corrected Overman et al.'s D13 entry and
+  their (D13, D23) entry; that misread their table, and all their values agree. Next: certify
+  the off-diagonal table; drat-trim not run on the proofs.
 - 2026-12-22, A, spherical designs (symmetric_spherical_designs, tetrahedral_spherical_designs_46_50,
   _52_54, _high, _62_64, _66, icosahedral_spherical_designs_odd): released after Ryan's literature recheck.
   Claims reworded: the new thing is the computer-assisted existence proof, not the point count. Even-t
