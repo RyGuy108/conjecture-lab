@@ -1,0 +1,39 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\_}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\repofile}[1]{\path{#1}}
+
+\title{New bounds for four Ramsey-type problems, with checkable certificates}
+\author{Ryan Shankar}
+\address{The University of Texas at Austin, Austin, TX, USA}
+\email{ryanshankar@utexas.edu}
+\date{21 December 2026}
+\subjclass[2020]{05C55, 05D10, 05C15, 05B40}
+\keywords{Ramsey numbers, ordered Ramsey numbers, choosability, Tur\'an numbers, SAT, LRAT,
+computer search}
+
+\begin{document}
+
+\input{intro}
+\input{sec_c4}
+\input{sec_choice_turan}
+\input{sec_ordered}
+\input{conclusion}
+
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

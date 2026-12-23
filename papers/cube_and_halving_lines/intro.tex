@@ -1,0 +1,211 @@
+
+\begin{abstract}
+We report improved lower bounds for two extremal problems on finite point sets. Each bound was
+found by computer search and is certified by an explicit set of integer points that a short
+standalone program checks in exact integer arithmetic. The results are: no-three-in-line sets of
+$194$ and $222$ points in the $12^3$ and $13^3$ grids (previously $164$ and $169$); and point
+sets with $81$ and $87$ halving lines for $n=34$ and $36$ (previously $80$ and $84$). All
+witnesses, search programs and checkers are public.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+This paper is about two old questions on finite point sets: how many grid points can be chosen
+with no three on a line, and how many halving lines a set of points can have. In both the
+growth is understood only roughly, and exact values are known only for small sizes, where they
+were settled by computer.
+
+The no-three-in-line problem asks for the largest set of points of the $n\times n$ grid with no
+three on a line. It goes back to a chessboard puzzle of Dudeney~\cite{dudeney1917}. Each row
+holds at most two points, so the answer is at most $2n$, and this bound is attained for every
+$n\le 60$~\cite{prellberg2026cpsat}; for large $n$ a heuristic going back to Guy and
+Kelly~\cite{guykelly1968} suggests that only about $1.81\,n$ points fit
+(see~\cite{prellberg2026cpsat}). P\'or and
+Wood~\cite{porwood2007} asked the same question in the cube $\{0,\dots,n-1\}^3$, motivated by
+three-dimensional grid drawings of complete graphs, and proved that the answer $a(n)$ is
+$\Theta(n^2)$; the constant is not known. Kudriashov~\cite{kudriashov2026cube} determined
+$a(n)$ for $n\le 6$ and gave lower bounds for $8\le n\le 11$. The values are tracked in OEIS
+A399138~\cite{oeisA399138}. For $n=12$ and $n=13$ we found no earlier search: the best bounds
+we found were $164$ for $n=12$, by inclusion from $n=11$, and $169=13^2$ for $n=13$, from a
+quadric construction that works for every prime.
+
+Halving lines were introduced by Erd\H{o}s, Lov\'asz, Simmons and
+Straus~\cite{erdos1973dissection} and Lov\'asz~\cite{lovasz1971halving}. For a set $P$ of $n$
+points in general position, $n$ even, a halving line is a line through two points of $P$ with
+the same number of points on each side, and $h(n)$ is the largest number of halving lines of
+such a set. Determining $h(n)$ is one of the main open problems of discrete
+geometry~\cite{bereghaghpanah2020}: the general bounds are
+$\Omega(ne^{c\sqrt{\log n}})\le h(n)\le O(n^{4/3})$~\cite{toth2001ksets,dey1998ksets,abrego2012kedges}.
+Exact values are known for $n\le 27$, from upper bounds of \'Abrego, Cetina,
+Fern\'andez-Merchant, Lea\~nos and Salazar for generalized configurations, in which pseudolines
+replace lines, that match the best point sets~\cite{abrego2012kedges}. Beyond that range the
+two sides separate. Bereg and Haghpanah~\cite{bereghaghpanah2020} find pseudoline arrangements
+with many halving pseudolines by local optimisation of allowable sequences, but these need not
+be realisable by points. Halving lines are also tied to the rectilinear crossing number through
+an identity of Lov\'asz, Vesztergombi, Wagner and Welzl~\cite{lvww2004} and of \'Abrego and
+Fern\'andez-Merchant~\cite{abregofm2005}. Point sets with few crossings are collected on
+Aichholzer's crossing-number page~\cite{aichholzerRCN} and, since 2026, as certificates in the
+Leaps in Bounds registry~\cite{leapsinbounds}.
+
+\subsection*{Search and certificates}
+In both problems a lower bound needs one point set, and recent progress has come from searches
+that exploit structure. The $2n$-point planar configurations for $n\le 60$ were found by
+constraint programming under a rotational symmetry~\cite{prellberg2026cpsat}. Kudriashov runs
+CP-SAT over the orbits of the cells under each conjugacy class of subgroups of the symmetry
+group of the cube, and finds that the best group is neither the smallest nor the
+largest~\cite{kudriashov2026cube}. For halving lines, the crossing-minimal sets in the registry, whose
+minimality Patel proves~\cite{patel2026}, are natural starting points, since a set with few
+crossings must have few $k$-edges for small $k$ (Section~\ref{sec:halving}).
+
+Upper bounds need more. Kudriashov certifies the exact values $a(n)$, $n\le 6$, by DRAT proofs
+of unsatisfiability~\cite{kudriashov2026cube}, and a preprint of 18 December 2026 obtains upper
+bounds for $9\le n\le 11$ by enumerating planar layers, formalised in Lean~\cite{usta2026cube}.
+The upper bounds on $h(n)$ near our values hold for pseudolines and come from the structure of
+allowable sequences~\cite{abrego2012kedges,bereghaghpanah2020}. A lower bound, in contrast, is
+certified by the set itself, and checking it is a finite computation in integers: a cross
+product for each triple of grid points, an orientation test for each triple of plane points.
+Kudriashov states the rule we follow for such witnesses: each is checked by a second program that
+shares no code with the search, after that program has been shown to reject a deliberately
+corrupted witness~\cite{kudriashov2026cube}.
+
+\subsection*{Results}
+This paper reports two results of this kind from one project~\cite{conjlab}. Both rest only on
+explicit finite point sets, which are printed in full. Table~\ref{tab:summary} lists them with
+the best previous bounds we found and their sources.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lllll}
+\hline
+Problem & Previous & Source of previous & New & Sec.\\
+\hline
+No-three-in-line, $12^3$ and $13^3$ grids & $\ge 164$, $\ge 169$ & \cite{kudriashov2026cube,porwood2007} & $\ge 194$, $\ge 222$ & \ref{sec:cube3}\\
+Halving lines $h(34)$, $h(36)$ & $\ge 80$, $\ge 84$ & \cite{leapsinbounds,patel2026,bereghaghpanah2020} & $\ge 81$, $\ge 87$ & \ref{sec:halving}\\
+\hline
+\end{tabular}
+\caption{Summary. ``Previous'' is the best bound we found before this work. For $12^3$, $164$
+is $a(11)\ge 164$ carried over by inclusion; for $13^3$, $169=13^2$ is the quadric
+construction. The halving-line value $80$ for $n=34$ is from a certificate in the Leaps in
+Bounds registry; the best refereed value is $79$.}
+\label{tab:summary}
+\end{table}
+
+\subsection*{What is new and what is not}
+Both pairs of bounds improve the best bounds we found. For $n=12$ and $n=13$ in the cube we
+found no earlier search, so the size of those improvements says little about difficulty, and
+our sets come from a search restricted to sets with a fixed symmetry. For halving lines the
+bound $h(34)\ge 80$ that we improve is a registry certificate ($79$ in refereed work), and our
+bound $h(34)\ge 81$ matches the lower bound $81$ that Bereg and Haghpanah prove for pseudoline
+arrangements~\cite{bereghaghpanah2020}, now attained by points. For $n=36$ our value $87$ is
+still below their pseudoline value $88$.
+
+\subsection*{Organization}
+Section~\ref{sec:methods} describes the search methods and the checkers that both results
+share. Section~\ref{sec:cube3} treats the cube grids and Section~\ref{sec:halving} the halving
+lines. Each gives the background of the problem, the previous bounds, the new set and its
+structure, how it was found, how it is checked, and what remains open. Section~\ref{sec:open}
+collects the remaining gaps and open problems. This paper is one of three companion papers from
+the same project; the other two are \emph{New bounds for four Ramsey-type problems, with
+checkable certificates} and \emph{New explicit constructions: sorting and majority circuits,
+$k$-subset superstrings and a mixed orthogonal array}.
+
+\section{Methods and verification}\label{sec:methods}
+
+This section describes what the two results have in common. Table~\ref{tab:methods} gives,
+for each result, the method that found the witness, the time it took and the time its checker
+takes.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llll}
+\hline
+Result & Method (Sec.~\ref{sec:methods-search}) & Search time & Check\\
+\hline
+Cube grids $12^3$, $13^3$ & tabu (min-conflicts) search & $300$\,s, $360$\,s & $2.5$\,s\\
+Halving lines, $n=34,36$ & simulated annealing on coordinates & $2$\,s, $4$\,s & $0.04$\,s\\
+\hline
+\end{tabular}
+\caption{How each witness was found and how long its repository checker takes. Search times
+are for the run that produced the recorded witness, on one core. The check times are for
+\texttt{verify.py} in the repository.}
+\label{tab:methods}
+\end{table}
+
+\subsection{Searching for witnesses}\label{sec:methods-search}
+Both witnesses were found by local search: a configuration of fixed size is changed one element
+at a time so as to improve a score, and the search stops when the score shows a witness. Two
+variants were used.
+\begin{itemize}
+  \item \emph{Tabu search} for the cube grids, over unions of orbits of a symmetry group of
+        the cube. The score is the number of collinear triples, and a set with score zero is a
+        witness. For every grid line the program keeps the number of chosen points on it, and
+        for every orbit the change in the violation count that adding or removing it would
+        cause, so the best move is read off without recounting.
+  \item \emph{Simulated annealing} (Metropolis acceptance at a decreasing temperature) on the
+        integer coordinates of the halving-line point sets, seeded with public crossing-number
+        certificates and scored by the number of halving lines and near-halving pairs.
+\end{itemize}
+The cube search imposes a symmetry to shrink the search space. Such a restriction gives lower
+bounds only; a failed restricted search says nothing about sets outside the restricted
+class~\cite{kudriashov2026cube}. Whether $194$ is the largest invariant set in $G_{12}$ is open
+(Problem~\ref{prob:cube}).
+
+All runs used one core of a shared $4$-core Linux cloud machine; the checker times were measured
+on one core of a $4$-core Intel Xeon at $2.10$\,GHz. The search programs are in C (compiled with
+\texttt{gcc -O2}) and Python $3.13$, and times are wall-clock. Runs that stop on a time limit
+are not reproducible step for step, so for those the recorded witness is the certificate.
+
+\subsection{Checkers}\label{sec:methods-check}
+Every result has two checkers, and neither imports any search code.
+\begin{enumerate}
+  \item In the repository~\cite{conjlab}, each problem folder has a script \path{verify.py}
+        that reads the recorded witness from \path{result.json} and checks the definition
+        directly. The repository's rules forbid floating point in these scripts: no float
+        literals, no \texttt{float}, no \texttt{/}, no \texttt{numpy}; only integers,
+        \texttt{Fraction}, \texttt{//} and \texttt{math.isqrt}. The cube checker tests every
+        triple of points with the integer cross product, and the halving-line checker counts,
+        for every pair of points, the points strictly on one side of their line one by one.
+  \item In the ancillary files of this paper, each result has a standalone script that uses
+        only the Python standard library and integer arithmetic. An abstract-syntax scan
+        confirms that these scripts contain no \texttt{/} division and no float constants. They
+        were written separately from the repository checkers. Where possible they use a second
+        method: the cube checker also applies the reduced difference vectors of
+        Lemma~\ref{lem:cube-orbit} from every point, and the halving-line checker also counts the
+        convex $4$-subsets directly.
+\end{enumerate}
+All repository checkers accept their witnesses in under three seconds and all ancillary
+checkers in under two seconds (measured on 19 and 21 December 2026). The printed point tables
+were generated from the recorded witnesses by a script, and the counts in the text were printed
+by programs from the witnesses.
+
+\subsection{Negative controls}\label{sec:methods-controls}
+A check that cannot fail confirms nothing~\cite{kudriashov2026cube}. Each repository checker
+takes an optional input file, must accept every file in its folder
+\path{controls/verify/good/} and must reject every file in \path{controls/verify/bad/}. The
+bad controls are near misses that a faulty check might accept: one point moved onto a line
+through two others, a repeated point, a coordinate out of range, a non-integer coordinate, a
+wrong claimed size or count, a missing point. At the cited commit the two problem folders of
+this paper hold $3$ good and $13$ bad controls. In addition, the script
+\path{negative_tests.py} of the ancillary files runs tests on the standalone checkers; for the
+two checkers of this paper all $11$ single corrupted witnesses are rejected and all $4$
+unmodified ones are accepted.
+
+The searches have controls too: the same programs were run on cases with known answers. The
+cube search reproduces $a(5)=40$, $a(6)=64$ and the published lower bounds for $8\le n\le 11$,
+and the halving-line search reproduces the best known value $137$ at $n=35$. These runs also
+show where a method falls short: the cube search finds only $73$ points for $n=7$, below the
+known $74$.
+
+\subsection{Literature checks}\label{sec:methods-lit}
+For each problem we searched arXiv, Zenodo, OEIS, the Leaps in Bounds
+registry~\cite{leapsinbounds}, GitHub and the papers citing the main sources, on several dates,
+the last on 19 December 2026. Several further candidate improvements from the same project were
+dropped because these checks found them published earlier. The previous bounds in
+Table~\ref{tab:summary} are the best we found; some come from preprints and registry entries,
+and the sections say which.
+Neither result has yet been through the repository's own review step, an audit of a fixed
+commit by someone who did not do the work.

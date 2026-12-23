@@ -1,0 +1,269 @@
+\providecommand{\texorpdfstring}[2]{#1}
+\section{Ordered Ramsey numbers of two \texorpdfstring{$5$}{5}-vertex ordered graphs}
+\label{sec:ordered}
+
+An \emph{ordered graph} on $[k]=\{1,\dots,k\}$ is a graph together with the natural order
+of its vertices. For an ordered graph $G$ on $[k]$, the ordered Ramsey number
+$R_{\mathrm{ord}}(G)$ is the least $N$ such that every red/blue colouring of the edges of
+$K_N$ on $[N]$ contains a monochromatic copy of $G$. A copy is an increasing map
+$f\colon[k]\to[N]$ that sends every edge of $G$ to an edge of a single colour. Non-edges of
+$G$ are unconstrained. This is the diagonal number of \cite[Definition~1.5]{BroschEtAl2025}:
+the same ordered graph is forbidden in both colours.
+
+\subsection{Background}
+Ordered Ramsey numbers were defined by Choudum and Ponnusamy \cite{ChoudumPonnusamy2002}, and
+their systematic study began with the independent papers of Balko, Cibulka, Kr\'al and Kyn\v{c}l
+\cite{BalkoCibulkaKralKyncl2020} and of Conlon, Fox, Lee and Sudakov
+\cite{ConlonFoxLeeSudakov2017}. We follow the summary in \cite[Section~1.3]{BroschEtAl2025};
+Balko's survey \cite{Balko2025survey} gives a full overview. Since every copy of the ordered graph is a copy
+of the underlying graph, $R_{\mathrm{ord}}(G)$ is at least the usual Ramsey number of the
+underlying graph, with equality for complete graphs \cite{ConlonFoxLeeSudakov2017}. Otherwise the
+order can change the answer completely. Both papers show that some orderings of matchings have
+ordered Ramsey numbers superpolynomial in the number of vertices, while other orderings of the same
+matchings have linear ones \cite{BalkoCibulkaKralKyncl2020,ConlonFoxLeeSudakov2017}. Balko et al.\
+also determine the ordered Ramsey numbers of monotone cycles exactly
+\cite{BalkoCibulkaKralKyncl2020}.
+
+Exact small values are rare. Brosch, Lidick\'y, Miyasaki and Puges \cite{BroschEtAl2025}
+determine $R_{\mathrm{ord}}(G)$ for all ordered graphs on at most four vertices except orderings of
+$K_4^-$, and give bounds for ten ordered graphs on five vertices in their Table~7. Their lower
+bounds come from an integer program solved with Gurobi, which asks for a colouring of $K_n$ in
+which every copy of $G$ has at least one edge of each colour. Their upper bounds come from flag
+algebras on ordered two-coloured graphs with $5$ or $6$ vertices, and from the integer program
+when it proves infeasibility. They also report that a SAT formulation they tried for lower bounds
+did not scale well \cite[Section~3]{BroschEtAl2025}.
+
+\subsection{The two graphs and the previous bounds}
+The graphs of Table~7 are fixed by the authors' code (repository \texttt{DanielBrosch/Ramsey}
+on GitHub), which applies a permutation $p$ to a base graph on $[5]$. Row $5$ is the $5$-cycle
+$12345$ under $p=(1,3,5,4,2)$, and row $6$ is the house ($5$-cycle plus the chord $25$) under
+$p=(1,2,5,4,3)$. Their edge sets are
+\begin{align*}
+  E(G_5)&=\{12,\,13,\,24,\,35,\,45\},\\
+  E(G_6)&=\{12,\,13,\,23,\,25,\,34,\,45\}.
+\end{align*}
+So $G_5$ is the $5$-cycle $1\,2\,4\,5\,3\,1$, and $G_6$ is the triangle $123$ and the $4$-cycle
+$2\,3\,4\,5\,2$ sharing the edge $23$ (Figure~\ref{fig:g5g6}). The reversal $i\mapsto 6-i$ maps
+$G_5$ to itself. It maps $G_6$ to the ordered graph with edges $12,14,23,34,35,45$, which has the
+same ordered Ramsey number.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(48,20)(0,-5)
+\multiput(0,0)(12,0){5}{\circle*{1.6}}
+\put(0,-2){\makebox(0,0)[t]{$1$}}\put(12,-2){\makebox(0,0)[t]{$2$}}
+\put(24,-2){\makebox(0,0)[t]{$3$}}\put(36,-2){\makebox(0,0)[t]{$4$}}
+\put(48,-2){\makebox(0,0)[t]{$5$}}
+\qbezier(0,0)(6,8)(12,0)      
+\qbezier(0,0)(12,12)(24,0)    
+\qbezier(12,0)(24,12)(36,0)   
+\qbezier(24,0)(36,12)(48,0)   
+\qbezier(36,0)(42,8)(48,0)    
+\put(24,-7){\makebox(0,0)[t]{$G_5$}}
+\end{picture}
+\qquad\qquad
+\begin{picture}(48,20)(0,-5)
+\multiput(0,0)(12,0){5}{\circle*{1.6}}
+\put(0,-2){\makebox(0,0)[t]{$1$}}\put(12,-2){\makebox(0,0)[t]{$2$}}
+\put(24,-2){\makebox(0,0)[t]{$3$}}\put(36,-2){\makebox(0,0)[t]{$4$}}
+\put(48,-2){\makebox(0,0)[t]{$5$}}
+\qbezier(0,0)(6,8)(12,0)      
+\qbezier(0,0)(12,12)(24,0)    
+\qbezier(12,0)(18,8)(24,0)    
+\qbezier(12,0)(30,16)(48,0)   
+\qbezier(24,0)(30,8)(36,0)    
+\qbezier(36,0)(42,8)(48,0)    
+\put(24,-7){\makebox(0,0)[t]{$G_6$}}
+\end{picture}
+\vspace{2mm}
+\caption{The ordered graphs $G_5$ and $G_6$ of rows $5$ and $6$ of
+\cite[Table~7]{BroschEtAl2025}, with the vertices in their order on a line.}
+\label{fig:g5g6}
+\end{figure}
+
+Table~\ref{tab:ord-previous} reproduces the two rows of \cite[Table~7]{BroschEtAl2025} and two
+rows that we used as controls. Eight of the ten rows of that table are exact; rows $5$ and $6$
+are the only open ones, with
+\[
+  19\le R_{\mathrm{ord}}(G_5)\le 30, \qquad 24\le R_{\mathrm{ord}}(G_6)\le 33 .
+\]
+The authors' code runs the integer program at $n=18$ for row $5$ and at $n=23$ for row $6$,
+which gives the two lower bounds. For these rows the integer program gave no upper bound.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lccccc}
+\hline
+Row & Edges & ILP lower & ILP upper & FA, $5$ vertices & FA, $6$ vertices \\
+\hline
+$1$ & $12,13,24,35$ & $14$ & $14$ & $27$ & $19$ \\
+$5$ ($G_5$) & $12,13,24,35,45$ & $19$ & -- & $50$ & $30$ \\
+$6$ ($G_6$) & $12,13,23,25,34,45$ & $24$ & -- & -- & $33$ \\
+$7$ & $12,23,24,25$ & $13$ & $13$ & $21$ & $16$ \\
+\hline
+\end{tabular}
+\caption{Rows of \cite[Table~7]{BroschEtAl2025}: lower and upper bounds from the integer
+program and upper bounds from flag algebras (FA) on $5$ and $6$ vertices. Rows $1$ (a path) and
+$7$ (a star centred at $2$) are the exact rows we used as controls.}
+\label{tab:ord-previous}
+\end{table}
+
+\begin{theorem}\label{thm:ordered}
+$R_{\mathrm{ord}}(G_5)=19$ and $26\le R_{\mathrm{ord}}(G_6)\le 33$.
+\end{theorem}
+
+The lower bound $19$ for $G_5$ is the published one; we reproduced it. The upper bound
+$19$ for $G_5$ and the lower bound $26$ for $G_6$ are new. The upper bound $33$ for $G_6$ is
+from \cite{BroschEtAl2025}. The upper bound for $G_5$ rests on a SAT computation with a
+checked proof certificate; we describe its status below. For $G_5$ the previous interval was $[19,30]$, and the
+flag algebra bound on $5$ vertices was $50$; the exact value is at the bottom of the interval.
+
+\subsection{The SAT encoding}
+For an ordered graph $G$ on $[5]$ and $n\ge 5$, let $F(G,n)$ be the following CNF formula. There
+is one variable $x_{ij}$ for each pair $1\le i<j\le n$, true for red. For each $5$-subset
+$t_1<\dots<t_5$ of $[n]$ there are two clauses,
+\[
+  \bigvee_{ab\in E(G)} x_{t_at_b}
+  \qquad\text{and}\qquad
+  \bigvee_{ab\in E(G)} \neg x_{t_at_b},
+\]
+which say that the copy of $G$ on $t_1,\dots,t_5$ has a red edge and a blue edge. Last, the unit
+clause $x_{12}$ makes the pair $\{1,2\}$ red. A satisfying assignment of $F(G,n)$ is a colouring
+of $K_n$ with no monochromatic copy of $G$ and with $\{1,2\}$ red. If a colouring with no
+monochromatic copy has $\{1,2\}$ blue, swapping the two colours gives one with $\{1,2\}$ red, so
+$F(G,n)$ is satisfiable exactly when $R_{\mathrm{ord}}(G)>n$. Without the unit clause, the
+formula is the clausal form of the integer program (6a)--(6b) of \cite{BroschEtAl2025}.
+
+The formula has $\binom n2$ variables and $2\binom n5+1$ clauses of length $|E(G)|$ (and one of
+length $1$). For $G_5$ and $n=19$ this is $171$ variables and $23{,}257$ clauses of length $5$. For
+$G_6$ the formulas grow to $325$ variables and $131{,}561$ clauses at $n=26$, and to $528$ variables
+and $474{,}673$ clauses at $n=33$. Since $G_5$ is invariant under reversal, $F(G_5,n)$ without the
+unit clause is also invariant under the map $x_{ij}\mapsto x_{n+1-j,\,n+1-i}$; we did not break
+this symmetry. $G_6$ is not invariant under reversal, so for $G_6$ only the colour swap is
+available.
+
+The script \path{problems/ordered_ramsey_five_vertex/search.py} builds $F(G,n)$ and solves it with
+CaDiCaL \cite{CaDiCaL}. On a satisfiable instance it can take phase hints from a colouring of a
+smaller complete graph, with the new vertices added at the end. It reproduces the exact values
+$14$ and $13$ of the control rows $1$ and $7$.
+
+\subsection{Lower bounds}
+Both colourings are stored as lists of red edges in the file
+\path{problems/ordered_ramsey_five_vertex/result.json} \cite{conjlab}; all other pairs are
+blue. The arrays below print them: row $i$ lists the colours of the pairs $\{i,j\}$ for
+$j=i+1,\dots,n$, with $1$ for red and $0$ for blue. The colouring of $K_{18}$ for $G_5$ has $77$
+red and $76$ blue edges. It has three pairs of twins, vertices that see every other vertex in the
+same colour: $\{3,4\}$ and $\{9,10\}$, joined by blue edges, and $\{15,16\}$, joined by a red
+edge. It is not invariant under reversal, with or without swapping the colours. The colouring of
+$K_{25}$ for $G_6$ has $158$ red and $142$ blue edges and no twins. Both colourings are single
+solutions returned by a SAT solver, and we do not have a description of them beyond the arrays.
+\begin{center}
+\textit{Colouring of $K_{18}$ with no monochromatic copy of $G_5$}\\[1mm]
+{\footnotesize\ttfamily
+\begin{tabular}{@{}r@{\ }l@{\qquad}r@{\ }l@{}}
+ 1 & 10000111111000011 & 10 & 11100010\\
+ 2 & 0001110001100001  & 11 & 0000000\\
+ 3 & 001111111101111   & 12 & 000000\\
+ 4 & 01111111101111    & 13 & 00001\\
+ 5 & 1111111110011     & 14 & 1111\\
+ 6 & 110001100001      & 15 & 111\\
+ 7 & 10010100000       & 16 & 11\\
+ 8 & 0001000000        & 17 & 0\\
+ 9 & 011100010         &    &
+\end{tabular}}
+\end{center}
+\begin{center}
+\textit{Colouring of $K_{25}$ with no monochromatic copy of $G_6$}\\[1mm]
+{\footnotesize\ttfamily
+\begin{tabular}{@{}r@{\ }l@{\qquad}r@{\ }l@{}}
+ 1 & 100011011110111001111111 & 13 & 111011111111\\
+ 2 & 00111010011000000000000  & 14 & 11001111000\\
+ 3 & 0111011111000100111111   & 15 & 1000101101\\
+ 4 & 111011110111100111111    & 16 & 000000111\\
+ 5 & 11010011000100000000     & 17 & 11111111\\
+ 6 & 1001010110001000000      & 18 & 1111110\\
+ 7 & 001100011001100000       & 19 & 101011\\
+ 8 & 11110111011111111        & 20 & 00001\\
+ 9 & 0110001000110101         & 21 & 1010\\
+10 & 100001000110101          & 22 & 000\\
+11 & 00000000011111           & 23 & 10\\
+12 & 0000000011111            & 24 & 0
+\end{tabular}}
+\end{center}
+The colouring for $G_5$ was found by CaDiCaL on $F(G_5,18)$. For $G_6$ the solver found colourings
+of $K_{24}$ and $K_{25}$ quickly when started with phases taken from a colouring of a smaller
+complete graph. A WalkSAT-style local search on $F(G_6,24)$ stalled at $17$ monochromatic copies.
+
+\subsection{The upper bound for \texorpdfstring{$G_5$}{G5}}
+CaDiCaL 1.9.5 \cite{CaDiCaL}, called through the \texttt{python-sat} package, reports
+$F(G_5,19)$ unsatisfiable, in $120$ seconds on one core in the first run (17 December 2026), and
+writes a proof in the textual LRAT format. So $R_{\mathrm{ord}}(G_5)\le 19$, provided the proof
+is correct. The certificate has the following status.
+\begin{itemize}
+  \item The proof has $406{,}761{,}257$ bytes and SHA-256 hash beginning
+        \texttt{42f1ae70}. It adds $2{,}413{,}843$ clauses (numbered $23{,}258$ to $2{,}437{,}100$;
+        the input clauses are $1$ to $23{,}257$), the last of which is the empty clause, and it
+        has $425{,}990$ deletion lines. It is too large for the repository and is not stored
+        there. The script \path{problems/ordered_ramsey_five_vertex/prove_unsat.py} regenerates
+        the formula and the proof. On 2026-12-19 it reproduced both files byte for byte, with
+        the hashes recorded in \path{problems/ordered_ramsey_five_vertex/unsat.json},
+        in $143$ seconds on one core. Two earlier independent runs had also given identical files.
+  \item The regenerated proof is accepted by the checker \texttt{lrat-check} of
+        drat-trim \cite{drattrim,WetzlerHeuleHunt2014} (commit \texttt{2e3b2dc}, built with
+        \texttt{gcc -O2}), which reports \texttt{c VERIFIED} after $9.9$ seconds (2026-12-19;
+        $5.7$ seconds in an earlier run). It reports $2{,}352{,}066$ deleted clauses and at most
+        $120{,}029$ clauses alive at any time. The same checker rejects a copy of the proof cut
+        off halfway (\texttt{c NOT VERIFIED}).
+  \item The proof is also accepted by two LRAT checkers written for this project,
+        \path{lrat_check.c} and \path{check_lrat.py}, in the same folder. They are
+        independent of each other but are not established tools. We re-ran both on the
+        regenerated proof: they accepted it in $5.3$ and $93$ seconds. The C checker
+        rejects a truncated copy of the proof.
+  \item The script \path{problems/ordered_ramsey_five_vertex/verify_unsat.py}
+        rebuilds the formula from the definition of $G_5$ with its own code, not the code
+        that produced the proof, and checks its variable count, clause count and SHA-256
+        against the record. This ties the checked proof to the encoding above. The ancillary
+        checker rebuilds the same formula a third time and obtains the same SHA-256.
+  \item As a control, the same pipeline proves the known values of rows $1$ and $7$: the
+        formulas at $n=14$ and $n=13$ are unsatisfiable, and their proofs were accepted by all
+        three checkers. The script \path{verify_unsat.py} rejects the control records in
+        \path{controls/verify_unsat/bad}, whose $n$, row, clause count, byte count or formula hash is
+        wrong, which name no checker, or which claim row $1$ at $n=13$.
+\end{itemize}
+An LRAT proof that a checker accepts certifies unsatisfiability of the given formula
+independently of the solver. So the upper bound depends on the correctness of the encoding,
+which \path{verify_unsat.py} re-derives, and of the LRAT checkers. A formally verified
+checker such as \texttt{cake\_lpr} has not been run.
+
+\subsection{Verification of the lower bounds}
+The script \path{problems/ordered_ramsey_five_vertex/verify.py} rebuilds $G_5$ and $G_6$
+from the base graphs and permutations of the source code. It reads each colouring with exact
+integers and goes through all $\binom{n}{5}$ increasing $5$-subsets of $[n]$, in both
+colours: $8568$ subsets for $n=18$ and $53{,}130$ for $n=25$. It accepts both colourings in
+about $0.1$ seconds. A separate check, with the edge sets typed in from the displays above,
+finds no monochromatic copy either. Flipping the edge $\{1,2\}$ of the $G_5$ colouring creates
+monochromatic copies; $28$ of the $153$ single-edge flips of that colouring leave it valid. The
+checker also rejects the controls in \path{controls/verify/bad}: a claim that is too strong, the
+$18$-vertex colouring presented as a colouring of $K_{19}$, the $G_6$ colouring labelled as $G_5$,
+the $G_6$ colouring with one edge flipped, and malformed files (duplicate or reversed or
+out-of-range edges, a non-integer $n$, a truncated file, an empty list).
+
+\subsection{Remarks and open problems}
+\begin{enumerate}
+  \item The remaining interval for $G_6$ is $26\le R_{\mathrm{ord}}(G_6)\le 33$. At $n=26$, two
+        CaDiCaL runs on $F(G_6,26)$ seeded with the $25$-vertex colouring (the new vertex placed
+        at either end) gave no answer after about $15$ CPU minutes each. A natural next step is to
+        split $F(G_6,26)$ into cubes and solve them separately, with an LRAT proof for each cube
+        if the answer is unsatisfiable.
+  \item For $G_5$ the flag algebra bound on $6$ vertices was $30$ and the truth is $19$. For the
+        control rows the corresponding bounds were $19$ and $16$ against exact values $14$ and $13$
+        (Table~\ref{tab:ord-previous}). In all three rows the exact value comes from an exhaustive
+        method on the same constraints: the integer program for rows $1$ and $7$, and the SAT
+        solver with a checked proof for row $5$.
+  \item The proof for $G_5$ does not use the reversal symmetry. It could be broken by adding
+        lexicographic-leader clauses; we did not need this, since the formula was solved in about
+        two minutes as it stands. For $G_6$ the colour swap is the only obvious symmetry of the formula.
+\end{enumerate}
+

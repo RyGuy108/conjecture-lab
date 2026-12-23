@@ -1,0 +1,265 @@
+
+\begin{abstract}
+We report improved bounds for four Ramsey-type problems: a four-colour Ramsey number, a
+choosability threshold for complete bipartite graphs, a hypergraph Tur\'an number and two
+ordered Ramsey numbers. Each bound was found by computer search. Each is certified by an
+explicit object that a short standalone program checks in exact integer arithmetic, and the one
+non-existence statement is certified by an LRAT proof accepted by drat-trim. The results are:
+$R(C_4,C_4,K_4,K_4)\ge 90$ (previously $88$); $K_{7,91}$ is not $4$-choosable, so
+$t_3(4)\le 91$ (previously $122$); the Tur\'an number $T(16,7,4)\le 107$ (previously $108$),
+with first explicit upper bounds for $17\le n\le 20$; and $R_{\mathrm{ord}}(G_5)=19$
+(previously $19\le R_{\mathrm{ord}}(G_5)\le 30$) and $R_{\mathrm{ord}}(G_6)\ge 26$ (previously
+$24$) for two $5$-vertex ordered graphs of Brosch, Lidick\'y, Miyasaki and Puges. All
+witnesses, search programs and checkers are public.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Ramsey numbers and Tur\'an numbers are mostly studied through their growth, and very few of
+their values are known. For the classical two-colour Ramsey numbers the only exact values are
+$R(3,t)$ for $3\le t\le 9$, $R(4,4)$ and $R(4,5)$, and in three colours only $R(3,3,3)$ and
+$R(3,3,4)$ are known~\cite{Wesley2025}. For hypergraphs the situation is worse: not a single
+Tur\'an density $t(k,r)$ with $k>r>2$ is known~\cite{Sidorenko2021}. Small values are therefore
+bounded one at a time, mostly by computer, and the best bounds are kept in tables:
+Radziszowski's dynamic survey of small Ramsey numbers~\cite{DS1rev18}, the tables in
+Sidorenko's paper on $4$-graphs~\cite{Sidorenko2021}, which draw on Gordon's covering design
+repository~\cite{GordonCovering}, and, for ordered graphs on five vertices, Table~7 of Brosch,
+Lidick\'y, Miyasaki and Puges~\cite{BroschEtAl2025}.
+
+In this area a small value is rarely an isolated fact. Values feed recursive bounds. The
+averaging inequality of Katona, Nemetz and Simonovits~\cite{KatonaNemetzSimonovits1964} turns a
+value of $T(n-1,k,r)$ into a lower bound on $T(n,k,r)$ (Section~\ref{sec:turan}), and Boza's
+upper bound $R(C_4,C_4,K_4,K_4)\le 173$ comes from applying an inequality of Boza and
+Radziszowski~\cite{BozaRadziszowski2025} twice, starting from smaller multicolour
+numbers~\cite{Boza2026C4}. Values test conjectures. Sidorenko's constructions give
+$t(7,4)\le 443/5120<1/8$ and so show that Tur\'an's conjectured formula fails for
+$4$-graphs~\cite{Sidorenko2021}; $k=7$ is the first case of the conjecture for $r=4$, which
+makes the small values of $T(n,7,4)$ a natural place to compare constructions. And extremal
+colourings have structure that suggests general constructions. The best colourings for
+$R(C_4,C_4,K_4,K_4)$ are built from the Paley graph of order
+$17$~\cite{XuShaoRadziszowski2009,Boza2026C4}, and the unique Ramsey $3$-graph found by
+Lidick\'y and Pfender is vertex-transitive with every link a M\"obius
+ladder~\cite{LidickyPfender2021}.
+
+The four problems treated here are of this kind. In $R(C_4,C_4,K_4,K_4)$ two colours avoid
+$4$-cycles and two avoid $K_4$, and before this work the two bounds differed by a factor of
+about $2$ (Section~\ref{sec:c4c4k4k4}). The threshold $t_3(4)$, the least $n$ for which
+$K_{7,n}$ is not $4$-choosable, is the one missing step of the function
+$n\mapsto\mathrm{ch}(K_{7,n})$ in the framework of Allagan, Bobga, Pereyra, Ngwane and
+Gao~\cite{AllaganEtAl2026} (Section~\ref{sec:choice}). The Tur\'an number $T(16,7,4)$ is a
+covering number of strength $9$, just beyond the range of the La Jolla covering tables, and we
+found no published value of $T(n,7,4)$ for $n\ge 17$ (Section~\ref{sec:turan}). Finally, of the
+ten ordered graphs on five vertices in Table~7 of~\cite{BroschEtAl2025}, only rows $5$ and $6$
+were open; we call these graphs $G_5$ and $G_6$ (Section~\ref{sec:ordered}).
+
+\subsection*{Computer search and certificates}
+A lower bound on a Ramsey number, or an upper bound on a covering number, needs one object: a
+colouring or a family. Recent papers find good colourings in several ways: tabu search on edge
+colourings, with a score that counts forbidden copies~\cite{BroschEtAl2025,LMPV2024}; an
+integer program that asks for a colouring in which every copy of the forbidden graph has edges
+of both colours~\cite{BroschEtAl2025}; SAT solving restricted to block-circulant or
+block-Cayley colourings~\cite{Wesley2025}; and an algebraic colouring repaired by a few
+recolourings~\cite{Boza2026C4}. Checking such an object is a finite computation that does not
+depend on how it was found, so papers print it or archive it. Wesley prints his colour matrices
+of order $34$ and $48$ in full~\cite{Wesley2025}, Lidick\'y, McKinley, Pfender and Van
+Overberghe list a graph6 string for every new lower bound~\cite{LMPV2024}, and Boza gives a
+description of his colouring of $K_{87}$ that is short enough to serve as the certificate
+itself~\cite{Boza2026C4}.
+
+The other direction, an upper bound on a Ramsey number or a lower bound on a covering number,
+needs a proof that no object exists, and there the certificate carries the weight. Lidick\'y
+and Pfender round numerical solutions of semidefinite programs to exact rational
+certificates~\cite{LidickyPfender2021}. Exhaustive generation can take years of CPU time;
+Lidick\'y, McKinley, Pfender and Van Overberghe report about two years for one value and test
+their generator on a case with a known answer~\cite{LMPV2024}. Allagan et al.\ certify lower
+bounds on covering numbers by integer dual vectors, so that no optimization solver is needed to
+verify them~\cite{AllaganEtAl2026}. Boza certifies unsatisfiable SAT instances by DRAT proofs
+checked by drat-trim~\cite{Boza2026C4,WetzlerHeuleHunt2014}, as Kudriashov does for a problem in
+discrete geometry~\cite{kudriashov2026cube}. Kudriashov also states the rule we follow for
+witnesses: each is checked by a second program that shares no code with the search, after that
+program has been shown to reject a deliberately corrupted witness~\cite{kudriashov2026cube}.
+
+\subsection*{Results}
+This paper reports four results of this kind from one project~\cite{conjlab}. Three rest only
+on explicit finite objects. The fourth includes the exact value $R_{\mathrm{ord}}(G_5)=19$,
+whose upper bound rests on an LRAT proof of unsatisfiability. Table~\ref{tab:summary} lists the
+results with the best previous bounds we found and their sources.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lllll}
+\hline
+Problem & Previous & Source of previous & New & Sec.\\
+\hline
+$R(C_4,C_4,K_4,K_4)$ & $\ge 88$ & \cite{Boza2026C4} & $\ge 90$ & \ref{sec:c4c4k4k4}\\
+$t_3(4)$ (choosability of $K_{7,n}$) & $\le 122$ & \cite[Thm.~5.2]{AllaganEtAl2026} & $\le 91$ & \ref{sec:choice}\\
+$T(16,7,4)$ & $\le 108$ & \cite[Sec.~6]{Sidorenko2021} & $\le 107$ & \ref{sec:turan}\\
+$T(n,7,4)$, $n=17,\dots,20$ & none found & & $\le 140, 180, 228, 285$ & \ref{sec:turan}\\
+$R_{\mathrm{ord}}(G_5)$, $R_{\mathrm{ord}}(G_6)$ & $19..30$, $24..33$ & \cite[Table~7]{BroschEtAl2025} & $=19$, $\ge 26$ & \ref{sec:ordered}\\
+\hline
+\end{tabular}
+\caption{Summary. ``Previous'' is the best bound we found before this work.}
+\label{tab:summary}
+\end{table}
+
+\subsection*{What is new and what is not}
+We separate the claims as follows.
+\begin{itemize}
+  \item \emph{Improvements.} The new bounds for $R(C_4,C_4,K_4,K_4)$, $t_3(4)$, $T(16,7,4)$,
+        $R_{\mathrm{ord}}(G_5)\le 19$ and $R_{\mathrm{ord}}(G_6)\ge 26$ improve the best bounds
+        we found. Two of the bounds they improve are recent and not refereed:
+        $R(C_4,C_4,K_4,K_4)\ge 88$ is from a Zenodo preprint of November 2026 (the survey lists
+        $87$), and $t_2(4)=122$, which gives $t_3(4)\le 122$, is from an arXiv preprint of
+        30 November 2026.
+  \item \emph{First bounds that improve nothing.} The upper bounds on $T(n,7,4)$ for
+        $17\le n\le 20$ are, as far as we found, the first explicit ones.
+  \item \emph{Reproduced.} The lower bound $R_{\mathrm{ord}}(G_5)\ge 19$ is the published one;
+        we only reproduced it. The Tur\'an and ordered Ramsey searches also reproduced known
+        values as controls (Section~\ref{sec:methods-controls}).
+\end{itemize}
+
+\subsection*{Organization}
+Section~\ref{sec:methods} describes the search methods, the certificates and the checkers that
+the four results share, so that the later sections can refer to it.
+Sections~\ref{sec:c4c4k4k4}, \ref{sec:choice}, \ref{sec:turan} and~\ref{sec:ordered} treat
+$R(C_4,C_4,K_4,K_4)$, $t_3(4)$, $T(n,7,4)$ and the ordered Ramsey numbers. Each gives the
+background of the problem, the previous bounds, the new object and why it works, how it was
+found, how it is checked, and what remains open. Section~\ref{sec:open} collects the remaining
+gaps and open problems. This paper is one of three companion papers from the same project; the
+other two are \emph{New lower bounds for no-three-in-line sets in the cube and for halving
+lines} and \emph{New explicit constructions: sorting and majority circuits, $k$-subset
+superstrings and a mixed orthogonal array}.
+
+\section{Methods and verification}\label{sec:methods}
+
+This section describes what the four results have in common. Table~\ref{tab:methods} gives,
+for each result, the method that found the witness, the time it took and the time its checker
+takes.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llll}
+\hline
+Result & Method (Sec.~\ref{sec:methods-search}, \ref{sec:methods-exact}) & Search time & Check\\
+\hline
+$R(C_4,C_4,K_4,K_4)\ge 90$ & simulated annealing on edge colours & about $90$\,s (last step) & $0.1$\,s\\
+$t_3(4)\le 91$ & exhaustive core search, integer program & about $2$\,s (program) & $0.1$\,s\\
+$T(n,7,4)$, $16\le n\le 20$ & weighted local search; integer programs & seconds ($n=16$) & $0.2$\,s\\
+$R_{\mathrm{ord}}(G_5)$, $R_{\mathrm{ord}}(G_6)$ & SAT (CaDiCaL), LRAT proof & $143$\,s (proof) & $0.1$\,s, $9.9$\,s\\
+\hline
+\end{tabular}
+\caption{How each witness was found and how long its repository checker takes. Search times
+are for the run that produced the recorded witness, on one core. The check times are for
+\texttt{verify.py} in the repository; for $R_{\mathrm{ord}}(G_5)\le 19$ the second time is
+drat-trim's \texttt{lrat-check} on the LRAT proof.}
+\label{tab:methods}
+\end{table}
+
+\subsection{Searching for witnesses}\label{sec:methods-search}
+The colouring of $K_{89}$ and the Tur\'an families were found by local search: a
+configuration of fixed size is changed one element at a time so as to lower a count of
+violations, and a configuration with count zero is a witness. The violation count is the
+number of forbidden monochromatic copies for the colouring and the number of uncovered
+$7$-subsets for the Tur\'an families. Two variants were used.
+\begin{itemize}
+  \item \emph{Simulated annealing} (Metropolis acceptance at a decreasing temperature) on all
+        edge colours of $K_{89}$, grown one vertex at a time from the $85$-vertex Paley
+        blow-up.
+  \item \emph{Weighted local search} over families of $4$-subsets for the Tur\'an numbers, in
+        which uncovered $7$-subsets gain weight while they stay uncovered.
+\end{itemize}
+The list assignment for $K_{7,91}$ comes from an exhaustive pass over small multigraph cores
+followed by an integer program, and the ordered Ramsey colourings from a SAT solver
+(Section~\ref{sec:methods-exact}). Some Tur\'an searches fix a permutation group of the vertex
+set to shrink the search space. Such a restriction gives bounds only in the direction of the
+witness; a failed restricted search says nothing about objects outside the restricted
+class~\cite{kudriashov2026cube}. We report the restricted optima where we have them, for
+example the optimum $108$ over families of $4$-subsets of $[16]$ invariant under the
+translations of $\mathbb{Z}_2^4$ (Section~\ref{sec:turan}).
+
+All runs used one core of a shared $4$-core Linux cloud machine; the checker times were measured
+on 19 December 2026 on one core of a $4$-core Intel Xeon at $2.10$\,GHz. The search programs are
+in C (compiled with \texttt{gcc -O2}) and Python $3.13$, and times are wall-clock. Runs that stop
+on a time limit are not reproducible step for step, so for those the recorded witness is the
+certificate. The $89$-vertex colouring, the $107$-block Tur\'an family and the LRAT proof are
+reproduced byte for byte by the commands in the repository.
+
+\subsection{Exact solvers}\label{sec:methods-exact}
+Integer programs were solved with HiGHS~\cite{HuangfuHall2018}. They choose the large side of
+the list assignment in Section~\ref{sec:choice} (an exact set cover), extend a Tur\'an family by
+one vertex (Section~\ref{sec:turan}) and search for families invariant under a group. SAT
+instances were solved with CaDiCaL~1.9.5 \cite{CaDiCaL,BiereEtAl2024CaDiCaL}, called through the
+\texttt{python-sat} package \cite{IgnatievMorgadoMarquesSilva2018}. They give the ordered
+Ramsey colourings and the proof of Section~\ref{sec:methods-lrat}. A satisfying assignment is
+used only as a source of a witness, which is then checked as in
+Section~\ref{sec:methods-check}; nothing rests on the solver's answer ``satisfiable''.
+
+\subsection{The certificate for non-existence}\label{sec:methods-lrat}
+Only one result needs a proof that an object does not exist: $R_{\mathrm{ord}}(G_5)\le 19$.
+The statement ``some red/blue colouring of $K_{19}$ has no monochromatic copy of $G_5$'' is
+written as a CNF formula with one variable per pair, two clauses per increasing $5$-tuple and
+one unit clause that fixes a colour by symmetry ($171$ variables, $23{,}257$ clauses). CaDiCaL
+reports it unsatisfiable and writes a proof in the textual LRAT format ($406{,}761{,}257$
+bytes). The proof is accepted by the checker \texttt{lrat-check} of drat-trim
+\cite{drattrim,WetzlerHeuleHunt2014}, which rejects a copy cut off halfway, and by two further
+checkers written for the project. A separate script rebuilds the formula from the definition
+of $G_5$ with its own code and compares its size and SHA-256 hash with the record. An accepted
+proof certifies unsatisfiability of the given formula without trusting the solver, as in the
+SAT steps of Boza~\cite{Boza2026C4} and Kudriashov~\cite{kudriashov2026cube}. What remains to
+be trusted is the encoding, which the separate script re-derives, and the proof checker. A
+formally verified checker has not been run; Section~\ref{sec:ordered} gives the details.
+
+\subsection{Checkers}\label{sec:methods-check}
+Every result has two checkers, and neither imports any search code.
+\begin{enumerate}
+  \item In the repository~\cite{conjlab}, each problem folder has a script \path{verify.py}
+        that reads the recorded witness from \path{result.json} and checks the definition
+        directly. The repository's rules forbid floating point in these scripts: no float
+        literals, no \texttt{float}, no \texttt{/}, no \texttt{numpy}; only integers,
+        \texttt{Fraction}, \texttt{//} and \texttt{math.isqrt}. Where possible the check uses a
+        different method from the search. For example, the Ramsey checker detects a
+        monochromatic $C_4$ as a pair of vertices with two common neighbours in one colour,
+        and the choosability checker tries all $4^7$ colourings of the small side instead of
+        using the edge-cover argument that explains the construction.
+  \item In the ancillary files of this paper, each result has a standalone script that uses
+        only the Python standard library and integer arithmetic. An abstract-syntax scan
+        confirms that these scripts contain no \texttt{/} division and no float constants. They
+        were written separately from the repository checkers and mostly by brute force: all
+        $\binom{89}{4}$ four-subsets of the colouring of $K_{89}$ and every $7$-subset of each
+        Tur\'an family in two passes.
+\end{enumerate}
+All repository checkers accept their witnesses in under three seconds and all ancillary
+checkers in under two seconds (19 December 2026). A further script compared the sizes, counts
+and printed tables in the result sections with the recorded witnesses and found no mismatch.
+
+\subsection{Negative controls}\label{sec:methods-controls}
+A check that cannot fail confirms nothing~\cite{kudriashov2026cube}. Each repository checker
+takes an optional input file, must accept every file in its folder
+\path{controls/verify/good/} and must reject every file in \path{controls/verify/bad/}. The
+bad controls are near misses that a faulty check might accept: one block removed with the
+claim lowered, one edge colour flipped, a list with a repeated colour, a family read with the
+wrong $n$, a float, a truncated record. At the cited commit the four problem folders of this
+paper hold $12$ good and $53$ bad controls, counting those of the encoding check
+\path{verify_unsat.py} of Section~\ref{sec:ordered}. In addition, the script
+\path{negative_tests.py} of the ancillary files runs tests on the standalone checkers; for the
+four checkers of this paper all $13$ single corrupted witnesses are rejected and all $5$
+unmodified ones are accepted. We also checked minimality: removing any one of the $107$
+Tur\'an blocks or any one of the $91$ large-side lists makes the check fail.
+
+The searches have controls too: the same programs were run on cases with known answers. The
+Tur\'an search reproduces Sidorenko's upper bounds for $8\le n\le 15$, and the ordered Ramsey
+search reproduces two exact values of Table~7 of~\cite{BroschEtAl2025}.
+
+\subsection{Literature checks}\label{sec:methods-lit}
+For each problem we searched the dynamic survey~\cite{DS1rev18}, arXiv, Zenodo, OEIS, the
+Leaps in Bounds registry~\cite{leapsinbounds}, GitHub and the papers citing the main sources,
+on several dates, the last on 19 December 2026. Several further candidate improvements from the
+same project were dropped because these checks found them published earlier. The previous
+bounds in Table~\ref{tab:summary} are the best we found; some come from preprints, and the
+sections say which.
+None of the four results has yet been through the repository's own review step, an audit of a
+fixed commit by someone who did not do the work.

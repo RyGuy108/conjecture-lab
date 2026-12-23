@@ -1,0 +1,88 @@
+
+\ifdefined\problem\else
+  \theoremstyle{definition}
+  \newtheorem{problem}[theorem]{Problem}
+  \theoremstyle{plain}
+\fi
+
+\section{Concluding remarks and open problems}\label{sec:open}
+
+Both results leave wide gaps. Table~\ref{tab:gaps} lists the current ranges. Below we record,
+for each problem, what we tried beyond the reported result and what would be needed to go
+further.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llll}
+\hline
+Quantity & Range & Lower bound & Upper bound\\
+\hline
+$a(12)$, $a(13)$ & $[194,288]$, $[222,338]$ & Thm.~\ref{thm:cube3} & $a(n)\le 2n^2$\\
+$h(34)$, $h(36)$ & $[81,86]$, $[87,94]$ & Thm.~\ref{thm:halving} & \cite{bereghaghpanah2020}\\
+\hline
+\end{tabular}
+\caption{Current ranges. The upper bounds for $h(34)$ and $h(36)$ are pseudoline bounds.}
+\label{tab:gaps}
+\end{table}
+
+In the cube grids the gap between the lower bounds and the trivial upper bound $2n^2$ is large,
+and our bounds are only what one symmetric tabu search reached in about $23$ minutes on four
+cores; the same search without symmetry, started from the new sets, found nothing larger. For
+$n=7$ the same search finds $73$ points, below the known $74$, so it is not strong enough to
+suggest where the truth lies. Kudriashov observes a layer structure $2n^2-2n+4$ in the optima
+for $n=2,3,4,6$ that fails for $n=5$ and $n=7$~\cite{kudriashov2026cube}.
+
+\begin{problem}\label{prob:cube}
+Improve the bounds $194\le a(12)\le 288$ and $222\le a(13)\le 338$. In particular, decide
+whether $194$ is the largest size of a set in $G_{12}$ that is invariant under the coordinate
+permutations and the central inversion. By P\'or and Wood~\cite{porwood2007}, $a(n)=\Theta(n^2)$;
+the constant is not known.
+\end{problem}
+
+For halving lines, Bereg and Haghpanah's pseudoline bounds give $h(34)\le 86$ and $h(36)\le 94$,
+and they also show $\tilde h(36)\ge 88$ for pseudoline arrangements~\cite{bereghaghpanah2020}.
+Our search found no improvement on the best known values at $n=35$, $37$, $38$, $40$, $42$, $44$,
+$46$, $48$, $50$, $52$ and $58$. Growing the $36$-point set to $38$ points gave only $92$
+halving lines (the best known is $98$), and growing the $34$-point set to $36$ points gave only
+$81$. Moves other than single-point displacements were not tried.
+
+\begin{problem}\label{prob:halving}
+Is $h(36)\ge 88$? Bereg and Haghpanah's arrangements show that $88$ halving pseudolines are
+possible for $n=36$; the question is whether a set of points attains it.
+\end{problem}
+
+\section*{Data availability}
+All witnesses, search programs, checkers and controls are in the public repository
+\url{https://github.com/RyGuy108/conjecture-lab}~\cite{conjlab}. This paper refers to the commit
+\begin{center}\texttt{efb611de9853ff0887e32ed1c59f0c2cb7c515ea}.\end{center}
+\noindent
+The two results are in the following problem folders of the repository; the name in
+parentheses is the folder of the ancillary files that holds the same witnesses.
+\begin{itemize}
+  \item cube grids: \path{problems/cube_no_three_in_line/} (\path{cube_no3line/});
+  \item halving lines: \path{problems/halving_lines_lower/} (\path{halving_lines/}).
+\end{itemize}
+Each problem folder holds the witnesses (\path{result.json}), the search code, the checker
+\path{verify.py} with its good and bad controls, and a record of the method, the dead ends and
+the run times (\path{RESULT.md}). Each ancillary folder gives the new witnesses in plain text
+with a standalone checker that uses only the Python standard library and integer arithmetic, a
+README with the expected output, and SHA-256 sums; \path{negative_tests.py} runs the checkers on
+corrupted witnesses. The ancillary files hold the new witnesses only, not the reproductions of
+known bounds, which are in the repository. The cited commit also keeps the earlier $179$- and
+$205$-point cube sets.
+
+\section*{Tool and computational resource disclosure}
+The author set the direction of the project and the kind of problems to target, chose which
+problems and results to pursue, decided which bounds to claim after checking them against the
+literature, and arranged independent novelty checks. AI coding agents (Anthropic's Claude,
+via Claude Code) were used under the author's direction to write and run the search and
+verification code. The author is responsible for every
+claim.
+
+The checks are arranged so that a reader need not trust the search code or the author. Every bound
+is supported by an explicit point set, printed in this paper and given in the ancillary files,
+and checked by two short programs that share no code with the searches and use only integer
+arithmetic (Section~\ref{sec:methods-check}); each checker is shown to reject near misses
+(Section~\ref{sec:methods-controls}). The search programs are in C and Python, and each search
+run used one core of a $4$-core Linux cloud machine.

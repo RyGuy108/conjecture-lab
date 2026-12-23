@@ -1,0 +1,742 @@
+\providecommand{\repofile}[1]{\path{#1}}
+
+\section{No three collinear points in the cube grid}\label{sec:cube3}
+
+\subsection{Background}
+The no-three-in-line problem asks for the largest set of points of the $n\times n$ grid with no
+three on a line. It goes back to a chessboard puzzle of Dudeney~\cite{dudeney1917} (see
+\cite{porwood2007,prellberg2026cpsat}). Each row holds at most two points, so the answer $D(n)$
+is at most $2n$. Configurations with $2n$ points are now known for every $n\le 60$, found by
+constraint programming under a rotational symmetry~\cite{prellberg2026cpsat}. For large $n$ the
+picture is different. A probabilistic heuristic going back to Guy and Kelly~\cite{guykelly1968}
+suggests that only about $(\pi/\sqrt3)\,n\approx 1.81\,n$ points can be placed, and the best
+general constructions, based on modular hyperbolas, give $\frac32 n-o(n)$
+points~\cite{hall1975}; both statements are as summarised in~\cite{prellberg2026cpsat}.
+
+Pór and Wood~\cite{porwood2007} considered the same question in the cube $\{0,\dots,n-1\}^3$ and
+proved that the answer is $\Theta(n^2)$. Their motivation came from graph drawing: a set of
+grid points with no three collinear is exactly a three-dimensional grid drawing of a complete
+graph in which no edge passes through a vertex, so the problem bounds the volume of such
+drawings~\cite{porwood2007}.
+
+\begin{definition}
+For $n \ge 1$ let $G_n = \{0,\dots,n-1\}^3$. Let $a(n)$ be the largest size of a set
+$S \subseteq G_n$ with no three distinct points of $S$ on a line of $\mathbb{R}^3$. Equivalently,
+$(q-p)\times(r-p) \ne 0$ for all distinct $p,q,r \in S$.
+\end{definition}
+
+Collinearity is in $\mathbb{R}^3$, not modulo $n$. Since $G_n\subset G_{n+1}$, the sequence
+$a(n)$ is non-decreasing. It is OEIS A399138~\cite{oeisA399138}.
+
+\begin{lemma}\label{lem:cube-upper}
+$a(n)\le 2n^2$. More precisely, if $S\subseteq G_n$ has no three collinear points and $\ell_i(S)$
+is the number of lines parallel to the $i$-th coordinate axis that meet $S$ in exactly one point,
+and $z_i(S)$ the number that miss $S$, then $|S| = 2n^2-\ell_i(S)-2z_i(S)$ for $i=1,2,3$.
+\end{lemma}
+
+\begin{proof}
+The $n^2$ lines parallel to a fixed axis partition $G_n$, each holds $n$ cells, and each holds at
+most two points of $S$. Summing the number of points over these lines gives the identity, and
+$\ell_i,z_i\ge 0$ gives the bound.
+\end{proof}
+
+The bound is attained only for $n\le 2$. The same count applied to the $n$ planes perpendicular
+to one axis gives nothing better: each plane is an $n\times n$ grid with no three collinear
+points, so it holds at most $D(n)\le 2n$ points, and $n\cdot 2n=2n^2$ again. The lemma is useful
+as a bookkeeping device. It says that the distance $2n^2-|S|$ of a set from the trivial bound
+is paid for by axis-parallel lines that carry fewer than two points, and it lets one compare
+constructions by where they lose.
+
+\emph{Known values.} Kudriashov~\cite{kudriashov2026cube} determined
+$a(1),\dots,a(6)=1,8,16,28,40,64$, with DRAT-certified unsatisfiability proofs for the upper
+bounds and explicit witnesses for the lower bounds. He also observed a layer structure in the
+optima. For $n=2,3,4,6$ the two outer layers perpendicular to each axis hold the planar maximum
+$2n$ and the inner layers hold $2n-2$, which gives $2\cdot 2n+(n-2)(2n-2)=2n^2-2n+4$ and
+reproduces $8,16,28,64$. For $n=5$ this profile is infeasible and the optimum $40$ has the uniform
+profile $8,8,8,8,8$; the analogous profile is also infeasible for $n=7$ \cite[Sec.~3.3]{kudriashov2026cube}.
+So the small cases do not suggest a formula.
+
+\subsection{Previous bounds}
+Table~\ref{tab:cube-known} collects the bounds we found for $n\le 13$. For $n = 7$ the best
+lower bound is $74$~\cite{oeisA399138}. The lower bounds for $8 \le n \le 11$ come from symmetric
+CP-SAT searches in~\cite{kudriashov2026cube}; the largest of these is $a(11) \ge 164$
+\cite[Table~2]{kudriashov2026cube}. There the search is restricted to sets invariant under a
+subgroup of the symmetry group of the cube (order $48$): CP-SAT is run over the orbits of cells
+for each of the $33$ conjugacy classes of subgroups, with a limit of $25$ to $40$ minutes per
+class \cite[Sec.~3.4]{kudriashov2026cube}. For the class of order $12$ the solver proved that
+$116$ and $138$ are the largest invariant sets at $n=9$ and $n=10$, so improving those bounds
+needs less symmetry. The best group size lies in the middle: at $n=8$ the full group allows only
+$80$ points, while classes of order $4$ give $94$. A preprint of 18 December
+2026~\cite{usta2026cube} reports $a(9)\ge 117$ and upper bounds $a(9)\le 158$, $a(10)\le 198$
+and $a(11)\le 239$, obtained by enumerating full planar layers and formalised in Lean; it states
+nothing for $n\ge 12$. 
+For prime $p$ the quadric construction below gives $a(p) \ge p^2$
+\cite{porwood2007}, \cite[Prop.~3.1]{kudriashov2026cube}. For $n = 13$ this gives $a(13) \ge 169$,
+the best bound we found in print. We found no stated bound for $n = 12$; the inclusion
+$G_{11} \subset G_{12}$ gives only $a(12) \ge a(11) \ge 164$. The OEIS entry, the Zenodo
+record~\cite{kudriashov2026zenodoA399138} (version 1.7) and the other sources we checked stop at
+$n = 11$ apart from the $p^2$ bound.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrll}
+\hline
+$n$ & $2n^2$ & lower bound & $|S|/n^2$ & source of the lower bound \\
+\hline
+$1$--$6$ & & $a(n)=1,8,16,28,40,64$ & & exact, SAT with DRAT proofs~\cite{kudriashov2026cube} \\
+$7$ & $98$ & $74$ & $1.51$ & OEIS comment~\cite{oeisA399138} \\
+$8$ & $128$ & $94$ & $1.47$ & CP-SAT over orbits, order-$4$ groups~\cite{kudriashov2026cube} \\
+$9$ & $162$ & $117$ & $1.44$ & \cite{usta2026cube} ($116$ in~\cite{kudriashov2026cube}) \\
+$10$ & $200$ & $138$ & $1.38$ & CP-SAT, order-$12$ class~\cite{kudriashov2026cube} \\
+$11$ & $242$ & $164$ & $1.36$ & CP-SAT, order-$12$ class~\cite{kudriashov2026cube} \\
+$12$ & $288$ & $164$ & $1.14$ & inclusion $G_{11}\subset G_{12}$ only \\
+$13$ & $338$ & $169$ & $1.00$ & $p^2$, Proposition~\ref{prop:quadric} \\
+\hline
+\end{tabular}
+\caption{Bounds on $a(n)$ before this note. The only upper bound known for $n\ge 12$ is
+$2n^2$ (Lemma~\ref{lem:cube-upper}); for $9\le n\le 11$ see~\cite{usta2026cube}.}
+\label{tab:cube-known}
+\end{table}
+
+\subsection{The quadric construction}
+The only general construction of order $n^2$ that we know for every prime is the following.
+We recall the argument of~\cite[Prop.~3.1]{kudriashov2026cube}, since it is short and explains
+the structure that our sets do not have.
+
+\begin{proposition}[{\cite{porwood2007}, \cite[Prop.~3.1]{kudriashov2026cube}}]\label{prop:quadric}
+Let $p$ be an odd prime, let $d$ be a quadratic non-residue modulo $p$, and let
+$Q(x,y)=x^2-dy^2$. Then
+\[
+S_p=\{(x,y,\,Q(x,y)\bmod p) : 0\le x,y<p\}\subseteq G_p
+\]
+has $p^2$ points and no three of them are collinear.
+\end{proposition}
+
+\begin{proof}
+The form $Q$ is anisotropic: $Q(a,b)\equiv 0 \pmod p$ only for $a\equiv b\equiv 0$: if
+$b\not\equiv 0$ this would give $d\equiv (a/b)^2$, and if $b\equiv 0$ then $a^2\equiv 0$. Suppose three points of $S_p$ lie on a line. Their projections to the
+$(x,y)$-plane are distinct, because the third coordinate is a function of the first two, so they
+lie on a line $\{(x_0+ta,\,y_0+tb)\}$ with $(a,b)\ne(0,0)$ primitive and parameters
+$t_1,t_2,t_3$ that are distinct integers. As the points lie in $G_p$, $|t_i-t_j|<p$, so the $t_i$
+are distinct modulo $p$. Along this line $Q(x_0+ta,y_0+tb)=Q(a,b)t^2+\lambda t+\mu$ for integers
+$\lambda,\mu$. Collinearity in $\mathbb{R}^3$ makes the third coordinates $z_i$ an affine function
+$z_i=\alpha t_i+\beta$ with rational $\alpha,\beta$ whose denominators divide $t_2-t_1$, hence are
+prime to $p$. So the quadratic $Q(a,b)t^2+(\lambda-\alpha)t+(\mu-\beta)$ vanishes modulo $p$ at three residues that are
+distinct modulo $p$. A polynomial of degree at most $2$ over $\mathbb{F}_p$ with three roots is
+zero, so $Q(a,b)\equiv 0$ and $(a,b)=(0,0)$, a contradiction.
+\end{proof}
+
+Pór and Wood used $Q=x^2+y^2$, which is anisotropic exactly when $p\equiv 3\pmod 4$; the choice
+$x^2-dy^2$ covers every odd prime~\cite[Sec.~3.5]{kudriashov2026cube}, \cite{oeisA399138}. In the
+language of Lemma~\ref{lem:cube-upper}, $S_p$ meets every line parallel to the third axis in
+exactly one point, so $\ell_3(S_p)=p^2$ and the construction uses exactly half of the trivial
+bound. For $n=13$ it gives $169$ points. For $n=12$ the largest prime grid that fits is $G_{11}$,
+which gives $121$, below the inclusion bound $164$.
+
+\subsection{The new bounds}
+Let $H$ be the group of the $12$ maps of $G_n$ to itself that permute the three coordinates,
+optionally followed by the central inversion $v\mapsto (n-1)\mathbf{1}-v$. It is isomorphic to
+$S_3\times C_2$, and it is the group with which the repository's search reproduced the published
+bounds $116$, $138$ and $164$ for $n=9,10,11$.
+
+\begin{theorem}\label{thm:cube3}
+$a(12) \ge 194$ and $a(13) \ge 222$. Hence $194\le a(12)\le 288$ and $222\le a(13)\le 338$.
+\end{theorem}
+
+Both lower bounds are new; the upper bounds are those of Lemma~\ref{lem:cube-upper}.
+
+\begin{proof}
+Tables~\ref{tab:cube12} and~\ref{tab:cube13} list sets of $194$ points in $G_{12}$ and $222$
+points in $G_{13}$. No three of their points are collinear; this is a finite check of
+$\binom{194}{3}=1{,}198{,}144$ and $\binom{222}{3}=1{,}798{,}940$ triples, described under
+Verification below. Lemma~\ref{lem:cube-orbit} reduces it to $3{,}860$ and $4{,}862$ comparisons
+of integer vectors.
+\end{proof}
+
+Both sets are unions of $H$-orbits, so each is determined by one point per orbit.
+
+\begin{lemma}\label{lem:cube-orbit}
+Let $S\subseteq G_n$ be invariant under a group $\Gamma$ of affine bijections of $G_n$, and let
+$R\subseteq S$ contain one point of each $\Gamma$-orbit in $S$. For $p\in S$ and $q\ne p$ let
+$\delta_p(q)$ be the vector $q-p$ divided by the gcd of its coordinates, with the sign chosen so
+that its first non-zero coordinate is positive. Then $S$ has no three collinear points if and
+only if, for every $p\in R$, the vectors $\delta_p(q)$, $q\in S\setminus\{p\}$, are pairwise
+distinct.
+\end{lemma}
+
+\begin{proof}
+Three distinct points $p,q,r$ are collinear exactly when $\delta_p(q)=\delta_p(r)$. If $p,q,r\in S$
+are collinear, choose $g\in\Gamma$ with $g(p)\in R$. Since $g$ is affine and maps $S$ onto
+itself, $g(p),g(q),g(r)$ are three collinear points of $S$, so $\delta_{g(p)}(g(q))=\delta_{g(p)}(g(r))$.
+The converse is clear.
+\end{proof}
+
+For our sets $|R|=20$ and $|R|=22$, which gives $20\cdot 193=3{,}860$ and $22\cdot
+221=4{,}862$ vectors.
+
+\emph{How to read the tables.} Coordinates are written in base $13$ with digits
+$0,\dots,9,\mathtt{a},\mathtt{b},\mathtt{c}$. Row $x$ of Tables~\ref{tab:cube12}
+and~\ref{tab:cube13} lists the points $(x,y,z)$ of the layer $\{x\}\times\{0,\dots,n-1\}^2$ as
+two-character strings $yz$, sorted, and the second column gives the number of points in the layer.
+For example the first entry \texttt{00} of row $0$ in Table~\ref{tab:cube12} is the point
+$(0,0,0)$, and \texttt{aa} is $(0,10,10)$. Table~\ref{tab:cube-reps} gives the same sets more
+compactly, as the lexicographically least point $xyz$ of each $H$-orbit; an exponent gives the
+size of the orbit when it is not $12$. The sets are also in the ancillary files.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{rrl}
+\hline
+$x$ & $\#$ & points $yz$ of the layer $x$ \\
+\hline
+$0$ & 20 & \texttt{00 07 13 24 31 37 42 45 54 58 69 6a 70 73 85 89 96 98 a6 aa} \\
+$1$ & 19 & \texttt{03 18 1b 26 29 30 33 4a 5b 62 78 7a 81 87 92 a4 a7 b1 b5} \\
+$2$ & 16 & \texttt{04 16 19 27 3b 40 48 5b 61 72 84 91 9a a9 b3 b5} \\
+$3$ & 16 & \texttt{01 07 10 13 2b 31 44 4a 6b 70 79 97 a4 aa b2 b6} \\
+$4$ & 16 & \texttt{02 05 1a 20 28 34 3a 43 50 82 8b 99 a1 a3 b8 bb} \\
+$5$ & 10 & \texttt{04 08 1b 2b 40 80 9a a9 b1 b2} \\
+$6$ & 10 & \texttt{09 0a 12 21 3b 7b 90 a0 b3 b7} \\
+$7$ & 16 & \texttt{00 03 18 1a 22 30 39 6b 78 81 87 93 9b a1 b6 b9} \\
+$8$ & 16 & \texttt{05 09 11 17 24 42 4b 50 71 77 8a 90 a8 ab b4 ba} \\
+$9$ & 16 & \texttt{06 08 12 21 2a 37 49 5a 60 73 7b 80 94 a2 a5 b7} \\
+$a$ & 19 & \texttt{06 0a 14 17 29 34 3a 41 43 59 60 71 88 8b 92 95 a0 a3 b8} \\
+$b$ & 20 & \texttt{11 15 23 25 32 36 48 4b 51 52 63 67 76 79 84 8a 97 a8 b4 bb} \\
+\hline
+\end{tabular}
+\caption{A set of $194$ points in $G_{12}$ with no three collinear. Row $x$, entry $yz$ is the
+point $(x,y,z)$; digits $\mathtt{a}=10$, $\mathtt{b}=11$.}\label{tab:cube12}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{rrl}
+\hline
+$x$ & $\#$ & points $yz$ of the layer $x$ \\
+\hline
+$0$ & 20 & \texttt{01 08 10 25 39 45 47 52 54 6b 74 79 80 8a 93 97 a8 aa b6 bb} \\
+$1$ & 21 & \texttt{00 16 1c 23 28 32 45 4b 54 59 61 6c 79 82 8b 95 97 b4 b8 c1 c6} \\
+$2$ & 16 & \texttt{05 13 18 2c 31 3a 4c 50 55 66 81 9a a3 a9 c2 c4} \\
+$3$ & 16 & \texttt{09 12 21 2a 47 5b 5c 74 7b 90 9c a2 b5 b7 c5 c9} \\
+$4$ & 15 & \texttt{05 07 15 1b 2c 37 50 51 70 73 ab b1 ba c2 cc} \\
+$5$ & 18 & \texttt{02 04 14 19 20 25 3b 3c 40 41 52 89 8c 91 98 b3 c3 c8} \\
+$6$ & 10 & \texttt{0b 11 1c 26 62 6a a6 b0 bb c1} \\
+$7$ & 18 & \texttt{04 09 19 34 3b 40 43 7a 8b 8c 90 91 a7 ac b3 b8 c8 ca} \\
+$8$ & 15 & \texttt{00 0a 12 1b 21 59 5c 7b 7c 95 a0 b1 b7 c5 c7} \\
+$9$ & 16 & \texttt{03 07 15 17 2a 30 3c 51 58 70 71 85 a2 ab ba c3} \\
+$a$ & 16 & \texttt{08 0a 23 29 32 4b 66 77 7c 80 92 9b a0 b4 b9 c7} \\
+$b$ & 21 & \texttt{06 0b 14 18 35 37 41 4a 53 60 6b 73 78 81 87 9a a4 a9 b0 b6 cc} \\
+$c$ & 20 & \texttt{11 16 22 24 35 39 42 4c 53 58 61 78 7a 85 87 93 a7 bc c4 cb} \\
+\hline
+\end{tabular}
+\caption{A set of $222$ points in $G_{13}$ with no three collinear. Row $x$, entry $yz$ is the
+point $(x,y,z)$; digits $\mathtt{a}=10$, $\mathtt{b}=11$, $\mathtt{c}=12$.}\label{tab:cube13}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{rl}
+\hline
+$n$ & orbit representatives $xyz$ (orbit size $12$ unless shown) \\
+\hline
+$12$ & \parbox[t]{0.8\textwidth}{\raggedright \texttt{000}$^{2}$ \texttt{007}$^{6}$ \texttt{013} \texttt{024} \texttt{037} \texttt{045} \texttt{058} \texttt{069} \texttt{06a} \texttt{089} \texttt{0aa}$^{6}$ \texttt{118}$^{6}$ \texttt{126} \texttt{129} \texttt{133}$^{6}$ \texttt{14a} \texttt{178} \texttt{227}$^{6}$ \texttt{248} \texttt{344}$^{6}$} \\[2pt]
+$13$ & \parbox[t]{0.8\textwidth}{\raggedright \texttt{001}$^{6}$ \texttt{008}$^{6}$ \texttt{025} \texttt{039} \texttt{045} \texttt{047} \texttt{06b} \texttt{079} \texttt{08a} \texttt{0aa}$^{6}$ \texttt{0bb}$^{6}$ \texttt{116}$^{6}$ \texttt{123} \texttt{128} \texttt{145} \texttt{14b} \texttt{159} \texttt{179} \texttt{23a} \texttt{255}$^{6}$ \texttt{266}$^{6}$ \texttt{347}} \\
+\hline
+\end{tabular}
+\caption{The two sets as unions of $H$-orbits: $1+6+13=20$ orbits of sizes $2,6,12$ for $n=12$
+($2+36+156=194$ points) and $7+15=22$ orbits of sizes $6,12$ for $n=13$ ($42+180=222$ points).}
+\label{tab:cube-reps}
+\end{table}
+
+\subsection{Structure of the two sets}
+We computed the following properties directly from the witnesses. They are not used in the
+proof of Theorem~\ref{thm:cube3}, but they show what kind of objects these are and where they lose
+against the bound $2n^2$.
+
+\emph{Symmetry.} The stabiliser of each set in the symmetry group of the cube (order $48$) is
+exactly $H$: no quarter-turn, no reflection in a single coordinate and no other element outside
+$H$ preserves either set. Every orbit of size $6$ in Table~\ref{tab:cube-reps} consists of points
+with two equal coordinates. The only orbit of size $2$ is $\{(0,0,0),(11,11,11)\}$, two opposite
+corners on the main diagonal of $G_{12}$.
+
+\emph{Layers.} Because $H$ permutes the axes and the inversion maps the layer $x_i=t$ to the layer
+$x_i=n-1-t$, the number of points per layer is the same along all three axes and reads the same
+backwards. Table~\ref{tab:cube-layers} gives it. No layer reaches the planar maximum $2n$ ($24$
+and $26$); the fullest layers hold $20$ and $21$ points. The layers are full near the faces and
+sparse in the middle: the two middle layers of $G_{12}$ and the middle layer of $G_{13}$ hold $10$
+points each. The $164$-point set for $n=11$ in the repository, found by the same search with the
+same group, has the same shape: its profile along every axis is
+$18,19,16,12,11,12,11,12,16,19,18$. The concentration is sharper when measured by depth, the
+distance $\min_i\min(x_i,n-1-x_i)$ of a cell to the boundary of the cube. For $n=12$ the numbers
+of points at depth $0,1,2,3$ are $110,60,18,6$, and no point has depth $4$ or $5$: the central
+$4\times4\times4$ block is empty. The boundary holds $42\%$ of the cells but $57\%$ of the points.
+For $n=13$ the counts at depth $0,\dots,3$ are $108,78,24,12$, and the central $5\times5\times5$
+block is empty; the boundary holds $39\%$ of the cells and $49\%$ of the points.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{cl}
+\hline
+$n$, $|S|$ & points per layer (every axis) \\
+\hline
+$12$, $194$ & $20, 19, 16, 16, 16, 10, 10, 16, 16, 16, 19, 20$ \\
+$13$, $222$ & $20, 21, 16, 16, 15, 18, 10, 18, 15, 16, 16, 21, 20$ \\
+\hline
+\end{tabular}
+\caption{Layer profiles of the two witnesses. By the symmetry under $H$ they are the same for the
+three axes.}\label{tab:cube-layers}
+\end{table}
+
+\emph{Where the sets lose.} By Lemma~\ref{lem:cube-upper} the deficit $2n^2-|S|$, which is $94$
+for $n=12$ and $116$ for $n=13$, equals $\ell_i+2z_i$ for each axis $i$. For $n=12$ the $144$
+lines parallel to each axis split as $(68,58,18)$ lines with two, one and no points, and
+$58+2\cdot18=94$. For $n=13$ the $169$ lines parallel to each axis split as $(87,48,34)$, and
+$48+2\cdot 34=116$. So $47\%$ and $51\%$ of the axis-parallel lines are full. The quadric set
+$S_{13}$ has no full line in the third direction, where every line holds one point, which is why
+it stops at $n^2$.
+
+\emph{Local optimality.} Both sets are maximal: every cell of $G_n\setminus S$ lies on a line
+through two points of $S$. They are maximal in a stronger sense. Call a cell $c\notin S$
+\emph{blocked $m$ times} if exactly $m$ pairs of $S$ span a line through $c$, so that adding $c$
+would create $m$ collinear triples. For $n=12$ no empty cell is blocked once and $6$ of the
+$1534$ empty cells are blocked twice; for $n=13$ none is blocked once and $24$ of the $1975$ are
+blocked twice. Moreover, for every point $p\in S$, every empty cell is still blocked by a pair of
+$S\setminus\{p\}$. So removing one point frees no cell: no exchange of one point for one new
+cell gives a set with no three collinear points, and an improvement must remove at least two
+points.
+
+\emph{Comparison with the trend.} The ratios $|S|/n^2$ of the bounds in
+Table~\ref{tab:cube-known} for $7\le n\le 11$ decrease slowly, from $1.51$ to $1.36$. Our sets give
+$194/144\approx 1.35$ and $222/169\approx 1.31$, which continue that decrease. This says only that
+the new bounds are not out of line with the bounds for $n\le 11$; it is not evidence about the
+growth of $a(n)$.
+
+\subsection{How the sets were found}
+We used the repository's tabu search
+\repofile{problems/cube_no_three_in_line/c3l_ls.c} (Section~\ref{sec:methods-search}), written in
+C and compiled with \texttt{gcc -O2}. It works on \emph{units}, the orbits of cells under a chosen
+group; with $H$ there are $182$ units for $n=12$ and $231$ for $n=13$. For every grid line $L$
+(a line holding at least three cells; there are $109{,}732$ for $n=12$ and $177{,}601$ for $n=13$)
+it keeps the number $\mathrm{cnt}(L)$ of chosen cells on $L$, and it minimises
+$E=3\sum_L\max(0,\mathrm{cnt}(L)-2)-2|S|$. Each step adds or removes the unit with the best change
+of $E$ (ties broken at random); the change is kept up to date incrementally for every unit. A
+flipped unit is tabu for $5$ to $10$ steps, unless flipping it gives a feasible set larger than
+the best so far. Whenever the set has no line with three chosen cells and is larger than the best
+so far it is saved. After $200{,}000$ steps without improvement the search restarts from the best
+set with four random units removed. The program uses only integer arithmetic.
+
+The bounds in the first drafts of this section were $179$ and $205$. Those sets were found first,
+by the min-conflicts search \repofile{problems/cube_no_three_in_line/noline_ls.c} without any
+symmetry: one run for $n=12$ from a random set of $160$ points ($300$ seconds), and one for $n=13$
+from $185$ points ($360$ seconds), each stopping one collinear triple short of the next size. The
+symmetric runs with $H$, made later, gave the larger sets of Theorem~\ref{thm:cube3}.
+
+Table~\ref{tab:cube-runs} lists the runs that produced and tested the new sets, all on
+21 December 2026, one core each, four at a time. For $n=12$ all four seeds reached $194$ and
+nothing larger, and the four $194$-point sets are identical. For $n=13$ seeds $1$ and $4$ reached
+the same $222$-point set, after $127.5$ and $154.7$ seconds, while seeds $2$ and $3$ stopped at two
+different $218$-point sets. We then ran the search without symmetry ($1728$ and $2197$ units),
+started from the best symmetric set, twice for each $n$ (tabu tenure $5$ to $10$ and default
+restarts; tenure $10$ to $20$ with restarts after $50{,}000$ steps removing eight units). None of
+these runs found a larger set. In total the twelve runs used $5{,}400$ core-seconds. Runs stop on
+wall-clock time, so a rerun can stop at a different step; the recorded sets are the certificate.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rllrrr}
+\hline
+$n$ & group & seeds & limit (s) & best sizes & time to best (s) \\
+\hline
+$12$ & $H$ & $1,2,3,4$ & $480,480,450,420$ & $194,194,194,194$ & $1.9,22.2,97.9,258.7$ \\
+$13$ & $H$ & $1,2,3,4$ & $480,480,450,420$ & $222,218,218,222$ & $127.5,254.5,148.0,154.7$ \\
+$12$ & none, from the $194$ & $1,2$ & $450,420$ & $194,194$ & no gain \\
+$13$ & none, from the $222$ & $1,2$ & $450,420$ & $222,222$ & no gain \\
+\hline
+\end{tabular}
+\caption{Runs of \texttt{c3l\_ls} on 21 December 2026 (one core each).}\label{tab:cube-runs}
+\end{table}
+
+As controls, the same program reaches the exact values $a(5)=40$ and $a(6)=64$ in under a
+second, the published bound $a(8)\ge 94$ without symmetry, and the published
+bounds~\cite{kudriashov2026cube} $a(9)\ge116$, $a(10)\ge138$ and $a(11)\ge164$ with the group
+$H$, each within $60$ seconds. For $n=7$ it finds only $73$ points, with or without symmetry,
+below the known $a(7)\ge74$~\cite{oeisA399138}.
+
+\emph{Dead ends.} At $n=7,\dots,11$ the repository tried eleven groups with this program, among
+them the cyclic rotation of the axes with and without the central inversion, the coordinate
+permutations, a coordinate swap, and the half-turn and the quarter-turn about an axis; every run
+at $n=8,\dots,11$ stopped at or below the published bound. At $n=11$, six
+runs of $90$ seconds started from the $164$-point set with the symmetry partly or fully removed
+found nothing larger, and at $n=8$ the min-conflicts search restricted to small groups gave only
+$88$ to $90$ points. At $n=12,13$ the search without symmetry started from the new sets found
+nothing larger in $870$ seconds per $n$ (Table~\ref{tab:cube-runs}). We have not tried groups
+other than $H$ at $n=12,13$. To our knowledge these two values of $n$ had not been searched
+before, and we do not read the size of the improvement as a measure of difficulty.
+
+\subsection{Verification}
+The repository checker \repofile{problems/cube_no_three_in_line/verify.py} is separate from the
+search code. For each witness it checks that the coordinates are integers in $\{0,\dots,n-1\}$,
+that the points are distinct, that their number equals the claimed size, and that
+$(q-p)\times(r-p)\ne0$ for all $\binom{k}{3}$ triples, in exact integer arithmetic. Run on a copy
+of the two new sets ($1{,}198{,}144$ and $1{,}798{,}940$ triples) it accepts both and exits with
+status $0$ after $1.3$ seconds.
+The repository's \repofile{problems/cube_no_three_in_line/result.json} at the cited commit holds
+fourteen witnesses (the new $194$- and $222$-point sets, the earlier $179$- and $205$-point sets
+and ten reproductions of known bounds); \repofile{verify.py} accepts all fourteen in $3.3$
+seconds (21 December 2026). It is tested on two good control sets (quadric sets for $p=5$ and $p=7$) and on six bad
+ones: a set with one collinear triple, a coordinate out of range, a repeated point, a non-integer
+coordinate, a wrong claimed size, and the $205$-point set with one point moved onto a line through
+two others. It rejects all six.
+
+The standalone checker in the ancillary files uses the method of Lemma~\ref{lem:cube-orbit} as
+well, from every point of $S$: for each $p$ the reduced vectors $\delta_p(q)$ must be distinct.
+This takes $O(|S|^2)$ gcd computations instead of $O(|S|^3)$ cross products, and the two methods
+agree on both sets. A third program, written separately and sharing no code with the other two,
+enumerates every primitive direction $d$ with $2|d_i|\le n-1$ ($577$ for $n=12$ and $865$ for
+$n=13$; these are the directions of lines with at least three cells), groups the points of $S$ by
+the line in direction $d$ that contains them, and finds at most two points on every line. A fourth
+check applies Lemma~\ref{lem:cube-orbit} only to the orbit representatives of
+Table~\ref{tab:cube-reps}, after checking that the set is $H$-invariant. The ancillary negative
+tests corrupt each new file in three ways (the last point moved to an empty cell on the line through
+two other points, the last point replaced by a copy of the first, the first point repeated as an
+extra line); each corrupted file is rejected, and so are the corrupted copies of the earlier
+$179$-point set.
+
+\subsection{Remarks and open problems}
+\begin{enumerate}
+\item The gap to the only known upper bound is large: $194\le a(12)\le 288$ and
+$222\le a(13)\le 338$ (Problem~\ref{prob:cube}). No upper bound below $2n^2$ is known for $n\ge 12$; the layer
+enumeration of~\cite{usta2026cube} stops at $n=11$, and the SAT proofs
+of~\cite{kudriashov2026cube} at $n=6$.
+\item The layer pattern $2n^2-2n+4$ observed for $n=2,3,4,6$~\cite{kudriashov2026cube} would give
+$268$ and $316$. It is infeasible at $n=5$ and $n=7$, and nothing is known about it beyond $n=7$.
+Our sets are far from it: their outer layers hold $20$ points, not $2n$.
+\item Is $194$ the largest $H$-invariant set in $G_{12}$? Four seeds found the same set, which
+suggests it, but the search is not exhaustive. With $182$ units ($231$ for $n=13$) the question is
+a small exact problem over orbits, of the kind that Kudriashov's CP-SAT sweep settled for a class
+of order $12$ at $n=9$ and $n=10$~\cite{kudriashov2026cube}. If the answer is yes, improving the
+bound needs another group or none; at $n=8$ groups of order $4$ did best~\cite{kudriashov2026cube}.
+\end{enumerate}
+
+\section{Halving lines}\label{sec:halving}
+
+\subsection{Background}
+\begin{definition}
+Let $P$ be a set of $n$ points in the plane, no three collinear. A \emph{halving line} of $P$ is a line
+through two points of $P$ that has $(n-2)/2$ points of $P$ strictly on each side ($n$ even), or
+$(n-3)/2$ and $(n-1)/2$ points on the two sides ($n$ odd). Let $h(n)$ be the maximum number of halving
+lines over all such $P$.
+\end{definition}
+
+More generally, for $0\le k\le n/2-1$ a \emph{$k$-edge} of $P$ is a line through two points of $P$
+with exactly $k$ points of $P$ on one side, and $E_k(P)$ is the number of $k$-edges; write
+$E_{\le k}(P)=\sum_{j\le k}E_j(P)$. A halving line is a $(\lfloor n/2\rfloor-1)$-edge, so
+$h(P)=E_{\lfloor n/2\rfloor-1}(P)$ and
+\begin{equation}\label{eq:h-from-E}
+h(P)=\binom{n}{2}-E_{\le \lfloor n/2\rfloor-2}(P).
+\end{equation}
+The $k$-edges are in bijection with the $(k+1)$-sets, the subsets of size $k+1$ that a line can
+cut off~\cite{abrego2012kedges}. Halving lines, $k$-sets and $k$-edges were introduced by
+Erd\H{o}s, Lov\'asz, Simmons and Straus~\cite{erdos1973dissection} and
+Lov\'asz~\cite{lovasz1971halving}, and determining $h(n)$ is one of the main open problems of
+discrete geometry~\cite{bereghaghpanah2020}. The best general bounds are
+$\Omega(n e^{c\sqrt{\log n}})\le h(n)\le O(n^{4/3})$, due to T\'oth~\cite{toth2001ksets} and
+Dey~\cite{dey1998ksets}, as stated in~\cite{abrego2012kedges}. Dey's upper bound applies the
+crossing lemma to the graph whose edges are the halving segments, after bounding its number of
+crossings by $\binom n2$ through a decomposition of the halving edges into concave
+chains~\cite{khovanovayang2012}. For even $n$ this graph has two rigid features that we use as checks
+below: every vertex has odd degree, and each vertex of the convex hull has degree
+$1$~\cite[Lemma~3.2, Thm.~3.3]{khovanovayang2012}.
+
+Upper bounds for small $n$ are proved in a more general setting. A simple allowable sequence of
+permutations, introduced by Goodman and Pollack (see~\cite{abrego2012kedges,bereghaghpanah2020}), encodes a generalized configuration of points, in which pairs
+are joined by pseudolines. Let $\tilde h(n)$ be the maximum number of halving pseudolines. Point
+sets give stretchable allowable sequences, so $h(n)\le\tilde h(n)$~\cite{abrego2012kedges,bereghaghpanah2020}.
+\'Abrego, Cetina, Fern\'andez-Merchant, Lea\~nos and Salazar~\cite{abrego2012kedges} proved upper
+bounds on $\tilde h(n)$ that match the best point sets for every $n\le 27$, so $h(n)=\tilde h(n)$
+is known exactly there. Table~\ref{tab:h-exact} lists these values. The values for even
+$n\le 26$ are the terms of OEIS A076523~\cite{oeisA076523}, which is indexed by $n/2$; the odd
+values in the table are those that~\cite{abrego2012kedges} lists as new.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{c|ccccccccccccc}
+\hline
+$n$ & 2 & 4 & 6 & 8 & 10 & 12 & 14 & 16 & 18 & 20 & 22 & 24 & 26 \\
+$h(n)$ & 1 & 3 & 6 & 9 & 13 & 18 & 22 & 27 & 33 & 38 & 44 & 51 & 57 \\
+\hline
+$n$ & 23 & 25 & 27 & & & & & & & & & & \\
+$h(n)$ & 75 & 85 & 96 & & & & & & & & & & \\
+\hline
+\end{tabular}
+\caption{Known exact values of $h(n)$: even $n\le 26$ from~\cite{oeisA076523}, odd
+$n=23,25,27$ from~\cite[Table~1]{abrego2012kedges}. For $n\le 27$, $h(n)=\tilde h(n)$.}
+\label{tab:h-exact}
+\end{table}
+
+\emph{Relation with crossing numbers.} The rectilinear crossing number $\mathrm{cr}(P)$ is the
+number of crossing pairs of segments in the straight-line drawing of $K_n$ on $P$, equivalently
+the number of convex quadrilaterals with vertices in $P$. Lov\'asz, Vesztergombi, Wagner and
+Welzl~\cite{lvww2004} and \'Abrego and Fern\'andez-Merchant~\cite{abregofm2005} proved
+independently that for every set $P$ of $n$ points in general position
+\begin{equation}\label{eq:cr-identity}
+\mathrm{cr}(P)=3\binom n4-\sum_{k=0}^{\lfloor n/2\rfloor-1}k(n-k-2)E_k(P)
+=\sum_{k=0}^{\lfloor n/2\rfloor-2}(n-2k-3)E_{\le k}(P)-\frac34\binom n3+\bigl(1+(-1)^{n+1}\bigr)\frac18\binom n2,
+\end{equation}
+in the form given in~\cite{abrego2012kedges}. The second form shows how the two problems pull
+apart. A set with few crossings must keep every $E_{\le k}$ small, with weight $n-2k-3$ that is
+largest for small $k$. A set with many halving lines must, by~\eqref{eq:h-from-E}, keep only
+$E_{\le\lfloor n/2\rfloor-2}$ small, which has the smallest weight, $1$ (for even $n$). Sets
+with few crossings are therefore natural starting points in a search for many halving lines, but
+the two optima need not coincide. At $n=34$ and $n=36$ our sets have more halving lines and more
+crossings than the crossing-minimal sets of~\cite{patel2026}.
+The lower bound
+\begin{equation}\label{eq:agor}
+E_{\le k}(P)\ge 3\binom{k+2}{2}+3\binom{k+2-\lfloor n/3\rfloor}{2}-\max\bigl\{0,\,(k+1-\lfloor n/3\rfloor)(n-3\lfloor n/3\rfloor)\bigr\}
+\end{equation}
+of Aichholzer et al., quoted in~\cite{abrego2012kedges} (with $\binom m2=0$ for $m<2$),
+is the main input to the lower bounds on $\mathrm{cr}(n)$, and it is attained for small $k$ by the
+sets below.
+
+\subsection{Previous bounds}
+For $n = 34$ and $n = 36$ the best published lower bounds are $h(34) \ge 79$ and
+$h(36) \ge 84$, from the column of previous point-set bounds in the table of Bereg and
+Haghpanah~\cite{bereghaghpanah2020}. The sets with the fewest crossings on Aichholzer's crossing-number page~\cite{aichholzerRCN}
+have $79$ and $84$ halving lines (our count). The 2026 paper~\cite{rodrigo2026axioms} improves other values of
+$n$ but not these two. Among public point sets that are not in a paper, the best we found have $80$
+halving lines for $n = 34$ (a crossing-number certificate by R.~Chappell in the Leaps in Bounds
+registry~\cite{leapsinbounds,chappell2026rcn}) and $84$ for $n = 36$. Patel~\cite{patel2026} proves that
+these drawings minimize the rectilinear crossing number and gives no set with more halving lines.
+Patel's preprint lists these counts, $80$ and $84$, in its Table~4 for his crossing-minimal sets.
+So the best lower bounds before this note are $h(34)\ge 80$ (in a preprint; $79$ in refereed work)
+and $h(36)\ge 84$.
+For pseudoline arrangements Bereg and Haghpanah prove $81 \le \tilde h(34) \le 86$ and
+$88 \le \tilde h(36) \le 94$~\cite{bereghaghpanah2020}. Since $h(n) \le \tilde h(n)$, this gives
+$h(34) \le 86$ and $h(36) \le 94$.
+
+Bereg and Haghpanah obtain their lower bounds on $\tilde h(n)$ by local optimisation of allowable
+sequences. They take a block of consecutive permutations that contains the halving position and
+re-sort it so that as many adjacent transpositions as possible happen at that position. This is a
+sorting problem with adjacent transpositions, which they solve exactly by dynamic programming for
+short blocks and greedily for the case used in their runs. Their runs took
+between two hours and two days for each even $n\le 100$~\cite{bereghaghpanah2020}. The resulting
+arrangements need not be stretchable, so they bound $\tilde h(n)$ and not $h(n)$; deciding
+stretchability is NP-hard in general, and the authors suggest exploring the stretchability of
+their arrangements~\cite{bereghaghpanah2020}. Table~\ref{tab:h-near} shows their values near $n=34$
+and $n=36$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rcccc}
+\hline
+$n$ & point sets, before~\cite{bereghaghpanah2020} & $\tilde h(n)\ge$ & $\tilde h(n)\le$ & this note \\
+\hline
+$28$ & & $63$ & $64$ & \\
+$30$ & & $69$ & $72$ & \\
+$32$ & & $74$ & $79$ & \\
+$34$ & $79$ & $81$ & $86$ & $81$ \\
+$36$ & $84$ & $88$ & $94$ & $87$ \\
+$38$ & $94$ & $97$ & $102$ & \\
+$40$ & $103$ & $104$ & $110$ & \\
+\hline
+\end{tabular}
+\caption{Bounds near $n=34,36$ from Table~1 of~\cite{bereghaghpanah2020}. The second column is
+their ``Prev'' column, the previous point-set lower bound, given only where they improved on it.
+Later point-set bounds at other $n$ are not shown. Before this note the best public sets had $80$
+($n=34$) and $84$ ($n=36$) halving lines.}\label{tab:h-near}
+\end{table}
+
+\subsection{The new bounds}
+\begin{theorem}\label{thm:halving}
+$h(34) \ge 81$ and $h(36) \ge 87$.
+\end{theorem}
+
+\begin{proof}
+The sets in Tables~\ref{tab:h34} and~\ref{tab:h36} have integer coordinates, have no three collinear
+points, and have $81$ and $87$ halving lines.
+\end{proof}
+
+For $n = 34$ this matches the lower bound $81$ that Bereg and Haghpanah obtain for pseudolines, now
+realized by points. For $n = 36$ the value $87$ is still below their pseudoline bound $88$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{ccc}
+\hline
+$(408000,1193492)$ & $(493890,720700)$ & $(980691,876579)$ \\
+$(1202711,878214)$ & $(320940,460567)$ & $(637914,863861)$ \\
+$(154382,1605284)$ & $(549928,756865)$ & $(685125,888309)$ \\
+$(394966,556288)$ & $(-686618,2985744)$ & $(502404,1049735)$ \\
+$(359625,1264074)$ & $(452252,692379)$ & $(1343437,877112)$ \\
+$(535774,898367)$ & $(229523,336200)$ & $(782776,870475)$ \\
+$(533248,904878)$ & $(416126,599905)$ & $(730196,868716)$ \\
+$(558308,975845)$ & $(403428,575759)$ & $(841916,876333)$ \\
+$(440357,1128108)$ & $(-2731632,-3659423)$ & $(5768874,858035)$ \\
+$(526338,1021552)$ & $(574874,787809)$ & $(658569,893871)$ \\
+$(511152,1008847)$ & $(296847,426491)$ & $(661038,891807)$ \\
+$(895494,880635)$ &  &  \\
+\hline
+\end{tabular}
+\caption{$34$ points in general position with $81$ halving lines.}\label{tab:h34}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{cccc}
+\hline
+$(4374,3283)$ & $(4303,5683)$ & $(4292,6185)$ & $(4258,7487)$ \\
+$(4277,6742)$ & $(4088,2516)$ & $(4075,2506)$ & $(4073,2502)$ \\
+$(3993,2387)$ & $(3902,2255)$ & $(3662,2195)$ & $(3428,2070)$ \\
+$(2988,1835)$ & $(429,261)$ & $(283,173)$ & $(103,63)$ \\
+$(-43,-26)$ & $(4409,2384)$ & $(4435,2371)$ & $(4548,2365)$ \\
+$(4674,2353)$ & $(4756,2242)$ & $(4801,2212)$ & $(4992,2084)$ \\
+$(6224,1425)$ & $(6552,1243)$ & $(7177,906)$ & $(8568,153)$ \\
+$(4392,2715)$ & $(4391,2745)$ & $(4389,2769)$ & $(4343,2906)$ \\
+$(4297,3055)$ & $(4353,3199)$ & $(4358,3222)$ & $(4454,2374)$ \\
+\hline
+\end{tabular}
+\caption{$36$ points in general position with $87$ halving lines.}\label{tab:h36}
+\end{table}
+
+\subsection{Structure of the two sets}
+All numbers in this subsection were computed from the witnesses by exact integer orientation
+tests.
+
+\emph{Shape.} Both sets have a triangle as convex hull, as do the seeds. Their convex layers (hulls peeled off one after another) have sizes
+$3,3,3,3,3,3,4,3,5,4$ for $n=34$ and $3,3,3,3,3,3,3,3,3,5,3,1$ for $n=36$. In the $34$-point set the three hull
+vertices lie far outside the other $31$ points: those $31$ points lie in the box
+$[154382,1343437]\times[336200,1605284]$, while the hull vertices have a coordinate of absolute
+value up to $5{,}768{,}874<2^{23}$.
+All orientation determinants therefore fit in $64$-bit integers. The $36$-point set has
+coordinates below $8{,}600$ in absolute value.
+
+\emph{The $k$-edge vectors.} Table~\ref{tab:kedges} gives $E_k$ for our sets and for the sets the
+searches started from (the certificates with $16{,}619$ and $21{,}174$ crossings in the Leaps in
+Bounds registry~\cite{leapsinbounds}; the $36$-point certificate is Aichholzer's set
+\texttt{best036}~\cite{aichholzerRCN}). Columns not shown are equal for the two sets of the same
+size: $E_k=3(k+1)$ for $k\le5$ ($n=34$) and $k\le 13$ ($n=36$). So $E_{\le k}=3\binom{k+2}2$ there,
+and our $36$-point set attains the lower bound~\eqref{eq:agor} for every $k\le 13$, our $34$-point
+set for every $k\le 5$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrrrrrrrrrrr}
+\hline
+$n=34$, $k$ & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & $\mathrm{cr}$ \\
+\hline
+seed & 21 & 24 & 27 & 30 & 33 & 38 & 44 & 50 & 58 & 93 & 80 & 16{,}619 \\
+ours & 22 & 24 & 27 & 30 & 34 & 38 & 44 & 52 & 60 & 86 & 81 & 16{,}774 \\
+\hline
+$n=36$, $k$ & & & & & & & 14 & 15 & 16 & 17 & & $\mathrm{cr}$ \\
+\hline
+seed & & & & & & & 54 & 63 & 105 & 84 & & 21{,}174 \\
+ours & & & & & & & 55 & 69 & 95 & 87 & & 21{,}197 \\
+\hline
+\end{tabular}
+\caption{Numbers $E_k$ of $k$-edges where our sets differ from the seeds. The last $k$ in each block
+is the halving level, so its entry is the number of halving lines. The crossing numbers follow
+from~\eqref{eq:cr-identity}.}\label{tab:kedges}
+\end{table}
+
+\emph{Why the new sets have more crossings.} Subtracting the cumulative sums, our $34$-point set
+has $E_{\le k}$ larger than the seed's by $1$ for $6\le k\le 9$, by $2$ for $10\le k\le 12$, by $4$
+for $k=13$ and by $6$ for $k=14$, and smaller by $1$ for $k=15$; that last change is the extra halving
+line, by~\eqref{eq:h-from-E}. With the weights $n-2k-3=31-2k$ of~\eqref{eq:cr-identity} this
+gives
+\[
+19+17+15+13+2(11+9+7)+4\cdot5+6\cdot3-1=155=16{,}774-16{,}619 .
+\]
+For $n=36$ the differences are $+1$ at $k=14$, $+7$ at $k=15$ and $-3$ at $k=16$, and
+$1\cdot5+7\cdot3-3\cdot1=23=21{,}197-21{,}174$. In words: the search gained halving lines by
+moving pairs out of level $\lfloor n/2\rfloor-2$, and paid for it with a few extra $k$-edges at
+lower levels, which have large weight in the crossing count. This is why the sets are not
+crossing-minimal, and why searching for crossing-minimal sets alone does not find them.
+
+\emph{How far the sets are from the seeds.} The points of our sets correspond to the points of
+the seeds (the search moves points and never reorders them). Of the $\binom{34}3=5{,}984$
+triples, $45$ have a different orientation in the seed and in our $34$-point set; for $n=36$, $107$ of
+the $7{,}140$ triples. Of the $81$ halving lines of the $34$-point set, $73$ were already halving
+lines of the seed; for $n=36$, $68$ of the $87$. So the new sets are small perturbations of known
+crossing-optimal order types. The convex hull is spanned by the same three points as in the seed
+for $n=34$; for $n=36$ one hull vertex changed.
+
+\emph{The halving graphs.} In both sets every point lies on an odd number of halving lines, and
+the three points of degree $1$ are exactly the hull vertices, as
+\cite[Lemma~3.2, Thm.~3.3]{khovanovayang2012} requires. The degree sequences are
+$1^3\,3^6\,5^{19}\,7^4\,9^2$ for $n=34$ and $1^3\,3^6\,5^{22}\,7^2\,9^2\,11^1$ for $n=36$
+(exponents are multiplicities). The sums $162=2\cdot81$ and $174=2\cdot87$ are a consistency
+check on the counts.
+
+\subsection{How the sets were found}
+We ran simulated annealing (Section~\ref{sec:methods-search}) over integer coordinates
+(\repofile{problems/halving_lines_lower/hopt.c}). A move displaces
+one point by a step whose length is log-uniform between $10^{-3}$ and $10$ times the distance to its
+nearest neighbour, in a uniformly random direction, rounded to integers. Moves that create a
+collinear triple are rejected, using exact orientation tests in $128$-bit integers. After each move
+the program recomputes, for every point $p$, the angular order of the other points around $p$,
+and counts the points to the left of each directed line $pq$ with a rotating window; this costs
+$O(n^2\log n)$ per move and also detects collinear triples.
+Moves are accepted by the Metropolis rule on the score
+$1000\,e_k + e_{k-1} + e_{k+1}$, where $k = \lfloor (n-2)/2 \rfloor$ and $e_j$ is the number of ordered
+pairs $(p,q)$ with exactly $j$ points strictly to the left of the directed line $pq$. For even $n$,
+$e_k=2h(P)$ and $e_{k-1}=e_{k+1}=E_{k-1}(P)$, so the score is $2000\,h(P)+2E_{n/2-2}(P)$: the main
+term counts halving lines and the tie-breaker rewards pairs one level below the halving level,
+which become halving lines when a single point crosses their line in the right direction. The temperature starts at $2$,
+is multiplied by $0.995$ every $2000$ proposals, and is reset to $3$ when it falls below $0.3$. In
+a $10$-second rerun on one core the program made about $28{,}000$ proposals per second for
+$n=34$ and $36{,}000$ for $n=36$.
+
+The runs were
+seeded with public crossing-number certificates from the Leaps in Bounds registry~\cite{leapsinbounds}:
+the $34$-point set with $16{,}619$ crossings ($80$ halving lines) and the $36$-point set with
+$21{,}174$ crossings ($84$ halving lines). The search reached $81$ halving lines within $2$ seconds for
+$n = 34$ (in a run of $120$ seconds), and $85$, $86$ and $87$ within $4$ seconds for $n = 36$ (in a
+run of $150$ seconds). A further $400$ seconds from the $87$-point set found nothing better.
+The new sets are not crossing-minimal: they have $16{,}774$ and $21{,}197$ crossings (our count).
+The same search found no improvement over the best known values at $n = 35$, $37$, $38$, $40$, $42$,
+$44$, $46$, $48$, $50$, $52$ and $58$, with $120$ to $300$ seconds per value of $n$; at $n=35$ it
+reproduced the best known value $137$. Two other starts failed. Adding two random points to
+the $36$-point set and annealing at $n=38$ for $300$ seconds gave only $92$ (the best known value
+is $98$), and adding two points to the $34$-point set and annealing at $n=36$ for $200$ seconds gave
+only $81$.
+
+\subsection{Verification}
+The checker \repofile{verify.py} in the folder \repofile{problems/halving_lines_lower}
+uses plain integer arithmetic. It checks that the points are distinct integer pairs, tests all $\binom{n}{3}$ triples for
+collinearity with the integer cross product, and for each of the $\binom{n}{2}$ pairs counts the points
+strictly on one side, one by one. It reports $81$ and $87$ halving lines and exits with status $0$
+after $0.04$ seconds. A second counter, written separately, gives the same numbers. The sets are in
+\repofile{problems/halving_lines_lower/result.json}.
+The checker is tested on one good control (a $12$-point set with $18=h(12)$ halving lines) and on
+seven bad ones (an over-claimed and an under-claimed count, a collinear triple, a repeated point, a
+non-integer coordinate, a wrong $n$ and a missing point); it rejects all seven. The standalone
+checker in the ancillary files also counts the convex $4$-subsets directly and reports $16{,}774$ and
+$21{,}197$ crossings. A separate script of ours computes the $k$-edge vectors and gets the same
+values from~\eqref{eq:cr-identity}. The parity and hull-degree properties of the halving graphs
+above give a further check that needs no search code at all.
+
+\subsection{Remarks and open problems}
+\begin{enumerate}
+\item The remaining gaps are $81\le h(34)\le 86$ and $87\le h(36)\le 94$, the upper bounds being
+those for pseudolines~\cite{bereghaghpanah2020}. We know of no better upper bound for point sets
+at these $n$.
+\item For $n=36$ an arrangement of pseudolines with $88$ halving pseudolines
+exists~\cite{bereghaghpanah2020}. Deciding whether it, or any arrangement with $88$, can be
+stretched would settle whether $h(36)\ge 88$ can be reached this way (Problem~\ref{prob:halving}).
+\item Our sets keep the order type of the seed on all but $45$ and $107$ triples. A search that
+starts from the seed but scores $E_{\le\lfloor n/2\rfloor-2}$ and the weighted sum
+in~\eqref{eq:cr-identity} together might find sets that are better for one objective at a known
+cost in the other; we have not tried this, nor longer runs, odd $n$ above $37$, or moves other than
+single-point displacements.
+\end{enumerate}
+
