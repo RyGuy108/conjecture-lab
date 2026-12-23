@@ -129,7 +129,7 @@ A claim may be called new only once another account has redone its novelty searc
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
-| octahedron_ramsey_k222 | partial | D | fm/d-review-octahedron | 2026-12-23 |
+| octahedron_ramsey_k222 | partial | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
@@ -174,6 +174,11 @@ A claim may be called new only once another account has redone its novelty searc
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, D, octahedron_ramsey_k222: released, no verdict signed. All 17 refutations proved again;
+  the five proofs that were missing are stored, so `sat_proofs` is `ci-scheduled`. Separate checker and
+  written-out derivations in `docs/review-d/`. Claim and write-up corrected (17 CNFs, Cauchy's theorem,
+  the 2006 colouring is not known to be circulant). Open: 5^6, 5^1 1^25, the 3^k and 2^k types; the
+  verdict needs a model other than Opus.
 - 2026-12-23, D, ordered_ramsey_k4_minus_edge (B's; not claimed by D): claim corrected before the
   review is signed. It said the certificates close three cells that arXiv:2511.04364 leaves open;
   Section 4.3 of that paper calls those values known, so nothing here is a new value. The claim also
