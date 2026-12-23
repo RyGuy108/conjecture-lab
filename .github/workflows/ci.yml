@@ -16,8 +16,8 @@ concurrency:
 jobs:
   # pytest and `conjecture-lab check` each run every verify script; they run as two jobs in
   # parallel because together they no longer fit one job's 60-minute limit. pytest itself is
-  # split into two shards by problem name (every test still runs, in one shard or the other),
-  # because one pytest job reached about 48 of its 60 minutes.
+  # split into four jobs by problem name, because two reached 50 of their 60 minutes;
+  # tests/test_records.py checks that the four run every test file once.
   python:
     name: pytest
     runs-on: ubuntu-latest
@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        paths: ["tests problems/[a-m]*", "problems/[n-z]*"]
+        paths: ["tests problems/[a-c]*", "problems/[d-m]*", "problems/[n-s]*", "problems/[t-z]*"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,9 +39,16 @@ jobs:
       - run: uv run pytest ${{ matrix.paths }}
 
   records:
+    # Three parts, because one job reached 47 of its 60 minutes. Each part runs the verify scripts
+    # of every third problem and all the other record checks; tests/test_records.py checks that
+    # the parts listed here cover every problem.
     name: records, receipts, verify scripts and controls
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["1/3", "2/3", "3/3"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -49,7 +56,7 @@ jobs:
       - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
       - run: uv sync --locked
       - name: Records, README table, receipts, verify scripts and their controls
-        run: uv run conjecture-lab check
+        run: uv run conjecture-lab check --part ${{ matrix.part }}
 
   lean:
     name: Lean build, kernel replay, axiom audit and its controls

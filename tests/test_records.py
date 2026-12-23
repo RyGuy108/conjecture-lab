@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import gzip
 import json
+import re
 import textwrap
 from pathlib import Path
 
 import pytest
 
-from conjecture_lab import manifest, proofs, records
+from conjecture_lab import cli, manifest, proofs, records
 from conjecture_lab.manifest import Problem
 
 MODULE = "ConjectureLab.Problems.Demo"
@@ -376,3 +377,32 @@ def test_find_root_walks_up(repo: Path) -> None:
     assert records.find_root(nested) == repo
     with pytest.raises(records.RecordError):
         records.find_root(repo.parent)
+
+
+def test_the_parts_ci_runs_cover_every_verify_script_once(monkeypatch, capsys) -> None:
+    repo = Path(__file__).resolve().parents[1]
+    workflow = (repo / ".github/workflows/ci.yml").read_text()
+    parts = re.findall(r'"(\d+/\d+)"', re.search(r"^ +part: \[(.*)\]$", workflow, re.M)[1])
+    assert "conjecture-lab check --part ${{ matrix.part }}\n" in workflow
+    ran: list[str] = []
+    monkeypatch.setattr(records, "run_verify", lambda root, problem: ran.append(problem.slug) or [])
+    monkeypatch.chdir(repo)
+    for part in parts:
+        assert cli.main(["check", "--part", part]) == 0, capsys.readouterr().err
+    assert len(parts) > 1 and sorted(ran) == sorted(p.slug for p in manifest.load(repo) if p.verify)
+
+
+def test_the_pytest_jobs_ci_runs_cover_every_test_file_once() -> None:
+    repo = Path(__file__).resolve().parents[1]
+    workflow = (repo / ".github/workflows/ci.yml").read_text()
+    jobs = re.findall(r'"([^"]+)"', re.search(r"^ +paths: \[(.*)\]$", workflow, re.M)[1])
+    assert "uv run pytest ${{ matrix.paths }}\n" in workflow
+    folders = [folder for job in jobs for pattern in job.split() for folder in repo.glob(pattern)]
+    ran = sorted(path for folder in folders for path in folder.rglob("test_*.py"))
+    assert ran == sorted(path for name in ("tests", "problems") for path in (repo / name).rglob("test_*.py"))
+
+
+@pytest.mark.parametrize("part", ["0/3", "4/3", "1", "1/0", "a/3", "-1/3", "1/3/5"])
+def test_a_part_that_does_not_exist_is_refused(part) -> None:
+    with pytest.raises(SystemExit):
+        cli.main(["check", "--part", part])
