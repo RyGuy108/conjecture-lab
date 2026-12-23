@@ -64,6 +64,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(f"verify.py: {path.name}: OK, L-free 3-colouring of the {rec['n']} x {rec['n']} grid, "
           f"so R_3(L) >= {rec['lower_bound']}")
+    print(f"CLAIM: R_3(L) >= {rec['lower_bound']}")
     return 0
 
 

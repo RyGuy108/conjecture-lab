@@ -84,6 +84,7 @@ _OPTIONAL: dict[str, type] = {
     "bind": dict,
     "from": list,
     "no_probe": str,
+    "rests_on": str,
 }
 _ID_RE = re.compile(r"[a-z][a-z0-9_]*")
 _VALUE_RE = re.compile(r"-?(?:0|[1-9][0-9]{0,999})(?:/[1-9][0-9]{0,999})?")
@@ -122,6 +123,7 @@ class Claim:
     bind: dict = field(default_factory=dict)
     parts: tuple[str, ...] = ()
     no_probe: str = ""
+    rests_on: str = ""  # cited theorems and written proofs that no script checks
 
     def sha256(self) -> str:
         """The hash a novelty receipt pins: everything but the level the receipt grants."""
@@ -304,9 +306,16 @@ def _split(spec: str | dict) -> tuple[str, int]:
     return (spec["at"], spec["plus"]) if isinstance(spec, dict) else (spec, 0)
 
 
+def _is_pair(recorded: object) -> bool:
+    """A fraction p/q kept as [p, q]."""
+    return isinstance(recorded, list) and len(recorded) == 2 and all(map(_is_int, recorded)) and recorded[1] > 0
+
+
 def _same(recorded: object, plus: int, claimed: object) -> bool:
     """Whether the record holds what the claim says. Integers compare as numbers, however each
-    side writes them; a float or a boolean never matches."""
+    side writes them, and [p, q] is the fraction p/q; a float or a boolean never matches."""
+    if _is_pair(recorded):
+        recorded = f"{recorded[0]}/{recorded[1]}"
     if isinstance(recorded, (bool, float)) or not isinstance(recorded, (int, str)):
         return False
     if _VALUE_RE.fullmatch(str(recorded)) and _VALUE_RE.fullmatch(str(claimed)):
@@ -447,7 +456,7 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
 
 def _better(claim: Claim, recorded: object, in_words: bool, up: bool) -> object:
     """The recorded value, or the number in the recorded statement, moved up or down by one unit
-    of its last place: an integer by 1, a fraction written a/b by 1/b."""
+    of its last place: an integer by 1, a fraction written a/b or [a, b] by 1/b."""
     def moved(value: str) -> str:
         top, _, bottom = value.partition("/")
         return str(int(top) + (1 if up else -1)) + (f"/{bottom}" if bottom else "")
@@ -455,6 +464,8 @@ def _better(claim: Claim, recorded: object, in_words: bool, up: bool) -> object:
     if in_words:
         place = _worded(recorded, claim.value)
         return f"{recorded[:place.start()]}{moved(claim.value)}{recorded[place.end():]}"
+    if _is_pair(recorded):
+        return [int(moved(str(recorded[0]))), recorded[1]]
     return int(moved(str(recorded))) if isinstance(recorded, int) else moved(recorded)
 
 

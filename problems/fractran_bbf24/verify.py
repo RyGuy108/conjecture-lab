@@ -575,6 +575,15 @@ def main(argv: list[str] | None = None) -> int:
              f"invariant e = n(n+2) mod 7, orbit {lem['orbit']['iterations']} iterations, "
              f"no residue certificate mod M <= {lem['obstruction']['max_modulus']})"
              if lem else ")"))
+    if lem:
+        prog, inv = lem["program"], lem["invariant"]
+        poly = " + ".join(f"{c}*n^{i}" for i, c in enumerate(inv["poly"]) if c)
+        print(f"CLAIM: halting_steps({prog}) > {lem['orbit']['final'][2]}")
+        print(f"CLAIM: there are {len(lem['cases'])} parametric cases covering all n, e >= 0 such that {prog}, "
+              f"run from 2*5^n*11^e, halts exactly when 3e = n+2 and otherwise reaches 2*5^(n+1)*11^f(n,e) "
+              f"with f given by the cases, preserving e = {poly} (mod {inv['modulus']})")
+        print(f"CLAIM: no union of residue classes of (n, e) mod M contains the macro orbit of (1,3) under {prog} "
+              f"and misses the halting line 3e = n+2, for every modulus M from 2 to {lem['obstruction']['max_modulus']}")
     return 0
 
 

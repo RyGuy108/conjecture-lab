@@ -1,0 +1,36 @@
+# What this problem establishes; format in README.md. Both bounds are conditional on the cited LPS
+# eigenvalue theorem (and Hoffman's bound), which verify.py does not check. Not claimed: exact girth
+# 6 and 7 (verify.py checks at least), the lower bounds 33 and 66, or that these are the smallest
+# or first explicit bounds.
+
+[[claim]]
+id = "n6_5_upper"
+quantity = "n_g(k)"
+parameters = { g = 6, k = 5 }
+kind = "upper"
+value = "721392"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/0/order", g = "/witnesses/0/g", k = "/witnesses/0/k" }
+rests_on = "Lubotzky, Phillips, Sarnak, Combinatorica 8 (1988), Theorem 4.1, for the least eigenvalue, and Hoffman's ratio bound (both cited, not checked)"
+novelty = "none"
+previous_best = "<= 3929017111659049987792968750"
+previous_best_source = "9 g k^(6g+1) at k = 5, evaluated from Romero-Tuncel, arXiv:2212.05365v1, eq. (1.3), crediting Marshall 2008, not opened (opened 2026-12-23); Exoo-Goedgebeur, arXiv:1805.06713, Table 1 lists no upper bound"
+
+[[claim]]
+id = "n7_5_upper"
+quantity = "n_g(k)"
+parameters = { g = 7, k = 5 }
+kind = "upper"
+value = "6004380"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/1/order", g = "/witnesses/1/g", k = "/witnesses/1/k" }
+rests_on = "Lubotzky, Phillips, Sarnak, Combinatorica 8 (1988), Theorem 4.1, for the least eigenvalue, and Hoffman's ratio bound (both cited, not checked)"
+novelty = "none"
+previous_best = "<= 71622707764618098735809326171875"
+previous_best_source = "9 g k^(6g+1) at k = 5, evaluated from Romero-Tuncel, arXiv:2212.05365v1, eq. (1.3), crediting Marshall 2008, not opened (opened 2026-12-23); Exoo-Goedgebeur, arXiv:1805.06713, Table 1 lists no upper bound"

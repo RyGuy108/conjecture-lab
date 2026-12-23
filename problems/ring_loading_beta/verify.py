@@ -86,6 +86,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"verify.py: REJECT {path.name}: {reason}", file=sys.stderr)
         return 1
     print(f"verify.py: OK {path.name}: beta >= {Fraction(data['alpha'][0], data['alpha'][1])}")
+    print(f"CLAIM: beta >= {Fraction(data['alpha'][0], data['alpha'][1])}")
     return 0
 
 

@@ -107,6 +107,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"verify_sym.py: FAIL: n = {n}: search says {found}, record says {claim}", file=sys.stderr)
         return 1
     print(f"verify_sym.py: OK, n = {n}: symmetric L-free 3-colourings exist = {found}")
+    words = "an" if found else "no"
+    print(f"CLAIM: {words} anti-diagonal-symmetric L-free 3-colouring of the {n} x {n} grid exists")
     return 0
 
 

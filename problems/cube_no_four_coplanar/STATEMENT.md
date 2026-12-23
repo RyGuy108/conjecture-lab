@@ -34,7 +34,8 @@ bounds: an explicit set S of G_n of size k shows b(n) >= k. No Lean challenge.
   9:23 10:26 11:28 12:31 13:32 14:35 15:36 16:38 17:42 18:43 19:46 20:46 21:47 22:49
   23:54 24:54 25:54 26:54 27:56 28:56 29:66. Contest sets (prime n) are published in the contest's final report (azspcs.com/Contest/Tetrahedra/FinalReport; this was missed until 2026-12-18), and the n = 29 set restricted to its best 28-box gives b(28) >= 57. Upper bound only 3n.
   Composite n >= 20 were never contested; 24, 25, 26, 28 rest only on monotonicity.
-- **Verdict:** open. Lower bounds for composite mid-range n look weakest (b(28) >= 56 while
+- **Verdict:** open. (Written before the 2026-12-19 recheck below, which gives b(28) >= 59.)
+  Lower bounds for composite mid-range n look weakest (b(28) >= 56 while
   b(29) >= 66). Any explicit larger set is a new lower bound; this problem adds witnesses.
 
 ### Literature recheck 2026-12-19
@@ -49,7 +50,7 @@ the record is on Zenodo only and the OEIS entry does not link it.
 
 - **Why this target:** finite cases of an OEIS 'hard' sequence where the published bounds for
   composite n in 20..28 are inherited from smaller n, so a direct search should beat them.
-- **Best known and the gap:** see table above; e.g. b(28) >= 56 vs 3n = 84; b(24..26) >= 54.
+- **Best known and the gap:** see table above; e.g. b(28) >= 59 (2026-12-19 recheck) vs 3n = 84; b(24..26) >= 54.
 - **What would count:** an explicit set beating the table for some n (claim `b(n) >= k`,
   checked by verify.py); otherwise reproductions recorded as such.
 - **First attack:** min-conflicts/tabu local search in C over all n^3 cells with incremental

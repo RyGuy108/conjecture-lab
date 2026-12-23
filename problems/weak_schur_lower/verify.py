@@ -96,6 +96,8 @@ def main(argv: list[str] | None = None) -> int:
     if path.resolve() == RECORDED.resolve() and seen != CLAIMED:
         print(f"FAIL: recorded bounds {seen} differ from the claim {CLAIMED}", file=sys.stderr)
         return 1
+    for k, n in sorted(seen.items()):
+        print(f"CLAIM: WS({k}) >= {n}")
     return 0
 
 

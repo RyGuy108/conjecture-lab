@@ -198,6 +198,12 @@ def main(argv: list[str] | None = None) -> int:
     errs = check(data)
     for e in errs:
         print("FAIL:", e, file=sys.stderr)
+    if not errs:
+        sq, cu = data["families"]["square"], data["families"]["cube"]
+        print(f"CLAIM: det [i+j is a square], i, j = 1..n, is 0 exactly for n in "
+              f"{{{', '.join(map(str, sq['zeros']))}}} among all n from 1 to {sq['N']}")
+        print(f"CLAIM: det [i+j is a cube], i, j = 1..n, is 0 for exactly {len(cu['zeros'])} values of n, "
+              f"the largest {max(cu['zeros'], default=None)}, among all n from 1 to {cu['N']}")
     return 1 if errs else 0
 
 

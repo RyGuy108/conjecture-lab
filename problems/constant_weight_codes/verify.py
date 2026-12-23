@@ -100,6 +100,8 @@ def main(argv: list[str] | None = None) -> int:
         if e["claim"] in claims:
             return fail(f"claim {e['claim']} repeated")
         claims.add(e["claim"])
+    for e in codes:
+        print(f"CLAIM: A({e['n']},{e['d']},{e['w']}) >= {len(e['words'])}")
     return 0
 
 

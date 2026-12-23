@@ -11,7 +11,8 @@ bounds 21 <= R_3(L) <= 493 stand. Two checked side results:
    here from a random start by `lsw.c` (seed 11, smoothing period 20, about 1 s), re-checked by
    `verify.py`. It reproduces R_3(L) >= 21 (Canakci et al., arXiv:2312.01159). The transposed
    published grid of arXiv:2502.05162 (Figure 3) is a good control.
-2. **Symmetric class (exact, small, believed new; no source found that states it):** an L-free
+2. **Symmetric class (exact, small; no source found that states it, and it has not been through
+   the novelty gate):** an L-free
    3-colouring symmetric under the anti-diagonal reflection (i, j) -> (n-1-j, n-1-i) exists for
    n <= 11 and for no n >= 12. `verify_sym.py` shows "none at n = 12" by exhaustive search
    (about 17 s) and "one exists at n = 11" (good control); the step to all n >= 12 is that the

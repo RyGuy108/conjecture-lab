@@ -1,0 +1,49 @@
+# What this problem establishes; format in README.md. Not records. Not claimed here: that the
+# colourings are corollaries of S(6) >= 538 through the published constructions (verify.py checks
+# each colouring directly), S(6) >= 538 itself (McKenna's bound, not this problem's), and the
+# larger published bounds (their certificates were not re-checked here).
+
+[[claim]]
+id = "ws7_lower"
+quantity = "WS(k)"
+parameters = { k = 7 }
+kind = "lower"
+value = "2154"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/colourings/0/n", k = "/colourings/0/k" }
+novelty = "none"
+previous_best = ">= 2182"
+previous_best_source = "Eser, 2026-12-12, listed on Leaps in Bounds; taken from the 2026-12-18 correction in RESULT.md (read there 2026-12-18), since STATEMENT.md says larger bounds exist but gives no value"
+
+[[claim]]
+id = "ws8_lower"
+quantity = "WS(k)"
+parameters = { k = 8 }
+kind = "lower"
+value = "7002"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/colourings/1/n", k = "/colourings/1/k" }
+novelty = "none"
+previous_best = ">= 7114"
+previous_best_source = "Amaru, Zenodo 10.5281/zenodo.24538011, 2026-11-25, listed on Leaps in Bounds; taken from the 2026-12-18 correction in RESULT.md (read there 2026-12-18), since STATEMENT.md says larger bounds exist but gives no value"
+
+[[claim]]
+id = "ws9_lower"
+quantity = "WS(k)"
+parameters = { k = 9 }
+kind = "lower"
+value = "22620"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/colourings/2/n", k = "/colourings/2/k" }
+novelty = "none"
+previous_best = ">= 23382"
+previous_best_source = "Shelk-dev, 2026-11-28, listed on Leaps in Bounds; taken from the 2026-12-18 correction in RESULT.md (read there 2026-12-18), since STATEMENT.md says larger bounds exist but gives no value"

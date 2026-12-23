@@ -1,0 +1,32 @@
+# What this problem establishes; format in README.md. Not records. Not claimed here: the lower
+# bounds 938 and 1563, that the second graph is bipartite, and the searches for smaller graphs.
+
+[[claim]]
+id = "n6_9_upper"
+quantity = "n(k,g)"
+parameters = { k = 6, g = 9 }
+kind = "upper"
+value = "3960"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/graphs/0/n", k = "/graphs/0/k", g = "/graphs/0/g" }
+novelty = "none"
+previous_best = "<= 3420"
+previous_best_source = "Saint, Nov 2026, listed in the House of Graphs cage meta-directory, houseofgraphs.org/meta-directory/cages (opened 2026-12-17)"
+
+[[claim]]
+id = "n6_10_upper"
+quantity = "n(k,g)"
+parameters = { k = 6, g = 10 }
+kind = "upper"
+value = "6480"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/graphs/1/n", k = "/graphs/1/k", g = "/graphs/1/g" }
+novelty = "none"
+previous_best = "<= 4896"
+previous_best_source = "Saint, Nov 2026, listed in the House of Graphs cage meta-directory, houseofgraphs.org/meta-directory/cages (opened 2026-12-17)"

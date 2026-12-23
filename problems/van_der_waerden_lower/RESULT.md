@@ -1,4 +1,4 @@
-# Result: Van der Waerden numbers: new lower bounds
+# Result: Van der Waerden numbers: lower bounds
 
 Status, claim, checks, and review live in `status.toml` at the repo root, not here.
 

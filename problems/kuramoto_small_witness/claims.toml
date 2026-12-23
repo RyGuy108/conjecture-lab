@@ -1,0 +1,88 @@
+# What this problem establishes; format in README.md. N_hom(r) is the least order of a strictly
+# stable unsynchronized homomorphic Cayley state (Cay(A, C), A finite abelian, phases 2 pi chi(x))
+# with mu > r; it says nothing about other graphs or phases. Not claimed: that no witness with
+# mu > 11/16 below N = 80,002 exists or is public (a search report, not checked by any script).
+
+[[claim]]
+id = "witness_44"
+kind = "existence"
+statement = "a Cayley graph on a finite abelian group of order 44 and degree 29 (mu = 29/43 > 2/3) has a strictly stable unsynchronized homomorphic state"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Theorem 1 of Yoneda, Tatsukawa, Teramae, arXiv:2104.05954, gives this order and ratio (review of 2026-12-22 in RESULT.md)"
+
+[[claim]]
+id = "witness_195"
+kind = "existence"
+statement = "a Cayley graph on a finite abelian group of order 195 and degree 132 (mu = 66/97 > 17/25) has a strictly stable unsynchronized homomorphic state"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Theorem 1 of Yoneda, Tatsukawa, Teramae, arXiv:2104.05954, gives this order and ratio (review of 2026-12-22 in RESULT.md)"
+
+[[claim]]
+id = "witness_208"
+kind = "existence"
+statement = "a Cayley graph on a finite abelian group of order 208 and degree 141 (mu = 47/69 > 681/1000) has a strictly stable unsynchronized homomorphic state"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Theorem 1 of Yoneda, Tatsukawa, Teramae, arXiv:2104.05954, gives this order and ratio (review of 2026-12-22 in RESULT.md)"
+
+[[claim]]
+id = "least_order_17_25_lower"
+quantity = "N_hom(r)"
+parameters = { r = "17/25" }
+kind = "lower"
+value = "195"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/nonexistence/0/N_max", plus = 1 } }
+novelty = "none"
+previous_best = ""
+previous_best_source = "no published lower bound for this class found; the class is defined here (STATEMENT.md)"
+
+[[claim]]
+id = "least_order_2_3_lower"
+quantity = "N_hom(r)"
+parameters = { r = "2/3" }
+kind = "lower"
+value = "44"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/nonexistence/1/N_max", plus = 1 } }
+novelty = "none"
+previous_best = ""
+previous_best_source = "no published lower bound for this class found; the class is defined here (STATEMENT.md)"
+
+[[claim]]
+id = "least_order_681_1000_lower"
+quantity = "N_hom(r)"
+parameters = { r = "681/1000" }
+kind = "lower"
+value = "208"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/nonexistence/2/N_max", plus = 1 } }
+novelty = "none"
+previous_best = ""
+previous_best_source = "no published lower bound for this class found; the class is defined here (STATEMENT.md)"

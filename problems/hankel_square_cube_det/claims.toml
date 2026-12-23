@@ -1,0 +1,34 @@
+# What this problem establishes; format in README.md. Sun's conjectures (all n > 21, n > 176) are
+# not settled. Not claimed: the C evidence to n <= 200000, the off-CI elimination in docs/review-d,
+# or that the cube range is the first. The verify script rests on the Hankel lemma of RESULT.md and on
+# Berlekamp-Massey (Massey 1969, not opened), cross-checked by elimination for n <= 120.
+
+[[claim]]
+id = "square_zeros_range"
+kind = "range"
+statement = "det [i+j is a square], i, j = 1..n, is 0 exactly for n in {1, 2, 4, 6, 7, 11, 14, 15, 21} among all n from 1 to 10000"
+value = "10000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/families/square/N" }
+rests_on = "the Hankel lemma proved in RESULT.md, and Berlekamp-Massey (Massey 1969, cited), which verify.py compares with elimination for n <= 120"
+novelty = "none"
+previous_best = "= 400"
+previous_best_source = "OEIS A228624 b-file, n <= 400, same zeros (opened 2026-12-13)"
+
+[[claim]]
+id = "cube_zeros_range"
+kind = "range"
+statement = "det [i+j is a cube], i, j = 1..n, is 0 for exactly 126 values of n, the largest 176, among all n from 1 to 10000"
+value = "10000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/families/cube/N" }
+rests_on = "the Hankel lemma proved in RESULT.md, and Berlekamp-Massey (Massey 1969, cited), which verify.py compares with elimination for n <= 120"
+novelty = "none"
+previous_best = "= 350000"
+previous_best_source = "asserted, with no program or data, in a comment of lefttosolve2/open-math-agents, reductions/OeisA228624.conjecture_2.R1.lean, commits of 2026-11-28 (opened 2026-12-23)"

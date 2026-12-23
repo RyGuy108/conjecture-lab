@@ -19,8 +19,9 @@ Graph: vertices (j,i), j in Z_22, i in Z_m; (j,i) ~ (j',i') iff j = j', i != i',
 j'-j in +-{1..7} mod 22. State: theta_(j,i) = 2 pi j/22 (the 1-twisted state of the ring,
 each vertex blown up to a clique). Data: `result.json` (also `controls/verify/good/`).
 Novelty: the construction (twisted states on nearest-neighbour rings, Wiley-Strogatz-Girvan;
-clique blow-ups, as in Canale and O'Keeffe) is classical; we found no published table of
-smallest orders for these thresholds, so the N values are recorded as new finite examples only.
+clique blow-ups, as in Canale and O'Keeffe) is classical; we first
+found no published table of smallest orders for these thresholds. The review below did find these
+orders and ratios (Yoneda, Tatsukawa, Teramae, Theorem 1), so they are not new examples.
 Within this family (uniform blow-ups C_n(S)[K_m], any q), an exhaustive float search finds no
 mu > 2/3 witness with n <= 21; that is evidence, not a lower bound on the minimum order.
 
@@ -82,7 +83,7 @@ graphs and non-homomorphic phases (split states, unequal classes) are not covere
   the C4 razor-edge state (all nontrivial eigenvalues 0, semidefinite), k = 8 (unstable),
   asymmetric S, q = 0 (synchronized), a JSON float. All rejected.
 - `python3 problems/kuramoto_small_witness/search.py` (about 30 s, numpy) regenerates result.json.
-- `search.py --cayley-exact 4 43 2/3` (0.3 s): exhaustive branch and bound over every abelian
+- `search.py --cayley-exact 4 43 2/3` (0.3 s): float branch and bound over every abelian
   group of order N <= 43 (rank <= 3), every chi (up to sign) of order k >= 3, k != 4, every
   symmetric D, gap > 1e-4: none. So N = 44 is least among homomorphic Cayley states at 2/3.
 - `search.py --cayley-sweep 44 197 17/25` (14 s): greedy with restarts, not exhaustive; the only

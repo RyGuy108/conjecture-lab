@@ -1,4 +1,4 @@
-# Result: Constant-weight codes: new lower bounds in Brouwer's table
+# Result: Constant-weight codes: lower bounds in Brouwer's table
 
 Status, claim, checks, and review live in `status.toml` at the repo root, not here.
 
@@ -6,7 +6,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 No table cell was raised. This round (2026-12-21) built a prescribed-automorphism search
 (orbit conflict graph plus simulated annealing for a maximum-weight independent set) and ran
-it on d = 8, n = 25..28, w = 6, 7, 14 against Brouwer's table as read on 2026-12-20. Every
+it on d = 8, n = 27 and 28, w = 6, 7, 13, 14 (the cells under Dead ends) against Brouwer's table as read on 2026-12-20. Every
 code it found is at or below the table value. What it establishes is reproductions:
 
 | cell | code found | group | table (2026-12-20) | status of the cell |
