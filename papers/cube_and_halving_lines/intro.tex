@@ -204,11 +204,12 @@ Every result has two checkers, and neither uses any search code.
         number of points on each side of a pair off the order in which the pair changes places.
 \end{enumerate}
 The repository's continuous integration (CI) runs each \path{verify.py} on its folder's
-\path{result.json} and on its controls for every pull request. That covers the two cube sets. It does
-not cover the two halving-line sets, which are recorded outside the problem folder, in
-\path{docs/review-d/halving_lines_h34_82.json} and \path{docs/review-d/halving_lines_h36_90.json}. We
-ran \path{verify.py} on these two files, and both scripts of \path{docs/review-d/}, by hand on
-23 December 2026; all accept. The printed point tables were generated from the recorded witnesses by
+\path{result.json} and on its controls for every pull request. That covers the two cube sets. The two
+halving-line sets are recorded outside the problem folder, in
+\path{docs/review-d/halving_lines_h34_82.json} and \path{docs/review-d/halving_lines_h36_90.json}; a
+test in \path{tests/test_second_checks.py} runs both of their checkers on them in CI, and on copies that
+claim one line more, which both reject. % needs a \repocommit with that test
+We ran the second cube script by hand on 23 December 2026, and it accepts. The printed point tables were generated from the recorded witnesses by
 a script, and the counts in the text were printed by programs from the witnesses.
 
 \subsection{Negative controls}\label{sec:methods-controls}

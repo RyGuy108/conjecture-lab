@@ -734,18 +734,17 @@ uses plain integer arithmetic. It checks that the points are distinct integer pa
 collinearity with the integer cross product, and for each of the $\binom{n}{2}$ pairs counts the points
 strictly on one side, one by one. The two sets are in
 \repofile{docs/review-d/halving_lines_h34_82.json} and
-\repofile{docs/review-d/halving_lines_h36_90.json}. We ran the checker on these two files by hand on
-23 December 2026: it reports $82$ and $90$ halving lines and exits with status $0$, each time in under
-one second. With the claim $90$ changed to $91$ it rejects the second file.
-CI runs the checker on the older sets and on its controls, not on these two files.
+\repofile{docs/review-d/halving_lines_h36_90.json}. On these two files the checker reports $82$ and $90$ halving
+lines, each time in under one second, and with a claim of $83$ or $91$ it rejects them. CI runs it on both
+files, on the older sets and on its controls.
 The controls are one good one (a $12$-point set with $18=h(12)$ halving lines) and
 seven bad ones (an over-claimed and an under-claimed count, a collinear triple, a repeated point, a
 non-integer coordinate, a wrong $n$ and a missing point); it rejects all seven.
 
 A second script, \repofile{docs/review-d/halving_lines_lower_check.py}, was written separately and uses
 another method: it turns a direction through a half turn, keeps the points in their order along it,
-and reads the level of each pair off the position at which the two points change places. Run by hand on
-the same day, it gives the same two counts, the $k$-edge vectors, layers and degrees above, and, by
+and reads the level of each pair off the position at which the two points change places. It gives the
+same two counts, also in CI, and, run by hand on 23 December 2026, the $k$-edge vectors, layers and degrees above, and, by
 counting the convex $4$-subsets directly, $16{,}629$ and $21{,}180$ crossings, the values
 that~\eqref{eq:cr-identity} gives. The parity and hull-degree properties of the halving graphs
 above give a further check that needs no search code at all.
