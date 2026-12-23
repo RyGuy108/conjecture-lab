@@ -124,7 +124,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
-| planar_non4choosable_small | partial | B | fm/b-planar-plantri | 2026-12-20 |
+| planar_non4choosable_small | partial | B | fm/b-planar-anylists | 2026-12-23 |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
@@ -167,6 +167,9 @@ problem's RESULT.md and sessions/.
   (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6 and correcting Overman et al.'s
   D13 entry; R(D13, D14) >= 15. Next: certify Overman et al.'s off-diagonal table (screen shows
   (D13, D23) = 14 against their 15); drat-trim not run on the proofs.
+- 2026-12-22, D, turan_four_uniform_small: released. The five k = 7 bounds (107 to 285) follow
+  from Linek's 2007 lemma on the evenly doubled SQS(10) by deleting points; the record now says
+  so. They are not stated as Turan bounds in any source found.
 - 2026-12-22, D, k_subset_superstrings: released. The audit of the paper found a 507-letter cover
   for (12,4) by the same block method (two adjacent repeated windows), in docs/review-d with a
   checker. RESULT.md's "only four 3-cycles can beat the 11-cycle" is therefore wrong. Open: put 507

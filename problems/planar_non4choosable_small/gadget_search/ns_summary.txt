@@ -1,0 +1,29 @@
+# ns_disk.c run of 2026-12-23 (plantri 4.5, mirror commit 09745ae). graphs = plantri output;
+# instances = (graph, apex) pairs tested; certified_* = first exponent pattern with a nonzero
+# coefficient (t0: one vertex lowered to 0; t1t2: one to 1, one to 2; t222: three to 2).
+mode  N  graphs  instances  certified_t0  certified_t1t2  certified_t222  uncertified
+m4 6 1 6 6 0 0 0
+m4 7 1 7 0 2 5 0
+m4 8 2 16 12 0 4 0
+m4 9 5 45 9 2 34 0
+m4 10 12 120 79 0 41 0
+m4 11 34 374 172 2 200 0
+m4 12 130 1560 971 0 589 0
+m4 13 525 6825 4023 2 2800 0
+m4 14 2472 34608 22860 0 11748 0
+m4 15 12400 186000 123367 2 62631 0
+m4 16 65619 1049904 728653 0 321247 4
+m4 17 357504 6077568 4287317 2 1790234 15
+deg3 5 1 0 0 0 0 0
+deg3 6 2 0 0 0 0 0
+deg3 7 5 1 1 0 0 0
+deg3 8 14 2 1 0 1 0
+deg3 9 50 7 4 0 3 0
+deg3 10 233 33 14 0 19 0
+deg3 11 1249 145 76 0 69 0
+deg3 12 7595 714 393 0 321 0
+deg3 13 49566 3736 2176 0 1560 0
+deg3 14 339722 20198 12288 0 7910 0
+deg3 15 2406841 112447 71464 0 40983 0
+deg3 16 17490241 639300 419508 0 219792 0
+deg3 17 129664753 3694443 2502275 0 1192168 0
