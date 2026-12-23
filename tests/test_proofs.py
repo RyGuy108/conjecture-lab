@@ -1,0 +1,658 @@
+"""Stored SAT proofs: status.toml's `sat_proofs`, proofs/manifest.json, the manifest builder
+and `check-proofs`. None of these tests needs cake_lpr: where a checker runs, a stand-in
+does. The cases that need the real checker are negative_tests.py (tests/test_negative.py)."""
+
+from __future__ import annotations
+
+import copy
+import dataclasses
+import functools
+import http.server
+import json
+import re
+import shutil
+import threading
+from pathlib import Path
+
+import pytest
+
+import negative_tests as nt
+from conjecture_lab import cli, manifest, proofs, records
+
+REPO = Path(__file__).resolve().parents[1]
+SCHUR5, SCHUR5_PROOF = nt.fixture("schur2_n5.cnf"), nt.fixture("schur2_n5.lrat")
+PHP, PHP_PROOF = nt.fixture("php_4_3.cnf"), nt.fixture("php_4_3.lrat")
+H1, H2 = nt.sha256(SCHUR5), nt.sha256(PHP)
+OFF_CI = "the bound holds; the refutation is checked off-CI by drat-trim"
+
+
+def quiet(line: str) -> None:
+    pass
+
+
+# status.toml -----------------------------------------------------------------------------
+
+
+def test_status_toml_round_trips_the_new_fields(tmp_path: Path) -> None:
+    root = nt.make_repo(tmp_path)
+    nt.add_problem(root, [H1], sat_proofs="off-ci", claim=OFF_CI, non_cnf_hash_keys=("digest",))
+    problem = manifest.load(root)[0]
+    assert problem.sat_proofs == "off-ci" and problem.non_cnf_hash_keys == ("digest",)
+    text = (root / "status.toml").read_text()
+    assert 'sat_proofs = "off-ci"\nnon_cnf_hash_keys = ["digest"]\n' in text
+    assert manifest.render(manifest.load(root)) == text
+
+
+def test_status_toml_rejects_an_unknown_sat_proofs_value(tmp_path: Path) -> None:
+    root = nt.make_repo(tmp_path)
+    (root / "status.toml").write_text('[problems.demo]\ntitle = "T"\nstatus = "open"\nsat_proofs = "verified"\n')
+    with pytest.raises(manifest.ManifestError, match="sat_proofs must be one of ci, ci-scheduled, off-ci, unchecked"):
+        manifest.load(root)
+
+
+def test_the_readme_table_says_how_sat_proofs_are_checked(tmp_path: Path) -> None:
+    root = nt.make_repo(tmp_path)
+    problem = nt.add_problem(root, [H1], sat_proofs="off-ci", claim=OFF_CI, verify=("verify.py",))
+    assert "| `verify.py`, SAT proofs: checked off-CI |" in records.status_table([problem])
+    assert set(records.SAT_PROOFS_LABEL) == set(manifest.SAT_PROOFS)
+
+
+# Which hashes a problem pins -----------------------------------------------------------------
+
+
+def test_a_hash_is_a_run_of_exactly_64_hex_digits_with_a_letter() -> None:
+    assert proofs.hashes_in(H1) == [H1] and proofs.hashes_in(H1.upper()) == [H1]
+    assert proofs.hashes_in(f"sha256:{H1}") == [H1]
+    assert proofs.hashes_in(f"{H1}  f.cnf, {H2}") == [H1, H2]
+    assert proofs.hashes_in("0123" * 16) == []  # a base-4 colouring of 64 points
+    assert proofs.hashes_in(H1[:-1]) == [] and proofs.hashes_in(H1 + "0") == []
+    assert proofs.hashes_in("") == [] and proofs.hashes_in(None) == [] and proofs.hashes_in(7) == []
+
+
+def test_pinned_hashes_go_by_value_not_by_key_name(tmp_path: Path) -> None:
+    folder = tmp_path / "p"
+    (folder / "controls" / "verify" / "good").mkdir(parents=True)
+    (folder / "sub").mkdir()
+    (folder / "a.json").write_text(json.dumps({
+        "runs": [{"cnf_sha256": H1, "lrat_sha256": "ab" * 32}, {"whatever": H2.upper()}],
+        "refuted": [["12-12", 3, "cd" * 32]],
+        "by_hash": {"7e" * 32: {"n": 5}},
+        "note": "formula sha256:" + "5d" * 32,
+        "data_sha256": "ef" * 32,
+        "colouring": "0123" * 16,
+    }))
+    (folder / "sub" / "b.json").write_text(json.dumps([{"lrat_sha256": "12" * 31 + "ab"}]))
+    (folder / "controls" / "verify" / "good" / "c.json").write_text(json.dumps({"cnf_sha256": "9f" * 32}))
+    (folder / "broken.json").write_text("{")
+    pinned = proofs.pinned_hashes(folder, ["data_sha256"])
+    assert pinned.cnf == {
+        H1: ["a.json: cnf_sha256"], H2: ["a.json: whatever"], "cd" * 32: ["a.json: refuted"],
+        "7e" * 32: ["a.json: by_hash"], "5d" * 32: ["a.json: note"],
+    }
+    assert pinned.proof_hashes == 2 and pinned.ignored == {"data_sha256": 1}
+    assert pinned.proof_only == ["sub/b.json: top level"]
+
+
+def coupled(tmp_path: Path, **problem_fields: object) -> tuple[Path, Path]:
+    """A checkout with one problem pinning H1, and a published manifest with its proof."""
+    root = nt.make_repo(tmp_path)
+    nt.add_problem(root, [H1], **problem_fields)
+    stage = tmp_path / "stage"
+    nt.stage_pair(stage, SCHUR5, SCHUR5_PROOF)
+    nt.write_manifest(root, stage, published=True)
+    return root, stage
+
+
+def errors_for(root: Path, **changes: object) -> list[str]:
+    problem = dataclasses.replace(manifest.load(root)[0], **changes)
+    return proofs.check_problem(root, problem)
+
+
+def set_tier(root: Path, tier: str) -> None:
+    """Move the one stored proof into `tier` by moving the threshold, as the builder would."""
+    path = root / proofs.MANIFEST
+    data = json.loads(path.read_text())
+    data["pr_tier_max_bytes"] = 1 if tier == "scheduled" else 10**9
+    data["proofs"][0]["tier"] = tier
+    path.write_text(json.dumps(data))
+
+
+def test_ci_needs_a_stored_pr_tier_proof_for_every_pinned_hash(tmp_path: Path) -> None:
+    root, _ = coupled(tmp_path)
+    assert errors_for(root) == []
+    assert any("say ci" in e and "pr tier" in e for e in errors_for(root, sat_proofs="ci-scheduled"))
+    set_tier(root, "scheduled")
+    assert errors_for(root, sat_proofs="ci-scheduled") == []
+    assert any("say ci-scheduled" in e for e in errors_for(root))
+
+
+def test_ci_fails_without_a_manifest_or_with_another_problems_proof(tmp_path: Path) -> None:
+    root, _ = coupled(tmp_path)
+    path = root / proofs.MANIFEST
+    data = json.loads(path.read_text())
+    other = data["proofs"][0] | {
+        "problem": "other", "record_file": "problems/other/unsat.json",
+        "cnf_asset": f"other--{H1[:16]}.cnf.zst", "lrat_asset": f"other--{H1[:16]}.lrat.zst",
+    }
+    data["proofs"] = [other]
+    path.write_text(json.dumps(data))
+    assert any("have no stored proof" in e for e in errors_for(root))
+    path.write_text("{")
+    assert any("needs a valid proofs/manifest.json" in e for e in errors_for(root))
+    path.unlink()
+    assert any("does not exist" in e for e in errors_for(root))
+
+
+def test_a_pinned_hash_needs_sat_proofs_or_a_declaration(tmp_path: Path) -> None:
+    root, _ = coupled(tmp_path, key="blob_digest")
+    assert any("does not say how the SAT refutations are checked" in e and "blob_digest" in e
+               for e in errors_for(root, sat_proofs=""))
+    assert errors_for(root, sat_proofs="", non_cnf_hash_keys=("blob_digest",)) == []
+    # with the hash set aside there is nothing left for `ci` to match
+    assert any("no record pins a CNF hash" in e for e in errors_for(root, non_cnf_hash_keys=("blob_digest",)))
+
+
+@pytest.mark.parametrize(
+    ("keys", "message"),
+    [
+        (("cnf_sha256",), "may not list 'cnf_sha256'"),
+        (("base_CNF_hash",), "may not list 'base_CNF_hash'"),
+        (("lrat_sha256",), "may not list 'lrat_sha256'"),
+        (("nothing_here",), "no record outside controls/ has a 64-hex value under that key"),
+    ],
+)
+def test_declarations_cannot_hide_a_cnf_or_proof_key(tmp_path: Path, keys: tuple[str, ...], message: str) -> None:
+    root, _ = coupled(tmp_path, extra={"base_CNF_hash": H2, "lrat_sha256": "ab" * 32})
+    assert any(message in e for e in errors_for(root, sat_proofs="off-ci", claim=OFF_CI, non_cnf_hash_keys=keys))
+
+
+def test_off_ci_and_unchecked_must_be_said_in_the_claim(tmp_path: Path) -> None:
+    root, _ = coupled(tmp_path)
+    assert errors_for(root, sat_proofs="off-ci", claim=OFF_CI) == []
+    assert errors_for(root, sat_proofs="unchecked", claim="evidence only; the refutation is unchecked") == []
+    assert any("'checked off-CI'" in e for e in errors_for(root, sat_proofs="off-ci"))
+    assert any("'unchecked'" in e for e in errors_for(root, sat_proofs="unchecked", claim=OFF_CI))
+    # an open problem with no claim yet has nothing to label
+    assert errors_for(root, sat_proofs="unchecked", claim="", status="open") == []
+
+
+def test_a_proof_hash_alone_needs_the_field_and_cannot_be_ci(tmp_path: Path) -> None:
+    root, _ = coupled(tmp_path)
+    record = root / "problems" / nt.SLUG / "unsat.json"
+    record.write_text(json.dumps({"unsat": [{"n": 5, "lrat_sha256": H1}]}))
+    assert any("1 proof hash(es)" in e for e in errors_for(root, sat_proofs=""))
+    found = errors_for(root)
+    assert any("no record pins a CNF hash" in e for e in found)
+    assert any("hold a proof hash and no CNF hash" in e for e in found)
+
+
+def test_hashes_in_controls_are_not_the_problems_claims(tmp_path: Path) -> None:
+    root, _ = coupled(tmp_path)
+    good = root / "problems" / nt.SLUG / "controls" / "verify" / "good"
+    good.mkdir(parents=True)
+    (good / "small.json").write_text(json.dumps({"cnf_sha256": H2}))
+    assert errors_for(root) == []
+
+
+def test_check_runs_the_coupling(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    root, _ = coupled(tmp_path, sat_proofs="")
+    (root / "README.md").write_text(
+        f"{records.TABLE_BEGIN}\n\n{records.status_table(manifest.load(root))}\n\n{records.TABLE_END}\n"
+    )
+    monkeypatch.chdir(root)
+    assert cli.main(["check"]) == 1
+    assert "does not say how the SAT refutations are checked" in capsys.readouterr().err
+
+
+# proofs/manifest.json ---------------------------------------------------------------------
+
+
+def valid_manifest(tmp_path: Path) -> dict:
+    root, _ = coupled(tmp_path)
+    return json.loads((root / proofs.MANIFEST).read_text())
+
+
+def mutate(path: str, value: object):
+    def change(data: dict) -> None:
+        *parents, last = path.split(".")
+        node = data
+        for part in parents:
+            node = node[int(part)] if part.isdigit() else node[part]
+        if value is ...:
+            del node[last]
+        else:
+            node[last] = value
+    return change
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (mutate("extra", 1), "unknown keys: extra"),
+        (mutate("published", ...), "missing keys: published"),
+        (mutate("published", "yes"), "published must be true or false"),
+        (mutate("schema", 2), "schema must be 1"),
+        (mutate("compression", "gzip"), "compression must be"),
+        (mutate("base_url", "https://example.com/proofs/"), "base_url must be"),
+        (mutate("release", "another-tag"), "base_url must be"),
+        (mutate("pr_tier_max_bytes", 0), "pr_tier_max_bytes must be a positive integer"),
+        (mutate("checker.commit", "2f20b14"), "checker.commit must be a full 40-character commit hash"),
+        (mutate("checker.sources", {"cake_lpr.S": "0" * 64}), "checker.sources must give the SHA-256 of exactly"),
+        (mutate("checker.verified_line", "s VERIFIED"), "checker.verified_line"),
+        (mutate("proofs.0.tier", "scheduled"), "tiers are assigned, not chosen"),
+        (mutate("proofs.0.tier", "weekly"), "tier must be one of pr, scheduled"),
+        (mutate("proofs.0.cnf_sha256", H1.upper()), "cnf_sha256 must be 64 lowercase hex digits"),
+        (mutate("proofs.0.cnf_asset", "other.cnf.zst"), "cnf_asset must be demo_bound--"),
+        (mutate("proofs.0.lrat_asset", "../../etc/passwd"), "lrat_asset must be demo_bound--"),
+        (mutate("proofs.0.cnf_bytes", 190.0), "cnf_bytes must be a positive integer"),
+        (mutate("proofs.0.lrat_asset_bytes", True), "lrat_asset_bytes must be a positive integer"),
+        (mutate("proofs.0.cake_lpr", "s VERIFIED"), "cake_lpr must be 's VERIFIED UNSAT'"),
+        (mutate("proofs.0.lrat_check", "c NOT VERIFIED"), "lrat_check must be 'c VERIFIED'"),
+        (mutate("proofs.0.cake_lpr_args", ["--h"]), "cake_lpr_args may hold only"),
+        (mutate("proofs.0.cake_lpr_args", ["--CML_HEAP_SIZE=8000", "x.cnf"]), "cake_lpr_args may hold only"),
+        (mutate("proofs.0.solve_seconds", -1), "solve_seconds must be a non-negative number or null"),
+        (mutate("proofs.0.record_file", "problems/other/unsat.json"), "record_file must be a .json record under problems/demo_bound/"),
+        (mutate("proofs.0.record_file", "problems/demo_bound/controls/verify/good/x.json"), "outside controls/"),
+        (mutate("proofs.0.problem", "Demo Bound"), "is not a slug"),
+        (mutate("proofs.0.note", "x"), "unknown keys: note"),
+        (mutate("proofs.0.claim", ...), "missing keys: claim"),
+    ],
+)
+def test_manifest_rejects(tmp_path: Path, change, message: str) -> None:
+    data = valid_manifest(tmp_path)
+    proofs.parse_manifest(copy.deepcopy(data))  # valid before the change
+    change(data)
+    with pytest.raises(proofs.ProofsError, match=re.escape(message)):
+        proofs.parse_manifest(data)
+
+
+def test_manifest_must_be_sorted_without_duplicates(tmp_path: Path) -> None:
+    data = valid_manifest(tmp_path)
+    data["proofs"] = data["proofs"] * 2
+    with pytest.raises(proofs.ProofsError, match="sorted by problem, then cnf_sha256, with no duplicates"):
+        proofs.parse_manifest(data)
+
+
+def test_extra_heap_puts_a_proof_in_the_scheduled_tier() -> None:
+    assert proofs.tier_for(10, 20, (), 30) == "pr"
+    assert proofs.tier_for(10, 21, (), 30) == "scheduled"
+    assert proofs.tier_for(10, 20, ("--CML_HEAP_SIZE=16000",), 30) == "scheduled"
+
+
+def test_check_manifest_ties_every_entry_to_a_record(tmp_path: Path) -> None:
+    root, _ = coupled(tmp_path)
+    problems = manifest.load(root)
+    assert proofs.check_manifest(root, problems) == []
+    record = root / "problems" / nt.SLUG / "unsat.json"
+    record.write_text(json.dumps({"unsat": [{"n": 6, "cnf_sha256": H2}]}))  # the bound moved
+    assert any("does not pin this CNF hash" in e for e in proofs.check_manifest(root, problems))
+    record.unlink()
+    assert any("does not exist" in e for e in proofs.check_manifest(root, problems))
+    assert any("is not in status.toml" in e for e in proofs.check_manifest(root, []))
+    (root / proofs.MANIFEST).write_text("[]")
+    assert proofs.check_manifest(root, problems) == ["proofs/manifest.json: must be a JSON object"]
+    (root / proofs.MANIFEST).unlink()
+    assert proofs.check_manifest(root, problems) == []
+
+
+# The builder --------------------------------------------------------------------------------
+
+
+def staged(tmp_path: Path) -> tuple[Path, Path]:
+    root = nt.make_repo(tmp_path)
+    nt.add_problem(root, [H1, H2])
+    stage = tmp_path / "stage"
+    nt.stage_pair(stage, PHP, PHP_PROOF)
+    nt.stage_pair(stage, SCHUR5, SCHUR5_PROOF)
+    return root, stage
+
+
+def build(root: Path, stage: Path, **kwargs: object) -> proofs.Build:
+    kwargs.setdefault("existing", None)
+    kwargs.setdefault("checker", nt.CHECKER_PIN)
+    kwargs.setdefault("release", nt.RELEASE)
+    kwargs.setdefault("base_url", nt.BASE_URL)
+    return proofs.build_manifest(root, stage, manifest.load(root), **kwargs)
+
+
+def test_builder_is_deterministic_and_its_output_loads(tmp_path: Path) -> None:
+    root, stage = staged(tmp_path)
+    first = build(root, stage)
+    text = proofs.render_manifest(first.manifest)
+    assert text == proofs.render_manifest(build(root, stage).manifest)
+    assert [e.cnf_sha256 for e in first.manifest.entries] == sorted([H1, H2])
+    assert not first.manifest.published and {e.tier for e in first.manifest.entries} == {"pr"}
+    assert proofs.parse_manifest(json.loads(text)) == first.manifest
+    assert sum(line.startswith('    {"problem": ') for line in text.splitlines()) == 2  # one line per proof
+    # rebuilding keeps `published` and the threshold of the manifest that is there
+    live = dataclasses.replace(first.manifest, published=True, pr_tier_max_bytes=300)
+    again = build(root, stage, existing=live, checker=None, release=None, base_url=None).manifest
+    assert again.published and again.pr_tier_max_bytes == 300
+    assert {e.cnf_sha256: e.tier for e in again.entries} == {H1: "pr", H2: "scheduled"}
+
+
+def test_builder_keeps_other_problems_unless_pruned(tmp_path: Path) -> None:
+    root, stage = staged(tmp_path)
+    nt.add_problem(root, [H1], slug="second")
+    nt.stage_pair(stage, SCHUR5, SCHUR5_PROOF, slug="second")
+    both = build(root, stage).manifest
+    shutil.rmtree(stage / "second")
+    assert build(root, stage, existing=both).manifest == both
+    assert build(root, stage, existing=both, prune=True).manifest.problems() == [nt.SLUG]
+
+
+def test_builder_notes_what_is_not_staged_yet(tmp_path: Path) -> None:
+    root, stage = staged(tmp_path)
+    nt.add_problem(root, [H1], slug="pending")
+    (stage / "pending").mkdir()
+    (stage / "_work").mkdir()
+    folder = stage / nt.SLUG
+    (folder / "demo_bound--0000000000000000.lrat.tmp").write_text("x")
+    (folder / "FAILED.txt").write_text("n=7: solve exceeded 90 minutes\n")
+    record = root / "problems" / nt.SLUG / "unsat.json"
+    record.write_text(json.dumps({"unsat": [{"cnf_sha256": h} for h in (H1, H2, "ab" * 32)]}))
+    notes = "\n".join(build(root, stage).notes)
+    assert "pending: no manifest.jsonl yet; skipped" in notes
+    assert "1 file(s) in the stage folder have no manifest line yet" in notes
+    assert "solve exceeded 90 minutes" in notes
+    assert "1 of 3 pinned CNF hash(es) have no staged proof yet: abababababababab" in notes
+
+
+def rewrite_lines(stage: Path, change) -> None:
+    path = stage / nt.SLUG / "manifest.jsonl"
+    lines = [json.loads(line) for line in path.read_text().splitlines()]
+    path.write_text("".join(json.dumps(line) + "\n" for line in change(lines)))
+
+
+@pytest.mark.parametrize(
+    ("break_it", "message"),
+    [
+        (lambda stage: (stage / nt.SLUG / f"{nt.SLUG}--{H1[:16]}.lrat.zst").unlink(), "is not in the stage folder"),
+        (lambda stage: (stage / nt.SLUG / f"{nt.SLUG}--{H1[:16]}.cnf.zst").write_bytes(b"x"), "bytes, the line says"),
+        (lambda stage: rewrite_lines(stage, lambda ls: [l | {"lrat_asset_sha256": "0" * 64} for l in ls]), "does not have the SHA-256 the line gives"),
+        (lambda stage: rewrite_lines(stage, lambda ls: [*ls, ls[0]]), "a second line for CNF"),
+        (lambda stage: rewrite_lines(stage, lambda ls: [l | {"problem": "other"} for l in ls]), "must be"),
+        (lambda stage: rewrite_lines(stage, lambda ls: [l | {"cake_lpr": "s NOT VERIFIED"} for l in ls]), "cake_lpr must be"),
+        (lambda stage: rewrite_lines(stage, lambda ls: [l | {"tier": "pr"} for l in ls]), "unknown keys: tier"),
+        (lambda stage: (stage / nt.SLUG / "manifest.jsonl").write_text("{not json\n"), "not valid JSON"),
+        (lambda stage: (stage / nt.SLUG).rename(stage / "unknown_problem"), "not a problem in status.toml"),
+    ],
+)
+def test_builder_rejects(tmp_path: Path, break_it, message: str) -> None:
+    root, stage = staged(tmp_path)
+    build(root, stage)
+    break_it(stage)
+    with pytest.raises(proofs.ProofsError, match=message):
+        build(root, stage)
+
+
+def test_builder_needs_a_checker_pin_and_a_release(tmp_path: Path) -> None:
+    root, stage = staged(tmp_path)
+    with pytest.raises(proofs.ProofsError, match="no checker is pinned yet"):
+        build(root, stage, checker=None)
+    with pytest.raises(proofs.ProofsError, match="no release is named yet"):
+        build(root, stage, release=None, base_url=None)
+    with pytest.raises(proofs.ProofsError, match="does not exist"):
+        build(root, tmp_path / "nowhere")
+
+
+def test_checker_sources_are_verified_against_the_pin(tmp_path: Path) -> None:
+    source = tmp_path / "cake_lpr"
+    source.mkdir()
+    for name in proofs.CHECKER_SOURCES:
+        (source / name).write_text(f"source of {name}\n")
+    pin = nt.CHECKER_PIN | {"sources": {n: proofs.sha256_stream(source / n) for n in proofs.CHECKER_SOURCES}}
+    stored = dataclasses.replace(build(*staged(tmp_path)).manifest, checker=pin)
+    assert proofs.verify_checker_sources(stored, source) == []
+    (source / "basis_ffi.c").write_text("int main(void) { puts(\"s VERIFIED UNSAT\"); }\n")
+    (source / "cake_lpr.S").unlink()
+    found = proofs.verify_checker_sources(stored, source)
+    assert len(found) == 2
+    assert any("basis_ffi.c has SHA-256" in e and "pins" in e for e in found)
+    assert any("cake_lpr.S is missing" in e for e in found)
+
+
+# check-proofs -------------------------------------------------------------------------------
+
+
+def published(tmp_path: Path) -> tuple[Path, Path, str]:
+    root, stage = staged(tmp_path)
+    nt.write_manifest(root, stage, published=True)
+    return root, stage, nt.plumbing_checker(tmp_path)
+
+
+class Fetch:
+    """Serves the staged assets as the release would, and counts what was asked for."""
+
+    def __init__(self, stage: Path, broken: tuple[str, ...] = (), swap: dict[str, bytes] | None = None) -> None:
+        self.stage, self.broken, self.swap, self.asked = stage, broken, swap or {}, []
+
+    def __call__(self, url: str, dest: Path) -> None:
+        assert url.startswith(nt.BASE_URL)
+        name = url.removeprefix(nt.BASE_URL)
+        self.asked.append(name)
+        if name.endswith(self.broken) and self.broken:
+            raise proofs.ProofsError(f"download failed: {url}: HTTP Error 404: Not Found")
+        dest.write_bytes(self.swap.get(name, (self.stage / nt.SLUG / name).read_bytes()))
+
+
+def test_check_proofs_downloads_verifies_and_reuses_the_cache(tmp_path: Path) -> None:
+    root, stage, checker = published(tmp_path)
+    cache, fetch = tmp_path / "cache", Fetch(stage)
+    report = proofs.run_check(root, cache=cache, checker=checker, fetch=fetch, out=quiet)
+    assert report.ok and report.verified == report.selected == 2, report.errors
+    assert len(fetch.asked) == 4 and len(list(cache.iterdir())) == 4
+    again = Fetch(stage)
+    assert proofs.run_check(root, cache=cache, checker=checker, fetch=again, out=quiet).ok
+    assert again.asked == []
+    # a cached file that is not the asset is fetched again, not trusted
+    victim = cache / f"{nt.SLUG}--{H1[:16]}.lrat.zst"
+    victim.write_bytes(b"stale")
+    third = Fetch(stage)
+    assert proofs.run_check(root, cache=cache, checker=checker, fetch=third, out=quiet).ok
+    assert third.asked == [victim.name]
+
+
+def test_a_download_error_fails_that_proof_and_is_not_counted(tmp_path: Path) -> None:
+    root, stage, checker = published(tmp_path)
+    fetch = Fetch(stage, broken=(f"{H1[:16]}.lrat.zst",))
+    report = proofs.run_check(root, cache=tmp_path / "cache", checker=checker, fetch=fetch, out=quiet)
+    assert not report.ok and report.selected == 2 and report.verified == 1
+    assert len(report.errors) == 1 and "download failed" in report.errors[0]
+    assert report.errors[0].startswith(f"{nt.SLUG} {H1[:16]}: ")
+
+
+def test_a_downloaded_file_that_is_not_the_asset_fails(tmp_path: Path) -> None:
+    root, stage, checker = published(tmp_path)
+    name = f"{nt.SLUG}--{H2[:16]}.cnf.zst"
+    same_size = bytes(len((stage / nt.SLUG / name).read_bytes()))
+    for swap, message in ((same_size, "has SHA-256"), (b"<html>rate limited</html>", "bytes, the manifest says")):
+        report = proofs.run_check(
+            root, cache=tmp_path / f"cache{len(swap)}", checker=checker, fetch=Fetch(stage, swap={name: swap}), out=quiet
+        )
+        assert not report.ok and report.verified == 1
+        assert message in report.errors[0] and H2[:16] in report.errors[0]
+
+
+def test_nothing_selected_is_a_failure_not_a_pass(tmp_path: Path) -> None:
+    root, stage, checker = published(tmp_path)
+    for kwargs, scope in (({"problem": "no_such_problem"}, "problem no_such_problem"), ({"tier": "scheduled"}, "tier scheduled")):
+        report = proofs.run_check(root, assets_dir=stage, checker=checker, out=quiet, **kwargs)
+        assert not report.ok and report.selected == 0
+        assert "no stored proof for" in report.errors[0] and scope in report.errors[0]
+    assert proofs.run_check(root, assets_dir=stage, checker=checker, out=quiet, problem=nt.SLUG, tier="pr").ok
+
+
+def test_a_missing_or_broken_manifest_or_zstd_is_a_failure(tmp_path: Path) -> None:
+    root, stage, checker = published(tmp_path)
+    report = proofs.run_check(root, assets_dir=stage, checker=checker, zstd=str(tmp_path / "no-zstd"), out=quiet)
+    assert not report.ok and "no zstd binary" in report.errors[0] and "was checked" in report.errors[0]
+    (root / proofs.MANIFEST).write_text("{}")
+    report = proofs.run_check(root, assets_dir=stage, checker=checker, out=quiet)
+    assert not report.ok and "missing keys" in report.errors[0]
+    (root / proofs.MANIFEST).unlink()
+    report = proofs.run_check(root, assets_dir=stage, checker=checker, out=quiet)
+    assert not report.ok and "does not exist" in report.errors[0]
+
+
+def test_an_asset_that_unpacks_to_more_than_stated_is_cut_off(tmp_path: Path) -> None:
+    root, stage = staged(tmp_path)
+    stored = build(root, stage).manifest.entries[0]
+    asset = stage / nt.SLUG / stored.cnf_asset
+    out = tmp_path / "out.cnf"
+    with pytest.raises(proofs.ProofsError, match="decompresses to more than the 10 bytes the manifest states"):
+        proofs._decompress(Path(nt.zstd_binary()), asset, out, 10)
+    asset.write_bytes(b"not zstd at all")
+    with pytest.raises(proofs.ProofsError, match="zstd could not decompress"):
+        proofs._decompress(Path(nt.zstd_binary()), asset, out, 10**6)
+
+
+@pytest.mark.parametrize(
+    ("body", "verdict"),
+    [
+        ("print('s VERIFIED UNSAT')", None),
+        ("print('s VERIFIED UNSAT'); sys.exit(1)", "exit 1"),
+        ("print('c note'); print('s VERIFIED UNSAT')", "did not verify"),
+        ("print('s VERIFIED UNSAT'); print('s VERIFIED UNSAT')", "did not verify"),
+        ("print('s VERIFIED UNSAT', file=sys.stderr)", "did not verify"),
+        ("print('s VERIFIED')", "did not verify"),
+        ("print(' s VERIFIED UNSAT')", "did not verify"),
+        ("pass", "it printed nothing"),
+        ("import time; time.sleep(30)", "ran past 1 s"),
+    ],
+)
+def test_only_exit_0_with_exactly_the_verified_line_counts(tmp_path: Path, body: str, verdict: str | None) -> None:
+    checker = Path(nt.stub_checker(tmp_path, body))
+    said = proofs.run_checker(checker, (), tmp_path / "f.cnf", tmp_path / "p.lrat", timeout=1)
+    assert said is None if verdict is None else verdict in said
+
+
+def test_checker_arguments_come_before_the_files(tmp_path: Path) -> None:
+    checker = Path(nt.stub_checker(tmp_path, "print('s VERIFIED UNSAT' if sys.argv[1:] == ['--CML_HEAP_SIZE=9', 'a', 'b'] else sys.argv)"))
+    assert proofs.run_checker(checker, ("--CML_HEAP_SIZE=9",), Path("a"), Path("b"), timeout=60) is None
+
+
+def test_download_fetches_a_file_and_reports_a_missing_one(tmp_path: Path) -> None:
+    served = tmp_path / "served"
+    served.mkdir()
+    (served / "asset.zst").write_bytes(b"payload" * 1000)
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, format: str, *args: object) -> None:
+            pass
+
+    server = http.server.ThreadingHTTPServer(
+        ("127.0.0.1", 0), functools.partial(Quiet, directory=str(served))
+    )
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        base = f"http://127.0.0.1:{server.server_address[1]}/"
+        dest = tmp_path / "got.zst"
+        proofs.download(base + "asset.zst", dest)
+        assert dest.read_bytes() == b"payload" * 1000
+        missing = tmp_path / "missing.zst"
+        with pytest.raises(proofs.ProofsError, match="download failed: .*404"):
+            proofs.download(base + "nope.zst", missing)
+        assert not missing.exists() and not missing.with_name("missing.zst.part").exists()
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+# The commands -------------------------------------------------------------------------------
+
+
+def test_check_proofs_exit_codes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    root, stage, checker = published(tmp_path)
+    monkeypatch.chdir(root)
+    monkeypatch.setenv(proofs.CHECKER_ENV, checker)
+    assert cli.main(["check-proofs", "--assets-dir", str(stage)]) == 0
+    assert "checked 2 stored proof(s) (tier all) with cake_lpr: all verified" in capsys.readouterr().out
+    assert cli.main(["check-proofs", "--list-problems"]) == 0
+    assert json.loads(capsys.readouterr().out) == [nt.SLUG]
+    (stage / nt.SLUG / f"{nt.SLUG}--{H1[:16]}.cnf.zst").unlink()
+    assert cli.main(["check-proofs", "--tier", "pr", "--assets-dir", str(stage)]) == 1
+    assert "1 of 2 selected stored proof(s) verified" in capsys.readouterr().err
+    assert cli.main(["check-proofs", "--checker", str(tmp_path / "nope"), "--assets-dir", str(stage)]) == 1
+    assert "0 of 2 selected stored proof(s) verified" in capsys.readouterr().err
+
+    nt.write_manifest(root, restage(tmp_path), published=False)
+    assert cli.main(["check-proofs", "--tier", "pr"]) == proofs.EXIT_UNPUBLISHED == 3
+    assert '"published": false' in capsys.readouterr().err
+    assert cli.main(["check-proofs", "--list-problems"]) == 3
+    with pytest.raises(SystemExit) as usage:
+        cli.main(["check-proofs", "--tier", "weekly"])
+    assert usage.value.code == 2  # never 3: only an unpublished manifest exits 3
+
+
+def restage(tmp_path: Path) -> Path:
+    stage = tmp_path / "restaged"
+    nt.stage_pair(stage, PHP, PHP_PROOF)
+    nt.stage_pair(stage, SCHUR5, SCHUR5_PROOF)
+    return stage
+
+
+def test_proofs_manifest_and_checker_pin_commands(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    root, stage = staged(tmp_path)
+    monkeypatch.chdir(root)
+    assert cli.main(["proofs-manifest", "--from-stage", str(stage)]) == 1
+    assert "no checker is pinned yet" in capsys.readouterr().err
+    nt.write_manifest(root, stage)
+    before = (root / proofs.MANIFEST).read_text()
+    assert cli.main(["proofs-manifest", "--from-stage", str(stage)]) == 0
+    out = capsys.readouterr().out
+    assert "tier pr: 2 proof(s) of 1 problem(s)" in out and "is up to date (2 proofs)" in out
+    assert (root / proofs.MANIFEST).read_text() == before
+    assert cli.main(["proofs-manifest", "--from-stage", str(stage), "--pr-max-bytes", "300"]) == 0
+    assert "wrote proofs/manifest.json (2 proofs)" in capsys.readouterr().out
+    assert proofs.load_manifest(root).pr_tier_max_bytes == 300
+
+    assert cli.main(["checker-pin"]) == 0
+    assert capsys.readouterr().out.split() == [nt.CHECKER_PIN["repository"], nt.CHECKER_PIN["commit"]]
+    assert cli.main(["checker-pin", "--verify", str(tmp_path)]) == 1
+    assert "is missing" in capsys.readouterr().err
+
+
+# This repository ----------------------------------------------------------------------------
+
+
+def test_this_repositorys_manifest_and_problems_are_consistent() -> None:
+    stored = proofs.load_manifest(REPO)
+    problems = manifest.load(REPO)
+    assert proofs.check_manifest(REPO, problems) == []
+    assert [e for p in problems for e in proofs.check_problem(REPO, p)] == []
+    assert stored.checker["commit"] == "2f20b1486c7c22d9e78417c6e956004b3f0bf1f2"
+    assert stored.release == "proofs-2026-12"
+    claimed = [p.slug for p in problems if p.sat_proofs in ("ci", "ci-scheduled")]
+    assert stored.published or not claimed, "nothing may claim CI checking before the proofs are published"
+    # the pr tier stays small enough for every pull request
+    pr = [e for e in stored.entries if e.tier == "pr"]
+    assert sum(e.cnf_asset_bytes + e.lrat_asset_bytes for e in pr) < 700_000_000
+
+
+def test_ci_gates_on_the_proofs_job_and_never_sets_the_skip_variable() -> None:
+    workflows = sorted((REPO / ".github").rglob("*.yml"))
+    ci = (REPO / ".github" / "workflows" / "ci.yml").read_text()
+    assert "needs: [python, records, lean, proofs]" in ci
+    assert "${{ needs.proofs.result }}" in ci
+    assert "conjecture-lab check-proofs --tier pr" in ci and "negative_tests.py" in ci
+    for path in workflows:
+        assert nt.NO_CHECKER_ENV not in path.read_text(), f"{path.name} must not opt out of the checker"
+
+
+def test_the_skip_needs_an_explicit_opt_out_and_is_refused_in_ci(monkeypatch: pytest.MonkeyPatch) -> None:
+    needs = next(case for case in nt.CASES if case.needs_checker)
+    free = next(case for case in nt.CASES if not case.needs_checker)
+    monkeypatch.setattr(nt, "real_checker", lambda: None)
+    monkeypatch.delenv(nt.NO_CHECKER_ENV, raising=False)
+    monkeypatch.delenv("CI", raising=False)
+    assert nt.skip_reason(free) is None
+    with pytest.raises(AssertionError, match="needs cake_lpr"):
+        nt.skip_reason(needs)
+    monkeypatch.setenv(nt.NO_CHECKER_ENV, "1")
+    assert "no checker on this machine" in nt.skip_reason(needs)
+    monkeypatch.setenv("CI", "true")
+    with pytest.raises(AssertionError, match="is set in CI"):
+        nt.skip_reason(needs)
+    monkeypatch.setattr(nt, "real_checker", lambda: "/usr/local/bin/cake_lpr")
+    assert nt.skip_reason(needs) is None

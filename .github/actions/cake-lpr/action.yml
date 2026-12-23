@@ -1,0 +1,28 @@
+name: Build the pinned cake_lpr
+description: >
+  Fetch cake_lpr (the formally verified LRAT checker) at the commit pinned in
+  proofs/manifest.json, check its sources against the pinned SHA-256 hashes, build it, and
+  export CONJECTURE_LAB_CAKE_LPR. Run after checkout, setup-uv and `uv sync --locked`.
+
+runs:
+  using: composite
+  steps:
+    - name: Fetch, verify and build cake_lpr
+      shell: bash
+      run: |
+        set -euo pipefail
+        pin=$(uv run --locked conjecture-lab checker-pin)
+        repository=${pin% *}
+        commit=${pin#* }
+        dest="$RUNNER_TEMP/cake_lpr"
+        rm -rf "$dest"
+        git init -q "$dest"
+        git -C "$dest" fetch -q --depth 1 "$repository" "$commit"
+        git -C "$dest" checkout -q --detach FETCH_HEAD
+        # Nothing is built unless the checkout is the pinned commit and every source file
+        # the build reads has its pinned hash.
+        uv run --locked conjecture-lab checker-pin --verify "$dest"
+        make -C "$dest" cake_lpr
+        echo "CONJECTURE_LAB_CAKE_LPR=$dest/cake_lpr" >> "$GITHUB_ENV"
+        command -v zstd >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q zstd; }
+        zstd --version

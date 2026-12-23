@@ -1,0 +1,77 @@
+name: Stored proofs (every tier)
+
+# Re-checks every stored SAT refutation proof, the large ones included, with cake_lpr. The
+# per-pull-request job in ci.yml checks only the pr tier. Run this by hand on a branch
+# (workflow_dispatch) before merging a change that adds or replaces a scheduled-tier proof.
+
+on:
+  schedule:
+    - cron: "23 5 * * 1" # Mondays, 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  list:
+    name: problems with stored proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      problems: ${{ steps.list.outputs.problems }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - run: uv sync --locked
+      - name: List the problems in proofs/manifest.json
+        id: list
+        # Fails (exit 3) while the manifest says the assets are not uploaded: a run of this
+        # workflow that checked nothing must not be green.
+        run: |
+          problems=$(uv run --locked conjecture-lab check-proofs --list-problems)
+          echo "problems=$problems" >> "$GITHUB_OUTPUT"
+
+  check:
+    name: ${{ matrix.problem }}
+    needs: list
+    runs-on: ubuntu-latest
+    # The largest proofs are about 1.9 GB uncompressed each (about 6 GB for one problem);
+    # downloading, hashing and checking them takes well under an hour on a 4-CPU runner.
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        problem: ${{ fromJSON(needs.list.outputs.problems) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - run: uv sync --locked
+      - name: Build cake_lpr from the pinned, hash-checked sources
+        uses: ./.github/actions/cake-lpr
+      - name: Download and check every stored proof of this problem
+        env:
+          PROBLEM: ${{ matrix.problem }}
+        # No cache: each run downloads the release assets again, which also shows they are
+        # still there. One CNF and one proof are unpacked at a time.
+        run: |
+          df -h "$RUNNER_TEMP"
+          uv run --locked conjecture-lab check-proofs --tier all --problem "$PROBLEM" --cache "$RUNNER_TEMP/proof-cache"
+
+  all:
+    name: every stored proof verified
+    needs: [list, check]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every problem's proofs verified
+        env:
+          RESULTS: ${{ needs.list.result }} ${{ needs.check.result }}
+        run: |
+          echo "list, check: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || { echo "a stored proof was not verified"; exit 1; }
+          done
