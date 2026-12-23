@@ -36,6 +36,15 @@ colouring (N <= 62), or a stated special case: no such graph inside a named cons
   that are not colourable); web search "non-4-choosable planar graph construction smaller forcing
   gadget lower bound apex 4-choosable Mirzakhani improvement 2025 2026". Nothing on forcing
   disks or on lower bounds for the apex construction; nothing improving 63.
+  Refreshed 2026-12-23 by the reviewer (account D): alphaXiv `discover_papers` (non-4-choosable
+  planar graph, Mirzakhani, precolored vertex, Combinatorial Nullstellensatz, near-triangulation);
+  web searches "planar graph not 4-choosable smallest precolored vertex lists of size 4 Mirzakhani
+  gadget 17 vertices", "near-triangulation outer cycle lists size 3 inner vertices lists size 4
+  not colorable smallest" (no results) and "Mirzakhani 63 vertices non-4-choosable planar graph
+  smaller OR improved OR lower bound" since June 2026; `gh search repos "non-4-choosable planar"`
+  and `gh search code "Mirzakhani choosable nullstellensatz"` (no results). Nothing below 63 and
+  nothing on planar graphs with one precoloured vertex and 4-lists. Martin's note re-opened
+  (HTML, v3). The AAAI paper's page refused automated access, so only its abstract was read.
 - **Sources:**
   - M. Mirzakhani, Bull. Inst. Combin. Appl. 17 (1996) 15-18. Not opened (not online here);
     the structure below is taken from Martin, then reconstructed and checked by verify.py.
