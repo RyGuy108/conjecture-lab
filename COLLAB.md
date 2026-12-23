@@ -156,6 +156,9 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-22, D, turan_four_uniform_small: released. The five k = 7 bounds (107 to 285) follow
+  from Linek's 2007 lemma on the evenly doubled SQS(10) by deleting points; the record now says
+  so. They are not stated as Turan bounds in any source found.
 - 2026-12-22, D, off-CI proof re-check of the problems whose SAT upper bounds CI only hash-checks
   (ordered_ramsey_alt_paths, generalized_schur_four_colour, rado_three_colour_b11,
   rado_three_colour_ax_ay_bz, cyclic_ramsey_nested_matching, bh_ramsey_small, octahedron_ramsey_k222):

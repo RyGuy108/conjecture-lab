@@ -101,6 +101,20 @@ Leaps in Bounds covers k <= 8 only). Sidorenko's arXiv:2009.12955 is still v2 (F
   unimproved; T(n,6,4) for n = 17..20 has no published value found, so RESULT.md's bounds there
   are first explicit bounds, not improvements.
 
+- **Added in the review of 2026-12-22 (account D):** V. Linek, "The spectrum of equitable,
+  4-chromatic Steiner quadruple systems", J. Combin. Des. 15 (2007) 369-392,
+  doi:10.1002/jcd.20130 (read 2026-12-22, Section 4 and Lemma 4.2). Lemma 4.2: the SQS(20) got by
+  evenly doubling an SQS(10) has independence number < 7, that is, every 7 points contain a block.
+  So it is a 285-block witness for T(20,7,4) <= 285, and deleting 1, 2, 3 points, or 4 points
+  that are not a block, leaves 228, 180, 140, 107 blocks with the same property. All five k = 7
+  upper bounds of this problem therefore follow in one step from a 2007 lemma. The earlier
+  searches missed it because they looked for Turan numbers and coverings, not for independence
+  numbers of Steiner quadruple systems. No source found states these numbers as Turan bounds
+  (Sidorenko's 2021 table has 108 at n = 16).
+- **Verdict (2026-12-22):** the k = 7 values are corollaries of a known object; what this
+  problem adds is noticing the consequence, the searched 107-block family (a different witness)
+  and the k = 6 bounds.
+
 ## Target screen
 
 - **Why this target:** a finite case in a maintained table (Sidorenko's, copied by Wikipedia)
