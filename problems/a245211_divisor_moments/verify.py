@@ -254,6 +254,11 @@ def main(argv: list[str] | None = None) -> int:
                 or not all(is_int(r[x]) for x in ("lo", "hi", "checksum")) or r["lo"] != hi + 1 or r["hi"] < r["lo"]:
             print("FAIL: c_sieve_runs malformed or not contiguous")
             return 1
+        # The claim says 21 is the only hit. A recorded run that lists any other hit contradicts it,
+        # whatever its checksum says (the checksum itself cannot be recomputed here).
+        if r["q1"] != ([21] if r["lo"] <= 21 <= r["hi"] else []) or r["q2"] != [] or r["q3"] != []:
+            print("FAIL: c_sieve_runs: a recorded run lists a hit other than 21")
+            return 1
         hi = r["hi"]
     print(f"C sieve record covers 1..{hi} (not recomputed here)")
     print("OK")

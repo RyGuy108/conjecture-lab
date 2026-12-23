@@ -162,6 +162,19 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, D, lemma problems (a245211_divisor_moments, hankel_square_cube_det,
+  girth_five_chromatic, fractran_bbf24, a303933_opan_six_primes, total_collapse_primes,
+  a063880_primitive_omega): proof review done without taking claims. No error found in any lemma
+  or count; all seven hold with corrections, all stay partial. Not new, and now said so in the
+  claims: the Fractran macro rules (bbchallenge wiki, "Time Vampire", 2026-11-14, with a far longer
+  run); A303933 round 5's "new lower bound" (Diciunas 2017: a(6) > 5*10^13; his slides are unread,
+  so the current bound is not called new); A063880 even k = 4 for v_2 = 7..15 (Math-Eray/001,
+  2026-12-01); the A245211 range (10^9 public since 2026-08-11); "first" for the Hankel cube range
+  and for the girth bounds. `a245211_divisor_moments/verify.py` accepted a record listing a second
+  fixed point in the big C run: fixed, with two bad controls. Separate checkers in `docs/review-d/`
+  (13 files; the heavy runs were off-CI, once each). Open: default `total_collapse_primes/verify.py`
+  accepts a false orbit certificate above 10^5; `a063880` verify.py never reads the k = 5 records;
+  everything by account D here needs a check by a different model.
 - 2026-12-23, B, octahedron_ramsey_k222: released. Cycle types 7^4 1^2 and 5^k 1^(30-5k) for
   k = 2..5 refuted on K_30 (CaDiCaL, 3 to 17 minutes each, LRAT proofs of 88 to 351 MB kept
   outside the repo, accepted by lrat_check.c and check_lrat.py; drat-trim not run). So no

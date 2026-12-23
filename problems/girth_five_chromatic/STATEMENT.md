@@ -1,4 +1,4 @@
-# First explicit upper bounds for the smallest 5-chromatic graphs of girth 6 and 7
+# Upper bounds for the smallest 5-chromatic graphs of girth 6 and 7 from LPS Ramanujan graphs
 
 - **Field:** math (graph colouring, extremal graph theory)
 - **Source:** G. Exoo and J. Goedgebeur, "Bounds for the smallest k-chromatic graphs of given
@@ -59,6 +59,22 @@ what this repo can formalize.
   records the first explicit numeric upper bounds that we found, as a direct consequence of
   LPS and Hoffman applied to the smallest suitable (p, q). It is not a new technique, only the
   first time (as far as checked) that the numbers were worked out for these cells.
+
+### Recheck by account D, 2026-12-23
+
+Sources opened by the reviewer (saved copies, 2026-12-23): Lubotzky, Phillips, Sarnak, Ramanujan
+graphs, Combinatorica 8 (1988) 261-277, doi:10.1007/BF02126799 (scan with OCR text): hypotheses
+"p and q unequal primes congruent to 1 mod 4", case (p/q) = 1 not bipartite on q(q^2-1)/2 vertices,
+Theorem 4.1; Brouwer, Haemers, Spectra of Graphs, Theorem 3.6.2 (Hoffman's bound); Exoo, Goedgebeur,
+arXiv:1805.06713v4, Table 1; Romero, Tuncel, arXiv:2212.05365v1, eq. (1.3): n(g, k) <= 9 g k^(6g+1),
+credited to S. Marshall, Amer. Math. Monthly 115 (2008) 68-70. So the earlier entries "not opened"
+for the LPS paper are replaced by this reading. Opened by the helper only: Hoory, Linial, Wigderson
+(2006); Z. Stier's note on nonbipartite LPS graphs; Rampone, arXiv:2608.23652; Araujo-Pardo et al.
+(2025). Not opened: Davidoff, Sarnak, Valette (2003); Marshall 2008; Hoffman 1970. Not searched:
+House of Graphs, MathSciNet, zbMATH, Google Scholar.
+
+Verdict: the bounds are a direct evaluation of known theory and are not the first numeric bounds
+(a general formula is in print); no smaller explicit bound was found.
 
 ## Target screen
 
