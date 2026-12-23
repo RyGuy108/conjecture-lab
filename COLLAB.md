@@ -132,7 +132,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | ramsey_c4c4k4k4 | partial | A | fm/a-round3-ramsey-c4 | 2026-12-18 |
 | regular_induced_six_lower | partial | free | | |
 | ring_loading_beta | partial | free | | |
-| schur_number_two | open | free | | |
+| schur_number_two | proved | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
 | sorting_network_depth | open | free | | |
