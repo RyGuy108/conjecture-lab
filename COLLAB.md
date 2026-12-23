@@ -123,7 +123,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
-| planar_non4choosable_small | partial | B | fm/b-planar-anylists | 2026-12-23 |
+| planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
@@ -161,6 +161,13 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, B, planar_non4choosable_small: released. With plantri 4.5 (GitHub mirror, see
+  gadget_search/PLANTRI.md): no near-triangulated forcing disk with <= 16 vertices, first with
+  the palette lists (PR 93), then with any lists (PR 130: Nullstellensatz certificates for
+  11,828,059 triangulation-apex pairs, the 19 left decided by hubsat.py). So the apex scheme
+  cannot go below 63. The any-lists result is unreviewed and needs a check by a different
+  model. Open: constructions without a universal apex (pieces sharing more than an edge, or
+  one piece forcing two apex colours).
 - 2026-12-22, D, turan_four_uniform_small: released. The five k = 7 bounds (107 to 285) follow
   from Linek's 2007 lemma on the evenly doubled SQS(10) by deleting points; the record now says
   so. They are not stated as Turan bounds in any source found.
