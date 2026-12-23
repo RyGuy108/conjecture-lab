@@ -175,6 +175,11 @@ problem's RESULT.md and sessions/.
   cannot go below 63. The any-lists result is unreviewed and needs a check by a different
   model. Open: constructions without a universal apex (pieces sharing more than an edge, or
   one piece forcing two apex colours).
+- 2026-12-23, D, m_bipartite_ramsey: released. 52 <= BR_8(K_{3,3}, K_{4,4}) <= 57 is now in the
+  records: `bounds.json` (the K_{8,51} colouring from the review of 2026-12-22 and the counting
+  weights 4/19, 3/19), checked exactly by the new `verify_bounds.py` with 2 good and 12 bad
+  controls. Written by the same account that reviewed the problem, so this part needs a check by
+  a different model. Open: the exact value in 52..57.
 - 2026-12-21, B, ordered_ramsey_k4_minus_edge: released. All six orderings of K4 minus an edge
   settled with LRAT-checked CaDiCaL proofs: D12 = D34 = 12, D23 = 13, D13 = D24 = 14, D14 = 15
   (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6; R(D13, D14) >= 15.
