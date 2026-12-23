@@ -174,6 +174,11 @@ A claim may be called new only once another account has redone its novelty searc
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, D, ordered_ramsey_k4_minus_edge (B's; not claimed by D): claim corrected before the
+  review is signed. It said the certificates close three cells that arXiv:2511.04364 leaves open;
+  Section 4.3 of that paper calls those values known, so nothing here is a new value. The claim also
+  says now that verify_unsat.py checks no proof. All 393 refutations were proved again and accepted
+  by cake_lpr off-CI. Open: who signs the drafted review; stored proofs for the 324 off-diagonal CNFs.
 - 2026-12-23, D, bh_ramsey_small: reviewed at be911f5 (still claimed by A; D did not take it). Holds
   with corrections; status stays partial. All 14 exact values re-derived by two programs of D's; the
   five SAT refutations re-checked off-CI (cake_lpr on LRAT, drat-trim on regenerated DRAT);

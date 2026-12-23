@@ -34,8 +34,13 @@ the same value):
 | D13, D24 | (itself) | 15 |
 | D14, D23 | (itself) | 14 |
 
-So the three K_4^- cells that arXiv:2511.04364 leaves open are closed at the lower ends of its
-intervals, the values Overman et al. printed.
+arXiv:2511.04364 does not leave these cells open. Its Section 4.3 says of Table 6: "The lower
+bounds shown here are the known exact Ramsey numbers, proven in [8] and [48]" ([48] is Overman
+et al.); the intervals show that its flag-algebra upper bounds (17, 16, 14) do not reach three
+of those values. What this record adds is a certificate for each value.
+
+**Correction (2026-12-23, found in review).** Earlier versions of this record said the three
+cells were open in arXiv:2511.04364 and were closed here. That misread the paper.
 
 **Correction (2026-12-23).** The first version of this record (PR #108) said that Overman et
 al.'s D13 entry (15) was wrong and that they print 14 for R_ord(D13, D14). Both statements came
@@ -54,12 +59,17 @@ agrees with the values here.
 - `python3 problems/ordered_ramsey_k4_minus_edge/verify_unsat.py` (under 1 s): rebuilds, with
   its own code, every refuted CNF and checks its SHA-256 against unsat.json, and checks that
   each split entry has exactly the 64 sign patterns of its six split edges. Diagonal entries:
-  D12, D34, D23, D13, D24 at N = 12, 12, 13, 14, 14 (one CNF each), D14 at N = 15 (64 cubes).
+  D12, D34, D23, D13, D24 at N = 12, 12, 13, 14, 14 (one CNF each), D14 at N = 15 (64 cubes; the first
+  split edge {1, 2} is the edge the colour-swap unit fixes, so 32 of them are contradictory at
+  once and the split is really 32 cubes).
   Off-diagonal entries (nine pairs; the mirror pairs follow by reversing the vertex order):
   (D12, D13), (D12, D14), (D13, D23) at N = 14 and (D12, D23) at N = 13 (one CNF each);
   (D12, D24) at 14, (D12, D34) at 13, (D13, D14) at 15, (D13, D24) at 15, (D14, D23) at 14
   (64 cubes each). With `K4E_LRAT_DIR=DIR` it also checks the size and SHA-256 of each proof
-  file in DIR. Controls: 3 good, 11 bad.
+  file in DIR; a file that is not there is skipped without a message. Controls: 3 good, 11 bad.
+  This script checks no proof: it shows that the recorded hashes belong to the CNFs of the
+  stated (ordering, N, cube) and that every cube is listed. A record of a false bound whose CNF
+  hash was recomputed passes it (six were tried in review, all exit 0).
 - Why the CNFs prove the upper bounds is in verify_unsat.py's docstring. The only symmetry
   used is the colour swap, for diagonal entries only (unit clause x(1, 2) red); off-diagonal
   CNFs use none.
@@ -73,7 +83,16 @@ agrees with the values here.
   lrat_check.c (gcc -O2), copied unchanged from problems/ordered_ramsey_five_vertex. The slower
   check_lrat.py (same source) accepted all 69 diagonal proofs, the four single off-diagonal
   proofs and 26 of the 64 (D12, D24) cube proofs; it was not run on the other 294 cube proofs,
-  so those rest on lrat_check.c alone. drat-trim and cake_lpr were not run.
+  so the author's check of those rests on lrat_check.c alone. Both checkers were written in this
+  repo.
+- Proofs, second pass (2026-12-22/23, account D, off-CI): all 393 CNFs solved again with CaDiCaL
+  3.1.1 (binary DRAT, default options); every proof accepted by drat-trim (commit 2e3b2dc, which
+  also wrote a text LRAT proof), and that LRAT proof by lrat-check and by cake_lpr (commit
+  2f20b14; exit 0 and "s VERIFIED UNSAT"): 393 of 393. Regenerated LRAT: 29,229,501,560 bytes.
+- Stored proofs: the 69 diagonal ones are release assets listed in proofs/manifest.json, and
+  cake_lpr checks them in CI (50 small ones on each pull request; 19 large ones when a pull
+  request adds or changes them, and weekly). The 324 off-diagonal proofs were deleted after
+  checking, so for them the record is that one run.
 - `python3 -m pytest problems/ordered_ramsey_k4_minus_edge`: the two CNF builders agree byte for
   byte (diagonal, off-diagonal and cubes), the search reproduces D12, D34 and D23 end to end,
   the D13 witness reflects to a D24 witness, the recorded off-diagonal values match search.py,
@@ -83,8 +102,11 @@ agrees with the values here.
 
 ## Review
 
-None yet. Ryan (2026-12-22): keep these results marked unreviewed until a different model has
-checked them.
+No verdict yet. Ryan (2026-12-22): keep these results marked unreviewed until a different model
+has checked them. A review by account D is drafted and waits for a signature; the draft is in
+commit 850a468 of this file. The wording errors it found are already corrected above and in
+`status.toml` (2026-12-23). Its separate checker is
+`docs/review-d/ordered_ramsey_k4_minus_edge_check.py`.
 
 ## Dead ends
 
