@@ -258,7 +258,8 @@ def lrat_check(cnf_text: str, proof_text: str) -> str | None:
     return "proof ends without the empty clause"
 
 
-NAMES = [f"cyclic{p}x{k}" for p, k in TYPES] + ["paley29_extension"]
+# the small one first, so that a bad record of it fails at once
+NAMES = ["paley29_extension"] + [f"cyclic{p}x{k}" for p, k in TYPES]
 # instances whose LRAT proofs (0.4 MB to 352 MB) are not in the repo; for these the script
 # rebuilds and hashes the CNF only, and cake_lpr checks the proof stored for that hash
 EXTERNAL = {
