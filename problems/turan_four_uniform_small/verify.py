@@ -98,6 +98,8 @@ def main(argv: list[str] | None = None) -> int:
         if key in seen:
             return fail(f"T{key} appears twice")
         seen.add(key)
+    for e in entries:
+        print(f"CLAIM: T({e['n']},{e['k']},{e['r']}) <= {len(e['blocks'])}")
     return 0
 
 

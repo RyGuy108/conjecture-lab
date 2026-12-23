@@ -386,7 +386,92 @@ Total compute used: about 35 CPU minutes.
 
 ## Review
 
-Not reviewed yet.
+### Review by account D, 2026-12-23
+
+Reviewer: account D, model `claude-fable-5-2`. Commit reviewed: 78ab5cb43e4c464701bc0bb4132a22dbff047638
+(this folder is the same on main at c75a3d3). Written by another account; the author's model is not
+recorded in this folder. No receipt: the status stays `partial`.
+
+Who did what. A helper session of the same model re-ran the repository's checks, wrote the separate
+checker in `docs/review-d/` and drafted findings. The lead reviewer re-derived every lemma below by
+hand, ran short programs of their own (not in the repository), fed the verify script near misses of
+their own, opened the sources marked "read by the reviewer", and decided the verdict. Runs are marked
+"helper" or "reviewer".
+
+**Verdict: HOLDS WITH CORRECTIONS.** The window lemma, the stop rule and the lower bound hold. The
+corrections: an earlier published lower bound exists, and one flag was missing from the wording.
+
+Re-derived (reviewer), with h(n) = sigma(n)/n.
+- N is primitive abundant iff h(N) > 2 and h(N/p) < 2 for every prime p | N.
+- Window lemma: for N = P q^e R primitive abundant with e >= E, L < h(R) < U and h(R/t) < V for
+  every prime t | R, where L = 2/h(P q^inf), U = 2/h(P q^(E-1)), V = 2/h(P q^E). Three lines:
+  h(N) > 2; N/q is deficient and h(q^(e-1)) >= h(q^(E-1)); N/t is deficient and h(q^e) >= h(q^E).
+- The test answers "none" only when no R exists. One prime: with x = 1/(L-1), s < x needs exponent
+  1, s >= x + 1 can never reach L, and one integer lies between. Several primes: the least prime is
+  bounded below by min(U, V) and above by a decreasing product; the tail test covers every larger
+  exponent. Read against `opan2.c`; every "unsure" path answers "exists", which is the safe side.
+- The lower bound does not depend on the stop rule: it only needs every counted N to be a six-prime
+  odd primitive abundant number counted once. The three parts have different exponents of 3.
+- Six odd primes without 3 are never abundant: (5/4)(7/6)(11/10)(13/12)(17/16)(19/18) < 2.
+- "No stop test can end the loop of 3 below 52" is true for any sound rule at all, because a
+  six-prime odd primitive abundant number with 3^51 exists.
+- "No truncation" needs four things: caphit = 0, s0_big = 0, no fatal exit, every big interval
+  counted. The claim named only the first.
+
+Runs.
+- Helper: `verify.py` exit 0 (59 s); controls 1 good accepted, 23 bad rejected; pytest 27 passed,
+  2 skipped (the two that build `opan2` need a Linux GMP path).
+- Helper: `opan2` built by hand and re-run: a(5) = 3913172 with no cap; the slice e = 1 (22110180);
+  slices e = 2..9 (table parts and all 46,483 intervals identical to the record, caphit 0,
+  s0_big 0); all fifteen capped slices e = 10..24 (identical). Every recorded interval recounted as
+  pi(hi) - pi(lo) with primecount, an unrelated program: 46,483 and 13,438 intervals, no mismatch.
+- Helper, separate code: `docs/review-d/a303933_opan_six_primes_check.py` (all-integer enumerator
+  with its own window test): a(3) = 8, a(4) = 576, a(5) = 3913172 uncapped, and the slice e = 1.
+  No second program has counted the table parts of the slices e = 2..24.
+- Reviewer, own program: 3^51 * 5^5 * 17^7 * 251 * 570407 * 3235871116301 is primitive abundant
+  (primes by trial division) and deficient with 3^50; all 7181 listed N pass the definition with
+  exact fractions, 1421 of them with e > 24; the sums are 57331229367038, 2249383550201 and
+  59580612918660; Liddy's value is 107383485785 above. Odd N < 3*10^6 from the definition: the
+  three-prime primitive abundant numbers are 945, 1575, 2205, 7425, 78975, 131625, 342225, 570375.
+
+Near misses (reviewer): one more witness with 3^51 than the data file holds; the total of the
+slices raised by 1; `caphit` 1 on the uncapped a(5) run: exit 1 each. Helper's findings, which
+stand: a table part changed with every sum adjusted to match is accepted (the script cannot
+re-run the enumeration), and `s0_big` is neither recorded nor read for the uncapped slices e = 1..9.
+
+Prior art.
+- Read by the reviewer from the saved abstract book (Vilnius Conference in Combinatorics and Number
+  Theory 2017, pp. 11-12, Internet Archive copy): V. Diciunas, "... we prove that opa(5) =
+  3,913,172. ... Up to now more than 50 trillions of such numbers were found, so opa(6) > 5 * 10^13."
+  STATEMENT.md lists this source as "not opened" and names no earlier lower bound.
+- So round 5's "New lower bound: a(6) >= 25643213398757" was below a published bound, not new.
+  The current bound is above 5*10^13; how far Diciunas got beyond "more than 50 trillions" is not
+  known (his slides could not be obtained), so it is not claimed as new here.
+- Liddy's LaTeX source (public GitHub, read from the saved copy): "|OPAN(6)| = 59687996404445";
+  his correctness proof says "THIS PROOF NEEDS WORK"; his "largest" example has 3^38, while this
+  record lists N with 3^e up to e = 51. Nothing follows about his total.
+- Amato, Hasler, Melfi, Parton (J. Number Theory 201, 2019), helper: cites Liddy's value as
+  announced. Table values in `result.json` agree with the paper.
+- Not opened: Dickson 1913; Hagis 1980 / Chein 1979 (needed only for the other convention of
+  "primitive"). Not searched: MathSciNet, zbMATH, Google Scholar.
+
+Claim changed: "new lower bound" became "lower bound", with Diciunas's published bound named;
+"caphit = 0" became "caphit = 0 and s0_big = 0 (the latter from account D's re-run)"; the sentence on
+the exponent 52 no longer leans on the lemma. In "Outcome" above, "New lower bound" for round 5 is
+the author's text and is left; read it with this paragraph.
+
+Smaller findings: this file says 15 bad controls where there are 23; the documented link flag
+`-l:libgmp.so.10` works on Linux only; `opan` and `opan2` exit 3 when intervals are left for the
+prime-counting pass, which is not a failure; `verify.py` uses Liddy's unverified value as one of its
+consistency tests.
+
+Least sure: the table parts of the slices e = 2..24 (about 1.8*10^13 of the bound) come from one
+program, run on two architectures with identical output.
+
+What could become `proved`: nothing for a(6). A frozen statement "a(6) >= B" would need every
+counted object checkable by a second program or a certificate; missing: a second count of the table
+parts and a statement file. Needs a review by a different model: the checker in `docs/review-d/`,
+the reworded claim.
 
 ## Dead ends
 

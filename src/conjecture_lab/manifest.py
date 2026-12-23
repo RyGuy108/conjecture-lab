@@ -13,6 +13,8 @@ SETTLED = frozenset({"proved", "disproved"})
 LEAN_PROBLEM_PREFIX = "ConjectureLab.Problems."
 LEAN_CHALLENGE_PREFIX = "ConjectureLab.Challenges."
 CLAIM_NAME = "Claim"
+# How a problem's SAT refutations (its UNSAT upper bounds) are checked; see proofs.py.
+SAT_PROOFS = ("ci", "ci-scheduled", "off-ci", "unchecked", "ci-own-checker")
 
 HEADER = """\
 # The single source of truth for problem status. Every folder in problems/ has one table here.
@@ -26,11 +28,14 @@ _FIELDS: dict[str, type] = {
     "status": str,
     "claim": str,
     "verify": list,
+    "sat_proofs": str,
+    "non_cnf_hash_keys": list,
     "lean_module": str,
     "lean_theorems": list,
     "challenge": str,
     "challenge_sha256": str,
     "review": str,
+    "claims": str,
 }
 
 
@@ -46,11 +51,14 @@ class Problem:
     status: str
     claim: str = ""
     verify: tuple[str, ...] = ()
+    sat_proofs: str = ""
+    non_cnf_hash_keys: tuple[str, ...] = ()
     lean_module: str = ""
     lean_theorems: tuple[str, ...] = ()
     challenge: str = ""
     challenge_sha256: str = ""
     review: str = ""
+    claims: str = ""
 
     @property
     def settled(self) -> bool:
@@ -74,11 +82,14 @@ class Problem:
             "status": self.status,
             "claim": self.claim,
             "verify": list(self.verify),
+            "sat_proofs": self.sat_proofs,
+            "non_cnf_hash_keys": list(self.non_cnf_hash_keys),
             "lean_module": self.lean_module,
             "lean_theorems": list(self.lean_theorems),
             "challenge": self.challenge,
             "challenge_sha256": self.challenge_sha256,
             "review": self.review,
+            "claims": self.claims,
         }
         return {k: v for k, v in table.items() if v or k in ("title", "status")}
 
@@ -130,6 +141,11 @@ def _problem(root: Path, slug: str, table: object) -> Problem:
         raise ManifestError(f"{where}: status must be one of {', '.join(STATUSES)}, got {status!r}")
     if not table.get("title", "").strip():
         raise ManifestError(f"{where}: `title` is required")
+    sat_proofs = table.get("sat_proofs", "")
+    if sat_proofs and sat_proofs not in SAT_PROOFS:
+        raise ManifestError(
+            f"{where}: sat_proofs must be one of {', '.join(SAT_PROOFS)}, got {sat_proofs!r}"
+        )
     return Problem(
         slug=slug,
         path=root / "problems" / slug,
@@ -137,11 +153,14 @@ def _problem(root: Path, slug: str, table: object) -> Problem:
         status=status,
         claim=table.get("claim", "").strip(),
         verify=tuple(table.get("verify", ())),
+        sat_proofs=sat_proofs,
+        non_cnf_hash_keys=tuple(table.get("non_cnf_hash_keys", ())),
         lean_module=table.get("lean_module", ""),
         lean_theorems=tuple(table.get("lean_theorems", ())),
         challenge=table.get("challenge", ""),
         challenge_sha256=table.get("challenge_sha256", "").strip().lower(),
         review=table.get("review", ""),
+        claims=table.get("claims", ""),
     )
 
 

@@ -64,6 +64,13 @@ N = 12k.
   an independent proof at t = 17, N = 156 (not new). Nothing here shows these sizes are
   minimal.
 
+### Recheck by account D, 2026-12-23
+
+Searches, sources opened and sources not read are listed once, for all eight spherical-design
+problems, in `problems/symmetric_spherical_designs/STATEMENT.md` (Recheck by account D, 2026-12-23).
+For this problem: Gräf's table and Hardin-Sloane's tables have all seven sizes as numerical designs; a certificate for (17, 156) was posted on GitHub on 2026-12-08 (not peer reviewed). No proof at these sizes was found; zbMATH Open, Google Scholar and full
+MathSciNet were not searched.
+
 ## Target screen
 
 - **Why this target:** the numerically best sizes have been unproved since 1996; closing

@@ -119,7 +119,7 @@ matching construction: base K4 in colours 0/1 (colour 0 on a path P4), each part
   each symmetry unit's justification, and checks that each value has a witness at value − 1 and
   a refutation or an allowed citation at value. `table3.json`: 35 values; `four_colour.json`:
   334 values and 16 lower bounds.
-- Controls: `controls/verify/good/` (2 files) are accepted, `controls/verify/bad/` (15 near
+- Controls: `controls/verify/good/` (2 files) are accepted, `controls/verify/bad/` (16 near
   misses: a bit flip creating a monochromatic triangle, a truncated colouring, a float n, n one
   less, wrong SHA, clause count off by one, unchecked proof, SAT result, swapped params, an
   unjustified symmetry unit, a value one too high, wrong params, C5[C5] against 2-coloured K5,

@@ -1,4 +1,4 @@
-# Constant-weight codes: new lower bounds in Brouwer's table
+# Constant-weight codes: lower bounds in Brouwer's table
 
 - **Field:** math (coding theory)
 - **Source:** A. E. Brouwer's tables of lower bounds for constant-weight codes (cited by the

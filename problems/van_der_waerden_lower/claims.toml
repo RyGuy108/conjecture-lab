@@ -1,0 +1,18 @@
+# What this problem establishes; format in README.md. The searches that found no longer
+# colouring rest on unchecked solver answers and are not claims.
+
+[[claim]]
+id = "w44_lower"
+quantity = "W(r,k)"
+parameters = { r = 4, k = 4 }
+kind = "lower"
+value = "1048"
+strict = true
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/n", r = "/r", k = "/k" }
+novelty = "none"
+previous_best = "> 1048"
+previous_best_source = "Rabung's power-residue colouring, as tabulated by D. Monroe, arXiv:1603.03301 (opened 2026-12-13); Rabung 1979 itself not opened"

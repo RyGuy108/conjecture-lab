@@ -9,7 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from conjecture_lab import lean, receipts
+from conjecture_lab import claims, lean, proofs, receipts
 from conjecture_lab.manifest import (
     LEAN_CHALLENGE_PREFIX,
     LEAN_PROBLEM_PREFIX,
@@ -35,6 +35,17 @@ _FLOAT_MODULES = frozenset({"cmath", "decimal", "numpy", "scipy", "statistics", 
 _EXACT_MATH = frozenset({"comb", "factorial", "gcd", "isqrt", "lcm", "perm", "prod"})
 _LITERATURE_PLACEHOLDER = "<Done before any other work."
 _SCREEN_PLACEHOLDER = "<Fill in before the first session."
+# How the README table words `sat_proofs`.
+SAT_PROOFS_LABEL = {
+    "ci": "checked in CI (cake_lpr)",
+    "ci-scheduled": (
+        "checked in CI (cake_lpr): the small proofs on each pull request; the large ones by "
+        "the weekly job and when a pull request adds or changes them, not on each pull request"
+    ),
+    "off-ci": "checked off-CI",
+    "unchecked": "unchecked",
+    "ci-own-checker": "checked in CI by this repository's own checker, not cake_lpr",
+}
 SESSION_NAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 # The fields of a session's Contract section (templates/SESSION.md.tmpl, METHOD.md).
 SESSION_FIELDS = (
@@ -112,6 +123,8 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
             errors.extend(f"{name}: {e}" for e in verify_independence(path))
             errors.extend(f"{name}: {e}" for e in exact_arithmetic(path))
     errors.extend(f"{name}: {e}" for e in float_free_data(problem.path))
+    errors.extend(proofs.check_problem(root, problem))
+    errors.extend(claims.check_problem(root, problem))
     errors.extend(_check_lean_fields(root, problem))
 
     if problem.status != "open":
@@ -377,6 +390,14 @@ def run_verify(root: Path, problem: Problem) -> list[str]:
     """Each verify script exits 0 on the recorded result and on every known-good input, and
     exits nonzero on every known-bad input (the path is passed as the first argument)."""
     errors: list[str] = []
+    ran: dict[tuple[Path, tuple[str, ...]], tuple[int, str]] = {}
+
+    def run(script: Path, *args: str) -> tuple[int, str]:
+        """One run per script and input: the tie check below asks again for controls."""
+        if (script, args) not in ran:
+            ran[script, args] = _run(root, script, *args)
+        return ran[script, args]
+
     for script in problem.verify:
         path = problem.path / script
         code, output = _run(root, path)
@@ -394,12 +415,16 @@ def run_verify(root: Path, problem: Problem) -> list[str]:
                     + (f"\n{output}" if output else "")
                 )
         for control in bad:
-            code, _ = _run(root, path, str(control))
+            code, _ = run(path, str(control))
             if code == 0:
                 errors.append(
                     f"{problem.slug}: {script} accepted known-bad "
                     f"{control.relative_to(problem.path).as_posix()}"
                 )
+    # `ci` and `ci-scheduled`: a script must accept each record that pins a CNF hash and
+    # reject that hash beside other parameters
+    errors.extend(proofs.check_tie(root, problem, run))
+    errors.extend(claims.probe(root, problem, lambda script, path: _run(root, script, path)))
     return errors
 
 
@@ -422,17 +447,19 @@ def _cell(text: str) -> str:
 
 def status_table(problems: list[Problem]) -> str:
     lines = [
-        "| Problem | Status | What is established | Checks | Review |",
-        "| --- | --- | --- | --- | --- |",
+        "| Problem | Status | What is established | Checks | Novelty | Review |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for p in problems:
         checks = [f"`{v}`" for v in p.verify]
+        if p.sat_proofs:
+            checks.append(f"SAT proofs: {SAT_PROOFS_LABEL[p.sat_proofs]}")
         if p.lean_theorems:
             checks.append("Lean " + ", ".join(f"`{t.rsplit('.', 1)[-1]}`" for t in p.lean_theorems))
         review = f"[receipt]({p.review})" if p.review else "none"
         lines.append(
             f"| [{_cell(p.title)}](problems/{p.slug}/) | {p.status} | {_cell(p.claim) or 'no claim yet'} | "
-            f"{', '.join(checks) or 'none'} | {review} |"
+            f"{', '.join(checks) or 'none'} | {claims.novelty_label(p)} | {review} |"
         )
     return "\n".join(lines)
 

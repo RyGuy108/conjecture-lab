@@ -76,6 +76,17 @@ certificates).
   problem adds certified complete lists up to N_F. A term found above 10^6 and missing from the
   OEIS data would be new; finding the listed terms again is a reproduction.
 
+### Recheck by account D, 2026-12-23
+
+Opened by the helper (2026-12-23): OEIS A401667, A400024, A400025, A402158 (text format; revision
+stamps unchanged; the completeness comments as quoted above); the author's repository
+Nondual-Observer/total-collapse-primes-oeis (one commit, 2026-12-15): exact bound 10^6 for these
+four cards, "completeness of the lists above P_exact remains open". Not opened: the Zenodo PDF
+(doi:10.5281/zenodo.23856837); Vasiga, Shallit (2004); OEIS history pages. Not searched: MathSciNet,
+zbMATH, Google Scholar. The lead reviewer did not re-open these pages.
+
+Verdict unchanged: no source found that settles completeness on (10^6, bound].
+
 ## Target screen
 
 - **Why this target:** an obscure finite variant (OEIS completeness), stated as open in the

@@ -1,4 +1,4 @@
-# Small hypergraph Ramsey numbers: new lower bounds
+# Small hypergraph Ramsey numbers: lower bounds
 
 - **Field:** math (Ramsey theory)
 - **Source:** C. Lysenstøen, "New lower bounds for six small hypergraph Ramsey numbers",

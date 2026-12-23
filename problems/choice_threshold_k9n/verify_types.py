@@ -231,13 +231,13 @@ def check_types(record) -> str | None:
         best = val if best is None else min(best, val)
     if count != record["type_t"]["configurations"]:
         return f"type T: {count} configurations, result.json says {record['type_t']['configurations']}"
-    if best < TARGET:
-        return f"type T: minimum 7^7 W = {best} < {TARGET}"
+    if best <= TARGET:  # a tie would be a possible extremal family
+        return f"type T: minimum 7^7 W = {best} <= {TARGET}"
     n, best_s, _ = type_s_min()
     if n != record["type_s"]["vectors"]:
         return f"type S: {n} vectors, result.json says {record['type_s']['vectors']}"
-    if best_s < TARGET:
-        return f"type S: minimum 7^7 W = {best_s} < {TARGET}"
+    if best_s <= TARGET:  # a tie would be a possible extremal family
+        return f"type S: minimum 7^7 W = {best_s} <= {TARGET}"
     return None
 
 
