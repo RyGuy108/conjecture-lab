@@ -13,12 +13,12 @@ $R(C_4,C_4,K_4,K_4)\ge N+1$.
 
 \subsection{Background}
 Multicolour Ramsey numbers in which some colours avoid $C_4$ and the others avoid complete
-graphs are collected in the section of Radziszowski's survey \cite{DS1rev18} on cycles
-versus complete graphs. They are studied with two different kinds of tools. A colour with
+graphs are collected in Section~6.3.3 (cycles versus other graphs) of Radziszowski's survey
+\cite{DS1rev18}. They are studied with two different kinds of tools. A colour with
 no $C_4$ is a graph in which two vertices have at most one common neighbour, and upper
 bounds come from this restriction combined with extremal numbers of $C_4$-free graphs,
 counting and recursive inequalities \cite{BozaRadziszowski2025,Boza2026C4}. Lower bounds
-come from explicit colourings; for $R(C_4,C_4,K_4,K_4)$ all of them, including ours, are built
+come from explicit colourings; for $R(C_4,C_4,K_4,K_4)$ all the ones we found, and ours, are built
 from the Paley graph of order $17$.
 
 The neighbouring numbers show how wide the gaps are. Revision~18 of the survey lists
@@ -40,11 +40,11 @@ Table~\ref{tab:c4-history} lists the bounds on $R(C_4,C_4,K_4,K_4)$ that we foun
 \hline
 Lower & Upper & Source & Method \\
 \hline
-$87$ & & Xu, Shao, Radziszowski 2009 \cite{XuShaoRadziszowski2009} & colouring of $K_{86}$ from $P_{17}$ and $C_5$ \\
+$87$ & $179$ & Xu, Shao, Radziszowski 2009 \cite{XuShaoRadziszowski2009} & colouring of $K_{86}$ from $P_{17}$ and $C_5$; counting \\
  & $177$ & Boza, Radziszowski 2025 \cite{BozaRadziszowski2025} & recursive inequality \\
 $87$ & $177$ & survey, rev.~18, April 2026 \cite{DS1rev18} & \\
 $88$ & $173$ & Boza, November 2026 \cite{Boza2026C4} & colouring of $K_{87}$; the same inequality \\
-$90$ & & this paper & colouring of $K_{89}$ \\
+$90$ & & this paper & colouring of $K_{89}$ \\ % by hand: ramsey_c4c4k4k4 has no claim file
 \hline
 \end{tabular}
 \caption{Bounds on $R(C_4,C_4,K_4,K_4)$.}
@@ -72,8 +72,9 @@ this inequality alone.
 There is a $4$-colouring of the edges of $K_{89}$ with no monochromatic $C_4$ in colours
 $0$ and $1$ and no monochromatic $K_4$ in colours $2$ and $3$. Hence
 \[
-  90 \le R(C_4,C_4,K_4,K_4) \le 173 .
+  90 \le R(C_4,C_4,K_4,K_4) \le 173 , % by hand: ramsey_c4c4k4k4 has no claim file
 \]
+where the upper bound is Boza's~\cite{Boza2026C4}.
 \end{theorem}
 
 \subsection{The product colouring of \texorpdfstring{$K_{85}$}{K85}}
@@ -112,8 +113,8 @@ colouring built from it has to leave the product structure somewhere. The colour
 
 \subsection{The colouring of \texorpdfstring{$K_{89}$}{K89}}
 The colouring is stored as an $89\times 89$ colour matrix in
-\path{problems/ramsey_c4c4k4k4/result.json} \cite{conjlab}, and as plain text in the
-ancillary file \path{c4c4k4k4/colouring_K89.txt}. Its colour classes have $283$, $278$,
+\path{problems/ramsey_c4c4k4k4/result.json} \cite{conjlab}, and as plain text in
+\path{data/n89.txt} in the same folder. Its colour classes have $283$, $278$,
 $1647$ and $1708$ edges. Colour refinement on the coloured $K_{89}$ separates all $89$
 vertices, so the colouring has no non-trivial automorphism.
 
@@ -127,24 +128,27 @@ and put $B'_t=\beta^{-1}(t)$. So $B'_t$ has six vertices for $t\in\{0,3,13,14\}$
 otherwise. Call a pair $uv$ \emph{regular} if $\beta(u)\ne\beta(v)$ and $uv$ has colour $2$
 when $\beta(u)-\beta(v)\in Q$ and colour $3$ otherwise, that is, if it has the colour of the
 product colouring of $P_{17}$ blown up by the blocks $B'_t$. The following facts are read
-off the matrix (and recomputed by \path{expand/sec_ramsey_checks.py}).
+off the matrix, and \path{docs/review-d/ramsey_c4c4k4k4_check.py} recomputes them with the option
+\texttt{-{}-paper}.
 
 \begin{enumerate}
   \item[(F1)] Inside the blocks $B'_t$ there are $190$ pairs: $93$ have colour $0$, $93$
         have colour $1$, and four have colour $2$, namely
         $\{2,85\}$, $\{18,87\}$, $\{65,86\}$ and $\{74,88\}$. Each six-vertex block has
-        exactly one such pair, as Lemma~\ref{lem:c4-small}(3) requires.
-  \item[(F2)] On the five-vertex blocks, colours $0$ and $1$ form $5$-cycles in the nine
-        blocks $B_t$ with $t\in\{0,3,4,5,8,9,\allowbreak 11,12,13\}$ and bulls in the other eight.
+        exactly one such pair; Lemma~\ref{lem:c4-small}(3) shows that it needs at least one.
+  \item[(F2)] On the $17$ original blocks $B_t$, colours $0$ and $1$ form $5$-cycles in the nine
+        blocks with $t\in\{0,3,4,5,8,9,\allowbreak 11,12,13\}$ and bulls in the other eight.
         On each six-vertex block $B'_t$, each of colours $0$ and $1$ is a $5$-cycle together
-        with one vertex joined to the two ends of an edge of the cycle (seven edges).
+        with one vertex $y$ joined to the two ends of an edge of the cycle (seven edges). Here $y$
+        is the added vertex for $t=0,3,13$ and the vertex $74$ for $t=14$. % numbers.py: "F2 block"
   \item[(F3)] Of the $3726$ pairs between different blocks $B'_s,B'_t$, $3349$ are
         regular, $375$ have colour $0$ or $1$, and two have colour $3$ although the
         product would give colour $2$: $\{12,87\}$ and $\{72,86\}$.
   \item[(F4)] Each added vertex agrees with its own block much more than with any other.
-        Vertex $85$ has the regular colour on $67$ of its $80$ pairs to vertices outside
-        $B'_0$; the counts for $86$, $87$, $88$ are $61$, $62$ and $65$. Measured against any
-        other block, no added vertex reaches more than $37$ of $80$.
+        Vertex $85$ has the regular colour on $67$ of its $80$ pairs to the vertices of
+        $\{0,\dots,84\}$ outside $B_0$; the counts for $86$, $87$, $88$ and their blocks are $61$,
+        $62$ and $65$. Measured in the same way against any
+        other block, no added vertex reaches more than $37$ of $80$. % numbers.py: "F4 vertex"
 \end{enumerate}
 
 So the colouring is the product colouring of $P_{17}$ with block sizes $6,5,5,6,5,\dots$
@@ -219,8 +223,10 @@ $85$ vertices, by the argument for the product colouring. A $K_4$ through an add
 appear. We tested each of the $312$ pairs separately: exactly $59$ of them create a $K_4$ when
 recoloured, and each such $K_4$ contains an added vertex. Recolouring all $312$ pairs instead produces
 $515$ copies of $K_4$ in colour $2$ and $67$ in colour $3$; each contains one or two added vertices.
-So the pairs in colours $0$ and $1$ between original blocks are there to destroy triangles in
-the colour-$2$ and colour-$3$ neighbourhoods of the four added vertices.
+So $59$ of these pairs are there to destroy triangles in the colour-$2$ and colour-$3$
+neighbourhoods of the four added vertices. The other $253$ can all be returned to their product
+colour at once. This leaves a good colouring that differs from the product colouring on
+$4+2+63+59=128$ pairs. % numbers.py: "returned to the product colour at once"
 
 \subsection{How it was found}
 The search program \path{gsa.c} in \path{problems/ramsey_c4c4k4k4/}, driven by
@@ -228,7 +234,7 @@ The search program \path{gsa.c} in \path{problems/ramsey_c4c4k4k4/}, driven by
 the number of forbidden copies (monochromatic $C_4$ in colours $0,1$, monochromatic $K_4$ in
 colours $2,3$). The neighbourhoods in each colour are stored as $128$-bit masks, and the change
 in cost when one edge is recoloured is computed from the copies through that edge. A move picks
-an edge, preferring one that lies in a forbidden copy (up to six random draws), and gives it a
+an edge, preferring one that lies in a forbidden copy (up to six redraws), and gives it a
 random other colour. It is accepted by the Metropolis rule at a temperature that decreases
 geometrically from $T_0$ to $T_1$ over a fixed number of moves, after which the run restarts.
 The final colouring is re-checked from scratch before it is printed. With the option
@@ -239,16 +245,18 @@ under a cyclic group acting inside blocks, which we used only in early runs.
 The search did not know about blocks of six vertices. It was started from the product colouring
 of $K_{85}$ and grew $85\to 86\to 87\to 88$, each step taking seconds to minutes. The $89$-vertex
 colouring came from a second chain: an $88$-vertex colouring found from the product plus three
-random vertices (about $150$ CPU seconds), then one more random vertex (about $40$ CPU seconds on
-a loaded machine). The structure (F1)--(F4) was found afterwards by analysing the output. The
+random vertices (about $150$ CPU seconds), then one more random vertex (about $40$ CPU seconds in
+the original run, on a loaded machine). The structure (F1)--(F4) was found afterwards by analysing
+the output. The
 stored colouring is reproduced byte for byte by
 \begin{center}
 \texttt{REINIT=1 gsa 89 1 89 0 0,0,4,4 600 22 data/init89c.txt 0.5 0.08 3000000},
 \end{center}
 that is, $n=89$, no symmetry, forbidden types $(C_4,C_4,K_4,K_4)$, a $600$-second limit,
 seed $22$, $T_0=0.5$, $T_1=0.08$ and $3\cdot 10^6$ moves per restart, every restart starting from
-the stored $88$-vertex colouring with one random vertex. On 18 December 2026 this run succeeded in
-restart $36$ after $86$ seconds on one core (\path{RESULT.md}); we did not repeat it.
+the stored $88$-vertex colouring with one random vertex. A rerun on 18 December 2026 succeeded in
+restart $36$ after $86$ seconds on one core (\path{RESULT.md}), and one on 22 December 2026 gave the
+same output again.
 
 \subsection{Verification}\label{sec:c4-verification}
 The script \path{problems/ramsey_c4c4k4k4/verify.py} reads the matrix and checks that it
@@ -258,14 +266,15 @@ distinct vertices have at least two common neighbours, so for colours $0$ and $1
 intersects the neighbourhoods of every pair of vertices. For colours $2$ and $3$ it looks,
 for every edge $uv$ of that colour, for an edge of the same colour inside the common
 neighbourhood of $u$ and $v$. The code uses integers and sets only. It accepts the stored
-colouring in about $0.1$ seconds. We also re-checked the colouring with a separate
-brute-force program over all $\binom{89}{4}=2{,}441{,}626$ four-subsets, testing the three
-$4$-cycles and the $K_4$ on each. It reports no forbidden copy (about $6$ seconds). Both
+colouring in under a second, and CI runs it on every pull request. We also ran, by hand, a separate
+brute-force program, \path{docs/review-d/ramsey_c4c4k4k4_check.py}, over all
+$\binom{89}{4}=2{,}441{,}626$ four-subsets, testing the three
+$4$-cycles and the $K_4$ on each. It reports no forbidden copy. Both
 checkers reject each of the three colourings obtained by giving the edge between vertices $0$
-and $1$ another colour. The standalone checker of the ancillary files runs both methods with
-the Python standard library only. The $85$-vertex product colouring and an earlier $88$-vertex
-colouring (\path{data/n88_first.txt}) serve as further accepted controls. The second colouring
-of the previous subsection is accepted by \path{verify.py} and by the ancillary checker.
+and $1$ another colour. The $85$-vertex product colouring, an earlier $88$-vertex
+colouring (\path{data/n88_first.txt}) and the $89$-vertex colouring with colours $0$ and $1$
+exchanged and colours $2$ and $3$ exchanged
+(\path{controls/verify/good/n89_colours_swapped.json}) serve as further accepted controls.
 
 \subsection{Remarks and open problems}
 \begin{enumerate}
@@ -286,7 +295,8 @@ of the previous subsection is accepted by \path{verify.py} and by the ancillary 
         another at $n=52$ reached exactly $3$ forbidden copies at best, and taking colour $0$ to
         be the $C_4$-free polarity graph $\mathrm{ER}_7$ did not come close. We make no claim
         about this number.
-  \item The gap is now $90\le R(C_4,C_4,K_4,K_4)\le 173$. As noted above, the inequality
+  \item The gap is now $90\le R(C_4,C_4,K_4,K_4)\le 173$. % by hand: ramsey_c4c4k4k4 has no claim file
+        As noted above, the inequality
         behind the upper bound cannot go below $120$ with the present lower bound on
         $R(C_4,C_4,K_3,K_4)$.
 \end{enumerate}

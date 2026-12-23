@@ -1,10 +1,12 @@
 \documentclass[11pt]{amsart}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{url}
 \def\UrlBreaks{\do\/\do\_}
 \usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
+\usepackage{claims}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -14,12 +16,18 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\repofile}[1]{\path{#1}}
+\newcommand{\repocommit}{c140f8e66fb8877c9227350730220dab37d473de} % set to the release commit before submission
+% Bounds from the claim files: \turanub{16} is the bound on T(16,7,4), \ordval{g6_lower} the one on G_6.
+% R(C4,C4,K4,K4) >= 90 and t_3(4) <= 91 are typed by hand; those two problems have no claim file.
+\newcommand{\turanub}[1]{\claimvalue{turan_four_uniform_small/t#1_7_4_upper}}
+\newcommand{\ordval}[1]{\claimvalue{ordered_ramsey_five_vertex/#1}}
+% Other numbers added after the version of 21 December 2026 are printed by numbers.py in this folder.
 
-\title{New bounds for four Ramsey-type problems, with checkable certificates}
+\title{Bounds for four Ramsey-type problems, with checkable certificates}
 \author{Ryan Shankar}
 \address{The University of Texas at Austin, Austin, TX, USA}
 \email{ryanshankar@utexas.edu}
-\date{21 December 2026}
+\date{21 December 2026; corrected 23 December 2026}
 \subjclass[2020]{05C55, 05D10, 05C15, 05B40}
 \keywords{Ramsey numbers, ordered Ramsey numbers, choosability, Tur\'an numbers, SAT, LRAT,
 computer search}

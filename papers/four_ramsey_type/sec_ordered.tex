@@ -25,19 +25,23 @@ also determine the ordered Ramsey numbers of monotone cycles exactly
 \cite{BalkoCibulkaKralKyncl2020}.
 
 Exact small values are rare. Brosch, Lidick\'y, Miyasaki and Puges \cite{BroschEtAl2025}
-determine $R_{\mathrm{ord}}(G)$ for all ordered graphs on at most four vertices except orderings of
-$K_4^-$, and give bounds for ten ordered graphs on five vertices in their Table~7. Their lower
+give matching bounds for every ordered graph on at most four vertices except three orderings of
+$K_4^-$; the values themselves were known earlier
+\cite{BalkoCibulkaKralKyncl2020,OvermanEtAl2024}. They also give bounds for ten ordered graphs on
+five vertices in their Table~7. Their lower
 bounds come from an integer program solved with Gurobi, which asks for a colouring of $K_n$ in
 which every copy of $G$ has at least one edge of each colour. Their upper bounds come from flag
 algebras on ordered two-coloured graphs with $5$ or $6$ vertices, and from the integer program
 when it proves infeasibility. They also report that a SAT formulation they tried for lower bounds
-did not scale well \cite[Section~3]{BroschEtAl2025}.
+did not scale well \cite[Section~3]{BroschEtAl2025}. SAT solvers have been used for small ordered
+Ramsey numbers of other graphs by Overman, Alm, Coffey and Langhoff \cite{OvermanEtAl2024} and by
+Ba\v{s}i\'c, Damnjanovi\'c, Stevanovi\'c and Sto\v{s}i\'c \cite{BasicEtAl2026}.
 
 \subsection{The two graphs and the previous bounds}
 The graphs of Table~7 are fixed by the authors' code (repository \texttt{DanielBrosch/Ramsey}
-on GitHub), which applies a permutation $p$ to a base graph on $[5]$. Row $5$ is the $5$-cycle
-$12345$ under $p=(1,3,5,4,2)$, and row $6$ is the house ($5$-cycle plus the chord $25$) under
-$p=(1,2,5,4,3)$. Their edge sets are
+on GitHub), which applies a map $i\mapsto p_i$ to a base graph on $[5]$. Row $5$ is the $5$-cycle
+$12345$ with $(p_1,\dots,p_5)=(1,3,5,4,2)$, and row $6$ is the house ($5$-cycle plus the chord
+$25$) with $(p_1,\dots,p_5)=(1,2,5,4,3)$. Their edge sets are
 \begin{align*}
   E(G_5)&=\{12,\,13,\,24,\,35,\,45\},\\
   E(G_6)&=\{12,\,13,\,23,\,25,\,34,\,45\}.
@@ -111,11 +115,12 @@ $7$ (a star centred at $2$) are the exact rows we used as controls.}
 \end{table}
 
 \begin{theorem}\label{thm:ordered}
-$R_{\mathrm{ord}}(G_5)=19$ and $26\le R_{\mathrm{ord}}(G_6)\le 33$.
+$R_{\mathrm{ord}}(G_5)=\ordval{g5_exact}$ and $\ordval{g6_lower}\le R_{\mathrm{ord}}(G_6)\le 33$.
 \end{theorem}
 
-The lower bound $19$ for $G_5$ is the published one; we reproduced it. The upper bound
-$19$ for $G_5$ and the lower bound $26$ for $G_6$ are new. The upper bound $33$ for $G_6$ is
+The lower bound $\ordval{g5_lower}$ for $G_5$ is the published one; we reproduced it. The upper bound
+$\ordval{g5_upper}$ for $G_5$ and the lower bound $\ordval{g6_lower}$ for $G_6$ are from this paper;
+Section~\ref{sec:intro} says what we searched for earlier sources. The upper bound $33$ for $G_6$ is
 from \cite{BroschEtAl2025}. The upper bound for $G_5$ rests on a SAT computation with a
 checked proof certificate; we describe its status below. For $G_5$ the previous interval was $[19,30]$, and the
 flag algebra bound on $5$ vertices was $50$; the exact value is at the bottom of the interval.
@@ -136,8 +141,8 @@ monochromatic copy has $\{1,2\}$ blue, swapping the two colours gives one with $
 $F(G,n)$ is satisfiable exactly when $R_{\mathrm{ord}}(G)>n$. Without the unit clause, the
 formula is the clausal form of the integer program (6a)--(6b) of \cite{BroschEtAl2025}.
 
-The formula has $\binom n2$ variables and $2\binom n5+1$ clauses of length $|E(G)|$ (and one of
-length $1$). For $G_5$ and $n=19$ this is $171$ variables and $23{,}257$ clauses of length $5$. For
+The formula has $\binom n2$ variables and $2\binom n5+1$ clauses: $2\binom n5$ of length $|E(G)|$
+and one of length $1$. For $G_5$ and $n=19$ this is $171$ variables and $23{,}257$ clauses. For % numbers.py: "clauses for G_5 at n = 19"
 $G_6$ the formulas grow to $325$ variables and $131{,}561$ clauses at $n=26$, and to $528$ variables
 and $474{,}673$ clauses at $n=33$. Since $G_5$ is invariant under reversal, $F(G_5,n)$ without the
 unit clause is also invariant under the map $x_{ij}\mapsto x_{n+1-j,\,n+1-i}$; we did not break
@@ -199,50 +204,60 @@ complete graph. A WalkSAT-style local search on $F(G_6,24)$ stalled at $17$ mono
 \subsection{The upper bound for \texorpdfstring{$G_5$}{G5}}
 CaDiCaL 1.9.5 \cite{CaDiCaL}, called through the \texttt{python-sat} package, reports
 $F(G_5,19)$ unsatisfiable, in $120$ seconds on one core in the first run (17 December 2026), and
-writes a proof in the textual LRAT format. So $R_{\mathrm{ord}}(G_5)\le 19$, provided the proof
-is correct. The certificate has the following status.
+writes a proof in the textual LRAT format. So $R_{\mathrm{ord}}(G_5)\le \ordval{g5_upper}$, provided
+the proof is correct. The certificate has the following status.
 \begin{itemize}
   \item The proof has $406{,}761{,}257$ bytes and SHA-256 hash beginning
         \texttt{42f1ae70}. It adds $2{,}413{,}843$ clauses (numbered $23{,}258$ to $2{,}437{,}100$;
         the input clauses are $1$ to $23{,}257$), the last of which is the empty clause, and it
         has $425{,}990$ deletion lines. It is too large for the repository and is not stored
         there. The script \path{problems/ordered_ramsey_five_vertex/prove_unsat.py} regenerates
-        the formula and the proof. On 2026-12-19 it reproduced both files byte for byte, with
-        the hashes recorded in \path{problems/ordered_ramsey_five_vertex/unsat.json},
-        in $143$ seconds on one core. Two earlier independent runs had also given identical files.
-  \item The regenerated proof is accepted by the checker \texttt{lrat-check} of
+        the formula and the proof. Two runs gave byte-identical files, with
+        the hashes recorded in \path{problems/ordered_ramsey_five_vertex/unsat.json}, and so did
+        a third run on 22 December 2026 on another machine.
+  \item This proof is accepted by the checker \texttt{lrat-check} of
         drat-trim \cite{drattrim,WetzlerHeuleHunt2014} (commit \texttt{2e3b2dc}, built with
-        \texttt{gcc -O2}), which reports \texttt{c VERIFIED} after $9.9$ seconds (2026-12-19;
-        $5.7$ seconds in an earlier run). It reports $2{,}352{,}066$ deleted clauses and at most
+        \texttt{gcc -O2}), run by hand, which reports \texttt{c VERIFIED} after $5.7$ seconds.
+        It reports $2{,}352{,}066$ deleted clauses and at most
         $120{,}029$ clauses alive at any time. The same checker rejects a copy of the proof cut
         off halfway (\texttt{c NOT VERIFIED}).
-  \item The proof is also accepted by two LRAT checkers written for this project,
-        \path{lrat_check.c} and \path{check_lrat.py}, in the same folder. They are
-        independent of each other but are not established tools. We re-ran both on the
-        regenerated proof: they accepted it in $5.3$ and $93$ seconds. The C checker
-        rejects a truncated copy of the proof.
+  \item The proof is also accepted, again in runs by hand, by two LRAT checkers written for this
+        project, \path{lrat_check.c} and \path{check_lrat.py}, in the same folder, in $4.4$ and $79$
+        seconds, % numbers.py: "proof by CaDiCaL 1.9.5"
+        and by a third one, \path{docs/review-d/ordered_ramsey_five_vertex_lrat.c}, written for the
+        review of 22 December. They are
+        independent of each other but are not established tools.
+  \item A second proof of the same formula, written by CaDiCaL~3.1.1 ($506{,}422{,}407$ bytes), % numbers.py: "stored proof"
+        is stored in the release \texttt{proofs-2026-12} of the repository, and
+        \path{proofs/manifest.json} records its hashes. The formally verified checker
+        \texttt{cake\_lpr} accepts it. Because of its size, CI repeats this check only every week
+        and in a pull request that adds or changes a stored proof.
   \item The script \path{problems/ordered_ramsey_five_vertex/verify_unsat.py}
         rebuilds the formula from the definition of $G_5$ with its own code, not the code
         that produced the proof, and checks its variable count, clause count and SHA-256
-        against the record. This ties the checked proof to the encoding above. The ancillary
-        checker rebuilds the same formula a third time and obtains the same SHA-256.
+        against the record. This ties the checked proofs to the encoding above. CI runs the script on
+        every pull request; it does not check a proof. The script
+        \path{docs/review-d/ordered_ramsey_five_vertex_check.py}, run by hand,
+        rebuilds the same formula a third time and obtains the same SHA-256.
   \item As a control, the same pipeline proves the known values of rows $1$ and $7$: the
-        formulas at $n=14$ and $n=13$ are unsatisfiable, and their proofs were accepted by all
-        three checkers. The script \path{verify_unsat.py} rejects the control records in
-        \path{controls/verify_unsat/bad}, whose $n$, row, clause count, byte count or formula hash is
-        wrong, which name no checker, or which claim row $1$ at $n=13$.
+        formulas at $n=14$ and $n=13$ are unsatisfiable, and their proofs were accepted by
+        \texttt{lrat-check}, \path{lrat_check.c} and \path{check_lrat.py}. The script
+        \path{verify_unsat.py} rejects the control records in
+        \path{controls/verify_unsat/bad}, whose $n$, row, clause count or formula hash is
+        wrong, whose byte count is not an integer, which name no checker, or which claim row $1$ at
+        $n=13$.
 \end{itemize}
 An LRAT proof that a checker accepts certifies unsatisfiability of the given formula
 independently of the solver. So the upper bound depends on the correctness of the encoding,
-which \path{verify_unsat.py} re-derives, and of the LRAT checkers. A formally verified
-checker such as \texttt{cake\_lpr} has not been run.
+which \path{verify_unsat.py} re-derives, and of the LRAT checkers.
 
 \subsection{Verification of the lower bounds}
 The script \path{problems/ordered_ramsey_five_vertex/verify.py} rebuilds $G_5$ and $G_6$
 from the base graphs and permutations of the source code. It reads each colouring with exact
 integers and goes through all $\binom{n}{5}$ increasing $5$-subsets of $[n]$, in both
 colours: $8568$ subsets for $n=18$ and $53{,}130$ for $n=25$. It accepts both colourings in
-about $0.1$ seconds. A separate check, with the edge sets typed in from the displays above,
+\claimtime{ordered_ramsey_five_vertex/g6_lower}, and CI runs it on every pull request. A separate
+check, \path{docs/review-d/ordered_ramsey_five_vertex_check.py}, run by hand,
 finds no monochromatic copy either. Flipping the edge $\{1,2\}$ of the $G_5$ colouring creates
 monochromatic copies; $28$ of the $153$ single-edge flips of that colouring leave it valid. The
 checker also rejects the controls in \path{controls/verify/bad}: a claim that is too strong, the
@@ -252,9 +267,11 @@ out-of-range edges, a non-integer $n$, a truncated file, an empty list).
 
 \subsection{Remarks and open problems}
 \begin{enumerate}
-  \item The remaining interval for $G_6$ is $26\le R_{\mathrm{ord}}(G_6)\le 33$. At $n=26$, two
+  \item The remaining interval for $G_6$ is $\ordval{g6_lower}\le R_{\mathrm{ord}}(G_6)\le 33$. At
+        $n=26$, two
         CaDiCaL runs on $F(G_6,26)$ seeded with the $25$-vertex colouring (the new vertex placed
-        at either end) gave no answer after about $15$ CPU minutes each. A natural next step is to
+        at either end) gave no answer after about $15$ CPU minutes each, and longer runs on
+        21 December 2026, recorded in \path{RESULT.md}, gave none either. A natural next step is to
         split $F(G_6,26)$ into cubes and solve them separately, with an LRAT proof for each cube
         if the answer is unsatisfiable.
   \item For $G_5$ the flag algebra bound on $6$ vertices was $30$ and the truth is $19$. For the
@@ -264,6 +281,9 @@ out-of-range edges, a non-integer $n$, a truncated file, an empty list).
         solver with a checked proof for row $5$.
   \item The proof for $G_5$ does not use the reversal symmetry. It could be broken by adding
         lexicographic-leader clauses; we did not need this, since the formula was solved in about
-        two minutes as it stands. For $G_6$ the colour swap is the only obvious symmetry of the formula.
+        two minutes as it stands. For $G_6$ at $n=26$ we computed the symmetries of the formula
+        without its unit clause: apart from the variables of $\{1,25\}$ and $\{1,26\}$, which occur in
+        no clause, the colour swap is the only one
+        (\path{docs/review-d/ordered_ramsey_g6_symmetry.py}).
 \end{enumerate}
 
