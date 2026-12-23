@@ -4,67 +4,93 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-All six orderings of K_4 minus an edge are determined, with explicit colourings for the lower
-bounds and LRAT-checked SAT refutations for the upper bounds (D<ab> = all pairs of 1 < 2 < 3 < 4
-except {a, b}):
+Every ordered Ramsey number R_ord(H1, H2) with H1, H2 orderings of K_4 minus an edge is
+determined with certificates: explicit colourings for the lower bounds and LRAT-checked SAT
+refutations for the upper bounds (D<ab> = all pairs of 1 < 2 < 3 < 4 except {a, b}). This is a
+certified reproduction: every value equals the one in Overman et al.'s uncertified Minisat
+Table 1 (Australas. J. Combin. 88 (2024)).
 
-| Ordering | Value | arXiv:2511.04364 Table 6 | Overman et al. (AJC 2024) Table 1 |
-| --- | --- | --- | --- |
-| D12, D34 | 12 | 12 | 12, 12 |
-| D13, D24 | **14** | [14, 17] | 15 (D13, wrong), 14 (D24) |
-| D14 | **15** | [15, 16] | 15 |
-| D23 | **13** | [13, 14] | 13 |
+Diagonal:
 
-So the three K_4^- cells that arXiv:2511.04364 leaves open are closed, at the lower ends of its
-intervals. Against Overman et al.: their D23, D24 and D14 values are confirmed with certificates,
-and their D13 entry (15) is wrong; it contradicts reflection (D13 and D24 are mirror images) and
-their own Theorem 3.5, whose proof is for D13 and gives at most 14.
+| Ordering | Value | arXiv:2511.04364 Table 6 |
+| --- | --- | --- |
+| D12, D34 | 12 | 12 |
+| D13, D24 | 14 | [14, 17] |
+| D14 | 15 | [15, 16] |
+| D23 | 13 | [13, 14] |
 
-Off-diagonal, recorded only as one lower bound: a colouring of the ordered K_14 with no red D13
-and no blue D14 (result.json), so R_ord(D13, D14) >= 15, where Overman et al.'s Table 1 prints
-14 for the pair (1-3, 1-4). The rest of their off-diagonal table is not checked here.
+Off-diagonal (R_ord(H1, H2) = R_ord(H2, H1); the second column is the mirror pair, which has
+the same value):
+
+| Pair | Mirror pair | Value |
+| --- | --- | --- |
+| D12, D13 | D34, D24 | 14 |
+| D12, D14 | D34, D14 | 14 |
+| D12, D23 | D34, D23 | 13 |
+| D12, D24 | D34, D13 | 14 |
+| D12, D34 | (itself) | 13 |
+| D13, D14 | D24, D14 | 15 |
+| D13, D23 | D24, D23 | 14 |
+| D13, D24 | (itself) | 15 |
+| D14, D23 | (itself) | 14 |
+
+So the three K_4^- cells that arXiv:2511.04364 leaves open are closed at the lower ends of its
+intervals, the values Overman et al. printed.
+
+**Correction (2026-12-23).** The first version of this record (PR #108) said that Overman et
+al.'s D13 entry (15) was wrong and that they print 14 for R_ord(D13, D14). Both statements came
+from misreading their upper-triangular table (row 1-3 starts at column 1-3, not 1-2). Read
+correctly, their table gives D13 = 14 and (1-3, 1-4) = 15, and every one of its 21 entries
+agrees with the values here.
 
 ## How it was checked
 
-- `python3 problems/ordered_ramsey_k4_minus_edge/verify.py` (under 1 s): each colouring in
-  result.json (D12, D34 on K_11; D23 on K_12; D13, D24 on K_13; D14 on K_14; the (D13, D14)
-  colouring on K_14) is checked over every 4-subset for a red copy of H1 or a blue copy of H2.
+- `python3 problems/ordered_ramsey_k4_minus_edge/verify.py` (under 2 s): 21 colourings in
+  result.json, one at R - 1 for each of the 6 diagonal values and each of the 15 off-diagonal
+  pairs, each checked over every 4-subset for a red copy of H1 or a blue copy of H2.
   Controls: 2 good, 11 bad (one-edge flip, claim one too strong, K_14 colouring claimed for
   K_15, D13 colouring relabelled D12, off-diagonal roles swapped, duplicate / out-of-range /
   reversed edges, empty list, float, truncated file).
-- `python3 problems/ordered_ramsey_k4_minus_edge/verify_unsat.py` (about 3 s): rebuilds, with
-  its own code, every refuted CNF (one per class for D12, D34, D23, D13, D24 at N = 12, 12, 13,
-  14, 14; 64 cubes for D14 at N = 15) and checks its SHA-256 against unsat.json, and checks that
-  the D14 cubes are exactly the 64 sign patterns of the six split edges. With
-  `K4E_LRAT_DIR=DIR` it also checks the size and SHA-256 of each proof file
-  `<ordering>_N<n>_c<m>.lrat` found in DIR. Controls: 2 good, 9 bad.
-- Why the CNFs prove the upper bounds is spelled out in verify_unsat.py's docstring (the only
-  symmetry used is the colour swap, by the unit clause x(1, 2) red; the cubes cover every
-  colouring of the split edges).
+- `python3 problems/ordered_ramsey_k4_minus_edge/verify_unsat.py` (under 1 s): rebuilds, with
+  its own code, every refuted CNF and checks its SHA-256 against unsat.json, and checks that
+  each split entry has exactly the 64 sign patterns of its six split edges. Diagonal entries:
+  D12, D34, D23, D13, D24 at N = 12, 12, 13, 14, 14 (one CNF each), D14 at N = 15 (64 cubes).
+  Off-diagonal entries (nine pairs; the mirror pairs follow by reversing the vertex order):
+  (D12, D13), (D12, D14), (D13, D23) at N = 14 and (D12, D23) at N = 13 (one CNF each);
+  (D12, D24) at 14, (D12, D34) at 13, (D13, D14) at 15, (D13, D24) at 15, (D14, D23) at 14
+  (64 cubes each). With `K4E_LRAT_DIR=DIR` it also checks the size and SHA-256 of each proof
+  file in DIR. Controls: 3 good, 11 bad.
+- Why the CNFs prove the upper bounds is in verify_unsat.py's docstring. The only symmetry
+  used is the colour swap, for diagonal entries only (unit clause x(1, 2) red); off-diagonal
+  CNFs use none.
 - Proofs: CaDiCaL 1.7.3 (Ubuntu package cadical 1.7.4-1), `cadical -q --lrat=true
   --binary=false F.cnf F.lrat`, on CNFs written by `search.py cnf` and `search.py cubes`
-  (byte-identical to verify_unsat.py's rebuild). 69 text LRAT files, 2,260,144,153 bytes in
-  total (D14 cubes 2.2 GB, the largest 199 MB), kept outside the repo; rebuilding them takes
-  about 10 minutes of solver time. Every file was accepted by lrat_check.c (gcc -O2) and by
-  check_lrat.py, both copied unchanged from problems/ordered_ramsey_five_vertex (they are this
-  repo's own checkers, not drat-trim or cake_lpr, which were not run here).
-- `python3 -m pytest problems/ordered_ramsey_k4_minus_edge` (13 tests, about 7 s): the two CNF
-  builders agree byte for byte, the search reproduces D12, D34 and D23 end to end, the D13
-  witness reflects to a D24 witness, and both verify scripts accept the records.
+  (byte-identical to verify_unsat.py's rebuild). Diagonal: 69 text LRAT files, 2,260,144,153
+  bytes, about 10 minutes of solver time. Off-diagonal: 324 files, 32,233,228,371 bytes; the
+  cube runs took 2549, 1428, 1646, 822 and 483 s of solver time for (D12, D24), (D12, D34),
+  (D13, D14), (D13, D24), (D14, D23) (longest single cube 264 s), and the four single CNFs
+  under 3 minutes each. The proofs are kept outside the repo. Every file was accepted by
+  lrat_check.c (gcc -O2), copied unchanged from problems/ordered_ramsey_five_vertex. The slower
+  check_lrat.py (same source) accepted all 69 diagonal proofs, the four single off-diagonal
+  proofs and 26 of the 64 (D12, D24) cube proofs; it was not run on the other 294 cube proofs,
+  so those rest on lrat_check.c alone. drat-trim and cake_lpr were not run.
+- `python3 -m pytest problems/ordered_ramsey_k4_minus_edge`: the two CNF builders agree byte for
+  byte (diagonal, off-diagonal and cubes), the search reproduces D12, D34 and D23 end to end,
+  the D13 witness reflects to a D24 witness, the recorded off-diagonal values match search.py,
+  and both verify scripts accept the records.
 - Tools: python-sat 1.9.dev27 (CaDiCaL 1.9.5) for the colourings; gcc 13; one 4-core cloud
   machine.
 
 ## Review
 
-None yet.
+None yet. Ryan (2026-12-22): keep these results marked unreviewed until a different model has
+checked them.
 
 ## Dead ends
 
 - D14 at N = 15 as one CNF: UNSAT after about 25 minutes of CaDiCaL 1.7.3 without a proof; the
-  64-cube split above was about 3.5 times faster in total and gave small proofs.
+  64-cube split was about 3.5 times faster in total and gave small proofs.
 - Counting D14 colourings to try one-vertex extensions instead: more than 200,000 colourings of
   K_13 with {1, 2} red, so that route was dropped.
-- Off-diagonal screen (60 to 120 s per CNF, uncertified, evidence only): (D12, D13) = 14,
-  (D12, D14) = 14 and (D13, D23) = 14 (Overman et al. print 14, 14 and 15); (D12, D23) >= 13,
-  (D12, D24) >= 14, (D12, D34) >= 13 undecided at those N; (D13, D14) >= 15 as recorded. The
-  sweep was stopped to give the D14 cubes the machine.
+- Off-diagonal pairs (D12, D24) at 14, (D12, D34) at 13, (D13, D14) at 15, (D13, D24) at 15 and
+  (D14, D23) at 14 each timed out at 600 s as one CNF; all were then split into 64 cubes.

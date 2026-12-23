@@ -109,7 +109,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
-| icosahedral_spherical_designs_odd | partial | A | fm/a-designs-odd | 2026-12-21 |
+| icosahedral_spherical_designs_odd | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
@@ -123,8 +123,8 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | ordered_ramsey_k4_minus_edge | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
-| planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
-| planar_non4choosable_small | partial | B | fm/b-planar-anylists | 2026-12-23 |
+| planar_hypohamiltonian_35 | partial | free | | |
+| planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
@@ -141,13 +141,13 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
-| symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
+| symmetric_spherical_designs | partial | free | | |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
-| tetrahedral_spherical_designs_46_50 | partial | A | fm/a-designs-odd | 2026-12-21 |
-| tetrahedral_spherical_designs_52_54 | partial | A | fm/a-designs-odd | 2026-12-21 |
-| tetrahedral_spherical_designs_62_64 | partial | A | fm/a-designs-62-64 | 2026-12-22 |
-| tetrahedral_spherical_designs_66 | partial | A | fm/a-designs-66 | 2026-12-22 |
-| tetrahedral_spherical_designs_high | partial | A | fm/a-designs-56-58 | 2026-12-20 |
+| tetrahedral_spherical_designs_46_50 | partial | free | | |
+| tetrahedral_spherical_designs_52_54 | partial | free | | |
+| tetrahedral_spherical_designs_62_64 | partial | free | | |
+| tetrahedral_spherical_designs_66 | partial | free | | |
+| tetrahedral_spherical_designs_high | partial | free | | |
 | three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
@@ -162,14 +162,65 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, D, bh_ramsey_small: reviewed at be911f5 (still claimed by A; D did not take it). Holds
+  with corrections; status stays partial. All 14 exact values re-derived by two programs of D's; the
+  five SAT refutations re-checked off-CI (cake_lpr on LRAT, drat-trim on regenerated DRAT);
+  BR_3(6) = 28 and BR_4(6) = 25 confirmed by D's own C search, still evidence. Findings: verify.py
+  does not pin the k >= 6 numbers; no check reads sat_runs.json; the recorded proof hashes cannot be
+  reproduced. Claim reworded. Open: a table for the evidence and lower-bound rows in verify.py; a
+  certificate for (3, 28, 6) and (4, 25, 6); D's checker, C search and reworded claim need a review
+  by a different model.
+- 2026-12-23, B, octahedron_ramsey_k222: released. Cycle types 7^4 1^2 and 5^k 1^(30-5k) for
+  k = 2..5 refuted on K_30 (CaDiCaL, 3 to 17 minutes each, LRAT proofs of 88 to 351 MB kept
+  outside the repo, accepted by lrat_check.c and check_lrat.py; drat-trim not run). So no
+  K_{2,2,2}-free colouring of K_30 has an automorphism whose order has a prime factor >= 7
+  (orders such as 8, 10 or 15 are not covered). Unreviewed.
+  Next: 5^1 1^25 and 5^6 (both running on 2026-12-23), then the 3^k types.
+- 2026-12-23, B, ordered_ramsey_k4_minus_edge: released. All 15 off-diagonal pairs certified
+  (9 classes up to reflection; 4 single CNFs and 5 x 64 cubes, 324 LRAT proofs accepted by
+  lrat_check.c, 30 of them also by check_lrat.py). Every one of the 21 values equals Overman
+  et al.'s Minisat Table 1, so the record is a certified reproduction; it now says so and
+  corrects our earlier misreading of that table. Not reviewed: a review by another model is the
+  next step; drat-trim not run.
+- 2026-12-23, B, planar_non4choosable_small: released. With plantri 4.5 (GitHub mirror, see
+  gadget_search/PLANTRI.md): no near-triangulated forcing disk with <= 16 vertices, first with
+  the palette lists (PR 93), then with any lists (PR 130: Nullstellensatz certificates for
+  11,828,059 triangulation-apex pairs, the 19 left decided by hubsat.py). So the apex scheme
+  cannot go below 63. The any-lists result is unreviewed and needs a check by a different
+  model. Open: constructions without a universal apex (pieces sharing more than an edge, or
+  one piece forcing two apex colours).
+- 2026-12-23, D, m_bipartite_ramsey: released. 52 <= BR_8(K_{3,3}, K_{4,4}) <= 57 is now in the
+  records: `bounds.json` (the K_{8,51} colouring from the review of 2026-12-22 and the counting
+  weights 4/19, 3/19), checked exactly by the new `verify_bounds.py` with 2 good and 12 bad
+  controls. Written by the same account that reviewed the problem, so this part needs a check by
+  a different model. Open: the exact value in 52..57.
+- 2026-12-22, D, sun_primitive_root_cycles: proof review done without taking A's claim. PROOF.md
+  Parts A to E hold (date, count and rounding corrections only); a separate checker is in
+  `docs/review-d/`. Status stays partial: no frozen statement, and the result is not new.
 - 2026-12-21, B, ordered_ramsey_k4_minus_edge: released. All six orderings of K4 minus an edge
   settled with LRAT-checked CaDiCaL proofs: D12 = D34 = 12, D23 = 13, D13 = D24 = 14, D14 = 15
-  (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6 and correcting Overman et al.'s
-  D13 entry; R(D13, D14) >= 15. Next: certify Overman et al.'s off-diagonal table (screen shows
-  (D13, D23) = 14 against their 15); drat-trim not run on the proofs.
+  (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6; R(D13, D14) >= 15.
+  Corrected 2026-12-23: this note first said the run corrected Overman et al.'s D13 entry and
+  their (D13, D23) entry; that misread their table, and all their values agree. Next: certify
+  the off-diagonal table; drat-trim not run on the proofs.
+- 2026-12-22, A, spherical designs (symmetric_spherical_designs, tetrahedral_spherical_designs_46_50,
+  _52_54, _high, _62_64, _66, icosahedral_spherical_designs_odd): released after Ryan's literature recheck.
+  Claims reworded: the new thing is the computer-assisted existence proof, not the point count. Even-t
+  sizes equal Gräf's numerical designs; at odd t = 47, 49, 53, 55, 57, 61 Womersley's numerical antipodal
+  designs are smaller; smallest proved before is (t+1)^2 (Chen-Frommer-Lang) for t >= 46. Searched zbMATH
+  Open and MathSciNet's free MR Lookup (full MathSciNet not searched). Not reviewed. Open: odd t = 45, 51,
+  59 need fixed points the checker does not support; no more degrees until CI runs checkers in parallel
+  (Ryan: Phase 2).
 - 2026-12-22, D, turan_four_uniform_small: released. The five k = 7 bounds (107 to 285) follow
   from Linek's 2007 lemma on the evenly doubled SQS(10) by deleting points; the record now says
   so. They are not stated as Turan bounds in any source found.
+- 2026-12-23, B, planar_hypohamiltonian_35 (PRs 90, 116, 122): released. Self-written
+  generator (gen/) fills every disk patch of 4-gons with pentagons. No hypohamiltonian graph
+  on 35 vertices among all 23,414 nine-4-gon patches (127.4 million graphs), and no almost
+  hypohamiltonian graph on 32 among the nine-4-gon patches and the blocking three-4-gon
+  patch. Partial, not reviewed: needs a different model to re-check the searches (plantri
+  would give an independent generator). Open: other face sizes, 4-gons in more than one
+  patch, 15 4-gons, at 32 the two non-blocking three-4-gon patches.
 - 2026-12-22, D, k_subset_superstrings: released. The audit of the paper found a 507-letter cover
   for (12,4) by the same block method (two adjacent repeated windows), in docs/review-d with a
   checker. RESULT.md's "only four 3-cycles can beat the 11-cycle" is therefore wrong. Open: put 507
@@ -338,6 +389,12 @@ problem's RESULT.md and sessions/.
   T/4 (syzygy for 4, 6; isosceles for 7) in place of the brake test at T/2, with the
   reversing-symmetry lemma proved in RESULT.md. 192 bits, about 4 minutes each; all seven
   orbits re-verify in under 4 minutes on 4 cores. Next: the remaining Table 1 rows.
+- 2026-12-23, D, planar_non4choosable_small: review done without taking B's claim. The any-lists
+  result holds: every (triangulation, apex) pair was redone with separate code (plantri 5.8, own C
+  program, the same 19 pairs left over), and the 19 were settled by exhaustive search and by SAT with
+  cake_lpr-checked proofs. Claim reworded: every planar graph on at most 17 vertices is colourable with
+  one vertex precoloured and 4-lists elsewhere; the bound 63 needs the blocks to share at most 6
+  vertices. Checkers in `docs/review-d/planar_*`. The reviewer's wording needs a look by another model.
 - 2026-12-19, A, second recheck (claims only): b(28) >= 59 was published first by Park (Zenodo,
   1 Nov); A108301 a(28..35) by an anonymous Zenodo preprint (10 Nov; ours confirm its provisional
   a(34), a(35)); the A067599 plain range is beaten (direct sweep to 10^8 on GitHub); Rebellato

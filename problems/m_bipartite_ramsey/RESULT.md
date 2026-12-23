@@ -23,7 +23,7 @@ results are not yet reviewed.
 | K_{2,2}, K_{5,5} | 10 | 21 <= BR_10 <= 22 | new bounds (K_{10,21} undecided in 300 s) |
 | K_{3,3}, K_{4,4} | 6 | **86** | new as far as found; elementary (see below) |
 | K_{3,3}, K_{4,4} | 7 | **74** | new as far as found |
-| K_{3,3}, K_{4,4} | 8 | 51 <= BR_8 <= 60 | new bounds |
+| K_{3,3}, K_{4,4} | 8 | 52 <= BR_8 <= 57 | bounds; no earlier source found (51 and 60 from the SAT runs; 52 and 57 from the review of 2026-12-22, recorded in bounds.json) |
 | K_{2,2}, K_{3,3} | 4; 5, 6; 7, 8 | 15; 12; 9 | reproduction (Bi-Chartrand-Zhang 2018) |
 | K_{3,3}, K_{3,3} | 5, 6; 7, 8 | 41; 29 | reproduction (Bi-Chartrand-Zhang 2019) |
 | K_{2,2}, K_{4,4} | 5; 6, 7; 8; 9..13 | 26; 22; 16; 14 | reproduction (Rowshan, DMGT 2024) |
@@ -96,6 +96,29 @@ K_{4,4} each of the 15 row 4-sets is all blue on at most 3 columns, so n <= 2*20
   good: two small records; bad: CNF hash off by one digit, n changed, claim for the wrong pair,
   wrong encoding letter, no LRAT check named, empty list.
 - `python3 -m pytest problems/m_bipartite_ramsey` runs all of the above.
+
+### Bounds for BR_8(K_{3,3}, K_{4,4}), recorded 2026-12-23 by account D
+
+52 <= BR_8(K_{3,3}, K_{4,4}) <= 57. Both ends come from the review of 2026-12-22 below and are now
+in `bounds.json`, checked by `python3 problems/m_bipartite_ramsey/verify_bounds.py` (under 1 s,
+exact arithmetic, runs in CI with the other verify scripts).
+
+- Lower bound: an explicit good colouring of K_{8,51}, found by an integer program in the review
+  (floating point, so only a way of finding it) and checked here over all 56 triples and 70
+  4-sets of rows. Changing any one of its 408 edges creates a monochromatic copy.
+- Upper bound: counting. In a good colouring of K_{8,n} each triple of rows is all red in at
+  most 2 columns and each 4-set of rows all blue in at most 3. Give weight 4/19 to each (column,
+  red triple) pair and 3/19 to each (column, blue 4-set) pair. A column with r red rows weighs
+  (4 C(r,3) + 3 C(8-r,4))/19, which is at least 1 for every r (equal to 1 at r = 3 and r = 4),
+  and the total is at most (4 * 2 * 56 + 3 * 3 * 70)/19 = 1078/19 < 57. So n <= 56.
+- Controls: 2 good (the record; BR_3(K_{2,2}, K_{2,2}) = 7 by the same two arguments), 12 bad
+  (lower bound 53 with the same colouring, upper bound 56 or 58, weights too small, negative
+  weight, one edge flipped, a column dropped, m = 9 claimed, roles of red and blue swapped,
+  empty list, float, truncated file).
+- The earlier bounds 51 and 60 (SAT, uncertified) are superseded. Between 52 and 57 nothing is
+  known here; the integer program's bound n <= 55 is floating point and proves nothing.
+- Written by account D, who also wrote the review below, so this part has had no independent
+  check: it needs a review by a different model.
 
 ## Review
 

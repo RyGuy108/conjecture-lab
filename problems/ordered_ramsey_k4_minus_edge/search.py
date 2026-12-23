@@ -4,6 +4,7 @@ Run from the repo root:
     uv run python problems/ordered_ramsey_k4_minus_edge/search.py solve D14 D14 14
     uv run python problems/ordered_ramsey_k4_minus_edge/search.py cnf D14 D14 15 OUT.cnf
     uv run python problems/ordered_ramsey_k4_minus_edge/search.py cubes D14 15 OUTDIR
+    uv run python problems/ordered_ramsey_k4_minus_edge/search.py cubes D13 D24 15 OUTDIR
     uv run python problems/ordered_ramsey_k4_minus_edge/search.py record OUT.json
 
 D<ab> (1 <= a < b <= 4) is the ordered graph on positions 1 < 2 < 3 < 4 with every edge except
@@ -28,7 +29,8 @@ from pathlib import Path
 
 ORDERINGS = [f"D{a}{b}" for a in range(1, 5) for b in range(a + 1, 5)]
 
-# Split edges (0-based vertices) for the cube-and-conquer proof of R_ord(D14) <= 15.
+# Split edges (0-based vertices) for every cube-and-conquer proof here (R_ord(D14) <= 15 and
+# the five slow off-diagonal pairs).
 SPLIT_D14_15 = [(0, 1), (0, 2), (1, 2), (1, 3), (2, 3), (2, 4)]
 
 
@@ -81,6 +83,16 @@ def solve(h1: str, h2: str, n: int) -> tuple[bool, list[list[int]]]:
 LOWER = [("D12", "D12", 11), ("D13", "D13", 13), ("D14", "D14", 14), ("D23", "D23", 12),
          ("D24", "D24", 13), ("D34", "D34", 11), ("D13", "D14", 14)]
 
+# Off-diagonal values R_ord(H1, H2) for the nine pairs up to reflection (2026-12-23); every
+# other pair of distinct orderings is the mirror image of one of these.
+OFF_DIAGONAL = {("D12", "D13"): 14, ("D12", "D14"): 14, ("D12", "D23"): 13,
+                ("D12", "D24"): 14, ("D12", "D34"): 13, ("D13", "D14"): 15,
+                ("D13", "D23"): 14, ("D13", "D24"): 15, ("D14", "D23"): 14}
+MIRROR = {"D12": "D34", "D34": "D12", "D13": "D24", "D24": "D13", "D14": "D14", "D23": "D23"}
+LOWER += [(h1, h2, v - 1) for (h1, h2), v in OFF_DIAGONAL.items() if (h1, h2) != ("D13", "D14")]
+LOWER += [(MIRROR[h1], MIRROR[h2], v - 1) for (h1, h2), v in OFF_DIAGONAL.items()
+          if {MIRROR[h1], MIRROR[h2]} != {h1, h2}]
+
 
 def record(path: Path) -> None:
     entries = []
@@ -102,10 +114,12 @@ def main(argv: list[str]) -> int:
     elif cmd == "cnf":
         Path(argv[4]).write_text(dimacs(argv[1], argv[2], int(argv[3])))
     elif cmd == "cubes":
-        h, n, out = argv[1], int(argv[2]), Path(argv[3])
+        # cubes H N OUTDIR (diagonal) or cubes H1 H2 N OUTDIR
+        h1, h2 = argv[1], (argv[2] if len(argv) == 5 else argv[1])
+        n, out = int(argv[-2]), Path(argv[-1])
         out.mkdir(parents=True, exist_ok=True)
         for m in range(2 ** len(SPLIT_D14_15)):
-            (out / f"c{m:04d}.cnf").write_text(dimacs(h, h, n, cube_units(m, n)))
+            (out / f"c{m:04d}.cnf").write_text(dimacs(h1, h2, n, cube_units(m, n)))
     elif cmd == "record":
         record(Path(argv[1]))
     else:

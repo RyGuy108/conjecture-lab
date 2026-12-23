@@ -4,6 +4,10 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**What is new:** the computer-assisted existence proofs, not the point counts. Gräf's numerical symmetric designs have exactly 1620, 1740 and 1860 points at t = 56, 58 and 60; Womersley's numerical antipodal designs have 1656 points at t = 57, fewer than ours. The
+smallest proved sizes found before are (t+1)^2 = 3249, 3364, 3481 and 3721 (literature recheck 2026-12-22,
+STATEMENT.md).
+
 Spherical t-designs on S^2 exist with 1620, 1680, 1740 and 1860 points for t = 56, 57, 58
 and 60, each k generic orbits of the chiral tetrahedral group T (k = 135, 140, 145, 155).
 The smallest proved sizes found before are (t+1)^2 = 3249, 3364, 3481, 3721. t = 57 is an

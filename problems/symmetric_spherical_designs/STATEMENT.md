@@ -70,10 +70,34 @@ vertices, N = 60k + 12. The icosahedral cases use exact arithmetic in Q(sqrt 5).
     t = 8..18; its t = 20 search (1,203 random starts) found no design.
 - **What is known:** at the sizes in the table only numerical designs were known (Gräf;
   Hardin-Sloane up to t = 21; Womersley); the smallest proved sizes are in the last row.
-- **Verdict:** open at these sizes as far as these searches found. This problem adds proofs
-  for every size in the table (new, if nothing was missed). Not
-  checked: journals not indexed by alphaXiv or the web search, and Gräf's own papers for any
-  verification remark. Nothing here shows the sizes are minimal.
+- **Recheck 2026-12-22 (Ryan's request: compare with Womersley's designs and the
+  computer-assisted existence proofs, search zbMATH and MathSciNet):**
+  - zbMATH Open, three searches in a signed-out browser: `"spherical *-design*" & (interval |
+    verification | "existence proof*" | certified | rigorous | Krawczyk)` (22 documents),
+    titles with "spherical *-design*" and a symmetry, group, existence or two-sphere word
+    (20), and all titles with "spherical *-design*" from 2024 to 2027 (30). No proof of a
+    design on S^2 below (t+1)^2 points at these degrees (t <= 44, where the
+    smallest proved sizes are the last row of the table).
+  - MathSciNet: only the free MR Lookup (title words; at most the three newest matches per
+    query): "computational existence proofs spherical", "verification spherical designs",
+    "existence spherical t-designs", "interval spherical designs", author Gräf with "sphere".
+    Found Chen-Frommer-Lang (MR2754852), X. Chen 2009 (MR2589478), Gräf's numerical papers,
+    nothing newer on proofs. Full MathSciNet needs a subscription and was not searched.
+  - Chen, Frommer, Lang, "Computational existence proofs for spherical t-designs", Numer.
+    Math. 117 (2011) 289-305 (MR2754852; as described in the survey and in Xu-Xu, not opened): interval proofs with
+    N = (t+1)^2 for t <= 100; later work (cited in the survey) up to t = 160.
+  - Xu, Xu, arXiv:2612.32057 (19 Dec 2026), read: existence for every N >= c t^2 with
+    c > 4/(pi sqrt 3) ~ 0.7351, only for t >= T_0(c), T_0 not given; does not cover these
+    t and N.
+  - Womersley, arXiv:1709.01624 (2018), read 2026-12-18: numerical designs with
+    N = ceil((t+1)^2/2) + 1 for all t <= 180 and antipodal designs with
+    N = 2 ceil((t^2 + t + 4)/4) for odd t up to 325; computational, not proofs.
+  - Gräf, table of numerical spherical designs on S^2 (TU Chemnitz), read 2026-12-18: even
+    t only above 42, labelled with their symmetry group; not proofs.
+- **Verdict:** the point counts are not new: they are Gräf's numerical sizes. What is new, as
+  far as these searches found, is the existence proof at these sizes, 2 to 6 points below the
+  smallest proved before (last row of the table, which are also Womersley's numerical sizes).
+  Nothing about minimality.
 
 ## Target screen
 
