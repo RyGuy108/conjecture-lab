@@ -161,6 +161,9 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-22, D, sun_primitive_root_cycles: proof review done without taking A's claim. PROOF.md
+  Parts A to E hold (date, count and rounding corrections only); a separate checker is in
+  `docs/review-d/`. Status stays partial: no frozen statement, and the result is not new.
 - 2026-12-22, D, turan_four_uniform_small: released. The five k = 7 bounds (107 to 285) follow
   from Linek's 2007 lemma on the evenly doubled SQS(10) by deleting points; the record now says
   so. They are not stated as Turan bounds in any source found.
