@@ -1,5 +1,5 @@
 """`conjecture-lab` command line: new, session, freeze, status, check, claims, claim, release,
-review-prep, novelty-fresh, audit-lean, audit-controls, check-proofs, proofs-manifest,
+review-prep, novelty-fresh, paper-data, time-checks, audit-lean, audit-controls, check-proofs, proofs-manifest,
 checker-pin."""
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from conjecture_lab import claims, collab, controls, manifest, proofs, records, review, scaffold
+from conjecture_lab import claims, collab, controls, manifest, paper, proofs, records, review, scaffold
 
 
 def _report(errors: list[str], ok_message: str) -> int:
@@ -116,6 +116,7 @@ def cmd_check(root: Path, args: argparse.Namespace) -> int:
         errors.extend(verified.get(problem.slug, []))
     errors.extend(records.check_receipts(root, problems))
     errors.extend(records.check_readme(root, problems))
+    errors.extend(paper.check(root, problems))
     errors.extend(collab.check_board(root, problems))
     settled = sum(p.settled for p in problems)
     if pending := [p for p in problems if p.claims]:
@@ -203,6 +204,26 @@ def cmd_novelty_fresh(root: Path, args: argparse.Namespace) -> int:
     # without a claim file nothing says what is claimed new, so a named problem cannot pass
     lines += [f"{p.slug}: no {claims.CLAIMS}" for p in chosen if args.slugs and claims.load(p) is None]
     return _report(lines, f"every novelty search is at most {args.days} days old")
+
+
+def cmd_paper_data(root: Path, args: argparse.Namespace) -> int:
+    try:
+        changed = paper.write(root, _load(root))
+    except (claims.ClaimsError, paper.RunsError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(f"updated {paper.STYLE}" if changed else f"{paper.STYLE} is up to date")
+    return 0
+
+
+def cmd_time_checks(root: Path, args: argparse.Namespace) -> int:
+    chosen = [p for p in _load(root) if p.slug in args.slugs]
+    if unknown := sorted(set(args.slugs) - {p.slug for p in chosen}):
+        print(f"error: no such problem: {', '.join(unknown)}", file=sys.stderr)
+        return 1
+    errors = paper.time_checks(root, chosen, lambda script: records._run(root, script))
+    paper.write(root, _load(root))
+    return _report(errors, f"wrote {paper.RUNS} and {paper.STYLE}")
 
 
 def cmd_audit_lean(root: Path, args: argparse.Namespace) -> int:
@@ -420,6 +441,17 @@ def main(argv: list[str] | None = None) -> int:
     fresh.add_argument("slugs", nargs="*", metavar="slug", help="default: every problem with a claim file")
     fresh.add_argument("--days", type=int, default=7, help="oldest search allowed (default: 7)")
     fresh.set_defaults(func=cmd_novelty_fresh)
+
+    paper_data = sub.add_parser(
+        "paper-data", help=f"write {paper.STYLE}: every claim as LaTeX macros, for the papers"
+    )
+    paper_data.set_defaults(func=cmd_paper_data)
+
+    timed = sub.add_parser(
+        "time-checks", help=f"time the verify scripts of these problems for the papers ({paper.RUNS})"
+    )
+    timed.add_argument("slugs", nargs="+", metavar="slug")
+    timed.set_defaults(func=cmd_time_checks)
 
     for name, func, text in (
         ("audit-lean", cmd_audit_lean, "axioms and claimed statements of every module (after lake build)"),

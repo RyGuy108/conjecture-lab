@@ -501,11 +501,11 @@ def mismatch_controls(problem: Problem, pinned: Pinned) -> dict[str, list[tuple[
         folder = problem.path / CONTROLS_DIR / Path(script).stem / BAD_CONTROLS
         controls: list[tuple[Path, list[tuple[frozenset[str], str]]]] = []
         for control in sorted(folder.glob("*")) if records else ():
-            if control.suffix.lower() not in RECORD_SUFFIXES or not control.is_file():
+            if record_type(control) not in RECORD_SUFFIXES or not control.is_file():
                 continue
             try:
                 documents = _documents(control)
-            except (json.JSONDecodeError, UnicodeDecodeError, OSError):
+            except (ValueError, OSError):
                 continue
             controls.append(
                 (control, [e for doc in documents for e in cnf_entries(doc, problem.non_cnf_hash_keys)])

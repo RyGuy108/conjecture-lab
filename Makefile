@@ -1,6 +1,6 @@
 # Run from the repo root. `make check` runs everything CI runs.
 
-.PHONY: setup build controls test records proofs audit check new freeze status
+.PHONY: setup build controls test records proofs audit check new freeze status paper-data
 
 setup: ## Python environment and Mathlib build cache
 	uv sync
@@ -34,6 +34,9 @@ new: ## make new SLUG=my_problem TITLE="..." [LEAN=1]
 
 freeze: ## make freeze SLUG=my_problem: pin the challenge's SHA-256 in status.toml
 	uv run conjecture-lab freeze $(SLUG)
+
+paper-data: ## papers/claims.sty: the claims as LaTeX macros, for the papers
+	uv run conjecture-lab paper-data
 
 status: ## regenerate the README status table from status.toml
 	uv run conjecture-lab status --write
