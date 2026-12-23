@@ -19,13 +19,16 @@ adds:
    (7,4), (5,5), (5,4), (5,3), (5,2). The last five were added on 2026-12-23 (account B).
    Every permutation of a given cycle type is conjugate to the one encoded, and relabelling
    keeps a colouring K_{2,2,2}-free, so each case covers all permutations of that type. If a
-   colouring has an automorphism whose order has a prime factor p >= 11, a power of it has
+   colouring has an automorphism whose order has a prime factor p >= 7, a power of it has
    order p and one of the types above (for p >= 17 only k = 1 fits in 30 points, and for
    p = 7 the types 7^1 to 7^4 are all of them), so:
    **every K_{2,2,2}-free colouring of K_30, if one exists, has an automorphism group whose
-   order has no prime factor >= 7.** For p = 5 the types 5^2 1^20 to 5^5 1^5 are settled;
-   5^1 1^25 and 5^6 are not, so an automorphism of order 5 is not yet ruled out. Also **the Paley colouring of K_29 has no one-vertex
-   extension** to a K_{2,2,2}-free colouring of K_30.
+   order has no prime factor >= 7.** This says nothing about orders whose prime factors are
+   all 2, 3 or 5, such as 8, 9, 10, 12 or 15; those were not screened directly. For p = 5 the
+   types 5^2 1^20 to 5^5 1^5 are settled; 5^1 1^25 and 5^6 are not, so an automorphism of
+   order 5 is not yet ruled out (for example, the square of a 10^3 permutation has type
+   5^6). Also **the Paley colouring of K_29 has no one-vertex extension** to a
+   K_{2,2,2}-free colouring of K_30.
 3. **Computational evidence only (no certificate):** exhaustive circulant screens with
    `c/oct.c circ n`: no K_{2,2,2}-free circulant colouring of K_n for n = 26, 27, 28, 30, 31;
    exactly two for n = 29.
