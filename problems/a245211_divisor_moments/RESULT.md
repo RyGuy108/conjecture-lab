@@ -83,7 +83,89 @@ routine. The general conjecture stays open.
 
 ## Review
 
-None yet.
+### Review by account D, 2026-12-23
+
+Reviewer: account D, model `claude-fable-5-2`. Commit reviewed: 78ab5cb43e4c464701bc0bb4132a22dbff047638
+(this folder is the same on main at c75a3d3). Written by another account; the author's model is not
+recorded in this folder. No receipt: the status stays `partial`.
+
+Who did what. A helper session of the same model re-ran the repository's checks, wrote the separate
+checker in `docs/review-d/` and drafted findings. The lead reviewer re-derived every lemma below by
+hand, ran short programs of their own (not in the repository), fed the verify script near misses of
+their own, opened the sources marked "read by the reviewer", and decided the verdict. Runs are marked
+"helper" or "reviewer".
+
+**Verdict: HOLDS WITH CORRECTIONS.** Lemma 1, Lemma 2, the enumeration and the range hold. The
+corrections are to the prior-art wording (the A245211 part is not new) and to the check of the recorded
+C runs.
+
+Re-derived (reviewer). With F(n) = sum of d tau(d) over d | n, F is multiplicative, a(n) = n iff
+F(n) = n(T + 1), T = tau(n), iff the product of h(p, e) = F(p^e)/((e+1)p^e) over p^e || n is 1 + 1/T.
+h(p, e) >= 1 + e/((e+1)p), with equality iff e = 1, and h(p, e) < 1 + (e/(e+1))/(p-1) < p/(p-1).
+- Lemma 1. Prime powers: F(p^e) = 1 mod p but n(T+1) = 0 mod p. With two or more primes every factor
+  is below 1 + 1/T, so p > eT/(e+1) = e tau(n/p^e); tau(n/p^e) >= 2 gives p > 2, and 3 | n forces
+  n = 3q with 7(2q+1) = 15q, q = 7. Correct. The inequality holds for 21 as well.
+- Lemma 2. p^a | F(q^b), q^b | F(p^a), uv = T + 1. b > a contradicts p > a(b+1). For b = 1:
+  u = p^a - 2F(p^(a-1)) divides 2a + 3; a = 1 gives (3, 7), a = 2 has no integer root (discriminants 28
+  and 52), a >= 3 gives u > p^(a-1)/a > 2a + 3. Correct.
+- The enumeration tree: the last prime is forced (one candidate, tested exactly) and the earlier
+  primes run over a finite initial segment because the upper product decreases to 1. Read, not
+  re-implemented by the reviewer. A composite that passes Miller-Rabin only adds branches; the final
+  list is filtered again.
+
+Runs.
+- Helper: `verify.py` exit 0; controls 1 good accepted, 8 bad rejected; pytest 6 passed; the
+  repository's C sieve re-run with the recorded checksums.
+- Helper, separate code: `docs/review-d/a245211_divisor_moments_check.py` exit 0 (OEIS data from the
+  definition; n <= 10^6 by a smallest-prime-factor table; omega = 2, tau <= 1000 by divisibility:
+  819,215 cases, one candidate {3, 7}; tau <= 31 by its own tree: 19 integer closures, 18 with a
+  composite last factor, as this file says). `docs/review-d/a245211_divisor_moments_sieve.c` (strips
+  primes from a cofactor, a different method): runs 1..10^9 and 10^9+1..10^10 give the hit lists and
+  the checksums 4424203678850846755 and 186771226226546035 of `c_sieve_runs`.
+- Reviewer, own program: n <= 300000 by plain divisor sums: a(n) = n only at 21; no n with
+  b(n) = sigma(n) except powers of 2; no b(n) = 0. Lemma 1 as a contrapositive: 196,716 numbers with
+  two or more primes and some p <= e tau(n/p^e), a(n) > n at every one. The two equations of Lemma 2
+  (b = 1) for all primes p < 3000 and a <= 30: solutions (p, a, q) = (3, 1, 7) and (7, 1, 3) only.
+
+Near misses (reviewer). On the reviewed commit `verify.py` **accepted** (exit 0) a record whose second
+C run has checksum 0, and a record whose second C run lists a fixed point 5000000021. The helper found
+the same with three other files. Cause: `c_sieve_runs` was checked for format and contiguity only.
+Changed in this review: `verify.py` now fails when a recorded run lists any hit other than 21, with
+two bad controls (`c_run_lists_fixed_point.json`, `c_run_lists_zero.json`). After the change: record
+exit 0, 1 good accepted, 10 bad rejected, pytest 6 passed. The checksums of the C runs are still not
+recomputed in CI (10^10 is out of reach there); a record with a wrong checksum and no hit passes.
+
+Prior art (pages fetched by the reviewer on 2026-12-23 unless marked).
+- GitHub umaia1234/agentic-conjectures, `problems/oeis-a245211/README.md`, first commit 2026-08-11:
+  "All integers n <= 10^9 ... an exact computation over the finite range", and "any counterexample
+  n != 21 is coprime to 2310". So the old claim's "prior ranges 10^4" was wrong for A245211.
+- M. A. Sugui, Zenodo 10.5281/zenodo.24437886, v1.1.0, 2026-11-22 (metadata read by the reviewer; PDF
+  and Lean text read by the helper, not built): Lean proof that 21 is the only fixed point with
+  Omega(n) <= 6. Unrefereed.
+- formal-conjectures issue #8382, opened 2026-11-27: "For every positive integer with a prime divisor
+  at most 199, the fixed-point equation holds exactly at 21 ... 89,439 exponent patterns".
+  Computer-assisted, not formal, programs not run here.
+- GitHub blakestone-x/math, first commit 2026-11-27: 21 is the only fixed point with at most two (and,
+  later text, three) distinct primes, all exponents; for A245212, "= sigma iff power of 2" for every n
+  with odd part at most 10^8. README only; proofs not read.
+- Z. Liu, Zenodo 10.5281/zenodo.22882458 (helper): p^a q and squarefree cases.
+- If Sugui's and #8382's results are right, any other fixed point has at least 7 prime factors, all
+  >= 211, so it exceeds 211^7 > 10^16. Both lemmas of this record are contained in these sources.
+- For A245212 = 0 nothing beyond the OEIS comment (10^7) was found; for A245212 = sigma the full
+  range 10^10 was not found elsewhere.
+- Not searched: MathSciNet, zbMATH, Google Scholar.
+
+Claim changed: the prior-range sentence, as above. STATEMENT.md's first "Verdict" sentence (a lemma
+"would be new as far as these searches show") is superseded by its own later paragraph and by this.
+
+Least sure: the tree enumeration (read and reproduced by the helper's tree, not rebuilt by the
+reviewer), and the range 10^6 < n <= 10^10 (two sieves, both written by Claude models).
+
+What could become `proved`: nothing as it stands (a bounded range and special cases of open
+conjectures, no frozen statement). Lemma 2 or "tau(n) <= 31 implies n = 21" could be a problem of its
+own with a Lean statement; missing: the challenge file and a Lean proof or certificate format.
+Needs a review by a different model: the two programs in `docs/review-d/`, the `verify.py` change and
+its two controls, the reworded claim.
 
 ## Dead ends
 

@@ -1,0 +1,1 @@
+{"exact": [{"h": 3, "k": 2, "value": 7, "partition": [[1, 4, 5], [2, 3, 6]]}], "lower_bounds": [{"h": 4, "k": 3, "greater_than": 5, "partition": [[1, 2, 5], [3], [4]]}]}

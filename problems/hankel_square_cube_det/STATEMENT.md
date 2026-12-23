@@ -43,6 +43,19 @@ S_n x = 0 (resp. C_n x = 0), checked exactly. This does not settle either conjec
 - **What is known:** exact a(n) for n <= 400 (OEIS b-file): zero only at the nine listed n <= 21. For cubes no checked range is published; an unreviewed comment (open-math-agents) implies b(n) != 0 for 176 < n <= 350000 if its audit is correct. Unreviewed AI preprints claim nonvanishing infinitely often (bounded-ratio intervals) for squares. Both conjectures are open.
 - **Verdict:** open. A certified finite range beyond n = 400 for squares would extend the published b-file; for cubes it would be the first published, checkable range (it reproduces, at smaller scale, an unreviewed claim). The exact zero sets are a reproduction (squares) / new record (cubes).
 
+### Recheck by account D, 2026-12-23
+
+Sources opened: OEIS A228624 and its b-file (helper, 2026-12-22); lefttosolve2/open-math-agents,
+`reductions/OeisA228624.conjecture_2.R1.lean`, commits of 2026-11-28 (reviewer; the comment "Exact
+computations tested H1 through 2000000 and audited all 5788408 eligible pairs through order 350000.
+No pair failed."; the reproduction branch it names does not exist); Yi Yu, Zenodo
+doi:10.5281/zenodo.24699977, 24706845 and 24802181 (helper, metadata and two TeX sources; no computed
+range). Not opened: Massey 1969; Ma-Jonckheere 1989. Not searched: MathSciNet, zbMATH, Google Scholar.
+
+What is known now: squares, nothing public beyond n = 400; cubes, a larger range (350,000) asserted
+in a public comment with no data. Verdict: open; this record's cube range is the first found with a
+public check that can be re-run, not the first asserted.
+
 ## Target screen
 
 - **Why this target:** a named open conjecture (Sun) with a cheap exact certificate per n (one prime); finite case only.
