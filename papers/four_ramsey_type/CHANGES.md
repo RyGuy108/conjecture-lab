@@ -25,6 +25,10 @@ numbers are those of the new version. Entry ids are those of the fix list of 22 
 
 ## Title, date and claims of novelty
 
+- The statement on tools is now "Use of AI and computational resources". It says that AI agents wrote and ran the code and
+  corrected the text, and that no independent novelty review has passed yet. "Arranged independent novelty checks" is
+  removed.
+- The two other papers of the project are cited with the titles of their corrected versions.
 - Title: "New bounds for ..." is now "Bounds for ...". The date line adds "corrected 23 December 2026".
 - "Improved", "new", "first" and "previously" are removed as claims. Section 1 says once that no earlier source was
   found, with the dates of the searches and what was not searched or not opened.
@@ -41,7 +45,7 @@ numbers are those of the new version. Entry ids are those of the fix list of 22 
 - **A-04, A-12** (Sections 2.4, 2.5, 3 to 7, Data availability): said that checkers and witnesses were in ancillary
   files. Those files were never public. The paper now points to files in the repository, and the counts and
   times of the ancillary checkers are gone.
-- Cited commit: was efb611de, now c140f8e6. Control counts: were 12 good and 53 bad, now 14 good and 56 bad.
+- Cited commit: was efb611de; the new one is printed under Data availability. Control counts: were 12 good and 53 bad, now 14 good and 56 bad.
 - **A-15** (Table 2, Sections 2.1, 2.3 and 6.5): times not recorded in the repository (143, 9.9, 5.3 and 93 seconds)
   are replaced by the recorded ones (120, 5.7, 4.4 and 79 seconds). Check times were measured again on 23 December
   2026. "Labelled support pattern" is defined. The text says which scripts are not archived.

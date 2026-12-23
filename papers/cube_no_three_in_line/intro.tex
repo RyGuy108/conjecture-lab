@@ -1,0 +1,151 @@
+
+\begin{abstract}
+Let $a(n)$ be the largest number of points of the grid $\{0,\dots,n-1\}^3$ with no three on a line. We
+report sets of $\cubetwelve$ and $\cubethirteen$ points for $n=12$ and $n=13$, so
+$a(12)\ge\cubetwelve$ and $a(13)\ge\cubethirteen$; the largest earlier bounds we found are $164$, by
+inclusion from $n=11$, and $169=13^2$, from a quadric. The sets were found by a tabu search over
+unions of orbits of a group of order $12$. They are printed in full, and short programs check them in
+exact integer arithmetic. The search programs and checkers are in a public
+repository~\cite{conjlab}. An earlier version of this paper also gave lower bounds for halving lines; a
+closing remark says why these are not results of ours, and credits the point set of
+R.~Chappell~\cite{chappell2026rcn} that gives larger ones.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The no-three-in-line problem asks for the largest set of points of the $n\times n$ grid with no
+three on a line. It goes back to a chessboard puzzle of Dudeney~\cite{dudeney1917}. Each row
+holds at most two points, so the answer is at most $2n$, and this bound is attained for
+$2\le n\le 60$~\cite{prellberg2026cpsat}; for large $n$ a heuristic going back to Guy and
+Kelly~\cite{guykelly1968} suggests that only about $1.81\,n$ points fit
+(see~\cite{prellberg2026cpsat}). P\'or and
+Wood~\cite{porwood2007} asked the same question in the cube $\{0,\dots,n-1\}^3$, motivated by
+three-dimensional grid drawings of complete graphs, and proved that the answer $a(n)$ is
+$\Theta(n^2)$; the constant is not known. Kudriashov~\cite{kudriashov2026cube} determined
+$a(n)$ for $n\le 6$ and gave lower bounds for $7\le n\le 11$. The values are tracked in OEIS
+A399138~\cite{oeisA399138}. The best earlier bounds we found for the next two sizes are
+$164$ for $n=12$, by inclusion from $n=11$, and $169=13^2$ for $n=13$, from a quadric construction
+that works for every prime. This paper gives sets of $\cubetwelve$ and $\cubethirteen$ points
+(Table~\ref{tab:summary}).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llll}
+\hline
+Quantity & Earlier & Source of the earlier bound & Here\\
+\hline
+$a(12)$ & $\ge 164$ & $a(12)\ge a(11)\ge 164$~\cite{kudriashov2026cube} & $\ge\cubetwelve$\\
+$a(13)$ & $\ge 169$ & quadric, $a(p)\ge p^2$~\cite{porwood2007,kudriashov2026cube} & $\ge\cubethirteen$\\
+\hline
+\end{tabular}
+\caption{Summary. ``Earlier'' is the best bound we found stated before this work.}
+\label{tab:summary}
+\end{table}
+
+\subsection*{Search and certificates}
+A lower bound needs one point set, and recent progress has come from searches
+that exploit structure. The $2n$-point planar configurations for $2\le n\le 60$ were found by
+constraint programming under a rotational symmetry~\cite{prellberg2026cpsat}. Kudriashov runs
+CP-SAT over the orbits of the cells under each conjugacy class of subgroups of the symmetry
+group of the cube, and finds that the best group is neither the smallest nor the
+largest~\cite{kudriashov2026cube}.
+
+Upper bounds need more. Kudriashov proves the exact values $a(n)$, $n\le 6$, by SAT, with DRAT
+certificates for the instances decided in one call; for $n=6$ the instances that were split carry no
+stored certificates~\cite[Sec.~3.6]{kudriashov2026cube}. A preprint of 18 December 2026 obtains upper
+bounds for $9\le n\le 11$ by enumerating planar layers, formalised in Lean~\cite{usta2026cube}.
+A lower bound, in contrast, is
+certified by the set itself, and checking it is a finite computation in integers: a cross
+product for each triple of points.
+Kudriashov states the rule we follow for such witnesses: each is checked by a second program that
+shares no code with the search, after that program has been shown to reject a deliberately
+corrupted witness~\cite{kudriashov2026cube}.
+
+\subsection*{Novelty}
+We found no earlier source for the two bounds (searches of 12, 13, 21, 22 and 23 December 2026;
+Section~\ref{sec:methods-lit}). This describes our searches; it is not a claim of priority, and no
+independent novelty review of the bounds has passed yet. We did
+not search MathSciNet, zbMATH or Google Scholar. In the last recheck we did not open the older papers
+\cite{dudeney1917,guykelly1968,hall1975},
+which are cited for background, after the later sources named in the text.
+
+The earlier bounds for $n=12$ and $n=13$ are an inclusion and a general
+construction, not the result of a search at these sizes. So the size of the difference says little
+about difficulty, and our sets come from a search restricted to sets with a fixed symmetry.
+
+\subsection*{Organization}
+Section~\ref{sec:methods} describes the search method and the checkers.
+Section~\ref{sec:cube3} gives the background of the problem, the previous bounds, the two sets and their
+structure, how they were found and how they are checked. Section~\ref{sec:open} states what remains open,
+and Section~\ref{sec:halving} is the remark on halving lines. Two other papers come from the same
+project: \emph{Bounds for four Ramsey-type problems, with checkable certificates} and \emph{Explicit
+universal cycles and short superstrings for $k$-subsets}.
+
+\section{Methods and verification}\label{sec:methods}
+
+\subsection{Searching for witnesses}\label{sec:methods-search}
+The sets were found by tabu search over unions of orbits of a symmetry group of the cube: a
+configuration is changed by one orbit at a time so as to improve a score. The score is
+$E=3\sum_L\max(0,\mathrm{cnt}(L)-2)-2|S|$, where $\mathrm{cnt}(L)$ is the number of chosen points on the
+grid line $L$ (Section~\ref{sec:cube3}); a set with no line holding three chosen points is a witness.
+The program keeps $\mathrm{cnt}(L)$ for every grid line and, for every orbit, the change
+in the score that adding or removing it would cause, so the best move is read off
+without recounting. The recorded sets for $n=12$ and $n=13$ were reached after $1.9$ and $127.5$ seconds.
+
+Imposing a symmetry shrinks the search space. Such a restriction gives lower
+bounds only; a failed restricted search says nothing about sets outside the restricted
+class~\cite{kudriashov2026cube}. Whether $\cubetwelve$ is the size of the largest set in the
+$12^3$ grid that is invariant under the group $H$ of Section~\ref{sec:cube-bounds} is open
+(Problem~\ref{prob:cube}).
+
+The searches used one core each of a shared $4$-core Linux cloud machine. The search programs
+are in C (compiled with
+\texttt{gcc -O2}) and Python $3.13$, and times are wall-clock. Runs that stop on a time limit
+are not reproducible step for step, so for those the recorded witness is the certificate.
+
+\subsection{Checkers}\label{sec:methods-check}
+The bounds have two checkers, and neither uses any search code.
+\begin{enumerate}
+  \item In the repository~\cite{conjlab}, the problem folder has a script \path{verify.py}
+        that reads the recorded witnesses from \path{result.json} and tests every
+        triple of points with the integer cross product. The repository's rules forbid floating point in
+        such scripts: no float
+        literals, no \texttt{float}, no \texttt{/}, no \texttt{numpy}; only integers,
+        \texttt{Fraction}, \texttt{//} and \texttt{math.isqrt}.
+  \item The script \path{docs/review-d/cube_no_three_in_line_check.py} was
+        written separately for a review on 22 December 2026. It uses only the Python standard
+        library and integer arithmetic, and a different method: it gives each pair of points the name of
+        the line through it and looks for a name that occurs twice.
+\end{enumerate}
+The repository's continuous integration (CI) runs \path{verify.py} on
+\path{result.json} and on its controls for every pull request; this takes \cubetime{} on an
+\cubemachine{} for all nineteen recorded sets together.
+We ran the second script by hand on 23 December 2026, and it accepts. The printed point tables were
+generated from the recorded witnesses by
+a script, and the counts in the text were printed by programs from the witnesses.
+
+\subsection{Negative controls}\label{sec:methods-controls}
+A check that cannot fail confirms nothing~\cite{kudriashov2026cube}. The repository checker
+takes an optional input file, must accept every file in its folder
+\path{controls/verify/good/} and must reject every file in \path{controls/verify/bad/}. The
+bad controls are near misses that a faulty check might accept: one point moved onto a line
+through two others, a repeated point, a coordinate out of range, a non-integer coordinate, a
+wrong claimed size. At the cited commit there are $2$ good and $6$ bad controls. % numbers.py: C2
+
+The search has controls too: the same program was run on cases with known answers. It
+reproduces $a(5)=40$, $a(6)=64$ and the lower bounds of~\cite{kudriashov2026cube} for
+$8\le n\le 11$ (at $n=9$ this is $116$, one below the $117$ of~\cite{usta2026cube}). These runs also
+show where the method falls short: it finds only $73$ points for $n=7$, below the known $74$.
+
+\subsection{Literature checks}\label{sec:methods-lit}
+We searched arXiv, Zenodo, OEIS, GitHub and the papers citing the main sources, on several dates,
+the last on 23 December 2026. The previous bounds in
+Table~\ref{tab:summary} are the best we found; some come from preprints,
+and Section~\ref{sec:cube3} says which. The searches were made by AI agents under the author's direction.
+A review on 22 December 2026, by AI agents that had not done the work, re-checked
+the bounds; its notes are in the file \path{RESULT.md} of the problem folder. The bounds have not passed
+the separate novelty review that the repository requires before a result may be called new
+(\path{METHOD.md}, Section~10). That review needs a person, or an AI model that is not a Claude model.
