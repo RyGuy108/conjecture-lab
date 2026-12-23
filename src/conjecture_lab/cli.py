@@ -217,6 +217,7 @@ def cmd_check_proofs(root: Path, args: argparse.Namespace) -> int:
         cache=Path(args.cache).resolve() if args.cache else None,
         checker=args.checker,
         timeout=args.timeout,
+        check_jobs=args.jobs,
         # flushed: a CI log shows each proof as it is checked, and keeps them if the job is cut off
         out=lambda line: print(line, flush=True),
     )
@@ -417,6 +418,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     check_proofs.add_argument(
         "--timeout", type=int, default=3 * 3600, help="seconds allowed per proof (default: 10800)"
+    )
+    check_proofs.add_argument(
+        "--jobs", type=int, default=1,
+        help="proofs checked at a time (default: 1); each checker may use 4 GiB of memory",
     )
     check_proofs.add_argument(
         "--list-problems", action="store_true",

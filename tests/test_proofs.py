@@ -832,6 +832,39 @@ def test_a_downloaded_file_that_is_not_the_asset_fails(tmp_path: Path) -> None:
         assert message in report.errors[0] and H2[:16] in report.errors[0]
 
 
+def test_checks_run_side_by_side_keep_their_own_files_verdicts_and_order(tmp_path: Path) -> None:
+    root, stage = mismatched(tmp_path)
+    seen = tmp_path / "seen"
+    seen.mkdir()
+    # Rejects one of the two proofs, and only after both checkers have started, so a shared
+    # scratch file would be overwritten; it gives up waiting (and rejects) after 20 s.
+    checker = nt.stub_checker(
+        tmp_path,
+        "import hashlib, pathlib, sys, time\n"
+        "cnf = pathlib.Path(sys.argv[-2])\n"
+        f"seen = pathlib.Path({str(seen)!r})\n"
+        "text = cnf.read_bytes()\n"
+        "if len(text) > 30:\n"
+        "    (seen / hashlib.sha256(text).hexdigest()).touch()\n"
+        "    until = time.monotonic() + 20\n"
+        "    while len(list(seen.iterdir())) < 2 and time.monotonic() < until:\n"
+        "        time.sleep(0.01)\n"
+        "    if len(list(seen.iterdir())) < 2:\n"
+        "        sys.exit('the checks did not run side by side')\n"
+        "    assert cnf.read_bytes() == text\n"
+        f"    if hashlib.sha256(text).hexdigest() == {H2!r}:\n"
+        "        sys.exit('no')\n"
+        "elif text == b'p cnf 1 1\\n1 0\\n':\n"
+        "    sys.exit('satisfiable')\n"
+        "print('s VERIFIED UNSAT')\n",
+    )
+    lines: list[str] = []
+    report = proofs.run_check(root, assets_dir=stage, checker=checker, check_jobs=2, out=lines.append)
+    assert not report.ok and report.selected == 2 and report.verified == 1
+    assert len(report.errors) == 1 and H2[:16] in report.errors[0] and "did not verify" in report.errors[0]
+    assert [e.tag in line for e, line in zip(proofs.load_manifest(root).entries, lines, strict=True)] == [True, True]
+
+
 def test_nothing_selected_is_a_failure_not_a_pass(tmp_path: Path) -> None:
     root, stage, checker = published(tmp_path)
     for kwargs, scope in (({"problem": "no_such_problem"}, "problem no_such_problem"), ({"tier": "scheduled"}, "tier scheduled")):

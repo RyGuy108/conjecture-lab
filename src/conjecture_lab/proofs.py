@@ -1570,6 +1570,7 @@ def run_check(
     fetch: Callable[[str, Path], None] = download,
     probe: Callable[[str], int] = remote_size,
     fetch_jobs: int = 8,
+    check_jobs: int = 1,
     out: Callable[[str], None] = print,
 ) -> Report:
     """Check every selected stored proof. An entry counts as verified only after its assets
@@ -1580,7 +1581,11 @@ def run_check(
     the selection grows by every entry added or changed since then, whatever its tier, and
     each entry still not selected has both assets confirmed: there, with the recorded size
     (a file in `assets_dir`, or the size `probe(url)` returns). An asset that is not there
-    is an error, so an entry is never passed over unseen."""
+    is an error, so an entry is never passed over unseen.
+
+    `check_jobs` proofs are checked at a time, each unpacked in its own folder; results are
+    reported in manifest order. Each checker process may use its full heap (4 GiB unless the
+    entry says otherwise), so the caller picks a number that fits the machine."""
     report = Report()
     try:
         manifest = load_manifest(root)
@@ -1702,20 +1707,24 @@ def run_check(
                     report.errors.append(f"{entry.tag}: {wrong}")
                     out(f"MISSING   {entry.tag}  {wrong}")
 
-        for entry in chosen:
+        def verdict(entry: Entry) -> tuple[str | None, float]:
             cnf_asset, lrat_asset = located[entry.tag, entry.cnf_asset], located[entry.tag, entry.lrat_asset]
             started = time.monotonic()
             problem_found = next((p for p in (cnf_asset, lrat_asset) if isinstance(p, str)), None)
             if problem_found is None:
                 assert isinstance(cnf_asset, Path) and isinstance(lrat_asset, Path)
-                problem_found = check_entry(
-                    entry, cnf_asset, lrat_asset, checker_path, zstd_path, workdir, timeout
-                )
-            seconds = time.monotonic() - started
-            if problem_found is None:
-                report.verified += 1
-                out(f"verified  {entry.tag}  ({(entry.cnf_bytes + entry.lrat_bytes) / 1e6:.1f} MB, {seconds:.1f} s)")
-            else:
-                report.errors.append(f"{entry.tag}: {problem_found}")
-                out(f"FAILED    {entry.tag}  {problem_found}")
+                with tempfile.TemporaryDirectory(dir=workdir) as own:
+                    problem_found = check_entry(
+                        entry, cnf_asset, lrat_asset, checker_path, zstd_path, Path(own), timeout
+                    )
+            return problem_found, time.monotonic() - started
+
+        with ThreadPoolExecutor(max_workers=max(1, check_jobs)) as pool:
+            for entry, (problem_found, seconds) in zip(chosen, pool.map(verdict, chosen)):
+                if problem_found is None:
+                    report.verified += 1
+                    out(f"verified  {entry.tag}  ({(entry.cnf_bytes + entry.lrat_bytes) / 1e6:.1f} MB, {seconds:.1f} s)")
+                else:
+                    report.errors.append(f"{entry.tag}: {problem_found}")
+                    out(f"FAILED    {entry.tag}  {problem_found}")
     return report
