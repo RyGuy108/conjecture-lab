@@ -11,6 +11,7 @@ import http.server
 import json
 import re
 import shutil
+import subprocess
 import threading
 from pathlib import Path
 
@@ -55,6 +56,10 @@ def test_the_readme_table_says_how_sat_proofs_are_checked(tmp_path: Path) -> Non
     problem = nt.add_problem(root, [H1], sat_proofs="off-ci", claim=OFF_CI, verify=("verify.py",))
     assert "| `verify.py`, SAT proofs: checked off-CI |" in records.status_table([problem])
     assert set(records.SAT_PROOFS_LABEL) == set(manifest.SAT_PROOFS)
+    # the large proofs are not checked on each pull request, and the table says so
+    weekly = records.SAT_PROOFS_LABEL["ci-scheduled"]
+    assert "weekly" in weekly and "not on each pull request" in weekly
+    assert "weekly" not in records.SAT_PROOFS_LABEL["ci"]
 
 
 # Which hashes a problem pins -----------------------------------------------------------------
@@ -825,6 +830,275 @@ def test_download_fetches_a_file_and_reports_a_missing_one(tmp_path: Path) -> No
         server.server_close()
 
 
+# What a pull request adds or changes, and what it leaves alone ----------------------------------
+
+
+def two_tiers(tmp_path: Path) -> tuple[Path, Path, dict]:
+    """A published manifest with the Schur proof in the pr tier and the pigeonhole proof in
+    the scheduled tier, and that manifest as JSON."""
+    root, stage = staged(tmp_path)
+    stored = dataclasses.replace(build(root, stage, pr_max_bytes=300).manifest, published=True)
+    assert {e.cnf_sha256: e.tier for e in stored.entries} == {H1: "pr", H2: "scheduled"}
+    (root / proofs.MANIFEST).parent.mkdir(exist_ok=True)
+    (root / proofs.MANIFEST).write_text(proofs.render_manifest(stored))
+    return root, stage, json.loads(proofs.render_manifest(stored))
+
+
+def without(data: dict, digest: str) -> dict:
+    return data | {"proofs": [raw for raw in data["proofs"] if raw["cnf_sha256"] != digest]}
+
+
+def picky_checker(tmp_path: Path) -> str:
+    """A stand-in that passes the self-test and rejects any proof holding the word `broken`."""
+    return nt.stub_checker(
+        tmp_path,
+        "ok = 'p cnf 1 1' not in open(sys.argv[-2]).read() and 'broken' not in open(sys.argv[-1]).read()\n"
+        f"print({proofs.VERIFIED_LINE!r} if ok else 'c Checking failed')",
+    )
+
+
+def test_entries_a_base_manifest_does_not_hold_as_they_are_count_as_changed(tmp_path: Path) -> None:
+    root, _, data = two_tiers(tmp_path)
+    stored = proofs.load_manifest(root)
+
+    def changed(base: object) -> list[str]:
+        return [e.cnf_sha256 for e in proofs.changed_entries(stored, base)]
+
+    both = sorted([H1, H2])
+    assert changed(copy.deepcopy(data)) == []
+    assert changed(None) == both  # no manifest at the base: every entry is new
+    assert changed(without(data, H2)) == [H2]  # added
+    edited = copy.deepcopy(data)
+    next(raw for raw in edited["proofs"] if raw["cnf_sha256"] == H2)["lrat_asset_sha256"] = "0" * 64
+    assert changed(edited) == [H2]  # changed: the asset the base named is another file
+    retiered = copy.deepcopy(data)
+    next(raw for raw in retiered["proofs"] if raw["cnf_sha256"] == H1)["tier"] = "scheduled"
+    assert changed(retiered) == [H1]
+    # what decides where an asset comes from, how it is unpacked or what checks it changes them all
+    assert changed(data | {"base_url": "https://github.com/other/other/releases/download/"}) == both
+    assert changed(data | {"checker": data["checker"] | {"commit": "0" * 40}}) == both
+    assert changed(data | {"compression": "gzip"}) == both
+    # entries of a manifest that was not published were never checked
+    assert changed(data | {"published": False}) == both
+    for garbage in ([], "x", {}, data | {"proofs": "none"}):
+        assert changed(garbage) == both
+
+
+def test_a_pull_request_checks_the_scheduled_proof_it_adds(tmp_path: Path) -> None:
+    """The scenario: a pull request adds a scheduled-tier entry whose proof is not valid, or
+    whose asset is missing. `--tier pr` alone never looks at it."""
+    root, stage, data = two_tiers(tmp_path)
+    checker = picky_checker(tmp_path)
+    proof = stage / nt.SLUG / f"{nt.SLUG}--{H2[:16]}.lrat.zst"
+    not_a_proof = b"broken\n" * 60  # large enough to stay in the scheduled tier
+    nt.compress(not_a_proof, proof)
+    raw = next(r for r in data["proofs"] if r["cnf_sha256"] == H2)
+    raw |= {"lrat_bytes": len(not_a_proof), "lrat_sha256": nt.sha256(not_a_proof),
+            "lrat_asset_bytes": proof.stat().st_size, "lrat_asset_sha256": proofs.sha256_stream(proof)}
+    (root / proofs.MANIFEST).write_text(json.dumps(data))
+    blind = proofs.run_check(root, tier="pr", assets_dir=stage, checker=checker, out=quiet)
+    assert blind.ok and blind.selected == 1  # the gap: the pr tier is fine, the new proof is not looked at
+    base = without(data, H2)
+    report = proofs.run_check(root, tier="pr", base=base, assets_dir=stage, checker=checker, out=quiet)
+    assert not report.ok and report.selected == 2 and report.verified == 1
+    assert len(report.errors) == 1 and report.errors[0].startswith(f"{nt.SLUG} {H2[:16]}: the checker did not verify")
+    proof.unlink()
+    report = proofs.run_check(root, tier="pr", base=base, assets_dir=stage, checker=checker, out=quiet)
+    assert not report.ok and report.verified == 1 and "is not in" in report.errors[0]
+    # with no manifest at the base every entry is new, and so is fully checked
+    report = proofs.run_check(root, tier="pr", base=None, assets_dir=stage, checker=checker, out=quiet)
+    assert not report.ok and report.selected == 2
+
+
+def test_a_pull_request_confirms_the_assets_of_scheduled_proofs_it_leaves_alone(tmp_path: Path) -> None:
+    root, stage, data = two_tiers(tmp_path)
+    checker = nt.plumbing_checker(tmp_path)
+    stored = {e.cnf_sha256: e for e in proofs.load_manifest(root).entries}
+    seen: list[str] = []
+
+    def run(**kwargs: object) -> proofs.Report:
+        seen.clear()
+        return proofs.run_check(
+            root, tier="pr", base=copy.deepcopy(data), checker=checker,
+            out=seen.append, **{"assets_dir": stage, **kwargs},
+        )
+
+    report = run()
+    assert report.ok and (report.selected, report.verified, report.present) == (1, 1, 1), report.errors
+    assert any(line.startswith(f"present   {nt.SLUG} {H2[:16]}") for line in seen)
+    # with no base to compare with nothing is confirmed, as before
+    plain = proofs.run_check(root, tier="pr", assets_dir=stage, checker=checker, out=quiet)
+    assert plain.ok and plain.present == 0
+    asset = stage / nt.SLUG / stored[H2].lrat_asset
+    original = asset.read_bytes()
+    asset.write_bytes(original[:-1])
+    report = run()
+    assert not report.ok and report.verified == 1 and report.present == 0
+    assert report.errors == [
+        f"{nt.SLUG} {H2[:16]}: asset {asset.name} is {len(original) - 1} bytes, the manifest says {len(original)}"
+    ]
+    asset.unlink()
+    report = run()
+    assert not report.ok and report.present == 0 and "is not in" in report.errors[0] and asset.name in report.errors[0]
+    asset.write_bytes(original)
+
+    # from the release: one request per asset for its size, and no download of the large proof
+    sizes = {name: (stage / nt.SLUG / name).stat().st_size for name in (stored[H2].cnf_asset, stored[H2].lrat_asset)}
+    asked: list[str] = []
+
+    def probe(url: str) -> int:
+        asked.append(url)
+        return sizes[url.rsplit("/", 1)[1]]
+
+    fetch = Fetch(stage)
+    report = run(assets_dir=None, cache=tmp_path / "cache", fetch=fetch, probe=probe)
+    assert report.ok and report.present == 1, report.errors
+    assert sorted(asked) == sorted(f"{nt.BASE_URL}{nt.RELEASE}/{name}" for name in sizes)
+    assert sorted(fetch.asked) == sorted([stored[H1].cnf_asset, stored[H1].lrat_asset])
+    sizes[stored[H2].cnf_asset] += 1
+    report = run(assets_dir=None, cache=tmp_path / "cache", fetch=fetch, probe=probe)
+    assert not report.ok and "bytes, the manifest says" in report.errors[0] and H2[:16] in report.errors[0]
+
+    def gone(url: str) -> int:
+        raise proofs.ProofsError(f"no such asset: {url}: HTTP Error 404: Not Found")
+
+    report = run(assets_dir=None, cache=tmp_path / "cache", fetch=fetch, probe=gone)
+    assert not report.ok and report.verified == 1 and report.present == 0
+    assert len(report.errors) == 1 and "HTTP Error 404" in report.errors[0] and report.errors[0].startswith(f"{nt.SLUG} {H2[:16]}: ")
+
+
+def git(root: Path, *args: str) -> str:
+    done = subprocess.run(
+        ["git", "-C", str(root), "-c", "user.name=Test", "-c", "user.email=test@example.com",
+         "-c", "commit.gpgsign=false", *args],
+        capture_output=True, text=True, check=True,
+    )
+    return done.stdout.strip()
+
+
+def test_the_base_manifest_is_read_from_the_merge_base(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    root, stage, data = two_tiers(tmp_path)
+    path = root / proofs.MANIFEST
+    git(root, "init", "-q", "-b", "main")
+    git(root, "add", "status.toml")
+    git(root, "commit", "-q", "-m", "no manifest yet")
+    empty = git(root, "rev-parse", "HEAD")
+    path.write_text(json.dumps(without(data, H2)))
+    git(root, "add", proofs.MANIFEST)
+    git(root, "commit", "-q", "-m", "the pr-tier proof")
+    first = git(root, "rev-parse", "HEAD")
+    git(root, "checkout", "-q", "-b", "topic")
+    path.write_text(json.dumps(data))
+    git(root, "commit", "-q", "-am", "add the scheduled proof")
+    # main moves on: what counts is the merge base, not the tip of main
+    git(root, "checkout", "-q", "main")
+    path.write_text(json.dumps(data | {"proofs": []}))
+    git(root, "commit", "-q", "-am", "main moved")
+    git(root, "checkout", "-q", "topic")
+    assert proofs.base_manifest(root, "main") == without(data, H2) == proofs.base_manifest(root, first)
+    assert proofs.base_manifest(root, "HEAD") == data
+    assert proofs.base_manifest(root, empty) is None
+    with pytest.raises(proofs.ProofsError, match="no-such-ref"):
+        proofs.base_manifest(root, "no-such-ref")
+    git(root, "checkout", "-q", "--detach", first)
+    path.write_text("{ not json")
+    git(root, "commit", "-q", "-am", "a broken manifest")
+    broken = git(root, "rev-parse", "HEAD")
+    git(root, "checkout", "-q", "topic")
+    assert proofs.base_manifest(root, first) == without(data, H2)
+    git(root, "merge", "-q", "--no-edit", "-s", "ours", broken)
+    assert proofs.base_manifest(root, broken) == {}  # unreadable at the base: nothing is known to be unchanged
+
+    # the command: the added scheduled proof is checked, and here it is not a proof
+    monkeypatch.chdir(root)
+    monkeypatch.setenv(proofs.CHECKER_ENV, picky_checker(tmp_path))
+    assert cli.main(["check-proofs", "--tier", "pr", "--changed-since", "HEAD", "--assets-dir", str(stage)]) == 0
+    out = capsys.readouterr().out
+    assert "checked 1 stored proof(s) (tier pr, plus 0 added or changed since HEAD) with cake_lpr: all verified" in out
+    assert "1 other stored proof(s): both assets are there with the recorded size; not re-checked here" in out
+    assert cli.main(["check-proofs", "--tier", "pr", "--changed-since", first, "--assets-dir", str(stage)]) == 0
+    assert "checked 2 stored proof(s) (tier pr, plus 1 added or changed since" in capsys.readouterr().out
+    proof = stage / nt.SLUG / f"{nt.SLUG}--{H2[:16]}.lrat.zst"
+    proof.write_bytes(proof.read_bytes()[:-1])
+    assert cli.main(["check-proofs", "--tier", "pr", "--changed-since", first, "--assets-dir", str(stage)]) == 1
+    assert "1 of 2 selected stored proof(s) verified" in capsys.readouterr().err
+    assert cli.main(["check-proofs", "--tier", "pr", "--changed-since", "HEAD", "--assets-dir", str(stage)]) == 1
+    assert "bytes, the manifest says" in capsys.readouterr().err
+    assert cli.main(["check-proofs", "--tier", "pr", "--changed-since", "no-such-ref", "--assets-dir", str(stage)]) == 1
+    assert "no-such-ref" in capsys.readouterr().err
+    assert cli.main(["check-proofs", "--tier", "pr", "--assets-dir", str(stage)]) == 0  # as before
+
+
+class Flaky(http.server.BaseHTTPRequestHandler):
+    """Answers 429 with a Retry-After header `refusals` times, then serves `body`."""
+
+    refusals = 0
+    retry_after = "7"
+    body = b"payload"
+    hits = 0
+
+    def do_GET(self) -> None:
+        cls = type(self)
+        cls.hits += 1
+        if cls.hits <= cls.refusals:
+            self.send_response(429)
+            if cls.retry_after is not None:
+                self.send_header("Retry-After", cls.retry_after)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(cls.body)))
+        self.end_headers()
+        self.wfile.write(cls.body)
+
+    def log_message(self, format: str, *args: object) -> None:
+        pass
+
+
+def test_download_waits_as_a_429_asks_within_a_bound_and_still_fails_closed(tmp_path: Path) -> None:
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Flaky)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_address[1]}/asset.zst"
+    slept: list[float] = []
+    try:
+        def attempt(refusals: int, retry_after: str | None) -> None:
+            Flaky.refusals, Flaky.retry_after, Flaky.hits = refusals, retry_after, 0
+            slept.clear()
+
+        dest = tmp_path / "got.zst"
+        attempt(3, "7")  # three refusals used to be the end of it
+        proofs.download(url, dest, sleep=slept.append)
+        assert dest.read_bytes() == b"payload" and slept == [7, 7, 7]
+        attempt(1, "100000")  # a wait is honoured up to a bound
+        proofs.download(url, dest, sleep=slept.append)
+        assert slept == [proofs.MAX_RETRY_WAIT]
+        attempt(2, None)  # no header: back off, longer each time
+        proofs.download(url, dest, sleep=slept.append)
+        assert len(slept) == 2 and 1 < slept[0] < slept[1] <= proofs.MAX_RETRY_WAIT
+        attempt(2, "soon")  # a header that is no number of seconds is not trusted
+        proofs.download(url, dest, sleep=slept.append)
+        assert len(slept) == 2 and all(1 < s <= proofs.MAX_RETRY_WAIT for s in slept)
+        attempt(10**6, "1")  # it never lets up: a bounded number of tries, then a failure
+        missing = tmp_path / "missing.zst"
+        with pytest.raises(proofs.ProofsError, match="download failed: .*429"):
+            proofs.download(url, missing, sleep=slept.append)
+        assert Flaky.hits == proofs.DOWNLOAD_ATTEMPTS and len(slept) == proofs.DOWNLOAD_ATTEMPTS - 1
+        assert sum(slept) <= proofs.DOWNLOAD_ATTEMPTS * proofs.MAX_RETRY_WAIT
+        assert not missing.exists() and not missing.with_name("missing.zst.part").exists()
+        # the size of an asset, without its body
+        attempt(1, "2")
+        Flaky.body = b"x" * 5000
+        assert proofs.remote_size(url, sleep=slept.append) == 5000 and slept == [2]
+        attempt(10**6, "1")
+        with pytest.raises(proofs.ProofsError, match="429"):
+            proofs.remote_size(url, sleep=slept.append)
+    finally:
+        Flaky.body = b"payload"
+        server.shutdown()
+        server.server_close()
+
+
 # The commands -------------------------------------------------------------------------------
 
 
@@ -930,6 +1204,12 @@ def test_ci_gates_on_the_proofs_job_and_never_sets_the_skip_variable() -> None:
     assert "needs: [python, records, lean, proofs]" in ci
     assert "${{ needs.proofs.result }}" in ci
     assert "conjecture-lab check-proofs --tier pr" in ci and "negative_tests.py" in ci
+    # a pull request also checks every stored proof it adds or changes, whatever its tier, and
+    # confirms the assets of the others; that needs the base commit and the history up to it
+    proofs_job = ci[ci.index("\n  proofs:\n"):ci.index("\n  gate:\n")]
+    assert 'check-proofs --tier pr --changed-since "$BASE_SHA"' in proofs_job
+    assert "BASE_SHA: ${{ github.event.pull_request.base.sha }}" in proofs_job
+    assert "fetch-depth: 0" in proofs_job
     for path in workflows:
         assert nt.NO_CHECKER_ENV not in path.read_text(), f"{path.name} must not opt out of the checker"
 

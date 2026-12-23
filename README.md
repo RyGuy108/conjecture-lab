@@ -252,7 +252,7 @@ this.
 | `uv run pytest` | CLI tests and every problem's `test_problem.py` | python |
 | `uv run conjecture-lab check` | `status.toml` matches `problems/`; each record is complete for its status (claim, literature record, target screen, frozen challenge, controls); each session has a dated name and a filled-in contract; `verify.py` imports no other problem code and uses exact arithmetic; data holds no floats; every listed verify script exits 0, accepts its good controls, and rejects its bad ones; a problem whose records pin a CNF hash says how its SAT refutations are checked (`sat_proofs`), and says `ci` only if every pinned hash has a stored proof in `proofs/manifest.json` and a verify script, run on the record, accepts it and rejects the same hash beside other parameters; review receipts hold for their commit; the README table is current; COLLAB.md's claims board lists every problem with its current status | records |
 | `uv run python negative_tests.py` | the proof checks reject a tampered proof, a truncated proof, a proof of another CNF, a wrong CNF under the recorded hash, a false bound with a made-up proof, a valid proof stored under a hash that the record gives other parameters for, an asset that differs from the manifest, a pinned hash with no stored proof, and a missing or always-yes checker; one good fixture passes | proofs (and python, through `tests/test_negative.py`) |
-| `uv run conjecture-lab check-proofs --tier pr` | downloads each pr-tier stored proof and its CNF, checks sizes and SHA-256, and has cake_lpr verify the proof | proofs |
+| `uv run conjecture-lab check-proofs --tier pr --changed-since <base>` | downloads each pr-tier stored proof and each stored proof added or changed since the merge base with `<base>`, whatever its tier, with its CNF, checks sizes and SHA-256, and has cake_lpr verify the proof; confirms that both assets of every other stored proof exist with the recorded size | proofs |
 | `uv run conjecture-lab check-proofs --tier all --problem <slug>` | the same for every stored proof of one problem, the large ones included | `proofs.yml`, weekly and by hand |
 | `lake build`, `lake build ConjectureLabControls` | every Lean module and every audit control compiles | lean |
 | `lake env leanchecker $(uv run conjecture-lab lean-modules --controls)` | replays those modules through the Lean kernel, which catches declarations added without kernel checking | lean |
@@ -289,7 +289,7 @@ README table shows it in the Checks column:
 | `sat_proofs` | Meaning | `conjecture-lab check` requires |
 | --- | --- | --- |
 | `ci` | every refuted CNF whose hash a record pins has a stored proof that each pull request checks with cake_lpr | every pinned CNF hash has an entry of tier `pr` in `proofs/manifest.json`, the manifest is published, and each hash is in a record that a listed verify script names, accepts when run on it, and has a parameter-mismatch control for, which it rejects (see "The tie to the parameters") |
-| `ci-scheduled` | the same, but the large proofs are checked weekly, not on each pull request | every pinned CNF hash has an entry, at least one of tier `scheduled`; otherwise as for `ci` |
+| `ci-scheduled` | the same for the small proofs; the large ones (tier `scheduled`) are checked by cake_lpr in the pull request that adds or changes them and after that only by the weekly job, not on each pull request, which confirms no more than that their assets still exist | every pinned CNF hash has an entry, at least one of tier `scheduled`; otherwise as for `ci` |
 | `off-ci` | the proofs were checked outside CI by a named established checker (drat-trim's lrat-check, cake_lpr) | the claim contains the words `checked off-CI` |
 | `unchecked` | no check by an established checker is recorded | the claim contains the words `unchecked` |
 
@@ -355,7 +355,10 @@ both are assets of a GitHub release, compressed with `zstd -19 --long=27`, and n
 `<problem>--<first 16 hex of the CNF hash>.cnf.zst` and `.lrat.zst`. Each entry gives the
 problem, the CNF hash, the record that pins it, the uncompressed and compressed sizes and
 SHA-256 of both files, the solver, the checker runs made when it was staged, the release
-that holds its two assets, and its tier. GitHub allows 1000 assets per release and 2 GiB
+that holds its two assets, and its tier. The fields about those runs (`cake_lpr`,
+`cake_lpr_seconds`, `lrat_check`, `solver`, `solve_seconds`) are what the person who staged
+the pair reports; they are information only. No check takes `"cake_lpr": "s VERIFIED UNSAT"`
+as evidence of anything: a proof counts when `check-proofs` has run the checker on it. GitHub allows 1000 assets per release and 2 GiB
 per asset, so a release holds 500 proofs: the first 500 go to the release named in
 `release`, the next to `<release>-part2`, then `<release>-part3`. A proof keeps the release it was
 first given. Top-level keys:
@@ -376,6 +379,10 @@ CNF hash, so a stored proof cannot outlive the run it belongs to.
 # Check stored proofs. --tier pr|all (default all), --problem SLUG, --cache DIR (default .proof-cache/),
 # --assets-dir DIR (use staged files, no download), --checker PATH (default $CONJECTURE_LAB_CAKE_LPR).
 uv run conjecture-lab check-proofs --tier pr
+
+# What a pull request runs: the pr tier, every proof added or changed since the merge base of
+# REF and HEAD whatever its tier, and for all the others that both assets exist with the recorded size.
+uv run conjecture-lab check-proofs --tier pr --changed-since origin/main
 
 # Rebuild the manifest from a stage folder (one <problem>/ each, with manifest.jsonl and the assets).
 uv run conjecture-lab proofs-manifest --from-stage DIR
@@ -401,6 +408,17 @@ a missing asset, a download error, a missing checker or zstd, an empty selection
 status 0 means every selected proof was verified, 3 means the manifest is not published and
 nothing was checked, 1 is any other failure.
 
+`--changed-since REF` compares the manifest with the one at the merge base of `REF` and
+`HEAD` (so the checkout needs that history). An entry is unchanged only if the base holds
+the same JSON object for it. Every entry counts as changed when the base has no manifest or
+an unreadable one, when it differs in `schema`, `base_url`, `compression` or `checker`, or
+when it was not yet published (nothing in an unpublished manifest has been checked, so the
+pull request that publishes checks all of it). Changed entries are checked in full whatever
+their tier. For each remaining entry one request per asset asks the release for its size,
+without downloading it; an asset that is missing or has another size fails the run. A
+download or size request that is refused with a `Retry-After` header waits as long as it
+asks, up to two minutes, and is tried six times before it fails.
+
 `proofs-manifest` validates every field of every stage line, re-hashes every asset it
 names, requires the named record to pin the CNF hash, assigns tiers, and writes the
 manifest (one proof per line). It keeps `published`, the release, the checker pin and the
@@ -421,13 +439,19 @@ export CONJECTURE_LAB_CAKE_LPR="$(cd ../cake_lpr && pwd)/cake_lpr"
 
 - **Every pull request** (`proofs` job in `ci.yml`, part of the gate): builds cake_lpr from
   the pinned commit after checking the pinned source hashes, runs `negative_tests.py`, and
-  runs `check-proofs --tier pr` with the downloaded assets cached by manifest hash. While
-  `published` is `false` the last step passes with a warning that nothing was checked, and
-  only while no problem says `ci` or `ci-scheduled`.
+  runs `check-proofs --tier pr --changed-since <the pull request's base commit>` with the
+  downloaded assets cached by manifest hash. That checks every pr-tier proof and every
+  entry the pull request adds or changes, large ones included, and confirms that the
+  assets of all other entries exist with the recorded size. A `scheduled` proof that the
+  pull request does not touch is not re-checked by it. On a push to `main` there is no
+  base, and the step is `check-proofs --tier pr`. While `published` is `false` the step
+  passes with a warning that nothing was checked, and only while no problem says `ci` or
+  `ci-scheduled`.
 - **Weekly and by hand** (`proofs.yml`): `check-proofs --tier all`, one job per problem,
-  downloading every asset afresh. It fails while the manifest is not published. Run it on
-  the branch (Actions, "Stored proofs (every tier)", Run workflow) before merging a change
-  that adds or replaces a `scheduled` proof: pull requests do not check that tier.
+  downloading every asset afresh. It fails while the manifest is not published. It is not
+  part of the gate: it is the only run that re-checks a `scheduled` proof after the pull
+  request that added it, and a failure there shows up in the Actions tab, not on a pull
+  request.
 
 `negative_tests.py` and `tests/test_negative.py` need cake_lpr and zstd. Without the
 checker the cases that use it fail; `CONJECTURE_LAB_NO_CHECKER=1` skips them on a machine

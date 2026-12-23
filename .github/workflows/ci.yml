@@ -89,9 +89,14 @@ jobs:
   proofs:
     name: stored SAT proofs (cake_lpr) and negative tests
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # A pull request that adds or changes large proofs checks them here, so this job can run
+    # far longer than the pr tier alone (the whole store is about 1.9 GB to download and a
+    # quarter of an hour of cake_lpr).
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # --changed-since reads the manifest at the merge base
       - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
       - run: uv sync --locked
       - name: Build cake_lpr from the pinned, hash-checked sources
@@ -105,16 +110,29 @@ jobs:
           key: proofs-pr-${{ hashFiles('proofs/manifest.json') }}
           restore-keys: |
             proofs-pr-
-      - name: Check every pr-tier stored proof
+      - name: Check every pr-tier stored proof, and every stored proof this pull request adds or changes
+        # On a pull request: every pr-tier proof, plus every manifest entry that differs from
+        # the manifest at the merge base with the base branch, whatever its tier, is
+        # downloaded, hashed, unpacked and checked by cake_lpr; for every other entry both
+        # assets must exist with the recorded size. So a large proof cannot be merged
+        # unchecked, and a stored proof cannot go missing unnoticed. On a push there is no
+        # base to compare with, and the pr tier is checked.
+        #
         # check-proofs exits 3, and only 3, when proofs/manifest.json says "published": false
         # (the release assets are not uploaded yet). That one case passes here with a
         # warning, and only while no problem claims its proofs are checked in CI; the records
         # job enforces the same rule. Every other failure, a missing asset or a download
         # error included, fails the job.
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           mkdir -p .proof-cache
           code=0
-          uv run --locked conjecture-lab check-proofs --tier pr --cache .proof-cache || code=$?
+          if [ -n "$BASE_SHA" ]; then
+            uv run --locked conjecture-lab check-proofs --tier pr --changed-since "$BASE_SHA" --cache .proof-cache || code=$?
+          else
+            uv run --locked conjecture-lab check-proofs --tier pr --cache .proof-cache || code=$?
+          fi
           if [ "$code" -eq 3 ]; then
             if grep -qE '^sat_proofs = "ci(-scheduled)?"' status.toml; then
               echo "::error::status.toml claims SAT proofs are checked in CI, but proofs/manifest.json is not published"

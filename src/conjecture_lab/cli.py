@@ -201,10 +201,18 @@ def cmd_check_proofs(root: Path, args: argparse.Namespace) -> int:
             return proofs.EXIT_UNPUBLISHED
         print(json.dumps(stored.problems()))
         return 0
+    base = proofs.NOT_COMPARED
+    if args.changed_since:
+        try:
+            base = proofs.base_manifest(root, args.changed_since)
+        except proofs.ProofsError as exc:
+            print(f"error: {exc}; no stored proof was checked", file=sys.stderr)
+            return 1
     report = proofs.run_check(
         root,
         tier=args.tier,
         problem=args.problem,
+        base=base,
         assets_dir=Path(args.assets_dir).resolve() if args.assets_dir else None,
         cache=Path(args.cache).resolve() if args.cache else None,
         checker=args.checker,
@@ -223,7 +231,14 @@ def cmd_check_proofs(root: Path, args: argparse.Namespace) -> int:
         )
         return 1
     scope = f"tier {args.tier}" + (f", {args.problem}" if args.problem else "")
+    if args.changed_since:
+        scope += f", plus {report.changed} added or changed since {args.changed_since}"
     print(f"checked {report.selected} stored proof(s) ({scope}) with cake_lpr: all verified")
+    if args.changed_since:
+        print(
+            f"{report.present} other stored proof(s): both assets are there with the recorded "
+            "size; not re-checked here"
+        )
     return 0
 
 
@@ -385,6 +400,12 @@ def main(argv: list[str] | None = None) -> int:
         help="pr: the small proofs every pull request checks; all: every stored proof (default)",
     )
     check_proofs.add_argument("--problem", help="only this problem's proofs")
+    check_proofs.add_argument(
+        "--changed-since", metavar="REF",
+        help="also check every stored proof added or changed since the merge base of REF and "
+             "HEAD, whatever its tier, and confirm that both assets of every other stored "
+             "proof exist with the recorded size",
+    )
     check_proofs.add_argument(
         "--assets-dir", help="take the assets from DIR (or DIR/<problem>/) instead of downloading"
     )

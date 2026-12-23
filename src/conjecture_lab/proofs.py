@@ -27,6 +27,8 @@ This module is link (b). Proofs and their CNFs are release assets, never files i
 
 from __future__ import annotations
 
+import datetime as dt
+import email.utils
 import hashlib
 import http.client
 import json
@@ -78,6 +80,12 @@ MAX_ASSET_BYTES = 2**31 - 1
 # check-proofs exit status when the manifest says the assets are not uploaded yet.
 EXIT_UNPUBLISHED = 3
 DEFAULT_CACHE = ".proof-cache"
+# A request is tried this many times; between tries it waits as long as a Retry-After header
+# asks, else 2, 4, 8, ... seconds, and never longer than MAX_RETRY_WAIT seconds.
+DOWNLOAD_ATTEMPTS = 6
+MAX_RETRY_WAIT = 120
+# `run_check`'s base when nothing is compared (None says: the base has no manifest).
+NOT_COMPARED = object()
 
 _SLUG_RE = re.compile(r"[a-z][a-z0-9_]*")
 _SHA_RE = re.compile(r"[0-9a-f]{64}")
@@ -90,6 +98,12 @@ _MAX_LISTED = 5
 
 # One stored proof, in the order the manifest writes its keys. The first nineteen are the
 # stage manifest's keys (one JSON line per pair in <stage>/<problem>/manifest.jsonl).
+#
+# `cake_lpr`, `cake_lpr_seconds`, `lrat_check`, `solver` and `solve_seconds` are what whoever
+# staged the pair reports about their own runs. They are information only: nothing here
+# takes them as evidence that a proof holds, and a literal "s VERIFIED UNSAT" in an entry
+# verifies nothing. A proof counts when `run_check` has run the checker on it; the sizes
+# and hashes are what `run_check` compares the stored files with.
 STAGE_KEYS = (
     "problem",
     "cnf_sha256",
@@ -1185,6 +1199,10 @@ class Report:
     verified: int = 0
     errors: list[str] = field(default_factory=list)
     unpublished: bool = False
+    # of the selected: those outside the tier, selected because they were added or changed
+    changed: int = 0
+    # entries not selected whose two assets were confirmed to exist with the recorded size
+    present: int = 0
 
     @property
     def ok(self) -> bool:
@@ -1198,28 +1216,99 @@ def resolve_tool(explicit: str | None, env: str, default: str) -> Path | None:
     return Path(found) if found else None
 
 
-def download(url: str, dest: Path, *, attempts: int = 3, timeout: int = 120) -> None:
-    """Fetch `url` to `dest` (written under another name first, so a broken download is
-    never mistaken for an asset)."""
-    part = dest.with_name(dest.name + ".part")
+def _retry_wait(headers: object, attempt: int) -> int:
+    """Seconds to wait before another try: what a Retry-After header asks for (a number of
+    seconds or a date), else 2, 4, 8, ...; at least 1 and at most MAX_RETRY_WAIT."""
+    asked = headers.get("Retry-After") if headers is not None else None
+    wait: int | None = None
+    if isinstance(asked, str) and asked.strip().isdigit():
+        wait = int(asked.strip())
+    elif isinstance(asked, str):
+        try:
+            when = email.utils.parsedate_to_datetime(asked.strip())
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=dt.timezone.utc)
+            wait = int((when - dt.datetime.now(dt.timezone.utc)).total_seconds()) + 1
+        except (TypeError, ValueError, OverflowError):
+            wait = None
+    if wait is None:
+        wait = 2 ** (attempt + 1)
+    return max(1, min(wait, MAX_RETRY_WAIT))
+
+
+def _request(
+    url: str,
+    use: Callable[[http.client.HTTPResponse], object],
+    *,
+    what: str,
+    attempts: int,
+    timeout: int,
+    sleep: Callable[[int], None],
+) -> object:
+    """`use(response)` for a GET of `url`. A refusal (429 and 503 among them, and any status
+    that comes with Retry-After) and a broken connection are tried again, `attempts` times
+    in all, waiting `_retry_wait` between tries; then it fails. A plain 401, 403, 404 or
+    410 says the file is not there and fails at once."""
     last: Exception | None = None
     for attempt in range(attempts):
+        headers = None
         try:
             request = urllib.request.Request(url, headers={"User-Agent": "conjecture-lab-check-proofs"})
-            with urllib.request.urlopen(request, timeout=timeout) as response, part.open("wb") as out:
-                shutil.copyfileobj(response, out, 1 << 20)
-            part.replace(dest)
-            return
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return use(response)
         except urllib.error.HTTPError as exc:
-            last = exc
-            if exc.code in (401, 403, 404, 410):
+            last, headers = exc, exc.headers
+            if exc.code in (401, 403, 404, 410) and not (headers and headers.get("Retry-After")):
                 break  # the asset is not there; trying again does not help
         except (OSError, EOFError, ValueError, http.client.HTTPException) as exc:
             last = exc  # URLError, timeouts, a connection cut mid-body
         if attempt + 1 < attempts:
-            time.sleep(2**attempt)
-    part.unlink(missing_ok=True)
-    raise ProofsError(f"download failed: {url}: {last}")
+            sleep(_retry_wait(headers, attempt))
+    raise ProofsError(f"{what} failed: {url}: {last}")
+
+
+def download(
+    url: str,
+    dest: Path,
+    *,
+    attempts: int = DOWNLOAD_ATTEMPTS,
+    timeout: int = 120,
+    sleep: Callable[[int], None] = time.sleep,
+) -> None:
+    """Fetch `url` to `dest` (written under another name first, so a broken download is
+    never mistaken for an asset)."""
+    part = dest.with_name(dest.name + ".part")
+
+    def save(response: http.client.HTTPResponse) -> None:
+        with part.open("wb") as out:
+            shutil.copyfileobj(response, out, 1 << 20)
+        part.replace(dest)
+
+    try:
+        _request(url, save, what="download", attempts=attempts, timeout=timeout, sleep=sleep)
+    finally:
+        part.unlink(missing_ok=True)
+
+
+def remote_size(
+    url: str,
+    *,
+    attempts: int = DOWNLOAD_ATTEMPTS,
+    timeout: int = 60,
+    sleep: Callable[[int], None] = time.sleep,
+) -> int:
+    """The size in bytes the server states for `url`: the Content-Length of a GET whose body
+    is not read. It fails as a download would when the file is not there."""
+
+    def stated(response: http.client.HTTPResponse) -> int:
+        length = response.headers.get("Content-Length")
+        if not isinstance(length, str) or not length.strip().isdigit():
+            raise ProofsError(f"request failed: {url}: the server states no size")
+        return int(length.strip())
+
+    size = _request(url, stated, what="request", attempts=attempts, timeout=timeout, sleep=sleep)
+    assert isinstance(size, int)
+    return size
 
 
 def _asset_matches(path: Path, size: int, digest: str) -> bool:
@@ -1359,23 +1448,87 @@ def select(manifest: ProofManifest, tier: str, problem: str | None) -> list[Entr
     ]
 
 
+# What every entry shares: where an asset is fetched from, how it is unpacked, what checks it.
+_SHARED_KEYS = ("schema", "base_url", "compression", "checker")
+
+
+def changed_entries(manifest: ProofManifest, base: object) -> list[Entry]:
+    """The entries that `base` does not hold exactly as they are now: the ones a change adds
+    or changes. `base` is the JSON of an earlier proofs/manifest.json, or None for none.
+
+    An entry is unchanged only if the base holds the same JSON object for it, key for key.
+    Every entry counts as changed when the base is no manifest (None, or not readable as
+    one), when it differs in one of `_SHARED_KEYS`, or when it was not published: entries of
+    an unpublished manifest have no assets to check, so no run has checked them.
+    """
+    current = json.loads(render_manifest(manifest))
+    if (
+        not isinstance(base, dict)
+        or base.get("published") is not True
+        or not isinstance(base.get("proofs"), list)
+        or any(base.get(key) != current[key] for key in _SHARED_KEYS)
+    ):
+        return list(manifest.entries)
+    known = {json.dumps(raw, sort_keys=True) for raw in base["proofs"] if isinstance(raw, dict)}
+    return [e for e in manifest.entries if json.dumps(e.to_json(), sort_keys=True) not in known]
+
+
+def base_manifest(root: Path, ref: str) -> object:
+    """The JSON of proofs/manifest.json at the merge base of `ref` and HEAD, for
+    `changed_entries`: None when that commit has no manifest, {} when its manifest is not
+    JSON (so nothing is known to be unchanged). ProofsError when git cannot name the commit:
+    an unknown ref, or a checkout too shallow to hold the merge base."""
+
+    def git(*args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+
+    found = git("merge-base", ref, "HEAD") if not ref.startswith("-") else None
+    if found is None or found.returncode != 0 or not found.stdout.strip():
+        detail = (found.stderr.strip() if found else "") or "no common commit"
+        raise ProofsError(
+            f"cannot find the merge base of {ref} and HEAD ({detail}); the checkout needs "
+            "the history back to it (fetch-depth: 0)"
+        )
+    commit = found.stdout.strip()
+    listed = git("ls-tree", "--name-only", commit, "--", MANIFEST)
+    if listed.returncode != 0:
+        raise ProofsError(f"cannot read commit {commit}: {listed.stderr.strip()}")
+    if not listed.stdout.strip():
+        return None
+    shown = git("show", f"{commit}:./{MANIFEST}")
+    if shown.returncode != 0:
+        raise ProofsError(f"cannot read {MANIFEST} at {commit}: {shown.stderr.strip()}")
+    try:
+        return json.loads(shown.stdout)
+    except json.JSONDecodeError:
+        return {}
+
+
 def run_check(
     root: Path,
     *,
     tier: str = "all",
     problem: str | None = None,
+    base: object = NOT_COMPARED,
     assets_dir: Path | None = None,
     cache: Path | None = None,
     checker: str | None = None,
     zstd: str | None = None,
     timeout: int = 3 * 3600,
     fetch: Callable[[str, Path], None] = download,
+    probe: Callable[[str], int] = remote_size,
     fetch_jobs: int = 8,
     out: Callable[[str], None] = print,
 ) -> Report:
     """Check every selected stored proof. An entry counts as verified only after its assets
     matched the manifest, its CNF and proof matched their hashes, and the checker printed
-    the verified line; everything else is an error naming the problem and the hash."""
+    the verified line; everything else is an error naming the problem and the hash.
+
+    With `base` (the JSON of an earlier manifest, or None for none; see `changed_entries`)
+    the selection grows by every entry added or changed since then, whatever its tier, and
+    each entry still not selected has both assets confirmed: there, with the recorded size
+    (a file in `assets_dir`, or the size `probe(url)` returns). An asset that is not there
+    is an error, so an entry is never passed over unseen."""
     report = Report()
     try:
         manifest = load_manifest(root)
@@ -1383,6 +1536,21 @@ def run_check(
         report.errors.append(f"{MANIFEST}: {exc}")
         return report
     chosen = select(manifest, tier, problem)
+    others: list[Entry] = []
+    if base is not NOT_COMPARED:
+        in_tier = {(e.problem, e.cnf_sha256) for e in chosen}
+        wanted = in_tier | {
+            (e.problem, e.cnf_sha256)
+            for e in changed_entries(manifest, base)
+            if problem is None or e.problem == problem
+        }
+        report.changed = len(wanted) - len(in_tier)
+        chosen = [e for e in manifest.entries if (e.problem, e.cnf_sha256) in wanted]
+        others = [
+            e
+            for e in manifest.entries
+            if (e.problem, e.cnf_sha256) not in wanted and (problem is None or e.problem == problem)
+        ]
     report.selected = len(chosen)
     if not chosen:
         scope = f"tier {tier}" + (f", problem {problem}" if problem else "")
@@ -1453,6 +1621,34 @@ def run_check(
             ]
             with ThreadPoolExecutor(max_workers=max(1, fetch_jobs)) as pool:
                 located = dict(pool.map(obtain, jobs))
+
+        def asset_problem(entry: Entry) -> str | None:
+            """None when both assets of an entry that is not checked here are there with
+            the recorded size, else what is wrong with the first that is not."""
+            for name, size in ((entry.cnf_asset, entry.cnf_asset_bytes), (entry.lrat_asset, entry.lrat_asset_bytes)):
+                if assets_dir is not None:
+                    places = (assets_dir / name, assets_dir / entry.problem / name)
+                    found = next((p for p in places if p.is_file()), None)
+                    if found is None:
+                        return f"asset {name} is not in {assets_dir}"
+                    actual = found.stat().st_size
+                else:
+                    try:
+                        actual = probe(manifest.url(entry, name))
+                    except Exception as exc:  # noqa: BLE001 - any failure is this entry's failure
+                        return f"{exc}" if isinstance(exc, ProofsError) else f"request failed: {exc!r}"
+                if actual != size:
+                    return f"asset {name} is {actual} bytes, the manifest says {size}"
+            return None
+
+        with ThreadPoolExecutor(max_workers=max(1, fetch_jobs)) as pool:
+            for entry, wrong in zip(others, pool.map(asset_problem, others)):
+                if wrong is None:
+                    report.present += 1
+                    out(f"present   {entry.tag}  (both assets have the recorded size; not re-checked here)")
+                else:
+                    report.errors.append(f"{entry.tag}: {wrong}")
+                    out(f"MISSING   {entry.tag}  {wrong}")
 
         for entry in chosen:
             cnf_asset, lrat_asset = located[entry.tag, entry.cnf_asset], located[entry.tag, entry.lrat_asset]

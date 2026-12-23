@@ -1,8 +1,9 @@
 name: Stored proofs (every tier)
 
 # Re-checks every stored SAT refutation proof, the large ones included, with cake_lpr. The
-# per-pull-request job in ci.yml checks only the pr tier. Run this by hand on a branch
-# (workflow_dispatch) before merging a change that adds or replaces a scheduled-tier proof.
+# per-pull-request job in ci.yml checks the pr tier and the proofs that pull request adds or
+# changes; for a scheduled-tier proof it leaves alone it only confirms that the assets
+# exist. So this weekly run is the only one that re-checks the large proofs once merged.
 
 on:
   schedule:

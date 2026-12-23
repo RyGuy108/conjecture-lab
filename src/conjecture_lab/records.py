@@ -38,7 +38,10 @@ _SCREEN_PLACEHOLDER = "<Fill in before the first session."
 # How the README table words `sat_proofs`.
 SAT_PROOFS_LABEL = {
     "ci": "checked in CI (cake_lpr)",
-    "ci-scheduled": "checked in CI (cake_lpr; the large ones weekly)",
+    "ci-scheduled": (
+        "checked in CI (cake_lpr): the small proofs on each pull request; the large ones by "
+        "the weekly job and when a pull request adds or changes them, not on each pull request"
+    ),
     "off-ci": "checked off-CI",
     "unchecked": "unchecked",
 }
