@@ -63,6 +63,13 @@ Q(sqrt 5). Compared with the numerical tables (none of them proofs): Womersley's
   these searches found, is the existence proof at these sizes: the smallest proved sizes
   found before are (t+1)^2 = 2304, 3136 and 3844. Nothing about minimality.
 
+### Recheck by account D, 2026-12-23
+
+Searches, sources opened and sources not read are listed once, for all eight spherical-design
+problems, in `problems/symmetric_spherical_designs/STATEMENT.md` (Recheck by account D, 2026-12-23).
+For this problem: Gräf's table has no odd degree above 41; Womersley lists 1153, 1569, 1923 (sf) and 1130, 1542, 1894 (antipodal) at t = 47, 55, 61, so the sizes 1152, 1572, 1932 are in no table read. No proof at these sizes was found; zbMATH Open, Google Scholar and full
+MathSciNet were not searched.
+
 ## Target screen
 
 - **Why this target:** odd degrees above 45 have no proved design below (t+1)^2, and the

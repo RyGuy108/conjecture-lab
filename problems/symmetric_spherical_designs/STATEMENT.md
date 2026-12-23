@@ -99,6 +99,58 @@ vertices, N = 60k + 12. The icosahedral cases use exact arithmetic in Q(sqrt 5).
   smallest proved before (last row of the table, which are also Womersley's numerical sizes).
   Nothing about minimality.
 
+### Recheck by account D, 2026-12-23
+
+Searches of 2026-12-22 (helper session; web search, alphaXiv, OpenAlex, GitHub repository search),
+21 queries, among them: "Manuel Gräf quadrature rules spherical t-designs on S^2 tables symmetry";
+"Chen Frommer Lang computational existence proofs (t+1)^2 t up to 100"; "computational existence
+proof spherical t-designs interval 160"; "verified spherical t-design tetrahedral symmetry interval
+Newton existence proof"; "rigorous existence spherical design icosahedral symmetry Krawczyk
+computer-assisted proof"; "certified spherical designs S^2 t^2/2 points computer-assisted proof
+2026"; "spherical t-design existence proof 2244 points 66-design"; "spherical 44-design 1008 points
+octahedral"; "36-design 684 points OR 42-design 924 OR 28-design 420 existence proof"; GitHub:
+spherical design, spherical t-design, spherical-designs interval, krawczyk, certificates. Found
+nothing that proves a design at any size claimed in the eight spherical-design problems, except the
+posted (17, 156) certificate named below. zbMATH Open and Google Scholar refused automated access
+and were not searched; full MathSciNet was not searched.
+
+Sources opened (helper 2026-12-22; the lines marked D were re-read by the reviewer on 2026-12-23
+from the saved copies or from arXiv):
+
+- R. S. Womersley, Efficient Spherical Designs with Good Geometric Properties, arXiv:1709.01624, and
+  his tables at https://web.maths.unsw.edu.au/~rsw/Sphere/EffSphDes/ (sf: t <= 180; ss, antipodal:
+  odd t <= 325). D: file names sf015.00128, ss015.00120, sf029.00451, ss029.00438, sf0tt.0NNNN for
+  the 13 even t of this problem (222, ..., 1014), and for t = 47, 49, 53, 55, 57, 61: sf 1153, 1251,
+  1459, 1569, 1683, 1923 and ss 1130, 1228, 1434, 1542, 1656, 1894. Numerical only.
+- M. Gräf, table of quadrature rules on S^2,
+  https://www-user.tu-chemnitz.de/~potts/workgroup/graef/quadrature/index.php.en . D: the data-file
+  names N<degree>_M<points>_<group>.dat list every even-degree pair of the eight problems and the
+  odd pairs (15, 120), (17, 156), (29, 432) with the same N; odd degrees stop at 41. Numerical only.
+- R. H. Hardin, N. J. A. Sloane, McLaren's Improved Snub Cube and Other New Spherical Designs in
+  Three Dimensions, Discrete Comput. Geom. 15 (1996) 429-441, read as arXiv:math/0207211: Table I
+  marks (N, t) = (36, 8), (60, 10), (84, 12) "V3" (numerical); Table II (N = 12m, group [3,3]+) was
+  "constructed numerically for t <= 21".
+- X. Chen, A. Frommer, B. Lang, Computational existence proofs for spherical t-designs, Numer. Math.
+  117 (2011) 289-305, author copy: (t+1)^2 points, "tested successfully for t = 1, 2, ..., 100".
+- C. An, S. Chen, Numerical Integration over the Unit Sphere by using spherical t-design,
+  arXiv:1611.02785. D: "we can use WSTD for t up to 160 with N = (t + 1)^2, from a very recently
+  work [17]"; [17] is "to appear". This is the only source found for "up to t = 160".
+- dmytrozahor/spherical-designs-certified (GitHub, one commit, 2026-12-08, "not peer reviewed"):
+  posted Krawczyk certificates for 2 <= t <= 45, sizes as quoted in the claims, including (17, 156).
+  Its certificates were not run here.
+- jblack874/32---Spherical-designs (GitHub, 2026-11-23): (15, 124), (19, 198), (21, 234); none of
+  the claimed pairs.
+- Xu-Xu, arXiv:2612.32057 and arXiv:2609.15016; Xiao-Zhuang, arXiv:2612.15877; the survey
+  arXiv:2601.11963 (its journal reference was not verified): no claimed pair.
+- F. Dai, Y. Xu, Spherical harmonics, arXiv:1304.2585 (textbook facts used by the second checker).
+
+Not read: Sobolev 1962, Krawczyk 1969, Moore 1977, Stanley 1979 (the proofs needed are written out
+in RESULT.md instead); the journal versions of Hardin-Sloane and Gräf-Potts; X. Chen, JJIAM 26
+(2009); S. Chen's 2017 thesis.
+
+Verdict unchanged: the point counts are known numerically (Gräf), no proof at these sizes was
+found, and "new, as far as found" is limited by the sources not searched above.
+
 ## Target screen
 
 - **Why this target:** closing the gap between proved and numerically best sizes is a named

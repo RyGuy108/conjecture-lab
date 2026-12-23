@@ -72,6 +72,13 @@ T-invariant design system is square). Compared with the numerical tables (none o
   these searches found, is the existence proof at these sizes: the smallest proved sizes
   found before are (t+1)^2 = 4489. Nothing about minimality.
 
+### Recheck by account D, 2026-12-23
+
+Searches, sources opened and sources not read are listed once, for all eight spherical-design
+problems, in `problems/symmetric_spherical_designs/STATEMENT.md` (Recheck by account D, 2026-12-23).
+For this problem: Gräf's table has (66, 2244) (group T). No proof at these sizes was found; zbMATH Open, Google Scholar and full
+MathSciNet were not searched.
+
 ## Target screen
 
 - **Why this target:** the same gap as `symmetric_spherical_designs`, at degrees where the
