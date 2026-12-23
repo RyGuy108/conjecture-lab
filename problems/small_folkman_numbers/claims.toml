@@ -1,0 +1,34 @@
+# What this problem establishes; format in README.md. The searches for smaller graphs rest on
+# unchecked solver answers and are not claims.
+
+[[claim]]
+id = "fv33_c4_upper"
+statement = "Fv(3,3;C4) <= 63"
+quantity = "Fv(3,3;H)"
+parameters = { H = "C4" }
+kind = "upper"
+value = "63"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/n", statement = "/claim", H = "/forbidden" }
+novelty = "none"
+previous_best = "63"
+previous_best_source = "Hassan, Radziszowski, Van Overberghe, arXiv:2605.16542, graph G8 (opened 2026-12-13)"
+
+[[claim]]
+id = "fv33_j4_upper"
+statement = "Fv(3,3;J4) <= 45"
+quantity = "Fv(3,3;H)"
+parameters = { H = "J4" }
+kind = "upper"
+value = "45"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "controls/verify/good/j4_45_z15_three_blocks.json"
+bind = { value = "/n", statement = "/claim", H = "/forbidden" }
+novelty = "none"
+previous_best = "45"
+previous_best_source = "Hassan, Radziszowski, Van Overberghe, arXiv:2605.16542, graph HoG 51236 (opened 2026-12-13)"

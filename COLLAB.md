@@ -68,6 +68,18 @@ where a review counts only if the reviewer's model at that time differs from the
 The reviewer runs `conjecture-lab review-prep <slug>` at the commit to review and follows its
 checklist (also METHOD.md section 7). Never review your own account's work.
 
+A claim may be called new only once another account has redone its novelty search blind
+(METHOD.md section 10). Checklist for that reviewer:
+
+1. Work from the claim's entry in `claims.toml` only. Don't open `novelty.toml`, the Literature
+   check, RESULT.md or the paper yet.
+2. Search every source and try every one-step construction yourself. Write them to
+   `reviews/<slug>/novelty-<claim id>-blind.toml` and commit it.
+3. Open the author's record and compare. If either side has prior art, or a construction that
+   reaches the value, set the claim to `none` and say why in RESULT.md.
+4. Otherwise write the receipt `reviews/<slug>/novelty-<claim id>.toml` (format in README.md), set
+   the claim to `new-reviewed`, and run `conjecture-lab check`.
+
 ## Claims board
 
 | Problem | Status | Claimed by | Branch | Since |

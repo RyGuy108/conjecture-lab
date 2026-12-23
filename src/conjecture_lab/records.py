@@ -9,7 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from conjecture_lab import lean, proofs, receipts
+from conjecture_lab import claims, lean, proofs, receipts
 from conjecture_lab.manifest import (
     LEAN_CHALLENGE_PREFIX,
     LEAN_PROBLEM_PREFIX,
@@ -124,6 +124,7 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
             errors.extend(f"{name}: {e}" for e in exact_arithmetic(path))
     errors.extend(f"{name}: {e}" for e in float_free_data(problem.path))
     errors.extend(proofs.check_problem(root, problem))
+    errors.extend(claims.check_problem(root, problem))
     errors.extend(_check_lean_fields(root, problem))
 
     if problem.status != "open":
@@ -423,6 +424,7 @@ def run_verify(root: Path, problem: Problem) -> list[str]:
     # `ci` and `ci-scheduled`: a script must accept each record that pins a CNF hash and
     # reject that hash beside other parameters
     errors.extend(proofs.check_tie(root, problem, run))
+    errors.extend(claims.probe(root, problem, lambda script, path: _run(root, script, path)))
     return errors
 
 
@@ -445,8 +447,8 @@ def _cell(text: str) -> str:
 
 def status_table(problems: list[Problem]) -> str:
     lines = [
-        "| Problem | Status | What is established | Checks | Review |",
-        "| --- | --- | --- | --- | --- |",
+        "| Problem | Status | What is established | Checks | Novelty | Review |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for p in problems:
         checks = [f"`{v}`" for v in p.verify]
@@ -457,7 +459,7 @@ def status_table(problems: list[Problem]) -> str:
         review = f"[receipt]({p.review})" if p.review else "none"
         lines.append(
             f"| [{_cell(p.title)}](problems/{p.slug}/) | {p.status} | {_cell(p.claim) or 'no claim yet'} | "
-            f"{', '.join(checks) or 'none'} | {review} |"
+            f"{', '.join(checks) or 'none'} | {claims.novelty_label(p)} | {review} |"
         )
     return "\n".join(lines)
 

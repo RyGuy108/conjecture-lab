@@ -35,6 +35,7 @@ _FIELDS: dict[str, type] = {
     "challenge": str,
     "challenge_sha256": str,
     "review": str,
+    "claims": str,
 }
 
 
@@ -57,6 +58,7 @@ class Problem:
     challenge: str = ""
     challenge_sha256: str = ""
     review: str = ""
+    claims: str = ""
 
     @property
     def settled(self) -> bool:
@@ -87,6 +89,7 @@ class Problem:
             "challenge": self.challenge,
             "challenge_sha256": self.challenge_sha256,
             "review": self.review,
+            "claims": self.claims,
         }
         return {k: v for k, v in table.items() if v or k in ("title", "status")}
 
@@ -157,6 +160,7 @@ def _problem(root: Path, slug: str, table: object) -> Problem:
         challenge=table.get("challenge", ""),
         challenge_sha256=table.get("challenge_sha256", "").strip().lower(),
         review=table.get("review", ""),
+        claims=table.get("claims", ""),
     )
 
 

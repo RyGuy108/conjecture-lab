@@ -30,6 +30,14 @@ involved, equivalent formulations, and the source's statement number. Places to 
 - trackers of machine-found results, which list recent AI and agent claims (for example
   Lee Marshall's ai-math-results, the Omega Institute tracker and Principia Math); an
   unreviewed claim found there is prior art to check, never a result to build on
+- Zenodo itself, House of Graphs (for any graph record), the standard survey or table for the
+  quantity (the dynamic survey, Brouwer's tables, the OEIS entry and its links), and the recent
+  papers and repositories of whoever holds the current record
+- GitHub code search as well as repository search (`gh search code "<value or name>"`): a record
+  may exist only as a data file in someone's repository
+- every arXiv listing of the last twelve months in the subject class, not only a keyword search
+
+A claim that something is new needs more than these searches: section 10.
 
 Record every search, including the ones that found nothing, in the Literature check. If the
 exact statement is already settled, either stop or continue as a reproduction and say so. If a
@@ -100,3 +108,91 @@ run `conjecture-lab claims` to see the board and any overlapping work on other b
 
 Every result a proof uses is either published and cited, or proved in this repository. An
 unreviewed claim, however prominent, is not used as a starting assumption.
+
+## 10. The novelty gate
+
+Four results first recorded here as new were not: an orthogonal array beaten by doubling a
+published one, a point set beaten by deleting points from a public record, a Turán bound that
+is a 2007 lemma on doubled Steiner systems plus point deletion, and circuits already in a
+public repository. Each time the searches of section 2 had been done and recorded. This gate
+is what a claim of novelty needs on top of them.
+
+**Claim file.** Each problem states what it establishes in `problems/<slug>/claims.toml`, one
+entry per claim: the quantity, its parameters, whether the claim is an upper bound, a lower
+bound, an exact value or something else, the value, whether the inequality is strict, the
+previous best with the source it was read in, how the claim is checked (`ci`, `ci-scheduled`,
+`off-ci`, `unchecked` and so on), and its novelty level. `conjecture-lab check` reads the value out
+of the recorded certificate and fails if it differs from the claim file, or if the verify script
+accepts a copy of the record with a better value. README.md gives the format.
+
+**Levels.** Every claim has one of three:
+
+| Level | Meaning | May be called new, first or exact in a paper, an abstract or a claim? |
+| --- | --- | --- |
+| `none` | a reproduction, a check of a published result, or a negative result | no |
+| `candidate` | the author's novelty record is complete | no |
+| `new-reviewed` | a second account redid the record blind and agreed | yes |
+
+**Novelty record.** `problems/<slug>/novelty.toml` holds, for each claim above `none`, who
+searched, when, and for every source below the exact query and what it found. A source that
+cannot apply is recorded as not applicable, with the reason; it is never left out.
+
+- Leaps in Bounds, and zerothesis.com
+- Zenodo, through its own search and DataCite
+- OEIS
+- arXiv: the last twelve months of the subject class in full, plus keyword searches
+- GitHub: code search and repository search
+- House of Graphs
+- the standard surveys and tables for the quantity, naming the cell that was read
+- Google Scholar
+- the recent papers and repositories of whoever holds the previous best
+
+The previous best is read in its original source, not in a summary and not in this repository.
+
+**One-step constructions.** The same file records, for each claim, an attempt to reach or
+beat the value in one step from known results: doubling; products and blow-ups; direct sums;
+the standard recursive constructions for the object; restriction, deletion and monotonicity
+from a larger known object; published tables; and a one-line corollary of a cited theorem.
+Each is tried by computer when that is cheap. An entry says what was tried and what it gave, or
+why the construction does not apply, and whether it reaches the value. If any of them does, the
+claim is not new.
+
+**Independent review.** A claim becomes `new-reviewed` when an account that did not do the
+work, on a different model from the author's, redoes both parts from scratch:
+
+1. Before opening the author's `novelty.toml` or the Literature check, write your own record
+   for the claim (same format) from the statement alone and commit it.
+2. Only then read the author's record and compare. Write down what each side found that the
+   other missed and how each difference was settled.
+3. If your record or the comparison turns up prior art or a construction that reaches the
+   value, the verdict is not new: the level goes to `none` and RESULT.md says why.
+4. Otherwise write the receipt `reviews/<slug>/novelty-<claim id>.toml` (format in README.md).
+
+The gate rests on the redone search, not on the reviewer's model name: a receipt without the
+reviewer's own committed record is refused, whatever model wrote it. The check cannot tell
+whether the reviewer looked at the author's record first, so step 1 is on their word. A receipt
+covers one claim as written. Any change to the claim's entry voids it.
+
+**Freshness.** Searches age. Before a paper is submitted or a record is deposited anywhere,
+every claim in it has its novelty search rerun within the seven days before:
+`conjecture-lab novelty-fresh <slug>` lists the claims whose newest record is older.
+
+## 11. Before anything leaves the repository
+
+Nothing is submitted, deposited, posted or sent without Ryan's yes (COLLAB.md). Before asking
+for it, the account preparing the submission goes through this list and records the outcome
+in the pull request:
+
+1. `conjecture-lab novelty-fresh` passes for every problem the paper uses.
+2. Every result the paper calls new, first or exact is `new-reviewed` in its claim file.
+3. Every number, table and bound in the paper equals the one in the claim files and run logs,
+   and is generated from them wherever a generator exists. The build is from a clean checkout of
+   a commit on main with CI green.
+4. Every "proved", "verified" and "checked" says how: in CI, off-CI by a named checker, or not
+   yet. An upper bound whose proof is not checked in CI is described as such.
+5. Every file the paper calls ancillary exists in the deposit, at the path the paper gives.
+6. Each previous best and each citation was opened in its original source by the account
+   preparing the submission, and the statement number matches.
+7. One person who knows the area, where possible the holder of the previous record, has been
+   sent the result and the claim, and has had a week to reply. Ryan sends this; agents only
+   draft it.

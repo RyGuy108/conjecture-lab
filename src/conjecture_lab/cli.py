@@ -1,5 +1,6 @@
 """`conjecture-lab` command line: new, session, freeze, status, check, claims, claim, release,
-review-prep, audit-lean, audit-controls, check-proofs, proofs-manifest, checker-pin."""
+review-prep, novelty-fresh, audit-lean, audit-controls, check-proofs, proofs-manifest,
+checker-pin."""
 
 from __future__ import annotations
 
@@ -11,7 +12,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from conjecture_lab import collab, controls, manifest, proofs, records, review, scaffold
+from conjecture_lab import claims, collab, controls, manifest, proofs, records, review, scaffold
 
 
 def _report(errors: list[str], ok_message: str) -> int:
@@ -107,6 +108,8 @@ def cmd_check(root: Path, args: argparse.Namespace) -> int:
     errors.extend(records.check_readme(root, problems))
     errors.extend(collab.check_board(root, problems))
     settled = sum(p.settled for p in problems)
+    if pending := sum(p.claims == claims.PENDING for p in problems):
+        print(f"{pending} problem(s) have no {claims.CLAIMS} yet (claims = {claims.PENDING!r})")
     return _report(errors, f"checked {len(problems)} problem(s), {settled} settled: ok")
 
 
@@ -171,6 +174,22 @@ def cmd_review_prep(root: Path, args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     return 0
+
+
+def cmd_novelty_fresh(root: Path, args: argparse.Namespace) -> int:
+    problems = _load(root)
+    if unknown := sorted(set(args.slugs) - {p.slug for p in problems}):
+        print(f"error: no such problem: {', '.join(unknown)}", file=sys.stderr)
+        return 1
+    chosen = [p for p in problems if not args.slugs or p.slug in args.slugs]
+    try:
+        lines = claims.stale(root, chosen, args.days, dt.date.today())
+    except claims.ClaimsError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    # without a claim file nothing says what is claimed new, so a named problem cannot pass
+    lines += [f"{p.slug}: no {claims.CLAIMS}" for p in chosen if args.slugs and claims.load(p) is None]
+    return _report(lines, f"every novelty search is at most {args.days} days old")
 
 
 def cmd_audit_lean(root: Path, args: argparse.Namespace) -> int:
@@ -377,6 +396,13 @@ def main(argv: list[str] | None = None) -> int:
     prep.add_argument("slug")
     prep.add_argument("--status", default="proved", choices=sorted(manifest.SETTLED))
     prep.set_defaults(func=cmd_review_prep)
+
+    fresh = sub.add_parser(
+        "novelty-fresh", help="list the claims of something new whose searches are too old to submit"
+    )
+    fresh.add_argument("slugs", nargs="*", metavar="slug", help="default: every problem with a claim file")
+    fresh.add_argument("--days", type=int, default=7, help="oldest search allowed (default: 7)")
+    fresh.set_defaults(func=cmd_novelty_fresh)
 
     for name, func, text in (
         ("audit-lean", cmd_audit_lean, "axioms and claimed statements of every module (after lake build)"),

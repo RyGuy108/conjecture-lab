@@ -29,8 +29,9 @@ check is worse than no claim. These rules bind every agent and person working he
    `verify.py` re-checks it; `test_problem.py` tests both. Add known-good and known-bad
    inputs for each verify script under `controls/<verify-stem>/good/` and `bad/`.
 6. **Record** the outcome in RESULT.md (what was shown, the exact commands that reproduce
-   it, tool versions, run times) and the status and `claim` in `status.toml`. Regenerate the
-   README table with `uv run conjecture-lab status --write`.
+   it, tool versions, run times), each established claim in `claims.toml` (format in README.md),
+   and the status and `claim` in `status.toml`. Regenerate the README table with
+   `uv run conjecture-lab status --write`.
 7. **Get a review receipt** before any status becomes `proved` or `disproved`. If a claim
    turns out wrong or already resolved elsewhere, set `withdrawn` and say why in `claim`.
 
@@ -92,6 +93,7 @@ check is worse than no claim. These rules bind every agent and person working he
 - A search that finds nothing is "no counterexample for <range>", never "true".
 - Say whether a result is new, a reproduction of a known result, or a check of a published
   one, and cite the source for the last two. Do not describe a reproduction as a discovery.
+  Call a result new or first only when its claim is `new-reviewed` (METHOD.md section 10).
 - Do not describe work in progress as done. If a check was skipped, could not run, or ran
   on a smaller range, say so in RESULT.md.
 
