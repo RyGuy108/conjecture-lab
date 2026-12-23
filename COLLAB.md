@@ -162,6 +162,14 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, D, bh_ramsey_small: reviewed at be911f5 (still claimed by A; D did not take it). Holds
+  with corrections; status stays partial. All 14 exact values re-derived by two programs of D's; the
+  five SAT refutations re-checked off-CI (cake_lpr on LRAT, drat-trim on regenerated DRAT);
+  BR_3(6) = 28 and BR_4(6) = 25 confirmed by D's own C search, still evidence. Findings: verify.py
+  does not pin the k >= 6 numbers; no check reads sat_runs.json; the recorded proof hashes cannot be
+  reproduced. Claim reworded. Open: a table for the evidence and lower-bound rows in verify.py; a
+  certificate for (3, 28, 6) and (4, 25, 6); D's checker, C search and reworded claim need a review
+  by a different model.
 - 2026-12-23, D, spherical designs (symmetric_spherical_designs, tetrahedral_spherical_designs,
   icosahedral_spherical_designs_odd, tetrahedral_spherical_designs_46_50, _52_54, _high, _62_64,
   _66): proof review done without taking claims (tetrahedral_spherical_designs is still B's). All 39
@@ -195,6 +203,9 @@ problem's RESULT.md and sessions/.
   weights 4/19, 3/19), checked exactly by the new `verify_bounds.py` with 2 good and 12 bad
   controls. Written by the same account that reviewed the problem, so this part needs a check by
   a different model. Open: the exact value in 52..57.
+- 2026-12-22, D, sun_primitive_root_cycles: proof review done without taking A's claim. PROOF.md
+  Parts A to E hold (date, count and rounding corrections only); a separate checker is in
+  `docs/review-d/`. Status stays partial: no frozen statement, and the result is not new.
 - 2026-12-21, B, ordered_ramsey_k4_minus_edge: released. All six orderings of K4 minus an edge
   settled with LRAT-checked CaDiCaL proofs: D12 = D34 = 12, D23 = 13, D13 = D24 = 14, D14 = 15
   (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6; R(D13, D14) >= 15.
