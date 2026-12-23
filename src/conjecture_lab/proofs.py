@@ -24,6 +24,7 @@ This module is link (b). Proofs and their CNFs are release assets, never files i
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -36,6 +37,7 @@ import urllib.request
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, fields
+from dataclasses import replace as dataclasses_replace
 from pathlib import Path
 
 from conjecture_lab.manifest import MANIFEST as STATUS_MANIFEST
@@ -57,8 +59,15 @@ CLAIM_WORDS = {"off-ci": "checked off-CI", "unchecked": "unchecked"}
 # stored proof of its own, but it does show that the problem records a SAT refutation.
 PROOF_HASH_KEYS = frozenset({"lrat_sha256", "drat_sha256"})
 CONTROLS_DIR = "controls"
+RECORD_SUFFIXES = (".json", ".jsonl")
 # Largest CNF plus proof, uncompressed, that the per-pull-request tier checks.
 DEFAULT_PR_TIER_MAX_BYTES = 32_000_000
+# GitHub's limits: "Up to 1000 release assets may be associated with a single release" and
+# "Each file included in a release must be under 2 GiB" (docs.github.com, About releases).
+# With two assets per proof, a release holds 500 proofs; the builder spills the rest into
+# <release>-2, <release>-3, ...
+MAX_RELEASE_ASSETS = 1000
+MAX_ASSET_BYTES = 2**31 - 1
 # check-proofs exit status when the manifest says the assets are not uploaded yet.
 EXIT_UNPUBLISHED = 3
 DEFAULT_CACHE = ".proof-cache"
@@ -68,7 +77,8 @@ _SHA_RE = re.compile(r"[0-9a-f]{64}")
 _HASH_RUN_RE = re.compile(r"(?<![0-9A-Fa-f])[0-9A-Fa-f]{64}(?![0-9A-Fa-f])")
 _COMMIT_RE = re.compile(r"[0-9a-f]{40}")
 _CHECKER_ARG_RE = re.compile(r"--CML_(?:HEAP|STACK)_SIZE=[1-9][0-9]{0,6}")
-_BASE_URL_RE = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/releases/download/([\w.-]+)/")
+_BASE_URL_RE = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/releases/download/")
+_TAG_RE = re.compile(r"[\w.-]+")
 _MAX_LISTED = 5
 
 # One stored proof, in the order the manifest writes its keys. The first nineteen are the
@@ -94,7 +104,7 @@ STAGE_KEYS = (
     "cake_lpr_args",
     "lrat_check",
 )
-ENTRY_KEYS = (*STAGE_KEYS, "tier")
+ENTRY_KEYS = (*STAGE_KEYS, "release", "tier")
 CHECKER_KEYS = ("name", "repository", "commit", "build", "sources", "verified_line")
 # Files of the checker's repository that the build reads; each is pinned by SHA-256.
 CHECKER_SOURCES = ("Makefile", "basis_ffi.c", "cake_lpr.S", "cake_lpr_arm8.S")
@@ -135,6 +145,7 @@ class Entry:
     cake_lpr_seconds: float
     cake_lpr_args: tuple[str, ...]
     lrat_check: str
+    release: str
     tier: str
 
     @property
@@ -155,6 +166,15 @@ class ProofManifest:
     pr_tier_max_bytes: int
     checker: dict
     entries: tuple[Entry, ...]
+
+    def url(self, entry: Entry, asset: str) -> str:
+        return f"{self.base_url}{entry.release}/{asset}"
+
+    def assets(self) -> list[tuple[str, str, str]]:
+        """Every asset as (release, problem, file name), in manifest order."""
+        return [
+            (e.release, e.problem, name) for e in self.entries for name in (e.cnf_asset, e.lrat_asset)
+        ]
 
     def for_problem(self, slug: str) -> dict[str, Entry]:
         return {e.cnf_sha256: e for e in self.entries if e.problem == slug}
@@ -200,6 +220,8 @@ class Pinned:
     proof_only: list[str] = field(default_factory=list)
     # declared key -> number of values set aside
     ignored: dict[str, int] = field(default_factory=dict)
+    # records that could not be read as JSON, so nothing in them was checked
+    unreadable: list[str] = field(default_factory=list)
 
     @property
     def any(self) -> bool:
@@ -207,13 +229,23 @@ class Pinned:
 
 
 def record_files(problem_path: Path) -> list[Path]:
-    """The problem's JSON files outside controls/ (controls are inputs for the verify
-    scripts, deliberately wrong ones included, not the records a claim rests on)."""
+    """The problem's .json and .jsonl files outside controls/ (controls are inputs for the
+    verify scripts, deliberately wrong ones included, not the records a claim rests on)."""
     return sorted(
         path
-        for path in problem_path.rglob("*.json")
-        if path.is_file() and path.relative_to(problem_path).parts[0] != CONTROLS_DIR
+        for path in problem_path.rglob("*")
+        if path.suffix.lower() in RECORD_SUFFIXES
+        and path.is_file()
+        and path.relative_to(problem_path).parts[0] != CONTROLS_DIR
     )
+
+
+def _documents(path: Path) -> list[object]:
+    """The JSON documents in a record: one, or one per line of a .jsonl file."""
+    text = path.read_text(encoding="utf-8")
+    if path.suffix.lower() == ".jsonl":
+        return [json.loads(line) for line in text.splitlines() if line.strip()]
+    return [json.loads(text)]
 
 
 def pinned_hashes(problem_path: Path, non_cnf_keys: Iterable[str] = ()) -> Pinned:
@@ -223,45 +255,77 @@ def pinned_hashes(problem_path: Path, non_cnf_keys: Iterable[str] = ()) -> Pinne
     one of PROOF_HASH_KEYS or one the problem declares in `non_cnf_hash_keys`. Renaming
     `cnf_sha256` therefore changes nothing; only a declaration in status.toml sets a hash
     aside. The key of a value is the nearest enclosing JSON object key (lists pass it down);
-    a hash that is itself an object key belongs to the key of that object.
+    a hash that is itself an object key belongs to the key of that object. A proof key
+    excuses only a string that is its direct value: a list or object under `lrat_sha256` is
+    scanned as CNF hashes, so a proof key cannot carry a second run's hash.
     """
     declared = frozenset(non_cnf_keys)
     pinned = Pinned()
 
-    def found(digest: str, key: str | None, frame: list[int], name: str) -> None:
+    def found(digest: str, key: str | None, frame: list[int], name: str, direct: bool) -> None:
         if key in declared:
             pinned.ignored[key] = pinned.ignored.get(key, 0) + 1
-        elif key in PROOF_HASH_KEYS:
+        elif key in PROOF_HASH_KEYS and direct:
             pinned.proof_hashes += 1
             frame[1] += 1
         else:
             pinned.cnf.setdefault(digest, []).append(f"{name}: {key or 'top level'}")
             frame[0] += 1
 
-    def walk(node: object, key: str | None, frame: list[int], name: str) -> None:
+    def walk(node: object, key: str | None, frame: list[int], name: str, direct: bool) -> None:
         if isinstance(node, dict):
             inner = [0, 0]  # CNF hashes, proof hashes directly in this object
             for child_key, child in node.items():
                 # a hash used as a key ({"<hash>": {...}}) is pinned like a value
                 for digest in hashes_in(child_key):
-                    found(digest, key, frame, name)
-                walk(child, child_key, inner, name)
+                    found(digest, key, frame, name, False)
+                walk(child, child_key, inner, name, True)
             if inner[1] and not inner[0]:
                 pinned.proof_only.append(f"{name}: {key or 'top level'}")
         elif isinstance(node, list):
             for child in node:
-                walk(child, key, frame, name)
+                walk(child, key, frame, name, False)
         else:
-            for digest in hashes_in(node):
-                found(digest, key, frame, name)
+            digests = hashes_in(node)
+            for digest in digests:
+                # "direct" also needs the string to be the hash and nothing else
+                found(digest, key, frame, name, direct and len(digests) == 1 and len(node) == 64)
 
     for path in record_files(problem_path):
+        name = path.relative_to(problem_path).as_posix()
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, UnicodeDecodeError):
-            continue  # `float_free_data` reports unreadable JSON in the same folder
-        walk(data, None, [0, 0], path.relative_to(problem_path).as_posix())
+            documents = _documents(path)
+        except (json.JSONDecodeError, UnicodeDecodeError, OSError):
+            pinned.unreadable.append(name)
+            continue
+        for data in documents:
+            walk(data, None, [0, 0], name, False)
     return pinned
+
+
+def unverified_records(problem: Problem, pinned: Pinned) -> list[str]:
+    """Records holding a CNF hash that no record named in a listed verify script holds.
+
+    A static stand-in for link (a): a hash that appears only in files no verify script even
+    mentions is not being rebuilt from the record's parameters and compared. A second copy
+    of a hash (a run log beside the record the script reads) is fine.
+    """
+    scripts = []
+    for script in problem.verify:
+        try:
+            scripts.append((problem.path / script).read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError):
+            continue
+    named: dict[str, bool] = {}
+    loose: set[str] = set()
+    for places in pinned.cnf.values():
+        records = {place.split(": ", 1)[0] for place in places}
+        for record in records:
+            if record not in named:
+                named[record] = any(Path(record).name in text for text in scripts)
+        if not any(named[record] for record in records):
+            loose |= records
+    return sorted(loose)
 
 
 def _listed(items: list[str]) -> str:
@@ -288,6 +352,12 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
                 f"{name}: non_cnf_hash_keys lists {key!r}, but no record outside controls/ "
                 "has a 64-hex value under that key; drop it"
             )
+
+    if pinned.unreadable:
+        errors.append(
+            f"{name}: {_listed(pinned.unreadable)} cannot be read as JSON, so the hashes "
+            "in it cannot be checked"
+        )
 
     mode = problem.sat_proofs
     if not mode:
@@ -335,6 +405,14 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
             f"{name}: sat_proofs = {mode!r}, but {len(pinned.proof_only)} record object(s) "
             f"hold a proof hash and no CNF hash ({_listed(pinned.proof_only)}); a refutation "
             "is matched to its stored proof by the CNF hash"
+        )
+    unnamed = unverified_records(problem, pinned)
+    if unnamed:
+        errors.append(
+            f"{name}: sat_proofs = {mode!r}, but no listed verify script names {_listed(unnamed)}. "
+            "A stored proof shows that the CNF with the recorded hash is unsatisfiable; a "
+            "verify script must also rebuild each CNF from the record's parameters and "
+            "match that hash, or the proof is of an unknown formula"
         )
     stored = manifest.for_problem(name)
     missing = sorted(h for h in pinned.cnf if h not in stored)
@@ -394,6 +472,18 @@ def check_manifest(root: Path, problems: list[Problem]) -> list[str]:
 # The manifest ----------------------------------------------------------------------------
 
 
+def release_index(base: str, tag: str) -> int | None:
+    """1 for the base release, n for `<base>-n` (n >= 2), None for any other tag."""
+    if tag == base:
+        return 1
+    match = re.fullmatch(re.escape(base) + r"-([1-9][0-9]*)", tag) if base else None
+    return int(match.group(1)) if match and int(match.group(1)) >= 2 else None
+
+
+def release_tag(base: str, index: int) -> str:
+    return base if index == 1 else f"{base}-{index}"
+
+
 def tier_for(cnf_bytes: int, lrat_bytes: int, args: Iterable[str], pr_max_bytes: int) -> str:
     """`pr` when the pair is small enough for every pull request and needs no extra heap."""
     return "pr" if cnf_bytes + lrat_bytes <= pr_max_bytes and not tuple(args) else "scheduled"
@@ -444,6 +534,9 @@ def entry_errors(raw: object, keys: tuple[str, ...]) -> list[str]:
     for key in ("cnf_bytes", "cnf_asset_bytes", "lrat_asset_bytes"):
         if not _is_int(raw[key]) or raw[key] <= 0:
             errors.append(f"{key} must be a positive integer")
+    for key in ("cnf_asset_bytes", "lrat_asset_bytes"):
+        if _is_int(raw[key]) and raw[key] > MAX_ASSET_BYTES:
+            errors.append(f"{key} is {raw[key]}; a release asset must be under 2 GiB")
     if not _is_int(raw["lrat_bytes"]) or raw["lrat_bytes"] < 0:
         errors.append("lrat_bytes must be a non-negative integer")
     if isinstance(raw["cnf_sha256"], str):
@@ -466,6 +559,8 @@ def entry_errors(raw: object, keys: tuple[str, ...]) -> list[str]:
         errors.append(
             "cake_lpr_args may hold only --CML_HEAP_SIZE=<MiB> and --CML_STACK_SIZE=<MiB>"
         )
+    if "release" in keys and not (isinstance(raw["release"], str) and _TAG_RE.fullmatch(raw["release"])):
+        errors.append("release must be a release tag")
     if "tier" in keys and raw["tier"] not in TIERS:
         errors.append(f"tier must be one of {', '.join(TIERS)}")
     return errors
@@ -526,12 +621,11 @@ def parse_manifest(data: object) -> ProofManifest:
     if data["compression"] != COMPRESSION:
         errors.append(f"compression must be {COMPRESSION!r}")
     release, base_url = data["release"], data["base_url"]
-    match = _BASE_URL_RE.fullmatch(base_url) if isinstance(base_url, str) else None
-    if not isinstance(release, str) or match is None or match.group(1) != release:
-        errors.append(
-            "base_url must be https://github.com/<owner>/<repo>/releases/download/<release>/ "
-            "for the release named in `release`"
-        )
+    if not isinstance(base_url, str) or not _BASE_URL_RE.fullmatch(base_url):
+        errors.append("base_url must be https://github.com/<owner>/<repo>/releases/download/")
+    if not isinstance(release, str) or not _TAG_RE.fullmatch(release):
+        errors.append("release must be the tag of the first release that holds the assets")
+        release = ""
     threshold = data["pr_tier_max_bytes"]
     if not _is_int(threshold) or threshold <= 0:
         errors.append("pr_tier_max_bytes must be a positive integer")
@@ -558,6 +652,18 @@ def parse_manifest(data: object) -> ProofManifest:
     assets = [e.cnf_asset for e in entries]
     if len(set(assets)) != len(assets):
         raise ProofsError("two proofs of one problem share the first 16 hex digits of their CNF hash")
+    per_release: dict[str, int] = {}
+    for e in entries:
+        per_release[e.release] = per_release.get(e.release, 0) + 2
+        if release_index(release, e.release) is None:
+            errors.append(
+                f"{e.tag}: release {e.release!r} is not {release!r} or {release}-2, {release}-3, ..."
+            )
+    for tag, count in sorted(per_release.items()):
+        if count > MAX_RELEASE_ASSETS:
+            errors.append(
+                f"release {tag} would hold {count} assets; GitHub allows {MAX_RELEASE_ASSETS} per release"
+            )
     for e in entries:
         expected = tier_for(e.cnf_bytes, e.lrat_bytes, e.cake_lpr_args, threshold)
         if e.tier != expected:
@@ -694,6 +800,7 @@ def build_manifest(
     prune: bool = False,
     release: str | None = None,
     base_url: str | None = None,
+    max_release_assets: int = MAX_RELEASE_ASSETS,
 ) -> Build:
     """The manifest for the proofs staged under `stage/<problem>/`.
 
@@ -702,6 +809,10 @@ def build_manifest(
     the existing manifest (published, release, checker, tier threshold). Entries of a staged
     problem are replaced as a whole; entries of problems absent from the stage are kept
     unless `prune` is set.
+
+    A release holds at most `max_release_assets` assets. A proof that the existing manifest
+    already lists keeps its release (it may be uploaded there); a new one goes to the first
+    of <release>, <release>-2, <release>-3, ... that has room.
     """
     if not stage.is_dir():
         raise ProofsError(f"stage folder {stage} does not exist")
@@ -763,7 +874,7 @@ def build_manifest(
                 elif sha256_stream(asset) != raw[f"{key}_sha256"]:
                     errors.append(f"{where}: {raw[key]} does not have the SHA-256 the line gives")
             tier = tier_for(raw["cnf_bytes"], raw["lrat_bytes"], raw["cake_lpr_args"], threshold)
-            entries[digest] = _entry({**raw, "tier": tier})
+            entries[digest] = _entry({**raw, "release": "", "tier": tier})
         stray = sorted(p.name for p in folder.iterdir() if p.is_file() and p.name not in named)
         if stray:
             notes.append(f"{slug}: {len(stray)} file(s) in the stage folder have no manifest line yet: {_listed(stray)}")
@@ -787,6 +898,31 @@ def build_manifest(
         [*kept, *(e for group in staged.values() for e in group)],
         key=lambda e: (e.problem, e.cnf_sha256),
     )
+    # Releases: keep what the existing manifest assigned, then fill from the first release.
+    assigned = {
+        (e.problem, e.cnf_sha256): e.release
+        for e in (existing.entries if existing and existing.release == release else ())
+    }
+    wanted = [assigned.get((e.problem, e.cnf_sha256), "") for e in entries_all]
+    used: dict[str, int] = {}
+    for tag in wanted:
+        if tag:
+            used[tag] = used.get(tag, 0) + 2
+    index = 1
+    for position, entry in enumerate(entries_all):
+        tag = wanted[position]
+        if not tag:
+            while used.get(release_tag(release, index), 0) + 2 > max_release_assets:
+                index += 1
+            tag = release_tag(release, index)
+            used[tag] = used.get(tag, 0) + 2
+        entries_all[position] = dataclasses_replace(entry, release=tag)
+    spilled = sorted(tag for tag in used if tag != release)
+    if spilled:
+        notes.append(
+            f"more than {max_release_assets} assets: {', '.join(f'{tag} holds {used[tag]}' for tag in sorted(used))}; "
+            "each of these releases must exist and hold its assets"
+        )
     manifest = ProofManifest(
         published=existing.published if existing else False,
         release=release,
@@ -798,6 +934,37 @@ def build_manifest(
     # The same validation a later load applies, so a manifest that is written always loads.
     manifest = parse_manifest(json.loads(render_manifest(manifest)))
     return Build(manifest=manifest, notes=notes)
+
+
+def coverage(problems: list[Problem], manifest: ProofManifest) -> list[str]:
+    """For each problem that pins a hash or sets sat_proofs: what its records pin, what is
+    stored, and the strongest `sat_proofs` value the checks would accept once the manifest
+    is published."""
+    lines = []
+    for problem in problems:
+        pinned = pinned_hashes(problem.path, problem.non_cnf_hash_keys) if problem.path.is_dir() else Pinned()
+        if not (pinned.any or problem.sat_proofs):
+            continue
+        stored = manifest.for_problem(problem.slug)
+        have = [h for h in pinned.cnf if h in stored]
+        scheduled = sum(stored[h].tier == "scheduled" for h in have)
+        blockers = []
+        if not pinned.cnf:
+            blockers.append("no CNF hash pinned")
+        if len(have) < len(pinned.cnf):
+            blockers.append(f"{len(pinned.cnf) - len(have)} pinned hash(es) without a stored proof")
+        if pinned.proof_only:
+            blockers.append(f"{len(pinned.proof_only)} object(s) with a proof hash and no CNF hash")
+        unnamed = unverified_records(problem, pinned)
+        if unnamed:
+            blockers.append(f"no verify script names {_listed(unnamed)}")
+        could = "; ".join(blockers) if blockers else ("ci-scheduled" if scheduled else "ci")
+        lines.append(
+            f"{problem.slug}: now {problem.sat_proofs or 'not set'}; pins {len(pinned.cnf)} CNF hash(es), "
+            f"{len(have)} stored ({len(have) - scheduled} pr, {scheduled} scheduled); "
+            + (f"could say {could}" if not blockers else f"cannot say ci: {could}")
+        )
+    return lines
 
 
 def tier_summary(manifest: ProofManifest) -> list[str]:
@@ -853,8 +1020,8 @@ def download(url: str, dest: Path, *, attempts: int = 3, timeout: int = 120) -> 
             last = exc
             if exc.code in (401, 403, 404, 410):
                 break  # the asset is not there; trying again does not help
-        except (OSError, EOFError, ValueError) as exc:  # URLError, timeouts, short reads
-            last = exc
+        except (OSError, EOFError, ValueError, http.client.HTTPException) as exc:
+            last = exc  # URLError, timeouts, a connection cut mid-body
         if attempt + 1 < attempts:
             time.sleep(2**attempt)
     part.unlink(missing_ok=True)
@@ -1071,11 +1238,15 @@ def run_check(
             def obtain(job: tuple[Entry, str, int, str]) -> tuple[tuple[str, str], Path | str]:
                 entry, name, size, digest = job
                 path = cache / name
-                if not _asset_matches(path, size, digest):
+                # A second try covers a transfer that was cut short; a file that is still
+                # not the asset goes on to check_entry, which says what is wrong with it.
+                for _ in range(2):
+                    if _asset_matches(path, size, digest):
+                        break
                     try:
-                        fetch(manifest.base_url + name, path)
-                    except ProofsError as exc:
-                        return (entry.tag, name), str(exc)
+                        fetch(manifest.url(entry, name), path)
+                    except Exception as exc:  # noqa: BLE001 - any failure is this proof's failure
+                        return (entry.tag, name), f"{exc}" if isinstance(exc, ProofsError) else f"download failed: {exc!r}"
                 return (entry.tag, name), path
 
             jobs = [

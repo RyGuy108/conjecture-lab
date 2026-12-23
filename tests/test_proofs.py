@@ -75,6 +75,7 @@ def test_pinned_hashes_go_by_value_not_by_key_name(tmp_path: Path) -> None:
     (folder / "sub").mkdir()
     (folder / "a.json").write_text(json.dumps({
         "runs": [{"cnf_sha256": H1, "lrat_sha256": "ab" * 32}, {"whatever": H2.upper()}],
+        "smuggled": {"cnf_sha256": "1a" * 32, "lrat_sha256": ["2b" * 32, {"x": "3c" * 32}], "drat_sha256": "sha256:" + "4d" * 32},
         "refuted": [["12-12", 3, "cd" * 32]],
         "by_hash": {"7e" * 32: {"n": 5}},
         "note": "formula sha256:" + "5d" * 32,
@@ -84,13 +85,20 @@ def test_pinned_hashes_go_by_value_not_by_key_name(tmp_path: Path) -> None:
     (folder / "sub" / "b.json").write_text(json.dumps([{"lrat_sha256": "12" * 31 + "ab"}]))
     (folder / "controls" / "verify" / "good" / "c.json").write_text(json.dumps({"cnf_sha256": "9f" * 32}))
     (folder / "broken.json").write_text("{")
+    (folder / "LOG.JSONL").write_text(json.dumps({"n": 1}) + "\n\n" + json.dumps({"digest": "6f" * 32}) + "\n")
+    (folder / "half.jsonl").write_text('{"n": 1}\n{"n": \n')
     pinned = proofs.pinned_hashes(folder, ["data_sha256"])
     assert pinned.cnf == {
         H1: ["a.json: cnf_sha256"], H2: ["a.json: whatever"], "cd" * 32: ["a.json: refuted"],
         "7e" * 32: ["a.json: by_hash"], "5d" * 32: ["a.json: note"],
+        # a proof key excuses only a plain hash that is its direct value
+        "1a" * 32: ["a.json: cnf_sha256"], "2b" * 32: ["a.json: lrat_sha256"],
+        "3c" * 32: ["a.json: x"], "4d" * 32: ["a.json: drat_sha256"],
+        "6f" * 32: ["LOG.JSONL: digest"],
     }
     assert pinned.proof_hashes == 2 and pinned.ignored == {"data_sha256": 1}
     assert pinned.proof_only == ["sub/b.json: top level"]
+    assert pinned.unreadable == ["broken.json", "half.jsonl"]
 
 
 def coupled(tmp_path: Path, **problem_fields: object) -> tuple[Path, Path]:
@@ -186,6 +194,39 @@ def test_a_proof_hash_alone_needs_the_field_and_cannot_be_ci(tmp_path: Path) -> 
     assert any("hold a proof hash and no CNF hash" in e for e in found)
 
 
+def test_ci_needs_a_verify_script_that_names_each_record(tmp_path: Path) -> None:
+    root, _ = coupled(tmp_path)
+    assert errors_for(root) == []
+    assert any("no listed verify script names unsat.json" in e for e in errors_for(root, verify=()))
+    (root / "problems" / nt.SLUG / "verify.py").write_text("print('reads lower_bounds.json only')\n")
+    assert any("no listed verify script names unsat.json" in e for e in errors_for(root))
+    # the other modes make no claim about CI, so they do not need it
+    assert errors_for(root, sat_proofs="off-ci", claim=OFF_CI) == []
+    # a second copy of the hashes (a run log) is fine while a named record holds them ...
+    (root / "problems" / nt.SLUG / "verify.py").write_text(nt.VERIFY)
+    record = json.loads((root / "problems" / nt.SLUG / "unsat.json").read_text())
+    (root / "problems" / nt.SLUG / "runs.jsonl").write_text(json.dumps(record["unsat"][0]) + "\n")
+    assert errors_for(root) == []
+    # ... but a hash found only in an unnamed record is not
+    (root / "problems" / nt.SLUG / "unsat.json").write_text(json.dumps({"unsat": record["unsat"][1:]}))
+    assert any("no listed verify script names runs.jsonl" in e for e in errors_for(root))
+
+
+def test_an_unreadable_record_is_an_error(tmp_path: Path) -> None:
+    root, _ = coupled(tmp_path)
+    (root / "problems" / nt.SLUG / "bad").mkdir()
+    (root / "problems" / nt.SLUG / "bad" / "runs.json").write_text("{")
+    assert any("bad/runs.json cannot be read as JSON" in e for e in errors_for(root))
+    assert any("cannot be read as JSON" in e for e in errors_for(root, sat_proofs="", non_cnf_hash_keys=()))
+
+
+def test_non_cnf_hash_keys_must_be_strings(tmp_path: Path) -> None:
+    root = nt.make_repo(tmp_path)
+    (root / "status.toml").write_text('[problems.demo]\ntitle = "T"\nstatus = "open"\nnon_cnf_hash_keys = [1]\n')
+    with pytest.raises(manifest.ManifestError, match="`non_cnf_hash_keys` must be a list of strings"):
+        manifest.load(root)
+
+
 def test_hashes_in_controls_are_not_the_problems_claims(tmp_path: Path) -> None:
     root, _ = coupled(tmp_path)
     good = root / "problems" / nt.SLUG / "controls" / "verify" / "good"
@@ -234,7 +275,11 @@ def mutate(path: str, value: object):
         (mutate("schema", 2), "schema must be 1"),
         (mutate("compression", "gzip"), "compression must be"),
         (mutate("base_url", "https://example.com/proofs/"), "base_url must be"),
-        (mutate("release", "another-tag"), "base_url must be"),
+        (mutate("base_url", nt.BASE_URL + nt.RELEASE + "/"), "base_url must be"),
+        (mutate("release", "another-tag"), "release 'proofs-test' is not 'another-tag' or another-tag-2"),
+        (mutate("proofs.0.release", "proofs-test-1"), "release 'proofs-test-1' is not 'proofs-test' or proofs-test-2"),
+        (mutate("proofs.0.release", "../x"), "release must be a release tag"),
+        (mutate("proofs.0.lrat_asset_bytes", 2**31), "a release asset must be under 2 GiB"),
         (mutate("pr_tier_max_bytes", 0), "pr_tier_max_bytes must be a positive integer"),
         (mutate("checker.commit", "2f20b14"), "checker.commit must be a full 40-character commit hash"),
         (mutate("checker.sources", {"cake_lpr.S": "0" * 64}), "checker.sources must give the SHA-256 of exactly"),
@@ -271,6 +316,30 @@ def test_manifest_must_be_sorted_without_duplicates(tmp_path: Path) -> None:
     data["proofs"] = data["proofs"] * 2
     with pytest.raises(proofs.ProofsError, match="sorted by problem, then cnf_sha256, with no duplicates"):
         proofs.parse_manifest(data)
+
+
+def test_a_release_holds_at_most_1000_assets(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    root, stage = staged(tmp_path)
+    assert proofs.MAX_RELEASE_ASSETS == 1000 and proofs.release_index("r", "r") == 1
+    assert [proofs.release_index("r", tag) for tag in ("r-2", "r-10", "r-1", "r-02", "q", "r-")] == [2, 10, None, None, None, None]
+    one = build(root, stage).manifest
+    assert {e.release for e in one.entries} == {nt.RELEASE}
+    # with room for one proof per release, the second goes to <release>-2 ...
+    split = build(root, stage, max_release_assets=2)
+    assert [e.release for e in split.manifest.entries] == [nt.RELEASE, f"{nt.RELEASE}-2"]
+    assert any("proofs-test-2 holds 2" in note for note in split.notes)
+    assert split.manifest.url(split.manifest.entries[1], "x.zst") == f"{nt.BASE_URL}{nt.RELEASE}-2/x.zst"
+    # ... a proof already listed keeps its release, and a new one fills the first gap
+    nt.add_problem(root, [H1], slug="aaa_first")
+    nt.stage_pair(stage, SCHUR5, SCHUR5_PROOF, slug="aaa_first")
+    grown = build(root, stage, existing=split.manifest, max_release_assets=2).manifest
+    assert [(e.problem, e.release) for e in grown.entries] == [
+        ("aaa_first", f"{nt.RELEASE}-3"), (nt.SLUG, nt.RELEASE), (nt.SLUG, f"{nt.RELEASE}-2"),
+    ]
+    # and a manifest that overfills a release does not load
+    monkeypatch.setattr(proofs, "MAX_RELEASE_ASSETS", 2)
+    with pytest.raises(proofs.ProofsError, match="release proofs-test would hold 4 assets; GitHub allows 2"):
+        proofs.parse_manifest(json.loads(proofs.render_manifest(one)))
 
 
 def test_extra_heap_puts_a_proof_in_the_scheduled_tier() -> None:
@@ -428,8 +497,8 @@ class Fetch:
         self.stage, self.broken, self.swap, self.asked = stage, broken, swap or {}, []
 
     def __call__(self, url: str, dest: Path) -> None:
-        assert url.startswith(nt.BASE_URL)
-        name = url.removeprefix(nt.BASE_URL)
+        assert url.startswith(f"{nt.BASE_URL}{nt.RELEASE}/")
+        name = url.removeprefix(f"{nt.BASE_URL}{nt.RELEASE}/")
         self.asked.append(name)
         if name.endswith(self.broken) and self.broken:
             raise proofs.ProofsError(f"download failed: {url}: HTTP Error 404: Not Found")
@@ -460,6 +529,28 @@ def test_a_download_error_fails_that_proof_and_is_not_counted(tmp_path: Path) ->
     assert not report.ok and report.selected == 2 and report.verified == 1
     assert len(report.errors) == 1 and "download failed" in report.errors[0]
     assert report.errors[0].startswith(f"{nt.SLUG} {H1[:16]}: ")
+
+
+def test_a_cut_short_download_is_tried_once_more(tmp_path: Path) -> None:
+    root, stage, checker = published(tmp_path)
+    name = f"{nt.SLUG}--{H1[:16]}.lrat.zst"
+
+    class CutShortOnce(Fetch):
+        def __call__(self, url: str, dest: Path) -> None:
+            super().__call__(url, dest)
+            if url.endswith(name) and self.asked.count(name) == 1:
+                dest.write_bytes(dest.read_bytes()[:-3])
+
+    fetch = CutShortOnce(stage)
+    assert proofs.run_check(root, cache=tmp_path / "cache", checker=checker, fetch=fetch, out=quiet).ok
+    assert fetch.asked.count(name) == 2
+
+    def crash(url: str, dest: Path) -> None:
+        raise ConnectionResetError("peer reset")
+
+    report = proofs.run_check(root, cache=tmp_path / "cache2", checker=checker, fetch=crash, out=quiet)
+    assert not report.ok and report.verified == 0 and len(report.errors) == 2
+    assert all("download failed: ConnectionResetError" in e for e in report.errors)
 
 
 def test_a_downloaded_file_that_is_not_the_asset_fails(tmp_path: Path) -> None:
@@ -607,6 +698,20 @@ def test_proofs_manifest_and_checker_pin_commands(tmp_path: Path, monkeypatch: p
     assert "wrote proofs/manifest.json (2 proofs)" in capsys.readouterr().out
     assert proofs.load_manifest(root).pr_tier_max_bytes == 300
 
+    assert cli.main(["proofs-manifest"]) == 1
+    assert "give --from-stage DIR, --coverage or --list-assets" in capsys.readouterr().err
+    assert cli.main(["proofs-manifest", "--coverage"]) == 0
+    assert capsys.readouterr().out.strip() == (
+        "demo_bound: now ci; pins 2 CNF hash(es), 2 stored (1 pr, 1 scheduled); could say ci-scheduled"
+    )
+    assert cli.main(["proofs-manifest", "--list-assets", "--from-stage", str(stage)]) == 0
+    listed = [line.split("\t") for line in capsys.readouterr().out.splitlines()]
+    assert len(listed) == 4 and {tag for tag, _ in listed} == {nt.RELEASE}
+    assert all(Path(path).is_file() and Path(path).parent == stage / nt.SLUG for _, path in listed)
+    (stage / nt.SLUG / f"{nt.SLUG}--{H1[:16]}.cnf.zst").unlink()
+    assert cli.main(["proofs-manifest", "--list-assets", "--from-stage", str(stage)]) == 1
+    assert "is not in the stage folder" in capsys.readouterr().err
+
     assert cli.main(["checker-pin"]) == 0
     assert capsys.readouterr().out.split() == [nt.CHECKER_PIN["repository"], nt.CHECKER_PIN["commit"]]
     assert cli.main(["checker-pin", "--verify", str(tmp_path)]) == 1
@@ -621,8 +726,22 @@ def test_this_repositorys_manifest_and_problems_are_consistent() -> None:
     problems = manifest.load(REPO)
     assert proofs.check_manifest(REPO, problems) == []
     assert [e for p in problems for e in proofs.check_problem(REPO, p)] == []
-    assert stored.checker["commit"] == "2f20b1486c7c22d9e78417c6e956004b3f0bf1f2"
+    # The checker pin is repeated here on purpose: moving it means changing this test too.
+    assert stored.checker == {
+        "name": "cake_lpr",
+        "repository": "https://github.com/tanyongkiam/cake_lpr",
+        "commit": "2f20b1486c7c22d9e78417c6e956004b3f0bf1f2",
+        "build": "make cake_lpr",
+        "sources": {
+            "Makefile": "31907b2abd989eda15892ce6a749eb395cf96c56844da2f6358ca41431e8741f",
+            "basis_ffi.c": "bd498883fdc0577d734a771fe8197c5ff571f2abdd769b8dc95d46818db5cbbc",
+            "cake_lpr.S": "d20ceae0d8fe973a03a1ba8db623b2594161721ab9091305ae60cd581dcc78f7",
+            "cake_lpr_arm8.S": "50b63e18facbf1e6a814ab4bd5c9c9175d59ba3eb271286ffaabff5499c4852b",
+        },
+        "verified_line": "s VERIFIED UNSAT",
+    }
     assert stored.release == "proofs-2026-12"
+    assert stored.base_url == "https://github.com/RyGuy108/conjecture-lab/releases/download/"
     claimed = [p.slug for p in problems if p.sat_proofs in ("ci", "ci-scheduled")]
     assert stored.published or not claimed, "nothing may claim CI checking before the proofs are published"
     # the pr tier stays small enough for every pull request

@@ -45,7 +45,9 @@ CHECKER_PIN = {
     "verified_line": proofs.VERIFIED_LINE,
 }
 RELEASE = "proofs-test"
-BASE_URL = f"https://github.com/example/example/releases/download/{RELEASE}/"
+BASE_URL = "https://github.com/example/example/releases/download/"
+# Link (a) in miniature: a verify script that names the record it reads.
+VERIFY = "# rebuilds each CNF listed in unsat.json and compares its SHA-256 with the record\n"
 LITERATURE = "# Demo\n\n## Literature check\n\nSchur (1916).\n\n## Target screen\n\nA fixture.\n"
 
 
@@ -87,6 +89,8 @@ def add_problem(
     (path / "RESULT.md").write_text("# Result\n")
     runs = [{"n": 5, key: digest, **(extra or {})} for digest in pinned]
     (path / "unsat.json").write_text(json.dumps({"unsat": runs}, indent=1) + "\n")
+    (path / "verify.py").write_text(VERIFY)
+    fields.setdefault("verify", ("verify.py",))
     problem = manifest.Problem(
         slug=slug, path=path, title="Demo bound", status="partial", claim=claim,
         sat_proofs=sat_proofs, **fields,
@@ -323,10 +327,19 @@ def hash_without_stored_proof_while_status_says_ci(tmp: Path) -> str:
     data["unsat"][-1] = {"n": 4, "claim": "S(2) <= 3", "formula_digest": false_bound}
     record.write_text(json.dumps(data))
     expect_errors(proofs.check_problem(root, problem), "have no stored proof", "formula_digest")
-    # nor does parking it under a proof key: a proof hash with no CNF hash beside it
+    # nor does parking it under a proof key: alone, or in a list beside an honest run's hash
     data["unsat"][-1] = {"n": 4, "claim": "S(2) <= 3", "lrat_sha256": false_bound}
     record.write_text(json.dumps(data))
     expect_errors(proofs.check_problem(root, problem), "hold a proof hash and no CNF hash")
+    honest = data["unsat"][0] | {"lrat_sha256": ["ab" * 32, false_bound]}
+    record.write_text(json.dumps({"unsat": [honest]}))
+    expect_errors(proofs.check_problem(root, problem), "have no stored proof", false_bound[:16])
+    # nor does a record that no verify script reads, even with a stored proof for its hash:
+    # nothing ties that hash to the formula the claim is about
+    record.write_text(json.dumps({"unsat": [data["unsat"][0]]}))
+    assert proofs.check_problem(root, problem) == []
+    record.rename(record.with_name("more.json"))
+    expect_errors(proofs.check_problem(root, problem), "no listed verify script names more.json")
     # a problem that pins a hash must say how it is checked
     silent = dataclasses.replace(problem, sat_proofs="")
     expect_errors(proofs.check_problem(root, silent), "does not say how the SAT refutations are checked")
@@ -368,9 +381,9 @@ def missing_asset(tmp: Path) -> str:
     return expect_failure(check(root, stage, checker=real_checker() or plumbing_checker(tmp)), "is not in")
 
 
-def mismatched_parameter(tmp: Path) -> str:
-    """A stage line that names another problem's record, or a record that does not pin the
-    hash: the manifest builder and `conjecture-lab check` both refuse it."""
+def proof_for_an_unpinned_hash(tmp: Path) -> str:
+    """A stored proof for a hash that no record pins: the manifest builder refuses the stage
+    line, and `conjecture-lab check` refuses the same entry written into the manifest."""
     root = make_repo(tmp)
     add_problem(root, [sha256(fixture("schur2_n5.cnf"))])
     stage = tmp / "stage"
@@ -419,7 +432,7 @@ CASES = [
     Case("missing checker binary", missing_checker, False),
     Case("a checker that accepts everything", checker_that_accepts_everything, False),
     Case("missing asset", missing_asset, False),
-    Case("proof for a hash no record pins", mismatched_parameter, False),
+    Case("proof for a hash no record pins", proof_for_an_unpinned_hash, False),
 ]
 
 

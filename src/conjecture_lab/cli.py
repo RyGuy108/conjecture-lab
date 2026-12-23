@@ -227,6 +227,27 @@ def cmd_check_proofs(root: Path, args: argparse.Namespace) -> int:
 
 def cmd_proofs_manifest(root: Path, args: argparse.Namespace) -> int:
     path = root / proofs.MANIFEST
+    if args.coverage or args.list_assets:
+        try:
+            stored = proofs.load_manifest(root)
+        except proofs.ProofsError as exc:
+            print(f"error: {proofs.MANIFEST}: {exc}", file=sys.stderr)
+            return 1
+        if args.coverage:
+            print("\n".join(proofs.coverage(_load(root), stored)))
+            return 0
+        stage = Path(args.from_stage).resolve() if args.from_stage else None
+        missing = 0
+        for release, problem, name in stored.assets():
+            where = stage / problem / name if stage else Path(name)
+            if stage and not where.is_file():
+                print(f"error: {where} is not in the stage folder", file=sys.stderr)
+                missing += 1
+            print(f"{release}\t{where}")
+        return 1 if missing else 0
+    if not args.from_stage:
+        print("error: give --from-stage DIR, --coverage or --list-assets", file=sys.stderr)
+        return 1
     try:
         existing = proofs.load_manifest(root) if path.is_file() else None
         checker = (
@@ -383,11 +404,19 @@ def main(argv: list[str] | None = None) -> int:
     build = sub.add_parser(
         "proofs-manifest", help="write proofs/manifest.json from a folder of staged proofs"
     )
-    build.add_argument("--from-stage", required=True, help="folder with one <problem>/ per problem")
+    build.add_argument("--from-stage", help="folder with one <problem>/ per problem")
+    build.add_argument(
+        "--coverage", action="store_true",
+        help="change nothing: say, per problem, what is pinned, what is stored, and what sat_proofs could say",
+    )
+    build.add_argument(
+        "--list-assets", action="store_true",
+        help="change nothing: print '<release>TAB<asset>' for every asset (with --from-stage, the staged file's path)",
+    )
     build.add_argument("--checker-src", help="cake_lpr checkout to pin (commit and source hashes)")
     build.add_argument("--checker-repository", default="https://github.com/tanyongkiam/cake_lpr")
-    build.add_argument("--release", help="release tag that holds the assets")
-    build.add_argument("--base-url", help="https://github.com/<owner>/<repo>/releases/download/<release>/")
+    build.add_argument("--release", help="tag of the first release that holds the assets")
+    build.add_argument("--base-url", help="https://github.com/<owner>/<repo>/releases/download/")
     build.add_argument(
         "--pr-max-bytes", type=int,
         help="largest CNF plus proof, uncompressed, in the pr tier (default: keep the manifest's)",

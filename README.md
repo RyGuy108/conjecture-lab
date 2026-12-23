@@ -288,41 +288,57 @@ README table shows it in the Checks column:
 
 | `sat_proofs` | Meaning | `conjecture-lab check` requires |
 | --- | --- | --- |
-| `ci` | every refutation has a stored proof that each pull request checks with cake_lpr | every pinned CNF hash has an entry of tier `pr` in `proofs/manifest.json`, and the manifest is published |
-| `ci-scheduled` | every refutation has a stored proof; the large ones are checked weekly, not on each pull request | every pinned CNF hash has an entry, at least one of tier `scheduled`, and the manifest is published |
+| `ci` | every refuted CNF whose hash a record pins has a stored proof that each pull request checks with cake_lpr | every pinned CNF hash has an entry of tier `pr` in `proofs/manifest.json`, the manifest is published, and a listed verify script names a record that holds each hash |
+| `ci-scheduled` | the same, but the large proofs are checked weekly, not on each pull request | every pinned CNF hash has an entry, at least one of tier `scheduled`; otherwise as for `ci` |
 | `off-ci` | the proofs were checked outside CI by a named established checker (drat-trim's lrat-check, cake_lpr) | the claim contains the words `checked off-CI` |
 | `unchecked` | no check by an established checker is recorded | the claim contains the words `unchecked` |
 
-**Which hashes count.** In a problem's JSON files outside `controls/`, every run of exactly
-64 hex digits with at least one letter is a pinned hash, whether it is a whole string, part
-of one (`sha256:<hex>`), or an object key. It is taken to be the hash of a
-refuted CNF whatever its key is called, unless its key is `lrat_sha256` or `drat_sha256`
-(a proof hash) or a key the problem lists in `non_cnf_hash_keys`. So renaming `cnf_sha256`
-changes nothing; the only way to set a hash aside is a declaration in `status.toml`, where
-a reviewer sees it. `non_cnf_hash_keys` may not list a key named for a CNF or a proof. A
-problem with any pinned CNF or proof hash must set `sat_proofs`. For `ci` and
-`ci-scheduled`, a JSON object that holds a proof hash must hold a CNF hash too. A run of a
-satisfiable instance that records its CNF hash needs its own key, declared in
-`non_cnf_hash_keys`.
+**Which hashes count.** In a problem's `.json` and `.jsonl` files outside `controls/`, every
+run of exactly 64 hex digits with at least one letter is a pinned hash, whether it is a
+whole string, part of one (`sha256:<hex>`), or an object key. It is taken to be the hash of
+a refuted CNF whatever its key is called, unless it is the plain string value of
+`lrat_sha256` or `drat_sha256` (a proof hash; a list or object under those keys is not
+excused) or its key is one the problem lists in `non_cnf_hash_keys`. So renaming
+`cnf_sha256` changes nothing; the only way to set a hash aside is a declaration in
+`status.toml`, where a reviewer sees it. `non_cnf_hash_keys` may not list a key named for a
+CNF or a proof. A problem with any pinned CNF or proof hash must set `sat_proofs`, and a
+record that cannot be read as JSON is an error. For `ci` and `ci-scheduled`, a JSON object
+that holds a proof hash must hold a CNF hash too, and each pinned hash must be in at least
+one record whose file name a listed verify script contains: a stored proof says only that
+the CNF with that hash is unsatisfiable, and the verify script is what ties the hash to the
+claim's parameters. A run of a satisfiable instance that records its CNF hash needs its own
+key, declared in `non_cnf_hash_keys`.
 
-Limits of that rule: it reads JSON only, and it does not read `controls/` (control inputs
-are not what a claim rests on; a verify script that takes its default record from
-`controls/` would escape it, and the reviewer checks that it does not). A refutation that
-pins no hash in any JSON record is not seen; declare `sat_proofs` for it by hand.
+Limits of that rule, which a reviewer has to cover:
+
+- It sees SHA-256 hex digests only. A run of hex digits of another length (a truncated
+  digest, SHA-1, SHA-512, or a digest glued to more hex with no separator) is not a pinned
+  hash, and neither is a hash in a script, a text file, or any file that is not `.json` or
+  `.jsonl`.
+- It does not read `controls/` (control inputs are not what a claim rests on). A verify
+  script that takes its default record from `controls/` would escape it.
+- An UNSAT run that records no hash at all is not seen, so `ci` means "every pinned hash
+  has a checked proof", not "every sentence of the claim does". Declare `sat_proofs` by
+  hand for a problem whose refutations pin nothing.
+- That a verify script names a record does not show that it rebuilds the CNF and compares
+  the hash. The script's own controls and the review do.
 
 ### The manifest
 
 `proofs/manifest.json` lists every stored proof. No CNF or proof is in the repository:
-both are assets of the GitHub release named in `release`, compressed with
-`zstd -19 --long=27`, and named `<problem>--<first 16 hex of the CNF hash>.cnf.zst` and
-`.lrat.zst`. Each entry gives the problem, the CNF hash, the record that pins it, the
-uncompressed and compressed sizes and SHA-256 of both files, the solver, the checker runs
-made when it was staged, and its tier. Top-level keys:
+both are assets of a GitHub release, compressed with `zstd -19 --long=27`, and named
+`<problem>--<first 16 hex of the CNF hash>.cnf.zst` and `.lrat.zst`. Each entry gives the
+problem, the CNF hash, the record that pins it, the uncompressed and compressed sizes and
+SHA-256 of both files, the solver, the checker runs made when it was staged, the release
+that holds its two assets, and its tier. GitHub allows 1000 assets per release and 2 GiB
+per asset, so a release holds 500 proofs: the first 500 go to the release named in
+`release`, the next to `<release>-2`, then `<release>-3`. A proof keeps the release it was
+first given. Top-level keys:
 
 | Key | Meaning |
 | --- | --- |
 | `published` | `false` until the assets are uploaded. While it is `false`, `check-proofs` refuses to run without `--assets-dir` (exit 3), and no problem may say `ci` or `ci-scheduled` |
-| `release`, `base_url` | the release tag and `https://github.com/<owner>/<repo>/releases/download/<release>/` |
+| `release`, `base_url` | the tag of the first release, and `https://github.com/<owner>/<repo>/releases/download/`; an asset's address is `<base_url><entry's release>/<asset>` |
 | `pr_tier_max_bytes` | a proof is in tier `pr` when its CNF plus proof, uncompressed, is at most this and it needs no extra heap; otherwise `scheduled`. Tiers are assigned by this rule, and a hand-edited tier is rejected |
 | `checker` | cake_lpr's repository, the pinned commit, and the SHA-256 of each source file the build reads (`Makefile`, `basis_ffi.c`, `cake_lpr.S`, `cake_lpr_arm8.S`) |
 
@@ -338,6 +354,12 @@ uv run conjecture-lab check-proofs --tier pr
 
 # Rebuild the manifest from a stage folder (one <problem>/ each, with manifest.jsonl and the assets).
 uv run conjecture-lab proofs-manifest --from-stage DIR
+
+# Change nothing: what each problem pins, what is stored, and what its sat_proofs could say.
+uv run conjecture-lab proofs-manifest --coverage
+
+# Change nothing: "<release>TAB<staged file>" for every asset, for uploading.
+uv run conjecture-lab proofs-manifest --list-assets --from-stage DIR
 
 # The pinned checker: print "<repository> <commit>", or verify a checkout's sources.
 uv run conjecture-lab checker-pin
@@ -391,9 +413,10 @@ that has none, and is refused in CI.
 1. Produce a text LRAT proof of the exact CNF the record pins, and check it with cake_lpr
    and drat-trim's lrat-check.
 2. Stage the pair as `<stage>/<problem>/<problem>--<hash16>.cnf.zst` and `.lrat.zst` with a
-   `manifest.jsonl` line (the entry's keys without `tier`), and run
+   `manifest.jsonl` line (the entry's keys without `release` and `tier`), and run
    `uv run conjecture-lab proofs-manifest --from-stage <stage>`.
-3. Upload the two assets to the release, then run
+3. Upload the two assets to the release the entry names (`proofs-manifest --list-assets
+   --from-stage <stage>` prints it for each file), then run
    `uv run conjecture-lab check-proofs --problem <problem>` (a real download).
 4. Set `sat_proofs` to `ci` or `ci-scheduled`, correct the claim's wording, and run
    `uv run conjecture-lab status --write`.
