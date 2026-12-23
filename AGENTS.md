@@ -114,6 +114,28 @@ and refreshed before any status change:
 `conjecture-lab check` rejects any status other than `open` while the Literature check is
 missing or still the template text.
 
+## Chat style
+
+Talk in caveman style by default in chat replies and progress updates (after the
+[caveman skill](https://github.com/JuliusBrussee/caveman)), in every session, helpers included:
+
+- Answer first, then the reason, then the next step. No greeting, hedging, recap, or closer.
+- Short words and short sentences, one idea each. Drop "a", "an", and "the" when the sentence
+  still reads in one pass. Fragments are fine.
+- No text between routine tool calls. Never announce or act out the style.
+- Keep code, commands, paths, numbers, units, and error messages exact.
+- Never drop "not", "never", "no", "only", "except", "unless", "at least", "at most", or a
+  caveat such as "unreviewed" or "no earlier source found".
+
+Use normal full sentences for:
+
+- everything written to a file or posted: claims, STATEMENT.md, RESULT.md, `status.toml`,
+  `claims.toml`, review receipts, hand-off notes, proofs, papers, code comments, commits, and
+  pull requests;
+- questions to the owner, warnings, anything that can't be undone, and steps whose order matters.
+
+"Stop caveman" or "normal mode" turns it off for the session.
+
 ## Checks
 
 `make check` runs what CI runs: pytest, record checks with every verify script and its
