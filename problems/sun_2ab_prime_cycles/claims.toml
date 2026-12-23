@@ -1,0 +1,45 @@
+# What this problem establishes; format in README.md. Not claimed: Sun's conjecture for n > 10^6,
+# the insertion-point statistics or the slot heuristic in RESULT.md.
+
+[[claim]]
+id = "minus_1e6"
+kind = "range"
+statement = "there is a cycle of 1..n with every adjacent 2ab-1 prime for every n with 2 <= n <= 1000000"
+value = "1000000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json.gz"
+bind = { value = "/versions/0/hi" }
+rests_on = "induction over the insertion chain (proved in verify.py's docstring); strong pseudoprime bounds psi_k (cited: Pomerance-Selfridge-Wagstaff 1980, Jaeschke 1993, Sorenson-Webster 2017)"
+novelty = "none"
+previous_best = "= 16"
+previous_best_source = "lefttosolve2/open-math-agents, reductions/OeisA229232.conjecture_{2,3}.R1.lean, unreviewed, as read in STATEMENT.md (opened 2026-12-13): n <= 16"
+
+[[claim]]
+id = "plus_1e6"
+kind = "range"
+statement = "there is a cycle of 1..n with every adjacent 2ab+1 prime for every n except 4 with 1 <= n <= 1000000"
+value = "1000000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json.gz"
+bind = { value = "/versions/1/hi" }
+rests_on = "induction over the insertion chain (proved in verify.py's docstring); strong pseudoprime bounds psi_k (cited: Pomerance-Selfridge-Wagstaff 1980, Jaeschke 1993, Sorenson-Webster 2017)"
+novelty = "none"
+previous_best = "= 16"
+previous_best_source = "lefttosolve2/open-math-agents, reductions/OeisA229232.conjecture_{2,3}.R1.lean, unreviewed, as read in STATEMENT.md (opened 2026-12-13): n <= 16"
+
+[[claim]]
+id = "plus_n4"
+kind = "nonexistence"
+statement = "there is no cycle of 1..4 with every adjacent 2ab+1 prime"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json.gz"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: the conjecture itself excludes n = 4 (Sun, arXiv:1309.1679, opened 2026-12-13)"

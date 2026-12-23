@@ -100,6 +100,8 @@ def main(argv: list[str] | None = None) -> int:
         if msg:
             return fail(msg)
         print(f"verify.py: OK {e['claim']} (colouring of ordered K_{e['n']}, every 5-subset checked)")
+    for e in entries:
+        print(f"CLAIM: R_ord(G{e['row']}) >= {e['n'] + 1}")
     return 0
 
 

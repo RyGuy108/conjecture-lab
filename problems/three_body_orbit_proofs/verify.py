@@ -2,10 +2,12 @@
 
 Run from the repo root:
     uv run python problems/three_body_orbit_proofs/verify.py            # part of the recorded result
-    uv run python problems/three_body_orbit_proofs/verify.py PATH       # every orbit of PATH, e.g. a control
+    uv run python problems/three_body_orbit_proofs/verify.py PATH       # every orbit of PATH, e.g. a control;
+                                              # its part only if PATH holds all the recorded orbits' names
+    uv run python problems/three_body_orbit_proofs/verify.py PATH all   # every orbit of PATH, always
     uv run python problems/three_body_orbit_proofs/verify.py PATH NAME  # one orbit of PATH only
 
-Exit 0 only if every orbit in the input is certified.
+Exit 0 only if every orbit it was asked to check is certified; the output names each one.
 
 The recorded result (result.json) is checked in parts so that each run stays well inside the
 per-run time limit of `conjecture-lab check`: verify_selfdual_4.py, verify_selfdual_5.py,
@@ -13,7 +15,7 @@ verify_selfdual_6.py and verify_selfdual_7.py are symbolic links to this file, a
 with no arguments checks, in one process, the orbits that PARTS assigns to the name it was
 run under. Each such run first checks that PARTS splits the recorded orbits exactly (every
 orbit in one part, every part script present), so together the five runs re-check every
-orbit. `verify.py result.json` re-checks all of them in one run (one process per orbit).
+orbit. `verify.py result.json all` re-checks all of them in one run (one process per orbit).
 
 What is proved for each orbit (Agekyan-Anosova coordinates, G = 1, unit masses, bodies 2 and
 3 at rest at (-1/2, 0) and (1/2, 0), body 1 at rest at (x, y)): there are (x*, y*, T*) with
@@ -1528,8 +1530,12 @@ def main(argv: list[str] | None = None) -> int:
     if not isinstance(orbits, list) or not orbits:
         print("verify.py: no orbits", file=sys.stderr)
         return 1
-    if args:
-        todo = [o for o in orbits if not only or (isinstance(o, dict) and o.get("name") == only)]
+    names = {o.get("name") for o in orbits if isinstance(o, dict) and isinstance(o.get("name"), str)}
+    whole = names == {n for part in PARTS.values() for n in part}
+    if only == "all" or (args and not only and not whole):
+        todo = orbits
+    elif only:
+        todo = [o for o in orbits if isinstance(o, dict) and o.get("name") == only]
     else:
         try:
             todo = _part(orbits, Path(__file__).name)
@@ -1547,7 +1553,28 @@ def main(argv: list[str] | None = None) -> int:
         results = [_run_one(o) for o in todo]
     for _, _, line in results:
         print(line)
-    return 0 if all(ok for _, ok, _ in results) else 1
+    if not all(ok for _, ok, _ in results):
+        return 1
+    _print_claims(todo)
+    return 0
+
+
+def _print_claims(orbits: list) -> None:
+    """One CLAIM line for the certified brake-test orbits, one for the reflection-test orbits."""
+    for brake, part, how in ((True, 2, "brake"), (False, 4, "reflection")):
+        group = [o for o in orbits if (o.get("test", "brake") == "brake") is brake]
+        if not group:
+            continue
+        rho = min(int(o["radius_exp"]) for o in group)
+        rho_t = min(int(o["radius_T_exp"]) for o in group)
+        named = ", ".join(str(o.get("name")) for o in group)
+        print(
+            f"CLAIM: for {'each of the orbits' if len(group) > 1 else 'the orbit'} {named} of the record "
+            f"there is a collision-free, non-constant periodic free fall of three unit masses (bodies 2 and 3 "
+            f"at rest at (-1/2, 0) and (1/2, 0), body 1 at rest at (x, y)) with x and y within 2^-{rho} of "
+            f"the recorded x0 and y0 and T/{part} within 2^-{rho_t} of the recorded T0/{part}, T a period "
+            f"({how} test)"
+        )
 
 
 if __name__ == "__main__":

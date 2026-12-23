@@ -11,25 +11,25 @@ Computer-assisted existence proofs, checked by verify.py in exact integer arithm
 |T/k - T0/k| <= 2^-90 (k = 2 for the brake test, k = 4 for the reflection tests) such that the
 free fall from (x, y) is collision-free, not an equilibrium, and periodic with period T:
 
-| name | source | test | new? | every squared pair distance, all time, at least |
+| name | source | test | earlier proof found? | every squared pair distance, all time, at least |
 |---|---|---|---|---|
-| selfdual_1 | Table 2, self-dual 1 | brake at T/2 | no: control (Takimoto 2026, Euler row 1) | 9/100000 |
-| table1_ic2 | Table 1, i.c. 2 (same orbit as i.c. 1) | brake at T/2 | as far as checked | 1/2000000000 |
-| table1_ic4 | Table 1, i.c. 4 (same orbit as i.c. 3) | brake at T/2 | as far as checked | 9/100000000 |
-| selfdual_5 | Table 2, self-dual 5 | brake at T/2 | as far as checked | 3/100000000 |
-| selfdual_4 | Table 2, self-dual 4 | syzygy at T/4 | as far as checked | 1/100000000 |
-| selfdual_6 | Table 2, self-dual 6 | syzygy at T/4 | as far as checked | 7/1000000000 |
-| selfdual_7 | Table 2, self-dual 7 | isosceles at T/4 | as far as checked | 1/2000000000 |
-| sol_15 | `sol_80.txt` row 15 (same orbit as row 14) | brake at T/2 | as far as checked | 1/125000000 |
-| sol_17 | `sol_80.txt` row 17 (same orbit as row 16) | brake at T/2 | as far as checked | 9/100000000 |
-| sol_19 | `sol_80.txt` row 19 (same orbit as row 18) | brake at T/2 | as far as checked | 7/100000000 |
-| selfdual_15 | `sd_80.txt`, self-dual 15 | syzygy at T/4 | as far as checked | 9/1000000 |
-| selfdual_23 | `sd_80.txt`, self-dual 23 | syzygy at T/4 | as far as checked | 1/100000 |
-| selfdual_24 | `sd_80.txt`, self-dual 24 | syzygy at T/4 | as far as checked | 1/100000000 |
-| selfdual_29 | `sd_80.txt`, self-dual 29 | syzygy at T/4 | as far as checked | 1/100000 |
-| selfdual_33 | `sd_80.txt`, self-dual 33 | syzygy at T/4 | as far as checked | 9/1000000000 |
-| selfdual_43 | `sd_80.txt`, self-dual 43 | syzygy at T/4 | as far as checked | 1/100000 |
-| selfdual_47 | `sd_80.txt`, self-dual 47 | syzygy at T/4 | as far as checked | 3/500000000 |
+| selfdual_1 | Table 2, self-dual 1 | brake at T/2 | yes: control (Takimoto 2026, Euler row 1) | 9/100000 |
+| table1_ic2 | Table 1, i.c. 2 (same orbit as i.c. 1) | brake at T/2 | none | 1/2000000000 |
+| table1_ic4 | Table 1, i.c. 4 (same orbit as i.c. 3) | brake at T/2 | none | 9/100000000 |
+| selfdual_5 | Table 2, self-dual 5 | brake at T/2 | none | 3/100000000 |
+| selfdual_4 | Table 2, self-dual 4 | syzygy at T/4 | none | 1/100000000 |
+| selfdual_6 | Table 2, self-dual 6 | syzygy at T/4 | none | 7/1000000000 |
+| selfdual_7 | Table 2, self-dual 7 | isosceles at T/4 | none | 1/2000000000 |
+| sol_15 | `sol_80.txt` row 15 (same orbit as row 14) | brake at T/2 | none | 1/125000000 |
+| sol_17 | `sol_80.txt` row 17 (same orbit as row 16) | brake at T/2 | none | 9/100000000 |
+| sol_19 | `sol_80.txt` row 19 (same orbit as row 18) | brake at T/2 | none | 7/100000000 |
+| selfdual_15 | `sd_80.txt`, self-dual 15 | syzygy at T/4 | none | 9/1000000 |
+| selfdual_23 | `sd_80.txt`, self-dual 23 | syzygy at T/4 | none | 1/100000 |
+| selfdual_24 | `sd_80.txt`, self-dual 24 | syzygy at T/4 | none | 1/100000000 |
+| selfdual_29 | `sd_80.txt`, self-dual 29 | syzygy at T/4 | none | 1/100000 |
+| selfdual_33 | `sd_80.txt`, self-dual 33 | syzygy at T/4 | none | 9/1000000000 |
+| selfdual_43 | `sd_80.txt`, self-dual 43 | syzygy at T/4 | none | 1/100000 |
+| selfdual_47 | `sd_80.txt`, self-dual 47 | syzygy at T/4 | none | 3/500000000 |
 
 Round 2026-12-21 (account C) added the 10 new orbits (`sol_15`, `sol_17`, `sol_19`, and
 `selfdual_15`, `23`, `24`, `29`, `33`, `43`, `47`), accelerated the exact-integer Taylor
@@ -47,15 +47,16 @@ Self-dual 5 is also certified by the syzygy test at T/4 (good control
 controls/verify/good/selfdual_5_syzygy.json), a second route to the same orbit; self-dual 15 is
 also recorded as good control `controls/verify/good/selfdual_15_syzygy.json`.
 
-"As far as checked" means: not among the orbits certified in the sources listed in
+"None" means: not among the orbits certified in the sources listed in
 STATEMENT.md (searched 2026-12-18, 2026-12-20, and 2026-12-21); MathSciNet, zbMATH and a full
 cross-match of sol_80.txt against the certified records' files were not searched. Nothing
 is claimed about uniqueness, least period or stability. The reflection lemma (step 1'
-below) was added on 2026-12-20 (extended with `isosceles_12` on 2026-12-21) and is not reviewed.
+below) was added on 2026-12-20 (extended with `isosceles_12` on 2026-12-21) and re-derived in the reviews of
+2026-12-22 (Review).
 
 ## How it was checked
 
-`uv run python problems/three_body_orbit_proofs/verify.py problems/three_body_orbit_proofs/result.json`
+`uv run python problems/three_body_orbit_proofs/verify.py problems/three_body_orbit_proofs/result.json all`
 re-runs every proof from the seeds and parameters in result.json (in parallel, one process
 per orbit; under 1 to about 5 minutes per orbit on one core of the 4-core machine used here). CI runs
 the recorded result in five parts, each in one process, so that every run stays well inside
@@ -157,8 +158,9 @@ that their gradients are exact. test_problem.py also checks the interval operati
 matrix inverse against exact rationals on random inputs, and that search.py reproduces the
 recorded control.
 
-Seeds come from the paper's tables (35 digits); the database files could not be
-downloaded from this machine.
+Seeds of the first seven orbits come from the paper's tables (35 digits); those of the other ten come from
+the database files `sol_80.txt` and `sd_80.txt`. No script compares result.json with them; account D did so on
+2026-12-22 (Review, Catalogue values).
 
 ## Review
 

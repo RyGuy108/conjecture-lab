@@ -90,7 +90,7 @@ Two lower bounds are used:
   existence theorems (some unpublished) but have no recorded witness and the table lists them as
   open; explicit checked covers of length C(n,k)+k-1 close them (a correction of the table plus
   witnesses, not new mathematics). The no-ucycle entries are genuinely open; any cover shorter
-  than the table's incumbent is a new upper bound, and one of length beta settles the entry.
+  than the table's incumbent improves that table, and one of length beta settles the entry.
 
 ### Literature recheck 2026-12-19
 

@@ -157,6 +157,13 @@ def main(argv: list[str] | None = None) -> int:
         sign = "+1" if v["sign"] == 1 else "-1"
         extra = f", n not in {v['skip']}" if v["skip"] else ""
         print(f"OK: 2ab{sign} prime cycles for {v['lo']} <= n <= {v['hi']}{extra}")
+    for v in data["versions"]:
+        sign = "+1" if v["sign"] == 1 else "-1"
+        but = "".join(f" except {x}" for x in v["skip"])
+        print(f"CLAIM: there is a cycle of 1..n with every adjacent 2ab{sign} prime for every n"
+              f"{but} with {v['lo']} <= n <= {v['hi']}")
+        for x in v["skip"]:  # checked impossible by check_version
+            print(f"CLAIM: there is no cycle of 1..{x} with every adjacent 2ab{sign} prime")
     return 0
 
 

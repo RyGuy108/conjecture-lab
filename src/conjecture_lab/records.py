@@ -338,15 +338,15 @@ def float_free_data(folder: Path) -> list[str]:
         raise FloatFound(value)
 
     errors: list[str] = []
-    for path in sorted(folder.rglob("*.json")):
+    for path in sorted(p for p in folder.rglob("*") if proofs.record_type(p) == ".json" and p.is_file()):
         relative = path.relative_to(folder)
         if "bad" in relative.parts[:-1]:
             continue
         try:
-            json.loads(path.read_text(encoding="utf-8"), parse_float=reject)
+            json.loads(proofs.read_record(path), parse_float=reject)
         except FloatFound as exc:
             errors.append(f"{relative.as_posix()} holds the float {exc}; record exact values")
-        except json.JSONDecodeError as exc:
+        except ValueError as exc:
             errors.append(f"{relative.as_posix()} is not valid JSON: {exc}")
     return errors
 

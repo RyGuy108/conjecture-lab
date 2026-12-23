@@ -94,8 +94,8 @@ vertices, N = 60k + 12. The icosahedral cases use exact arithmetic in Q(sqrt 5).
     N = 2 ceil((t^2 + t + 4)/4) for odd t up to 325; computational, not proofs.
   - Gräf, table of numerical spherical designs on S^2 (TU Chemnitz), read 2026-12-18: even
     t only above 42, labelled with their symmetry group; not proofs.
-- **Verdict:** the point counts are not new: they are Gräf's numerical sizes. What is new, as
-  far as these searches found, is the existence proof at these sizes, 2 to 6 points below the
+- **Verdict:** the point counts are not new: they are Gräf's numerical sizes. These
+  searches found no earlier existence proof at these sizes, 2 to 6 points below the
   smallest proved before (last row of the table, which are also Womersley's numerical sizes).
   Nothing about minimality.
 

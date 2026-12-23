@@ -636,6 +636,7 @@ def main(argv: list[str] | None = None) -> int:
     if not paths:
         print("verify.py: FAIL: no certificates", file=sys.stderr)
         return 1
+    proved = []
     for path in paths:
         try:
             cert = json.loads(path.read_text())
@@ -649,6 +650,8 @@ def main(argv: list[str] | None = None) -> int:
             f"{path.name}: {cert['group']} t = {cert['t']}, N = {cert['N']}: exact "
             f"{cert['group']}-symmetric t-design exists (Krawczyk, box 2^-{RHO_LOG2})"
         )
+        proved.append(f"CLAIM: there is a spherical {cert['t']}-design on S^2 with {cert['N']} points")
+    print("\n".join(proved))
     return 0
 
 

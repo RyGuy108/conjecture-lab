@@ -16,8 +16,8 @@ concurrency:
 jobs:
   # pytest and `conjecture-lab check` each run every verify script; they run as two jobs in
   # parallel because together they no longer fit one job's 60-minute limit. pytest itself is
-  # split into two shards by problem name (every test still runs, in one shard or the other),
-  # because one pytest job reached about 48 of its 60 minutes.
+  # split into four jobs by problem name, because two reached 50 of their 60 minutes;
+  # tests/test_records.py checks that the four run every test file once.
   python:
     name: pytest
     runs-on: ubuntu-latest
@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        paths: ["tests problems/[a-m]*", "problems/[n-z]*"]
+        paths: ["tests problems/[a-c]*", "problems/[d-m]*", "problems/[n-s]*", "problems/[t-z]*"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

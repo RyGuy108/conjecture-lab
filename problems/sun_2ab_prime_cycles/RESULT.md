@@ -6,8 +6,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 For every 2 <= n <= 10^6 there is a cyclic order of 1..n with every adjacent 2ab - 1 prime, and for
 every 1 <= n <= 10^6, n != 4, one with every 2ab + 1 prime (n = 4 has none: 4's only neighbour is 2).
-So the 2ab -/+ 1 part of Sun's Conjecture 3.18 (`OeisA229232.conjecture_2/3`) holds up to 10^6. New
-range; the prior bracket was n <= 16 (open-math-agents, unreviewed). The conjecture stays open.
+So the 2ab -/+ 1 part of Sun's Conjecture 3.18 (`OeisA229232.conjecture_2/3`) holds up to 10^6. No earlier source was
+found for a range past n <= 16 (open-math-agents, unreviewed; searches of 2026-12-13, DataCite and the
+oeis.org search pages not searched). The conjecture stays open.
 
 **Structure found.** Almost every n is handled by one move: take the cycle for n - 1 and insert n
 between neighbours a, b with 2an -/+ 1 and 2bn -/+ 1 prime (take the least such a). Starting from
@@ -41,8 +42,8 @@ that is a prime in a residue class mod q below q^2 / 2 for every even q >= 6, a 
 progression bound not known unconditionally (Linnik's theorem gives exponent 5, Xylouris 2011) or,
 as far as we know, under GRH (about (phi(q) log q)^2). We did not open these sources this session.
 
-**Research value.** Modest. The verified range (10^6 vs 16) and the insertion-chain certificate are
-new as far as the literature check found; the weighted heuristic explains the slot counts well and
+**Research value.** Modest. The verified range (10^6 vs 16) and the insertion-chain certificate have no
+earlier source found (searches of 2026-12-13, DataCite and the oeis.org search pages not searched); the weighted heuristic explains the slot counts well and
 makes the conjecture very plausible. But nothing here proves it for all n, and the remark above
 says a proof would need progress on least primes in progressions. Publishable only as a short note
 or an OEIS-style comment (data plus heuristic), not as a theorem.

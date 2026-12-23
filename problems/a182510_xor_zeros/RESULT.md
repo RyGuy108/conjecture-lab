@@ -18,9 +18,9 @@ For a(0) = 0, a(1) = 1, a(n) = (a(n-1) XOR n) - a(n-2) (two's complement XOR, as
   stretch covering the checkpoints 1.04*10^11 .. 1.09*10^11), 377839123145, 460828375387. `conjecture2`
   stays open; the data suggest it is false (below).
 
-These are computational results from one C scan (states every 10^9 recorded), with an independent
-Python re-check of n <= 10^7 from scratch and of 10^5-step windows after every checkpoint; the
-remaining steps rest on the C scan, and any 10^9 segment can be re-run with `verify.py --segment K`.
+These are computational results from one C scan (states every 10^9 recorded), recomputed in full by a
+separate C program (2026-12-23, below). In CI, a Python re-check covers only n <= 10^7 from scratch and
+10^5-step windows after every checkpoint; any 10^9 segment can be re-run with `verify.py --segment K`.
 
 ## Structure (proved lemmas and heuristics)
 
@@ -71,6 +71,13 @@ sieve beyond the direct scan.
   consistency (pos + neg + zeros = n + 1, zero count = recorded zeros <= n, L and min/max D) and
   monotonicity along the checkpoints. `verify.py --segment K` re-runs checkpoint K-1 -> K in full
   (10^9 Python steps, several minutes; not run on the recorded file, only on a control in the tests).
+- Second full computation, outside CI (account D, claude-opus-5-6, 2026-12-23, 586 s
+  with 4 processes on a busy machine): `cc -O2 -o CHECK docs/review-d/a182510_xor_zeros_check.c`, then
+  `python3 docs/review-d/a182510_xor_zeros_check.py CHECK 4`. It shares no code with this folder, uses
+  64-bit integers with overflow checks, recomputes each of the 500 stretches between recorded states
+  (the first from a(0), a(1)), and compares all nine numbers. All agree: zeros 0, 6, 11, 23, 36, 42, 48,
+  54; L = 460828375387; D(5*10^11) = 1437. It rejects a record with a changed L or a changed term. This
+  is a re-computation, not a review of the statement or the literature.
 - Controls (`controls/verify/`): good `n_5500000.json` (step 10^6, prefix 2*10^6, final N off the
   grid) and `n_120_tiny.json` (checkpoints inside the prefix, before the last zero); bad: window value
   off by one, checkpoint pos/neg shifted, prefix L wrong, an extra claimed zero (counts adjusted), a

@@ -68,8 +68,8 @@ T-invariant design system is square). t = 55 and 59 have no square T-system. Com
     N = 2 ceil((t^2 + t + 4)/4) for odd t up to 325; computational, not proofs.
   - Gräf, table of numerical spherical designs on S^2 (TU Chemnitz), read 2026-12-18: even
     t only above 42, labelled with their symmetry group; not proofs.
-- **Verdict:** the point counts are not new (Gräf's numerical symmetric designs have exactly 1620, 1740 and 1860 points at t = 56, 58 and 60; Womersley's numerical antipodal designs have 1656 points at t = 57, fewer than ours). What is new, as far as
-  these searches found, is the existence proof at these sizes: the smallest proved sizes
+- **Verdict:** the point counts are not new (Gräf's numerical symmetric designs have exactly 1620, 1740 and 1860 points at t = 56, 58 and 60; Womersley's numerical antipodal designs have 1656 points at t = 57, fewer than ours). These
+  searches found no earlier existence proof at these sizes: the smallest proved sizes
   found before are (t+1)^2 = 3249, 3364, 3481 and 3721. Nothing about minimality.
 
 ### Recheck by account D, 2026-12-23

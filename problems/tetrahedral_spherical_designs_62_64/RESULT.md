@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**What is new:** the computer-assisted existence proofs, not the point counts. Gräf's numerical symmetric designs have exactly 1980 and 2112 points at t = 62 and 64. The
+**What this adds:** the computer-assisted existence proofs, not the point counts. Gräf's numerical symmetric designs have exactly 1980 and 2112 points at t = 62 and 64. The
 smallest proved sizes found before are (t+1)^2 = 3969 and 4225 (literature recheck 2026-12-22,
 STATEMENT.md).
 

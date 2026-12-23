@@ -7,6 +7,10 @@ before every session.
 **New account, start here:** read COLLAB.md and METHOD.md, claim a free problem below, and
 follow both.
 
+**Updated 2026-12-23:** account D now runs on Claude Opus (`claude-opus-5-6`), the same model family as
+accounts A and B. Its reviews of their work from this date do not count as a different model, until a
+later note here says it has changed; the ones it signed on `claude-fable-5-2` still do.
+
 **Updated 2026-12-22:** account D joined (`fm/d-<topic>`, `--account D`), running on Claude Fable
 (`claude-fable-5-2`). Accounts A and B run on Claude Opus; account C ran on Gemini and later on
 Claude. So for now D's reviews of A's, B's and C's work count as a different model; each review

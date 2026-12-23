@@ -1,0 +1,197 @@
+# What this problem establishes; format in README.md. Claimed: 12 of the 31 recorded terms. Left
+# out: a(48,50,52,54,56,60,64,66,68,70,72,78,80,84,88,90,96,98,100), which verify.py also checks.
+# Not claimed: that a(75) is the least (only the upper bound), the lower bounds for the 13 odd n
+# with no term (they rest on C scans verify.py does not repeat), or that every other composite n
+# in 46..100 is settled.
+
+[[claim]]
+id = "a46"
+quantity = "A083753(n)"
+parameters = { n = 46 }
+kind = "exact"
+value = "464830767038464"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/0/a", n = "/terms/0/n" }
+rests_on = "shape lemma (every P below a(n) with tau(P) = n is divisible by some p^t), proved in verify.py's docstring; deterministic Miller-Rabin bases 2..41 below 3.3e24 (cited: Sorenson-Webster 2017)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n > 45 (searches of 2026-12-21)"
+
+[[claim]]
+id = "a58"
+quantity = "A083753(n)"
+parameters = { n = 58 }
+kind = "exact"
+value = "4815463645184"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/6/a", n = "/terms/6/n" }
+rests_on = "shape lemma (every P below a(n) with tau(P) = n is divisible by some p^t), proved in verify.py's docstring; deterministic Miller-Rabin bases 2..41 below 3.3e24 (cited: Sorenson-Webster 2017)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n > 45 (searches of 2026-12-21)"
+
+[[claim]]
+id = "a62"
+quantity = "A083753(n)"
+parameters = { n = 62 }
+kind = "exact"
+value = "8400713609063170048"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/8/a", n = "/terms/8/n" }
+rests_on = "shape lemma (every P below a(n) with tau(P) = n is divisible by some p^t), proved in verify.py's docstring; deterministic Miller-Rabin bases 2..41 below 3.3e24 (cited: Sorenson-Webster 2017)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n > 45 (searches of 2026-12-21)"
+
+[[claim]]
+id = "a63"
+quantity = "A083753(n)"
+parameters = { n = 63 }
+kind = "exact"
+value = "69696"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/9/a", n = "/terms/9/n" }
+rests_on = "a number with an odd number of divisors is a square (elementary, verify.py docstring)"
+novelty = "none"
+previous_best = "= 69696"
+previous_best_source = "gfis/OEIS-mat bfcheck/www_teo/bextra_combine.txt, an unreviewed line of unknown origin, as read in STATEMENT.md (opened 2026-12-21)"
+
+[[claim]]
+id = "a74"
+quantity = "A083753(n)"
+parameters = { n = 74 }
+kind = "exact"
+value = "63533612623632621633536"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/15/a", n = "/terms/15/n" }
+rests_on = "shape lemma (every P below a(n) with tau(P) = n is divisible by some p^t), proved in verify.py's docstring; deterministic Miller-Rabin bases 2..41 below 3.3e24 (cited: Sorenson-Webster 2017)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n > 45 (searches of 2026-12-21)"
+
+[[claim]]
+id = "a75_upper"
+quantity = "A083753(n)"
+parameters = { n = 75 }
+kind = "upper"
+value = "12321224243244944234242212321"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/16/a", n = "/terms/16/n" }
+rests_on = "primality by Miller-Rabin bases 2..41 (cited: Sorenson-Webster 2017); that a(75) is the least rests on a C scan that verify.py does not repeat and is not claimed"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n > 45 (searches of 2026-12-21)"
+
+[[claim]]
+id = "a76"
+quantity = "A083753(n)"
+parameters = { n = 76 }
+kind = "exact"
+value = "4490907090944"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/17/a", n = "/terms/17/n" }
+rests_on = "shape lemma (every P below a(n) with tau(P) = n is divisible by some p^t), proved in verify.py's docstring; deterministic Miller-Rabin bases 2..41 below 3.3e24 (cited: Sorenson-Webster 2017)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n > 45 (searches of 2026-12-21)"
+
+[[claim]]
+id = "a81"
+quantity = "A083753(n)"
+parameters = { n = 81 }
+kind = "exact"
+value = "4008004"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/20/a", n = "/terms/20/n" }
+rests_on = "a number with an odd number of divisors is a square (elementary, verify.py docstring)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n > 45 (searches of 2026-12-21)"
+
+[[claim]]
+id = "a82"
+quantity = "A083753(n)"
+parameters = { n = 82 }
+kind = "exact"
+value = "211417683915979519386714112"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/21/a", n = "/terms/21/n" }
+rests_on = "shape lemma (every P below a(n) with tau(P) = n is divisible by some p^t), proved in verify.py's docstring; deterministic Miller-Rabin bases 2..41 below 3.3e24 (cited: Sorenson-Webster 2017)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n > 45 (searches of 2026-12-21)"
+
+[[claim]]
+id = "a86"
+quantity = "A083753(n)"
+parameters = { n = 86 }
+kind = "exact"
+value = "61020126646252925264662102016"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/23/a", n = "/terms/23/n" }
+rests_on = "shape lemma (every P below a(n) with tau(P) = n is divisible by some p^t), proved in verify.py's docstring; deterministic Miller-Rabin bases 2..41 below 3.3e24 (cited: Sorenson-Webster 2017)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n > 45 (searches of 2026-12-21)"
+
+[[claim]]
+id = "a92"
+quantity = "A083753(n)"
+parameters = { n = 92 }
+kind = "exact"
+value = "2114151514112"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/26/a", n = "/terms/26/n" }
+rests_on = "shape lemma (every P below a(n) with tau(P) = n is divisible by some p^t), proved in verify.py's docstring; deterministic Miller-Rabin bases 2..41 below 3.3e24 (cited: Sorenson-Webster 2017)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n > 45 (searches of 2026-12-21)"
+
+[[claim]]
+id = "a94"
+quantity = "A083753(n)"
+parameters = { n = 94 }
+kind = "exact"
+value = "2382157605121755571215067512832"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/27/a", n = "/terms/27/n" }
+rests_on = "shape lemma (every P below a(n) with tau(P) = n is divisible by some p^t), proved in verify.py's docstring; deterministic Miller-Rabin bases 2..41 below 3.3e24 (cited: Sorenson-Webster 2017)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n > 45 (searches of 2026-12-21)"

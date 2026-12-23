@@ -1,0 +1,17 @@
+# What this problem establishes; format in README.md. Not claimed: the covering-congruence
+# search, the survivor statistics, or the unverified C-only range up to 10^11.
+
+[[claim]]
+id = "no_square_1e10"
+kind = "range"
+statement = "a(n) of OEIS A113257 is not a square for any n with 2 <= n <= 10000000000"
+value = "10000000000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/sieve/range/1" }
+rests_on = "period lemma for a(n) mod p^t and Euler's criterion (proved and cited in verify.py's docstring and RESULT.md)"
+novelty = "none"
+previous_best = "= 2500"
+previous_best_source = "Kuberwastaken/c5-k4, results/expansion/oeis2_20260826/a113257.md, unreviewed, as read in STATEMENT.md (opened 2026-12-13)"

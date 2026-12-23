@@ -149,6 +149,10 @@ def main(argv: list[str] | None = None) -> int:
     print(f"OK {path}: zeros {data['zeros']} for n <= {data['N']}; pos {last[3]}, neg {last[4]}, "
           f"L = {last[6]}, D in [{last[7]}, {last[8]}]; prefix to {data['prefix'][0]} and "
           f"{len(data['windows'])} windows of {data['window']} recomputed")
+    pre = data["prefix"]
+    zero = max(z for z in data["zeros"] if z <= pre[0])
+    print(f"CLAIM: a(n) of OEIS A182510 is not zero for any n with {zero} < n <= {pre[0]}")
+    print(f"CLAIM: largest m <= {pre[0]} with pos(m) <= neg(m) in OEIS A182510 = {pre[6]}")
     return 0
 
 

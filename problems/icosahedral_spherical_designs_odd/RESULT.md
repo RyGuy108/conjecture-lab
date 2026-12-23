@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**What is new:** the computer-assisted existence proofs, not the point counts. Womersley's numerical antipodal designs have 1130, 1542 and 1894 points at t = 47, 55 and 61, fewer than ours. The
+**What this adds:** the computer-assisted existence proofs, not the point counts. Womersley's numerical antipodal designs have 1130, 1542 and 1894 points at t = 47, 55 and 61, fewer than ours. The
 smallest proved sizes found before are (t+1)^2 = 2304, 3136 and 3844 (literature recheck 2026-12-22,
 STATEMENT.md).
 

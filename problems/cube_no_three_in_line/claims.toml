@@ -1,0 +1,183 @@
+# What this problem establishes; format in README.md. Left out, though verify.py also checks them:
+# 40 points at n = 5, the quadric sets (25, 49, 121 points) and the earlier sets of 179 and 205.
+# Not claimed: any upper bound or exact value, or which search found a set.
+
+[[claim]]
+id = "a6_lower"
+quantity = "A399138(n)"
+parameters = { n = 6 }
+kind = "lower"
+value = "64"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/11/claim_size", n = "/witnesses/11/n" }
+novelty = "none"
+previous_best = "= 64"
+previous_best_source = "Kudriashov, arXiv:2609.25133 (opened 2026-12-13), exact value, one solver for n = 6"
+
+[[claim]]
+id = "a8_lower"
+quantity = "A399138(n)"
+parameters = { n = 8 }
+kind = "lower"
+value = "94"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/12/claim_size", n = "/witnesses/12/n" }
+novelty = "none"
+previous_best = ">= 94"
+previous_best_source = "Kudriashov, arXiv:2609.25133 (opened 2026-12-13), Table 2; OEIS A399138 (re-opened 2026-12-22)"
+
+[[claim]]
+id = "a9_lower"
+quantity = "A399138(n)"
+parameters = { n = 9 }
+kind = "lower"
+value = "116"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/13/claim_size", n = "/witnesses/13/n" }
+novelty = "none"
+previous_best = ">= 117"
+previous_best_source = "Usta, Zenodo 25362645 (opened 2026-12-22)"
+
+[[claim]]
+id = "a10_lower"
+quantity = "A399138(n)"
+parameters = { n = 10 }
+kind = "lower"
+value = "138"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/6/claim_size", n = "/witnesses/6/n" }
+novelty = "none"
+previous_best = ">= 138"
+previous_best_source = "Kudriashov, arXiv:2609.25133 (opened 2026-12-13), Table 2"
+
+[[claim]]
+id = "a11_lower"
+quantity = "A399138(n)"
+parameters = { n = 11 }
+kind = "lower"
+value = "164"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/7/claim_size", n = "/witnesses/7/n" }
+novelty = "none"
+previous_best = ">= 164"
+previous_best_source = "Kudriashov, arXiv:2609.25133 (opened 2026-12-13), Table 2"
+
+[[claim]]
+id = "a12_lower"
+quantity = "A399138(n)"
+parameters = { n = 12 }
+kind = "lower"
+value = "194"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/8/claim_size", n = "/witnesses/8/n" }
+novelty = "none"
+previous_best = ">= 164"
+previous_best_source = "Kudriashov, arXiv:2609.25133 (opened 2026-12-13), a(11) >= 164 and monotonicity; no bound stated for n = 12 found"
+
+[[claim]]
+id = "a13_lower"
+quantity = "A399138(n)"
+parameters = { n = 13 }
+kind = "lower"
+value = "222"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/9/claim_size", n = "/witnesses/9/n" }
+novelty = "none"
+previous_best = ">= 169"
+previous_best_source = "Kudriashov, arXiv:2609.25133 (opened 2026-12-13), Prop. 3.1"
+
+[[claim]]
+id = "a14_lower"
+quantity = "A399138(n)"
+parameters = { n = 14 }
+kind = "lower"
+value = "242"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/14/claim_size", n = "/witnesses/14/n" }
+novelty = "none"
+previous_best = ">= 169"
+previous_best_source = "Kudriashov, arXiv:2609.25133 (opened 2026-12-13), Prop. 3.1 for n = 13 and monotonicity; none stated found (STATEMENT.md, 2026-12-21)"
+
+[[claim]]
+id = "a15_lower"
+quantity = "A399138(n)"
+parameters = { n = 15 }
+kind = "lower"
+value = "266"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/15/claim_size", n = "/witnesses/15/n" }
+novelty = "none"
+previous_best = ">= 169"
+previous_best_source = "Kudriashov, arXiv:2609.25133 (opened 2026-12-13), Prop. 3.1 for n = 13 and monotonicity; none stated found (STATEMENT.md, 2026-12-21)"
+
+[[claim]]
+id = "a16_lower"
+quantity = "A399138(n)"
+parameters = { n = 16 }
+kind = "lower"
+value = "296"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/16/claim_size", n = "/witnesses/16/n" }
+novelty = "none"
+previous_best = ">= 169"
+previous_best_source = "Kudriashov, arXiv:2609.25133 (opened 2026-12-13), Prop. 3.1 for n = 13 and monotonicity; none stated found (STATEMENT.md, 2026-12-21)"
+
+[[claim]]
+id = "a17_lower"
+quantity = "A399138(n)"
+parameters = { n = 17 }
+kind = "lower"
+value = "314"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/17/claim_size", n = "/witnesses/17/n" }
+novelty = "none"
+previous_best = ">= 289"
+previous_best_source = "Kudriashov, arXiv:2609.25133 (opened 2026-12-13), Prop. 3.1 (p^2)"
+
+[[claim]]
+id = "a18_lower"
+quantity = "A399138(n)"
+parameters = { n = 18 }
+kind = "lower"
+value = "344"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/18/claim_size", n = "/witnesses/18/n" }
+novelty = "none"
+previous_best = ">= 289"
+previous_best_source = "Kudriashov, arXiv:2609.25133 (opened 2026-12-13), Prop. 3.1 for p = 17 and monotonicity"

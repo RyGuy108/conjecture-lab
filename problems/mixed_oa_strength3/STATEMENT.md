@@ -145,7 +145,8 @@ more two-level factors found elsewhere.
   strength 3: no array beating 10 (80), 16 (96) or 12 (72), and no proof that 10 is maximal.
 - GitHub (gh search repos/code, "mixed orthogonal array strength 3", "OA(80" "strength 3",
   "orthogonal array 80 runs"): only this repository.
-- Verdict: OA(80; 5 · 2^12; 3) new as far as these sources show (beats the published 10 and
+- Verdict (superseded 2026-12-22: it follows in one step by doubling a published 40-run array, RESULT.md
+  Review): OA(80; 5 · 2^12; 3) new as far as these sources show (beats the published 10 and
   this repo's 11 of 2026-12-17). Pang et al.'s "LP" label for 10 was already contradicted by
   the 11.
 
@@ -211,7 +212,8 @@ more two-level factors found elsewhere.
     applied to `OA(40; 5·2^6; 3)` gives an independent `OA(80; 5·2^12; 3)`), and column
     merging on `OA(96; 3·2^18; 3)` yields `OA(96; 4·3·2^11; 3)`, `OA(96; 6·4·2^10; 3)`, and
     `OA(96; 4·4·3·2^8; 3)`.
-- **Verdict:** `OA(96; 3 · 2^18; 3)`, `OA(96; 4 · 3 · 2^11; 3)`, `OA(96; 6 · 4 · 2^10; 3)`, and
+- **Verdict (superseded 2026-12-22:** all four follow by doubling and column merging from the published
+  `OA(48; 3 · 2^9; 3)`, RESULT.md Review**):** `OA(96; 3 · 2^18; 3)`, `OA(96; 4 · 3 · 2^11; 3)`, `OA(96; 6 · 4 · 2^10; 3)`, and
   `OA(96; 4 · 4 · 3 · 2^8; 3)` are all new as far as these sources show, beating Murray–Nguyen
   (2006) Table 4 on four of its five open 96-run rows.
 

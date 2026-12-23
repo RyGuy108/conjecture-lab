@@ -1,0 +1,63 @@
+# What this problem establishes; format in README.md. verify.py recomputes n <= 10^7 from a(0), a(1) on
+# every pull request; the first two claims say only that. The two up to 5*10^11 were computed in full
+# twice outside CI: by the scan (search.py) and by docs/review-d/a182510_xor_zeros_check.c, a separate
+# program that agreed with all 500 recorded states on 2026-12-23. The last claim gives the failure of
+# formal-conjectures' conjecture2 at n = 460828375388. Neither conjecture is settled.
+
+[[claim]]
+id = "no_zero_1e7"
+kind = "range"
+statement = "a(n) of OEIS A182510 is not zero for any n with 54 < n <= 10000000"
+value = "10000000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/prefix/0" }
+novelty = "none"
+previous_best = "= 50000000000"
+previous_best_source = "ArtificialZeng/AI-Has-Taste, note BW2-B33-P07, unreviewed, as read in STATEMENT.md (opened 2026-12-21): the eight zeros only for n <= 5*10^10"
+
+[[claim]]
+id = "last_nonpositive_1e7"
+quantity = "largest m <= N with pos(m) <= neg(m) in OEIS A182510"
+parameters = { N = 10000000 }
+kind = "exact"
+value = "224753"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/prefix/6", N = "/prefix/0" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no published sign counts found (searches of 2026-12-21)"
+
+[[claim]]
+id = "no_zero_5e11"
+kind = "range"
+statement = "a(n) of OEIS A182510 is not zero for any n with 54 < n <= 500000000000"
+value = "500000000000"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/N" }
+rests_on = "two C programs that agree, not a script CI runs"
+novelty = "none"
+previous_best = "= 50000000000"
+previous_best_source = "ArtificialZeng/AI-Has-Taste, note BW2-B33-P07, unreviewed, as read in STATEMENT.md (opened 2026-12-21)"
+
+[[claim]]
+id = "last_nonpositive_5e11"
+quantity = "largest m <= N with pos(m) <= neg(m) in OEIS A182510"
+parameters = { N = 500000000000 }
+kind = "exact"
+value = "460828375387"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/checkpoints/499/6", N = "/N" }
+rests_on = "two C programs that agree, not a script CI runs"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no published sign counts found (searches of 2026-12-21)"

@@ -48,8 +48,9 @@ verify.py. No Lean.
   (arXiv:2601.14465, Thms 3.22, 3.23, the upper bound credited to Prendiville and
   Shkredov-Solymosi).
 - **Verdict:** open for n >= 11. This problem reproduces the six published lower bounds for
-  n = 11..16 (no improvement found) and gives the first explicit lower bounds found anywhere
-  for n = 17..24 (easy farming with the same search; these are not hard records).
+  n = 11..16 (no improvement found) and gives explicit lower bounds
+  for n = 17..24, for which no earlier source was found (searches of 2026-12-21; the
+  williampotato/square-free-binary-grids page not read, Zenodo not searched) (easy farming with the same search; these are not hard records).
 
 ## Target screen
 
@@ -57,8 +58,8 @@ verify.py. No Lean.
   and nothing for n >= 17; an easy, obscure finite-case target.
 - **Best known and the gap:** a(11..16) >= 58, 67, 76, 86, 95, 106 with no matching upper
   bounds; a(n) for n >= 17 has no recorded bound beyond trivial monotonicity.
-- **What would count:** an explicit set beating a 2016 bound (claim a(n) >= k + 1); first
-  explicit bounds for n = 17..24, said to be farming; reproductions recorded as reproductions.
+- **What would count:** an explicit set beating a 2016 bound (claim a(n) >= k + 1); explicit
+  bounds for n = 17..24, said to be farming; reproductions recorded as reproductions.
 - **First attack:** swap tabu search at fixed size with incremental square counts (sqw.c),
   plus exact SAT over sets invariant under a symmetry of the square, to shrink the search.
 

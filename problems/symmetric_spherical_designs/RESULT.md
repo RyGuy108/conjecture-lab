@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**What is new:** the computer-assisted existence proofs, not the point counts, which are
+**What this adds:** the computer-assisted existence proofs, not the point counts, which are
 Gräf's numerical sizes. The smallest sizes proved before are 2 to 6 points more (literature
 recheck 2026-12-22, STATEMENT.md).
 

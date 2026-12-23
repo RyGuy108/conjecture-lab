@@ -4,6 +4,7 @@ verify.py accepts the recorded result and good controls and rejects the bad ones
 
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 import tempfile
@@ -21,6 +22,12 @@ OEIS = [1, 2, 4, 6, 14641, 44, 0, 66, 484, 272, 0, 414, 0, 2912192, 44944, 616, 
 
 def tau_brute(n: int) -> int:
     return sum(1 for d in range(1, n + 1) if n % d == 0)
+
+
+def test_every_composite_from_46_to_100_has_a_term_or_a_bound() -> None:
+    data = json.loads((HERE / "result.json").read_text())
+    terms, bounds = ({row["n"] for row in data[key]} for key in ("terms", "bounds"))
+    assert not terms & bounds and terms | bounds == {n for n in range(46, 101) if tau_brute(n) > 2}
 
 
 def test_tau_matches_brute_force() -> None:

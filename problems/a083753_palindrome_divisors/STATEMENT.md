@@ -94,7 +94,7 @@ No Lean challenge: this is a finite computation, checked by verify.py.
   (no completeness statement on the page). Factoring its roots (here) gives no square with an
   open odd divisor count; completeness of that list is the b-file's, not checked here beyond 40
   digits.
-- **Verdict:** open for n > 45. New terms here would be new to OEIS (the eight small values
+- **Verdict:** open for n > 45. Terms found here would be absent from the OEIS entry (the eight small values
   above may have been computed before in that unpublished table; recorded as possible
   prior computation).
 

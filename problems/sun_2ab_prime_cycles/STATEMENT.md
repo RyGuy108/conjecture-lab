@@ -61,7 +61,8 @@ treated here.)
 - **What is known:** No proof or disproof. Best computational range found: n <= 16 for both
   versions (open-math-agents, unreviewed Lean). Related counting entries (A229232 etc.) are for
   ij - 1. Nothing on density heuristics for this graph.
-- **Verdict:** open. A certified range beyond n = 16 is new; the n <= 16 bracket is re-checked here,
+- **Verdict:** open. No earlier source for a certified range beyond n = 16 was found (searches of 2026-12-13; DataCite and
+  the oeis.org search pages not searched); the n <= 16 bracket is re-checked here,
   not assumed.
 
 ## Target screen
