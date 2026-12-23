@@ -27,8 +27,9 @@ last quarter for checking results and writing the outcome and next question belo
 ## Outcome
 
 No forcing disk with at most 16 vertices for any lists. ns_disk.c certified all but 19 of
-11,828,059 (triangulation, apex) pairs (gadget_search/ns_summary.txt); hubsat.py decided those 19
-colourable from every list assignment. Controls passed (Mirzakhani's block uncertified and found
+11,828,059 (triangulation, apex) pairs (gadget_search/ns_summary.txt); hubsat.py decided all 19
+colourable from every list assignment. They are 4 pairs with 15-vertex disks (one disk up to
+isomorphism) and 15 pairs with 16-vertex disks (10 disks up to isomorphism). Controls passed (Mirzakhani's block uncertified and found
 bad by hubsat.py; agreement with exact expansion up to 9 vertices). McKay's page was refused by the
 machine's network settings again, so plantri came from the GitHub mirror (gadget_search/PLANTRI.md),
 with the count check rerun. A plain CEGAR SAT search over lists stalled beyond 4 colours and was

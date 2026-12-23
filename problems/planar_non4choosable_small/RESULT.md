@@ -55,8 +55,9 @@ recorded:
      are computed from the proper 4-colourings of Q with the Karasev-Petrov / Lason formula, modulo
      the prime 2^61 - 1 (a nonzero residue proves a nonzero coefficient). All but 19 pairs got a
      certificate (table: `gadget_search/ns_summary.txt`).
-   - The 19 uncertified pairs (`gadget_search/ns_uncertified.txt`; 4 copies of one 15-vertex disk
-     and 15 disks with 16 vertices) were decided exactly by `hubsat.py`: colour the high-degree
+   - The 19 uncertified pairs (`gadget_search/ns_uncertified.txt`: 4 pairs with 15-vertex disks,
+     all one disk up to isomorphism, and 15 pairs with 16-vertex disks, 10 distinct disks up to
+     isomorphism; 11 distinct disks in all) were each decided exactly by `hubsat.py`: colour the high-degree
      vertices D first; every other vertex has list size equal to its degree and Q - D is a union of
      triangles (plus single vertices), so by the degree-choosability theorem (Erdos-Rubin-Taylor,
      Borodin) a triangle stays uncolourable only if its three reduced lists are one 2-set;
