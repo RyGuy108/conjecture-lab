@@ -12,7 +12,8 @@ must be on PATH (or in CONJECTURE_LAB_ZSTD).
 
 The formulas and proofs are tests/fixtures/proofs/ (see generate.py there): the Schur
 formula for [1, 5] (unsatisfiable, S(2) = 4), the one for [1, 4] (satisfiable), and a
-pigeonhole formula with its own proof.
+pigeonhole formula with its own proof. The fixture problem's verify script is verify.py in
+that folder: it rebuilds each of these formulas from the record's parameters.
 """
 
 from __future__ import annotations
@@ -46,8 +47,14 @@ CHECKER_PIN = {
 }
 RELEASE = "proofs-test"
 BASE_URL = "https://github.com/example/example/releases/download/"
-# Link (a) in miniature: a verify script that names the record it reads.
-VERIFY = "# rebuilds each CNF listed in unsat.json and compares its SHA-256 with the record\n"
+# Link (a) in miniature: a verify script that rebuilds each CNF from the record's parameters
+# and compares its SHA-256 with the record (tests/fixtures/proofs/verify.py).
+VERIFY = (FIXTURES / "verify.py").read_text(encoding="utf-8")
+# What stood here before: a script that only names the record. The file-name rule accepts
+# it, so it is the stand-in for a verify script that ties no hash to any parameter.
+NAMES_ONLY_VERIFY = "# rebuilds each CNF listed in unsat.json and compares its SHA-256 with the record\n"
+# The bad control every `ci` problem needs: a recorded hash beside other parameters.
+MISMATCH_CONTROL = "controls/verify/bad/other_parameters.json"
 LITERATURE = "# Demo\n\n## Literature check\n\nSchur (1916).\n\n## Target screen\n\nA fixture.\n"
 
 
@@ -57,6 +64,17 @@ def fixture(name: str) -> bytes:
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def parameters(digest: str) -> dict:
+    """The parameters that VERIFY rebuilds the fixture CNF with this hash from ({"n": 5} for
+    a hash that is no fixture's, as a record with a made-up hash would say)."""
+    known = {
+        sha256(fixture("schur2_n5.cnf")): {"n": 5},
+        sha256(fixture("schur2_n4.cnf")): {"n": 4},
+        sha256(fixture("php_4_3.cnf")): {"pigeons": 4, "holes": 3},
+    }
+    return dict(known.get(digest, {"n": 5}))
 
 
 # Building a tiny checkout with one SAT upper bound -------------------------------------------
@@ -87,9 +105,10 @@ def add_problem(
     path.mkdir(parents=True)
     (path / "STATEMENT.md").write_text(LITERATURE)
     (path / "RESULT.md").write_text("# Result\n")
-    runs = [{"n": 5, key: digest, **(extra or {})} for digest in pinned]
+    runs = [{**parameters(digest), key: digest, **(extra or {})} for digest in pinned]
     (path / "unsat.json").write_text(json.dumps({"unsat": runs}, indent=1) + "\n")
     (path / "verify.py").write_text(VERIFY)
+    add_mismatch_control(path)
     fields.setdefault("verify", ("verify.py",))
     problem = manifest.Problem(
         slug=slug, path=path, title="Demo bound", status="partial", claim=claim,
@@ -97,6 +116,17 @@ def add_problem(
     )
     manifest.write(root, [*manifest.load(root), problem])
     return next(p for p in manifest.load(root) if p.slug == slug)
+
+
+def add_mismatch_control(folder: Path) -> Path:
+    """The known-bad input that shows the verify script ties a hash to its parameters: the
+    record's first run with the same hash and its first parameter lowered by one."""
+    first = json.loads((folder / "unsat.json").read_text())["unsat"][0]
+    name = next(iter(first))
+    control = folder / MISMATCH_CONTROL
+    control.parent.mkdir(parents=True, exist_ok=True)
+    control.write_text(json.dumps({"unsat": [first | {name: first[name] - 1}]}, indent=1) + "\n")
+    return control
 
 
 def zstd_binary() -> str:
@@ -233,6 +263,8 @@ def good_fixture_passes(tmp: Path) -> str:
     problems = manifest.load(root)
     assert proofs.check_problem(root, problems[0]) == []
     assert proofs.check_manifest(root, problems) == []
+    # link (a), run: the verify script accepts the record and rejects its hash beside n = 4
+    assert records.run_verify(root, problems[0]) == []
     return "1 stored proof verified by cake_lpr; `sat_proofs = ci` accepted"
 
 
@@ -280,6 +312,53 @@ def false_bound_with_made_up_proof(tmp: Path) -> str:
     # the same with a real proof borrowed from the unsatisfiable instance next to it
     root, stage = setup(tmp / "borrowed", sat, fixture("schur2_n5.lrat"))
     expect_failure(check(root, stage), "did not verify the proof")
+    return text
+
+
+def valid_proof_under_a_hash_recorded_with_other_parameters(tmp: Path) -> str:
+    """The mismatched parameter. Beside the honest run, the record says
+    {"n": 4, "claim": "S(2) <= 3"} with the hash of the pigeonhole CNF, and that CNF is
+    stored with its own valid proof. Link (b) holds: cake_lpr verifies the stored pair, and
+    every rule that only reads files is met. The bound is false, so link (a) has to refuse
+    it when it is run: the CNF rebuilt for n = 4 does not have the recorded hash."""
+    schur, php = fixture("schur2_n5.cnf"), fixture("php_4_3.cnf")
+    root = make_repo(tmp)
+    add_problem(root, [sha256(schur)])
+    folder = root / "problems" / SLUG
+    record = folder / "unsat.json"
+    data = json.loads(record.read_text())
+    data["unsat"].append({"n": 4, "claim": "S(2) <= 3", "cnf_sha256": sha256(php)})
+    record.write_text(json.dumps(data))
+    stage = tmp / "stage"
+    stage_pair(stage, schur, fixture("schur2_n5.lrat"))
+    stage_pair(stage, php, fixture("php_4_3.lrat"))
+    write_manifest(root, stage, published=True)
+    problem = manifest.load(root)[0]
+    report = check(root, stage)
+    assert report.ok and report.verified == 2, f"both stored pairs are valid refutations: {report.errors}"
+    assert proofs.check_manifest(root, [problem]) == [] and proofs.check_problem(root, problem) == []
+    text = expect_errors(
+        records.run_verify(root, problem),
+        f"{SLUG}: sat_proofs = 'ci', but no verify script ties the CNF hashes in unsat.json",
+        "verify.py rejects unsat.json",
+        "n = 4: the rebuilt CNF hashes to " + sha256(fixture("schur2_n4.cnf")),
+        "but the record pins " + sha256(php),
+    )
+    # a verify script that only names the record accepts the record, and the same hash
+    # beside any other parameter with it
+    (folder / "verify.py").write_text(NAMES_ONLY_VERIFY)
+    assert proofs.check_problem(root, problem) == []
+    expect_errors(
+        records.run_verify(root, problem),
+        f"{SLUG}: sat_proofs = 'ci'", f"verify.py accepts {MISMATCH_CONTROL}", "beside different parameters",
+    )
+    # and without such a control there is nothing to run, so `ci` is refused on sight
+    (folder / MISMATCH_CONTROL).unlink()
+    expect_errors(
+        proofs.check_problem(root, problem),
+        f"{SLUG}: sat_proofs = 'ci', but no listed verify script that names unsat.json has a bad control",
+    )
+    assert any("has a bad control" in e for e in records.check_problem(root, problem))
     return text
 
 
@@ -426,6 +505,8 @@ CASES = [
     Case("proof of a different CNF", proof_of_a_different_cnf, True),
     Case("wrong CNF under the recorded hash", wrong_cnf_under_the_recorded_hash, True),
     Case("false bound, right hash, made-up proof", false_bound_with_made_up_proof, True),
+    Case("mismatched parameter: a valid proof under a hash recorded with other parameters",
+         valid_proof_under_a_hash_recorded_with_other_parameters, True),
     Case("asset SHA-256 or size differs from the manifest", asset_differs_from_manifest, False),
     Case("record hash with no stored proof while status says ci", hash_without_stored_proof_while_status_says_ci, False),
     Case("ci claimed before the proofs are published", ci_claimed_before_the_proofs_are_published, False),

@@ -212,6 +212,181 @@ def test_ci_needs_a_verify_script_that_names_each_record(tmp_path: Path) -> None
     assert any("no listed verify script names runs.jsonl" in e for e in errors_for(root))
 
 
+# Link (a), run: the verify script ties each pinned hash to the record's parameters --------------
+
+# A verify script that only names the record. The file-name rule alone is satisfied by it.
+HOLLOW = "# rebuilds each CNF listed in unsat.json and compares its SHA-256 with the record\n"
+MISMATCH_CONTROL = "controls/verify/bad/other_parameters.json"
+
+
+def checked(root: Path) -> list[str]:
+    """What `conjecture-lab check` reports for the one problem: the file rules, then the
+    verify script's runs."""
+    problem = manifest.load(root)[0]
+    return [*proofs.check_problem(root, problem), *records.run_verify(root, problem)]
+
+
+def mismatched(tmp_path: Path) -> tuple[Path, Path]:
+    """The reviewer's scenario. Beside the honest run, the record gains
+    {"n": 4, "claim": "S(2) <= 3", "cnf_sha256": sha256(php_4_3.cnf)}, and the pigeonhole CNF
+    with its valid proof is stored under that hash."""
+    root = nt.make_repo(tmp_path)
+    nt.add_problem(root, [H1])
+    record = root / "problems" / nt.SLUG / "unsat.json"
+    data = json.loads(record.read_text())
+    data["unsat"].append({"n": 4, "claim": "S(2) <= 3", "cnf_sha256": H2})
+    record.write_text(json.dumps(data))
+    stage = tmp_path / "stage"
+    nt.stage_pair(stage, SCHUR5, SCHUR5_PROOF)
+    nt.stage_pair(stage, PHP, PHP_PROOF)
+    nt.write_manifest(root, stage, published=True)
+    return root, stage
+
+
+def test_a_valid_proof_under_a_hash_recorded_with_other_parameters_cannot_be_ci(tmp_path: Path) -> None:
+    root, stage = mismatched(tmp_path)
+    folder = root / "problems" / nt.SLUG
+    # link (b) holds for both entries: each stored pair is a valid refutation of some formula
+    assert proofs.check_manifest(root, manifest.load(root)) == []
+    report = proofs.run_check(root, assets_dir=stage, checker=nt.plumbing_checker(tmp_path), out=quiet)
+    assert report.ok and report.verified == 2, report.errors
+    # so link (a) is what must fail. A script that only names the record shows no tie at all:
+    (folder / "verify.py").write_text(HOLLOW)
+    found = checked(root)
+    assert any(e.startswith(f"{nt.SLUG}: sat_proofs = 'ci'") and "beside different parameters" in e for e in found), found
+    assert any(f"verify.py accepts {MISMATCH_CONTROL}" in e for e in found), found
+    # without a control that pins a recorded hash beside other parameters, nothing is run at all
+    (folder / MISMATCH_CONTROL).unlink()
+    found = checked(root)
+    assert any("has a bad control" in e and "beside different parameters" in e and "unsat.json" in e for e in found), found
+    # and a script that does rebuild the CNF from n rejects the record itself, for the right reason
+    nt.add_mismatch_control(folder)
+    (folder / "verify.py").write_text(nt.VERIFY)
+    found = checked(root)
+    assert any("verify.py rejects unsat.json" in e and "n = 4" in e and "rebuilt CNF" in e for e in found), found
+    # the honest record passes all of it
+    record = folder / "unsat.json"
+    record.write_text(json.dumps({"unsat": json.loads(record.read_text())["unsat"][:1]}))
+    (root / proofs.MANIFEST).write_text(
+        proofs.render_manifest(dataclasses.replace(
+            proofs.load_manifest(root), entries=tuple(e for e in proofs.load_manifest(root).entries if e.cnf_sha256 == H1)
+        ))
+    )
+    assert checked(root) == [] and proofs.check_manifest(root, manifest.load(root)) == []
+
+
+def controls_found(root: Path, **changes: object) -> dict[str, list[tuple[str, list[str]]]]:
+    problem = dataclasses.replace(manifest.load(root)[0], **changes)
+    pinned = proofs.pinned_hashes(problem.path, problem.non_cnf_hash_keys)
+    return {
+        record: [(script, [c.name for c in controls]) for script, controls in scripts]
+        for record, scripts in proofs.mismatch_controls(problem, pinned).items()
+    }
+
+
+def test_a_mismatch_control_is_found_by_what_it_holds_not_by_its_name(tmp_path: Path) -> None:
+    root, _ = coupled(tmp_path, extra={"lrat_sha256": "ab" * 32})
+    folder = root / "problems" / nt.SLUG
+    bad = folder / "controls" / "verify" / "bad"
+    assert controls_found(root) == {"unsat.json": [("verify.py", ["other_parameters.json"])]}
+    (bad / "other_parameters.json").rename(bad / "zz.json")
+    assert controls_found(root) == {"unsat.json": [("verify.py", ["zz.json"])]}
+    (bad / "zz.json").unlink()
+    run = {"n": 5, "cnf_sha256": H1, "lrat_sha256": "ab" * 32}
+    not_one = {
+        "the_recorded_run.json": {"unsat": [run]},
+        "another_formula.json": {"unsat": [run | {"n": 4, "cnf_sha256": H2}]},  # no recorded hash
+        "another_proof_hash.json": {"unsat": [run | {"lrat_sha256": "cd" * 32}]},  # differs in a hash only
+        "hash_and_more.json": {"unsat": [run | {"n": 4, "also": H2}]},  # not the entry's hashes
+        "no_object.json": [H1, 4],
+    }
+    for name, data in not_one.items():
+        (bad / name).write_text(json.dumps(data))
+    (bad / "cut_short.json").write_text('{"unsat": [{"n": 4, "cnf_sha256": "' + H1)
+    (bad / "other_parameters.txt").write_text(json.dumps({"unsat": [run | {"n": 4}]}))
+    for elsewhere in ("controls/verify/good", "controls/verify_other/bad", "notes"):
+        (folder / elsewhere).mkdir(parents=True)
+        (folder / elsewhere / "other_parameters.json").write_text(json.dumps({"unsat": [run | {"n": 4}]}))
+    assert controls_found(root) == {}
+    assert any("has a bad control" in e and "beside different parameters" in e for e in errors_for(root))
+    assert errors_for(root, sat_proofs="off-ci", claim=OFF_CI) == []  # the other modes claim no CI check
+    are_one = {
+        "other_n.json": {"unsat": [run | {"n": 4}]},
+        "other_claim.json": {"unsat": [run | {"claim": "S(2) <= 3"}]},
+        "other_field_above.json": {"k": 3, "unsat": [run]},
+        "beside_the_honest_run.json": {"unsat": [run, run | {"n": 6}]},
+    }
+    for name, data in are_one.items():
+        (bad / name).write_text(json.dumps(data))
+    (bad / "other_n.json").rename(bad / "other_n.jsonl")  # one JSON document per line is read too
+    are_one["other_n.jsonl"] = are_one.pop("other_n.json")
+    assert controls_found(root) == {"unsat.json": [("verify.py", sorted(are_one))]}
+    assert errors_for(root) == []
+    # a control counts for the script whose folder it is in, and only if that script names the record
+    both = ("verify.py", "verify_other.py")
+    (folder / "verify_other.py").write_text("print('reads lower_bounds.json only')\n")
+    assert controls_found(root, verify=both) == {"unsat.json": [("verify.py", sorted(are_one))]}
+    (folder / "verify_other.py").write_text("# reads unsat.json\n")
+    assert controls_found(root, verify=both) == {
+        "unsat.json": [("verify.py", sorted(are_one)), ("verify_other.py", ["other_parameters.json"])]
+    }
+    assert controls_found(root, verify=("verify_missing.py",)) == {}
+
+
+def test_an_entry_is_the_object_that_holds_the_hash_with_what_surrounds_it() -> None:
+    def rests(document: object, digest: str = H1) -> set[str]:
+        return {rest for hashes, rest in proofs.cnf_entries(document) if hashes == {digest}}
+
+    flat = {"k": 2, "unsat": [{"n": 5, "cnf_sha256": H1}, {"n": 6, "cnf_sha256": H2}]}
+    assert rests(flat) and rests(flat) == rests({"k": 2, "unsat": [{"cnf_sha256": H1, "n": 5}]})  # one of many, keys in any order
+    assert rests(flat) != rests({"k": 2, "unsat": [{"n": 4, "cnf_sha256": H1}]})
+    assert rests(flat) != rests({"k": 3, "unsat": [{"n": 5, "cnf_sha256": H1}]})  # a parameter kept above
+    assert rests(flat) != rests({"k": 2, "sat": [{"n": 5, "cnf_sha256": H1}]})
+    assert rests(flat) == rests({"k": 2, "unsat": [{"n": 5, "cnf_sha256": H1}], "more": {"x": 1}, "runs": [1]})
+    keyed = {"instances": {"cyclic29": {"cnf_sha256": H1}, "cyclic31": {"cnf_sha256": H2}}}
+    assert rests(keyed) != rests({"instances": {"cyclic31": {"cnf_sha256": H1}}})  # a parameter in the key
+    by_hash = {"refuted": {H1: {"n": 5}, H2: {"n": 6}}}
+    assert [hashes for hashes, _ in proofs.cnf_entries(by_hash)] == [{H1, H2}]
+    assert proofs.cnf_entries(by_hash)[0][1] != proofs.cnf_entries({"refuted": {H1: {"n": 4}, H2: {"n": 6}}})[0][1]
+    # which hashes are CNF hashes is pinned_hashes's rule
+    mixed = {
+        "runs": [{"cnf_sha256": H1, "lrat_sha256": "ab" * 32}, {"whatever": [H2.upper(), ["cd" * 32]]}],
+        "smuggled": {"lrat_sha256": ["2b" * 32, {"x": "3c" * 32}], "drat_sha256": "sha256:" + "4d" * 32},
+        "data_sha256": "ef" * 32,
+        "colouring": "0123" * 16,
+    }
+    found = proofs.cnf_entries(mixed, ["data_sha256"])
+    assert sorted(sorted(hashes) for hashes, _ in found) == sorted(
+        [[H1], sorted([H2, "cd" * 32]), sorted(["2b" * 32, "4d" * 32]), ["3c" * 32]]
+    )
+    assert proofs.cnf_entries([H1, [H2]]) == [] and proofs.cnf_entries("x") == []
+
+
+def test_the_fixture_verify_script_rebuilds_the_fixture_formulas(tmp_path: Path) -> None:
+    script = tmp_path / "verify.py"
+    script.write_text(nt.VERIFY)
+    schur4 = nt.sha256(nt.fixture("schur2_n4.cnf"))
+
+    def run(*entries: dict) -> tuple[int, str]:
+        (tmp_path / "unsat.json").write_text(json.dumps({"unsat": list(entries)}))
+        return records._run(tmp_path, script)
+
+    good = [{"n": 5, "cnf_sha256": H1}, {"n": 4, "cnf_sha256": schur4}, {"pigeons": 4, "holes": 3, "cnf_sha256": H2}]
+    assert run(*good)[0] == 0 and run({"n": 5, "claim": "S(2) <= 4", "cnf_sha256": H1})[0] == 0
+    for entry, message in [
+        ({"n": 4, "cnf_sha256": H1}, "n = 4: the rebuilt CNF hashes to " + schur4),
+        ({"n": 4, "claim": "S(2) <= 3", "cnf_sha256": H2}, "but the record pins " + H2),
+        ({"n": 5, "claim": "S(2) <= 3", "cnf_sha256": H1}, "these parameters give 'S(2) <= 4'"),
+        ({"pigeons": 4, "holes": 4, "cnf_sha256": H2}, "4 pigeons, 4 holes: the rebuilt CNF"),
+        ({"cnf_sha256": H1}, "give either n"),
+        ({"n": 5}, "cnf_sha256 must be"),
+    ]:
+        code, output = run(good[0], entry)
+        assert code == 1 and message in output, output
+    assert run()[0] == 1
+    assert records.verify_independence(script) == [] and records.exact_arithmetic(script) == []
+
+
 def test_an_unreadable_record_is_an_error(tmp_path: Path) -> None:
     root, _ = coupled(tmp_path)
     (root / "problems" / nt.SLUG / "bad").mkdir()

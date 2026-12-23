@@ -15,6 +15,10 @@ This module is link (b). Proofs and their CNFs are release assets, never files i
   They fail closed: a problem whose records pin a CNF hash must say in status.toml
   (`sat_proofs`) how its refutations are checked, and may say `ci` only if every pinned
   hash has a stored proof that CI checks.
+- `check_tie` runs there too, with the verify scripts: a problem may say `ci` only if a
+  verify script accepts each record that pins a CNF hash and rejects a control that puts
+  the same hash beside other parameters. Without that, link (a) is a file name in a script,
+  and a valid proof of any unsatisfiable formula could stand under a false bound.
 - `run_check` is `conjecture-lab check-proofs`: it obtains each stored pair, checks sizes and
   hashes, and runs the checker. It never counts an entry it did not check.
 - `build_manifest` is `conjecture-lab proofs-manifest`: it writes the manifest from a stage
@@ -59,6 +63,9 @@ CLAIM_WORDS = {"off-ci": "checked off-CI", "unchecked": "unchecked"}
 # stored proof of its own, but it does show that the problem records a SAT refutation.
 PROOF_HASH_KEYS = frozenset({"lrat_sha256", "drat_sha256"})
 CONTROLS_DIR = "controls"
+BAD_CONTROLS = "bad"
+# The values of `sat_proofs` that say a stored proof is checked in CI.
+CI_MODES = ("ci", "ci-scheduled")
 RECORD_SUFFIXES = (".json", ".jsonl")
 # Largest CNF plus proof, uncompressed, that the per-pull-request tier checks.
 DEFAULT_PR_TIER_MAX_BYTES = 32_000_000
@@ -333,6 +340,176 @@ def _listed(items: list[str]) -> str:
     return shown + (f" and {len(items) - _MAX_LISTED} more" if len(items) > _MAX_LISTED else "")
 
 
+# The tie between a pinned hash and the record's parameters ---------------------------------
+
+
+def _shape(node: object) -> str:
+    """Canonical JSON text of `node` with every hash-like run replaced by `#`, so two values
+    have the same shape exactly when they agree in everything but their hashes."""
+    if isinstance(node, dict):
+        return "{" + ",".join(sorted(f"{_shape(k)}:{_shape(v)}" for k, v in node.items())) + "}"
+    if isinstance(node, list):
+        return "[" + ",".join(_shape(child) for child in node) + "]"
+    if isinstance(node, str):
+        return json.dumps(_HASH_RUN_RE.sub(lambda m: m.group() if m.group().isdigit() else "#", node))
+    return json.dumps(node)
+
+
+def cnf_entries(document: object, non_cnf_keys: Iterable[str] = ()) -> list[tuple[frozenset[str], str]]:
+    """The entries of a JSON document: every JSON object that holds a CNF hash itself, as
+    (the CNF hashes it holds, everything else that goes with them).
+
+    An object holds a hash that is one of its keys, one of its string values, or in a list
+    under one of its keys; a hash in an object nested below belongs to that object. Which
+    hashes are CNF hashes is `pinned_hashes`'s rule. "Everything else" is the text of the
+    object with its hashes masked, the key it sits under, and for each object around it the
+    key that one sits under and its values that are not lists or objects. Positions in a
+    list are left out, so a one-entry control can match the entry of a long record. A
+    hash in no object at all (a bare list of hashes) is in no entry: it has no parameters.
+    """
+    declared = frozenset(non_cnf_keys)
+    entries: list[tuple[frozenset[str], str]] = []
+
+    def held(node: object, key: str | None, direct: bool) -> set[str]:
+        if isinstance(node, list):
+            return {digest for child in node for digest in held(child, key, False)}
+        digests = hashes_in(node)
+        if key in declared or (key in PROOF_HASH_KEYS and direct and len(digests) == 1 and len(node) == 64):
+            return set()
+        return set(digests)
+
+    def walk(node: object, key: str | None, around: list[str]) -> None:
+        if isinstance(node, list):
+            for child in node:
+                walk(child, key, around)
+        elif isinstance(node, dict):
+            own: set[str] = set()
+            for child_key, child in node.items():
+                if key not in declared:
+                    own.update(hashes_in(child_key))
+                own |= held(child, child_key, True)
+            if own:
+                entries.append((frozenset(own), "/".join([*around, f"{_shape(key)}={_shape(node)}"])))
+            plain = {k: v for k, v in node.items() if not isinstance(v, (dict, list))}
+            for child_key, child in node.items():
+                walk(child, child_key, [*around, f"{_shape(key)}={_shape(plain)}"])
+
+    walk(document, None, [])
+    return entries
+
+
+def _named_records(problem: Problem, pinned: Pinned) -> dict[str, list[str]]:
+    """Listed verify script -> the records pinning a CNF hash whose file name it contains."""
+    records = sorted({place.split(": ", 1)[0] for places in pinned.cnf.values() for place in places})
+    named: dict[str, list[str]] = {}
+    for script in problem.verify:
+        try:
+            text = (problem.path / script).read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        named[script] = [record for record in records if Path(record).name in text]
+    return named
+
+
+def mismatch_controls(problem: Problem, pinned: Pinned) -> dict[str, list[tuple[str, list[Path]]]]:
+    """Record -> [(verify script that names it, that script's parameter-mismatch controls)].
+
+    A parameter-mismatch control of a script and a record is a file in the script's
+    controls/<stem>/bad/ that is JSON (.json, .jsonl) and has an entry (see `cnf_entries`)
+    holding exactly the CNF hashes of an entry of the record, with something else about it
+    different: the same hash, recorded with other parameters or another claim. It is found
+    by comparing the two files, never by its name. A script that rejects such a control is
+    reading the parameters beside the hash; one that accepts it would accept a proof of any
+    unsatisfiable formula under any claim.
+    """
+    found: dict[str, list[tuple[str, list[Path]]]] = {}
+    for script, records in _named_records(problem, pinned).items():
+        folder = problem.path / CONTROLS_DIR / Path(script).stem / BAD_CONTROLS
+        controls: list[tuple[Path, list[tuple[frozenset[str], str]]]] = []
+        for control in sorted(folder.glob("*")) if records else ():
+            if control.suffix.lower() not in RECORD_SUFFIXES or not control.is_file():
+                continue
+            try:
+                documents = _documents(control)
+            except (json.JSONDecodeError, UnicodeDecodeError, OSError):
+                continue
+            controls.append(
+                (control, [e for doc in documents for e in cnf_entries(doc, problem.non_cnf_hash_keys)])
+            )
+        for record in records:
+            recorded: dict[frozenset[str], set[str]] = {}
+            for document in _documents(problem.path / record):
+                for hashes, rest in cnf_entries(document, problem.non_cnf_hash_keys):
+                    recorded.setdefault(hashes, set()).add(rest)
+            chosen = [
+                control
+                for control, entries in controls
+                if any(hashes in recorded and rest not in recorded[hashes] for hashes, rest in entries)
+            ]
+            if chosen:
+                found.setdefault(record, []).append((script, chosen))
+    return found
+
+
+def untied_records(pinned: Pinned, tied: Iterable[str]) -> list[str]:
+    """The records holding a CNF hash that no record in `tied` holds."""
+    tied = set(tied)
+    loose: set[str] = set()
+    for places in pinned.cnf.values():
+        records = {place.split(": ", 1)[0] for place in places}
+        if not records & tied:
+            loose |= records
+    return sorted(loose)
+
+
+def check_tie(root: Path, problem: Problem, run: Callable[..., tuple[int, str]]) -> list[str]:
+    """Link (a), run rather than read, for a problem that says `ci` or `ci-scheduled`.
+
+    Every pinned CNF hash must be in a record that some listed verify script (1) accepts
+    when given that record's path and (2) has a parameter-mismatch control for (see
+    `mismatch_controls`), every one of which it rejects. `run(script, *args)` runs a script
+    and returns (exit status, output); `conjecture-lab check` calls this from
+    `records.run_verify`, beside the runs of the script's other controls.
+    """
+    name, mode = problem.slug, problem.sat_proofs
+    if mode not in CI_MODES or not problem.path.is_dir():
+        return []
+    pinned = pinned_hashes(problem.path, problem.non_cnf_hash_keys)
+    candidates = mismatch_controls(problem, pinned)
+    tied: set[str] = set()
+    why: dict[str, list[str]] = {}
+    for record, scripts in candidates.items():
+        for script, controls in scripts:
+            path = problem.path / script
+            code, output = run(path, str(problem.path / record))
+            if code != 0:
+                said = output.strip().splitlines()[-1][:300] if output.strip() else "it printed nothing"
+                why.setdefault(record, []).append(f"{script} rejects {record} (exit {code}: {said})")
+                continue
+            accepted = [
+                control.relative_to(problem.path).as_posix()
+                for control in controls
+                if run(path, str(control))[0] == 0
+            ]
+            if accepted:
+                why.setdefault(record, []).append(
+                    f"{script} accepts {_listed(accepted)}, where a CNF hash of {record} "
+                    "stands beside different parameters"
+                )
+                continue
+            tied.add(record)
+            break
+    errors = []
+    for record in untied_records(pinned, tied):
+        if record in candidates:  # the others are check_problem's errors: nothing to run
+            errors.append(
+                f"{name}: sat_proofs = {mode!r}, but no verify script ties the CNF hashes in "
+                f"{record} to the parameters recorded with them: {'; '.join(why[record])}. A "
+                "stored proof shows only that the CNF with a recorded hash is unsatisfiable"
+            )
+    return errors
+
+
 def check_problem(root: Path, problem: Problem) -> list[str]:
     """The fail-closed coupling between a problem's records, its `sat_proofs` and the
     proof manifest. Reads files only; downloads and the checker are `run_check`'s job."""
@@ -413,6 +590,20 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
             "A stored proof shows that the CNF with the recorded hash is unsatisfiable; a "
             "verify script must also rebuild each CNF from the record's parameters and "
             "match that hash, or the proof is of an unknown formula"
+        )
+    without = [
+        record
+        for record in untied_records(pinned, mismatch_controls(problem, pinned))
+        if record not in unnamed
+    ]
+    if without:
+        errors.append(
+            f"{name}: sat_proofs = {mode!r}, but no listed verify script that names "
+            f"{_listed(without)} has a bad control (controls/<script>/{BAD_CONTROLS}/*.json) "
+            "in which one of its CNF hashes stands beside different parameters. Add one, a "
+            "copy of a recorded run with the same hash and another parameter or claim, which "
+            "the script must reject: a script that accepts it would accept a proof of any "
+            "unsatisfiable formula under this claim"
         )
     stored = manifest.for_problem(name)
     missing = sorted(h for h in pinned.cnf if h not in stored)
@@ -958,6 +1149,9 @@ def coverage(problems: list[Problem], manifest: ProofManifest) -> list[str]:
         unnamed = unverified_records(problem, pinned)
         if unnamed:
             blockers.append(f"no verify script names {_listed(unnamed)}")
+        without = [r for r in untied_records(pinned, mismatch_controls(problem, pinned)) if r not in unnamed]
+        if without:
+            blockers.append(f"no bad control pins a hash of {_listed(without)} beside different parameters")
         could = "; ".join(blockers) if blockers else ("ci-scheduled" if scheduled else "ci")
         lines.append(
             f"{problem.slug}: now {problem.sat_proofs or 'not set'}; pins {len(pinned.cnf)} CNF hash(es), "

@@ -250,8 +250,8 @@ this.
 | Command | What it checks | CI job |
 | --- | --- | --- |
 | `uv run pytest` | CLI tests and every problem's `test_problem.py` | python |
-| `uv run conjecture-lab check` | `status.toml` matches `problems/`; each record is complete for its status (claim, literature record, target screen, frozen challenge, controls); each session has a dated name and a filled-in contract; `verify.py` imports no other problem code and uses exact arithmetic; data holds no floats; every listed verify script exits 0, accepts its good controls, and rejects its bad ones; a problem whose records pin a CNF hash says how its SAT refutations are checked (`sat_proofs`), and says `ci` only if every pinned hash has a stored proof in `proofs/manifest.json`; review receipts hold for their commit; the README table is current; COLLAB.md's claims board lists every problem with its current status | records |
-| `uv run python negative_tests.py` | the proof checks reject a tampered proof, a truncated proof, a proof of another CNF, a wrong CNF under the recorded hash, a false bound with a made-up proof, an asset that differs from the manifest, a pinned hash with no stored proof, and a missing or always-yes checker; one good fixture passes | proofs (and python, through `tests/test_negative.py`) |
+| `uv run conjecture-lab check` | `status.toml` matches `problems/`; each record is complete for its status (claim, literature record, target screen, frozen challenge, controls); each session has a dated name and a filled-in contract; `verify.py` imports no other problem code and uses exact arithmetic; data holds no floats; every listed verify script exits 0, accepts its good controls, and rejects its bad ones; a problem whose records pin a CNF hash says how its SAT refutations are checked (`sat_proofs`), and says `ci` only if every pinned hash has a stored proof in `proofs/manifest.json` and a verify script, run on the record, accepts it and rejects the same hash beside other parameters; review receipts hold for their commit; the README table is current; COLLAB.md's claims board lists every problem with its current status | records |
+| `uv run python negative_tests.py` | the proof checks reject a tampered proof, a truncated proof, a proof of another CNF, a wrong CNF under the recorded hash, a false bound with a made-up proof, a valid proof stored under a hash that the record gives other parameters for, an asset that differs from the manifest, a pinned hash with no stored proof, and a missing or always-yes checker; one good fixture passes | proofs (and python, through `tests/test_negative.py`) |
 | `uv run conjecture-lab check-proofs --tier pr` | downloads each pr-tier stored proof and its CNF, checks sizes and SHA-256, and has cake_lpr verify the proof | proofs |
 | `uv run conjecture-lab check-proofs --tier all --problem <slug>` | the same for every stored proof of one problem, the large ones included | `proofs.yml`, weekly and by hand |
 | `lake build`, `lake build ConjectureLabControls` | every Lean module and every audit control compiles | lean |
@@ -288,7 +288,7 @@ README table shows it in the Checks column:
 
 | `sat_proofs` | Meaning | `conjecture-lab check` requires |
 | --- | --- | --- |
-| `ci` | every refuted CNF whose hash a record pins has a stored proof that each pull request checks with cake_lpr | every pinned CNF hash has an entry of tier `pr` in `proofs/manifest.json`, the manifest is published, and a listed verify script names a record that holds each hash |
+| `ci` | every refuted CNF whose hash a record pins has a stored proof that each pull request checks with cake_lpr | every pinned CNF hash has an entry of tier `pr` in `proofs/manifest.json`, the manifest is published, and each hash is in a record that a listed verify script names, accepts when run on it, and has a parameter-mismatch control for, which it rejects (see "The tie to the parameters") |
 | `ci-scheduled` | the same, but the large proofs are checked weekly, not on each pull request | every pinned CNF hash has an entry, at least one of tier `scheduled`; otherwise as for `ci` |
 | `off-ci` | the proofs were checked outside CI by a named established checker (drat-trim's lrat-check, cake_lpr) | the claim contains the words `checked off-CI` |
 | `unchecked` | no check by an established checker is recorded | the claim contains the words `unchecked` |
@@ -309,6 +309,28 @@ the CNF with that hash is unsatisfiable, and the verify script is what ties the 
 claim's parameters. A run of a satisfiable instance that records its CNF hash needs its own
 key, declared in `non_cnf_hash_keys`.
 
+**The tie to the parameters.** Naming a record is not rebuilding its formulas, so for `ci`
+and `ci-scheduled` the check also runs the script. A valid proof of any unsatisfiable CNF,
+stored under its true hash, satisfies cake_lpr; if the record puts that hash beside a false
+bound, only the verify script can tell. Every pinned CNF hash must therefore be in a record
+for which some listed verify script that names it:
+
+1. exits 0 when run with that record's path as its argument, and
+2. has at least one *parameter-mismatch control* in `controls/<script>/bad/`, and rejects
+   every one it has.
+
+A parameter-mismatch control is a `.json` or `.jsonl` bad control with a recorded hash
+beside different parameters: one of its entries holds exactly the CNF hashes of an entry of
+the record, and something else about it differs (`n`, the claim, any other field). An entry
+is a JSON object that holds a CNF hash itself, as a value, in a list under one of its keys,
+or as a key. What is compared, with all hashes masked, is that object, the key it sits
+under, and for each object around it that object's key and its values that are not lists or
+objects; positions in a list are ignored, so a one-entry control matches an entry of a long
+record. The check finds these controls by comparing each bad control with the record, not
+by file name, and `conjecture-lab check` fails, naming the problem, when a record has none
+(before anything is run) or when a script rejects the record or accepts such a control. A
+bare list of hashes, in no object, has no parameters and cannot be tied.
+
 Limits of that rule, which a reviewer has to cover:
 
 - It sees SHA-256 hex digests only. A run of hex digits of another length (a truncated
@@ -320,8 +342,11 @@ Limits of that rule, which a reviewer has to cover:
 - An UNSAT run that records no hash at all is not seen, so `ci` means "every pinned hash
   has a checked proof", not "every sentence of the claim does". Declare `sat_proofs` by
   hand for a problem whose refutations pin nothing.
-- That a verify script names a record does not show that it rebuilds the CNF and compares
-  the hash. The script's own controls and the review do.
+- The tie to the parameters is shown on the controls the problem supplies: one
+  parameter-mismatch control for a record is enough, not one for each hash, and a script
+  could reject it for another reason than the hash (a second changed field, a special
+  case). That the script rebuilds every CNF from the parameters, and that the control
+  changes a parameter the formula depends on, is for the review.
 
 ### The manifest
 
@@ -418,7 +443,9 @@ that has none, and is refused in CI.
 3. Upload the two assets to the release the entry names (`proofs-manifest --list-assets
    --from-stage <stage>` prints it for each file), then run
    `uv run conjecture-lab check-proofs --problem <problem>` (a real download).
-4. Set `sat_proofs` to `ci` or `ci-scheduled`, correct the claim's wording, and run
+4. Make sure the verify script that reads the record has a parameter-mismatch control (a
+   recorded hash beside another `n` or claim, in `controls/<script>/bad/`) and rejects it.
+5. Set `sat_proofs` to `ci` or `ci-scheduled`, correct the claim's wording, and run
    `uv run conjecture-lab status --write`.
 
 ## Worked example: Schur number S(2) = 4

@@ -385,6 +385,14 @@ def run_verify(root: Path, problem: Problem) -> list[str]:
     """Each verify script exits 0 on the recorded result and on every known-good input, and
     exits nonzero on every known-bad input (the path is passed as the first argument)."""
     errors: list[str] = []
+    ran: dict[tuple[Path, tuple[str, ...]], tuple[int, str]] = {}
+
+    def run(script: Path, *args: str) -> tuple[int, str]:
+        """One run per script and input: the tie check below asks again for controls."""
+        if (script, args) not in ran:
+            ran[script, args] = _run(root, script, *args)
+        return ran[script, args]
+
     for script in problem.verify:
         path = problem.path / script
         code, output = _run(root, path)
@@ -402,12 +410,15 @@ def run_verify(root: Path, problem: Problem) -> list[str]:
                     + (f"\n{output}" if output else "")
                 )
         for control in bad:
-            code, _ = _run(root, path, str(control))
+            code, _ = run(path, str(control))
             if code == 0:
                 errors.append(
                     f"{problem.slug}: {script} accepted known-bad "
                     f"{control.relative_to(problem.path).as_posix()}"
                 )
+    # `ci` and `ci-scheduled`: a script must accept each record that pins a CNF hash and
+    # reject that hash beside other parameters
+    errors.extend(proofs.check_tie(root, problem, run))
     return errors
 
 
