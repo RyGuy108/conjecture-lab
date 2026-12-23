@@ -209,6 +209,8 @@ def cmd_check_proofs(root: Path, args: argparse.Namespace) -> int:
         cache=Path(args.cache).resolve() if args.cache else None,
         checker=args.checker,
         timeout=args.timeout,
+        # flushed: a CI log shows each proof as it is checked, and keeps them if the job is cut off
+        out=lambda line: print(line, flush=True),
     )
     for error in report.errors:
         print(f"error: {error}", file=sys.stderr)
