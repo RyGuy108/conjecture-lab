@@ -245,6 +245,16 @@ def test_a_path_to_the_whole_record_checks_only_this_scripts_part(monkeypatch, c
         assert sorted(", ".join(claimed).split(", ")) == sorted(names)
 
 
+def test_a_record_with_a_broken_entry_is_refused(tmp_path, monkeypatch, capsys) -> None:
+    monkeypatch.setattr(verify, "_run_one", lambda o: (o["name"], True, o["name"]))
+    data = json.loads((HERE / "result.json").read_text())
+    for entry in ({}, "selfdual_4", {"name": ["selfdual_4"]}):
+        copy = tmp_path / "copy.json"
+        copy.write_text(json.dumps({"orbits": [*data["orbits"], entry]}))
+        assert verify.main([str(copy)]) == 1
+        assert "CLAIM" not in capsys.readouterr().out
+
+
 def test_part_rejects_incomplete_split() -> None:
     orbits = json.loads((HERE / "result.json").read_text())["orbits"]
     extra = dict(orbits[0], name="not_assigned")

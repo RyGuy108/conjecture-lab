@@ -1539,7 +1539,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         try:
             todo = _part(orbits, Path(__file__).name)
-        except ValueError as exc:
+        except (TypeError, ValueError) as exc:  # TypeError: an entry or a name of the wrong type
             print(f"verify.py: {exc}", file=sys.stderr)
             return 1
     if not todo:

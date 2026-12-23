@@ -207,7 +207,11 @@ def cmd_novelty_fresh(root: Path, args: argparse.Namespace) -> int:
 
 
 def cmd_paper_data(root: Path, args: argparse.Namespace) -> int:
-    changed = paper.write(root, _load(root))
+    try:
+        changed = paper.write(root, _load(root))
+    except (claims.ClaimsError, paper.RunsError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
     print(f"updated {paper.STYLE}" if changed else f"{paper.STYLE} is up to date")
     return 0
 

@@ -60,36 +60,77 @@ def test_only_a_reviewed_claim_may_be_called_new(demo) -> None:
     assert "claim@new@demo/w_lower" in paper.render(root, problems)
 
 
-def test_an_exact_value_carries_the_caveats_of_its_bounds() -> None:
-    upper = replace(LOWER, id="w_upper", kind="upper", method="lrat", rests_on="a symmetry argument")
-    exact = replace(LOWER, id="w", kind="exact", method="lrat", verify="", parts=("w_lower", "w_upper"))
-    assert "no script checks" not in paper.how_checked(LOWER, [])
-    assert "no script checks" in paper.how_checked(exact, [LOWER, upper])
+def test_no_single_previous_value_prints_the_source_not_none(demo) -> None:
+    root, problems, entries = demo
+    entries[0] = replace(LOWER, previous_best="", previous_best_source="Jackson 1993 already claimed |S| cases")
+    text = paper.render(root, problems)
+    assert text.count(r"Jackson 1993 already claimed \textbar{}S\textbar{} cases") == 3  # previous, source, row
+    assert "none found" not in text
+
+
+def test_an_exact_value_is_checked_as_its_bounds_are() -> None:
+    upper = replace(LOWER, id="w_upper", kind="upper", method="lrat", check="ci-scheduled", rests_on="symmetry")
+    for method, check in (("lean", "ci"), ("exhaustive", "ci-scheduled"), ("lrat", "ci")):
+        exact = replace(LOWER, id="w", kind="exact", method=method, check=check, verify="", parts=("w_lower", "w_upper"))
+        words = paper.how_checked(exact, [LOWER, upper, exact])
+        assert words.startswith(r"lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof")
+        assert "weekly" in words and "no script checks" in words and "Lean" not in words
 
 
 def test_every_way_of_checking_has_words() -> None:
     for method in claims.METHODS:
         for check in claims.CHECK_RANK:
             if method != "lrat" and check in ("ci-scheduled", "ci-own-checker"):
-                continue  # the claim file may not say this
+                continue  # only an exact value built from two bounds may say this
             words = paper.how_checked(replace(LOWER, method=method, check=check), [])
             assert ("in CI" in words) == check.startswith("ci") or method in ("written-proof", "lean"), words
 
 
-def test_times_are_logged_and_go_stale_with_the_script(demo) -> None:
+def test_times_are_logged_and_go_stale_with_the_script_or_the_record(demo) -> None:
+    root, problems, entries = demo
+    folder = problems[0].path
+    entries[0] = replace(LOWER, record="result.json")
+    (folder / "result.json").write_text("{}")
+
+    def timed() -> dict:
+        assert paper.time_checks(root, problems, lambda script: records._run(root, script)) == []
+        paper.write(root, problems)
+        assert paper.check(root, problems) == []
+        return json.loads((root / paper.RUNS).read_text())["demo/verify.py"]
+
+    run = timed()
+    assert run["seconds"] == 0 and f"Python {sys.version_info[0]}." in run["machine"]
+    assert r"\claim@timed{demo/w_lower}{under 1\,s}" in (root / paper.STYLE).read_text()
+    (folder / "verify.py").write_text("print('changed')\n")
+    assert "changed since it was timed" in paper.check(root, problems)[0]
+    timed()
+    (folder / "result.json").write_text('{"n": 8}')
+    assert "changed since it was timed" in paper.check(root, problems)[0]
+    (folder / "verify.py").unlink()
+    assert "cannot be read" in paper.check(root, problems)[0]
+
+
+def test_a_sat_claim_gets_no_time_unless_its_script_checks_the_proof(demo) -> None:
+    root, problems, entries = demo
+    assert paper.time_checks(root, problems, lambda script: records._run(root, script)) == []
+    for check, wanted in (("ci", False), ("ci-scheduled", False), ("ci-own-checker", True)):
+        entries[0] = replace(LOWER, method="lrat", check=check)
+        assert (r"\claim@timed{demo/w_lower}" in paper.render(root, problems)) == wanted
+
+
+@pytest.mark.parametrize("seconds", [-5, True, None, "\\bad", 1.5])
+def test_a_log_that_was_not_measured_is_refused(demo, seconds) -> None:
+    root, problems, _ = demo
+    paper.write(root, problems)
+    (root / paper.RUNS).write_text(json.dumps({"demo/verify.py": {"seconds": seconds, "machine": "x"}}))
+    assert "is not a log" in paper.check(root, problems)[0]
+    (root / paper.RUNS).write_text("[]")
+    assert "is not a log" in paper.check(root, problems)[0]
+
+
+def test_a_script_that_fails_loses_its_time(demo) -> None:
     root, problems, _ = demo
     assert paper.time_checks(root, problems, lambda script: records._run(root, script)) == []
-    run = json.loads((root / paper.RUNS).read_text())["demo/verify.py"]
-    assert run["seconds"] == 0 and f"Python {sys.version_info[0]}." in run["machine"]
-    paper.write(root, problems)
-    assert r"\claim@timed{demo/w_lower}{under 1\,s}" in (root / paper.STYLE).read_text()
-    assert paper.check(root, problems) == []
-    (problems[0].path / "verify.py").write_text("print('changed')\n")
-    assert "changed since it was timed" in paper.check(root, problems)[0]
-
-
-def test_a_failing_script_is_not_timed(demo) -> None:
-    root, problems, _ = demo
     (problems[0].path / "verify.py").write_text("raise SystemExit(1)\n")
     errors = paper.time_checks(root, problems, lambda script: records._run(root, script))
     assert "exited 1" in errors[0] and json.loads((root / paper.RUNS).read_text()) == {}
