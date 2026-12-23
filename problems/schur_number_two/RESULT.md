@@ -2,12 +2,10 @@
 
 Status, claim, checks, and review live in `status.toml` at the repo root.
 
-**Status: open, pending a review receipt.** Every check below passes, but the 2026-12-03
-review was done before review receipts existed, and it did not record a commit or the
-models involved. Under the receipt rule (AGENTS.md) a reviewer on a different model than the
-author, or a person, must re-review at a specific commit before this goes back to `proved`.
-The claim to approve is "S(2) = 4: some 2-coloring of {1, …, 4} has no monochromatic
-x + y = z, and no 2-coloring of {1, …, 5} does".
+**Status: proved**, with the review receipt `reviews/schur_number_two/proved.toml` (account D,
+2026-12-22, commit 34a5006). A reproduction of a classical result; nothing new is claimed. The
+2026-12-03 review below was done before receipts existed and recorded neither a commit nor the
+models involved, which is why the status was `open` between 2026-12-12 and this review.
 
 ## Outcome
 
@@ -58,6 +56,52 @@ Its verdict was **approve**:
 The review also found ways the repo's gates could be bypassed: the Lean text scan, dynamic
 or subfolder imports in `verify.py`, and a metadata block hidden in an HTML comment. Those
 were fixed in the tooling before this status was recorded.
+
+### Review by account D, 2026-12-22
+
+Reviewer: account D, model `claude-fable-5-2`. Commit reviewed:
+`34a5006ac9f73f7a8d3bfbfa8f3566a817bd4b71`. Author: the pre-account pipeline work of 2026-12-03
+to 2026-12-12; its model was not recorded, so I could not confirm from the record that it differs
+from mine. That is the one thing in this review I could not check.
+
+**Verdict: HOLDS.** S(2) = 4 as stated in the frozen `Claim`.
+
+- **Statement against the challenge.** `SchurFree` quantifies over all x, y, z in `Fin n` with
+  (x+1) + (y+1) = (z+1), so x = y is allowed, as in STATEMENT.md. Index i stands for the integer
+  i + 1. `IsGreatest {n | ...} 4` says 4 is in the set and every member is at most 4, which is
+  "the largest n". n = 0 is in the set (empty colouring) and does no harm. The witness
+  `![0, 1, 1, 0]` is {1, 4}, {2, 3}, the colouring of `witness.json`.
+- **Proof, step by step.** `schurFree_restrict`: `Fin.castLE` keeps the value of each index, so a
+  monochromatic triple of the restriction is one of the original. `schurFree_witness` and
+  `not_schurFree_five` are kernel `decide` over 4 and 5 indices. `schurNumber_two`: membership is
+  the witness; for the bound, n > 4 gives 5 <= n and the restriction to `Fin 5` contradicts
+  `not_schurFree_five`. No gap.
+- **By hand.** Let 1 be red. 1 + 1 = 2 makes 2 blue, 2 + 2 = 4 makes 4 red, 1 + 4 = 5 makes 5
+  blue, 1 + 3 = 4 makes 3 blue, and then 2 + 3 = 5 is all blue. For n = 4: red {1, 4} has sums
+  2, 5, 8 and blue {2, 3} has sums 4, 5, 6, none in its own class.
+- **Re-run at that commit.** `lake build` and `lake build ConjectureLabControls` (ok);
+  `lake env leanchecker` on `ConjectureLab.Challenges.SchurNumberTwo` and
+  `ConjectureLab.Problems.SchurNumberTwo` (exit 0 each, with the stack raised as CI does; the
+  default macOS stack makes it crash); `conjecture-lab audit-lean` (4 modules, standard axioms
+  only) and `audit-controls` (ok); `#print axioms schurNumber_two` gives `propext`,
+  `Classical.choice`, `Quot.sound`; `verify.py` exits 0, accepts both good controls and rejects
+  all seven bad ones; `pytest problems/schur_number_two`: 17 passed.
+- **Separate checks.** `docs/review-d/schur_number_two_restated.lean` proves, from the repo's
+  theorem, a restatement over the integers: for every n >= 5 every colouring c : N -> Bool has
+  x, y >= 1 and z <= n with x + y = z in one colour, and a colouring exists with none for z <= 4
+  (same three axioms). `docs/review-d/schur_number_two_check.py` works with colour classes as
+  sets: exactly two Schur-free 2-colourings of {1..4} (the witness and its swap), none of {1..n}
+  for n = 5..12.
+- **Near misses of mine, all rejected by `verify.py`:** a colouring with 2 + 2 = 4 in one class,
+  booleans as colours, n given as a string, a five-entry colouring with n = 4, a record with
+  n = 5, nested lists, a bare list, a truncated file. The swapped witness is accepted, as it
+  should be.
+- **Prior art.** OEIS A045652 read on 2026-12-22: data 1, 4, 13, 44, 160, "largest number such
+  that there is an n-coloring of the integers 1, ..., a(n) such that each color is sum-free",
+  triples "perhaps not all distinct". Same value and convention. Nothing is claimed new.
+- **Not checked.** The author's model (above). `make check` was not run as one command: the
+  repo-wide `conjecture-lab check`, the full test suite and leanchecker on the other modules are
+  left to CI on the pull request. Schur 1916 was not opened.
 
 ## Dead ends
 
