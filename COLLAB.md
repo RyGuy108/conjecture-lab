@@ -112,7 +112,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | icosahedral_spherical_designs_odd | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| m_bipartite_ramsey | partial | free | | |
+| m_bipartite_ramsey | partial | D | fm/d-br8-record | 2026-12-22 |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
