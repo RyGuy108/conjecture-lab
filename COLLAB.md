@@ -109,7 +109,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
-| icosahedral_spherical_designs_odd | partial | A | fm/a-designs-odd | 2026-12-21 |
+| icosahedral_spherical_designs_odd | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
@@ -123,7 +123,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | ordered_ramsey_k4_minus_edge | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
-| planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
+| planar_hypohamiltonian_35 | partial | free | | |
 | planar_non4choosable_small | partial | B | fm/b-planar-anylists | 2026-12-23 |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
@@ -141,13 +141,13 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
-| symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
+| symmetric_spherical_designs | partial | free | | |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
-| tetrahedral_spherical_designs_46_50 | partial | A | fm/a-designs-odd | 2026-12-21 |
-| tetrahedral_spherical_designs_52_54 | partial | A | fm/a-designs-odd | 2026-12-21 |
-| tetrahedral_spherical_designs_62_64 | partial | A | fm/a-designs-62-64 | 2026-12-22 |
-| tetrahedral_spherical_designs_66 | partial | A | fm/a-designs-66 | 2026-12-22 |
-| tetrahedral_spherical_designs_high | partial | A | fm/a-designs-56-58 | 2026-12-20 |
+| tetrahedral_spherical_designs_46_50 | partial | free | | |
+| tetrahedral_spherical_designs_52_54 | partial | free | | |
+| tetrahedral_spherical_designs_62_64 | partial | free | | |
+| tetrahedral_spherical_designs_66 | partial | free | | |
+| tetrahedral_spherical_designs_high | partial | free | | |
 | three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
@@ -170,9 +170,24 @@ problem's RESULT.md and sessions/.
   (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6 and correcting Overman et al.'s
   D13 entry; R(D13, D14) >= 15. Next: certify Overman et al.'s off-diagonal table (screen shows
   (D13, D23) = 14 against their 15); drat-trim not run on the proofs.
+- 2026-12-22, A, spherical designs (symmetric_spherical_designs, tetrahedral_spherical_designs_46_50,
+  _52_54, _high, _62_64, _66, icosahedral_spherical_designs_odd): released after Ryan's literature recheck.
+  Claims reworded: the new thing is the computer-assisted existence proof, not the point count. Even-t
+  sizes equal Gräf's numerical designs; at odd t = 47, 49, 53, 55, 57, 61 Womersley's numerical antipodal
+  designs are smaller; smallest proved before is (t+1)^2 (Chen-Frommer-Lang) for t >= 46. Searched zbMATH
+  Open and MathSciNet's free MR Lookup (full MathSciNet not searched). Not reviewed. Open: odd t = 45, 51,
+  59 need fixed points the checker does not support; no more degrees until CI runs checkers in parallel
+  (Ryan: Phase 2).
 - 2026-12-22, D, turan_four_uniform_small: released. The five k = 7 bounds (107 to 285) follow
   from Linek's 2007 lemma on the evenly doubled SQS(10) by deleting points; the record now says
   so. They are not stated as Turan bounds in any source found.
+- 2026-12-23, B, planar_hypohamiltonian_35 (PRs 90, 116, 122): released. Self-written
+  generator (gen/) fills every disk patch of 4-gons with pentagons. No hypohamiltonian graph
+  on 35 vertices among all 23,414 nine-4-gon patches (127.4 million graphs), and no almost
+  hypohamiltonian graph on 32 among the nine-4-gon patches and the blocking three-4-gon
+  patch. Partial, not reviewed: needs a different model to re-check the searches (plantri
+  would give an independent generator). Open: other face sizes, 4-gons in more than one
+  patch, 15 4-gons, at 32 the two non-blocking three-4-gon patches.
 - 2026-12-22, D, k_subset_superstrings: released. The audit of the paper found a 507-letter cover
   for (12,4) by the same block method (two adjacent repeated windows), in docs/review-d with a
   checker. RESULT.md's "only four 3-cycles can beat the 11-cycle" is therefore wrong. Open: put 507
