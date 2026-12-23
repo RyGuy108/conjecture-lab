@@ -162,6 +162,14 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, D, bh_ramsey_small: reviewed at be911f5 (still claimed by A; D did not take it). Holds
+  with corrections; status stays partial. All 14 exact values re-derived by two programs of D's; the
+  five SAT refutations re-checked off-CI (cake_lpr on LRAT, drat-trim on regenerated DRAT);
+  BR_3(6) = 28 and BR_4(6) = 25 confirmed by D's own C search, still evidence. Findings: verify.py
+  does not pin the k >= 6 numbers; no check reads sat_runs.json; the recorded proof hashes cannot be
+  reproduced. Claim reworded. Open: a table for the evidence and lower-bound rows in verify.py; a
+  certificate for (3, 28, 6) and (4, 25, 6); D's checker, C search and reworded claim need a review
+  by a different model.
 - 2026-12-23, D, lemma problems (a245211_divisor_moments, hankel_square_cube_det,
   girth_five_chromatic, fractran_bbf24, a303933_opan_six_primes, total_collapse_primes,
   a063880_primitive_omega): proof review done without taking claims. No error found in any lemma
@@ -178,7 +186,8 @@ problem's RESULT.md and sessions/.
 - 2026-12-23, B, octahedron_ramsey_k222: released. Cycle types 7^4 1^2 and 5^k 1^(30-5k) for
   k = 2..5 refuted on K_30 (CaDiCaL, 3 to 17 minutes each, LRAT proofs of 88 to 351 MB kept
   outside the repo, accepted by lrat_check.c and check_lrat.py; drat-trim not run). So no
-  K_{2,2,2}-free colouring of K_30 has an automorphism with a prime factor >= 7. Unreviewed.
+  K_{2,2,2}-free colouring of K_30 has an automorphism whose order has a prime factor >= 7
+  (orders such as 8, 10 or 15 are not covered). Unreviewed.
   Next: 5^1 1^25 and 5^6 (both running on 2026-12-23), then the 3^k types.
 - 2026-12-23, B, ordered_ramsey_k4_minus_edge: released. All 15 off-diagonal pairs certified
   (9 classes up to reflection; 4 single CNFs and 5 x 64 cubes, 324 LRAT proofs accepted by
@@ -198,6 +207,9 @@ problem's RESULT.md and sessions/.
   weights 4/19, 3/19), checked exactly by the new `verify_bounds.py` with 2 good and 12 bad
   controls. Written by the same account that reviewed the problem, so this part needs a check by
   a different model. Open: the exact value in 52..57.
+- 2026-12-22, D, sun_primitive_root_cycles: proof review done without taking A's claim. PROOF.md
+  Parts A to E hold (date, count and rounding corrections only); a separate checker is in
+  `docs/review-d/`. Status stays partial: no frozen statement, and the result is not new.
 - 2026-12-21, B, ordered_ramsey_k4_minus_edge: released. All six orderings of K4 minus an edge
   settled with LRAT-checked CaDiCaL proofs: D12 = D34 = 12, D23 = 13, D13 = D24 = 14, D14 = 15
   (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6; R(D13, D14) >= 15.
