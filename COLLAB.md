@@ -12,6 +12,9 @@ follow both.
 Claude. So for now D's reviews of A's, B's and C's work count as a different model; each review
 records the reviewer's model.
 
+**Updated 2026-12-22:** merge your own PRs once CI is green on their current head; Ryan's yes
+is no longer needed for that (Rules, below).
+
 **Updated 2026-12-21:** account C joined alongside accounts A and B
 (`fm/c-<topic>`, `--account C`). For promotion to `proved` or `disproved`, a review counts only
 if the reviewer's model at that time differs from the author's.
@@ -33,7 +36,9 @@ session.
   problem splits well (2026-12-13). Mind the credits.
 - Pull requests: normal size, opened only on real progress, short descriptions. No AI
   credit anywhere (no co-author trailer, no "Generated with" line, no session link).
-  Merge only on Ryan's yes.
+  Merge your own PR yourself once CI is green on its current head, without asking Ryan
+  (his rule, 2026-12-22). A merge never changes a status: `proved` and `disproved` still need
+  a review by another model (Reviews, below).
 - Nothing goes outside this repo without Ryan's yes: no OEIS submissions, no PRs or issues on
   other repos (Tao's optimizationproblems, formal-conjectures, PNT+, bbchallenge), no posts.
 
@@ -104,7 +109,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
-| icosahedral_spherical_designs_odd | partial | A | fm/a-designs-odd | 2026-12-21 |
+| icosahedral_spherical_designs_odd | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
@@ -115,10 +120,11 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | octahedron_ramsey_k222 | partial | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
+| ordered_ramsey_k4_minus_edge | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
-| planar_hypohamiltonian_35 | partial | B | fm/b-planar-hypoham-35 | 2026-12-20 |
-| planar_non4choosable_small | partial | B | fm/b-planar-plantri | 2026-12-20 |
+| planar_hypohamiltonian_35 | partial | free | | |
+| planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
 | quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
@@ -127,7 +133,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | ramsey_c4c4k4k4 | partial | A | fm/a-round3-ramsey-c4 | 2026-12-18 |
 | regular_induced_six_lower | partial | free | | |
 | ring_loading_beta | partial | free | | |
-| schur_number_two | open | free | | |
+| schur_number_two | proved | free | | |
 | small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
 | sorting_network_depth | open | free | | |
@@ -135,13 +141,13 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
-| symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
+| symmetric_spherical_designs | partial | free | | |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
-| tetrahedral_spherical_designs_46_50 | partial | A | fm/a-designs-odd | 2026-12-21 |
-| tetrahedral_spherical_designs_52_54 | partial | A | fm/a-designs-odd | 2026-12-21 |
-| tetrahedral_spherical_designs_62_64 | partial | A | fm/a-designs-62-64 | 2026-12-22 |
-| tetrahedral_spherical_designs_66 | partial | A | fm/a-designs-66 | 2026-12-22 |
-| tetrahedral_spherical_designs_high | partial | A | fm/a-designs-56-58 | 2026-12-20 |
+| tetrahedral_spherical_designs_46_50 | partial | free | | |
+| tetrahedral_spherical_designs_52_54 | partial | free | | |
+| tetrahedral_spherical_designs_62_64 | partial | free | | |
+| tetrahedral_spherical_designs_66 | partial | free | | |
+| tetrahedral_spherical_designs_high | partial | free | | |
 | three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
@@ -156,6 +162,47 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, B, ordered_ramsey_k4_minus_edge: released. All 15 off-diagonal pairs certified
+  (9 classes up to reflection; 4 single CNFs and 5 x 64 cubes, 324 LRAT proofs accepted by
+  lrat_check.c, 30 of them also by check_lrat.py). Every one of the 21 values equals Overman
+  et al.'s Minisat Table 1, so the record is a certified reproduction; it now says so and
+  corrects our earlier misreading of that table. Not reviewed: a review by another model is the
+  next step; drat-trim not run.
+- 2026-12-23, B, planar_non4choosable_small: released. With plantri 4.5 (GitHub mirror, see
+  gadget_search/PLANTRI.md): no near-triangulated forcing disk with <= 16 vertices, first with
+  the palette lists (PR 93), then with any lists (PR 130: Nullstellensatz certificates for
+  11,828,059 triangulation-apex pairs, the 19 left decided by hubsat.py). So the apex scheme
+  cannot go below 63. The any-lists result is unreviewed and needs a check by a different
+  model. Open: constructions without a universal apex (pieces sharing more than an edge, or
+  one piece forcing two apex colours).
+- 2026-12-21, B, ordered_ramsey_k4_minus_edge: released. All six orderings of K4 minus an edge
+  settled with LRAT-checked CaDiCaL proofs: D12 = D34 = 12, D23 = 13, D13 = D24 = 14, D14 = 15
+  (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6; R(D13, D14) >= 15.
+  Corrected 2026-12-23: this note first said the run corrected Overman et al.'s D13 entry and
+  their (D13, D23) entry; that misread their table, and all their values agree. Next: certify
+  the off-diagonal table; drat-trim not run on the proofs.
+- 2026-12-22, A, spherical designs (symmetric_spherical_designs, tetrahedral_spherical_designs_46_50,
+  _52_54, _high, _62_64, _66, icosahedral_spherical_designs_odd): released after Ryan's literature recheck.
+  Claims reworded: the new thing is the computer-assisted existence proof, not the point count. Even-t
+  sizes equal Gräf's numerical designs; at odd t = 47, 49, 53, 55, 57, 61 Womersley's numerical antipodal
+  designs are smaller; smallest proved before is (t+1)^2 (Chen-Frommer-Lang) for t >= 46. Searched zbMATH
+  Open and MathSciNet's free MR Lookup (full MathSciNet not searched). Not reviewed. Open: odd t = 45, 51,
+  59 need fixed points the checker does not support; no more degrees until CI runs checkers in parallel
+  (Ryan: Phase 2).
+- 2026-12-22, D, turan_four_uniform_small: released. The five k = 7 bounds (107 to 285) follow
+  from Linek's 2007 lemma on the evenly doubled SQS(10) by deleting points; the record now says
+  so. They are not stated as Turan bounds in any source found.
+- 2026-12-23, B, planar_hypohamiltonian_35 (PRs 90, 116, 122): released. Self-written
+  generator (gen/) fills every disk patch of 4-gons with pentagons. No hypohamiltonian graph
+  on 35 vertices among all 23,414 nine-4-gon patches (127.4 million graphs), and no almost
+  hypohamiltonian graph on 32 among the nine-4-gon patches and the blocking three-4-gon
+  patch. Partial, not reviewed: needs a different model to re-check the searches (plantri
+  would give an independent generator). Open: other face sizes, 4-gons in more than one
+  patch, 15 4-gons, at 32 the two non-blocking three-4-gon patches.
+- 2026-12-22, D, k_subset_superstrings: released. The audit of the paper found a 507-letter cover
+  for (12,4) by the same block method (two adjacent repeated windows), in docs/review-d with a
+  checker. RESULT.md's "only four 3-cycles can beat the 11-cycle" is therefore wrong. Open: put 507
+  in the records with controls, get it reviewed, and redo the search with adjacent windows allowed.
 - 2026-12-22, D, off-CI proof re-check of the problems whose SAT upper bounds CI only hash-checks
   (ordered_ramsey_alt_paths, generalized_schur_four_colour, rado_three_colour_b11,
   rado_three_colour_ax_ay_bz, cyclic_ramsey_nested_matching, bh_ramsey_small, octahedron_ramsey_k222):

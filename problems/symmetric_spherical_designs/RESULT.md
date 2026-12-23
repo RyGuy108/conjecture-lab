@@ -4,6 +4,10 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**What is new:** the computer-assisted existence proofs, not the point counts, which are
+Gräf's numerical sizes. The smallest sizes proved before are 2 to 6 points more (literature
+recheck 2026-12-22, STATEMENT.md).
+
 Spherical t-designs on S^2 exist with N points for (t, N) = (15, 120), (20, 216), (22, 264),
 (24, 312), (26, 360), (28, 420), (29, 432), (30, 480), (32, 540), (34, 612), (36, 684),
 (38, 756), (40, 840), (42, 924), (44, 1008): the sizes of Gräf's numerical symmetric designs, each smaller than

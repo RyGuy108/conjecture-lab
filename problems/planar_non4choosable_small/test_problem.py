@@ -62,3 +62,67 @@ def test_tri_gadget_controls(tmp_path: Path) -> None:
     neg = subprocess.run([str(exe)], input=f2p.planar_code([f2p.octahedron()]), capture_output=True, check=True)
     assert neg.stdout == b""
     assert b"instances=6 gadgets=0" in neg.stderr
+
+
+def _build(tmp_path: Path, name: str) -> Path | None:
+    import shutil
+    import subprocess
+
+    cc = shutil.which("cc") or shutil.which("gcc")
+    if cc is None:
+        return None
+    exe = tmp_path / name
+    subprocess.run([cc, "-O2", "-o", str(exe), str(HERE / f"gadget_search/{name}.c")], check=True)
+    return exe
+
+
+def test_ns_disk_controls(tmp_path: Path) -> None:
+    """No certificate for Mirzakhani's block at its apex (it is a real gadget); the octahedron is
+    certified at every apex, as an exact polynomial expansion (ns_brute.py) also finds."""
+    import subprocess
+
+    import pytest
+
+    from problems.planar_non4choosable_small.gadget_search import faces2planarcode as f2p
+    from problems.planar_non4choosable_small.gadget_search import ns_brute
+
+    exe = _build(tmp_path, "ns_disk")
+    if exe is None:
+        pytest.skip("no C compiler")
+    pos = subprocess.run(
+        [str(exe)], input=f2p.planar_code([f2p.mirzakhani_block_with_apex()]), capture_output=True, check=True
+    )
+    assert any(" z=17 m=12 " in line for line in pos.stdout.decode().splitlines())
+    octa = f2p.planar_code([f2p.octahedron()])
+    neg = subprocess.run([str(exe)], input=octa, capture_output=True, check=True)
+    assert neg.stdout == b"" and b"uncertified=0" in neg.stderr
+    assert ns_brute.uncertified(octa) == []
+
+
+def test_tri_lemma() -> None:
+    from problems.planar_non4choosable_small.gadget_search import tri_lemma
+
+    assert tri_lemma.side_counterexamples() == 0
+    assert tri_lemma.centre_counterexamples() == 0
+
+
+def test_hubsat_controls(tmp_path: Path) -> None:
+    """hubsat finds bad lists for Mirzakhani's block and none for the recorded open pieces."""
+    import subprocess
+
+    import pytest
+
+    from problems.planar_non4choosable_small.gadget_search import faces2planarcode as f2p
+    from problems.planar_non4choosable_small.gadget_search import hubsat
+
+    exe = _build(tmp_path, "ns_disk")
+    if exe is None:
+        pytest.skip("no C compiler")
+    out = subprocess.run(
+        [str(exe)], input=f2p.planar_code([f2p.mirzakhani_block_with_apex()]), capture_output=True, check=True
+    ).stdout.decode()
+    block = next(line for line in out.splitlines() if " z=17 m=12 " in line)
+    assert hubsat.decide(block)[0] is True
+    recorded = (HERE / "gadget_search/ns_uncertified.txt").read_text().splitlines()
+    assert len(recorded) == 19
+    assert hubsat.decide(recorded[0])[0] is False

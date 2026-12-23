@@ -4,6 +4,10 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**What is new:** the computer-assisted existence proofs, not the point counts. Gräf's numerical symmetric designs have exactly 1980 and 2112 points at t = 62 and 64. The
+smallest proved sizes found before are (t+1)^2 = 3969 and 4225 (literature recheck 2026-12-22,
+STATEMENT.md).
+
 Spherical t-designs on S^2 exist with 1980 and 2112 points for t = 62 and 64, each k
 generic orbits of the chiral tetrahedral group T (k = 165 and 176). The smallest proved
 size found before is (t+1)^2 = 3969 and 4225.
