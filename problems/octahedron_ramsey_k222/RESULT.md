@@ -16,14 +16,15 @@ adds:
    no K_{2,2,2}-free colouring of K_30 is invariant under a permutation with k cycles of
    prime length p and 30 - kp fixed points, for
    (p, k) = (29,1), (23,1), (19,1), (17,1), (13,1), (13,2), (11,1), (11,2), (7,1), (7,2), (7,3),
-   (7,4), (5,5). The last two were added on 2026-12-23 (account B).
+   (7,4), (5,5), (5,4), (5,3), (5,2). The last five were added on 2026-12-23 (account B).
    Every permutation of a given cycle type is conjugate to the one encoded, and relabelling
    keeps a colouring K_{2,2,2}-free, so each case covers all permutations of that type. If a
    colouring has an automorphism whose order has a prime factor p >= 11, a power of it has
    order p and one of the types above (for p >= 17 only k = 1 fits in 30 points, and for
    p = 7 the types 7^1 to 7^4 are all of them), so:
    **every K_{2,2,2}-free colouring of K_30, if one exists, has an automorphism group whose
-   order has no prime factor >= 7.** For p = 5 only the type 5^5 1^5 is settled. Also **the Paley colouring of K_29 has no one-vertex
+   order has no prime factor >= 7.** For p = 5 the types 5^2 1^20 to 5^5 1^5 are settled;
+   5^1 1^25 and 5^6 are not, so an automorphism of order 5 is not yet ruled out. Also **the Paley colouring of K_29 has no one-vertex
    extension** to a K_{2,2,2}-free colouring of K_30.
 3. **Computational evidence only (no certificate):** exhaustive circulant screens with
    `c/oct.c circ n`: no K_{2,2,2}-free circulant colouring of K_n for n = 26, 27, 28, 30, 31;
@@ -76,11 +77,14 @@ All runs on one core (`nice -n 10`), CaDiCaL 1.7.3 (`/usr/bin/cadical`), drat-tr
   | cyclic7x3 | 93 | 1953624 | 1.4 s | 1.2 s | 430639 (external) |
   | cyclic7x4 | 63 | 2393734 | 1018 s | 6 s / 90 s | 258132924 (external) |
   | cyclic5x5 | 95 | 3327380 | 897 s | 6 s / 68 s | 351495735 (external) |
+  | cyclic5x4 | 123 | 2986958 | 266 s | 4 s / 87 s | 200603710 (external) |
+  | cyclic5x3 | 171 | 2772144 | 161 s | 2 s / 62 s | 88191047 (external) |
+  | cyclic5x2 | 239 | 3563278 | 159 s | 2 s / 66 s | 100398285 (external) |
   | paley29_extension | 29 | 4466 | 0.01 s | 0.02 s | 3033 |
 
   The cyclic7x1 to cyclic7x3 proofs were kept at
   `/home/claude/work/r10_oct_scratch/proofs_external/` on the machine that made them and
-  checked by drat-trim. The cyclic7x4 and cyclic5x5 proofs (2026-12-23) were kept at
+  checked by drat-trim. The cyclic7x4 and cyclic5x2 to cyclic5x5 proofs (2026-12-23) were kept at
   `/home/claude/work/oct/` and checked by lrat_check.c and check_lrat.py from
   problems/ordered_ramsey_five_vertex (check times above, C then Python); drat-trim was not
   run on them. All SHA-256 are in unsat.json. Re-create them with the commands above (CaDiCaL output can vary
@@ -99,9 +103,9 @@ and compare the encoding in verify_unsat.py with the statement.
 
 ## Dead ends
 
-- 7^4 1^2 and 5^5 1^5 were listed here as UNKNOWN after 900 s and 120 s; with no time limit
-  CaDiCaL refuted them in about 17 and 15 minutes (2026-12-23), and they moved to the
-  results above.
+- 7^4 1^2, 5^5 1^5 and 5^k 1^(30-5k) for k = 2..4 were listed here as UNKNOWN after 60 to
+  900 s; with no time limit CaDiCaL refuted them in 3 to 17 minutes each (2026-12-23), and
+  they moved to the results above.
 
 - **Simulated annealing** (`c/oct.c sa`, cost = number of monochromatic copies, single-edge
   flips with exact deltas, about 3 million flips per second): from random starts it found a
@@ -111,7 +115,7 @@ and compare the encoding in verify_unsat.py with the statement.
   annealing reaches, so annealing is not a useful route here.
 - **Circulants:** none on Z_26, Z_27, Z_28, Z_30, Z_31 (all 2^13 to 2^15 distance sets).
 - **Other prime-order cycle types on K_30, no answer** (CaDiCaL, `c/gen.c` CNFs, no proof):
-  5^6 (87 vars, 120 s; a longer run is noted in sessions/), 5^k 1^(30-5k) for k = 1..4
+  5^6 (87 vars, 120 s; a longer run is noted in sessions/), 5^1 1^25 (327 vars)
   (60 s each), 3^10 (145 vars, 300 s), 3^9 1^3 (147 vars, 300 s). Not run: 3^k for k <= 8,
   all 2^k types. Fewer fixed points made these harder, not easier.
 - Full K_30 SAT (435 variables, 17.8 million clauses of length 12) was not attempted.

@@ -1,33 +1,52 @@
-# 2026-12-23, account B: cycle types 7^4 1^2 and 5^5 1^5
+# Session: cycle types 7^4 and 5^k (2026-12-23)
 
-## Question
+Problem: [Two-colour Ramsey number of the octahedron K_{2,2,2}](../STATEMENT.md). One bounded session, about 30 to 60 minutes. Keep the
+last quarter for checking results and writing the outcome and next question below.
 
-Two prime-order cycle types left UNKNOWN by the 2026-12-22 screen (7^4 1^2 after 900 s,
-5^5 1^5 after 120 s): does K_30 have a K_{2,2,2}-free colouring invariant under them?
+## Contract
 
-## Done
+Fill in every field before the first search or proof attempt (METHOD.md, "Work in sessions").
 
-- CNFs written by verify_unsat.py's own builder (`build_prime(7, 4, 30)`, `build_prime(5, 5, 30)`,
-  no colour-swap unit): 63 vars, 2,393,734 clauses and 95 vars, 3,327,380 clauses. The same
-  instances from c/gen.c with the colour-swap unit (one extra clause) were refuted first in a
-  screen without proofs.
-- CaDiCaL 1.7.3, `cadical -q --lrat=true --binary=false`: both UNSAT, in 1018 s and 897 s.
-  Text LRAT proofs of 258,132,924 and 351,495,735 bytes, kept outside the repo
-  (/home/claude/work/oct/), SHA-256 in unsat.json.
-- Both proofs accepted by lrat_check.c (gcc -O2; 6 s each) and check_lrat.py (90 s, 68 s), both
-  from problems/ordered_ramsey_five_vertex. drat-trim not run.
-- With 7^1 to 7^3 already refuted, no K_{2,2,2}-free colouring of K_30 has an automorphism of
-  order 7, so none has one whose order has a prime factor >= 7.
-- Literature (2026-12-23): alphaXiv search and a web search for recent work on R(K_{2,2,2},
-  K_{2,2,2}), GitHub code and repository search: nothing newer than the existing record.
-- verify_unsat.py: TYPES and EXTERNAL extended; two bad controls added for the new entries;
-  existing controls carry the new entries so each still fails for its own reason.
+- **Question:** Does K_30 have a K_{2,2,2}-free 2-colouring invariant under a permutation of
+  cycle type 7^4 1^2, 5^6 or 5^k 1^(30-5k) (k = 1..5)? These types were left UNKNOWN by the
+  2026-12-21 session after 60 to 900 s.
+- **Hypotheses:** as in the 2026-12-21 session: copies are subgraphs, colourings are of all
+  edges of K_30, and the permutation rotates consecutive blocks of p vertices and fixes the
+  rest (every permutation of the type is conjugate to it).
+- **Why it matters:** a satisfying colouring gives R(K_{2,2,2}, K_{2,2,2}) = 31; refuting all
+  types with p = 7 shows that no K_{2,2,2}-free colouring of K_30 has an automorphism of order
+  7, and the same for p = 5 once all six 5-types are refuted.
+- **First experiment:** CaDiCaL 1.7.3 with no time limit on the c/gen.c CNFs for 7^4 1^2, 5^6
+  and 5^5 1^5 (colour-swap unit added), three runs at once.
+- **Falsified if:** a run returns SAT (then check the colouring with verify.py), or a proof is
+  rejected by a checker.
+- **Stop when:** every type has an answer with a checked proof, or about 3 hours per run have
+  passed.
+- **Changed since earlier attempts:** no time limit (the earlier runs stopped at 60 to 900 s),
+  and proofs made on the CNFs from verify_unsat.py's own builder.
 
 ## Outcome
 
-Two more cycle types refuted (unreviewed). R(K_{2,2,2}, K_{2,2,2}) is still 30 or 31.
+- Screens (c/gen.c CNFs with the colour-swap unit, no proofs): 7^4 1^2, 5^5 1^5, 5^4 1^10 and
+  5^3 1^15 UNSAT within 10 to 20 minutes each.
+- Certified (verify_unsat.py's `build_prime(p, k, 30)`, no colour-swap unit; `cadical -q
+  --lrat=true --binary=false`): 7^4 1^2 in 1018 s, 5^5 1^5 in 897 s, 5^4 1^10 in 266 s,
+  5^3 1^15 in 161 s, 5^2 1^20 in 159 s, all UNSAT. Text LRAT proofs of 88 MB to 351 MB kept
+  outside the repo (/home/claude/work/oct/), sizes and SHA-256 in unsat.json, each accepted by
+  lrat_check.c (gcc -O2) and check_lrat.py from problems/ordered_ramsey_five_vertex. drat-trim
+  not run. Re-create with `python3 problems/octahedron_ramsey_k222/verify_unsat.py --write DIR`
+  and the CaDiCaL command above.
+- With 7^1 to 7^3 refuted earlier, no K_{2,2,2}-free colouring of K_30 has an automorphism of
+  order 7, so none has one whose order has a prime factor >= 7.
+- 5^6 (87 vars) and 5^1 1^25 (327 vars) had no answer when this was written; both were still
+  running.
+- Literature (2026-12-23): alphaXiv search and a web search for recent work on
+  R(K_{2,2,2}, K_{2,2,2}), and GitHub code and repository search: nothing newer than this
+  record.
+- verify_unsat.py: TYPES and EXTERNAL extended; two bad controls for the new entries; the
+  existing controls carry the new entries so each still fails for its own reason.
 
 ## Next question
 
-5^6 (87 vars): a CaDiCaL screen started 2026-12-23 was still running after an hour. Then
-5^k 1^(30-5k) for k = 1..4, after which only 2^a 3^b symmetries would remain.
+Do 5^6 and 5^1 1^25 also have no K_{2,2,2}-free invariant colouring of K_30? If so, no such
+colouring has an automorphism of order 5 either, and the 3^k types come next.

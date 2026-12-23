@@ -198,7 +198,7 @@ def self_test() -> str | None:
 # prime-order cycle types (p, k): k cycles of length p, the other 30 - k*p vertices fixed
 TYPES = (
     (29, 1), (23, 1), (19, 1), (17, 1), (13, 1), (13, 2), (11, 1), (11, 2),
-    (7, 1), (7, 2), (7, 3), (7, 4), (5, 5),
+    (7, 1), (7, 2), (7, 3), (7, 4), (5, 5), (5, 4), (5, 3), (5, 2),
 )
 
 
@@ -261,7 +261,10 @@ def lrat_check(cnf_text: str, proof_text: str) -> str | None:
 NAMES = [f"cyclic{p}x{k}" for p, k in TYPES] + ["paley29_extension"]
 # instances whose LRAT proofs (0.4 MB to 352 MB) are kept outside the repo; for these the
 # script rebuilds and hashes the CNF only, and the off-CI proof check is recorded in unsat.json
-EXTERNAL = {"cyclic7x1", "cyclic7x2", "cyclic7x3", "cyclic7x4", "cyclic5x5"}
+EXTERNAL = {
+    "cyclic7x1", "cyclic7x2", "cyclic7x3", "cyclic7x4", "cyclic5x5", "cyclic5x4", "cyclic5x3",
+    "cyclic5x2",
+}
 
 
 def build_one(name: str) -> str:
