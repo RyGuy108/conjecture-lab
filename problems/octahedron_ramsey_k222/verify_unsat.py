@@ -356,7 +356,29 @@ def main(argv: list[str] | None = None) -> int:
         f"{len(NAMES) - len(EXTERNAL)} in-repo LRAT proofs re-check here; the "
         f"proofs of the other {len(EXTERNAL)} are not checked by this script"
     )
+    print_claims(data["instances"])
     return 0
+
+
+def print_claims(instances: dict) -> None:
+    """One CLAIM line per statement that the checked cycle types cover."""
+    types = {tuple(int(x) for x in name[len("cyclic") :].split("x")) for name in instances if name.startswith("cyclic")}
+    colouring = "2-colouring of K_30 without a monochromatic K_{2,2,2}"
+    least = None
+    for p in (q for q in range(30, 1, -1) if all(q % d for d in range(2, q))):
+        if not all((p, k) in types for k in range(1, 30 // p + 1)):
+            break
+        least = p
+    if least is not None:
+        print(f"CLAIM: no {colouring} has an automorphism of prime order {least} or more")
+    fives = sorted(k for p, k in types if p == 5)
+    if fives:
+        print(
+            f"CLAIM: no {colouring} is invariant under a permutation made of k 5-cycles and 30 - 5k "
+            f"fixed points, for k in {', '.join(map(str, fives))}"
+        )
+    if "paley29_extension" in instances:
+        print(f"CLAIM: the Paley colouring of K_29 has no one-vertex extension to a {colouring}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,183 @@
+# What this problem establishes; format in README.md. Left out, though verify.py also checks them:
+# a(11) >= 58 and a(12) >= 67, reproductions of 2016 bounds. Not claimed: any upper bound or
+# exact value, or that no earlier bound exists for n >= 17.
+
+[[claim]]
+id = "a13_lower"
+quantity = "A240443(n)"
+parameters = { n = 13 }
+kind = "lower"
+value = "76"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/2/claim_size", n = "/witnesses/2/n" }
+novelty = "none"
+previous_best = ">= 76"
+previous_best_source = "P. Karpov, June 2016, OEIS A240443 comment and InvMem N20 (opened 2026-12-21)"
+
+[[claim]]
+id = "a14_lower"
+quantity = "A240443(n)"
+parameters = { n = 14 }
+kind = "lower"
+value = "86"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/3/claim_size", n = "/witnesses/3/n" }
+novelty = "none"
+previous_best = ">= 86"
+previous_best_source = "P. Karpov, June 2016, OEIS A240443 comment and InvMem N20 (opened 2026-12-21)"
+
+[[claim]]
+id = "a15_lower"
+quantity = "A240443(n)"
+parameters = { n = 15 }
+kind = "lower"
+value = "95"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/4/claim_size", n = "/witnesses/4/n" }
+novelty = "none"
+previous_best = ">= 95"
+previous_best_source = "P. Karpov, June 2016, OEIS A240443 comment and InvMem N20 (opened 2026-12-21)"
+
+[[claim]]
+id = "a16_lower"
+quantity = "A240443(n)"
+parameters = { n = 16 }
+kind = "lower"
+value = "106"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/5/claim_size", n = "/witnesses/5/n" }
+novelty = "none"
+previous_best = ">= 106"
+previous_best_source = "P. Karpov, June 2016, OEIS A240443 comment and InvMem N20 (opened 2026-12-21)"
+
+[[claim]]
+id = "a17_lower"
+quantity = "A240443(n)"
+parameters = { n = 17 }
+kind = "lower"
+value = "116"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/6/claim_size", n = "/witnesses/6/n" }
+novelty = "none"
+previous_best = ">= 106"
+previous_best_source = "a(16) >= 106 (Karpov 2016, OEIS A240443, opened 2026-12-21) and monotonicity; no bound stated for this n found"
+
+[[claim]]
+id = "a18_lower"
+quantity = "A240443(n)"
+parameters = { n = 18 }
+kind = "lower"
+value = "127"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/7/claim_size", n = "/witnesses/7/n" }
+novelty = "none"
+previous_best = ">= 106"
+previous_best_source = "a(16) >= 106 (Karpov 2016, OEIS A240443, opened 2026-12-21) and monotonicity; no bound stated for this n found"
+
+[[claim]]
+id = "a19_lower"
+quantity = "A240443(n)"
+parameters = { n = 19 }
+kind = "lower"
+value = "139"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/8/claim_size", n = "/witnesses/8/n" }
+novelty = "none"
+previous_best = ">= 106"
+previous_best_source = "a(16) >= 106 (Karpov 2016, OEIS A240443, opened 2026-12-21) and monotonicity; no bound stated for this n found"
+
+[[claim]]
+id = "a20_lower"
+quantity = "A240443(n)"
+parameters = { n = 20 }
+kind = "lower"
+value = "150"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/9/claim_size", n = "/witnesses/9/n" }
+novelty = "none"
+previous_best = ">= 106"
+previous_best_source = "a(16) >= 106 (Karpov 2016, OEIS A240443, opened 2026-12-21) and monotonicity; no bound stated for this n found"
+
+[[claim]]
+id = "a21_lower"
+quantity = "A240443(n)"
+parameters = { n = 21 }
+kind = "lower"
+value = "163"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/10/claim_size", n = "/witnesses/10/n" }
+novelty = "none"
+previous_best = ">= 106"
+previous_best_source = "a(16) >= 106 (Karpov 2016, OEIS A240443, opened 2026-12-21) and monotonicity; no bound stated for this n found"
+
+[[claim]]
+id = "a22_lower"
+quantity = "A240443(n)"
+parameters = { n = 22 }
+kind = "lower"
+value = "174"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/11/claim_size", n = "/witnesses/11/n" }
+novelty = "none"
+previous_best = ">= 106"
+previous_best_source = "a(16) >= 106 (Karpov 2016, OEIS A240443, opened 2026-12-21) and monotonicity; no bound stated for this n found"
+
+[[claim]]
+id = "a23_lower"
+quantity = "A240443(n)"
+parameters = { n = 23 }
+kind = "lower"
+value = "187"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/12/claim_size", n = "/witnesses/12/n" }
+novelty = "none"
+previous_best = ">= 106"
+previous_best_source = "a(16) >= 106 (Karpov 2016, OEIS A240443, opened 2026-12-21) and monotonicity; no bound stated for this n found"
+
+[[claim]]
+id = "a24_lower"
+quantity = "A240443(n)"
+parameters = { n = 24 }
+kind = "lower"
+value = "199"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/13/claim_size", n = "/witnesses/13/n" }
+novelty = "none"
+previous_best = ">= 106"
+previous_best_source = "a(16) >= 106 (Karpov 2016, OEIS A240443, opened 2026-12-21) and monotonicity; no bound stated for this n found"

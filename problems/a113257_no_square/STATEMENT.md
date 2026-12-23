@@ -44,7 +44,8 @@ whose non-square classes cover every n in a range certifies that range.
   - Kuberwastaken/c5-k4, `results/expansion/oeis2_20260826/a113257.md` and `a113257_q2_squares.py` (raw GitHub, unreviewed): reports no square for 3 <= n <= 2500 via quadratic non-residues mod primes 3..41, with n = 1914 needing q = 113; and no prime for 3 <= n <= 95.
   - Aperturesurvivor/SolveEveryProblem `problems/fc/oeis/fc-oeis-113257-conjecture2/problem.md`: import only, no result.
 - **What is known:** a(n) for n <= 30 (OEIS). An unreviewed audit (c5-k4) claims no square for 3 <= n <= 2500. Nothing published.
-- **Verdict:** open. A checked range beyond n = 2500 would be new (the 2500 bound is unreviewed, so it is re-checked here, not assumed).
+- **Verdict:** open. No earlier source for a checked range beyond n = 2500 was found (searches of 2026-12-13); the 2500 bound
+  is unreviewed, so it is re-checked here, not assumed.
 
 ## Target screen
 

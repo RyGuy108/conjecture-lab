@@ -431,6 +431,9 @@ def main(argv: list[str] | None = None) -> int:
     for line in log:
         print(line)
     print(f"verify.py: accepted {path}")
+    for t in json.loads(path.read_text())["terms"]:
+        relation = "=" if t["min"] in ("scan", "squares", "shape") else "<="
+        print(f"CLAIM: A083753({t['n']}) {relation} {t['a']}")
     return 0
 
 

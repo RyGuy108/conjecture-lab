@@ -1,0 +1,60 @@
+# What this problem establishes; format in README.md. Nothing is claimed new and the cell stays open.
+# NOT claimed: the circulant screens (C code, no certificate); the simulated-annealing results; anything
+# about cycle types 5^1 1^25 and 5^6, 3^k 1^(30-3k), 2^k 1^(30-2k), or K_30 in general; the upper bound
+# 31 (Lidicky-Pfender, cited).
+
+[[claim]]
+id = "r_k222_lower"
+quantity = "R(K_{2,2,2},K_{2,2,2})"
+kind = "lower"
+value = "30"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/lower_bound" }
+novelty = "none"
+previous_best = ">= 30"
+previous_best_source = "H. Harborth, S. Krause, Util. Math. 70 (2006) 197-200 (abstract and zbMATH review only, opened 2026-12-23); S. P. Radziszowski, DS1.18, item 5.13 (opened 2026-12-21)"
+
+[[claim]]
+id = "k30_no_prime_order_ge7"
+statement = "no 2-colouring of K_30 without a monochromatic K_{2,2,2} has an automorphism of prime order 7 or more"
+kind = "nonexistence"
+value = ""
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_unsat.py"
+record = "unsat.json"
+rests_on = "Cauchy/conjugacy: an element of prime order p has cycle type p^k 1^(30-kp) (cited, standard); that the orbit CNF of one permutation per cycle type, with copies through the first vertex of each cycle and inside the fixed points, loses nothing (written proof, docs/review-d/octahedron_ramsey_k222_derivations.md; no review verdict yet); the UNSAT answers are checked by cake_lpr through proofs/manifest.json, verify_unsat.py itself re-checking only the proofs kept in proofs/"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no earlier symmetry, circulant or SAT screen found for this cell (STATEMENT.md, searches of 2026-12-21 and 2026-12-23)"
+
+[[claim]]
+id = "k30_no_five_cycles_2_to_5"
+statement = "no 2-colouring of K_30 without a monochromatic K_{2,2,2} is invariant under a permutation made of k 5-cycles and 30 - 5k fixed points, for k in 2, 3, 4, 5"
+kind = "nonexistence"
+value = ""
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_unsat.py"
+record = "unsat.json"
+rests_on = "that the orbit CNF of one permutation per cycle type, with copies through the first vertex of each cycle and inside the fixed points, loses nothing (written proof, docs/review-d/octahedron_ramsey_k222_derivations.md; no review verdict yet); the UNSAT answers are checked by cake_lpr through proofs/manifest.json, verify_unsat.py itself re-checking only the proofs kept in proofs/"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no earlier symmetry, circulant or SAT screen found for this cell (STATEMENT.md, searches of 2026-12-21 and 2026-12-23)"
+
+[[claim]]
+id = "paley29_no_extension"
+statement = "the Paley colouring of K_29 has no one-vertex extension to a 2-colouring of K_30 without a monochromatic K_{2,2,2}"
+kind = "nonexistence"
+value = ""
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_unsat.py"
+record = "unsat.json"
+rests_on = "the clause encoding in the verify_unsat.py docstring; the UNSAT answer is checked by verify_unsat.py's own LRAT checker and by cake_lpr"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no earlier symmetry, circulant or SAT screen found for this cell (STATEMENT.md, searches of 2026-12-21 and 2026-12-23)"

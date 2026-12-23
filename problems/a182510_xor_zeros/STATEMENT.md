@@ -50,7 +50,8 @@ Targets of this problem (finite, computational; neither settles a conjecture):
   - ArtificialZeng/AI-Has-Taste, `reproducible_source_code/BigWIN2/BW2-B33-P07/source/conjecture-note/main.tex` (raw GitHub, AI-generated, unreviewed; read through a summarising fetch): exactly the eight zeros for n <= 5*10^10 by direct recurrence (two implementations); a(n + 3*2^k) = a(n) (mod 2^k); a(n) = 0 iff a(n-2) XOR a(n-1) = n; parity word (0,1,1,1,0,0) of period 6, so a zero has n = 0, 4, 5 (mod 6); |a(n)| <= n(n+1)/2; a conjecture on binary-kernel matrices. No sign counts.
   - Yi Yu, "OEIS A182510: Uniform Multiplicity Bounds and a 1/8 Upper Bound on Zero Density", Zenodo preprint, 10.5281/zenodo.24702384, issued 2026-12-01 (record page and DataCite metadata opened; PDF not read): claims, AI-reviewed and not peer reviewed, that the zero set has upper density <= 1/8 and multiplicity bounds per class mod 3. No computation range given.
 - **What is known:** the eight zeros n <= 54; unreviewed claims: no other zero for n <= 5*10^10 (AI-Has-Taste) and zero density <= 1/8 (Yu). Nothing on the sign balance beyond the formal-conjectures remark that it fails at n = 100.
-- **Verdict:** both conjectures open. This problem adds (a) a zero-free range past 5*10^10, recomputed rather than assumed, and (b) exact sign counts with the last failure point of `conjecture2` below N, apparently new.
+- **Verdict:** both conjectures open. This problem adds (a) a zero-free range past 5*10^10, recomputed rather than assumed, and (b) exact sign counts with the last failure point of `conjecture2` below N, for which no earlier source was found (searches of 2026-12-21; the PDF of Yu's
+  preprint, Zenodo 24702384, not read).
 
 ## Target screen
 

@@ -1,0 +1,183 @@
+# What this problem establishes; format in README.md. m(n,k) is the least length of a P_k^n-cover.
+# Upper bounds only; where the length is C(n,k) + k - 1 the minimum follows by counting. Left out,
+# though verify.py also checks them: (8,5), (8,6), (9,4), (9,5), (9,6), (10,5), (11,4), (13,3),
+# (13,4), each already known or beaten (RESULT.md Review). Not claimed: (12,4) <= 507 from the
+# review, which is not in the records.
+
+[[claim]]
+id = "m10_4_upper"
+quantity = "m(n,k)"
+parameters = { n = 10, k = 4 }
+kind = "upper"
+value = "213"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/5/length", n = "/entries/5/n", k = "/entries/5/k" }
+novelty = "none"
+previous_best = "<= 213"
+previous_best_source = "existence of a universal cycle for k <= 5 as reported by Jackson-Stevens-Hurlbert 2009, Problem 476 (Jackson's constructions unpublished), in STATEMENT.md (opened 2026-12-21)"
+
+[[claim]]
+id = "m10_6_upper"
+quantity = "m(n,k)"
+parameters = { n = 10, k = 6 }
+kind = "upper"
+value = "215"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/7/length", n = "/entries/7/n", k = "/entries/7/k" }
+novelty = "none"
+previous_best = "<= 215"
+previous_best_source = "Hurlbert 1994 crediting Jackson's computer-found cycle, as read in STATEMENT.md (2026-12-17)"
+
+[[claim]]
+id = "m10_7_upper"
+quantity = "m(n,k)"
+parameters = { n = 10, k = 7 }
+kind = "upper"
+value = "126"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/8/length", n = "/entries/8/n", k = "/entries/8/k" }
+novelty = "none"
+previous_best = "<= 133"
+previous_best_source = "Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21)"
+
+[[claim]]
+id = "m11_5_upper"
+quantity = "m(n,k)"
+parameters = { n = 11, k = 5 }
+kind = "upper"
+value = "466"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/10/length", n = "/entries/10/n", k = "/entries/10/k" }
+novelty = "none"
+previous_best = "<= 466"
+previous_best_source = "existence of a universal cycle for k <= 5 as reported by Jackson-Stevens-Hurlbert 2009, Problem 476 (Jackson's constructions unpublished), in STATEMENT.md (opened 2026-12-21)"
+
+[[claim]]
+id = "m11_6_upper"
+quantity = "m(n,k)"
+parameters = { n = 11, k = 6 }
+kind = "upper"
+value = "467"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/11/length", n = "/entries/11/n", k = "/entries/11/k" }
+novelty = "none"
+previous_best = "<= 485"
+previous_best_source = "Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21); Hurlbert 1994 may give 467 if its bound on n reaches 11 (not read)"
+
+[[claim]]
+id = "m11_8_upper"
+quantity = "m(n,k)"
+parameters = { n = 11, k = 8 }
+kind = "upper"
+value = "172"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/12/length", n = "/entries/12/n", k = "/entries/12/k" }
+novelty = "none"
+previous_best = "<= 185"
+previous_best_source = "Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21)"
+
+[[claim]]
+id = "m12_4_upper"
+quantity = "m(n,k)"
+parameters = { n = 12, k = 4 }
+kind = "upper"
+value = "508"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/13/length", n = "/entries/13/n", k = "/entries/13/k" }
+novelty = "none"
+previous_best = "<= 509"
+previous_best_source = "Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21); WIR Table 1 has 549"
+
+[[claim]]
+id = "m12_5_upper"
+quantity = "m(n,k)"
+parameters = { n = 12, k = 5 }
+kind = "upper"
+value = "796"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/14/length", n = "/entries/14/n", k = "/entries/14/k" }
+novelty = "none"
+previous_best = "<= 796"
+previous_best_source = "existence of a universal cycle for k <= 5 as reported by Jackson-Stevens-Hurlbert 2009, Problem 476 (Jackson's constructions unpublished), in STATEMENT.md (opened 2026-12-21)"
+
+[[claim]]
+id = "m12_6_upper"
+quantity = "m(n,k)"
+parameters = { n = 12, k = 6 }
+kind = "upper"
+value = "929"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/15/length", n = "/entries/15/n", k = "/entries/15/k" }
+novelty = "none"
+previous_best = "<= 972"
+previous_best_source = "Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21)"
+
+[[claim]]
+id = "m13_5_upper"
+quantity = "m(n,k)"
+parameters = { n = 13, k = 5 }
+kind = "upper"
+value = "1291"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/18/length", n = "/entries/18/n", k = "/entries/18/k" }
+novelty = "none"
+previous_best = "<= 1291"
+previous_best_source = "existence of a universal cycle for k <= 5 as reported by Jackson-Stevens-Hurlbert 2009, Problem 476 (Jackson's constructions unpublished), in STATEMENT.md (opened 2026-12-21)"
+
+[[claim]]
+id = "m18_4_upper"
+quantity = "m(n,k)"
+parameters = { n = 18, k = 4 }
+kind = "upper"
+value = "3063"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/19/length", n = "/entries/19/n", k = "/entries/19/k" }
+novelty = "none"
+previous_best = "<= 3063"
+previous_best_source = "Jackson's unpublished constructions for k = 4, n = 2 mod 8, as reported in Jackson-Stevens-Hurlbert 2009 (STATEMENT.md, opened 2026-12-21); no printed cycle found (RESULT.md Review, 2026-12-22)"
+
+[[claim]]
+id = "ucycle18_4"
+kind = "existence"
+statement = "there is a universal cycle for the 4-element subsets of an 18-element set"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Jackson's unpublished constructions for k = 4, n = 2 mod 8, as reported in Jackson-Stevens-Hurlbert 2009 (STATEMENT.md, opened 2026-12-21); no printed cycle found (RESULT.md Review, 2026-12-22); existence was already claimed there"

@@ -62,6 +62,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"verify.py: FAIL: {reason}", file=sys.stderr)
             return 1
         print(f"ok: n={wit['n']} size={wit['claim_size']} no three collinear")
+    for wit in wits:
+        print(f"CLAIM: A399138({wit['n']}) >= {wit['claim_size']}")
     return 0
 
 

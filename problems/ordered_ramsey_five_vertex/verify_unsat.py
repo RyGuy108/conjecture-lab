@@ -159,6 +159,8 @@ def main(argv: list[str] | None = None) -> int:
             return fail(msg)
         print(f"verify_unsat.py: OK {e['claim']} (CNF rebuilt and matches; "
               f"LRAT checked by: {'; '.join(e['lrat_checks'])})")
+    for e in entries:
+        print(f"CLAIM: R_ord(G{e['row']}) <= {e['n']}")
     return 0
 
 

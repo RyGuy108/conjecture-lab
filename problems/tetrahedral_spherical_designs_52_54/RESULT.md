@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**What is new:** the computer-assisted existence proofs, not the point counts. Gräf's numerical symmetric designs have exactly 1404 and 1512 points at t = 52 and 54; Womersley's numerical antipodal designs have 1434 points at t = 53, fewer than ours. The
+**What this adds:** the computer-assisted existence proofs, not the point counts. Gräf's numerical symmetric designs have exactly 1404 and 1512 points at t = 52 and 54; Womersley's numerical antipodal designs have 1434 points at t = 53, fewer than ours. The
 smallest proved sizes found before are (t+1)^2 = 2809, 2916 and 3025 (literature recheck 2026-12-22,
 STATEMENT.md).
 

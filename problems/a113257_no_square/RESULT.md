@@ -7,8 +7,8 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 a(n) = sum_{i=1}^n (i^2)^((n-i+1)^2) is not a perfect square for any 2 <= n <= 10^10, so for
 formal-conjectures `OeisA113257.conjecture2` the least n > 1 with a(n) square, if any, exceeds 10^10.
 Two certificates in `result.json`: per-n moduli for 2 <= n <= 100000 (first session), and a periodic
-sieve over 32 prime powers (64, 729, 25, 49 and the primes 11..131) for 2 <= n <= 10^10. New range
-(previous best: an unreviewed c5-k4 audit, n <= 2500). The question itself stays open.
+sieve over 32 prime powers (64, 729, 25, 49 and the primes 11..131) for 2 <= n <= 10^10. No earlier source was found for a range past that of an
+unreviewed c5-k4 audit, n <= 2500 (searches of 2026-12-13). The question itself stays open.
 
 No covering found, and none looks likely (session `covering-sieve`): a(n) mod m for m = p^t is periodic
 in n (lemma below), but the classes the moduli leave behave like independent events. Survivor counts

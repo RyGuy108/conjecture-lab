@@ -7,6 +7,7 @@ orbit (self-dual 1, about half a minute) and fast checks of the interval arithme
 from __future__ import annotations
 
 import json
+import re
 import random
 from fractions import Fraction
 from pathlib import Path
@@ -224,6 +225,24 @@ def test_parts_cover_recorded_orbits_and_are_listed() -> None:
     orbits = json.loads((HERE / "result.json").read_text())["orbits"]
     seen = [o["name"] for script in verify.PARTS for o in verify._part(orbits, script)]
     assert sorted(seen) == sorted(o["name"] for o in orbits)
+
+
+def test_a_path_to_the_whole_record_checks_only_this_scripts_part(monkeypatch, capsys) -> None:
+    ran: list[str] = []
+    monkeypatch.setattr(verify, "_run_one", lambda o: (ran.append(o["name"]), True, o["name"]))
+    monkeypatch.setattr(verify.os, "cpu_count", lambda: 1)  # no worker processes, so the stub is used
+    record, control = str(HERE / "result.json"), str(HERE / "controls/verify/good/selfdual_15_syzygy.json")
+    for args, names in (
+        ([record], list(verify.PARTS["verify.py"])),
+        ([record, "all"], [o["name"] for o in json.loads((HERE / "result.json").read_text())["orbits"]]),
+        ([record, "sol_17"], ["sol_17"]),
+        ([control], ["selfdual_15"]),
+    ):
+        ran.clear()
+        assert verify.main(args) == 0
+        assert ran == names
+        claimed = re.findall(r"^CLAIM: for (?:each of the orbits|the orbit) (.*?) of the record", capsys.readouterr().out, re.M)
+        assert sorted(", ".join(claimed).split(", ")) == sorted(names)
 
 
 def test_part_rejects_incomplete_split() -> None:

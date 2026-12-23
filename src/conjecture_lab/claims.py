@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import copy
 import datetime as dt
+import gzip
 import hashlib
 import json
 import re
@@ -345,7 +346,7 @@ def _binding_errors(problem: Problem, claim: Claim) -> list[str]:
     if not claim.bind:
         return []
     try:
-        document = json.loads(path.read_text(encoding="utf-8"))
+        document = json.loads(proofs.read_record(path))
     except (UnicodeDecodeError, ValueError):
         return [f"record {claim.record!r} is not a JSON document, so nothing can be bound to it"]
     errors = []
@@ -537,11 +538,13 @@ def probe(root: Path, problem: Problem, run: Callable[..., tuple[int, str]]) -> 
             pointer, _ = _split(claim.bind[name])
             for up in {"upper": (False,), "lower": (True,), "exact": (True, False)}[claim.kind]:
                 try:
-                    document = json.loads(path.read_text(encoding="utf-8"))
+                    document = json.loads(proofs.read_record(path))
                     better = _better(claim, resolve(document, pointer), name == "statement", up)
                 except (KeyError, ValueError, TypeError, AttributeError, ArithmeticError):
                     break  # reported by check_problem
                 doctored = json.dumps(_replaced(document, pointer, better)).encode()
+                if path.suffix.lower() == ".gz":
+                    doctored = gzip.compress(doctored)
                 code, output = try_copy(claim, f"{claim.id}-{'up' if up else 'down'}", doctored)
                 shown = f"{claim.record} with {better!r} at {pointer}"
                 if code == 0:

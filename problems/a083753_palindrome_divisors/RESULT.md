@@ -4,7 +4,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-31 new values of A083753 (OEIS data stops at n = 45). Every composite n in 46..100 is settled
+31 values of A083753 past the OEIS data, which stops at n = 45; no earlier published source was found
+for them (searches of 2026-12-21; Zenodo and figshare not searched, the gfis/OEIS-mat table of small
+values only partly read). Every composite n in 46..100 is settled
 except the odd n 49, 51, 55, 57, 65, 69, 77, 85, 87, 91, 93, 95, 99. Lower bounds for these
 (round 8):
 
@@ -54,12 +56,12 @@ claimed.
 | 98 | 48789998784 | 2^6 * 3^6 * 1045739 | shape |
 | 100 | 861161168 | 2^4 * 7 * 19^4 * 59 | shape |
 
-21 of these (all below 10^12) were found by the earlier screen; new in this problem: a(46),
+21 of these (all below 10^12) were found by the earlier screen; not in that screen: a(46),
 a(58), a(62), a(74), a(75), a(76), a(82), a(86), a(92), a(94).
 
 How minimality is backed, per method (verify.py, Python integers only):
 
-- **shape** (29 even n): from n alone, verify.py lists pairs (t, B) such that every P with
+- **shape** (28 even n): from n alone, verify.py lists pairs (t, B) such that every P with
   tau(P) = n and P < a(n) is divisible by p^t for a prime p <= B. Lemma: the exponents of P
   plus one multiply to n; for an exponent multiset and a threshold t, the least prime with
   exponent >= t satisfies p^(sum of exponents >= t) <= P. It then lists every palindrome below

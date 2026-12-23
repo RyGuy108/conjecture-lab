@@ -110,6 +110,8 @@ def main(argv: list[str] | None = None) -> int:
             return 1
     summary = ", ".join(f"a({w['n']}) >= {w['claim_size']}" for w in wits)
     print(f"verify.py: OK ({path.name}): {summary}")
+    for w in wits:
+        print(f"CLAIM: A240443({w['n']}) >= {w['claim_size']}")
     return 0
 
 

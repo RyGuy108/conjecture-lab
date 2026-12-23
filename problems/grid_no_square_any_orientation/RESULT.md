@@ -13,9 +13,9 @@ verify.py, give
 | prior | 58 | 67 | 76 | 86 | 95 | 106 | none | none | none | none | none | none | none | none |
 
 For n = 11..16 these only **reproduce** the published lower bounds (R. Israel 2016, P. Karpov
-2016, OEIS A240443 comments); nothing was beaten. For n = 17..24 they are the first explicit
-lower bounds found in any source checked (OEIS, Karpov's page, arXiv, GitHub; Zenodo/DataCite
-not reachable from this session). They are easy farming with the same search, one minute per
+2016, OEIS A240443 comments); nothing was beaten. For n = 17..24 no earlier explicit
+lower bound was found (searches of 2026-12-21: OEIS, Karpov's page, arXiv, GitHub; Zenodo/DataCite
+not reachable and the williampotato/square-free-binary-grids page not read). They are easy farming with the same search, one minute per
 n, not hard records, and are very likely not optimal. The sets are in `data/tabu_n<n>_k<k>.txt`
 and `result.json`.
 

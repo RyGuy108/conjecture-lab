@@ -1,0 +1,45 @@
+# What this problem establishes; format in README.md. One claim per certificate. Not claimed: that
+# any of these sizes is least, that any design is new, or the symmetry group and orbit count
+# (verify.py checks both). No design is stored, only a proof that one exists near the recorded points.
+
+[[claim]]
+id = "t47"
+kind = "existence"
+statement = "there is a spherical 47-design on S^2 with 1152 points"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "certificates/I47.json"
+rests_on = "Sobolev's theorem (invariant polynomials are enough for a symmetric point set) and Krawczyk's test, both cited and not checked by a script"
+novelty = "none"
+previous_best = "<= 2304"
+previous_best_source = "smallest size with a proof found: Chen, Frommer, Lang, Numer. Math. 117 (2011), designs with (t+1)^2 points for t <= 100 (STATEMENT.md, recheck of 2026-12-22)"
+
+[[claim]]
+id = "t55"
+kind = "existence"
+statement = "there is a spherical 55-design on S^2 with 1572 points"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "certificates/I55.json"
+rests_on = "Sobolev's theorem (invariant polynomials are enough for a symmetric point set) and Krawczyk's test, both cited and not checked by a script"
+novelty = "none"
+previous_best = "<= 3136"
+previous_best_source = "smallest size with a proof found: Chen, Frommer, Lang, Numer. Math. 117 (2011), designs with (t+1)^2 points for t <= 100 (STATEMENT.md, recheck of 2026-12-22)"
+
+[[claim]]
+id = "t61"
+kind = "existence"
+statement = "there is a spherical 61-design on S^2 with 1932 points"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "certificates/I61.json"
+rests_on = "Sobolev's theorem (invariant polynomials are enough for a symmetric point set) and Krawczyk's test, both cited and not checked by a script"
+novelty = "none"
+previous_best = "<= 3844"
+previous_best_source = "smallest size with a proof found: Chen, Frommer, Lang, Numer. Math. 117 (2011), designs with (t+1)^2 points for t <= 100 (STATEMENT.md, recheck of 2026-12-22)"

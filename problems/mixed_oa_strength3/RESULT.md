@@ -5,10 +5,11 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 ## Outcome
 
 Five open rows of the strength-3 mixed orthogonal array table (Murray–Nguyen 2006, Table 4;
-Brouwer's strength-3 tables; Pang, Wang, Lin and Liu 2021) are improved by explicit arrays in
-`result.json` (expanded from `blocks.json` by `search.py record`):
+Brouwer's strength-3 tables; Pang, Wang, Lin and Liu 2021) have explicit arrays in `result.json`
+(expanded from `blocks.json` by `search.py record`) with more two-level factors than the published
+value below. The 80-run one follows in one step from published work (Review):
 
-| Row | Published best | New here | Upper bound | Open range now | Entry in `result.json` |
+| Row | Published best | Here | Upper bound | Open range now | Entry in `result.json` |
 |---|---|---|---|---|---|
 | `OA(80; 5 · 2^a; 3)` | 10 (Pang et al. 2021) | **12** | 15 | 13..15 | entry 2 (entry 1: a = 11) |
 | `OA(96; 3 · 2^a; 3)` | 16 (Murray–Nguyen 2006; Brouwer) | **18** | 31 | 19..31 | entry 3 |

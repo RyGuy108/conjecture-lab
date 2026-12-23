@@ -1,0 +1,59 @@
+# What this problem establishes; format in README.md. G5 and G6 are the ordered graphs of rows 5 and 6
+# of Table 7 of arXiv:2511.04364 (edge sets in STATEMENT.md). Nothing is claimed new. NOT claimed: the
+# cited upper bound R_ord(G6) <= 33; anything about n = 26 (timeouts, partial cube refutations,
+# restricted-class searches); the symmetry argument for the n = 26 CNF.
+
+[[claim]]
+id = "g5_lower"
+quantity = "R_ord(G5)"
+kind = "lower"
+value = "19"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/0/n", plus = 1 } }
+novelty = "none"
+previous_best = ">= 19"
+previous_best_source = "Brosch, Lidicky, Miyasaki, Puges, arXiv:2511.04364, Table 7 (opened 2026-12-17)"
+
+[[claim]]
+id = "g5_upper"
+quantity = "R_ord(G5)"
+kind = "upper"
+value = "19"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { value = "/unsat/0/n" }
+rests_on = "colour-swap symmetry justifies the unit clause (argued in the verify_unsat.py docstring and RESULT.md Review); the UNSAT answer is checked by cake_lpr through proofs/manifest.json, not by verify_unsat.py"
+novelty = "none"
+previous_best = "<= 30"
+previous_best_source = "Brosch, Lidicky, Miyasaki, Puges, arXiv:2511.04364, Table 7 (opened 2026-12-17)"
+
+[[claim]]
+id = "g5_exact"
+quantity = "R_ord(G5)"
+kind = "exact"
+value = "19"
+method = "lrat"
+check = "ci-scheduled"
+from = ["g5_lower", "g5_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "no exact value published; 19 <= R_ord(G5) <= 30 in Brosch, Lidicky, Miyasaki, Puges, arXiv:2511.04364, Table 7 (opened 2026-12-17)"
+
+[[claim]]
+id = "g6_lower"
+quantity = "R_ord(G6)"
+kind = "lower"
+value = "26"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/lower_bounds/1/n", plus = 1 } }
+novelty = "none"
+previous_best = ">= 24"
+previous_best_source = "Brosch, Lidicky, Miyasaki, Puges, arXiv:2511.04364, Table 7 (opened 2026-12-17)"

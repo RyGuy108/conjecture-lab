@@ -258,6 +258,7 @@ def main(argv: list[str] | None = None) -> int:
     if "sieve" in data:
         hi = max(hi, data["sieve"]["range"][1])
     print(f"verify.py: OK ({path.name}): a(n) is not a square for {lo} <= n <= {hi}")
+    print(f"CLAIM: a(n) of OEIS A113257 is not a square for any n with {lo} <= n <= {hi}")
     return 0
 
 

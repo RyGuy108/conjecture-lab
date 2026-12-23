@@ -90,6 +90,10 @@ def main(argv: list[str] | None = None) -> int:
             big = [s for s in L if s != 2]
             tag = " (reproduction)" if e.get("reproduction") else ""
             print(f"ok: OA({e['N']}; {'*'.join(map(str, big))}*2^{len(L) - len(big)}; 3){tag}")
+    if ok:
+        for e in entries:
+            factors = " ".join(f"{s}^{m}" for s, m in Counter(e["levels"]).items())
+            print(f"CLAIM: an OA({e['N']}; {factors}; 3) exists")
     return 0 if ok else 1
 
 

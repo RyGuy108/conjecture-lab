@@ -145,6 +145,11 @@ def main(argv: list[str] | None = None) -> int:
             bad += 1
         else:
             print(f"ok   {tag}: length {e['length']} ({e['relation']}), beta {beta(e['n'], e['k'])}")
+    if not bad:
+        for e in entries:
+            print(f"CLAIM: m({e['n']},{e['k']}) <= {e['length']}")
+            if "cycle" in e:
+                print(f"CLAIM: there is a universal cycle for the {e['k']}-element subsets of an {e['n']}-element set")
     return 1 if bad else 0
 
 

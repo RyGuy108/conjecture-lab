@@ -7,10 +7,10 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 Round 4, session 2026-12-21 (sessions/2026-12-21-sym-tabu-12-18.md), c3l_ls.c under the order-12
 group S3 x central inversion (`-g 120/000 -g 102/000 -g 012/111`), run after the 194 / 222 sets:
 
-- **New (easy) bounds:** a(14) >= 242, a(15) >= 266, a(16) >= 296, a(17) >= 314, a(18) >= 344
+- **Easy bounds, no earlier source found (searches of 2026-12-21 and 2026-12-22):** a(14) >= 242, a(15) >= 266, a(16) >= 296, a(17) >= 314, a(18) >= 344
   (data/tabu_n14..18_k*.txt). The 2026-12-21 literature check (STATEMENT.md) found no stated
   bound for n in 14..18 except a(17) >= 289 (p^2, arXiv:2609.25133 Prop. 3.1) and monotonicity.
-  These n had simply not been searched; at n >= 14 every run stopped improving after about 55 s
+  No search of these n was found; at n >= 14 every run stopped improving after about 55 s
   and a/n^2 falls to 1.06 at n = 18, so the bounds are surely far from optimal.
 - The same session reproduced the 194-point set at n = 12 exactly and found 218 at n = 13
   (seed 4), below the 222 recorded above, so 218 is not kept.
@@ -21,15 +21,15 @@ group S3 x central inversion (`-g 120/000 -g 102/000 -g 012/111`), run after the
 
 Session 2026-12-21 (symmetric tabu, sessions/2026-12-21-symmetric-tabu-12-13.md):
 
-- **New bounds:** a(12) >= 194 and a(13) >= 222, from `c3l_ls.c` with the order-12 group (axis
+- **Bounds with no earlier source found (searches of 2026-12-21 and 2026-12-22):** a(12) >= 194 and a(13) >= 222, from `c3l_ls.c` with the order-12 group (axis
   permutations plus central inversion). These replace the 179 and 205 sets below (kept in
   result.json). Witnesses data/tabu_n12_k194.txt and data/tabu_n13_k222.txt; verify.py passes.
 
 Session 2026-12-13 (local search, sessions/2026-12-13-local-search-7-10.md):
 
-- **New (easy) bounds:** a(13) >= 205 (cited: a(13) >= 169 = 13^2, arXiv:2609.25133 Prop. 3.1) and
-  a(12) >= 179 (no stated bound found; a(11) >= 164 gives a(12) >= 164). These n were simply
-  not searched in the literature; the margin says little about difficulty.
+- **Easy bounds, no earlier source found at the time (searches of 2026-12-12 and 2026-12-13):** a(13) >= 205 (cited: a(13) >= 169 = 13^2, arXiv:2609.25133 Prop. 3.1) and
+  a(12) >= 179 (no stated bound found; a(11) >= 164 gives a(12) >= 164). No search of these n was found
+  in the literature; the margin says little about difficulty.
 - **Reproduction:** a(8) >= 94, matching arXiv:2609.25133 Table 2 (not beaten).
 - **Not reached:** n = 7 best 73 (cited 74, OEIS A399138 comment by Zhuang); n = 8 no 95.
 

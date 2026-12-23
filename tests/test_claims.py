@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import gzip
 import json
 import subprocess
 from pathlib import Path
@@ -335,6 +336,20 @@ print(f"CLAIM: C >= {c}")
     problem = make(repo, rounded, verify=script)
     (problem.path / "result.json").write_text(json.dumps({"c": "17677/10000"}))
     assert records.check_problem(repo, problem) == [] and run(repo, problem) == []
+
+
+def test_a_gzipped_record_is_read_and_moved(repo: Path) -> None:
+    script = VERIFY.replace("import json, sys", "import gzip, json, sys").replace(
+        "json.loads(path.read_text())", "json.loads(gzip.decompress(path.read_bytes()))"
+    ).replace("result.json", "result.json.gz")
+    problem = make(repo, entry(record="result.json.gz"), verify=script)
+    (problem.path / "result.json").unlink()
+    (problem.path / "result.json.gz").write_bytes(gzip.compress(json.dumps(RECORD).encode()))
+    assert records.check_problem(repo, problem) == [] and run(repo, problem) == []
+    (problem.path / "verify.py").write_text(script.replace('len(data["word"]) == data["n"] and ', ""))
+    assert "accepts result.json.gz with 9 at /n" in run(repo, problem)[0]
+    (problem.path / "result.json.gz").write_bytes(b"not gzip")
+    assert "result.json.gz' is not a JSON document" in "\n".join(records.check_problem(repo, problem))
 
 
 def test_a_fraction_kept_as_two_integers_is_read_and_moved(repo: Path) -> None:

@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import gzip
+import json
 import textwrap
 from pathlib import Path
 
 import pytest
 
-from conjecture_lab import manifest, records
+from conjecture_lab import manifest, proofs, records
 from conjecture_lab.manifest import Problem
 
 MODULE = "ConjectureLab.Problems.Demo"
@@ -208,6 +210,17 @@ def test_recorded_data_and_good_controls_hold_no_floats(repo: Path) -> None:
         "demo: controls/verify/good/g.json holds the float 1.5; record exact values",
         "demo: result.json holds the float 0.1; record exact values",
     ]
+
+
+def test_gzipped_data_is_held_to_the_same_rules(repo: Path) -> None:
+    problem = settled(repo)
+    (problem.path / "data.json.gz").write_bytes(gzip.compress(b'{"x": 0.1}'))
+    (problem.path / "hash.json.gz").write_bytes(gzip.compress(json.dumps({"cnf_sha256": "ab" * 32}).encode()))
+    (problem.path / "torn.json.gz").write_bytes(gzip.compress(b"[1, 2]")[:-9])
+    found = "\n".join(records.check_problem(repo, problem))
+    assert "data.json.gz holds the float 0.1" in found and "torn.json.gz is not valid JSON: not gzip data" in found
+    pinned = proofs.pinned_hashes(problem.path)
+    assert pinned.cnf == {"ab" * 32: ["hash.json.gz: cnf_sha256"]} and pinned.unreadable == ["torn.json.gz"]
 
 
 def test_run_verify_runs_the_recorded_result_and_every_control(repo: Path) -> None:

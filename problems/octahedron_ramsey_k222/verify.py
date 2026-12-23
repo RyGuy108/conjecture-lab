@@ -94,6 +94,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"REJECT {path}: {name} K_{{2,2,2}} with parts {c[0:2]}, {c[2:4]}, {c[4:6]}")
             return 1
     print(f"OK {path}: colouring of K_{n} with no monochromatic K_{{2,2,2}}, so R(K222,K222) >= {n + 1}")
+    print(f"CLAIM: R(K_{{2,2,2}},K_{{2,2,2}}) >= {n + 1}")
     return 0
 
 

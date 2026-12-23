@@ -32,8 +32,8 @@ and `result.json`:
   `uv run pytest -q problems/k_subset_superstrings` passes (23 tests, 0.34 s).
 - **Novelty:** Jackson claimed unpublished computer-aided constructions for `k = 4, n = 2 mod 8`
   (cited in Jackson-Stevens-Hurlbert 2009); our 2026-12-21 literature recheck found no published
-  explicit `(18, 4)` universal cycle in print, so this is the first explicit printed `(18, 4)`
-  universal cycle found and settles the first of Rudoy's two base cases (leaving `(26, 4)` open).
+  explicit `(18, 4)` universal cycle in print, and no earlier printed `(18, 4)` universal cycle was found (searches of 2026-12-21 and 2026-12-22);
+  the cycle settles the first of Rudoy's two base cases (leaving `(26, 4)` open).
 
 ### Round 2026-12-21: entries beyond the WIR table (k >= 6, k = n - 3)
 
@@ -55,14 +55,14 @@ Status against the literature (STATEMENT.md, recheck 2026-12-21): we found no pu
 universal cycle, explicit or by an existence theorem, for (10,7), (11,8) or (12,6): published existence
 results cover k <= 5 (partly unpublished), k = 6 with gcd(n,6) = 1 and n large (Hurlbert 1994),
 (10,6) (Jackson, by computer), and all large n for fixed k (Glock-Joos-Kühn-Osthus 2020, no
-explicit n_0); k = n - 1 is trivial and k = n - 2 is impossible (Stevens et al. 2002). So, as far
-as our searches go, (10,7) and (11,8) are the first non-trivial (k <= n - 3) universal cycles
-for 7- and 8-subsets (both have k = n - 3; the only smaller k = n - 3 case with a ucycle that
+explicit n_0); k = n - 1 is trivial and k = n - 2 is impossible (Stevens et al. 2002). So our searches
+(2026-12-21 and 2026-12-22; Hurlbert 1994 and Lanius 2012 not read) found no earlier non-trivial
+(k <= n - 3) universal cycle for 7- or 8-subsets than (10,7) and (11,8) (both have k = n - 3; the only smaller k = n - 3 case with a ucycle that
 we know is (8,5), in this repo and in Jackson's unpublished k = 5 work; (7,4) was not
-examined); m(10,7) = 126 and
-m(11,8) = 172 are new; (12,6) is a k = 6 case with gcd(n,6) > 1, which Hurlbert's theorem does
-not cover and Dębski-Lonc (2016) list as open, so its ucycle and m(12,6) = 929 are new as far as
-we found; and m(11,6) = 467 is new as a value (thesis: 485), with existence of a
+examined); no earlier source was found for m(10,7) = 126 or
+m(11,8) = 172; (12,6) is a k = 6 case with gcd(n,6) > 1, which Hurlbert's theorem does
+not cover and Dębski-Lonc (2016) list as open, so no earlier source was found for its ucycle
+or for m(12,6) = 929; nor for the value m(11,6) = 467 (thesis: 485), with existence of a
 (11,6) ucycle possibly covered by Hurlbert 1994 if his bound on n reaches 11 (not read).
 
 Search: `ucycle_dfs2.c`, a copy of `ucycle_dfs.c` that indexes k-subsets by colex rank so that
@@ -112,7 +112,7 @@ form B g(B) g^2(B) ... g^{t-1}(B) for a permutation g of order t acting freely o
 (blocks.json lists g and B): g = (0 1)(2 3)(4 5)(6 7) for (8,5); g = (0 1 ... 6) with 7, 8, 9
 fixed for (10,4) and (10,6); g = (0 1 ... n-1) otherwise.
 
-**What is new and what is not.** For k = 3, 4, 5 the existence of these universal cycles is
+**What was already known and what has no earlier source found.** For k = 3, 4, 5 the existence of these universal cycles is
 known or claimed in the literature, as summarised by Dębski and Lonc (2016): Jackson (1993) for
 k = 3; Hurlbert for k = 4 with gcd(n,4) = 1 and n large; Jackson's unpublished, computer-aided
 constructions for k = 4, n = 2 mod 8, n >= 10, and for k = 5, 5 not dividing n, n >= 8
@@ -121,15 +121,15 @@ is a correction of the WIR table with explicit, checked witnesses (we found no p
 cycles for k = 5 or for k = 4 at these n), not new mathematics. **(10,6) is different:** Dębski
 and Lonc (2016) list k = 6 with gcd(n,6) > 1 as open, Hurlbert's k = 6 result needs gcd(n,6) = 1,
 and Glock-Joos-Kühn-Osthus (2020) give existence only for n large with no explicit bound. We found
-no published universal cycle for the 6-subsets of a 10-set; as far as our search goes, this
-explicit cycle is new.
+no published universal cycle for the 6-subsets of a 10-set; our search (2026-12-17) found no
+earlier source for this explicit cycle (but see the correction below).
 
 **Correction (literature recheck, 2026-12-17): (10,6) existence was already known.** Hurlbert,
 "On universal cycles for k-subsets of an n-set", SIAM J. Discrete Math. 7 (1994) 598-604, credits
 Jackson with finding a universal cycle for (n, k) = (10, 6) by computer, though the cycle itself
 is not printed (read from Ryan's library copy by his Chrome agent; reading as reported). So the
 (10,6) cycle here is an independent explicit construction of a known existence result, not a new
-existence result; it is the first printed (10,6) cycle we found, and m(10,6) = 215 still follows
+existence result; we found no earlier printed (10,6) cycle (Hurlbert 1994 as reported; Lanius 2012 not read), and m(10,6) = 215 still follows
 from it with a checked witness.
 
 **Optimality rests only on the trivial bound:** a cover of length L has L - k + 1 windows of k

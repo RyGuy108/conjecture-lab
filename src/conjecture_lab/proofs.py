@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import datetime as dt
 import email.utils
+import gzip
 import hashlib
 import http.client
 import json
@@ -40,6 +41,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+import zlib
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, fields
@@ -263,13 +265,30 @@ class Pinned:
         return bool(self.cnf or self.proof_hashes)
 
 
+def read_record(path: Path) -> bytes:
+    """The contents of a recorded file, unpacked if its name ends in .gz. Damaged gzip data is a
+    ValueError, like damaged JSON."""
+    data = path.read_bytes()
+    if path.suffix.lower() != ".gz":
+        return data
+    try:
+        return gzip.decompress(data)
+    except (OSError, EOFError, zlib.error) as exc:
+        raise ValueError(f"not gzip data: {exc}") from exc
+
+
+def record_type(path: Path) -> str:
+    """The suffix that says how to read a file: `.json` for `a.json` and for `a.json.gz`."""
+    return (path.with_suffix("") if path.suffix.lower() == ".gz" else path).suffix.lower()
+
+
 def record_files(problem_path: Path) -> list[Path]:
-    """The problem's .json and .jsonl files outside controls/ (controls are inputs for the
+    """The problem's .json and .jsonl files, gzipped or not, outside controls/ (controls are inputs for the
     verify scripts, deliberately wrong ones included, not the records a claim rests on)."""
     return sorted(
         path
         for path in problem_path.rglob("*")
-        if path.suffix.lower() in RECORD_SUFFIXES
+        if record_type(path) in RECORD_SUFFIXES
         and path.is_file()
         and path.relative_to(problem_path).parts[0] != CONTROLS_DIR
     )
@@ -277,8 +296,8 @@ def record_files(problem_path: Path) -> list[Path]:
 
 def _documents(path: Path) -> list[object]:
     """The JSON documents in a record: one, or one per line of a .jsonl file."""
-    text = path.read_text(encoding="utf-8")
-    if path.suffix.lower() == ".jsonl":
+    text = read_record(path).decode("utf-8")
+    if record_type(path) == ".jsonl":
         return [json.loads(line) for line in text.splitlines() if line.strip()]
     return [json.loads(text)]
 
@@ -330,7 +349,7 @@ def pinned_hashes(problem_path: Path, non_cnf_keys: Iterable[str] = ()) -> Pinne
         name = path.relative_to(problem_path).as_posix()
         try:
             documents = _documents(path)
-        except (json.JSONDecodeError, UnicodeDecodeError, OSError):
+        except (ValueError, OSError):  # damaged JSON, UTF-8 and gzip are all ValueErrors
             pinned.unreadable.append(name)
             continue
         for data in documents:

@@ -59,8 +59,8 @@ Q(sqrt 5). Compared with the numerical tables (none of them proofs): Womersley's
     N = 2 ceil((t^2 + t + 4)/4) for odd t up to 325; computational, not proofs.
   - Gräf, table of numerical spherical designs on S^2 (TU Chemnitz), read 2026-12-18: even
     t only above 42, labelled with their symmetry group; not proofs.
-- **Verdict:** the point counts are not new (womersley's numerical antipodal designs have 1130, 1542 and 1894 points at t = 47, 55 and 61, fewer than ours). What is new, as far as
-  these searches found, is the existence proof at these sizes: the smallest proved sizes
+- **Verdict:** the point counts are not new (womersley's numerical antipodal designs have 1130, 1542 and 1894 points at t = 47, 55 and 61, fewer than ours). These
+  searches found no earlier existence proof at these sizes: the smallest proved sizes
   found before are (t+1)^2 = 2304, 3136 and 3844. Nothing about minimality.
 
 ### Recheck by account D, 2026-12-23

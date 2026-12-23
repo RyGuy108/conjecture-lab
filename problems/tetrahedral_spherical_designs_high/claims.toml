@@ -1,0 +1,59 @@
+# What this problem establishes; format in README.md. One claim per certificate. Not claimed: that
+# any of these sizes is least, that any design is new, or the symmetry group and orbit count
+# (verify.py checks both). No design is stored, only a proof that one exists near the recorded points.
+
+[[claim]]
+id = "t56"
+kind = "existence"
+statement = "there is a spherical 56-design on S^2 with 1620 points"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "certificates/T56.json"
+rests_on = "Sobolev's theorem (invariant polynomials are enough for a symmetric point set) and Krawczyk's test, both cited and not checked by a script"
+novelty = "none"
+previous_best = "<= 3249"
+previous_best_source = "smallest size with a proof found: Chen, Frommer, Lang, Numer. Math. 117 (2011), designs with (t+1)^2 points for t <= 100 (STATEMENT.md, recheck of 2026-12-22)"
+
+[[claim]]
+id = "t57"
+kind = "existence"
+statement = "there is a spherical 57-design on S^2 with 1680 points"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "certificates/T57.json"
+rests_on = "Sobolev's theorem (invariant polynomials are enough for a symmetric point set) and Krawczyk's test, both cited and not checked by a script"
+novelty = "none"
+previous_best = "<= 3364"
+previous_best_source = "smallest size with a proof found: Chen, Frommer, Lang, Numer. Math. 117 (2011), designs with (t+1)^2 points for t <= 100 (STATEMENT.md, recheck of 2026-12-22)"
+
+[[claim]]
+id = "t58"
+kind = "existence"
+statement = "there is a spherical 58-design on S^2 with 1740 points"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "certificates/T58.json"
+rests_on = "Sobolev's theorem (invariant polynomials are enough for a symmetric point set) and Krawczyk's test, both cited and not checked by a script"
+novelty = "none"
+previous_best = "<= 3481"
+previous_best_source = "smallest size with a proof found: Chen, Frommer, Lang, Numer. Math. 117 (2011), designs with (t+1)^2 points for t <= 100 (STATEMENT.md, recheck of 2026-12-22)"
+
+[[claim]]
+id = "t60"
+kind = "existence"
+statement = "there is a spherical 60-design on S^2 with 1860 points"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "certificates/T60.json"
+rests_on = "Sobolev's theorem (invariant polynomials are enough for a symmetric point set) and Krawczyk's test, both cited and not checked by a script"
+novelty = "none"
+previous_best = "<= 3721"
+previous_best_source = "smallest size with a proof found: Chen, Frommer, Lang, Numer. Math. 117 (2011), designs with (t+1)^2 points for t <= 100 (STATEMENT.md, recheck of 2026-12-22)"

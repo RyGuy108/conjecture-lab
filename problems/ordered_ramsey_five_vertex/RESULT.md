@@ -6,9 +6,12 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 - **R_ord(G5) = 19** (row 5 of Table 7, published 19 <= R_ord(G5) <= 30). The lower bound
   19 is reproduced by a recorded 2-colouring of ordered K_18 (`result.json`). The upper
-  bound 19 is new: the CNF "ordered K_19 has a 2-colouring with no monochromatic increasing
+  bound 19 (no earlier source found, searches of 2026-12-17 to 2026-12-22; I. Damnjanovic's
+  2026 thesis and the SIAM Review 2026 paper of Lidicky and Pfender not opened, MathSciNet and
+  zbMATH not searched): the CNF "ordered K_19 has a 2-colouring with no monochromatic increasing
   copy of G5" is unsatisfiable, with an LRAT proof checked by three checkers (`unsat.json`).
-- **R_ord(G6) >= 26** (row 6, published 24 <= R_ord(G6) <= 33). New lower bound: a recorded
+- **R_ord(G6) >= 26** (row 6, published 24 <= R_ord(G6) <= 33). Lower bound (no earlier source found
+  in the same searches, same sources unread): a recorded
   2-colouring of ordered K_25 with no monochromatic increasing copy of G6 (`result.json`).
   The upper bound 33 is not improved.
 
