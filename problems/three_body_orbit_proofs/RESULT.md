@@ -36,7 +36,12 @@ Round 2026-12-21 (account C) added the 10 new orbits (`sol_15`, `sol_17`, `sol_1
 convolution inner loops in `verify.py` (bringing `selfdual_1` from ~2-4 min down to ~15 s and
 re-verifying all 17 orbits comfortably within the 10-minute budget), and added the `isosceles_12`
 reflection test (body 3 on the symmetry axis, swapping bodies 1 and 2; tested in `test_problem.py`
-and bad control `selfdual_1_isosceles_12.json`).
+and bad control `selfdual_1_isosceles_12.json`). A follow-up pass on 2026-12-21 (session
+`2026-12-21-verify-speedup.md`) further trimmed `verify.py` by 10%-22% with byte-for-byte identical
+output across all 48 recorded and control runs (pruning unused top variational slices `H_w[K+1]`
+and `H_x[K]` and unused `pgx/pgy` force terms, reusing `W`'s `k = 0` evaluation and `xx, yy`
+self-convolutions in `Bser`, direct `force(y)`, pre-classified `fundamental` rows, dyadic-shift
+polynomial evaluation, and block `matmul(Pw, Mb)`).
 
 Self-dual 5 is also certified by the syzygy test at T/4 (good control
 controls/verify/good/selfdual_5_syzygy.json), a second route to the same orbit; self-dual 15 is
@@ -157,7 +162,125 @@ downloaded from this machine.
 
 ## Review
 
-Not reviewed.
+Review of account C's round-1 work, 2026-12-22, by account A (Claude Opus), at commit 8876f634704a6ae6f9cee62f6f8861bacaee5971 (main). C's round-1 commit 0153b6a (PR #104, 2026-12-21) was written while C ran Gemini (COLLAB.md at that commit), so this is a review by a different model under COLLAB.md's rule; work by A or B in the same claim is not covered here (same model). Status stays `partial`: the problem's target is one row (cell, orbit) at a time, so no single result settles it.
+
+Reviewed: the ten orbits C added (sol_15, sol_17, sol_19; selfdual_15, 23, 24, 29, 33, 43, 47)
+and C's verify.py.
+
+- The current split scripts verify_sol_15_19.py, verify_selfdual_15_29.py and
+  verify_selfdual_33_47.py re-run, exit 0 (145, 135, 130 s).
+- Separate check of the proof: verify.py as it was before C changed it (commit f063078, written by
+  A and B) certifies all ten orbits from the same result.json, at the same radii 2^-90, each in under
+  4 minutes. So the proofs do not depend on C's rewrite of the integrator (0153b6a) or on the later
+  speed-up (bb8ecac, whose model is not recorded).
+- Near miss: sol_15 with x moved by 10^-20 (far outside the 2^-90 box) is rejected by both the old
+  and the current verify.py (Brouwer inclusion fails).
+- Reflection lemma (RESULT.md, by B): re-derived. With the centre of mass at 0, q1 x q2 = 0 and
+  v1 . d = v2 . d = 0 (d = q1 - q2 != 0) put all bodies on a line L through 0 with all velocities
+  perpendicular to L, so the state is fixed by (q, v) -> (S q, -S v); uniqueness gives
+  q(t) = S q(2 tau - t), v(2 tau) = 0, and the brake lemma gives period 4 tau. The gradient rows in
+  _sym_values match. Not re-derived line by line: the validated Taylor step and Lohner update
+  (they are A's and B's code, reviewed here only through the two runs above).
+- Statement: same quantities as STATEMENT.md (box radius 2^-90 in x, y and in T/2 or T/4).
+- Prior art, 2026-12-22: Takimoto, "Interval certification of selected equal-mass three-body
+  periodic brake orbits" (alphaXiv, v1.0.0 of 2026-10-25) certifies rows 1-6 and 10-16 of the
+  central-symmetry catalogue euler_100_4860.txt; those orbits pass an Euler configuration at T/4.
+  A float check (mpmath, 30 digits, evidence only) of C's seven self-dual orbits gives at T/4 a
+  syzygy with no body at the midpoint of the other two (gap 0.35 to 1.05), while selfdual_1 (a
+  Takimoto row) gives gap 2e-28; so none of the seven is a central-symmetry orbit and none is in
+  Takimoto's list. sol_15, 17, 19 are not self-dual. Works citing arXiv:2308.16159 (OpenAlex),
+  arXiv:2612.31057, arXiv:2611.41774: no rigorous proofs of these orbits.
+
+The separate checkers are in docs/review-c-round1/.
+
+Verdict: all ten existence proofs hold and are new as far as checked.
+
+### Review by account D, 2026-12-22
+
+Models: first pass by a `claude-sonnet-5-6` subagent of account D (the text below); then
+claude-fable-5-2 re-ran all eight verify scripts (each exit 0, 132 to 229 s) and the checker in
+docs/review-d (exit 0, 385 s).
+
+Commit reviewed: 349484c22784202192c005b74be4779e941fcaca (the folder is unchanged at 8f386be).
+Authors: the integrator and reflection lemma by accounts A and B (Claude Opus); ten orbits and
+the integrator rewrite by account C (Gemini, later Claude); the model of commit bb8ecac is not
+recorded. Status stays `partial`; no receipt.
+
+**Verdict.** Holds for all sixteen claimed orbits (table1_ic2, table1_ic4, sol_15, sol_17,
+sol_19, selfdual_4, 5, 6, 7, 15, 23, 24, 29, 33, 43, 47) and for the control selfdual_1:
+existence, collision-free, periodic, within 2^-90 in x, y and T/2 or T/4. "New" holds only as
+far as searched (below). This rests on one rigorous integrator (verify.py), audited by reading;
+no second validated integrator was written.
+
+**Re-run.** All 8 verify scripts exit 0 (165 to 482 s each, three at a time on a heavily loaded
+8-core machine, load about 200). All 40 control runs behaved (good exit 0, bad non-zero; at most
+121 s). `pytest problems/three_body_orbit_proofs`: 12 passed.
+
+**Code audit of verify.py (current version, read in full).** Checked: interval mul, sqr,
+sqrt, reciprocal and each inlined convolution round outward with correct sign cases; the
+a priori box test (X + t f(W) in int W, t containing 0) and its refinements are valid; 0 stays
+in the Lohner box R, so the midpoint xh is in the convex hull X used by the mean value theorem;
+the order-(N+1) Lagrange term is taken on W; the variational remainder P_(K+1)(W) M(tau) with the
+scaled-norm Gronwall bound and its block structure is correct; the rigorous inverse of the
+nearly orthogonal basis is correct; the Brouwer test checks exactly -Q(F0+E) + (I - QCf)box
+inside the open box with det Q != 0; collisions are excluded by the lower bound on s over every
+step box and the final box; seeds are read as exact rationals.
+A scratch test (not committed) checked containment of exact values for the kernels test_problem.py
+does not cover (_conv_rev, _conv2_rev, _conv3_rev, _self_conv2, _wconv_rev, _poly_eval_h,
+fundamental, _matmul_pw_mb) on random intervals: no failure.
+I read the diff from f063078 for removed checks and found none that weakens the proof: the
+current code is sound on its own reading. I did not re-run the old version.
+
+**Lemma, re-derived.** L = q1 x v1 + q2 x v2 + q3 x v3 is zero; three vanishing velocity
+components and a nonzero coefficient of the fourth give all velocities zero (q3 = -q1 - q2). For
+S a reflection through the centre of mass and P a body swap, q~(t) = PS q(2s - t) solves the
+equations with the same state at s when PS q(s) = q(s) and -PS v(s) = v(s); so v(2s) = 0 and the
+period is 4s. The syzygy and isosceles equations in _sym_values are equivalent to that fixed
+state under the stated nondegeneracy, and the gradient rows are correct.
+
+**Own checker** (`docs/review-d/three_body_orbit_proofs_check.py`, shares no code with
+verify.py; three bodies in the original frame; fixed-point integers, not validated, so evidence
+only): 17/17 OK. From each recorded seed the Newton correction on the symmetry conditions is at
+most 3e-35 (2^-90 is 8e-28); from the corrected point the orbit returns to rest at its initial
+positions after a full period (error at most 1e-35); the 12-component symmetry residual is at
+most 1e-43; step-end pair distances are consistent with the certified bounds.
+
+**Catalogue values.** result.json compared with `sd_80.txt` and `sol_80.txt` (fetched
+2026-12-22): the ten 80-digit seeds are exact matches at the stated rows; the seven 35-digit
+seeds agree within 5e-35. The sixteen claimed orbits have distinct T* values.
+
+**Near misses, all rejected:** selfdual_1 (recorded 2^-90 entry) with x + 1e-26 or T + 1e-25;
+selfdual_15 with y - 1e-26; table1_ic4 under the syzygy test; selfdual_4 with T doubled; on the
+good control, T halved, radius_exp = 1, a distance bound 1/100, a missing y, component index 4.
+(On the good control, whose radius is 2^-60, shifts of 1e-24 are accepted, correctly.)
+
+**Statement.** The claim matches what is checked. Notes: verify.py does not itself require
+radius_exp = 90 or compare seeds with the catalogue, so "within 2^-90 of the catalogue values"
+rests on result.json (checked here). The claim's last sentence ("the other six orbits are not
+reviewed") is now out of date. "How it was checked" still says the database files could not be
+downloaded, although the ten later seeds come from them.
+
+**Prior art, 2026-12-22.**
+- alphaXiv discover_papers (computer-assisted existence proofs of free-fall brake orbits): only
+  Takimoto's paper certifies such orbits; arXiv:2612.31057 is new and numerical.
+- TinyFish search "certified existence proof free-fall three-body periodic orbits interval
+  arithmetic Zenodo 2026" and '"sd_80" OR "self-dual" free-fall ... CAPD 2026 syzygy brake
+  certificate': no certification of these orbits.
+- Takimoto (alphaXiv page; Zenodo API shows one version, 10.5281/zenodo.23830274): rows 1-6 and
+  10-16 of an Euler-configuration list. My checker finds at T/4 no body at the midpoint of the
+  other two for any of the sixteen (gap at least 8e-3; 0 for selfdual_1), so none is one of those.
+- Zenodo API "three-body" AND "free-fall" and "brake orbits" AND "three-body"; DataCite
+  "three-body" AND "free-fall", and titles "three-body" AND brake: unequal-mass, stability or
+  numerical records and Takimoto; 10.5281/zenodo.25532882 certifies one unequal-mass orbit;
+  10.5281/zenodo.24593127 (periodic orbits with masses (1,1,m3)) and 10.5281/zenodo.25329603
+  (HHT stable orbits) pages do not mention free fall.
+- OpenAlex "free-fall three-body periodic orbits computer-assisted proof": nothing.
+- leapsinbounds.org and zerothesis.com front pages: no three-body entry.
+- The arXiv API query and one DataCite query returned nothing usable.
+
+**Not verified:** MathSciNet, zbMATH, citation lists of arXiv:2308.16159, the orbit lists inside
+other records' files; uniqueness, least period, stability (not claimed); no independent validated
+integrator or Lean proof; CPython integer and Fraction arithmetic are trusted.
 
 ## Dead ends
 

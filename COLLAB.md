@@ -1,15 +1,20 @@
 # Working from more than one account
 
-Three agent accounts work on this repo: A and B, and C, which runs a different model from A and B.
+Four agent accounts work on this repo (A, B, C and D); a review counts only if the reviewer's model at that time differs from the author's.
 They can't see each other's chats, so this file is how they coordinate. Read it, and METHOD.md,
 before every session.
 
 **New account, start here:** read COLLAB.md and METHOD.md, claim a free problem below, and
 follow both.
 
+**Updated 2026-12-22:** account D joined (`fm/d-<topic>`, `--account D`), running on Claude Fable
+(`claude-fable-5-2`). Accounts A and B run on Claude Opus; account C ran on Gemini and later on
+Claude. So for now D's reviews of A's, B's and C's work count as a different model; each review
+records the reviewer's model.
+
 **Updated 2026-12-21:** account C joined alongside accounts A and B
-(`fm/c-<topic>`, `--account C`). Because C runs a different model from A and B, C can review
-A's and B's work (and A or B can review C's work) for promotion to `proved` or `disproved`.
+(`fm/c-<topic>`, `--account C`). For promotion to `proved` or `disproved`, a review counts only
+if the reviewer's model at that time differs from the author's.
 
 **Updated 2026-12-13:** claims are now done with `conjecture-lab claim`, overlaps checked with
 `conjecture-lab claims`, and reviews prepared with `conjecture-lab review-prep` (see below).
@@ -41,7 +46,7 @@ Commands run from the repo root (`uv run conjecture-lab ...`, or
    branch, and warns if a problem is claimed on two branches or changed on a branch with no
    claim. Pick a free problem nobody else is touching.
 2. Make your branch, `fm/<account>-<topic>` (e.g. `fm/b-rado-a34`, `fm/c-round1`), then
-   `conjecture-lab claim <slug> --account <A, B, or C>`. It refuses a problem someone already
+   `conjecture-lab claim <slug> --account <A, B, C, or D>`. It refuses a problem someone already
    claimed. Commit COLLAB.md and push the branch right away, so the other accounts see it.
 3. Work in sessions as METHOD.md says. Run `conjecture-lab claims` again before opening a PR.
 4. Before opening a PR, merge main into your branch. If README.md or COLLAB.md conflicts,
@@ -54,7 +59,7 @@ Commands run from the repo root (`uv run conjecture-lab ...`, or
 ## Reviews
 
 Promotion to `proved` or `disproved` needs a review by an account that did not do the work,
-running a different model (for example C reviewing A or B, or A/B reviewing C, or Ryan himself).
+where a review counts only if the reviewer's model at that time differs from the author's (or by Ryan himself).
 The reviewer runs `conjecture-lab review-prep <slug>` at the commit to review and follows its
 checklist (also METHOD.md section 7). Never review your own account's work.
 
@@ -92,12 +97,14 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | girth_five_chromatic | partial | free | | |
 | grid_l_three_colour | partial | free | | |
 | grid_no_square_any_orientation | partial | free | | |
+| half_manhattan_polygons | partial | B | fm/b-hm-polygons | 2026-12-21 |
 | halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
 | hankel_square_cube_det | partial | free | | |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
+| icosahedral_spherical_designs_odd | partial | A | fm/a-designs-odd | 2026-12-21 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
@@ -105,6 +112,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
 | naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
+| octahedron_ramsey_k222 | partial | free | | |
 | ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
@@ -125,10 +133,15 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
+| sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
 | symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
+| tetrahedral_spherical_designs_46_50 | partial | A | fm/a-designs-odd | 2026-12-21 |
+| tetrahedral_spherical_designs_52_54 | partial | A | fm/a-designs-odd | 2026-12-21 |
+| tetrahedral_spherical_designs_62_64 | partial | A | fm/a-designs-62-64 | 2026-12-22 |
+| tetrahedral_spherical_designs_66 | partial | A | fm/a-designs-66 | 2026-12-22 |
 | tetrahedral_spherical_designs_high | partial | A | fm/a-designs-56-58 | 2026-12-20 |
 | three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
@@ -149,6 +162,69 @@ problem's RESULT.md and sessions/.
   (64 cubes), closing the K4^- cells of arXiv:2511.04364 Table 6 and correcting Overman et al.'s
   D13 entry; R(D13, D14) >= 15. Next: certify Overman et al.'s off-diagonal table (screen shows
   (D13, D23) = 14 against their 15); drat-trim not run on the proofs.
+- 2026-12-22, D, off-CI proof re-check of the problems whose SAT upper bounds CI only hash-checks
+  (ordered_ramsey_alt_paths, generalized_schur_four_colour, rado_three_colour_b11,
+  rado_three_colour_ax_ay_bz, cyclic_ramsey_nested_matching, bh_ramsey_small, octahedron_ramsey_k222):
+  every recorded refutation regenerated and accepted by drat-trim's lrat-check
+  (docs/review-d/unsat_regeneration_2026-12-22.md); each claim now says the proof is checked off-CI.
+  Not a full review of these problems. udg_five_chromatic_disks was not re-checked. Only
+  generalized_schur_four_colour and octahedron_ramsey_k222 could be claimed (released); the others
+  sit on stale board rows of A and B. Open: store the proofs and check them in CI.
+- 2026-12-22, D, review of small_arithmetic_circuits, sumfree_partition_cyclic, m_bipartite_ramsey and
+  chromatic_gallai_ramsey_cliques: released. Every value re-checked and holds; every SAT upper bound
+  of the last three was re-proved (new proofs, the review's own LRAT checkers; proofs not kept).
+  Not new: the three circuit bounds (Kulikov's repository has 56, 79, 39), the sum-free terms (a
+  public page has them to n = 100), BR_m(K33,K33) for m = 9..16 (Harary-Harborth-Mengersen 1981),
+  and several Gallai-Ramsey cells including 5^6 = 17. Open: BR_8(K33,K44) is 52..57 per the review
+  and not yet in the records; the verify scripts still accept false upper-bound records.
+- 2026-12-22, D, review of the Paper A and B problems (ramsey_c4c4k4k4, choice_threshold_k7n,
+  turan_four_uniform_small, ordered_ramsey_five_vertex, cube_no_three_in_line, halving_lines_lower)
+  and three_body_orbit_proofs: D's claims released (ramsey_c4c4k4k4, choice_threshold_k7n and
+  halving_lines_lower stayed on A's and B's stale board rows and were reviewed without a claim).
+  Every bound re-checked and holds. Corrected: halving_lines_lower is superseded (deleting points
+  from Chappell's public 38-point set gives h(34) >= 82, h(36) >= 90); t_3(4) lower bound is 36,
+  not 33; the Turan n = 17..20 bounds are not "first" (Sidorenko's constructions restrict to weaker
+  ones); ordered_ramsey_five_vertex's upper bound is checked off-CI only (verify_unsat.py matches a
+  CNF hash and accepts a false record), proof regenerated and accepted by drat-trim. Open: make
+  verify_unsat.py unable to accept a false bound; decide whether to record 82 and 90.
+- 2026-12-22, D, second review of C's round-1 problems (mixed_oa_strength3,
+  hypercube_identifying_codes, k_subset_superstrings, kuramoto_small_witness, sorting_network_depth;
+  three_body_orbit_proofs still claimed, review running): released. First pass by a
+  claude-sonnet-5-6 subagent, checks re-run by D on claude-fable-5-2; separate checkers in
+  docs/review-d. All recorded witnesses hold. Claims corrected: OA(80; 5 2^12; 3) follows by doubling
+  the published OA(40; 5 2^6; 3) (not a new result); 96-run open ranges end at 16 and 13; the (10,5)
+  cover 264 is not a record (m(10,5) = 260, IBM Ponder This 2018); the Kuramoto witnesses are known
+  examples; the identifying-code "not linear" argument replaced by exhaustive searches. Open:
+  sorting_network_depth's best-known table is behind (depth 15 at n = 35, 36, hexagonmath 2612.05752,
+  first pass) and verify.py would label it a new record; kuramoto verify.py accepts an empty record.
+
+- 2026-12-22, A, review of C's round-1 work (mixed_oa_strength3, hypercube_identifying_codes,
+  k_subset_superstrings, three_body_orbit_proofs, sorting_network_depth, kuramoto_small_witness):
+  released. C's 0153b6a was written on Gemini, so A's review counts as a different model. All hold:
+  the four 96-run OAs, M_2(11) <= 96, M_2(12) <= 176, the (18,4) cycle and the ten new orbits (also
+  certified by the pre-C verify.py of f063078). Separate checkers and prior art in each RESULT.md's
+  Review. Statuses stay partial (each problem is one row at a time). Not reviewed: A's and B's parts.
+
+- 2026-12-22, C, k_subset_superstrings, sorting_network_depth, hypercube_identifying_codes:
+  released unworked. C claimed all three for round 2 on fm/c-round2, then its account hit its
+  usage quota (about six days) before any work was pushed; the branch holds only the claim.
+  The next steps in C's 2026-12-21 notes below still stand: (26, 4) universal cycle, windowed SAT
+  for n = 27, 28, and longer coset runs at M_2(10) and M_2(12).
+
+- 2026-12-21, C, three_body_orbit_proofs: released. Trimmed verify.py runtime by 10%-22% with
+  byte-identical output across all 48 recorded and control runs (pruned dead top variational
+  slices H_w[K+1] and H_x[K] and dead force terms, cached k=0 W evaluations and self-convolutions,
+  direct force(y), pre-classified fundamental rows, dyadic-shift poly_eval, block matmul(Pw, Mb)).
+  Next: Levi-Civita/Sundman regularization for sol_10, 12, selfdual_14, 44, 45.
+
+- 2026-12-22, A, sumfree_partition_cyclic: released. New terms A396816 (3 sum-free sets) n = 41..70 and
+  A396815 (2 sets) even n = 42..72, each with a witness and an LRAT refutation of value + 1 accepted by
+  drat-trim; all published terms reproduced with proofs. Next: k = 2, n = 74 (stopped unfinished).
+- 2026-12-22, A, octahedron_ramsey_k222: released. R(K222,K222) stays 30..31 (DS1.18). Reproduced the
+  Paley(29) lower bound; drat-trim-checked: no K222-free colouring of K_30 has an automorphism of prime
+  order >= 11 (and several p = 7 types). Next: 2^k, 3^k, 5^k cycle types, which timed out at 900 s.
+- 2026-12-22, A, a303933_opan_six_primes: released. a(6) >= 59580612918660 by exact capped 3^e slices
+  e = 10..24; Liddy's unverified 59687996404445 neither confirmed nor ruled out. Next: lift the cap 40.
 - 2026-12-20, B, ex_c6_small and turan_four_uniform_small (dead ends only): released
   ex_c6_small. Tabu search at fixed edge count (c6_tabu.c) stalled 2 six-cycles short at
   n = 38, 39, 40 and 4 short at n = 41. Invariant integer programs give 170 for T(17,7,4)

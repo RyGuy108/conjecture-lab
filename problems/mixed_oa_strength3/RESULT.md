@@ -188,8 +188,27 @@ general.
 
 ## Review
 
-None yet. The status is `partial`, which needs no review receipt; a reviewer re-running
-`verify.py` on `result.json` is all the claim needs.
+Review of account C's round-1 work, 2026-12-22, by account A (Claude Opus), at commit 8876f634704a6ae6f9cee62f6f8861bacaee5971 (main). C's round-1 commit 0153b6a (PR #104, 2026-12-21) was written while C ran Gemini (COLLAB.md at that commit), so this is a review by a different model under COLLAB.md's rule; work by A or B in the same claim is not covered here (same model). Status stays `partial`: the problem's target is one row (cell, orbit) at a time, so no single result settles it.
+
+Reviewed: the four 96-run arrays of `result.json` (entries 3-6).
+
+- `verify.py` re-run (exit 0) on `result.json`; its good controls accepted and bad ones rejected in `conjecture-lab check`.
+- Separate checker, written without reading `verify.py`: for each array, every entry an int in range,
+  and for every one of the C(k,3) column triples, every level combination occurs exactly
+  N / (s_i s_j s_l) times. All seven arrays in `result.json` pass, including
+  OA(96; 3·2^18; 3), OA(96; 4·3·2^11; 3), OA(96; 6·4·2^10; 3) and OA(96; 4·4·3·2^8; 3).
+- Statement: each array has more two-level factors than the best value in STATEMENT.md's table
+  (16, 9, 8, 7), so each settles the "explicit array" target for its row.
+- Prior art, 2026-12-22: Murray-Nguyen 2006 Table 4 (names 96: 3·2^17, 4·3·2^10 and 4^2·3·2^8 as open),
+  Brouwer 3oa-1.html and 3oa-2.html (96: 3·2^a "a = 16"; the other rows "?"), Chen-Lei 2016,
+  Chen-Niu-Shi 2024, Sloane's library, the Lin-Stufken review, works citing Nguyen 2008 (OpenAlex),
+  Zenodo, Leaps in Bounds, zerothesis.com: no array beating these rows. Not opened: Nguyen 2008 full
+  text, Niu et al. Discrete Math. 2024, Zhang-Deng-Dey 2017, Zhang-Zong-Dey 2015.
+
+The separate checkers are in docs/review-c-round1/.
+
+Verdict: the four 96-run arrays are correct and, as far as these sources show, new. Each is a complete
+proof of its row's lower bound.
 
 ## Dead ends
 
@@ -266,3 +285,100 @@ None yet. The status is `partial`, which needs no review receipt; a reviewer re-
     designs with `|J_3| = 16` (up to 60 triples). Running `tabu.c` (30 s, 248k iters) dropped
     best cost from 80 (2-design pool) to 34, but did not reach 0 (and did not reproduce
     `a = 12` in 10 s). Undecided.
+
+### Review by account D, 2026-12-22
+
+Models: first pass by a `claude-sonnet-5-6` subagent of account D (the text below); then claude-fable-5-2 re-ran verify.py, regular_bound.py and the checker (all exit 0), built the 80-run array from the printed X1 array with its own script (docs/review-d/mixed_oa_doubling_x1.py), and read the 24-run maxima 16 and 13 in Schoen-Eendebak-Nguyen (author's copy). Neither is the authors' model.
+
+Commit reviewed: `349484c22784202192c005b74be4779e941fcaca`. Authors: round 1 (96-run arrays, commit
+0153b6a) account C on Gemini; the 80-run work is earlier, by other accounts (git log records only the
+repository owner as committer; commit d00d400 claims the problem for account B).
+
+**Verdicts**
+
+| Claimed item | Verdict |
+|---|---|
+| `OA(80; 5 2^12; 3)` exists; more than the published 10 | **holds** (array checked). Novelty is thin, see below |
+| `OA(80; 5 2^10; 3)` reproduced | **holds** |
+| Four 96-run arrays (`3 2^18`, `4 3 2^11`, `6 4 2^10`, `4^2 3 2^8`) | **holds** as arrays and as improvements on Murray-Nguyen's 16, 9, 8, 7 |
+| Open ranges `19..31`, `13..15`, `11..12` | **holds** (upper ends re-derived) |
+| Open ranges `4 3 2^a: 12..21` and `4^2 3 2^a: 9..18` | **not correct**: published results give upper ends 16 and 13 |
+| No regular-block `OA(80; 5 2^13; 3)`; 12 is the maximum in that class | **holds** (counting proof re-derived, finite counts re-enumerated) |
+| CaDiCaL/LRAT cross-check of that statement | **not re-checked** |
+
+**Upper ends that are too high.** Taking the rows with one value of a 4-level column of a strength-3
+array leaves a strength-2 array in 24 runs. So `OA(96; 4 3 2^a; 3)` needs `OA(24; 3 2^a; 2)`, whose
+largest `a` is 16, and `OA(96; 4^2 3 2^a; 3)` needs `OA(24; 4 3 2^a; 2)`, whose largest `a` is 13
+(Schoen, Eendebak and Nguyen, J. Combin. Des. 18 (2010), doi:10.1002/jcd.20236; I read the abstract
+text in a search result, the publisher blocked the full text; Kuhfeld's ts723 lists `3^1 2^16` and
+`4^1 3^1 2^13` as the 24-run parents). The 21 and 18 in the claim are Murray-Nguyen's Rao-type table
+values. Nguyen's 2005 thesis also quotes Delsarte 20 for `4 3 2^a` and Wang-Wu 13 for `4^2 3 2^a`.
+
+**Novelty.** `OA(80; 5 2^12; 3)` is the doubling `[G X X; G X 1-X]` of the `OA(40; 5 2^6; 3)` printed as
+construction X1 in Brouwer, Cohen and Nguyen (2006); my checker builds it that way. That is also the
+array Pang et al. start from to get 10 (their Theorem 3.2). The two-level case of this doubling is
+classical ((u | u+v), Chen-Cheng 2006). So the 80-run array, like the 96-run ones, is an elementary
+consequence of published arrays; I found no source that states it, but the claim should say how it
+follows. The project's Zenodo deposit 10.5281/zenodo.25500252 (2026-12-21) presents
+`5 2^11` as "one more than the previous 10"; it is superseded by this doubling.
+
+**Proposed claim wording** (replace the corresponding parts):
+"... OA(80; 5^1 2^12; 3) (published best 10, Pang et al. 2021; open 13..15), which also follows by
+doubling the published OA(40; 5^1 2^6; 3); ... OA(96; 4^1 3^1 2^11; 3) (table best 9; open 12..16,
+upper end from the 24-run strength-2 maximum of Schoen-Eendebak-Nguyen 2010) ... OA(96; 4^2 3^1 2^8; 3)
+(table best 7; open 9..13, same source)". The same ranges need fixing in RESULT.md's Outcome table and
+STATEMENT.md's Target screen ("12..21", "9..18").
+
+**Commands re-run**
+
+- `uv run conjecture-lab review-prep mixed_oa_strength3`: packet for this commit.
+- `verify.py`: exit 0, 7 entries, 0.1 s. Controls: 8 good all exit 0, 25 bad all exit 1.
+- `regular_bound.py`: exit 0, 0.2 s.
+- `uv run pytest -q problems/mixed_oa_strength3`: 92 passed, 6 skipped without cadical; 98 passed
+  after `brew install cadical` (3.1.1).
+- `sat/regular_sat.py encode 5 4 13 1,2`: 9156 variables, 46405 clauses, SHA-256 `ca3a3af9...e95d89c`,
+  as recorded. The LRAT proof is not in the repository; regenerating and checking it was blocked by
+  the permission system of my session, so neither the UNSAT answer nor the proof was re-checked. The
+  claim does not depend on it, since the counting proof stands alone. I did not review the encoder's
+  symmetry breaking.
+
+**Own checker** `docs/review-d/mixed_oa_strength3_check.py` (integers only, imports nothing from
+`problems/`, passes in under 1 s): all seven arrays are strength 3 by bitmask counting, rows distinct,
+not strength 4; entries 0-2 are block expansions of `blocks.json`; entries 3-6 are the doubling plus
+merges of the stored 48-run array, as row multisets; doubling X1 gives `5 2^12`; Rao upper ends
+15, 31, 21, 12, 18 (the 21 and 18 are valid but not best, see above); all 13-, 14- and 15-point sets
+of PG(3,2) enumerated for the counting bound.
+
+**Counting proof, re-derived.** Strength 3 on three two-level columns forces the signed lines to cancel
+over the five blocks, so each triple is a line in an even number of blocks. Summed over the third
+column, the sum of each column pair is a column point in an even number (at most 4) of blocks. Hence
+`C(13,2) = 78 <= 5 * 12 = 60`, false. Deleting columns covers 14 and 15.
+
+**Near misses** (in my scratch directory, not added to controls): two values swapped within a column of
+entry 3; a duplicated row in entry 2; an out-of-range 6; `"reproduction": "true"` as a string; a JSON
+boolean entry; `N = 95` with a row removed. `verify.py` rejects all six. It accepts entry 2 with
+`best_known` set to 0, as expected: `best_known` is data, and `verify.py` neither checks the published
+values nor that all seven arrays are present.
+
+**Prior art, 2026-12-22**
+
+- Brouwer 3oa-1 and 3oa-2 (fetched): 96 `3 2^a` "a = 16"; `80 5 2^a`, `96 4 3`, `4 4 3`, `6 4` all "?".
+- Brouwer-Cohen-Nguyen preprint oa3.pdf (fetched): X1 and X3 arrays; no mixed doubling among its
+  constructions.
+- Nguyen's thesis (pure.tue.nl 200512795.pdf, Table 6.3 and section 6.3): table bests 16, 9, 8, 7 for
+  the four 96-run rows and 9 for `80 5 2^a`; no mixed doubling among the constructions I searched.
+- Nguyen 2008 (ScienceDirect abstract and introduction): no array among its F1-F6 beats these rows.
+- Murray-Nguyen preprint: host unreachable; only a search snippet (`4 3 2^a`: 9, upper 21).
+- Pang et al. 2021 (Purdue author copy, fetched): Theorem 3.2 gives `OA(80; 2^10 5; 3)` from
+  `OA(40; 2^6 5; 3)`. Supplement not read.
+- arXiv:2612.25934 (fetched): no match for `OA(80` or `OA(96`.
+- Leaps in Bounds and zerothesis.com home pages, and a search restricted to them, Zenodo, GitHub and
+  OEIS: no entry for these rows. Zenodo API `"OA(80"`: only this project's own deposit; `"OA(96"`:
+  nothing. DataCite: two queries timed out; a title query for "orthogonal array" showed nothing on
+  these rows besides that deposit.
+- Web searches for mixed doubling of strength-3 mixed arrays and for `OA(80, 2^12 5^1, 3)`: nothing.
+
+**Not verified:** the LRAT proof and SAT answer; the encoder's reductions; the full text of
+Schoen-Eendebak-Nguyen 2010, Murray-Nguyen 2006, Nguyen 2008 and Pang's supplement; the
+Hedayat-Sloane-Stufken book; the dead-end searches recorded above; `make check` for the whole
+repository. Status stays `partial`; no receipt written.

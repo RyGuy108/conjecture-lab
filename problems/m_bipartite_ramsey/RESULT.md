@@ -101,6 +101,206 @@ K_{4,4} each of the 15 row 4-sets is all blue on at most 3 columns, so n <= 2*20
 
 Not reviewed.
 
+### Review by account D (claude-fable-5-2), 2026-12-22
+
+Done by a claude-fable-5-2 subagent of account D (the text below); the main session then re-ran
+verify and the checker in docs/review-d (all exit 0) and applied the corrections to the record.
+
+Commit reviewed: 402a873. Authors: account A (Claude Opus), commits 1f1c696, f8f22ea, ebc43b4.
+`conjecture-lab review-prep m_bipartite_ramsey` refused to run ("the working tree has
+uncommitted changes": other reviewers share this tree), so its checklist was followed by hand
+from METHOD.md section 7. No receipt is written; the status stays `partial`.
+
+**Main finding (confirmed, sources opened by me): the K_{3,3} vs K_{3,3} values for
+m = 9..16 are not new. They were published in 1978-1981.**
+
+- F. Harary, H. Harborth, I. Mengersen, "Generalized Ramsey theory for graphs XII: bipartite
+  Ramsey sets", Glasgow Math. J. 22 (1981) 31-41, doi:10.1017/S0017089500004444. Page 31
+  defines beta(B1, B2) as the set of pairs (m, n), m <= n, with K_{m,n} -> (B1, B2) and neither
+  K_{m-1,n} nor K_{m,n-1} having this property. Page 40, Theorem 6:
+  "beta(K_{3,3}, K_{3,3}) = {(5,41), (7,29), (9,23), (13,17)}". Read off: K_{9,23} and K_{13,17}
+  are forced and K_{12,22}, K_{16,16} are not, i.e. BR_m = 41 (m = 5, 6), 29 (7, 8),
+  23 (9..12), 17 (13..16), exactly this problem's row. Page 39 says the set comes from
+  R. W. Irving, "A bipartite Ramsey problem and the Zarankiewicz numbers", Glasgow Math. J. 19
+  (1978) 13-26, doi:10.1017/S0017089500003323 (K_{12,22} good from the 3-(22,12,11,6,2)
+  design, (9,23) -> (3,3) stated, (13,17) left as a conjecture) and H. Harborth,
+  H.-M. Nitzschke, "Solution of Irving's Ramsey problem", Glasgow Math. J. 21 (1980) 187-197,
+  doi:10.1017/S0017089500004353 (Theorem 2: every 13 x 17 0-1 matrix has a constant 3 x 3
+  submatrix). I read the three PDFs (HHM pages 31, 39-41 as page images; the other two as
+  text extracts, theorem statements only, proofs not checked).
+- H. Yang, P. Wu, F. Deng, J. Guangzhou Univ. (Nat. Sci.) 19(5) (2020) 1-4, the paper the
+  claim says "could not be opened": opened (xb.gzhu.edu.cn, article id 1599). Its Table 2
+  gives BR_s(K_{3,3}, K_{3,3}) = 41, 41, 29, 29, 23, 23 for s = 5..10. Its other tables are
+  (K_{2,b}, K_{3,3}) b = 4..7, (K_{3,4}, K_{3,3}), (K_{3,5}, K_{3,3}), (K_{2,b}, K_{3,4})
+  b = 3..5: no (K_{2,2}, K_{5,5}) and no (K_{3,3}, K_{4,4}).
+- So "published only 17 <= BR_10 <= 23", "so BR_9 = BR_10 as conjectured there" and "New as
+  far as the sources read show" are wrong for the K_{3,3} rows: the conjecture was settled
+  before it was made (Irving 1978 for 9 and 10; in the s-bipartite notation Yang-Wu-Deng
+  2020). Olejniczak's thesis does say (text after Theorem 3.1.3, not 3.1.2) "these numbers
+  are not known for 9 <= s < BR(K_{3,3}). It was conjectured in [6], however, that
+  BR_9(K_{3,3}) = BR_10(K_{3,3}) and shown that 17 <= BR_10(K_{3,3}) <= 23", with [6] the
+  Bi-Chartrand-Zhang JCMCC paper: the conjecture and the bound are theirs, not Olejniczak's,
+  and the statement was out of date.
+
+**Verdict per item**
+
+| item | verdict | reason |
+| --- | --- | --- |
+| BR_m(K_{3,3}, K_{3,3}) = 23 (m = 9..12), 17 (m = 13..16) | value holds; **not new** | lower: colourings re-checked; upper: proofs regenerated and checked (below). Known: Harary-Harborth-Mengersen 1981 Thm 6; m = 9, 10 also Yang-Wu-Deng 2020. Counting alone gives <= 23 for m = 11, 12 |
+| BR_9(K_{2,2}, K_{5,5}) = 25 | holds; no earlier source found | K_{9,24} good; K_{9,25} forced re-proved |
+| 21 <= BR_10(K_{2,2}, K_{5,5}) <= 22 | holds; no earlier source found | K_{10,20} good; K_{10,22} forced re-proved |
+| BR_6(K_{3,3}, K_{4,4}) = 86 | holds; elementary | counting bound (part F) is exactly 86; also one line from Culik's formula z_a(m,n) = (a-1)n + (a-1)C(m,a): z_3(6,86) + z_4(6,86) = 212 + 303 = 515 < 516. Not found printed for this pair |
+| BR_7(K_{3,3}, K_{4,4}) = 74 | holds; no earlier source found | K_{7,73} good; K_{7,74} forced re-proved (counting gives only 78) |
+| 51 <= BR_8(K_{3,3}, K_{4,4}) <= 60 | holds but weak | a two-line count gives <= 57 with no computer, and this review has a good K_{8,51}: **52 <= BR_8 <= 57** |
+| reproductions (23 values, m <= 8 and K_{2,2}/K_{4,4} m = 9..13) | holds | same checks; values agree with the Rowshan arXiv papers and Yang Table 2 as read |
+
+**Commands re-run** (repo root, Python 3.14.7, macOS arm64)
+
+- `uv run python problems/m_bipartite_ramsey/verify.py`: exit 0, "20 witnesses, 34 values
+  checked", 0.05 s. `verify_unsat.py`: exit 0, all 20 CNFs rebuilt and matching, 2.4 s.
+- Controls: `controls/verify/good` 2/2 accepted, `bad` 8/8 rejected (exit 1);
+  `controls/verify_unsat/good` 2/2 accepted, `bad` 6/6 rejected.
+
+**Own checker** `docs/review-d/m_bipartite_ramsey_check.py` (exit 0, 22 s; integers and
+Fractions only, imports nothing from problems/)
+
+- A. All 20 witnesses are good colourings, tested the other way round from verify.py
+  (k-subsets of columns, common rows), plus entry-by-entry tests of every k x k submatrix
+  for the smaller ones.
+- B. From the witnesses and unsat.json entries alone (monotonicity and row/column symmetry),
+  the derived bounds equal all 36 items of the claim (34 exact values, two ranges) and all 34
+  result.json values; every lower bound is >= m, so the "least n >= m" convention of
+  Bi-Chartrand-Zhang gives the same numbers. The direction of each bound is right: a good
+  K_{m',v-1} with m' >= m gives BR_m >= v, a forced K_{m'',v} with m'' <= m gives BR_m <= v.
+  The two ranges are not tested by verify.py (they are not in `values`); B tests them.
+- C. Own CNF generator, written from the docstring of verify_unsat.py: all 20 CNFs have the
+  recorded variable count, clause count and SHA-256.
+- D. (`small`, needs cadical) An exact exhaustive search with no SAT solver gives the largest
+  good K_{m,n} for (K_{2,2}, K_{2,2}) m = 3, 4, 5 (n = 6, 6, 4) and (K_{2,2}, K_{3,3}) m = 4, 5
+  (n = 14, 11); the CNF is satisfiable at n and unsatisfiable at n + 1 in all four encodings;
+  and for 88 parameter sets with m*n <= 16, all four encodings (352 CNFs) agree with brute
+  force over all 2^(mn) colourings. So the symmetry breaking loses no solution on these.
+- Double-lex soundness, by hand: the member of an orbit under row and column permutations
+  whose row-major reading is lexicographically least has non-decreasing rows (else swap two
+  adjacent rows) and non-decreasing columns (if column b > column b+1, swapping them changes
+  the first differing row from ..1,0.. to ..0,1.. and leaves earlier rows alone). The lex
+  clauses say exactly "u <= v" with e(i) = "equal on positions 0..i"; the counter clauses
+  are Sinz's and are satisfiable whenever at most k-1 of the y are true. The argument in
+  verify_unsat.py's docstring is correct.
+- F. Elementary counting bound with exact rational weights for every item: it equals the
+  claimed upper bound for 15 items (among them K_{3,3} m = 5..8, 11, 12 and BR_6(K_{3,3},
+  K_{4,4}) = 86), is weaker for 20, and **beats the claim for BR_8(K_{3,3}, K_{4,4}): <= 57**
+  (weights 4/19 per red triple, 3/19 per blue 4-set: every column pattern weighs >= 1, total
+  capacity (4*112 + 3*210)/19 = 56.7, so n <= 56).
+- E. (`ilp`, scipy/HiGHS, floating point: evidence only) A different formulation, an integer
+  program over column patterns with no symmetry breaking, gives the claimed optimum for all
+  23 exact items with m <= 9; for the m = 8 range it found a good K_{8,51} for (K_{3,3},
+  K_{4,4}) in 120 s. That colouring is stored in the checker, passes part A and verify.py's
+  `check_witness`, so BR_8(K_{3,3}, K_{4,4}) >= 52 is proved. For m = 10 it stopped at the
+  900 s limit with nothing new (K_{2,2}/K_{5,5}: n = 20 found, bound 22; K_{3,3}: n = 22
+  found, bound 23).
+
+**Upper bounds re-proved.** The original LRAT files no longer exist, so their sizes and
+SHA-256 in unsat.json and the drat-trim and lrat_check.c results in the logs cannot be
+re-checked by anyone. Instead, for each of the 20 entries of unsat.json I wrote the CNF with
+my generator (SHA-256 equal to unsat.json), ran `cadical -q --lrat --no-binary` (CaDiCaL
+3.1.1, one core) and checked the fresh text LRAT proof with my own checker
+`docs/review-d/m_bipartite_ramsey_lrat.c` (clang -O2; RUP steps only, strict: a hint must be
+a live clause that is falsified or unit). All 20: CaDiCaL exit 20, checker "VERIFIED UNSAT".
+That is every upper bound of the claim: K_{4,15}, K_{5,12}, K_{7,9} (K_{2,2}, K_{3,3});
+K_{5,26}, K_{6,22}, K_{8,16}, K_{9,14} (K_{2,2}, K_{4,4}); K_{6,40}, K_{7,30}, K_{9,25},
+K_{10,22} (K_{2,2}, K_{5,5}); K_{7,57}, K_{8,45} (K_{2,2}, K_{6,6}); K_{5,41}, K_{7,29},
+K_{9,23}, K_{13,17} (K_{3,3}, K_{3,3}); K_{6,86}, K_{7,74}, K_{8,60} (K_{3,3}, K_{4,4}).
+Largest: K_{13,17} solve 509 s, proof 1,062,878,136 bytes, check 56 s; K_{10,22} 252 s,
+379,316,138 bytes, 30 s; K_{8,60} 22 s; K_{9,23} 24 s; the rest under 3 s. The proofs were
+deleted after checking and are not in the repo. My checker rejected four corrupted proofs
+(a hint dropped, a literal flipped, the last line removed, a lemma removed) and a proof run
+against the wrong CNF. drat-trim was not built or run. My checker is new code with no
+outside review; it is a second implementation, not a verified one such as cake_lpr.
+
+**Near misses** (kept outside the repo). verify.py rejected all eight: value 22 with the
+n = 22 witness; BR_8 = 23 from K_{9,23} forced (monotonicity the wrong way); BR_13 = 23 from
+K_{12,22} good (same, lower side); a scattered blue K_{3,3} (rows 2, 7, 11, columns 3, 10, 21)
+written into W12_22_33; a scattered red K_{2,2} in W9_24_25; the (3,4) records claimed for
+(4,3); witness `n` one more than the row length; `m` given as `true`. verify_unsat.py
+rejected six: entry transposed, pair swapped, clause count + 1, n = 8 with the K_{7,9} hash,
+encoding `cd`, proof size 0.
+
+**Defects and overclaims**
+
+1. (confirmed) The K_{3,3} rows are a reproduction, see above. STATEMENT.md lines 86-90 and
+   96-99 ("open in every source read") and RESULT.md lines 20-21, 33-34 need the 1978-1981
+   sources; the literature search missed the older name "bipartite Ramsey sets".
+2. (confirmed) verify_unsat.py accepts a false record: an entry "K_{7,8} forced for
+   (K_{2,2}, K_{3,3})" with the true size and hash of that CNF (which CaDiCaL finds
+   satisfiable) and any 64 hex digits as proof hash exits 0. The script checks that the CNF
+   is the specified one and nothing about unsatisfiability; with the proof files gone,
+   nothing in the repo ties a proof to an entry. The claim's "sizes and SHA-256 in
+   unsat.json" now describe files that do not exist.
+3. (confirmed) "51 <= BR_8(K_{3,3}, K_{4,4}) <= 60 ... new bounds": the upper bound is beaten
+   by the counting argument (57) and the lower by the K_{8,51} above (52).
+4. (confirmed) RESULT.md line 90-91: "all found by CaDiCaL in under 1 minute" is followed by
+   "K_{13,16}: 74.7 s". Line 114: "each SAT/UNSAT answer is in `runs/`" is not so: runs/ holds
+   the 20 UNSAT records and the two descent logs; the SAT runs for the (K_{3,3}, K_{4,4})
+   witnesses, K_{10,20}, K_{16,16} and the reproduction witnesses are not there.
+5. (confirmed) The claim attributes "17 <= BR_10 <= 23" and the conjecture to "Olejniczak
+   2019"; the thesis attributes both to Bi-Chartrand-Zhang (JCMCC 108), and the passage
+   follows Theorem 3.1.3.
+6. (minor, confirmed) COLLAB.md hand-off of 2026-12-21 says the upper bounds were
+   "LRAT-checked only by the repo's checker, so evidence" while the later entry and the
+   claim say drat-trim; the earlier line was not updated.
+
+**Proposed claim.** "BR_9(K_{2,2}, K_{5,5}) = 25, 21 <= BR_10(K_{2,2}, K_{5,5}) <= 22 and
+BR_7(K_{3,3}, K_{4,4}) = 74: no earlier source found (searches of 2026-12-22 in RESULT.md).
+BR_6(K_{3,3}, K_{4,4}) = 86 (elementary: counting, or Culik's Zarankiewicz formula) and
+52 <= BR_8(K_{3,3}, K_{4,4}) <= 57 (K_{8,51} colouring in docs/review-d; upper bound by
+counting). Reproductions: BR_m(K_{3,3}, K_{3,3}) = 41, 41, 29, 29 for m = 5..8, 23 for
+m = 9..12 and 17 for m = 13..16 (Harary-Harborth-Mengersen 1981, Theorem 6, from Irving 1978
+and Harborth-Nitzschke 1980; m <= 10 also Yang-Wu-Deng 2020; the 2019 statements that m >= 9
+is open were out of date); K_{2,2} vs K_{3,3} (m = 4..8), K_{2,2} vs K_{4,4} (m = 5..13),
+K_{2,2} vs K_{5,5} (m = 6..8), K_{2,2} vs K_{6,6} (m = 7, 8). Lower bounds: explicit
+colourings checked by verify.py. Upper bounds: CaDiCaL UNSAT on double-lex symmetry-broken
+CNFs rebuilt and hashed by verify_unsat.py; the original LRAT proofs are lost; all 20 were
+regenerated (CaDiCaL 3.1.1) and accepted by account D's LRAT checker on 2026-12-22 (proofs
+not kept). Reviewed by account D, 2026-12-22."
+
+**Prior-art searches, 2026-12-22** (done by a helper agent on the same model; I re-opened
+the sources quoted above)
+
+- cambridge.org: the three Glasgow Math. J. papers (found from "bipartite Ramsey sets" and
+  Irving's title). xb.gzhu.edu.cn issue 2020/19/5: Yang-Wu-Deng full PDF. zbMATH API
+  "s-bipartite Ramsey": Yang (Zbl 7403909). combinatorialpress.com: Wan-Li-Deng abstract
+  ((K_{2,3}, K_{3,3}) only), Bi-Chartrand-Zhang JCMCC 108 abstract only.
+- arXiv 2201.12844, 2202.04921 (and the DMGT version, which adds "m if m >= 14"),
+  2202.09645v2 (K_{5,5}: m <= 8 only), 2202.13167 (K_{6,6}: m <= 8 only): main theorems
+  agree with the reproduction rows.
+- arXiv listing "bipartite Ramsey number", alphaXiv, OpenAlex full text "s-bipartite
+  Ramsey" / "m-bipartite Ramsey" and citations of doi:10.7151/dmgt.2034, 10.7151/dmgt.2477,
+  10.47443/cm.2022.011, Crossref, DataCite `"bipartite Ramsey"`, Zenodo `"bipartite Ramsey"`
+  and `"BR_m" AND bipartite`, leapsinbounds.org constants list, zerothesis.com: nothing with
+  (K_{2,2}, K_{5,5}) for m >= 9 or (K_{3,3}, K_{4,4}).
+- Zarankiewicz route (J. Tan, arXiv:2203.02283; Collins et al., arXiv:1604.01257): a good
+  K_{m,n} needs mn <= z_s(m,n) + z_t(m,n). Gives K_{6,86} forced (above) and, with Collins'
+  z_3(13,17) <= 110, K_{13,17} forced (221 > 220); no table of z_5 or z_4 was found that
+  settles the (K_{2,2}, K_{5,5}) or (K_{3,3}, K_{4,4}) m = 7 items.
+- Not reached: Semantic Scholar (bot block), Baidu Xueshu (403), web.archive.org. Not tried:
+  CNKI, Wanfang, cqvip, OEIS, MathSciNet. Not opened: Beineke-Schwenk 1976,
+  Bi-Chartrand-Zhang JCMCC 108 full text, Goddard-Henning-Oellermann 2000, Guy 1969.
+
+**Not verified**
+
+- The original LRAT proofs and their drat-trim / lrat_check.c runs (files gone); CaDiCaL
+  1.7.3 timings; the repo's lrat_check.c was not audited or run.
+- The proofs inside Irving 1978, Harborth-Nitzschke 1980 and HHM 1981 (only the statements
+  were read). The Zarankiewicz table values quoted above were not re-derived.
+- That no source has the (K_{2,2}, K_{5,5}) m = 9, 10 or (K_{3,3}, K_{4,4}) m = 7 values: the
+  K_{3,3} miss shows this literature has older names; "no earlier source found" is all that
+  can be said. In particular the HHM-style sets beta(K_{2,2}, K_{5,5}) and
+  beta(K_{3,3}, K_{4,4}) were searched for only by title and keyword.
+- The DeepMind formalization's BR_9(K_{2,2}, K_{6,6}) <= 43 cited in STATEMENT.md.
+- The exact value of BR_8(K_{3,3}, K_{4,4}) (HiGHS's bound n <= 55 is floating point) and of
+  BR_10(K_{2,2}, K_{5,5}).
+
 ## Dead ends
 
 - K_{3,3}, m = 13..16: the counting encoding ('cc') was slower than the direct one on K_{13,17}

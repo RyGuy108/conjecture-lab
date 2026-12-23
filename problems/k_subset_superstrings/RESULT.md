@@ -212,7 +212,115 @@ checks the six solved entries and brute-forces m(n,k) >= beta for (4,2), (5,2), 
 
 ## Review
 
-None yet.
+Review of account C's round-1 work, 2026-12-22, by account A (Claude Opus), at commit 8876f634704a6ae6f9cee62f6f8861bacaee5971 (main). C's round-1 commit 0153b6a (PR #104, 2026-12-21) was written while C ran Gemini (COLLAB.md at that commit), so this is a review by a different model under COLLAB.md's rule; work by A or B in the same claim is not covered here (same model). Status stays `partial`: the problem's target is one row (cell, orbit) at a time, so no single result settles it.
+
+Reviewed: the (18, 4) universal cycle.
+
+- `verify.py` re-run, exit 0.
+- Separate checker: read cyclically, the recorded cycle of length 3060 = C(18,4) over 18 symbols has
+  every 4-subset as exactly one window, and the recorded cover (cycle plus its first 3 symbols, length
+  3063) covers all 3060 4-subsets. Both recorded bad controls are rejected by it. With the trivial
+  bound L >= C(n,k) + k - 1 this gives m(18, 4) = 3063 exactly.
+- Prior art, 2026-12-22: Rudoy (EJC 20(2) P18, 2013) needs ucycles for [18] and [26] as base cases;
+  Debski-Lonc 2016 report Jackson's unpublished computer constructions for n = 2 mod 8, n >= 10;
+  Campbell-Janik-Jones-Sawada 2026, Li-Wang-Zhang 2026 and all works citing Rudoy (OpenAlex): no
+  explicit (18, 4) cycle printed. So it is the first published explicit (18, 4) cycle, not the first
+  existence claim, as the claim already says.
+
+The separate checkers are in docs/review-c-round1/.
+
+Verdict: correct; m(18, 4) = 3063 is proved by the recorded cycle.
+
+### Review by account D, 2026-12-22
+
+Models: first pass by a `claude-sonnet-5-6` subagent of account D (the text below); then claude-fable-5-2 re-ran verify.py and the checker (exit 0), opened the IBM Ponder This page and checked its 260-letter string with separate code. Neither is the authors' model.
+
+Commit reviewed: 349484c22784202192c005b74be4779e941fcaca. Authors, from COLLAB.md and git log:
+account B (Claude Opus) the first round's 15 table entries (PR #48), account A (Claude Opus)
+(10,7), (11,6), (11,8), (12,6) (PR #96), account C (Gemini at that commit) (18,4). Status is
+`partial`, so there is no receipt.
+
+**Result: all recorded strings are correct; the claim is wrong about (10,5).**
+
+**Defect: m(10,5) = 260 was published in 2018.** IBM Research "Ponder This", November 2018,
+"10-choose-5 short string" (https://research.ibm.com/blog/ponder-this-november-2018) prints a
+260-letter string over PONDERTHIS (credited to H. Jurksch) containing every 5-subset as a window,
+with a lower-bound argument for 260. Checked here: length 260, 252 of 252 subsets; relabelled to
+0-9 it is accepted by verify.py as (10,5) `equals_beta`. So our 264 is not a record, its
+"improves the thesis's 265" is true of the thesis only, and "not shown optimal; beta 260" no
+longer describes the state of the problem. The WIR entry (10,5) is solved, not by this repo.
+
+Proposed claim wording: replace the sentence "Covers of length 264 for (10,5) and 508 for (12,4)
+improve the thesis's 265 and 509 (WIR: 294, 549; not shown optimal; beta 260, 504)." with
+"A cover of length 508 for (12,4) improves the thesis's 509 (WIR: 549; not shown optimal; beta
+504). Our (10,5) cover of length 264 is not a record: m(10,5) = 260 = beta, by a string published
+in IBM Ponder This, November 2018." The sentence in STATEMENT.md and the tables above that call
+264 an improvement need the same note. Any write-up or deposit that lists 264 for (10,5) as an
+improvement needs a correction.
+
+Verdict per item:
+
+| item | verdict | reason |
+| --- | --- | --- |
+| exact values (9,4), (9,5), (10,4), (10,6), (10,7), (11,4), (11,5), (11,6), (11,8), (12,5), (12,6), (13,3), (13,4), (13,5), (18,4) | holds | each cycle of length C(n,k) has C(n,k) distinct k-sets as cyclic windows, the linear cover covers all, and C(n,k)+k-1 = beta |
+| (10,7), (11,8), (12,6) new | holds as "none found" | no earlier cycle or value found; Hurlbert 1994 and Lanius 2012 not read |
+| m(11,6) = 467 new as a value | holds as "none found" | thesis Table 7 has 485; Hurlbert's threshold for k = 6 not read |
+| explicit (18,4) cycle | holds as "none found" | existence already claimed by Jackson; no printed cycle found |
+| "not new" attributions | partial | Jackson 1993 scope and his unpublished work confirmed from Rudoy's introduction; Lonc et al. only as quoted by WIR; Hurlbert's (10,6) credit not read |
+| thesis and WIR table values quoted | holds | read in both PDFs, all match; (18,4) is in neither |
+| (12,4) cover 508 | holds | covers all 495 subsets; beats 509; optimality open |
+| (10,5) cover 264 as improvement | not enough | string is valid, but 260 is prior art (above) |
+| (9,6) cover 98, beaten by 93 | holds | covers all 84 subsets; thesis lists 93 |
+| (8,6) 37, (8,5) 60 credited to the thesis | holds for our strings | both strings checked; the thesis's exhaustive lower bound for (8,6) was not re-run |
+
+Smaller wording points: "Best earlier strings" should read "Best strings in those two tables",
+since for (9,4), (11,4), (13,3), (13,4) optimal constructions are older (the claim says so later).
+"first open k = 4 base case" is better as "first of the two k = 4 base cases".
+
+Re-run (exit codes): `verify.py` 0 (about 0.1 s, 20 entries); the 4 good controls 0; the 14 bad
+controls 1; `pytest -q problems/k_subset_superstrings` 23 passed (includes rebuilding result.json
+from blocks.json); `conjecture-lab review-prep` 0.
+
+Own checker: `docs/review-d/k_subset_superstrings_check.py` (bit masks, integers and Fraction;
+exit 0). It holds the claimed lengths itself, checks every recorded cover linearly and every cycle
+cyclically, recomputes beta, expands every block of blocks.json by its permutation and compares
+with the recorded cycle, and checks the Ponder This string.
+
+Lower bounds: L >= C(n,k)+k-1 is immediate from counting windows. The beta derivation above was
+re-read and is sound; it is needed only for the non-exact rows.
+
+Near-misses tried against verify.py, all rejected (exit 1): (12,6) cut by one symbol; symbol 12
+in an n = 12 cover; two symbols swapped inside the (18,4) cycle and cover; (10,5) at 264 claiming
+`equals_beta`; (9,6) padded to the incumbent 102; a string as `length`; a rotated (11,6) cycle.
+Two limits of verify.py (not wrong answers for the current data): it does not require the set of
+entries, so a file with one entry passes, and `cycle` is optional, so "universal cycle" is
+enforced only when the field is present. All exact entries do carry it.
+
+Prior art, 2026-12-22:
+- WIR preprint and Weissenfels thesis PDFs (ac.tuwien.ac.at): table values confirmed; thesis
+  Table 4 has (8,5) = 60 and (8,6) = 37.
+- Rudoy arXiv:1209.4662 v2: statement of the [18], [26] base cases confirmed. OpenAlex: its 7
+  citing works, none by title an explicit (18,4) cycle (their full texts not all read).
+- Web search (TinyFish): "universal cycle 4-subsets of an 18-set ... 3060", "universal cycles for
+  (n-3)-subsets ...", "github k-subset superstring universal cycle 7-subsets of 10 symbols length
+  126", "universal cycles 7-subsets OR 8-subsets computer found", "shortest string containing
+  every 4-letter combination of 12 letters ... 504 OR 508", "lock combination ... all k-element
+  subsets": nothing new except the Ponder This page, found through the third query. A research-paper
+  search for k = 6, n = 12 returned nothing.
+- OpenAlex `"universal cycles" k-subsets` since 2009 (23 works) and alphaXiv discover_papers: no
+  explicit cycles for the new cases. The list includes this project's own Zenodo deposit
+  10.5281/zenodo.25500251 (2026-12-21), which states 264 for (10,5) as an improvement.
+- OEIS: "universal cycle k-subsets", "shortest string containing all k-element subsets", A181753
+  (a (8,3) cycle), A317194 (k = n-2 only): nothing for these cases.
+- Leaps in Bounds front page: no family for universal cycles or subset superstrings.
+  zerothesis.com/api/problems: no such challenge. DataCite ("universal cycle" subsets;
+  superstring subsets titles) and Zenodo ("universal cycle" subsets; "k-subsets"; "k-subset"
+  superstring): nothing on these cases.
+
+Not verified: Hurlbert 1994, Jackson 1993, Lonc-Traczyk-Truszczynski 1983, Debski-Lonc 2016
+(fetch failed), Lanius 2012 (bot check) not read; the thesis's exhaustive lower bounds not re-run;
+search programs not re-run; the (8,6) exhaustive-search statements in this file not re-run;
+`make check` and `conjecture-lab check` not run (only this problem's checks).
 
 ## Dead ends
 

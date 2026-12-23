@@ -3,8 +3,11 @@ hypohamiltonian graphs on 32 vertices, in the class of plane graphs whose faces 
 4-gons and 5-gons and whose 4-gons form one disk-shaped patch (the "core").
 
 Run from the repo root (needs a C compiler):
-    uv run python problems/planar_hypohamiltonian_35/search.py            # every case below
+    uv run python problems/planar_hypohamiltonian_35/search.py            # every case in CASES
     uv run python problems/planar_hypohamiltonian_35/search.py control    # 31 and 34 only
+    uv run python problems/planar_hypohamiltonian_35/search.py sweep DIR  # the long run, REST
+                                                                          # (resumable, logs in DIR)
+    uv run python problems/planar_hypohamiltonian_35/search.py sweep32 DIR  # REST32, at 32
 
 Steps (code in gen/):
 1. gen/patches.py K lists every disk patch of K quadrilaterals up to plane isomorphism
@@ -44,6 +47,10 @@ CASES = [
     ("almost_32_f4_3", 3, 32, 18, True),
     ("almost_32_f4_9", 9, 32, 14, True),
 ]
+# the long run (about 5 hours on 4 cores): every nine-4-gon core that FAILS the filter
+REST = ("hypo_35_f4_9_rest", 9, 35, 16, "rest")
+# the same at 32 vertices, for almost hypohamiltonian graphs (about 30 minutes on 4 cores)
+REST32 = ("almost_32_f4_9_rest", 9, 32, 14, "rest")
 
 
 def build(work: Path) -> Path:
@@ -57,6 +64,16 @@ def patches(k: int, work: Path) -> list[Path]:
     if not out.exists():
         subprocess.run([sys.executable, "-I", str(GEN / "patches.py"), str(k), str(out)], check=True)
     return sorted(out.glob("*.core"))
+
+
+def select(cores: list[Path], f5: int, filt: object) -> list[Path]:
+    if filt is False:
+        return cores
+    kept = gfilter(cores, f5)
+    if filt == "rest":
+        ks = set(kept)
+        return [c for c in cores if c not in ks]
+    return kept
 
 
 def gfilter(cores: list[Path], f5: int) -> list[Path]:
@@ -83,8 +100,62 @@ def run_core(exe: Path, core: Path, nv: int, p: int, work: Path) -> dict:
     return rec
 
 
+def summarize(recs: list[dict], keep_per_core) -> dict:
+    hist: dict[str, int] = {}
+    for r in recs:
+        hist[str(r["best_bad"])] = hist.get(str(r["best_bad"]), 0) + 1
+    return {
+        "complete": sum(r["complete"] for r in recs),
+        "nonham_3conn": sum(r["nonham_3conn"] for r in recs),
+        "hypo": sum(r["hypo"] for r in recs), "almost": sum(r["almost"] for r in recs),
+        "best_bad": min(r["best_bad"] for r in recs),
+        "cores_by_best_bad": dict(sorted(hist.items(), key=lambda kv: int(kv[0]))),
+        "per_core": [r for r in recs if keep_per_core(r)],
+    }
+
+
+def sweep(outdir: Path, case: tuple = REST) -> int:
+    """The long run, resumable: one log per core in outdir; finished cores are skipped.
+    Adds the case to runs.json (and its witnesses to witnesses.jsonl) once every core is done."""
+    name, k, nv, p, filt = case
+    outdir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        exe = build(work)
+        cores = patches(k, work)
+        sel = select(cores, p, filt)
+
+        def one(c: Path) -> None:
+            f = outdir / f"{c.stem}.json"
+            if f.exists():
+                return
+            rec = run_core(exe, c, nv, p, work)
+            f.write_text(json.dumps(rec) + "\n")
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(one, sel))
+        recs = [json.loads((outdir / f"{c.stem}.json").read_text()) for c in sel]
+    wit = []
+    for r in recs:
+        for w in r.pop("witnesses"):
+            w["case"] = name
+            wit.append(w)
+    runs = json.loads((HERE / "runs.json").read_text())
+    runs[name] = {"quads": k, "vertices": nv, "pentagons": p, "patches": len(cores),
+                  "cores_searched": len(sel), "grinberg_filter": "cores that fail it",
+                  **summarize(recs, lambda r: r["best_bad"] <= 3)}
+    (HERE / "runs.json").write_text(json.dumps(runs, indent=1) + "\n")
+    old = [l for l in (HERE / "witnesses.jsonl").read_text().splitlines() if json.loads(l)["case"] != name]
+    (HERE / "witnesses.jsonl").write_text("".join(l + "\n" for l in old) + "".join(json.dumps(w) + "\n" for w in wit))
+    print(name, {k2: v for k2, v in runs[name].items() if k2 != "per_core"})
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
+    if args and args[0] in ("sweep", "sweep32"):
+        case = REST if args[0] == "sweep" else REST32
+        return sweep(Path(args[1]) if len(args) > 1 else HERE / f"{args[0]}_logs", case)
     cases = [c for c in CASES if not args or (args[0] == "control" and c[0].startswith("control"))]
     runs = {}
     witnesses = []
@@ -93,7 +164,7 @@ def main(argv: list[str] | None = None) -> int:
         exe = build(work)
         for name, k, nv, p, filt in cases:
             cores = patches(k, work)
-            sel = gfilter(cores, p) if filt else cores
+            sel = select(cores, p, filt)
             with ThreadPoolExecutor(max_workers=4) as pool:
                 recs = list(pool.map(lambda c: run_core(exe, c, nv, p, work), sel))
             for r in recs:
@@ -137,6 +208,6 @@ def assemble() -> dict:
 
 if __name__ == "__main__":
     rc = main()
-    if rc == 0 and not sys.argv[1:]:
+    if rc == 0 and (not sys.argv[1:] or sys.argv[1] in ("sweep", "sweep32")):
         (HERE / "result.json").write_text(json.dumps(assemble()) + "\n")
     raise SystemExit(rc)

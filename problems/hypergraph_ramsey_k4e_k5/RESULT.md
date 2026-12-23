@@ -17,9 +17,9 @@ Computational evidence (no certificates) that there is none, i.e. that R = 14:
 - simulated annealing reaches cost 0 at n = 13 in about 2 s per restart, but at n = 14 its
   best over 79 restarts (20 million flips each) is 6 violated 4-/5-sets, never lower;
 - a partial cube-and-conquer of the full symmetry-broken instance (next two sections, latest
-  counts in "continued"): 47,435 cubes refuted, each with an LRAT proof accepted by this repo's
-  lrat_check.c (not an established checker), and 208,542 by unit propagation; 5,663 cubes
-  still open (5,662 untried, 1 undecided at the maximum depth), none SAT. The instance is not decided.
+  counts in "continued"): 102,620 cubes refuted, each with an LRAT proof accepted by this repo's
+  lrat_check.c (not an established checker), and 429,501 by unit propagation; 5,270 cubes
+  still open (5,246 untried, 24 undecided at the maximum depth), none SAT. The instance is not decided.
 
 ## Cube-and-conquer at n = 14 (2026-12-17, partial)
 
@@ -106,6 +106,21 @@ depth 10 (every split vertex 4..13 available).
   so every good colouring of T(14), if one exists, has vertex 4's link pattern in
   {32, 48, 52}. Root 44 took about 6 million conflicts per depth-4 cube, root 12 about 4
   million; at that rate the remaining 5,662 cubes need several more days on 4 cores.
+- Counts at the fourth checkpoint (Dec 21, 21:25 UTC, `check-manifest`): 90,928 cubes refuted
+  with LRAT proofs accepted by lrat_check.c (19,324 at budget 300,000, 71,604 at 1,500,000;
+  2,840 GB of proofs in all, checked and deleted; 10,628 million conflicts), 383,501 refuted
+  by unit propagation, 7,617 split nodes, 5,443 cubes open: 2,923 untried under root 48,
+  2,316 under 32, 184 under 52, and 20 depth-10 cubes under 52 undecided within 1,500,000
+  conflicts, to be retried with a larger budget. None SAT. Root 52 is much harder than roots
+  12 and 44: 25 of its 87 depth-3 cubes needed splitting, and 20 of those 25 subtrees are
+  finished (the largest, 52-12-2 and 52-44-2, took about 11,600 and 11,800 solver calls each).
+- Counts at the fifth checkpoint (Dec 22, 10:12 UTC, `check-manifest`): 102,620 cubes refuted
+  with LRAT proofs accepted by lrat_check.c (19,324 at budget 300,000, 83,296 at 1,500,000;
+  3,249 GB of proofs in all, checked and deleted; 12,187 million conflicts), 429,501 refuted
+  by unit propagation, 8,530 split nodes, 5,270 cubes open: 2,930 untried under root 48,
+  2,316 under 32, and 24 depth-10 cubes under 52 undecided within 1,500,000 conflicts. None
+  SAT. Every other cube under root 52 is refuted, so root 52 is closed apart from those 24,
+  which will be retried with a larger budget. Roots 30, 12 and 44 are fully closed.
 - Difficulty ahead: of 6 untried depth-4 cubes sampled under roots 32, 48 and 52, 3 were
   refuted (27, 27 and 358,592 conflicts) and 3 were undecided at 1,500,000. Finishing looks
   like a day or more on 4 cores.

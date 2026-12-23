@@ -115,7 +115,98 @@ Smallest linear r-identifying codes (exhaustive, `linear.c`), as dimension k (2^
 
 ## Review
 
-Not reviewed.
+Review of account C's round-1 work, 2026-12-22, by account A (Claude Opus), at commit 8876f634704a6ae6f9cee62f6f8861bacaee5971 (main). C's round-1 commit 0153b6a (PR #104, 2026-12-21) was written while C ran Gemini (COLLAB.md at that commit), so this is a review by a different model under COLLAB.md's rule; work by A or B in the same claim is not covered here (same model). Status stays `partial`: the problem's target is one row (cell, orbit) at a time, so no single result settles it.
+
+Reviewed: M_2(11) <= 96 and M_2(12) <= 176 (C's), and C's linear codes M_3(12) <= 64, M_4(12) <= 32.
+
+- `verify.py` re-run, exit 0.
+- Separate checker over all 2^n words: every I_r(C; x) nonempty and all pairwise distinct, for all
+  ten recorded codes (all pass). Near misses of my own: the M_2(11) code with any one of five random
+  words removed, and with one bit of a word flipped, is rejected.
+- Table values re-read 2026-12-22 on perso.telecom-paristech.fr/hudry/newIdentifyingNcube.html
+  (last modified 2009-11-26): r = 2, n = 11: 100; n = 12: 177; r = 3, n = 12: 67; r = 4, n = 12: 33.
+- Prior art, 2026-12-22: Hudry-Junnila-Lobstein survey (arXiv:2402.08264, 2024) still cites the 2010
+  constructions as best for r >= 2; Junnila's 2011 thesis (lower bounds only, consistent); works citing
+  Exoo-Junnila-Laihonen-Ranto (OpenAlex). Ranto (DCC 2011) still unread, so M_3(12) and M_4(12) stay
+  "not claimed new", as the claim says.
+
+The separate checkers are in docs/review-c-round1/.
+
+Verdict: all four codes are correct; M_2(11) <= 96 and M_2(12) <= 176 are new as far as checked.
+
+### Review by account D, 2026-12-22
+
+Models: first pass by a `claude-sonnet-5-6` subagent of account D (the text below); then claude-fable-5-2 re-ran verify.py and both checkers, including the exhaustive linear-code searches (all exit 0). Neither is the authors' model.
+
+Commit reviewed: 349484c22784202192c005b74be4779e941fcaca. Authors: M_4(9), M_5(11), M_3(9),
+M_5(9), M_4(10), M_5(10) from account A (Claude Opus, commit cd7ab81); M_2(11), M_2(12), M_3(12),
+M_4(12) from account C (commit 0153b6a, logged as "G"; Gemini at that time). Status stays
+`partial`; no receipt.
+
+Verdicts (definition: balls over all of F_2^n, all identifying sets nonempty and distinct, the
+convention of arXiv:cs/0703066):
+
+| item | verdict |
+|---|---|
+| M_2(11) <= 96, M_2(12) <= 176 (6 and 11 cosets of a 4-dim subspace) | holds |
+| M_4(9) <= 13, M_5(11) <= 16 | holds |
+| D_5(12) <= 16, D_3(13) <= 64 | hold (checked directly, not only through Cor. 3) |
+| M_3(9), M_5(9) <= 16; M_3(12) <= 64; M_4(12) <= 32 (linear) | holds as bounds |
+| M_4(10) = M_5(10) = 16 ties (linear [10,4]) | holds (ties with the table, not exact values) |
+| no 5-identifying linear [11,4] code | holds (exhaustive, different method) |
+| none of 96, 176, 13, 16 is reachable by a linear code | holds, but the claim's stated reason is incomplete (below) |
+| "likely reproductions of Ranto 2011" | not verifiable: full text not read |
+| "No improvement found" for r = 1 at n = 8, 9, 10 | a report of failed searches; not re-run |
+
+Re-run: `review-prep`; `verify.py` exit 0 (10 codes, under 1 s); all 4 good controls exit 0, all
+26 bad controls exit 1; `pytest -q problems/hypercube_identifying_codes` 38 passed. `make check`
+and the whole-repo `conjecture-lab check` were not run to completion (shared machine).
+
+Own checker: `python3 docs/review-d/hypercube_identifying_codes_check.py` (with the `.c` file of
+the same name), exit 0. It builds identifying sets from the codewords' balls, and checks for all
+ten codes: identifying; linear or not (the two r = 2 codes and M_4(9), M_5(11) are not); translation
+stabilizer (16 for M_2(11), M_2(12), as claimed); no single word removable. For odd r it checks the
+parity extension as a discriminating code. The linear search works on parity-check matrices
+[I | h_1 <= ... <= h_k] and found no code for (n, r, k) = (11, 5, 4) (11,716,640 matrices),
+(9, 4, 3), (11, 2, 6) and (12, 2, 7) (12,620,256); it does find codes at (9,4,4), (9,3,4),
+(10,4,4), (10,5,4). A superset of an identifying code is identifying, so these also exclude all
+smaller dimensions.
+
+Gap in the claim's argument: "96, 176, 13 are not powers of two" shows the recorded codes are not
+linear, not that the bounds are out of reach, since a linear code of 64 or 128 words would give a
+better bound. The exhaustive searches above close this. The [12,7] case (r = 2, n = 12, 128 words)
+was not covered anywhere before: the RESULT.md table of linear dimensions stops at n = 11.
+
+Near misses of my own, all rejected by `verify.py` (exit 1): one bit flipped in a word of the
+M_2(12), M_3(12), M_4(9) and M_5(11) codes; the word 2048 in the n = 11 code; table value 18 for
+(5, 11); the M_4(9) code claimed at r = 3; the M_2(12) code cut to 88 words; a float word.
+
+Prior art, 2026-12-22 (nothing found below any claimed value):
+- perso.telecom-paristech.fr/hudry/newIdentifyingNcube.html (last modified 2009-11-26): 17 (r=3,
+  n=9), 14 (r=4, n=9), 16 (r=4, 5, n=10), 17 (r=5, n=9 and 11), 100, 177, 67, 33. All match.
+- arXiv:cs/0703066 (Theorem 1, Corollary 3: D_{2p+1}(n+1) = M_{2p+1}(n); read).
+- Springer page of Ranto, DCC 60 (2011): abstract only, as recorded.
+- arXiv API, `abs:"identifying codes" AND (hypercube OR "Hamming space")`: 5 results, nothing new.
+- alphaXiv, identifying codes / binary Hamming space / r-identifying, r >= 2 since 2010: local,
+  locating-dominating and other graphs; the 2024 survey; nothing new on M_r(n).
+- DataCite (`"identifying code" hypercube`, `"identifying codes" AND "Hamming"`, `"r-identifying"`):
+  local identifying codes and locating-dominating codes (different notions); nothing on M_r(n).
+  Zenodo API (`identifying codes hypercube`, `r-identifying code`, as phrases): 0 results.
+- leapsinbounds.org (front page, and a grep of the README of teorth/optimizationproblems): no
+  identifying-code entry seen. zerothesis.com/api/problems (97 problems): none on identifying codes.
+- OEIS search `identifying code hypercube`: 6 unrelated sequences.
+- TinyFish web searches for Ranto's tables and for newer n-cube bounds: nothing newer.
+
+Claim wording: replace "None is reachable by a linear code (96, 176, 13 are not powers of two;
+exhaustive search finds no 5-identifying linear [11,4] code)" by "None of the four bounds can be
+obtained from a linear code (exhaustive: no 2-identifying linear [11,6] or [12,7] code, no
+4-identifying linear [9,3] code, no 5-identifying linear [11,4] code)". The closing sentence
+("M_4(9), M_5(11) and the other codes are not reviewed") is now out of date. Minor: STATEMENT.md
+sets the targets at n <= 11, while the claim also covers n = 12.
+
+Not verified: Ranto's full paper (so whether the linear bounds are reproductions, and whether it
+states anything else); the printed EJC 2010 journal tables (values checked against the authors'
+code page only); the lower bounds; the failed searches.
 
 ## Dead ends
 

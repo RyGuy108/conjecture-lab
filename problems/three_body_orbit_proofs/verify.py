@@ -169,41 +169,134 @@ def _conv(xs, ys, k: int):
     for i in range(k + 1):
         a0, a1 = xs[i]
         b0, b1 = ys[k - i]
-        if a0 >= 0:
-            if b0 >= 0:
-                slo += a0 * b0
-                shi += a1 * b1
-            elif b1 <= 0:
-                slo += a1 * b0
-                shi += a0 * b1
-            else:
-                slo += a1 * b0
-                shi += a1 * b1
+        if b0 >= 0:
+            slo += a0 * (b0 if a0 >= 0 else b1)
+            shi += a1 * (b1 if a1 >= 0 else b0)
+        elif b1 <= 0:
+            slo += a1 * (b0 if a1 >= 0 else b1)
+            shi += a0 * (b1 if a0 >= 0 else b0)
+        elif a0 >= 0:
+            slo += a1 * b0
+            shi += a1 * b1
         elif a1 <= 0:
-            if b0 >= 0:
-                slo += a0 * b1
-                shi += a1 * b0
-            elif b1 <= 0:
-                slo += a1 * b1
-                shi += a0 * b0
-            else:
-                slo += a0 * b1
-                shi += a0 * b0
+            slo += a0 * b1
+            shi += a0 * b0
         else:
-            if b0 >= 0:
-                slo += a0 * b1
-                shi += a1 * b1
-            elif b1 <= 0:
-                slo += a1 * b0
-                shi += a0 * b0
-            else:
-                p1 = a0 * b1
-                p2 = a1 * b0
-                slo += p1 if p1 < p2 else p2
-                q1 = a0 * b0
-                q2 = a1 * b1
-                shi += q1 if q1 > q2 else q2
+            p1 = a0 * b1
+            p2 = a1 * b0
+            slo += p1 if p1 < p2 else p2
+            q1 = a0 * b0
+            q2 = a1 * b1
+            shi += q1 if q1 > q2 else q2
     return (slo >> p, -((-shi) >> p))
+
+
+def _conv_rev(xs, yrev):
+    """Enclose sum_{i=0..k} xs[i] * ys[k - i] where yrev holds (tag, b0, b1) for ys[k..0]."""
+    p = P
+    slo = 0
+    shi = 0
+    for (a0, a1), (bt, b0, b1) in zip(xs, yrev):
+        if bt == 1:
+            slo += a0 * (b0 if a0 >= 0 else b1)
+            shi += a1 * (b1 if a1 >= 0 else b0)
+        elif bt == -1:
+            slo += a1 * (b0 if a1 >= 0 else b1)
+            shi += a0 * (b1 if a0 >= 0 else b0)
+        elif a0 >= 0:
+            slo += a1 * b0
+            shi += a1 * b1
+        elif a1 <= 0:
+            slo += a0 * b1
+            shi += a0 * b0
+        else:
+            p1 = a0 * b1
+            p2 = a1 * b0
+            slo += p1 if p1 < p2 else p2
+            q1 = a0 * b0
+            q2 = a1 * b1
+            shi += q1 if q1 > q2 else q2
+    return (slo >> p, -((-shi) >> p))
+
+
+def _conv2_rev(dxy, urev):
+    """Fused (_conv(dxs, uj, k), _conv(dys, uj, k)) with pre-reversed tagged uj."""
+    p = P
+    xl = xh = yl = yh = 0
+    for (x0, x1, y0, y1), (bt, u0, u1) in zip(dxy, urev):
+        if bt == 1:
+            xl += x0 * (u0 if x0 >= 0 else u1)
+            xh += x1 * (u1 if x1 >= 0 else u0)
+            yl += y0 * (u0 if y0 >= 0 else u1)
+            yh += y1 * (u1 if y1 >= 0 else u0)
+        elif bt == -1:
+            xl += x1 * (u0 if x1 >= 0 else u1)
+            xh += x0 * (u1 if x0 >= 0 else u0)
+            yl += y1 * (u0 if y1 >= 0 else u1)
+            yh += y0 * (u1 if y0 >= 0 else u0)
+        else:
+            if x0 >= 0:
+                xl += x1 * u0
+                xh += x1 * u1
+            elif x1 <= 0:
+                xl += x0 * u1
+                xh += x0 * u0
+            else:
+                p1, p2 = x0 * u1, x1 * u0
+                q1, q2 = x0 * u0, x1 * u1
+                xl += p1 if p1 < p2 else p2
+                xh += q1 if q1 > q2 else q2
+            if y0 >= 0:
+                yl += y1 * u0
+                yh += y1 * u1
+            elif y1 <= 0:
+                yl += y0 * u1
+                yh += y0 * u0
+            else:
+                p1, p2 = y0 * u1, y1 * u0
+                q1, q2 = y0 * u0, y1 * u1
+                yl += p1 if p1 < p2 else p2
+                yh += q1 if q1 > q2 else q2
+    return (xl >> p, -((-xh) >> p)), (yl >> p, -((-yh) >> p))
+
+
+def _conv3_rev(u5_tagged, mrev):
+    """Fused (_conv(u5, xx, k), _conv(u5, xy, k), _conv(u5, yy, k))."""
+    p = P
+    l1 = h1 = l2 = h2 = l3 = h3 = 0
+    for (ut, u0, u1), (x0, x1, m0, m1, y0, y1) in zip(u5_tagged, mrev):
+        if ut == 1:
+            l1 += x0 * (u0 if x0 >= 0 else u1)
+            h1 += x1 * (u1 if x1 >= 0 else u0)
+            l2 += m0 * (u0 if m0 >= 0 else u1)
+            h2 += m1 * (u1 if m1 >= 0 else u0)
+            l3 += y0 * (u0 if y0 >= 0 else u1)
+            h3 += y1 * (u1 if y1 >= 0 else u0)
+        elif ut == -1:
+            l1 += x1 * (u0 if x1 >= 0 else u1)
+            h1 += x0 * (u1 if x0 >= 0 else u0)
+            l2 += m1 * (u0 if m1 >= 0 else u1)
+            h2 += m0 * (u1 if m0 >= 0 else u0)
+            l3 += y1 * (u0 if y1 >= 0 else u1)
+            h3 += y0 * (u1 if y0 >= 0 else u0)
+        else:
+            for idx, (a0, a1) in enumerate(((x0, x1), (m0, m1), (y0, y1))):
+                if a0 >= 0:
+                    dl, dh = a1 * u0, a1 * u1
+                elif a1 <= 0:
+                    dl, dh = a0 * u1, a0 * u0
+                else:
+                    p1, p2 = a0 * u1, a1 * u0
+                    q1, q2 = a0 * u0, a1 * u1
+                    dl = p1 if p1 < p2 else p2
+                    dh = q1 if q1 > q2 else q2
+                if idx == 0:
+                    l1 += dl; h1 += dh
+                elif idx == 1:
+                    l2 += dl; h2 += dh
+                else:
+                    l3 += dl; h3 += dh
+    return (l1 >> p, -((-h1) >> p)), (l2 >> p, -((-h2) >> p)), (l3 >> p, -((-h3) >> p))
 
 
 def _self_conv(xs, k: int):
@@ -214,40 +307,25 @@ def _self_conv(xs, k: int):
     for i in range((k + 1) >> 1):
         a0, a1 = xs[i]
         b0, b1 = xs[k - i]
-        if a0 >= 0:
-            if b0 >= 0:
-                slo += a0 * b0
-                shi += a1 * b1
-            elif b1 <= 0:
-                slo += a1 * b0
-                shi += a0 * b1
-            else:
-                slo += a1 * b0
-                shi += a1 * b1
+        if b0 >= 0:
+            slo += a0 * (b0 if a0 >= 0 else b1)
+            shi += a1 * (b1 if a1 >= 0 else b0)
+        elif b1 <= 0:
+            slo += a1 * (b0 if a1 >= 0 else b1)
+            shi += a0 * (b1 if a0 >= 0 else b0)
+        elif a0 >= 0:
+            slo += a1 * b0
+            shi += a1 * b1
         elif a1 <= 0:
-            if b0 >= 0:
-                slo += a0 * b1
-                shi += a1 * b0
-            elif b1 <= 0:
-                slo += a1 * b1
-                shi += a0 * b0
-            else:
-                slo += a0 * b1
-                shi += a0 * b0
+            slo += a0 * b1
+            shi += a0 * b0
         else:
-            if b0 >= 0:
-                slo += a0 * b1
-                shi += a1 * b1
-            elif b1 <= 0:
-                slo += a1 * b0
-                shi += a0 * b0
-            else:
-                p1 = a0 * b1
-                p2 = a1 * b0
-                slo += p1 if p1 < p2 else p2
-                q1 = a0 * b0
-                q2 = a1 * b1
-                shi += q1 if q1 > q2 else q2
+            p1 = a0 * b1
+            p2 = a1 * b0
+            slo += p1 if p1 < p2 else p2
+            q1 = a0 * b0
+            q2 = a1 * b1
+            shi += q1 if q1 > q2 else q2
     slo <<= 1
     shi <<= 1
     if not (k & 1):
@@ -264,6 +342,77 @@ def _self_conv(xs, k: int):
     return (slo >> p, -((-shi) >> p))
 
 
+def _self_conv2(dxy, dxy_rev, k: int):
+    """Fused (_self_conv(dxs, k), _self_conv(dys, k))."""
+    p = P
+    xl = xh = yl = yh = 0
+    half = (k + 1) >> 1
+    for i in range(half):
+        ax0, ax1, ay0, ay1 = dxy[i]
+        bx0, bx1, by0, by1 = dxy_rev[i]
+        if bx0 >= 0:
+            xl += ax0 * (bx0 if ax0 >= 0 else bx1)
+            xh += ax1 * (bx1 if ax1 >= 0 else bx0)
+        elif bx1 <= 0:
+            xl += ax1 * (bx0 if ax1 >= 0 else bx1)
+            xh += ax0 * (bx1 if ax0 >= 0 else bx0)
+        elif ax0 >= 0:
+            xl += ax1 * bx0
+            xh += ax1 * bx1
+        elif ax1 <= 0:
+            xl += ax0 * bx1
+            xh += ax0 * bx0
+        else:
+            p1, p2 = ax0 * bx1, ax1 * bx0
+            q1, q2 = ax0 * bx0, ax1 * bx1
+            xl += p1 if p1 < p2 else p2
+            xh += q1 if q1 > q2 else q2
+
+        if by0 >= 0:
+            yl += ay0 * (by0 if ay0 >= 0 else by1)
+            yh += ay1 * (by1 if ay1 >= 0 else by0)
+        elif by1 <= 0:
+            yl += ay1 * (by0 if ay1 >= 0 else by1)
+            yh += ay0 * (by1 if ay0 >= 0 else by0)
+        elif ay0 >= 0:
+            yl += ay1 * by0
+            yh += ay1 * by1
+        elif ay1 <= 0:
+            yl += ay0 * by1
+            yh += ay0 * by0
+        else:
+            p1, p2 = ay0 * by1, ay1 * by0
+            q1, q2 = ay0 * by0, ay1 * by1
+            yl += p1 if p1 < p2 else p2
+            yh += q1 if q1 > q2 else q2
+
+    xl <<= 1
+    xh <<= 1
+    yl <<= 1
+    yh <<= 1
+    if not (k & 1):
+        ax0, ax1, ay0, ay1 = dxy[k >> 1]
+        if ax0 >= 0:
+            xl += ax0 * ax0
+            xh += ax1 * ax1
+        elif ax1 <= 0:
+            xl += ax1 * ax1
+            xh += ax0 * ax0
+        else:
+            m = -ax0 if -ax0 > ax1 else ax1
+            xh += m * m
+        if ay0 >= 0:
+            yl += ay0 * ay0
+            yh += ay1 * ay1
+        elif ay1 <= 0:
+            yl += ay1 * ay1
+            yh += ay0 * ay0
+        else:
+            m = -ay0 if -ay0 > ay1 else ay1
+            yh += m * m
+    return (xl >> p, -((-xh) >> p)), (yl >> p, -((-yh) >> p))
+
+
 def _wconv(s, u, k: int, ci: int, ck: int):
     """Enclose sum_{i=1..k} -(ci * i + ck * k) * s[i] * u[k - i] with one outward rounding."""
     p = P
@@ -273,31 +422,50 @@ def _wconv(s, u, k: int, ci: int, ck: int):
     for i in range(1, k + 1):
         a0, a1 = s[i]
         b0, b1 = u[k - i]
-        if a0 >= 0:
-            if b0 >= 0:
-                lo, hi = a0 * b0, a1 * b1
-            elif b1 <= 0:
-                lo, hi = a1 * b0, a0 * b1
-            else:
-                lo, hi = a1 * b0, a1 * b1
+        if b0 >= 0:
+            lo = a0 * (b0 if a0 >= 0 else b1)
+            hi = a1 * (b1 if a1 >= 0 else b0)
+        elif b1 <= 0:
+            lo = a1 * (b0 if a1 >= 0 else b1)
+            hi = a0 * (b1 if a0 >= 0 else b0)
+        elif a0 >= 0:
+            lo, hi = a1 * b0, a1 * b1
         elif a1 <= 0:
-            if b0 >= 0:
-                lo, hi = a0 * b1, a1 * b0
-            elif b1 <= 0:
-                lo, hi = a1 * b1, a0 * b0
-            else:
-                lo, hi = a0 * b1, a0 * b0
+            lo, hi = a0 * b1, a0 * b0
         else:
-            if b0 >= 0:
-                lo, hi = a0 * b1, a1 * b1
-            elif b1 <= 0:
-                lo, hi = a1 * b0, a0 * b0
-            else:
-                p1, p2 = a0 * b1, a1 * b0
-                lo = p1 if p1 < p2 else p2
-                q1, q2 = a0 * b0, a1 * b1
-                hi = q1 if q1 > q2 else q2
+            p1, p2 = a0 * b1, a1 * b0
+            lo = p1 if p1 < p2 else p2
+            q1, q2 = a0 * b0, a1 * b1
+            hi = q1 if q1 > q2 else q2
         w = ci * i + base
+        slo -= w * hi
+        shi -= w * lo
+    return (slo >> p, -((-shi) >> p))
+
+
+def _wconv_rev(s_pos, urev_prev, base: int, ci: int):
+    """Enclose sum_{i=1..k} -(ci * i + base) * s[i] * u[k - i] using pre-reversed u[k-1..0]."""
+    p = P
+    slo = 0
+    shi = 0
+    w = base
+    for (a0, a1), (bt, b0, b1) in zip(s_pos, urev_prev):
+        w += ci
+        if bt == 1:
+            lo = a0 * (b0 if a0 >= 0 else b1)
+            hi = a1 * (b1 if a1 >= 0 else b0)
+        elif bt == -1:
+            lo = a1 * (b0 if a1 >= 0 else b1)
+            hi = a0 * (b1 if a0 >= 0 else b0)
+        elif a0 >= 0:
+            lo, hi = a1 * b0, a1 * b1
+        elif a1 <= 0:
+            lo, hi = a0 * b1, a0 * b0
+        else:
+            p1, p2 = a0 * b1, a1 * b0
+            lo = p1 if p1 < p2 else p2
+            q1, q2 = a0 * b0, a1 * b1
+            hi = q1 if q1 > q2 else q2
         slo -= w * hi
         shi -= w * lo
     return (slo >> p, -((-shi) >> p))
@@ -321,34 +489,21 @@ def mul_int(a, k: int):
 
 
 def dot(xs, ys):
-    """sum_i mul(xs[i], ys[i]): each product rounded outward exactly as mul does, then added.
-
-    The same integers as folding add(acc, mul(x, y)) from ZERO, without a call per term. The
-    sign cases are split further than in mul, but each case gives the exact minimum and
-    maximum of the four endpoint products, as mul does.
-    """
+    """sum_i mul(xs[i], ys[i]): each product rounded outward exactly as mul does, then added."""
     p = P
     lo = 0
     hi = 0
     for (a0, a1), (b0, b1) in zip(xs, ys):
-        if a0 >= 0:
-            if b0 >= 0:
-                pl, ph = a0 * b0, a1 * b1
-            elif b1 <= 0:
-                pl, ph = a1 * b0, a0 * b1
-            else:
-                pl, ph = a1 * b0, a1 * b1
-        elif a1 <= 0:
-            if b1 <= 0:
-                pl, ph = a1 * b1, a0 * b0
-            elif b0 >= 0:
-                pl, ph = a0 * b1, a1 * b0
-            else:
-                pl, ph = a0 * b1, a0 * b0
-        elif b0 >= 0:
-            pl, ph = a0 * b1, a1 * b1
+        if b0 >= 0:
+            pl = a0 * (b0 if a0 >= 0 else b1)
+            ph = a1 * (b1 if a1 >= 0 else b0)
         elif b1 <= 0:
-            pl, ph = a1 * b0, a0 * b0
+            pl = a1 * (b0 if a1 >= 0 else b1)
+            ph = a0 * (b1 if a0 >= 0 else b0)
+        elif a0 >= 0:
+            pl, ph = a1 * b0, a1 * b1
+        elif a1 <= 0:
+            pl, ph = a0 * b1, a0 * b0
         else:
             pl, ph = min(a0 * b1, a1 * b0), max(a0 * b0, a1 * b1)
         lo += pl >> p
@@ -362,24 +517,16 @@ def dot_w(xs, ys, ws):
     lo = 0
     hi = 0
     for (a0, a1), (b0, b1), w in zip(xs, ys, ws):
-        if a0 >= 0:
-            if b0 >= 0:
-                pl, ph = a0 * b0, a1 * b1
-            elif b1 <= 0:
-                pl, ph = a1 * b0, a0 * b1
-            else:
-                pl, ph = a1 * b0, a1 * b1
-        elif a1 <= 0:
-            if b1 <= 0:
-                pl, ph = a1 * b1, a0 * b0
-            elif b0 >= 0:
-                pl, ph = a0 * b1, a1 * b0
-            else:
-                pl, ph = a0 * b1, a0 * b0
-        elif b0 >= 0:
-            pl, ph = a0 * b1, a1 * b1
+        if b0 >= 0:
+            pl = a0 * (b0 if a0 >= 0 else b1)
+            ph = a1 * (b1 if a1 >= 0 else b0)
         elif b1 <= 0:
-            pl, ph = a1 * b0, a0 * b0
+            pl = a1 * (b0 if a1 >= 0 else b1)
+            ph = a0 * (b1 if a0 >= 0 else b0)
+        elif a0 >= 0:
+            pl, ph = a1 * b0, a1 * b1
+        elif a1 <= 0:
+            pl, ph = a0 * b1, a0 * b0
         else:
             pl, ph = min(a0 * b1, a1 * b0), max(a0 * b0, a1 * b1)
         rl = pl >> p
@@ -443,15 +590,6 @@ def matmul(A, B):
     return [[dot(row[:m], col) for col in cols] for row in A]
 
 
-# ---------------------------------------------------------------------------------------
-# The equal-mass planar problem in centre-of-mass coordinates.
-# State y = (q1x, q1y, q2x, q2y, p1x, p1y, p2x, p2y); q3 = -q1 - q2, p3 = -p1 - p2.
-# Pair differences d = a q1 + c q2: d12 = q2 - q1, d13 = q3 - q1 = -2 q1 - q2,
-# d23 = q3 - q2 = -q1 - 2 q2.  p1' = g(d12) + g(d13), p2' = -g(d12) + g(d23),
-# g(d) = d |d|^-3.  Jacobian A = [[0, I], [H, 0]] with B(d) = |d|^-3 I - 3 |d|^-5 d d^T,
-# H = [[-B12 - 2 B13, B12 - B13], [B12 - B23, -B12 - 2 B23]].
-# ---------------------------------------------------------------------------------------
-
 PAIR_AC = ((-1, 1), (-2, -1), (-1, -2))
 
 
@@ -459,190 +597,359 @@ def lin(a: int, x, c: int, z):
     return add(mul_int(x, a), mul_int(z, c))
 
 
-def taylor(y0, order: int, var_order: int = -1):
-    """Taylor coefficients of the solution through the interval vector y0.
+def _assemble_H_step(b12, b13, b23):
+    """Build one 4x4 block H_k from the three symmetric pair tensors (b_xx, b_xy, b_yy)."""
+    # blk(-1, -2, 0): -b12 - 2*b13
+    (a12_0, a12_1), (b12_0, b12_1), (c12_0, c12_1) = b12
+    (a13_0, a13_1), (b13_0, b13_1), (c13_0, c13_1) = b13
+    (a23_0, a23_1), (b23_0, b23_1), (c23_0, c23_1) = b23
 
-    Returns (coef, H): coef[i][k] is the k-th coefficient of component i (k = 0..order);
-    if var_order >= 0, H[k] (k = 0..var_order) are the coefficients of the 4x4 block H of
-    the Jacobian along the solution.
-    Power series of s^alpha: k s_0 u_k = sum_{i=1..k} ((alpha + 1) i - k) s_i u_{k-i}.
-    """
+    m00_0 = (-a12_1 - 2 * a13_1, -a12_0 - 2 * a13_0)
+    m00_1 = (-b12_1 - 2 * b13_1, -b12_0 - 2 * b13_0)
+    m00_2 = (-c12_1 - 2 * c13_1, -c12_0 - 2 * c13_0)
+
+    m01_0 = (a12_0 - a13_1, a12_1 - a13_0)
+    m01_1 = (b12_0 - b13_1, b12_1 - b13_0)
+    m01_2 = (c12_0 - c13_1, c12_1 - c13_0)
+
+    m10_0 = (a12_0 - a23_1, a12_1 - a23_0)
+    m10_1 = (b12_0 - b23_1, b12_1 - b23_0)
+    m10_2 = (c12_0 - c23_1, c12_1 - c23_0)
+
+    m11_0 = (-a12_1 - 2 * a23_1, -a12_0 - 2 * a23_0)
+    m11_1 = (-b12_1 - 2 * b23_1, -b12_0 - 2 * b23_0)
+    m11_2 = (-c12_1 - 2 * c23_1, -c12_0 - 2 * c23_0)
+
+    return [
+        [m00_0, m00_1, m01_0, m01_1],
+        [m00_1, m00_2, m01_1, m01_2],
+        [m10_0, m10_1, m11_0, m11_1],
+        [m10_1, m10_2, m11_1, m11_2],
+    ]
+
+
+def _w_k0_data(y):
+    """Compute k = 0 pair quantities, H_0, and min_sq_dist on state y without series lists."""
+    q0x, q0y, q2x, q2y = y[0], y[1], y[2], y[3]
+    pairs = []
+    b0s = []
+    min_s = None
+    for a, c in PAIR_AC:
+        dx0 = lin(a, q0x, c, q2x)
+        dy0 = lin(a, q0y, c, q2y)
+        xx0 = sqr(dx0)
+        yy0 = sqr(dy0)
+        s0 = (xx0[0] + yy0[0], xx0[1] + yy0[1])
+        if s0[0] <= 0:
+            raise ArithmeticError("possible collision")
+        min_s = s0[0] if min_s is None else (s0[0] if s0[0] < min_s else min_s)
+        invs = recip(s0)
+        u0 = recip(mul(s0, sqrt_iv(s0)))
+        u5_0 = mul(u0, invs)
+        xy0 = mul(dx0, dy0)
+        t1 = mul(u5_0, xx0)
+        t2 = mul(u5_0, xy0)
+        t3 = mul(u5_0, yy0)
+        b0 = (
+            (u0[0] - 3 * t1[1], u0[1] - 3 * t1[0]),
+            (-3 * t2[1], -3 * t2[0]),
+            (u0[0] - 3 * t3[1], u0[1] - 3 * t3[0]),
+        )
+        b0s.append(b0)
+        pairs.append((dx0, dy0, xx0, yy0, xy0, s0, invs, u0, u5_0, b0))
+    return _assemble_H_step(b0s[0], b0s[1], b0s[2]), min_s, pairs
+
+
+def taylor(y0, order: int, var_order: int = -1, _k0=None):
+    """Taylor coefficients of the solution through the interval vector y0."""
     q = [[y0[i]] for i in range(4)]
     p = [[y0[4 + i]] for i in range(4)]
     pdx = [[], [], []]
     pdy = [[], [], []]
-    ps = [[], [], []]
+    pdxy = [[], [], []]
+    pdxy_rev = [[], [], []]
+    pxx = [[], [], []]
+    pyy = [[], [], []]
+    ps_pos = [[], [], []]
     pu = [[], [], []]
+    pu_rev = [[], [], []]
     pgx = [[], [], []]
     pgy = [[], [], []]
     inv_s0 = [ZERO, ZERO, ZERO]
     need = max(order, var_order + 1)
     ext = max(order, var_order)
+    need_f = order if var_order < 0 else max(order, var_order - 1)
+
     for k in range(need):
+        q0k, q1k, q2k, q3k = q[0][k], q[1][k], q[2][k], q[3][k]
         for j, (a, c) in enumerate(PAIR_AC):
-            dxs, dys = pdx[j], pdy[j]
-            dxs.append(lin(a, q[0][k], c, q[2][k]))
-            dys.append(lin(a, q[1][k], c, q[3][k]))
-            sj, uj = ps[j], pu[j]
-            if k == 0:
-                s = add(sqr(dxs[0]), sqr(dys[0]))
-                if s[0] <= 0:
-                    raise ArithmeticError("possible collision")
-                sj.append(s)
-                inv_s0[j] = recip(s)
-                uj.append(recip(mul(s, sqrt_iv(s))))
+            if k == 0 and _k0 is not None:
+                dxk, dyk, xx0, yy0, _, s0, invs, u0, _, _ = _k0[j]
+                pdx[j].append(dxk)
+                pdy[j].append(dyk)
+                tup = (dxk[0], dxk[1], dyk[0], dyk[1])
+                pdxy[j].append(tup)
+                pdxy_rev[j].insert(0, tup)
+                pxx[j].append(xx0)
+                pyy[j].append(yy0)
+                inv_s0[j] = invs
+                pu[j].append(u0)
+                utag = 1 if u0[0] >= 0 else (-1 if u0[1] <= 0 else 0)
+                pu_rev[j].insert(0, (utag, u0[0], u0[1]))
             else:
-                sj.append(add(_self_conv(dxs, k), _self_conv(dys, k)))
-                uj.append(div_int(mul(_wconv(sj, uj, k, 1, 2), inv_s0[j]), 2 * k))
-            pgx[j].append(_conv(dxs, uj, k))
-            pgy[j].append(_conv(dys, uj, k))
+                dxk = lin(a, q0k, c, q2k)
+                dyk = lin(a, q1k, c, q3k)
+                pdx[j].append(dxk)
+                pdy[j].append(dyk)
+                tup = (dxk[0], dxk[1], dyk[0], dyk[1])
+                pdxy[j].append(tup)
+                pdxy_rev[j].insert(0, tup)
+                if k == 0:
+                    xx0 = sqr(dxk)
+                    yy0 = sqr(dyk)
+                    s0 = (xx0[0] + yy0[0], xx0[1] + yy0[1])
+                    if s0[0] <= 0:
+                        raise ArithmeticError("possible collision")
+                    pxx[j].append(xx0)
+                    pyy[j].append(yy0)
+                    inv_s0[j] = recip(s0)
+                    u0 = recip(mul(s0, sqrt_iv(s0)))
+                    pu[j].append(u0)
+                    utag = 1 if u0[0] >= 0 else (-1 if u0[1] <= 0 else 0)
+                    pu_rev[j].insert(0, (utag, u0[0], u0[1]))
+                else:
+                    xxk, yyk = _self_conv2(pdxy[j], pdxy_rev[j], k)
+                    if var_order >= 0 and k <= var_order:
+                        pxx[j].append(xxk)
+                        pyy[j].append(yyk)
+                    sk = (xxk[0] + yyk[0], xxk[1] + yyk[1])
+                    ps_pos[j].append(sk)
+                    wc = _wconv_rev(ps_pos[j], pu_rev[j], 2 * k, 1)
+                    uk = div_int(mul(wc, inv_s0[j]), 2 * k)
+                    pu[j].append(uk)
+                    utag = 1 if uk[0] >= 0 else (-1 if uk[1] <= 0 else 0)
+                    pu_rev[j].insert(0, (utag, uk[0], uk[1]))
+            if k < need_f:
+                gxk, gyk = _conv2_rev(pdxy[j], pu_rev[j])
+                pgx[j].append(gxk)
+                pgy[j].append(gyk)
         if k < ext:
-            f = (
-                add(pgx[0][k], pgx[1][k]),
-                add(pgy[0][k], pgy[1][k]),
-                sub(pgx[2][k], pgx[0][k]),
-                sub(pgy[2][k], pgy[0][k]),
-            )
+            kp1 = k + 1
             for i in range(4):
-                q[i].append(div_int(p[i][k], k + 1))
-                p[i].append(div_int(f[i], k + 1))
+                pi0, pi1 = p[i][k]
+                q[i].append((pi0 // kp1, -((-pi1) // kp1)))
+            if k < need_f:
+                g0x, g1x, g2x = pgx[0][k], pgx[1][k], pgx[2][k]
+                g0y, g1y, g2y = pgy[0][k], pgy[1][k], pgy[2][k]
+                f00, f01 = g0x[0] + g1x[0], g0x[1] + g1x[1]
+                f10, f11 = g0y[0] + g1y[0], g0y[1] + g1y[1]
+                f20, f21 = g2x[0] - g0x[1], g2x[1] - g0x[0]
+                f30, f31 = g2y[0] - g0y[1], g2y[1] - g0y[0]
+                p[0].append((f00 // kp1, -((-f01) // kp1)))
+                p[1].append((f10 // kp1, -((-f11) // kp1)))
+                p[2].append((f20 // kp1, -((-f21) // kp1)))
+                p[3].append((f30 // kp1, -((-f31) // kp1)))
     coef = [c[: order + 1] for c in q + p]
     if var_order < 0:
         return coef, None
     Bser = []
     for j in range(3):
-        s = ps[j]
-        u5 = [mul(pu[j][0], inv_s0[j])]
+        s_pos = ps_pos[j]
+        dx = pdx[j]
+        dy = pdy[j]
+        xx = pxx[j]
+        yy = pyy[j]
+        if _k0 is not None:
+            _, _, _, _, xy0, _, _, _, u5_0, b0 = _k0[j]
+        else:
+            u5_0 = mul(pu[j][0], inv_s0[j])
+            xy0 = mul(dx[0], dy[0])
+            t1 = mul(u5_0, xx[0])
+            t2 = mul(u5_0, xy0)
+            t3 = mul(u5_0, yy[0])
+            u3_0 = pu[j][0]
+            b0 = (
+                (u3_0[0] - 3 * t1[1], u3_0[1] - 3 * t1[0]),
+                (-3 * t2[1], -3 * t2[0]),
+                (u3_0[0] - 3 * t3[1], u3_0[1] - 3 * t3[0]),
+            )
+        ut0 = 1 if u5_0[0] >= 0 else (-1 if u5_0[1] <= 0 else 0)
+        u5_tagged = [(ut0, u5_0[0], u5_0[1])]
+        u5_rev = [(ut0, u5_0[0], u5_0[1])]
+        dy_rev = [( (1 if dy[0][0] >= 0 else (-1 if dy[0][1] <= 0 else 0)), dy[0][0], dy[0][1] )]
+        mrev = [(xx[0][0], xx[0][1], xy0[0], xy0[1], yy[0][0], yy[0][1])]
+        Bj = [b0]
         for k in range(1, var_order + 1):
-            u5.append(div_int(mul(_wconv(s, u5, k, 3, 2), inv_s0[j]), 2 * k))
-        dx, dy = pdx[j], pdy[j]
-        xx = [_self_conv(dx, k) for k in range(var_order + 1)]
-        xy = [_conv(dx, dy, k) for k in range(var_order + 1)]
-        yy = [_self_conv(dy, k) for k in range(var_order + 1)]
-        Bj = []
-        for k in range(var_order + 1):
-            t1 = _conv(u5, xx, k)
-            t2 = _conv(u5, xy, k)
-            t3 = _conv(u5, yy, k)
+            wc5 = _wconv_rev(s_pos, u5_rev, 2 * k, 3)
+            u5_k = div_int(mul(wc5, inv_s0[j]), 2 * k)
+            utk = 1 if u5_k[0] >= 0 else (-1 if u5_k[1] <= 0 else 0)
+            tup5 = (utk, u5_k[0], u5_k[1])
+            u5_tagged.append(tup5)
+            u5_rev.insert(0, tup5)
+
+            dyk = dy[k]
+            dyt = 1 if dyk[0] >= 0 else (-1 if dyk[1] <= 0 else 0)
+            dy_rev.insert(0, (dyt, dyk[0], dyk[1]))
+            xyk = _conv_rev(dx, dy_rev)
+            xxk = xx[k]
+            yyk = yy[k]
+            mrev.insert(0, (xxk[0], xxk[1], xyk[0], xyk[1], yyk[0], yyk[1]))
+
+            t1, t2, t3 = _conv3_rev(u5_tagged, mrev)
             u3 = pu[j][k]
-            Bj.append((sub(u3, mul_int(t1, 3)), neg(mul_int(t2, 3)), sub(u3, mul_int(t3, 3))))
+            Bj.append((
+                (u3[0] - 3 * t1[1], u3[1] - 3 * t1[0]),
+                (-3 * t2[1], -3 * t2[0]),
+                (u3[0] - 3 * t3[1], u3[1] - 3 * t3[0]),
+            ))
         Bser.append(Bj)
-    H = []
-    for k in range(var_order + 1):
-        b12, b13, b23 = Bser[0][k], Bser[1][k], Bser[2][k]
-
-        def blk(c12, c13, c23):
-            out = []
-            for e in range(3):
-                acc = ZERO
-                for cc, bb in ((c12, b12), (c13, b13), (c23, b23)):
-                    if cc:
-                        acc = add(acc, mul_int(bb[e], cc))
-                out.append(acc)
-            return ((out[0], out[1]), (out[1], out[2]))
-
-        blocks = ((blk(-1, -2, 0), blk(1, -1, 0)), (blk(1, 0, -1), blk(-1, 0, -2)))
-        Hk = [[blocks[r // 2][c // 2][r % 2][c % 2] for c in range(4)] for r in range(4)]
-        H.append(Hk)
+    H = [_assemble_H_step(Bser[0][k], Bser[1][k], Bser[2][k]) for k in range(var_order + 1)]
     return coef, H
 
 
 def force(y):
     """f(y) on an interval vector."""
-    coef, _ = taylor(y, 1)
-    return [coef[i][1] for i in range(8)]
+    q0x, q0y, q2x, q2y = y[0], y[1], y[2], y[3]
+    dx0 = (-q0x[1] + q2x[0], -q0x[0] + q2x[1])
+    dy0 = (-q0y[1] + q2y[0], -q0y[0] + q2y[1])
+    s0 = add(sqr(dx0), sqr(dy0))
+    if s0[0] <= 0:
+        raise ArithmeticError("possible collision")
+    u0 = recip(mul(s0, sqrt_iv(s0)))
+    gx0 = mul(dx0, u0)
+    gy0 = mul(dy0, u0)
+
+    dx1 = (-2 * q0x[1] - q2x[1], -2 * q0x[0] - q2x[0])
+    dy1 = (-2 * q0y[1] - q2y[1], -2 * q0y[0] - q2y[0])
+    s1 = add(sqr(dx1), sqr(dy1))
+    if s1[0] <= 0:
+        raise ArithmeticError("possible collision")
+    u1 = recip(mul(s1, sqrt_iv(s1)))
+    gx1 = mul(dx1, u1)
+    gy1 = mul(dy1, u1)
+
+    dx2 = (-q0x[1] - 2 * q2x[1], -q0x[0] - 2 * q2x[0])
+    dy2 = (-q0y[1] - 2 * q2y[1], -q0y[0] - 2 * q2y[0])
+    s2 = add(sqr(dx2), sqr(dy2))
+    if s2[0] <= 0:
+        raise ArithmeticError("possible collision")
+    u2 = recip(mul(s2, sqrt_iv(s2)))
+    gx2 = mul(dx2, u2)
+    gy2 = mul(dy2, u2)
+
+    return [
+        (y[4][0], y[4][1]),
+        (y[5][0], y[5][1]),
+        (y[6][0], y[6][1]),
+        (y[7][0], y[7][1]),
+        (gx0[0] + gx1[0], gx0[1] + gx1[1]),
+        (gy0[0] + gy1[0], gy0[1] + gy1[1]),
+        (gx2[0] - gx0[1], gx2[1] - gx0[0]),
+        (gy2[0] - gy0[1], gy2[1] - gy0[0]),
+    ]
 
 
-def fundamental(H, K: int):
+def fundamental(H, K: int, _last_only: bool = False):
     """Taylor coefficients P_0..P_K of M with M' = A(y(t)) M, M(0) = I,
     A = [[0, I], [H, 0]]: P_{k+1} = (A P)_k / (k + 1)."""
     p = P
     one_iv = (ONE, ONE)
-    Q = [[[one_iv if i == c else ZERO for c in range(8)] for i in range(4)]]
-    V = [[[one_iv if 4 + i == c else ZERO for c in range(8)] for i in range(4)]]
+    z = ZERO
+    Q = [[[one_iv if i == c else z for c in range(8)] for i in range(4)]]
+    V = [[[one_iv if 4 + i == c else z for c in range(8)] for i in range(4)]]
+    Q_cls = [None, None]
     for k in range(K):
         kp1 = k + 1
         d = kp1 << p
         Vk = V[k]
         if k == 0:
-            Q.append([row[:] for row in Vk])
+            Qm = [row[:] for row in Vk]
         else:
-            Q.append([[div_int(Vk[i][c], kp1) for c in range(8)] for i in range(4)])
+            Qm = [[(b0 // kp1, -((-b1) // kp1)) for b0, b1 in Vk[i]] for i in range(4)]
+        Q.append(Qm)
+        if 2 <= kp1 < K:
+            cls_rows = []
+            for row in Qm:
+                pos = []
+                neg = []
+                strad = []
+                for c, (b0, b1) in enumerate(row):
+                    if b0 or b1:
+                        if b0 >= 0:
+                            pos.append((c, b0, b1))
+                        elif b1 <= 0:
+                            neg.append((c, b0, b1))
+                        else:
+                            strad.append((c, b0, b1))
+                cls_rows.append((tuple(pos), tuple(neg), tuple(strad)))
+            Q_cls.append(tuple(cls_rows))
+
         Vk1 = []
         Hk = H[k]
         Hkm1 = H[k - 1] if k >= 1 else None
         for i in range(4):
-            slo = [0] * 8
-            shi = [0] * 8
-            # j = k uses Q[0] = [I_4, 0]
             Hki = Hk[i]
-            for c in range(4):
-                a0, a1 = Hki[c]
-                slo[c] = a0 << p
-                shi[c] = a1 << p
-            # j = k - 1 uses Q[1] = [0, I_4]
+            a00, a01 = Hki[0]
+            a10, a11 = Hki[1]
+            a20, a21 = Hki[2]
+            a30, a31 = Hki[3]
             if Hkm1 is not None:
-                Hkm1i = Hkm1[i]
-                for c in range(4):
-                    a0, a1 = Hkm1i[c]
-                    slo[4 + c] = a0 << p
-                    shi[4 + c] = a1 << p
+                Hmi = Hkm1[i]
+                b00, b01 = Hmi[0]
+                b10, b11 = Hmi[1]
+                b20, b21 = Hmi[2]
+                b30, b31 = Hmi[3]
+                slo = [a00 << p, a10 << p, a20 << p, a30 << p, b00 << p, b10 << p, b20 << p, b30 << p]
+                shi = [a01 << p, a11 << p, a21 << p, a31 << p, b01 << p, b11 << p, b21 << p, b31 << p]
+            else:
+                slo = [a00 << p, a10 << p, a20 << p, a30 << p, 0, 0, 0, 0]
+                shi = [a01 << p, a11 << p, a21 << p, a31 << p, 0, 0, 0, 0]
             for j in range(k - 1):
                 Hji = H[j][i]
-                Qm = Q[k - j]
+                qcls = Q_cls[k - j]
                 for l in range(4):
                     a0, a1 = Hji[l]
                     if not (a0 or a1):
                         continue
-                    Qrow = Qm[l]
+                    qpos, qneg, qstrad = qcls[l]
                     if a0 >= 0:
-                        for c in range(8):
-                            b0, b1 = Qrow[c]
-                            if not (b0 or b1):
-                                continue
-                            if b0 >= 0:
-                                slo[c] += a0 * b0
-                                shi[c] += a1 * b1
-                            elif b1 <= 0:
-                                slo[c] += a1 * b0
-                                shi[c] += a0 * b1
-                            else:
-                                slo[c] += a1 * b0
-                                shi[c] += a1 * b1
+                        for c, b0, b1 in qpos:
+                            slo[c] += a0 * b0
+                            shi[c] += a1 * b1
+                        for c, b0, b1 in qneg:
+                            slo[c] += a1 * b0
+                            shi[c] += a0 * b1
+                        for c, b0, b1 in qstrad:
+                            slo[c] += a1 * b0
+                            shi[c] += a1 * b1
                     elif a1 <= 0:
-                        for c in range(8):
-                            b0, b1 = Qrow[c]
-                            if not (b0 or b1):
-                                continue
-                            if b0 >= 0:
-                                slo[c] += a0 * b1
-                                shi[c] += a1 * b0
-                            elif b1 <= 0:
-                                slo[c] += a1 * b1
-                                shi[c] += a0 * b0
-                            else:
-                                slo[c] += a0 * b1
-                                shi[c] += a0 * b0
+                        for c, b0, b1 in qpos:
+                            slo[c] += a0 * b1
+                            shi[c] += a1 * b0
+                        for c, b0, b1 in qneg:
+                            slo[c] += a1 * b1
+                            shi[c] += a0 * b0
+                        for c, b0, b1 in qstrad:
+                            slo[c] += a0 * b1
+                            shi[c] += a0 * b0
                     else:
-                        for c in range(8):
-                            b0, b1 = Qrow[c]
-                            if not (b0 or b1):
-                                continue
-                            if b0 >= 0:
-                                slo[c] += a0 * b1
-                                shi[c] += a1 * b1
-                            elif b1 <= 0:
-                                slo[c] += a1 * b0
-                                shi[c] += a0 * b0
-                            else:
-                                p1 = a0 * b1
-                                p2 = a1 * b0
-                                slo[c] += p1 if p1 < p2 else p2
-                                q1 = a0 * b0
-                                q2 = a1 * b1
-                                shi[c] += q1 if q1 > q2 else q2
+                        for c, b0, b1 in qpos:
+                            slo[c] += a0 * b1
+                            shi[c] += a1 * b1
+                        for c, b0, b1 in qneg:
+                            slo[c] += a1 * b0
+                            shi[c] += a0 * b0
+                        for c, b0, b1 in qstrad:
+                            p1 = a0 * b1
+                            p2 = a1 * b0
+                            slo[c] += p1 if p1 < p2 else p2
+                            q1 = a0 * b0
+                            q2 = a1 * b1
+                            shi[c] += q1 if q1 > q2 else q2
             Vk1.append([(slo[c] // d, -((-shi[c]) // d)) for c in range(8)])
         V.append(Vk1)
+    if _last_only:
+        return Q[K] + V[K]
     return [Q[k] + V[k] for k in range(K + 1)]
 
 
@@ -657,6 +964,58 @@ def poly_eval(coefs, h):
     for c in reversed(coefs[:-1]):
         acc = add(mul(acc, h), c)
     return acc
+
+
+def _poly_eval_h(coefs, h, dyadic_ms):
+    """Exact poly_eval(coefs, h), using shift arithmetic when h = m_num * 2^-s is an exact dyadic."""
+    if dyadic_ms is not None:
+        m_num, s = dyadic_ms
+        lo, hi = coefs[-1]
+        for k in range(len(coefs) - 2, -1, -1):
+            c0, c1 = coefs[k]
+            lo = ((lo * m_num) >> s) + c0
+            hi = -((-(hi * m_num)) >> s) + c1
+        return (lo, hi)
+    h0, h1 = h
+    if h0 >= 0:
+        p = P
+        lo, hi = coefs[-1]
+        for k in range(len(coefs) - 2, -1, -1):
+            c0, c1 = coefs[k]
+            pl = lo * (h0 if lo >= 0 else h1)
+            ph = hi * (h1 if hi >= 0 else h0)
+            lo = (pl >> p) + c0
+            hi = -((-ph) >> p) + c1
+        return (lo, hi)
+    return poly_eval(coefs, h)
+
+
+def _matmul_pw_mb(Pw, eb: int, m: int):
+    """Exact matmul(Pw, Mb) utilizing the zero-centred block structure of Mb."""
+    p = P
+    d_lo = ONE - eb
+    d_hi = ONE + eb
+    b_qp = cdiv(eb, 1 << m)
+    b_pq = eb << m
+    out = []
+    for row in Pw:
+        mags = [-a0 if -a0 > a1 else a1 for a0, a1 in row]
+        r_eb = [-((-(mx * eb)) >> p) for mx in mags]
+        s0_eb = r_eb[0] + r_eb[1] + r_eb[2] + r_eb[3]
+        s1_eb = r_eb[4] + r_eb[5] + r_eb[6] + r_eb[7]
+        s1_pq = sum(-((-(mags[k] * b_pq)) >> p) for k in range(4, 8))
+        s0_qp = sum(-((-(mags[k] * b_qp)) >> p) for k in range(4))
+        orow = []
+        for j in range(8):
+            a0, a1 = row[j]
+            pl = a0 * (d_lo if a0 >= 0 else d_hi)
+            ph = a1 * (d_hi if a1 >= 0 else d_lo)
+            diag_lo = pl >> p
+            diag_hi = -((-ph) >> p)
+            off = (s0_eb - r_eb[j] + s1_pq) if j < 4 else (s0_qp + s1_eb - r_eb[j])
+            orow.append((diag_lo - off, diag_hi + off))
+        out.append(orow)
+    return out
 
 
 def min_sq_dist(y) -> int:
@@ -684,7 +1043,6 @@ def enclose(X, t):
             return None
         Wn = [add(X[i], mul(t, fw[i])) for i in range(8)]
         if all(inside_open(Wn[i], W[i]) for i in range(8)):
-            # Wn is again an enclosure; refine twice.
             for _ in range(2):
                 try:
                     fw = force(Wn)
@@ -697,11 +1055,6 @@ def enclose(X, t):
             for i in range(8)
         ]
     return None
-
-
-# ---------------------------------------------------------------------------------------
-# Orthonormal basis and a rigorous inverse of a nearly orthogonal dyadic matrix.
-# ---------------------------------------------------------------------------------------
 
 
 def orthonormal(cols: list[list[int]]) -> list[list[int]]:
@@ -722,35 +1075,24 @@ def orthonormal(cols: list[list[int]]) -> list[list[int]]:
 
 
 def inverse_bound(Bm: list[list[int]]):
-    """Interval matrix containing B^-1 for a dyadic B (rows) with ||I - B^T B|| < 1/2:
-    B^-1 = (I - E)^-1 B^T, E = I - B^T B, and (I - E)^-1 = I + D with every entry of D
-    bounded by eta = ||E|| / (1 - ||E||) (infinity norms)."""
+    """Interval matrix containing B^-1 for a dyadic B (rows) with ||I - B^T B|| < 1/2."""
     n = len(Bm)
     norm2 = 0
+    two_p = 1 << (2 * P)
     for i in range(n):
         row = 0
         for j in range(n):
             s = sum(Bm[k][i] * Bm[k][j] for k in range(n))
-            row += abs((1 << (2 * P) if i == j else 0) - s)
-        norm2 = max(norm2, row)
-    enorm = cdiv(norm2, 1 << P)
+            row += abs((two_p if i == j else 0) - s)
+        if row > norm2:
+            norm2 = row
+    enorm = cdiv(norm2, ONE)
     if 2 * enorm >= ONE:
         raise ArithmeticError("basis not close to orthogonal")
     eta = cdiv(enorm << P, ONE - enorm)
-    out = []
-    for i in range(n):
-        row = []
-        for j in range(n):
-            colsum = sum(abs(Bm[j][k]) for k in range(n))
-            extra = cdiv(eta * colsum, ONE)
-            row.append((Bm[j][i] - extra, Bm[j][i] + extra))
-        out.append(row)
-    return out
-
-
-# ---------------------------------------------------------------------------------------
-# One orbit.
-# ---------------------------------------------------------------------------------------
+    colsums = [sum(abs(v) for v in Bm[j]) for j in range(n)]
+    extras = [cdiv(eta * cs, ONE) for cs in colsums]
+    return [[(Bm[j][i] - extras[j], Bm[j][i] + extras[j]) for j in range(n)] for i in range(n)]
 
 
 class Fail(Exception):
@@ -798,8 +1140,6 @@ def certify(orb: dict) -> dict:
     if not (tau0 > rho_t > 0 and rho > 0):
         raise Fail("bad period or radius")
 
-    # Initial state, affine in u = (x, y), centre-of-mass frame (G = (x, y)/3):
-    # q1 = (2x/3, 2y/3), q2 = (-1/2 - x/3, -y/3), all velocities zero.
     Cex = [[Fraction(2, 3), Fraction(0)], [Fraction(0), Fraction(2, 3)], [Fraction(-1, 3), Fraction(0)],
            [Fraction(0), Fraction(-1, 3)]] + [[Fraction(0), Fraction(0)] for _ in range(4)]
     q0 = [Cex[i][0] * x0 + Cex[i][1] * y0 for i in range(8)]
@@ -817,7 +1157,6 @@ def certify(orb: dict) -> dict:
             e = add(e, mul(sub(iv_frac(Cex[i][j]), pt(C[i][j])), U0))
         R.append(e)
 
-    # Not constant: the initial acceleration is nonzero on the whole box.
     a0 = force(_hull_state(xh, C, Bm, R, U0))
     if all(a0[i][0] <= 0 <= a0[i][1] for i in range(4, 8)):
         raise Fail("cannot exclude zero initial acceleration")
@@ -825,20 +1164,21 @@ def certify(orb: dict) -> dict:
     t_done = Fraction(0)
     steps = 0
     min_s = None
+    p_bits = P
     while t_done < tau0:
         X = _hull_state(xh, C, Bm, R, U0)
         pser, _ = taylor([pt(v) for v in xh], N)
         lastmag = max(mag(pser[i][N]) for i in range(8))
         prevmag = max(mag(pser[i][N - 1]) for i in range(8))
         e = 0
-        while lastmag.bit_length() - P - e * N > -tol or prevmag.bit_length() - P - e * (N - 1) > -tol:
+        while lastmag.bit_length() - p_bits - e * N > -tol or prevmag.bit_length() - p_bits - e * (N - 1) > -tol:
             e += 1
             if e > 80:
                 raise Fail("step size underflow")
-        h_frac = Fraction(1, 2**e)
+        h_frac = Fraction(1, 1 << e)
         if e > 0:
-            limN = P - tol + (e + 2) * N
-            limN1 = P - tol + (e + 2) * (N - 1)
+            limN = p_bits - tol + (e + 2) * N
+            limN1 = p_bits - tol + (e + 2) * (N - 1)
             for m_num in (7, 6, 5):
                 if (lastmag == 0 or (lastmag * (m_num**N) - 1).bit_length() <= limN) and (
                     prevmag == 0 or (prevmag * (m_num ** (N - 1)) - 1).bit_length() <= limN1
@@ -852,61 +1192,69 @@ def certify(orb: dict) -> dict:
             h = iv_frac(h_frac)
             W = enclose(X, (0, h[1]))
             if W is not None:
-                # Weighted norm: D = diag(lam I, I) on (q, p) with lam = 2^-m close to
-                # |H|^-1/2; ||D^-1 A D|| <= aD = max(2^m, 2^-m |H|).
-                _, H0 = taylor(W, 0, 0)
+                H0_0, ms, w_k0 = _w_k0_data(W)
                 hn = ONE
                 for i in range(4):
-                    hn = max(hn, sum(mag(H0[0][i][j]) for j in range(4)))
-                m = max(0, ((hn >> P).bit_length() + 1) // 2)
+                    srow = sum(mag(H0_0[i][j]) for j in range(4))
+                    if srow > hn:
+                        hn = srow
+                m = max(0, ((hn >> p_bits).bit_length() + 1) // 2)
                 aD = max(ONE << m, cdiv(hn, 1 << m))
                 ah = cdiv(aD * h[1], ONE)
                 if 4 * ah < ONE:
                     break
             h_frac = h_frac * Fraction(1, 2)
-            if h_frac < Fraction(1, 2**90):
+            if h_frac < Fraction(1, 1 << 90):
                 raise Fail("no a priori enclosure")
-        ms = min_sq_dist(W)
         if ms <= 0:
             raise Fail("collision not excluded")
         min_s = ms if min_s is None else min(min_s, ms)
-        # Point map: Taylor polynomial at the centre plus the Lagrange remainder on W.
-        wser, H_w = taylor(W, N + 1, K + 1)
+
+        hd = h_frac.denominator
+        dyadic_ms = None
+        if hd & (hd - 1) == 0:
+            s_shift = hd.bit_length() - 1
+            if s_shift <= p_bits:
+                dyadic_ms = (h_frac.numerator, s_shift)
+
+        wser, H_w = taylor(W, N + 1, K, _k0=w_k0)
         hN1 = h_frac ** (N + 1)
-        Phi = [add(poly_eval(pser[i][: N + 1], h), mul_frac(wser[i][N + 1], hN1)) for i in range(8)]
-        # Derivative of the step map on the hull X.
-        _, H_x = taylor(X, 0, K)
+        Phi = [add(_poly_eval_h(pser[i][: N + 1], h, dyadic_ms), mul_frac(wser[i][N + 1], hN1)) for i in range(8)]
+        _, H_x = taylor(X, 0, K - 1)
         Px = fundamental(H_x, K)
-        Pw = fundamental(H_w, K + 1)[K + 1]
-        # ||D^-1 (M(t) - I) D|| <= exp(aD h) - 1 <= aD h / (1 - aD h) <= eb, so
-        # |(M - I)_ij| <= eb D_i / D_j: eb on the diagonal blocks, eb 2^-m in the (q, p)
-        # block and eb 2^m in the (p, q) block.
-        eb = cdiv(ah << P, ONE - ah)
-
-        def mb_entry(i, j):
-            b = eb
-            if i < 4 <= j:
-                b = cdiv(eb, 1 << m)
-            elif j < 4 <= i:
-                b = eb << m
-            return (ONE - b, ONE + b) if i == j else (-b, b)
-
-        Mb = [[mb_entry(i, j) for j in range(8)] for i in range(8)]
-        remJ = matmul(Pw, Mb)
+        Pw = fundamental(H_w, K + 1, _last_only=True)
+        eb = cdiv(ah << p_bits, ONE - ah)
+        remJ = _matmul_pw_mb(Pw, eb, m)
         hK1 = h_frac ** (K + 1)
-        J = [
-            [add(poly_eval([Px[k][i][j] for k in range(K + 1)], h), mul_frac(remJ[i][j], hK1)) for j in range(8)]
-            for i in range(8)
-        ]
+        if dyadic_ms is not None:
+            mn_d, sh_d = dyadic_ms
+            J = []
+            for i in range(8):
+                jrow = []
+                rem_i = remJ[i]
+                for j in range(8):
+                    lo, hi = Px[K][i][j]
+                    for k in range(K - 1, -1, -1):
+                        c0, c1 = Px[k][i][j]
+                        lo = ((lo * mn_d) >> sh_d) + c0
+                        hi = -((-(hi * mn_d)) >> sh_d) + c1
+                    rl, rh = mul_frac(rem_i[j], hK1)
+                    jrow.append((lo + rl, hi + rh))
+                J.append(jrow)
+        else:
+            J = [
+                [add(_poly_eval_h([Px[k][i][j] for k in range(K + 1)], h, None), mul_frac(remJ[i][j], hK1)) for j in range(8)]
+                for i in range(8)
+            ]
         Jm = [[mid(J[i][j]) for j in range(8)] for i in range(8)]
         dJ = [[sub(J[i][j], pt(Jm[i][j])) for j in range(8)] for i in range(8)]
         xh_new = [mid(v) for v in Phi]
         delta = [sub(Phi[i], pt(xh_new[i])) for i in range(8)]
-        # C' = floor(Jm C); (Jm C - C')(u - u0) has entries below 2 rho ulp < 1 ulp.
-        C_new = [[sum(Jm[i][k] * C[k][j] for k in range(8)) >> P for j in range(2)] for i in range(8)]
-        JB = [[sum(Jm[i][k] * Bm[k][j] for k in range(8)) for j in range(8)] for i in range(8)]
-        JBr = [[(v >> P, -((-v) >> P)) for v in row] for row in JB]
-        cols = [[JB[i][j] >> P for i in range(8)] for j in range(8)]
+        C_new = [[sum(Jm[i][k] * C[k][j] for k in range(8)) >> p_bits for j in range(2)] for i in range(8)]
+        Bm_cols = [[Bm[k][j] for k in range(8)] for j in range(8)]
+        JB = [[sum(a * b for a, b in zip(Jm[i], Bm_cols[j])) for j in range(8)] for i in range(8)]
+        JBr = [[(v >> p_bits, -((-v) >> p_bits)) for v in row] for row in JB]
+        cols = [[JB[i][j] >> p_bits for i in range(8)] for j in range(8)]
         order_cols = sorted(range(8), key=lambda j: -(sum(abs(v) for v in cols[j]) * max(mag(R[j]), 1)))
         Qc = orthonormal([cols[j] for j in order_cols])
         B_new = [[Qc[j][i] for j in range(8)] for i in range(8)]
@@ -924,8 +1272,6 @@ def certify(orb: dict) -> dict:
     if t_done != tau0:
         raise Fail("did not reach tau0")
 
-    # Times tau in [tau0 - rho_t, tau0 + rho_t]: velocity(tau) = velocity(tau0) + (tau - tau0) a,
-    # a in the hull of the accelerations on W.
     X = _hull_state(xh, C, Bm, R, U0)
     rt = iv_frac(rho_t)
     tt = (-rt[1], rt[1])

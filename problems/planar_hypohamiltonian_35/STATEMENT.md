@@ -59,7 +59,7 @@ computational evidence only.
   f4 = n - 2 (mod 3) (their text prints v - 1; the table and Euler's formula
   2 f4 + 3 f5 = 2n - 4 give n - 2). For n = 35 this leaves f4 in {3, 9, 15}, and f4 = 3 is
   ruled out (their Section 4.1).
-- **Verdict:** open. This problem adds exhaustive searches in the heuristic class
+- **Verdict:** open. This problem adds exhaustive searches in the 4/5-face class
   (computational evidence, not a proof of non-existence) and a reproduction of the known
   34- and 31-vertex graphs.
 
