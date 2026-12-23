@@ -229,10 +229,14 @@ def main(argv: list[str] | None = None) -> int:
         if Fraction(*rec["bound"]) != bound:
             print("recorded bound does not match the last stage", file=sys.stderr)
             return 1
+        if rec["claim"] != f"p_c(site, Z^2) <= {bound}":
+            print("recorded claim does not state the bound", file=sys.stderr)
+            return 1
     except (OSError, KeyError, TypeError, ValueError, IndexError, ZeroDivisionError) as exc:
         print(f"malformed input: {exc}", file=sys.stderr)
         return 1
     print(f"verified: p_c(site, Z^2) <= {bound}")
+    print(f"CLAIM: p_c(site, Z^2) <= {bound}")
     return 0
 
 

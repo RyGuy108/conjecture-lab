@@ -418,6 +418,25 @@ def check_any(spec: dict) -> int:
     return check_cayley(spec) if "group" in spec else check(spec)
 
 
+def claim_line(spec: dict) -> str:
+    """The statement a spec that has passed its check establishes."""
+    r = Fraction(spec["threshold"]["num"], spec["threshold"]["den"])
+    if "family" in spec:
+        if spec["N_min"] != 2:  # a range that does not start at 2 bounds no least order
+            return f"CLAIM: no homomorphic Cayley witness with mu > {r} for {spec['N_min']} <= N <= {spec['N_max']}"
+        return f"CLAIM: N_hom({r}) >= {spec['N_max'] + 1}"
+    if "group" in spec:
+        order = 1
+        for v in spec["group"]:
+            order *= v
+        degree = len(spec["conn"])
+    else:
+        order = spec["n"] * spec["m"]
+        degree = spec["m"] - 1 + len(spec["S"]) * spec["m"]
+    return (f"CLAIM: a Cayley graph on a finite abelian group of order {order} and degree {degree} "
+            f"(mu = {Fraction(degree, order - 1)} > {r}) has a strictly stable unsynchronized homomorphic state")
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     path = Path(args[0]) if args else RECORDED
@@ -426,11 +445,19 @@ def main(argv: list[str] | None = None) -> int:
     except (ValueError, OSError) as exc:
         return fail(f"cannot read {path}: {exc}")
     if isinstance(spec, dict) and "witnesses" in spec:
+        if not spec["witnesses"]:
+            return fail("the record holds no witness")
         rc = 0
         for w in spec["witnesses"] + spec.get("nonexistence", []):
             rc |= check_any(w)
+        if rc == 0:
+            for w in spec["witnesses"] + spec.get("nonexistence", []):
+                print(claim_line(w))
         return rc
-    return check_any(spec)
+    rc = check_any(spec)
+    if rc == 0:
+        print(claim_line(spec))
+    return rc
 
 
 if __name__ == "__main__":

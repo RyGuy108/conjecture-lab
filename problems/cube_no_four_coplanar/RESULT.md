@@ -5,15 +5,15 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 ## Outcome
 
 **Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
-supersede the novelty statements below.
+say what was known before.
 
 **b(28) >= 59**: an explicit 59-point set in {0..27}^3 with no four coplanar (result.json, n = 28).
-The best value in the literature is b(28) >= 57: the 66-point set for n = 29 from the AZsPCs
+The best earlier value we had found was b(28) >= 57: the 66-point set for n = 29 from the AZsPCs
 "Tetrahedra" contest (Foden) is published in the contest's final report
 (azspcs.com/Contest/Tetrahedra/FinalReport, read 2026-12-18), and its best 28 x 28 x 28 sub-box
 keeps 57 points. (First stated here as 56 from arXiv:2609.25133 Table 1, because the contest
-sets were taken to be unpublished; corrected 2026-12-18.) 59 beats 57, so this is a new lower
-bound, pending review.
+sets were taken to be unpublished; corrected 2026-12-18.) Not new: S. Park published a 59-point
+set first (Zenodo record 23868353, v2, 1 Nov 2026); ours was found separately.
 (History: 58 by tabu search on 2026-12-12; 59 by the exact exchange search of 2026-12-13.)
 Also recorded: a 54-point set for n = 26 (a reproduction: equals the best known 54, which comes
 by monotonicity from the unpublished contest set for n = 23; beats the paper's own 53).

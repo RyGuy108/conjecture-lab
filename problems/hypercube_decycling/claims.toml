@@ -1,0 +1,139 @@
+# What this problem establishes; format in README.md. Upper bounds only, none new; for n = 12 it
+# is 16 weaker than Pike's. Not claimed here: exactness for n <= 8 (no script checks a lower
+# bound), the searches that found no larger forest (in particular, nothing shows that Q_9 has no
+# induced forest on 277 vertices), and the remarks in RESULT.md on the shape of the forests.
+
+[[claim]]
+id = "q5_upper"
+quantity = "decycling(Q_n)"
+parameters = { n = 5 }
+kind = "upper"
+value = "14"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/upper_bounds/0/claim", n = "/upper_bounds/0/n" }
+novelty = "none"
+previous_best = "= 14"
+previous_best_source = "Beineke-Vandell exact value, Table 2.1 of Y. Zou, PhD thesis, MUN 2006 (opened 2026-12-21)"
+
+[[claim]]
+id = "q6_upper"
+quantity = "decycling(Q_n)"
+parameters = { n = 6 }
+kind = "upper"
+value = "28"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/upper_bounds/1/claim", n = "/upper_bounds/1/n" }
+novelty = "none"
+previous_best = "= 28"
+previous_best_source = "Beineke-Vandell exact value, Table 2.1 of Y. Zou, PhD thesis, MUN 2006 (opened 2026-12-21)"
+
+[[claim]]
+id = "q7_upper"
+quantity = "decycling(Q_n)"
+parameters = { n = 7 }
+kind = "upper"
+value = "56"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/upper_bounds/2/claim", n = "/upper_bounds/2/n" }
+novelty = "none"
+previous_best = "= 56"
+previous_best_source = "Beineke-Vandell exact value, Table 2.1 of Y. Zou, PhD thesis, MUN 2006 (opened 2026-12-21)"
+
+[[claim]]
+id = "q8_upper"
+quantity = "decycling(Q_n)"
+parameters = { n = 8 }
+kind = "upper"
+value = "112"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/upper_bounds/3/claim", n = "/upper_bounds/3/n" }
+novelty = "none"
+previous_best = "= 112"
+previous_best_source = "Beineke-Vandell exact value, Table 2.1 of Y. Zou, PhD thesis, MUN 2006 (opened 2026-12-21)"
+
+[[claim]]
+id = "q9_upper"
+quantity = "decycling(Q_n)"
+parameters = { n = 9 }
+kind = "upper"
+value = "236"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/upper_bounds/4/claim", n = "/upper_bounds/4/n" }
+novelty = "none"
+previous_best = "<= 236"
+previous_best_source = "D. A. Pike, Graphs Combin. 19 (2003), as tabulated in Table 2.2 of Y. Zou, PhD thesis, MUN 2006 (opened 2026-12-21)"
+
+[[claim]]
+id = "q10_upper"
+quantity = "decycling(Q_n)"
+parameters = { n = 10 }
+kind = "upper"
+value = "472"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/upper_bounds/5/claim", n = "/upper_bounds/5/n" }
+novelty = "none"
+previous_best = "<= 472"
+previous_best_source = "D. A. Pike, Graphs Combin. 19 (2003), as tabulated in Table 2.2 of Y. Zou, PhD thesis, MUN 2006 (opened 2026-12-21)"
+
+[[claim]]
+id = "q11_upper"
+quantity = "decycling(Q_n)"
+parameters = { n = 11 }
+kind = "upper"
+value = "952"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/upper_bounds/6/claim", n = "/upper_bounds/6/n" }
+novelty = "none"
+previous_best = "<= 952"
+previous_best_source = "D. A. Pike, Graphs Combin. 19 (2003), as tabulated in Table 2.2 of Y. Zou, PhD thesis, MUN 2006 (opened 2026-12-21)"
+
+[[claim]]
+id = "q12_upper"
+quantity = "decycling(Q_n)"
+parameters = { n = 12 }
+kind = "upper"
+value = "1920"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/upper_bounds/7/claim", n = "/upper_bounds/7/n" }
+novelty = "none"
+previous_best = "<= 1904"
+previous_best_source = "D. A. Pike, Graphs Combin. 19 (2003), as tabulated in Table 2.2 of Y. Zou, PhD thesis, MUN 2006 (opened 2026-12-21)"
+
+[[claim]]
+id = "q13_upper"
+quantity = "decycling(Q_n)"
+parameters = { n = 13 }
+kind = "upper"
+value = "3840"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/upper_bounds/8/claim", n = "/upper_bounds/8/n" }
+novelty = "none"
+previous_best = "<= 3840"
+previous_best_source = "D. A. Pike, Graphs Combin. 19 (2003), as tabulated in Table 2.2 of Y. Zou, PhD thesis, MUN 2006 (opened 2026-12-21)"

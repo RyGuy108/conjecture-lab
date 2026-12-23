@@ -1,4 +1,4 @@
-# Result: Sorting networks: new depth or size records for 18 to 40 channels
+# Result: Sorting networks: depth and size for 18 to 40 channels
 
 Status, claim, checks, and review live in `status.toml` at the repo root, not here.
 

@@ -40,6 +40,7 @@ are checked in exact rational arithmetic.
   - K. P. O'Keeffe, "Below 3/4: the critical connectivity of Kuramoto networks is at most 0.717", arXiv:2611.40684 (2026). No explicit small graphs.
   - E. A. Canale, "From weighted to unweighted graphs in synchronizing graph theory", arXiv:2209.06362 (2022), abstract page only; the 11/16 eight-cluster state is known to us via O'Keeffe's description.
   - A. Townsend, M. Stillman, S. H. Strogatz, "Dense networks that do not synchronize and sparse ones that do", arXiv:1906.10627 (Chaos 30, 083142, 2020), abstract: mu_c >= 0.6828 via circulants.
+  - Y. Yoneda, T. Tatsukawa, J. Teramae, arXiv:2104.05954 (found in the review of 2026-12-22): Theorem 1 gives the orders and ratios recorded here.
   - M. Kassabov, S. H. Strogatz, A. Townsend, arXiv:2105.11406 (Chaos 31, 073135, 2021): only as cited by O'Keeffe and the search result.
   - ssiddhantsood/kuramoto-11-16-witness: README.md, records/README.md, records/n80002/README.md, KURAMOTO_SYSTEM_CONTRACT.md (raw files).
 - **What is known:** mu_c in [0.6929077..., 0.717] (O'Keeffe; late-2026 hexagonmath.org preprints `2612.00700v1` / `2612.00800v1` claim Lean-verified upper bounds 0.702 and 0.699). Finite witnesses with mu > 11/16: first N = 460,800, current public record N = 80,002 with mu = 55018/80001 (record repo; six clique fibers, transcendental phases certified by interval arithmetic). No smaller witness above 11/16 found in the sources above.

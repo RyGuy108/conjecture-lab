@@ -1,0 +1,78 @@
+# What this problem establishes; format in README.md. Lower bounds only. Not claimed here: that
+# A(23,8,7), A(24,8,8) and A(26,8,6) are exact (no script checks an upper bound), and the searches
+# that found no code above the table (verify.py does not repeat them).
+
+[[claim]]
+id = "a23_8_7_lower"
+quantity = "A(n,d,w)"
+parameters = { n = 23, d = 8, w = 7 }
+kind = "lower"
+value = "253"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/codes/0/claim", n = "/codes/0/n", d = "/codes/0/d", w = "/codes/0/w" }
+novelty = "none"
+previous_best = "= 253"
+previous_best_source = "Brouwer's table of constant-weight codes, fetch-tool copy retrieved 2026-12-20, as given in STATEMENT.md (opened 2026-12-21)"
+
+[[claim]]
+id = "a24_8_8_lower"
+quantity = "A(n,d,w)"
+parameters = { n = 24, d = 8, w = 8 }
+kind = "lower"
+value = "759"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/codes/1/claim", n = "/codes/1/n", d = "/codes/1/d", w = "/codes/1/w" }
+novelty = "none"
+previous_best = "= 759"
+previous_best_source = "Brouwer's table of constant-weight codes, fetch-tool copy retrieved 2026-12-20, as given in STATEMENT.md (opened 2026-12-21)"
+
+[[claim]]
+id = "a26_8_6_lower"
+quantity = "A(n,d,w)"
+parameters = { n = 26, d = 8, w = 6 }
+kind = "lower"
+value = "130"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/codes/2/claim", n = "/codes/2/n", d = "/codes/2/d", w = "/codes/2/w" }
+novelty = "none"
+previous_best = "= 130"
+previous_best_source = "Brouwer's table of constant-weight codes, fetch-tool copy retrieved 2026-12-20, as given in STATEMENT.md (opened 2026-12-21)"
+
+[[claim]]
+id = "a27_8_6_lower"
+quantity = "A(n,d,w)"
+parameters = { n = 27, d = 8, w = 6 }
+kind = "lower"
+value = "130"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/codes/3/claim", n = "/codes/3/n", d = "/codes/3/d", w = "/codes/3/w" }
+novelty = "none"
+previous_best = ">= 130"
+previous_best_source = "Brouwer's table of constant-weight codes, fetch-tool copy retrieved 2026-12-20, as given in STATEMENT.md (opened 2026-12-21)"
+
+[[claim]]
+id = "a28_8_7_lower"
+quantity = "A(n,d,w)"
+parameters = { n = 28, d = 8, w = 7 }
+kind = "lower"
+value = "273"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/codes/4/claim", n = "/codes/4/n", d = "/codes/4/d", w = "/codes/4/w" }
+novelty = "none"
+previous_best = ">= 321"
+previous_best_source = "Brouwer's table of constant-weight codes, fetch-tool copy retrieved 2026-12-20, as given in STATEMENT.md (opened 2026-12-21)"

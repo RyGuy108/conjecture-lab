@@ -207,6 +207,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"FAIL: {err}", file=sys.stderr)
             return 1
         print(f"ok: 6-regular graph of girth {G['g']} on {G['n']} vertices, so n(6,{G['g']}) <= {G['n']}")
+    for G in graphs:
+        print(f"CLAIM: n({G['k']},{G['g']}) <= {G['n']}")
     return 0
 
 

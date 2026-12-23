@@ -1,0 +1,32 @@
+# What this problem establishes; format in README.md. Nothing is claimed new. The heuristic and
+# exchange searches that found no larger set, and any upper bound on b(n), are not claims.
+
+[[claim]]
+id = "b28_lower"
+quantity = "b(n)"
+parameters = { n = 28 }
+kind = "lower"
+value = "59"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/1/claim_size", n = "/witnesses/1/n" }
+novelty = "none"
+previous_best = ">= 59"
+previous_best_source = "S. Park, Zenodo record 23868353 (v2, 1 Nov 2026), as recorded in the STATEMENT.md literature recheck of 2026-12-19"
+
+[[claim]]
+id = "b26_lower"
+quantity = "b(n)"
+parameters = { n = 26 }
+kind = "lower"
+value = "54"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/0/claim_size", n = "/witnesses/0/n" }
+novelty = "none"
+previous_best = ">= 54"
+previous_best_source = "STATEMENT.md table (arXiv:2609.25133 Table 1, OEIS A280537 comment, 2016 contest values and monotonicity from n = 23), read 2026-12-12"

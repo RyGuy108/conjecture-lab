@@ -194,6 +194,13 @@ def test_a_script_without_a_proof_check_is_no_exhaustive_search(repo: Path) -> N
     assert "pins CNF or proof hashes, so its method is 'lrat'" in "\n".join(claims.check_problem(repo, problem))
 
 
+def test_what_a_claim_rests_on_is_part_of_what_a_receipt_covers() -> None:
+    bare, cited = (
+        claims.parse(table("claim", entry(rests_on=r)).encode())[0] for r in (None, "Smith 1990, Theorem 2 (cited)")
+    )
+    assert bare.rests_on == "" and cited.rests_on.startswith("Smith") and bare.sha256() != cited.sha256()
+
+
 def test_the_statement_is_built_from_the_fields() -> None:
     def says(**changes: object) -> str:
         return claims.parse(table("claim", entry(**changes)).encode())[0].in_words()
@@ -328,6 +335,28 @@ print(f"CLAIM: C >= {c}")
     problem = make(repo, rounded, verify=script)
     (problem.path / "result.json").write_text(json.dumps({"c": "17677/10000"}))
     assert records.check_problem(repo, problem) == [] and run(repo, problem) == []
+
+
+def test_a_fraction_kept_as_two_integers_is_read_and_moved(repo: Path) -> None:
+    script = """\
+import json, sys
+from fractions import Fraction
+from pathlib import Path
+path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("result.json")
+c = Fraction(*json.loads(path.read_text())["c"])
+if c > Fraction(9, 8):
+    sys.exit(1)
+print(f"CLAIM: beta >= {c}")
+"""
+    claim = entry(quantity="beta", parameters=None, value="9/8", bind={"value": "/c"}, previous_best="")
+    problem = make(repo, claim, verify=script)
+    (problem.path / "result.json").write_text('{"c": [9, 8]}')
+    assert records.check_problem(repo, problem) == [] and run(repo, problem) == []
+    (problem.path / "verify.py").write_text(script.replace("> Fraction(9, 8)", "> 5"))
+    assert "accepts result.json with [10, 8] at /c" in run(repo, problem)[0]
+    for wrong in ("[8, 8]", "[9.0, 8]", "[9, 8, 1]", "[9, 0]", "[true, 8]"):
+        (problem.path / "result.json").write_text(f'{{"c": {wrong}}}')
+        assert "says value = '9/8'" in "\n".join(claims.check_problem(repo, problem))
 
 
 @pytest.mark.parametrize("method", ["exhaustive", "lrat", "witness"])

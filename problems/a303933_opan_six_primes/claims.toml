@@ -1,0 +1,105 @@
+# What this problem establishes; format in README.md. a(6) is not settled. The two claims marked
+# off-ci come from C runs (opan2, pisweep) that verify.py does not repeat: it checks their sums and
+# some prime counts only. Not claimed: the counts per exponent of 3 and the counts with capped
+# exponents above E = 1, which come from the same runs.
+
+[[claim]]
+id = "a3"
+quantity = "A303933(n)"
+parameters = { n = 3 }
+kind = "exact"
+value = "8"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/uncapped/3/count" }
+rests_on = "the stop rule for exponent loops, proved in RESULT.md"
+novelty = "none"
+previous_best = "= 8"
+previous_best_source = "OEIS A303933 (opened 2026-12-21)"
+
+[[claim]]
+id = "a4"
+quantity = "A303933(n)"
+parameters = { n = 4 }
+kind = "exact"
+value = "576"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/uncapped/4/count" }
+rests_on = "the stop rule for exponent loops, proved in RESULT.md"
+novelty = "none"
+previous_best = "= 576"
+previous_best_source = "OEIS A303933 (opened 2026-12-21)"
+
+[[claim]]
+id = "squarefree6"
+quantity = "number of odd squarefree primitive abundant numbers with 6 prime factors"
+kind = "exact"
+value = "14172"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/squarefree/6" }
+novelty = "none"
+previous_best = "= 14172"
+previous_best_source = "Amato, Hasler, Melfi, Parton, J. Number Theory 201 (2019), arXiv:1802.07178, Table 1 (opened 2026-12-21)"
+
+[[claim]]
+id = "v3_ge10_witnesses"
+quantity = "number of odd primitive abundant N with 6 distinct primes and 3 to the power at least 10"
+kind = "lower"
+value = "7181"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/explicit_v3_witnesses/count" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published count for this class"
+
+[[claim]]
+id = "v3_51_exists"
+kind = "existence"
+statement = "there is an odd primitive abundant N with 6 distinct primes and 3^51 exactly dividing N"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published value"
+
+[[claim]]
+id = "a5"
+quantity = "A303933(5)"
+kind = "exact"
+value = "3913172"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/uncapped/5/count" }
+rests_on = "the stop rule for exponent loops, proved in RESULT.md"
+novelty = "none"
+previous_best = "= 3913172"
+previous_best_source = "OEIS A303933 (opened 2026-12-21)"
+
+[[claim]]
+id = "a6_lower"
+quantity = "A303933(6)"
+kind = "lower"
+value = "59580612918660"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/a6_lower_bound" }
+rests_on = "the C runs listed in RESULT.md; the runs for e = 1..9 were repeated by account D on 2026-12-22, and every interval was recounted with primecount"
+novelty = "none"
+previous_best = "> 50000000000000"
+previous_best_source = "Diciunas, conference abstract, 2017 (STATEMENT.md); the slides were not obtained"

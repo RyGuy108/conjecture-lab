@@ -1,4 +1,4 @@
-# Result: Small hypergraph Ramsey numbers: new lower bounds
+# Result: Small hypergraph Ramsey numbers: lower bounds
 
 Status, claim, checks, and review live in `status.toml` at the repo root, not here.
 

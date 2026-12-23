@@ -122,6 +122,8 @@ def main(argv: list[str] | None = None) -> int:
         if err:
             return fail(f"entry {i}: {err}")
         print(f"verify.py: OK: {e['claim']} (induced forest of {len(e['forest'])} vertices)")
+    for e in data["upper_bounds"]:
+        print(f"CLAIM: decycling(Q_{e['n']}) <= {(1 << e['n']) - len(e['forest'])}")
     return 0
 
 

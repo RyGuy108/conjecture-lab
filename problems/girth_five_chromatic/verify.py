@@ -148,6 +148,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(f"OK   n_{w['g']}(5) <= {w['order']}: X^({w['p']},{w['q']}) has girth >= {w['g']}, "
                   f"degree {w['degree']}, and (p+1)^2 = {(w['p'] + 1) ** 2} > 36p = {36 * w['p']}")
+    if ok:
+        for w in ws:
+            print(f"CLAIM: n_{w['g']}({w['k']}) <= {w['order']}")
     return 0 if ok else 1
 
 

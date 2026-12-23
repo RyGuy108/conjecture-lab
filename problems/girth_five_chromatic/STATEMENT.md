@@ -56,9 +56,9 @@ what this repo can formalize.
   show the chromatic number of these graphs is large (recalled from the literature, not re-read
   here), so the bounds below are a numerical evaluation of known theory, not a new method.
 - **Verdict:** partly settled: n_6(5) and n_7(5) are open, with lower bounds only. This problem
-  records the first explicit numeric upper bounds that we found, as a direct consequence of
-  LPS and Hoffman applied to the smallest suitable (p, q). It is not a new technique, only the
-  first time (as far as checked) that the numbers were worked out for these cells.
+  works out explicit numbers as a direct consequence of LPS and Hoffman applied to the smallest
+  suitable (p, q). It is not a new technique, and they are not the first numeric bounds (see the
+  verdict of 2026-12-23 below).
 
 ### Recheck by account D, 2026-12-23
 

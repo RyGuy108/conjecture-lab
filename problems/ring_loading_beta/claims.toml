@@ -1,0 +1,16 @@
+# What this problem establishes; format in README.md. Not claimed: that the instance is Maks23's,
+# or that no instance exceeds 9/8 (the searches are not repeated by any script).
+
+[[claim]]
+id = "beta_lower"
+quantity = "beta"
+kind = "lower"
+value = "9/8"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/alpha" }
+novelty = "none"
+previous_best = ">= 9/8"
+previous_best_source = "Maks23, AlphaEvolve problem repository issue #12, 8 Oct 2026 (stored copy read 2026-12-12)"

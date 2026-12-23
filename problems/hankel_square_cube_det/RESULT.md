@@ -101,8 +101,8 @@ helper shares the lemma with verify.py but not code, and verify.py's recorded ra
 ## Research value
 
 Honest assessment: this is a modest, solid computational contribution, not a publishable result on
-its own. New: a certified (verify.py) range 21 < n <= 10^4 for squares (25 times the published
-b-file range) and the first checkable range 176 < n <= 10^4 for cubes, with exact zero sets and an
+its own. It adds a range checked by verify.py, 21 < n <= 10^4 for squares (25 times the published
+b-file range) and 176 < n <= 10^4 for cubes (a larger one is asserted elsewhere without data), with exact zero sets and an
 O(N^2) method whose correctness lemma is proved above; plus unverified BM evidence to 2*10^5. The
 random-Hankel statistics are a clean new heuristic for why Sun's conjectures should hold and show
 that no single-prime or single-2-adic-level argument can work. What would be publishable is a proof

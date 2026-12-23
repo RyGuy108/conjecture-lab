@@ -1,0 +1,17 @@
+# What this problem establishes; format in README.md. Nothing is claimed new. No lower bound is
+# claimed. The preprint's partition counts and the 2x2 calibration are not checked by verify.py.
+
+[[claim]]
+id = "pc_site_square_upper"
+quantity = "p_c(site, Z^2)"
+kind = "upper"
+value = "32307/50000"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/bound", statement = "/claim" }
+rests_on = "Kesten 1980, p_c(site, LG) = 1/2 (cited), and the step from the coupling to percolation, argued at the top of verify.py"
+novelty = "none"
+previous_best = "<= 6198/10000"
+previous_best_source = "dsnsgithub/percolation-lean (unreviewed, Lean-checked claim; read 2026-12-17 through a fetch summary, STATEMENT.md). Best peer-reviewed: <= 0.666894, Wierman and Oberly 2024, abstract only (read 2026-12-13)"

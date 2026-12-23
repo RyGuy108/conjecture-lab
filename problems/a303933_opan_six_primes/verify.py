@@ -530,6 +530,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"verify.py: FAIL: malformed record ({exc!r})", file=sys.stderr)
         return 1
     print("verify.py: all checks passed")
+    for k in ("3", "4"):
+        print(f"CLAIM: A303933({k}) = {r['uncapped'][k]['count']}")
+    print(f"CLAIM: number of odd squarefree primitive abundant numbers with 6 prime factors = {r['squarefree']['6']}")
+    wit = r["explicit_v3_witnesses"]
+    print(f"CLAIM: number of odd primitive abundant N with 6 distinct primes and 3 to the power at least 10 >= {wit['count']}")
+    print(f"CLAIM: there is an odd primitive abundant N with 6 distinct primes and 3^{wit['max_v3']} exactly dividing N")
     return 0
 
 
