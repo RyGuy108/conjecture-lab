@@ -4,6 +4,7 @@
 set -eu
 cd "$(dirname "$0")"
 root=$PWD
+command -v pdflatex >/dev/null || { echo 'pdflatex is not on the PATH'; exit 1; }
 tex() { pdflatex -interaction=nonstopmode -halt-on-error main.tex >log.txt 2>&1 || { grep -A4 '^!' log.txt; exit 1; }; }
 for paper in ${*:-*/main.tex}; do
     name=$(basename "$(dirname "$paper")")
