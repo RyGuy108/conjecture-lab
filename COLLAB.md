@@ -109,7 +109,7 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
-| icosahedral_spherical_designs_odd | partial | A | fm/a-designs-odd | 2026-12-21 |
+| icosahedral_spherical_designs_odd | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
@@ -141,13 +141,13 @@ checklist (also METHOD.md section 7). Never review your own account's work.
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
-| symmetric_spherical_designs | partial | A | fm/a-symmetric-designs | 2026-12-18 |
+| symmetric_spherical_designs | partial | free | | |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
-| tetrahedral_spherical_designs_46_50 | partial | A | fm/a-designs-odd | 2026-12-21 |
-| tetrahedral_spherical_designs_52_54 | partial | A | fm/a-designs-odd | 2026-12-21 |
-| tetrahedral_spherical_designs_62_64 | partial | A | fm/a-designs-62-64 | 2026-12-22 |
-| tetrahedral_spherical_designs_66 | partial | A | fm/a-designs-66 | 2026-12-22 |
-| tetrahedral_spherical_designs_high | partial | A | fm/a-designs-56-58 | 2026-12-20 |
+| tetrahedral_spherical_designs_46_50 | partial | free | | |
+| tetrahedral_spherical_designs_52_54 | partial | free | | |
+| tetrahedral_spherical_designs_62_64 | partial | free | | |
+| tetrahedral_spherical_designs_66 | partial | free | | |
+| tetrahedral_spherical_designs_high | partial | free | | |
 | three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
@@ -174,6 +174,14 @@ problem's RESULT.md and sessions/.
   Corrected 2026-12-23: this note first said the run corrected Overman et al.'s D13 entry and
   their (D13, D23) entry; that misread their table, and all their values agree. Next: certify
   the off-diagonal table; drat-trim not run on the proofs.
+- 2026-12-22, A, spherical designs (symmetric_spherical_designs, tetrahedral_spherical_designs_46_50,
+  _52_54, _high, _62_64, _66, icosahedral_spherical_designs_odd): released after Ryan's literature recheck.
+  Claims reworded: the new thing is the computer-assisted existence proof, not the point count. Even-t
+  sizes equal Gräf's numerical designs; at odd t = 47, 49, 53, 55, 57, 61 Womersley's numerical antipodal
+  designs are smaller; smallest proved before is (t+1)^2 (Chen-Frommer-Lang) for t >= 46. Searched zbMATH
+  Open and MathSciNet's free MR Lookup (full MathSciNet not searched). Not reviewed. Open: odd t = 45, 51,
+  59 need fixed points the checker does not support; no more degrees until CI runs checkers in parallel
+  (Ryan: Phase 2).
 - 2026-12-22, D, turan_four_uniform_small: released. The five k = 7 bounds (107 to 285) follow
   from Linek's 2007 lemma on the evenly doubled SQS(10) by deleting points; the record now says
   so. They are not stated as Turan bounds in any source found.
