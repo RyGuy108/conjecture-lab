@@ -1,0 +1,390 @@
+\section{Shortest superstrings for \texorpdfstring{$k$}{k}-subsets}\label{sec:superstrings}
+
+\subsection{Background}
+Lipski~\cite{lipski1978} studied strings that contain every subset of a finite set as a block of
+consecutive symbols, in any order. The uniform version below is a variant of the shortest
+superstring problem in which each target is a set rather than a word~\cite{wir2026}.
+
+\begin{definition}
+Let $[n] = \{0,\dots,n-1\}$ and $1 \le k \le n$. A string $s_1 \cdots s_L$ over $[n]$ is a
+\emph{$P^n_k$-cover} if for every $k$-subset $A$ of $[n]$ there is a position $p$ with
+$\{s_p,\dots,s_{p+k-1}\} = A$. Let $m(n,k)$ be the least length of a $P^n_k$-cover.
+\end{definition}
+
+A cover of length $L$ has $L-k+1$ windows of $k$ consecutive symbols, and each covers at most one
+$k$-subset. So $m(n,k) \ge \binom{n}{k} + k - 1$, the first bound of
+Lipski~\cite[p.~254]{lipski1978}, as cited in~\cite{wir2026}. Equality is tied to universal cycles.
+A \emph{universal cycle} for the $k$-subsets of $[n]$ is a cyclic sequence of length $\binom{n}{k}$
+whose $\binom{n}{k}$ cyclic windows are exactly the $k$-subsets, each once. Cutting it open and
+appending its first $k-1$ symbols gives a cover of length $\binom nk + k - 1$.
+
+Universal cycles were introduced by Chung, Diaconis and Graham~\cite{chung1992}. Each symbol lies in
+$\binom{n-1}{k-1}$ of the $k$-subsets and in exactly $k$ cyclic windows per occurrence, so a
+universal cycle can exist only if $k$ divides $\binom{n-1}{k-1}$, equivalently $n$ divides
+$\binom nk$. Chung, Diaconis and Graham conjectured in 1989 that this condition is sufficient for
+all large $n$~\cite{glock2020euler}. Jackson proved it for $k=3$: a universal cycle
+exists for all $n\ge 8$ not divisible by $3$~\cite[Thm.~2.3]{jackson1993}. The same paper gives one for $k=4$ and all odd
+$n\ge 9$~\cite[Thm.~2.6]{jackson1993}. Hurlbert~\cite[Thm.~4]{hurlbert1994} treats $k\in\{3,4,6\}$ with $\gcd(n,k)=1$ and
+$n\ge n_0(k)$, where $n_0=8$, $9$ and $17$ for $k=3$, $4$ and $6$~\cite[Lemma~8]{hurlbert1994}. Rudoy~\cite{rudoy2013} gave sum and product constructions and showed
+that universal cycles for the $4$-subsets of $[18]$ and $[26]$ would give them for all
+$n \ge 18$ with $n \equiv 2 \pmod 8$. For $k=n-2\ge 2$ there is no universal cycle~\cite{stevens2002} (as quoted
+in~\cite{debskilonc2016}). Other string representations of a $k$-subset, for which universal cycles exist for all
+$n$ and $k$, are studied in~\cite{campbell2026}; here a subset is always a set of $k$ consecutive symbols. Glock, Joos, K\"uhn and Osthus~\cite{glock2020euler} proved
+the conjecture for every fixed $k$ and all large $n$, as a consequence of a theorem on tight Euler
+tours in quasirandom hypergraphs. Their theorem applies to large $n$, and the sources we read
+give no explicit value of $n$ from which it applies.
+
+Weissenfels, Iurlano and Raidl~\cite{wir2026} reduce the search for short covers to the generalized
+traveling salesperson problem: the clusters are the $k$-subsets, the vertices of a cluster are its
+$k!$ orderings, and an edge weight counts the symbols that must be appended to pass from one
+ordering to the next. They ran the GLNS metaheuristic on these instances (up to $48$ hours for
+$(13,5)$) and proved the lower bound $\beta(n,k)$ below. Their Table~1 gives upper bounds for $8 \le n \le 13$. Fifteen of them are
+above $\beta$; for four of these fifteen pairs, $(9,4)$, $(11,4)$, $(13,3)$ and $(13,4)$, the table marks $\beta$ as attained,
+and the other eleven are open there. Weissenfels's thesis~\cite{weissenfels2026thesis}
+confirms $m(8,3) = 58$, settles $m(8,5) = 60$ and $m(8,6) = 37$ by exhaustive search
+\cite[Table~4]{weissenfels2026thesis}, and gives improved upper bounds by beam search, with
+explicit strings \cite[Table~7, App.~C]{weissenfels2026thesis}.
+
+\subsection{The lower bound \texorpdfstring{$\beta$}{beta}}\label{sec:ss-lower}
+Write $C = \binom nk$. Weissenfels, Iurlano and Raidl prove
+\begin{equation}\label{eq:beta}
+m(n,k) \ \ge\ \beta(n,k) = k + (n-k)\left\lceil \frac{C}{n} \right\rceil
+ + \sum_{i=1}^{k} \left\lceil \frac{C}{n} - \frac{i}{k} \right\rceil
+\end{equation}
+\cite[Prop.~1]{wir2026}. Their proof refines a counting argument of Lipski. We give a short proof
+by counting window incidences of each symbol.
+
+\begin{proof}[Proof of \eqref{eq:beta}]
+Let $s = s_1 \cdots s_L$ be a shortest cover. If $s_1,\dots,s_k$ are not distinct, the first window
+covers no subset and $s_1$ lies in no other window, so deleting $s_1$ gives a shorter cover. Hence
+the symbols $a_i = s_i$, $i = 1,\dots,k$, are distinct. Fix a symbol $x$. It lies in
+$\binom{n-1}{k-1} = kC/n$ of the $k$-subsets. Each of these needs a window whose set it is,
+different subsets need different windows, and each such window contains an occurrence of $x$. An
+occurrence at position $p$ lies in at most $\min(p,k)$ windows. If $x$ is not among
+$a_1,\dots,a_k$, its $o_x$ occurrences lie in at most $k o_x$ windows, so $o_x \ge \lceil C/n
+\rceil$. If $x = a_i$, its occurrence at position $i$ lies in at most $i$ windows and every other
+occurrence in at most $k$, so $i + k(o_x - 1) \ge kC/n$, that is
+$o_x \ge 1 + \lceil C/n - i/k \rceil$. Summing $o_x$ over all $n$ symbols gives $L \ge \beta(n,k)$.
+\end{proof}
+
+When $n \mid C$, the terms with $i < k$ equal $C/n$ and the term with $i = k$ equals $C/n - 1$, so
+$\beta(n,k) = C + k - 1$. Then a universal cycle gives a cover of length $\beta$ and is optimal.
+When $n \nmid C$ there is no universal cycle, and $\beta(n,k) > C + k - 1$~\cite[Prop.~2]{wir2026}. The bound is not always attained:
+$m(5,3) = 13 > \beta(5,3) = 12$ (checked by brute force; here $n\mid C$ but $k=n-2$), and $m(8,6) = 37 > \beta(8,6) = 34$
+\cite[Table~4]{weissenfels2026thesis}.
+
+\subsection{Previous bounds}
+Table~\ref{tab:ss-history} lists, for the eleven pairs treated here, the lower bound, the upper
+bound of~\cite{wir2026}, the upper bound of~\cite{weissenfels2026thesis}, and ours.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{ccccc}
+\hline
+$(n,k)$ & lower bound $\beta(n,k)$ & GLNS~\cite[Table~1]{wir2026} & beam
+search~\cite[Table~7]{weissenfels2026thesis} & here \\
+\hline
+$(9,4)$ & $129$ & $136$ & $131$ & $129$ \\
+$(9,5)$ & $130$ & $144$ & $134$ & $130$ \\
+$(10,4)$ & $213$ & $229$ & $217$ & $213$ \\
+$(10,6)$ & $215$ & $256$ & $225$ & $215$ \\
+$(11,4)$ & $333$ & $359$ & $342$ & $333$ \\
+$(11,5)$ & $466$ & $535$ & $484$ & $466$ \\
+$(12,5)$ & $796$ & $930$ & $821$ & $796$ \\
+$(13,3)$ & $288$ & $296$ & $295$ & $288$ \\
+$(13,4)$ & $718$ & $790$ & $733$ & $718$ \\
+$(13,5)$ & $1291$ & $1498$ & $1336$ & $1291$ \\
+\hline
+$(12,4)$ & $504$ & $549$ & $509$ & $507$ \\
+\hline
+\end{tabular}
+\caption{Bounds on $m(n,k)$. In the first ten rows $n \mid \binom nk$ and
+$\beta = \binom nk + k - 1$. For $(13,3)$, $(9,4)$, $(11,4)$ and $(13,4)$ the value was known by Jackson's theorems, and
+\cite{wir2026} marks it so, citing~\cite{lonc1983}, which we have not read (exact values as reported
+in~\cite[p.~11]{wir2026}; see Remark~\ref{rem:ucycles-prior}).}\label{tab:ss-history}
+\end{table}
+
+\subsection{Explicit universal cycles}
+
+\begin{theorem}\label{thm:ucycles}
+For each pair
+\[
+(n,k) \in \{(9,4), (9,5), (10,4), (10,6), (11,4), (11,5), (12,5), (13,3), (13,4), (13,5)\}
+\]
+there is an explicit universal cycle for the $k$-subsets of $[n]$, given in Table~\ref{tab:ucycles}. Hence
+$m(n,k) = \binom{n}{k} + k - 1$ for these pairs; the values are $129$, $130$, $213$, $215$, $333$,
+$466$, $796$, $288$, $718$ and $1291$.
+\end{theorem}
+
+All the cycles have a cyclic symmetry, which makes them short to write down and reduces their
+check to a small number of windows. Let $g$ be a permutation of $[n]$ of order $t$. It acts on
+$k$-subsets by $A \mapsto g(A)$, and it acts \emph{freely} if every orbit has exactly $t$ elements.
+For a word $B = b_0 \cdots b_{m-1}$ over $[n]$ write $g(B) = g(b_0) \cdots g(b_{m-1})$, and let
+$c(B,g)$ be the cyclic sequence $B\, g(B)\, g^2(B) \cdots g^{t-1}(B)$ of length $tm$.
+
+\begin{lemma}\label{lem:block}
+Let $g$ act freely on the $k$-subsets of $[n]$ with order $t$, let $m = \binom nk / t$, and let $B$
+be a word of length $m$. Let $W_p$ be the set of the $k$ symbols of $c(B,g)$ starting at position
+$p$, indices modulo $tm$. Then $c(B,g)$ is a universal cycle if and only if $W_0,\dots,W_{m-1}$ are
+$k$-subsets lying in $m$ different orbits of $g$.
+\end{lemma}
+
+\begin{proof}
+Write $c = c(B,g) = c_0 c_1 \cdots c_{tm-1}$. By construction $c_{q+m} = g(c_q)$ for $q < (t-1)m$,
+and for $q \ge (t-1)m$ this holds modulo $tm$ because $g^t$ is the identity. Hence
+$W_{p+jm} = g^j(W_p)$ for all $p$ and $j$. Suppose $W_0,\dots,W_{m-1}$ are $k$-subsets in different
+orbits. For each $p < m$ the sets $g^j(W_p)$, $0 \le j < t$, are distinct, since the action is
+free, and sets coming from different $p$ lie in different orbits. So the $tm = \binom nk$ cyclic
+windows are distinct $k$-subsets, that is, all of them, each once. Conversely, if $c$ is a
+universal cycle and $W_q = g^j(W_p)$ with $p, q < m$, then $W_q = W_{p+jm}$, so $q \equiv p + jm
+\pmod{tm}$, which forces $j = 0$ and $q = p$.
+\end{proof}
+
+The lemma turns a condition on $\binom nk$ windows into one on $m = \binom nk / t$ windows, and it
+is also what made the search fast (Section~\ref{sec:ss-found}). The permutations in
+Table~\ref{tab:ucycles} act freely, for the following reasons. If $g$ is an $n$-cycle and $g^j \ne 1$,
+the cycles of $g^j$ all have the same length $e > 1$ with $e \mid n$, and a $k$-subset fixed by
+$g^j$ is a union of such cycles, so $e \mid k$; this is impossible when $\gcd(n,k) = 1$, which
+covers $(9,4)$, $(9,5)$, $(11,4)$, $(11,5)$, $(12,5)$ and the three pairs with $n = 13$. For
+$(10,4)$ and $(10,6)$, $g$ is a $7$-cycle fixing $7,8,9$, and every nontrivial power of $g$ is again
+a $7$-cycle, so a fixed $k$-subset contains all of $\{0,\dots,6\}$ or none of it; neither is
+possible for $k \in \{4,6\}$. For $(8,5)$, $g = (0\,1)(2\,3)(4\,5)(6\,7)$ has no fixed points, a
+fixed subset is a union of $2$-cycles and has even size, and $k = 5$ is odd. In each case the
+number of orbits is $\binom nk / t$, which is the block length in Table~\ref{tab:ucycles}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{llll}
+\hline
+$(n,k)$ & $g$ & block $B$ & $m(n,k)$ \\
+\hline
+$(9,4)$ & $(0\,1\,\cdots\,8)$ & \texttt{80524735106832} & $129$ \\
+$(9,5)$ & $(0\,1\,\cdots\,8)$ & \texttt{80526784316728} & $130$ \\
+$(10,4)$ & $(0\,1\,\cdots\,6)$ & \texttt{239718450129603174653184926758} & $213$ \\
+$(10,6)$ & $(0\,1\,\cdots\,6)$ & \texttt{239716450829765382196534207685} & $215$ \\
+$(11,4)$ & $(0\,1\,\cdots\,10)$ & \texttt{53920186a39081325479150a834701} & $333$ \\
+$(11,5)$ & $(0\,1\,\cdots\,10)$ & \texttt{53920186a92083157a29158023417826059a240895} & $466$ \\
+$(12,5)$ & $(0\,1\,\cdots\,11)$ & \texttt{ab14780a1372ba8461953ab786219480a675841630b} & $796$ \\
+ & & \texttt{8a596371054ba8102974a61} & \\
+$(13,3)$ & $(0\,1\,\cdots\,12)$ & \texttt{7a213a67905b31c29a3274} & $288$ \\
+$(13,4)$ & $(0\,1\,\cdots\,12)$ & \texttt{05bac0681a90bc528364a98510785a30c7a26c7b1a9752b} & $718$ \\
+ & & \texttt{095142b8} & \\
+$(13,5)$ & $(0\,1\,\cdots\,12)$ & \texttt{89426cb812035b9ac05621b7489a50b6c832a509612c389} & $1291$ \\
+ & & \texttt{b025c846a5bc24a58793c1b2a8340c6a39bc725a40b1264} & \\
+ & & \texttt{a0b81} & \\
+\hline
+$(8,5)$ & $(0\,1)(2\,3)(4\,5)(6\,7)$ & \texttt{7562047132654710634512037512} & $60$ \\
+\hline
+\end{tabular}
+\caption{Universal cycles $B\, g(B)\, g^2(B) \cdots g^{t-1}(B)$, where $t$ is the order of $g$ and
+$g(B)$ applies $g$ to each symbol of $B$. The letters \texttt{a}, \texttt{b}, \texttt{c} stand for
+$10, 11, 12$. A cycle $(0\,1\,\cdots\,r)$ fixes the symbols above $r$. Long blocks are broken across
+lines. The value $m(8,5) = 60$ in the last row is due to~\cite[Table~4]{weissenfels2026thesis}; the
+cycle is listed only as a further explicit example.}\label{tab:ucycles}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ucycles}]
+By Lemma~\ref{lem:block} it suffices to check, for each row of Table~\ref{tab:ucycles}, that the
+$|B|$ windows starting in $B$ (the last $k-1$ of them run into $g(B)$) are $k$-subsets in distinct
+$g$-orbits. This was checked by machine for every row, and also by checking all $\binom nk$
+cyclic windows directly. The lower bound $\binom nk + k - 1$ is the counting bound above.
+\end{proof}
+
+For $(9,4)$ the check is short enough to do by hand. Here $g(x) = x + 1 \bmod 9$, and the orbit of
+a $4$-subset $\{a_1 < a_2 < a_3 < a_4\}$ under rotation is determined by its cyclic gap sequence
+$(a_2 - a_1, a_3 - a_2, a_4 - a_3, a_1 + 9 - a_4)$ up to cyclic shift. A composition of $9$ into $4$
+positive parts has no nontrivial rotational symmetry, since its period would divide $4$ and give a
+sum divisible by $2$, so there are $\binom 83 / 4 = 14$ orbits. Table~\ref{tab:94} lists the $14$
+windows of $B = \texttt{80524735106832}$, read into $g(B) = \texttt{016}\cdots$ for the last three,
+with their gap sequences in least rotation. They are pairwise different, so by
+Lemma~\ref{lem:block} the cycle is universal.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{cccc|cccc}
+\hline
+$p$ & window & set & gaps & $p$ & window & set & gaps \\
+\hline
+$0$ & \texttt{8052} & $\{0,2,5,8\}$ & $(1,2,3,3)$ & $7$ & \texttt{5106} & $\{0,1,5,6\}$ & $(1,3,1,4)$ \\
+$1$ & \texttt{0524} & $\{0,2,4,5\}$ & $(1,4,2,2)$ & $8$ & \texttt{1068} & $\{0,1,6,8\}$ & $(1,1,5,2)$ \\
+$2$ & \texttt{5247} & $\{2,4,5,7\}$ & $(1,2,4,2)$ & $9$ & \texttt{0683} & $\{0,3,6,8\}$ & $(1,3,3,2)$ \\
+$3$ & \texttt{2473} & $\{2,3,4,7\}$ & $(1,1,3,4)$ & $10$ & \texttt{6832} & $\{2,3,6,8\}$ & $(1,3,2,3)$ \\
+$4$ & \texttt{4735} & $\{3,4,5,7\}$ & $(1,1,2,5)$ & $11$ & \texttt{8320} & $\{0,2,3,8\}$ & $(1,2,1,5)$ \\
+$5$ & \texttt{7351} & $\{1,3,5,7\}$ & $(2,2,2,3)$ & $12$ & \texttt{3201} & $\{0,1,2,3\}$ & $(1,1,1,6)$ \\
+$6$ & \texttt{3510} & $\{0,1,3,5\}$ & $(1,2,2,4)$ & $13$ & \texttt{2016} & $\{0,1,2,6\}$ & $(1,1,4,3)$ \\
+\hline
+\end{tabular}
+\caption{The $14$ windows of the $(9,4)$ block and their orbit invariants.}\label{tab:94}
+\end{table}
+
+\begin{remark}\label{rem:ucycles-prior}
+We do not claim priority for the existence of these cycles. For four of the ten pairs it is a theorem: $(13,3)$ by
+\cite[Thm.~2.3]{jackson1993}, and $(9,4)$, $(11,4)$ and $(13,4)$ by \cite[Thm.~2.6]{jackson1993}. The table of~\cite{wir2026}
+marks these four values as attained. A cycle for $(11,4)$ is printed in Lanius's thesis~\cite[p.~51]{lanius2012}; we typed it in
+and checked it. For $(9,4)$ and $(11,4)$ a universal cycle also follows from a construction of Curtis et
+al.~\cite{curtis2009}, as D\k{e}bski and Lonc describe it~\cite[p.~2326]{debskilonc2016}: it contains every $4$-subset with a cyclic gap
+greater than $1$ that occurs only once, and for these two pairs every $4$-subset has one.
+
+For the other six pairs we know only reports of computer constructions by Jackson. Hurlbert~\cite[p.~604]{hurlbert1994}
+lists cycles that Jackson had found by computer for $(8,5)$, $(9,5)$, $(10,4)$, $(10,6)$, $(10,7)$, $(11,6)$, $(11,7)$ and $(11,8)$,
+without printing them; this covers $(9,5)$, $(10,4)$ and $(10,6)$. D\k{e}bski and Lonc~\cite[p.~2324]{debskilonc2016} report unpublished
+constructions of Jackson for $k = 4$ with $n \equiv 2 \pmod 8$, $n \ge 10$, and for $k = 5$ with $n \ge 8$ not divisible by $5$; this covers
+$(10,4)$, $(9,5)$, $(11,5)$, $(12,5)$ and $(13,5)$. They say that Rudoy proved the case $k=4$ as well; Rudoy's theorem is
+conditional on two base cases and starts at $n=18$, so it does not give $(10,4)$. They call the conjecture of Chung, Diaconis and Graham
+open for $k\ge 7$, and for $k=6$ when $\gcd(n,6)>1$. This is a statement about large $n$, and they name no single pair.
+
+The $1983$ paper of Lonc, Traczyk and Truszczy\'nski~\cite{lonc1983} considers shortest strings of this kind. We have not read it.
+Weissenfels, Iurlano and Raidl~\cite[p.~11, Remark~3]{wir2026} report from it the exact values $m(n,3) = \binom n3 + 2$ when $3 \nmid n$
+and $m(n,4) = \binom n4 + 3$ for odd $n \ne 7$, which cover the same four pairs as Jackson's theorems. As reported there, the value for
+$k = 3$ comes with no range of $n$; it fails at $n = 5$, where $m(5,3) = 13$ (Section~\ref{sec:ss-lower}). D\k{e}bski and
+Lonc~\cite[p.~2325]{debskilonc2016} report from it only an asymptotic length, $\binom nk+O(n^{\lfloor k/2\rfloor})$ for fixed $k$.
+While we have not read it, we call none of these cycles or values new.
+
+What we add is narrower: explicit, machine-checked cycles. Except for $(11,4)$, we did not find explicit cycles
+for these pairs in the sources we read. The resulting values are below the upper bounds of
+\cite[Table~1]{wir2026} and below the beam-search bounds of
+\cite[Table~7]{weissenfels2026thesis}, which are $131$, $134$, $217$, $225$, $342$, $484$, $821$,
+$295$, $733$ and $1336$ in the order of Theorem~\ref{thm:ucycles}.
+\end{remark}
+
+\subsection{A cover of length 507 for \texorpdfstring{$(12,4)$}{(12,4)}}
+
+Since $12$ does not divide $\binom{12}4=495$, there is no universal cycle for $(12,4)$. The lower
+bound $\beta$ gives $m(12,4) \ge 504$. The best upper bound we found is
+$509$ \cite[Table~7]{weissenfels2026thesis}.
+
+\begin{theorem}\label{thm:cover507}
+$m(12,4) \le 507$.
+\end{theorem}
+
+\begin{proof}
+Table~\ref{tab:cover507} prints a string of $507$ symbols over $\{\texttt{0},\dots,\texttt{9},\texttt{a},\texttt{b}\}$. Its $504$
+windows of four consecutive symbols include each of the $495$ four-subsets; this is checked by machine.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{l}
+\hline
+\texttt{1239578063 b410694b78 1304795612 978352470b 94381b234a 689174b521} \\
+\texttt{7a5b892415 8a6723a894 63581ba549 2b345079a2 85b632806b 9a35269078} \\
+\texttt{3409a57469 2b065a3b45 618a0396b7 43917ba046 37a189451a 06857a3b17} \\
+\texttt{604b567290 14a7b854a2 8b01574802 9a56201796 804b28715b 6783a12508} \\
+\texttt{b965039b12 685913a067 3128a7915b 39826b7894 023619ba76 14ab23796a} \\
+\texttt{2401784239 08a26b4a93 7b89a51347 2ab087250b 348a703512 89534a1903} \\
+\texttt{7b50a48b9a 06245830b1 98361b4590 8146239a64 502a148b61 059ba01735} \\
+\texttt{6941b2a947 2b56a19257 34a0756130 259b7216ab 0128467a52 b30a583b67} \\
+\texttt{02a3684501 86724136ab 83270b1} \\
+\hline
+\end{tabular}
+\caption{A $P^{12}_4$-cover of length $507$, to be read row by row; the spaces only group the symbols in tens. The letters
+\texttt{a}, \texttt{b} stand for $10$, $11$.}\label{tab:cover507}
+\end{table}
+
+The string comes from the construction of Lemma~\ref{lem:block}, with a block one symbol longer than the number
+of orbits. Let $g = (0\,1\,\cdots\,10)$, fixing $11$, and
+\[
+B = \texttt{0b1239578063b410694b781304795612978352470b9438},
+\]
+a word of $46$ symbols. Let $c_0c_1\cdots c_{505}$ be the cyclic sequence $c(B,g)$ of length $T=11\cdot 46=506$. The string
+of Table~\ref{tab:cover507} is $c_2c_3\cdots c_{508}$, with indices modulo $506$. The permutation $g$ acts freely on the
+$4$-subsets: every nontrivial power of the $11$-cycle is an
+$11$-cycle, so a fixed $4$-subset would contain all of $\{0,\dots,10\}$. There are $495/11=45$ orbits. The next lemma
+shows that no shorter block can work for this $g$.
+
+\begin{lemma}\label{lem:lettercount}
+Let $g$ have order $t$, and let $c(B,g)$ cover every $k$-subset of $[n]$ by a cyclic window. Then
+every symbol occurs at least $r = \lceil \binom{n-1}{k-1} / k \rceil$ times in $c(B,g)$, and for each
+cycle $Z$ of $g$ the block $B$ contains at least $\lceil |Z| r / t \rceil$ symbols from $Z$.
+\end{lemma}
+
+\begin{proof}
+A symbol lies in $\binom{n-1}{k-1}$ subsets, each needing its own cyclic window, and each
+occurrence lies in at most $k$ cyclic windows. An occurrence in $B$ of a symbol of $Z$ gives $t$
+occurrences in $c(B,g)$, all in $Z$, so the symbols of $Z$ occur $t$ times as often in $c(B,g)$ as
+in $B$. They must occur at least $|Z| r$ times in $c(B,g)$.
+\end{proof}
+
+For $(12,4)$, $r = \lceil 165/4 \rceil = 42$, so $|B| \ge 42 + \lceil 42/11 \rceil = 46$. In our sequence the
+fixed symbol $11$ occurs $44$ times, two more than the $42$ it needs. All $506$ cyclic windows are $4$-subsets and $495$ of them
+are distinct; the other $11$ repeat a subset, and every repeated subset contains $11$.
+
+\begin{proposition}\label{prop:cut}
+Let $g = (0\,1\,\cdots\,10)$, fixing $11$, and let $B$ be any word of $46$ symbols such that every $4$-subset of $[12]$ is a cyclic
+window of $c(B,g)$. Then a string of consecutive symbols of the periodic sequence $c(B,g)$ that is a $P^{12}_4$-cover has
+length at least $507$.
+\end{proposition}
+
+\begin{proof}
+Let $W_p$ be the cyclic window at position $p$, taken modulo $T=506$. As in the proof of Lemma~\ref{lem:block}, $W_{p+46}=g(W_p)$, so
+the $46$ residues of $p$ modulo $46$ are the windows starting in $B$, up to $g$. These must meet all $45$ orbits. So either one
+residue belongs to a window that is not a $4$-subset and every orbit is met by one other residue, or exactly one orbit is met by two
+residues. A string of length $L\le T+3$ contains the windows at $L-3$ consecutive positions and misses the others, which form
+an arc of $T-L+3$ positions. If the orbit of $W_p$ is met by the residue of $p$ only, then $W_p$ is the only window with this
+set, since $g$ acts freely, and $p$ cannot be missed. So the missed positions have at most two residues modulo $46$, and
+the arc has at most two positions. Hence $T-L+3\le 2$, that is $L\ge 507$. A string longer than $T+3$ is longer than $507$.
+\end{proof}
+
+In the first version of this paper we printed a cover of length $508$ from the same $g$, and said that the method
+was exhausted at that length. That was wrong. There the two windows of the repeated orbit were not adjacent, and only one
+position could be missed. In the sequence above they are the windows at positions $0$ and $1$ of $B$, so two adjacent positions
+can be missed: the repeated subsets are $W_1=W_{46}$ and its images under $g$, among them $W_{461}=W_0$, and the string
+misses the positions $0$ and $1$.
+
+For other permutations Lemma~\ref{lem:lettercount} gives the shortest admissible cyclic
+length. For the cycle types that act freely on $4$-subsets of $[12]$ (types $11{+}1$, $5{+}5{+}1{+}1$ and $3{+}3{+}3{+}3$) it is
+$506$, $510$ and $504$. These numbers bound the cyclic sequence only. A cut saves one symbol for each
+missed window in a run of adjacent ones, so a type with a longer cyclic length can still give a
+shorter cover.
+
+\subsection{How the cycles and the cover were found}\label{sec:ss-found}
+By Lemma~\ref{lem:block}, a $g$-invariant universal cycle is a word $B$ of length $m$ whose $m$
+windows meet every orbit once. We searched for $B$ by randomized depth-first search in C: it places
+$B$ one symbol at a time, rejects a symbol that repeats one of the previous $k-1$ or completes a
+window whose orbit is already used, and checks the last $k-1$ windows, which run into $g(B)$, when
+$B$ is complete. It also prunes a partial block when the symbols still to be placed cannot meet the
+counts of Lemma~\ref{lem:lettercount}. Symbols are tried in random order, and the search restarts
+with a new order after a fixed number of nodes. An earlier depth-first search on the whole string, without
+the symmetry, had stalled on $(10,4)$, $(11,4)$, $(9,5)$ and $(10,6)$; with it every block was found in
+under one second on one core, except $(13,4)$ (two restarts), $(12,5)$ ($37$ restarts of
+$5\cdot 10^6$ nodes, about one minute) and $(13,5)$ (block length $99$; nothing in $120$ seconds with
+$5 \cdot 10^6$ nodes per restart, then success after $1227$ restarts of $2 \cdot 10^6$ nodes, about
+$17$ minutes). For $(12,4)$ the same search allowed one wasted window per block. The first version of the paper used its
+first block. The block above was found on 22 December 2026 by a second short program in C, which asks in addition that the two windows of
+the repeated orbit be adjacent; it took under a second (\path{docs/review-d/k_subset_adjacent_repeat.c}).
+
+For $(8,5)$ we also tried an $8$-cycle, a $7$-cycle with a fixed point and $(0\,1\,2\,3)(4\,5\,6\,7)$;
+$100$ to $200$ complete restarts each found no cycle, which suggests that these symmetric classes are
+empty (we have no proof). The involution in Table~\ref{tab:ucycles} worked at once.
+
+\subsection{Verification}
+Two programs check the strings, and neither uses the search code.
+\begin{enumerate}
+  \item \repofile{problems/k_subset_superstrings/verify.py} uses integer arithmetic only. For each entry it checks that the
+        symbols lie in $[n]$ and that the length is as stated, enumerates all windows and confirms that every one of the
+        $\binom nk$ subsets occurs. For a cycle it checks that the $\binom nk$ cyclic windows are pairwise
+        distinct $k$-subsets and that the cover is the cycle cut open. It also recomputes
+        $\binom nk + k - 1$ and $\beta(n,k)$. The strings of the ten pairs are in
+        \repofile{problems/k_subset_superstrings/result.json} and the blocks in \repofile{blocks.json} in the same folder. The
+        $507$ string is one of the good control files of this program.
+  \item Two scripts in \repofile{docs/review-d/} were written separately for a review of 22 December 2026.
+        \path{k_subset_superstrings_check.py} rebuilds each cycle from its block and marks the subsets that occur as bit
+        masks, and \path{k_subset_12_4_len507_check.py} collects the windows of the $507$ string as sets.
+\end{enumerate}
+The first program is run in continuous integration (CI) for every pull request, on the recorded strings and on
+nineteen control files that it must accept or reject; the bad ones are near misses, among them a cover with one subset missing after a
+one-symbol change, a cycle window with a repeated symbol, a wrong length, a false claim of length $\beta$ and a truncated
+cover. A test compares its window count with brute force on $200$ random strings and checks $m(n,k)\ge\beta(n,k)$ by brute force for
+$(4,2)$, $(5,2)$, $(4,3)$ and $(5,3)$. We ran the scripts of the second item by hand on 23 December 2026, and they accept. The
+strings and blocks printed in this paper were compared with the recorded ones by a script.
+
+\subsection{What did not work}
+For $(12,4)$ with four $3$-cycles (block $168$, cyclic length $504$) the depth-first
+search found no block in $100$ seconds, with and without the letter-count pruning, and simulated
+annealing on the block left $3$ orbits unreached after $3 \cdot 10^9$ moves. For $(8,6)$, where
+$m(8,6)=37$~\cite[Table~4]{weissenfels2026thesis}, two exhaustive searches of
+ours, written separately, also find no cover of length $34$, $35$ or $36$; no certificate was kept.

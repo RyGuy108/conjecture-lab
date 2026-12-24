@@ -2,14 +2,19 @@
 
 Run from the repo root:
     uv run python problems/ramsey_c4c4k4k4/search.py build [--out FILE]
-        Rebuild result.json from data/n89.txt (the recorded 89-vertex colouring).
-    uv run python problems/ramsey_c4c4k4k4/search.py rerun [--out FILE]
+        Rebuild result.json from data/n96.txt (the recorded 96-vertex colouring).
+    uv run python problems/ramsey_c4c4k4k4/search.py rerun96 [--out FILE]
+        Recompute data/n96.txt from the design in data/design96.txt with split_search.c (about 30 s
+        on one core): FM=".31 5e6 2" split_search 11 600 57 .45 .2 1e6 0 1 0 01234 DIR 1
+    uv run python problems/ramsey_c4c4k4k4/search.py rerun89 [--out FILE]
         Recompute data/n89.txt from data/init89c.txt with gsa.c (about 90 s on one core):
         REINIT=1 gsa 89 1 89 0 0,0,4,4 600 22 data/init89c.txt 0.5 0.08 3000000
     uv run python problems/ramsey_c4c4k4k4/search.py sa N SECS SEED [INIT]
         Plain simulated annealing at N vertices (no symmetry), optionally seeded.
 
-gsa.c is a simulated-annealing search (floating-point temperatures; its output is
+split_search.c searches split-block colourings (LEMMA.md): colours 2 and 3 have no K4 by
+construction and only the 4-cycles in colours 0 and 1 are left to remove. gsa.c is a
+simulated-annealing search (floating-point temperatures; its output is
 re-checked exactly by verify.py). data/blowup85.py writes the classical 85-vertex start
 (Paley(17) in colours 2, 3 blown up by C5/C5 colourings of K5 in colours 0, 1).
 """
@@ -62,6 +67,18 @@ def run_gsa(n: int, secs: int, seed: int, init: Path | None, sweep: int = 300000
     return [line.strip() for line in out[-n:]]
 
 
+def run_split96() -> list[str] | None:
+    with tempfile.TemporaryDirectory() as t:
+        exe = Path(t).joinpath("split_search")
+        source = str(HERE.joinpath("split_search.c"))
+        subprocess.run(["gcc", "-O3", "-o", str(exe), source, "-lm"], check=True)
+        env = dict(os.environ, DES=str(DATA.joinpath("design96.txt")), LINE="0", FM=".31 5e6 2")
+        cmd = [str(exe), "11", "600", "57", ".45", ".2", "1e6", "0", "1", "0", "01234", t, "1"]
+        subprocess.run(cmd, capture_output=True, env=env)
+        found = sorted(Path(t).glob("n96_*.txt"))
+        return read_rows(found[0]) if found else None
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     if not args:
@@ -73,9 +90,16 @@ def main(argv: list[str] | None = None) -> int:
         out = Path(args[i + 1])
         args = args[:i] + args[i + 2:]
     if args[0] == "build":
-        write(record(read_rows(DATA.joinpath("n89.txt"))), out)
+        write(record(read_rows(DATA.joinpath("n96.txt"))), out)
         return 0
-    if args[0] == "rerun":
+    if args[0] == "rerun96":
+        rows = run_split96()
+        if rows is None:
+            print("search.py: no colouring found", file=sys.stderr)
+            return 1
+        write(record(rows), out)
+        return 0
+    if args[0] == "rerun89":
         rows = run_gsa(89, 600, 22, DATA.joinpath("init89c.txt"))
         if rows is None:
             print("search.py: no colouring found", file=sys.stderr)

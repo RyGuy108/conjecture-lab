@@ -1,0 +1,276 @@
+# What was searched for each theorem. Every claim of this problem is at level "none": Google Scholar, House of
+# Graphs and Zenodo's own search could not be reached, and the journal version of Gomez-Gutierrez was not read,
+# so no record below is complete enough for "candidate".
+
+[[record]]
+claim = "theorem_a"
+date = 2026-12-24
+account = "B"
+model = "account B's model, see COLLAB.md"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "front page of leapsinbounds.org (stored copy of 2026-12-23)"
+found = "lists cages, degree-diameter, snakes, Zarankiewicz and book Ramsey numbers; no domination, packing or isolation numbers of graphs"
+
+[[record.search]]
+source = "zerothesis"
+query = "front page of zerothesis.com"
+found = "graph entries are colouring, max-cut, triangles, Ramsey, Zarankiewicz; nothing on these parameters"
+
+[[record.search]]
+source = "zenodo"
+query = "DataCite: \"isolation number\" AND packing"
+found = "3 results: the source and two papers on graph products. Zenodo's own search was not searched: it refuses automated access"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "every item of the math.CO RSS files 2025-12-20 to 2026-12-23 in ehijano/rss_fetch (13,783 items), filtered by two regular expressions on title and abstract (STATEMENT.md), about 100 titles read; alphaXiv keyword searches (STATEMENT.md)"
+found = "the source arXiv:2606.18172 and domination-packing papers for other classes; nothing that states or proves the claim"
+
+[[record.search]]
+source = "github"
+query = "code: \"2606.18172\"; \"isolation number\" \"outerplanar\"; \"isolation number\" \"packing number\" outerplanar; \"gamma(G)\" \"2rho(G)\" \"sun graph\"; \"vertex-edge domination\" \"2-tree\". repositories: isolation number packing number graph; domination packing outerplanar"
+found = "paulklemstine/Lean has a page on packing isolating sets in block graphs that cites the source; it treats complete graphs and paths only. Nothing on the claim"
+
+[[record.search]]
+source = "house-of-graphs"
+query = "not searched: the site needs JavaScript and was not reached"
+found = "not searched: the site needs JavaScript and was not reached"
+
+[[record.search]]
+source = "surveys-tables"
+query = "no survey table for these ratios is known to the author; related-work sections of arXiv:2606.18172v1, 2503.05562v1, 2602.18402v1, 2607.13424v1 and 2612.25776v1 read"
+found = "gamma <= 2 rho for treewidth 2 (2503.05562v1, Theorem 1.9) is the strongest statement found"
+
+[[record.search]]
+source = "google-scholar"
+query = "not searched: refuses automated access; ordinary web searches were made instead (STATEMENT.md)"
+found = "not searched: refuses automated access"
+
+[[record.search]]
+source = "record-holder"
+query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the journal version, Discrete Math. 348 (2025) 114393, was not read"
+found = "no answer to the question, and no later version of the source"
+
+[[record.search]]
+source = "oeis"
+not_applicable = "no integer sequence is claimed"
+
+[[record.construction]]
+kind = "doubling"
+not_applicable = "not applicable to an inequality over a class; replacing every vertex by an edge leaves the class (it creates K4)"
+
+[[record.construction]]
+kind = "product"
+not_applicable = "products leave these classes of graphs"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "disjoint unions of graphs of the class"
+result = "iota, rho and gamma add up, so unions only reproduce the inequality for the parts"
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "the recursive construction of the class is the method of the proof itself (PROOF.md); no published recursion for the pair (iota, rho) or (gamma, rho) in these classes was found"
+result = "nothing in one step"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "from trees, or from smaller 2-trees by removing a vertex of degree 2"
+result = "iota and rho can both change by one, so a one-step induction does not close; no proof found this way"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+not_applicable = "no table of these ratios was found"
+
+[[record.construction]]
+kind = "corollary"
+tried = "iota <= gamma with gamma <= 2 rho for treewidth 2 (Bonamy et al., Theorem 1.9); gamma = rho for strongly chordal and dually chordal graphs"
+result = "gives iota <= 2 rho only; the sun is a MOP that is not strongly chordal and has gamma = 2 rho"
+reaches = "no"
+
+[[record]]
+claim = "theorem_b"
+date = 2026-12-24
+account = "B"
+model = "account B's model, see COLLAB.md"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "front page of leapsinbounds.org (stored copy of 2026-12-23)"
+found = "lists cages, degree-diameter, snakes, Zarankiewicz and book Ramsey numbers; no domination, packing or isolation numbers of graphs"
+
+[[record.search]]
+source = "zerothesis"
+query = "front page of zerothesis.com"
+found = "graph entries are colouring, max-cut, triangles, Ramsey, Zarankiewicz; nothing on these parameters"
+
+[[record.search]]
+source = "zenodo"
+query = "DataCite: \"isolation number\" AND packing"
+found = "3 results: the source and two papers on graph products. Zenodo's own search was not searched: it refuses automated access"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "every item of the math.CO RSS files 2025-12-20 to 2026-12-23 in ehijano/rss_fetch (13,783 items), filtered by two regular expressions on title and abstract (STATEMENT.md), about 100 titles read; alphaXiv keyword searches (STATEMENT.md)"
+found = "the source arXiv:2606.18172 and domination-packing papers for other classes; nothing that states or proves the claim"
+
+[[record.search]]
+source = "github"
+query = "code: \"2606.18172\"; \"isolation number\" \"outerplanar\"; \"isolation number\" \"packing number\" outerplanar; \"gamma(G)\" \"2rho(G)\" \"sun graph\"; \"vertex-edge domination\" \"2-tree\". repositories: isolation number packing number graph; domination packing outerplanar"
+found = "paulklemstine/Lean has a page on packing isolating sets in block graphs that cites the source; it treats complete graphs and paths only. Nothing on the claim"
+
+[[record.search]]
+source = "house-of-graphs"
+query = "not searched: the site needs JavaScript and was not reached"
+found = "not searched: the site needs JavaScript and was not reached"
+
+[[record.search]]
+source = "surveys-tables"
+query = "no survey table for these ratios is known to the author; related-work sections of arXiv:2606.18172v1, 2503.05562v1, 2602.18402v1, 2607.13424v1 and 2612.25776v1 read"
+found = "gamma <= 2 rho for treewidth 2 (2503.05562v1, Theorem 1.9) is the strongest statement found"
+
+[[record.search]]
+source = "google-scholar"
+query = "not searched: refuses automated access; ordinary web searches were made instead (STATEMENT.md)"
+found = "not searched: refuses automated access"
+
+[[record.search]]
+source = "record-holder"
+query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the journal version, Discrete Math. 348 (2025) 114393, was not read"
+found = "no answer to the question, and no later version of the source"
+
+[[record.search]]
+source = "oeis"
+not_applicable = "no integer sequence is claimed"
+
+[[record.construction]]
+kind = "doubling"
+not_applicable = "the claim is an inequality over a class of graphs, not an object to be doubled"
+
+[[record.construction]]
+kind = "product"
+not_applicable = "products leave these classes of graphs"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "disjoint unions of graphs of the class"
+result = "iota, rho and gamma add up, so unions only reproduce the inequality for the parts"
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "the recursive construction of the class is the method of the proof itself (PROOF.md); no published recursion for the pair (iota, rho) or (gamma, rho) in these classes was found"
+result = "nothing in one step"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "removing an ear from a MOP"
+result = "gamma and rho can both drop, so the bound 2 rho - 1 is not inherited in one step"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+not_applicable = "no table of these ratios was found"
+
+[[record.construction]]
+kind = "corollary"
+tried = "gamma <= 2 rho for treewidth 2 (Bonamy et al., Theorem 1.9)"
+result = "one short of the claim, and nothing about equality"
+reaches = "no"
+
+[[record]]
+claim = "theorem_c"
+date = 2026-12-24
+account = "B"
+model = "account B's model, see COLLAB.md"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "front page of leapsinbounds.org (stored copy of 2026-12-23)"
+found = "lists cages, degree-diameter, snakes, Zarankiewicz and book Ramsey numbers; no domination, packing or isolation numbers of graphs"
+
+[[record.search]]
+source = "zerothesis"
+query = "front page of zerothesis.com"
+found = "graph entries are colouring, max-cut, triangles, Ramsey, Zarankiewicz; nothing on these parameters"
+
+[[record.search]]
+source = "zenodo"
+query = "DataCite: \"isolation number\" AND packing"
+found = "3 results: the source and two papers on graph products. Zenodo's own search was not searched: it refuses automated access"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "every item of the math.CO RSS files 2025-12-20 to 2026-12-23 in ehijano/rss_fetch (13,783 items), filtered by two regular expressions on title and abstract (STATEMENT.md), about 100 titles read; alphaXiv keyword searches (STATEMENT.md)"
+found = "the source arXiv:2606.18172 and domination-packing papers for other classes; nothing that states or proves the claim"
+
+[[record.search]]
+source = "github"
+query = "code: \"2606.18172\"; \"isolation number\" \"outerplanar\"; \"isolation number\" \"packing number\" outerplanar; \"gamma(G)\" \"2rho(G)\" \"sun graph\"; \"vertex-edge domination\" \"2-tree\". repositories: isolation number packing number graph; domination packing outerplanar"
+found = "paulklemstine/Lean has a page on packing isolating sets in block graphs that cites the source; it treats complete graphs and paths only. Nothing on the claim"
+
+[[record.search]]
+source = "house-of-graphs"
+query = "not searched: the site needs JavaScript and was not reached"
+found = "not searched: the site needs JavaScript and was not reached"
+
+[[record.search]]
+source = "surveys-tables"
+query = "no survey table for these ratios is known to the author; related-work sections of arXiv:2606.18172v1, 2503.05562v1, 2602.18402v1, 2607.13424v1 and 2612.25776v1 read"
+found = "gamma <= 2 rho for treewidth 2 (2503.05562v1, Theorem 1.9) is the strongest statement found"
+
+[[record.search]]
+source = "google-scholar"
+query = "not searched: refuses automated access; ordinary web searches were made instead (STATEMENT.md)"
+found = "not searched: refuses automated access"
+
+[[record.search]]
+source = "record-holder"
+query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the journal version, Discrete Math. 348 (2025) 114393, was not read"
+found = "no answer to the question, and no later version of the source"
+
+[[record.search]]
+source = "oeis"
+not_applicable = "no integer sequence is claimed"
+
+[[record.construction]]
+kind = "doubling"
+not_applicable = "the claim is an inequality over a class of graphs, not an object to be doubled"
+
+[[record.construction]]
+kind = "product"
+not_applicable = "products leave these classes of graphs"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "disjoint unions of graphs of the class"
+result = "iota, rho and gamma add up, so unions only reproduce the inequality for the parts"
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "the recursive construction of the class is the method of the proof itself (PROOF.md); no published recursion for the pair (iota, rho) or (gamma, rho) in these classes was found"
+result = "nothing in one step"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "adding edges to get a MOP and using Theorem A or B"
+result = "adding edges can lower rho and iota, so nothing follows for the subgraph"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+not_applicable = "no table of these ratios was found"
+
+[[record.construction]]
+kind = "corollary"
+tried = "iota <= gamma <= 2 rho for treewidth 2 (Bonamy et al., Theorem 1.9); Theorem B"
+result = "one short of the claim; gamma = 2 rho does occur for connected outerplanar graphs, so the claim does not follow from a bound on gamma"
+reaches = "no"
