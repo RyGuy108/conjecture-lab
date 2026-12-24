@@ -107,14 +107,14 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | bh_ramsey_small | partial | free | | |
 | cage_degree6_girth9_10 | partial | free | | |
 | canonical_ramsey_cr44 | open | free | | |
-| choice_threshold_k7n | partial | free | | |
+| choice_threshold_k7n | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | choice_threshold_k8n | partial | free | | |
 | choice_threshold_k9n | partial | free | | |
 | chromatic_gallai_ramsey_cliques | partial | free | | |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
-| cyclic_ramsey_nested_matching | partial | free | | |
+| cyclic_ramsey_nested_matching | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | fractran_bbf24 | partial | free | | |
@@ -151,7 +151,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | quadratic_vdw_four_colour | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | rado_three_colour_ax_ay_bz | partial | free | | |
 | rado_three_colour_b11 | partial | free | | |
-| ramsey_c4c4k4k4 | partial | free | | |
+| ramsey_c4c4k4k4 | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | regular_induced_six_lower | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | proved | free | | |
@@ -183,11 +183,12 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
-- 2026-12-23, D: released 30 of the 31 problems held by A (6) and B (25), on Ryan's word, so that
-  their claim files can be added. No held branch had a commit after 2026-12-22 and all are merged
-  into main. Not released: quadratic_vdw_four_colour, which B claimed again for a novelty review
-  (fm/b-ramsey-review); D adds no claim file there. Open: two verdicts, octahedron_ramsey_k222 and ordered_ramsey_k4_minus_edge, stay
-  unsigned until D is back on Fable (2026-12-27).
+- 2026-12-23, D: released 27 of the 31 problems held by A (5 of 6) and B (22 of 25), on Ryan's word, so
+  that their claim files can be added. No held branch had a commit after 2026-12-22 and all are merged
+  into main. Not released, because B claimed them again on fm/b-ramsey-review for a novelty review:
+  choice_threshold_k7n, cyclic_ramsey_nested_matching, quadratic_vdw_four_colour and ramsey_c4c4k4k4
+  (the last was held by A); D adds no claim file there. Open: two verdicts, octahedron_ramsey_k222 and
+  ordered_ramsey_k4_minus_edge, stay unsigned until D is back on Fable (2026-12-27).
 - 2026-12-23, D, schur_number_two: the author's model is still unknown, so D's review of 2026-12-22
   is not counted as one by a different model. The receipt says so already. Open: `proved` needs such
   a review (or a person's); Ryan decides whether the status waits for one or goes to `partial`.
