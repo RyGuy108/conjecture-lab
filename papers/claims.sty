@@ -20,6 +20,17 @@
   \@namedef{claim@previous@#1}{#4}\@namedef{claim@source@#1}{#5}\@namedef{claim@checked@#1}{#6}}
 \newcommand\claim@timed[3]{\@namedef{claim@time@#1}{#2}\@namedef{claim@machine@#1}{#3}}
 
+\claim@def{a013927_sorting_pairs/a013927_29}{}{A013927: a solution of 551 moves for n $=$ 29, so a(29) $\le$ 551, and a(29) $=$ 551 given Winkler's lower bound}%
+  {STATEMENT.md gives no published value for n $=$ 29 (OEIS A013927 page and arXiv:2612.11309, opened 2026-12-17)}%
+  {STATEMENT.md gives no published value for n $=$ 29 (OEIS A013927 page and arXiv:2612.11309, opened 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{a013927_sorting_pairs/a013927_35}{}{A013927: a solution of 805 moves for n $=$ 35, so a(35) $\le$ 805, and a(35) $=$ 805 given Winkler's lower bound}%
+  {STATEMENT.md gives no published value for n $=$ 35 (OEIS A013927 page and arXiv:2612.11309, opened 2026-12-17)}%
+  {STATEMENT.md gives no published value for n $=$ 35 (OEIS A013927 page and arXiv:2612.11309, opened 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@a013927_sorting_pairs}{%
+  A013927: a solution of 551 moves for n $=$ 29, so a(29) $\le$ 551, and a(29) $=$ 551 given Winkler's lower bound & STATEMENT.md gives no published value for n $=$ 29 (OEIS A013927 page and arXiv:2612.11309, opened 2026-12-17) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  A013927: a solution of 805 moves for n $=$ 35, so a(35) $\le$ 805, and a(35) $=$ 805 given Winkler's lower bound & STATEMENT.md gives no published value for n $=$ 35 (OEIS A013927 page and arXiv:2612.11309, opened 2026-12-17) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{a063880_primitive_omega/k2_rerun}{}{there is no powerful n other than 108 with exactly 2 distinct primes and sigma(n) $=$ 2 usigma(n) that is odd or has 2 $\le$ v\_2(n) $\le$ 40}%
   {Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23)}%
   {Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23)}%
@@ -61,6 +72,17 @@
   there is no powerful n with exactly 4 distinct primes and sigma(n) $=$ 2 usigma(n) that is odd or has 2 $\le$ v\_2(n) $\le$ 16 & Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23) & checked outside CI, not re-run there; rests on an argument no script checks \\
   there is no powerful n with exactly 5 distinct primes and sigma(n) $=$ 2 usigma(n) that is odd or has 2 $\le$ v\_2(n) $\le$ 7 & Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23) & checked outside CI, not re-run there; rests on an argument no script checks \\
   no primitive term of A063880 other than 108 with exactly 4 distinct primes is below 5.8*10\textasciicircum{}34 & STATEMENT.md records only Eldar's bound: no other primitive term below 10\textasciicircum{}18 (opened 2026-12-21) & written proof, read by a reviewer; rests on an argument no script checks \\}
+\claim@def{a067599_fixed_point/no_fixed_point_family}{10000000}{A067599: no fixed point a(n) $=$ n of the form n $=$ m*P\textasciicircum{}e (P the largest prime of n), with e $\ge$ 2 and P below 3317044064679887385961981 or with e $=$ 1 and P of at most 400 digits, for every m up to 10000000}%
+  {STATEMENT.md gives no published bound for this family; the recheck of 2026-12-19 reports constrained tuples to 10\textasciicircum{}19 - 1 (DicksonWu654/conjecture-attempts), a different family}%
+  {STATEMENT.md gives no published bound for this family; the recheck of 2026-12-19 reports constrained tuples to 10\textasciicircum{}19 - 1 (DicksonWu654/conjecture-attempts), a different family}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{a067599_fixed_point/no_fixed_point_plain}{30000000}{A067599: no n with a(n) $=$ n, for every n from 2 up to 30000000}%
+  {$\ge$ 100000000}%
+  {GitHub DicksonWu654/conjecture-attempts, direct sweep over 2..10\textasciicircum{}8 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@a067599_fixed_point}{%
+  A067599: no fixed point a(n) $=$ n of the form n $=$ m*P\textasciicircum{}e (P the largest prime of n), with e $\ge$ 2 and P below 3317044064679887385961981 or with e $=$ 1 and P of at most 400 digits, for every m up to 10000000 & STATEMENT.md gives no published bound for this family; the recheck of 2026-12-19 reports constrained tuples to 10\textasciicircum{}19 - 1 (DicksonWu654/conjecture-attempts), a different family & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  A067599: no n with a(n) $=$ n, for every n from 2 up to 30000000 & $\ge$ 100000000 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{a083753_palindrome_divisors/a46}{464830767038464}{A083753(46) $=$ 464830767038464}%
   {STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n $>$ 45 (searches of 2026-12-21)}%
   {STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n $>$ 45 (searches of 2026-12-21)}%
@@ -226,6 +248,23 @@
   there is an odd primitive abundant N with 6 distinct primes and 3\textasciicircum{}51 exactly dividing N & STATEMENT.md gives no published value & re-checked by \texttt{verify.py} in CI on every pull request \\
   A303933(5) $=$ 3913172 & $=$ 3913172 & checked outside CI, not re-run there; rests on an argument no script checks \\
   A303933(6) $\ge$ 59580612918660 & $>$ 50000000000000 & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{a399762_mesirov_sweet/a399762_23}{10758}{A399762(23) $=$ 10758}%
+  {STATEMENT.md: OEIS lists n $=$ 1..22 only (opened 2026-12-18); a reported preprint through degree 33 was not located and may tabulate A399762(23)}%
+  {STATEMENT.md: OEIS lists n $=$ 1..22 only (opened 2026-12-18); a reported preprint through degree 33 was not located and may tabulate A399762(23)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{a399762_mesirov_sweet/a398229_23}{22663994150072096}{A398229(23) $=$ 22663994150072096}%
+  {STATEMENT.md: OEIS lists n $=$ 1..22 only (opened 2026-12-18); a reported preprint through degree 33 was not located and may tabulate A399762(23)}%
+  {STATEMENT.md: OEIS lists n $=$ 1..22 only (opened 2026-12-18); a reported preprint through degree 33 was not located and may tabulate A399762(23)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@a399762_mesirov_sweet}{%
+  A399762(23) $=$ 10758 & STATEMENT.md: OEIS lists n $=$ 1..22 only (opened 2026-12-18); a reported preprint through degree 33 was not located and may tabulate A399762(23) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A398229(23) $=$ 22663994150072096 & STATEMENT.md: OEIS lists n $=$ 1..22 only (opened 2026-12-18); a reported preprint through degree 33 was not located and may tabulate A399762(23) & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{a402762_unimodular_pm1/a402762_31}{120151336}{A402762 a(31) $=$ 120151336}%
+  {STATEMENT.md: OEIS A402762 lists a(0..30) only (opened 2026-12-18)}%
+  {STATEMENT.md: OEIS A402762 lists a(0..30) only (opened 2026-12-18)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@a402762_unimodular_pm1}{%
+  A402762 a(31) $=$ 120151336 & STATEMENT.md: OEIS A402762 lists a(0..30) only (opened 2026-12-18) & checked outside CI, not re-run there; rests on an argument no script checks \\}
 \claim@def{cage_degree6_girth9_10/n6_9_upper}{3960}{n(6,9) $\le$ 3960}%
   {$\le$ 3420}%
   {Saint, Nov 2026, listed in the House of Graphs cage meta-directory, houseofgraphs.org/meta-directory/cages (opened 2026-12-17)}%
@@ -237,6 +276,54 @@
 \@namedef{claim@rows@cage_degree6_girth9_10}{%
   n(6,9) $\le$ 3960 & $\le$ 3420 & re-checked by \texttt{verify.py} in CI on every pull request \\
   n(6,10) $\le$ 6480 & $\le$ 4896 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{choice_threshold_k7n/t3_4_upper}{91}{t\_3(4) $\le$ 91}%
+  {$\le$ 122}%
+  {t\_2(4) $=$ 122, Theorem 5.2 of arXiv:2612.00371v1, with K\_\{6,122\} inside K\_\{7,122\} (STATEMENT.md; opened 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@choice_threshold_k7n}{%
+  t\_3(4) $\le$ 91 & $\le$ 122 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{choice_threshold_k8n/t2_6_upper}{21038}{t\_2(6) $\le$ 21038}%
+  {$=$ 21038}%
+  {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{choice_threshold_k8n/t2_6_lower}{21038}{t\_2(6) $\ge$ 21038}%
+  {$=$ 21038}%
+  {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{choice_threshold_k8n/t2_6_exact}{21038}{t\_2(6) $=$ 21038}%
+  {$=$ 21038}%
+  {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{choice_threshold_k8n/t2_6_extremal}{}{up to isomorphism, exactly 3 families of 8 6-lists have covering number t\_2(6) $=$ 21038}%
+  {no value to compare: T. Correia, Zenodo doi:10.5281/zenodo.25259903, Theorem B, gives the same three families (STATEMENT.md, recheck of 2026-12-22)}%
+  {no value to compare: T. Correia, Zenodo doi:10.5281/zenodo.25259903, Theorem B, gives the same three families (STATEMENT.md, recheck of 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@choice_threshold_k8n}{%
+  t\_2(6) $\le$ 21038 & $=$ 21038 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  t\_2(6) $\ge$ 21038 & $=$ 21038 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  t\_2(6) $=$ 21038 & $=$ 21038 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  up to isomorphism, exactly 3 families of 8 6-lists have covering number t\_2(6) $=$ 21038 & no value to compare: T. Correia, Zenodo doi:10.5281/zenodo.25259903, Theorem B, gives the same three families (STATEMENT.md, recheck of 2026-12-22) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{choice_threshold_k9n/t2_7_upper}{363671}{t\_2(7) $\le$ 363671}%
+  {$=$ 363671}%
+  {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{choice_threshold_k9n/t2_7_lower}{363671}{t\_2(7) $\ge$ 363671}%
+  {$=$ 363671}%
+  {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
+  {written proof, read by a reviewer; rests on an argument no script checks}
+\claim@def{choice_threshold_k9n/t2_7_exact}{363671}{t\_2(7) $=$ 363671}%
+  {$=$ 363671}%
+  {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
+  {lower bound written proof, read by a reviewer; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{choice_threshold_k9n/t2_7_extremal}{}{up to isomorphism, only the three families F\_0, (0,1,0),(1,1,0)\textasciicircum{}6 and (0,0,0),(1,1,0)\textasciicircum{}6 of nine 7-lists have covering number t\_2(7) $=$ 363671}%
+  {no value to compare: T. Correia, Zenodo doi:10.5281/zenodo.25259903, Theorem B, gives the same three families (STATEMENT.md, recheck of 2026-12-22)}%
+  {no value to compare: T. Correia, Zenodo doi:10.5281/zenodo.25259903, Theorem B, gives the same three families (STATEMENT.md, recheck of 2026-12-22)}%
+  {written proof, read by a reviewer; rests on an argument no script checks}
+\@namedef{claim@rows@choice_threshold_k9n}{%
+  t\_2(7) $\le$ 363671 & $=$ 363671 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  t\_2(7) $\ge$ 363671 & $=$ 363671 & written proof, read by a reviewer; rests on an argument no script checks \\
+  t\_2(7) $=$ 363671 & $=$ 363671 & lower bound written proof, read by a reviewer; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  up to isomorphism, only the three families F\_0, (0,1,0),(1,1,0)\textasciicircum{}6 and (0,0,0),(1,1,0)\textasciicircum{}6 of nine 7-lists have covering number t\_2(7) $=$ 363671 & no value to compare: T. Correia, Zenodo doi:10.5281/zenodo.25259903, Theorem B, gives the same three families (STATEMENT.md, recheck of 2026-12-22) & written proof, read by a reviewer; rests on an argument no script checks \\}
 \claim@def{chromatic_gallai_ramsey_cliques/gr3_12_3_5_5_lower}{5}{gr\textasciicircum{}3\_\{1,2\}(K3,K3,K3;K\_3,K\_5,K\_5) $\ge$ 5}%
   {STATEMENT.md (literature check of 2026-12-21): no source found computing this value}%
   {STATEMENT.md (literature check of 2026-12-21): no source found computing this value}%
@@ -483,6 +570,57 @@
   A399138(16) $\ge$ 296 & $\ge$ 169 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A399138(17) $\ge$ 314 & $\ge$ 289 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A399138(18) $\ge$ 344 & $\ge$ 289 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{fermat_digit_sum_prime/no_prime_to_30}{30}{A108301: the decimal digit sum a(n) of 2\textasciicircum{}(2\textasciicircum{}n)+1 is not prime for any n from 12 up to 30}%
+  {$\ge$ 33}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19); its a(28..33) are the cross-checked terms}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{fermat_digit_sum_prime/no_prime_to_35}{35}{A108301: the decimal digit sum a(n) of 2\textasciicircum{}(2\textasciicircum{}n)+1 is not prime for any n from 12 up to 35}%
+  {$\ge$ 36}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19); a(34..36) there are provisional}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{fermat_digit_sum_prime/a108301_28}{363621635}{A108301 a(28) $=$ 363621635}%
+  {$=$ 363621635}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{fermat_digit_sum_prime/a108301_29}{727264094}{A108301 a(29) $=$ 727264094}%
+  {$=$ 727264094}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{fermat_digit_sum_prime/a108301_30}{1454462846}{A108301 a(30) $=$ 1454462846}%
+  {$=$ 1454462846}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{fermat_digit_sum_prime/a108301_31}{2909138567}{A108301 a(31) $=$ 2909138567}%
+  {$=$ 2909138567}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{fermat_digit_sum_prime/a108301_32}{5818129073}{A108301 a(32) $=$ 5818129073}%
+  {$=$ 5818129073}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{fermat_digit_sum_prime/a108301_33}{11636361248}{A108301 a(33) $=$ 11636361248}%
+  {$=$ 11636361248}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{fermat_digit_sum_prime/a108301_34}{23272411850}{A108301 a(34) $=$ 23272411850}%
+  {$=$ 23272411850}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{fermat_digit_sum_prime/a108301_35}{46544510552}{A108301 a(35) $=$ 46544510552}%
+  {$=$ 46544510552}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@fermat_digit_sum_prime}{%
+  A108301: the decimal digit sum a(n) of 2\textasciicircum{}(2\textasciicircum{}n)+1 is not prime for any n from 12 up to 30 & $\ge$ 33 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  A108301: the decimal digit sum a(n) of 2\textasciicircum{}(2\textasciicircum{}n)+1 is not prime for any n from 12 up to 35 & $\ge$ 36 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A108301 a(28) $=$ 363621635 & $=$ 363621635 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  A108301 a(29) $=$ 727264094 & $=$ 727264094 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  A108301 a(30) $=$ 1454462846 & $=$ 1454462846 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  A108301 a(31) $=$ 2909138567 & $=$ 2909138567 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A108301 a(32) $=$ 5818129073 & $=$ 5818129073 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A108301 a(33) $=$ 11636361248 & $=$ 11636361248 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A108301 a(34) $=$ 23272411850 & $=$ 23272411850 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A108301 a(35) $=$ 46544510552 & $=$ 46544510552 & checked outside CI, not re-run there; rests on an argument no script checks \\}
 \claim@def{fractran_bbf24/time_vampire_steps}{628669494}{halting\_steps([14/15, 1/66, 9/2, 121/3, 5/7, 10/11]) $>$ 628669494}%
   {STATEMENT.md gives no published step count; the bbchallenge wiki (Fractran, Time Vampire; opened 2026-12-23) reports a simulation to S(328049602068474, 354891313199578), far beyond this bound, without a step count}%
   {STATEMENT.md gives no published step count; the bbchallenge wiki (Fractran, Time Vampire; opened 2026-12-23) reports a simulation to S(328049602068474, 354891313199578), far beyond this bound, without a step count}%
@@ -683,6 +821,33 @@
   A240443(22) $\ge$ 174 & $\ge$ 106 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A240443(23) $\ge$ 187 & $\ge$ 106 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A240443(24) $\ge$ 199 & $\ge$ 106 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{half_manhattan_polygons/recount_to_13}{13}{A336742: a(n) $=$ 1, 0, 1, 1, 2, 6, 17, 49, 156, 520, 1762, 6110, 21713, 78469 for every n from 0 to 13}%
+  {$\ge$ 22}%
+  {OEIS A336742: data a(0..22), S. A. Irvine 2020 (STATEMENT.md; read 2026-12-21)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{half_manhattan_polygons/a35}{960944812779609853}{A336742 a(35) $=$ 960944812779609853}%
+  {no published a(35) found: OEIS A336742 ends at a(22) (STATEMENT.md; searches of 2026-12-21)}%
+  {no published a(35) found: OEIS A336742 ends at a(22) (STATEMENT.md; searches of 2026-12-21)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{half_manhattan_polygons/a36}{3941343653030845464}{A336742 a(36) $=$ 3941343653030845464}%
+  {no published a(36) found: OEIS A336742 ends at a(22) (STATEMENT.md; searches of 2026-12-21)}%
+  {no published a(36) found: OEIS A336742 ends at a(22) (STATEMENT.md; searches of 2026-12-21)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@half_manhattan_polygons}{%
+  A336742: a(n) $=$ 1, 0, 1, 1, 2, 6, 17, 49, 156, 520, 1762, 6110, 21713, 78469 for every n from 0 to 13 & $\ge$ 22 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  A336742 a(35) $=$ 960944812779609853 & no published a(35) found: OEIS A336742 ends at a(22) (STATEMENT.md; searches of 2026-12-21) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A336742 a(36) $=$ 3941343653030845464 & no published a(36) found: OEIS A336742 ends at a(22) (STATEMENT.md; searches of 2026-12-21) & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{halving_lines_lower/h34_lower}{81}{h(34) $\ge$ 81}%
+  {$\ge$ 82}%
+  {deletion from R. Chappell's 38-point set, github.com/rhyschappell/rcn-records records/n038.asc of 4 Aug 2026; docs/review-d/halving\_lines\_h34\_82.json (RESULT.md, Review of 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{halving_lines_lower/h36_lower}{87}{h(36) $\ge$ 87}%
+  {$\ge$ 90}%
+  {deletion from R. Chappell's 38-point set, github.com/rhyschappell/rcn-records records/n038.asc of 4 Aug 2026; docs/review-d/halving\_lines\_h36\_90.json (RESULT.md, Review of 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@halving_lines_lower}{%
+  h(34) $\ge$ 81 & $\ge$ 82 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  h(36) $\ge$ 87 & $\ge$ 90 & re-checked by \texttt{verify.py} in CI on every pull request \\}
 \claim@def{hankel_square_cube_det/square_zeros_range}{10000}{det [i+j is a square], i, j $=$ 1..n, is 0 exactly for n in \{1, 2, 4, 6, 7, 11, 14, 15, 21\} among all n from 1 to 10000}%
   {$=$ 400}%
   {OEIS A228624 b-file, n $\le$ 400, same zeros (opened 2026-12-13)}%
@@ -1058,6 +1223,33 @@
   an OA(96; 6\textasciicircum{}1 4\textasciicircum{}1 2\textasciicircum{}10; 3) exists & $\ge$ 8 & re-checked by \texttt{verify.py} in CI on every pull request \\
   an OA(96; 4\textasciicircum{}2 3\textasciicircum{}1 2\textasciicircum{}8; 3) exists & $\ge$ 7 & re-checked by \texttt{verify.py} in CI on every pull request \\
   no OA(80; 5\textasciicircum{}1 2\textasciicircum{}13; 3) has all five of its 16-run blocks regular & STATEMENT.md records no earlier bound below 15 for this class (searches of 2026-12-21) & written proof, read by a reviewer; rests on an argument no script checks \\}
+\claim@def{naw_bcc_walks/recount_to_8}{8}{A336906: a(n) $=$ 1, 8, 56, 296, 1640, 8984, 49256, 266600, 1448072 for every n from 0 to 8}%
+  {$\ge$ 16}%
+  {OEIS A336906: data a(0..16), S. A. Irvine 2020 (STATEMENT.md; read 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{naw_bcc_walks/a17}{5514055728440}{A336906 a(17) $=$ 5514055728440}%
+  {no published a(17) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17)}%
+  {no published a(17) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{naw_bcc_walks/a18}{29605912267400}{A336906 a(18) $=$ 29605912267400}%
+  {no published a(18) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17)}%
+  {no published a(18) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@naw_bcc_walks}{%
+  A336906: a(n) $=$ 1, 8, 56, 296, 1640, 8984, 49256, 266600, 1448072 for every n from 0 to 8 & $\ge$ 16 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  A336906 a(17) $=$ 5514055728440 & no published a(17) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A336906 a(18) $=$ 29605912267400 & no published a(18) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{naw_fcc_walks/recount_to_7}{7}{A336907: a(n) $=$ 1, 12, 84, 564, 3804, 25308, 167796, 1108452 for every n from 0 to 7}%
+  {$\ge$ 15}%
+  {OEIS A336907: data a(0..15), S. A. Irvine 2020 (STATEMENT.md; read 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{naw_fcc_walks/a16}{24724822825740}{A336907 a(16) $=$ 24724822825740}%
+  {no published a(16) found: OEIS A336907 ends at a(15) (STATEMENT.md; searches of 2026-12-17)}%
+  {no published a(16) found: OEIS A336907 ends at a(15) (STATEMENT.md; searches of 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@naw_fcc_walks}{%
+  A336907: a(n) $=$ 1, 12, 84, 564, 3804, 25308, 167796, 1108452 for every n from 0 to 7 & $\ge$ 15 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  A336907 a(16) $=$ 24724822825740 & no published a(16) found: OEIS A336907 ends at a(15) (STATEMENT.md; searches of 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\}
 \claim@def{octahedron_ramsey_k222/r_k222_lower}{30}{R(K\_\{2,2,2\},K\_\{2,2,2\}) $\ge$ 30}%
   {$\ge$ 30}%
   {H. Harborth, S. Krause, Util. Math. 70 (2006) 197-200 (abstract and zbMATH review only, opened 2026-12-23); S. P. Radziszowski, DS1.18, item 5.13 (opened 2026-12-21)}%
@@ -1331,6 +1523,23 @@
 \@namedef{claim@rows@planar_non4choosable_small}{%
   min order of a planar graph that is not 4-choosable $\le$ 63 & $\le$ 63 & re-checked by \texttt{verify.py} in CI on every pull request \\
   min order of a planar graph with no proper colouring from some lists of size 1 at one vertex and 4 at every other $\ge$ 18 & STATEMENT.md gives no published value for this quantity & written proof, read by a reviewer; rests on an argument no script checks \\}
+\claim@def{qary_covering_codes/k7_7_3}{343}{K\_7(7,3) $\le$ 343}%
+  {$\le$ 343}%
+  {Keri's 2011 table (not opened), as parsed in github.com/Mapika/coldcase at 56a8cce and unchanged in arXiv:2608.19872 (STATEMENT.md; opened 2026-12-14)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{qary_covering_codes/k7_8_5}{49}{K\_7(8,5) $\le$ 49}%
+  {$\le$ 49}%
+  {Keri's 2011 table (not opened), as parsed in github.com/Mapika/coldcase at 56a8cce and unchanged in arXiv:2608.19872 (STATEMENT.md; opened 2026-12-14)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@qary_covering_codes}{%
+  K\_7(7,3) $\le$ 343 & $\le$ 343 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  K\_7(8,5) $\le$ 49 & $\le$ 49 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{ramsey_c4c4k4k4/r_c4c4k4k4_lower}{90}{R(C4, C4, K4, K4) $\ge$ 90}%
+  {$\ge$ 88}%
+  {L. Boza, Zenodo preprint doi:10.5281/zenodo.23961944 (4 Nov 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; PDF read 2026-12-22, RESULT.md)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@ramsey_c4c4k4k4}{%
+  R(C4, C4, K4, K4) $\ge$ 90 & $\ge$ 88 & re-checked by \texttt{verify.py} in CI on every pull request \\}
 \claim@def{regular_induced_six_lower/n6_lower}{28}{N\_6 $\ge$ 28}%
   {$\ge$ 28}%
   {Dyson and McKay, arXiv:2604.08215v1, Theorem 1.2 (opened 2026-12-21)}%
@@ -1369,6 +1578,12 @@
 \@namedef{claim@rows@small_folkman_numbers}{%
   Fv(3,3;C4) $\le$ 63 & $\le$ 63 & re-checked by \texttt{verify.py} in CI on every pull request \\
   Fv(3,3;J4) $\le$ 45 & $\le$ 45 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{spencer_discrepancy_lower/c10c_lower_n8}{5}{C\_10c * sqrt(8) $\ge$ 5}%
+  {$\ge$ 5}%
+  {Huang et al., arXiv:2610.24944, Sec. 5.5 / App. A.3 (STATEMENT.md; opened 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@spencer_discrepancy_lower}{%
+  C\_10c * sqrt(8) $\ge$ 5 & $\ge$ 5 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{sumfree_partition_cyclic/s3_41_lower}{36}{S\_3(41) $\ge$ 36}%
   {$=$ 36}%
   {H. Narasimhan, jeffdoesmath.com/research, values for n $\le$ 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)}%
@@ -1743,6 +1958,42 @@
   for each of the orbits sol\_15, sol\_17, sol\_19 of the record there is a collision-free, non-constant periodic free fall of three unit masses (bodies 2 and 3 at rest at (-1/2, 0) and (1/2, 0), body 1 at rest at (x, y)) with x and y within 2\textasciicircum{}-90 of the recorded x0 and y0 and T/2 within 2\textasciicircum{}-90 of the recorded T0/2, T a period (brake test) & no earlier proof found for these free-fall orbits (searches of 2026-12-18 to 2026-12-22; MathSciNet and zbMATH not searched, the orbit lists inside other records not all read) & re-checked by \texttt{verify\_sol\_15\_19.py} in CI on every pull request; rests on an argument no script checks \\
   for each of the orbits selfdual\_15, selfdual\_23, selfdual\_24, selfdual\_29 of the record there is a collision-free, non-constant periodic free fall of three unit masses (bodies 2 and 3 at rest at (-1/2, 0) and (1/2, 0), body 1 at rest at (x, y)) with x and y within 2\textasciicircum{}-90 of the recorded x0 and y0 and T/4 within 2\textasciicircum{}-90 of the recorded T0/4, T a period (reflection test) & no earlier proof found for these free-fall orbits (searches of 2026-12-18 to 2026-12-22; MathSciNet and zbMATH not searched, the orbit lists inside other records not all read) & re-checked by \texttt{verify\_selfdual\_15\_29.py} in CI on every pull request; rests on an argument no script checks \\
   for each of the orbits selfdual\_33, selfdual\_43, selfdual\_47 of the record there is a collision-free, non-constant periodic free fall of three unit masses (bodies 2 and 3 at rest at (-1/2, 0) and (1/2, 0), body 1 at rest at (x, y)) with x and y within 2\textasciicircum{}-90 of the recorded x0 and y0 and T/4 within 2\textasciicircum{}-90 of the recorded T0/4, T a period (reflection test) & no earlier proof found for these free-fall orbits (searches of 2026-12-18 to 2026-12-22; MathSciNet and zbMATH not searched, the orbit lists inside other records not all read) & re-checked by \texttt{verify\_selfdual\_33\_47.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{tiling_site_animals/a378416_17}{6088153317}{A378416(17) $=$ 6088153317}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{tiling_site_animals/a378416_18}{25925200860}{A378416(18) $=$ 25925200860}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{tiling_site_animals/a378416_19}{110715903838}{A378416(19) $=$ 110715903838}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{tiling_site_animals/a378416_20}{474051035790}{A378416(20) $=$ 474051035790}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{tiling_site_animals/a379178_14}{40482709263}{A379178(14) $=$ 40482709263}%
+  {STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)}%
+  {STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{tiling_site_animals/a379178_15}{263515632497}{A379178(15) $=$ 263515632497}%
+  {STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)}%
+  {STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{tiling_site_animals/a379178_16}{1722320092124}{A379178(16) $=$ 1722320092124}%
+  {STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)}%
+  {STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@tiling_site_animals}{%
+  A378416(17) $=$ 6088153317 & STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A378416(18) $=$ 25925200860 & STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A378416(19) $=$ 110715903838 & STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A378416(20) $=$ 474051035790 & STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A379178(14) $=$ 40482709263 & STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A379178(15) $=$ 263515632497 & STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A379178(16) $=$ 1722320092124 & STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\}
 \claim@def{total_collapse_primes/a401667_to_1e5}{}{A401667: the total-collapse primes p $\le$ 100000 are 5, 7, 13, 19, 31, 47, 59, 73, 151, 331, 401 and no others}%
   {$\ge$ 1000000}%
   {OEIS entry of the family: completeness established to 10\textasciicircum{}6 (STATEMENT.md; opened 2026-12-21, rechecked 2026-12-23)}%
