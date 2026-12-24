@@ -208,7 +208,9 @@ verify = ["verify.py"]
 
 [problems.hex_strip_locating]
 title = "Locating-dominating density of hexagonal strips"
-status = "open"
+status = "partial"
+claim = "Minimum density d*(H_k) of a locating-dominating set in the k-row hexagonal strip, Conjecture 9 of Gomes-Wakabayashi (arXiv:2608.01574): a proof, not reviewed, that d*(H_k) = 1/3 + 1/(3k(k+4)) for all k = 1 (mod 3) and 1/3 + 1/(3k(k+2)) for all k = 2 (mod 3); 1/3 for 3 | k is theirs. The lower bound is a hand proof (PROOF.md) that rests on a finite certificate of three automata checked by verify_all_k.py. The upper bound, a hand proof with explicit sets, was published earlier by Saito (GitHub, 9 Dec 2026, unrefereed). By a separate complete search the values are confirmed for k <= 14 in CI (verify.py) and for k <= 23 by two programs off CI."
+verify = ["verify.py", "verify_all_k.py"]
 
 [problems.hypercube_decycling]
 title = "Decycling number of the hypercube Q_n for n = 9..13"
