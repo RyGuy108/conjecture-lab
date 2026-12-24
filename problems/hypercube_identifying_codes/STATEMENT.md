@@ -136,12 +136,8 @@ show D_{2p+1}(n+1) = M_{2p+1}(n), so every bound for odd r here is also a bound 
     M_{1+r}(n+m) <= 4 M_1(m) M_r(n) and r = 1 constructions, which do not reach n <= 11 for
     r >= 2 below the EJC 2010 values.
   - S. Ranto, "On binary linear r-identifying codes", Des. Codes Cryptogr. 60 (2011) 81-89,
-    doi:10.1007/s10623-010-9418-4: **abstract only** (Springer page; full text paywalled). The
-    abstract says its computer-found *linear* codes "improve some previously known upper bounds
-    for r-identifying codes in the case where linearity is not assumed". Which cells is not
-    known from what was read. Linear codes have 2^k words, so this paper can only matter for
-    a cell where a linear code of 2^k words beats the EJC 2010 value; this problem settles that
-    for n <= 12 by an exhaustive search over linear codes (RESULT.md).
+    doi:10.1007/s10623-010-9418-4: read in full on 2026-12-23 (abstract only before that); see the
+    recheck of that date below.
   - S. Ranto, PhD thesis (TUCS Dissertations 86, 2007), Table 3.1 (r = 1, 2) and Chapter 6
     (linear 1-identifying codes only); superseded by the EJC 2010 tables.
   - R. Dhanalakshmi, C. Durairajan, "Constructions of r-identifying codes and (r, <= l)-
@@ -171,12 +167,46 @@ show D_{2p+1}(n+1) = M_{2p+1}(n), so every bound for odd r here is also a bound 
   For r = 5 the entries at n = 7..10 and r = 4 at n = 7, 8 come from the symmetry
   M_max{r,n-r-1}(n) <= M_min{r,n-r-1}(n) <= M_max{r,n-r-1}(n) + 1 (EJC 2010, eq. (1)).
 - **Verdict:** open (upper and lower bounds differ in every cell with n >= 8). The 2010 table
-  is the newest one read; Ranto (DCC 2011) may hold newer linear codes for cells where a
-  2^k-word linear code beats it, and this problem checks exactly which cells those could be.
+  is the newest one read for codes in general; Ranto (DCC 2011) improves some of its cells with
+  linear codes (recheck of 2026-12-23 below), none of them one of the four cells claimed here.
   This problem adds explicit codes for every cell (reproductions of the table where not
   better) and, where a code beats both the 2010 table and every linear code, an improved bound.
   The second-session recheck (2026-12-21) found no newer table for r = 1 or r >= 2 in the
   sources it could open; the 2024 survey still cites the 2010 codes as the best known.
+
+### Literature recheck 2026-12-23 (Ranto 2011 read in full)
+
+Copy supplied by Ryan and kept outside this repository. Table 1 (p. 87) lists the least dimension
+k_r[n] of a linear r-identifying code of length n, so 2^k words; a star marks an improvement on the
+2010 table. Table 2 (pp. 88-89) prints parity-check matrices.
+
+| cell here | Ranto, linear code | in one step from it | this problem |
+|---|---|---|---|
+| M_2(11) | k = 7: 128 words | 127 without one word | 96 |
+| M_2(12) | k = 8: 256 words | 255 | 176 |
+| M_4(9) | k = 4: 16 words | 15 (checked) | 13 |
+| M_5(11) | k = 5: 32 words | 31 (checked) | 16 |
+
+- **None of the four bounds is matched or beaten**, by the table, by removing a word, or by Theorem 7
+  (k_r[n] = k_{n-r-1}[n]), Theorem 10 (length and dimension + 1), Theorem 11 (length 2n + 1), Theorem 12
+  and Theorem 15 (products and sums for r = 2).
+- **Already in Table 1:** M_3(9) <= 16, M_5(9) <= 16, M_3(12) <= 64 and M_4(12) <= 32 (all starred), and
+  linear [10,4] codes for r = 4 and r = 5. They are reproductions here, no longer "likely" ones.
+- **Also already there:** that no linear [11,4] code is 5-identifying (marked as an exhaustive
+  search), no [9,3] code is 4-identifying (Theorem 8), and no [11,6] or [12,7] code is 2-identifying (the
+  lower bound of Theorem 5).
+- **Theorem 16 (p. 89)** states M_3(15) <= 254, M_4(14) <= 63, M_5(9) <= 15, M_5(10) <= 15 and
+  M_5(15) <= 62, got by removing a word from a linear code. (The page prints "M_5(9) <= 150 (17)", a
+  misprint: 17 is the old value.) So 16 for M_5(9) and M_5(10) is above a published statement. **The two
+  values 15 could not be reproduced:** no code is printed for them, and an exhaustive search over all
+  linear [9,4] and [10,4] codes (150 and 175 are 5-identifying) finds none that stays 5-identifying
+  without one word (docs/review-d/literature_2026_12_23.c). They are quoted here as stated, not checked.
+- The codes of Table 2 for n = 9 to 12 were rebuilt and are identifying. The row r = 3, n = 12 prints
+  seven columns for dimension 6; the code works when the last one is left out
+  (docs/review-d/literature_2026_12_23.py).
+
+Still not read: Dhanalakshmi-Durairajan (DMAA 2019) and the 2020 survey chapter of Lobstein, Hudry and
+Charon. MathSciNet was not searched. No independent novelty review has passed.
 
 ## Target screen
 
@@ -184,7 +214,7 @@ show D_{2p+1}(n+1) = M_{2p+1}(n), so every bound for odd r here is also a bound 
   been updated for small n in the papers read; an obscure but well-defined set of cells.
 - **Best known and the gap:** the table above; e.g. 10 <= M_4(9) <= 14, 12 <= M_5(11) <= 17.
 - **What would count:** an explicit r-identifying code smaller than the 2010 entry in any cell,
-  not matched by a linear code (which Ranto 2011 could have found); reproductions of the
+  not matched by a linear code (Ranto 2011); reproductions of the
   table values are recorded as reproductions. Lower bounds are out of scope.
 - **First attack:** simulated annealing over K-subsets with an incremental cost (number of
   uncovered words plus colliding pairs of identifying sets, tracked by hashing each I_r(C; x)),

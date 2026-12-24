@@ -125,6 +125,7 @@ def main(argv: list[str] | None = None) -> int:
         f"{data['compare']} to {data['record']['disc'][0]}/{data['record']['disc'][1]}"
         f" / sqrt({data['record']['n']})"
     )
+    print(f"CLAIM: C_10c * sqrt({data['n']}) >= {Fraction(*data['disc'])}")
     return 0
 
 

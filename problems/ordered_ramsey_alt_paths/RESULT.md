@@ -7,9 +7,10 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 **Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
 supersede the novelty statements below.
 
-New results (status `partial`; Conjectures 4.13 and 4.22 of arXiv:2604.16188 stay open):
+Results, posted first elsewhere (STATEMENT.md, recheck of 2026-12-19). Status `partial`; Conjectures 4.13 and 4.22 of
+arXiv:2604.16188 stay open:
 
-1. **R_ord(K_3, P_9^alt) = 20.** Table 15 of arXiv:2604.16188 gives >= 20; arXiv:2611.08375
+1. **R_ord(K_3, P_9^alt) = 20.** Table 9 of arXiv:2604.16188 gives >= 20; arXiv:2611.08375
    (Nov 2026) lists Conjecture 4.22 as open. Lower bound: `result.json` holds a colouring of
    ordered K_19 with no red K_3 and no blue P_9^alt (this reproduces the table's bound).
    Upper bound: the CNF below for N = 20 is unsatisfiable, with an LRAT certificate checked

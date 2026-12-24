@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 from problems.planar_non4choosable_small import search, verify
@@ -126,3 +128,10 @@ def test_hubsat_controls(tmp_path: Path) -> None:
     recorded = (HERE / "gadget_search/ns_uncertified.txt").read_text().splitlines()
     assert len(recorded) == 19
     assert hubsat.decide(recorded[0])[0] is False
+
+
+def test_page_4_figure_differs_from_the_record() -> None:
+    """The graph of Mirzakhani's figure (a good control) has the same blocks as the record, glued differently."""
+    script = HERE.parents[1] / "docs/review-d/planar_mirzakhani_page4.py"
+    done = subprocess.run([sys.executable, str(script)], capture_output=True, text=True)
+    assert done.returncode == 0, done.stdout + done.stderr

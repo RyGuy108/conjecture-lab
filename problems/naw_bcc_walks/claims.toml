@@ -1,0 +1,48 @@
+# What this problem establishes; format in README.md. verify.py counts only n <= 8 itself. It does not
+# run the two C programs or read data/; for n > 8 it only compares result.json with itself and with OEIS.
+# Not claimed: that any term is new; agreement of either C program with any published term as a
+# statement of its own.
+
+[[claim]]
+id = "recount_to_8"
+kind = "range"
+statement = "A336906: a(n) = 1, 8, 56, 296, 1640, 8984, 49256, 266600, 1448072 for every n from 0 to 8"
+value = "8"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/8/n" }
+novelty = "none"
+previous_best = ">= 16"
+previous_best_source = "OEIS A336906: data a(0..16), S. A. Irvine 2020 (STATEMENT.md; read 2026-12-17)"
+
+[[claim]]
+id = "a17"
+kind = "exact"
+quantity = "A336906 a(n)"
+parameters = { n = 17 }
+value = "5514055728440"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/terms/17/values/0", n = "/terms/17/n" }
+rests_on = "recorded runs not repeated by verify.py: program_a_symmetric.c (data/C1_naw_18_r0.log and r1.log, merged in data/C1_naw_18_merged.txt) and program_b_basis.c (data/B_naw18_0.txt to B_naw18_3.txt), run times in RESULT.md, How it was checked; search.py --record rebuilds result.json from those logs"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no published a(17) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17)"
+
+[[claim]]
+id = "a18"
+kind = "exact"
+quantity = "A336906 a(n)"
+parameters = { n = 18 }
+value = "29605912267400"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/terms/18/values/0", n = "/terms/18/n" }
+rests_on = "recorded runs not repeated by verify.py: program_a_symmetric.c (data/C1_naw_18_r0.log and r1.log, merged in data/C1_naw_18_merged.txt) and program_b_basis.c (data/B_naw18_0.txt to B_naw18_3.txt), run times in RESULT.md, How it was checked; search.py --record rebuilds result.json from those logs"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no published a(18) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17)"

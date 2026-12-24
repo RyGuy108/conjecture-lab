@@ -712,6 +712,10 @@ def receipt_path(problem: Problem, claim: Claim) -> str:
     return f"reviews/{problem.slug}/novelty-{claim.id}.toml"
 
 
+# METHOD.md section 10: Claude models check each other for correctness, not for novelty.
+_CLAUDE = re.compile(r"claude|anthropic|opus|fable|sonnet|haiku", re.IGNORECASE)
+
+
 def _same_name(a: str, b: str) -> bool:
     return receipts._normalize(a) == receipts._normalize(b)
 
@@ -744,6 +748,8 @@ def _receipt_errors(root: Path, problem: Problem, claim: Claim, own: list[dict])
         errors.append(f"{where}: the reviewer must not be the author")
     if _same_name(data["reviewer_model"], data["author_model"]) and not _same_name(data["reviewer_model"], receipts.HUMAN):
         errors.append(f"{where}: a different model (or a person) must redo the search")
+    if _CLAUDE.search(data["reviewer_model"]):
+        errors.append(f"{where}: a Claude model cannot make a claim new; that needs a person or another vendor's model")
     if not any(_by(r, data, "author") for r in own):
         errors.append(
             f"{where}: {NOVELTY} has no record by the author, account {data['author_account']!r} on "

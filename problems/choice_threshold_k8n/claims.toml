@@ -1,0 +1,60 @@
+# What this problem establishes; format in README.md. All of it reproduces T. Correia's preprint
+# (Zenodo doi:10.5281/zenodo.25259903).
+
+[[claim]]
+id = "t2_6_upper"
+quantity = "t_k(l)"
+parameters = { k = 2, l = 6 }
+kind = "upper"
+value = "21038"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/n" }
+novelty = "none"
+previous_best = "= 21038"
+previous_best_source = "T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)"
+
+[[claim]]
+id = "t2_6_lower"
+quantity = "t_k(l)"
+parameters = { k = 2, l = 6 }
+kind = "lower"
+value = "21038"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/n" }
+rests_on = "cited, not proved here: arXiv:2612.00371 Lemma 2.1, Theorems 2.2, 4.2, 7.3 and 7.6 (STATEMENT.md, Sources); hand re-derivation of Lemma 2.1, Theorem 2.2, Lemma 7.1, Lemma 7.4, eq. (18) and identity (25) in RESULT.md (Review, account D, 2026-12-22)"
+novelty = "none"
+previous_best = "= 21038"
+previous_best_source = "T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)"
+
+[[claim]]
+id = "t2_6_exact"
+quantity = "t_k(l)"
+parameters = { k = 2, l = 6 }
+kind = "exact"
+value = "21038"
+method = "exhaustive"
+check = "ci"
+from = ["t2_6_lower", "t2_6_upper"]
+novelty = "none"
+previous_best = "= 21038"
+previous_best_source = "T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)"
+
+[[claim]]
+id = "t2_6_extremal"
+kind = "nonexistence"
+statement = "up to isomorphism, exactly 3 families of 8 6-lists have covering number t_2(6) = 21038"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "cited, not proved here: arXiv:2612.00371 Lemma 2.1, Theorems 2.2, 4.2, 7.3 and 7.6 (STATEMENT.md, Sources); hand re-derivation of Lemma 2.1, Theorem 2.2, Lemma 7.1, Lemma 7.4, eq. (18) and identity (25) in RESULT.md (Review, account D, 2026-12-22)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no value to compare: T. Correia, Zenodo doi:10.5281/zenodo.25259903, Theorem B, gives the same three families (STATEMENT.md, recheck of 2026-12-22)"

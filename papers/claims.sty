@@ -20,6 +20,17 @@
   \@namedef{claim@previous@#1}{#4}\@namedef{claim@source@#1}{#5}\@namedef{claim@checked@#1}{#6}}
 \newcommand\claim@timed[3]{\@namedef{claim@time@#1}{#2}\@namedef{claim@machine@#1}{#3}}
 
+\claim@def{a013927_sorting_pairs/a013927_29}{}{A013927: a solution of 551 moves for n $=$ 29, so a(29) $\le$ 551, and a(29) $=$ 551 given Winkler's lower bound}%
+  {STATEMENT.md gives no published value for n $=$ 29 (OEIS A013927 page and arXiv:2612.11309, opened 2026-12-17)}%
+  {STATEMENT.md gives no published value for n $=$ 29 (OEIS A013927 page and arXiv:2612.11309, opened 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{a013927_sorting_pairs/a013927_35}{}{A013927: a solution of 805 moves for n $=$ 35, so a(35) $\le$ 805, and a(35) $=$ 805 given Winkler's lower bound}%
+  {STATEMENT.md gives no published value for n $=$ 35 (OEIS A013927 page and arXiv:2612.11309, opened 2026-12-17)}%
+  {STATEMENT.md gives no published value for n $=$ 35 (OEIS A013927 page and arXiv:2612.11309, opened 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@a013927_sorting_pairs}{%
+  A013927: a solution of 551 moves for n $=$ 29, so a(29) $\le$ 551, and a(29) $=$ 551 given Winkler's lower bound & STATEMENT.md gives no published value for n $=$ 29 (OEIS A013927 page and arXiv:2612.11309, opened 2026-12-17) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  A013927: a solution of 805 moves for n $=$ 35, so a(35) $\le$ 805, and a(35) $=$ 805 given Winkler's lower bound & STATEMENT.md gives no published value for n $=$ 35 (OEIS A013927 page and arXiv:2612.11309, opened 2026-12-17) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{a063880_primitive_omega/k2_rerun}{}{there is no powerful n other than 108 with exactly 2 distinct primes and sigma(n) $=$ 2 usigma(n) that is odd or has 2 $\le$ v\_2(n) $\le$ 40}%
   {Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23)}%
   {Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23)}%
@@ -61,6 +72,17 @@
   there is no powerful n with exactly 4 distinct primes and sigma(n) $=$ 2 usigma(n) that is odd or has 2 $\le$ v\_2(n) $\le$ 16 & Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23) & checked outside CI, not re-run there; rests on an argument no script checks \\
   there is no powerful n with exactly 5 distinct primes and sigma(n) $=$ 2 usigma(n) that is odd or has 2 $\le$ v\_2(n) $\le$ 7 & Math-Eray/001 and chy4pro/automath, unrefereed repositories (STATEMENT.md; opened 2026-12-23) & checked outside CI, not re-run there; rests on an argument no script checks \\
   no primitive term of A063880 other than 108 with exactly 4 distinct primes is below 5.8*10\textasciicircum{}34 & STATEMENT.md records only Eldar's bound: no other primitive term below 10\textasciicircum{}18 (opened 2026-12-21) & written proof, read by a reviewer; rests on an argument no script checks \\}
+\claim@def{a067599_fixed_point/no_fixed_point_family}{10000000}{A067599: no fixed point a(n) $=$ n of the form n $=$ m*P\textasciicircum{}e (P the largest prime of n), with e $\ge$ 2 and P below 3317044064679887385961981 or with e $=$ 1 and P of at most 400 digits, for every m up to 10000000}%
+  {STATEMENT.md gives no published bound for this family; the recheck of 2026-12-19 reports constrained tuples to 10\textasciicircum{}19 - 1 (DicksonWu654/conjecture-attempts), a different family}%
+  {STATEMENT.md gives no published bound for this family; the recheck of 2026-12-19 reports constrained tuples to 10\textasciicircum{}19 - 1 (DicksonWu654/conjecture-attempts), a different family}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{a067599_fixed_point/no_fixed_point_plain}{30000000}{A067599: no n with a(n) $=$ n, for every n from 2 up to 30000000}%
+  {$\ge$ 100000000}%
+  {GitHub DicksonWu654/conjecture-attempts, direct sweep over 2..10\textasciicircum{}8 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@a067599_fixed_point}{%
+  A067599: no fixed point a(n) $=$ n of the form n $=$ m*P\textasciicircum{}e (P the largest prime of n), with e $\ge$ 2 and P below 3317044064679887385961981 or with e $=$ 1 and P of at most 400 digits, for every m up to 10000000 & STATEMENT.md gives no published bound for this family; the recheck of 2026-12-19 reports constrained tuples to 10\textasciicircum{}19 - 1 (DicksonWu654/conjecture-attempts), a different family & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  A067599: no n with a(n) $=$ n, for every n from 2 up to 30000000 & $\ge$ 100000000 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{a083753_palindrome_divisors/a46}{464830767038464}{A083753(46) $=$ 464830767038464}%
   {STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n $>$ 45 (searches of 2026-12-21)}%
   {STATEMENT.md: OEIS A083753 lists a(1..45) only and nothing published was found for n $>$ 45 (searches of 2026-12-21)}%
@@ -226,6 +248,144 @@
   there is an odd primitive abundant N with 6 distinct primes and 3\textasciicircum{}51 exactly dividing N & STATEMENT.md gives no published value & re-checked by \texttt{verify.py} in CI on every pull request \\
   A303933(5) $=$ 3913172 & $=$ 3913172 & checked outside CI, not re-run there; rests on an argument no script checks \\
   A303933(6) $\ge$ 59580612918660 & $>$ 50000000000000 & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{a399762_mesirov_sweet/a399762_23}{10758}{A399762(23) $=$ 10758}%
+  {STATEMENT.md: OEIS lists n $=$ 1..22 only (opened 2026-12-18); a reported preprint through degree 33 was not located and may tabulate A399762(23)}%
+  {STATEMENT.md: OEIS lists n $=$ 1..22 only (opened 2026-12-18); a reported preprint through degree 33 was not located and may tabulate A399762(23)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{a399762_mesirov_sweet/a398229_23}{22663994150072096}{A398229(23) $=$ 22663994150072096}%
+  {STATEMENT.md: OEIS lists n $=$ 1..22 only (opened 2026-12-18); a reported preprint through degree 33 was not located and may tabulate A399762(23)}%
+  {STATEMENT.md: OEIS lists n $=$ 1..22 only (opened 2026-12-18); a reported preprint through degree 33 was not located and may tabulate A399762(23)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@a399762_mesirov_sweet}{%
+  A399762(23) $=$ 10758 & STATEMENT.md: OEIS lists n $=$ 1..22 only (opened 2026-12-18); a reported preprint through degree 33 was not located and may tabulate A399762(23) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A398229(23) $=$ 22663994150072096 & STATEMENT.md: OEIS lists n $=$ 1..22 only (opened 2026-12-18); a reported preprint through degree 33 was not located and may tabulate A399762(23) & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{a402762_unimodular_pm1/a402762_31}{120151336}{A402762 a(31) $=$ 120151336}%
+  {STATEMENT.md: OEIS A402762 lists a(0..30) only (opened 2026-12-18)}%
+  {STATEMENT.md: OEIS A402762 lists a(0..30) only (opened 2026-12-18)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@a402762_unimodular_pm1}{%
+  A402762 a(31) $=$ 120151336 & STATEMENT.md: OEIS A402762 lists a(0..30) only (opened 2026-12-18) & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{bh_ramsey_small/br3_1}{3}{BR\_3(1) $=$ 3}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br3_2}{7}{BR\_3(2) $=$ 7}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br3_3}{10}{BR\_3(3) $=$ 10}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br3_4}{17}{BR\_3(4) $=$ 17}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br3_5}{21}{BR\_3(5) $=$ 21}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br4_1}{3}{BR\_4(1) $=$ 3}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br4_2}{5}{BR\_4(2) $=$ 5}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br4_3}{10}{BR\_4(3) $=$ 10}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br4_4}{13}{BR\_4(4) $=$ 13}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br4_5}{18}{BR\_4(5) $=$ 18}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br3_6_lower}{28}{BR\_3(6) $\ge$ 28}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br3_6_upper}{28}{BR\_3(6) $\le$ 28}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{bh_ramsey_small/br3_6_exact}{28}{BR\_3(6) $=$ 28}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{bh_ramsey_small/br4_6_lower}{25}{BR\_4(6) $\ge$ 25}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br4_6_upper}{25}{BR\_4(6) $\le$ 25}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{bh_ramsey_small/br4_6_exact}{25}{BR\_4(6) $=$ 25}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{bh_ramsey_small/br3_7_lower}{34}{BR\_3(7) $>$ 34}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br3_8_lower}{40}{BR\_3(8) $>$ 40}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br3_9_lower}{45}{BR\_3(9) $>$ 45}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br3_10_lower}{51}{BR\_3(10) $>$ 51}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br4_7_lower}{28}{BR\_4(7) $>$ 28}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br4_8_lower}{32}{BR\_4(8) $>$ 32}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br4_9_lower}{36}{BR\_4(9) $>$ 36}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{bh_ramsey_small/br4_10_lower}{40}{BR\_4(10) $>$ 40}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@bh_ramsey_small}{%
+  BR\_3(1) $=$ 3 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_3(2) $=$ 7 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_3(3) $=$ 10 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_3(4) $=$ 17 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_3(5) $=$ 21 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_4(1) $=$ 3 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_4(2) $=$ 5 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_4(3) $=$ 10 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_4(4) $=$ 13 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_4(5) $=$ 18 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_3(6) $\ge$ 28 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_3(6) $\le$ 28 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  BR\_3(6) $=$ 28 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound checked outside CI, not re-run there; rests on an argument no script checks \\
+  BR\_4(6) $\ge$ 25 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_4(6) $\le$ 25 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  BR\_4(6) $=$ 25 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound checked outside CI, not re-run there; rests on an argument no script checks \\
+  BR\_3(7) $>$ 34 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_3(8) $>$ 40 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_3(9) $>$ 45 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_3(10) $>$ 51 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_4(7) $>$ 28 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_4(8) $>$ 32 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_4(9) $>$ 36 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  BR\_4(10) $>$ 40 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\}
 \claim@def{cage_degree6_girth9_10/n6_9_upper}{3960}{n(6,9) $\le$ 3960}%
   {$\le$ 3420}%
   {Saint, Nov 2026, listed in the House of Graphs cage meta-directory, houseofgraphs.org/meta-directory/cages (opened 2026-12-17)}%
@@ -237,6 +397,48 @@
 \@namedef{claim@rows@cage_degree6_girth9_10}{%
   n(6,9) $\le$ 3960 & $\le$ 3420 & re-checked by \texttt{verify.py} in CI on every pull request \\
   n(6,10) $\le$ 6480 & $\le$ 4896 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{choice_threshold_k8n/t2_6_upper}{21038}{t\_2(6) $\le$ 21038}%
+  {$=$ 21038}%
+  {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{choice_threshold_k8n/t2_6_lower}{21038}{t\_2(6) $\ge$ 21038}%
+  {$=$ 21038}%
+  {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{choice_threshold_k8n/t2_6_exact}{21038}{t\_2(6) $=$ 21038}%
+  {$=$ 21038}%
+  {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{choice_threshold_k8n/t2_6_extremal}{}{up to isomorphism, exactly 3 families of 8 6-lists have covering number t\_2(6) $=$ 21038}%
+  {no value to compare: T. Correia, Zenodo doi:10.5281/zenodo.25259903, Theorem B, gives the same three families (STATEMENT.md, recheck of 2026-12-22)}%
+  {no value to compare: T. Correia, Zenodo doi:10.5281/zenodo.25259903, Theorem B, gives the same three families (STATEMENT.md, recheck of 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@choice_threshold_k8n}{%
+  t\_2(6) $\le$ 21038 & $=$ 21038 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  t\_2(6) $\ge$ 21038 & $=$ 21038 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  t\_2(6) $=$ 21038 & $=$ 21038 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  up to isomorphism, exactly 3 families of 8 6-lists have covering number t\_2(6) $=$ 21038 & no value to compare: T. Correia, Zenodo doi:10.5281/zenodo.25259903, Theorem B, gives the same three families (STATEMENT.md, recheck of 2026-12-22) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{choice_threshold_k9n/t2_7_upper}{363671}{t\_2(7) $\le$ 363671}%
+  {$=$ 363671}%
+  {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{choice_threshold_k9n/t2_7_lower}{363671}{t\_2(7) $\ge$ 363671}%
+  {$=$ 363671}%
+  {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
+  {written proof, read by a reviewer; rests on an argument no script checks}
+\claim@def{choice_threshold_k9n/t2_7_exact}{363671}{t\_2(7) $=$ 363671}%
+  {$=$ 363671}%
+  {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
+  {lower bound written proof, read by a reviewer; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{choice_threshold_k9n/t2_7_extremal}{}{up to isomorphism, only the three families F\_0, (0,1,0),(1,1,0)\textasciicircum{}6 and (0,0,0),(1,1,0)\textasciicircum{}6 of nine 7-lists have covering number t\_2(7) $=$ 363671}%
+  {no value to compare: T. Correia, Zenodo doi:10.5281/zenodo.25259903, Theorem B, gives the same three families (STATEMENT.md, recheck of 2026-12-22)}%
+  {no value to compare: T. Correia, Zenodo doi:10.5281/zenodo.25259903, Theorem B, gives the same three families (STATEMENT.md, recheck of 2026-12-22)}%
+  {written proof, read by a reviewer; rests on an argument no script checks}
+\@namedef{claim@rows@choice_threshold_k9n}{%
+  t\_2(7) $\le$ 363671 & $=$ 363671 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  t\_2(7) $\ge$ 363671 & $=$ 363671 & written proof, read by a reviewer; rests on an argument no script checks \\
+  t\_2(7) $=$ 363671 & $=$ 363671 & lower bound written proof, read by a reviewer; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  up to isomorphism, only the three families F\_0, (0,1,0),(1,1,0)\textasciicircum{}6 and (0,0,0),(1,1,0)\textasciicircum{}6 of nine 7-lists have covering number t\_2(7) $=$ 363671 & no value to compare: T. Correia, Zenodo doi:10.5281/zenodo.25259903, Theorem B, gives the same three families (STATEMENT.md, recheck of 2026-12-22) & written proof, read by a reviewer; rests on an argument no script checks \\}
 \claim@def{chromatic_gallai_ramsey_cliques/gr3_12_3_5_5_lower}{5}{gr\textasciicircum{}3\_\{1,2\}(K3,K3,K3;K\_3,K\_5,K\_5) $\ge$ 5}%
   {STATEMENT.md (literature check of 2026-12-21): no source found computing this value}%
   {STATEMENT.md (literature check of 2026-12-21): no source found computing this value}%
@@ -483,6 +685,57 @@
   A399138(16) $\ge$ 296 & $\ge$ 169 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A399138(17) $\ge$ 314 & $\ge$ 289 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A399138(18) $\ge$ 344 & $\ge$ 289 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{fermat_digit_sum_prime/no_prime_to_30}{30}{A108301: the decimal digit sum a(n) of 2\textasciicircum{}(2\textasciicircum{}n)+1 is not prime for any n from 12 up to 30}%
+  {$\ge$ 33}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19); its a(28..33) are the cross-checked terms}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{fermat_digit_sum_prime/no_prime_to_35}{35}{A108301: the decimal digit sum a(n) of 2\textasciicircum{}(2\textasciicircum{}n)+1 is not prime for any n from 12 up to 35}%
+  {$\ge$ 36}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19); a(34..36) there are provisional}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{fermat_digit_sum_prime/a108301_28}{363621635}{A108301 a(28) $=$ 363621635}%
+  {$=$ 363621635}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{fermat_digit_sum_prime/a108301_29}{727264094}{A108301 a(29) $=$ 727264094}%
+  {$=$ 727264094}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{fermat_digit_sum_prime/a108301_30}{1454462846}{A108301 a(30) $=$ 1454462846}%
+  {$=$ 1454462846}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{fermat_digit_sum_prime/a108301_31}{2909138567}{A108301 a(31) $=$ 2909138567}%
+  {$=$ 2909138567}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{fermat_digit_sum_prime/a108301_32}{5818129073}{A108301 a(32) $=$ 5818129073}%
+  {$=$ 5818129073}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{fermat_digit_sum_prime/a108301_33}{11636361248}{A108301 a(33) $=$ 11636361248}%
+  {$=$ 11636361248}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{fermat_digit_sum_prime/a108301_34}{23272411850}{A108301 a(34) $=$ 23272411850}%
+  {$=$ 23272411850}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{fermat_digit_sum_prime/a108301_35}{46544510552}{A108301 a(35) $=$ 46544510552}%
+  {$=$ 46544510552}%
+  {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@fermat_digit_sum_prime}{%
+  A108301: the decimal digit sum a(n) of 2\textasciicircum{}(2\textasciicircum{}n)+1 is not prime for any n from 12 up to 30 & $\ge$ 33 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  A108301: the decimal digit sum a(n) of 2\textasciicircum{}(2\textasciicircum{}n)+1 is not prime for any n from 12 up to 35 & $\ge$ 36 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A108301 a(28) $=$ 363621635 & $=$ 363621635 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  A108301 a(29) $=$ 727264094 & $=$ 727264094 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  A108301 a(30) $=$ 1454462846 & $=$ 1454462846 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  A108301 a(31) $=$ 2909138567 & $=$ 2909138567 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A108301 a(32) $=$ 5818129073 & $=$ 5818129073 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A108301 a(33) $=$ 11636361248 & $=$ 11636361248 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A108301 a(34) $=$ 23272411850 & $=$ 23272411850 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A108301 a(35) $=$ 46544510552 & $=$ 46544510552 & checked outside CI, not re-run there; rests on an argument no script checks \\}
 \claim@def{fractran_bbf24/time_vampire_steps}{628669494}{halting\_steps([14/15, 1/66, 9/2, 121/3, 5/7, 10/11]) $>$ 628669494}%
   {STATEMENT.md gives no published step count; the bbchallenge wiki (Fractran, Time Vampire; opened 2026-12-23) reports a simulation to S(328049602068474, 354891313199578), far beyond this bound, without a step count}%
   {STATEMENT.md gives no published step count; the bbchallenge wiki (Fractran, Time Vampire; opened 2026-12-23) reports a simulation to S(328049602068474, 354891313199578), far beyond this bound, without a step count}%
@@ -683,6 +936,33 @@
   A240443(22) $\ge$ 174 & $\ge$ 106 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A240443(23) $\ge$ 187 & $\ge$ 106 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A240443(24) $\ge$ 199 & $\ge$ 106 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{half_manhattan_polygons/recount_to_13}{13}{A336742: a(n) $=$ 1, 0, 1, 1, 2, 6, 17, 49, 156, 520, 1762, 6110, 21713, 78469 for every n from 0 to 13}%
+  {$\ge$ 22}%
+  {OEIS A336742: data a(0..22), S. A. Irvine 2020 (STATEMENT.md; read 2026-12-21)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{half_manhattan_polygons/a35}{960944812779609853}{A336742 a(35) $=$ 960944812779609853}%
+  {no published a(35) found: OEIS A336742 ends at a(22) (STATEMENT.md; searches of 2026-12-21)}%
+  {no published a(35) found: OEIS A336742 ends at a(22) (STATEMENT.md; searches of 2026-12-21)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{half_manhattan_polygons/a36}{3941343653030845464}{A336742 a(36) $=$ 3941343653030845464}%
+  {no published a(36) found: OEIS A336742 ends at a(22) (STATEMENT.md; searches of 2026-12-21)}%
+  {no published a(36) found: OEIS A336742 ends at a(22) (STATEMENT.md; searches of 2026-12-21)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@half_manhattan_polygons}{%
+  A336742: a(n) $=$ 1, 0, 1, 1, 2, 6, 17, 49, 156, 520, 1762, 6110, 21713, 78469 for every n from 0 to 13 & $\ge$ 22 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  A336742 a(35) $=$ 960944812779609853 & no published a(35) found: OEIS A336742 ends at a(22) (STATEMENT.md; searches of 2026-12-21) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A336742 a(36) $=$ 3941343653030845464 & no published a(36) found: OEIS A336742 ends at a(22) (STATEMENT.md; searches of 2026-12-21) & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{halving_lines_lower/h34_lower}{81}{h(34) $\ge$ 81}%
+  {$\ge$ 82}%
+  {deletion from R. Chappell's 38-point set, github.com/rhyschappell/rcn-records records/n038.asc of 4 Aug 2026; docs/review-d/halving\_lines\_h34\_82.json (RESULT.md, Review of 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{halving_lines_lower/h36_lower}{87}{h(36) $\ge$ 87}%
+  {$\ge$ 90}%
+  {deletion from R. Chappell's 38-point set, github.com/rhyschappell/rcn-records records/n038.asc of 4 Aug 2026; docs/review-d/halving\_lines\_h36\_90.json (RESULT.md, Review of 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@halving_lines_lower}{%
+  h(34) $\ge$ 81 & $\ge$ 82 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  h(36) $\ge$ 87 & $\ge$ 90 & re-checked by \texttt{verify.py} in CI on every pull request \\}
 \claim@def{hankel_square_cube_det/square_zeros_range}{10000}{det [i+j is a square], i, j $=$ 1..n, is 0 exactly for n in \{1, 2, 4, 6, 7, 11, 14, 15, 21\} among all n from 1 to 10000}%
   {$=$ 400}%
   {OEIS A228624 b-file, n $\le$ 400, same zeros (opened 2026-12-13)}%
@@ -749,20 +1029,20 @@
   {Charon, Cohen, Hudry, Lobstein, Eur. J. Combin. 31 (2010) 491-501, Tables 2-5 (STATEMENT.md; opened 2026-12-21)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@def{hypercube_identifying_codes/m3_9_upper}{}{there is a code of length 9 with 16 words that is 3-identifying, so M\_3(9) $\le$ 16}%
-  {$\le$ 17}%
-  {Charon, Cohen, Hudry, Lobstein, Eur. J. Combin. 31 (2010) 491-501, Tables 2-5 (STATEMENT.md; opened 2026-12-21)}%
+  {$\le$ 16}%
+  {S. Ranto, Des. Codes Cryptogr. 60 (2011) 81-89, Table 1, p. 87: a linear code of dimension 4 (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@def{hypercube_identifying_codes/m5_9_upper}{}{there is a code of length 9 with 16 words that is 5-identifying, so M\_5(9) $\le$ 16}%
-  {$\le$ 17}%
-  {Charon, Cohen, Hudry, Lobstein, Eur. J. Combin. 31 (2010) 491-501, Tables 2-5 (STATEMENT.md; opened 2026-12-21)}%
+  {$\le$ 15}%
+  {S. Ranto, Des. Codes Cryptogr. 60 (2011) 81-89, Theorem 16, p. 89, stated without a code and not reproduced here (STATEMENT.md); Table 1, p. 87, has a linear code with 16 words (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@def{hypercube_identifying_codes/m4_10_upper}{}{there is a code of length 10 with 16 words that is 4-identifying, so M\_4(10) $\le$ 16}%
   {$\le$ 16}%
   {Charon, Cohen, Hudry, Lobstein, Eur. J. Combin. 31 (2010) 491-501, Tables 2-5 (STATEMENT.md; opened 2026-12-21)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@def{hypercube_identifying_codes/m5_10_upper}{}{there is a code of length 10 with 16 words that is 5-identifying, so M\_5(10) $\le$ 16}%
-  {$\le$ 16}%
-  {Charon, Cohen, Hudry, Lobstein, Eur. J. Combin. 31 (2010) 491-501, Tables 2-5 (STATEMENT.md; opened 2026-12-21)}%
+  {$\le$ 15}%
+  {S. Ranto, Des. Codes Cryptogr. 60 (2011) 81-89, Theorem 16, p. 89, stated without a code and not reproduced here (STATEMENT.md); Table 1, p. 87, has a linear code with 16 words (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@def{hypercube_identifying_codes/m2_11_upper}{}{there is a code of length 11 with 96 words that is 2-identifying, so M\_2(11) $\le$ 96}%
   {$\le$ 100}%
@@ -773,39 +1053,60 @@
   {Charon, Cohen, Hudry, Lobstein, Eur. J. Combin. 31 (2010) 491-501, Tables 2-5 (STATEMENT.md; opened 2026-12-21)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@def{hypercube_identifying_codes/m3_12_upper}{}{there is a code of length 12 with 64 words that is 3-identifying, so M\_3(12) $\le$ 64}%
-  {$\le$ 67}%
-  {Charon, Cohen, Hudry, Lobstein, Eur. J. Combin. 31 (2010) 491-501, Tables 2-5 (STATEMENT.md; opened 2026-12-21)}%
+  {$\le$ 64}%
+  {S. Ranto, Des. Codes Cryptogr. 60 (2011) 81-89, Table 1, p. 87: a linear code of dimension 6 (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@def{hypercube_identifying_codes/m4_12_upper}{}{there is a code of length 12 with 32 words that is 4-identifying, so M\_4(12) $\le$ 32}%
-  {$\le$ 33}%
-  {Charon, Cohen, Hudry, Lobstein, Eur. J. Combin. 31 (2010) 491-501, Tables 2-5 (STATEMENT.md; opened 2026-12-21)}%
+  {$\le$ 32}%
+  {S. Ranto, Des. Codes Cryptogr. 60 (2011) 81-89, Table 1, p. 87: a linear code of dimension 5 (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@def{hypercube_identifying_codes/no_linear_11_5_4}{}{there is no linear [11,4] code that is 5-identifying}%
-  {STATEMENT.md gives no published value}%
-  {STATEMENT.md gives no published value}%
+  {S. Ranto, Des. Codes Cryptogr. 60 (2011) 81-89, Table 1, p. 87: k\_5[11] $=$ 5, marked as an exhaustive search (read 2026-12-23)}%
+  {S. Ranto, Des. Codes Cryptogr. 60 (2011) 81-89, Table 1, p. 87: k\_5[11] $=$ 5, marked as an exhaustive search (read 2026-12-23)}%
   {checked outside CI, not re-run there; rests on an argument no script checks}
 \claim@def{hypercube_identifying_codes/no_linear_9_4_3}{}{there is no linear [9,3] code that is 4-identifying}%
-  {STATEMENT.md gives no published value}%
-  {STATEMENT.md gives no published value}%
+  {S. Ranto, Des. Codes Cryptogr. 60 (2011) 81-89, Table 1, p. 87: k\_4[9] $=$ 4, lower bound by Theorem 8 (read 2026-12-23)}%
+  {S. Ranto, Des. Codes Cryptogr. 60 (2011) 81-89, Table 1, p. 87: k\_4[9] $=$ 4, lower bound by Theorem 8 (read 2026-12-23)}%
   {checked outside CI, not re-run there; rests on an argument no script checks}
 \claim@def{hypercube_identifying_codes/no_linear_11_2_6}{}{there is no linear [11,6] code that is 2-identifying}%
-  {STATEMENT.md gives no published value}%
-  {STATEMENT.md gives no published value}%
+  {S. Ranto, Des. Codes Cryptogr. 60 (2011) 81-89, Table 1, p. 87: k\_2[11] $=$ 7, lower bound by Theorem 5 (read 2026-12-23)}%
+  {S. Ranto, Des. Codes Cryptogr. 60 (2011) 81-89, Table 1, p. 87: k\_2[11] $=$ 7, lower bound by Theorem 5 (read 2026-12-23)}%
   {checked outside CI, not re-run there; rests on an argument no script checks}
 \@namedef{claim@rows@hypercube_identifying_codes}{%
   there is a code of length 9 with 13 words that is 4-identifying, so M\_4(9) $\le$ 13 & $\le$ 14 & re-checked by \texttt{verify.py} in CI on every pull request \\
   there is a code of length 11 with 16 words that is 5-identifying, so M\_5(11) $\le$ 16 & $\le$ 17 & re-checked by \texttt{verify.py} in CI on every pull request \\
-  there is a code of length 9 with 16 words that is 3-identifying, so M\_3(9) $\le$ 16 & $\le$ 17 & re-checked by \texttt{verify.py} in CI on every pull request \\
-  there is a code of length 9 with 16 words that is 5-identifying, so M\_5(9) $\le$ 16 & $\le$ 17 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a code of length 9 with 16 words that is 3-identifying, so M\_3(9) $\le$ 16 & $\le$ 16 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a code of length 9 with 16 words that is 5-identifying, so M\_5(9) $\le$ 16 & $\le$ 15 & re-checked by \texttt{verify.py} in CI on every pull request \\
   there is a code of length 10 with 16 words that is 4-identifying, so M\_4(10) $\le$ 16 & $\le$ 16 & re-checked by \texttt{verify.py} in CI on every pull request \\
-  there is a code of length 10 with 16 words that is 5-identifying, so M\_5(10) $\le$ 16 & $\le$ 16 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a code of length 10 with 16 words that is 5-identifying, so M\_5(10) $\le$ 16 & $\le$ 15 & re-checked by \texttt{verify.py} in CI on every pull request \\
   there is a code of length 11 with 96 words that is 2-identifying, so M\_2(11) $\le$ 96 & $\le$ 100 & re-checked by \texttt{verify.py} in CI on every pull request \\
   there is a code of length 12 with 176 words that is 2-identifying, so M\_2(12) $\le$ 176 & $\le$ 177 & re-checked by \texttt{verify.py} in CI on every pull request \\
-  there is a code of length 12 with 64 words that is 3-identifying, so M\_3(12) $\le$ 64 & $\le$ 67 & re-checked by \texttt{verify.py} in CI on every pull request \\
-  there is a code of length 12 with 32 words that is 4-identifying, so M\_4(12) $\le$ 32 & $\le$ 33 & re-checked by \texttt{verify.py} in CI on every pull request \\
-  there is no linear [11,4] code that is 5-identifying & STATEMENT.md gives no published value & checked outside CI, not re-run there; rests on an argument no script checks \\
-  there is no linear [9,3] code that is 4-identifying & STATEMENT.md gives no published value & checked outside CI, not re-run there; rests on an argument no script checks \\
-  there is no linear [11,6] code that is 2-identifying & STATEMENT.md gives no published value & checked outside CI, not re-run there; rests on an argument no script checks \\}
+  there is a code of length 12 with 64 words that is 3-identifying, so M\_3(12) $\le$ 64 & $\le$ 64 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a code of length 12 with 32 words that is 4-identifying, so M\_4(12) $\le$ 32 & $\le$ 32 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no linear [11,4] code that is 5-identifying & S. Ranto, Des. Codes Cryptogr. 60 (2011) 81-89, Table 1, p. 87: k\_5[11] $=$ 5, marked as an exhaustive search (read 2026-12-23) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  there is no linear [9,3] code that is 4-identifying & S. Ranto, Des. Codes Cryptogr. 60 (2011) 81-89, Table 1, p. 87: k\_4[9] $=$ 4, lower bound by Theorem 8 (read 2026-12-23) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  there is no linear [11,6] code that is 2-identifying & S. Ranto, Des. Codes Cryptogr. 60 (2011) 81-89, Table 1, p. 87: k\_2[11] $=$ 7, lower bound by Theorem 5 (read 2026-12-23) & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{hypergraph_ramsey_lower/r45_3_ge_38}{38}{R(4,5;3) $\ge$ 38}%
+  {$\ge$ 38}%
+  {arXiv:2611.25143 (STATEMENT.md; opened 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{hypergraph_ramsey_lower/r55_4_ge_49}{49}{R(5,5;4) $\ge$ 49}%
+  {$\ge$ 49}%
+  {K. Ozdemir, Zenodo doi:10.5281/zenodo.23689461, and arXiv:2611.25143 (STATEMENT.md; opened 2026-12-14)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{hypergraph_ramsey_lower/r66_4_ge_601}{601}{R(6,6;4) $\ge$ 601}%
+  {$\ge$ 601}%
+  {arXiv:2611.25143 (STATEMENT.md; opened 2026-12-13); since exceeded by Hashimoto's $\ge$ 685}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{hypergraph_ramsey_lower/r66_4_ge_633}{633}{R(6,6;4) $\ge$ 633}%
+  {$\ge$ 685}%
+  {K. Hashimoto, Zenodo doi:10.5281/zenodo.24462206, Nov 2026 (STATEMENT.md; opened 2026-12-16 or later, exact date not given)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@hypergraph_ramsey_lower}{%
+  R(4,5;3) $\ge$ 38 & $\ge$ 38 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  R(5,5;4) $\ge$ 49 & $\ge$ 49 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  R(6,6;4) $\ge$ 601 & $\ge$ 601 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  R(6,6;4) $\ge$ 633 & $\ge$ 685 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{icosahedral_spherical_designs_odd/t47}{}{there is a spherical 47-design on S\textasciicircum{}2 with 1152 points}%
   {$\le$ 2304}%
   {smallest size with a proof found: Chen, Frommer, Lang, Numer. Math. 117 (2011), designs with (t+1)\textasciicircum{}2 points for t $\le$ 100 (STATEMENT.md, recheck of 2026-12-22)}%
@@ -824,32 +1125,32 @@
   there is a spherical 61-design on S\textasciicircum{}2 with 1932 points & $\le$ 3844 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{k_subset_superstrings/m10_4_upper}{213}{m(10,4) $\le$ 213}%
   {$\le$ 213}%
-  {existence of a universal cycle for k $\le$ 5 as reported by Jackson-Stevens-Hurlbert 2009, Problem 476 (Jackson's constructions unpublished), in STATEMENT.md (opened 2026-12-21)}%
+  {Hurlbert, SIAM J. Discrete Math. 7 (1994), p. 604: Jackson found a universal cycle by computer; the cycle is not printed (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{k_subset_superstrings/m10_4_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/m10_6_upper}{215}{m(10,6) $\le$ 215}%
   {$\le$ 215}%
-  {Hurlbert 1994 crediting Jackson's computer-found cycle, as read in STATEMENT.md (2026-12-17)}%
+  {Hurlbert, SIAM J. Discrete Math. 7 (1994), p. 604: Jackson found a universal cycle by computer; the cycle is not printed (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{k_subset_superstrings/m10_6_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/m10_7_upper}{126}{m(10,7) $\le$ 126}%
-  {$\le$ 133}%
-  {Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21)}%
+  {$\le$ 126}%
+  {Hurlbert, SIAM J. Discrete Math. 7 (1994), p. 604: Jackson found a universal cycle by computer; the cycle is not printed (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{k_subset_superstrings/m10_7_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/m11_5_upper}{466}{m(11,5) $\le$ 466}%
   {$\le$ 466}%
-  {existence of a universal cycle for k $\le$ 5 as reported by Jackson-Stevens-Hurlbert 2009, Problem 476 (Jackson's constructions unpublished), in STATEMENT.md (opened 2026-12-21)}%
+  {Jackson's unpublished computer-aided constructions for k $=$ 5, 5 not dividing n, n $\ge$ 8, as reported by Jackson-Stevens-Hurlbert 2009, Problem 476 (opened 2026-12-21) and Debski-Lonc 2016, p. 2324 (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{k_subset_superstrings/m11_5_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/m11_6_upper}{467}{m(11,6) $\le$ 467}%
-  {$\le$ 485}%
-  {Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21); Hurlbert 1994 may give 467 if its bound on n reaches 11 (not read)}%
+  {$\le$ 467}%
+  {Hurlbert, SIAM J. Discrete Math. 7 (1994), p. 604: Jackson found a universal cycle by computer; the cycle is not printed (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{k_subset_superstrings/m11_6_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/m11_8_upper}{172}{m(11,8) $\le$ 172}%
-  {$\le$ 185}%
-  {Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21)}%
+  {$\le$ 172}%
+  {Hurlbert, SIAM J. Discrete Math. 7 (1994), p. 604: Jackson found a universal cycle by computer; the cycle is not printed (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{k_subset_superstrings/m11_8_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/m12_4_upper}{508}{m(12,4) $\le$ 508}%
@@ -859,42 +1160,42 @@
 \claim@timed{k_subset_superstrings/m12_4_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/m12_5_upper}{796}{m(12,5) $\le$ 796}%
   {$\le$ 796}%
-  {existence of a universal cycle for k $\le$ 5 as reported by Jackson-Stevens-Hurlbert 2009, Problem 476 (Jackson's constructions unpublished), in STATEMENT.md (opened 2026-12-21)}%
+  {Jackson's unpublished computer-aided constructions for k $=$ 5, 5 not dividing n, n $\ge$ 8, as reported by Jackson-Stevens-Hurlbert 2009, Problem 476 (opened 2026-12-21) and Debski-Lonc 2016, p. 2324 (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{k_subset_superstrings/m12_5_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/m12_6_upper}{929}{m(12,6) $\le$ 929}%
   {$\le$ 972}%
-  {Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21)}%
+  {Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21); no earlier cycle found, with Lonc-Traczyk-Truszczynski 1983 not read (exact values as reported by Weissenfels, Iurlano and Raidl 2026, p. 11; Debski and Lonc 2016, p. 2325, report only an asymptotic length from it) and MathSciNet not searched}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{k_subset_superstrings/m12_6_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/m13_5_upper}{1291}{m(13,5) $\le$ 1291}%
   {$\le$ 1291}%
-  {existence of a universal cycle for k $\le$ 5 as reported by Jackson-Stevens-Hurlbert 2009, Problem 476 (Jackson's constructions unpublished), in STATEMENT.md (opened 2026-12-21)}%
+  {Jackson's unpublished computer-aided constructions for k $=$ 5, 5 not dividing n, n $\ge$ 8, as reported by Jackson-Stevens-Hurlbert 2009, Problem 476 (opened 2026-12-21) and Debski-Lonc 2016, p. 2324 (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{k_subset_superstrings/m13_5_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/m18_4_upper}{3063}{m(18,4) $\le$ 3063}%
   {$\le$ 3063}%
-  {Jackson's unpublished constructions for k $=$ 4, n $=$ 2 mod 8, as reported in Jackson-Stevens-Hurlbert 2009 (STATEMENT.md, opened 2026-12-21); no printed cycle found (RESULT.md Review, 2026-12-22)}%
+  {Jackson's unpublished constructions for k $=$ 4, n $=$ 2 mod 8, n $\ge$ 10, as reported by Jackson-Stevens-Hurlbert 2009 (opened 2026-12-21) and Debski-Lonc 2016, p. 2324 (read 2026-12-23); no printed cycle found}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{k_subset_superstrings/m18_4_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/ucycle18_4}{}{there is a universal cycle for the 4-element subsets of an 18-element set}%
-  {Jackson's unpublished constructions for k $=$ 4, n $=$ 2 mod 8, as reported in Jackson-Stevens-Hurlbert 2009 (STATEMENT.md, opened 2026-12-21); no printed cycle found (RESULT.md Review, 2026-12-22); existence was already claimed there}%
-  {Jackson's unpublished constructions for k $=$ 4, n $=$ 2 mod 8, as reported in Jackson-Stevens-Hurlbert 2009 (STATEMENT.md, opened 2026-12-21); no printed cycle found (RESULT.md Review, 2026-12-22); existence was already claimed there}%
+  {Jackson's unpublished constructions for k $=$ 4, n $=$ 2 mod 8, n $\ge$ 10, as reported by Jackson-Stevens-Hurlbert 2009 (opened 2026-12-21) and Debski-Lonc 2016, p. 2324 (read 2026-12-23); no printed cycle found; existence was already claimed there}%
+  {Jackson's unpublished constructions for k $=$ 4, n $=$ 2 mod 8, n $\ge$ 10, as reported by Jackson-Stevens-Hurlbert 2009 (opened 2026-12-21) and Debski-Lonc 2016, p. 2324 (read 2026-12-23); no printed cycle found; existence was already claimed there}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{k_subset_superstrings/ucycle18_4}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \@namedef{claim@rows@k_subset_superstrings}{%
   m(10,4) $\le$ 213 & $\le$ 213 & re-checked by \texttt{verify.py} in CI on every pull request \\
   m(10,6) $\le$ 215 & $\le$ 215 & re-checked by \texttt{verify.py} in CI on every pull request \\
-  m(10,7) $\le$ 126 & $\le$ 133 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  m(10,7) $\le$ 126 & $\le$ 126 & re-checked by \texttt{verify.py} in CI on every pull request \\
   m(11,5) $\le$ 466 & $\le$ 466 & re-checked by \texttt{verify.py} in CI on every pull request \\
-  m(11,6) $\le$ 467 & $\le$ 485 & re-checked by \texttt{verify.py} in CI on every pull request \\
-  m(11,8) $\le$ 172 & $\le$ 185 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  m(11,6) $\le$ 467 & $\le$ 467 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  m(11,8) $\le$ 172 & $\le$ 172 & re-checked by \texttt{verify.py} in CI on every pull request \\
   m(12,4) $\le$ 508 & $\le$ 509 & re-checked by \texttt{verify.py} in CI on every pull request \\
   m(12,5) $\le$ 796 & $\le$ 796 & re-checked by \texttt{verify.py} in CI on every pull request \\
   m(12,6) $\le$ 929 & $\le$ 972 & re-checked by \texttt{verify.py} in CI on every pull request \\
   m(13,5) $\le$ 1291 & $\le$ 1291 & re-checked by \texttt{verify.py} in CI on every pull request \\
   m(18,4) $\le$ 3063 & $\le$ 3063 & re-checked by \texttt{verify.py} in CI on every pull request \\
-  there is a universal cycle for the 4-element subsets of an 18-element set & Jackson's unpublished constructions for k $=$ 4, n $=$ 2 mod 8, as reported in Jackson-Stevens-Hurlbert 2009 (STATEMENT.md, opened 2026-12-21); no printed cycle found (RESULT.md Review, 2026-12-22); existence was already claimed there & re-checked by \texttt{verify.py} in CI on every pull request \\}
+  there is a universal cycle for the 4-element subsets of an 18-element set & Jackson's unpublished constructions for k $=$ 4, n $=$ 2 mod 8, n $\ge$ 10, as reported by Jackson-Stevens-Hurlbert 2009 (opened 2026-12-21) and Debski-Lonc 2016, p. 2324 (read 2026-12-23); no printed cycle found; existence was already claimed there & re-checked by \texttt{verify.py} in CI on every pull request \\}
 \claim@def{kuramoto_small_witness/witness_44}{}{a Cayley graph on a finite abelian group of order 44 and degree 29 (mu $=$ 29/43 $>$ 2/3) has a strictly stable unsynchronized homomorphic state}%
   {Theorem 1 of Yoneda, Tatsukawa, Teramae, arXiv:2104.05954, gives this order and ratio (review of 2026-12-22 in RESULT.md)}%
   {Theorem 1 of Yoneda, Tatsukawa, Teramae, arXiv:2104.05954, gives this order and ratio (review of 2026-12-22 in RESULT.md)}%
@@ -1058,6 +1359,33 @@
   an OA(96; 6\textasciicircum{}1 4\textasciicircum{}1 2\textasciicircum{}10; 3) exists & $\ge$ 8 & re-checked by \texttt{verify.py} in CI on every pull request \\
   an OA(96; 4\textasciicircum{}2 3\textasciicircum{}1 2\textasciicircum{}8; 3) exists & $\ge$ 7 & re-checked by \texttt{verify.py} in CI on every pull request \\
   no OA(80; 5\textasciicircum{}1 2\textasciicircum{}13; 3) has all five of its 16-run blocks regular & STATEMENT.md records no earlier bound below 15 for this class (searches of 2026-12-21) & written proof, read by a reviewer; rests on an argument no script checks \\}
+\claim@def{naw_bcc_walks/recount_to_8}{8}{A336906: a(n) $=$ 1, 8, 56, 296, 1640, 8984, 49256, 266600, 1448072 for every n from 0 to 8}%
+  {$\ge$ 16}%
+  {OEIS A336906: data a(0..16), S. A. Irvine 2020 (STATEMENT.md; read 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{naw_bcc_walks/a17}{5514055728440}{A336906 a(17) $=$ 5514055728440}%
+  {no published a(17) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17)}%
+  {no published a(17) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{naw_bcc_walks/a18}{29605912267400}{A336906 a(18) $=$ 29605912267400}%
+  {no published a(18) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17)}%
+  {no published a(18) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@naw_bcc_walks}{%
+  A336906: a(n) $=$ 1, 8, 56, 296, 1640, 8984, 49256, 266600, 1448072 for every n from 0 to 8 & $\ge$ 16 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  A336906 a(17) $=$ 5514055728440 & no published a(17) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A336906 a(18) $=$ 29605912267400 & no published a(18) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{naw_fcc_walks/recount_to_7}{7}{A336907: a(n) $=$ 1, 12, 84, 564, 3804, 25308, 167796, 1108452 for every n from 0 to 7}%
+  {$\ge$ 15}%
+  {OEIS A336907: data a(0..15), S. A. Irvine 2020 (STATEMENT.md; read 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{naw_fcc_walks/a16}{24724822825740}{A336907 a(16) $=$ 24724822825740}%
+  {no published a(16) found: OEIS A336907 ends at a(15) (STATEMENT.md; searches of 2026-12-17)}%
+  {no published a(16) found: OEIS A336907 ends at a(15) (STATEMENT.md; searches of 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@naw_fcc_walks}{%
+  A336907: a(n) $=$ 1, 12, 84, 564, 3804, 25308, 167796, 1108452 for every n from 0 to 7 & $\ge$ 15 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  A336907 a(16) $=$ 24724822825740 & no published a(16) found: OEIS A336907 ends at a(15) (STATEMENT.md; searches of 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\}
 \claim@def{octahedron_ramsey_k222/r_k222_lower}{30}{R(K\_\{2,2,2\},K\_\{2,2,2\}) $\ge$ 30}%
   {$\ge$ 30}%
   {H. Harborth, S. Krause, Util. Math. 70 (2006) 197-200 (abstract and zbMATH review only, opened 2026-12-23); S. P. Radziszowski, DS1.18, item 5.13 (opened 2026-12-21)}%
@@ -1079,6 +1407,32 @@
   no 2-colouring of K\_30 without a monochromatic K\_\{2,2,2\} has an automorphism of prime order 7 or more & no earlier symmetry, circulant or SAT screen found for this cell (STATEMENT.md, searches of 2026-12-21 and 2026-12-23) & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
   no 2-colouring of K\_30 without a monochromatic K\_\{2,2,2\} is invariant under a permutation made of k 5-cycles and 30 - 5k fixed points, for k in 2, 3, 4, 5 & no earlier symmetry, circulant or SAT screen found for this cell (STATEMENT.md, searches of 2026-12-21 and 2026-12-23) & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
   the Paley colouring of K\_29 has no one-vertex extension to a 2-colouring of K\_30 without a monochromatic K\_\{2,2,2\} & no earlier symmetry, circulant or SAT screen found for this cell (STATEMENT.md, searches of 2026-12-21 and 2026-12-23) & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\}
+\claim@def{ordered_ramsey_alt_paths/k3_p9_lower}{20}{R\_ord(K\_3,P\_9\textasciicircum{}alt) $\ge$ 20}%
+  {$\ge$ 20}%
+  {arXiv:2604.16188, Table 9 (STATEMENT.md; opened 2026-12-13); $=$ 20 posted by D. Gerloski, GitHub DylanGerloski/ordered-ramsey-K3-P9alt (STATEMENT.md, recheck of 2026-12-19)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{ordered_ramsey_alt_paths/k3_p9_upper}{20}{R\_ord(K\_3,P\_9\textasciicircum{}alt) $\le$ 20}%
+  {$\le$ 20}%
+  {D. Gerloski, GitHub DylanGerloski/ordered-ramsey-K3-P9alt, commits 19 and 28 Nov 2026 (STATEMENT.md, recheck of 2026-12-19)}%
+  {SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{ordered_ramsey_alt_paths/k3_p9_exact}{20}{R\_ord(K\_3,P\_9\textasciicircum{}alt) $=$ 20}%
+  {$=$ 20}%
+  {D. Gerloski, GitHub DylanGerloski/ordered-ramsey-K3-P9alt, commits 19 and 28 Nov 2026 (STATEMENT.md, recheck of 2026-12-19)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{ordered_ramsey_alt_paths/k4_p7_lower}{23}{R\_ord(K\_4,P\_7\textasciicircum{}alt) $\ge$ 23}%
+  {$\ge$ 23}%
+  {D. Gerloski, GitHub DylanGerloski/ordered-ramsey-K3-P9alt, K\_22 colouring (STATEMENT.md, recheck of 2026-12-19)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{ordered_ramsey_alt_paths/k3_p6_upper}{13}{R\_ord(K\_3,P\_6\textasciicircum{}alt) $\le$ 13}%
+  {$\le$ 13}%
+  {arXiv:2604.16188, Table 15 (STATEMENT.md; opened 2026-12-13)}%
+  {SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\@namedef{claim@rows@ordered_ramsey_alt_paths}{%
+  R\_ord(K\_3,P\_9\textasciicircum{}alt) $\ge$ 20 & $\ge$ 20 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_ord(K\_3,P\_9\textasciicircum{}alt) $\le$ 20 & $\le$ 20 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_ord(K\_3,P\_9\textasciicircum{}alt) $=$ 20 & $=$ 20 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_ord(K\_4,P\_7\textasciicircum{}alt) $\ge$ 23 & $\ge$ 23 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_ord(K\_3,P\_6\textasciicircum{}alt) $\le$ 13 & $\le$ 13 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\}
 \claim@def{ordered_ramsey_five_vertex/g5_lower}{19}{R\_ord(G5) $\ge$ 19}%
   {$\ge$ 19}%
   {Brosch, Lidicky, Miyasaki, Puges, arXiv:2511.04364, Table 7 (opened 2026-12-17)}%
@@ -1322,7 +1676,7 @@
   there is a planar almost hypohamiltonian graph on 35 vertices & STATEMENT.md records published examples of this kind and order (Tsai 2025; Durias et al., arXiv:2610.21210, opened 2026-12-20); no number to compare & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{planar_non4choosable_small/planar_non4choosable_upper}{63}{min order of a planar graph that is not 4-choosable $\le$ 63}%
   {$\le$ 63}%
-  {Mirzakhani 1996 (not opened), as described in D. Martin, arXiv:1709.07540v3 (opened 2026-12-18)}%
+  {M. Mirzakhani, Bull. Inst. Combin. Appl. 17 (1996) 15-18, read in a preprint scan, pp. 3-4 of the scan (2026-12-23); p. 5 credits R. Beheshti, M. Mahdian and M. R. Salavatipour, who independently reached 63}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@def{planar_non4choosable_small/precoloured_vertex_order_lower}{18}{min order of a planar graph with no proper colouring from some lists of size 1 at one vertex and 4 at every other $\ge$ 18}%
   {STATEMENT.md gives no published value for this quantity}%
@@ -1331,6 +1685,259 @@
 \@namedef{claim@rows@planar_non4choosable_small}{%
   min order of a planar graph that is not 4-choosable $\le$ 63 & $\le$ 63 & re-checked by \texttt{verify.py} in CI on every pull request \\
   min order of a planar graph with no proper colouring from some lists of size 1 at one vertex and 4 at every other $\ge$ 18 & STATEMENT.md gives no published value for this quantity & written proof, read by a reviewer; rests on an argument no script checks \\}
+\claim@def{qary_covering_codes/k7_7_3}{343}{K\_7(7,3) $\le$ 343}%
+  {$\le$ 343}%
+  {Keri's 2011 table (not opened), as parsed in github.com/Mapika/coldcase at 56a8cce and unchanged in arXiv:2608.19872 (STATEMENT.md; opened 2026-12-14)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{qary_covering_codes/k7_8_5}{49}{K\_7(8,5) $\le$ 49}%
+  {$\le$ 49}%
+  {Keri's 2011 table (not opened), as parsed in github.com/Mapika/coldcase at 56a8cce and unchanged in arXiv:2608.19872 (STATEMENT.md; opened 2026-12-14)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@qary_covering_codes}{%
+  K\_7(7,3) $\le$ 343 & $\le$ 343 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  K\_7(8,5) $\le$ 49 & $\le$ 49 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{rado_three_colour_ax_ay_bz/b26_lower}{87750}{R3(15,26) $\ge$ 87750}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{rado_three_colour_ax_ay_bz/b26_upper}{87750}{R3(15,26) $\le$ 87750}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_ax_ay_bz/b26_exact}{87750}{R3(15,26) $=$ 87750}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_ax_ay_bz/b28_lower}{94500}{R3(15,28) $\ge$ 94500}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{rado_three_colour_ax_ay_bz/b28_upper}{94500}{R3(15,28) $\le$ 94500}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_ax_ay_bz/b28_exact}{94500}{R3(15,28) $=$ 94500}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_ax_ay_bz/b29_lower}{97875}{R3(15,29) $\ge$ 97875}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{rado_three_colour_ax_ay_bz/b29_upper}{97875}{R3(15,29) $\le$ 97875}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_ax_ay_bz/b29_exact}{97875}{R3(15,29) $=$ 97875}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks}
+\@namedef{claim@rows@rado_three_colour_ax_ay_bz}{%
+  R3(15,26) $\ge$ 87750 & STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R3(15,26) $\le$ 87750 & STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(15,26) $=$ 87750 & STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(15,28) $\ge$ 94500 & STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R3(15,28) $\le$ 94500 & STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(15,28) $=$ 94500 & STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(15,29) $\ge$ 97875 & STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R3(15,29) $\le$ 97875 & STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(15,29) $=$ 97875 & STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\}
+\claim@def{rado_three_colour_b11/a17_lower}{5594}{R3(17) $\ge$ 5594}%
+  {$=$ 5594}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{rado_three_colour_b11/a18_lower}{6571}{R3(18) $\ge$ 6571}%
+  {$=$ 6571}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{rado_three_colour_b11/a19_lower}{7658}{R3(19) $\ge$ 7658}%
+  {$=$ 7658}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{rado_three_colour_b11/a17_upper}{5594}{R3(17) $\le$ 5594}%
+  {$=$ 5594}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a18_upper}{6571}{R3(18) $\le$ 6571}%
+  {$=$ 6571}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a19_upper}{7658}{R3(19) $\le$ 7658}%
+  {$=$ 7658}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a20_upper}{8861}{R3(20) $\le$ 8861}%
+  {$=$ 8861}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a21_upper}{10186}{R3(21) $\le$ 10186}%
+  {$=$ 10186}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a23_upper}{13226}{R3(23) $\le$ 13226}%
+  {$=$ 13226}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a24_upper}{14953}{R3(24) $\le$ 14953}%
+  {$=$ 14953}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a25_upper}{16826}{R3(25) $\le$ 16826}%
+  {$=$ 16826}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a26_upper}{18851}{R3(26) $\le$ 18851}%
+  {$=$ 18851}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a27_upper}{21034}{R3(27) $\le$ 21034}%
+  {$=$ 21034}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a28_upper}{23381}{R3(28) $\le$ 23381}%
+  {$=$ 23381}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a29_upper}{25898}{R3(29) $\le$ 25898}%
+  {$=$ 25898}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a30_upper}{28591}{R3(30) $\le$ 28591}%
+  {$=$ 28591}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a31_upper}{31466}{R3(31) $\le$ 31466}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a32_upper}{34529}{R3(32) $\le$ 34529}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a34_upper}{41243}{R3(34) $\le$ 41243}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a35_upper}{44906}{R3(35) $\le$ 44906}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a36_upper}{48781}{R3(36) $\le$ 48781}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a37_upper}{52874}{R3(37) $\le$ 52874}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a38_upper}{57191}{R3(38) $\le$ 57191}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a39_upper}{61738}{R3(39) $\le$ 61738}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a40_upper}{66521}{R3(40) $\le$ 66521}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a41_upper}{71546}{R3(41) $\le$ 71546}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a42_upper}{76819}{R3(42) $\le$ 76819}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a43_upper}{82346}{R3(43) $\le$ 82346}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a45_upper}{94186}{R3(45) $\le$ 94186}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a46_upper}{100511}{R3(46) $\le$ 100511}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a47_upper}{107114}{R3(47) $\le$ 107114}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a48_upper}{114001}{R3(48) $\le$ 114001}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a49_upper}{121178}{R3(49) $\le$ 121178}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a50_upper}{128651}{R3(50) $\le$ 128651}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a51_upper}{136426}{R3(51) $\le$ 136426}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a52_upper}{144509}{R3(52) $\le$ 144509}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a17_exact}{5594}{R3(17) $=$ 5594}%
+  {$=$ 5594}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a18_exact}{6571}{R3(18) $=$ 6571}%
+  {$=$ 6571}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{rado_three_colour_b11/a19_exact}{7658}{R3(19) $=$ 7658}%
+  {$=$ 7658}%
+  {arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks}
+\@namedef{claim@rows@rado_three_colour_b11}{%
+  R3(17) $\ge$ 5594 & $=$ 5594 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R3(18) $\ge$ 6571 & $=$ 6571 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R3(19) $\ge$ 7658 & $=$ 7658 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R3(17) $\le$ 5594 & $=$ 5594 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(18) $\le$ 6571 & $=$ 6571 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(19) $\le$ 7658 & $=$ 7658 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(20) $\le$ 8861 & $=$ 8861 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(21) $\le$ 10186 & $=$ 10186 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(23) $\le$ 13226 & $=$ 13226 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(24) $\le$ 14953 & $=$ 14953 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(25) $\le$ 16826 & $=$ 16826 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(26) $\le$ 18851 & $=$ 18851 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(27) $\le$ 21034 & $=$ 21034 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(28) $\le$ 23381 & $=$ 23381 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(29) $\le$ 25898 & $=$ 25898 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(30) $\le$ 28591 & $=$ 28591 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(31) $\le$ 31466 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(32) $\le$ 34529 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(34) $\le$ 41243 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(35) $\le$ 44906 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(36) $\le$ 48781 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(37) $\le$ 52874 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(38) $\le$ 57191 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(39) $\le$ 61738 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(40) $\le$ 66521 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(41) $\le$ 71546 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(42) $\le$ 76819 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(43) $\le$ 82346 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(45) $\le$ 94186 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(46) $\le$ 100511 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(47) $\le$ 107114 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(48) $\le$ 114001 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(49) $\le$ 121178 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(50) $\le$ 128651 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(51) $\le$ 136426 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(52) $\le$ 144509 & STATEMENT.md gives no published upper bound at a $\ge$ 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(17) $=$ 5594 & $=$ 5594 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(18) $=$ 6571 & $=$ 6571 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\
+  R3(19) $=$ 7658 & $=$ 7658 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\}
 \claim@def{regular_induced_six_lower/n6_lower}{28}{N\_6 $\ge$ 28}%
   {$\ge$ 28}%
   {Dyson and McKay, arXiv:2604.08215v1, Theorem 1.2 (opened 2026-12-21)}%
@@ -1358,6 +1965,22 @@
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \@namedef{claim@rows@ring_loading_beta}{%
   beta $\ge$ 9/8 & $\ge$ 9/8 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{small_arithmetic_circuits/sort12}{57}{C\_B2(SORT\_12) $\le$ 57}%
+  {$\le$ 56}%
+  {github.com/alexanderskulikov/boolean-circuits, commit a20bca2; simulated on every input (RESULT.md, Review by account D, 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{small_arithmetic_circuits/sort16}{81}{C\_B2(SORT\_16) $\le$ 81}%
+  {$\le$ 79}%
+  {github.com/alexanderskulikov/boolean-circuits, commit 96d989d; simulated on every input (RESULT.md, Review by account D, 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{small_arithmetic_circuits/maj13}{41}{C\_B2(MAJ\_13) $\le$ 41}%
+  {$\le$ 39}%
+  {github.com/alexanderskulikov/boolean-circuits, commit 827ded0; simulated on every input (RESULT.md, Review by account D, 2026-12-22)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@small_arithmetic_circuits}{%
+  C\_B2(SORT\_12) $\le$ 57 & $\le$ 56 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  C\_B2(SORT\_16) $\le$ 81 & $\le$ 79 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  C\_B2(MAJ\_13) $\le$ 41 & $\le$ 39 & re-checked by \texttt{verify.py} in CI on every pull request \\}
 \claim@def{small_folkman_numbers/fv33_c4_upper}{63}{Fv(3,3;C4) $\le$ 63}%
   {$\le$ 63}%
   {Hassan, Radziszowski, Van Overberghe, arXiv:2605.16542, graph G8 (opened 2026-12-13)}%
@@ -1369,6 +1992,12 @@
 \@namedef{claim@rows@small_folkman_numbers}{%
   Fv(3,3;C4) $\le$ 63 & $\le$ 63 & re-checked by \texttt{verify.py} in CI on every pull request \\
   Fv(3,3;J4) $\le$ 45 & $\le$ 45 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{spencer_discrepancy_lower/c10c_lower_n8}{5}{C\_10c * sqrt(8) $\ge$ 5}%
+  {$\ge$ 5}%
+  {Huang et al., arXiv:2610.24944, Sec. 5.5 / App. A.3 (STATEMENT.md; opened 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@spencer_discrepancy_lower}{%
+  C\_10c * sqrt(8) $\ge$ 5 & $\ge$ 5 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{sumfree_partition_cyclic/s3_41_lower}{36}{S\_3(41) $\ge$ 36}%
   {$=$ 36}%
   {H. Narasimhan, jeffdoesmath.com/research, values for n $\le$ 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)}%
@@ -1551,6 +2180,47 @@
   there is a cycle of 1..n with every adjacent 2ab-1 prime for every n with 2 $\le$ n $\le$ 1000000 & $=$ 16 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is a cycle of 1..n with every adjacent 2ab+1 prime for every n except 4 with 1 $\le$ n $\le$ 1000000 & $=$ 16 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is no cycle of 1..4 with every adjacent 2ab+1 prime & STATEMENT.md: the conjecture itself excludes n $=$ 4 (Sun, arXiv:1309.1679, opened 2026-12-13) & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{sun_primitive_root_cycles/conj310_all_q}{}{for every prime power q $>$ 7 and every a0 in F\_q, the graph G(q, a0) is Hamiltonian if and only if (q, a0) != (11, 2)}%
+  {no earlier value to compare; the same classification is claimed in an unrefereed Zenodo preprint, doi:10.5281/zenodo.23307915 (STATEMENT.md; landing page opened 2026-12-22)}%
+  {no earlier value to compare; the same classification is claimed in an unrefereed Zenodo preprint, doi:10.5281/zenodo.23307915 (STATEMENT.md; landing page opened 2026-12-22)}%
+  {written proof, read by a reviewer; rests on an argument no script checks}
+\claim@def{sun_primitive_root_cycles/g11_2}{}{the graph G(11, 2) has no Hamilton cycle, so Sun's Conjecture 3.10 fails at q $=$ 11, a0 $=$ 2}%
+  {a reproduction: GitHub issue the-omega-institute/trureturing\#14536, 2026-10-08, unreviewed (STATEMENT.md, search of 2026-12-13)}%
+  {a reproduction: GitHub issue the-omega-institute/trureturing\#14536, 2026-10-08, unreviewed (STATEMENT.md, search of 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{sun_primitive_root_cycles/cycles_exceptional}{}{G(q, a0) has a Hamilton cycle for every a0 in F\_q at each of the 45 exceptional q $\le$ 1100 listed in proof.json, except (11, 2)}%
+  {no earlier value to compare; part of the proof of claim conj310\_all\_q}%
+  {no earlier value to compare; part of the proof of claim conj310\_all\_q}%
+  {re-checked by \texttt{verify\_proof.py} in CI on every pull request}
+\claim@def{sun_primitive_root_cycles/conj310_finite}{500}{among prime powers q $\ge$ 4 and all a0 in F\_q, G(q, a0) has no Hamilton cycle exactly for (q, a0) in (4, 0), (4, 1), (4, 2), (4, 3), (5, 1), (5, 2), (5, 3), (5, 4), (7, 1), (7, 2), (7, 3), (7, 4), (7, 5), (7, 6), (11, 2), checked for every prime power q up to 500}%
+  {STATEMENT.md found no computer check for a0 != 0 (searches of 2026-12-13)}%
+  {STATEMENT.md found no computer check for a0 != 0 (searches of 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{sun_primitive_root_cycles/conj38_sums}{10000}{Sun's Conjecture 3.8 (sums): the primes p $\ge$ 7 without a cycle are exactly 7, 11, 13, 19, checked for every prime up to 10000}%
+  {STATEMENT.md found no stated verification (searches of 2026-12-13)}%
+  {STATEMENT.md found no stated verification (searches of 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{sun_primitive_root_cycles/conj38_diffs}{10000}{Sun's Conjecture 3.8 (differences): the primes p $\ge$ 7 without a cycle are exactly 7, 11, 13, checked for every prime up to 10000}%
+  {STATEMENT.md found no stated verification (searches of 2026-12-13)}%
+  {STATEMENT.md found no stated verification (searches of 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{sun_primitive_root_cycles/conj37_sums}{10000}{Conjecture 3.7(ii) of Sun and Hou (sums): the primes p $\ge$ 7 without a cycle are exactly 7, 11, 13, 19, checked for every prime up to 10000}%
+  {$\ge$ 544}%
+  {Sun checked Conjecture 3.7(ii) for p $<$ 545 (Remark 3.7 of arXiv:1309.1679; STATEMENT.md, opened 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{sun_primitive_root_cycles/conj37_diffs}{10000}{Conjecture 3.7(ii) of Sun and Hou (differences): the primes p $\ge$ 7 without a cycle are exactly 7, 13, checked for every prime up to 10000}%
+  {$\ge$ 544}%
+  {Sun checked Conjecture 3.7(ii) for p $<$ 545 (Remark 3.7 of arXiv:1309.1679; STATEMENT.md, opened 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@sun_primitive_root_cycles}{%
+  for every prime power q $>$ 7 and every a0 in F\_q, the graph G(q, a0) is Hamiltonian if and only if (q, a0) != (11, 2) & no earlier value to compare; the same classification is claimed in an unrefereed Zenodo preprint, doi:10.5281/zenodo.23307915 (STATEMENT.md; landing page opened 2026-12-22) & written proof, read by a reviewer; rests on an argument no script checks \\
+  the graph G(11, 2) has no Hamilton cycle, so Sun's Conjecture 3.10 fails at q $=$ 11, a0 $=$ 2 & a reproduction: GitHub issue the-omega-institute/trureturing\#14536, 2026-10-08, unreviewed (STATEMENT.md, search of 2026-12-13) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  G(q, a0) has a Hamilton cycle for every a0 in F\_q at each of the 45 exceptional q $\le$ 1100 listed in proof.json, except (11, 2) & no earlier value to compare; part of the proof of claim conj310\_all\_q & re-checked by \texttt{verify\_proof.py} in CI on every pull request \\
+  among prime powers q $\ge$ 4 and all a0 in F\_q, G(q, a0) has no Hamilton cycle exactly for (q, a0) in (4, 0), (4, 1), (4, 2), (4, 3), (5, 1), (5, 2), (5, 3), (5, 4), (7, 1), (7, 2), (7, 3), (7, 4), (7, 5), (7, 6), (11, 2), checked for every prime power q up to 500 & STATEMENT.md found no computer check for a0 != 0 (searches of 2026-12-13) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  Sun's Conjecture 3.8 (sums): the primes p $\ge$ 7 without a cycle are exactly 7, 11, 13, 19, checked for every prime up to 10000 & STATEMENT.md found no stated verification (searches of 2026-12-13) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  Sun's Conjecture 3.8 (differences): the primes p $\ge$ 7 without a cycle are exactly 7, 11, 13, checked for every prime up to 10000 & STATEMENT.md found no stated verification (searches of 2026-12-13) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  Conjecture 3.7(ii) of Sun and Hou (sums): the primes p $\ge$ 7 without a cycle are exactly 7, 11, 13, 19, checked for every prime up to 10000 & $\ge$ 544 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  Conjecture 3.7(ii) of Sun and Hou (differences): the primes p $\ge$ 7 without a cycle are exactly 7, 13, checked for every prime up to 10000 & $\ge$ 544 & re-checked by \texttt{verify.py} in CI on every pull request \\}
 \claim@def{symmetric_spherical_designs/t15}{}{there is a spherical 15-design on S\textasciicircum{}2 with 120 points}%
   {$\le$ 122}%
   {smallest size with a proof found: dmytrozahor/spherical-designs-certified, GitHub, December 2026, posted certificates, not peer reviewed and not re-run here (STATEMENT.md, recheck of 2026-12-22)}%
@@ -1627,6 +2297,42 @@
   there is a spherical 40-design on S\textasciicircum{}2 with 840 points & $\le$ 842 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is a spherical 42-design on S\textasciicircum{}2 with 924 points & $\le$ 926 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is a spherical 44-design on S\textasciicircum{}2 with 1008 points & $\le$ 1014 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{tetrahedral_spherical_designs/t8}{}{there is a spherical 8-design on S\textasciicircum{}2 with 36 points}%
+  {$\le$ 42}%
+  {dmytrozahor/spherical-designs-certified, GitHub, December 2026, posted certificates, not peer reviewed and not re-run here (STATEMENT.md, search of 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{tetrahedral_spherical_designs/t10}{}{there is a spherical 10-design on S\textasciicircum{}2 with 60 points}%
+  {$\le$ 62}%
+  {dmytrozahor/spherical-designs-certified, GitHub, December 2026, posted certificates, not peer reviewed and not re-run here (STATEMENT.md, search of 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{tetrahedral_spherical_designs/t12}{}{there is a spherical 12-design on S\textasciicircum{}2 with 84 points}%
+  {$\le$ 86}%
+  {dmytrozahor/spherical-designs-certified, GitHub, December 2026, posted certificates, not peer reviewed and not re-run here (STATEMENT.md, search of 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{tetrahedral_spherical_designs/t14}{}{there is a spherical 14-design on S\textasciicircum{}2 with 108 points}%
+  {$\le$ 114}%
+  {dmytrozahor/spherical-designs-certified, GitHub, December 2026, posted certificates, not peer reviewed and not re-run here (STATEMENT.md, search of 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{tetrahedral_spherical_designs/t16}{}{there is a spherical 16-design on S\textasciicircum{}2 with 144 points}%
+  {$\le$ 146}%
+  {dmytrozahor/spherical-designs-certified, GitHub, December 2026, posted certificates, not peer reviewed and not re-run here (STATEMENT.md, search of 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{tetrahedral_spherical_designs/t17}{}{there is a spherical 17-design on S\textasciicircum{}2 with 156 points}%
+  {$\le$ 156}%
+  {dmytrozahor/spherical-designs-certified, GitHub, December 2026, posted certificates, not peer reviewed and not re-run here (STATEMENT.md, search of 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{tetrahedral_spherical_designs/t18}{}{there is a spherical 18-design on S\textasciicircum{}2 with 180 points}%
+  {$\le$ 182}%
+  {dmytrozahor/spherical-designs-certified, GitHub, December 2026, posted certificates, not peer reviewed and not re-run here (STATEMENT.md, search of 2026-12-17)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@tetrahedral_spherical_designs}{%
+  there is a spherical 8-design on S\textasciicircum{}2 with 36 points & $\le$ 42 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a spherical 10-design on S\textasciicircum{}2 with 60 points & $\le$ 62 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a spherical 12-design on S\textasciicircum{}2 with 84 points & $\le$ 86 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a spherical 14-design on S\textasciicircum{}2 with 108 points & $\le$ 114 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a spherical 16-design on S\textasciicircum{}2 with 144 points & $\le$ 146 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a spherical 17-design on S\textasciicircum{}2 with 156 points & $\le$ 156 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a spherical 18-design on S\textasciicircum{}2 with 180 points & $\le$ 182 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{tetrahedral_spherical_designs_46_50/t46}{}{there is a spherical 46-design on S\textasciicircum{}2 with 1104 points}%
   {$\le$ 2209}%
   {smallest size with a proof found: Chen, Frommer, Lang, Numer. Math. 117 (2011), designs with (t+1)\textasciicircum{}2 points for t $\le$ 100 (STATEMENT.md, recheck of 2026-12-22)}%
@@ -1743,6 +2449,42 @@
   for each of the orbits sol\_15, sol\_17, sol\_19 of the record there is a collision-free, non-constant periodic free fall of three unit masses (bodies 2 and 3 at rest at (-1/2, 0) and (1/2, 0), body 1 at rest at (x, y)) with x and y within 2\textasciicircum{}-90 of the recorded x0 and y0 and T/2 within 2\textasciicircum{}-90 of the recorded T0/2, T a period (brake test) & no earlier proof found for these free-fall orbits (searches of 2026-12-18 to 2026-12-22; MathSciNet and zbMATH not searched, the orbit lists inside other records not all read) & re-checked by \texttt{verify\_sol\_15\_19.py} in CI on every pull request; rests on an argument no script checks \\
   for each of the orbits selfdual\_15, selfdual\_23, selfdual\_24, selfdual\_29 of the record there is a collision-free, non-constant periodic free fall of three unit masses (bodies 2 and 3 at rest at (-1/2, 0) and (1/2, 0), body 1 at rest at (x, y)) with x and y within 2\textasciicircum{}-90 of the recorded x0 and y0 and T/4 within 2\textasciicircum{}-90 of the recorded T0/4, T a period (reflection test) & no earlier proof found for these free-fall orbits (searches of 2026-12-18 to 2026-12-22; MathSciNet and zbMATH not searched, the orbit lists inside other records not all read) & re-checked by \texttt{verify\_selfdual\_15\_29.py} in CI on every pull request; rests on an argument no script checks \\
   for each of the orbits selfdual\_33, selfdual\_43, selfdual\_47 of the record there is a collision-free, non-constant periodic free fall of three unit masses (bodies 2 and 3 at rest at (-1/2, 0) and (1/2, 0), body 1 at rest at (x, y)) with x and y within 2\textasciicircum{}-90 of the recorded x0 and y0 and T/4 within 2\textasciicircum{}-90 of the recorded T0/4, T a period (reflection test) & no earlier proof found for these free-fall orbits (searches of 2026-12-18 to 2026-12-22; MathSciNet and zbMATH not searched, the orbit lists inside other records not all read) & re-checked by \texttt{verify\_selfdual\_33\_47.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{tiling_site_animals/a378416_17}{6088153317}{A378416(17) $=$ 6088153317}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{tiling_site_animals/a378416_18}{25925200860}{A378416(18) $=$ 25925200860}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{tiling_site_animals/a378416_19}{110715903838}{A378416(19) $=$ 110715903838}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{tiling_site_animals/a378416_20}{474051035790}{A378416(20) $=$ 474051035790}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{tiling_site_animals/a379178_14}{40482709263}{A379178(14) $=$ 40482709263}%
+  {STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)}%
+  {STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{tiling_site_animals/a379178_15}{263515632497}{A379178(15) $=$ 263515632497}%
+  {STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)}%
+  {STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{tiling_site_animals/a379178_16}{1722320092124}{A379178(16) $=$ 1722320092124}%
+  {STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)}%
+  {STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@tiling_site_animals}{%
+  A378416(17) $=$ 6088153317 & STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A378416(18) $=$ 25925200860 & STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A378416(19) $=$ 110715903838 & STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A378416(20) $=$ 474051035790 & STATEMENT.md: OEIS A378416 lists n $=$ 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A379178(14) $=$ 40482709263 & STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A379178(15) $=$ 263515632497 & STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  A379178(16) $=$ 1722320092124 & STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\}
 \claim@def{total_collapse_primes/a401667_to_1e5}{}{A401667: the total-collapse primes p $\le$ 100000 are 5, 7, 13, 19, 31, 47, 59, 73, 151, 331, 401 and no others}%
   {$\ge$ 1000000}%
   {OEIS entry of the family: completeness established to 10\textasciicircum{}6 (STATEMENT.md; opened 2026-12-21, rechecked 2026-12-23)}%
@@ -1786,59 +2528,65 @@
   A402158: the total-collapse primes are exactly 3, 7, 17, 233, 1373, 1531, 5861, 27427, 52937, 125287, checked for every prime up to 50000000 & $\ge$ 1000000 & checked outside CI, not re-run there; rests on an argument no script checks \\}
 \claim@def{turan_four_uniform_small/t16_7_4_upper}{107}{T(16,7,4) $\le$ 107}%
   {$\le$ 108}%
-  {A. Sidorenko, arXiv:2009.12955v2, Section 6 (opened 2026-12-17)}%
+  {A. Sidorenko, Graphs Combin. 11 (1995) 179-199, Construction 9, p. 195 (read 2026-12-23); also arXiv:2009.12955v2, Section 6 (opened 2026-12-17)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{turan_four_uniform_small/t16_7_4_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{turan_four_uniform_small/t17_7_4_upper}{140}{T(17,7,4) $\le$ 140}%
-  {}%
-  {}%
+  {$\le$ 140}%
+  {one step from V. Linek, J. Combin. Des. 15 (2007) 369-392, Lemma 4.2 (read 2026-12-22), which does not state it as a Turan bound; A. Sidorenko, Graphs Combin. 11 (1995), Construction 9, p. 195, gives 150 (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{turan_four_uniform_small/t17_7_4_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{turan_four_uniform_small/t18_7_4_upper}{180}{T(18,7,4) $\le$ 180}%
-  {}%
-  {}%
+  {$\le$ 180}%
+  {one step from V. Linek, J. Combin. Des. 15 (2007) 369-392, Lemma 4.2 (read 2026-12-22), which does not state it as a Turan bound; A. Sidorenko, Graphs Combin. 11 (1995), Construction 9, p. 195, gives 200 (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{turan_four_uniform_small/t18_7_4_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{turan_four_uniform_small/t19_7_4_upper}{228}{T(19,7,4) $\le$ 228}%
-  {}%
-  {}%
+  {$\le$ 228}%
+  {one step from V. Linek, J. Combin. Des. 15 (2007) 369-392, Lemma 4.2 (read 2026-12-22), which does not state it as a Turan bound; A. Sidorenko, Graphs Combin. 11 (1995), Construction 9, p. 195, gives 260 (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{turan_four_uniform_small/t19_7_4_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{turan_four_uniform_small/t20_7_4_upper}{285}{T(20,7,4) $\le$ 285}%
-  {}%
-  {}%
+  {$\le$ 285}%
+  {one step from V. Linek, J. Combin. Des. 15 (2007) 369-392, Lemma 4.2 (read 2026-12-22), which does not state it as a Turan bound; A. Sidorenko, Graphs Combin. 11 (1995), Construction 9, p. 195, gives 328 (read 2026-12-23)}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{turan_four_uniform_small/t20_7_4_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{turan_four_uniform_small/t17_6_4_upper}{298}{T(17,6,4) $\le$ 298}%
-  {}%
-  {}%
+  {$\le$ 320}%
+  {expansion of Examples 3.3 and 3.4 of A. Sidorenko, arXiv:2009.12955v2, computed in docs/review-d (2026-12-22); inequality (37), p. 194, of his survey, Graphs Combin. 11 (1995), gives 325 (read 2026-12-23); neither prints the value}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{turan_four_uniform_small/t17_6_4_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{turan_four_uniform_small/t18_6_4_upper}{388}{T(18,6,4) $\le$ 388}%
-  {}%
-  {}%
+  {$\le$ 414}%
+  {expansion of Examples 3.3 and 3.4 of A. Sidorenko, arXiv:2009.12955v2, computed in docs/review-d (2026-12-22); inequality (37), p. 194, of his survey, Graphs Combin. 11 (1995), gives 420 (read 2026-12-23); neither prints the value}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{turan_four_uniform_small/t18_6_4_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{turan_four_uniform_small/t19_6_4_upper}{493}{T(19,6,4) $\le$ 493}%
-  {}%
-  {}%
+  {$\le$ 526}%
+  {expansion of Examples 3.3 and 3.4 of A. Sidorenko, arXiv:2009.12955v2, computed in docs/review-d (2026-12-22); inequality (37), p. 194, of his survey, Graphs Combin. 11 (1995), gives 540 (read 2026-12-23); neither prints the value}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{turan_four_uniform_small/t19_6_4_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{turan_four_uniform_small/t20_6_4_upper}{634}{T(20,6,4) $\le$ 634}%
-  {}%
-  {}%
+  {$\le$ 660}%
+  {expansion of Examples 3.3 and 3.4 of A. Sidorenko, arXiv:2009.12955v2, computed in docs/review-d (2026-12-22); inequality (37), p. 194, of his survey, Graphs Combin. 11 (1995), gives 685 (read 2026-12-23); neither prints the value}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{turan_four_uniform_small/t20_6_4_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \@namedef{claim@rows@turan_four_uniform_small}{%
   T(16,7,4) $\le$ 107 & $\le$ 108 & re-checked by \texttt{verify.py} in CI on every pull request \\
-  T(17,7,4) $\le$ 140 &  & re-checked by \texttt{verify.py} in CI on every pull request \\
-  T(18,7,4) $\le$ 180 &  & re-checked by \texttt{verify.py} in CI on every pull request \\
-  T(19,7,4) $\le$ 228 &  & re-checked by \texttt{verify.py} in CI on every pull request \\
-  T(20,7,4) $\le$ 285 &  & re-checked by \texttt{verify.py} in CI on every pull request \\
-  T(17,6,4) $\le$ 298 &  & re-checked by \texttt{verify.py} in CI on every pull request \\
-  T(18,6,4) $\le$ 388 &  & re-checked by \texttt{verify.py} in CI on every pull request \\
-  T(19,6,4) $\le$ 493 &  & re-checked by \texttt{verify.py} in CI on every pull request \\
-  T(20,6,4) $\le$ 634 &  & re-checked by \texttt{verify.py} in CI on every pull request \\}
+  T(17,7,4) $\le$ 140 & $\le$ 140 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  T(18,7,4) $\le$ 180 & $\le$ 180 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  T(19,7,4) $\le$ 228 & $\le$ 228 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  T(20,7,4) $\le$ 285 & $\le$ 285 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  T(17,6,4) $\le$ 298 & $\le$ 320 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  T(18,6,4) $\le$ 388 & $\le$ 414 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  T(19,6,4) $\le$ 493 & $\le$ 526 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  T(20,6,4) $\le$ 634 & $\le$ 660 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{udg_five_chromatic_disks/udg_1649_disk}{}{there is a unit-distance graph on 1649 points with 8645 edges, strictly inside the disk of centre (1,0) and radius 3/2, that has a proper 5-colouring}%
+  {the claim states no chromatic lower bound; for 5-chromatic graphs in this disk arXiv:2611.06269 has 773 points (STATEMENT.md; opened 2026-12-13)}%
+  {the claim states no chromatic lower bound; for 5-chromatic graphs in this disk arXiv:2611.06269 has 773 points (STATEMENT.md; opened 2026-12-13)}%
+  {SAT solver answer, no checked proof; rests on an argument no script checks}
+\@namedef{claim@rows@udg_five_chromatic_disks}{%
+  there is a unit-distance graph on 1649 points with 8645 edges, strictly inside the disk of centre (1,0) and radius 3/2, that has a proper 5-colouring & the claim states no chromatic lower bound; for 5-chromatic graphs in this disk arXiv:2611.06269 has 773 points (STATEMENT.md; opened 2026-12-13) & SAT solver answer, no checked proof; rests on an argument no script checks \\}
 \claim@def{van_der_waerden_lower/w44_lower}{1048}{W(4,4) $>$ 1048}%
   {$>$ 1048}%
   {Rabung's power-residue colouring, as tabulated by D. Monroe, arXiv:1603.03301 (opened 2026-12-13); Rabung 1979 itself not opened}%

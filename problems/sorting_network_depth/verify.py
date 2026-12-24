@@ -23,8 +23,9 @@ RECORDED = Path(__file__).with_name("result.json")
 
 # Best known (size, depth) Pareto pairs from Bert Dobbelaere's live table
 # (https://bertdobbelaere.github.io/sorting_networks_extended.html,
-# page updated Sat Dec 19 12:57:40 2026, checked live 2026-12-21).
-DOBBELAERE_TABLE: dict[int, tuple[tuple[int, int], ...]] = {
+# page updated Sat Dec 19 12:57:40 2026, checked live 2026-12-23), and the 15-layer networks for
+# n = 35 and 36 of T. Akiba (https://hexagonmath.org/2612.05752v1, 2026-12-22, unrefereed).
+BEST_KNOWN: dict[int, tuple[tuple[int, int], ...]] = {
     18: ((77, 12), (78, 11)),
     19: ((85, 12), (87, 11)),
     20: ((91, 12), (93, 11)),
@@ -42,8 +43,8 @@ DOBBELAERE_TABLE: dict[int, tuple[tuple[int, int], ...]] = {
     32: ((185, 14),),
     33: ((199, 15),),
     34: ((209, 16), (213, 15)),
-    35: ((220, 16),),
-    36: ((227, 18), (228, 16)),
+    35: ((220, 16), (234, 15)),
+    36: ((227, 18), (228, 16), (243, 15)),
     37: ((240, 17), (243, 16)),
     38: ((249, 18), (250, 17), (251, 16)),
     39: ((259, 17), (262, 16)),
@@ -76,7 +77,7 @@ def _check_no_floats(obj: Any) -> None:
 
 
 def _is_dominated(n: int, size: int, depth: int) -> bool:
-    for ref_size, ref_depth in DOBBELAERE_TABLE[n]:
+    for ref_size, ref_depth in BEST_KNOWN[n]:
         if ref_size <= size and ref_depth <= depth:
             return True
     return False
@@ -85,7 +86,7 @@ def _is_dominated(n: int, size: int, depth: int) -> bool:
 def _matches_or_beats_table(n: int, size: int, depth: int) -> bool:
     if not _is_dominated(n, size, depth):
         return True
-    for ref_size, ref_depth in DOBBELAERE_TABLE[n]:
+    for ref_size, ref_depth in BEST_KNOWN[n]:
         if size <= ref_size and depth <= ref_depth:
             return True
     return False
@@ -198,7 +199,7 @@ def verify_network_record(record: Any) -> tuple[bool, str]:
     size = record["size"]
     if not (_is_exact_int(n) and _is_exact_int(depth) and _is_exact_int(size)):
         return False, "n, depth, and size must be exact integers"
-    if n not in DOBBELAERE_TABLE:
+    if n not in BEST_KNOWN:
         return False, f"n={n} outside target range 18..40"
     if depth < 1 or size < 1:
         return False, f"invalid depth={depth} or size={size}"
@@ -239,12 +240,12 @@ def verify_network_record(record: Any) -> tuple[bool, str]:
 
     if reproduction:
         if not _matches_or_beats_table(n, size, depth):
-            return False, f"reproduction (n={n}, size={size}, depth={depth}) does not match or beat Dobbelaere table"
+            return False, f"reproduction (n={n}, size={size}, depth={depth}) does not match or beat the best known"
     else:
         if _is_dominated(n, size, depth):
             return (
                 False,
-                f"(n={n}, size={size}, depth={depth}) does not beat Dobbelaere table {DOBBELAERE_TABLE[n]}",
+                f"(n={n}, size={size}, depth={depth}) does not beat the best known {BEST_KNOWN[n]}",
             )
 
     ok, msg = verify_zero_one_principle(n, parsed_layers)

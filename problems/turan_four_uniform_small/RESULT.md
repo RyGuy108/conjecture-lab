@@ -4,17 +4,17 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
+**Literature rechecks 2026-12-19 to 2026-12-23:** see STATEMENT.md and the claim in status.toml, which
 supersede the novelty statements below.
 
 **T(16,7,4) <= 107**, one below the 108 in Sidorenko's table (arXiv:2009.12955, Section 6;
-lower bound 99). `result.json` holds 107 4-subsets of {1, ..., 16} such that every 7-subset
+lower bound 99). The 108 is already in his 1995 survey (Graphs Combin. 11, Construction 9, p. 195). `result.json` holds 107 4-subsets of {1, ..., 16} such that every 7-subset
 contains one of them. Equivalently, C(16,12,9) <= 107 for covering designs.
 
 The table's upper bounds for n = 8..15 (2, 5, 10, 17, 26, 39, 56, 80) are reproduced by the
 same search (`controls/verify/good/published_n8_to_15.json`); none of them was improved.
 
-**2026-12-21:** first explicit bounds T(17,6,4) <= 298, T(18,6,4) <= 388, T(19,6,4) <= 493,
+**2026-12-21:** bounds T(17,6,4) <= 298, T(18,6,4) <= 388, T(19,6,4) <= 493,
 T(20,6,4) <= 634 (beyond Sidorenko's k = 6 table, which stops at n = 16); a proof that the
 k = 7 bounds for n = 17..20 are the best possible given T(16,7,4) <= 107; and group-invariant
 searches that matched but did not beat the table at (16,7), (15,6), (16,6) and (17,5). No
@@ -32,8 +32,9 @@ entry of Sidorenko's tables was improved this session. Details in the section be
 | 20 | T(20,7,4) <= 285 | 267 | 77,520 |
 
 No published value or table for T(n,7,4) with n >= 17 was found (STATEMENT.md, searches of
-2026-12-18), so these are, as far as we checked, the first explicit upper bounds; they are not
-improvements on anything. The lower bounds are not new: they are the Katona-Nemetz-Simonovits
+2026-12-18). They are not the first explicit upper bounds: Sidorenko's Construction 9 of 1995 (p. 195)
+works for every n and gives 150, 200, 260, 328, and Example 4.3 of his 2021 paper gives 146, 192, 247,
+312; both are weaker. All four values follow from Linek's lemma of 2007 (STATEMENT.md). The lower bounds are not new: they are the Katona-Nemetz-Simonovits
 inequality T(n,k,r) >= ceil(n T(n-1,k,r) / (n-r)) applied from Sidorenko's T(16,7,4) >= 99.
 All four families have T/C(n,4) of about 0.0588, the same density as the 107-block family, far
 below the asymptotic constructions (Sidorenko's t(7,4) <= 443/5120 = 0.0865 is a limit, not a
@@ -72,8 +73,9 @@ Controls added: `controls/verify/good/recorded_n16_to_n20.json`; `bad/n17_one_bl
 | 20 | 634 | 509 | 38,760 |
 
 Sidorenko's T(n,6,4) table (arXiv:2009.12955, Section 5) stops at n = 16 (190..220); no
-published value for n >= 17 was found (STATEMENT.md, searches of 2026-12-21), so these are first
-explicit upper bounds, not improvements. They are probably far from optimal: the densities
+published value for n >= 17 was found (STATEMENT.md, searches of 2026-12-21). General constructions
+give weaker bounds: 320, 414, 526, 660 (2021 paper, Examples 3.3 and 3.4) and 325, 420, 540, 685 (1995
+survey, inequality (37), p. 194). They are probably far from optimal: the densities
 T/C(n,4) are 0.1252, 0.1268, 0.1272, 0.1309, against 0.1209 for Sidorenko's 220 at n = 16, and the
 n = 19 and 20 families come from one extension step each with no polishing.
 
@@ -232,6 +234,12 @@ and 107 families are not deletions of either system. Mismatches:
 **Not verified:** the lower-bound proofs behind 99 and 56; negative search results (106, "did not
 beat", optimum 108 under Z_2^4, the dead-end ranges); the paper's local-search step and seed
 counts and its ancillary checker; journal version of Sidorenko's table; OEIS; the LJCR site.
+
+### Note after the review, 2026-12-23 (account D, `claude-opus-5-6`)
+
+Sidorenko's 1995 survey was read in full (STATEMENT.md, check of 2026-12-23): it has T(16,7,4) <= 108 and a
+construction for every n. The families and the check are unchanged; the "first explicit bounds" wording is
+gone. This is a literature correction, not a new review and not a novelty review.
 
 ## Dead ends
 

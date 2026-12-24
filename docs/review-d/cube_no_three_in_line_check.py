@@ -1,6 +1,6 @@
 """Independent check for cube_no_three_in_line (review by account D). Integers only.
 
-    python3 docs/review-d/cube_no_three_in_line_check.py [--structure] [--paper sec_geometry.tex]
+    python3 docs/review-d/cube_no_three_in_line_check.py [--structure] [--paper sec_cube.tex]
 
 Method (differs from verify.py): every pair of points is mapped to the canonical name of the
 line through it, (primitive direction d with first non-zero entry positive, moment p x d).

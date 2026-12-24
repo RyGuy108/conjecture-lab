@@ -68,28 +68,36 @@ listed best depth for that n, or size below the listed best size at some listed 
     Tomar 2026 preprint above). The author invites improvements.
   - T. S. Tomar, "Sorting networks on 13 to 20 inputs need 45, 50, 55, 60, 66, 71, 76 and
     81 comparators", Zenodo record 24845910 (2026-12-04; abstract/snippet read 2026-12-21).
-- **What is known (from Dobbelaere's live table, updated 2026-12-19, read 2026-12-21, best
-  `(size, depth)` Pareto pairs):** n = 18: (77, 12), (78, 11); 19: (85, 12), (87, 11);
+  - T. Akiba, "Shallower sorting networks for 35, 36, 45, and 49 inputs",
+    https://hexagonmath.org/2612.05752v1 (posted 2026-12-22, unrefereed; read in full
+    2026-12-23). Theorem 1.1: D(35) <= 15 (234 comparators), D(36) <= 15 (243), D(45) <= 17 (343)
+    and D(49) <= 18 (387). Dobbelaere's page, read again 2026-12-23, does not list them yet. The
+    n = 35 network passes `verify.py`; both were checked by the separate checker
+    `docs/review-d/sorting_network_depth_check.py` (RESULT.md, review).
+- **What is known (Dobbelaere's live table, updated 2026-12-19, read 2026-12-21 and unchanged on
+  2026-12-23, with Akiba's two networks added; best `(size, depth)` Pareto pairs):**
+  n = 18: (77, 12), (78, 11); 19: (85, 12), (87, 11);
   20: (91, 12), (93, 11); 21: (99, 15), (100, 12); 22: (106, 13), (107, 12);
   23: (114, 14), (115, 13), (116, 12); 24: (120, 13), (122, 12);
   25: (130, 15), (131, 13); 26: (138, 15), (139, 14), (141, 13);
   27: (147, 16), (148, 14), (152, 13); 28: (155, 14), (159, 13);
   29: (164, 15), (165, 14); 30: (172, 14); 31: (180, 14); 32: (185, 14);
-  33: (199, 15); 34: (209, 16), (213, 15); 35: (220, 16);
-  36: (227, 18), (228, 16); 37: (240, 17), (243, 16); 38: (249, 18), (250, 17), (251, 16);
+  33: (199, 15); 34: (209, 16), (213, 15); 35: (220, 16), (234, 15);
+  36: (227, 18), (228, 16), (243, 15); 37: (240, 17), (243, 16); 38: (249, 18), (250, 17), (251, 16);
   39: (259, 17), (262, 16); 40: (265, 17), (269, 16). Depth lower bound 10 for all of
   these.
 - **Verdict:** open. Any network beating a listed `(size, depth)` Pareto pair (strictly
   smaller depth than best listed, or strictly smaller size at or below a listed depth)
-  would be new; recheck the live table before claiming, since it changes.
+  would beat what we found; recheck the live table and new preprints before claiming, since both
+  change.
 
 ## Target screen
 
 - **Why this target:** finite, explicit witnesses checked exactly by the 0-1 principle, and a
   recent record (n = 27, 28) fell to 20 minutes of commodity compute, so other entries may be
   loose. Hardware sorters and SIMD sort kernels use these networks.
-- **Best known and the gap:** depth: 10 versus 11..17 for n = 18..40; size: wide gaps (for
-  example 65..77 at n = 18).
+- **Best known and the gap:** depth: 10 versus 11..16 for n = 18..40; size: wide gaps (at
+  n = 18, 71..77 if Tomar's preprint is right, whose bound we have not checked; 65..77 before it).
 - **What would count:** a network with fewer layers than the listed best for some n, or fewer
   comparators at a listed depth. Partial: an exact reproduction of a listed network, and a
   recorded negative search (prefixes, symmetry, SAT budget per (n, d)).

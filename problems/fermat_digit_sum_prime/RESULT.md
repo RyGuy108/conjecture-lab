@@ -9,7 +9,8 @@ supersede the novelty statements below.
 
 No prime a(n) for 12 <= n <= 30, where a(n) is the decimal digit sum of 2^(2^n)+1
 (formal-conjectures `OeisA108301.conjecture`, `FormalConjectures/OEIS/108301.lean`, stays open).
-New values beyond the OEIS b-file (n <= 27), each with a factor:
+Values beyond the OEIS b-file (n <= 27), published first elsewhere (STATEMENT.md, recheck
+2026-12-19), each with a factor:
 
 | n | digits of F_n | a(n) | factor |
 | --- | --- | --- | --- |
@@ -28,7 +29,8 @@ was run once by hand (OK, 646 s) and is not part of the claim. a(n) for n <= 27 
 
 a(33) (2026-12-13) is in `terms_33.json`, also outside the claim and not checked by verify.py:
 it was computed by `chunked.py` with two gmpy2-based methods that agree, plus exact invariants
-(below). a(28..33) are new data beyond the OEIS b-file (n <= 27); nothing was submitted to OEIS.
+(below). a(28..33) are beyond the OEIS b-file (n <= 27) and not new (STATEMENT.md, recheck 2026-12-19);
+nothing was submitted to OEIS.
 So no prime a(n) is known for 12 <= n <= 33 (verify-backed for n <= 30).
 
 a(34) (2026-12-13, later session) is in `terms_34.json`, also outside the claim and not checked

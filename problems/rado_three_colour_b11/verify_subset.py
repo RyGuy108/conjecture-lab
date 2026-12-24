@@ -89,7 +89,8 @@ def rebuild(a: int, n: int, r: int) -> tuple[str, int, int]:
     return h.hexdigest(), count, len(members)
 
 
-def check_run(run: object) -> str | None:
+def check_fields(run: object) -> str | None:
+    """Everything about a run that can be checked without rebuilding its CNF."""
     if not isinstance(run, dict) or set(run) != FIELDS:
         return f"run {run!r:.80} does not have exactly the fields {sorted(FIELDS)}"
     a, n, r = run["a"], run["n"], run["residue"]
@@ -110,6 +111,11 @@ def check_run(run: object) -> str | None:
             return f"a = {a}: {key} is not a SHA-256"
     if run["lrat_bytes"] <= 0:
         return f"a = {a}: empty proof"
+    return None
+
+
+def check_cnf(run: dict) -> str | None:
+    a, n, r = run["a"], run["n"], run["residue"]
     sha, count, size = rebuild(a, n, r)
     if (count, size) != (run["clauses"], run["subset_size"]):
         return (f"a = {a}: CNF(S) has {count} clauses on {size} integers, record says "
@@ -134,7 +140,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not isinstance(runs, list) or not runs:
         print(f"verify_subset: FAIL: {path.name} has no runs", file=sys.stderr)
         return 1
-    failures = [f for f in map(check_run, runs) if f]
+    # The fields of every run first: rebuilding all the CNFs takes minutes, and a wrong field already fails.
+    failures = [f for f in map(check_fields, runs) if f] or [f for f in map(check_cnf, runs) if f]
     for failure in failures:
         print(f"verify_subset: FAIL: {failure}", file=sys.stderr)
     if failures:
@@ -142,6 +149,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     shown = ", ".join(str(run["a"]) for run in runs)
     print(f"verify_subset: ok: CNF(S) is a sound sub-instance with the recorded SHA-256 "
           f"for a = {shown}")
+    for run in runs:
+        print(f"CLAIM: R3({run['a']}) <= {run['n']}")
     return 0
 
 

@@ -580,6 +580,8 @@ def test_a_blind_review_by_another_account_and_model_makes_a_claim_new(reviewed)
         ({"claim_id": "other"}, "is for demo/other"),
         ({"reviewer_account": "D"}, "the reviewer must not be the author"),
         ({"reviewer_model": "Model A"}, "a different model"),
+        ({"reviewer_model": "claude-fable-5-2"}, "a Claude model cannot make a claim new"),
+        ({"reviewer_model": "Opus 5.6"}, "a Claude model cannot make a claim new"),
         ({"author_account": "B"}, "no record by the author"),
         ({"blind_record": "problems/demo/novelty.toml"}, "must be a file (no link) in reviews/demo/"),
         ({"blind_record": None}, "`blind_record` must be a non-empty str"),

@@ -1,4 +1,4 @@
-# A399762 and A398229: Mesirov-Sweet continuant counts over GF(2), new terms
+# A399762 and A398229: Mesirov-Sweet continuant counts over GF(2), terms for n = 23
 
 - **Field:** math (continued fractions in function fields, enumerative combinatorics)
 - **Source:** OEIS A399762 (D. Niedbala Giraudin, Sep 10 2026) and A398229 (same author,

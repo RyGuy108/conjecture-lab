@@ -1,7 +1,7 @@
 # What this problem establishes; format in README.md. Nothing is claimed new: the k = 7 bounds
 # follow by deleting points from the evenly doubled SQS(10) (V. Linek, J. Combin. Des. 15 (2007),
-# Lemma 4.2; docs/review-d/turan_linek_doubled_sqs.py). An empty previous_best means that no
-# published value was found, not that there is none.
+# Lemma 4.2; docs/review-d/turan_linek_doubled_sqs.py). For n >= 17 no source was found that prints a
+# value; previous_best there is what a published construction gives.
 
 [[claim]]
 id = "t16_7_4_upper"
@@ -16,7 +16,7 @@ record = "result.json"
 bind = { statement = "/upper_bounds/0/claim", n = "/upper_bounds/0/n", k = "/upper_bounds/0/k", r = "/upper_bounds/0/r" }
 novelty = "none"
 previous_best = "<= 108"
-previous_best_source = "A. Sidorenko, arXiv:2009.12955v2, Section 6 (opened 2026-12-17)"
+previous_best_source = "A. Sidorenko, Graphs Combin. 11 (1995) 179-199, Construction 9, p. 195 (read 2026-12-23); also arXiv:2009.12955v2, Section 6 (opened 2026-12-17)"
 
 [[claim]]
 id = "t17_7_4_upper"
@@ -30,8 +30,8 @@ verify = "verify.py"
 record = "result.json"
 bind = { statement = "/upper_bounds/1/claim", n = "/upper_bounds/1/n", k = "/upper_bounds/1/k", r = "/upper_bounds/1/r" }
 novelty = "none"
-previous_best = ""
-previous_best_source = ""
+previous_best = "<= 140"
+previous_best_source = "one step from V. Linek, J. Combin. Des. 15 (2007) 369-392, Lemma 4.2 (read 2026-12-22), which does not state it as a Turan bound; A. Sidorenko, Graphs Combin. 11 (1995), Construction 9, p. 195, gives 150 (read 2026-12-23)"
 
 [[claim]]
 id = "t18_7_4_upper"
@@ -45,8 +45,8 @@ verify = "verify.py"
 record = "result.json"
 bind = { statement = "/upper_bounds/2/claim", n = "/upper_bounds/2/n", k = "/upper_bounds/2/k", r = "/upper_bounds/2/r" }
 novelty = "none"
-previous_best = ""
-previous_best_source = ""
+previous_best = "<= 180"
+previous_best_source = "one step from V. Linek, J. Combin. Des. 15 (2007) 369-392, Lemma 4.2 (read 2026-12-22), which does not state it as a Turan bound; A. Sidorenko, Graphs Combin. 11 (1995), Construction 9, p. 195, gives 200 (read 2026-12-23)"
 
 [[claim]]
 id = "t19_7_4_upper"
@@ -60,8 +60,8 @@ verify = "verify.py"
 record = "result.json"
 bind = { statement = "/upper_bounds/3/claim", n = "/upper_bounds/3/n", k = "/upper_bounds/3/k", r = "/upper_bounds/3/r" }
 novelty = "none"
-previous_best = ""
-previous_best_source = ""
+previous_best = "<= 228"
+previous_best_source = "one step from V. Linek, J. Combin. Des. 15 (2007) 369-392, Lemma 4.2 (read 2026-12-22), which does not state it as a Turan bound; A. Sidorenko, Graphs Combin. 11 (1995), Construction 9, p. 195, gives 260 (read 2026-12-23)"
 
 [[claim]]
 id = "t20_7_4_upper"
@@ -75,8 +75,8 @@ verify = "verify.py"
 record = "result.json"
 bind = { statement = "/upper_bounds/4/claim", n = "/upper_bounds/4/n", k = "/upper_bounds/4/k", r = "/upper_bounds/4/r" }
 novelty = "none"
-previous_best = ""
-previous_best_source = ""
+previous_best = "<= 285"
+previous_best_source = "one step from V. Linek, J. Combin. Des. 15 (2007) 369-392, Lemma 4.2 (read 2026-12-22), which does not state it as a Turan bound; A. Sidorenko, Graphs Combin. 11 (1995), Construction 9, p. 195, gives 328 (read 2026-12-23)"
 
 [[claim]]
 id = "t17_6_4_upper"
@@ -90,8 +90,8 @@ verify = "verify.py"
 record = "result.json"
 bind = { statement = "/upper_bounds/5/claim", n = "/upper_bounds/5/n", k = "/upper_bounds/5/k", r = "/upper_bounds/5/r" }
 novelty = "none"
-previous_best = ""
-previous_best_source = ""
+previous_best = "<= 320"
+previous_best_source = "expansion of Examples 3.3 and 3.4 of A. Sidorenko, arXiv:2009.12955v2, computed in docs/review-d (2026-12-22); inequality (37), p. 194, of his survey, Graphs Combin. 11 (1995), gives 325 (read 2026-12-23); neither prints the value"
 
 [[claim]]
 id = "t18_6_4_upper"
@@ -105,8 +105,8 @@ verify = "verify.py"
 record = "result.json"
 bind = { statement = "/upper_bounds/6/claim", n = "/upper_bounds/6/n", k = "/upper_bounds/6/k", r = "/upper_bounds/6/r" }
 novelty = "none"
-previous_best = ""
-previous_best_source = ""
+previous_best = "<= 414"
+previous_best_source = "expansion of Examples 3.3 and 3.4 of A. Sidorenko, arXiv:2009.12955v2, computed in docs/review-d (2026-12-22); inequality (37), p. 194, of his survey, Graphs Combin. 11 (1995), gives 420 (read 2026-12-23); neither prints the value"
 
 [[claim]]
 id = "t19_6_4_upper"
@@ -120,8 +120,8 @@ verify = "verify.py"
 record = "result.json"
 bind = { statement = "/upper_bounds/7/claim", n = "/upper_bounds/7/n", k = "/upper_bounds/7/k", r = "/upper_bounds/7/r" }
 novelty = "none"
-previous_best = ""
-previous_best_source = ""
+previous_best = "<= 526"
+previous_best_source = "expansion of Examples 3.3 and 3.4 of A. Sidorenko, arXiv:2009.12955v2, computed in docs/review-d (2026-12-22); inequality (37), p. 194, of his survey, Graphs Combin. 11 (1995), gives 540 (read 2026-12-23); neither prints the value"
 
 [[claim]]
 id = "t20_6_4_upper"
@@ -135,5 +135,5 @@ verify = "verify.py"
 record = "result.json"
 bind = { statement = "/upper_bounds/8/claim", n = "/upper_bounds/8/n", k = "/upper_bounds/8/k", r = "/upper_bounds/8/r" }
 novelty = "none"
-previous_best = ""
-previous_best_source = ""
+previous_best = "<= 660"
+previous_best_source = "expansion of Examples 3.3 and 3.4 of A. Sidorenko, arXiv:2009.12955v2, computed in docs/review-d (2026-12-22); inequality (37), p. 194, of his survey, Graphs Combin. 11 (1995), gives 685 (read 2026-12-23); neither prints the value"
