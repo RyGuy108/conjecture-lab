@@ -1,0 +1,33 @@
+# What this problem establishes; format in README.md. verify.py counts only n <= 7 itself. It does not
+# run the two C programs or read data/; for n > 7 it only compares result.json with itself and with OEIS.
+# Not claimed: that any term is new; agreement of either C program with any published term as a
+# statement of its own.
+
+[[claim]]
+id = "recount_to_7"
+kind = "range"
+statement = "A336907: a(n) = 1, 12, 84, 564, 3804, 25308, 167796, 1108452 for every n from 0 to 7"
+value = "7"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/7/n" }
+novelty = "none"
+previous_best = ">= 15"
+previous_best_source = "OEIS A336907: data a(0..15), S. A. Irvine 2020 (STATEMENT.md; read 2026-12-17)"
+
+[[claim]]
+id = "a16"
+kind = "exact"
+quantity = "A336907 a(n)"
+parameters = { n = 16 }
+value = "24724822825740"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/terms/16/values/0", n = "/terms/16/n" }
+rests_on = "recorded runs not repeated by verify.py: program_a_symmetric.c (data/A16_0.log to A16_3.log) and program_b_basis.c (data/B16_0.txt to B16_3.txt), run times in RESULT.md, How it was checked; search.py --record rebuilds result.json from those logs"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no published a(16) found: OEIS A336907 ends at a(15) (STATEMENT.md; searches of 2026-12-17)"

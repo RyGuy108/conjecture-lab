@@ -1,0 +1,109 @@
+# What this problem establishes; format in README.md.
+# Not a new enumeration: these fixed counts follow from published free counts (OEIS A343398, A344213).
+# No listed script recomputes them, so they are off-ci. Not claimed: the recount of published terms
+# (n <= 9 and n <= 7) in verify.py, or the walk counts listed under dead ends.
+
+[[claim]]
+id = "a378416_17"
+kind = "exact"
+quantity = "A378416(n)"
+parameters = { n = 17 }
+value = "6088153317"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/sequences/A378416/terms/16/values/0", n = "/sequences/A378416/terms/16/n" }
+rests_on = "runs of program_a_redelmeier.c and program_b_geometric.c (logs in data/); verify.py checks only that the recorded values agree; burnside.py converts them to the published free counts (data/burnside_full.txt), and it is not a listed verify script"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A378416 lists n = 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)"
+
+[[claim]]
+id = "a378416_18"
+kind = "exact"
+quantity = "A378416(n)"
+parameters = { n = 18 }
+value = "25925200860"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/sequences/A378416/terms/17/values/0", n = "/sequences/A378416/terms/17/n" }
+rests_on = "runs of program_a_redelmeier.c and program_b_geometric.c (logs in data/); verify.py checks only that the recorded values agree; burnside.py converts them to the published free counts (data/burnside_full.txt), and it is not a listed verify script"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A378416 lists n = 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)"
+
+[[claim]]
+id = "a378416_19"
+kind = "exact"
+quantity = "A378416(n)"
+parameters = { n = 19 }
+value = "110715903838"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/sequences/A378416/terms/18/values/0", n = "/sequences/A378416/terms/18/n" }
+rests_on = "runs of program_a_redelmeier.c and program_b_geometric.c (logs in data/); verify.py checks only that the recorded values agree; burnside.py converts them to the published free counts (data/burnside_full.txt), and it is not a listed verify script"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A378416 lists n = 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)"
+
+[[claim]]
+id = "a378416_20"
+kind = "exact"
+quantity = "A378416(n)"
+parameters = { n = 20 }
+value = "474051035790"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/sequences/A378416/terms/19/values/0", n = "/sequences/A378416/terms/19/n" }
+rests_on = "runs of program_a_redelmeier.c and program_b_geometric.c (logs in data/); verify.py checks only that the recorded values agree; burnside.py converts them to the published free counts (data/burnside_full.txt), and it is not a listed verify script"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A378416 lists n = 1..16 only (opened 2026-12-17); derivable from the free counts in OEIS A343398 (opened 2026-12-17)"
+
+[[claim]]
+id = "a379178_14"
+kind = "exact"
+quantity = "A379178(n)"
+parameters = { n = 14 }
+value = "40482709263"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/sequences/A379178/terms/13/values/0", n = "/sequences/A379178/terms/13/n" }
+rests_on = "runs of program_a_redelmeier.c and program_b_geometric.c (logs in data/); verify.py checks only that the recorded values agree; burnside.py converts them to the published free counts (data/burnside_full.txt), and it is not a listed verify script"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A379178 lists n = 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)"
+
+[[claim]]
+id = "a379178_15"
+kind = "exact"
+quantity = "A379178(n)"
+parameters = { n = 15 }
+value = "263515632497"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/sequences/A379178/terms/14/values/0", n = "/sequences/A379178/terms/14/n" }
+rests_on = "runs of program_a_redelmeier.c and program_b_geometric.c (logs in data/); verify.py checks only that the recorded values agree; burnside.py converts them to the published free counts (data/burnside_full.txt), and it is not a listed verify script"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A379178 lists n = 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)"
+
+[[claim]]
+id = "a379178_16"
+kind = "exact"
+quantity = "A379178(n)"
+parameters = { n = 16 }
+value = "1722320092124"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/sequences/A379178/terms/15/values/0", n = "/sequences/A379178/terms/15/n" }
+rests_on = "runs of program_a_redelmeier.c and program_b_geometric.c (logs in data/); verify.py checks only that the recorded values agree; burnside.py converts them to the published free counts (data/burnside_full.txt), and it is not a listed verify script"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A379178 lists n = 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17)"

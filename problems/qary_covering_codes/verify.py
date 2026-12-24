@@ -138,6 +138,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             kind = "reproduces" if e.get("reproduction") else "is below"
             print(f"OK   {label}: all {e['q'] ** e['n']} words within distance {e['R']}; {kind} incumbent {e['incumbent']}")
+    if ok:
+        for e in entries:
+            print(f"CLAIM: K_{e['q']}({e['n']},{e['R']}) <= {e['M']}")
     return 0 if ok else 1
 
 

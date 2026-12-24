@@ -7,6 +7,11 @@ before every session.
 **New account, start here:** read COLLAB.md and METHOD.md, claim a free problem below, and
 follow both.
 
+**Updated 2026-12-23 (Ryan's rule):** Fable checking Opus, or any Claude model checking another,
+counts as a different model for correctness (the receipts for `proved` and `disproved`), but not
+for calling a result new. `new-reviewed` needs a person or a model that is not a Claude model
+(METHOD.md section 10; `conjecture-lab check` refuses other receipts).
+
 **Updated 2026-12-23:** account D now runs on Claude Opus (`claude-opus-5-6`), the same model family as
 accounts A and B. Its reviews of their work from this date do not count as a different model, until a
 later note here says it has changed; the ones it signed on `claude-fable-5-2` still do.
@@ -72,8 +77,8 @@ where a review counts only if the reviewer's model at that time differs from the
 The reviewer runs `conjecture-lab review-prep <slug>` at the commit to review and follows its
 checklist (also METHOD.md section 7). Never review your own account's work.
 
-A claim may be called new only once another account has redone its novelty search blind
-(METHOD.md section 10). Checklist for that reviewer:
+A claim may be called new only once a person, or another account on a model that is not a Claude
+model, has redone its novelty search blind (METHOD.md section 10). Checklist for that reviewer:
 
 1. Work from the claim's entry in `claims.toml` only. Don't open `novelty.toml`, the Literature
    check, RESULT.md or the paper yet.
@@ -88,53 +93,53 @@ A claim may be called new only once another account has redone its novelty searc
 
 | Problem | Status | Claimed by | Branch | Since |
 | --- | --- | --- | --- | --- |
-| a013927_sorting_pairs | partial | A | fm/a-round2-sorting-pairs | 2026-12-17 |
+| a013927_sorting_pairs | partial | free | | |
 | a063880_primitive_omega | partial | free | | |
-| a067599_fixed_point | partial | B | fm/b-formal-conj | 2026-12-13 |
+| a067599_fixed_point | partial | free | | |
 | a083753_palindrome_divisors | partial | free | | |
 | a113257_no_square | partial | free | | |
 | a182510_xor_zeros | partial | free | | |
 | a245211_divisor_moments | partial | free | | |
 | a303933_opan_six_primes | partial | free | | |
-| a399762_mesirov_sweet | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
-| a402762_unimodular_pm1 | partial | A | fm/a-round3-oeis-terms | 2026-12-18 |
+| a399762_mesirov_sweet | partial | free | | |
+| a402762_unimodular_pm1 | partial | free | | |
 | bb6_holdouts | open | free | | |
-| bh_ramsey_small | partial | A | fm/a-bh-ramsey | 2026-12-17 |
+| bh_ramsey_small | partial | free | | |
 | cage_degree6_girth9_10 | partial | free | | |
 | canonical_ramsey_cr44 | open | free | | |
-| choice_threshold_k7n | partial | B | fm/b-kpq-choice | 2026-12-17 |
-| choice_threshold_k8n | partial | B | fm/b-choice-k8n | 2026-12-17 |
-| choice_threshold_k9n | partial | B | fm/b-choice-k9n | 2026-12-18 |
+| choice_threshold_k7n | partial | B | fm/b-ramsey-review | 2026-12-24 |
+| choice_threshold_k8n | partial | free | | |
+| choice_threshold_k9n | partial | free | | |
 | chromatic_gallai_ramsey_cliques | partial | free | | |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
-| cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
+| cyclic_ramsey_nested_matching | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | ex_c6_small | open | free | | |
-| fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
+| fermat_digit_sum_prime | partial | free | | |
 | fractran_bbf24 | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
-| girth6_four_chromatic | open | B | fm/b-girth6 | 2026-12-13 |
+| girth6_four_chromatic | open | free | | |
 | girth_five_chromatic | partial | free | | |
 | grid_l_three_colour | partial | free | | |
 | grid_no_square_any_orientation | partial | free | | |
-| half_manhattan_polygons | partial | B | fm/b-hm-polygons | 2026-12-21 |
-| halving_lines_lower | partial | B | fm/b-halving-lines | 2026-12-17 |
+| half_manhattan_polygons | partial | free | | |
+| halving_lines_lower | partial | free | | |
 | hankel_square_cube_det | partial | free | | |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
-| hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
-| hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
+| hypergraph_ramsey_k4e_k5 | open | free | | |
+| hypergraph_ramsey_lower | partial | free | | |
 | icosahedral_spherical_designs_odd | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | B | fm/b-bipartite-gaps | 2026-12-24 |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
-| naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
-| naw_fcc_walks | partial | B | fm/b-naw-fcc | 2026-12-17 |
+| naw_bcc_walks | partial | free | | |
+| naw_fcc_walks | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
-| ordered_ramsey_alt_paths | partial | B | fm/b-ordram-k4 | 2026-12-14 |
+| ordered_ramsey_alt_paths | partial | free | | |
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
@@ -142,35 +147,35 @@ A claim may be called new only once another account has redone its novelty searc
 | planar_hypohamiltonian_35 | partial | free | | |
 | planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
-| qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
-| quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
-| rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
-| rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
-| ramsey_c4c4k4k4 | partial | A | fm/a-round3-ramsey-c4 | 2026-12-18 |
+| qary_covering_codes | partial | free | | |
+| quadratic_vdw_four_colour | partial | B | fm/b-ramsey-review | 2026-12-24 |
+| rado_three_colour_ax_ay_bz | partial | free | | |
+| rado_three_colour_b11 | partial | free | | |
+| ramsey_c4c4k4k4 | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | regular_induced_six_lower | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | proved | free | | |
-| small_arithmetic_circuits | partial | B | fm/b-arith-circuits | 2026-12-13 |
-| small_folkman_numbers | partial | B | fm/b-folkman | 2026-12-13 |
+| small_arithmetic_circuits | partial | free | | |
+| small_folkman_numbers | partial | free | | |
 | sorting_network_depth | open | free | | |
-| spencer_discrepancy_lower | partial | B | fm/b-tao-constant | 2026-12-13 |
+| spencer_discrepancy_lower | partial | free | | |
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
-| sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
+| sun_primitive_root_cycles | partial | free | | |
 | symmetric_spherical_designs | partial | free | | |
-| tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
+| tetrahedral_spherical_designs | partial | free | | |
 | tetrahedral_spherical_designs_46_50 | partial | free | | |
 | tetrahedral_spherical_designs_52_54 | partial | free | | |
 | tetrahedral_spherical_designs_62_64 | partial | free | | |
 | tetrahedral_spherical_designs_66 | partial | free | | |
 | tetrahedral_spherical_designs_high | partial | free | | |
 | three_body_orbit_proofs | partial | free | | |
-| tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
+| tiling_site_animals | partial | free | | |
 | total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
-| udg_five_chromatic_disks | partial | B | fm/b-udg | 2026-12-13 |
-| van_der_waerden_lower | partial | B | fm/b-vdw-lower | 2026-12-13 |
+| udg_five_chromatic_disks | partial | free | | |
+| van_der_waerden_lower | partial | free | | |
 | weak_schur_lower | partial | free | | |
 
 ## Hand-off notes
@@ -178,6 +183,17 @@ A claim may be called new only once another account has redone its novelty searc
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-23, D: released 27 of the 31 problems held by A (5 of 6) and B (22 of 25), on Ryan's word, so
+  that their claim files can be added. No held branch had a commit after 2026-12-22 and all are merged
+  into main. Not released, because B claimed them again on fm/b-ramsey-review for a novelty review:
+  choice_threshold_k7n, cyclic_ramsey_nested_matching, quadratic_vdw_four_colour and ramsey_c4c4k4k4
+  (the last was held by A); D adds no claim file there. Open: two verdicts, octahedron_ramsey_k222 and
+  ordered_ramsey_k4_minus_edge, stay unsigned until D is back on Fable (2026-12-27).
+- 2026-12-23, D, schur_number_two: the author's model is still unknown, so D's review of 2026-12-22
+  is not counted as one by a different model. The receipt says so already. Open: `proved` needs such
+  a review (or a person's); Ryan decides whether the status waits for one or goes to `partial`.
+- 2026-12-23, D, sorting_network_depth: known-results table updated: depth 15 for n = 35 and n = 36 is
+  known (T. Akiba, hexagonmath.org/2612.05752v1, unrefereed). Dobbelaere's page is unchanged.
 - 2026-12-23, D, octahedron_ramsey_k222: released, no verdict signed. All 17 refutations proved again;
   the five proofs that were missing are stored, so `sat_proofs` is `ci-scheduled`. Separate checker and
   written-out derivations in `docs/review-d/`. Claim and write-up corrected (17 CNFs, Cauchy's theorem,

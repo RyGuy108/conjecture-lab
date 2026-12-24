@@ -337,6 +337,10 @@ def main(argv: list[str] | None = None) -> int:
         print("FAIL:", err)
         return 1
     print("OK" if argv else f"OK: K_(9,{TARGET}) is not 7-choosable, and every type C family needs >= {TARGET} large-side lists")
+    checked = data if argv else assignment  # the lists check_upper has just passed
+    if checked.get("check") == "upper":
+        size = len(checked["small_side"][0])
+        print(f"CLAIM: t_{len(checked['small_side']) - size}({size}) <= {len(checked['large_side'])}")
     return 0
 
 

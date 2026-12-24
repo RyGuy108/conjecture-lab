@@ -168,7 +168,7 @@ For each exceptional q and each a0 in F_q (0 included), verify_proof.py builds F
 by rotation-extension in exponent coordinates (i ~ j iff a0 + g^{i+j} primitive), and checks
 it with direct field arithmetic. (11, 2) is the one failure (forced 4-cycle; also an exhaustive
 search).
-- In CI: every exceptional q <= 1100 (44 of the 52 fields; about 16 s).
+- In CI: every exceptional q <= 1100 (45 of the 52 fields; about 16 s).
 - Outside CI, same script: `verify_proof.py --all-cycles` checks all 52 fields (run time in
   RESULT.md).
 - Also outside CI: the C search of this folder (cycles.c) dumps cycles for every a0 at the 15

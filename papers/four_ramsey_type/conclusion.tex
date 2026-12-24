@@ -1,0 +1,134 @@
+
+\ifdefined\problem\else
+  \theoremstyle{definition}
+  \newtheorem{problem}[theorem]{Problem}
+  \theoremstyle{plain}
+\fi
+
+\section{Concluding remarks and open problems}\label{sec:open}
+
+The four results leave gaps of very different sizes. One value is now exact, the intervals for
+$T(n,7,4)$ and $R_{\mathrm{ord}}(G_6)$ are at most eight units wide, and those for
+$R(C_4,C_4,K_4,K_4)$ and $t_3(4)$ are wide. Table~\ref{tab:gaps} lists the current ranges.
+Below we record, for each problem, what we tried beyond the reported result and what would be
+needed to go further.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llll}
+\hline
+Quantity & Range & Lower bound & Upper bound\\
+\hline
+$R(C_4,C_4,K_4,K_4)$ & $[90,173]$ & Thm.~\ref{thm:c4c4k4k4} & \cite{Boza2026C4}\\ % by hand: ramsey_c4c4k4k4 has no claim file
+$t_3(4)$ & $[36,91]$ & \cite[after Thm.~6.2]{AllaganEtAl2026} & Thm.~\ref{thm:choice}\\ % by hand: choice_threshold_k7n has no claim file
+$T(16,7,4)$ & $[103,\turanub{16}]$ & \eqref{eq:kns}, \cite{Perkinson2026T14} & Thm.~\ref{thm:turan}, from \cite{Linek2007}\\
+$T(n,7,4)$, $n=17,\dots,20$ & $[135,\turanub{17}]$, $[174,\turanub{18}]$, & \eqref{eq:kns}, \cite{Perkinson2026T14} & Thm.~\ref{thm:turan}, from \cite{Linek2007}\\
+ & $[221,\turanub{19}]$, $[277,\turanub{20}]$ & & \\
+$R_{\mathrm{ord}}(G_5)$ & $\ordval{g5_exact}$ & \cite{BroschEtAl2025} & Thm.~\ref{thm:ordered}\\
+$R_{\mathrm{ord}}(G_6)$ & $[\ordval{g6_lower},33]$ & Thm.~\ref{thm:ordered} & \cite{BroschEtAl2025}\\
+\hline
+\end{tabular}
+\caption{Current ranges. The upper bound $173$ for $R(C_4,C_4,K_4,K_4)$ is from a preprint;
+the refereed bound is $177$~\cite{BozaRadziszowski2025}. The lower bound $36$ for $t_3(4)$ is from a
+preprint too. The lower bounds $103,\dots,277$ for
+$T(n,7,4)$ apply the averaging inequality~\eqref{eq:kns} to Perkinson's unrefereed value
+$T(14,7,4)=56$; from Sidorenko's refereed $T(16,7,4)\ge 99$ they are $99$, $130$, $168$, $213$
+and $267$.}
+\label{tab:gaps}
+\end{table}
+
+For $R(C_4,C_4,K_4,K_4)$ the gap is wide, and the lower side is where computation helps. Two
+annealing chains at $n=90$, each started from the $89$-vertex colouring with one vertex added
+(about $400$ restarts, roughly $13$ CPU minutes), ended with two forbidden copies at best.
+Colourings invariant under $\mathbb{Z}_{17}$ did much worse, with hundreds of violations on $85$
+vertices in an early run. The $89$-vertex colouring has no non-trivial automorphism, but it is
+close to the Paley blow-up (Section~\ref{sec:c4c4k4k4}).
+
+\begin{problem}\label{prob:c4}
+Is there a colouring of $K_{90}$ with no monochromatic $C_4$ in two colours and no monochromatic
+$K_4$ in the other two? Is there a description of a good colouring of $K_{89}$, or of a larger
+one, as a Paley blow-up with a rule for the repaired pairs and the added vertices?
+\end{problem}
+
+For $t_3(4)$, the exhaustive pass over the $1228$ isomorphism classes of multigraph cores on six
+lists (with one private list) gives $91$ only for the core of Section~\ref{sec:choice}; the
+next values are $96$, $96$, $96$ and $97$. Families whose core uses all seven lists were not
+searched exhaustively. The lower bound $36$ comes from a general inequality and has not been
+approached by computation. An exhaustive search for it starts from $568{,}965{,}183$ labelled
+support patterns (Section~\ref{sec:choice}) before symmetry is removed. The integer-certificate
+method of Allagan et
+al.~\cite{AllaganEtAl2026}, which settled $t_2(4)$ and $t_2(5)$, is the natural tool.
+
+\begin{problem}\label{prob:t34}
+Determine $t_3(4)$, the least $n$ for which $K_{7,n}$ is not $4$-choosable. In particular, is
+$t_3(4)=91$?
+\end{problem}
+
+For $T(16,7,4)$, the bound $\turanub{16}$ follows from Linek's lemma, and no family of $106$ blocks
+was found. The best runs of two different local
+searches at $106$ blocks left $10$ uncovered $7$-subsets, and at $105$ blocks $29$. The optimum
+over families invariant under the translations of $\mathbb{Z}_2^4$ is exactly $108$, and an
+integer program over families invariant under a group of order $3$ found nothing below $108$ in
+$30$ minutes. So a family of at most $106$ blocks, if one exists, is not invariant under the
+translations of $\mathbb{Z}_2^4$. The lower bound $103$ rests on an unrefereed exact value; a
+refereed proof of $T(14,7,4)=56$ or a direct lower-bound computation for $n=15$ or $16$ would
+narrow the interval from below.
+
+\begin{problem}\label{prob:turan}
+Determine $T(16,7,4)$, which lies in $[103,\turanub{16}]$, and the values $T(n,7,4)$ for
+$17\le n\le 20$. All our families have about $0.0588\binom n4$ blocks.
+\end{problem}
+
+The ordered Ramsey number of $G_5$ is settled, by an LRAT proof that the formally
+verified checker \texttt{cake\_lpr} accepts. For $G_6$, two CaDiCaL runs on $K_{26}$,
+seeded with the $25$-vertex colouring with the new vertex at either end, gave no answer after
+about $15$ CPU minutes each, and later longer runs gave none either.
+
+\begin{problem}\label{prob:ord}
+Determine $R_{\mathrm{ord}}(G_6)$, now known to lie in $[\ordval{g6_lower},33]$. The upper bound
+$33$ is from flag algebras; a SAT refutation at some $n\le 32$ would lower it.
+\end{problem}
+
+\section*{Data availability}
+The witnesses, the programs that found them, the checkers and the controls are in the public
+repository \url{https://github.com/RyGuy108/conjecture-lab}~\cite{conjlab}. This paper refers to the
+commit
+\begin{center}\texttt{\repocommit}.\end{center}
+\noindent
+The four results are in the following problem folders of the repository.
+\begin{itemize}
+  \item $R(C_4,C_4,K_4,K_4)$: \path{problems/ramsey_c4c4k4k4/};
+  \item $t_3(4)$: \path{problems/choice_threshold_k7n/};
+  \item $T(n,7,4)$: \path{problems/turan_four_uniform_small/};
+  \item $G_5$ and $G_6$: \path{problems/ordered_ramsey_five_vertex/}.
+\end{itemize}
+Each problem folder holds the witness (\path{result.json}), the search code, the checker
+\path{verify.py} with its good and bad controls, and a record of the method, the dead ends and
+the run times (\path{RESULT.md}). The second scripts of Section~\ref{sec:methods-check} are in
+\path{docs/review-d/}. A few side computations were run with scripts that are not in the repository;
+the text says so where it reports them.
+
+The first LRAT proof for $R_{\mathrm{ord}}(G_5)\le \ordval{g5_upper}$ (about $407$\,MB) is not
+stored. It is regenerated byte for byte by the script \path{prove_unsat.py} in
+\path{problems/ordered_ramsey_five_vertex/}, and its SHA-256 hash is recorded in
+\path{unsat.json} there. The second proof, which \texttt{cake\_lpr} checks, is stored with the
+repository's release \texttt{proofs-2026-12}; \path{proofs/manifest.json} gives its size and hashes.
+
+\section*{Use of AI and computational resources}
+AI coding agents (Anthropic's Claude, through Claude Code) wrote the search programs and the checkers of
+this paper and ran them. They also corrected its text, including the passages that are new in this
+version. No independent novelty review of the results has passed yet. The author set the direction of the
+project and the kind of problems to target, chose which problems and results to pursue, and is responsible
+for every claim.
+
+The checks are arranged so that a reader need not trust the search code or the author. Every bound
+is supported by an explicit object, given in this paper or in the repository, and checked
+by two short programs that share no code with the searches and use only exact arithmetic
+(Section~\ref{sec:methods-check}); the repository's own checkers are shown to reject near misses
+(Section~\ref{sec:methods-controls}). The one non-existence result rests on an LRAT proof
+accepted by drat-trim, an established checker, and by the formally verified checker
+\texttt{cake\_lpr}, and on an encoding that a separate script
+rebuilds from the definition (Section~\ref{sec:methods-lrat}). The SAT solver was CaDiCaL~1.9.5
+through \texttt{python-sat} (CaDiCaL~3.1.1 for the stored proof), the integer programs were solved
+with HiGHS, and the searches ran on one core of a $4$-core Linux cloud machine.

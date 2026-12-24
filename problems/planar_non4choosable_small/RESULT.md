@@ -7,10 +7,25 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 No graph below 63 vertices was found; the record 27 <= N <= 63 stands. Four things are
 recorded:
 
-1. **Reproduction (exact).** Mirzakhani's 63-vertex planar graph with its 4-list assignment,
-   rebuilt from scratch in `result.json` (63 vertices, 183 edges, a sphere triangulation), with
-   an independent checker. Apex 0 has list {1,2,3,4}; for each apex colour c the 17-vertex block
-   `scenario_blocks[c]` has no list colouring once the apex's neighbours lose c.
+1. **Reproduction of N <= 63.** `result.json` holds a planar graph with 63 vertices and 183 edges (a
+   sphere triangulation) and a 4-list assignment without a list colouring, with an independent
+   checker. Apex 0 has list {1,2,3,4}; for each apex colour c the 17-vertex block
+   `scenario_blocks[c]` has no list colouring once the apex's neighbours lose c. It is built from
+   four copies of Mirzakhani's block, but **it is not her graph**. Compared on 2026-12-23 with the
+   figure on page 4 of a preprint scan of her paper (`docs/review-d/planar_mirzakhani_page4.py`):
+   - Same: 63 vertices, 183 edges, an apex of degree 42 with four blocks round it, consecutive blocks
+     sharing one edge. Each of her blocks, with its lists, equals each of ours up to renaming colours
+     (her apex list is 2345).
+   - Different: the graphs are not isomorphic, even without the lists. In her figure two blocks share
+     the far side of a side square; in our record they share an edge at a corner of the inner square.
+     Degrees: hers has 40 vertices of degree 4, 6 of degree 6, 16 of degree 8 and the apex; ours has
+     46, 3, 10, then 3 of degree 14 and the apex.
+   - Her graph with her lists, typed in from the figure, is the control
+     `controls/verify/good/mirzakhani_1996_page4.json`, and verify.py accepts it. `result.json` was not
+     changed. Until 2026-12-23 this item was called an exact reproduction of her graph; that was wrong.
+
+   Mirzakhani (p. 5) credits Roya Beheshti for the step from 81 to 69 vertices, and Beheshti,
+   M. Mahdian and M. R. Salavatipour, who independently reduced the number to 63.
 2. **Negative result in one family (computational, exhaustive).** In Mirzakhani's apex scheme
    (four forcing disks round the apex, consecutive disks sharing at most one edge of the apex's
    link, n >= 1 + sum of disk sizes - 6), beating 63 needs a forcing disk ("gadget") with at
@@ -235,8 +250,8 @@ graph not 4-choosable smallest precolored vertex lists of size 4 Mirzakhani gadg
 "Mirzakhani 63 vertices non-4-choosable planar graph smaller / improved / lower bound" (since
 June 2026); GitHub repository and code search. Nothing on precoloured-vertex bounds or on a
 graph below 63. Opened: Martin, arXiv:1709.07540v3 (the construction: apex with list {1,2,3,4},
-a 42-gon, blocks on 12 consecutive vertices overlapping in two). Not read: Mirzakhani's 1996
-paper (not online) and the full text of Kirchweger, Peitl, Seka, Szeider, "Graph Choosability
+a 42-gon, blocks on 12 consecutive vertices overlapping in two). Not read at that time: Mirzakhani's
+1996 paper (read later the same day, see the note below) and the full text of Kirchweger, Peitl, Seka, Szeider, "Graph Choosability
 via SAT: Beyond the Nullstellensatz", AAAI 2026 (the publisher's page refuses automated access;
 abstract only: a 27-vertex planar graph that is 4-choosable but not provably so by the
 Nullstellensatz). So "new" here means only that these searches found no earlier source.
@@ -247,6 +262,13 @@ except verify.py, its controls and the two small tri_gadget controls.
 
 **Reviewer's own statements, which need a check by a different model:** the theorem and its
 consequence as worded above, and the two programs in `docs/review-d`.
+
+**Note after the review, 2026-12-23 (account D, `claude-opus-5-6`).** Mirzakhani's paper was read in a
+preprint scan (STATEMENT.md, Sources). It gives the 17-vertex block (p. 2), the graphs with 69 and 63
+vertices (pp. 2-4) and the credits (p. 5). It makes no claim about the least size of a block or about
+small planar graphs, so it is not prior art for items 2 to 4. It does change item 1, which is corrected
+above. The full text of the AAAI 2026 paper is still unread and no novelty review has passed, so the
+novelty label stays as it was.
 
 ## Dead ends
 

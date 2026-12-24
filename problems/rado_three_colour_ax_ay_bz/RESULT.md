@@ -21,8 +21,8 @@ are missing from Table 2 of arXiv:2505.12085:
   installed on this machine, so the upper bounds are computational evidence, not proof.
 
 Together these give R3(15, 26) = 87,750, R3(15, 28) = 94,500 and R3(15, 29) = 97,875, the
-values Conjecture 1.2 predicts. As far as the Literature check shows, these three values are
-new (not in Table 2, which stops at b = 25, nor in any other source found); the upper bound
+values Conjecture 1.2 predicts. For these three values no earlier source was found (searches of
+2026-12-13; not in Table 2, which stops at b = 25); the upper bound
 rests on our own LRAT checker.
 
 Further evidence, outside the claim (session `2026-12-13-a17-and-reproductions`):

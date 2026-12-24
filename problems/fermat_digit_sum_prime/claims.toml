@@ -1,0 +1,151 @@
+# What this problem establishes; format in README.md.
+# A reproduction: every value here was published first (Pilcraft preprint, see previous_best_source).
+# Nothing is claimed about n >= 36 or about the conjecture itself.
+
+[[claim]]
+id = "no_prime_to_30"
+kind = "range"
+statement = "A108301: the decimal digit sum a(n) of 2^(2^n)+1 is not prime for any n from 12 up to 30"
+value = "30"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/claim_no_prime/1" }
+novelty = "none"
+previous_best = ">= 33"
+previous_best_source = "anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19); its a(28..33) are the cross-checked terms"
+
+[[claim]]
+id = "no_prime_to_35"
+kind = "range"
+statement = "A108301: the decimal digit sum a(n) of 2^(2^n)+1 is not prime for any n from 12 up to 35"
+value = "35"
+method = "exhaustive"
+check = "off-ci"
+record = "terms_35.json"
+bind = { value = "/terms/0/n" }
+rests_on = "n <= 30 from verify.py on result.json; n = 31, 32 from one manual verify.py run on terms_31_32.json (646 s, RESULT.md) and chunked.py (terms_33.json, validation); n = 33, 34, 35 from two chunked.py methods each (terms_33.json, terms_34.json, terms_35.json)"
+novelty = "none"
+previous_best = ">= 36"
+previous_best_source = "anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19); a(34..36) there are provisional"
+
+[[claim]]
+id = "a108301_28"
+kind = "exact"
+quantity = "A108301 a(n)"
+parameters = { n = 28 }
+value = "363621635"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/28/a", n = "/terms/28/n" }
+novelty = "none"
+previous_best = "= 363621635"
+previous_best_source = "anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)"
+
+[[claim]]
+id = "a108301_29"
+kind = "exact"
+quantity = "A108301 a(n)"
+parameters = { n = 29 }
+value = "727264094"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/29/a", n = "/terms/29/n" }
+novelty = "none"
+previous_best = "= 727264094"
+previous_best_source = "anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)"
+
+[[claim]]
+id = "a108301_30"
+kind = "exact"
+quantity = "A108301 a(n)"
+parameters = { n = 30 }
+value = "1454462846"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/terms/30/a", n = "/terms/30/n" }
+novelty = "none"
+previous_best = "= 1454462846"
+previous_best_source = "anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)"
+
+[[claim]]
+id = "a108301_31"
+kind = "exact"
+quantity = "A108301 a(n)"
+parameters = { n = 31 }
+value = "2909138567"
+method = "exhaustive"
+check = "off-ci"
+record = "terms_31_32.json"
+bind = { value = "/terms/0/a", n = "/terms/0/n" }
+rests_on = "one manual verify.py run on terms_31_32.json (646 s) and chunked.py methods A and B (RESULT.md)"
+novelty = "none"
+previous_best = "= 2909138567"
+previous_best_source = "anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)"
+
+[[claim]]
+id = "a108301_32"
+kind = "exact"
+quantity = "A108301 a(n)"
+parameters = { n = 32 }
+value = "5818129073"
+method = "exhaustive"
+check = "off-ci"
+record = "terms_31_32.json"
+bind = { value = "/terms/1/a", n = "/terms/1/n" }
+rests_on = "one manual verify.py run on terms_31_32.json (646 s) and chunked.py methods A and B (RESULT.md)"
+novelty = "none"
+previous_best = "= 5818129073"
+previous_best_source = "anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)"
+
+[[claim]]
+id = "a108301_33"
+kind = "exact"
+quantity = "A108301 a(n)"
+parameters = { n = 33 }
+value = "11636361248"
+method = "exhaustive"
+check = "off-ci"
+record = "terms_33.json"
+bind = { value = "/terms/0/a", n = "/terms/0/n" }
+rests_on = "two chunked.py methods (A and B) that agree, both using GMP for the big divisions (RESULT.md); verify.py does not read this file in CI"
+novelty = "none"
+previous_best = "= 11636361248"
+previous_best_source = "anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)"
+
+[[claim]]
+id = "a108301_34"
+kind = "exact"
+quantity = "A108301 a(n)"
+parameters = { n = 34 }
+value = "23272411850"
+method = "exhaustive"
+check = "off-ci"
+record = "terms_34.json"
+bind = { value = "/terms/0/a", n = "/terms/0/n" }
+rests_on = "two chunked.py methods (A and B) that agree, both using GMP for the big divisions (RESULT.md); verify.py does not read this file in CI"
+novelty = "none"
+previous_best = "= 23272411850"
+previous_best_source = "anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)"
+
+[[claim]]
+id = "a108301_35"
+kind = "exact"
+quantity = "A108301 a(n)"
+parameters = { n = 35 }
+value = "46544510552"
+method = "exhaustive"
+check = "off-ci"
+record = "terms_35.json"
+bind = { value = "/terms/0/a", n = "/terms/0/n" }
+rests_on = "two chunked.py methods (A and B) that agree, both using GMP for the big divisions (RESULT.md); verify.py does not read this file in CI"
+novelty = "none"
+previous_best = "= 46544510552"
+previous_best_source = "anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19)"

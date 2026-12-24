@@ -1,0 +1,19 @@
+# What this problem establishes; format in README.md. A reproduction of Huang et al. (arXiv:2610.24944).
+# verify.py checks the recorded matrix, not that it is their Hamming construction. Not claimed: the
+# searches that found no matrix beating 5/sqrt(8) (no script repeats them), or optimality at n = 8.
+
+[[claim]]
+id = "c10c_lower_n8"
+kind = "lower"
+quantity = "C_10c * sqrt(n)"
+parameters = { n = 8 }
+value = "5"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/disc", n = "/n" }
+rests_on = "C_10c is the supremum of disc(A)/sqrt(n) over n x n matrices with entries in [-1,1] (STATEMENT.md, the definition)"
+novelty = "none"
+previous_best = ">= 5"
+previous_best_source = "Huang et al., arXiv:2610.24944, Sec. 5.5 / App. A.3 (STATEMENT.md; opened 2026-12-13)"

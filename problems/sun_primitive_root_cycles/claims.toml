@@ -1,0 +1,112 @@
+# What this problem establishes; format in README.md. G(q, a0): vertices F_q^*, x ~ y iff x != y and
+# a0 + xy primitive. Not claimed: the C search ranges (q <= 5000, p <= 200000), the cycles at the 7
+# exceptional q above 1100 on their own (verify_proof.py --all-cycles, outside CI), the Luo-She
+# exceptional set, or anything as new.
+
+[[claim]]
+id = "conj310_all_q"
+statement = "for every prime power q > 7 and every a0 in F_q, the graph G(q, a0) is Hamiltonian if and only if (q, a0) != (11, 2)"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "off-ci"
+rests_on = "PROOF.md, re-derived in RESULT.md (Review by account D, 2026-12-22); Chvatal-Erdos, Discrete Math. 2 (1972), and |J(chi, psi)| = sqrt(q), cited; verify_proof.py checks the numerical inequalities and finite cases, and the cycles at the 7 exceptional q above 1100 only with --all-cycles, outside CI"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no earlier value to compare; the same classification is claimed in an unrefereed Zenodo preprint, doi:10.5281/zenodo.23307915 (STATEMENT.md; landing page opened 2026-12-22)"
+
+[[claim]]
+id = "g11_2"
+statement = "the graph G(11, 2) has no Hamilton cycle, so Sun's Conjecture 3.10 fails at q = 11, a0 = 2"
+kind = "nonexistence"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "a reproduction: GitHub issue the-omega-institute/trureturing#14536, 2026-10-08, unreviewed (STATEMENT.md, search of 2026-12-13)"
+
+[[claim]]
+id = "cycles_exceptional"
+statement = "G(q, a0) has a Hamilton cycle for every a0 in F_q at each of the 45 exceptional q <= 1100 listed in proof.json, except (11, 2)"
+kind = "existence"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify_proof.py"
+record = "proof.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no earlier value to compare; part of the proof of claim conj310_all_q"
+
+[[claim]]
+id = "conj310_finite"
+statement = "among prime powers q >= 4 and all a0 in F_q, G(q, a0) has no Hamilton cycle exactly for (q, a0) in (4, 0), (4, 1), (4, 2), (4, 3), (5, 1), (5, 2), (5, 3), (5, 4), (7, 1), (7, 2), (7, 3), (7, 4), (7, 5), (7, 6), (11, 2), checked for every prime power q up to 500"
+kind = "range"
+value = "500"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/families/F/hi" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md found no computer check for a0 != 0 (searches of 2026-12-13)"
+
+[[claim]]
+id = "conj38_sums"
+statement = "Sun's Conjecture 3.8 (sums): the primes p >= 7 without a cycle are exactly 7, 11, 13, 19, checked for every prime up to 10000"
+kind = "range"
+value = "10000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/families/S/hi" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md found no stated verification (searches of 2026-12-13)"
+
+[[claim]]
+id = "conj38_diffs"
+statement = "Sun's Conjecture 3.8 (differences): the primes p >= 7 without a cycle are exactly 7, 11, 13, checked for every prime up to 10000"
+kind = "range"
+value = "10000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/families/D/hi" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md found no stated verification (searches of 2026-12-13)"
+
+[[claim]]
+id = "conj37_sums"
+statement = "Conjecture 3.7(ii) of Sun and Hou (sums): the primes p >= 7 without a cycle are exactly 7, 11, 13, 19, checked for every prime up to 10000"
+kind = "range"
+value = "10000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/families/H/hi" }
+novelty = "none"
+previous_best = ">= 544"
+previous_best_source = "Sun checked Conjecture 3.7(ii) for p < 545 (Remark 3.7 of arXiv:1309.1679; STATEMENT.md, opened 2026-12-13)"
+
+[[claim]]
+id = "conj37_diffs"
+statement = "Conjecture 3.7(ii) of Sun and Hou (differences): the primes p >= 7 without a cycle are exactly 7, 13, checked for every prime up to 10000"
+kind = "range"
+value = "10000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/families/K/hi" }
+novelty = "none"
+previous_best = ">= 544"
+previous_best_source = "Sun checked Conjecture 3.7(ii) for p < 545 (Remark 3.7 of arXiv:1309.1679; STATEMENT.md, opened 2026-12-13)"

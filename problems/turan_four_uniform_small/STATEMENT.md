@@ -58,8 +58,9 @@ bound T(n,k,r) <= b is proved by an explicit family of b blocks.
 - **What is known:** 99 <= T(16,7,4) <= 108 (Sidorenko). The smaller entries above.
 - **Verdict:** the upper bound 108 looks unimproved as far as these searches go. This problem
   adds T(16,7,4) <= 107 (RESULT.md), and reproduces the table's upper bounds for n = 8..15.
-  For n = 17..20 no published value was found; RESULT.md records first explicit upper bounds
-  (140, 180, 228, 285), against lower bounds 130, 168, 213, 267 from the KNS inequality.
+  For n = 17..20 no published value was found; RESULT.md records upper bounds (140, 180, 228, 285),
+  against lower bounds 130, 168, 213, 267 from the KNS inequality. (Not the first explicit ones:
+  constructions of 1995 and 2021 give weaker bounds, see the checks of 2026-12-22 and 2026-12-23.)
 
 ### Literature recheck 2026-12-19
 
@@ -98,8 +99,8 @@ Leaps in Bounds covers k <= 8 only). Sidorenko's arXiv:2009.12955 is still v2 (F
   (direct), oeis.org, leapsinbounds.org (proxy refused). La Jolla covers t <= 8, so
   C(n, n-4, n-6) = T(n,6,4) is outside it for n >= 15 and C(n, n-4, n-5) = T(n,5,4) for n >= 14.
 - **Verdict:** the k = 6 table entries 161 and 220 and the k = 5 entries 644 and 828 look
-  unimproved; T(n,6,4) for n = 17..20 has no published value found, so RESULT.md's bounds there
-  are first explicit bounds, not improvements.
+  unimproved; T(n,6,4) for n = 17..20 has no published value found. (RESULT.md's bounds there are below
+  what the published general constructions give, see the checks of 2026-12-22 and 2026-12-23.)
 
 - **Added in the review of 2026-12-22 (account D):** V. Linek, "The spectrum of equitable,
   4-chromatic Steiner quadruple systems", J. Combin. Des. 15 (2007) 369-392,
@@ -114,6 +115,28 @@ Leaps in Bounds covers k <= 8 only). Sidorenko's arXiv:2009.12955 is still v2 (F
 - **Verdict (2026-12-22):** the k = 7 values are corollaries of a known object; what this
   problem adds is noticing the consequence, the searched 107-block family (a different witness)
   and the k = 6 bounds.
+
+### Literature check 2026-12-23 (Sidorenko's 1995 survey read in full)
+
+A. Sidorenko, "What we know and what we do not know about Turán numbers", Graphs Combin. 11 (1995)
+179-199, doi:10.1007/BF01929486 (received 15 July 1994). Copy supplied by Ryan and kept outside this
+repository.
+
+- **T(16,7,4) <= 108 is in it.** Construction 9 (p. 195) splits the n points into eight groups, for every
+  n, and cites no other source; the text after it lists T(11,7,4) <= 17, T(12,7,4) <= 26 (printed as
+  T(12,8,4), a misprint), T(13,7,4) <= 40, T(14,7,4) <= 58, T(15,7,4) <= 81, **T(16,7,4) <= 108**, and
+  t(7,4) <= 3/32. So 108 is at least as old as this survey, not from the 2021 paper. No earlier source is
+  named in it, and we know of none.
+- **n = 17 to 20, k = 7:** no value is printed. The construction, applied with groups as equal as possible,
+  gives 150, 200, 260, 328 (computed and checked here, docs/review-d/literature_2026_12_23.py). That is
+  weaker than 140, 180, 228, 285 here, and than 146, 192, 247, 312
+  from the 2021 paper's Example 4.3. The one-step inequalities (5) (p. 180) and (7) (p. 181) give no more.
+- **n = 17 to 20, k = 6:** no value is printed. Inequality (37), Construction 8 (p. 194), gives 325, 420,
+  540, 685 with the best group sizes (computed in the same script), weaker than 298, 388, 493, 634 here.
+- **Effect:** a published general construction gives explicit bounds for every n, so the phrase "first
+  explicit bounds" is withdrawn. No claimed value changes.
+
+Still not searched: MathSciNet and zbMATH. No independent novelty review has passed.
 
 ## Target screen
 

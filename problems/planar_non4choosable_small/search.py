@@ -1,5 +1,5 @@
-"""Assemble Mirzakhani's 63-vertex non-4-choosable planar graph from four copies of the
-17-vertex block, with lists, a face list (planarity certificate), and per-apex-colour blocks.
+"""Assemble a 63-vertex non-4-choosable planar graph from four copies of Mirzakhani's
+17-vertex block (glued along other edges than in her figure, see RESULT.md), with lists, a face list (planarity certificate), and per-apex-colour blocks.
 Block (local labels): boundary 0..11 = u,q1,p1,v,q2,p2,w,q3,p3,x,q4,p4; central hub 12 in
 square (0,3,6,9); side hubs 13..16 in (0,1,2,3), (3,4,5,6), (6,7,8,9), (9,10,11,0).
 Boundary forbidding pattern (unique up to colour permutation, found by gadget2all):

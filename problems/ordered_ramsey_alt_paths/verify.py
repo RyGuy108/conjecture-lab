@@ -96,6 +96,8 @@ def main(argv: list[str] | None = None) -> int:
             return fail(f"entry {k}: {err}")
         print(f"ok: {e['claim']} (colouring of ordered K_{e['n']}: no red K_{e['a']}, "
               f"no blue P_{e['b']}^alt)")
+    for e in entries:
+        print(f"CLAIM: R_ord(K_{e['a']},P_{e['b']}^alt) >= {e['n'] + 1}")
     return 0
 
 

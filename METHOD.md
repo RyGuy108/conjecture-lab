@@ -132,7 +132,7 @@ format.
 | --- | --- | --- |
 | `none` | a reproduction, a check of a published result, or a negative result | no |
 | `candidate` | the author's novelty record is complete | no |
-| `new-reviewed` | a second account redid the record blind and agreed | yes |
+| `new-reviewed` | a person or a non-Claude model redid the record blind and agreed | yes |
 
 **Novelty record.** `problems/<slug>/novelty.toml` holds, for each claim above `none`, who
 searched, when, and for every source below the exact query and what it found. A source that
@@ -158,8 +158,11 @@ Each is tried by computer when that is cheap. An entry says what was tried and w
 why the construction does not apply, and whether it reaches the value. If any of them does, the
 claim is not new.
 
-**Independent review.** A claim becomes `new-reviewed` when an account that did not do the
-work, on a different model from the author's, redoes both parts from scratch:
+**Independent review.** A claim becomes `new-reviewed` when a person, or an account that did
+not do the work and runs on a model that is not a Claude model, redoes both parts from scratch.
+One Claude model checking another (Fable checking Opus, say) counts as a different model for
+correctness (section 7), but not here: they are trained alike and miss the same sources (Ryan's
+rule, 2026-12-23).
 
 1. Before opening the author's `novelty.toml` or the Literature check, write your own record
    for the claim (same format) from the statement alone and commit it.
@@ -169,8 +172,8 @@ work, on a different model from the author's, redoes both parts from scratch:
    value, the verdict is not new: the level goes to `none` and RESULT.md says why.
 4. Otherwise write the receipt `reviews/<slug>/novelty-<claim id>.toml` (format in README.md).
 
-The gate rests on the redone search, not on the reviewer's model name: a receipt without the
-reviewer's own committed record is refused, whatever model wrote it. The check cannot tell
+The model name alone is not enough: a receipt without the reviewer's own committed record is
+refused, whoever wrote it. The check cannot tell
 whether the reviewer looked at the author's record first, so step 1 is on their word. A receipt
 covers one claim as written. Any change to the claim's entry other than its level voids it.
 

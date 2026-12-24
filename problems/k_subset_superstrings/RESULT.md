@@ -4,8 +4,8 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**Literature recheck 2026-12-19:** see STATEMENT.md and the claim in status.toml, which
-supersede the novelty statements below.
+**Literature rechecks 2026-12-19 and 2026-12-23:** see STATEMENT.md and the claim in status.toml,
+which supersede the novelty statements below, including those in the Review section.
 
 ### Round 2026-12-21 (account C): explicit universal cycle for `(18, 4)` (Rudoy's first `k = 4` base case)
 
@@ -33,7 +33,8 @@ and `result.json`:
 - **Novelty:** Jackson claimed unpublished computer-aided constructions for `k = 4, n = 2 mod 8`
   (cited in Jackson-Stevens-Hurlbert 2009); our 2026-12-21 literature recheck found no published
   explicit `(18, 4)` universal cycle in print, and no earlier printed `(18, 4)` universal cycle was found (searches of 2026-12-21 and 2026-12-22);
-  the cycle settles the first of Rudoy's two base cases (leaving `(26, 4)` open).
+  the cycle settles the first of Rudoy's two base cases (leaving `(26, 4)` open). The papers read on
+  2026-12-23 (Jackson 1993, Hurlbert 1994, Lanius 2012, Dębski-Lonc 2016) print no `(18, 4)` cycle either.
 
 ### Round 2026-12-21: entries beyond the WIR table (k >= 6, k = n - 3)
 
@@ -51,19 +52,18 @@ m(n,k) = C(n,k) + k - 1 (the trivial bound, which equals beta when n divides C(n
 Blocks are in blocks.json, the cycles and covers in result.json; verify.py checks them like the
 other entries (its alphabet now runs 0-9, a-z, so n <= 36).
 
-Status against the literature (STATEMENT.md, recheck 2026-12-21): we found no published
-universal cycle, explicit or by an existence theorem, for (10,7), (11,8) or (12,6): published existence
-results cover k <= 5 (partly unpublished), k = 6 with gcd(n,6) = 1 and n large (Hurlbert 1994),
-(10,6) (Jackson, by computer), and all large n for fixed k (Glock-Joos-Kühn-Osthus 2020, no
-explicit n_0); k = n - 1 is trivial and k = n - 2 is impossible (Stevens et al. 2002). So our searches
-(2026-12-21 and 2026-12-22; Hurlbert 1994 and Lanius 2012 not read) found no earlier non-trivial
-(k <= n - 3) universal cycle for 7- or 8-subsets than (10,7) and (11,8) (both have k = n - 3; the only smaller k = n - 3 case with a ucycle that
-we know is (8,5), in this repo and in Jackson's unpublished k = 5 work; (7,4) was not
-examined); no earlier source was found for m(10,7) = 126 or
-m(11,8) = 172; (12,6) is a k = 6 case with gcd(n,6) > 1, which Hurlbert's theorem does
-not cover and Dębski-Lonc (2016) list as open, so no earlier source was found for its ucycle
-or for m(12,6) = 929; nor for the value m(11,6) = 467 (thesis: 485), with existence of a
-(11,6) ucycle possibly covered by Hurlbert 1994 if his bound on n reaches 11 (not read).
+Status against the literature (corrected 2026-12-23, STATEMENT.md, recheck of that date):
+**(10,7), (11,8) and (11,6) were known.** Hurlbert (1994, p. 604) reports that Jackson had found
+universal cycles for them by computer; no cycle is printed there. So m(10,7) = 126, m(11,8) = 172 and
+m(11,6) = 467 are reproductions, and the printed, checked cycles are what is added here. An earlier
+version of this file said that no earlier source was found for them; Hurlbert's paper was unread then.
+For (12,6), k = 6 with gcd(n,6) > 1, no earlier source was found for the cycle or for
+m(12,6) = 929: Hurlbert's Theorem 4 needs n coprime to k, and his p. 599 says that the counting
+condition fails whenever k divides n, which the case (12,6) contradicts. Dębski and Lonc (2016, p. 2324)
+call the conjecture open for this family for large n; they name no single pair. Glock-Joos-Kühn-Osthus
+(2020) give existence for fixed k and large n, with no explicit n_0. Not read: Lonc, Traczyk and
+Truszczyński 1983 (as reported by Dębski and Lonc 2016, p. 2325). MathSciNet was not searched. Nothing
+here is called new.
 
 Search: `ucycle_dfs2.c`, a copy of `ucycle_dfs.c` that indexes k-subsets by colex rank so that
 n <= 31 (and has optional Warnsdorff ordering, WARN=1 or 2, which did not help here). Commands
@@ -114,22 +114,19 @@ fixed for (10,4) and (10,6); g = (0 1 ... n-1) otherwise.
 
 **What was already known and what has no earlier source found.** For k = 3, 4, 5 the existence of these universal cycles is
 known or claimed in the literature, as summarised by Dębski and Lonc (2016): Jackson (1993) for
-k = 3; Hurlbert for k = 4 with gcd(n,4) = 1 and n large; Jackson's unpublished, computer-aided
+k = 3 and for k = 4 with n odd, n >= 9; Jackson's unpublished, computer-aided
 constructions for k = 4, n = 2 mod 8, n >= 10, and for k = 5, 5 not dividing n, n >= 8
 (debruijnsequence.org also lists k = 4 as known; the text of WIR itself notes 288 for (13,3)). So for these ten entries this
-is a correction of the WIR table with explicit, checked witnesses (we found no published explicit
-cycles for k = 5 or for k = 4 at these n), not new mathematics. **(10,6) is different:** Dębski
-and Lonc (2016) list k = 6 with gcd(n,6) > 1 as open, Hurlbert's k = 6 result needs gcd(n,6) = 1,
-and Glock-Joos-Kühn-Osthus (2020) give existence only for n large with no explicit bound. We found
-no published universal cycle for the 6-subsets of a 10-set; our search (2026-12-17) found no
-earlier source for this explicit cycle (but see the correction below).
+is a correction of the WIR table with explicit, checked witnesses, not new mathematics. A cycle for
+(11,4) was printed before (Lanius 2012, p. 51, checked here); we found no printed cycle for the other
+nine. **(10,6)** was reported by Hurlbert in 1994, see the correction below.
 
 **Correction (literature recheck, 2026-12-17): (10,6) existence was already known.** Hurlbert,
 "On universal cycles for k-subsets of an n-set", SIAM J. Discrete Math. 7 (1994) 598-604, credits
 Jackson with finding a universal cycle for (n, k) = (10, 6) by computer, though the cycle itself
-is not printed (read from Ryan's library copy by his Chrome agent; reading as reported). So the
+is not printed (p. 604; read in full 2026-12-23, which also turned up (10,7), (11,6) and (11,8)). So the
 (10,6) cycle here is an independent explicit construction of a known existence result, not a new
-existence result; we found no earlier printed (10,6) cycle (Hurlbert 1994 as reported; Lanius 2012 not read), and m(10,6) = 215 still follows
+existence result; we found no earlier printed (10,6) cycle (Hurlbert 1994 and Lanius 2012 print none), and m(10,6) = 215 still follows
 from it with a checked witness.
 
 **Optimality rests only on the trivial bound:** a cover of length L has L - k + 1 windows of k
@@ -321,6 +318,14 @@ Not verified: Hurlbert 1994, Jackson 1993, Lonc-Traczyk-Truszczynski 1983, Debsk
 (fetch failed), Lanius 2012 (bot check) not read; the thesis's exhaustive lower bounds not re-run;
 search programs not re-run; the (8,6) exhaustive-search statements in this file not re-run;
 `make check` and `conjecture-lab check` not run (only this problem's checks).
+
+### Note after the reviews, 2026-12-23 (account D, `claude-opus-5-6`)
+
+Four papers that both reviews list as unread were read in full (STATEMENT.md, recheck of 2026-12-23).
+The strings and the check are unchanged. The rows "(10,7), (11,8), (12,6) new" and "m(11,6) = 467 new as
+a value" of the table above no longer hold as "none found", except for (12,6): Hurlbert 1994, p. 604,
+reports (10,7), (11,8) and (11,6). This is a literature correction by the reviewing account, not a new
+review of the cycles.
 
 ## Dead ends
 

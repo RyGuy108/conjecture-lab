@@ -1,6 +1,6 @@
 # Run from the repo root. `make check` runs everything CI runs.
 
-.PHONY: setup build controls test records proofs audit check new freeze status paper-data
+.PHONY: setup build controls test records proofs audit check new freeze status paper-data papers
 
 setup: ## Python environment and Mathlib build cache
 	uv sync
@@ -40,3 +40,6 @@ paper-data: ## papers/claims.sty: the claims as LaTeX macros, for the papers
 
 status: ## regenerate the README status table from status.toml
 	uv run conjecture-lab status --write
+
+papers: paper-data ## papers/build/<paper>.pdf and <paper>-arxiv.zip, for every paper (needs pdflatex, bibtex, zip)
+	sh papers/build.sh

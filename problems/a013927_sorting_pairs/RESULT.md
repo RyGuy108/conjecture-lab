@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**a(29) = 551 and a(35) = 805 (new terms).** result.json has a solution of exactly
+**a(29) = 551 and a(35) = 805: no earlier source found (searches of 2026-12-17).** result.json has a solution of exactly
 ceil(n(2n-1)/3) moves for each, which meets Winkler's lower bound. Neither n is in OEIS
 A013927 or arXiv:2612.11309 (read 2026-12-17), and neither is of the form 2^k + 1.
 **a(24) and a(26) stay open.**

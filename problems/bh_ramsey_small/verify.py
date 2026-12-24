@@ -107,6 +107,7 @@ def check(record: object, recorded: bool) -> list[str]:
     if not isinstance(record, dict):
         return ["record is not an object"]
     fails: list[str] = []
+    passed: list[tuple[str, int, int, int]] = []
     found: dict[tuple[int, int], int] = {}
     for key, bound_key in (("exact", "value"), ("evidence", "value"), ("lower_bounds", "greater_than")):
         entries = record.get(key, [])
@@ -126,12 +127,16 @@ def check(record: object, recorded: bool) -> list[str]:
             if err:
                 fails.append(f"{key} h={h} k={k}: {err}")
                 continue
-            if key == "exact":
-                if splits(h, b, k):
-                    fails.append(f"exact h={h} k={k}: [1, {b}] does split into {k} B_{h} sets")
-                    continue
-                found[(h, k)] = b
-            print(f"verify: ok {key} h={h} k={k} {bound_key}={b}")
+            passed.append((key, h, k, b))
+    if fails:
+        return fails  # before the exhaustive searches, which take a minute or more
+    for key, h, k, b in passed:
+        if key == "exact":
+            if splits(h, b, k):
+                fails.append(f"exact h={h} k={k}: [1, {b}] does split into {k} B_{h} sets")
+                continue
+            found[(h, k)] = b
+        print(f"verify: ok {key} h={h} k={k} {'greater_than' if key == 'lower_bounds' else 'value'}={b}")
     if not found and not fails:
         fails.append("no exact entry")
     if recorded and found != CLAIMED_EXACT:
@@ -153,6 +158,12 @@ def main(argv: list[str] | None = None) -> int:
     if fails:
         return 1
     print("verify: PASS")
+    for e in record.get("exact", []):
+        print(f"CLAIM: BR_{e['h']}({e['k']}) = {e['value']}")
+    for e in record.get("evidence", []):
+        print(f"CLAIM: BR_{e['h']}({e['k']}) >= {e['value']}")
+    for e in record.get("lower_bounds", []):
+        print(f"CLAIM: BR_{e['h']}({e['k']}) > {e['greater_than']}")
     return 0
 
 

@@ -252,6 +252,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(f"verify.py: OK, no fixed point n = m*P^e with m <= {M} (e = 1: len(P) <= {lmax}); "
           f"no fixed point n <= {ex}")
+    print("CLAIM: A067599: no fixed point a(n) = n of the form n = m*P^e (P the largest prime of n), "
+          f"with e >= 2 and P below {DET_LIMIT} or with e = 1 and P of at most {lmax} digits, "
+          f"for every m up to {M}")
+    print(f"CLAIM: A067599: no n with a(n) = n, for every n from 2 up to {ex}")
     return 0
 
 
