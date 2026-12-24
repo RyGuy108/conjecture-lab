@@ -85,7 +85,8 @@ author.
 
 ## Review
 
-Review: none yet. The deduction in PROOF.md needs a second reader, and so do verify.py and check2.cpp.
+Review: one reading by a second agent of the same model on 2026-12-24, with separate check code: no error found. No person and no other model has read it;
+the deduction in PROOF.md and the checkers still need that.
 
 ## Dead ends
 
