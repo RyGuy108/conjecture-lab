@@ -1,6 +1,7 @@
 # Proofs: graphs whose inertia bound no real weight matrix attains
 
-Unreviewed. Section 8 says which steps a program checks and which rest on this text alone.
+Not reviewed by another model or a person. (A second agent of the same model family as the author read this file on
+2026-12-24, derived the lemmas again and tested them with its own programs; RESULT.md, Review.) Section 8 says which steps a program checks and which rest on this text alone.
 The method of sections 1 to 3 is not ours: it is that of J. Sinkovic, "A graph for which the
 inertia bound is not tight" (arXiv:1609.02826v1: Lemmas 3, 11 and 14, Observation 15, the last
 credited there to Lemma 7.2 of R. J. Elzinga's 2007 thesis), applied to smaller graphs.
@@ -62,13 +63,14 @@ of G of odd length 2k + 1, k >= 1, and let (l_1, s_1), ..., (l_t, s_t), t >= 0, 
 such that
 
 - the 2k + 1 + 2t vertices of Z, l_1, s_1, ..., l_t, s_t are distinct;
-- for each i, the only neighbour of l_i in the set S_i = {l_i, s_i, ..., l_t, s_t} + V(Z) is s_i;
+- for each i, the only neighbour of l_i in the set S_i = {l_i, s_i, ..., l_t, s_t} + V(Z) is s_i
+  (put S_(t+1) = V(Z); for t = 0 this condition is empty);
 - k + t = alpha(G);
 - the edges of Z and the edges l_i s_i have nonzero weight in W.
 
 Then the product of the weights on the edges of Z has the sign (-1)^(k+1).
 
-Proof. Let S = S_1.
+Proof. Let S = S_1; for t = 0 this is S_(t+1) = V(Z).
 
 *Determinant.* Row l_1 of W[S] has one nonzero entry, w_1 = W(l_1, s_1), in column s_1, and column
 l_1 has only the entry w_1, in row s_1. Expanding along this row and then this column gives

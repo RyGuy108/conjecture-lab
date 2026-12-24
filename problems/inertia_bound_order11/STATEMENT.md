@@ -52,7 +52,8 @@ written proof in PROOF.md.
   - Counts of alpha-critical graphs (pass 3), to compare with ours: web searches "number of connected
     alpha-critical graphs on n vertices 1, 1, 1, 2, 2, 5, 10, 31, 113, 573", "Small alpha-critical graphs
     enumeration thesis Washington State University" and a search for OEIS sequences on K_4-saturated or
-    alpha-critical graphs: no published count found. OEIS A216783 (entry page read) has the number of maximal
+    alpha-critical graphs: no published count found at that time. (Two sources that this pass missed were named by a
+    second agent the same day and are listed below: Larson's blog post and Small's thesis.) OEIS A216783 (entry page read) has the number of maximal
     triangle-free graphs, 1, 1, 2, 3, 4, 6, 10, 16, 31, 61 for n = 2..11; these are the complements of the
     alpha-critical graphs with alpha = 2 (connected or not), and the lists here agree with it (RESULT.md).
   - House of Graphs (pass 3): the page "Graph meta-directory" was read; it has no list of alpha-critical
@@ -75,9 +76,17 @@ written proof in PROOF.md.
     Observation 15.
   - R. J. Elzinga, D. A. Gregory, Weighted matrix eigenvalue bounds on the independence number of a graph,
     Electron. J. Linear Algebra 20 (2010) 468-489; page 486 read through a page-reading tool, not line by line.
-    After Question 6.2 it reduces to connected alpha-critical graphs of minimum degree at least 3 and reports a
-    computer search with McKay's generator: "the answer is also positive for all graphs of order n <= 10". No
-    matrices or lists are given; order 11 is not mentioned.
+    After Question 6.2 it reduces, citing Elzinga's thesis, to connected alpha-critical graphs of minimum degree at
+    least 3 with no inclusion between closed neighbourhoods, and names the only two of them for n <= 8: K_2 (whose
+    degree is 1; the page is loose there) and the square of the 8-cycle. Our list agrees. It reports a
+    computer search with McKay's generator: "the answer is also positive for all graphs of order n <= 10", and the same
+    for vertex-transitive graphs with n <= 12. No matrices or lists are given; order 11 is not mentioned otherwise.
+    Their weight matrices must also have a nonzero entry. This changes nothing for a graph with an edge: there W = 0
+    has n nonnegative eigenvalues, more than alpha, so it never attains the bound.
+  - C. E. Larson, "Alpha-critical Graphs", blog post of 21 September 2014
+    (independencenumber.wordpress.com/2014/09/21/alpha-critical-graphs/), through a page-reading tool: the connected
+    alpha-critical graphs of order 6 to 9 other than complete graphs and odd cycles number 1, 3, 9, 29. With the
+    complete graph and, for odd order, the odd cycle added back this is 2, 5, 10, 31, as here.
   - J. Sinkovic, The inertia bound of a graph, abstract, CMS Winter Meeting, December 2017
     (www2.cms.math.ca/Events/winter17/res/pdf/agt-js.pdf): announces results of an undergraduate project with
     Zach Dockstader on finding graphs for which the bound is not tight. It names no graph and no order.
@@ -94,8 +103,10 @@ written proof in PROOF.md.
     Hermitian matrices. None names a graph on 11 to 15 vertices, or a graph on which real and Hermitian weights
     differ.
 - **Sources not read:** Elzinga's thesis (The minimum Witt index of a graph, Queen's University, 2007), the
-  published version of Sinkovic's paper, Godsil's 2004 lecture notes, Dockstader's project, anything B. L. Small
-  has on lists of alpha-critical graphs.
+  published version of Sinkovic's paper, Godsil's 2004 lecture notes, Dockstader's project; and B. L. Small, On alpha-critical graphs and their
+  construction (PhD thesis, Washington State University, 2015). Its library page says that it enumerates these graphs up to
+  13 vertices. Its tables were not seen, so our 113 (order 10) and 573 (order 11) have not been compared with them. **It
+  should be read before anything is published**: it can confirm or refute 573.
 - **What is known:** the bound is attained over the reals for n <= 10 (stated by Elzinga and Gregory from their
   own computer search, without certificates); it is not attained over the reals for a graph on 16 vertices
   (Sinkovic). So the least order was known to be between 11 and 16.

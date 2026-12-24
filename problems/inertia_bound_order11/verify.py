@@ -21,8 +21,10 @@ What is checked, with integers only:
     all of whose roots are real, by Descartes' rule, which is then exact.
  3. The list "critical" is complete for orders 1..10: all connected alpha-critical graphs of these
     orders are generated here (function critical_graphs) and compared up to isomorphism.
-    For order 11 each listed graph is checked to be connected, alpha-critical and listed once, but
-    THAT THE LIST IS COMPLETE IS NOT CHECKED, unless --order-11 is given, which CI does not do.
+    For order 11 each listed graph is checked to be connected, alpha-critical and listed once, and
+    there must be 573 of them, so none can be dropped unseen. That 573 is the right number comes from
+    the computations in RESULT.md: THAT THE LIST IS COMPLETE IS NOT CHECKED, unless --order-11 is
+    given, which CI does not do.
  4. Above the critical graphs of order 11. For each alpha-critical G in "not_attained", each
     non-edge e with alpha(G + e) = alpha(G): G + e is in "not_attained" (up to isomorphism) or has
     a weight matrix; the same is done for each such G + e, until nothing is left.
@@ -42,6 +44,7 @@ from pathlib import Path
 RECORDED = Path(__file__).with_name("result.json")
 KEYS = {"least_order", "order_11_exceptions", "hermitian_up_to_order", "critical", "not_attained", "one_edge_more", "hermitian"}
 FULL_ORDER = 10  # orders up to this one are generated on every run
+ORDER_11_COUNT = 573  # connected alpha-critical graphs of order 11: found outside CI (RESULT.md), not derived by a plain run
 
 
 class Reject(Exception):
@@ -410,7 +413,9 @@ def check(data: object, full_order: int = FULL_ORDER) -> list[str]:
 
     need(data["hermitian_up_to_order"] == max(listed), "hermitian_up_to_order is not the largest order listed")
 
-    # 3. completeness up to order 10; the slow part, so last
+    # 3. completeness: for order 11 only the number, for orders up to 10 in full; the slow part, so last
+    found = len(listed.get(11, ()))
+    need(found == ORDER_11_COUNT, f"order 11: {found} critical graphs listed, {ORDER_11_COUNT} expected (count from RESULT.md)")
     need(listed.get(1) == {canonical([0])}, "order 1: the one-vertex graph is missing")
     counts = [1]
     for n in range(2, full_order + 1):

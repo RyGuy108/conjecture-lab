@@ -25,7 +25,7 @@ method = "exhaustive"
 check = "off-ci"
 record = "result.json"
 bind = { value = "/order_11_exceptions" }
-rests_on = "the list of the 573 connected alpha-critical graphs of order 11, whose completeness was checked outside CI by three programs (RESULT.md); PROOF.md, Theorem 6.2, unreviewed. In CI: that the three graphs are exceptions, and the matrices for the other listed graphs"
+rests_on = "the list of the 573 connected alpha-critical graphs of order 11, whose completeness was checked outside CI by three programs (RESULT.md); PROOF.md, Theorem 6.2, unreviewed. In CI: that the three graphs are exceptions, that 573 graphs are listed, and the matrices for the other 571"
 novelty = "none"
 previous_best = ""
 previous_best_source = "STATEMENT.md: no count for order 11 found in the places listed"

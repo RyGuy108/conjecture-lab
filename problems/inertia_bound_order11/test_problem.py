@@ -48,6 +48,15 @@ def drop_order_9(d: dict) -> None:
     d["critical"].remove(next(e for e in d["critical"] if e["g6"][0] == "H"))
 
 
+def drop_one_of_order_11(d: dict) -> None:
+    d["critical"].remove(next(e for e in d["critical"] if e["g6"][0] == "J" and e["w"]))
+
+
+def drop_order_11(d: dict) -> None:
+    """All graphs of order 11 but the two exceptions."""
+    d["critical"] = [e for e in d["critical"] if e["g6"][0] != "J" or e["w"] is None]
+
+
 def swap_order_9_for_a_copy(d: dict) -> None:
     """Right count, one graph listed under another labelling in place of a missing one."""
     nine = [e for e in d["critical"] if e["g6"][0] == "H" and len(set(verify.decode(e["g6"]))) == 9]
@@ -88,6 +97,8 @@ BAD = {
     "hermitian_up_to_order is not": set_value("hermitian_up_to_order", 12),
     "expected the keys": lambda d: d.pop("hermitian"),
     "order 9: the list differs": drop_order_9,
+    "order 11: 572 critical graphs listed, 573 expected": drop_one_of_order_11,
+    "order 11: 2 critical graphs listed, 573 expected": drop_order_11,
     "is listed twice under critical": swap_order_9_for_a_copy,
     "do not conflict": claim_c5,
     "is not a single monomial": mislabel,

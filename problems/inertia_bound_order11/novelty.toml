@@ -44,8 +44,8 @@ found = "no list of alpha-critical graphs; single-graph search not used"
 
 [[record.search]]
 source = "surveys-tables"
-query = "no survey or table of small graphs by tightness of the inertia bound found; Kwan-Wigderson arXiv:2312.04925 and Rooney's thesis 2014 read for examples (in part)"
-found = "nothing below order 16"
+query = "no survey or table of small graphs by tightness of the inertia bound found; Kwan-Wigderson arXiv:2312.04925 and Rooney's thesis 2014 read for examples (in part). Counts of alpha-critical graphs: C. E. Larson, blog post of 2014-09-21 (read); B. L. Small, thesis, Washington State University 2015 (library page only)"
+found = "no example below order 16; Larson's counts for orders 6 to 9 agree with ours; Small's tables up to 13 vertices were not seen and may hold the count for order 11"
 
 [[record.search]]
 source = "google-scholar"
@@ -142,8 +142,8 @@ found = "no list of alpha-critical graphs; single-graph search not used"
 
 [[record.search]]
 source = "surveys-tables"
-query = "no survey or table of small graphs by tightness of the inertia bound found; Kwan-Wigderson arXiv:2312.04925 and Rooney's thesis 2014 read for examples (in part)"
-found = "nothing below order 16"
+query = "no survey or table of small graphs by tightness of the inertia bound found; Kwan-Wigderson arXiv:2312.04925 and Rooney's thesis 2014 read for examples (in part). Counts of alpha-critical graphs: C. E. Larson, blog post of 2014-09-21 (read); B. L. Small, thesis, Washington State University 2015 (library page only)"
+found = "no example below order 16; Larson's counts for orders 6 to 9 agree with ours; Small's tables up to 13 vertices were not seen and may hold the count for order 11"
 
 [[record.search]]
 source = "google-scholar"
@@ -240,8 +240,8 @@ found = "no list of alpha-critical graphs; single-graph search not used"
 
 [[record.search]]
 source = "surveys-tables"
-query = "no survey or table of small graphs by tightness of the inertia bound found; Kwan-Wigderson arXiv:2312.04925 and Rooney's thesis 2014 read for examples (in part)"
-found = "nothing below order 16"
+query = "no survey or table of small graphs by tightness of the inertia bound found; Kwan-Wigderson arXiv:2312.04925 and Rooney's thesis 2014 read for examples (in part). Counts of alpha-critical graphs: C. E. Larson, blog post of 2014-09-21 (read); B. L. Small, thesis, Washington State University 2015 (library page only)"
+found = "no example below order 16; Larson's counts for orders 6 to 9 agree with ours; Small's tables up to 13 vertices were not seen and may hold the count for order 11"
 
 [[record.search]]
 source = "google-scholar"
