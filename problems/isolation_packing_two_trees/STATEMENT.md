@@ -75,6 +75,8 @@ In each case also: equality for every value of rho. Proofs: PROOF.md. There is n
     this by a set that is both a packing and isolating (Theorem 2), and says that some MOPs have no such set (p. 6).
   - gamma <= 2 rho for graphs of treewidth at most 2 (Bonamy and others), so also iota <= 2 rho; both B and C improve the constant term by one, with one exception each.
   - The source notes (p. 15) that iota/rho is unbounded for chordal graphs, and that infinitely many 2-trees have gamma = 2 rho.
+- **Open lead (2026-12-24):** a Zenodo item titled "Boundary states for isolation and domination in maximal outerplanar graphs" (record 24665874) was removed by Zenodo on
+  18 Dec 2026 before it could be read. Its content is unknown; the title is close to this problem. GitHub repository, code and issue search found nothing on these statements.
 - **Verdict:** open in the places listed, on 2026-12-24: the question behind A is asked in the source, and B is attributed there to Gómez and Gutiérrez as a conjecture. C was not
   found stated anywhere. A for K4-free chordal graphs, and not only MOPs, is this record's extension. No claim of novelty is made, because several required places
   could not be searched.
