@@ -58,8 +58,8 @@ the solution set with constants uniform in lambda >= 1. The one cited fact about
 
 none yet
 
-**Not run here.** `tests/test_proofs.py` and `tests/test_negative.py` (SAT proof tooling, unrelated to this problem) fail on this machine because `zstd` is not
-installed; test_proofs.py fails the same way without these changes. No Lean build was run, since no Lean file changed.
+**Not run here.** `tests/test_proofs.py` and `tests/test_negative.py` (SAT proof tooling, unrelated to this problem) fail on this machine because `zstd` and
+`cake_lpr` are not installed; test_proofs.py fails the same way without these changes. No Lean build was run, since no Lean file changed.
 
 ## Dead ends
 
