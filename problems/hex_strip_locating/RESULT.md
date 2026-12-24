@@ -18,7 +18,7 @@ reproduction, with a different description of the sets. The values for k <= 5 an
 Several places could not be searched (below), so every claim has novelty `none` for now.
 
 The trapezoids, the averaging and the certificate behind item 1 were found by another agent of this account, working at the same time on the lower bound only. The checking program and the text of the proof here were
-written separately from its program and text. lower_b.cpp alone also finished for k = 25, 26, 28, 29 (`data/lower_runs.json`).
+written separately from its program and text. lower_b.cpp alone also finished for k = 25, 26, 28, 29, 31, 32 (`data/lower_runs.json`).
 
 ## Idea
 

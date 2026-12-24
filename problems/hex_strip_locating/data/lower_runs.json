@@ -32,4 +32,6 @@
   {"k": 25, "s": 29, "finished": true, "states": 5752552, "least_value": -54, "rounds": 51, "seconds": 128}, 
   {"k": 26, "s": 28, "finished": true, "states": 2103853, "least_value": -54, "rounds": 21, "seconds": 24}, 
   {"k": 28, "s": 32, "finished": true, "states": 22560349, "least_value": -66, "rounds": 56, "seconds": 270}, 
-  {"k": 29, "s": 31, "finished": true, "states": 10695234, "least_value": -60, "rounds": 23, "seconds": 76}]}
+  {"k": 29, "s": 31, "finished": true, "states": 10695234, "least_value": -60, "rounds": 23, "seconds": 76}, 
+  {"k": 31, "s": 35, "finished": true, "states": 108629912, "least_value": -66, "rounds": 61, "seconds": 1521}, 
+  {"k": 32, "s": 34, "finished": true, "states": 27133521, "least_value": -66, "rounds": 25, "seconds": 239}]}
