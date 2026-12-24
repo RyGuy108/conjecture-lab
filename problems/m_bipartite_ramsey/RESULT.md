@@ -21,7 +21,10 @@ results, except BR_8(K_{3,3}, K_{4,4}) = 52, were reviewed on 2026-12-22 (see Re
 | K_{3,3}, K_{3,3} | 9, 10, 11, 12 | **23** | known: Harary-Harborth-Mengersen 1981, Theorem 6 (see Review) |
 | K_{3,3}, K_{3,3} | 13, 14, 15, 16 | **17** | known: Harary-Harborth-Mengersen 1981, Theorem 6 (see Review) |
 | K_{2,2}, K_{5,5} | 9 | **25** | no earlier source found |
-| K_{2,2}, K_{5,5} | 10 | 21 <= BR_10 <= 22 | bounds; no earlier source found (K_{10,21} undecided in 300 s) |
+| K_{2,2}, K_{5,5} | 10 | **21** | 2026-12-24 (below); no earlier source found, several unread; not reviewed |
+| K_{2,2}, K_{5,5} | 11, 12 | **20** | 2026-12-24 (below); no earlier source found, several unread; not reviewed |
+| K_{2,2}, K_{5,5} | 13, 14, 15 | **17** | 2026-12-24 (below); no earlier source found, several unread; not reviewed |
+| K_{2,2}, K_{5,5} | 16 | **17** | known in effect: Tan's z(16,17;2) = 70 and Collins et al.'s z(16,17;5) <= 201 add to 271 < 272 |
 | K_{3,3}, K_{4,4} | 6 | **86** | elementary (see below); not found printed |
 | K_{3,3}, K_{4,4} | 7 | **74** | no earlier source found |
 | K_{3,3}, K_{4,4} | 8 | **52** | exhaustive search without a SAT solver, 2026-12-24 (below); no earlier source found, several sources unread; not reviewed |
@@ -97,6 +100,33 @@ K_{4,4} each of the 15 row 4-sets is all blue on at most 3 columns, so n <= 2*20
   good: two small records; bad: CNF hash off by one digit, n changed, claim for the wrong pair,
   wrong encoding letter, no LRAT check named, empty list.
 - `python3 -m pytest problems/m_bipartite_ramsey` runs all of the above.
+
+### BR_m(K_{2,2}, K_{5,5}) for m = 10..16, 2026-12-24 (account B)
+
+Good colourings of K_{10,20}, K_{12,19} and K_{16,16} exist, and K_{10,21}, K_{11,20} and K_{13,17} are forced
+(`row55.json`). By deleting rows, BR_10 = 21, BR_11 = BR_12 = 20 and BR_13 = ... = BR_16 = 17. With the values
+40, 30, 30, 25 for m = 6..9 above, this completes the row for 6 <= m <= 16; in the notation of
+Harary-Harborth-Mengersen, beta(K_{2,2}, K_{5,5}) = {(6,40), (7,30), (9,25), (10,21), (11,20), (13,17)}. For
+m = 17 the least n is 13 (turn K_{13,17}); it is 17 if n >= m is required, the published b(2,5) = 17.
+
+- **What made it work.** The earlier CNF orders rows and columns lexicographically. Asking in addition that the
+  first row has the most red edges cut K_{10,21} from 513 s to 27 s and K_{11,20} from 363 s to 55 s (CaDiCaL
+  1.7.3, one core), and settled K_{13,17} in 298 s, which had no answer after 845 s without it.
+  `verify_row55.py` has the exact CNF and a written proof that no good colouring is lost.
+- **Check in CI.** `verify_row55.py` checks the three colourings from the definition and rebuilds the three CNFs
+  (SHA-256). It does not check unsatisfiability; the stored LRAT proofs do.
+- **LRAT proofs** (`python3 search_row55.py prove M N 5 DIR`): 186,716,812 bytes for K_{10,21}, 272,261,120
+  for K_{11,20}, 899,578,949 for K_{13,17}. Each accepted by two LRAT checkers of this repository,
+  `lrat_check.c` and `docs/review-d/m_bipartite_ramsey_lrat.c`.
+- **Other routes, no stored proofs** (account B, so not a review): a separately written program that splits on the
+  five rows with fewest red edges refuted every case with two solvers and reproduced all published
+  (K_{2,2}, K_{3,3}) and (K_{2,2}, K_{4,4}) values; its author also rebuilt the three CNFs from the docstring alone
+  with equal hashes, and tested 4,350 random good colourings against the CNF without a violation. K_{13,17} was
+  also refuted by splitting into the possible largest rows (3,685 cases), and K_{10,21} by listing the graphs
+  formed by the columns with two red edges.
+- **Prior art:** STATEMENT.md, searches of 2026-12-24. Published Zarankiewicz tables force K_{m,n} only from
+  n = 24, 23, 22, 20, 19, 18, 17 on for m = 10..16. K_{16,16} is the colouring behind b(2,5) = 17
+  (Collins et al., arXiv:1604.01257, Theorem 6).
 
 ### BR_8(K_{3,3}, K_{4,4}) = 52, 2026-12-24 (account B)
 
