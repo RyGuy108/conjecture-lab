@@ -62,6 +62,10 @@ status = "partial"
 claim = "Term of OEIS A402762 (degree-n polynomials with coefficients +-1 and |f(z)| >= 1 on |z| = 1): a(31) = 120151336 (OEIS has a(0..30), S. Manyama 2026; re-read 2026-12-18); no earlier source found (searches of 2026-12-18). Computed by two runs of one decision code with different grids and orbit representatives (C, double precision for the grid filter and the interval certification, exact Sturm decision of the 2 undecided cases per run); both reproduce every published term they were run on. The count rests on floating-point decisions with fixed margins, not on a rigorous error bound (RESULT.md); 400 sampled n = 31 decisions re-decided exactly agree. verify.py checks agreement and the OEIS terms and recounts a(0..10) exactly (Sturm sequences over Fraction). Not submitted to OEIS."
 verify = ["verify.py"]
 
+[problems.attacking_robber_small]
+title = "Least order of a graph needing four cops against an attacking robber"
+status = "open"
+
 [problems.bb6_holdouts]
 title = "Busy beaver BB(6): deciding holdout machines"
 status = "open"
