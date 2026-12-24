@@ -397,6 +397,27 @@
 \@namedef{claim@rows@cage_degree6_girth9_10}{%
   n(6,9) $\le$ 3960 & $\le$ 3420 & re-checked by \texttt{verify.py} in CI on every pull request \\
   n(6,10) $\le$ 6480 & $\le$ 4896 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{choice_threshold_k7n/t3_4_upper}{91}{t\_3(4) $\le$ 91}%
+  {$\le$ 122}%
+  {t\_2(4) $=$ 122, Theorem 5.2 of arXiv:2612.00371v1, with K\_\{6,122\} inside K\_\{7,122\} (opened 2026-12-24); Theorem 4.2 with Lemma 4.3 there gives 91 in one step}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{choice_threshold_k7n/t3_4_lower}{91}{t\_3(4) $\ge$ 91}%
+  {$\ge$ 36}%
+  {last display in the proof of Theorem 6.2 of arXiv:2612.00371v1 evaluated at k $=$ 3, l $=$ 4 (opened 2026-12-24; the number 36 is not printed there)}%
+  {re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{choice_threshold_k7n/t3_4_exact}{91}{t\_3(4) $=$ 91}%
+  {no value published; arXiv:2612.00371v1 implies 36 $\le$ t\_3(4) $\le$ 122 (opened 2026-12-24)}%
+  {no value published; arXiv:2612.00371v1 implies 36 $\le$ t\_3(4) $\le$ 122 (opened 2026-12-24)}%
+  {lower bound re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{choice_threshold_k7n/t3_4_unique}{}{the 4-list assignment on K\_(7,91) with no proper colouring is unique up to renaming colours and permuting the vertices of each side}%
+  {none found (searches in novelty.toml)}%
+  {none found (searches in novelty.toml)}%
+  {re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@choice_threshold_k7n}{%
+  t\_3(4) $\le$ 91 & $\le$ 122 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  t\_3(4) $\ge$ 91 & $\ge$ 36 & re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks \\
+  t\_3(4) $=$ 91 & no value published; arXiv:2612.00371v1 implies 36 $\le$ t\_3(4) $\le$ 122 (opened 2026-12-24) & lower bound re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  the 4-list assignment on K\_(7,91) with no proper colouring is unique up to renaming colours and permuting the vertices of each side & none found (searches in novelty.toml) & re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{choice_threshold_k8n/t2_6_upper}{21038}{t\_2(6) $\le$ 21038}%
   {$=$ 21038}%
   {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
@@ -685,6 +706,228 @@
   A399138(16) $\ge$ 296 & $\ge$ 169 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A399138(17) $\ge$ 314 & $\ge$ 289 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A399138(18) $\ge$ 344 & $\ge$ 289 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{cyclic_ramsey_nested_matching/k_k5_l4_lower}{20}{R\_cyc(NM\_10,K\_4) $\ge$ 20}%
+  {$\ge$ 20}%
+  {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_matching/k_k5_l4_upper}{20}{R\_cyc(NM\_10,K\_4) $\le$ 20}%
+  {no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 20}%
+  {no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 20}%
+  {SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k5_l4_exact}{20}{R\_cyc(NM\_10,K\_4) $=$ 20}%
+  {$\ge$ 20}%
+  {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k4_l6_lower}{24}{R\_cyc(NM\_8,K\_6) $\ge$ 24}%
+  {$\ge$ 23}%
+  {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); the value 24 $=$ kl follows from an elementary colouring (RESULT.md)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_matching/k_k4_l6_upper}{24}{R\_cyc(NM\_8,K\_6) $\le$ 24}%
+  {no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 24}%
+  {no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 24}%
+  {SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k4_l6_exact}{24}{R\_cyc(NM\_8,K\_6) $=$ 24}%
+  {$\ge$ 23}%
+  {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k3_l8_lower}{24}{R\_cyc(NM\_6,K\_8) $\ge$ 24}%
+  {$\ge$ 24}%
+  {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_matching/k_k3_l8_upper}{24}{R\_cyc(NM\_6,K\_8) $\le$ 24}%
+  {no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 24}%
+  {no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 24}%
+  {SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k3_l8_exact}{24}{R\_cyc(NM\_6,K\_8) $=$ 24}%
+  {$\ge$ 24}%
+  {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k6_l4_lower}{24}{R\_cyc(NM\_12,K\_4) $\ge$ 24}%
+  {$\ge$ 23}%
+  {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); the value 24 $=$ kl follows from an elementary colouring (RESULT.md)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_matching/k_k6_l4_upper}{24}{R\_cyc(NM\_12,K\_4) $\le$ 24}%
+  {no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 24}%
+  {no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 24}%
+  {SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k6_l4_exact}{24}{R\_cyc(NM\_12,K\_4) $=$ 24}%
+  {$\ge$ 23}%
+  {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k5_l5_lower}{25}{R\_cyc(NM\_10,K\_5) $\ge$ 25}%
+  {$\ge$ 24}%
+  {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); the value 25 $=$ kl follows from an elementary colouring (RESULT.md)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_matching/k_k5_l5_upper}{25}{R\_cyc(NM\_10,K\_5) $\le$ 25}%
+  {no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 25}%
+  {no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 25}%
+  {SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k5_l5_exact}{25}{R\_cyc(NM\_10,K\_5) $=$ 25}%
+  {$\ge$ 24}%
+  {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k7_l4_lower}{28}{R\_cyc(NM\_14,K\_4) $\ge$ 28}%
+  {$\ge$ 25}%
+  {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); the value 28 $=$ kl follows from an elementary colouring (RESULT.md)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_matching/k_k7_l4_upper}{28}{R\_cyc(NM\_14,K\_4) $\le$ 28}%
+  {no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 28}%
+  {no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 28}%
+  {SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k7_l4_exact}{28}{R\_cyc(NM\_14,K\_4) $=$ 28}%
+  {$\ge$ 25}%
+  {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k7_l3_lower}{21}{R\_cyc(NM\_14,K\_3) $\ge$ 21}%
+  {$\ge$ 21}%
+  {D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): $\ge$ 3k for every k, in Lean 4}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_matching/k_k7_l3_upper}{21}{R\_cyc(NM\_14,K\_3) $\le$ 21}%
+  {$\le$ 21}%
+  {D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): LRAT certificate and Lean 4 proof}%
+  {SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k7_l3_exact}{21}{R\_cyc(NM\_14,K\_3) $=$ 21}%
+  {$=$ 21}%
+  {D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): LRAT certificate and Lean 4 proof}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k8_l3_lower}{24}{R\_cyc(NM\_16,K\_3) $\ge$ 24}%
+  {$\ge$ 24}%
+  {D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): $\ge$ 3k for every k, in Lean 4}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_matching/k_k8_l3_upper}{24}{R\_cyc(NM\_16,K\_3) $\le$ 24}%
+  {$\le$ 24}%
+  {D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): LRAT certificate and Lean 4 proof}%
+  {SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k8_l3_exact}{24}{R\_cyc(NM\_16,K\_3) $=$ 24}%
+  {$=$ 24}%
+  {D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): LRAT certificate and Lean 4 proof}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k9_l3_lower}{27}{R\_cyc(NM\_18,K\_3) $\ge$ 27}%
+  {$\ge$ 27}%
+  {D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): $\ge$ 3k for every k, in Lean 4}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_matching/k_k9_l3_upper}{27}{R\_cyc(NM\_18,K\_3) $\le$ 27}%
+  {$\le$ 27}%
+  {D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): LRAT certificate and Lean 4 proof}%
+  {SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k9_l3_exact}{27}{R\_cyc(NM\_18,K\_3) $=$ 27}%
+  {$=$ 27}%
+  {D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): LRAT certificate and Lean 4 proof}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k10_l3_lower}{30}{R\_cyc(NM\_20,K\_3) $\ge$ 30}%
+  {$\ge$ 30}%
+  {D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): $\ge$ 3k for every k, in Lean 4}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_matching/k_k10_l3_upper}{30}{R\_cyc(NM\_20,K\_3) $\le$ 30}%
+  {$\le$ 30}%
+  {D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): SAT result with an LRAT certificate only}%
+  {SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/k_k10_l3_exact}{30}{R\_cyc(NM\_20,K\_3) $=$ 30}%
+  {$=$ 30}%
+  {D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): SAT result with an LRAT certificate only}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/mp_k6_l5_lower}{22}{R\_cyc(NM\_12,MP\_5) $\ge$ 22}%
+  {$\ge$ 22}%
+  {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 20 (opened 2026-12-13, again 2026-12-24); Proposition 3.9 of arXiv:2611.08375}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_matching/mp_k6_l5_upper}{22}{R\_cyc(NM\_12,MP\_5) $\le$ 22}%
+  {$\le$ 22}%
+  {claimed public proofs of Conjecture 4.32, not checked here (READMEs read 2026-12-24): GitHub ProofFactory/cyclic-ramsey-conjecture-4-32 (29 Nov 2026), AlessandroTesi8/cyclic-ramsey-lean (22 Dec 2026); yukun-impa/papers (Dec 2026)}%
+  {SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/mp_k6_l5_exact}{22}{R\_cyc(NM\_12,MP\_5) $=$ 22}%
+  {$=$ 22}%
+  {claimed public proofs of Conjecture 4.32, not checked here (READMEs read 2026-12-24): GitHub ProofFactory/cyclic-ramsey-conjecture-4-32 (29 Nov 2026), AlessandroTesi8/cyclic-ramsey-lean (22 Dec 2026); yukun-impa/papers (Dec 2026)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/mp_k8_l4_lower}{23}{R\_cyc(NM\_16,MP\_4) $\ge$ 23}%
+  {$\ge$ 23}%
+  {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 20 (opened 2026-12-13, again 2026-12-24); Proposition 3.9 of arXiv:2611.08375}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_matching/mp_k8_l4_upper}{23}{R\_cyc(NM\_16,MP\_4) $\le$ 23}%
+  {$\le$ 23}%
+  {claimed public proofs of Conjecture 4.32, not checked here (READMEs read 2026-12-24): GitHub ProofFactory/cyclic-ramsey-conjecture-4-32 (29 Nov 2026), AlessandroTesi8/cyclic-ramsey-lean (22 Dec 2026)}%
+  {SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/mp_k8_l4_exact}{23}{R\_cyc(NM\_16,MP\_4) $=$ 23}%
+  {$=$ 23}%
+  {claimed public proofs of Conjecture 4.32, not checked here (READMEs read 2026-12-24): GitHub ProofFactory/cyclic-ramsey-conjecture-4-32 (29 Nov 2026), AlessandroTesi8/cyclic-ramsey-lean (22 Dec 2026)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks}
+\claim@def{cyclic_ramsey_nested_matching/kl_lower_all}{}{R\_cyc(NM\_\{2k\},K\_l) $\ge$ kl for every k $\ge$ 1 and l $\ge$ 2}%
+  {elementary. Odd k: the colouring of arXiv:2611.08375, Proposition 3.2, on kl - 1 points. l $=$ 3: D. Stephen, Zenodo doi:10.5281/zenodo.24954490, in Lean 4. (l - o(1))k for infinitely many k: Muellner and Ryzhikov, arXiv:1901.07502, Theorem 13. Sources read 2026-12-24}%
+  {elementary. Odd k: the colouring of arXiv:2611.08375, Proposition 3.2, on kl - 1 points. l $=$ 3: D. Stephen, Zenodo doi:10.5281/zenodo.24954490, in Lean 4. (l - o(1))k for infinitely many k: Muellner and Ryzhikov, arXiv:1901.07502, Theorem 13. Sources read 2026-12-24}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@cyclic_ramsey_nested_matching}{%
+  R\_cyc(NM\_10,K\_4) $\ge$ 20 & $\ge$ 20 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_10,K\_4) $\le$ 20 & no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 20 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_10,K\_4) $=$ 20 & $\ge$ 20 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_8,K\_6) $\ge$ 24 & $\ge$ 23 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_8,K\_6) $\le$ 24 & no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 24 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_8,K\_6) $=$ 24 & $\ge$ 23 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_6,K\_8) $\ge$ 24 & $\ge$ 24 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_6,K\_8) $\le$ 24 & no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 24 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_6,K\_8) $=$ 24 & $\ge$ 24 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_12,K\_4) $\ge$ 24 & $\ge$ 23 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_12,K\_4) $\le$ 24 & no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 24 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_12,K\_4) $=$ 24 & $\ge$ 23 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_10,K\_5) $\ge$ 25 & $\ge$ 24 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_10,K\_5) $\le$ 25 & no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 25 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_10,K\_5) $=$ 25 & $\ge$ 24 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_14,K\_4) $\ge$ 28 & $\ge$ 25 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_14,K\_4) $\le$ 28 & no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says $=$ 28 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_14,K\_4) $=$ 28 & $\ge$ 25 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_14,K\_3) $\ge$ 21 & $\ge$ 21 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_14,K\_3) $\le$ 21 & $\le$ 21 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_14,K\_3) $=$ 21 & $=$ 21 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_16,K\_3) $\ge$ 24 & $\ge$ 24 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_16,K\_3) $\le$ 24 & $\le$ 24 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_16,K\_3) $=$ 24 & $=$ 24 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_18,K\_3) $\ge$ 27 & $\ge$ 27 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_18,K\_3) $\le$ 27 & $\le$ 27 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_18,K\_3) $=$ 27 & $=$ 27 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_20,K\_3) $\ge$ 30 & $\ge$ 30 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_20,K\_3) $\le$ 30 & $\le$ 30 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_20,K\_3) $=$ 30 & $=$ 30 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_12,MP\_5) $\ge$ 22 & $\ge$ 22 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_12,MP\_5) $\le$ 22 & $\le$ 22 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_12,MP\_5) $=$ 22 & $=$ 22 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_16,MP\_4) $\ge$ 23 & $\ge$ 23 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_16,MP\_4) $\le$ 23 & $\le$ 23 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_16,MP\_4) $=$ 23 & $=$ 23 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
+  R\_cyc(NM\_\{2k\},K\_l) $\ge$ kl for every k $\ge$ 1 and l $\ge$ 2 & elementary. Odd k: the colouring of arXiv:2611.08375, Proposition 3.2, on kl - 1 points. l $=$ 3: D. Stephen, Zenodo doi:10.5281/zenodo.24954490, in Lean 4. (l - o(1))k for infinitely many k: Muellner and Ryzhikov, arXiv:1901.07502, Theorem 13. Sources read 2026-12-24 & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{cyclic_ramsey_nested_words/k18_l10_lower}{181}{R\_cyc(NM\_36,K\_10) $\ge$ 181}%
+  {$\ge$ 180}%
+  {kl $=$ 180: elementary (residue colouring, ../cyclic\_ramsey\_nested\_matching/RESULT.md), and the value of Conjecture 4.36 of arXiv:2604.16188; no larger bound with an explicit k found in print (searched 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_words/k30_l7_lower}{211}{R\_cyc(NM\_60,K\_7) $\ge$ 211}%
+  {$\ge$ 210}%
+  {kl $=$ 210: elementary (residue colouring, ../cyclic\_ramsey\_nested\_matching/RESULT.md), and the value of Conjecture 4.36 of arXiv:2604.16188; no larger bound with an explicit k found in print (searched 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_words/k42_l8_lower}{337}{R\_cyc(NM\_84,K\_8) $\ge$ 337}%
+  {$\ge$ 336}%
+  {kl $=$ 336: elementary (residue colouring, ../cyclic\_ramsey\_nested\_matching/RESULT.md), and the value of Conjecture 4.36 of arXiv:2604.16188; no larger bound with an explicit k found in print (searched 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_words/k31_l9_lower}{281}{R\_cyc(NM\_62,K\_9) $\ge$ 281}%
+  {$\ge$ 279}%
+  {kl $=$ 279: elementary (residue colouring, ../cyclic\_ramsey\_nested\_matching/RESULT.md; for odd k also the colouring of arXiv:2611.08375, Proposition 3.2, on kl - 1 points), and the value of Conjecture 4.36 of arXiv:2604.16188; no larger bound with an explicit k found in print (searched 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_words/k35_l9_lower}{321}{R\_cyc(NM\_70,K\_9) $\ge$ 321}%
+  {$\ge$ 315}%
+  {kl $=$ 315: elementary (residue colouring, ../cyclic\_ramsey\_nested\_matching/RESULT.md; for odd k also the colouring of arXiv:2611.08375, Proposition 3.2, on kl - 1 points), and the value of Conjecture 4.36 of arXiv:2604.16188; no larger bound with an explicit k found in print (searched 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_words/k40_l11_lower}{451}{R\_cyc(NM\_80,K\_11) $\ge$ 451}%
+  {$\ge$ 440}%
+  {kl $=$ 440: elementary (residue colouring, ../cyclic\_ramsey\_nested\_matching/RESULT.md), and the value of Conjecture 4.36 of arXiv:2604.16188; no larger bound with an explicit k found in print (searched 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_ramsey_nested_words/theorem_1}{}{R\_cyc(NM\_\{2(l+8)\},K\_l) $\ge$ l\textasciicircum{}2+9l-9 for every l $\ge$ 10}%
+  {no bound with an explicit k found in print (searched 2026-12-24). With k $=$ l + 8 the statement exceeds kl by l - 9. PROOF.md proves it for l $\ge$ 5, but for l $\le$ 9 it is no better than the elementary bound kl. For each fixed l, arXiv:2611.08375, Theorem 4.1, gives (l-1+sqrt(l-1)+o(1))k for arbitrarily large k that are not named}%
+  {no bound with an explicit k found in print (searched 2026-12-24). With k $=$ l + 8 the statement exceeds kl by l - 9. PROOF.md proves it for l $\ge$ 5, but for l $\le$ 9 it is no better than the elementary bound kl. For each fixed l, arXiv:2611.08375, Theorem 4.1, gives (l-1+sqrt(l-1)+o(1))k for arbitrarily large k that are not named}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@cyclic_ramsey_nested_words}{%
+  R\_cyc(NM\_36,K\_10) $\ge$ 181 & $\ge$ 180 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_60,K\_7) $\ge$ 211 & $\ge$ 210 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_84,K\_8) $\ge$ 337 & $\ge$ 336 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_62,K\_9) $\ge$ 281 & $\ge$ 279 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_70,K\_9) $\ge$ 321 & $\ge$ 315 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_80,K\_11) $\ge$ 451 & $\ge$ 440 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\_cyc(NM\_\{2(l+8)\},K\_l) $\ge$ l\textasciicircum{}2+9l-9 for every l $\ge$ 10 & no bound with an explicit k found in print (searched 2026-12-24). With k $=$ l + 8 the statement exceeds kl by l - 9. PROOF.md proves it for l $\ge$ 5, but for l $\le$ 9 it is no better than the elementary bound kl. For each fixed l, arXiv:2611.08375, Theorem 4.1, gives (l-1+sqrt(l-1)+o(1))k for arbitrarily large k that are not named & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{fermat_digit_sum_prime/no_prime_to_30}{30}{A108301: the decimal digit sum a(n) of 2\textasciicircum{}(2\textasciicircum{}n)+1 is not prime for any n from 12 up to 30}%
   {$\ge$ 33}%
   {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19); its a(28..33) are the cross-checked terms}%
@@ -1722,6 +1965,232 @@
 \@namedef{claim@rows@qary_covering_codes}{%
   K\_7(7,3) $\le$ 343 & $\le$ 343 & re-checked by \texttt{verify.py} in CI on every pull request \\
   K\_7(8,5) $\le$ 49 & $\le$ 49 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{quadratic_vdw_four_colour/w_1_1}{97}{W(1 x\textasciicircum{}2 + 1 x; 4) $=$ 97}%
+  {$=$ 97}%
+  {Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_2_1}{49}{W(2 x\textasciicircum{}2 + 1 x; 4) $=$ 49}%
+  {$=$ 49}%
+  {Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_3_1}{33}{W(3 x\textasciicircum{}2 + 1 x; 4) $=$ 33}%
+  {$=$ 33}%
+  {Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_2_7}{25}{W(2 x\textasciicircum{}2 + 7 x; 4) $=$ 25}%
+  {$=$ 25}%
+  {Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_1_7}{49}{W(1 x\textasciicircum{}2 + 7 x; 4) $=$ 49}%
+  {$=$ 49}%
+  {Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_2_9}{29}{W(2 x\textasciicircum{}2 + 9 x; 4) $=$ 29}%
+  {$=$ 29}%
+  {Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_1_9}{57}{W(1 x\textasciicircum{}2 + 9 x; 4) $=$ 57}%
+  {$=$ 57}%
+  {Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_3_7}{41}{W(3 x\textasciicircum{}2 + 7 x; 4) $=$ 41}%
+  {$=$ 41}%
+  {Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_3_11}{17}{W(3 x\textasciicircum{}2 + 11 x; 4) $=$ 17}%
+  {$=$ 17}%
+  {Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_1_2}{82}{W(1 x\textasciicircum{}2 + 2 x; 4) $=$ 82}%
+  {$=$ 82}%
+  {O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_1_3}{81}{W(1 x\textasciicircum{}2 + 3 x; 4) $=$ 81}%
+  {$=$ 81}%
+  {O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_1_4}{75}{W(1 x\textasciicircum{}2 + 4 x; 4) $=$ 75}%
+  {$=$ 75}%
+  {O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_1_5}{89}{W(1 x\textasciicircum{}2 + 5 x; 4) $=$ 89}%
+  {$=$ 89}%
+  {O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_1_6}{73}{W(1 x\textasciicircum{}2 + 6 x; 4) $=$ 73}%
+  {$=$ 73}%
+  {O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_1_8}{53}{W(1 x\textasciicircum{}2 + 8 x; 4) $=$ 53}%
+  {$=$ 53}%
+  {O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_1_0}{58}{W(1 x\textasciicircum{}2 + 0 x; 4) $=$ 58}%
+  {$=$ 58}%
+  {Canakci et al., arXiv:2312.01159 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_2_3}{41}{W(2 x\textasciicircum{}2 + 3 x; 4) $=$ 41}%
+  {$=$ 41}%
+  {not printed in this form; W(1 x\textasciicircum{}2 + 3 x; 4) $=$ 81 in O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2, and W(x\textasciicircum{}2 + fx; r) $=$ 2 W(2x\textasciicircum{}2 + fx; r) - 1 for odd f, arXiv:2611.14913, Proposition 2.9}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_3_2}{63}{W(3 x\textasciicircum{}2 + 2 x; 4) $=$ 63}%
+  {$\le$ 203}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_4_1}{118}{W(4 x\textasciicircum{}2 + 1 x; 4) $=$ 118}%
+  {$\le$ 257}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_5_1}{93}{W(5 x\textasciicircum{}2 + 1 x; 4) $=$ 93}%
+  {$\le$ 319}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_2_5}{45}{W(2 x\textasciicircum{}2 + 5 x; 4) $=$ 45}%
+  {$=$ 45}%
+  {not printed in this form; W(1 x\textasciicircum{}2 + 5 x; 4) $=$ 89 in O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2, and W(x\textasciicircum{}2 + fx; r) $=$ 2 W(2x\textasciicircum{}2 + fx; r) - 1 for odd f, arXiv:2611.14913, Proposition 2.9}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_3_4}{75}{W(3 x\textasciicircum{}2 + 4 x; 4) $=$ 75}%
+  {$\le$ 221}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_4_3}{81}{W(4 x\textasciicircum{}2 + 3 x; 4) $=$ 81}%
+  {$\le$ 273}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_5_2}{146}{W(5 x\textasciicircum{}2 + 2 x; 4) $=$ 146}%
+  {$\le$ 327}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_3_5}{79}{W(3 x\textasciicircum{}2 + 5 x; 4) $=$ 79}%
+  {$\le$ 231}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_5_3}{145}{W(5 x\textasciicircum{}2 + 3 x; 4) $=$ 145}%
+  {$\le$ 335}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_7_1}{131}{W(7 x\textasciicircum{}2 + 1 x; 4) $=$ 131}%
+  {$\le$ 411}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the near-axis theorem, e $\ge$ 6f; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_4_5}{113}{W(4 x\textasciicircum{}2 + 5 x; 4) $=$ 113}%
+  {$\le$ 291}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_7_3}{203}{W(7 x\textasciicircum{}2 + 3 x; 4) $=$ 203}%
+  {$\le$ 459}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_9_1}{229}{W(9 x\textasciicircum{}2 + 1 x; 4) $=$ 229}%
+  {$\le$ 525}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the near-axis theorem, e $\ge$ 6f; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_1_10}{53}{W(1 x\textasciicircum{}2 + 10 x; 4) $=$ 53}%
+  {$\le$ 161}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_3_8}{35}{W(3 x\textasciicircum{}2 + 8 x; 4) $=$ 35}%
+  {$\le$ 261}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_4_7}{97}{W(4 x\textasciicircum{}2 + 7 x; 4) $=$ 97}%
+  {$\le$ 311}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_1_11}{45}{W(1 x\textasciicircum{}2 + 11 x; 4) $=$ 45}%
+  {$\le$ 171}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24); the same result as W(2 x\textasciicircum{}2 + 11 x; 4) $=$ 23, by Proposition 2.9 of arXiv:2611.14913}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_5_7}{175}{W(5 x\textasciicircum{}2 + 7 x; 4) $=$ 175}%
+  {$\le$ 371}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_7_5}{297}{W(7 x\textasciicircum{}2 + 5 x; 4) $=$ 297}%
+  {$\le$ 475}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_1_12}{55}{W(1 x\textasciicircum{}2 + 12 x; 4) $=$ 55}%
+  {$\le$ 181}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_2_11}{23}{W(2 x\textasciicircum{}2 + 11 x; 4) $=$ 23}%
+  {$\le$ 231}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24); the same result as W(1 x\textasciicircum{}2 + 11 x; 4) $=$ 45, by Proposition 2.9 of arXiv:2611.14913}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_3_10}{81}{W(3 x\textasciicircum{}2 + 10 x; 4) $=$ 81}%
+  {$\le$ 281}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_4_9}{76}{W(4 x\textasciicircum{}2 + 9 x; 4) $=$ 76}%
+  {$\le$ 331}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_1_13}{65}{W(1 x\textasciicircum{}2 + 13 x; 4) $=$ 65}%
+  {$\le$ 191}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_5_9}{73}{W(5 x\textasciicircum{}2 + 9 x; 4) $=$ 73}%
+  {$\le$ 391}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24); the value is within reach of the methods of Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913 (RESULT.md)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_5_4}{150}{W(5 x\textasciicircum{}2 + 4 x; 4) $=$ 150}%
+  {$\le$ 343}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_5_6}{169}{W(5 x\textasciicircum{}2 + 6 x; 4) $=$ 169}%
+  {$\le$ 361}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{quadratic_vdw_four_colour/w_5_8}{115}{W(5 x\textasciicircum{}2 + 8 x; 4) $=$ 115}%
+  {$\le$ 381}%
+  {general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@quadratic_vdw_four_colour}{%
+  W(1 x\textasciicircum{}2 + 1 x; 4) $=$ 97 & $=$ 97 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(2 x\textasciicircum{}2 + 1 x; 4) $=$ 49 & $=$ 49 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(3 x\textasciicircum{}2 + 1 x; 4) $=$ 33 & $=$ 33 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(2 x\textasciicircum{}2 + 7 x; 4) $=$ 25 & $=$ 25 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(1 x\textasciicircum{}2 + 7 x; 4) $=$ 49 & $=$ 49 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(2 x\textasciicircum{}2 + 9 x; 4) $=$ 29 & $=$ 29 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(1 x\textasciicircum{}2 + 9 x; 4) $=$ 57 & $=$ 57 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(3 x\textasciicircum{}2 + 7 x; 4) $=$ 41 & $=$ 41 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(3 x\textasciicircum{}2 + 11 x; 4) $=$ 17 & $=$ 17 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(1 x\textasciicircum{}2 + 2 x; 4) $=$ 82 & $=$ 82 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(1 x\textasciicircum{}2 + 3 x; 4) $=$ 81 & $=$ 81 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(1 x\textasciicircum{}2 + 4 x; 4) $=$ 75 & $=$ 75 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(1 x\textasciicircum{}2 + 5 x; 4) $=$ 89 & $=$ 89 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(1 x\textasciicircum{}2 + 6 x; 4) $=$ 73 & $=$ 73 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(1 x\textasciicircum{}2 + 8 x; 4) $=$ 53 & $=$ 53 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(1 x\textasciicircum{}2 + 0 x; 4) $=$ 58 & $=$ 58 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(2 x\textasciicircum{}2 + 3 x; 4) $=$ 41 & $=$ 41 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(3 x\textasciicircum{}2 + 2 x; 4) $=$ 63 & $\le$ 203 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(4 x\textasciicircum{}2 + 1 x; 4) $=$ 118 & $\le$ 257 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(5 x\textasciicircum{}2 + 1 x; 4) $=$ 93 & $\le$ 319 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(2 x\textasciicircum{}2 + 5 x; 4) $=$ 45 & $=$ 45 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(3 x\textasciicircum{}2 + 4 x; 4) $=$ 75 & $\le$ 221 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(4 x\textasciicircum{}2 + 3 x; 4) $=$ 81 & $\le$ 273 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(5 x\textasciicircum{}2 + 2 x; 4) $=$ 146 & $\le$ 327 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(3 x\textasciicircum{}2 + 5 x; 4) $=$ 79 & $\le$ 231 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(5 x\textasciicircum{}2 + 3 x; 4) $=$ 145 & $\le$ 335 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(7 x\textasciicircum{}2 + 1 x; 4) $=$ 131 & $\le$ 411 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(4 x\textasciicircum{}2 + 5 x; 4) $=$ 113 & $\le$ 291 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(7 x\textasciicircum{}2 + 3 x; 4) $=$ 203 & $\le$ 459 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(9 x\textasciicircum{}2 + 1 x; 4) $=$ 229 & $\le$ 525 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(1 x\textasciicircum{}2 + 10 x; 4) $=$ 53 & $\le$ 161 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(3 x\textasciicircum{}2 + 8 x; 4) $=$ 35 & $\le$ 261 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(4 x\textasciicircum{}2 + 7 x; 4) $=$ 97 & $\le$ 311 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(1 x\textasciicircum{}2 + 11 x; 4) $=$ 45 & $\le$ 171 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(5 x\textasciicircum{}2 + 7 x; 4) $=$ 175 & $\le$ 371 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(7 x\textasciicircum{}2 + 5 x; 4) $=$ 297 & $\le$ 475 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(1 x\textasciicircum{}2 + 12 x; 4) $=$ 55 & $\le$ 181 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(2 x\textasciicircum{}2 + 11 x; 4) $=$ 23 & $\le$ 231 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(3 x\textasciicircum{}2 + 10 x; 4) $=$ 81 & $\le$ 281 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(4 x\textasciicircum{}2 + 9 x; 4) $=$ 76 & $\le$ 331 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(1 x\textasciicircum{}2 + 13 x; 4) $=$ 65 & $\le$ 191 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(5 x\textasciicircum{}2 + 9 x; 4) $=$ 73 & $\le$ 391 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(5 x\textasciicircum{}2 + 4 x; 4) $=$ 150 & $\le$ 343 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(5 x\textasciicircum{}2 + 6 x; 4) $=$ 169 & $\le$ 361 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  W(5 x\textasciicircum{}2 + 8 x; 4) $=$ 115 & $\le$ 381 & re-checked by \texttt{verify.py} in CI on every pull request \\}
 \claim@def{rado_three_colour_ax_ay_bz/b26_lower}{87750}{R3(15,26) $\ge$ 87750}%
   {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
   {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
@@ -1964,6 +2433,12 @@
   R3(17) $=$ 5594 & $=$ 5594 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\
   R3(18) $=$ 6571 & $=$ 6571 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\
   R3(19) $=$ 7658 & $=$ 7658 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\}
+\claim@def{ramsey_c4c4k4k4/r_c4c4k4k4_lower}{97}{R(C4, C4, K4, K4) $\ge$ 97}%
+  {$\ge$ 88}%
+  {L. Boza, Multicolor Ramsey Numbers Involving C4, Zenodo preprint doi:10.5281/zenodo.23961944 v1.0 (4 Nov 2026), Theorem 6.1, unrefereed (full text opened 2026-12-24; its K\_87 rebuilt and checked)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@ramsey_c4c4k4k4}{%
+  R(C4, C4, K4, K4) $\ge$ 97 & $\ge$ 88 & re-checked by \texttt{verify.py} in CI on every pull request \\}
 \claim@def{regular_induced_six_lower/n6_lower}{28}{N\_6 $\ge$ 28}%
   {$\ge$ 28}%
   {Dyson and McKay, arXiv:2604.08215v1, Theorem 1.2 (opened 2026-12-21)}%

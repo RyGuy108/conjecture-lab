@@ -8,14 +8,55 @@ import itertools
 import json
 import math
 import random
+from pathlib import Path
 
 import pytest
 
-from problems.quadratic_vdw_four_colour import search, verify
+from conjecture_lab import claims
+from problems.quadratic_vdw_four_colour import make_claims, search, verify
 
 
-def test_verify_accepts_recorded_result() -> None:
+def recorded(name: str) -> dict[tuple[int, int], int]:
+    entries = json.loads(verify.RECORDED.with_name(name).read_text())["entries"]
+    return {(x["e"], x["f"]): x["W"] for x in entries}
+
+
+def test_verify_accepts_recorded_result(capsys: pytest.CaptureFixture[str]) -> None:
+    """It also prints the statement of each claim on this record, and no other claim."""
     assert verify.main([]) == 0
+    printed = {x for x in capsys.readouterr().out.splitlines() if x.startswith("CLAIM: ")}
+    listed = claims.parse(verify.RECORDED.with_name("claims.toml"))
+    assert printed == {f"CLAIM: {c.in_words()}" for c in listed if c.record == "result.json"}
+
+
+def test_claims_file_is_what_make_claims_writes() -> None:
+    assert verify.RECORDED.with_name("claims.toml").read_text() == make_claims.claims_toml()
+    assert not set(recorded("result.json")) & set(recorded("result_slow.json"))
+
+
+@pytest.mark.parametrize("step", [1, -1])
+def test_a_wrong_value_is_refused_before_any_search(
+    step: int, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The colouring no longer has length W - 1, so no search may start."""
+    monkeypatch.setattr(verify, "colourable", lambda *_: pytest.fail("searched"))
+    record = json.loads(verify.RECORDED.read_text())
+    record["entries"][-1]["W"] += step
+    (tmp_path / "wrong.json").write_text(json.dumps(record))
+    assert verify.main([str(tmp_path / "wrong.json")]) == 1
+
+
+def test_proposition_2_9() -> None:
+    """W(x^2 + fx; 4) = 2 W(2x^2 + fx; 4) - 1 for odd f (arXiv:2611.14913), wherever both stand."""
+    w = recorded("result.json")
+    pairs = [f for e, f in w if e == 1 and f % 2 and (2, f) in w]
+    assert pairs == [1, 7, 9, 3, 5, 11]
+    assert all(w[1, f] == 2 * w[2, f] - 1 for f in pairs)
+
+
+def test_values_respect_the_published_general_bound() -> None:
+    w = recorded("result.json") | recorded("result_slow.json")
+    assert all(v <= make_claims.general_bound(e, f)[0] for (e, f), v in w.items() if f)
 
 
 def test_recorded_result_is_what_the_search_finds() -> None:
@@ -25,8 +66,7 @@ def test_recorded_result_is_what_the_search_finds() -> None:
 def test_definition_reproduces_table_1() -> None:
     table_1 = {(1, 1): 97, (2, 1): 49, (3, 1): 33, (2, 7): 25, (1, 7): 49, (2, 9): 29,
                (1, 9): 57, (3, 7): 41, (3, 11): 17}
-    recorded = {(x["e"], x["f"]): x["W"] for x in json.loads(verify.RECORDED.read_text())["entries"]}
-    assert all(recorded[k] == v for k, v in table_1.items())
+    assert all(recorded("result.json")[k] == v for k, v in table_1.items())
 
 
 @pytest.mark.parametrize("seed", range(30))
@@ -81,8 +121,8 @@ def test_scaling(e: int, f: int, k: int) -> None:
     assert search.find_w(k * e, k * f)[0] == k * (base - 1) + 1
 
 
-def test_sweep_pairs_are_coprime_and_new() -> None:
-    table_1 = {(1, 1), (2, 1), (3, 1), (2, 7), (1, 7), (2, 9), (1, 9), (3, 7), (3, 11)}
-    new = [(e, f) for e, f, src in search.POLYNOMIALS if src == search.NEW_EF]
-    assert new and all(math.gcd(e, f) == 1 and f >= 1 and e + f <= 14 for e, f in new)
-    assert not set(new) & table_1
+def test_sweep_pairs_are_coprime_and_not_in_table_1() -> None:
+    table_1 = {(e, f) for e, f, src in search.POLYNOMIALS if src == search.TABLE_1}
+    sweep = {(e, f) for e, f, src in search.POLYNOMIALS if src in (search.SWEEP, search.HALF)}
+    assert len(sweep) == 26 and len(table_1) == 9 and not sweep & table_1
+    assert all(math.gcd(e, f) == 1 and f >= 1 and e + f <= 14 for e, f in sweep)

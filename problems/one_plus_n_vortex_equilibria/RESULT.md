@@ -8,7 +8,7 @@ Two results of different strength.
 
 1. **Exact check, in CI, N = 3 to 100.** The limit potential V of Barry, Hall and Wayne (arXiv:1012.1002) has exactly three critical points up to rotation and relabelling, each
    nondegenerate. The Hessian indices are 2 (regular N-gon), 0 (class A) and 1 (class B). The source proves N = 3 and reports numerical searches for N <= 100.
-2. **Written proof, unreviewed, every N >= 3** (PROOF.md). The same for every N, and for V_kappa with every kappa > (N-1)/N (Theorem 1'). Two critical points for the log gas on the circle in a cosine field (Proposition 3). Exactly
+2. **Written proof, every N >= 3, no review by a person or another model** (PROOF.md). The same for every N, and for V_kappa with every kappa > (N-1)/N (Theorem 1'). Two critical points for the log gas on the circle in a cosine field (Proposition 3). Exactly
    three relative equilibria of the true (N+1)-vortex problem for small eps != 0 whose weak vortices have mutual distances >= m in the scaling with angular velocity 1 or -1,
    counted up to rotation, translation, scaling and relabelling (Corollary 2).
 
@@ -60,7 +60,9 @@ Python 3.13.18, sympy 1.14.0, mpmath 1.3.0, numpy 2.5.5, one core, 2026-12-24.
 
 ## Review
 
-None yet. What a reviewer should look at first: Lemma 5 (the chain, all four parity and sector cases), section 8 (the odd part, which uses (5.1)), and the reduction in section 9. The three textbook theorems cited were quoted from memory.
+No review by a person or another model yet. A second agent of the same model read PROOF.md and verify.py on 2026-12-24 with its own check code (complex
+zeros of the full determinant for N = 3 to 100 in ball arithmetic; the full problem for N = 3 to 6 at small eps): no wrong step; its wording repairs are in.
+What a reviewer should look at first: Lemma 5 (the chain, all four parity and sector cases), section 8 (the odd part, which uses (5.1)), and the reduction in section 9. The three textbook theorems cited were quoted from memory.
 
 ## Dead ends
 

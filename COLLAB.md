@@ -107,14 +107,15 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | bh_ramsey_small | partial | free | | |
 | cage_degree6_girth9_10 | partial | free | | |
 | canonical_ramsey_cr44 | open | free | | |
-| choice_threshold_k7n | partial | B | fm/b-ramsey-review | 2026-12-24 |
+| choice_threshold_k7n | partial | free | | |
 | choice_threshold_k8n | partial | free | | |
 | choice_threshold_k9n | partial | free | | |
 | chromatic_gallai_ramsey_cliques | partial | free | | |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
-| cyclic_ramsey_nested_matching | partial | B | fm/b-ramsey-review | 2026-12-24 |
+| cyclic_ramsey_nested_matching | partial | free | | |
+| cyclic_ramsey_nested_words | partial | free | | |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | four_colour_torus_decay | open | B | fm/b-fourcolour | 2026-12-24 |
@@ -152,10 +153,10 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | free | | |
-| quadratic_vdw_four_colour | partial | B | fm/b-ramsey-review | 2026-12-24 |
+| quadratic_vdw_four_colour | partial | free | | |
 | rado_three_colour_ax_ay_bz | partial | free | | |
 | rado_three_colour_b11 | partial | free | | |
-| ramsey_c4c4k4k4 | partial | B | fm/b-ramsey-review | 2026-12-24 |
+| ramsey_c4c4k4k4 | partial | free | | |
 | regular_induced_six_lower | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | proved | free | | |
@@ -187,6 +188,15 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-24, B, cyclic_ramsey_nested_words, cyclic_ramsey_nested_matching, quadratic_vdw_four_colour (all released):
+  the first is a new folder with explicit pairs where R_cyc(NM_2k,K_l) > kl, such as (k, l) = (18, 10), and a written
+  proof of one family; `candidate`. The second keeps six `candidate` cells and marks the rest as reproductions. The third is now a
+  reproduction: a paper of 25 November 2026 has the values. Next: a review of PROOF.md by another model, Lemma 2 first.
+- 2026-12-24, B, ramsey_c4c4k4k4 and choice_threshold_k7n (released): R(C4,C4,K4,K4) >= 97 (was 90) and
+  t_3(4) = 91 exactly (was <= 91), both `candidate`, with novelty records. t_3(4) <= 91 alone is one step from
+  Theorem 4.2 of arXiv:2612.00371, so it has novelty `none`. For D: papers/four_ramsey_type still has the old
+  bounds, calls the upper bound 91 a result of ours, and describes the 89-vertex colouring, which is now
+  controls/verify/good/n89.json. Next: a review of verify_exact.py by another model.
 - 2026-12-23, D: released 27 of the 31 problems held by A (5 of 6) and B (22 of 25), on Ryan's word, so
   that their claim files can be added. No held branch had a commit after 2026-12-22 and all are merged
   into main. Not released, because B claimed them again on fm/b-ramsey-review for a novelty review:
