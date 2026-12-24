@@ -49,6 +49,8 @@ There is no Lean statement.
   For knight boards with m, n ≥ 7, R ≥ 4 also follows in one step: they contain the cube Q_4 as an induced subgraph (PROOF.md, Remark in Section 5), and Q_4 has no 3-uniform word (A. V. Pyatkin, A. I. Safarova,
   Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1; read for problems/representation_number_cube5). The source does not mention this.
   The other values for 4 ≤ m ≤ n, the bound for knight boards with m = 4, 5, 6 and the 4-uniform words were not found in the places listed.
+- **Prior art found on 2026-12-24 by GitHub search:** github.com/SaiCateDoan/rook-three-rows and rook-four-rows (29 Nov 2026, Lean) prove the formula for m = 3 and for m = 4 with every n;
+  github.com/yLP67/rook-graph-representation (19 Dec 2026) proves m = 3 again. Nothing was found for m >= 5, for all m at once, or for knight graphs. Zenodo's own search, DataCite, Google Scholar and OEIS did not answer.
 - **Verdict:** open problems printed in September 2026. This problem adds a proof for all rook graphs, read by one other agent of the same model family but not by a person or another model, and lower bounds with LRAT proofs checked outside CI and matching words for the knight. No
   novelty claim is made: see the gaps above.
 
