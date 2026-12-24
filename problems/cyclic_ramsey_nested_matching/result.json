@@ -31,7 +31,7 @@
    "l": 4,
    "at_least": 20,
    "at_most": 20,
-   "note": "new exact value (arXiv:2604.16188 has >= 20)"
+   "note": "exact value (arXiv:2604.16188 has >= 20)"
   },
   {
    "kind": "K",
@@ -39,7 +39,7 @@
    "l": 3,
    "at_least": 21,
    "at_most": 21,
-   "note": "new exact value (arXiv:2604.16188 has >= 21)"
+   "note": "exact value (arXiv:2604.16188 has >= 21)"
   },
   {
    "kind": "K",
@@ -47,7 +47,7 @@
    "l": 6,
    "at_least": 24,
    "at_most": 24,
-   "note": "new exact value (arXiv:2604.16188 has >= 23)"
+   "note": "exact value (arXiv:2604.16188 has >= 23)"
   },
   {
    "kind": "K",
@@ -55,7 +55,7 @@
    "l": 8,
    "at_least": 24,
    "at_most": 24,
-   "note": "new exact value (arXiv:2604.16188 has >= 24)"
+   "note": "exact value (arXiv:2604.16188 has >= 24)"
   },
   {
    "kind": "MP",
@@ -63,7 +63,7 @@
    "l": 5,
    "at_least": 22,
    "at_most": 22,
-   "note": "new exact value (arXiv:2604.16188 has >= 22); lower bound is arXiv:2611.08375 Prop. 3.9's colouring"
+   "note": "exact value (arXiv:2604.16188 has >= 22); lower bound is arXiv:2611.08375 Prop. 3.9's colouring"
   },
   {
    "kind": "MP",
@@ -71,7 +71,7 @@
    "l": 4,
    "at_least": 23,
    "at_most": 23,
-   "note": "new exact value (arXiv:2604.16188 has >= 23); lower bound is arXiv:2611.08375 Prop. 3.9's colouring"
+   "note": "exact value (arXiv:2604.16188 has >= 23); lower bound is arXiv:2611.08375 Prop. 3.9's colouring"
   },
   {
    "kind": "K",
@@ -79,7 +79,7 @@
    "l": 3,
    "at_least": 24,
    "at_most": 24,
-   "note": "new exact value (arXiv:2604.16188 Table 28 has >= 23); upper bound by the dp encoding (search_dp.py), 2026-12-14"
+   "note": "exact value (arXiv:2604.16188 Table 28 has >= 23); upper bound by the dp encoding (search_dp.py), 2026-12-14"
   },
   {
    "kind": "K",
@@ -87,7 +87,7 @@
    "l": 4,
    "at_least": 24,
    "at_most": 24,
-   "note": "new exact value (arXiv:2604.16188 Table 28 has >= 23); upper bound by the dp encoding (search_dp.py), 2026-12-14"
+   "note": "exact value (arXiv:2604.16188 Table 28 has >= 23); upper bound by the dp encoding (search_dp.py), 2026-12-14"
   },
   {
    "kind": "K",
@@ -95,7 +95,7 @@
    "l": 7,
    "at_least": 28,
    "at_most": null,
-   "note": "new lower bound (arXiv:2604.16188 Table 28 has >= 26)"
+   "note": "lower bound (arXiv:2604.16188 Table 28 has >= 26)"
   },
   {
    "kind": "K",
@@ -103,7 +103,7 @@
    "l": 8,
    "at_least": 32,
    "at_most": null,
-   "note": "new lower bound (arXiv:2604.16188 Table 28 has >= 28)"
+   "note": "lower bound (arXiv:2604.16188 Table 28 has >= 28)"
   },
   {
    "kind": "K",
@@ -111,7 +111,7 @@
    "l": 4,
    "at_least": 32,
    "at_most": null,
-   "note": "new lower bound (arXiv:2604.16188 Table 28 has >= 27)"
+   "note": "lower bound (arXiv:2604.16188 Table 28 has >= 27)"
   },
   {
    "kind": "K",
@@ -119,7 +119,7 @@
    "l": 5,
    "at_least": 30,
    "at_most": null,
-   "note": "new lower bound (arXiv:2604.16188 Table 28 has >= 25)"
+   "note": "lower bound (arXiv:2604.16188 Table 28 has >= 25)"
   },
   {
    "kind": "K",
@@ -127,7 +127,7 @@
    "l": 3,
    "at_least": 27,
    "at_most": 27,
-   "note": "new exact value (arXiv:2604.16188 Table 28 stops at k = 8); lower bound from the residue construction, upper bound by the dp encoding (search_dp.py), 2026-12-14"
+   "note": "exact value (arXiv:2604.16188 Table 28 stops at k = 8); lower bound from the residue construction, upper bound by the dp encoding (search_dp.py), 2026-12-14"
   },
   {
    "kind": "K",
@@ -135,7 +135,7 @@
    "l": 5,
    "at_least": 25,
    "at_most": 25,
-   "note": "new exact value (arXiv:2604.16188 Table 28 has >= 24); lower bound from the residue construction, upper bound by the dp encoding with lex clauses, 2026-12-14"
+   "note": "exact value (arXiv:2604.16188 Table 28 has >= 24); lower bound from the residue construction, upper bound by the dp encoding with lex clauses, 2026-12-14"
   },
   {
    "kind": "K",
@@ -143,7 +143,7 @@
    "l": 3,
    "at_least": 30,
    "at_most": 30,
-   "note": "new exact value (outside arXiv:2604.16188 Table 28, which stops at k = 8); lower bound from the residue construction, upper bound by the dp encoding with lex clauses, 2026-12-14"
+   "note": "exact value (outside arXiv:2604.16188 Table 28, which stops at k = 8); lower bound from the residue construction, upper bound by the dp encoding with lex clauses, 2026-12-14"
   },
   {
    "kind": "K",
@@ -151,7 +151,7 @@
    "l": 4,
    "at_least": 28,
    "at_most": 28,
-   "note": "new exact value (arXiv:2604.16188 Table 28 has >= 25); lower bound from the residue construction, upper bound by the dp encoding with lex clauses, 2026-12-14"
+   "note": "exact value (arXiv:2604.16188 Table 28 has >= 25); lower bound from the residue construction, upper bound by the dp encoding with lex clauses, 2026-12-14"
   }
  ],
  "constructions": [
