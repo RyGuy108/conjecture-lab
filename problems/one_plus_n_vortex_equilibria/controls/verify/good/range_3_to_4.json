@@ -1,0 +1,3 @@
+{"problem":"one_plus_n_vortex_equilibria","n_min":3,"n_max":4,"scale_bits":40,"cases":[
+{"n":3,"classes":[{"class":"A","sector":-1,"a":2654455883763,"cos":[777472127993],"index":0},{"class":"B","sector":1,"a":455432628211,"cos":[777472127993],"index":1},{"class":"polygon","sector":1,"a":0,"cos":[549755813888],"index":2}],"not_on_circle":[]},
+{"n":4,"classes":[{"class":"A","sector":1,"a":3375416334827,"cos":[1052394062297,635314105116],"index":0},{"class":"B","sector":-1,"a":1099511627776,"cos":[549755813888],"index":1},{"class":"polygon","sector":1,"a":0,"cos":[777472127993,-777472127994],"index":2}],"not_on_circle":[]}]}

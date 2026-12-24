@@ -132,7 +132,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | free | | |
 | icosahedral_spherical_designs_odd | partial | free | | |
-| icosahedron_spin_jump | partial | B | fm/b-mathphys-r7 | 2026-12-24 |
+| icosahedron_spin_jump | partial | B | fm/b-icosahedron | 2026-12-24 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
@@ -142,7 +142,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
-| one_plus_n_vortex_equilibria | open | B | fm/b-mathphys-r7 | 2026-12-24 |
+| one_plus_n_vortex_equilibria | partial | B | fm/b-vortex | 2026-12-24 |
 | ordered_ramsey_alt_paths | partial | free | | |
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
