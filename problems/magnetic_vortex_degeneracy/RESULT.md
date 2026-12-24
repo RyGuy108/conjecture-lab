@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**A written proof (PROOF.md, no second reader yet) that both questions of arXiv:2612.07059 have the answer no.** For every n >= 3 the standard magnetic
+**A written proof (PROOF.md, read once by a second agent of the same model, by no person and no other model) that both questions of arXiv:2612.07059 have the answer no.** For every n >= 3 the standard magnetic
 n-vortex has index at least 2n for every lambda >= 900, and it is degenerate at some lambda in (1, 900), with two extra kernel dimensions in angular
 mode n + 1. Near lambda = 1, on the side lambda > 1, the index is exactly 2(n - 1) and the vortex is nondegenerate. For large n and lambda >= M n^2 the index is at least
 (1/2 - delta) n^2. The full statements with all hypotheses are in STATEMENT.md. Status `partial`: there is no frozen statement and no review.
@@ -42,7 +42,8 @@ s <= 30 is 0.85 for n = 3. The inequalities of Lemma 2 hold up to 8e-5 for r <= 
 
 ## Dependence on unrefereed work
 
-None. The scouting notes used K. Murakami's preprint arXiv:2611.11360 (uniqueness for every lambda, analytic dependence) for parts (b) and (c) of Theorem 1 and for the
+None logically: every step is proved in PROOF.md. The proofs of Lemma 1(a), (b), Lemma 3 and Step 2 of Lemma 4 follow Murakami's preprint, which is credited there.
+The scouting notes used K. Murakami's preprint arXiv:2611.11360 (uniqueness for every lambda, analytic dependence) for parts (b) and (c) of Theorem 1 and for the
 second half of Theorem 2. PROOF.md replaces it by Lemmas 3 and 4: uniqueness at lambda = 1 by the maximum principle, a positive radial Hessian, and compactness of
 the solution set with constants uniform in lambda >= 1. The one cited fact about vortices is existence at lambda = 1 (Plohr, Berger-Chen, Taubes; read as Theorem 2 of Gustafson and Sigal).
 
@@ -56,7 +57,8 @@ the solution set with constants uniform in lambda >= 1. The one cited fact about
 
 ## Review
 
-none yet
+No review by a person or another model yet. A second agent of the same model read PROOF.md and verify.py line by line on 2026-12-24 with its own symbolic and numerical checks: no wrong step.
+Its repairs concerned credits and are in (PROOF.md, "What is known, and from whom").
 
 **Not run here.** `tests/test_proofs.py` and `tests/test_negative.py` (SAT proof tooling, unrelated to this problem) fail on this machine because `zstd` and
 `cake_lpr` are not installed; test_proofs.py fails the same way without these changes. No Lean build was run, since no Lean file changed.
