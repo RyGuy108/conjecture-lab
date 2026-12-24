@@ -206,6 +206,10 @@ status = "partial"
 claim = "For n <= 10000 (i, j = 1..n): det[i+j square] = 0 exactly for n in {1,2,4,6,7,11,14,15,21} and det[i+j cube] = 0 exactly for 126 n, the largest 176 (exact integer kernel vectors); every other n has det != 0 (nonzero modulo 2^31-1). Checked by verify.py (Berlekamp-Massey with a Hankel lemma proved in RESULT.md) and, in review, off-CI by plain elimination with no lemma (docs/review-d/hankel_square_cube_det_check.c). Squares: reproduces the zeros of the OEIS b-file (n <= 400) and extends the checked range. Cubes: OEIS has no data; a comment in GitHub lefttosolve2/open-math-agents (2026-11-28) reports exact computations that would give det != 0 for 176 < n <= 350000, with no program or data public, so a larger range is asserted there; the one here has a public check that can be re-run. Sun's conjectures (n > 21, n > 176) stay open; C evidence only (unverified) to n <= 200000. Reviewed by account D on 2026-12-23 (RESULT.md): holds with these corrections."
 verify = ["verify.py"]
 
+[problems.hex_strip_locating]
+title = "Locating-dominating density of hexagonal strips"
+status = "open"
+
 [problems.hypercube_decycling]
 title = "Decycling number of the hypercube Q_n for n = 9..13"
 status = "partial"
