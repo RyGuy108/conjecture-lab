@@ -176,7 +176,7 @@ cell [b,c] of [0,1] the right side is at least its value at b and the left side 
 script cuts U into dyadic cells that cover it without a gap and on each of them checks, in integers, that the
 value of the right side at b is at least that of the left side at c. QED
 
-(The binding case for q = 4 is w = 0, where the two defects are 0.176490 and 0.103933. That they decrease in w
+(The binding case for q = 4 is w = 0, where the two bounds are 0.176490 and 0.103933. That they decrease in w
 is seen in the numbers and used nowhere. No limit w -> 0 or w -> 1 is taken: the closed cells contain both end
 points.)
 
@@ -304,8 +304,9 @@ As s_1 + s_2 >= n - 2r >= n/2 we may assume s_2 >= n/4. By Lemma 9 S_m(k) <= exp
 
     tr(A^ t^(s_1) B^ t^(s_2)) = alpha beta + <v,A^ R^(s_1) B^ v> + <v,B^ R^(s_2) A^ v> + tr(A^ R^(s_1) B^ R^(s_2)) = alpha beta + e_1,
 
-|e_1| <= 2 rho^d + rho^d S_m(s_2) <= 3 exp(-2ad). In the same way tr(A^ t^(n-b+1)) = alpha + e_2, tr(B^ t^(n-b'+1)) = beta + e_3, tr t^n = 1 + e_0, where |e_0|, |e_2|, |e_3| <=
-exp(-3an/4) <= exp(-ad) and < 10^-10, as n - r >= 3n/4 >= d. Hence
+|e_1| <= 2 rho^d + rho^d S_m(s_2) <= 3 exp(-2ad). In the same way tr(A^ t^(n-b+1)) = alpha + e_2, tr(B^
+t^(n-b'+1)) = beta + e_3, tr t^n = 1 + e_0, where |e_0|, |e_2|, |e_3| <= exp(-3an/4) <= exp(-ad) and < 10^-10,
+as n - r >= 3n/4 >= d. Hence
 
     |Cov| = |(alpha beta + e_1)(1 + e_0) - (alpha + e_2)(beta + e_3)|/(1 + e_0)^2 <= 4(2|e_1| + |e_0| + |e_2| + 2|e_3|) <= 40 exp(-ad).
 
@@ -413,9 +414,13 @@ pair on it.** An edge on the outer boundary of the box is in one cell; we give i
 well. This only increases the sum; call the new sum W'. So now in every cell an edge on the boundary of the
 cell has the weight w^(1/2) for an equal pair, any other edge w. Only w^(1/2) >= 0 is used.
 
-*Rows.* Let G be the matrix, indexed by the q^(L+1) colourings of a row, whose entry G(s,s') is the sum over the strip of rows 0, ..., N' with row 0 = s and row N' = s' of the product of all cell weights and exp(t phi) for the K cells of the strip. Then W' = <1, G^K 1> <= q^(L+1)
-|G|^K, and |G|^K = |G G^T|^(K/2) <= tr (G G^T)^(K/2). G^T belongs to the strip that is reflected in the row direction. In the product G G^T G ... the two half weights of an edge on a shared row multiply to w. So tr (G G^T)^(K/2) is a sum of the same kind over Z_L x [0,L],
-periodic in the row index, in which the cells with odd i are reflected before phi is taken; edges on the first and the last column still have weight w^(1/2).
+*Rows.* Let G be the matrix, indexed by the q^(L+1) colourings of a row, whose entry G(s,s') is the sum over
+the strip of rows 0, ..., N' with row 0 = s and row N' = s' of the product of all cell weights and exp(t phi)
+for the K cells of the strip. Then W' = <1, G^K 1> <= q^(L+1) |G|^K, and |G|^K = |G G^T|^(K/2) <= tr (G
+G^T)^(K/2). G^T belongs to the strip that is reflected in the row direction. In the product G G^T G ... the
+two half weights of an edge on a shared row multiply to w. So tr (G G^T)^(K/2) is a sum of the same kind over
+Z_L x [0,L], periodic in the row index, in which the cells with odd i are reflected before phi is taken; edges
+on the first and the last column still have weight w^(1/2).
 
 *Columns.* Read this sum by columns, which are colourings of C_L. All K column strips carry the same weights,
 so it is <1, H^K 1> with H the matrix of one column strip, in which the edges on the two outer columns have

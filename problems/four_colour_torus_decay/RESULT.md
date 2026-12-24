@@ -94,7 +94,7 @@ again with all its coefficients when that is cheap. For the others it compares t
 | `potts_q4_upper.json.gz` | [3/32, 1] | N = 6 | everything: C_2 to C_6, C_12 x P_3, C_12 x P_5 | nothing |
 | `potts_q3_upper.json.gz` | [19/64, 1] | N = 6 | everything: C_2 to C_6, C_12 x P_3, C_12 x P_5 | nothing |
 | `potts_q4.json.gz` | [0, 1] | N = 8 | C_2 to C_6 (lengths 8, 16), C_16 x P_5 | C_7 and C_8 (lengths 8, 16), C_16 x P_7 |
-| `potts_q3.json.gz` | [61/256, 1] | N = 8 | C_2 to C_7 (lengths 8, 16) and (run in progress) | C_8 (lengths 8, 16) and @P9@ |
+| `potts_q3.json.gz` | [61/256, 1] | N = 8 | C_2 to C_7 (lengths 8, 16) | C_8 (lengths 8, 16), C_16 x P_7, C_16 x P_9 |
 
 So the claims for q = 5, for q = 4 with w >= 3/32 and for q = 3 with w >= 19/64 are checked in CI down to the written proof. The claims for the
 whole ranges at q = 4 and q = 3 are marked `off-ci`. The value at w = 0 of the q = 4 polynomials is the count that `verify.py` proves, so at w =
@@ -111,7 +111,8 @@ whole ranges at q = 4 and q = 3 are marked `off-ci`. The value at w = 0 of the q
 **Commands and times** (Python 3.13.18, gcc 13.3.0, GMP 6.3.0, one core of an Intel Xeon at 2.6 GHz).
 
 - `uv run python problems/four_colour_torus_decay/verify_potts.py`: 79 s, the first three records.
-- `uv run python problems/four_colour_torus_decay/verify_potts.py problems/four_colour_torus_decay/potts_q4.json.gz`: 144 s; the same with `potts_q3.json.gz`: (run in progress).
+- `uv run python problems/four_colour_torus_decay/verify_potts.py problems/four_colour_torus_decay/potts_q4.json.gz`: 144 s; the same with `potts_q3.json.gz`: 167 s. `conjecture-lab check`
+  runs these two once as well; for this problem it takes about 8 minutes in all.
 - `gcc -O3 -march=native -o /tmp/crosscheck_potts problems/four_colour_torus_decay/crosscheck_potts.c -lgmp`, then `/tmp/crosscheck_potts q sites
   cyclic lengths`: (run in progress)
 - `uv run pytest problems/four_colour_torus_decay/test_potts.py`: 38 tests, 9 s. They compare the polynomials with the definition on small tori
