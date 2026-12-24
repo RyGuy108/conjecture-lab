@@ -285,8 +285,9 @@ s_2 = n and
 **Lemma 10 (short arcs).** Let W >= 40/a, m >= 2W, and let g be a function of at most W consecutive rows of
 Z_m x Z_W. Then |E_{m,W}[g] - <v,g^ v>| <= 4 |g|_inf exp(-aW).
 
-Proof. With b <= W rows, m - b + 1 > W. As W <= exp(aW), Lemma 9 gives S_W(m-b+1), S_W(m) <= S_W(W) <= exp(-aW) =: e < 1/2. So E = (<v,g^ v> + z)/(1 + z') with |z| <=
-|g|_inf e and |z'| <= e, and |E - <v,g^ v>| <= 2e|g|_inf/(1-e). QED
+Proof. With b <= W rows, m - b + 1 > W. As W <= exp(aW), Lemma 9 gives S_W(m-b+1), S_W(m) <= S_W(W) <=
+exp(-aW) =: e < 1/2. So E = (<v,g^ v> + z)/(1 + z') with z and z' of absolute value at most |g|_inf e and e,
+and |E - <v,g^ v>| <= 2e|g|_inf/(1-e). QED
 
 **Proof of Theorem B.** Let |A|_inf = |B|_inf = 1. The distance is the larger of d_1 = dist(I,I') in Z_n and
 d_2 = dist(J,J') in Z_m; by symmetry let d = d_1 >= d_2. So d <= n/2. For d = 0 the bound is trivial. Let n_0

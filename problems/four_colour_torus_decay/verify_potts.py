@@ -157,8 +157,6 @@ def check_polynomials(q: int, m: int, cyclic: bool, recorded: dict[int, Poly], f
         need(coefficients(q, m, cyclic, lengths) == recorded, f"{name}: a coefficient is wrong")
         print(f"q = {q}, {name}: all coefficients recomputed", flush=True)
         return
-    for n, poly in recorded.items():
-        need(sum(poly) == q ** (m * n), f"{name}: wrong value at w = 1")
     for shift in (None, 1):
         found = closed_walks(q, m, cyclic, lengths, shift, 256)
         for n, poly in recorded.items():
@@ -305,11 +303,13 @@ def check(data: object, full: bool) -> list[str]:
         need(isinstance(pair, dict) and list(pair) == [short, long], f"ring {name}: wrong lengths")
         z[int(name)] = {int(n): polynomial(pair[n], f"Z({name},{n})") for n in pair}
     strip = {int(h): polynomial(path[h], f"N_{h}") for h in path}
-    # the degree is the number of edges: all colours equal
+    # the degree is the number of edges (all colours equal), the value at w = 1 the number of colourings
     for m, pair in z.items():
         need(all(len(poly) == 2 * m * n + 1 for n, poly in pair.items()), f"ring {m}: wrong degree")
+        need(all(sum(poly) == q ** (m * n) for n, poly in pair.items()), f"ring {m}: wrong value at w = 1")
     for h, poly in strip.items():
         need(len(poly) == 2 * seed * (2 * h - 1) + 1, f"path {h}: wrong degree")
+        need(sum(poly) == q ** (2 * seed * h), f"path {h}: wrong value at w = 1")
 
     a, b = z[seed][seed], z[seed][2 * seed]
     cells_q = on_interval([(strip[height], seed)], [(strip[height - 2], seed), (b, 2)], 1 - q_seed, w0, "q_seed")
