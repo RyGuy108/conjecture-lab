@@ -105,7 +105,7 @@ whole ranges at q = 4 and q = 3 are marked `off-ci`. The value at w = 0 of the q
 - `crosscheck_potts.c` (this folder): exact integers with GMP 6.3.0, w replaced by a power of two larger than any coefficient, no prime moduli.
 - The scouting program that first produced the polynomials (tr.cpp and polys.py, not in the repository): evaluation at w = 0, 1, ..., degree
   + 2 modulo 31-bit primes, interpolation, Chinese remaindering with one spare prime.
-- (run in progress)
+- @AGREE@
 - `search_potts.py` builds the records from `crosscheck_potts.c`, or compares them with it.
 
 **Commands and times** (Python 3.13.18, gcc 13.3.0, GMP 6.3.0, one core of an Intel Xeon at 2.6 GHz).
@@ -114,7 +114,7 @@ whole ranges at q = 4 and q = 3 are marked `off-ci`. The value at w = 0 of the q
 - `uv run python problems/four_colour_torus_decay/verify_potts.py problems/four_colour_torus_decay/potts_q4.json.gz`: 144 s; the same with `potts_q3.json.gz`: 167 s. `conjecture-lab check`
   runs these two once as well; for this problem it takes about 8 minutes in all.
 - `gcc -O3 -march=native -o /tmp/crosscheck_potts problems/four_colour_torus_decay/crosscheck_potts.c -lgmp`, then `/tmp/crosscheck_potts q sites
-  cyclic lengths`: (run in progress)
+  cyclic lengths`: @CT@
 - `uv run pytest problems/four_colour_torus_decay/test_potts.py`: 38 tests, 9 s. They compare the polynomials with the definition on small tori
   (double edges included), test the ring filling of Section 5.2 for all lists and for 8000 random boundary conditions, most of them improper, and check the
   reflection step with half weights in exact fractions at w = 1/4.
