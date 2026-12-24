@@ -204,7 +204,7 @@ const vector<Term> &onSite(int k, int q, int l, int r) {
         const int dx[3] = {0, 2, 0}, dy[3] = {0, 0, 2};
         for (int w = 0; w < 3; w++) { auto &a = n[{e[0] + dx[w], e[1] + dy[w], e[2]}]; int s = w ? -1 : 1; a.first += s * c.first; a.second += s * c.second; } }
         p = n; }
-    for (auto &[e, c] : p) if (c.first || c.second) { need(e[0] < 16 && e[1] < 16, "degree too high"); out.push_back({e[0], e[1], zz % 2, c.first, c.second}); }
+    for (auto &[e, c] : p) if (c.first || c.second) { need(e[0] < 14 && e[1] < 14, "degree too high"); out.push_back({e[0], e[1], zz % 2, c.first, c.second}); }
     return out;
 }
 // conj(a) b in Cartesian variables; a key can occur more than once

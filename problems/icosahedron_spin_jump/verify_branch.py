@@ -11,7 +11,7 @@ r = sqrt 5 > 0. A number a + b r with rational a, b is the pair (a, b). Put
 
     f = H_0 - [-5 r + (M - 2) + (4 + r)(M - 2)^2 / 20].
 
-A monomial is a product over sites of z^k u^q or z^k conj(u)^q, u = x + i y. Steps (PROOF.md, second part):
+A monomial is a product over sites of z^k u^q or z^k conj(u)^q, u = x + i y. Steps (PROOF.md, part 2):
 
 1. E is the edge list of the icosahedron graph; its 120 automorphisms are found.
 2. The numbers of the deduction. The bounds for h* and the window are read from result.json, which verify.py checks.
@@ -23,7 +23,8 @@ A monomial is a product over sites of z^k u^q or z^k conj(u)^q, u = x + i y. Ste
 6. The identity: the average over the automorphisms of
        p = sum over blocks, sum_{i,j} Z[i,j] conj(w_i) w_j  (times M - 5 in some blocks)
    is f, modulo x_i^2 + y_i^2 + z_i^2 = 1.
-Steps 5 and 6 give f >= 0 for every state with M >= 5; steps 3 and 4 give the cases of equality.
+Steps 5 and 6 give f >= 0 for every state with M >= 5 (Proposition 6); steps 3 and 4 give the cases of
+equality (Lemmas 7 and 8, Proposition 9), and step 2 the ground states above h* (Theorem 10).
 """
 
 from __future__ import annotations
@@ -171,7 +172,7 @@ def automorphisms(near: list[list[bool]]) -> list[tuple[int, ...]]:
 
 
 def deduction(record: dict, window: tuple[Fraction, Fraction], field: tuple[Fraction, Fraction]) -> None:
-    """The statements about numbers in Propositions 8 to 10 of PROOF.md."""
+    """The statements about numbers in Proposition 9 and Theorem 10 of PROOF.md."""
 
     def number(x: Fraction | int) -> tuple:
         return Fraction(x), Fraction(0)

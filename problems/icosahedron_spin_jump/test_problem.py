@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from problems.icosahedron_spin_jump import search, verify
+from problems.icosahedron_spin_jump import search, verify, verify_branch
 
 HERE = Path(__file__).parent
 BAD = sorted((HERE / "controls" / "verify" / "bad").iterdir())
@@ -44,3 +44,31 @@ def test_search_finds_the_two_families() -> None:
     assert abs(magnetization[energy.argmin()] - 4.705) < 0.01
     energy, magnetization = search.minimize(2.95, starts=60, sweeps=1500)
     assert abs(magnetization[energy.argmin()] - search.decagon(2.95)[1]) < 1e-4
+
+
+BRANCH_BAD = sorted((HERE / "controls" / "verify_branch" / "bad").iterdir())
+# The second checker takes about 20 s where it has to expand the polynomials, so it gets one such control here.
+BRANCH_BAD_SECOND = ["matrix_entry_changed", "cancelling_indefinite_blocks", "negative_two_minus_root_five", "relation_changed",
+                     "wrong_edge", "upper_end_bound_too_high", "jump_too_large", "file_cut_short"]
+
+
+def test_branch_accepts_recorded_result(capsys: pytest.CaptureFixture[str]) -> None:
+    assert verify_branch.main([]) == 0
+    assert capsys.readouterr().out.count("CLAIM: ") == 5
+
+
+@pytest.mark.parametrize("path", BRANCH_BAD, ids=lambda p: p.name.split(".")[0])
+def test_branch_rejects_bad_controls(path: Path) -> None:
+    assert verify_branch.main([str(path)]) == 1
+
+
+@pytest.mark.skipif(shutil.which("g++") is None, reason="needs g++")
+def test_second_checker_of_the_branch(tmp_path: Path) -> None:
+    program = tmp_path / "check_branch"
+    subprocess.run(["g++", "-O2", "-std=c++17", "-o", program, HERE / "check_branch.cpp"], check=True)
+    plain = tmp_path / "branch.json"
+    plain.write_bytes(gzip.decompress((HERE / "branch.json.gz").read_bytes()))
+    assert subprocess.run([program, plain, HERE / "result.json"]).returncode == 0
+    for name in BRANCH_BAD_SECOND:
+        plain.write_bytes(gzip.decompress((HERE / "controls" / "verify_branch" / "bad" / f"{name}.json.gz").read_bytes()))
+        assert subprocess.run([program, plain, HERE / "result.json"]).returncode == 1, name

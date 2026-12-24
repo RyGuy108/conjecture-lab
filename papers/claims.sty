@@ -1193,13 +1193,43 @@
   {}%
   {}%
   {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{icosahedron_spin_jump/branch_floor}{}{no state with M $\ge$ 5 has H\_0 $<$ -5 sqrt(5) + (M - 2) + (4 + sqrt(5)) (M - 2)\textasciicircum{}2 / 20}%
+  {}%
+  {}%
+  {re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{icosahedron_spin_jump/branch_equality}{}{no state with M $>$ 5 has H\_0 $=$ -5 sqrt(5) + (M - 2) + (4 + sqrt(5)) (M - 2)\textasciicircum{}2 / 20, except the decagon states and the state with all spins up}%
+  {}%
+  {}%
+  {re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{icosahedron_spin_jump/upper_end_lower}{510782/100000}{upper end of the magnetization jump at h* $>$ 510782/100000}%
+  {numerical value M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)}%
+  {numerical value M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)}%
+  {re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{icosahedron_spin_jump/upper_end_upper}{510786/100000}{upper end of the magnetization jump at h* $<$ 510786/100000}%
+  {numerical value M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)}%
+  {numerical value M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)}%
+  {re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{icosahedron_spin_jump/jump_size_branch}{3850/10000}{magnetization jump at h* $>$ 3850/10000}%
+  {numerical values M\_1 $=$ 4.71461, M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)}%
+  {numerical values M\_1 $=$ 4.71461, M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)}%
+  {re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{icosahedron_spin_jump/theorem_branch}{}{for h* $<$ h $<$ 5 + sqrt(5) the ground states are exactly the decagon states with M $=$ 2 + 10 (h - 1)/(4 + sqrt(5)), for h $\ge$ 5 + sqrt(5) the state with all spins up is the only one, and at h* the ground states with M $>$ 5.0992 are exactly the decagon states with M $=$ 2 + 10 (h* - 1)/(4 + sqrt(5)); so there is no magnetization jump at any h $>$ h*}%
+  {stated from numerical minimization, no proof: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1; formulas in Konstantinidis, arXiv:1410.3444v1, section II (both opened 2026-12-24)}%
+  {stated from numerical minimization, no proof: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1; formulas in Konstantinidis, arXiv:1410.3444v1, section II (both opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
 \@namedef{claim@rows@icosahedron_spin_jump}{%
   E(2938069/1000000) $\ge$ -20068083/1000000 &  & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   for no real h does a ground state of H\_h on the icosahedron graph have magnetization M with 47228/10000 $\le$ M $\le$ 50992/10000 &  & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   critical field h* $>$ 293806/100000 & numerical value B\_c $=$ 5.87614 $=$ 0.40603 B\_sat with B $=$ 2h, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   critical field h* $<$ 293808/100000 & numerical value B\_c $=$ 5.87614 $=$ 0.40603 B\_sat with B $=$ 2h, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   magnetization jump at h* $>$ 3764/10000 & numerical values M\_1 $=$ 4.71461, M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
-  there is exactly one real h* such that every ground state at every h $<$ h* has M $<$ 4.7228 and every ground state at every h $>$ h* has M $>$ 5.0992, and at h* there are ground states of both kinds &  & written proof, not reviewed; rests on an argument no script checks \\}
+  there is exactly one real h* such that every ground state at every h $<$ h* has M $<$ 4.7228 and every ground state at every h $>$ h* has M $>$ 5.0992, and at h* there are ground states of both kinds &  & written proof, not reviewed; rests on an argument no script checks \\
+  no state with M $\ge$ 5 has H\_0 $<$ -5 sqrt(5) + (M - 2) + (4 + sqrt(5)) (M - 2)\textasciicircum{}2 / 20 &  & re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks \\
+  no state with M $>$ 5 has H\_0 $=$ -5 sqrt(5) + (M - 2) + (4 + sqrt(5)) (M - 2)\textasciicircum{}2 / 20, except the decagon states and the state with all spins up &  & re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks \\
+  upper end of the magnetization jump at h* $>$ 510782/100000 & numerical value M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24) & re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks \\
+  upper end of the magnetization jump at h* $<$ 510786/100000 & numerical value M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24) & re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks \\
+  magnetization jump at h* $>$ 3850/10000 & numerical values M\_1 $=$ 4.71461, M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24) & re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks \\
+  for h* $<$ h $<$ 5 + sqrt(5) the ground states are exactly the decagon states with M $=$ 2 + 10 (h - 1)/(4 + sqrt(5)), for h $\ge$ 5 + sqrt(5) the state with all spins up is the only one, and at h* the ground states with M $>$ 5.0992 are exactly the decagon states with M $=$ 2 + 10 (h* - 1)/(4 + sqrt(5)); so there is no magnetization jump at any h $>$ h* & stated from numerical minimization, no proof: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1; formulas in Konstantinidis, arXiv:1410.3444v1, section II (both opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{k_subset_superstrings/m10_4_upper}{213}{m(10,4) $\le$ 213}%
   {$\le$ 213}%
   {Hurlbert, SIAM J. Discrete Math. 7 (1994), p. 604: Jackson found a universal cycle by computer; the cycle is not printed (read 2026-12-23)}%
