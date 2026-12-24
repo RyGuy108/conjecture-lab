@@ -269,17 +269,17 @@ previous_best = ""
 previous_best_source = "STATEMENT.md gives no published value or bound for this case"
 
 [[claim]]
-id = "br8_34_upper"
+id = "br8_34_exact"
 quantity = "BR_m(K_{s,s},K_{t,t})"
 parameters = { m = 8, s = 3, t = 4 }
-kind = "upper"
-value = "57"
-method = "witness"
+kind = "exact"
+value = "52"
+method = "exhaustive"
 check = "ci"
-verify = "verify_bounds.py"
-record = "bounds.json"
-bind = { value = "/bounds/0/upper", m = "/bounds/0/m", s = "/bounds/0/s", t = "/bounds/0/t" }
-rests_on = "the counting argument proved in the verify_bounds.py docstring and RESULT.md"
+verify = "verify_k8_exact.py"
+record = "k8_exact.json"
+bind = { value = "/value", m = "/m", s = "/s", t = "/t" }
+rests_on = "the written proof in the verify_k8_exact.py docstring (exchange to column sizes 3 and 4, thresholds, pruning rules); no review yet"
 novelty = "none"
 previous_best = ""
-previous_best_source = "STATEMENT.md gives no published value or bound for this case"
+previous_best_source = "no published value or bound found (STATEMENT.md, searches of 2026-12-21 and 2026-12-24; unread sources listed there)"

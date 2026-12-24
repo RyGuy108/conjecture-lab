@@ -52,6 +52,25 @@ No Lean challenge: the claims are finite computations, checked by verify scripts
   PDFs (proxy refused), DataCite API (proxy refused), the Yang-Wu-Deng PDF (proxy refused).
   Leaps in Bounds and zerothesis.com not searched (no bipartite Ramsey section known; the
   bounds here are of a different kind).
+- **Searches (2026-12-24), for BR_8(K_{3,3}, K_{4,4}) and the (K_{2,2}, K_{5,5}) row, m >= 9:**
+  - Read in full: Harary-Harborth-Mengersen 1981; Irving 1978; Collins et al., arXiv:1604.01257; Tan,
+    arXiv:2203.02283v2; Davies-Gill-Horsley, arXiv:2411.18842v1; Rowshan, arXiv:2202.09645v2. In part:
+    DS1 revision 18 (bipartite Ramsey numbers "are not covered in this survey", Section 3.3).
+    None states a value or bound for BR_8(K_{3,3}, K_{4,4}), or for the (K_{2,2}, K_{5,5}) row at m = 9..15.
+  - A. Canli, github.com/arhancanli/quantavane-zarankiewicz-ramsey-cells (read 2026-12-24, "not yet peer
+    reviewed"): z(8,n;4,4) <= 4n + 36. With at most 2 columns per red triple this gives
+    BR_8(K_{3,3}, K_{4,4}) <= 56 (every column weight 3 max(0, 4-r) + C(r,3) is at least 4, total at most 220).
+  - Queries: web search (`"bipartite Ramsey" exact values 2025 2026 "K_{3,3}" "K_{4,4}" m-bipartite OR
+    s-bipartite`, and about ten more); alphaXiv on small bipartite Ramsey and Zarankiewicz numbers since
+    2025-10; OpenAlex title/abstract "bipartite Ramsey" (152 works, titles read) and the works citing Irving
+    1978 and Harary-Harborth-Mengersen 1981; DataCite "bipartite Ramsey" (27 records, list cut short);
+    GitHub code and repositories (`"bipartite Ramsey" "K_{4,4}" "K_{3,3}"`, `"K_{8,57}"`, `"K_{10,21}"`,
+    `"K_{13,17}"`, ...); home pages of Leaps in Bounds and zerothesis.com. No value found.
+  - **Not read, each could hold these values:** H.-M. Nitzschke, "Verallgemeinerte bipartite Ramsey-Zahlen",
+    dissertation, TU Braunschweig 1984 (zbMATH 4014762; found through OpenAlex and the Mathematics Genealogy
+    Project; the first source to get); Goddard-Henning-Oellermann 2000 (abstract only); Hattingh-Henning
+    1998; Beineke-Schwenk 1976; Longani 2003; Wang-Zhang 2026, doi:10.1007/s10255-026-0114-1.
+    Not searched (access refused): Google Scholar, OEIS search, Zenodo's own search, zbMATH. MathSciNet not tried.
 - **Sources:**
   - Z. Bi, G. Chartrand, P. Zhang, DMGT 38 (2018) 587-605, doi:10.7151/dmgt.2034: abstract read
     2026-12-21 (geodesic.mathdoc.fr page); values via the survey below.
