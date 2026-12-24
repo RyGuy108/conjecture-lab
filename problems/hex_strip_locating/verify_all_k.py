@@ -6,8 +6,8 @@ Run from the repo root:
 
 The certificate holds three deterministic automata that read the labels (0..5, as in verify.py) of
 the vertical edges leaving a row of a trapezoid downwards. The script checks, for rows of every
-length at once, the inequalities (a) to (e) of Lemma 13, by exploring all partial rows together with the states of the automata.
-With Lemmas 11 to 13 of PROOF.md they give d*(H_k) >= 1/3 + 1/(3ks) for every k not divisible by 3.
+length at once, the inequalities (a) to (e) of Lemma 12, by exploring all partial rows together with the states of the automata.
+With Lemmas 0 to 2, 11 and 13 of PROOF.md they give d*(H_k) >= 1/3 + 1/(3ks) for every k not divisible by 3.
 Written from PROOF.md; it shares no code with the programs that found the certificate.
 Exact integer arithmetic only.
 """
@@ -154,6 +154,10 @@ def check(document: object) -> list[str]:
     )
     lines.append(
         f"(e) last row for k = 1 (mod 3), k >= 4: {rows_hold(v[0], None, 3)} situations"
+    )
+    lines.append(
+        "Lemma 12 of PROOF.md checked; the CLAIM follows from it by Lemmas 0 to 2, 11 and 13, "
+        "proved by hand, not reviewed"
     )
     lines.append(f"CLAIM: {STATEMENT}")
     return lines

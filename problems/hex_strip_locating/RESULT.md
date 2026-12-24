@@ -4,6 +4,10 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Reproduction, not new.** The exact densities below, that is Conjecture 9 of Gomes and Wakabayashi, were proved before by Y. Tsujimura (preprint v1.0, 7 December 2026, doi:10.5281/zenodo.24927841), and a second proof for k >= 13 is
+by T. Bakhodirkhodzhaev (13 December 2026, doi:10.5281/zenodo.25166098, https://github.com/TimurAutomation/hexagonal-strip-locating-domination). This record gives an independent proof and independent checks of the same values. Neither text is refereed. Tsujimura's
+could not be opened from here and is credited from Bakhodirkhodzhaev's description (STATEMENT.md).
+
 Notation of STATEMENT.md; s = k + 4 for k = 1 (mod 3), s = k + 2 for k = 2 (mod 3).
 
 1. **Lower bound for all k.** For every k not divisible by 3, every locating-dominating set of H_k has density at least 1/3 + 1/(3ks) (PROOF.md, Theorem C). The proof is by hand up to one finite statement about rows
@@ -13,9 +17,10 @@ Notation of STATEMENT.md; s = k + 4 for k = 1 (mod 3), s = k + 2 for k = 2 (mod 
 4. **Single k, by another route.** For every k with 7 <= k <= 23 not divisible by 3 the lower bound was also found by a complete search over strips (Theorem A), which does not use the certificate. It is repeated in
    CI for k = 7, 8, 10, 11, 13, 14 (densities 26/77, 27/80, 47/140, 48/143, 74/221, 75/224) and for the known cases k = 1, 2, 4, 5. For k = 16, 17, 19, 20, 22, 23 it rests on two separately written programs run off CI.
 
-How this stands to other work: the upper bound for all k, and the defect identity used for the lower bound, were published before by Y. Saito (GitHub, 9 December 2026, unrefereed). Item 2 is therefore a
-reproduction, with a different description of the sets. The values for k <= 5 and for multiples of 3 are Gomes and Wakabayashi's. A proof of the lower bound for k >= 7 was not found in the places listed in STATEMENT.md.
-Several places could not be searched (below), so every claim has novelty `none` for now.
+How this stands to other work: items 1 to 4 are all covered by the two texts above (that Tsujimura's theorem includes k = 7, 8, 10, 11 is second-hand; Bakhodirkhodzhaev's covers k >= 13, for periodic and nonperiodic sets). The upper bound for all k has two more
+earlier sources: Tsujimura's preprint of 11 November 2026 (doi:10.5281/zenodo.24136393), and Y. Saito's repository (GitHub, 9 December 2026, unrefereed), which also has the defect identity used for the lower bound. The values for k = 2 to 5 and for multiples of 3 are Gomes and
+Wakabayashi's (the lower bound 1/3 rests on Honkala and Laihonen 2006, as they cite it); k = 1 is due to Bertrand, Charon, Hudry and Lobstein 2004, as they cite it. Every claim has novelty `none`.
+From the descriptions the arguments differ: Tsujimura uses a window inequality with a potential and shrinks the width by six, Bakhodirkhodzhaev a joint graph of states with integer potentials, and this record averages over trapezoids. No comparison of the proofs in detail was made.
 
 The trapezoids, the averaging and the certificate behind item 1 were found by another agent of this account, working at the same time on the lower bound only. The checking program and the text of the proof here were
 written separately from its program and text. lower_b.cpp alone also finished for k = 25, 26, 28, 29, 31, 32 (`data/lower_runs.json`).
@@ -39,7 +44,9 @@ within the budget, so a complete search ends quickly. When it ends, the bound fo
   one output by 1 is refused in 121 of 142 cases; the other 21 are not needed at their recorded strength or still hold, and an accepted certificate is a proof whatever its origin). The agent that found the certificate checked it with programs of its own, which were not read here.
 - `uv run python problems/hex_strip_locating/verify.py` (about 3 s): for each recorded k, the recorded set is tested by the definition, its density is counted, and the lower bound search is
   run from scratch. Known-good controls include optimal sets for k = 7 and 8 found by a SAT solver in an earlier screening of this problem. Known-bad ones include sets that are locating-dominating and have the recorded density but are not optimal (k = 4, 5), so that only the lower bound search can refuse them.
-- `uv run pytest problems/hex_strip_locating` (about 12 s): the trapezoid lemma (Lemma 13) for k = 1, 2, 4, 5, 7, 8 without the certificate, by listing all words with at most one defect above them, and that it fails for trapezoids one step narrower; at least 2 defects in
+- `uv run python problems/hex_strip_locating/second_checker.py` (under 1 s; in the tests): Lemma 12 again, by a program of another agent, without cutting defects off at 2; every inequality holds with slack 0. With `--exact 130` (4 min, off CI, 2026-12-24): the least number of
+  defects of the trapezoid for each k <= 130 not divisible by 3, from exact automata computed row by row without the certificate: always 2, and less than 2 for a trapezoid one step narrower. These automata grow with the number of rows, so they prove nothing for all k.
+- `uv run pytest problems/hex_strip_locating` (about 15 s): the trapezoid lemma (Lemma 13) for k = 1, 2, 4, 5, 7, 8 without the certificate, by listing all words with at most one defect above them, and that it fails for trapezoids one step narrower; at least 2 defects in
   every trapezoid of the explicit sets and the count of s covers per vertex, for k < 30; the sets of Theorem B and the places of their defects for all k <= 60; the label rules against all periodic sets with (k, period) = (1, 10), (2, 6), (3, 4), where they
   accept exactly the locating-dominating sets and give the defect identity; and the search does not confirm a rate 1% above the optimum for k = 1, 2, 4.
 - `uv run python -m problems.hex_strip_locating.search --upto 200`: the sets of Theorem B tested by the definition for all k <= 200 not divisible by 3 (40 s).
@@ -57,16 +64,27 @@ Versions: g++ 13.3.0; Python 3.13.18; no solver is used.
 - Lemma 12 is a check by computer (Python; in CI), not by hand. There is no explanation of the three automata beyond the fact that they pass.
 - Theorem B needs Lemmas 6 to 10; its weakest step is Lemma 10 at the two boundaries. The sets were tested by the definition for k <= 200.
 - lower_a.cpp and lower_b.cpp share the author and Lemmas 3 to 5.
-- Novelty: not searched are Zenodo, DataCite, OEIS, Google Scholar, zerothesis.com, Leaps in Bounds itself, MathSciNet, zbMATH, citations of the source, and the arXiv listings of the last twelve months in full (`novelty.toml`). `candidate` needs these.
-- The conjecture is being worked on by others (Saito's repository is two weeks old), so another proof of the lower bound may appear, or exist, at any time.
+- Tsujimura's two preprints were not read (zenodo.org is blocked from here). Whoever can open them should check which k his theorem covers and correct this record if needed. The first literature searches of this record missed them; a GitHub repository search for "hexagonal strip" led to them.
 
 ## Review
 
-None yet.
+No review by another model or by a person yet, so the status stays `partial`.
+
+On 2026-12-24 a second agent of the same model family, which had not written any of this, re-derived the lemmas and wrote its own checker for the certificate from the text of PROOF.md. This is not a review by another model. Its findings:
+
+- No gap in the lower bound for all k (Lemmas 0 to 2, 11 to 13, Theorem C). Its checker accepts the certificate, and refuses the same 121 of 142 raised outputs. It also found the least number of defects of the trapezoid without the certificate for
+  all k <= 131 not divisible by 3: always 2. Both programs are kept, tidied up, as `second_checker.py`.
+- Lemma 8 was false as first written: the set A may have to be a translate of O or O' by a multiple of 2s, for example at (j, x) = (1, 8) for k = 1. The statement is corrected; the proof of Lemma 10 is not affected, since such translates are perfect and 2s is even.
+- Theorem B, the sets and the places of their defects hold by its own program for all k <= 150, and Saito's sets, typed from his text, have the same density for these k.
+- On random locating-dominating sets (k <= 14) Lemma 1, the covering count of Lemma 11 and the trapezoid lemma hold.
+- It read Saito's repository in full from a clone (one commit, c50749a): the lower bound is left open there. Its other literature searches were few (alphaXiv, one web search, GitHub), and missed the earlier proofs of the lower bound named under Outcome, which a later search found.
+- Not read by it as proved: the details for lower_b.cpp (PROOF.md, section 3), which is only a cross-check. Not rerun by it: lower_a and lower_b for k >= 19.
 
 ## Dead ends
 
-- Dropping the defect of a vertex with three neighbours in S (this gives a simpler inequality, 2(3|S| - |V|) >= the defects of the elements of S). The resulting bound is false as a proof of the conjecture from k = 4 on: a
-  set made of an optimal set for three rows and one for one row has too few defects of the first kind.
+- Dropping the defect of a vertex with three neighbours in S (this gives a simpler inequality, 2(3|S| - |V|) >= the defects of the elements of S). That weaker count cannot give the conjecture: for k = 4 the
+  stack of an optimal set for three rows and one for one row has 1/5 such defects per column, below 2/s = 1/4 (test_problem.py).
 - Starting the search from all states that can follow one defect-free column (instead of floor(s/2) of them) also ends, but has 4.3 million states for k = 11 already.
-- "Every defect-free run of columns is shorter than s" would be a simple route to the conjecture for all k. One of our programs (a quick script, not kept here) finds a defect-free run of 15 columns for k = 10, where s = 14. So the mean distance of defects must be bounded, not each distance; the averaging over trapezoids does this.
+- "Every defect-free run of columns is shorter than s" would be a simple route to the conjecture for all k. It is false: `data/run15_k10.json` holds a
+  locating-dominating set of H_10 with 15 consecutive columns without defects, where s = 14 (tested by the definition in test_problem.py). So the reduction proposed in Saito's STATEMENTS.md ("any zero-defect run on H_k has horizontal span < s") fails at k = 10. For the other
+  k <= 14 not divisible by 3 the longest run is shorter than s, and for k = 10 there is none of 16 columns (one constraint solver, no proof kept). So the mean distance of defects must be bounded, not each distance; the averaging over trapezoids does this.

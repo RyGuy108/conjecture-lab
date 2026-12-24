@@ -1,9 +1,10 @@
 # Proofs
 
-Not reviewed yet. Sections 0 to 4 and the text of section 5 were written by the author of this record. Section 1 (the defect identity) and
+Not reviewed by another model or by a person. A second agent of the same model family re-derived the lemmas (RESULT.md, Review). Sections 0 to 4 and the text of section 5 were written by the author of this record. Section 1 (the defect identity) and
 section 4 (sets of the conjectured density for every k) have an earlier source: Y. Saito's
 unrefereed repository of 9 December 2026 (STATEMENT.md). The proofs below were found and written
-before that source was read. Section 5 has the lower bound for all k. Section 6 says which steps a program checks.
+before that source was read. Section 5 has the lower bound for all k; it too was proved earlier, by Y. Tsujimura and again by T. Bakhodirkhodzhaev
+(December 2026, STATEMENT.md), which was found after this text was written. So nothing here is a new theorem. Section 6 says which steps a program checks.
 
 ## 0. Definitions
 
@@ -107,7 +108,7 @@ rows joined by a vertical edge, because no other rows interact inside a column; 
 
 **The second program** (lower_b.cpp) uses other states. After column x it keeps for each row only what S on the columns up to x forces: in S, and whether the left neighbour is private to the vertex; or outside S with 0, 1 or 2 known neighbours in S,
 where for one known neighbour that lies to the left it also keeps whether that neighbour already has a private vertex. A step chooses S on the next column. A defect is charged as soon as S on the columns seen so far forces it; the total charged on n columns
-differs from the number of defects there by at most a constant depending on k, charges are >= 0, and Lemmas 3 to 5 hold word for word with charges in place of costs. (A defect at column y is charged no earlier than column y and
+differs from the number of defects there by at most a constant depending on k, charges are >= 0, and the argument of Lemmas 3 to 5 applies with charges in place of costs; we use this program only as a cross-check and do not write the details out. (A defect at column y is charged no earlier than column y and
 no later than column y + 2, since D(v) depends on S within distance 2.) Its first list comes from all 0/1 fillings of a k x m window
 in which no defect and no violation of Lemma 0 is forced by the window alone. This may include fillings that no sequence of free steps produces; more states in the first list can only lower the recorded values, so a search that stops still proves the bound.
 
@@ -168,12 +169,14 @@ S has period 2s. As O' is a translate of O along (1, 1), it is perfect, and by (
 
 Up to the translations by 2s, every vertex (j, x) of H satisfies |x| <= j (**inner**) or j + 1 <= x <= 2s - j - 1 (**outer**), because these two ranges make up a full period.
 
-**Lemma 8.** Let v be a vertex of H. If v is outside S, there is a set A, one of O and O', such that S and A agree on all neighbours of v in H. If v is in S, there is such an A for which S and A agree on all vertices of H at distance at most 2 from v in G.
+Call the translates of O and O' by (0, 2sm), m an integer, the **models**. Each is perfect, because 2s is even. (O and O' themselves are in general not invariant under x -> x + 2s.)
 
-*Proof.* One step along an edge of G changes |x| - j by at most 1: a horizontal step changes x by 1 and a vertical step changes j by 1, never both. In the same way it changes z = min(x, 2s - x) - j by at most 1.
+**Lemma 8.** Let v be a vertex of H. If v is outside S, there is a model A such that S and A agree on all neighbours of v in H. If v is in S, there is a model A for which S and A agree on all vertices of H at distance at most 2 from v in G.
+
+*Proof.* S is invariant under x -> x + 2s, and this translation maps models to models, so we may take v inner or outer in the sense above. One step along an edge of G changes |x| - j by at most 1: a horizontal step changes x by 1 and a vertical step changes j by 1, never both. In the same way it changes z = min(x, 2s - x) - j by at most 1.
 Inner v in S: |x| - j <= 0, so vertices within distance 2 have |x| - j <= 2, and Lemma 7(a) gives A = O. Inner v outside S: the same.
 Outer v: z >= 1. If v is in S, then v is in O' by Lemma 7(b), so z is not 1 or 2 by (O3) and the symmetry x -> 2s - x of O'. So z >= 3, vertices within distance 2 have z >= 1, and Lemma 7(b) gives A = O'. If v is outside S and z >= 2, its neighbours have z >= 1, and A = O'.
-If z = 1, then after a translation by 2s and a reflection |x| = j + 1, the neighbours have |x| - j <= 2, and A = O by Lemma 7(a). QED
+If z = 1, then x = j + 1 or x = 2s - j - 1; put m = 0 or m = 1 accordingly, so that |x - 2sm| = j + 1. The neighbours (j', x') have |x' - 2sm| - j' <= 2, and A = O + (0, 2sm) by Lemma 7(a) and the period of S. QED
 
 **Lemma 9.** Let tau(j, x) = (j*, s - x), with j* = k - 1 - j for e = -1 and j* = k + 1 - j for e = +1. As a map of Z^2, tau is an automorphism of G and exchanges O and O'.
 It restricts to an automorphism of H that maps S to S.
@@ -194,6 +197,7 @@ The remaining vertices of H are, up to translation by 2s, those with z = 1 or 2 
 for e = -1: (0, 0) and (k-1, s), with 2 defects each; for e = +1: (1, 1), (1, -1), (k, s-1), (k, s+1), with 1 defect each.
 
 *Proof.* H arises from G by deleting the vertical edges above the first row and below the last. Call the first row j0 (0 or 1) and let u = (j0, x) be a vertex of H that loses its edge to w = (j0 - 1, x); this happens exactly when j0 - 1 + x is odd.
+Translating by 2s changes no parity and maps S to S, so below we write O and O' also for their translates by multiples of 2s.
 
 *Claim: if u is outside S, then w is not in the set A of Lemma 8 for u; if u is in S, then up to translation u is (0, 0) or (1, +-1).*
 Case e = -1: j0 = 0 and x is even. If x is a multiple of 2s, u is a translate of (0, 0), which is in S. Otherwise u is outer with z = min(x, 2s-x) >= 2 (for 0 < x < 2s). O' in row 0 is O in row -1, so u in S would need x - 1 = 2 or 4 (mod 6), x odd: no. So u is not in S, A = O' by the proof of Lemma 8, and w in O' means (-2, x-1) in O, x - 1 = 2 or 4 (mod 6), again x odd: no.
@@ -274,6 +278,12 @@ step from i - 1 to i is (b) with j = i mod 3, u = w_{i-1} and w = w_i. So the ro
 
 **Theorem C.** For every k >= 1 not divisible by 3, d*(H_k) >= 1/3 + 1/(3ks), with s = k + 4 for k = 1 (mod 3) and s = k + 2 for k = 2 (mod 3). (Lemmas 11 and 13.)
 
+*A stronger form.* For every LD set S of H_k and every n >= 1, any n consecutive columns contain at least kn(1/3 + 1/(3ks)) - k - 1 elements of S. Indeed, by Lemmas 1, 11 and 13 the number is at least
+kn/3 + (2n/s - M - 4k)/6 with M = 2(2N + k)/s, and 2N = s + k, so M = 2 + 4k/s < 6 and (M + 4k)/6 < 1 + 2k/3 < k + 1. So the bound of Theorem C also holds with liminf in place of limsup in the definition of density.
+
+*Sharpness (not used).* In the set S of Theorem B every T(a) and T'(a), a odd, has exactly 2 defects: for a in one period these are 2s trapezoids, they cover the 4 defects of a period s times each, 4s in all, and each has at least 2. So the 2 in Lemma 13 cannot be raised.
+The size of the trapezoid and the parity of a matter too, but this is known by program only: with one A fewer in each row some possible labelling has fewer than 2 defects (k <= 130, second_checker.py --exact 130), and for even a the least number is 1 or 0 for k = 2, 4, 5, 7, 8 (integer programs, one solver).
+
 **Multiples of 3** (known: Gomes and Wakabayashi, Corollary 7(b); a short proof for completeness). For every k, d*(H_k) >= 1/3 by Lemma 2(a) with q = 0 and M = 0. For k = 3m let S be the set of the (i, x) with i = 0 (mod 3) and i + x odd, or i = 2 (mod 3) and i + x even.
 A vertex in a row i = 1 (mod 3) has no neighbour in S in its row, and exactly one through its vertical edge: up to (i-1, x) if i + x is even, down to (i+1, x) if i + x is odd. A vertex outside S in a row i = 0 or 2 (mod 3) has both its neighbours in the row in S. So n(v) >= 1 for all v outside S. The private vertices all lie in the rows
 i = 1 (mod 3), and an element of S has at most one neighbour there, so p(c) <= 1. By Lemma 0, S is LD; it holds every second vertex of two rows out of three, so its density is 1/3.
@@ -282,6 +292,6 @@ So d*(H_k) = 1/3 for k = 0 (mod 3), and Theorems B and C give d*(H_k) = 1/3 + 1/
 
 ## 6. What programs check
 
-- Lemma 12: verify_all_k.py, in CI. Lemma 11, Lemma 13 and the statement that the labels decide the defects are by hand. Lemma 13 is also tested for k = 1, 2, 4, 5, 7, 8 without the certificate, by listing all words w_i with at most 1 defect above them (test_problem.py).
-- Theorem B: `density_of` in verify.py tests the definition of LD and the density of S directly, for the recorded k in CI, for k <= 60 in test_problem.py, and for k <= 200 with `search.py --upto 200`. The proof for all k is by hand.
+- Lemma 12: verify_all_k.py, in CI, and second_checker.py, a program of another author, in test_problem.py. The latter also finds the least defects of the trapezoid (Lemma 13) without the certificate, for k <= 14 in CI and k <= 130 off CI. Lemma 11, Lemma 13 and the statement that the labels decide the defects are by hand. Lemma 13 is also tested for k = 1, 2, 4, 5, 7, 8 without the certificate, by listing all words w_i with at most 1 defect above them (test_problem.py).
+- Theorem B: `density_of` in verify.py tests the definition of LD and the density of S directly, for the recorded k in CI, for k <= 60 in test_problem.py (which also tests Lemma 8 for k <= 40), and for k <= 200 with `search.py --upto 200`. The proof for all k is by hand.
 - The hypothesis of Theorem A (the search stops): verify.py for the recorded k, in CI; lower_a.cpp and lower_b.cpp off CI (RESULT.md). This is a second route to the lower bound for single k; it does not use section 5. Lemmas 0 to 5 are by hand.

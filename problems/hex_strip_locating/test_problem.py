@@ -9,7 +9,12 @@ from pathlib import Path
 
 import pytest
 
-from problems.hex_strip_locating import search, verify, verify_all_k
+from problems.hex_strip_locating import (
+    search,
+    second_checker,
+    verify,
+    verify_all_k,
+)
 
 HERE = Path(__file__).parent
 
@@ -69,6 +74,34 @@ def test_construction(k: int) -> None:
         }
 
 
+@pytest.mark.parametrize("k", [k for k in range(1, 41) if k % 3])
+def test_lemma_8(k: int) -> None:
+    """Around every vertex, S agrees with O or O' or a translate of one of them by 2s."""
+    s = search.half_period(k)
+    first, e = (1, 1) if k % 3 == 1 else (0, -1)
+    strip = range(first, first + k)
+
+    def in_s(v: tuple[int, int]) -> bool:
+        j, x = v
+        t = min(x % (2 * s), -x % (2 * s))
+        return search.perfect(j, t) if t <= j else search.perfect(j + e, t + e)
+
+    def step(v: tuple[int, int]) -> list[tuple[int, int]]:  # in the whole grid
+        j, x = v
+        return [(j, x - 1), (j, x + 1), (j + 1 if (j + x) % 2 else j - 1, x)]
+
+    models = [(d, m) for d in (0, e) for m in (0, 2 * s)]
+    for v in ((j, x) for j in strip for x in range(2 * s)):
+        near = set(step(v))
+        if in_s(v):
+            near |= {w for u in near for w in step(u)}
+        near = {w for w in near if w[0] in strip}
+        assert any(
+            all(in_s((j, x)) == search.perfect(j + d, x - m + d) for j, x in near)
+            for d, m in models
+        ), (k, v)
+
+
 @pytest.mark.parametrize(("k", "length"), [(1, 10), (2, 6), (3, 4)])
 def test_automaton_against_all_periodic_sets(k: int, length: int) -> None:
     """The label rules accept exactly the locating-dominating sets, and the defect identity holds."""
@@ -99,6 +132,26 @@ def test_no_defects_needed_for_three_rows() -> None:
     assert verify.lower_bound_holds(3, Fraction(1, 6)) is None
 
 
+def test_long_run_without_defects() -> None:
+    """RESULT.md, dead ends: 15 columns without defects for k = 10, where s = 14."""
+    run = json.loads((HERE / "data" / "run15_k10.json").read_text())
+    k, rows = run["k"], run["rows"]
+    verify.density_of(k, rows)  # raises Reject if the set is not locating-dominating
+    defects = labels_and_defects(k, rows)
+    free = range(run["first_free"], run["first_free"] + run["columns"])
+    assert not any(defects[i, x] for i in range(k) for x in free)
+    assert run["columns"] == 15 > search.half_period(k) == 14
+
+
+def test_weaker_count_is_too_weak() -> None:
+    """RESULT.md, dead ends: for k = 4, 2 defects at elements of the set in 10 columns, below 2/s."""
+    rows = [".O" * 5, "." * 10, "O." * 5, "O..O." * 2]
+    verify.density_of(4, rows)
+    defects = labels_and_defects(4, rows)
+    inside = sum(d for (i, x), d in defects.items() if rows[i][x] == "O")
+    assert Fraction(inside, 10) == Fraction(1, 5) < Fraction(2, search.half_period(4))
+
+
 def test_recorded_runs_agree() -> None:
     runs = json.loads((HERE / "data" / "lower_runs.json").read_text())
     ks = [k for k in range(7, runs["both_programs_up_to"] + 1) if k % 3]
@@ -122,10 +175,23 @@ def test_certificate() -> None:
     assert verify_all_k.main([]) == 0
 
 
-def test_the_two_scripts_have_the_same_label_rules() -> None:
-    for size in (2, 3):
+def test_second_checker() -> None:
+    """Lemma 12 by the other program, and Lemma 13 without the certificate."""
+    assert second_checker.main(["--exact", "14"]) == 0
+    automata = json.loads((HERE / "certificate.json").read_text())["automata"]
+    refused = 0
+    for name in ("one_output_raised", "one_transition_changed", "all_outputs_two"):
+        path = HERE / "controls" / "verify_all_k" / "bad" / f"{name}.json"
+        bad = json.loads(path.read_text())["automata"]
+        assert bad != automata
+        refused += min(second_checker.lemma_12(bad).values()) < 0
+    assert refused == 3
+
+
+def test_the_scripts_have_the_same_label_rules() -> None:
+    for size, table in ((2, second_checker.TWO), (3, second_checker.THREE)):
         for seen in product(range(6), repeat=size):
-            assert verify.defects(seen) == verify_all_k.defects(seen)
+            assert verify.defects(seen) == verify_all_k.defects(seen) == table.get(seen)
 
 
 def trapezoid_size(k: int) -> int:

@@ -1,5 +1,6 @@
 # Not a complete record in the sense of METHOD.md section 10: several sources could not be reached
-# or were not walked, so every claim stays at novelty "none". What is missing is listed in RESULT.md.
+# or were not walked. It is not needed: the github search below found earlier proofs of the same result, so the
+# record is a reproduction and every claim has novelty "none".
 
 [[record]]
 claim = "lower_all_k"
@@ -20,7 +21,7 @@ found = "not searched: site not opened"
 [[record.search]]
 source = "zenodo"
 query = "web search: site:zenodo.org locating-dominating hexagonal grid strips density conjecture Gomes Wakabayashi; zenodo locating-dominating hexagonal strip density 2026 preprint"
-found = "not searched on Zenodo or DataCite: both hosts are blocked from the working machine; the web searches showed no Zenodo record"
+found = "not searched on Zenodo or DataCite: both hosts are blocked from the working machine; the web searches showed no Zenodo record. Two exist and settle the question: doi:10.5281/zenodo.24927841 (Tsujimura, 7 Dec 2026) and doi:10.5281/zenodo.25166098 (Bakhodirkhodzhaev, 13 Dec 2026), found through GitHub"
 
 [[record.search]]
 source = "oeis"
@@ -34,8 +35,8 @@ found = "keyword searches only, the listing of the last twelve months was not wa
 
 [[record.search]]
 source = "github"
-query = "repository search: locating-dominating; locating dominating hexagonal strip; Wakabayashi conjecture. Code search: 2608.01574; locating-dominating hexagonal strip; locating-dominating brick wall; Conjecture 9 locating-dominating"
-found = "retortpasta/hexagonal-strip-locating-dominating-conj-9 (Saito, 9 Dec 2026): the upper bound for every k and the defect identity; it leaves the lower bound open for k >= 11"
+query = "repository search: hexagonal strip; locating-dominating; locating dominating hexagonal strip; Wakabayashi conjecture. Code search: 2608.01574; locating-dominating hexagonal strip; locating-dominating brick wall; Conjecture 9 locating-dominating"
+found = "retortpasta/hexagonal-strip-locating-dominating-conj-9 (Saito, 9 Dec 2026): the upper bound for every k and the defect identity; it leaves the lower bound open for k >= 11. TimurAutomation/hexagonal-strip-locating-domination (Bakhodirkhodzhaev, 13 Dec 2026): the exact densities for k >= 13 not divisible by 3, credited to Tsujimura, 7 Dec 2026"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -81,7 +82,7 @@ reaches = "no"
 [[record.construction]]
 kind = "deletion"
 tried = "removing a boundary row from an optimal set for a strip of height divisible by 3"
-result = "not a lower bound argument; the lower bound is the part not found elsewhere"
+result = "not a lower bound argument; no use here"
 reaches = "no"
 
 [[record.construction]]

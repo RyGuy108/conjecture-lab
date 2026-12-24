@@ -292,9 +292,15 @@ def main(argv: list[str] | None = None) -> int:
     def no_float(text: str) -> None:
         raise Reject(f"float {text} in the record")
 
+    def no_double(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        if len(dict(pairs)) != len(pairs):
+            raise Reject("a key given twice in the record")
+        return dict(pairs)
+
     try:
         document = json.loads(
             path.read_text(encoding="utf-8"),
+            object_pairs_hook=no_double,
             parse_float=no_float,
             parse_constant=no_float,
         )

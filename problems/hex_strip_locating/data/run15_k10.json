@@ -1,0 +1,18 @@
+{
+ "about": "one period of a locating-dominating set of H_10 (columns as in verify.py) with no defects in 15 consecutive columns, from first_free on; found by a constraint solver, tested in test_problem.py",
+ "k": 10,
+ "first_free": 10,
+ "columns": 15,
+ "rows": [
+  "OOOO..O.OO...O.O...O.O...OOO..OOOOOOOOOO",
+  "OOO.O.O.OO.O..O..O..O..O.OO.O.O..OOOOOOO",
+  "OOO..O..OO..O...O.O...O..OO.O..O.OOOOOOO",
+  "OOOO..OOO.O..O..O.O..O..O.O.OO..OOOOOOOO",
+  "OOO.O..O.O..O..O...O..O..OO..OO..OOOOOOO",
+  "OOO.OO..O..O..O..O..O..O..OO..OO.OOOOOOO",
+  "OOO..OO...O..O..O.O..O..O...O..O.OOOOOOO",
+  "OOOO..OOOO..O...O.O...O..OOOOO..OOOOOOOO",
+  "OOOOO..OOO.O..O..O..O..O.OOO..O..OOOOOOO",
+  "OOOOOOOOOO...O.O...O.O...OOOOOOOOOOOOOOO"
+ ]
+}

@@ -24,6 +24,8 @@ Written up at the end of the session; the question and the first experiment were
 - Another agent of this account, working on the lower bound alone, found an averaging over trapezoids and a certificate of three automata that give the lower bound for all k. Its proof was read, written up again
   (PROOF.md, section 5), and the certificate checked with a program written here (verify_all_k.py). It passes, and the trapezoid lemma was confirmed without the certificate for k <= 8.
 
+- After that, a GitHub search found T. Bakhodirkhodzhaev's repository and, through it, Y. Tsujimura's preprint of 7 December 2026: the whole conjecture had been proved before. The record is a reproduction.
+
 ## Next question
 
 Does the proof in PROOF.md, section 5, hold up in a review by another model? And is there a hand proof of Lemma 12?
