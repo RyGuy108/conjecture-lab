@@ -1123,6 +1123,52 @@
   there is a spherical 47-design on S\textasciicircum{}2 with 1152 points & $\le$ 2304 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is a spherical 55-design on S\textasciicircum{}2 with 1572 points & $\le$ 3136 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is a spherical 61-design on S\textasciicircum{}2 with 1932 points & $\le$ 3844 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{isolation_packing_two_trees/theorem_a}{}{there is no chordal graph without K4 whose isolation number exceeds its packing number; so iota $\le$ rho for every 2-tree and every maximal outerplanar graph}%
+  {asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota $\le$ gamma $\le$ 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota $\le$ gamma $\le$ 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/theorem_b}{}{there is no maximal outerplanar graph other than the 6-vertex sun with gamma $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and gamma $=$ 2k - 1}%
+  {gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their journal version not read, their arXiv v2 does not state it)}%
+  {gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their journal version not read, their arXiv v2 does not state it)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/theorem_c}{}{there is no connected outerplanar graph other than C5 with iota $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and iota $=$ 2k - 1}%
+  {iota $\le$ gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {iota $\le$ gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/certificate_a}{}{a list of 9 profiles meets the conditions of PROOF.md, section 4 (iota $\le$ rho for K4-free chordal graphs)}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/certificate_b}{}{a list of 19 profiles meets the conditions of PROOF.md, section 5 (gamma $\le$ 2 rho - 1 for maximal outerplanar graphs other than the sun)}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/certificate_c}{}{a list of 99 profiles meets the conditions of PROOF.md, section 6 (iota $\le$ 2 rho - 1 for connected outerplanar graphs other than C5)}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/three_tree}{}{there is a 3-tree on 11 vertices with isolation number 2 and packing number 1}%
+  {arXiv:2606.18172v1, p. 15, gets chordal graphs with unbounded iota/rho by doubling the vertices of split graphs (opened 2026-12-24)}%
+  {arXiv:2606.18172v1, p. 15, gets chordal graphs with unbounded iota/rho by doubling the vertices of split graphs (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{isolation_packing_two_trees/outerplanar_double}{}{there is a connected outerplanar graph on 10 vertices with domination number 4 and packing number 2}%
+  {none searched for}%
+  {none searched for}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{isolation_packing_two_trees/large_mop}{}{there is a maximal outerplanar graph on 345 vertices with domination number 101, isolation number 35 and packing number 65}%
+  {none searched for}%
+  {none searched for}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@isolation_packing_two_trees}{%
+  there is no chordal graph without K4 whose isolation number exceeds its packing number; so iota $\le$ rho for every 2-tree and every maximal outerplanar graph & asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota $\le$ gamma $\le$ 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no maximal outerplanar graph other than the 6-vertex sun with gamma $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and gamma $=$ 2k - 1 & gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their journal version not read, their arXiv v2 does not state it) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no connected outerplanar graph other than C5 with iota $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and iota $=$ 2k - 1 & iota $\le$ gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  a list of 9 profiles meets the conditions of PROOF.md, section 4 (iota $\le$ rho for K4-free chordal graphs) & no such list was found in the sources of STATEMENT.md & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  a list of 19 profiles meets the conditions of PROOF.md, section 5 (gamma $\le$ 2 rho - 1 for maximal outerplanar graphs other than the sun) & no such list was found in the sources of STATEMENT.md & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  a list of 99 profiles meets the conditions of PROOF.md, section 6 (iota $\le$ 2 rho - 1 for connected outerplanar graphs other than C5) & no such list was found in the sources of STATEMENT.md & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a 3-tree on 11 vertices with isolation number 2 and packing number 1 & arXiv:2606.18172v1, p. 15, gets chordal graphs with unbounded iota/rho by doubling the vertices of split graphs (opened 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a connected outerplanar graph on 10 vertices with domination number 4 and packing number 2 & none searched for & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a maximal outerplanar graph on 345 vertices with domination number 101, isolation number 35 and packing number 65 & none searched for & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{k_subset_superstrings/m10_4_upper}{213}{m(10,4) $\le$ 213}%
   {$\le$ 213}%
   {Hurlbert, SIAM J. Discrete Math. 7 (1994), p. 604: Jackson found a universal cycle by computer; the cycle is not printed (read 2026-12-23)}%

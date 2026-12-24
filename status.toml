@@ -239,8 +239,10 @@ claim = "Computer-assisted existence proofs, no record point counts: spherical t
 verify = ["verify.py"]
 
 [problems.isolation_packing_two_trees]
-title = "Isolation and packing in 2-trees"
-status = "open"
+title = "Isolation number, domination number and packing number in 2-trees and outerplanar graphs"
+status = "partial"
+claim = "Unreviewed computer-assisted proofs (PROOF.md) of three inequalities for the isolation number iota, domination number gamma and packing number rho: iota <= rho for every chordal graph without K4, so for every 2-tree and every maximal outerplanar graph (asked for the latter in arXiv:2606.18172, p. 18); gamma <= 2 rho - 1 for every maximal outerplanar graph other than the 6-vertex sun; iota <= 2 rho - 1 for every connected outerplanar graph other than C5; each with equality for every value of rho. verify.py checks the finite conditions of the proofs (lists of 9, 19 and 99 table profiles closed under the gluing operations), the gluing formulas on small graphs, and the example graphs. The written lemmas are checked by nobody but the author, and no claim of novelty is made (some required sources could not be searched)."
+verify = ["verify.py"]
 
 [problems.k_subset_superstrings]
 title = "Shortest k-subset superstrings (P_k^n-covers): open entries of the Weissenfels-Iurlano-Raidl table"

@@ -1,14 +1,49 @@
-"""Tests for problems/isolation_packing_two_trees: the search finds what it reports and verify.py re-checks it."""
+"""Tests for problems/isolation_packing_two_trees: verify.py accepts the record, search.py rebuilds its example
+graphs and finds fresh certificates that verify.py accepts, and census.py agrees with verify.py on random graphs."""
 
 from __future__ import annotations
 
+import json
+import random
+import shutil
+from itertools import combinations
+
 import pytest
 
-from problems.isolation_packing_two_trees import search, verify  # noqa: F401
-
-# Remove this skip once search.py and verify.py are implemented.
-pytestmark = pytest.mark.skip(reason="problem scripts not implemented yet")
+from problems.isolation_packing_two_trees import census, search, verify
 
 
 def test_verify_accepts_recorded_result() -> None:
-    assert verify.main() == 0
+    assert verify.main([]) == 0
+
+
+def test_examples_in_the_record_are_the_ones_search_builds() -> None:
+    record = json.loads(search.RESULT.read_text(encoding="utf-8"))
+    assert record["three_tree"] == search.from_graph6(search.THREE_TREE)
+    assert record["outerplanar_double"] == search.from_expression(search.OUTERPLANAR)
+    assert record["large_mop"] == search.LARGE_MOP
+
+
+@pytest.mark.skipif(shutil.which("g++") is None, reason="needs g++")
+def test_fresh_certificates_pass() -> None:
+    lists = search.certificates({"a": (2, 1, 5), "b": (2, 1, 5)})
+    assert verify.certificate_a(lists["a"]) == len(lists["a"])
+    assert verify.certificate_b(lists["b"]) == len(lists["b"])
+
+
+def test_census_and_verify_agree_on_random_graphs() -> None:
+    rng = random.Random(3)
+    for _ in range(150):
+        n = rng.randint(2, 8)
+        edges = [e for e in combinations(range(n), 2) if rng.random() < rng.choice([0.2, 0.35, 0.6])]
+        order, back = census.decode(census.encode(n, edges))
+        assert (order, sorted(back)) == (n, edges)
+        assert census.values(n, edges) == verify.parameters(n, edges), (n, edges)
+
+
+def test_parameters_of_known_graphs() -> None:
+    path = [(i, i + 1) for i in range(5)]
+    assert verify.parameters(6, path) == (2, 2, 2)  # P6: no vertex covers both end edges
+    petersen = [(i, (i + 1) % 5) for i in range(5)] + [(i, i + 5) for i in range(5)] + [(5 + i, 5 + (i + 2) % 5) for i in range(5)]
+    assert verify.parameters(10, petersen) == (3, 1, 3)
+    assert verify.parameters(3, []) == (0, 3, 3)
