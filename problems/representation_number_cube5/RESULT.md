@@ -21,7 +21,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
   search tree in result.json has 9267 splits and is replayed in a few seconds.
 
 The upper bounds are witnesses. The lower bound rests on verify.py's search and on PROOF.md, Lemmas 1 to 6, which say why that search covers all words.
-PROOF.md was read line by line by one other agent of the same model family, no error in the mathematics found; not read by a person or another model. Nothing is called new; STATEMENT.md lists what was not searched or read.
+PROOF.md was read line by line by one other agent of the same model family, no error in the mathematics found; not read by a person or another model. Not new: the values for n = 4, 5, 6 and the bound for n = 7 were announced by Halldorsson and Kitaev on 11 Oct 2026 (Zenodo, doi:10.5281/zenodo.23296522); see STATEMENT.md.
 
 ## How it was checked
 

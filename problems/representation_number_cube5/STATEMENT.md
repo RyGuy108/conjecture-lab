@@ -65,7 +65,10 @@ There is no Lean statement.
 - **What is known:** R(Q_n) ≤ n for all n (Broere and Zantema); equality for n ≤ 3 (classical) and for n = 4 (Pyatkin and Safarova);
   R(Q_n) = O(log n / log log n) (Hefty et al.); R(Q_n) ≥ Ω(log log n) (the unread paper, as cited by Pyatkin and Safarova). No value for n = 5, 6
   and no answer to the question was found in the places listed.
-- **Verdict:** the question was printed as open in 2024 and 2026. This problem gives explicit words that answer it, a short independent proof of the
+- **Prior art found on 2026-12-24, after the work was done:** M. M. Halldorsson and S. Kitaev, Zenodo, doi:10.5281/zenodo.23296522, 11 Oct 2026 (found by a web search
+  limited to zenodo.org; the record page was read, the files were not opened). It announces 4-uniform words for Q_4, Q_5, Q_6, 5-uniform words for Q_7 and Q_8, and an LRAT proof that Q_4 has no 3-uniform word. So
+  R(Q_4) = R(Q_5) = R(Q_6) = 4 and R(Q_7) <= 5 were public before this record, which is a reproduction by other words and another search.
+- **Verdict:** settled elsewhere, see the previous item. Before that find: the question was printed as open in 2024 and 2026. This problem gives explicit words that answer it, a short independent proof of the
   published lower bound for Q_4, and R(Q_6). No novelty claim is made: see the gaps above.
 
 ## Target screen

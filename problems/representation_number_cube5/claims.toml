@@ -1,5 +1,5 @@
 # What this problem establishes; format in README.md. R(G) is the representation number and Q_n the n-cube, as in STATEMENT.md.
-# Nothing is claimed as new: several sources could not be searched, and one paper was not read (STATEMENT.md, novelty.toml).
+# Nothing here is new: the values were announced in doi:10.5281/zenodo.23296522 on 11 Oct 2026 (STATEMENT.md).
 # Not claimed: the value of R(Q_7) (it is 4 or 5); anything about words without the symmetry used in search.py that were not found.
 
 [[claim]]
@@ -29,8 +29,8 @@ verify = "verify.py"
 record = "result.json"
 bind = { value = "/words/4/k", n = "/words/4/n" }
 novelty = "none"
-previous_best = "<= 5"
-previous_best_source = "Broere and Zantema, arXiv:1808.01800v1, Theorem 8 (opened 2026-12-24)"
+previous_best = "<= 4"
+previous_best_source = "Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)"
 
 [[claim]]
 id = "q6_upper"
@@ -44,8 +44,8 @@ verify = "verify.py"
 record = "result.json"
 bind = { value = "/words/5/k", n = "/words/5/n" }
 novelty = "none"
-previous_best = "<= 6"
-previous_best_source = "Broere and Zantema, arXiv:1808.01800v1, Theorem 8 (opened 2026-12-24)"
+previous_best = "<= 4"
+previous_best_source = "Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)"
 
 [[claim]]
 id = "q7_upper"
@@ -59,8 +59,8 @@ verify = "verify.py"
 record = "result.json"
 bind = { value = "/words/6/k", n = "/words/6/n" }
 novelty = "none"
-previous_best = "<= 7"
-previous_best_source = "Broere and Zantema, arXiv:1808.01800v1, Theorem 8 (opened 2026-12-24)"
+previous_best = "<= 5"
+previous_best_source = "Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)"
 
 [[claim]]
 id = "q4_lower"
@@ -133,8 +133,8 @@ method = "exhaustive"
 check = "ci"
 from = ["q5_lower", "q5_upper"]
 novelty = "none"
-previous_best = "<= 5"
-previous_best_source = "Broere and Zantema, arXiv:1808.01800v1, Theorem 8 (opened 2026-12-24)"
+previous_best = "= 4"
+previous_best_source = "Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)"
 
 [[claim]]
 id = "q6_exact"
@@ -146,8 +146,8 @@ method = "exhaustive"
 check = "ci"
 from = ["q6_lower", "q6_upper"]
 novelty = "none"
-previous_best = "<= 6"
-previous_best_source = "Broere and Zantema, arXiv:1808.01800v1, Theorem 8 (opened 2026-12-24)"
+previous_best = "= 4"
+previous_best_source = "Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)"
 
 [[claim]]
 id = "least_n"
@@ -161,8 +161,8 @@ record = "result.json"
 bind = { value = "/least_n_below" }
 rests_on = "PROOF.md, Lemmas 1 to 6 (written here)"
 novelty = "none"
-previous_best = ""
-previous_best_source = "STATEMENT.md: printed as an open question in doi:10.37236/12806 (2024), Remark 29, and doi:10.33048/daio.2026.33.858 (2026), p. 106 (both opened 2026-12-24); that the answer is at least 5 follows from the latter's Theorem 1; doi:10.1016/j.jcta.2026.106215 not read"
+previous_best = "= 5"
+previous_best_source = "Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)"
 
 [[claim]]
 id = "all_n"
