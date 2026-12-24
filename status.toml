@@ -157,6 +157,10 @@ claim = "No holdout decided. For [14/15, 1/66, 9/2, 121/3, 5/7, 10/11] (the bbch
 verify = ["verify.py"]
 non_cnf_hash_keys = ["holdout_list_sha256"]
 
+[problems.gated_transversals_cubic]
+title = "Smallest claw-free subcubic graphs with no (1,1,3,3,4)-packing colouring"
+status = "open"
+
 [problems.generalized_schur_four_colour]
 title = "Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)"
 status = "partial"
