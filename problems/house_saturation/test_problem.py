@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import random
+import subprocess
+import sys
 from itertools import combinations, permutations
 from pathlib import Path
 
@@ -104,3 +106,13 @@ def test_order_15_list_is_the_families_without_leaves() -> None:
     made = [g for g in verify.families(15) if min(map(len, g)) >= 2]
     assert len(made) == len(graphs) == 8
     assert all(any(verify.same(g, h) for h in made) for g in graphs)
+
+
+def test_lemma_4_5_is_reached_and_holds_on_its_graph() -> None:
+    """No graph of the complete lists or the random runs meets the hypothesis of PROOF.md 4.5; this one does."""
+    path = HERE / "offci/lemma_4_5_graph.txt"
+    g = verify.from_graph6(path.read_text().split()[0])
+    assert len(g) == 14 and verify.size(g) == 24 and verify.is_saturated(g)
+    done = subprocess.run([sys.executable, "check_lemmas.py", str(path)], cwd=HERE, capture_output=True, text=True)
+    assert done.returncode == 0, done.stdout
+    assert "12 4.5 two different P pairs" in done.stdout and "1 graphs, 0 failures" in done.stdout

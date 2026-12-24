@@ -43,9 +43,13 @@ odd n >= 7, all house-saturated graphs with 3(n-1)/2 edges (PROOF.md, Theorem B)
     general n for the house. These values are credited to it; the exception n = 8 is visible there.
   - B. L. Currie, J. R. Faudree, R. J. Faudree, J. R. Schmitt, "A survey of minimum saturated graphs", Electron. J. Combin. DS19v2 (2021), searched
     2026-12-24 through a tool that answers questions on the text: no house, theta graph or C_5 plus a chord found.
-  - arXiv:2606.22011v3 (Hua, Peng), opened 2026-12-24: no mention of the house in this version.
+  - arXiv:2606.22011v3 (Hua, Peng), the later version, opened 2026-12-24: no mention of the house in this version.
   - Not read: R. J. Faudree, R. J. Gould, "Saturation numbers for nearly complete graphs", Graphs Combin. 29 (2013); Hua, Peng, "Minimum bull-saturated graphs",
-    Discrete Math. 349 (2026) 114674; the forthcoming paper by Ji et al. that arXiv:2606.22011v1 is reported to announce.
+    Discrete Math. 349 (2026) 114674, where the general question (all graphs on 5 vertices not yet settled) was posed before, as quoted in arXiv:2608.16069, p. 2.
+  - arXiv:2606.22011v1 (Hua, Peng, 20 Jun 2026), opened 2026-12-24, p. 17: a forthcoming paper by Ji et al. will give the saturation numbers of two 5-vertex graphs, G_{6,3} and G_7, and
+    G_{6,4} is then the only connected graph on 5 vertices left open. Version 2 of arXiv:2606.22006, four days later, names the house as the one graph left, so the announced paper seems to be about two others
+    (the figure with the labels was not seen). One of the graphs then open, the kite, was settled in arXiv:2608.16069. Its authors write that they are motivated to go on along this line, so the house may be under work elsewhere:
+    search again just before anything is posted.
 - **What is known:** the values for n = 5, ..., 9 (Jambulapati and Faudree, by computer). No general bound for the house was found in the places listed.
   Saturation numbers are not monotone in the graph, so the known results for C_5 or for graphs containing the house do not carry over in one step.
 - **Verdict:** stated as open in June and August 2026. This problem adds a written proof of the value for every n and of the extremal graphs for odd n, not yet reviewed.

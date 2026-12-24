@@ -53,8 +53,8 @@ found = "not searched: no access"
 
 [[record.search]]
 source = "record-holder"
-query = "arXiv papers of Hua and Peng and of Bian, Cui, Ji and Ma: 2606.22006v2, 2606.22011v3, 2608.16069v1"
-found = "open problem in the first, listed as undetermined in the third, no solution in any; the forthcoming paper of Ji et al. was not found"
+query = "arXiv papers of Hua and Peng and of Bian, Cui, Ji and Ma: 2606.22006v2, 2606.22011v1 and v3, 2608.16069v1"
+found = "open problem in the first, listed as undetermined in the third, no solution in any; the forthcoming paper of Ji et al. (by 2606.22011v1, p. 17, on two other 5-vertex graphs) was not found"
 
 [[record.construction]]
 kind = "doubling"

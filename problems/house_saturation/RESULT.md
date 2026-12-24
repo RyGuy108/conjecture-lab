@@ -49,14 +49,16 @@ The extremal graphs for even n are listed for n = 6, 8, 10, 12, 14 only (`result
   The two filters share geng, so a fault in geng would hit both; for n <= 9 verify.py and search.py do not use geng and agree. `sat_paths.c` was written first, by another session;
   the author of `sat_cover.c` had seen it, and used another method (mark every pair left out by a house with one edge missing) for that reason.
 - Proof: `python3 components.py` (5 s of CPU time) lists all components with net <= 1/2, and those with net <= 1 that have a vertex with k_o >= 2 and degree >= 3 (PROOF.md 5.3, 6.4(a)); the lists agree with
-  the hand lists. `python3 check_lemmas.py FILE...` tests the numbered statements on all house-saturated graphs with n <= 9, n = 10 with at most 16 edges, n = 11 with at most 17 edges, and the extremal graphs for n = 12, 13, 14
+  the hand lists. `python3 check_lemmas.py FILE...` tests the statements listed in PROOF.md section 8 on all house-saturated graphs with n <= 9, n = 10 with at most 16 edges, n = 11 with at most 17 edges, and the extremal graphs for n = 12, 13, 14
   (511 graphs, each from every vertex of minimum degree); `python3 check_lemmas.py --random 20000` on 20000 random ones with 8 to 18 vertices. No failure. Case 3 has 328 and 3436 (graph, root) pairs in these runs.
+  Lemma 4.5 is reached by none of these graphs; `python3 check_lemmas.py offci/lemma_4_5_graph.txt` tests it on one graph with 14 vertices (12 times, no failure; also in the tests).
   Such tests can refute a lemma; they do not check an argument.
-- Not checked by anybody but the author: the text of PROOF.md. By the author's own judgement the steps to attack first are 6.3 and 6.4 (Theorem B only), 5.5 and 5.7 (Theorem A), and 4.5, 4.6.
+- The text of PROOF.md was read line by line by one other agent of the same model family, no error found; not read by a person or another model. By the author's own judgement the steps to attack first are 6.3 and 6.4 (Theorem B only), 5.5 and 5.7 (Theorem A), and 4.5, 4.6.
 
 ## Review
 
-None yet.
+No review by a person or another model yet. PROOF.md was read line by line by one other agent of the same model family, no error found; not read by a person or another model (2026-12-24). That reader also repeated the enumeration for
+n = 5..13, and for n = 14, 15 with minimum degree at least 2, with a filter written separately (the same geng) and found the same graphs.
 
 ## Dead ends
 

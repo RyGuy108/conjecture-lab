@@ -1,6 +1,6 @@
 # The saturation number of the house graph: proof
 
-Status of this text: written by the account that did the work, not yet read by anyone else. Section 8
+Status of this text: written by the account that did the work, read line by line by one other agent of the same model family, no error found; not read by a person or another model. Section 8
 says which steps a program has tested and which it has not.
 
 ## 1. Statements
@@ -349,5 +349,7 @@ So sat(n, house) <= ceil(3(n-1)/2) for all n >= 5 (odd n: type T), <= 5 for n = 
 - Section 7: verify.py tests the constructions for 5 <= n <= 40 and the types T, K, B for odd n from 7 to 21, from the definition.
 - Theorem A for n = 5, ..., 9 and the lists of extremal graphs there (so Theorem B for n = 7, 9): verify.py, by complete enumeration. Larger n off-CI: RESULT.md.
 - Lemma 5.3(b), (c) and 6.4(a): components.py lists all components by an enumeration whose finiteness is shown in its header; the lists agree with the ones above.
-- Statements 2.2, 2.4, 3.1, 3.3 - 3.6, 4.1 - 4.6 with (1), 5.1 - 5.5 with (3), and Theorems A and B: check_lemmas.py tests them on complete lists of house-saturated graphs with few vertices and on random ones (counts in RESULT.md). This can find a false lemma, but does not check the arguments.
-- Not checked by any program: the written arguments themselves, in particular the case analyses in 4.8, 5.7, 6.2, 6.3 and 6.4.
+- Statements 2.2, 2.4, 3.1, 3.3 - 3.6, 4.1 - 4.4 with (1), 4.6, 5.1 - 5.5 with (3), and Theorems A and B: check_lemmas.py tests them on complete lists of house-saturated graphs with few vertices and on random ones (counts in RESULT.md). This can find a false lemma, but does not check the arguments.
+- Statement 4.5: its hypothesis (two type P vertices with different neighbourhoods) occurs in none of those graphs. check_lemmas.py tests it on one graph with 14 vertices, offci/lemma_4_5_graph.txt, only. The second reader's SAT search
+  found no violation of 4.5 for n = 14, 15, 16, no graph with the hypothesis for n = 13, and no violation of 5.6(a), (b) for n <= 12 (solver answers without certificates, program not in this repository).
+- Not checked by any program: the written arguments themselves, in particular 3.7, 3.8, 5.6 and the case analyses in 4.8, 5.7, 6.2, 6.3 and 6.4.
