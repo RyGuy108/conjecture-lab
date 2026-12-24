@@ -1,0 +1,65 @@
+
+\ifdefined\problem\else
+  \theoremstyle{definition}
+  \newtheorem{problem}[theorem]{Problem}
+  \theoremstyle{plain}
+\fi
+
+\section{Open problems}\label{sec:open}
+
+The gap between the lower bounds and the trivial upper bound $2n^2$ is large,
+and our bounds are only what one symmetric tabu search reached in about $23$ minutes on four
+cores; the same search without symmetry, started from these sets, found nothing larger. For
+$n=7$ the same search finds $73$ points, below the known $74$, so it is not strong enough to
+suggest where the truth lies. Kudriashov observes a layer structure $2n^2-2n+4$ in the optima
+for $n=2,3,4,6$ that fails for $n=5$ and $n=7$~\cite{kudriashov2026cube}.
+
+\begin{problem}\label{prob:cube}
+Improve the bounds $\cubetwelve\le a(12)\le 288$ and $\cubethirteen\le a(13)\le 338$. In particular, decide
+whether $\cubetwelve$ is the largest size of a set in $G_{12}$ that is invariant under the coordinate
+permutations and the central inversion. By P\'or and Wood~\cite{porwood2007}, $a(n)=\Theta(n^2)$;
+the constant is not known.
+\end{problem}
+
+\section{A remark on halving lines}\label{sec:halving}
+
+The first version of this paper also gave lower bounds for $h(n)$, the largest number of halving lines of
+$n$ points in the plane with no three on a line, $n$ even; a halving line passes through two of the points
+and has $(n-2)/2$ of them on each side. The bounds were $h(34)\ge 81$ and $h(36)\ge 87$. We withdraw them as
+results, because larger values follow in one step from a point set that was already public.
+R.~Chappell published a set of $38$ points on 4 August 2026 for its few crossings
+(\path{records/n038.asc} in~\cite{chappell2026rcn}). By our count it has $98$ halving
+lines. % numbers.py: H1
+Without the points $(586878,693709)$ and $(304756,928400)$ it has $90$, and without
+$(291283,450623)$ and $(355309,882811)$ as well it has $82$, % numbers.py: H2, H3
+so $h(36)\ge 90$ and $h(34)\ge 82$. The credit for these two bounds belongs to Chappell's data; we only
+deleted points and counted, and we do not claim them as results of this paper. The two sets are in the
+repository as \path{docs/review-d/halving_lines_h34_82.json} and
+\path{docs/review-d/halving_lines_h36_90.json}, and two checkers count their halving lines in CI
+(\path{tests/test_second_checks.py}).
+
+\section*{Data availability}
+The witnesses, search programs, checkers and controls are in the public repository
+\url{https://github.com/RyGuy108/conjecture-lab}~\cite{conjlab}. This paper refers to the commit
+\begin{center}\texttt{\repocommit}.\end{center}
+\noindent
+The folder \path{problems/cube_no_three_in_line/} holds the witnesses (\path{result.json}), the search code,
+the checker
+\path{verify.py} with its good and bad controls, and a record of the method, the dead ends and
+the run times (\path{RESULT.md}). The second checker is
+\path{cube_no_three_in_line_check.py} in \path{docs/review-d/}. The cited commit also keeps the earlier
+$179$- and $205$-point sets.
+
+\section*{Use of AI and computational resources}
+AI coding agents (Anthropic's Claude, through Claude Code) wrote the search programs and the checkers of
+this paper and ran them. They also corrected its text, including the passages that are new in this
+version. No independent novelty review of the results has passed yet. The author set the direction of the
+project and the kind of problems to target, chose which problems and results to pursue, and is responsible
+for every claim.
+
+The checks are arranged so that a reader need not trust the search code or the author. Both bounds
+are supported by explicit point sets, printed in this paper and recorded in the repository,
+and checked by two short programs that share no code with the searches and use only integer
+arithmetic (Section~\ref{sec:methods-check}); the checker \path{verify.py} is shown to reject near misses
+(Section~\ref{sec:methods-controls}). The search programs are in C and Python, and each search
+run used one core of a $4$-core Linux cloud machine.
