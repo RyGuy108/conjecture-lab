@@ -480,11 +480,18 @@ def check(data: object) -> list[str]:
     return [f"n_cc(4) = {order}", unique, f"n_gap(2) = {gap_order}"]
 
 
+def no_double(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    if len(dict(pairs)) != len(pairs):
+        raise Reject("a key is given twice")
+    return dict(pairs)
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     path = Path(args[0]) if args else RECORDED
     try:
-        claims = check(json.loads(path.read_text(encoding="utf-8")))
+        text = path.read_text(encoding="utf-8")
+        claims = check(json.loads(text, object_pairs_hook=no_double))
     except (OSError, ValueError, Reject) as error:
         print(f"REJECTED {path}: {error}", file=sys.stderr)
         return 1

@@ -1,6 +1,6 @@
 # Proofs
 
-Written by the author of this record and not reviewed. What a program checks is marked **[program]**;
+Written by the author of this record. A second agent of the same model family read the proofs; no person or other model has (RESULT.md, Review). What a program checks is marked **[program]**;
 everything else is a hand proof. Section 3 is a complete hand proof that no connected graph with at
 most 11 vertices needs four cops. Order 12 (Section 4) uses a short computation.
 
@@ -97,7 +97,7 @@ vertices. The undominated vertices are all low, so Lemma 2 applies with (a). ∎
 
 *Proof.* We use Reed's theorem (B. Reed, Paths, stars and the number three, Combin. Probab. Comput. 5
 (1996) 277–295; statement read in arXiv:2305.19820, Theorem 1.1): a graph on N vertices with all degrees at least 3 has domination number at
-most 3N/8. Let H consist of four disjoint copies of G, with six more edges for each low vertex u of
+most 3N/8 (the graph need not be connected, and H below may not be). Let H consist of four disjoint copies of G, with six more edges for each low vertex u of
 G, joining the four copies of u to each other. In H every vertex has degree at least 3: the low ones
 from the new edges alone. So H, with 4n vertices, has a dominating set X with |X| ≤ 3n/2, and some copy G' of G
 contains at most 3n/8 vertices of X. A high vertex of G' has all its H-neighbours in G', so it is dominated by the
@@ -204,8 +204,8 @@ By (ii) at most two vertices of the 5-cycle are low. Each high one has a neighbo
 - One low vertex, say c1. The high vertices c2, c3, c4, c5 and h need at least 4 + 2 = 6 edges, so equality holds everywhere: each of c2, ..., c5
   has exactly one neighbour in A, h has exactly a1 and a2, c1 and h' have none, and each of a1, a2, a3 has exactly two
   neighbours in R. By (iii) c2 and c5, neighbours of c1, are not adjacent to a1 or a2; so a3 is adjacent to c2 and c5 and to nothing else in R, and
-  a1, a2 are adjacent to one of c3, c4 each. Now {h, a3, c3} dominates h, a1, a2 (by h), v, a3, c2, c5 (by a3) and c3, c4 (by c3). The vertices
-  that are left, c1 and h', are low (h' has degree 1). This contradicts Lemma 3.
+  a1, a2 are adjacent to one of c3, c4 each. Now {h, a3, c3} dominates h, a1, a2 (by h), v, a3, c2, c5 (by a3) and c3, c4 (by c3). The vertex
+  h' is a neighbour of h, so only c1 is left, and it is low. This contradicts Lemma 3.
 
 *H = C7.* If all seven vertices of R were high, there would be at least 7 edges between A and R. So some vertex is low, say
 c3 of the cycle c1 ... c7. R(c1) = {c7, c1, c2} and R(c5) = {c4, c5, c6} leave only c3. Lemma 4 applies, a contradiction. ∎
@@ -242,7 +242,9 @@ With Theorem B this proves that 12 is the least order of a connected graph with 
 
 *The lower bound cc(G_12) ≥ 4 without a computer.* Lemma 3.1 of arXiv:2612.35905 says: if G has no 4-cycle as a subgraph and no
 vertex of minimum degree δ is in a triangle, then cc(G) ≥ min(γ(G), δ(G) + 1). G_12 is cubic of girth 5. A set of three vertices dominates at most 12
-vertices, with equality only if the three closed neighbourhoods are disjoint and cover everything; γ(G_12) = 4 says that no such partition exists **[program]**.
+vertices, with equality only if the three closed neighbourhoods are disjoint and cover everything; so there would be three vertices at distance
+at least 3 from each other. Join two vertices of G_12 when their distance is at least 3: the result is a 4-cycle 0 9 5 6 and an 8-cycle 1 8 3 11 2 7 4 10 (vertices numbered
+as in the graph6 string), which has no triangle. So γ(G_12) ≥ 4.
 
 *Remark (not used).* Lemma 2 also holds with a third kind of component: (c) there are d in D and a vertex x outside K, joined to d by a path in
 G − K, such that every vertex of K is a neighbour of x and N(K) − K ⊆ N[D − d]. The proof is that of kind (b): the cop from d walks to x in G − K, and
@@ -257,7 +259,7 @@ c = 2 and cc = 4 **[program]**. ∎
 
 ## 5. Order 13
 
-**[program, not run in CI]** The same generation for n = 13, followed by the exact game, gives the list in `order13.txt`: see RESULT.md for the counts and the two
+**[program, not run in CI]** The same generation for n = 13, followed by the exact game, gives the list in `order13.json`: see RESULT.md for the counts and the two
 programs that agree on them.
 
 ## 6. More cops
