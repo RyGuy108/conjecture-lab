@@ -385,6 +385,10 @@ claim = "No new bound: N_6 >= 28 and N_{>=6} >= 21 stand (Dyson-McKay, arXiv:260
 verify = ["verify.py"]
 sat_proofs = "ci-own-checker"
 
+[problems.representation_number_chessboards]
+title = "Representation numbers of rook and knight graphs"
+status = "open"
+
 [problems.ring_loading_beta]
 title = "Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate"
 status = "partial"
