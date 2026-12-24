@@ -1,0 +1,183 @@
+# Searches and one-step attempts. The record is incomplete (several required sources could not be reached), so every claim has novelty "none".
+
+[[record]]
+claim = "rook_oblong"
+date = 2026-12-24
+account = "B"
+model = "account B's model, see COLLAB.md"
+
+[[record.search]]
+source = "leaps-in-bounds"
+not_applicable = "a collection of Ramsey-type bounds; representation numbers of words are not of that kind"
+
+[[record.search]]
+source = "zerothesis"
+query = "none"
+found = "not searched: not tried from this machine"
+
+[[record.search]]
+source = "zenodo"
+query = "none"
+found = "not searched: Zenodo and DataCite answer HTTP 403 at the proxy"
+
+[[record.search]]
+source = "oeis"
+query = "none"
+found = "not searched: HTTP 403 at the proxy"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv keyword searches of 2026-12-24 listed in STATEMENT.md"
+found = "only the source (arXiv:2609.22311); the full listing of math.CO was not walked"
+
+[[record.search]]
+source = "github"
+query = "code search: rook graph representation number word-representable; 'word-representable' rook; 2609.22311; 'word-representable' knight"
+found = "17, 22, 7 and 11 hits; a Lean formalisation of the source and a catalog, both with the questions open; text fragments only"
+
+[[record.search]]
+source = "house-of-graphs"
+query = "none"
+found = "not searched: HTTP 403 at the proxy"
+
+[[record.search]]
+source = "surveys-tables"
+query = "Tables 2a, 2b and 3 of arXiv:2609.22311v1"
+found = "rook: entry (3, n >= 4) open; knight: >= 3 for m >= 3 except (3,3), (3,4)"
+
+[[record.search]]
+source = "google-scholar"
+query = "none"
+found = "not searched: not reachable"
+
+[[record.search]]
+source = "record-holder"
+query = "S. Kitaev, A. Pyatkin: arXiv:2609.22311, 2609.20881 (abstract), 2611.08553; doi:10.33048/daio.2026.33.858"
+found = "no value for rook graphs with m >= 3 other than (3,3), none for knight graphs with m >= 5; the Acta Informatica version not read"
+
+[[record.construction]]
+kind = "doubling"
+not_applicable = "the claim is a formula for one family; doubling a board leaves the family of the known values"
+
+[[record.construction]]
+kind = "product"
+tried = "Broere and Zantema, Theorem 10, for K_n with its 2-uniform word"
+result = "the upper bound m + 1 for all m <= n, but no lower bound; with the search for Rook_{3,4} reported in arXiv:2609.22311 it gives the case m = 3 completely, so that case alone is not new"
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+not_applicable = "rook graphs are connected"
+
+[[record.construction]]
+kind = "recursive"
+tried = "R(Rook_{m,n}) >= R(Rook_{m-1,n-1}) + 1 by induction"
+result = "no direct proof found; it would follow from the theorem"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "induced subgraphs of smaller boards"
+result = "lower bounds only from smaller known cases, at most 3, or 4 with the search for Rook_{3,4}"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "tables of arXiv:2609.22311"
+result = "no entry for m >= 3 except (3,3)"
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "the counting lower bound of Hefty et al. (doi:10.37236/12806), Theorem 19 and Corollary 20"
+result = "the bound is of order log s / log t and not near m; their Theorem 25 is for bipartite graphs"
+reaches = "no"
+
+[[record]]
+claim = "knight_5_6_lower"
+date = 2026-12-24
+account = "B"
+model = "account B's model, see COLLAB.md"
+
+[[record.search]]
+source = "leaps-in-bounds"
+not_applicable = "a collection of Ramsey-type bounds; representation numbers of words are not of that kind"
+
+[[record.search]]
+source = "zerothesis"
+query = "none"
+found = "not searched: not tried from this machine"
+
+[[record.search]]
+source = "zenodo"
+query = "none"
+found = "not searched: Zenodo and DataCite answer HTTP 403 at the proxy"
+
+[[record.search]]
+source = "oeis"
+query = "none"
+found = "not searched: HTTP 403 at the proxy"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv keyword searches of 2026-12-24 listed in STATEMENT.md"
+found = "only the source (arXiv:2609.22311); the full listing of math.CO was not walked"
+
+[[record.search]]
+source = "github"
+query = "code search: rook graph representation number word-representable; 'word-representable' rook; 2609.22311; 'word-representable' knight"
+found = "17, 22, 7 and 11 hits; a Lean formalisation of the source and a catalog, both with the questions open; text fragments only"
+
+[[record.search]]
+source = "house-of-graphs"
+query = "none"
+found = "not searched: HTTP 403 at the proxy"
+
+[[record.search]]
+source = "surveys-tables"
+query = "Tables 2a, 2b and 3 of arXiv:2609.22311v1"
+found = "rook: entry (3, n >= 4) open; knight: >= 3 for m >= 3 except (3,3), (3,4)"
+
+[[record.search]]
+source = "google-scholar"
+query = "none"
+found = "not searched: not reachable"
+
+[[record.search]]
+source = "record-holder"
+query = "S. Kitaev, A. Pyatkin: arXiv:2609.22311, 2609.20881 (abstract), 2611.08553; doi:10.33048/daio.2026.33.858"
+found = "no value for rook graphs with m >= 3 other than (3,3), none for knight graphs with m >= 5; the Acta Informatica version not read"
+
+[[record.construction]]
+kind = "doubling"
+not_applicable = "a lower bound for one graph"
+
+[[record.construction]]
+kind = "product"
+not_applicable = "knight graphs are not Cartesian products"
+
+[[record.construction]]
+kind = "direct-sum"
+not_applicable = "the graph is connected"
+
+[[record.construction]]
+kind = "recursive"
+not_applicable = "no recursion for lower bounds of representation numbers was found"
+
+[[record.construction]]
+kind = "deletion"
+tried = "induced subgraphs with published representation number at least 4: Q_4 (doi:10.33048/daio.2026.33.858) and the crown graphs H_{n,n} with n >= 7"
+result = "Q_4 is an induced subgraph of the knight graph from 7 x 7 on, so the bound for those boards is a one-step corollary; it is not one of the 5 x n boards with n <= 12 nor of 6 x 6, 6 x 7, 6 x 8. Two squares have at most 2 common neighbours, so no H_{n,n} with n >= 7 occurs"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "Table 3 of arXiv:2609.22311"
+result = "only >= 3"
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "upper bound ceil(N/4) for bipartite graphs (arXiv:2609.35842)"
+result = "an upper bound, 8 for 30 squares"
+reaches = "no"

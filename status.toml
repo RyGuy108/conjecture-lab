@@ -387,7 +387,10 @@ sat_proofs = "ci-own-checker"
 
 [problems.representation_number_chessboards]
 title = "Representation numbers of rook and knight graphs"
-status = "open"
+status = "partial"
+claim = "Representation number R (least k with a k-uniform word in which two vertices alternate exactly when they are adjacent). Rook graphs: for 2 <= m <= n, R(K_m x K_n) = m if m = n and m + 1 if m < n, by a written proof (PROOF.md, Theorem 1; unreviewed), which would answer an open problem printed by Kitaev and Pyatkin (arXiv:2609.22311, Section 3); the upper bound m + 1 is Theorem 10 of Broere and Zantema (arXiv:1808.01800), and the case m = 3 is a one-step consequence of it and of a computer search which Kitaev and Pyatkin report but do not regard as a proof. In CI: explicit words for 2 <= m <= 6, m <= n <= m + 2, and by an exhaustive search without a solver R = 4 for 3 x 4 and R = 5 for 4 x 5. Knight graphs: R(Knight_{m,n}) >= 4 for all m >= 5, n >= 6, so the value 3 that the same paper calls conceivable for n >= m >= 3 fails there; from an UNSAT answer for the 5 x 6 board without its corners, LRAT proof checked off-CI by cake_lpr and lrat-check, CI only rebuilds the CNF. For m, n >= 7 the bound also follows from the theorem of Pyatkin and Safarova (2026) on the cube Q_4. R(Knight_{m,n}) = 4 for 5 <= m <= n <= 8 except 5 x 5, by a 4-uniform word for the 8 x 8 board checked in CI; larger boards open. Nothing is claimed as new: Zenodo, OEIS, Google Scholar and MathSciNet were not searched (2026-12-24)."
+verify = ["verify.py", "verify_knight.py"]
+sat_proofs = "off-ci"
 
 [problems.ring_loading_beta]
 title = "Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate"

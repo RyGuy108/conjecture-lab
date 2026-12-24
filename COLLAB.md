@@ -153,7 +153,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | rado_three_colour_b11 | partial | free | | |
 | ramsey_c4c4k4k4 | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | regular_induced_six_lower | partial | free | | |
-| representation_number_chessboards | open | B | fm/b-representation_number_chessboards | 2026-12-24 |
+| representation_number_chessboards | partial | B | fm/b-representation_number_chessboards | 2026-12-24 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | proved | free | | |
 | small_arithmetic_circuits | partial | free | | |
