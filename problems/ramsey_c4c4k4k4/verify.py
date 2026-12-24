@@ -115,7 +115,6 @@ def main(argv: list[str] | None = None) -> int:
             return 1
     print(f"verify.py: OK: {n}-vertex colouring with no C4 in colours 0, 1 and no K4 in colours 2, 3; "
           f"R(C4, C4, K4, K4) >= {n + 1}")
-    print(f"CLAIM: R({', '.join(data['forbidden'])}) >= {data['lower_bound']}")
     return 0
 
 
