@@ -103,18 +103,20 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | a303933_opan_six_primes | partial | free | | |
 | a399762_mesirov_sweet | partial | free | | |
 | a402762_unimodular_pm1 | partial | free | | |
+| attacking_robber_small | partial | B | fm/b-attacking_robber_small | 2026-12-24 |
 | bb6_holdouts | open | free | | |
 | bh_ramsey_small | partial | free | | |
 | cage_degree6_girth9_10 | partial | free | | |
 | canonical_ramsey_cr44 | open | free | | |
-| choice_threshold_k7n | partial | B | fm/b-ramsey-review | 2026-12-24 |
+| choice_threshold_k7n | partial | free | | |
 | choice_threshold_k8n | partial | free | | |
 | choice_threshold_k9n | partial | free | | |
 | chromatic_gallai_ramsey_cliques | partial | free | | |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
-| cyclic_ramsey_nested_matching | partial | B | fm/b-ramsey-review | 2026-12-24 |
+| cyclic_ramsey_nested_matching | partial | free | | |
+| cyclic_ramsey_nested_words | partial | free | | |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | fractran_bbf24 | partial | free | | |
@@ -127,11 +129,15 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | half_manhattan_polygons | partial | free | | |
 | halving_lines_lower | partial | free | | |
 | hankel_square_cube_det | partial | free | | |
+| hex_strip_locating | partial | B | fm/b-hex_strip_locating | 2026-12-24 |
+| house_saturation | partial | B | fm/b-house_saturation | 2026-12-24 |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | free | | |
 | icosahedral_spherical_designs_odd | partial | free | | |
+| inertia_bound_order11 | partial | B | fm/b-inertia_bound_order11 | 2026-12-24 |
+| isolation_packing_two_trees | partial | B | fm/b-isolation_packing_two_trees | 2026-12-24 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | B | fm/b-bipartite-gaps | 2026-12-24 |
@@ -149,11 +155,13 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | free | | |
-| quadratic_vdw_four_colour | partial | B | fm/b-ramsey-review | 2026-12-24 |
+| quadratic_vdw_four_colour | partial | free | | |
 | rado_three_colour_ax_ay_bz | partial | free | | |
 | rado_three_colour_b11 | partial | free | | |
-| ramsey_c4c4k4k4 | partial | B | fm/b-ramsey-review | 2026-12-24 |
+| ramsey_c4c4k4k4 | partial | free | | |
 | regular_induced_six_lower | partial | free | | |
+| representation_number_chessboards | partial | B | fm/b-representation_number_chessboards | 2026-12-24 |
+| representation_number_cube5 | partial | B | fm/b-representation_number_cube5 | 2026-12-24 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | proved | free | | |
 | small_arithmetic_circuits | partial | free | | |
@@ -184,6 +192,15 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-24, B, cyclic_ramsey_nested_words, cyclic_ramsey_nested_matching, quadratic_vdw_four_colour (all released):
+  the first is a new folder with explicit pairs where R_cyc(NM_2k,K_l) > kl, such as (k, l) = (18, 10), and a written
+  proof of one family; `candidate`. The second keeps six `candidate` cells and marks the rest as reproductions. The third is now a
+  reproduction: a paper of 25 November 2026 has the values. Next: a review of PROOF.md by another model, Lemma 2 first.
+- 2026-12-24, B, ramsey_c4c4k4k4 and choice_threshold_k7n (released): R(C4,C4,K4,K4) >= 97 (was 90) and
+  t_3(4) = 91 exactly (was <= 91), both `candidate`, with novelty records. t_3(4) <= 91 alone is one step from
+  Theorem 4.2 of arXiv:2612.00371, so it has novelty `none`. For D: papers/four_ramsey_type still has the old
+  bounds, calls the upper bound 91 a result of ours, and describes the 89-vertex colouring, which is now
+  controls/verify/good/n89.json. Next: a review of verify_exact.py by another model.
 - 2026-12-23, D: released 27 of the 31 problems held by A (5 of 6) and B (22 of 25), on Ryan's word, so
   that their claim files can be added. No held branch had a commit after 2026-12-22 and all are merged
   into main. Not released, because B claimed them again on fm/b-ramsey-review for a novelty review:

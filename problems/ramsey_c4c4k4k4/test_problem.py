@@ -21,7 +21,7 @@ def test_verify_accepts_recorded_result() -> None:
 
 def test_recorded_bound() -> None:
     data = json.loads((HERE / "result.json").read_text())
-    assert data["n"] == 89 and data["lower_bound"] == 90
+    assert data["n"] == 96 and data["lower_bound"] == 97
 
 
 @pytest.mark.parametrize("path", sorted((HERE / "controls" / "verify" / "good").glob("*.json")))

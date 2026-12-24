@@ -1,0 +1,57 @@
+# What this problem establishes; format in README.md. Real symmetric weight matrices throughout, except where
+# "Hermitian" is written. NOT claimed: that any of this was unknown (RESULT.md, "Before any claim of novelty").
+
+[[claim]]
+id = "least_order"
+quantity = "least order of a graph whose inertia bound is attained by no real symmetric weight matrix"
+kind = "exact"
+value = "11"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/least_order" }
+rests_on = "PROOF.md, unreviewed: Facts A to C (inertia bound and interlacing, standard, proved there), Lemmas 2.1 to 2.4 (reduction to connected alpha-critical graphs, nonzero weights), the sign of a minor (Lemma 3.1), Lemma 7.1 (the generator in verify.py misses nothing)"
+novelty = "none"
+previous_best = ">= 11"
+previous_best_source = "Elzinga and Gregory, Electron. J. Linear Algebra 20 (2010) 468-489, p. 486 (all graphs of order <= 10 attain it, own computer search, no certificates; that page read through a page-reading tool 2026-12-24). Upper bound <= 16: Sinkovic, arXiv:1609.02826v1, Theorem 22 (read 2026-12-24)"
+
+[[claim]]
+id = "exceptions_of_order_11"
+quantity = "number of graphs of order 11 whose inertia bound is attained by no real symmetric weight matrix"
+kind = "exact"
+value = "3"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/order_11_exceptions" }
+rests_on = "the list of the 573 connected alpha-critical graphs of order 11, whose completeness was checked outside CI by three programs (RESULT.md); PROOF.md, Theorem 6.2, unreviewed. In CI: that the three graphs are exceptions, that 573 graphs are listed, and the matrices for the other 571"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no count for order 11 found in the places listed"
+
+[[claim]]
+id = "hermitian_order_at_most_11"
+kind = "range"
+statement = "every graph attains the inertia bound with a complex Hermitian weight matrix, for all orders up to 11"
+value = "11"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/hermitian_up_to_order" }
+rests_on = "for order 11 the same list as exceptions_of_order_11; the matrices themselves are checked in CI; PROOF.md, Theorem 6.3, unreviewed"
+novelty = "none"
+previous_best = ">= 10"
+previous_best_source = "follows from the real case n <= 10 of Elzinga and Gregory (2010), p. 486; no Hermitian statement for order 11 found"
+
+[[claim]]
+id = "connected_exceptions_every_order"
+kind = "existence"
+statement = "for every n >= 11 some connected graph of order n has an inertia bound attained by no real symmetric weight matrix"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 4.1 and Corollary 4.3, unreviewed; the tests check the graphs of order 12 and 13"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: known for order 16 and 17 (Sinkovic, arXiv:1609.02826v1); without connectedness larger orders follow at once by adding isolated vertices"

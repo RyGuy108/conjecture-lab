@@ -24,17 +24,23 @@ COLOURS = 4
 RECORD = Path(__file__).with_name("result.json")
 SOLVER = "cadical195"
 
-# (e, f, source). The first nine are the exact values of arXiv:2611.14913 Table 1, recorded
-# to show that this reading of the definition reproduces the paper; the last six are the
-# polynomials x^2 + jx whose exact value the paper leaves open (Lemma 4.2 gives W <= 97).
+# (e, f, source). `source` says where the value stands in print; nothing here is claimed as new
+# (STATEMENT.md, Literature check of 2026-12-24). The first nine are the exact values of
+# arXiv:2611.14913 Table 1, recorded to show that this reading of the definition reproduces the
+# paper; the next six are the polynomials x^2 + jx for which that paper gives only W <= 97
+# (Lemma 4.2) and which O'Neill, Kirkby and Astra published before this search was run.
 # Then x^2 (W = 58, known), and further coprime (e, f) with e >= 1, f >= 1, e + f <= 14 whose
 # W verify.py re-proves within its time limit with margin (sessions/2026-12-14-ef-sweep.md;
-# 5x^2 + 4x, 5x^2 + 6x and 5x^2 + 8x are left out as too slow for that margin). Coprime pairs
-# suffice: W(n P; 4) = n (W(P; 4) - 1) + 1, and D(e x^2 - f x) = D(e x^2 + f x).
+# 5x^2 + 4x, 5x^2 + 6x and 5x^2 + 8x are the slowest and stand in result_slow.json). Coprime
+# pairs suffice: W(n P; 4) = n (W(P; 4) - 1) + 1, and D(e x^2 - f x) = D(e x^2 + f x).
 TABLE_1 = "reproduces arXiv:2611.14913 Table 1"
-OPEN = "new; arXiv:2611.14913 Lemma 4.2 gives only W <= 97"
-SQUARES = "reproduces W(x^2; 4) = 58 (Canakci et al., cited in arXiv:2611.14913)"
-NEW_EF = "new; not in arXiv:2611.14913 Table 1 (Theorem 4.3 gives W <= 64(e + f) + 1)"
+ONEILL = "reproduces O'Neill, Kirkby and Astra (25 November 2026), Theorem 2"
+SQUARES = "reproduces W(x^2; 4) = 58 (Canakci et al., arXiv:2312.01159)"
+HALF = (
+    "one-line corollary: O'Neill, Kirkby and Astra (25 November 2026), Theorem 2, "
+    "with arXiv:2611.14913 Proposition 2.9"
+)
+SWEEP = "small computation; no earlier source found by 2026-12-24, no novelty claimed"
 POLYNOMIALS: tuple[tuple[int, int, str], ...] = (
     (1, 1, TABLE_1),
     (2, 1, TABLE_1),
@@ -45,14 +51,14 @@ POLYNOMIALS: tuple[tuple[int, int, str], ...] = (
     (1, 9, TABLE_1),
     (3, 7, TABLE_1),
     (3, 11, TABLE_1),
-    (1, 2, OPEN),
-    (1, 3, OPEN),
-    (1, 4, OPEN),
-    (1, 5, OPEN),
-    (1, 6, OPEN),
-    (1, 8, OPEN),
+    (1, 2, ONEILL),
+    (1, 3, ONEILL),
+    (1, 4, ONEILL),
+    (1, 5, ONEILL),
+    (1, 6, ONEILL),
+    (1, 8, ONEILL),
     (1, 0, SQUARES),
-    *((e, f, NEW_EF) for e, f in (
+    *((e, f, HALF if (e, f) in ((2, 3), (2, 5)) else SWEEP) for e, f in (
         (2, 3), (3, 2), (4, 1), (5, 1), (2, 5), (3, 4), (4, 3), (5, 2), (3, 5), (5, 3), (7, 1),
         (4, 5), (7, 3), (9, 1), (1, 10), (3, 8), (4, 7), (1, 11), (5, 7),
         (7, 5), (1, 12), (2, 11), (3, 10), (4, 9), (1, 13), (5, 9),
