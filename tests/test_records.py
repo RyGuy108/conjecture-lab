@@ -341,7 +341,8 @@ def fake_lake(root: Path, lines: list[str], returncode: int = 0) -> str:
 def test_audit_lean_end_to_end(repo: Path) -> None:
     lean_problem(repo)
     lines = [
-        f"conjecture-lab-axioms\\t{MODULE}\\t{MODULE}.claim\\t[sorryAx]",
+        f"conjecture-lab-axioms\\t{MODULE}\\t{MODULE}.claim\\t[propext]",
+        f"conjecture-lab-axioms\\t{MODULE}\\t{MODULE}.draft\\t[sorryAx]",
         f"conjecture-lab-axioms\\tConjectureLab.Challenges.Demo\\t{CLAIM}\\t[]",
         f"conjecture-lab-type\\t{MODULE}.claim\\ttheorem\\t{CLAIM}",
         f"conjecture-lab-claim\\t{CLAIM}\\tprop",

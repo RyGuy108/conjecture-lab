@@ -97,6 +97,8 @@ def test_receipt_for_the_reviewed_commit_holds(reviewed) -> None:
         ({"reviewer_model": None}, "missing `reviewer_model`"),
         ({"extra": "x"}, "unknown keys: extra"),
         ({"author_model": "author model unknown (pre-account work)"}, "the author's model is unknown"),
+        ({"author_model": "model_unknown"}, "the author's model is unknown"),
+        ({"author_model": "Not recorded"}, "the author's model is unknown"),
     ],
 )
 def test_receipt_rejections(reviewed, overrides: dict, message: str) -> None:

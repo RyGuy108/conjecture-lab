@@ -402,7 +402,7 @@ whose newest search is more than 7 days old. CI does not run it.
 | `uv run conjecture-lab check-proofs --tier all --problem <slug>` | the same for every stored proof of one problem, the large ones included | `proofs.yml`, weekly and by hand |
 | `lake build`, `lake build ConjectureLabControls` | every Lean module and every audit control compiles | lean |
 | `lake env leanchecker $(uv run conjecture-lab lean-modules --controls)` | replays those modules through the Lean kernel, which catches declarations added without kernel checking | lean |
-| `uv run conjecture-lab audit-lean` | every module in the library: collects the axioms behind every declaration and allows only `propext`, `Classical.choice`, and `Quot.sound` (plus `sorry` in unsettled work), which catches `sorry`, custom axioms, and `native_decide`; each claimed theorem is a theorem whose type is exactly its frozen `Claim`; each `Claim` is a `Prop` | lean |
+| `uv run conjecture-lab audit-lean` | every module in the library: collects the axioms behind every declaration and allows only `propext`, `Classical.choice`, and `Quot.sound` (plus `sorry` in unsettled work, but never behind a theorem listed in `lean_theorems`), which catches `sorry`, custom axioms, and `native_decide`; each claimed theorem is a theorem whose type is exactly its frozen `Claim`; each `Claim` is a `Prop` | lean |
 | `uv run conjecture-lab audit-controls` | the audit accepts its positive controls and rejects each negative one (`sorry`, a `sorry` in a helper, a custom axiom, `native_decide`, a proof of a different statement, a non-`Prop` claim) for the expected reason | lean |
 
 CI (`.github/workflows/ci.yml`) runs these on pull requests and on pushes to `main`.
@@ -647,8 +647,8 @@ its controls show it rejects seven near misses. The challenge
 `IsGreatest {n | ∃ c : Fin n → Fin 2, SchurFree c} 4`, and
 `ConjectureLab.Problems.SchurNumberTwo.schurNumber_two` proves it with kernel `decide`,
 using only the standard axioms. It is `partial`: the proof checks, but the author's model was
-not recorded, so only a person's review can show that reviewer and author differ, and none has
-passed yet.
+not recorded. It stays `partial` until a person, or a model shown to differ from the author's,
+reviews it; while the author's model is unknown, the receipt check accepts only a person.
 
 ## Agent skills for each stage
 
