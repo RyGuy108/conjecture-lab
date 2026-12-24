@@ -14,6 +14,11 @@ numbers are those of the new version. Entry ids are those of the fix list of 22 
 - **A-05** (abstract, Table 1, Sections 1 and 5): said "first explicit upper bounds" and "none found" for n = 17 to 20.
   Now gives 146, 192, 247 and 312, obtained by restricting a graph in Sidorenko's 2021 paper, and says the 108 at
   n = 16 is such a restriction too.
+- **A-03** (abstract, Table 1, Sections 1 and 5): T(16,7,4) <= 108 was credited to Sidorenko's 2021 paper. It is already
+  in his 1995 survey, Construction 9, p. 195, which we read on 23 December 2026. That construction gives 150, 200, 260
+  and 328 for n = 17 to 20 by our count, weaker than 146, 192, 247 and 312.
+- **A-32** (Sections 1 and 5): the failure of Turán's conjecture for r = 4 is now dated to 1981 (k = 13), as reported in
+  the 1995 survey, p. 186. We have not opened the 1981 paper.
 - **A-14** (Sections 2.5 and 5): "Sidorenko's upper bounds" for n <= 15 now reads "the upper bounds in Sidorenko's
   table"; the bound for T(15,7,4) is credited to the La Jolla tables.
 - **A-30** (Section 5): "and independently Schönheim" now reads "as well as Schönheim".
@@ -104,10 +109,6 @@ numbers are those of the new version. Entry ids are those of the fix list of 22 
 
 ## Not changed
 
-- **A-03** (whether T(16,7,4) <= 108 is already in Sidorenko's 1995 survey): not confirmed. We have not opened the
-  survey, and Section 1 says so.
-- **A-32** (whether Turán's conjecture for r = 4 was already refuted in 1981): not confirmed. The sentence in the paper
-  stays true either way.
 - **A-39**, two items: the year of Turán's Calgary paper (1969 or 1970) and the last page of his 1941 paper (452 or
   453). The sources disagree, and we have not seen the originals.
 - **A-11**, last item: the literature searches are to be repeated on the day of the next submission.
