@@ -1,0 +1,104 @@
+# What this problem establishes; format in README.md. n_cc(k) and n_gap(k) are defined in STATEMENT.md:
+# the least order of a connected graph with cc(G) >= k, and with cc(G) - c(G) >= k.
+# Every level is "none": several required places could not be searched (novelty.toml), so nothing here is called new.
+
+[[claim]]
+id = "four_cops_order"
+quantity = "n_cc(k)"
+parameters = { k = 4 }
+kind = "exact"
+value = "12"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/needs_four/order", k = "/needs_four/k" }
+rests_on = "PROOF.md, Lemmas 2, 3 and 4 and the completeness of the generation (Section 4): hand proofs, unreviewed. verify.py repeats the generation and solves the game exactly"
+novelty = "none"
+previous_best = "<= 14"
+previous_best_source = "Brendle, Lacaze-Masmonteil, Ueckerdt, arXiv:2612.35905v1, Construction 3.2 and Proposition 3.3 (opened 2026-12-24)"
+
+[[claim]]
+id = "four_cops_unique"
+kind = "nonexistence"
+statement = "K?ABEagE`gH_ is, up to isomorphism, the only connected graph of order 12 with cc >= 4"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/needs_four/uniqueness" }
+rests_on = "as four_cops_order"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no statement found (STATEMENT.md, searches of 2026-12-24)"
+
+[[claim]]
+id = "gap_two_order"
+quantity = "n_gap(k)"
+parameters = { k = 2 }
+kind = "exact"
+value = "13"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/gap_two/order", k = "/gap_two/k" }
+rests_on = "as four_cops_order, and cc(G) <= 2c(G) (Bonato et al., arXiv:1308.2843, Theorem 1)"
+novelty = "none"
+previous_best = "<= 14"
+previous_best_source = "Brendle, Lacaze-Masmonteil, Ueckerdt, arXiv:2612.35905v1, Construction 3.2 and Proposition 3.3 (opened 2026-12-24)"
+
+[[claim]]
+id = "eleven_by_hand"
+kind = "nonexistence"
+statement = "no connected graph with at most 11 vertices has cc >= 4"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem B: a hand proof that uses no computation. The statement also follows from the run of verify.py"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no statement found; arXiv:2612.35905v1, p. 3, reports a computer check of cc <= 2 for at most 6 vertices"
+
+[[claim]]
+id = "three_eighths_bound"
+kind = "nonexistence"
+statement = "no connected graph on n vertices has cc > max(3, floor(3n/8))"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem A, and Reed's theorem (Combin. Probab. Comput. 5 (1996) 277-295; cited, not opened, statement read in arXiv:2305.19820, Theorem 1.1)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "known: cc <= gamma, so cc <= floor(n/2) by Ore's theorem, and cc <= floor(3n/8) if the minimum degree is at least 3, by Reed's"
+
+[[claim]]
+id = "order_13_count"
+quantity = "number of connected graphs of order n with cc >= 4"
+parameters = { n = 13 }
+kind = "exact"
+value = "26"
+method = "exhaustive"
+check = "off-ci"
+record = "order13.json"
+bind = { value = "/count", n = "/order" }
+rests_on = "PROOF.md, Section 4, and runs not repeated by verify.py: search.cpp, and recount.py with verify.py's routines (RESULT.md)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no count found (STATEMENT.md, searches of 2026-12-24)"
+
+[[claim]]
+id = "order_13_gap_two"
+quantity = "number of connected graphs of order n with cc - c >= 2"
+parameters = { n = 13 }
+kind = "exact"
+value = "1"
+method = "exhaustive"
+check = "off-ci"
+record = "order13.json"
+bind = { value = "/count_gap_two", n = "/order" }
+rests_on = "as order_13_count"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no count found (STATEMENT.md, searches of 2026-12-24)"

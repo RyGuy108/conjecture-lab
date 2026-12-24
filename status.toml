@@ -64,7 +64,9 @@ verify = ["verify.py"]
 
 [problems.attacking_robber_small]
 title = "Least order of a graph needing four cops against an attacking robber"
-status = "open"
+status = "partial"
+claim = "Cops and Attacking Robbers, connected graphs (Question 7.2 of arXiv:2612.35905, case k = 2, and the question after it). The least order with cc(G) >= 4 is 12, attained by exactly one graph, the cubic graph K?ABEagE`gH_ of girth 5 (c = 3, cc = 4); the least order with cc(G) - c(G) >= 2 is 13, attained by L?ABEagE`gH``c (c = 2, cc = 4). verify.py generates every connected graph of order at most 12 that the guard lemma does not settle and solves the game on each exactly; the guard lemma and the completeness of the generation are hand proofs in PROOF.md, not reviewed. Also by hand, not reviewed: no connected graph with at most 11 vertices has cc >= 4, without a computer, and cc(G) <= max(3, floor(3n/8)) for every connected graph on n vertices, given Reed's domination theorem (cited). Checked off-CI by two programs of the same design: exactly 26 connected graphs of order 13 have cc >= 4, exactly one of them with cc - c >= 2. The published upper bound for both orders is 14 (the same paper). The upper bounds 12 and 13 follow quickly from Lemma 3.1 of that paper once the graphs are known."
+verify = ["verify.py"]
 
 [problems.bb6_holdouts]
 title = "Busy beaver BB(6): deciding holdout machines"
