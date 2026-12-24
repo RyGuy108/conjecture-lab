@@ -9,6 +9,9 @@ Run from the repo root with the tools venv (python-sat):
     python problems/cyclic_ramsey_nested_matching/search.py unsat K 3 3 9 proof.lrat f.cnf [sb]
         write the CNF (plus the symmetry-breaking clauses `sb`, see below) and run CaDiCaL
         1.9.5 (python-sat) with an LRAT proof (lrat=1, binary=0)
+    python problems/cyclic_ramsey_nested_matching/search.py lower
+        write lower_bounds.json: one colouring for each lower bound in claims.toml, taken from
+        result.json or, for the cells it settles by its construction, built by residues
 
 Encoding. Vertices 0..N-1 on a circle; variable var(i, j) (i < j) is true iff edge ij is red.
 Red NM_2k: for each 2k-subset s_0 < ... < s_{2k-1} and each r in 0..k-1, the matching pairing
@@ -213,10 +216,39 @@ def solve_unsat(n, k, kind, l, proof_path, cnf_path, sb="none"):
     return info
 
 
+# the cells (kind, k, l) of claims.toml
+CLAIMED = [("K", 5, 4), ("K", 4, 6), ("K", 3, 8), ("K", 6, 4), ("K", 5, 5), ("K", 7, 4), ("K", 7, 3),
+           ("K", 8, 3), ("K", 9, 3), ("K", 10, 3), ("MP", 6, 5), ("MP", 8, 4)]
+
+
+def residue_rows(k, l):
+    """K_(kl-1)^cyc: red iff the clockwise difference is 0 or -1 mod l (RESULT.md)."""
+    n = k * l - 1
+    return ["".join("-" if i == j else "R" if (j - i) % n % l in (0, l - 1) else "B" for j in range(n))
+            for i in range(n)]
+
+
+def lower_bounds_text() -> str:
+    data = json.loads(Path(__file__).with_name("result.json").read_text(encoding="utf-8"))
+    stored = {(c["kind"], c["k"], c["l"], c["n"]): c["colouring"] for c in data["colourings"]}
+    bound = {(e["kind"], e["k"], e["l"]): e["at_least"] for e in data["entries"]}
+    entries, colourings = [], []
+    for kind, k, l in CLAIMED:
+        n = bound[kind, k, l] - 1
+        rows = stored.get((kind, k, l, n)) or (residue_rows(k, l) if kind == "K" else None)
+        entries.append({"kind": kind, "k": k, "l": l, "at_least": n + 1, "at_most": None})
+        colourings.append({"kind": kind, "k": k, "l": l, "n": n, "colouring": rows})
+    text = "R_cyc(NM_2k, K_l) or R_cyc(NM_2k, MP_l) >= n + 1: one good colouring of K_n^cyc each"
+    return json.dumps({"definition": text, "entries": entries, "colourings": colourings, "unsat": []}, indent=1) + "\n"
+
+
 def main(argv=None) -> int:
     a = sys.argv[1:] if argv is None else argv
     if not a:
         print(__doc__)
+        return 0
+    if a == ["lower"]:
+        Path(__file__).with_name("lower_bounds.json").write_text(lower_bounds_text(), encoding="utf-8")
         return 0
     mode, kind, k, l, n = a[0], a[1], int(a[2]), int(a[3]), int(a[4])
     if mode == "sat":
