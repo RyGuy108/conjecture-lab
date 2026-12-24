@@ -30,7 +30,7 @@ Machine: 4-core cloud VM shared with other jobs, 2026-12-24; times are CPU times
 - `uv run python problems/representation_number_chessboards/verify_knight.py` (0.1 s): rebuilds the CNF of the knight bound with its own code and compares SHA-256. **It does not check unsatisfiability.**
 - Knight bound, outside CI: `python gen_cnf.py 5 6 3 14 0 5 24 29 > k.cnf` (2979 variables, 145407 clauses); `cadical -q --no-binary --lrat k.cnf k.lrat` (CaDiCaL 3.1.1, commit 601d873): UNSATISFIABLE in 21 s, proof 88 MB; accepted by `cake_lpr k.cnf k.lrat` (commit
   2f20b1486c, `s VERIFIED UNSAT`) and `lrat-check` (drat-trim commit 2e3b2dc, `c VERIFIED`). SHA-256 in `knight.json`. The proof is not stored. Glucose 4 (python-sat 1.9.dev27) also answers unsatisfiable, in 13 s. The scouting pass had the same answer for the full 5 × 6 board with two other
-  encodings. No solver-free proof: tree.cpp had not finished on this graph after 5 CPU minutes.
+  encodings. No solver-free proof: tree.cpp had not finished on this graph after 20 CPU minutes.
 - The four corners can be left out, and no fifth square: for each of the other 26 squares, CaDiCaL finds a 3-uniform word after it is removed (not recorded in a file here).
 - `uv run python problems/representation_number_chessboards/search.py` rebuilds result.json; with `--knight` it searches for the knight words again (python-sat's CaDiCaL 1.9.5; the 8 × 8 word was found with CaDiCaL 3.1.1 in 53 s).
 - test_problem.py: words of PROOF.md, Section 3, for 2 ≤ m ≤ 7, m ≤ n ≤ 9; Lemmas 2, 3, 5 and Proposition 7 on 40 random representing words; the two builders of the knight CNF agree; all controls.
