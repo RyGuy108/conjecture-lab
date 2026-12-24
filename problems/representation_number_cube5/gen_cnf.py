@@ -4,7 +4,7 @@ usage: python gen_cnf.py N K > out.cnf     (python gen_cnf.py N K plain: only "t
 
 This is a second route to the statement that Q_4 has no 3-uniform representant. verify.py does not use it.
 Variables: one for each two occurrences of different letters (which is first), one for each edge (which of the
-two alternation patterns holds). PROOF.md, Lemma 6, says why satisfying assignments and representants match.
+two alternation patterns holds). PROOF.md, Lemma 7, says why satisfying assignments and representants match.
 """
 
 import sys

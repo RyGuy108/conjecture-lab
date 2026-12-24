@@ -14,7 +14,7 @@ Two kinds of data are checked, with no solver and no code from this folder:
   If the entry has "block", "image" and "flip", the word must be u s(u) s^2(u) ..., where u is the block
   and s moves binary digit i of a vertex to digit image[i] and then flips the digits of the mask flip.
 * "none": a case tree showing that Q_n has no k-uniform word. The search below goes through all orders of
-  the letter occurrences (PROOF.md, Lemma 5); the tree only says on which two occurrences to split
+  the letter occurrences (PROOF.md, Lemma 6); the tree only says on which two occurrences to split
   next. A wrong tree can make the check fail, not pass: at each split both orders are tried, and a branch
   is closed only when its order contradicts itself or the definition.
 """

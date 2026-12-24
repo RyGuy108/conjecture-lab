@@ -50,15 +50,18 @@ There is no Lean statement.
     determine the least k for which the k-dimensional cube is a (k − 1)-representable graph." Statements 2 and 3: there are 36 (Q_2) and 82944
     (Q_3) 3-uniform representants that begin with a fixed letter.
   - B. Broere, H. Zantema, "The k-cube is k-representable", arXiv:1808.01800v1; J. Autom. Lang. Comb. 24 (2019) 3-12: Theorem 7, if G is
-    k-representable and k > 1, then G × K_2 is (k + 1)-representable; Theorem 8, R(Q_k) ≤ k.
+    k-representable and k > 1, then G × K_2 is (k + 1)-representable; Theorem 8, R(Q_k) ≤ k. Section 6 (p. 8) says that it remains open
+    whether the representation number of Q_k is exactly k: among the sources read, the first printed form of the question.
   - M. J. Colbrook, C. Drysdale, arXiv:2609.35842v1: R(G) ≤ ⌈N/4⌉ for bipartite graphs on N ≥ 9 vertices. This gives 4 for Q_4 and 8 for Q_5.
+  - E. Srinivasan, R. Hariharasubramanian, arXiv:2402.17105v1, Corollary 2.1: G × H is (R(G) + R(H) + min(|G|, |H|))-representable. Above 5 for every way to write Q_5 as a product.
   - S. Kitaev, J. Zhong, arXiv:2611.08553v1: nothing on cubes.
   - Read by the scouting pass, not reopened: N. Alshammari, S. Kitaev, A. Pyatkin, arXiv:2507.16469v1, p. 10 (repeats the question whether R(Q_4) = 4);
     B. Broere, master thesis, Radboud University (2018), p. 48, which says without proof that the k-cube has representation number k for k ≤ 4 and
     asks for a k-cube that is l-representable with l < k.
   - **Not read:** Z. Hefty, P. Horn, C. Muir, A. Owens, "Word-representation numbers of graphs: bottlenecks and bounds", J. Combin. Theory Ser. A
     223 (2026) 106215, doi:10.1016/j.jcta.2026.106215 (closed; the publisher's page could not be fetched). Pyatkin and Safarova, submitted in March 2026,
-    cite it for R(Q_k) ≥ Ω(log log k) and still call the question open. It must be read before anything here is called a new answer.
+    cite it for R(Q_k) ≥ Ω(log log k) and still call the question open. Colbrook and Drysdale (arXiv:2609.35842v1, p. 2) say that it
+    studies lower bounds for random balanced bipartite graphs and hypercubes, so it is the place where values for small cubes would be. It must be read before anything here is called a new answer.
 - **What is known:** R(Q_n) ≤ n for all n (Broere and Zantema); equality for n ≤ 3 (classical) and for n = 4 (Pyatkin and Safarova);
   R(Q_n) = O(log n / log log n) (Hefty et al.); R(Q_n) ≥ Ω(log log n) (the unread paper, as cited by Pyatkin and Safarova). No value for n = 5, 6
   and no answer to the question was found in the places listed.

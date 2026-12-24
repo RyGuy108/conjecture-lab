@@ -64,7 +64,7 @@ reaches = "no"
 
 [[record.construction]]
 kind = "product"
-tried = "the bound R(G x H) <= R(G) + R(H) + min(|G|, |H|) attributed by the scouting pass to arXiv:2402.17105 (not reopened), with Q_5 = Q_4 x K_2, Q_3 x Q_2"
+tried = "the bound R(G x H) <= R(G) + R(H) + min(|G|, |H|) of arXiv:2402.17105, Corollary 2.1, with Q_5 = Q_4 x K_2, Q_3 x Q_2"
 result = "above 5 in every case"
 reaches = "no"
 

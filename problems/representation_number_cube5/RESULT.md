@@ -8,7 +8,8 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | R(Q_n) | 1 | 2 | 3 | 4 | **4** | **4** | 4 or 5 |
 
-- **The least n with R(Q_n) < n is 5.** This is the question of Hefty, Horn, Muir and Owens (2024, Remark 29), stated as open again by Pyatkin and
+- **The least n with R(Q_n) < n is 5.** With "much smaller than n" read as "less than n", as Pyatkin and Safarova do, this is the
+  question of Hefty, Horn, Muir and Owens (2024, Remark 29), stated as open again by Pyatkin and
   Safarova (2026, p. 106).
 - **R(Q_5) = 4.** A 4-uniform word for Q_5, of length 128, is made of eight images of a block of 16 letters:
   u = 0 3 8 6 2 30 27 26 20 17 16 5 4 23 21 15, w = u s(u) s²(u) ... s⁷(u), where s rotates the binary digits 0, 1, 2, 3 of a vertex by one place
@@ -20,7 +21,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
   search tree in result.json has 9267 splits and is replayed in a few seconds.
 
 The upper bounds are witnesses. The lower bound rests on verify.py's search and on PROOF.md, Lemmas 1 to 6, which say why that search covers all words.
-The proof has not been read by a second person or model. Nothing is called new; STATEMENT.md lists what was not searched or read.
+PROOF.md was read line by line by one other agent of the same model family, no error in the mathematics found; not read by a person or another model. Nothing is called new; STATEMENT.md lists what was not searched or read.
 
 ## How it was checked
 
@@ -43,7 +44,9 @@ Machine: 4-core cloud VM shared with other jobs, 2026-12-24; times are CPU times
 
 ## Review
 
-None yet.
+No review by a person or another model yet. PROOF.md was read line by line by one other agent of the same model family, no error in the mathematics found; not read by a person or another model (2026-12-24).
+That reader also confirmed with programs of their own, not in this repository, that the seven words are right and that Q_4 has no 3-uniform word: an exhaustive search with only the first letter fixed
+(1892943 nodes, no solver), and another CNF whose LRAT proof lrat-check and cake_lpr accept.
 
 ## Dead ends
 
