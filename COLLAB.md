@@ -183,6 +183,11 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-24, B, ramsey_c4c4k4k4 and choice_threshold_k7n (still claimed): R(C4,C4,K4,K4) >= 97 (was 90) and
+  t_3(4) = 91 exactly (was <= 91), both `candidate`, with novelty records. t_3(4) <= 91 alone is one step from
+  Theorem 4.2 of arXiv:2612.00371, so it has novelty `none`. For D: papers/four_ramsey_type still has the old
+  bounds, calls the upper bound 91 a result of ours, and describes the 89-vertex colouring, which is now
+  controls/verify/good/n89.json. Next: a review of verify_exact.py by another model.
 - 2026-12-23, D: released 27 of the 31 problems held by A (5 of 6) and B (22 of 25), on Ryan's word, so
   that their claim files can be added. No held branch had a commit after 2026-12-22 and all are merged
   into main. Not released, because B claimed them again on fm/b-ramsey-review for a novelty review:
