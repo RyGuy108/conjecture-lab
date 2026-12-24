@@ -14,7 +14,7 @@ record = "result.json"
 bind = { value = "/n" }
 novelty = "none"
 previous_best = "<= 63"
-previous_best_source = "Mirzakhani 1996 (not opened), as described in D. Martin, arXiv:1709.07540v3 (opened 2026-12-18)"
+previous_best_source = "M. Mirzakhani, Bull. Inst. Combin. Appl. 17 (1996) 15-18, read in a preprint scan, pp. 3-4 of the scan (2026-12-23); p. 5 credits R. Beheshti, M. Mahdian and M. R. Salavatipour, who independently reached 63"
 
 [[claim]]
 id = "precoloured_vertex_order_lower"

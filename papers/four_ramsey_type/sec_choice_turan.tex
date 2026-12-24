@@ -314,7 +314,8 @@ values were found by Mantel for $k=3$ and by Turán for all $k$ \cite{Turan1941}
 $k>r>2$ not a single Turán density $t(k,r)=\lim_n T(n,k,r)/\binom nr$ is known
 \cite{Sidorenko2021}; see the surveys \cite{Sidorenko1995,Keevash2011}. Turán conjectured
 $t(k,r)=((r-1)/(k-1))^{r-1}$ when $r-1$ divides $k-1$ \cite{Turan1969}; Sidorenko showed that
-this fails for $r=4$, for instance $t(7,4)\le 443/5120<1/8$ \cite[Prop.~6.1]{Sidorenko2021}.
+this fails for $r=4$: a counterexample with $k=13$ is from 1981, as he reports in \cite[p.~186]{Sidorenko1995}, and for
+$k=7$ he gives $t(7,4)\le 443/5120<1/8$ \cite[Prop.~6.1]{Sidorenko2021}.
 For $r=4$ the first case of the conjecture with $k>r$ is $k=7$, so $T(n,7,4)$ is where the
 conjectured pattern first fails, and its small values are a natural place to compare
 constructions.
@@ -355,7 +356,8 @@ The values for $n\le 12$ are from Markstr\"om's archive \cite{MarkstromArchive},
 $13\le n\le 15$ from Gordon's covering tables \cite{GordonCovering}, and the upper bound $108$
 for $n=16$ is credited in the table to ``$H_2$ from Example~4.3'' of \cite{Sidorenko2021}: it is
 the number of edges of an induced subgraph on $16$ vertices of the $32$-vertex $4$-graph $H_2$ (written
-$G_2$ in the example itself).
+$G_2$ in the example itself). The bound $108$ is older: Sidorenko's survey of 1995 states it
+\cite[Constr.~9, p.~195]{Sidorenko1995}.
 The lower bounds for $n=13,\dots,16$ coincide with what \eqref{eq:kns} gives from the row
 before:
 $\lceil 13\cdot 26/9\rceil=38$, $\lceil 14\cdot 38/10\rceil=54$,
@@ -367,7 +369,8 @@ noted in \cite{Perkinson2026T14}.
 We found no published value of $T(n,7,4)$ for $n\ge 17$. The graph $H_2$ gives bounds there too:
 the smallest induced subgraphs we found on $17$, $18$, $19$ and $20$ vertices have $146$, $192$,
 $247$ and $312$ edges % numbers.py: "restriction of Sidorenko's Example 4.3"
-(\path{docs/review-d/turan_four_uniform_small_prior_constructions.py}).
+(\path{docs/review-d/turan_four_uniform_small_prior_constructions.py}). Construction~9 of the 1995
+survey gives $150$, $200$, $260$ and $328$ there, by our count; the survey does not print these values.
 
 \begin{theorem}\label{thm:turan}
 $T(16,7,4)\le \turanub{16}$, $T(17,7,4)\le \turanub{17}$, $T(18,7,4)\le \turanub{18}$,

@@ -46,11 +46,26 @@ colouring (N <= 62), or a stated special case: no such graph inside a named cons
   nothing on planar graphs with one precoloured vertex and 4-lists. Martin's note re-opened
   (HTML, v3). The AAAI paper's page refused automated access, so only its abstract was read.
 - **Sources:**
-  - M. Mirzakhani, Bull. Inst. Combin. Appl. 17 (1996) 15-18. Not opened (not online here);
-    the structure below is taken from Martin, then reconstructed and checked by verify.py.
-  - D. Martin, "Mirzakhani's non-4-choosable planar graph", arXiv:1709.07540 v3 (Jan 2026).
-    Opened 2026-12-18: apex with list {1,2,3,4}, four 17-vertex blocks, consecutive blocks
-    share two vertices, 1 + 4*17 - 3*2 = 63.
+  - M. Mirzakhani, "A small non-4-choosable planar graph", Bull. Inst. Combin. Appl. 17 (1996)
+    15-18. Read 2026-12-23 as a preprint scan of 5 pages, from the page images; its pages are not
+    matched to the journal's, so the numbers here are the scan's own.
+    - p. 1: a planar graph with 63 vertices that is 3-colourable and not 4-choosable. It recalls
+      Voigt's example with 238 vertices and her question whether that is the smallest.
+    - p. 2, Figure 1 and Proposition: a block H with 17 vertices, 12 outer ones with lists of size 3
+      and 5 inner ones with list 1234, that has no list colouring. Four disjoint copies and one
+      vertex with list {5,6,7,8}, joined to every outer vertex, give a graph with 69 vertices.
+    - pp. 3-4: 63 vertices, by letting 6 vertices of the copies overlap; the figure on p. 4 shows
+      the graph with its lists, the apex list being 2345.
+    - p. 5: thanks S. Akbari for introducing the problem; credits Roya Beheshti for going from 81 to
+      69 vertices, and Beheshti, M. Mahdian and M. R. Salavatipour, who independently reduced the
+      number to 63. It also answers Problem 2.13 of Jensen and Toft's book.
+    - It does not say that 17 is the least size of a block, nor that small planar graphs are
+      4-choosable. So it is not prior art for the 17-vertex theorem or for "no forcing disk with at
+      most 16 vertices" (RESULT.md, items 2 to 4).
+  - W. J. Martin, "On an early paper of Maryam Mirzakhani", arXiv:1709.07540 v3 (Jan 2026).
+    Opened 2026-12-18 and 2026-12-23: apex with list {1,2,3,4}, four 17-vertex blocks, consecutive
+    blocks share two vertices, 1 + 4*17 - 3*2 = 63; it says that the lists in its figure are slightly
+    modified. (Until 2026-12-23 this file gave a wrong author initial and title.)
   - "Graph Choosability via SAT: Beyond the Nullstellensatz", AAAI 2026 (ojs.aaai.org,
     article 38441). Opened 2026-12-18: "We were unable to improve Mirzakhani's 63-vertex
     graph"; cites Nelsen for "every planar graph on at most 24 vertices is 4-choosable" and
@@ -67,9 +82,10 @@ colouring (N <= 62), or a stated special case: no such graph inside a named cons
     lab's re-evaluation note of 2026-12-18; not re-opened here).
 - **What is known:** 27 <= N <= 63 (lower: Nelsen plus the AAAI 2026 Nullstellensatz result;
   upper: Mirzakhani). The AAAI 2026 SAT search tried to beat 63 and failed.
-- **Verdict:** open. This problem adds an exact reproduction of the 63-vertex graph with an
-  independent checker, and a negative result inside one construction family (RESULT.md).
-  Nothing below 63 is claimed.
+- **Verdict:** open. This problem adds a checked graph with 63 vertices built from Mirzakhani's
+  block, an independent checker that also accepts her own graph, and negative results on smaller
+  blocks (RESULT.md). Nothing below 63 is claimed. The full text of the AAAI 2026 paper is still
+  unread, MathSciNet was not searched, and no independent novelty review has passed.
 
 ## Target screen
 

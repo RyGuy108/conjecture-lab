@@ -15,7 +15,7 @@ $R_{\mathrm{ord}}(G_5)=\ordval{g5_exact}$ (earlier $19\le R_{\mathrm{ord}}(G_5)\
 $R_{\mathrm{ord}}(G_6)\ge \ordval{g6_lower}$ (earlier $24$) for two $5$-vertex ordered graphs of
 Brosch, Lidick\'y, Miyasaki and Puges. The five Tur\'an bounds follow, by deleting points, from a
 lemma of Linek (J. Combin. Des., 2007) on the doubled Steiner quadruple system of
-order $10$; Sidorenko's 2021 table has $108$ at $n=16$. Witnesses, programs and checkers are public.
+order $10$; Sidorenko's 1995 survey has $108$ at $n=16$. Witnesses, programs and checkers are public.
 \end{abstract}
 
 \maketitle
@@ -40,8 +40,8 @@ value of $T(n-1,k,r)$ into a lower bound on $T(n,k,r)$ (Section~\ref{sec:turan})
 upper bound $R(C_4,C_4,K_4,K_4)\le 173$ comes from applying an inequality of Boza and
 Radziszowski~\cite{BozaRadziszowski2025} twice, starting from smaller multicolour
 numbers~\cite{Boza2026C4}. Values test conjectures. Sidorenko's constructions give
-$t(7,4)\le 443/5120<1/8$ and so show that Tur\'an's conjectured formula fails for
-$4$-graphs~\cite{Sidorenko2021}; $k=7$ is the first case of the conjecture for $r=4$, which
+$t(7,4)\le 443/5120<1/8$, so Tur\'an's conjectured formula for $4$-graphs fails already at
+$k=7$~\cite{Sidorenko2021}; $k=7$ is the first case of the conjecture for $r=4$, which
 makes the small values of $T(n,7,4)$ a natural place to compare constructions. And extremal
 colourings have structure that suggests general constructions. The colourings behind the lower
 bounds we found for $R(C_4,C_4,K_4,K_4)$ are built from the Paley graph of order
@@ -105,7 +105,7 @@ Problem & Earlier & Source of earlier & This paper & Sec.\\
 \hline
 $R(C_4,C_4,K_4,K_4)$ & $\ge 88$ & \cite{Boza2026C4} & $\ge 90$ & \ref{sec:c4c4k4k4}\\ % by hand: ramsey_c4c4k4k4 has no claim file
 $t_3(4)$ (choosability of $K_{7,n}$) & $\le 122$ & \cite[Thm.~5.2]{AllaganEtAl2026} & $\le 91$ & \ref{sec:choice}\\ % by hand: choice_threshold_k7n has no claim file
-$T(16,7,4)$ & $\le 108$ & \cite[Sec.~6]{Sidorenko2021} & $\le \turanub{16}$ & \ref{sec:turan}\\
+$T(16,7,4)$ & $\le 108$ & \cite[Constr.~9]{Sidorenko1995}, \cite[Sec.~6]{Sidorenko2021} & $\le \turanub{16}$ & \ref{sec:turan}\\
 $T(17,7,4)$, $T(18,7,4)$ & $\le 146, 192$ & from \cite[Ex.~4.3]{Sidorenko2021} & $\le \turanub{17}, \turanub{18}$ & \ref{sec:turan}\\ % numbers.py: "restriction of Sidorenko's Example 4.3"
 $T(19,7,4)$, $T(20,7,4)$ & $\le 247, 312$ & from \cite[Ex.~4.3]{Sidorenko2021} & $\le \turanub{19}, \turanub{20}$ & \ref{sec:turan}\\ % numbers.py: same lines
 $R_{\mathrm{ord}}(G_5)$, $R_{\mathrm{ord}}(G_6)$ & $19..30$, $24..33$ & \cite[Table~7]{BroschEtAl2025} & $=\ordval{g5_exact}$, $\ge \ordval{g6_lower}$ & \ref{sec:ordered}\\
@@ -139,8 +139,8 @@ We separate the claims as follows.
         $16\le n\le 20$ follow in one step from Linek's evenly doubled Steiner quadruple system of
         order $10$, in which every $7$ points contain a block~\cite[Lemma~4.2]{Linek2007}, by
         deleting points. We found the bounds by computer search before we knew of that lemma. We
-        found no source that states them for Tur\'an numbers, but we did not open Sidorenko's 1995
-        survey~\cite{Sidorenko1995}.
+        found no source that states them for Tur\'an numbers; Sidorenko's 1995
+        survey~\cite{Sidorenko1995}, read on 23 December 2026, does not.
   \item \emph{Reproduced.} The lower bound $R_{\mathrm{ord}}(G_5)\ge 19$ is the published one;
         we only reproduced it. The Tur\'an and ordered Ramsey searches also reproduced known
         values as controls (Section~\ref{sec:methods-controls}).

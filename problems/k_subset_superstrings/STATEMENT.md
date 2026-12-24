@@ -67,13 +67,13 @@ Two lower bounds are used:
     Graphs Combin. 32(6) (2016) 2323-2337, doi:10.1007/s00373-016-1727-6 (introduction): k = 3 by
     Jackson (1993); k = 4 (n = 2 mod 8, n >= 10) and k = 5 (5 does not divide n, n >= 8) by
     Jackson, unpublished and computer-aided; Rudoy later proved the k = 4 case by induction; k = 6
-    open when gcd(n,6) > 1; k >= 7 open.
+    open when gcd(n,6) > 1; k >= 7 open. Read in full on 2026-12-23: "open" there is about the
+    conjecture for large n, not about single pairs (recheck of that date below).
   - B. W. Jackson, "Universal cycles of k-subsets and k-permutations", Discrete Math. 117 (1993)
-    141-150 (repeating the citation in WIR and Dębski-Lonc; not opened).
+    141-150 (read in full 2026-12-23, recheck of that date below).
   - G. Hurlbert, "On universal cycles for k-subsets of an n-set", SIAM J. Discrete Math. 7 (1994)
-    598-604 (read 2026-12-17 by Ryan's Chrome agent from a library copy; reading as reported):
-    credits Jackson with a computer-found universal cycle for (n, k) = (10, 6); the cycle is not
-    printed. So existence for (10,6) predates Dębski–Lonc's "open" listing.
+    598-604 (read in full 2026-12-23, recheck of that date below): p. 604 reports eight cycles that
+    Jackson found by computer, among them (10,6), (11,6), (10,7) and (11,8); none is printed.
   - S. Glock, F. Joos, D. Kühn, D. Osthus, "Euler tours in hypergraphs", Combinatorica 40 (2020)
     679-690 (repeating WIR's citation): ucycles exist for fixed k and all large n with
     n | C(n,k); no explicit n_0.
@@ -91,6 +91,8 @@ Two lower bounds are used:
   open; explicit checked covers of length C(n,k)+k-1 close them (a correction of the table plus
   witnesses, not new mathematics). The no-ucycle entries are genuinely open; any cover shorter
   than the table's incumbent improves that table, and one of length beta settles the entry.
+  Updated 2026-12-23 (last recheck below): for every pair with a universal cycle here except (12,6),
+  existence was proved or reported before; nothing here is called new.
 
 ### Literature recheck 2026-12-19
 
@@ -104,10 +106,10 @@ covers. The thesis's printed strings were re-checked to cover every subset. Not 
 Tabatabai's 2018 TU Graz thesis and Lonc-Traczyk-Truszczynski 1981. verify.py still compares
 against WIR Table 1.
 
-Also (second recheck the same day): the Weissenfels-Iurlano-Raidl paper (p. 11) attributes to
-Lonc, Traczyk and Truszczynski (1983, Data base file organization, pp. 247-270) the optimum
+Also (second recheck the same day): the Weissenfels-Iurlano-Raidl paper (p. 11) says that the optimum is
 C(n,3)+2 for 3 not dividing n and C(n,4)+3 for odd n != 7. So (13,3), (9,4), (11,4), (13,4) are
-known values; the six others claimed here are not covered by it.
+known values; the six others claimed here are not covered by it. (Changed on 2026-12-23: the 1983
+paper it cites for this is not read, so the four values are credited to Jackson 1993 below.)
 
 ### Literature recheck 2026-12-21 (existence of universal cycles; entries beyond the WIR table)
 
@@ -151,7 +153,7 @@ Sources opened 2026-12-21:
   427 (374), (16,13) 702 (572); n = 16, k = 7..11 did not finish.
 
 What this means for the claimed entries: (13,3) is covered by Jackson 1993 (published) and
-(9,4), (11,4), (13,4) by Jackson 1993 as well as Lonc-Traczyk-Truszczynski 1983; (10,4) and
+(9,4), (11,4), (13,4) by Jackson 1993 as well; (10,4) and
 the k = 5 entries by Jackson's unpublished computer work only; (10,6) by Jackson's computer cycle
 credited in Hurlbert 1994. For the new entries: (11,6) has gcd(11,6) = 1, so Hurlbert 1994 may
 cover its existence if his "sufficiently large" reaches n = 11 (not checked); (10,7) and (11,8)
@@ -169,6 +171,66 @@ Searches (2026-12-21, web search):
 - `"Hurlbert" "On universal cycles for k-subsets" "k = 6" "sufficiently large" OR "n >="` -> confirmed Hurlbert (1994) proves k=3,4,6 for sufficiently large n coprime to k; exact threshold for k=6 not available in abstract/summaries.
 
 Verdict unchanged: (18,4) and (26,4) remain unpublished base cases of Rudoy's 2013 inductive theorem (Jackson claimed unpublished computer constructions for k=4, n=2 mod 8); (11,7), (12,7), (13,7), (13,8), (13,9), (14,11), (16,13), (14,6), (14,8), (15,7) have no published explicit ucycles or explicit-n existence results; (13,6) has gcd(13,6)=1 so Hurlbert 1994 may cover existence if his threshold reaches 13.
+
+### Literature recheck 2026-12-23 (four papers read in full)
+
+Copies supplied by Ryan and kept outside this repository. Pages are the printed ones.
+
+- **Jackson 1993** (Discrete Math. 117, 141-150). Theorem 2.3 (p. 146): universal cycles for the
+  3-subsets, all n >= 8 with 3 not dividing n; so (13,3). Theorem 2.6 (p. 149): 4-subsets, all odd
+  n >= 9; so (9,4), (11,4), (13,4). Figure 4 (p. 145) prints an (8,3) cycle. k = 4 with n = 2 mod 8
+  and k = 5 are left open (pp. 142, 149). Nothing on k >= 6.
+- **Hurlbert 1994** (SIAM J. Discrete Math. 7, 598-604). Theorem 4 (p. 599): k = 3, 4, 6, n coprime
+  to k and n >= n0(k); Lemma 8 (p. 602) gives n0(3) = 8, n0(4) = 9, n0(6) = 17, so the theorem
+  reaches neither (11,6) nor (13,6). The last sentence before the references (p. 604) says that
+  Jackson "has recently found by computer Ucycles" for (10,4), (8,5), (9,5), (10,6), (11,6), (10,7),
+  (11,7) and (11,8) (personal communication, May 1993). No cycle is printed. **So existence, and with
+  it the values m(10,7) = 126, m(11,8) = 172 and m(11,6) = 467, was reported in 1994**, and also
+  m(11,7) = 336, for which this repository has no cycle. Neither (12,6) nor (18,4) is mentioned.
+  Page 599 says that the counting condition fails whenever n is a multiple of k. That is not so for
+  (12,6): C(11,5) = 462 = 6 * 77, and our recorded cycle is an example.
+- **Lanius 2012** (M. Lanius, "Universal cycles for k-subsets of an n-set", honors thesis, Wellesley
+  College; printed page = PDF page - 5). Theorem 2.88 (p. 48) turns a Steiner system S(k, k+1, n) with
+  a suitable ordering into a universal cycle. Cycles are printed for (8,3) (pp. 6, 10), (9,2) (p. 49),
+  (10,3) (p. 50) and **(11,4) (p. 51)**. The (8,3), (9,2) and (11,4) cycles were typed in and checked
+  here (docs/review-d/literature_2026_12_23.py): every subset once. So a printed (11,4) cycle is older than ours. Lemma 2.14 (p. 16) excludes
+  her method for (12,6), since 3 does not divide C(8,2). Nothing on (10,7), (11,8), (12,6), (18,4) or
+  (11,6).
+- **Dębski and Lonc 2016** (Graphs Combin. 32, 2323-2337).
+  - On the 1983 paper of Lonc, Traczyk and Truszczyński (p. 2325): it considered, "in connection with
+    database file organization", shortest non-cyclic sequences in which every k-subset of an n-set is a
+    block of k consecutive terms, and one of its results, translated to cyclic coverings, is
+    c(n,k) = C(n,k) + O(n^floor(k/2)) for fixed k. Page
+    2336 adds that a method similar to the 1983 one gives c(n,n-2) <= 2 C(n,n-2) - n. No single pair
+    (n,k) and no exact value is attributed to it.
+  - On Jackson and Hurlbert (p. 2324): Jackson 1993 proved the Chung-Diaconis-Graham conjecture for
+    k = 3 and constructed cycles for k = 4 and all odd n >= 9; Hurlbert 1994 has k = 3, 4, 6 for n
+    large and coprime to k; Jackson's unpublished work, as reported by Jackson, Stevens and Hurlbert
+    2009, settles k = 4 (n = 2 mod 8, n >= 10) and k = 5 (5 not dividing n, n >= 8) "with some aid of
+    a computer". The eight pairs of Hurlbert's p. 604 are not mentioned.
+  - Listed as open (p. 2324): the conjecture "for k >= 7, and for k = 6 when n and k are not
+    relatively prime". These are families, and the conjecture is about large n. **No single pair is
+    listed as open**, so the paper is no evidence that (10,7), (11,8) or (12,6) was unknown, and
+    Hurlbert's p. 604 already has (10,6), (10,7) and (11,8). Of our pairs it covers (10,4), (18,4) and
+    k = 5 by Jackson's unpublished work. It says nothing about (10,7), (11,8), (12,6) or m(11,6).
+  - It says that Rudoy proved the case k = 4, n = 2 mod 8. Rudoy's theorem (read 2026-12-21) needs
+    cycles for (18,4) and (26,4) first and starts at n = 18.
+  - The packing of Curtis, Hines, Hurlbert and Moyer (2009), as described on p. 2326, contains
+    exactly the "awesome" k-subsets. Counted here (same script): for (9,4) and (11,4) every subset is awesome, so
+    the packing is already a universal cycle. Inequality (3) (p. 2327) comes from a string of length
+    C(n,k) + (k-1)(s+1), with s the number of other subsets; for (10,5), s = 2 and it gives 264, the
+    length of our string. For all other recorded pairs it is longer than ours (615 for (12,4)).
+
+**Still not read:** Z. Lonc, T. Traczyk, M. Truszczyński, "Optimal f-graphs for the family of all
+k-subsets of an n-set", Data Base File Organization, 1983, pp. 247-270 (not read; as reported by Dębski
+and Lonc 2016, p. 2325). They attribute no exact value to it, so none is credited to it here; the four
+pairs of the note of 2026-12-19 are covered by Jackson 1993, which was read. Also not read:
+Lipski 1978, Chung-Diaconis-Graham 1992, Stevens et al. 2002, Jackson's unpublished work. MathSciNet,
+zbMATH and Google Scholar were not searched. While the 1983 paper is unread, nothing here is called new.
+
+**Effect on the claims:** no earlier source remains found only for the universal cycle for (12,6), with
+m(12,6) = 929, and for a printed (18,4) cycle. (10,7), (11,8) and m(11,6) = 467 leave that list: they
+were reported in 1994, and what this repository adds is a printed, checked cycle for each.
 
 ## Target screen
 
