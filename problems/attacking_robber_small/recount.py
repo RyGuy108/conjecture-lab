@@ -1,6 +1,6 @@
 """Off-CI: all connected graphs of one order on which three cops lose, with verify.py's own routines.
 
-Run from the repo root (order 13 takes about an hour of CPU time in plain Python):
+Run from the repo root (order 13 takes about 35 minutes of CPU time):
     uv run python problems/attacking_robber_small/recount.py 13 CHECKPOINT_DIR
 
 The work is split by maximum degree and by the number of low vertices outside the closed
@@ -18,11 +18,25 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import verify
 
 
+def invariant(adj: list[int]) -> tuple:
+    """Equal for isomorphic graphs: degrees refined four times by the colours of the neighbours."""
+    n = len(adj)
+    colour: list = [verify.POP[x] for x in adj]
+    for _ in range(4):
+        keys = [
+            (colour[i], tuple(sorted(colour[j] for j in range(n) if adj[i] >> j & 1)))
+            for i in range(n)
+        ]
+        place = {key: i for i, key in enumerate(sorted(set(keys)))}
+        colour = [place[key] for key in keys]
+    return tuple(sorted(keys))
+
+
 def main() -> int:
     n, folder = int(sys.argv[1]), Path(sys.argv[2])
     folder.mkdir(parents=True, exist_ok=True)
     classes: list[list[int]] = []
-    tried: list[list[int]] = []
+    tried: dict[tuple, list[list[int]]] = {}
     for top in range(3, n):
         r = n - 1 - top
         for low_r in range(r + 1):
@@ -41,9 +55,10 @@ def main() -> int:
                 flush=True,
             )
             for adj in found:
-                if any(verify.isomorphic(adj, other) for other in tried):
+                alike = tried.setdefault(invariant(adj), [])
+                if any(verify.isomorphic(adj, other) for other in alike):
                     continue
-                tried.append(adj)
+                alike.append(adj)
                 if not verify.cops_win(adj, 3, True):
                     classes.append(adj)
                     print(
@@ -52,6 +67,9 @@ def main() -> int:
                         verify.number_of_cops(adj, False),
                         flush=True,
                     )
+    print(
+        f"order {n}: {sum(map(len, tried.values()))} graphs to which the guard lemma does not apply"
+    )
     print(f"order {n}: {len(classes)} connected graphs with cc >= 4")
     return 0
 

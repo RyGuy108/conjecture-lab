@@ -40,7 +40,7 @@ Python 3.13, g++ and nauty as given below; times are CPU time on a shared 4-core
 | Solver on known values, guard lemma against the exact game (every set D of the lemma, as a starting position, on random graphs), generator against a random walk through cubic graphs, the 19-vertex graph, parts of the order 13 list | `uv run pytest problems/attacking_robber_small` | 25 s | CI |
 | Orders 7 to 12 in C++ with nauty | `uv run python problems/attacking_robber_small/search.py` | 1 s | off-CI |
 | Order 13 in C++ | `uv run python problems/attacking_robber_small/search.py 13` | 40 s | off-CI |
-| Order 13 in Python with verify.py's routines | `uv run python problems/attacking_robber_small/recount.py 13 DIR` | @PYTIME@ | off-CI |
+| Order 13 in Python with verify.py's routines | `uv run python problems/attacking_robber_small/recount.py 13 DIR` | about 35 min | off-CI |
 
 - **Programs.** verify.py (plain Python) and search.cpp (C++, nauty 2.8.8 for canonical forms) were written separately but by one author and after the same plan, PROOF.md, Section 4. For n = 12 both keep
   six graphs and find one on which three cops lose.
@@ -52,7 +52,8 @@ Python 3.13, g++ and nauty as given below; times are CPU time on a shared 4-core
   were solved exactly, without the guard lemma: one graph, the same. This used an early version of search.cpp, not kept here.
 - **Guard lemma.** Off-CI, on 6,500 sparse random graphs with 8 to 12 vertices, each of the 436,711 sets D allowed by Lemma 2 was confirmed as a
   winning starting position for three cops, by a separate solver that is not kept here. The test in CI does the same on about 80 graphs.
-- **Order 13.** The two programs share the design of the generation, so an error in PROOF.md, Section 4, would affect both.
+- **Order 13.** Both programs keep 1,469 graphs to which the guard lemma does not apply, and the 26 graphs they find are the same up to isomorphism. The Python pieces were computed by two
+  processes that filled the checkpoint folder from both ends, and then read by recount.py. The two programs share the design of the generation, so an error in PROOF.md, Section 4, would affect both.
 
 ## Review
 
