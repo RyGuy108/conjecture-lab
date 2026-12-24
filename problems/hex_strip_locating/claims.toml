@@ -13,7 +13,7 @@ record = "result.json"
 bind = { value = "/cases/4/density", k = "/cases/4/k" }
 rests_on = "Lemmas 0 to 5 and Theorem A of PROOF.md (a finished search proves the lower bound), proved there by hand, not reviewed"
 novelty = "none"
-previous_best = "26/77"
+previous_best = "= 26/77"
 previous_best_source = "the exact value: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); that this k is covered is second-hand. Before that: Gomes-Wakabayashi, arXiv:2608.01574v1, Theorem 8(a) (opened 2026-12-24); lower bound 1/3 in the source"
 
 [[claim]]
@@ -29,7 +29,7 @@ record = "result.json"
 bind = { value = "/cases/5/density", k = "/cases/5/k" }
 rests_on = "Lemmas 0 to 5 and Theorem A of PROOF.md (a finished search proves the lower bound), proved there by hand, not reviewed"
 novelty = "none"
-previous_best = "27/80"
+previous_best = "= 27/80"
 previous_best_source = "the exact value: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); that this k is covered is second-hand. Before that: Gomes-Wakabayashi, arXiv:2608.01574v1, Theorem 8(a) (opened 2026-12-24); lower bound 1/3 in the source"
 
 [[claim]]
@@ -45,7 +45,7 @@ record = "result.json"
 bind = { value = "/cases/6/density", k = "/cases/6/k" }
 rests_on = "Lemmas 0 to 5 and Theorem A of PROOF.md (a finished search proves the lower bound), proved there by hand, not reviewed"
 novelty = "none"
-previous_best = "47/140"
+previous_best = "= 47/140"
 previous_best_source = "the exact value: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); that this k is covered is second-hand. Before that: Gomes-Wakabayashi, arXiv:2608.01574v1, p. 16 (opened 2026-12-24), and Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2; lower bound 1/3 in the source"
 
 [[claim]]
@@ -61,7 +61,7 @@ record = "result.json"
 bind = { value = "/cases/7/density", k = "/cases/7/k" }
 rests_on = "Lemmas 0 to 5 and Theorem A of PROOF.md (a finished search proves the lower bound), proved there by hand, not reviewed"
 novelty = "none"
-previous_best = "48/143"
+previous_best = "= 48/143"
 previous_best_source = "the exact value: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); that this k is covered is second-hand. Before that: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2 (opened 2026-12-24); lower bound 1/3 in Gomes-Wakabayashi, arXiv:2608.01574v1"
 
 [[claim]]
@@ -77,7 +77,7 @@ record = "result.json"
 bind = { value = "/cases/8/density", k = "/cases/8/k" }
 rests_on = "Lemmas 0 to 5 and Theorem A of PROOF.md (a finished search proves the lower bound), proved there by hand, not reviewed"
 novelty = "none"
-previous_best = "74/221"
+previous_best = "= 74/221"
 previous_best_source = "the exact value: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); also proved in the latter, Theorem 1. Before that: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2 (opened 2026-12-24); lower bound 1/3 in Gomes-Wakabayashi, arXiv:2608.01574v1"
 
 [[claim]]
@@ -93,7 +93,7 @@ record = "result.json"
 bind = { value = "/cases/9/density", k = "/cases/9/k" }
 rests_on = "Lemmas 0 to 5 and Theorem A of PROOF.md (a finished search proves the lower bound), proved there by hand, not reviewed"
 novelty = "none"
-previous_best = "75/224"
+previous_best = "= 75/224"
 previous_best_source = "the exact value: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); also proved in the latter, Theorem 1. Before that: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2 (opened 2026-12-24); lower bound 1/3 in Gomes-Wakabayashi, arXiv:2608.01574v1"
 
 [[claim]]
