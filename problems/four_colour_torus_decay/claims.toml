@@ -1,0 +1,135 @@
+# What this problem establishes; format in README.md. Nothing is claimed new. Uniform proper
+# 4-colourings of the square lattice: T_W is the row transfer matrix on colourings of the cycle C_W.
+# NOT claimed: uniqueness among all Gibbs measures, decay in boxes with arbitrary boundary colours,
+# any other number of colours, positive temperature. The three written-proof claims have had no
+# second reader.
+
+[[claim]]
+id = "count_8_8"
+quantity = "Z(n,m)"
+parameters = { n = 8, m = 8 }
+kind = "exact"
+value = "424518796977565508499204"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/counts/Z_8_8" }
+rests_on = "Z(n,m) is the number of proper 4-colourings of the torus Z_n x Z_m; reduction by symmetry, PROOF.md Lemma 1"
+novelty = "none"
+previous_best = ""
+previous_best_source = "an evaluation of a chromatic polynomial by a transfer matrix, a standard computation; no published value was looked up"
+
+[[claim]]
+id = "count_8_16"
+quantity = "Z(n,m)"
+parameters = { n = 8, m = 16 }
+kind = "exact"
+value = "161485832045949677571622409088047299983902219364"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/counts/Z_8_16" }
+rests_on = "Z(n,m) is the number of proper 4-colourings of the torus Z_n x Z_m; reduction by symmetry, PROOF.md Lemma 1"
+novelty = "none"
+previous_best = ""
+previous_best_source = "an evaluation of a chromatic polynomial by a transfer matrix, a standard computation; no published value was looked up"
+
+[[claim]]
+id = "strip_16_5"
+quantity = "N(n,h)"
+parameters = { n = 16, h = 5 }
+kind = "exact"
+value = "16093427036586048393372508629924"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/counts/N_5" }
+rests_on = "N(n,h) is the number of proper 4-colourings of C_n x P_h, P_h the path on h vertices; reduction by symmetry, PROOF.md Lemma 1"
+novelty = "none"
+previous_best = ""
+previous_best_source = "an evaluation of a chromatic polynomial by a transfer matrix, a standard computation; no published value was looked up"
+
+[[claim]]
+id = "strip_16_7"
+quantity = "N(n,h)"
+parameters = { n = 16, h = 7 }
+kind = "exact"
+value = "9957281160574025947553252961665493116682036"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/counts/N_7" }
+rests_on = "N(n,h) is the number of proper 4-colourings of C_n x P_h, P_h the path on h vertices; reduction by symmetry, PROOF.md Lemma 1"
+novelty = "none"
+previous_best = ""
+previous_best_source = "an evaluation of a chromatic polynomial by a transfer matrix, a standard computation; no published value was looked up"
+
+[[claim]]
+id = "gap_all_widths"
+quantity = "sup over W >= 2 of |lambda_2(T_W)|/lambda_1(T_W)"
+kind = "upper"
+value = "24/25"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/gap_all" }
+rests_on = "PROOF.md Lemmas 1 to 7 and Theorem A (written proof, no second reader): the script checks the counts and every numerical inequality, the step to all W is the doubling recursion proved there; lambda_1 > 0 is simple and lambda_2 is any other eigenvalue of largest modulus"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24); the criterion is that of Grover, arXiv:2611.07400, and Lu, arXiv:2611.11049 (both opened 2026-12-24)"
+
+[[claim]]
+id = "gap_even_widths"
+quantity = "sup over even W >= 2 of |lambda_2(T_W)|/lambda_1(T_W)"
+kind = "upper"
+value = "47/50"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/gap_even" }
+rests_on = "PROOF.md Lemmas 1 to 7 and Theorem A (written proof, no second reader): the script checks the counts and every numerical inequality, the step to all even W is the doubling recursion proved there; lambda_1 > 0 is simple and lambda_2 is any other eigenvalue of largest modulus"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24); the criterion is that of Grover, arXiv:2611.07400, and Lu, arXiv:2611.11049 (both opened 2026-12-24)"
+
+[[claim]]
+id = "torus_decay"
+statement = "for uniform proper 4-colourings of the torus Z_n x Z_m, for all n, m >= 2 of any parity and aspect ratio, and real functions A, B of the colours in two boxes with sides at most r at l-infinity torus distance d: |Cov(A,B)| <= 2 exp(max(20, r/50)) |A|_inf |B|_inf exp(-d/100)"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem B, which uses Theorem A (claim gap_all_widths) and Lemma 8; no second reader yet"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24); one half of the q = 4 case of Problem 3.2 in Sokal, arXiv:cond-mat/0004231 (opened 2026-12-24), for periodic boundary conditions only"
+
+[[claim]]
+id = "torus_limit"
+statement = "the uniform measures on proper 4-colourings of Z_n x Z_m converge weakly, as min(n,m) tends to infinity in any way, to one Gibbs measure mu on Z^2, with error at most 2 exp(max(20, r/50)) |f|_inf exp(-min(n,m)/200) on functions f of an r x r box, and |Cov_mu(A,B)| <= 0.94^d (Var A Var B)^(1/2) for square-integrable A, B that depend on the half planes {x_1 <= 0} and {x_1 >= d}"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem C, which uses Theorem A (claims gap_all_widths, gap_even_widths) and Lemma 8; no second reader yet"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24)"
+
+[[claim]]
+id = "translation_invariant_uniqueness"
+statement = "mu is the only translation-invariant Gibbs measure for uniform proper 4-colourings of Z^2, the only Gibbs measure invariant under some finite-index subgroup of Z^2, and the only translation-invariant measure of maximal entropy; and for every local function V and eps > 0 there are c, l_0 > 0 such that for every l >= l_0 and every boundary condition the average of V over the l x l box differs from mu(V) by more than eps with probability at most exp(-c l^2)"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem D, which uses Theorem C and Lemmas 4, 6, 7; no second reader yet. Uniqueness among all Gibbs measures is not shown"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24); the scheme of proof is that of Tasaki, arXiv:2610.34330 (opened 2026-12-24), for spin chains"
