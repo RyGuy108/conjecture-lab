@@ -137,7 +137,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"FAIL {label}: {err}")
         else:
             print(f"ok   {label}")
-    return 1 if bad else 0
+    if bad:
+        return 1
+    for e in entries:
+        print(f"CLAIM: C_B2({e['family'].upper()}_{e['n']}) <= {e['size']}")
+    return 0
 
 
 if __name__ == "__main__":

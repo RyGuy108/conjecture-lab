@@ -1,0 +1,135 @@
+# What this problem establishes; format in README.md. R3(a,b) is for ax + ay = bz (STATEMENT.md).
+# Not claimed: the other pairs at a = 13, 15, 17 (lower_bounds.json, subset_upper_more.json), which the
+# claim in status.toml leaves out; verify.py's default run does not read subset_upper_more.json.
+
+[[claim]]
+id = "b26_lower"
+quantity = "R3(a,b)"
+parameters = { a = 15, b = 26 }
+kind = "lower"
+value = "87750"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = { at = "/runs/17/n", plus = 1 }, a = "/runs/17/a", b = "/runs/17/b" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b <= 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a^3 b"
+
+[[claim]]
+id = "b26_upper"
+quantity = "R3(a,b)"
+parameters = { a = 15, b = 26 }
+kind = "upper"
+value = "87750"
+method = "lrat"
+check = "off-ci"
+verify = "verify.py"
+record = "subset_upper.json"
+bind = { value = "/runs/0/n", a = "/runs/0/a", b = "/runs/0/b" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b <= 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a^3 b"
+
+[[claim]]
+id = "b26_exact"
+quantity = "R3(a,b)"
+parameters = { a = 15, b = 26 }
+kind = "exact"
+value = "87750"
+method = "lrat"
+check = "off-ci"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b <= 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a^3 b"
+from = ["b26_lower", "b26_upper"]
+
+[[claim]]
+id = "b28_lower"
+quantity = "R3(a,b)"
+parameters = { a = 15, b = 28 }
+kind = "lower"
+value = "94500"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = { at = "/runs/18/n", plus = 1 }, a = "/runs/18/a", b = "/runs/18/b" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b <= 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a^3 b"
+
+[[claim]]
+id = "b28_upper"
+quantity = "R3(a,b)"
+parameters = { a = 15, b = 28 }
+kind = "upper"
+value = "94500"
+method = "lrat"
+check = "off-ci"
+verify = "verify.py"
+record = "subset_upper.json"
+bind = { value = "/runs/1/n", a = "/runs/1/a", b = "/runs/1/b" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b <= 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a^3 b"
+
+[[claim]]
+id = "b28_exact"
+quantity = "R3(a,b)"
+parameters = { a = 15, b = 28 }
+kind = "exact"
+value = "94500"
+method = "lrat"
+check = "off-ci"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b <= 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a^3 b"
+from = ["b28_lower", "b28_upper"]
+
+[[claim]]
+id = "b29_lower"
+quantity = "R3(a,b)"
+parameters = { a = 15, b = 29 }
+kind = "lower"
+value = "97875"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = { at = "/runs/19/n", plus = 1 }, a = "/runs/19/a", b = "/runs/19/b" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b <= 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a^3 b"
+
+[[claim]]
+id = "b29_upper"
+quantity = "R3(a,b)"
+parameters = { a = 15, b = 29 }
+kind = "upper"
+value = "97875"
+method = "lrat"
+check = "off-ci"
+verify = "verify.py"
+record = "subset_upper.json"
+bind = { value = "/runs/2/n", a = "/runs/2/a", b = "/runs/2/b" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b <= 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a^3 b"
+
+[[claim]]
+id = "b29_exact"
+quantity = "R3(a,b)"
+parameters = { a = 15, b = 29 }
+kind = "exact"
+value = "97875"
+method = "lrat"
+check = "off-ci"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b <= 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a^3 b"
+from = ["b29_lower", "b29_upper"]

@@ -301,6 +301,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(f"verify.py: OK {name}: no colour-0 K_{rec['s']}, no colour-1 K_{rec['t']}"
                   f" => R({rec['s']},{rec['t']};{rec['k']}) >= {rec['points'] + 1}")
+    if ok:
+        for rec in recs:
+            print(f"CLAIM: R({rec['s']},{rec['t']};{rec['k']}) >= {rec['points'] + 1}")
     return 0 if ok else 1
 
 

@@ -86,7 +86,8 @@ P_7^alt) (>= 22, conjectured 23) and R_ord(K_4, P_8^alt) (>= 26, conjectured 27)
 - **Verdict:** open. Settling small entries is a finite check of two named open conjectures;
   an exact value matching the conjecture is evidence for it, a mismatch disproves it. As of
   2026-12-13 (rechecked 2026-12-14) no source found gives R_ord(K_3, P_9^alt) exactly or any K_4 vs P_7^alt bound
-  above 22, so the results in RESULT.md are new as far as these searches go.
+  above 22, so no earlier source was found for the results
+  in RESULT.md in those searches (the recheck of 2026-12-19, below, found them posted earlier).
 
 ### Literature recheck 2026-12-19
 

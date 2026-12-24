@@ -37,6 +37,7 @@ import hashlib
 import json
 import math
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 RECORDED = Path(__file__).with_name("result.json")
@@ -247,6 +248,9 @@ def check(path: Path, proof_path: Path | None = None) -> str:
         cl = rec["claimed"]
         need(cl.get("vertices") == n and cl.get("edges") == len(edges), "claimed counts differ")
     where = "strictly inside" if on_circle == 0 else f"{on_circle} on the boundary of"
+    inside = "strictly inside" if on_circle == 0 else "inside or on"
+    print(f"CLAIM: there is a unit-distance graph on {n} points with {len(edges)} edges, {inside} the disk of "
+          f"centre ({Fraction(cxn, cxd)},{Fraction(cyn, cyd)}) and radius {Fraction(rn, rd)}, that has a proper 5-colouring")
     return f"{n} vertices, {len(edges)} unit edges, {where} the closed disk centre ({cxn}/{cxd}, " \
            f"{cyn}/{cyd}) radius {rn}/{rd}; 5-colouring proper; {note}"
 

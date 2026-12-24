@@ -1,0 +1,68 @@
+# What this problem establishes; format in README.md. Nothing is claimed as new: R(6,6;4) >= 633 is
+# weaker than a published bound. Not claimed: Hashimoto's R(6,6;4) >= 685 (checked by
+# crosscheck_hashimoto685.c, which no listed script runs and whose witness is not in the repo); the
+# unrecorded q = 601..619 colourings; every UNSAT answer (no certificate, family only).
+
+[[claim]]
+id = "r45_3_ge_38"
+quantity = "R(s,t;k)"
+parameters = { s = 4, t = 5, k = 3 }
+kind = "lower"
+value = "38"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/colourings/0/points", plus = 1 }, s = "/colourings/0/s", t = "/colourings/0/t", k = "/colourings/0/k" }
+rests_on = "no theorem: verify.py searches every 4-set and 5-set with no symmetry"
+novelty = "none"
+previous_best = ">= 38"
+previous_best_source = "arXiv:2611.25143 (STATEMENT.md; opened 2026-12-13)"
+
+[[claim]]
+id = "r55_4_ge_49"
+quantity = "R(s,t;k)"
+parameters = { s = 5, t = 5, k = 4 }
+kind = "lower"
+value = "49"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/colourings/1/points", plus = 1 }, s = "/colourings/1/s", t = "/colourings/1/t", k = "/colourings/1/k" }
+rests_on = "PGL(2,q) is 3-transitive on PG(1,q) and preserves cross-ratios (standard, cited in RESULT.md), used to reduce the check"
+novelty = "none"
+previous_best = ">= 49"
+previous_best_source = "K. Ozdemir, Zenodo doi:10.5281/zenodo.23689461, and arXiv:2611.25143 (STATEMENT.md; opened 2026-12-14)"
+
+[[claim]]
+id = "r66_4_ge_601"
+quantity = "R(s,t;k)"
+parameters = { s = 6, t = 6, k = 4 }
+kind = "lower"
+value = "601"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/colourings/2/points", plus = 1 }, s = "/colourings/2/s", t = "/colourings/2/t", k = "/colourings/2/k" }
+rests_on = "PGL(2,q) is 3-transitive on PG(1,q) and preserves cross-ratios (standard, cited in RESULT.md), used to reduce the check"
+novelty = "none"
+previous_best = ">= 601"
+previous_best_source = "arXiv:2611.25143 (STATEMENT.md; opened 2026-12-13); since exceeded by Hashimoto's >= 685"
+
+[[claim]]
+id = "r66_4_ge_633"
+quantity = "R(s,t;k)"
+parameters = { s = 6, t = 6, k = 4 }
+kind = "lower"
+value = "633"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/colourings/3/points", plus = 1 }, s = "/colourings/3/s", t = "/colourings/3/t", k = "/colourings/3/k" }
+rests_on = "PGL(2,q) is 3-transitive on PG(1,q) and preserves cross-ratios (standard, cited in RESULT.md), used to reduce the check"
+novelty = "none"
+previous_best = ">= 685"
+previous_best_source = "K. Hashimoto, Zenodo doi:10.5281/zenodo.24462206, Nov 2026 (STATEMENT.md; opened 2026-12-16 or later, exact date not given)"

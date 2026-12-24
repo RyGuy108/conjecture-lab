@@ -491,6 +491,8 @@ def main(argv: list[str] | None = None) -> int:
           f"{len(exc)} exceptional q < {q0} (max {max(exc)}); a0 = 0 construction to n = "
           f"{rec['zero_shift']['n_hi']}; cycles for every a0 at exceptional q <= {q_max} except "
           f"(11, 2); not checked here: {rec['evidence_only']}")
+    print(f"CLAIM: G(q, a0) has a Hamilton cycle for every a0 in F_q at each of the "
+          f"{sum(q <= q_max for q in exc)} exceptional q <= {q_max} listed in proof.json, except (11, 2)")
     return 0
 
 

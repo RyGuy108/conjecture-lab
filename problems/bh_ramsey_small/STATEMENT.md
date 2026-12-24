@@ -39,8 +39,8 @@ BR_2(k) = SR(k), the Sidon-Ramsey numbers, serve as a known-value control.
     10.5281/zenodo.25183403 (14 Dec 2026): SR(9) <= 108. Sidon only.
 - **What is known:** for h >= 3 only asymptotic bounds; no numerical value of BR_h(k) for h >= 3
   was found in any of the places searched. For h = 2, SR(1..7) are known exactly (2309.08553).
-- **Verdict:** open as far as these searches reach (OEIS not checked). This problem adds a first
-  table of small values, reproduces SR(1..4) as a control, and gives lower bounds for larger k.
+- **Verdict:** open as far as these searches reach (OEIS not checked). This problem adds a table
+  of small values (no earlier source found, searches of 2026-12-17 to 2026-12-23), reproduces SR(1..4) as a control, and gives lower bounds for larger k.
 
 ### Recheck by account D (reviewer), 2026-12-22
 

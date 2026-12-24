@@ -342,6 +342,8 @@ def main(argv: list[str] | None = None) -> int:
     for e in entries:
         print(f"ok: {e['claim']}: CNF rebuilt and matches the record; LRAT checked by "
               + "; ".join(e["lrat_checks"]))
+    for e in entries:
+        print(f"CLAIM: R_ord(K_{e['a']},P_{e['b']}^alt) <= {e['n']}")
     return 0
 
 
