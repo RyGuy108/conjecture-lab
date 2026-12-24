@@ -1,6 +1,6 @@
 # Magnetic n-vortices, n >= 3: a larger index and a degenerate coupling
 
-Status: written 2026-12-24, no second reader yet. `verify.py` checks the facts marked **[V]** with exact
+Status: written 2026-12-24, read once by a second agent of the same model, by no person and no other model. `verify.py` checks the facts marked **[V]** with exact
 arithmetic: the two polynomial inequalities of Lemma 9, the integral J of Lemma 10 and the identities
 (I1) to (I8). Everything else is a written argument.
 
@@ -15,12 +15,12 @@ arithmetic: the two polynomial inequalities of Lemma 9, the integral J of Lemma 
 - (E2) Standard tools: Kato-Rellich, the min-max principle, Rellich's theorem, the implicit function theorem
   in Banach spaces, the Sobolev inequality of Ladyzhenskaya in two dimensions, uniqueness for linear ODEs.
 
-**What is not used.** Uniqueness of the radial solution for every lambda and its analytic dependence on
-lambda are stated in K. Murakami, arXiv:2611.11360 (Theorem A, Proposition 4.4), an unrefereed preprint.
-**No step below depends on it.** Lemmas 3 and 4 prove what is needed (uniqueness among positive solutions and
-continuity in lambda, for lambda >= 1). A reader who prefers to cite Murakami can skip them: his Definition 1.1,
-energy and coupling are the ones used here. Lemma 3 uses the same positive vector as his Lemma 4.1. The
-instability argument in Section 7 of Gustafson and Sigal is also not used; Lemma 11 is a direct proof.
+**What is known, and from whom.** Several lemmas are known or follow known arguments. They are proved here so that the text is complete and refers to no unrefereed statement.
+Lemma 1(a), (b): the arguments are those of K. Murakami, arXiv:2611.11360 (preprint), Lemma 2.1.
+Lemma 2(i) and (I1): Gustafson and Sigal, Proposition 1. Lemma 2(ii), the first inequality of (iii), and the function H: Wang, Wei and Ye, arXiv:2612.07059, Lemma A.1, for n = 2 (they refer to Murakami's equation (2.4) for H); the proof is the same for every n.
+Lemma 3: positivity of the radial Hessian is Proposition 7 of Gustafson and Sigal; the proof given here, with the vector D, is that of Murakami, Lemmas 4.1, 4.2 and Proposition 4.3. Lemma 4: Murakami proves more (uniqueness for every lambda > 0, Theorem A, and analytic dependence on lambda, Proposition 4.4). Step 2 below follows the proof of his Proposition 4.4. Steps 1, 3 and 4 (uniqueness at lambda = 1 by the maximum principle, compactness, continuation in lambda) replace his Theorem A.
+(9) and Lemma 5: Gustafson and Sigal, Section 3.3; Wang, Wei and Ye, Lemma 2.1. Lemma 11: (a) is Section 4.3 and (b) is Section 7 of Gustafson and Sigal; y is their vector W~_m. The direct computation (I6) is written out here. Lemma 12: the 2n zero modes at lambda = 1 are due to Weinberg (Phys. Rev. D 19 (1979) 3008) and Stuart (Comm. Math. Phys. 159 (1994) 51); see Gustafson and Sigal, Section 6.
+So the bound ind L >= 2(n - 1) for lambda > 1 is theirs. No step below depends on Murakami's preprint, only on the proofs written here. A reader who prefers to cite it can skip Lemmas 3 and 4: his Definition 1.1, energy and coupling are the ones used here.
 
 ## 1. Setting and results
 
@@ -114,7 +114,7 @@ In particular A = (nV/r) e_theta is bounded and C^1 on R^2 (nV/r^2 = B(0)/2 + O(
 div A = 0, psi is in C^1, D_A psi is bounded, and (psi, A) solves the Euler-Lagrange equations of (1) weakly on
 R^2 (a point has zero capacity and all fields are Lipschitz near 0). By (2) and (3), U and V are smooth on (0, oo).
 
-**Lemma 2.** Let (U, V) be a positive radial solution at lambda >= 1 and e := U' - PU.
+**Lemma 2 (Gustafson-Sigal; Wang-Wei-Ye).** Let (U, V) be a positive radial solution at lambda >= 1 and e := U' - PU.
 (i) e < 0 on (0, oo) if lambda > 1, and e = 0 identically if lambda = 1. Also e = O(r^{n+1}) at 0.
 (ii) B(0) <= sqrt(lambda)/2, and nV(r) <= sqrt(lambda) r^2/4 for all r.
 (iii) (1 - U^2)/2 <= B <= P.
@@ -168,7 +168,7 @@ E_r = 1/2 int (U'^2 + P^2U^2 + B^2 + (lambda/4)(1 - U^2)^2) r dr. Its second var
 
 (from (P - t eta)(U + t xi) = PU + t(P xi - U eta) - t^2 xi eta and int 2 eta eta' dr = 0).
 
-**Lemma 3.** For lambda >= 1 and a positive radial solution there is c > 0 with Q_r[k] >= c ||k||_H^2 for all k in H.
+**Lemma 3 (Gustafson-Sigal; proof after Murakami).** For lambda >= 1 and a positive radial solution there is c > 0 with Q_r[k] >= c ||k||_H^2 for all k in H.
 
 *Proof.* Let M_0 be the matrix operator of (8), and D = (D_1, D_2) = (rU', rB) > 0. Then **[V]**
 
@@ -253,7 +253,7 @@ And ||Theta*||^2 = int Im(conj(psi)xi)^2 + (div C)^2 + 2C.grad Im(conj(psi) xi),
 grad Im(conj(psi) xi) = Im(conj(D_A psi) xi) + Im(conj(psi) D_A xi). Add, use int (curl C)^2 + (div C)^2 = int |grad C|^2 and
 Im(conj(D_A xi) psi) = -Im(conj(psi) D_A xi). This proves (9) on C_c^oo, and on H^1 by continuity. []
 
-**Lemma 5.** If L z = mu z with mu <= 0 then Theta* z = 0. The number ind L is the largest dimension of a subspace of H^1 on which
+**Lemma 5 (Gustafson-Sigal; Wang-Wei-Ye).** If L z = mu z with mu <= 0 then Theta* z = 0. The number ind L is the largest dimension of a subspace of H^1 on which
 D^2 E is negative definite; it can be taken inside ker Theta*.
 
 *Proof.* Theta*Theta = -Delta + U^2 on H^2. It is nonnegative with trivial kernel, and its spectrum below 1 is discrete (U^2 -> 1), so it is
@@ -391,7 +391,7 @@ because 2U' y_2 = 2UU' chi. Entry 2: Delta(U chi) = U Delta chi + 2U' chi' + chi
 (L_m y)_1 = -U' Delta h - 2h'(U'' - P^2U) + (m^2 - 1)U'h/r^2. Multiply by rU'h and compare with the right side of (I6), using F' - 2U'(U'' - P^2U) = -2PP'U^2. The
 difference is rP^2U^2 h[-Delta h - 2(P'/P)h' + (m^2 - 1)h/r^2], which vanishes by (14) for Ph and (I3) for P.
 
-**Lemma 11.** (a) For lambda >= 1, y with m = 1 and chi = P is (U', PU, B, B), and it is in ker L_1. J_1 of it and of i times it span the real plane of the translation modes
+**Lemma 11 (Gustafson-Sigal).** (a) For lambda >= 1, y with m = 1 and chi = P is (U', PU, B, B), and it is in ker L_1. J_1 of it and of i times it span the real plane of the translation modes
 T_j = ((D_A psi)_j, B e_j^perp), e_1^perp = e_2, e_2^perp = -e_1.
 (b) For lambda > 1 and 2 <= m <= n, L_m has a negative eigenvalue.
 
@@ -407,7 +407,7 @@ eigenvalue. []
 
 ## 8. The coupling lambda = 1
 
-**Lemma 12.** At lambda = 1, L >= 0, ker L has real dimension exactly 2n and lies in X_1 + ... + X_n. So inf sigma(L_m) > 0 for every m >= n + 1.
+**Lemma 12 (Weinberg; Stuart).** At lambda = 1, L >= 0, ker L has real dimension exactly 2n and lies in X_1 + ... + X_n. So inf sigma(L_m) > 0 for every m >= n + 1.
 
 *Proof.* Let D_+ = D_1 + iD_2 (components of D_A). For configurations that differ from (psi, A) by C_c^oo fields, partial integration
 (int |D_+ psi|^2 = int |D_A psi|^2 - curl A |psi|^2 up to a term that does not change) gives

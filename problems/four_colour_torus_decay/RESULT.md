@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-A written proof (PROOF.md, no second reader yet) with an exact finite input that `verify.py` recomputes.
+A written proof (PROOF.md, read once by a second agent of the same model, by no person and no other model) with an exact finite input that `verify.py` recomputes.
 
 - **A. Uniform gap.** For every W >= 2 the largest eigenvalue of T_W is simple and every other eigenvalue
   has modulus at most 0.96 of it (0.94 for even W).

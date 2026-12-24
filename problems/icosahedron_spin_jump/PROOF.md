@@ -1,7 +1,7 @@
 # Proof: the magnetization jump of the classical Heisenberg icosahedron
 
-Written 2026-12-24. Not yet read by a second person or a second model. What a script checks and what only this
-text shows is said at each step. Part 1 proves that the magnetization jumps at one field h*. Part 2 finds all ground
+Written 2026-12-24. Read once by a second agent of the same model (2026-12-24, no error found); not yet
+read by a person or another model. What a script checks and what only this text shows is said at each step. Part 1 proves that the magnetization jumps at one field h*. Part 2 finds all ground
 states above h*, and with them the exact upper end of the jump as a function of h*.
 
 # Part 1: the jump
@@ -80,7 +80,7 @@ Together with Lemma 1 this gives F <= E(h0) <= H_h0(B). The script checks in Fra
     (6)  (H_h0(B) - F) / (M(B) - a) < 293808/100000 - h0.
 
 In decimals, (4) reads -20.068079947032 > -20.0680802794..., with margin 3.3 * 10^-7. The left sides of (5) and (6) are
-7.0740 * 10^-6 and 7.0630 * 10^-6; the right sides are 9 * 10^-6 and 11 * 10^-6.
+7.0739 * 10^-6 and 7.0630 * 10^-6; the right sides are 9 * 10^-6 and 11 * 10^-6.
 
 ## Lemma 3 (one certificate excludes a window at all fields)
 

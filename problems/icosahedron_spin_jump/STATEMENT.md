@@ -82,9 +82,10 @@ for classical spins, on H.-J. Schmidt's series on classical ground states, on co
 curves since 2025-10, on follow-ups of 2605.06784 and on spin polygons; five web searches with the same subjects; the 67 papers citing the PRL in Semantic Scholar, read by title;
 6 repository, 7 code, 2 commit and about 30 issue and pull request queries on GitHub. No proof found.
 
-**Could not be read or searched:** Zenodo, DataCite, zbMATH, Crossref, OpenCitations (blocked by the network here); Google
+**Could not be read or searched:** zbMATH, Crossref, OpenCitations (blocked by the network here); Google
 Scholar and MathSciNet (not tried); the PhD thesis of C. Schroeder and his movies page (not found); reference [9] of the
-source, "unpublished".
+source, "unpublished". Zenodo's search page (no match) and DataCite (26 records on icosahedra and Heisenberg from 2026, none relevant) were
+searched on 2026-12-24.
 
 **Sources opened for this record (2026-12-24):**
 

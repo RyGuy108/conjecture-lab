@@ -1,8 +1,8 @@
 # What this problem establishes; format in README.md. Nothing is claimed new. Uniform proper
 # 4-colourings of the square lattice: T_W is the row transfer matrix on colourings of the cycle C_W.
 # NOT claimed: uniqueness among all Gibbs measures, decay in boxes with arbitrary boundary colours,
-# any other number of colours, positive temperature. The three written-proof claims have had no
-# second reader.
+# any other number of colours, positive temperature. The three written-proof claims have been read once
+# by a second agent of the same model, by no person and no other model.
 
 [[claim]]
 id = "count_8_8"
@@ -78,7 +78,7 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { value = "/gap_all" }
-rests_on = "PROOF.md Lemmas 1 to 7 and Theorem A (written proof, no second reader): the script checks the counts and every numerical inequality, the step to all W is the doubling recursion proved there; lambda_1 > 0 is simple and lambda_2 is any other eigenvalue of largest modulus"
+rests_on = "PROOF.md Lemmas 1 to 7 and Theorem A (written proof, read once by a second agent of the same model, by no person and no other model): the script checks the counts and every numerical inequality, the step to all W is the doubling recursion proved there; lambda_1 > 0 is simple and lambda_2 is any other eigenvalue of largest modulus"
 novelty = "none"
 previous_best = ""
 previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24); the criterion is that of Grover, arXiv:2611.07400, and Lu, arXiv:2611.11049 (both opened 2026-12-24)"
@@ -93,7 +93,7 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { value = "/gap_even" }
-rests_on = "PROOF.md Lemmas 1 to 7 and Theorem A (written proof, no second reader): the script checks the counts and every numerical inequality, the step to all even W is the doubling recursion proved there; lambda_1 > 0 is simple and lambda_2 is any other eigenvalue of largest modulus"
+rests_on = "PROOF.md Lemmas 1 to 7 and Theorem A (written proof, read once by a second agent of the same model, by no person and no other model): the script checks the counts and every numerical inequality, the step to all even W is the doubling recursion proved there; lambda_1 > 0 is simple and lambda_2 is any other eigenvalue of largest modulus"
 novelty = "none"
 previous_best = ""
 previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24); the criterion is that of Grover, arXiv:2611.07400, and Lu, arXiv:2611.11049 (both opened 2026-12-24)"
@@ -105,7 +105,7 @@ kind = "existence"
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Theorem B, which uses Theorem A (claim gap_all_widths) and Lemma 8; no second reader yet"
+rests_on = "PROOF.md, Theorem B, which uses Theorem A (claim gap_all_widths) and Lemma 8; read once by a second agent of the same model, by no person and no other model"
 novelty = "none"
 previous_best = ""
 previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24); one half of the q = 4 case of Problem 3.2 in Sokal, arXiv:cond-mat/0004231 (opened 2026-12-24), for periodic boundary conditions only"
@@ -117,7 +117,7 @@ kind = "existence"
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Theorem C, which uses Theorem A (claims gap_all_widths, gap_even_widths) and Lemma 8; no second reader yet"
+rests_on = "PROOF.md, Theorem C, which uses Theorem A (claims gap_all_widths, gap_even_widths) and Lemma 8; read once by a second agent of the same model, by no person and no other model"
 novelty = "none"
 previous_best = ""
 previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24)"
@@ -129,7 +129,7 @@ kind = "existence"
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Theorem D, which uses Theorem C and Lemmas 4, 6, 7; no second reader yet. Uniqueness among all Gibbs measures is not shown"
+rests_on = "PROOF.md, Theorem D, which uses Theorem C and Lemmas 4, 6, 7; read once by a second agent of the same model, by no person and no other model. Uniqueness among all Gibbs measures is not shown"
 novelty = "none"
 previous_best = ""
 previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24); the scheme of proof is that of Tasaki, arXiv:2610.34330 (opened 2026-12-24), for spin chains"

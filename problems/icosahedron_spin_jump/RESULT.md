@@ -101,7 +101,7 @@ identity holds: 373578 Cartesian monomials compared, 163 with a nonzero coeffici
 ACCEPTED: H_0 >= -5 sqrt 5 + (M - 2) + (4 + sqrt 5)(M - 2)^2 / 20 for M >= 5, and the relations for equality
 ```
 
-SANITIZE
+A build with `-fsanitize=undefined` gives the same output and no report (18 s).
 
 **Controls.** The good control is another certificate, from a rerun of `builder/`, with a weaker statement. There are 17 bad
 ones, and both checkers reject each of them: g or the energy floor raised by 10^-9; one matrix entry changed by one unit of
@@ -113,7 +113,7 @@ definite.
 
 *Controls for the branch above the jump.* The good control is a certificate from a rerun of `builder/branch/` with other rounding,
 renamed sites and weaker bounds. There are 21 bad ones, and both checkers reject each of them. Among them: one matrix entry changed by one unit of the common
-denominator (about 3 * 10^-85), in the rational or in the sqrt 5 part; one coefficient of a form; the denominator plus 1; blocks that are not positive definite but cancel, so
+denominator (about 4 * 10^-85), in the rational or in the sqrt 5 part; one coefficient of a form; the denominator plus 1; blocks that are not positive definite but cancel, so
 that the identity stays true; a block with the entry 2 - sqrt 5, which is negative for the root used and positive for the other one; a form with a
 zero matrix, which would let any relation be "shown"; a relation missing, changed, or with a map that is not an automorphism; a 5-regular
 graph that is not the icosahedron; bounds one unit too sharp; missing blocks, a wrong factor, a float, a cut file.
@@ -135,9 +135,8 @@ author. verify_branch.py and check_branch.cpp share the file branch.json.gz, the
 
 ## Review
 
-Review: none yet. The deduction in PROOF.md needs a second reader, and so do verify.py, check2.cpp, verify_branch.py and
-check_branch.cpp. The certificate for the branch above the jump came from a pilot, with a sketch of the proof. Part 2 of PROOF.md was
-written by going through each step of that sketch again; no error was found in it. That is the author's own check, not a review.
+Review: one reading by a second agent of the same model on 2026-12-24, both parts, with separate check code: no error found. No person and no
+other model has read it; the deduction in PROOF.md and the four checkers still need that.
 
 ## Dead ends
 
