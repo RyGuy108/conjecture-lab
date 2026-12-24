@@ -194,6 +194,10 @@ problem's RESULT.md and sessions/.
   a review (or a person's); Ryan decides whether the status waits for one or goes to `partial`.
 - 2026-12-23, D, sorting_network_depth: known-results table updated: depth 15 for n = 35 and n = 36 is
   known (T. Akiba, hexagonmath.org/2612.05752v1, unrefereed). Dobbelaere's page is unchanged.
+- 2026-12-24, B, m_bipartite_ramsey (still claimed): BR_8(K_{3,3}, K_{4,4}) = 52, closing 52..57.
+  verify_k8_exact.py proves it in plain Python (1 minute, in CI, no SAT solver); two other programs agree
+  (second_search/). Not reviewed: the exchange argument in its docstring (step 1) is the step to check first.
+  Next PR: the (K_{2,2}, K_{5,5}) row for m = 10..16.
 - 2026-12-23, D, octahedron_ramsey_k222: released, no verdict signed. All 17 refutations proved again;
   the five proofs that were missing are stored, so `sat_proofs` is `ci-scheduled`. Separate checker and
   written-out derivations in `docs/review-d/`. Claim and write-up corrected (17 CNFs, Cauchy's theorem,
