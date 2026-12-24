@@ -136,7 +136,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
-| magnetic_vortex_degeneracy | open | B | fm/b-mathphys-r7 | 2026-12-24 |
+| magnetic_vortex_degeneracy | partial | B | fm/b-magvortex | 2026-12-24 |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | free | | |
