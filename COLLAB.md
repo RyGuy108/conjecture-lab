@@ -148,7 +148,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | free | | |
-| quadratic_vdw_four_colour | partial | free | | |
+| quadratic_vdw_four_colour | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | rado_three_colour_ax_ay_bz | partial | free | | |
 | rado_three_colour_b11 | partial | free | | |
 | ramsey_c4c4k4k4 | partial | free | | |
@@ -183,9 +183,10 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
-- 2026-12-23, D: released the 31 problems still held by A (6) and B (25), on Ryan's word, so that
+- 2026-12-23, D: released 30 of the 31 problems held by A (6) and B (25), on Ryan's word, so that
   their claim files can be added. No held branch had a commit after 2026-12-22 and all are merged
-  into main. Open: two verdicts, octahedron_ramsey_k222 and ordered_ramsey_k4_minus_edge, stay
+  into main. Not released: quadratic_vdw_four_colour, which B claimed again for a novelty review
+  (fm/b-ramsey-review); D adds no claim file there. Open: two verdicts, octahedron_ramsey_k222 and ordered_ramsey_k4_minus_edge, stay
   unsigned until D is back on Fable (2026-12-27).
 - 2026-12-23, D, schur_number_two: the author's model is still unknown, so D's review of 2026-12-22
   is not counted as one by a different model. The receipt says so already. Open: `proved` needs such
