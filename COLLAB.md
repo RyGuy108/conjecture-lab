@@ -125,7 +125,7 @@ A claim may be called new only once another account has redone its novelty searc
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | B | fm/b-hyper-n14 | 2026-12-17 |
 | hypergraph_ramsey_lower | partial | B | fm/b-hyperramsey | 2026-12-14 |
-| icosahedral_spherical_designs_odd | partial | free | | |
+| icosahedral_spherical_designs_odd | partial | B | fm/b-mathphys-review | 2026-12-24 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
@@ -157,14 +157,14 @@ A claim may be called new only once another account has redone its novelty searc
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | A | fm/a-round3-sun310 | 2026-12-18 |
-| symmetric_spherical_designs | partial | free | | |
+| symmetric_spherical_designs | partial | B | fm/b-mathphys-review | 2026-12-24 |
 | tetrahedral_spherical_designs | partial | B | fm/b-tdesigns | 2026-12-17 |
-| tetrahedral_spherical_designs_46_50 | partial | free | | |
-| tetrahedral_spherical_designs_52_54 | partial | free | | |
-| tetrahedral_spherical_designs_62_64 | partial | free | | |
-| tetrahedral_spherical_designs_66 | partial | free | | |
-| tetrahedral_spherical_designs_high | partial | free | | |
-| three_body_orbit_proofs | partial | free | | |
+| tetrahedral_spherical_designs_46_50 | partial | B | fm/b-mathphys-review | 2026-12-24 |
+| tetrahedral_spherical_designs_52_54 | partial | B | fm/b-mathphys-review | 2026-12-24 |
+| tetrahedral_spherical_designs_62_64 | partial | B | fm/b-mathphys-review | 2026-12-24 |
+| tetrahedral_spherical_designs_66 | partial | B | fm/b-mathphys-review | 2026-12-24 |
+| tetrahedral_spherical_designs_high | partial | B | fm/b-mathphys-review | 2026-12-24 |
+| three_body_orbit_proofs | partial | B | fm/b-mathphys-review | 2026-12-24 |
 | tiling_site_animals | partial | B | fm/b-tiling-animals | 2026-12-17 |
 | total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
