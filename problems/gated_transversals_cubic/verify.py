@@ -293,6 +293,7 @@ def check_table() -> int:
     first, last = b.unit("t")
     root, _ = b.unit("t")
     b.edge(last + 1, root)
+    need(distances(b.adj, first)[last] + 2 >= through("t"), "s is a shorter way through than t")
     need(dominates(profiles(b.adj, first, last), word_profiles("t")), "s -> t fails")
     # Table 2: pendant pieces
     target = end_profiles(*end_piece("", "t"))
@@ -692,7 +693,7 @@ def main(argv: list[str] | None = None) -> int:
         f"instances: {r['instances']}; T(K4) with path vertices: {r['inserted']}"
     )
     print(f"CLAIM: least order of a connected claw-free subcubic graph other than T(K_4) with no (1,1,3,3,4)-packing colouring = {r['value']}")
-    print(f"CLAIM: number of connected claw-free subcubic graphs of order 36 with no (1,1,3,3,4)-packing colouring = {r['count']}")
+    print(f"CLAIM: number of connected claw-free subcubic graphs of order n with no (1,1,3,3,4)-packing colouring = {r['count']}")
     return 0
 
 

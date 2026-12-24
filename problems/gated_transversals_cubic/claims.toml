@@ -1,0 +1,33 @@
+# What this problem establishes; format in README.md. T(H) is the triangle expansion (STATEMENT.md).
+# Every level is "none": several required places could not be searched (novelty.toml), so nothing here is called new.
+
+[[claim]]
+id = "least_order"
+quantity = "least order of a connected claw-free subcubic graph other than T(K_4) with no (1,1,3,3,4)-packing colouring"
+kind = "exact"
+value = "36"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/min_order" }
+rests_on = "PROOF.md, Lemmas 1, 2, 3, 6, 7, 10 and the counting arguments of Lemmas 8 and 9: hand proofs, unreviewed; verify.py checks the finite parts named in PROOF.md. Lemma 10 is the argument of Romaniello, arXiv:2610.33803, proof of Theorem 4.2. DIRECTNOTE"
+novelty = "none"
+previous_best = "<= 36"
+previous_best_source = "Romaniello, arXiv:2610.33803v1, Theorem 1.2 (opened 2026-12-24)"
+
+[[claim]]
+id = "count_36"
+quantity = "number of connected claw-free subcubic graphs of order n with no (1,1,3,3,4)-packing colouring"
+parameters = { n = 36 }
+kind = "exact"
+value = "4"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/graphs_at_min_order", n = "/searched_up_to" }
+rests_on = "as least_order"
+novelty = "none"
+previous_best = ">= 1"
+previous_best_source = "T(R_3): Romaniello, arXiv:2610.33803v1, Theorem 1.2 (opened 2026-12-24)"

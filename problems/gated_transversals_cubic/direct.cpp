@@ -1,20 +1,20 @@
 // Direct test of every connected claw-free subcubic graph with minimum degree at least 2 and order at most N, without
 // any of the exchanges of PROOF.md (Lemmas 2 to 7) and without its list of multigraphs. Not used by verify.py.
 //
-//   g++ -O2 -std=c++17 -o direct direct.cpp
-//   for n in 2 3 4 5 6 7 8; do nauty-geng -cq -D3 $n | nauty-multig -T -D3 2>/dev/null; done | ./direct N [out.g6]
+//   g++ -O3 -march=native -std=c++17 -o direct direct.cpp
+//   for n in 2 3 4 5 6 7 8 9 10 11 12; do nauty-geng -cq -D3 $n | nauty-multig -T -D3 2>/dev/null; done | ./direct N [LOW R M]
 //
+// Tests the graphs of order LOW to N (LOW = 1 when left out) that come from the input lines i with i mod M = R.
+// With LOW = 0 no graph is tested; they are all written in graph6 form, to compare their number with nauty's.
 // Input: connected loopless multigraphs of maximum degree at most 3 on n >= 2 vertices ("n m a b mult a b mult ..."),
 // every n up to N/3. Used are those in which each degree is 1 or 3. A vertex of degree 3 becomes a triangle; a vertex
 // of degree 1 becomes in turn an end triangle, an end diamond, and a triangle two corners of which are joined by a
 // string. Each edge carries every word over p, t, D (path vertex, triangle, diamond) that fits. The rings, and the
 // one-vertex case, are made here too. By Lemma 1 this gives every such graph other than K4 (many of them several
 // times). Each graph is tested from the definition of a (1,1,3,3,4)-packing colouring: five classes, distances.
-// With a second argument the graphs are written in graph6 form, to compare their number with nauty's.
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
-#include <fstream>
 #include <iostream>
 #include <map>
 #include <sstream>
@@ -70,14 +70,18 @@ static bool colourable(const Graph& g) {
 }
 
 // ---- the graphs
-static int N;
+static int N, LOW = 1;
 static map<int, long> tested, bad;
-static ofstream out;
-static vector<vector<string>> words;  // words[k]: all words of order at most k
-static int order_of(const string& w) {
-    int s = 0;
-    for (char c : w) s += c == 'p' ? 1 : c == 't' ? 3 : 4;
-    return s;
+// All words of order at most N - 6 (a skeleton with two or more vertices leaves no room for more), by increasing order.
+// A word is a number: its letters are base-4 digits 1 (p), 2 (t), 3 (D), the first letter lowest.
+typedef uint64_t Word;
+static vector<Word> words;
+static vector<int> order;     // order[i]: number of vertices of words[i]
+static vector<size_t> first;  // first[k]: index of the first word of order at least k
+static Word reversed(Word w) {
+    Word r = 0;
+    for (; w; w >>= 2) r = r << 2 | (w & 3);
+    return r;
 }
 static string g6(const Graph& g) {
     string s(1, char(63 + g.n));
@@ -91,16 +95,18 @@ static string g6(const Graph& g) {
     return s;
 }
 static void test(const Graph& g) {
+    if (g.n < LOW) return;
+    if (LOW == 0) { puts(g6(g).c_str()); return; }
     tested[g.n]++;
-    if (out.is_open()) out << g6(g) << "\n";
     if (!colourable(g)) {
         bad[g.n]++;
         printf("no colouring: %d vertices %s\n", g.n, g6(g).c_str());
         fflush(stdout);
     }
 }
-static int chain(Graph& g, int from, const string& w) {  // returns the last vertex
-    for (char c : w) {
+static int chain(Graph& g, int from, Word w) {  // returns the last vertex
+    for (; w; w >>= 2) {
+        char c = " ptD"[w & 3];
         int x = g.fresh();
         g.edge(from, x);
         from = x;
@@ -118,17 +124,24 @@ struct Skeleton {
     vector<pair<int, int>> e;
     vector<char> kind;  // 'T' triangle, 't' end triangle, 'D' end diamond, 'L' triangle with a string from corner to corner
 };
-static void fill(const Skeleton& s, size_t i, int room, Graph g, vector<vector<int>> ports) {
+// `from`: the least index allowed for the word of edge i, used to sort the words on parallel edges (the corners of a
+// triangle are interchangeable, so their order does not matter)
+static void fill(const Skeleton& s, size_t i, int room, Graph g, vector<vector<int>> ports, size_t from = 0) {
+    size_t open = s.e.size() - i;  // edges and strings at an L still to come
+    for (int v = 0; v < s.n; v++) open += s.kind[v] == 'L' && ports[v].size() >= 2;
+    // the last word must bring the order up to LOW
+    size_t start = open == 1 && LOW > N - room ? first[LOW - N + room] : 0, stop = first[room + 1];
     if (i < s.e.size()) {
         auto [a, b] = s.e[i];
         int x = ports[a].back(), y;
         ports[a].pop_back();
         y = ports[b].back();
         ports[b].pop_back();
-        for (const string& w : words[room]) {
+        bool twin = i + 1 < s.e.size() && s.e[i + 1] == s.e[i];
+        for (size_t k = max(from, start); k < stop; k++) {
             Graph h = g;
-            h.edge(chain(h, x, w), y);
-            fill(s, i + 1, room - order_of(w), h, ports);
+            h.edge(chain(h, x, words[k]), y);
+            fill(s, i + 1, room - order[k], h, ports, twin ? k : 0);
         }
         return;
     }
@@ -136,11 +149,11 @@ static void fill(const Skeleton& s, size_t i, int room, Graph g, vector<vector<i
         if (s.kind[v] == 'L' && !ports[v].empty()) {
             int x = ports[v][0], y = ports[v][1];
             ports[v].clear();
-            for (const string& w : words[room])
-                if (w != "" && w != "p") {  // a double edge; a diamond
+            for (size_t k = start; k < stop; k++)
+                if (words[k] > 1 && words[k] <= reversed(words[k])) {  // 0, no letter: a double edge; 1, p: a diamond
                     Graph h = g;
-                    h.edge(chain(h, x, w), y);
-                    fill(s, i, room - order_of(w), h, ports);
+                    h.edge(chain(h, x, words[k]), y);
+                    fill(s, i, room - order[k], h, ports);
                 }
             return;
         }
@@ -165,35 +178,45 @@ static void run(const Skeleton& s) {
     }
     fill(s, 0, N - used, g, ports);
 }
+// rings; a unit alone. (A triangle with a string between two corners and nothing at the third is a ring.)
+static void rings(const string& w, int size) {
+    if (size >= LOW && (w == "t" || w == "D" || (w.size() >= 2 && w != "pp" && w != "pt" && w != "tp"))) {
+        Graph g;
+        int last = g.fresh();  // vertex 0 is only a hook, removed below
+        for (char c : w) last = chain(g, last, c == 'p' ? 1 : c == 't' ? 2 : 3);
+        if (w.size() >= 2) g.edge(last, 1);
+        Graph h;
+        h.n = g.n - 1;
+        for (int v = 1; v < g.n; v++) h.a[v - 1] = g.a[v] >> 1;
+        test(h);
+    }
+    for (auto [c, k] : {pair<char, int>{'p', 1}, {'t', 3}, {'D', 4}})
+        if (size + k <= N) rings(w + c, size + k);
+}
 int main(int argc, char** argv) {
     N = atoi(argv[1]);
-    if (argc > 2) out.open(argv[2]);
-    words.resize(N + 1);
-    vector<vector<string>> exact(N + 1);
-    exact[0] = {""};
-    for (int k = 1; k <= N; k++)
-        for (auto [c, w] : {pair<char, int>{'p', 1}, {'t', 3}, {'D', 4}})
+    int residue = 0, modulus = 1;
+    if (argc > 2) LOW = atoi(argv[2]);
+    if (argc > 4) residue = atoi(argv[3]), modulus = atoi(argv[4]);
+    int most = max(N - 6, 0);
+    vector<vector<pair<Word, int>>> exact(most + 1);  // word, number of letters
+    exact[0] = {{0, 0}};
+    for (int k = 1; k <= most; k++)
+        for (auto [c, w] : {pair<Word, int>{1, 1}, {2, 3}, {3, 4}})
             if (k >= w)
-                for (auto& s : exact[k - w]) exact[k].push_back(s + c);
-    for (int k = 0; k <= N; k++)
-        for (int j = 0; j <= k; j++) words[k].insert(words[k].end(), exact[j].begin(), exact[j].end());
-    // rings; a unit alone; a triangle with a string between two corners and nothing at the third
-    for (const string& w : words[N]) {
-        if (w == "" || w == "p") continue;
-        if (w == "t" || w == "D" || (w.size() >= 2 && w != "pp" && w != "pt" && w != "tp")) {
-            Graph g;
-            int hook = g.fresh();  // vertex 0 is only a hook, removed below
-            int last = chain(g, hook, w);
-            if (w.size() >= 2) g.edge(last, 1);
-            Graph h;
-            h.n = g.n - 1;
-            for (int v = 1; v < g.n; v++) h.a[v - 1] = g.a[v] >> 1;
-            test(h);
-        }
+                for (auto [s, len] : exact[k - w]) exact[k].push_back({s | c << 2 * len, len + 1});
+    first.assign(N + 2, 0);
+    for (int k = 0; k <= N + 1; k++) {
+        first[k] = words.size();
+        if (k <= most)
+            for (auto [s, len] : exact[k]) words.push_back(s), order.push_back(k);
     }
+    exact.clear();
+    if (residue == 0) rings("", 0);
     string line;
-    long skeletons = 0;
+    long skeletons = 0, index = 0;
     while (getline(cin, line)) {
+        if (index++ % modulus != residue) continue;
         istringstream is(line);
         int n, m;
         is >> n >> m;
@@ -220,6 +243,7 @@ int main(int argc, char** argv) {
             run(s);
         }
     }
+    if (LOW == 0) return 0;
     printf("skeletons %ld\n", skeletons);
     for (auto& [n, c] : tested) printf("order %d: graphs tested %ld, without a colouring %ld\n", n, c, bad[n]);
 }
