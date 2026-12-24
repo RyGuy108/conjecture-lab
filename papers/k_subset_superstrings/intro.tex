@@ -1,0 +1,79 @@
+
+\begin{abstract}
+Let $m(n,k)$ be the least length of a string over $n$ symbols in which every $k$-subset of the symbols
+occurs as a set of $k$ consecutive symbols. We print universal cycles for the $k$-subsets of an $n$-set for
+ten pairs $(n,k)$ with $n\le 13$, each as a short block and a permutation, so $m(n,k)=\binom nk+k-1$ for these
+pairs. A 2026 table marks this value as attained for four of the pairs and leaves the other six open. None of
+the ten is new as an existence result: Jackson proved that cycles exist for $(13,3)$, $(9,4)$, $(11,4)$ and
+$(13,4)$, and computer constructions of his, not printed, are reported for the other six. A cycle for $(11,4)$ was
+printed by Lanius in 2012; for the other nine pairs we found no earlier printed cycle. We also print a string of length $507$ for $(n,k)=(12,4)$. The shortest length we found stated before is $509$,
+and the lower bound is $504$. The novelty of the $507$ string has not been reviewed. Short programs check
+every string in exact integer arithmetic; the programs and strings are in a public
+repository~\cite{conjlab}. The first version of this paper also claimed bounds for Boolean circuits, for
+$(n,k)=(10,5)$ and for an orthogonal array. These claims are withdrawn, because better values were already
+known or follow at once from a published array (Section~\ref{sec:withdrawn}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A $P^n_k$-cover is a string over an $n$-letter alphabet in which every $k$-subset appears as a set of $k$
+consecutive symbols, and $m(n,k)$ is the least length of one. The question goes back to
+Lipski~\cite{lipski1978}. When $n$ divides $\binom nk$, a universal cycle in the sense of Chung, Diaconis and
+Graham~\cite{chung1992} gives an optimal cover. Glock, Joos, K\"uhn and Osthus proved that such cycles exist
+for every fixed $k$ and all large $n$ with $n\mid\binom nk$, but the sources we read give no explicit value
+of $n$ from which this applies~\cite{glock2020euler}. Weissenfels, Iurlano and Raidl~\cite{wir2026} recast
+the search for short covers as a generalized travelling salesperson problem and proved a lower bound
+$\beta(n,k)$. Their table leaves eleven pairs with $8\le n\le 13$ open; for fifteen pairs its computed upper
+bound is above $\beta$. Weissenfels's thesis~\cite{weissenfels2026thesis} improved many of the upper bounds by
+beam search.
+
+\subsection*{Results}
+The paper prints two kinds of objects. Table~\ref{tab:summary} lists them.
+\begin{itemize}
+  \item \emph{Universal cycles for ten pairs} (Theorem~\ref{thm:ucycles}). The existence is not new, and we do not
+        claim it. Jackson proved that cycles exist for $(13,3)$, $(9,4)$, $(11,4)$ and $(13,4)$~\cite[Thms.~2.3, 2.6]{jackson1993},
+        so $m(n,k)$ was known for these four. For the other six, Jackson had found cycles by computer without printing them:
+        Hurlbert~\cite[p.~604]{hurlbert1994} reports this for $(9,5)$, $(10,4)$ and $(10,6)$, and D\k{e}bski and
+        Lonc~\cite[p.~2324]{debskilonc2016} report unpublished constructions of his that cover $(10,4)$, $(9,5)$, $(11,5)$, $(12,5)$
+        and $(13,5)$ (Remark~\ref{rem:ucycles-prior}). A cycle for $(11,4)$ was printed by Lanius~\cite[p.~51]{lanius2012}. What we
+        add is a printed, machine-checked cycle for each pair. For the other nine pairs we found no printed cycle in the
+        sources we read, but we have not read all of them.
+  \item \emph{A cover of length $507$ for $(12,4)$} (Theorem~\ref{thm:cover507}). The shortest length we
+        found stated before is $509$~\cite[Table~7]{weissenfels2026thesis}. The first version of this paper gave
+        $508$. No independent novelty review of the $507$ string has been made, so we do not call it new.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llll}
+\hline
+Pair $(n,k)$ & Earlier & Source of the earlier bound & Here\\
+\hline
+$(9,4)$, $(11,4)$, $(13,3)$, $(13,4)$ & value known & \cite[Thms.~2.3, 2.6]{jackson1993} & explicit cycle\\
+$(9,5)$, $(10,4)$, $(10,6)$ & $\le 134$, $217$, $225$ & \cite[Table~7]{weissenfels2026thesis} & $=130$, $213$, $215$\\
+$(11,5)$, $(12,5)$, $(13,5)$ & $\le 484$, $821$, $1336$ & \cite[Table~7]{weissenfels2026thesis} & $=466$, $796$, $1291$\\
+$(12,4)$ & $\le 509$ & \cite[Table~7]{weissenfels2026thesis} & $\le 507$\\
+\hline
+\end{tabular}
+\caption{Summary of the bounds on $m(n,k)$. ``Earlier'' is the best bound we found printed as a bound on $m(n,k)$ before
+this work. For the pairs of the second and third row, a universal cycle, and with it the value here, was reported
+earlier without being printed (Remark~\ref{rem:ucycles-prior}).}
+\label{tab:summary}
+\end{table}
+
+\subsection*{Sources not read}
+We have not read the papers of Lipski~\cite{lipski1978}, Chung, Diaconis and Graham~\cite{chung1992} and Stevens et
+al.~\cite{stevens2002}, nor that of Lonc, Traczyk and Truszczy\'nski~\cite{lonc1983} (not read; exact values as reported by Weissenfels,
+Iurlano and Raidl~\cite[p.~11]{wir2026}; D\k{e}bski and Lonc~\cite[p.~2325]{debskilonc2016} report only an asymptotic length from it). What we say about them is taken from the later papers named in the
+text. Any of these works, or Jackson's unpublished work, may contain one of the cycles printed here. MathSciNet, zbMATH and Google Scholar were
+not searched.
+
+\subsection*{Organization}
+Section~\ref{sec:superstrings} gives the background, the lower bound, the cycles, the cover for
+$(12,4)$, how they were found and how they are checked. Section~\ref{sec:withdrawn} lists the claims of the first
+version that are withdrawn, and Section~\ref{sec:open} states open problems. Two other papers come from the same
+project: \emph{Bounds for four Ramsey-type problems, with checkable certificates} and \emph{Lower bounds for
+no-three-in-line sets in the $12^3$ and $13^3$ grids}.
