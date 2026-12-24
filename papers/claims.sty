@@ -397,6 +397,27 @@
 \@namedef{claim@rows@cage_degree6_girth9_10}{%
   n(6,9) $\le$ 3960 & $\le$ 3420 & re-checked by \texttt{verify.py} in CI on every pull request \\
   n(6,10) $\le$ 6480 & $\le$ 4896 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{choice_threshold_k7n/t3_4_upper}{91}{t\_3(4) $\le$ 91}%
+  {$\le$ 122}%
+  {t\_2(4) $=$ 122, Theorem 5.2 of arXiv:2612.00371v1, with K\_\{6,122\} inside K\_\{7,122\} (opened 2026-12-24); Theorem 4.2 with Lemma 4.3 there gives 91 in one step}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{choice_threshold_k7n/t3_4_lower}{91}{t\_3(4) $\ge$ 91}%
+  {$\ge$ 36}%
+  {last display in the proof of Theorem 6.2 of arXiv:2612.00371v1 evaluated at k $=$ 3, l $=$ 4 (opened 2026-12-24; the number 36 is not printed there)}%
+  {re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{choice_threshold_k7n/t3_4_exact}{91}{t\_3(4) $=$ 91}%
+  {no value published; arXiv:2612.00371v1 implies 36 $\le$ t\_3(4) $\le$ 122 (opened 2026-12-24)}%
+  {no value published; arXiv:2612.00371v1 implies 36 $\le$ t\_3(4) $\le$ 122 (opened 2026-12-24)}%
+  {lower bound re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{choice_threshold_k7n/t3_4_unique}{}{the 4-list assignment on K\_(7,91) with no proper colouring is unique up to renaming colours and permuting the vertices of each side}%
+  {none found (searches in novelty.toml)}%
+  {none found (searches in novelty.toml)}%
+  {re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@choice_threshold_k7n}{%
+  t\_3(4) $\le$ 91 & $\le$ 122 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  t\_3(4) $\ge$ 91 & $\ge$ 36 & re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks \\
+  t\_3(4) $=$ 91 & no value published; arXiv:2612.00371v1 implies 36 $\le$ t\_3(4) $\le$ 122 (opened 2026-12-24) & lower bound re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  the 4-list assignment on K\_(7,91) with no proper colouring is unique up to renaming colours and permuting the vertices of each side & none found (searches in novelty.toml) & re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{choice_threshold_k8n/t2_6_upper}{21038}{t\_2(6) $\le$ 21038}%
   {$=$ 21038}%
   {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
@@ -1025,6 +1046,37 @@
   for every k $\ge$ 1 with k $=$ 1 or 2 (mod 3), H\_k has a periodic locating-dominating set of density 1/3 + 1/(3ks), where s $=$ k + 4 for k $=$ 1 (mod 3) and s $=$ k + 2 for k $=$ 2 (mod 3) & the same: Tsujimura, 11 Nov 2026, doi:10.5281/zenodo.24136393, and 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened; cited for the attaining sets by Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, opened 2026-12-24). Before that: the same statement: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
   no locating-dominating set of the hexagonal strip H\_k has density below 1/3 + 1/(3k(k+4)) for any k $=$ 1 (mod 3), or below 1/3 + 1/(3k(k+2)) for any k $=$ 2 (mod 3) & the same bound for all k, by a second-hand account: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); the latter proves it for k $\ge$ 13. Before that: lower bound 1/3 for all k: Gomes-Wakabayashi, arXiv:2608.01574v1, Corollary 7; left open by Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed (opened 2026-12-24) & re-checked by \texttt{verify\_all\_k.py} in CI on every pull request; rests on an argument no script checks \\
   there is no k $\ge$ 1 for which d*(H\_k) differs from the value in Conjecture 9 of Gomes and Wakabayashi (1/3 for k $=$ 0, 1/3 + 1/(3k(k+4)) for k $=$ 1, 1/3 + 1/(3k(k+2)) for k $=$ 2 mod 3) & proved for all k, by a second-hand account: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); the latter proves it for k $\ge$ 13 not divisible by 3. Before that: conjectured in Gomes-Wakabayashi, arXiv:2608.01574v1, p. 16; upper bound half: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{house_saturation/small_values}{9}{sat(n, house) $=$ 5, 8, 9, 10, 12 for n $=$ 5, 6, 7, 8, 9}%
+  {a reproduction: the same values are in the table of Jambulapati and Faudree, A Collection of Results on Saturation Numbers, 2014 (opened 2026-12-24 as extracted text with misaligned columns)}%
+  {a reproduction: the same values are in the table of Jambulapati and Faudree, A Collection of Results on Saturation Numbers, 2014 (opened 2026-12-24 as extracted text with misaligned columns)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{house_saturation/upper_bound}{40}{sat(5, house) $\le$ 5, sat(8, house) $\le$ 10 and sat(n, house) $\le$ ceil(3(n-1)/2) for every other n from 5 to 40}%
+  {no general upper bound for the house found in the places listed in STATEMENT.md (2026-12-24)}%
+  {no general upper bound for the house found in the places listed in STATEMENT.md (2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{house_saturation/families}{21}{every graph of type T, K or B on n vertices is house-saturated with 3(n-1)/2 edges, for every odd n from 7 to 21}%
+  {not found in the places listed in STATEMENT.md (2026-12-24)}%
+  {not found in the places listed in STATEMENT.md (2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{house_saturation/larger_values}{14}{sat(n, house) $=$ 14, 15, 17, 18, 20 for n $=$ 10, 11, 12, 13, 14}%
+  {no value for n $\ge$ 10 found in the places listed in STATEMENT.md (2026-12-24)}%
+  {no value for n $\ge$ 10 found in the places listed in STATEMENT.md (2026-12-24)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{house_saturation/theorem_a}{}{no house-saturated graph on n $\ge$ 5 vertices has fewer than 3(n-1)/2 edges, except the 5-cycle (n $=$ 5) and K\_4 with one leaf at each vertex (n $=$ 8, 10 edges); so sat(n, house) $=$ ceil(3(n-1)/2) for every n $\ge$ 5 except n $=$ 5 (value 5) and n $=$ 8 (value 10)}%
+  {posed as open: Hua and Peng, arXiv:2606.22006v2, Problem 5.2 (opened 2026-12-24)}%
+  {posed as open: Hua and Peng, arXiv:2606.22006v2, Problem 5.2 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{house_saturation/theorem_b}{}{for every odd n $\ge$ 7 the house-saturated graphs on n vertices with exactly 3(n-1)/2 edges are the graphs of types T, K and B of PROOF.md, and for n $=$ 7 also the graph F}%
+  {not found in the places listed in STATEMENT.md (2026-12-24)}%
+  {not found in the places listed in STATEMENT.md (2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@house_saturation}{%
+  sat(n, house) $=$ 5, 8, 9, 10, 12 for n $=$ 5, 6, 7, 8, 9 & a reproduction: the same values are in the table of Jambulapati and Faudree, A Collection of Results on Saturation Numbers, 2014 (opened 2026-12-24 as extracted text with misaligned columns) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  sat(5, house) $\le$ 5, sat(8, house) $\le$ 10 and sat(n, house) $\le$ ceil(3(n-1)/2) for every other n from 5 to 40 & no general upper bound for the house found in the places listed in STATEMENT.md (2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  every graph of type T, K or B on n vertices is house-saturated with 3(n-1)/2 edges, for every odd n from 7 to 21 & not found in the places listed in STATEMENT.md (2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  sat(n, house) $=$ 14, 15, 17, 18, 20 for n $=$ 10, 11, 12, 13, 14 & no value for n $\ge$ 10 found in the places listed in STATEMENT.md (2026-12-24) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  no house-saturated graph on n $\ge$ 5 vertices has fewer than 3(n-1)/2 edges, except the 5-cycle (n $=$ 5) and K\_4 with one leaf at each vertex (n $=$ 8, 10 edges); so sat(n, house) $=$ ceil(3(n-1)/2) for every n $\ge$ 5 except n $=$ 5 (value 5) and n $=$ 8 (value 10) & posed as open: Hua and Peng, arXiv:2606.22006v2, Problem 5.2 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  for every odd n $\ge$ 7 the house-saturated graphs on n vertices with exactly 3(n-1)/2 edges are the graphs of types T, K and B of PROOF.md, and for n $=$ 7 also the graph F & not found in the places listed in STATEMENT.md (2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{hypercube_decycling/q5_upper}{14}{decycling(Q\_5) $\le$ 14}%
   {$=$ 14}%
   {Beineke-Vandell exact value, Table 2.1 of Y. Zou, PhD thesis, MUN 2006 (opened 2026-12-21)}%
@@ -1174,6 +1226,73 @@
   there is a spherical 47-design on S\textasciicircum{}2 with 1152 points & $\le$ 2304 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is a spherical 55-design on S\textasciicircum{}2 with 1572 points & $\le$ 3136 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is a spherical 61-design on S\textasciicircum{}2 with 1932 points & $\le$ 3844 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{inertia_bound_order11/least_order}{11}{least order of a graph whose inertia bound is attained by no real symmetric weight matrix $=$ 11}%
+  {$\ge$ 11}%
+  {Elzinga and Gregory, Electron. J. Linear Algebra 20 (2010) 468-489, p. 486 (all graphs of order $\le$ 10 attain it, own computer search, no certificates; that page read through a page-reading tool 2026-12-24). Upper bound $\le$ 16: Sinkovic, arXiv:1609.02826v1, Theorem 22 (read 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{inertia_bound_order11/exceptions_of_order_11}{3}{number of graphs of order 11 whose inertia bound is attained by no real symmetric weight matrix $=$ 3}%
+  {STATEMENT.md: no count for order 11 found in the places listed}%
+  {STATEMENT.md: no count for order 11 found in the places listed}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{inertia_bound_order11/hermitian_order_at_most_11}{11}{every graph attains the inertia bound with a complex Hermitian weight matrix, for all orders up to 11}%
+  {$\ge$ 10}%
+  {follows from the real case n $\le$ 10 of Elzinga and Gregory (2010), p. 486; no Hermitian statement for order 11 found}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{inertia_bound_order11/connected_exceptions_every_order}{}{for every n $\ge$ 11 some connected graph of order n has an inertia bound attained by no real symmetric weight matrix}%
+  {STATEMENT.md: known for order 16 and 17 (Sinkovic, arXiv:1609.02826v1); without connectedness larger orders follow at once by adding isolated vertices}%
+  {STATEMENT.md: known for order 16 and 17 (Sinkovic, arXiv:1609.02826v1); without connectedness larger orders follow at once by adding isolated vertices}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@inertia_bound_order11}{%
+  least order of a graph whose inertia bound is attained by no real symmetric weight matrix $=$ 11 & $\ge$ 11 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  number of graphs of order 11 whose inertia bound is attained by no real symmetric weight matrix $=$ 3 & STATEMENT.md: no count for order 11 found in the places listed & checked outside CI, not re-run there; rests on an argument no script checks \\
+  every graph attains the inertia bound with a complex Hermitian weight matrix, for all orders up to 11 & $\ge$ 10 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  for every n $\ge$ 11 some connected graph of order n has an inertia bound attained by no real symmetric weight matrix & STATEMENT.md: known for order 16 and 17 (Sinkovic, arXiv:1609.02826v1); without connectedness larger orders follow at once by adding isolated vertices & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{isolation_packing_two_trees/theorem_a}{}{there is no chordal graph without K4 whose isolation number exceeds its packing number; so iota $\le$ rho for every 2-tree and every maximal outerplanar graph}%
+  {asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota $\le$ gamma $\le$ 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota $\le$ gamma $\le$ 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/theorem_b}{}{there is no maximal outerplanar graph other than the 6-vertex sun with gamma $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and gamma $=$ 2k - 1}%
+  {gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their journal version not read, their arXiv v2 does not state it)}%
+  {gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their journal version not read, their arXiv v2 does not state it)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/theorem_c}{}{there is no connected outerplanar graph other than C5 with iota $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and iota $=$ 2k - 1}%
+  {iota $\le$ gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {iota $\le$ gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/certificate_a}{}{a list of 9 profiles meets the conditions of PROOF.md, section 4 (iota $\le$ rho for K4-free chordal graphs)}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/certificate_b}{}{a list of 19 profiles meets the conditions of PROOF.md, section 5 (gamma $\le$ 2 rho - 1 for maximal outerplanar graphs other than the sun)}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/certificate_c}{}{a list of 99 profiles meets the conditions of PROOF.md, section 6 (iota $\le$ 2 rho - 1 for connected outerplanar graphs other than C5)}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/three_tree}{}{there is a 3-tree on 11 vertices with isolation number 2 and packing number 1}%
+  {arXiv:2606.18172v1, p. 15, gets chordal graphs with unbounded iota/rho by doubling the vertices of split graphs (opened 2026-12-24)}%
+  {arXiv:2606.18172v1, p. 15, gets chordal graphs with unbounded iota/rho by doubling the vertices of split graphs (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{isolation_packing_two_trees/outerplanar_double}{}{there is a connected outerplanar graph on 10 vertices with domination number 4 and packing number 2}%
+  {the graphs G'\_k of Gomez-Gutierrez, arXiv:2402.05088v2, p. 10 (connected, outerplanar), are said there to have gamma $=$ 2 rho $=$ 2k, but gamma(G'\_2) $=$ 3 (opened 2026-12-24; journal version not read); no other source searched for}%
+  {the graphs G'\_k of Gomez-Gutierrez, arXiv:2402.05088v2, p. 10 (connected, outerplanar), are said there to have gamma $=$ 2 rho $=$ 2k, but gamma(G'\_2) $=$ 3 (opened 2026-12-24; journal version not read); no other source searched for}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{isolation_packing_two_trees/large_mop}{}{there is a maximal outerplanar graph on 345 vertices with domination number 101, isolation number 35 and packing number 65}%
+  {none searched for}%
+  {none searched for}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@isolation_packing_two_trees}{%
+  there is no chordal graph without K4 whose isolation number exceeds its packing number; so iota $\le$ rho for every 2-tree and every maximal outerplanar graph & asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota $\le$ gamma $\le$ 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no maximal outerplanar graph other than the 6-vertex sun with gamma $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and gamma $=$ 2k - 1 & gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their journal version not read, their arXiv v2 does not state it) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no connected outerplanar graph other than C5 with iota $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and iota $=$ 2k - 1 & iota $\le$ gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  a list of 9 profiles meets the conditions of PROOF.md, section 4 (iota $\le$ rho for K4-free chordal graphs) & no such list was found in the sources of STATEMENT.md & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  a list of 19 profiles meets the conditions of PROOF.md, section 5 (gamma $\le$ 2 rho - 1 for maximal outerplanar graphs other than the sun) & no such list was found in the sources of STATEMENT.md & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  a list of 99 profiles meets the conditions of PROOF.md, section 6 (iota $\le$ 2 rho - 1 for connected outerplanar graphs other than C5) & no such list was found in the sources of STATEMENT.md & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a 3-tree on 11 vertices with isolation number 2 and packing number 1 & arXiv:2606.18172v1, p. 15, gets chordal graphs with unbounded iota/rho by doubling the vertices of split graphs (opened 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a connected outerplanar graph on 10 vertices with domination number 4 and packing number 2 & the graphs G'\_k of Gomez-Gutierrez, arXiv:2402.05088v2, p. 10 (connected, outerplanar), are said there to have gamma $=$ 2 rho $=$ 2k, but gamma(G'\_2) $=$ 3 (opened 2026-12-24; journal version not read); no other source searched for & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a maximal outerplanar graph on 345 vertices with domination number 101, isolation number 35 and packing number 65 & none searched for & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{k_subset_superstrings/m10_4_upper}{213}{m(10,4) $\le$ 213}%
   {$\le$ 213}%
   {Hurlbert, SIAM J. Discrete Math. 7 (1994), p. 604: Jackson found a universal cycle by computer; the cycle is not printed (read 2026-12-23)}%
@@ -1216,7 +1335,7 @@
 \claim@timed{k_subset_superstrings/m12_5_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/m12_6_upper}{929}{m(12,6) $\le$ 929}%
   {$\le$ 972}%
-  {Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21); no earlier cycle found, with Lonc-Traczyk-Truszczynski 1983 not read (as reported by Debski and Lonc 2016, p. 2325) and MathSciNet not searched}%
+  {Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21); no earlier cycle found, with Lonc-Traczyk-Truszczynski 1983 not read (exact values as reported by Weissenfels, Iurlano and Raidl 2026, p. 11; Debski and Lonc 2016, p. 2325, report only an asymptotic length from it) and MathSciNet not searched}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{k_subset_superstrings/m12_6_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/m13_5_upper}{1291}{m(13,5) $\le$ 1291}%
@@ -1350,10 +1469,10 @@
   {STATEMENT.md gives no published value or bound for this case}%
   {STATEMENT.md gives no published value or bound for this case}%
   {re-checked by \texttt{verify\_bounds.py} in CI on every pull request}
-\claim@def{m_bipartite_ramsey/br8_34_upper}{57}{BR\_8(K\_\{3,3\},K\_\{4,4\}) $\le$ 57}%
-  {STATEMENT.md gives no published value or bound for this case}%
-  {STATEMENT.md gives no published value or bound for this case}%
-  {re-checked by \texttt{verify\_bounds.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{m_bipartite_ramsey/br8_34_exact}{52}{BR\_8(K\_\{3,3\},K\_\{4,4\}) $=$ 52}%
+  {no published value or bound found (STATEMENT.md, searches of 2026-12-21 and 2026-12-24; unread sources listed there)}%
+  {no published value or bound found (STATEMENT.md, searches of 2026-12-21 and 2026-12-24; unread sources listed there)}%
+  {re-checked by \texttt{verify\_k8\_exact.py} in CI on every pull request; rests on an argument no script checks}
 \@namedef{claim@rows@m_bipartite_ramsey}{%
   BR\_9(K\_\{2,2\},K\_\{5,5\}) $\ge$ 25 & $\ge$ 17 & re-checked by \texttt{verify.py} in CI on every pull request \\
   BR\_9(K\_\{2,2\},K\_\{5,5\}) $\le$ 25 & $\le$ 30 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
@@ -1373,7 +1492,7 @@
   BR\_10(K\_\{2,2\},K\_\{5,5\}) $\ge$ 21 & $\ge$ 17 & re-checked by \texttt{verify.py} in CI on every pull request \\
   BR\_10(K\_\{2,2\},K\_\{5,5\}) $\le$ 22 & $\le$ 30 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
   BR\_8(K\_\{3,3\},K\_\{4,4\}) $\ge$ 52 & STATEMENT.md gives no published value or bound for this case & re-checked by \texttt{verify\_bounds.py} in CI on every pull request \\
-  BR\_8(K\_\{3,3\},K\_\{4,4\}) $\le$ 57 & STATEMENT.md gives no published value or bound for this case & re-checked by \texttt{verify\_bounds.py} in CI on every pull request; rests on an argument no script checks \\}
+  BR\_8(K\_\{3,3\},K\_\{4,4\}) $=$ 52 & no published value or bound found (STATEMENT.md, searches of 2026-12-21 and 2026-12-24; unread sources listed there) & re-checked by \texttt{verify\_k8\_exact.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{mixed_oa_strength3/oa80_5_2x12}{}{an OA(80; 5\textasciicircum{}1 2\textasciicircum{}12; 3) exists}%
   {$\ge$ 12}%
   {already a one-step consequence of known work: doubling the OA(40; 5\textasciicircum{}1 2\textasciicircum{}6; 3) printed as construction X1 in Brouwer, Cohen, Nguyen, JSPI 136 (2006) (RESULT.md Review, docs/review-d/mixed\_oa\_doubling\_x1.py, 2026-12-22); the largest value found stated was 10, Pang, Wang, Lin, Liu, Ann. Statist. 49(5) (2021) (opened 2026-12-17)}%
@@ -1989,6 +2108,12 @@
   R3(17) $=$ 5594 & $=$ 5594 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\
   R3(18) $=$ 6571 & $=$ 6571 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\
   R3(19) $=$ 7658 & $=$ 7658 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\}
+\claim@def{ramsey_c4c4k4k4/r_c4c4k4k4_lower}{97}{R(C4, C4, K4, K4) $\ge$ 97}%
+  {$\ge$ 88}%
+  {L. Boza, Multicolor Ramsey Numbers Involving C4, Zenodo preprint doi:10.5281/zenodo.23961944 v1.0 (4 Nov 2026), Theorem 6.1, unrefereed (full text opened 2026-12-24; its K\_87 rebuilt and checked)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@ramsey_c4c4k4k4}{%
+  R(C4, C4, K4, K4) $\ge$ 97 & $\ge$ 88 & re-checked by \texttt{verify.py} in CI on every pull request \\}
 \claim@def{regular_induced_six_lower/n6_lower}{28}{N\_6 $\ge$ 28}%
   {$\ge$ 28}%
   {Dyson and McKay, arXiv:2604.08215v1, Theorem 1.2 (opened 2026-12-21)}%
@@ -2010,6 +2135,158 @@
   no graph in R\_6(28) contains C\_5[C\_5] as an induced subgraph & STATEMENT.md gives no published form of this statement & SAT proof checked in CI by this repository's own checker only; rests on an argument no script checks \\
   no graph in R\_6(28) contains C\_5[C\_5] minus a vertex as an induced subgraph & STATEMENT.md gives no published form of this statement & SAT proof checked in CI by this repository's own checker only; rests on an argument no script checks \\
   none of the 8 recorded graphs of R\_6(27) is an induced subgraph of a graph in R\_6(28) & STATEMENT.md: Dyson-McKay, arXiv:2604.08215, state that the known order-27 graphs do not extend (no number to compare) & SAT proof checked in CI by this repository's own checker only; rests on an argument no script checks \\}
+\claim@def{representation_number_chessboards/rook_square}{0}{R(Rook\_\{m,m\}) - m for every m $\ge$ 2 $=$ 0}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m $=$ 2, 3 known, the rest listed as open (m $=$ 2 is also Theorem 9 of Broere and Zantema); m $=$ 4 in github.com/SaiCateDoan/rook-four-rows (29 Nov 2026, Lean; seen 2026-12-24); at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m $=$ 2, 3 known, the rest listed as open (m $=$ 2 is also Theorem 9 of Broere and Zantema); m $=$ 4 in github.com/SaiCateDoan/rook-four-rows (29 Nov 2026, Lean; seen 2026-12-24); at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/rook_oblong}{1}{R(Rook\_\{m,n\}) - m for all n $>$ m $\ge$ 2 $=$ 1}%
+  {$\le$ 1}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 10, and equality for m $=$ 2 by Theorem 9 (opened 2026-12-24); Kitaev and Pyatkin, arXiv:2609.22311v1, Section 3, lists 3 $\le$ m $\le$ n, n $\ge$ 4 as open; m $=$ 3 and m $=$ 4 for all n in github.com/SaiCateDoan/rook-three-rows and rook-four-rows (29 Nov 2026, Lean; seen 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/rook_3_4_upper}{4}{R(Rook\_\{3,4\}) $\le$ 4}%
+  {$\le$ 4}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/rook_3_4_lower}{4}{R(Rook\_\{3,4\}) $\ge$ 4}%
+  {$\ge$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, p. 14 (opened 2026-12-24); the authors' own computer search found no 3-uniform word, which they do not regard as a proof}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/rook_3_4_exact}{4}{R(Rook\_\{3,4\}) $=$ 4}%
+  {$\le$ 4}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/rook_4_5_upper}{5}{R(Rook\_\{4,5\}) $\le$ 5}%
+  {$\le$ 5}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/rook_4_5_lower}{5}{R(Rook\_\{4,5\}) $\ge$ 5}%
+  {$\ge$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, p. 14 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/rook_4_5_exact}{5}{R(Rook\_\{4,5\}) $=$ 5}%
+  {$\le$ 5}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_5_6_upper}{4}{R(Knight\_\{5,6\}) $\le$ 4}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_5_6_lower}{4}{R(Knight\_\{5,6\}) $\ge$ 4}%
+  {$\ge$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/knight_5_6_exact}{4}{R(Knight\_\{5,6\}) $=$ 4}%
+  {$\ge$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)}%
+  {lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_8_8_upper}{4}{R(Knight\_\{8,8\}) $\le$ 4}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_8_8_lower}{4}{R(Knight\_\{8,8\}) $\ge$ 4}%
+  {$\ge$ 4}%
+  {one-step corollary of Pyatkin and Safarova, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24), as the 7 x 7 board contains Q\_4 (PROOF.md, Section 5); printed in arXiv:2609.22311v1, Table 3: $\ge$ 3}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/knight_8_8_exact}{4}{R(Knight\_\{8,8\}) $=$ 4}%
+  {$\ge$ 4}%
+  {one-step corollary of Pyatkin and Safarova, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24), as the 7 x 7 board contains Q\_4 (PROOF.md, Section 5); printed in arXiv:2609.22311v1, Table 3: $\ge$ 3}%
+  {lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_4_7_upper}{3}{R(Knight\_\{4,7\}) $\le$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed; at least 3 there}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed; at least 3 there}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_4_8_upper}{4}{R(Knight\_\{4,8\}) $\le$ 4}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_4_8_lower}{4}{R(Knight\_\{4,8\}) $\ge$ 4}%
+  {$\ge$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/knight_4_8_exact}{4}{R(Knight\_\{4,8\}) $=$ 4}%
+  {$\ge$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)}%
+  {lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@representation_number_chessboards}{%
+  R(Rook\_\{m,m\}) - m for every m $\ge$ 2 $=$ 0 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m $=$ 2, 3 known, the rest listed as open (m $=$ 2 is also Theorem 9 of Broere and Zantema); m $=$ 4 in github.com/SaiCateDoan/rook-four-rows (29 Nov 2026, Lean; seen 2026-12-24); at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  R(Rook\_\{m,n\}) - m for all n $>$ m $\ge$ 2 $=$ 1 & $\le$ 1 & written proof, not reviewed; rests on an argument no script checks \\
+  R(Rook\_\{3,4\}) $\le$ 4 & $\le$ 4 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Rook\_\{3,4\}) $\ge$ 4 & $\ge$ 3 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  R(Rook\_\{3,4\}) $=$ 4 & $\le$ 4 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Rook\_\{4,5\}) $\le$ 5 & $\le$ 5 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Rook\_\{4,5\}) $\ge$ 5 & $\ge$ 3 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  R(Rook\_\{4,5\}) $=$ 5 & $\le$ 5 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{5,6\}) $\le$ 4 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{5,6\}) $\ge$ 4 & $\ge$ 3 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R(Knight\_\{5,6\}) $=$ 4 & $\ge$ 3 & lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{8,8\}) $\le$ 4 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{8,8\}) $\ge$ 4 & $\ge$ 4 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R(Knight\_\{8,8\}) $=$ 4 & $\ge$ 4 & lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{4,7\}) $\le$ 3 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed; at least 3 there & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{4,8\}) $\le$ 4 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{4,8\}) $\ge$ 4 & $\ge$ 3 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R(Knight\_\{4,8\}) $=$ 4 & $\ge$ 3 & lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{representation_number_cube5/q4_upper}{4}{R(Q\_4) $\le$ 4}%
+  {$=$ 4}%
+  {Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_cube5/q5_upper}{4}{R(Q\_5) $\le$ 4}%
+  {$\le$ 4}%
+  {Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_cube5/q6_upper}{4}{R(Q\_6) $\le$ 4}%
+  {$\le$ 4}%
+  {Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_cube5/q7_upper}{5}{R(Q\_7) $\le$ 5}%
+  {$\le$ 5}%
+  {Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_cube5/q4_lower}{4}{R(Q\_4) $\ge$ 4}%
+  {$=$ 4}%
+  {Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{representation_number_cube5/q5_lower}{4}{R(Q\_5) $\ge$ 4}%
+  {$\ge$ 4}%
+  {Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24), with Q\_4 an induced subgraph of Q\_5}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{representation_number_cube5/q6_lower}{4}{R(Q\_6) $\ge$ 4}%
+  {$\ge$ 4}%
+  {Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24), with Q\_4 an induced subgraph of Q\_6}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{representation_number_cube5/q4_exact}{4}{R(Q\_4) $=$ 4}%
+  {$=$ 4}%
+  {Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_cube5/q5_exact}{4}{R(Q\_5) $=$ 4}%
+  {$=$ 4}%
+  {Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_cube5/q6_exact}{4}{R(Q\_6) $=$ 4}%
+  {$=$ 4}%
+  {Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_cube5/least_n}{5}{min\{n : R(Q\_n) $<$ n\} $=$ 5}%
+  {$=$ 5}%
+  {Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{representation_number_cube5/all_n}{-2}{max\{R(Q\_n) - n : n $\ge$ 6\} $\le$ -2}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 8 (opened 2026-12-24) has R(Q\_n) $\le$ n; O(log n / log log n) for large n, without a constant, is Theorem 28 of doi:10.37236/12806}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 8 (opened 2026-12-24) has R(Q\_n) $\le$ n; O(log n / log log n) for large n, without a constant, is Theorem 28 of doi:10.37236/12806}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@representation_number_cube5}{%
+  R(Q\_4) $\le$ 4 & $=$ 4 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Q\_5) $\le$ 4 & $\le$ 4 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Q\_6) $\le$ 4 & $\le$ 4 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Q\_7) $\le$ 5 & $\le$ 5 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Q\_4) $\ge$ 4 & $=$ 4 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  R(Q\_5) $\ge$ 4 & $\ge$ 4 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  R(Q\_6) $\ge$ 4 & $\ge$ 4 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  R(Q\_4) $=$ 4 & $=$ 4 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Q\_5) $=$ 4 & $=$ 4 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Q\_6) $=$ 4 & $=$ 4 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  min\{n : R(Q\_n) $<$ n\} $=$ 5 & $=$ 5 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  max\{R(Q\_n) - n : n $\ge$ 6\} $\le$ -2 & Broere and Zantema, arXiv:1808.01800v1, Theorem 8 (opened 2026-12-24) has R(Q\_n) $\le$ n; O(log n / log log n) for large n, without a constant, is Theorem 28 of doi:10.37236/12806 & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{ring_loading_beta/beta_lower}{9/8}{beta $\ge$ 9/8}%
   {$\ge$ 9/8}%
   {Maks23, AlphaEvolve problem repository issue \#12, 8 Oct 2026 (stored copy read 2026-12-12)}%

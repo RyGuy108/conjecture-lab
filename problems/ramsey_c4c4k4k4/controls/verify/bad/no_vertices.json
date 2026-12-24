@@ -1,0 +1,11 @@
+{
+ "n": 0,
+ "forbidden": [
+  "C4",
+  "C4",
+  "K4",
+  "K4"
+ ],
+ "lower_bound": 1,
+ "rows": []
+}

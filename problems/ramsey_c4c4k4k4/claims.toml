@@ -1,0 +1,16 @@
+# What this problem establishes; format in README.md. Not claimed: any upper bound; the split-block lemma of
+# LEMMA.md (a written proof, not needed for the bound); the limits of that scheme given in RESULT.md.
+
+[[claim]]
+id = "r_c4c4k4k4_lower"
+quantity = "R(C4, C4, K4, K4)"
+kind = "lower"
+value = "97"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/lower_bound" }
+novelty = "candidate"
+previous_best = ">= 88"
+previous_best_source = "L. Boza, Multicolor Ramsey Numbers Involving C4, Zenodo preprint doi:10.5281/zenodo.23961944 v1.0 (4 Nov 2026), Theorem 6.1, unrefereed (full text opened 2026-12-24; its K_87 rebuilt and checked)"
