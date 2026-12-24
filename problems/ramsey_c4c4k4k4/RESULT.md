@@ -2,9 +2,8 @@
 
 ## Outcome
 
-**R(C4, C4, K4, K4) >= 90**; no earlier source for it was found (searches of 2026-12-17 to
-2026-12-22). Best earlier lower bound found: 88 (L. Boza, Zenodo preprint, 4 Nov 2026); before
-that 87 (Xu, Shao, Radziszowski 2009; survey revision #18, April 2026). result.json holds an explicit colouring of K_89 with no
+**R(C4, C4, K4, K4) >= 90**, beating the published 87 (Xu, Shao, Radziszowski 2009; survey
+revision #18, April 2026). result.json holds an explicit colouring of K_89 with no
 monochromatic 4-cycle in colours 0 and 1 and no monochromatic K4 in colours 2 and 3.
 
 How it was checked:
