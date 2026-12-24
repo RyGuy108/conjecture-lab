@@ -18,7 +18,7 @@ exact integers and fractions:
        q_N = 1 - Z(2N,2N)/Z(N,2N)^2 <= q_seed   through Z(2N,2N) >= (N_h/N_(h-2))^N,
        p_N = 1 - Z(N,2N)/Z(N,N)^2 <= p_seed,
        Z(W,2N) (1 + g^N) >= Z(W,N)^2   for the widths 2 <= W < N, g the claimed gap.
-2. RECURSION AND WIDTHS (Lemmas 3, 4 and 6 to 8): the bounds for N, 2N, 4N, ... and the gap for every
+2. RECURSION AND WIDTHS (Lemmas 3, 4 and 6 to 9): the bounds for N, 2N, 4N, ... and the gap for every
    range [M,2M] of widths, down to a tail that a closed form covers.
 3. POLYNOMIALS. All coefficients are recomputed when the work, (orbits of states) x (states) x (vertices),
    is at most WORK. For a larger polynomial only its values at w = 0, 1 and 2 are recomputed, and a line
@@ -229,7 +229,7 @@ def up(x: Fraction) -> Fraction:
 
 
 def ratio_ok(purity: Fraction, power: int, gap: Fraction) -> bool:
-    """Lemma 4: purity 1 - u > 1/2 of the weights |lambda|^power gives |lambda/L|^power <= u/(1-u)."""
+    """Lemma 3: purity 1 - u > 1/2 of the weights |lambda|^power gives |lambda/L|^power <= u/(1-u)."""
     u = 1 - purity
     return u < Fraction(1, 2) and Fraction(u, 1 - u) <= gap**power
 
@@ -239,9 +239,9 @@ def check_widths(seed: int, q: Fraction, p: Fraction, gap_even: Fraction, gap_al
     while True:
         need(2 * q < 1 and 2 * p < 1 and f(q) < 1, "the recursion does not start")
         q_next, p_next = up(f(1 - (1 - f(q)) * (1 - q) ** 2)), up(f(q))
-        # even widths in [level, 2 level] (Lemma 5)
+        # even widths in [level, 2 level] (Lemma 6)
         need(ratio_ok((1 - q) * (1 - p) ** 2, level, gap_even), f"gap_even fails for even W in [{level}, {2 * level}]")
-        # all widths in [level, 2 level] (Lemma 6); at the seed the Rayleigh bound gives x = 1 - q
+        # all widths in [level, 2 level] (Lemma 7b); at the seed the Rayleigh bound gives x = 1 - q
         x = 1 - q if level == seed else (1 - q) * (1 - p_next)
         s = (Fraction(1, x) - 1) * Fraction(1, 2)
         need(s < 1, "residual sum")
@@ -250,17 +250,17 @@ def check_widths(seed: int, q: Fraction, p: Fraction, gap_even: Fraction, gap_al
             break
         need(q_next < q, "the recursion does not decrease")
         level, q, p = 2 * level, q_next, p_next
-    # the tail (Lemma 7), widths >= 2 level
+    # the tail (Lemma 8), widths >= 2 level
     y = Fraction(21, 10) * q
     need(p <= y, "the tail lemma does not apply")
     need(y <= gap_even**level, "gap_even fails in the tail")
     need(y <= gap_all**level and 2 * y**2 <= gap_all ** (2 * level), "gap_all fails in the tail")
-    # Lemma 8 with the rate `decay` = a: y <= exp(-4 a level) and gap_all <= exp(-2 a). As e < 11/4 it is
+    # Lemma 9 with the rate `decay` = a: y <= exp(-4 a level) and gap_all <= exp(-2 a). As e < 11/4 it is
     # enough that y (11/4)^(4 a level) <= 1 and gap_all (11/4)^(2 a) <= 1.
     e = Fraction(11, 4)
     top, bottom = decay.numerator, decay.denominator
-    need(y**bottom * e ** (4 * top * level) <= 1, "the decay rate of Lemma 8 fails (level)")
-    need(gap_all**bottom * e ** (2 * top) <= 1, "the decay rate of Lemma 8 fails (gap)")
+    need(y**bottom * e ** (4 * top * level) <= 1, "the decay rate of Lemma 9 fails (level)")
+    need(gap_all**bottom * e ** (2 * top) <= 1, "the decay rate of Lemma 9 fails (gap)")
     return level
 
 
