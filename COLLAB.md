@@ -102,14 +102,14 @@ A claim may be called new only once another account has redone its novelty searc
 | bh_ramsey_small | partial | A | fm/a-bh-ramsey | 2026-12-17 |
 | cage_degree6_girth9_10 | partial | free | | |
 | canonical_ramsey_cr44 | open | free | | |
-| choice_threshold_k7n | partial | B | fm/b-kpq-choice | 2026-12-17 |
+| choice_threshold_k7n | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | choice_threshold_k8n | partial | B | fm/b-choice-k8n | 2026-12-17 |
 | choice_threshold_k9n | partial | B | fm/b-choice-k9n | 2026-12-18 |
 | chromatic_gallai_ramsey_cliques | partial | free | | |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
-| cyclic_ramsey_nested_matching | partial | B | fm/b-cyclic-n24 | 2026-12-14 |
+| cyclic_ramsey_nested_matching | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | B | fm/b-fermat | 2026-12-13 |
 | fractran_bbf24 | partial | free | | |
@@ -146,7 +146,7 @@ A claim may be called new only once another account has redone its novelty searc
 | quadratic_vdw_four_colour | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
-| ramsey_c4c4k4k4 | partial | A | fm/a-round3-ramsey-c4 | 2026-12-18 |
+| ramsey_c4c4k4k4 | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | regular_induced_six_lower | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | proved | free | | |
