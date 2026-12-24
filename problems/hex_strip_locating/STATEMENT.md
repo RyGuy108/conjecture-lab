@@ -1,42 +1,78 @@
 # Locating-dominating density of hexagonal strips
 
-- **Field:** math
-- **Source:** <where the statement comes from: paper, problem list, or URL>
+- **Field:** math (graph theory)
+- **Source:** Conjecture 9 (p. 16) of A. C. Gomes and Y. Wakabayashi, "Optimal and quasi-optimal
+  locating-dominating densities in the infinite hexagonal grid with a finite number of rows",
+  arXiv:2608.01574v1 (3 August 2026)
 - **Added:** 2026-12-24
 
 ## Statement
 
-<The precise statement. Define every symbol, the domain of each variable, and edge cases
-(for example whether x = y is allowed). The Lean challenge must say exactly this; name it here.>
+For k >= 1 the hexagonal strip H_k is the graph with vertices (i, x), 0 <= i < k, x an integer, edges
+(i, x)-(i, x+1) for all i and x, and edges (i, x)-(i+1, x) for 0 <= i < k - 1 and i + x odd ("k rows of the brick wall").
+Replacing odd by even gives an isomorphic graph.
+
+A set S of vertices is locating-dominating if for every vertex v outside S the set N(v) cap S is nonempty (N(v) is the open
+neighbourhood), and N(u) cap S and N(v) cap S are different for any two distinct vertices u, v outside S.
+
+The density of S is d(S) = inf over vertices w of limsup, as r goes to infinity, of |N_r(w) cap S| / |N_r(w)|, where N_r(w) is the
+set of vertices at distance 1, ..., r from w (the source's definition, p. 2). d*(H_k) is the infimum of d(S)
+over all locating-dominating sets S of H_k, periodic or not.
+
+**Conjecture 9 of the source.** For every k >= 1,
+
+- d*(H_k) = 1/3 if k = 0 (mod 3);
+- d*(H_k) = 1/3 + 1/(3k(k+4)) if k = 1 (mod 3);
+- d*(H_k) = 1/3 + 1/(3k(k+2)) if k = 2 (mod 3).
+
+This record is about the cases k = 1 and 2 (mod 3). There is no Lean statement.
 
 ## Literature check
 
-<Done before any other work. Replace this text with the four parts below (AGENTS.md,
-"Literature record").>
-
-- **Searches:** <date, where (the places listed in METHOD.md, "Check prior art"), the
-  exact query, and what it found, including searches that found nothing>
-- **Sources:** <authors, title, venue, year, DOI/arXiv id/URL; for each, whether you opened
-  it or are repeating someone else's citation (say whose), and the date you read it>
-- **What is known:** <who proved or disproved what, partial results, the best computational
-  bounds, each with its source>
-- **Verdict:** <open, settled, or partly settled, and what this problem adds: a new result,
-  a reproduction of a known one, or a check of a stated special case>
+- **Searches** (all 2026-12-24, by the account that wrote this record, unless marked):
+  - alphaXiv full-text search, four queries: "minimum density of locating-dominating sets in hexagonal strips ... including any proof or disproof of the
+    Gomes-Wakabayashi conjecture" (from 2025-01-01, newest first); "exact minimum density of locating-dominating codes in infinite hexagonal (brick wall) strips of height k, transfer matrix or
+    discharging, periodic domain wall patterns"; "Proof or partial proof of the conjectured formula 1/3+1/(3k(k+4)) and 1/3+1/(3k(k+2)) ... Saito defect identity" (from 2026-08-01). Found the source, its companion arXiv:2608.02882
+    (NP-hardness on periodic graphs), and papers on other grids (2612.23312, 2610.03227, 2610.32192); nothing on Conjecture 9.
+  - Web search: "Gomes Wakabayashi conjecture minimum density locating-dominating sets hexagonal strip k rows 1/3 + 1/(3k(k+2)) proof"; "github locating-dominating set density infinite
+    hexagonal grid strips "locating-dominating" minimum mean cycle code 26/77 27/80"; "zenodo locating-dominating hexagonal strip density 2026 preprint "hexagonal" "locating-dominating""; ""2608.01574"
+    locating-dominating conjecture 9 lower bound proof hexagonal strip Saito"; "site:zenodo.org locating-dominating hexagonal grid strips density conjecture Gomes Wakabayashi"; "leapsinbounds.org locating-dominating density grid strip record". Found only the source and the authors'
+    earlier papers; no hit on zenodo.org or leapsinbounds.org.
+  - GitHub repository search "locating-dominating", "locating dominating hexagonal strip", "Wakabayashi conjecture", "locating-dominating hexagonal": found
+    **retortpasta/hexagonal-strip-locating-dominating-conj-9** (below), which web search had not shown. GitHub code search "2608.01574", "locating-dominating hexagonal", "locating-dominating hexagonal strip", "locating-dominating brick wall", "Conjecture 9
+    locating-dominating", ""locating-dominating" 26/77", "Gomes Wakabayashi": only arXiv feed copies.
+  - Two scouts of the same account searched before (2026-12-24; alphaXiv, web search, Procedia abstract) and did not find the GitHub repository.
+  - Not searched, because the hosts cannot be reached from the working machine: Zenodo's own search, DataCite, OEIS, Google Scholar, House of Graphs, zerothesis.com, Leaps in Bounds
+    itself, MathSciNet, zbMATH. Not walked: the arXiv listings of the last twelve months in full. Citations of the source were not looked up.
+- **Sources:**
+  - A. C. Gomes, Y. Wakabayashi, arXiv:2608.01574v1, 3 August 2026. Read in full text (2026-12-24).
+  - Y. Saito, "Exact Global Defect Identity and Universal Closed-Form Upper Bound Matching Conjecture 9 for Hexagonal Strip Locating-Dominating Sets",
+    https://github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, commit c50749a, 9 December 2026; unrefereed, "produced with AI assistance". README, STATEMENTS, SOURCES and PROOF.md read (2026-12-24); its verifier was not run.
+  - A. C. Gomes, Y. Wakabayashi, "Minimum-density locating-dominating sets on infinite hexagonal grids with bounded height", Procedia Computer Science 273 (2025) 421-428 (LAGOS 2025). Seen
+    only through an automatic summary of the USP repository copy (2026-12-24).
+  - R. M. Sampaio, G. A. G. Sobral, Y. Wakabayashi, RAIRO Oper. Res. 58 (2024) 1633-1651 (identifying codes in H_k, k <= 5). Seen only through an automatic summary (2026-12-24).
+  - V. Salo, I. Torma, arXiv:2303.00557v4 (minimum mean cycles for codes on grids). Pages 1-9 and 14-19 read (2026-12-24); no strips of the hexagonal grid.
+  - N. Bertrand, I. Charon, O. Hudry, A. Lobstein, Eur. J. Combin. 25 (2004) 969-987, for d*(H_1) = 2/5, and I. Honkala, T. Laihonen, Eur. J. Combin. 27 (2006) 218-227, for density 1/3 of the whole
+    hexagonal grid: cited by the source, not opened.
+- **What is known:**
+  - d*(H_k) >= 1/3 for all k, with equality for k = 0 (mod 3) (source, Corollary 7).
+  - d*(H_1) = 2/5, d*(H_2) = 3/8, d*(H_4) = 11/32, d*(H_5) = 12/35 (source, Theorem 8; k = 2, 4, 5 by computer, k = 1 cited).
+  - d*(H_7) <= 26/77 and d*(H_8) <= 27/80 (source, Theorem 8), and a set of density 47/140 for k = 10 (source, p. 16). "For k < 10, an optimality proof is missing only when k = 7 and k = 8" (source, p. 16).
+  - d*(H_k) <= the conjectured value for every k >= 1, by explicit periodic sets, and the defect identity for periodic sets (Saito, Theorems 1 and 2). Saito leaves the matching lower bound open.
+    His text says that the source proves optimality for k <= 10; the source does not say this for k = 7, 8 and 10.
+- **Verdict:** partly settled. The upper bound half is Saito's; here it is a reproduction with a different description of the sets and a written proof. The lower bound for k = 7, 8 and
+  for k >= 10 not divisible by 3 was not found in the places listed. This record adds a proof of the lower bound for all k
+  (hand-written, with one finite certificate checked by program), and an independent search for single k up to 23. Neither has been reviewed.
 
 ## Target screen
 
-<Fill in before the first session. Replace this text with the four parts below (METHOD.md,
-"Screen the target"). Any size of target is fine, including a special case or an obscure
-variant, as long as the scope is stated honestly.>
-
-- **Why this target:** <what makes it worth doing: a named conjecture, a special case or
-  variant, a finite case, a reproduction for practice; say which>
-- **Best known and the gap:** <the strongest prior result and exactly what it leaves open>
-- **What would count:** <a full resolution, and the partial results that would still be
-  worth recording, each stated precisely>
-- **First attack:** <one concrete approach, and why it might work here>
+- **Why this target:** a named conjecture with an exact formula, four months old, whose smallest open cases (k = 7 and 8) the source could not settle with a digraph of 4^(2k) states.
+- **Best known and the gap:** upper bound for all k (Saito); lower bound equal to it for k <= 5 and 1/3 otherwise.
+- **What would count:** a full proof of the lower bound for all k; short of that, exact values for single k, each with a search that a second program repeats.
+- **First attack:** count defects (deviations from density 1/3), which are nonnegative, so that a search for a cheap stretch can be cut off early; look at the best sets for small k and read off a pattern.
 
 ## Plan
 
-<The approach: search space and encoding, what a counterexample would look like, how
-verify.py will re-check a result independently, and what Lean can check.>
+`search.py` writes the explicit sets. `verify.py` checks them by the definition and proves the lower bound for each recorded k by a complete search over states that start
+with a long defect-free window (PROOF.md, section 3). Two compiled programs with different states repeat the search for larger k.
+`verify_all_k.py` checks the certificate behind the lower bound for all k (PROOF.md, section 5).

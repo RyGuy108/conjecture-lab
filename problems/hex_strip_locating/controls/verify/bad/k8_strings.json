@@ -1,0 +1,22 @@
+{
+ "problem": "minimum density of a locating-dominating set in the k-row hexagonal strip",
+ "cases": [
+  {
+   "k": 8,
+   "density": [
+    "27",
+    "80"
+   ],
+   "rows": [
+    "O..O.O...O.O...O.O..",
+    ".O..O..O..O..O..O..O",
+    ".O....O.O...O.O....O",
+    "O..O..O.O...O.O..O..",
+    "..O.O..O..O..O..O.O.",
+    "..O.O....O.O....O.O.",
+    "O..O..O..O.O..O..O..",
+    ".O...O.O..O..O.O...O"
+   ]
+  }
+ ]
+}
