@@ -1,0 +1,39 @@
+ok want=0 exit=0 control selfdual_1 type=brake  |   check: PROVED why=0 bad_segment=-1 seg_margin=1.17e-16 end_margin=0.25 dmin>=0.00933634 least_period=PROVED within_2^-90_of_seed=yes time_check=14.5s
+ok want=1 exit=1 shift1e-10_same_radius selfdual_1 type=brake shift=1e-10 newton=0 |   check: NOT_PROVED why=7 bad_segment=733 seg_margin=1.17e-16 end_margin=1.36e+29 dmin>=0.00933634 least_period=no within_2^-90_of_seed=NO time_check=13.5s
+ok want=1 exit=1 shift1e-10_same_radius table1_ic2 type=brake shift=1e-10 newton=0 |   check: NOT_PROVED why=7 bad_segment=1126 seg_margin=7.84e-11 end_margin=7.34e+30 dmin>=2.16537e-05 least_period=no within_2^-90_of_seed=NO time_check=22.0s
+ok want=1 exit=1 shift1e-10_same_radius selfdual_4 type=syzygy shift=1e-10 newton=0 |   check: NOT_PROVED why=7 bad_segment=1259 seg_margin=2.68e-13 end_margin=1.36e+29 dmin>=0.000115505 least_period=no within_2^-90_of_seed=NO time_check=22.0s
+ok want=1 exit=1 shift1e-35_same_radius selfdual_1 type=brake shift=1e-35 newton=0 |   check: NOT_PROVED why=7 bad_segment=733 seg_margin=1.17e-16 end_margin=1.36e+04 dmin>=0.00933634 least_period=no within_2^-90_of_seed=yes time_check=14.1s
+ok want=1 exit=1 seed_not_refined selfdual_1 type=brake newton=0 |   check: NOT_PROVED why=7 bad_segment=733 seg_margin=1.17e-16 end_margin=2.33e+03 dmin>=0.00933634 least_period=no within_2^-90_of_seed=yes time_check=12.8s
+ok want=1 exit=1 wrong_type table1_ic2 type=syzygy newton=0 |   check: NOT_PROVED why=7 bad_segment=101 seg_margin=3.07e-19 end_margin=1.44e+38 dmin>=0.136814 least_period=no within_2^-90_of_seed=yes time_check=2.0s
+ok want=1 exit=1 wrong_type table1_ic2 type=isosceles newton=0 |   check: NOT_PROVED why=7 bad_segment=101 seg_margin=2.61e-19 end_margin=4.62e+38 dmin>=0.136814 least_period=no within_2^-90_of_seed=yes time_check=2.2s
+ok want=1 exit=1 wrong_type_newton table1_ic2 type=syzygy maxn=20000 |   check: NOT_PROVED why=100 bad_segment=-1 seg_margin=0 end_margin=0 dmin>=0 least_period=no within_2^-90_of_seed=NO time_check=0.0s
+ok want=1 exit=1 wrong_type selfdual_4 type=isosceles:1 newton=0 |   check: NOT_PROVED why=7 bad_segment=1259 seg_margin=2.12e-13 end_margin=1.34e+37 dmin>=0.000115505 least_period=no within_2^-90_of_seed=yes time_check=30.5s
+ok want=1 exit=1 wrong_type selfdual_4 type=isosceles:2 newton=0 |   check: NOT_PROVED why=7 bad_segment=1259 seg_margin=1.83e-13 end_margin=2.19e+37 dmin>=0.000115505 least_period=no within_2^-90_of_seed=yes time_check=34.0s
+ok want=1 exit=1 wrong_type selfdual_4 type=isosceles:3 newton=0 |   check: NOT_PROVED why=7 bad_segment=1259 seg_margin=1.22e-13 end_margin=2.23e+37 dmin>=0.000115505 least_period=no within_2^-90_of_seed=yes time_check=28.0s
+ok want=1 exit=1 wrong_type selfdual_7 type=syzygy newton=0 |   check: NOT_PROVED why=7 bad_segment=1544 seg_margin=5.01e-10 end_margin=9.03e+38 dmin>=2.19816e-05 least_period=no within_2^-90_of_seed=yes time_check=44.8s
+ok want=1 exit=1 right_apex_seed_not_refined selfdual_7 type=isosceles:1 newton=0 |   check: NOT_PROVED why=7 bad_segment=1544 seg_margin=3.85e-10 end_margin=1.44e+04 dmin>=2.19816e-05 least_period=no within_2^-90_of_seed=yes time_check=40.1s
+ok want=1 exit=1 wrong_apex selfdual_7 type=isosceles:2 newton=0 |   check: NOT_PROVED why=7 bad_segment=1544 seg_margin=3.66e-10 end_margin=1.25e+38 dmin>=2.19816e-05 least_period=no within_2^-90_of_seed=yes time_check=45.7s
+ok want=1 exit=1 wrong_apex selfdual_7 type=isosceles:3 newton=0 |   check: NOT_PROVED why=7 bad_segment=1544 seg_margin=4e-10 end_margin=2.23e+38 dmin>=2.19816e-05 least_period=no within_2^-90_of_seed=yes time_check=38.5s
+ok want=1 exit=1 half_period selfdual_1 type=brake scaleT=0.5 newton=0 |   check: NOT_PROVED why=7 bad_segment=357 seg_margin=4.25e-18 end_margin=6.98e+38 dmin>=0.00947276 least_period=no within_2^-90_of_seed=NO time_check=8.5s
+ok want=1 exit=1 half_period selfdual_4 type=syzygy scaleT=0.5 newton=0 |   check: NOT_PROVED why=7 bad_segment=736 seg_margin=7.76e-14 end_margin=2.97e+38 dmin>=0.000115505 least_period=no within_2^-90_of_seed=NO time_check=15.2s
+ok want=1 exit=1 double_period selfdual_1 type=brake scaleT=2 |   check: PROVED why=0 bad_segment=-1 seg_margin=2.55e-09 end_margin=0.25 dmin>=0.00933621 least_period=no within_2^-90_of_seed=NO time_check=42.2s
+ok want=1 exit=1 double_period selfdual_4 type=syzygy scaleT=2 newton=0 |   check: NOT_PROVED why=7 bad_segment=2526 seg_margin=8.95e-06 end_margin=1.96e+37 dmin>=0.000115505 least_period=no within_2^-90_of_seed=NO time_check=43.8s
+ok want=1 exit=3 collision_isosceles_fall RAW type=brake newton=0 maxn=5000 |   NOT_PROVED: step limit reached at i=1707, H=9.86201e-31 (collision?)
+ok want=1 exit=3 collision_equilateral RAW type=brake newton=0 maxn=5000 |   NOT_PROVED: step limit reached at i=1882, H=9.87367e-31 (collision?)
+ok want=1 exit=3 collision_collinear RAW type=brake newton=0 maxn=5000 |   NOT_PROVED: step limit reached at i=1640, H=9.77585e-31 (collision?)
+ok want=1 exit=1 tampered_node selfdual_1 type=brake tamper=300 |   check: NOT_PROVED why=7 bad_segment=300 seg_margin=7.65e+13 end_margin=0.25 dmin>=0.00947276 least_period=no within_2^-90_of_seed=yes time_check=6.2s
+ok want=1 exit=1 tampered_last_node selfdual_1 type=brake tamper=727 |   check: NOT_PROVED why=7 bad_segment=727 seg_margin=4.35e+15 end_margin=0.25 dmin>=0.00933634 least_period=no within_2^-90_of_seed=yes time_check=16.4s
+ok want=1 exit=1 short_taylor selfdual_1 type=brake n=40 nv=36 |   check: NOT_PROVED why=7 bad_segment=0 seg_margin=3.22e+08 end_margin=0.25 dmin>=0.642061 least_period=no within_2^-90_of_seed=yes time_check=0.0s
+ok want=1 exit=1 short_variational selfdual_1 type=brake nv=6 |   check: NOT_PROVED why=7 bad_segment=0 seg_margin=26.9 end_margin=0.252 dmin>=0.642061 least_period=no within_2^-90_of_seed=yes time_check=0.0s
+ok want=1 exit=1 low_precision selfdual_1 type=brake prec=128 |   check: NOT_PROVED why=7 bad_segment=0 seg_margin=4.09e+04 end_margin=1.7e+03 dmin>=0.642061 least_period=no within_2^-90_of_seed=yes time_check=0.0s
+ok want=1 exit=1 step_longer_than_H selfdual_1 type=brake q=1.2 |   check: NOT_PROVED why=3 bad_segment=0 seg_margin=0 end_margin=0.25 dmin>=0.642061 least_period=no within_2^-90_of_seed=yes time_check=0.0s
+ok want=0 exit=0 crosscheck_other_test selfdual_5 type=syzygy  |   check: PROVED why=0 bad_segment=-1 seg_margin=5.06e-14 end_margin=0.25 dmin>=0.000172989 least_period=PROVED within_2^-90_of_seed=yes time_check=24.3s
+ok want=1 exit=1 wrong_type_newton selfdual_1 type=syzygy maxn=20000 |   check: NOT_PROVED why=7 bad_segment=89 seg_margin=1.83e-19 end_margin=1.14e+39 dmin>=0.140067 least_period=no within_2^-90_of_seed=NO time_check=1.7s
+ok want=1 exit=1 equations_hold_but_apex_vector_zero selfdual_1 type=isosceles  |   check: NOT_PROVED why=8 bad_segment=357 seg_margin=4e-18 end_margin=0.25 dmin>=0.00947276 least_period=no within_2^-90_of_seed=yes time_check=11.2s
+ok want=0 exit=0 crosscheck_other_test selfdual_4 type=brake  |   check: PROVED why=0 bad_segment=-1 seg_margin=9.81e-06 end_margin=0.25 dmin>=0.000115505 least_period=PROVED within_2^-90_of_seed=yes time_check=48.6s
+unexpected: 0
+ok rejected: env SEEDS=/tmp/tmp.WdciReL7HP/empty.tsv python3 summarize.py logs | PROBLEM seed list is empty, short or has repetitions: 0 lines, expected 17
+ok rejected: env SEEDS=/tmp/tmp.WdciReL7HP/s16.tsv python3 summarize.py logs | PROBLEM seed list is empty, short or has repetitions: 16 lines, expected 17
+ok rejected: env SEEDS=/tmp/tmp.WdciReL7HP/dup.tsv python3 summarize.py logs | PROBLEM seed list is empty, short or has repetitions: 17 lines, expected 17
+ok rejected: env SEEDS=/tmp/tmp.WdciReL7HP/empty.tsv python3 summarize.py logs 0 | PROBLEM seed list is empty, short or has repetitions: 0 lines, expected 0
+ok rejected: python3 summarize.py /tmp/tmp.WdciReL7HP/none | PROBLEM logs were not made by this cap.c

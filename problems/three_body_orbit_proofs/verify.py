@@ -9,13 +9,19 @@ Run from the repo root:
 
 Exit 0 only if every orbit it was asked to check is certified; the output names each one.
 
-The recorded result (result.json) is checked in parts so that each run stays well inside the
-per-run time limit of `conjecture-lab check`: verify_selfdual_4.py, verify_selfdual_5.py,
-verify_selfdual_6.py and verify_selfdual_7.py are symbolic links to this file, and a run
-with no arguments checks, in one process, the orbits that PARTS assigns to the name it was
-run under. Each such run first checks that PARTS splits the recorded orbits exactly (every
-orbit in one part, every part script present), so together the five runs re-check every
-orbit. `verify.py result.json all` re-checks all of them in one run (one process per orbit).
+Input rules: every orbit needs a name of a-z, 0-9 and _, and no name may occur twice. An orbit that has the
+name of a recorded orbit must have the catalogue's seed for it (SEEDS below), so a record cannot pass one
+orbit off as another. A distance bound, if given, must be positive. The full record must have radii 2^-90 and
+a distance bound for every orbit.
+
+The recorded result (result.json) is checked in parts so that each run stays well inside the per-run time limit
+of `conjecture-lab check`. The seven other part scripts named in PARTS below are symbolic links to this file. A
+run with no arguments, or with the path of a file that holds all the recorded orbits' names, checks in one
+process (with a path: one process per orbit) the orbits that PARTS assigns to the name it was run under. Each
+such run first checks that PARTS splits the recorded orbits exactly (every orbit in one part, every part script
+present), so together the eight runs re-check every orbit. `verify.py result.json all` re-checks all of them in
+one run. A part script other than verify.py refuses any other file that has an orbit outside its part, except the
+control orbit selfdual_1 alone, for which it prints no CLAIM line.
 
 What is proved for each orbit (Agekyan-Anosova coordinates, G = 1, unit masses, bodies 2 and
 3 at rest at (-1/2, 0) and (1/2, 0), body 1 at rest at (x, y)): there are (x*, y*, T*) with
@@ -67,6 +73,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
@@ -85,6 +92,97 @@ PARTS = {
     "verify_selfdual_15_29.py": ("selfdual_15", "selfdual_23", "selfdual_24", "selfdual_29"),
     "verify_selfdual_33_47.py": ("selfdual_33", "selfdual_43", "selfdual_47"),
 }
+# The catalogue seeds (x0, y0, T0) of the recorded orbits: arXiv:2308.16159, Tables 1 and 2 (35 digits), and its
+# files sol_80.txt and sd_80.txt (80 digits). An input orbit that uses one of these names must have these seeds.
+SEEDS = {
+    "selfdual_1": (
+        "0.26853656879186094505164950733431843e-2",
+        "0.42051392341346323788698432377477461e0",
+        "0.17803915330283836111234811629291376e1",
+    ),
+    "table1_ic2": (
+        "0.20815094099721241496659892075009882e-4",
+        "0.18872009777437048186293267026882646e0",
+        "0.13906231911063024951694149536454744e1",
+    ),
+    "table1_ic4": (
+        "0.61578935253763924971145321654327012e-3",
+        "0.64969497713782767052402395395661754e-1",
+        "0.14078864983457596220282927174180473e1",
+    ),
+    "selfdual_5": (
+        "0.21274288450316301296609635701735616e0",
+        "0.17736655380296837596730716436202892e0",
+        "0.19915034464414970230624542166422446e1",
+    ),
+    "selfdual_4": (
+        "0.19608584373815407759186511872283212e0",
+        "0.12660087703751815111408497535170496e0",
+        "0.19217736055334080320628254532331719e1",
+    ),
+    "selfdual_6": (
+        "0.18896979078998075365597202763735798e0",
+        "0.10009595939299847925976966044966423e0",
+        "0.18986434607202684769707963605898842e1",
+    ),
+    "selfdual_7": (
+        "0.15490107430442084270412195964824131e0",
+        "0.64608703728749114087928822042577474e0",
+        "0.47578526770531448171326235767256789e1",
+    ),
+    "sol_15": (
+        "0.34660020617049181169839829636393202129617912509755199881663345135449609533211247e-2",
+        "0.19096947523868273608878292772769918203684859042160344837934290812465800435823412e0",
+        "0.19400186434700712471056008817557396894918963220639817064965505903316388514302555e1",
+    ),
+    "sol_17": (
+        "0.25745286001536340842615521129700856402769196123832468833008932122314604644960584e-1",
+        "0.33483586189281477326220451054628133475614363548200458640154133753804488296173772e0",
+        "0.22232297669029611983911904709171111895106953700539877806511470438533443930958568e1",
+    ),
+    "sol_19": (
+        "0.20706715448515975223234692754938183644015895013591855441514504016308692920259302e-1",
+        "0.31335503608590291448747503630219876466117861941354514841200899167116066415810667e0",
+        "0.2174096926387179579533945504809132861709480704409315574356268759630355594852581e1",
+    ),
+    "selfdual_15": (
+        "0.45390280229228905829052868084839085507017275468994750414080104237529458152100773e-2",
+        "0.71424419267634721906897442200414638948713994288833644521171902755124728981335294e0",
+        "0.6229116974469051188909246735223174530683920359359583749312379856682060438712631e1",
+    ),
+    "selfdual_23": (
+        "0.42748982312219212620910573152911904018658577787246281501579605422735888443310151e-2",
+        "0.66915394496405774560979593723771005083051205494119153932670352784670709665115148e0",
+        "0.66211304254419106944575698827125253277809658799252951305476290480701866310293634e1",
+    ),
+    "selfdual_24": (
+        "0.30896930080886846260162905908880814005601635087259375780747785810703391944871151e0",
+        "0.42367276918219153614504577646070969686321716906467475132442001520918915844289177e0",
+        "0.48914942162439230999063792869004062073219091219890637636124057158323438201309514e1",
+    ),
+    "selfdual_29": (
+        "0.39085244055106547811283419081538857654021970738328317372116296657064831725416246e-2",
+        "0.6403324120162729479448832163766879859682216689380922050262614749100665810215816e0",
+        "0.70538691406084320645628753735255237012651617735330188777293777168394835471431921e1",
+    ),
+    "selfdual_33": (
+        "0.31944518177602355061395930670855742233943320989354835848844763188134751886491177e0",
+        "0.41685018835692024480688207738763220090987699854766089898915965975736063058491345e0",
+        "0.5306401044198511594563736707156305079114598726263691961226756654088951756787441e1",
+    ),
+    "selfdual_43": (
+        "0.36057501383447364314624969708971776909545628437387456948563273619331871135061462e-2",
+        "0.61993606522134892438402489224927661264851870120528146427193208387596635400104175e0",
+        "0.75028490601544064541571537628956914397065129839168838926246519861640083359882055e1",
+    ),
+    "selfdual_47": (
+        "0.32468639721337103881844665839362498741256807111460010651937217302046396949064695e0",
+        "0.41573187860835474556632676885909676180853205535724128093536599849138603623276792e0",
+        "0.57511914008921782213147889156168274763768683110283615151487561499098469480993535e1",
+    ),
+}
+CONTROL = "selfdual_1"  # certified before by Takimoto (2026); every part script accepts it as a test input
+RADIUS_EXP = 90  # the recorded result claims boxes of half-width 2^-90
 
 # ---------------------------------------------------------------------------------------
 # Fixed-point interval arithmetic. A number is an int n meaning n * 2^-P; an interval is a
@@ -1490,8 +1588,14 @@ def _no_float(s: str):
 def _run_one(orb) -> tuple[str, bool, str]:
     name = orb.get("name", "?") if isinstance(orb, dict) else "?"
     try:
-        res = certify(orb)
+        if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9_]{1,40}", name):
+            return "?", False, "FAIL (every orbit needs a name of a-z, 0-9, _)"
+        if name in SEEDS and [Fraction(orb[key]) for key in "xyT"] != [Fraction(v) for v in SEEDS[name]]:
+            raise Fail("not the catalogue's seed for this name")
         claimed = orb.get("min_sq_dist_at_least")
+        if claimed is not None and Fraction(claimed) <= 0:
+            raise Fail("a claimed distance bound must be positive")
+        res = certify(orb)
         if claimed is not None and Fraction(claimed) > res["min_sq_dist"]:
             raise Fail(f"claimed distance bound {claimed} not re-derived")
     except (Fail, ArithmeticError, KeyError, ValueError, TypeError, ZeroDivisionError, AttributeError) as exc:
@@ -1510,6 +1614,9 @@ def _part(orbits: list, script: str) -> list:
     assigned = [n for part in PARTS.values() for n in part]
     if len(set(names)) != len(names) or sorted(assigned) != sorted(names):
         raise ValueError("PARTS does not split the recorded orbits exactly")
+    for o in orbits:
+        if (o.get("radius_exp"), o.get("radius_T_exp")) != (RADIUS_EXP, RADIUS_EXP) or "min_sq_dist_at_least" not in o:
+            raise ValueError(f"{o['name']}: the record needs radii 2^-{RADIUS_EXP} and a distance bound")
     here = Path(__file__).parent
     missing = [s for s in PARTS if not here.joinpath(s).is_file()]
     if missing:
@@ -1532,16 +1639,28 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     names = {o.get("name") for o in orbits if isinstance(o, dict) and isinstance(o.get("name"), str)}
     whole = names == {n for part in PARTS.values() for n in part}
+    script = Path(__file__).name
+    control_only = False
     if only == "all" or (args and not only and not whole):
         todo = orbits
+        if not only and script != "verify.py":
+            # A part script answers for its own orbits. Of other inputs it takes only the control orbit, and then
+            # it claims nothing: exit 0 on some other orbit would look like a proof of this script's orbits.
+            control_only = len(orbits) == 1 and names == {CONTROL}
+            if not control_only and not (names and names <= set(PARTS.get(script, ()))):
+                print(f"{script}: the input has orbits this script does not answer for; use verify.py", file=sys.stderr)
+                return 1
     elif only:
         todo = [o for o in orbits if isinstance(o, dict) and o.get("name") == only]
     else:
         try:
-            todo = _part(orbits, Path(__file__).name)
+            todo = _part(orbits, script)
         except (TypeError, ValueError) as exc:  # TypeError: an entry or a name of the wrong type
             print(f"verify.py: {exc}", file=sys.stderr)
             return 1
+    if len({str(o.get("name")) if isinstance(o, dict) else "" for o in todo}) != len(todo):
+        print("verify.py: two orbits have the same name", file=sys.stderr)
+        return 1
     if not todo:
         print("verify.py: no such orbit", file=sys.stderr)
         return 1
@@ -1555,6 +1674,9 @@ def main(argv: list[str] | None = None) -> int:
         print(line)
     if not all(ok for _, ok, _ in results):
         return 1
+    if control_only:
+        print(f"{script}: control orbit only; none of this script's orbits is in the input, so nothing is claimed for them")
+        return 0
     _print_claims(todo)
     return 0
 
