@@ -29,7 +29,7 @@ A second question of the same section, on gated independent odd-cycle transversa
     the lean4human repositories on (1,1,2,3) and seven 2-packings, and calderrussell/math-results on (1,1,2,3); cloned and searched for "3, 3, 4", nothing), `"(1,1,3,3,4)" packing` (3 hits, unrelated),
     `gated transversal cubic` (unrelated word lists), `"triangle expansion" "packing colouring"` (2 hits, the same feeds). Repository search: `2610.33803`, `packing coloring claw-free subcubic` (none), `packing coloring subcubic`,
     `S-packing coloring`, `gated transversal` (nothing on this question).
-  - An earlier pass on the same day by another agent of this account (alphaXiv, web) also gave only the source and older packing papers.
+  - The alphaXiv search and the first three GitHub searches were repeated at the end of the day with the same result. An earlier pass by another agent of this account (alphaXiv, web) also gave only the source and older packing papers.
   - Not searched: OEIS, House of Graphs, Zenodo, DataCite, Leaps in Bounds and zerothesis.com themselves (hosts not reachable from the machine used), Google Scholar, MathSciNet, zbMATH, the arXiv listing of the last twelve months in full.
 - **Sources:**
   - Romaniello, arXiv:2610.33803v1, opened 2026-12-24 (full text through alphaXiv). Theorem 1.2: for odd k >= 3 the graph T(R_k), R_k the ring of k diamonds, is connected, claw-free and cubic, has 12k vertices and has no

@@ -1,4 +1,4 @@
-"""Check the two claims on (1,1,3,3,4)-packing colourings of claw-free subcubic graphs of order at most 36.
+"""Check the finite part of the claims on (1,1,3,3,4)-packing colourings of claw-free subcubic graphs of order at most 36.
 
 Run from the repo root:
     uv run python problems/gated_transversals_cubic/verify.py            # the recorded result
@@ -17,7 +17,9 @@ What it does, with the names of PROOF.md:
   exceptions   T(K4) and the exceptional graphs have no colouring, by exhaustive search (Lemma 10); T(K4) with
              path vertices put into its links is coloured by a direct search.
 
-Exit 0 only if all of it holds and gives exactly the recorded values. The written part (PROOF.md) is not checked here.
+Exit 0 only if all of it holds and gives exactly the recorded values. What the recorded graphs show by themselves is
+printed as CLAIM lines (the least order is at most 36; there are at least 4 graphs). That nothing was missed needs the
+written part of PROOF.md, which no program checks.
 """
 
 from __future__ import annotations
@@ -31,7 +33,7 @@ from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).parent
-RECORDED = HERE / "result.json"
+RECORDED = HERE.joinpath("result.json")
 T = (3, 3, 4)  # two vertices of class X must be at distance > T[X]
 FREE = 3  # label of a vertex outside A, B, C
 WEIGHT = {"p": 1, "t": 3, "D": 4}
@@ -608,8 +610,8 @@ def check_claw_free_subcubic(adj: Graph) -> None:
 
 def side_file(record_path: Path, name: object) -> Path:
     need(isinstance(name, str) and "/" not in name, "a file name is malformed")
-    near = record_path.parent / str(name)
-    return near if near.exists() else HERE / str(name)
+    near = record_path.parent.joinpath(str(name))
+    return near if near.exists() else HERE.joinpath(str(name))
 
 
 def check(path: Path) -> dict[str, int]:
@@ -692,8 +694,9 @@ def main(argv: list[str] | None = None) -> int:
         f"tables: {r['rows']} rows; small graphs: {r['small']}; multigraphs: {r['multigraphs']}; "
         f"instances: {r['instances']}; T(K4) with path vertices: {r['inserted']}"
     )
-    print(f"CLAIM: least order of a connected claw-free subcubic graph other than T(K_4) with no (1,1,3,3,4)-packing colouring = {r['value']}")
-    print(f"CLAIM: number of connected claw-free subcubic graphs of order n with no (1,1,3,3,4)-packing colouring = {r['count']}")
+    print(f"CLAIM: least order of a connected claw-free subcubic graph other than T(K_4) with no (1,1,3,3,4)-packing colouring <= {r['value']}")
+    print(f"CLAIM: number of connected claw-free subcubic graphs of order {r['value']} with no (1,1,3,3,4)-packing colouring >= {r['count']}")
+    print("The exact values (equality in both lines) follow with the unreviewed written part of PROOF.md.")
     return 0
 
 
