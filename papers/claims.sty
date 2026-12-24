@@ -1169,6 +1169,37 @@
   there is a spherical 47-design on S\textasciicircum{}2 with 1152 points & $\le$ 2304 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is a spherical 55-design on S\textasciicircum{}2 with 1572 points & $\le$ 3136 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is a spherical 61-design on S\textasciicircum{}2 with 1932 points & $\le$ 3844 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{icosahedron_spin_jump/energy_floor}{-20068083/1000000}{E(2938069/1000000) $\ge$ -20068083/1000000}%
+  {}%
+  {}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{icosahedron_spin_jump/window}{}{for no real h does a ground state of H\_h on the icosahedron graph have magnetization M with 47228/10000 $\le$ M $\le$ 50992/10000}%
+  {}%
+  {}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{icosahedron_spin_jump/field_lower}{293806/100000}{critical field h* $>$ 293806/100000}%
+  {numerical value B\_c $=$ 5.87614 $=$ 0.40603 B\_sat with B $=$ 2h, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)}%
+  {numerical value B\_c $=$ 5.87614 $=$ 0.40603 B\_sat with B $=$ 2h, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{icosahedron_spin_jump/field_upper}{293808/100000}{critical field h* $<$ 293808/100000}%
+  {numerical value B\_c $=$ 5.87614 $=$ 0.40603 B\_sat with B $=$ 2h, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)}%
+  {numerical value B\_c $=$ 5.87614 $=$ 0.40603 B\_sat with B $=$ 2h, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{icosahedron_spin_jump/jump_size}{3764/10000}{magnetization jump at h* $>$ 3764/10000}%
+  {numerical values M\_1 $=$ 4.71461, M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)}%
+  {numerical values M\_1 $=$ 4.71461, M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{icosahedron_spin_jump/theorem}{}{there is exactly one real h* such that every ground state at every h $<$ h* has M $<$ 4.7228 and every ground state at every h $>$ h* has M $>$ 5.0992, and at h* there are ground states of both kinds}%
+  {}%
+  {}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@icosahedron_spin_jump}{%
+  E(2938069/1000000) $\ge$ -20068083/1000000 &  & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  for no real h does a ground state of H\_h on the icosahedron graph have magnetization M with 47228/10000 $\le$ M $\le$ 50992/10000 &  & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  critical field h* $>$ 293806/100000 & numerical value B\_c $=$ 5.87614 $=$ 0.40603 B\_sat with B $=$ 2h, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  critical field h* $<$ 293808/100000 & numerical value B\_c $=$ 5.87614 $=$ 0.40603 B\_sat with B $=$ 2h, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  magnetization jump at h* $>$ 3764/10000 & numerical values M\_1 $=$ 4.71461, M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is exactly one real h* such that every ground state at every h $<$ h* has M $<$ 4.7228 and every ground state at every h $>$ h* has M $>$ 5.0992, and at h* there are ground states of both kinds &  & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{k_subset_superstrings/m10_4_upper}{213}{m(10,4) $\le$ 213}%
   {$\le$ 213}%
   {Hurlbert, SIAM J. Discrete Math. 7 (1994), p. 604: Jackson found a universal cycle by computer; the cycle is not printed (read 2026-12-23)}%
@@ -1211,7 +1242,7 @@
 \claim@timed{k_subset_superstrings/m12_5_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/m12_6_upper}{929}{m(12,6) $\le$ 929}%
   {$\le$ 972}%
-  {Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21); no earlier cycle found, with Lonc-Traczyk-Truszczynski 1983 not read (as reported by Debski and Lonc 2016, p. 2325) and MathSciNet not searched}%
+  {Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21); no earlier cycle found, with Lonc-Traczyk-Truszczynski 1983 not read (exact values as reported by Weissenfels, Iurlano and Raidl 2026, p. 11; Debski and Lonc 2016, p. 2325, report only an asymptotic length from it) and MathSciNet not searched}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@timed{k_subset_superstrings/m12_6_upper}{under 1\,s}{Apple M1 Pro, Python 3.13.18}
 \claim@def{k_subset_superstrings/m13_5_upper}{1291}{m(13,5) $\le$ 1291}%
@@ -1369,6 +1400,42 @@
   BR\_10(K\_\{2,2\},K\_\{5,5\}) $\le$ 22 & $\le$ 30 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
   BR\_8(K\_\{3,3\},K\_\{4,4\}) $\ge$ 52 & STATEMENT.md gives no published value or bound for this case & re-checked by \texttt{verify\_bounds.py} in CI on every pull request \\
   BR\_8(K\_\{3,3\},K\_\{4,4\}) $\le$ 57 & STATEMENT.md gives no published value or bound for this case & re-checked by \texttt{verify\_bounds.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{magnetic_vortex_degeneracy/barrier}{}{for P(s) $=$ (34600 - 2450 s + 80 s\textasciicircum{}2 - s\textasciicircum{}3)/1000000: P $>$ 0 on [0, 30], 30\textasciicircum{}3 P(30)\textasciicircum{}2 $\ge$ 1, and 4 s P'' + 16 P' + (11/10) P - s\textasciicircum{}3 P\textasciicircum{}3 $<$ 0 on [0, 30]}%
+  {no earlier value to compare; part of the proof of the claims below (Lemma 9 of PROOF.md)}%
+  {no earlier value to compare; part of the proof of the claims below (Lemma 9 of PROOF.md)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{magnetic_vortex_degeneracy/mode_integral}{}{with the same P and q $=$ (1 - s/40)\textasciicircum{}4: J $=$ int\_0\textasciicircum{}40 ((q + 2 s q')\textasciicircum{}2 + (1 + (1/60) s)\textasciicircum{}2 q\textasciicircum{}2 - s q\textasciicircum{}2) ds + (1801/900) (int\_0\textasciicircum{}30 s\textasciicircum{}4 P\textasciicircum{}2 q\textasciicircum{}2 ds + int\_30\textasciicircum{}40 s q\textasciicircum{}2 ds) equals -111599628004169621/343266597273600000, which is negative}%
+  {no earlier value to compare; part of the proof of the claims below (Lemma 10 of PROOF.md)}%
+  {no earlier value to compare; part of the proof of the claims below (Lemma 10 of PROOF.md)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{magnetic_vortex_degeneracy/identities}{}{the identities (I1) to (I8) of PROOF.md hold in the ring of Laurent polynomials over Q}%
+  {no earlier value to compare; the matrices of (I8) are those of Gustafson and Sigal, arXiv:math/9904158, Section 4 (opened 2026-12-24)}%
+  {no earlier value to compare; the matrices of (I8) are those of Gustafson and Sigal, arXiv:math/9904158, Section 4 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{magnetic_vortex_degeneracy/index_900}{}{for every integer n $\ge$ 3 and every lambda $\ge$ 900, the gauge-fixed linearised operator L of the magnetic Ginzburg-Landau energy at the standard n-vortex has at least 2n negative eigenvalues, counted with real multiplicity}%
+  {ind L $\ge$ 2(n - 1) for lambda $>$ 1: Gustafson and Sigal, arXiv:math/9904158, Section 7, as stated in Wang, Wei, Ye, arXiv:2612.07059 (both opened 2026-12-24)}%
+  {ind L $\ge$ 2(n - 1) for lambda $>$ 1: Gustafson and Sigal, arXiv:math/9904158, Section 7, as stated in Wang, Wei, Ye, arXiv:2612.07059 (both opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{magnetic_vortex_degeneracy/degenerate_coupling}{}{for every integer n $\ge$ 3 there is a lambda in (1, 900) at which the kernel of L at the standard n-vortex contains two real dimensions in angular mode n + 1, besides the two translation modes, so the n-vortex is degenerate at that lambda}%
+  {asked as open in Wang, Wei, Ye, arXiv:2612.07059, Further questions (1) (opened 2026-12-24)}%
+  {asked as open in Wang, Wei, Ye, arXiv:2612.07059, Further questions (1) (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{magnetic_vortex_degeneracy/index_near_1}{}{for every integer n $\ge$ 3 there is a delta $>$ 0 such that for 1 $<$ lambda $<$ 1 + delta the operator L at the standard n-vortex has exactly 2(n - 1) negative eigenvalues, counted with real multiplicity, and its kernel is spanned by the two translation modes}%
+  {ind L $\ge$ 2(n - 1) for lambda $>$ 1: Gustafson and Sigal, arXiv:math/9904158, Section 7 (opened 2026-12-24)}%
+  {ind L $\ge$ 2(n - 1) for lambda $>$ 1: Gustafson and Sigal, arXiv:math/9904158, Section 7 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{magnetic_vortex_degeneracy/index_quadratic}{}{for every delta in (0, 1/2) there are M $\ge$ 1 and n\_0 such that for all n $\ge$ n\_0: L at the standard n-vortex has at least (1/2 - delta) n\textasciicircum{}2 negative eigenvalues, counted with real multiplicity, for every lambda $\ge$ M n\textasciicircum{}2, and for every integer m with n $<$ m $\le$ (2 - delta) n there is a lambda in (1, M n\textasciicircum{}2) at which the kernel of L contains two real dimensions in angular mode m}%
+  {no earlier statement found (searches of 2026-12-24, STATEMENT.md; two papers of 1996 and 1997 on instability at large lambda not opened)}%
+  {no earlier statement found (searches of 2026-12-24, STATEMENT.md; two papers of 1996 and 1997 on instability at large lambda not opened)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@magnetic_vortex_degeneracy}{%
+  for P(s) $=$ (34600 - 2450 s + 80 s\textasciicircum{}2 - s\textasciicircum{}3)/1000000: P $>$ 0 on [0, 30], 30\textasciicircum{}3 P(30)\textasciicircum{}2 $\ge$ 1, and 4 s P'' + 16 P' + (11/10) P - s\textasciicircum{}3 P\textasciicircum{}3 $<$ 0 on [0, 30] & no earlier value to compare; part of the proof of the claims below (Lemma 9 of PROOF.md) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  with the same P and q $=$ (1 - s/40)\textasciicircum{}4: J $=$ int\_0\textasciicircum{}40 ((q + 2 s q')\textasciicircum{}2 + (1 + (1/60) s)\textasciicircum{}2 q\textasciicircum{}2 - s q\textasciicircum{}2) ds + (1801/900) (int\_0\textasciicircum{}30 s\textasciicircum{}4 P\textasciicircum{}2 q\textasciicircum{}2 ds + int\_30\textasciicircum{}40 s q\textasciicircum{}2 ds) equals -111599628004169621/343266597273600000, which is negative & no earlier value to compare; part of the proof of the claims below (Lemma 10 of PROOF.md) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  the identities (I1) to (I8) of PROOF.md hold in the ring of Laurent polynomials over Q & no earlier value to compare; the matrices of (I8) are those of Gustafson and Sigal, arXiv:math/9904158, Section 4 (opened 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  for every integer n $\ge$ 3 and every lambda $\ge$ 900, the gauge-fixed linearised operator L of the magnetic Ginzburg-Landau energy at the standard n-vortex has at least 2n negative eigenvalues, counted with real multiplicity & ind L $\ge$ 2(n - 1) for lambda $>$ 1: Gustafson and Sigal, arXiv:math/9904158, Section 7, as stated in Wang, Wei, Ye, arXiv:2612.07059 (both opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  for every integer n $\ge$ 3 there is a lambda in (1, 900) at which the kernel of L at the standard n-vortex contains two real dimensions in angular mode n + 1, besides the two translation modes, so the n-vortex is degenerate at that lambda & asked as open in Wang, Wei, Ye, arXiv:2612.07059, Further questions (1) (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  for every integer n $\ge$ 3 there is a delta $>$ 0 such that for 1 $<$ lambda $<$ 1 + delta the operator L at the standard n-vortex has exactly 2(n - 1) negative eigenvalues, counted with real multiplicity, and its kernel is spanned by the two translation modes & ind L $\ge$ 2(n - 1) for lambda $>$ 1: Gustafson and Sigal, arXiv:math/9904158, Section 7 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  for every delta in (0, 1/2) there are M $\ge$ 1 and n\_0 such that for all n $\ge$ n\_0: L at the standard n-vortex has at least (1/2 - delta) n\textasciicircum{}2 negative eigenvalues, counted with real multiplicity, for every lambda $\ge$ M n\textasciicircum{}2, and for every integer m with n $<$ m $\le$ (2 - delta) n there is a lambda in (1, M n\textasciicircum{}2) at which the kernel of L contains two real dimensions in angular mode m & no earlier statement found (searches of 2026-12-24, STATEMENT.md; two papers of 1996 and 1997 on instability at large lambda not opened) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{mixed_oa_strength3/oa80_5_2x12}{}{an OA(80; 5\textasciicircum{}1 2\textasciicircum{}12; 3) exists}%
   {$\ge$ 12}%
   {already a one-step consequence of known work: doubling the OA(40; 5\textasciicircum{}1 2\textasciicircum{}6; 3) printed as construction X1 in Brouwer, Cohen, Nguyen, JSPI 136 (2006) (RESULT.md Review, docs/review-d/mixed\_oa\_doubling\_x1.py, 2026-12-22); the largest value found stated was 10, Pang, Wang, Lin, Liu, Ann. Statist. 49(5) (2021) (opened 2026-12-17)}%
@@ -1453,6 +1520,32 @@
   no 2-colouring of K\_30 without a monochromatic K\_\{2,2,2\} has an automorphism of prime order 7 or more & no earlier symmetry, circulant or SAT screen found for this cell (STATEMENT.md, searches of 2026-12-21 and 2026-12-23) & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
   no 2-colouring of K\_30 without a monochromatic K\_\{2,2,2\} is invariant under a permutation made of k 5-cycles and 30 - 5k fixed points, for k in 2, 3, 4, 5 & no earlier symmetry, circulant or SAT screen found for this cell (STATEMENT.md, searches of 2026-12-21 and 2026-12-23) & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
   the Paley colouring of K\_29 has no one-vertex extension to a 2-colouring of K\_30 without a monochromatic K\_\{2,2,2\} & no earlier symmetry, circulant or SAT screen found for this cell (STATEMENT.md, searches of 2026-12-21 and 2026-12-23) & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\}
+\claim@def{one_plus_n_vortex_equilibria/count_to_100}{100}{the limit potential V of the (1+N)-vortex problem with identical weak vortices has exactly three critical points up to rotation and relabelling, each nondegenerate, with Hessian indices 2, 0 and 1, for every N from 3 to 100}%
+  {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): the count proved for N $=$ 2 and 3, numerically observed for N $\le$ 100 (sections 4.2, 4.3, 5.2)}%
+  {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): the count proved for N $=$ 2 and 3, numerically observed for N $\le$ 100 (sections 4.2, 4.3, 5.2)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{one_plus_n_vortex_equilibria/count_all_n}{}{for every N $\ge$ 3 the limit potential V of the (1+N)-vortex problem with identical weak vortices has exactly three critical points up to rotation and relabelling, all nondegenerate and reflection symmetric: the regular N-gon with Hessian index 2, the global minimum with index 0, and one with index 1}%
+  {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): N $=$ 3 proved; at least three families for N $\ge$ 3 if all critical points are nondegenerate (Corollary 1); exactly three only numerically}%
+  {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): N $=$ 3 proved; at least three families for N $\ge$ 3 if all critical points are nondegenerate (Corollary 1); exactly three only numerically}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{one_plus_n_vortex_equilibria/count_all_kappa}{}{for every N $\ge$ 3 and every real kappa $>$ (N-1)/N, V\_kappa $=$ -sum\_\{i\textless{}j\} log\textbar{}z\_i - z\_j\textbar{} - (kappa/2)\textbar{}z\_1 + ... + z\_N\textbar{}\textasciicircum{}2 on N distinct points of the unit circle has exactly three critical points up to rotation and relabelling, all nondegenerate, with Hessian indices 2 (the regular N-gon), 0 and 1}%
+  {no statement for general kappa was found (STATEMENT.md, searches of 2026-12-24)}%
+  {no statement for general kappa was found (STATEMENT.md, searches of 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{one_plus_n_vortex_equilibria/fixed_field}{}{for every N $\ge$ 3 and every a $>$ 0, E\_a $=$ -sum\_\{i\textless{}j\} log\textbar{}z\_i - z\_j\textbar{} - a sum\_j cos(theta\_j) on sets of N distinct points of the unit circle has exactly two critical points, both with invertible Hessian, one of index 0 and one of index 1}%
+  {Buividovich, Dunne, Valgushev, arXiv:1512.09021 (opened 2026-12-24): the same two real saddles of the Gross-Witten-Wadia action, found numerically at finite N}%
+  {Buividovich, Dunne, Valgushev, arXiv:1512.09021 (opened 2026-12-24): the same two real saddles of the Gross-Witten-Wadia action, found numerically at finite N}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{one_plus_n_vortex_equilibria/small_circulation}{}{for every N $\ge$ 3 and every m $>$ 0 below the smallest mutual distance in the three configurations of claim count\_all\_n there is eps\_0 $>$ 0 such that for 0 $<$ \textbar{}eps\textbar{} $<$ eps\_0 the planar (N+1)-vortex problem with circulations 1, eps, ..., eps has exactly three relative equilibria, up to rotation, translation and relabelling of the weak vortices, whose weak vortices have mutual distances at least m in the scaling with angular velocity 1 or -1; for eps $>$ 0 exactly one of the three is linearly stable}%
+  {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): Theorem 1 continues each nondegenerate critical point; no count. For eps $<$ 0 and N $\ge$ 4 the absence of linearly stable ones is in X. Wang, GitHub vexpaer/justsomepaper (opened 2026-12-24), and is not claimed here}%
+  {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): Theorem 1 continues each nondegenerate critical point; no count. For eps $<$ 0 and N $\ge$ 4 the absence of linearly stable ones is in X. Wang, GitHub vexpaer/justsomepaper (opened 2026-12-24), and is not claimed here}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@one_plus_n_vortex_equilibria}{%
+  the limit potential V of the (1+N)-vortex problem with identical weak vortices has exactly three critical points up to rotation and relabelling, each nondegenerate, with Hessian indices 2, 0 and 1, for every N from 3 to 100 & Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): the count proved for N $=$ 2 and 3, numerically observed for N $\le$ 100 (sections 4.2, 4.3, 5.2) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  for every N $\ge$ 3 the limit potential V of the (1+N)-vortex problem with identical weak vortices has exactly three critical points up to rotation and relabelling, all nondegenerate and reflection symmetric: the regular N-gon with Hessian index 2, the global minimum with index 0, and one with index 1 & Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): N $=$ 3 proved; at least three families for N $\ge$ 3 if all critical points are nondegenerate (Corollary 1); exactly three only numerically & written proof, not reviewed; rests on an argument no script checks \\
+  for every N $\ge$ 3 and every real kappa $>$ (N-1)/N, V\_kappa $=$ -sum\_\{i\textless{}j\} log\textbar{}z\_i - z\_j\textbar{} - (kappa/2)\textbar{}z\_1 + ... + z\_N\textbar{}\textasciicircum{}2 on N distinct points of the unit circle has exactly three critical points up to rotation and relabelling, all nondegenerate, with Hessian indices 2 (the regular N-gon), 0 and 1 & no statement for general kappa was found (STATEMENT.md, searches of 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  for every N $\ge$ 3 and every a $>$ 0, E\_a $=$ -sum\_\{i\textless{}j\} log\textbar{}z\_i - z\_j\textbar{} - a sum\_j cos(theta\_j) on sets of N distinct points of the unit circle has exactly two critical points, both with invertible Hessian, one of index 0 and one of index 1 & Buividovich, Dunne, Valgushev, arXiv:1512.09021 (opened 2026-12-24): the same two real saddles of the Gross-Witten-Wadia action, found numerically at finite N & written proof, not reviewed; rests on an argument no script checks \\
+  for every N $\ge$ 3 and every m $>$ 0 below the smallest mutual distance in the three configurations of claim count\_all\_n there is eps\_0 $>$ 0 such that for 0 $<$ \textbar{}eps\textbar{} $<$ eps\_0 the planar (N+1)-vortex problem with circulations 1, eps, ..., eps has exactly three relative equilibria, up to rotation, translation and relabelling of the weak vortices, whose weak vortices have mutual distances at least m in the scaling with angular velocity 1 or -1; for eps $>$ 0 exactly one of the three is linearly stable & Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): Theorem 1 continues each nondegenerate critical point; no count. For eps $<$ 0 and N $\ge$ 4 the absence of linearly stable ones is in X. Wang, GitHub vexpaer/justsomepaper (opened 2026-12-24), and is not claimed here & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{ordered_ramsey_alt_paths/k3_p9_lower}{20}{R\_ord(K\_3,P\_9\textasciicircum{}alt) $\ge$ 20}%
   {$\ge$ 20}%
   {arXiv:2604.16188, Table 9 (STATEMENT.md; opened 2026-12-13); $=$ 20 posted by D. Gerloski, GitHub DylanGerloski/ordered-ramsey-K3-P9alt (STATEMENT.md, recheck of 2026-12-19)}%

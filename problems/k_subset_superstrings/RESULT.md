@@ -62,7 +62,8 @@ m(12,6) = 929: Hurlbert's Theorem 4 needs n coprime to k, and his p. 599 says th
 condition fails whenever k divides n, which the case (12,6) contradicts. Dębski and Lonc (2016, p. 2324)
 call the conjecture open for this family for large n; they name no single pair. Glock-Joos-Kühn-Osthus
 (2020) give existence for fixed k and large n, with no explicit n_0. Not read: Lonc, Traczyk and
-Truszczyński 1983 (as reported by Dębski and Lonc 2016, p. 2325). MathSciNet was not searched. Nothing
+Truszczyński 1983 (exact values as reported by Weissenfels, Iurlano and Raidl 2026, p. 11; Dębski and Lonc
+2016, p. 2325, report only an asymptotic length from it). MathSciNet was not searched. Nothing
 here is called new.
 
 Search: `ucycle_dfs2.c`, a copy of `ucycle_dfs.c` that indexes k-subsets by colex rank so that

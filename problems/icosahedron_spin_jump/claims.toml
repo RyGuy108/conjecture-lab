@@ -1,0 +1,95 @@
+# What this problem establishes; format in README.md. Notation (STATEMENT.md): s_1..s_12 unit vectors on the
+# icosahedron graph, H_h = sum over the 30 edges of s_i.s_j - h M, M = sum of the z components,
+# E(h) = min H_h; h* is the field of the jump, whose existence and uniqueness is claim `theorem`.
+# The script checks the certificates and every inequality in the deduction; PROOF.md holds the deduction itself.
+# Not claimed: that h* is the only field with a jump, the shape of the ground states, the exact h*.
+
+[[claim]]
+id = "energy_floor"
+quantity = "E(h)"
+parameters = { h = "2938069/1000000" }
+kind = "lower"
+value = "-20068083/1000000"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/energy_floor", h = "/field" }
+rests_on = "PROOF.md, Lemma 1 (proved there): a sum of squares with positive definite matrices is nonnegative on states"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
+
+[[claim]]
+id = "window"
+kind = "nonexistence"
+statement = "for no real h does a ground state of H_h on the icosahedron graph have magnetization M with 47228/10000 <= M <= 50992/10000"
+value = ""
+method = "exhaustive"       # a sum-of-squares certificate, valid for all states at once; no case search
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "PROOF.md, Lemmas 1 to 3 (proved there; the script checks the certificate, the test states and the inequalities)"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
+
+[[claim]]
+id = "field_lower"
+quantity = "critical field h*"
+kind = "lower"
+strict = true
+value = "293806/100000"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/critical_field/above" }
+rests_on = "PROOF.md, Lemmas 1 to 4, Proposition 5 and part (b) (proved there), which also define h* and show that it exists"
+novelty = "none"
+previous_best = ""
+previous_best_source = "numerical value B_c = 5.87614 = 0.40603 B_sat with B = 2h, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)"
+
+[[claim]]
+id = "field_upper"
+quantity = "critical field h*"
+kind = "upper"
+strict = true
+value = "293808/100000"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/critical_field/below" }
+rests_on = "PROOF.md, Lemmas 1 to 4, Proposition 5 and part (b) (proved there), which also define h* and show that it exists"
+novelty = "none"
+previous_best = ""
+previous_best_source = "numerical value B_c = 5.87614 = 0.40603 B_sat with B = 2h, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)"
+
+[[claim]]
+id = "jump_size"
+quantity = "magnetization jump at h*"
+kind = "lower"
+strict = true
+value = "3764/10000"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/jump" }
+rests_on = "PROOF.md, parts (a) to (c) (proved there): the jump is larger than the width of the excluded window"
+novelty = "none"
+previous_best = ""
+previous_best_source = "numerical values M_1 = 4.71461, M_2 = 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)"
+
+[[claim]]
+id = "theorem"
+kind = "existence"
+statement = "there is exactly one real h* such that every ground state at every h < h* has M < 4.7228 and every ground state at every h > h* has M > 5.0992, and at h* there are ground states of both kinds"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, proof of (b) and (c), complete there, from the certificates and inequalities that verify.py checks; no second reader yet"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
