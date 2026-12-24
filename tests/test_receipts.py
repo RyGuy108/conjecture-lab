@@ -96,6 +96,7 @@ def test_receipt_for_the_reviewed_commit_holds(reviewed) -> None:
         ({"commit": "0" * 40}, "is not in this checkout"),
         ({"reviewer_model": None}, "missing `reviewer_model`"),
         ({"extra": "x"}, "unknown keys: extra"),
+        ({"author_model": "author model unknown (pre-account work)"}, "the author's model is unknown"),
     ],
 )
 def test_receipt_rejections(reviewed, overrides: dict, message: str) -> None:
@@ -108,6 +109,12 @@ def test_receipt_rejections(reviewed, overrides: dict, message: str) -> None:
 def test_a_person_may_review_work_from_any_model(reviewed) -> None:
     root, problem, commit = reviewed
     write_receipt(root, commit, author_model="human", reviewer_model="human", reviewer="Ryan")
+    assert receipts.check_receipt(root, problem) == []
+
+
+def test_only_a_person_may_sign_when_the_author_model_is_unknown(reviewed) -> None:
+    root, problem, commit = reviewed
+    write_receipt(root, commit, author_model="unknown", reviewer_model="human", reviewer="Ryan")
     assert receipts.check_receipt(root, problem) == []
 
 

@@ -44,7 +44,9 @@ Not claimed as new:
   improvements of the 2010 table, so they are **reproductions** of it. For M_5(9) and M_5(10) his
   Theorem 16 (p. 89) states 15, by removing a word from a linear code; no code is printed, and our
   exhaustive search over the linear [9,4] and [10,4] codes finds none for which that works
-  (`docs/review-d/literature_2026_12_23.c`), so we quote 15 as stated and unchecked.
+  (`docs/review-d/literature_2026_12_23.c`), so we quote 15 as stated and unchecked. M_5(11) <= 16 does
+  not follow from that stated 15 in one step: every lengthening rule read at least doubles the code
+  (STATEMENT.md, lengthening check of 2026-12-23).
 - **M_4(10) <= 16 and M_5(10) <= 16**: linear [10,4] codes tying the table (reproductions).
 - Every other cell 2 <= r <= 5, n <= 12 was searched below the table value and nothing was
   found (Dead ends). The published codes of nine cells re-verify
