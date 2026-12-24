@@ -106,10 +106,10 @@ covers. The thesis's printed strings were re-checked to cover every subset. Not 
 Tabatabai's 2018 TU Graz thesis and Lonc-Traczyk-Truszczynski 1981. verify.py still compares
 against WIR Table 1.
 
-Also (second recheck the same day): the Weissenfels-Iurlano-Raidl paper (p. 11) attributes to
-Lonc, Traczyk and Truszczynski (1983, Data base file organization, pp. 247-270) the optimum
+Also (second recheck the same day): the Weissenfels-Iurlano-Raidl paper (p. 11) says that the optimum is
 C(n,3)+2 for 3 not dividing n and C(n,4)+3 for odd n != 7. So (13,3), (9,4), (11,4), (13,4) are
-known values; the six others claimed here are not covered by it.
+known values; the six others claimed here are not covered by it. (Changed on 2026-12-23: the 1983
+paper it cites for this is not read, so the four values are credited to Jackson 1993 below.)
 
 ### Literature recheck 2026-12-21 (existence of universal cycles; entries beyond the WIR table)
 
@@ -153,7 +153,7 @@ Sources opened 2026-12-21:
   427 (374), (16,13) 702 (572); n = 16, k = 7..11 did not finish.
 
 What this means for the claimed entries: (13,3) is covered by Jackson 1993 (published) and
-(9,4), (11,4), (13,4) by Jackson 1993 as well as Lonc-Traczyk-Truszczynski 1983; (10,4) and
+(9,4), (11,4), (13,4) by Jackson 1993 as well; (10,4) and
 the k = 5 entries by Jackson's unpublished computer work only; (10,6) by Jackson's computer cycle
 credited in Hurlbert 1994. For the new entries: (11,6) has gcd(11,6) = 1, so Hurlbert 1994 may
 cover its existence if his "sufficiently large" reaches n = 11 (not checked); (10,7) and (11,8)
@@ -223,8 +223,8 @@ Copies supplied by Ryan and kept outside this repository. Pages are the printed 
 
 **Still not read:** Z. Lonc, T. Traczyk, M. Truszczyński, "Optimal f-graphs for the family of all
 k-subsets of an n-set", Data Base File Organization, 1983, pp. 247-270 (not read; as reported by Dębski
-and Lonc 2016, p. 2325). The exact values quoted in the note of 2026-12-19 are WIR's reading of it, not
-Dębski and Lonc's; the four pairs concerned are covered by Jackson 1993, which was read. Also not read:
+and Lonc 2016, p. 2325). They attribute no exact value to it, so none is credited to it here; the four
+pairs of the note of 2026-12-19 are covered by Jackson 1993, which was read. Also not read:
 Lipski 1978, Chung-Diaconis-Graham 1992, Stevens et al. 2002, Jackson's unpublished work. MathSciNet,
 zbMATH and Google Scholar were not searched. While the 1983 paper is unread, nothing here is called new.
 
