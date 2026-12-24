@@ -74,7 +74,7 @@ fail. No Lean challenge.
   including primitive a_0, from Chvátal–Erdős and |J| = sqrt(q) only) and exact checks of every
   computational step (verify_proof.py). Unreviewed.
 - **Verdict (updated after the session, 2026-12-13):** Conj 3.10 is false as stated: q = 11, a_0 = 2 has no cycle (RESULT.md). Prior art found by a later search (2026-12-13, "Sun conjecture circular permutation finite field a_0 + a_i a_{i+1} primitive root q>7"): the same counterexample was posted 2026-10-08 in GitHub issue the-omega-institute/trureturing#14536 (unreviewed), and arXiv:2612.16111 (Sai Smaran, 10 Dec 2026) proves a_0 = -1, +1 for all q > 7. So the counterexample here is a reproduction.
-- **Verdict (before the session):** Conj 3.10 open for 8 <= q <= 18,888,871 with a_0 != 0; Conj 3.8 fully open; Conj 3.7(ii) open in a finite range (sums) and an astronomically large one (differences). This problem adds exact finite checks (new ranges for 3.10 with a_0 != 0 and for 3.8), the list of small exceptions, and the explicit set of q where the Luo–She inequality (4) fails.
+- **Verdict (before the session):** Conj 3.10 open for 8 <= q <= 18,888,871 with a_0 != 0; Conj 3.8 fully open; Conj 3.7(ii) open in a finite range (sums) and an astronomically large one (differences). This problem adds exact finite checks (ranges for 3.10 with a_0 != 0 and for 3.8 for which no earlier check was found, searches of 2026-12-13), the list of small exceptions, and the explicit set of q where the Luo–She inequality (4) fails.
 
 ## Target screen
 

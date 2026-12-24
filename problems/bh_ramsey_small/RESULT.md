@@ -91,6 +91,9 @@ What each part of the claim rests on after this review:
 | BR_3(6) = 28, BR_4(6) = 25 | lower: partition; upper: exhaustive searches, no certificate | lower bound only | own C search, both cells; evidence, not proof |
 | BR_h(k) >= ... for k = 7..10 | explicit partitions | yes, verify.py | all 8 partitions re-checked |
 
+Since 2026-12-23 LRAT proofs for the five SAT cells are stored (proofs/manifest.json) and cake_lpr checks them in CI, two on
+every pull request and three weekly. The table and the text below describe the state at the review.
+
 Corrections made to the record (old and new wording are in the commit):
 
 1. The claim said "the upper bounds are also UNSAT by CaDiCaL ... verified by drat-trim

@@ -138,7 +138,7 @@ record = "result.json"
 bind = { value = "/entries/15/length", n = "/entries/15/n", k = "/entries/15/k" }
 novelty = "none"
 previous_best = "<= 972"
-previous_best_source = "Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21); no earlier cycle found, with Lonc-Traczyk-Truszczynski 1983 not read (as reported by Debski and Lonc 2016, p. 2325) and MathSciNet not searched"
+previous_best_source = "Weissenfels, TU Wien master's thesis (Aug 2026), Table 7, as read in STATEMENT.md (opened 2026-12-21); no earlier cycle found, with Lonc-Traczyk-Truszczynski 1983 not read (exact values as reported by Weissenfels, Iurlano and Raidl 2026, p. 11; Debski and Lonc 2016, p. 2325, report only an asymptotic length from it) and MathSciNet not searched"
 
 [[claim]]
 id = "m13_5_upper"

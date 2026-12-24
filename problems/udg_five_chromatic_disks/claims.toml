@@ -1,0 +1,18 @@
+# What this problem establishes; format in README.md. Nothing is claimed as new, and no chromatic lower
+# bound is claimed. NOT claimed: that the graph has no 4-colouring (so not that it is 5-chromatic and
+# not m(3/2) <= 1649): no proof is stored and no listed script run checks it. Also not claimed: the
+# subgraph relation to Heule's V1939 u theta_4(V1939) and every "4-colourable"/"not" line of the dead ends.
+
+[[claim]]
+id = "udg_1649_disk"
+kind = "existence"
+statement = "there is a unit-distance graph on 1649 points with 8645 edges, strictly inside the disk of centre (1,0) and radius 3/2, that has a proper 5-colouring"
+value = ""
+method = "lrat"
+check = "unchecked"
+verify = "verify.py"
+record = "result.json"
+rests_on = "no SAT proof is used for this claim: method and check are lrat/unchecked only because result.json pins the hash of the unstored 4-colouring proof; verify.py checks the points, edges, disk and 5-colouring on every pull request"
+novelty = "none"
+previous_best = ""
+previous_best_source = "the claim states no chromatic lower bound; for 5-chromatic graphs in this disk arXiv:2611.06269 has 773 points (STATEMENT.md; opened 2026-12-13)"

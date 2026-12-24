@@ -63,12 +63,17 @@ def colour_of(i: int, a: int, b: int, d: str) -> int:
     return int(d[i // (a * a) - 1])
 
 
-def check_lower(run: dict) -> None:
+def check_lower_fields(run: dict) -> None:
     assert set(run) == {"a", "b", "n", "d"}, f"unexpected fields {sorted(run)}"
     a, b, n, d = run["a"], run["b"], run["n"], run["d"]
     check_pair(a, b)
     assert type(n) is int and n == a**3 * b - 1, "n must be a^3 b - 1"
     assert isinstance(d, str) and len(d) == a * b - 1 and set(d) <= {"0", "1"}, "bad d"
+
+
+def check_lower(run: dict) -> None:
+    check_lower_fields(run)
+    a, b, n, d = run["a"], run["b"], run["n"], run["d"]
     col = [colour_of(i, a, b, d) for i in range(0, n + 1)]
     width = (2 * n).bit_length() + 2          # bits per coefficient: counts are < 2^width
     for k in range(3):
@@ -125,7 +130,7 @@ def rebuild(a: int, b: int, n: int) -> tuple[str, int, int]:
     return h.hexdigest(), count, size
 
 
-def check_upper(run: dict) -> None:
+def check_upper_fields(run: dict) -> None:
     need = {"a", "b", "n", "subset_size", "clauses", "result", "solver", "solver_seconds",
             "cnf_sha256", "lrat_sha256", "lrat_bytes", "lrat_checked", "check_seconds"}
     assert set(run) == need, f"unexpected fields {sorted(set(run) ^ need)}"
@@ -135,36 +140,51 @@ def check_upper(run: dict) -> None:
     assert run["result"] == "UNSAT" and run["lrat_checked"] is True, "not a checked refutation"
     for key in ("subset_size", "clauses", "lrat_bytes", "solver_seconds", "check_seconds"):
         assert type(run[key]) is int and run[key] >= 0, f"bad {key}"
+
+
+def check_upper(run: dict) -> None:
+    check_upper_fields(run)
+    a, b, n = run["a"], run["b"], run["n"]
     sha, count, size = rebuild(a, b, n)
     assert size == run["subset_size"], f"|S| = {size}, recorded {run['subset_size']}"
     assert count == run["clauses"], f"{count} clauses, recorded {run['clauses']}"
     assert sha == run["cnf_sha256"], "CNF SHA-256 differs from the record"
 
 
-def check_file(path: Path) -> None:
+def check_file(path: Path) -> list[str]:
     data = json.loads(path.read_text(encoding="utf-8"))
     runs = data["runs"]
     assert isinstance(runs, list) and runs, "no runs"
+    # The fields of every run first: the full checks take a minute or more, and a wrong field already fails.
+    for run in runs:
+        (check_lower_fields if "d" in run else check_upper_fields)(run)
+    claims = []
     for run in runs:
         if "d" in run:
             check_lower(run)
             print(f"{path.name}: (a, b) = ({run['a']}, {run['b']}): colouring of "
                   f"1..{run['n']} has no monochromatic solution")
+            claims.append(f"CLAIM: R3({run['a']},{run['b']}) >= {run['n'] + 1}")
         else:
             check_upper(run)
             print(f"{path.name}: (a, b) = ({run['a']}, {run['b']}): CNF(S) matches the record "
                   f"({run['clauses']} clauses, refuted with a checked LRAT proof)")
+            claims.append(f"CLAIM: R3({run['a']},{run['b']}) <= {run['n']}")
+    return claims
 
 
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     paths = [Path(args[0])] if args else RECORDS
+    claims = []
     try:
         for p in paths:
-            check_file(p)
+            claims += check_file(p)
     except (AssertionError, KeyError, TypeError, ValueError, IndexError) as e:
         print(f"verify.py: FAILED: {e}", file=sys.stderr)
         return 1
+    for line in claims:
+        print(line)
     return 0
 
 

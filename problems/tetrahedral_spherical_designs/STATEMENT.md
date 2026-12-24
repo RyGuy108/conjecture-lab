@@ -60,7 +60,7 @@ N = 12k.
   t = 8, 10, 12, 14, 16, 18 were 42, 62, 86, 114, 146, 182 (dmytrozahor, Dec 2026). For t = 17,
   156 is already proved (dmytrozahor, antipodal).
 - **Verdict:** open for t = 8, 10, 12, 14, 16, 18 at N = 36, 60, 84, 108, 144, 180, as far as these
-  searches found. This problem adds proofs at those sizes (new, if nothing was missed), and
+  searches found. This problem adds proofs at those sizes (no earlier source found, searches of 2026-12-17), and
   an independent proof at t = 17, N = 156 (not new). Nothing here shows these sizes are
   minimal.
 

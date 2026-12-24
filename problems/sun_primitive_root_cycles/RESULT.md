@@ -22,7 +22,7 @@ What is exact and what is evidence:
 | Uniform inequalities, q >= 8100 (PROOF.md C2, C3) | verify_proof.py, Fraction arithmetic | yes |
 | Per-q criterion, 8 <= q < 8100: exactly the 52 exceptional q | verify_proof.py, Fraction arithmetic | yes |
 | a_0 = 0 construction | by hand (PROOF.md A); verify_proof.py for n <= 3000 | yes |
-| Cycles for every a_0 at the 44 exceptional q <= 1100, (11, 2) excluded and refuted | verify_proof.py (own field, own search, direct check) | yes |
+| Cycles for every a_0 at the 45 exceptional q <= 1100, (11, 2) excluded and refuted | verify_proof.py (own field, own search, direct check) | yes |
 | Cycles for every a_0 at q = 1321, 1471, 1681, 2311, 2731, 3571, 4621 | `verify_proof.py --all-cycles`, run on this branch 2026-12-18 | no (too slow for CI) |
 | Same 7 q, and all exceptional q > 500 | C search (cycles.c dump) re-checked by the round-3 helper's independent Python checker, re-run on this branch 2026-12-18 | no |
 | Derivation steps B1-B5 (character sums, sieve weight, degree) | by hand in PROOF.md; tests check B3(b) and B4 numerically on small fields | tests only |
@@ -72,7 +72,7 @@ the-omega-institute/trureturing#14536, unreviewed), which our first literature s
 It shows the Luo–She theorem cannot be extended to all q > 7 for every a_0. S. B. Sai Smaran
 (arXiv:2612.16111, 10 Dec 2026, unrefereed) proves the shifts a_0 = -1 and +1 for all q > 7.
 What this folder adds: an exact check that (11, 2) is the only failure among all a_0 for
-8 <= q <= 500 (C evidence to 5000). For Conj 3.8 no verification was published; this gives the first one (p <= 2 * 10^5)
+8 <= q <= 500 (C evidence to 5000). For Conj 3.8 no earlier verification was found (searches of 2026-12-13); this checks p <= 2 * 10^5
 and confirms its thresholds are sharp.
 Update 2026-12-18: the full classification for Conj 3.10 now has a proof here that depends only
 on published results (PROOF.md), with every finite step checked exactly; the statement was
