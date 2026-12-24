@@ -30,8 +30,9 @@ Caveat on "new": the 2010 journal table is the newest table read. A second prior
 only M_5(23) and (2, <= l)-codes at n >= 20), the 2010 paper's Table 1 (r = 1) and the 2024
 survey's Section 3.3, which still names the 2010 codes as the best constructions for r >= 2 and
 for r = 1, n >= 8. None gives M_4(9) <= 13, M_5(11) <= 16 or any value below the 2010 table
-for n <= 12. Still not read in full: Ranto (DCC 2011, paywalled, abstract only; its codes are
-linear, and neither new bound can come from a linear code), Dhanalakshmi-Durairajan (DMAA 2019,
+for n <= 12. Ranto (DCC 2011) was read in full on 2026-12-23: its best linear codes for the four cells
+have 128, 256, 16 and 32 words, and removing a word or its other one-step rules do not reach our values
+(STATEMENT.md, recheck of that date). Still not read in full: Dhanalakshmi-Durairajan (DMAA 2019,
 abstract only) and the 2020 survey chapter by Lobstein, Hudry, Charon (HAL copy behind a bot
 check, not worked).
 
@@ -39,8 +40,11 @@ Not claimed as new:
 
 - **M_3(9) <= 16, M_5(9) <= 16** (table: 17), **M_3(12) <= 64** (table: 67; also gives
   D_3(13) <= 64), and **M_4(12) <= 32** (table: 33): linear codes ([9,4], [12,6], [12,5]).
-  Ranto's DCC 2011 paper says its computer-found linear codes improve some non-linear upper
-  bounds; only its abstract was read, so all four are recorded as **likely reproductions** of it.
+  All four are in Table 1 of Ranto's DCC 2011 paper (p. 87, read 2026-12-23), marked there as
+  improvements of the 2010 table, so they are **reproductions** of it. For M_5(9) and M_5(10) his
+  Theorem 16 (p. 89) states 15, by removing a word from a linear code; no code is printed, and our
+  exhaustive search over the linear [9,4] and [10,4] codes finds none for which that works
+  (`docs/review-d/literature_2026_12_23.c`), so we quote 15 as stated and unchecked.
 - **M_4(10) <= 16 and M_5(10) <= 16**: linear [10,4] codes tying the table (reproductions).
 - Every other cell 2 <= r <= 5, n <= 12 was searched below the table value and nothing was
   found (Dead ends). The published codes of nine cells re-verify
@@ -52,8 +56,8 @@ For r = 1 the newest table read (EJC 2010, Table 1; the 2024 survey cites nothin
 published 61-, 112- and 208-word codes (`controls/verify/good/published_2010_r1_codes.json`).
 
 Current best upper bounds after this problem, 2 <= r <= 5, 6 <= n <= 12 (bold: changed here
-against the 2010 table by a nonlinear code; italics: changed by a linear code, probably already
-in Ranto 2011):
+against the 2010 table by a nonlinear code; italics: changed by a linear code, already in Ranto
+2011, who also states 15 for r = 5 at n = 9 and 10, see above):
 
 | n | r = 2 | r = 3 | r = 4 | r = 5 |
 |---|---|---|---|---|
@@ -75,6 +79,8 @@ Smallest linear r-identifying codes (exhaustive, `linear.c`), as dimension k (2^
 | 10 | 6 | 5 | 4 | 4 |
 | 11 | > 6 | > 5 (k = 6 not finished in 200 s) | 5 | 5 |
 
+These agree with Table 1 of Ranto (2011), which also has 7 and 6 for the two unfinished cells.
+
 ## How it was checked
 
 - `verify.py` (no imports from this folder, integers only) recomputes, for every x in F_2^n,
@@ -92,8 +98,8 @@ Smallest linear r-identifying codes (exhaustive, `linear.c`), as dimension k (2^
     nonlinear (`|stab| = 16`, 96 not a power of 2) and irreducible (no single word removable).
   - `M_2(12) <= 176`: union of 11 cosets of a 4-dimensional subspace (`coset 12 2 4 11 ...`);
     verified nonlinear (`|stab| = 16`, 176 not a power of 2) and irreducible.
-  - `M_3(12) <= 64` and `M_4(12) <= 32`: linear [12,6] and [12,5] codes (likely reproductions
-    of Ranto 2011).
+  - `M_3(12) <= 64` and `M_4(12) <= 32`: linear [12,6] and [12,5] codes (reproductions of
+    Ranto 2011, Table 1).
 - Reproduce the two new codes (gcc, any recent version; run on 2026-12-21 with the system gcc):
   - `python3 problems/hypercube_identifying_codes/search.py anneal 9 4 13 6 1` (search.c, seed 1:
     found after 440,330 iterations, under a second).
@@ -208,6 +214,13 @@ sets the targets at n <= 11, while the claim also covers n = 12.
 Not verified: Ranto's full paper (so whether the linear bounds are reproductions, and whether it
 states anything else); the printed EJC 2010 journal tables (values checked against the authors'
 code page only); the lower bounds; the failed searches.
+
+### Note after the reviews, 2026-12-23 (account D, `claude-opus-5-6`)
+
+Ranto's paper, which both reviews list as unread, was read in full (STATEMENT.md, recheck of 2026-12-23).
+The codes and the check are unchanged. M_2(11) <= 96, M_2(12) <= 176, M_4(9) <= 13 and M_5(11) <= 16 are
+not in it. The row "likely reproductions of Ranto 2011" now reads: reproductions. This is a literature
+correction, not a new review and not a novelty review.
 
 ## Dead ends
 
