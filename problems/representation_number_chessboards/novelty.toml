@@ -53,7 +53,7 @@ found = "not searched: not reachable"
 [[record.search]]
 source = "record-holder"
 query = "S. Kitaev, A. Pyatkin: arXiv:2609.22311, 2609.20881 (abstract), 2611.08553; doi:10.33048/daio.2026.33.858"
-found = "no value for rook graphs with m >= 3 other than (3,3), none for knight graphs with m >= 5; the Acta Informatica version not read"
+found = "no value for rook graphs with m >= 3 other than (3,3), none for knight graphs with m >= 4; the Acta Informatica version not read"
 
 [[record.construction]]
 kind = "doubling"
@@ -61,8 +61,8 @@ not_applicable = "the claim is a formula for one family; doubling a board leaves
 
 [[record.construction]]
 kind = "product"
-tried = "Broere and Zantema, Theorem 10, for K_n with its 2-uniform word"
-result = "the upper bound m + 1 for all m <= n, but no lower bound; with the search for Rook_{3,4} reported in arXiv:2609.22311 it gives the case m = 3 completely, so that case alone is not new"
+tried = "Broere and Zantema, Theorem 10, for K_n with its 2-uniform word; the bound R(G) + R(H) + min(|G|, |H|) of arXiv:2402.17105, Corollary 2.1"
+result = "the first gives the upper bound m + 1 for all m <= n (the second only m + 2), but no lower bound; m = 2 is Theorem 9 of the same paper; with the search for Rook_{3,4} reported in arXiv:2609.22311 it gives the case m = 3 completely, so that case alone is not new"
 reaches = "no"
 
 [[record.construction]]
@@ -146,7 +146,7 @@ found = "not searched: not reachable"
 [[record.search]]
 source = "record-holder"
 query = "S. Kitaev, A. Pyatkin: arXiv:2609.22311, 2609.20881 (abstract), 2611.08553; doi:10.33048/daio.2026.33.858"
-found = "no value for rook graphs with m >= 3 other than (3,3), none for knight graphs with m >= 5; the Acta Informatica version not read"
+found = "no value for rook graphs with m >= 3 other than (3,3), none for knight graphs with m >= 4; the Acta Informatica version not read"
 
 [[record.construction]]
 kind = "doubling"
@@ -167,7 +167,7 @@ not_applicable = "no recursion for lower bounds of representation numbers was fo
 [[record.construction]]
 kind = "deletion"
 tried = "induced subgraphs with published representation number at least 4: Q_4 (doi:10.33048/daio.2026.33.858) and the crown graphs H_{n,n} with n >= 7"
-result = "Q_4 is an induced subgraph of the knight graph from 7 x 7 on, so the bound for those boards is a one-step corollary; it is not one of the 5 x n boards with n <= 12 nor of 6 x 6, 6 x 7, 6 x 8. Two squares have at most 2 common neighbours, so no H_{n,n} with n >= 7 occurs"
+result = "Q_4 is an induced subgraph of the knight graph from 7 x 7 on, so the bound for those boards is a one-step corollary; it is not one of the 5 x n boards with n <= 12 nor of 4 x 8, 6 x 6, 6 x 7, 6 x 8. Two squares have at most 2 common neighbours, so no H_{n,n} with n >= 7 occurs"
 reaches = "no"
 
 [[record.construction]]

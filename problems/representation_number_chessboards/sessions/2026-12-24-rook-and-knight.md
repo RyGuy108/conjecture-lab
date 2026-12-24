@@ -22,3 +22,9 @@ Problem: [Representation numbers of rook and knight graphs](../STATEMENT.md). On
 ## Next question
 
 Is R(Knight_{m,n}) bounded for all m, n, and is it 4 for every board that contains 5 × 6?
+
+## Addendum (same day, after a second reading)
+
+- Another agent of the same model family read PROOF.md and found no error in Theorem 1 or the knight bound. Its corrections are worked in: the remark on bishop graphs was wrong as written, Theorem 9 of Broere and Zantema was not credited.
+- New after that reading: Knight_{4,8} has no 3-uniform word (LRAT proof accepted by cake_lpr and lrat-check), a 3-uniform word for 4 × 7, so the knight table is complete for 4 ≤ m ≤ n ≤ 8; the upper bound ⌊(m + n)/2⌋ for bishop graphs.
+- verify_knight.py now accepts only the two formulas whose proofs were checked.

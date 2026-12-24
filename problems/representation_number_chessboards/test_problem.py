@@ -123,17 +123,54 @@ def test_lemmas_on_random_representing_words() -> None:
             if step(right, "column") > same:
                 corners.add(periodic[step(right, "column")])
         assert len(corners) == m * n  # Lemma 5
-        assert any(l * m + (k - l) * n >= m * n for l in range(1, k + 1))  # Proposition 7
+        assert any(l * m + (k - l) * n >= m * n for l in range(1, k))  # Proposition 7
 
 
 def test_two_ways_to_build_the_knight_formula() -> None:
     import hashlib
 
-    entry = json.loads((HERE / "knight.json").read_text())["refutation"]
-    squares = [x for x in range(30) if x not in entry["removed"]]
-    variables, clauses, _ = gen_cnf.cnf(squares, 6, 3, entry["first"])
-    text = f"p cnf {variables} {len(clauses)}\n" + "".join(" ".join(map(str, c)) + " 0\n" for c in clauses)
-    assert hashlib.sha256(text.encode()).hexdigest() == entry["cnf_sha256"]
+    entries = json.loads((HERE / "knight.json").read_text())["refutations"]
+    assert {e["cnf_sha256"] for e in entries} == verify_knight.PROVED
+    for entry in entries:
+        squares = [x for x in range(entry["m"] * entry["n"]) if x not in entry["removed"]]
+        variables, clauses, _ = gen_cnf.cnf(squares, entry["n"], entry["k"], entry["first"])
+        text = f"p cnf {variables} {len(clauses)}\n" + "".join(" ".join(map(str, c)) + " 0\n" for c in clauses)
+        assert hashlib.sha256(text.encode()).hexdigest() == entry["cnf_sha256"]
+
+
+def alternate(word: list, x: object, y: object) -> bool:
+    return all(a != b for a, b in pairwise([z for z in word if z in (x, y)]))
+
+
+def test_bishop_embeddings_and_words() -> None:
+    """PROOF.md, Corollary 9 and the remark after it, for 4 <= m <= n <= 8."""
+
+    def adjacent(x: tuple[int, int], y: tuple[int, int]) -> bool:
+        return x != y and (sum(x) == sum(y) or x[0] - x[1] == y[0] - y[1])
+
+    for m in range(4, 9):
+        for n in range(m, 9):
+            a, b = m // 2, (m + 1) // 2 + 1
+            tilted = {(i, j): (i + j, i - j + b - 1) for i in range(a) for j in range(b)}
+            assert all(0 <= r < m and 0 <= c < n for r, c in tilted.values())
+            for p, q in combinations(tilted, 2):
+                assert adjacent(tilted[p], tilted[q]) == (p[0] == q[0] or p[1] == q[1])
+            size = (m + n) // 2
+            letters = search.rook_word(size, size)
+            word = []
+            for colour in (0, 1):
+                squares = [(r, c) for r in range(m) for c in range(n) if (r + c) % 2 == colour]
+                sums, differences = sorted({r + c for r, c in squares}), sorted({r - c for r, c in squares})
+                assert max(len(sums), len(differences)) <= size
+                name = {sums.index(r + c) * size + differences.index(r - c): (r, c) for r, c in squares}
+                assert len(name) == len(squares)
+                word += [name[x] for x in letters if x in name]
+                path = [(c % 2 ^ colour, c) for c in range(n)]
+                assert all(adjacent(x, y) == (y[1] - x[1] == 1) for x, y in combinations(path, 2))
+            assert len(word) == size * m * n
+            if n <= 6:
+                board = [(r, c) for r in range(m) for c in range(n)]
+                assert all(alternate(word, x, y) == adjacent(x, y) for x, y in combinations(board, 2))
 
 
 def test_the_four_cube_sits_in_the_seven_board() -> None:

@@ -1,12 +1,14 @@
-"""Tie the refutation behind the knight bound to the statement it is about.
+"""Tie the refutations behind the knight bounds to the statements they are about.
 
 Run from the repo root: uv run python problems/representation_number_chessboards/verify_knight.py [PATH]
 
-knight.json says: the knight graph on the M x N board without the squares "removed" has no k-uniform representing word,
-because a certain CNF is unsatisfiable. This script rebuilds that CNF from the definition (PROOF.md, Lemma 12) with its own code
-and compares SHA-256. **It does not check that the CNF is unsatisfiable.** That was done outside CI, by an LRAT proof
-accepted by cake_lpr and by lrat-check (RESULT.md). It also checks that each board in "at_least" contains the M x N board, so
-that the bound R >= k + 1 carries over.
+Each entry of "refutations" in knight.json says: the knight graph on the M x N board without the squares "removed" has no
+k-uniform representing word, because a certain CNF is unsatisfiable. This script rebuilds that CNF from the definition
+(PROOF.md, Lemma 12) with its own code, compares SHA-256 with the record, and accepts only the hashes in PROVED below.
+**It does not check that a CNF is unsatisfiable.** For the hashes in PROVED that was done outside CI, by LRAT proofs accepted by
+cake_lpr and by lrat-check (RESULT.md); for any other formula, for example a satisfiable one with its right hash, the
+script says no. It also checks that each board in "at_least" contains the board of a refutation, so that the bound
+R >= k + 1 carries over.
 """
 
 from __future__ import annotations
@@ -18,6 +20,12 @@ from itertools import combinations, permutations
 from pathlib import Path
 
 RECORDED = Path(__file__).with_name("knight.json")
+
+# SHA-256 of the CNFs whose LRAT proofs were accepted by cake_lpr and lrat-check on 2026-12-24, outside CI (RESULT.md).
+PROVED = {
+    "a6dfc63700b807b93b65c9a5e11acb5c5d45e80c7fd8d8e32b884803747be333",  # 5 x 6 without its corners, k = 3
+    "a49f687b44f37a09fbe27ac1f5f3561ff7a16241b873485c8079a70c979a52b2",  # 4 x 8, k = 3
+}
 
 
 def integer(value: object, low: int, high: int) -> int:
@@ -71,13 +79,10 @@ def cnf_sha256(m: int, n: int, k: int, first: int, removed: list[int]) -> str:
     return hashlib.sha256(f"p cnf {extra} {text.count(chr(10))}\n{text}".encode()).hexdigest()
 
 
-def check(record: object) -> list[str]:
-    if not isinstance(record, dict) or set(record) != {"refutation", "at_least"}:
-        raise ValueError("the record must have the keys refutation and at_least")
-    e = record["refutation"]
+def check_refutation(e: object) -> tuple[int, int, int]:
     keys = {"m", "n", "k", "first", "removed", "cnf_sha256", "lrat_sha256", "proof"}
     if not isinstance(e, dict) or set(e) != keys:
-        raise ValueError(f"the refutation must have the keys {sorted(keys)}")
+        raise ValueError(f"a refutation must have the keys {sorted(keys)}")
     m, n, k = integer(e["m"], 1, 8), integer(e["n"], 1, 8), integer(e["k"], 1, 4)
     removed = e["removed"]
     if not isinstance(removed, list) or len(set(map(str, removed))) != len(removed):
@@ -86,20 +91,31 @@ def check(record: object) -> list[str]:
         integer(x, 0, m * n - 1)
     if integer(e["first"], 0, m * n - 1) in removed:
         raise ValueError("the first letter is a removed square")
-    if not isinstance(record["at_least"], list) or not record["at_least"]:
-        raise ValueError("at_least is not a non-empty list")
+    if cnf_sha256(m, n, k, e["first"], removed) != e["cnf_sha256"]:
+        raise ValueError(f"{m} x {n}, k = {k}: the CNF for these parameters has another SHA-256")
+    if e["cnf_sha256"] not in PROVED:
+        raise ValueError(f"{m} x {n}, k = {k}: no checked proof is known for this CNF")
+    return m, n, k
+
+
+def check(record: object) -> list[str]:
+    if not isinstance(record, dict) or set(record) != {"refutations", "at_least"}:
+        raise ValueError("the record must have the keys refutations and at_least")
+    for key in ("refutations", "at_least"):
+        if not isinstance(record[key], list) or not record[key]:
+            raise ValueError(f"{key} is not a non-empty list")
+    refuted = [check_refutation(e) for e in record["refutations"]]
     lines = []
     for b in record["at_least"]:
         if not isinstance(b, dict) or set(b) != {"m", "n", "value"}:
             raise ValueError("a bound needs m, n and value")
         rows, columns = integer(b["m"], 1, 100), integer(b["n"], 1, 100)
-        if not ((m <= rows and n <= columns) or (n <= rows and m <= columns)):
-            raise ValueError(f"the {rows} x {columns} board does not contain the {m} x {n} board")
-        if integer(b["value"], 1, 100) != k + 1:
-            raise ValueError(f"the refutation gives the bound {k + 1}, not {b['value']}")
-        lines.append(f"CLAIM: R(Knight_{{{rows},{columns}}}) >= {k + 1}")
-    if cnf_sha256(m, n, k, e["first"], removed) != e["cnf_sha256"]:
-        raise ValueError("the CNF for these parameters has another SHA-256")
+        inside = [k for m, n, k in refuted if (m <= rows and n <= columns) or (n <= rows and m <= columns)]
+        if not inside:
+            raise ValueError(f"the {rows} x {columns} board contains no board of a refutation")
+        if integer(b["value"], 1, 100) != max(inside) + 1:
+            raise ValueError(f"the refutations give the bound {max(inside) + 1}, not {b['value']}")
+        lines.append(f"CLAIM: R(Knight_{{{rows},{columns}}}) >= {b['value']}")
     return lines
 
 
@@ -111,7 +127,8 @@ def main(argv: list[str] | None = None) -> int:
     except (ValueError, OSError) as error:
         print(f"REJECTED {path.name}: {error}")
         return 1
-    print("The CNF is the one of the statement. That it is unsatisfiable was checked outside CI only.")
+    print("Each CNF is the one of its statement and is one of those whose LRAT proofs were accepted by cake_lpr and")
+    print("lrat-check outside CI. This script does not check that they are unsatisfiable; the bounds rest on those proofs.")
     print("\n".join(lines))
     return 0
 

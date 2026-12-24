@@ -16,7 +16,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
-KNIGHTS = ((5, 5, 3), (8, 8, 4))
+KNIGHTS = ((5, 5, 3), (8, 8, 4), (4, 7, 3))
 REFUTATIONS = ((2, 2, 1), (2, 3, 2), (3, 4, 3), (4, 5, 4))
 
 
@@ -68,9 +68,11 @@ def main(argv: list[str]) -> int:
         for m in range(2, 7)
         for n in range(m, m + 3)
     ]
-    small, large = json.loads((HERE / "knight_words.json").read_text())
+    small, large, narrow = json.loads((HERE / "knight_words.json").read_text())
     part = [x // 8 * 6 + x % 8 for x in large["word"] if x // 8 < 5 and x % 8 < 6]  # deleting letters keeps the rest right
     words += [small, {"board": "knight", "m": 5, "n": 6, "k": 4, "word": part}, large]
+    four = [x for x in large["word"] if x < 32]  # the first four rows
+    words += [narrow, {"board": "knight", "m": 4, "n": 8, "k": 4, "word": four}]
     none = []
     with tempfile.TemporaryDirectory() as tmp:
         binary = str(Path(tmp) / "tree")

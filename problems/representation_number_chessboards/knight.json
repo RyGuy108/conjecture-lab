@@ -1,19 +1,31 @@
 {
- "refutation": {
-  "m": 5,
-  "n": 6,
-  "k": 3,
-  "first": 14,
-  "removed": [
-   0,
-   5,
-   24,
-   29
-  ],
-  "cnf_sha256": "a6dfc63700b807b93b65c9a5e11acb5c5d45e80c7fd8d8e32b884803747be333",
-  "lrat_sha256": "6f92138b3ee116bc69999e38ed4ca5dd282c1b53829bdb2238d97f021d359c0d",
-  "proof": "CaDiCaL 3.1.1, 88 MB, accepted by cake_lpr and lrat-check on 2026-12-24, outside CI, not stored"
- },
+ "refutations": [
+  {
+   "m": 5,
+   "n": 6,
+   "k": 3,
+   "first": 14,
+   "removed": [
+    0,
+    5,
+    24,
+    29
+   ],
+   "cnf_sha256": "a6dfc63700b807b93b65c9a5e11acb5c5d45e80c7fd8d8e32b884803747be333",
+   "lrat_sha256": "6f92138b3ee116bc69999e38ed4ca5dd282c1b53829bdb2238d97f021d359c0d",
+   "proof": "CaDiCaL 3.1.1, 88 MB, accepted by cake_lpr and lrat-check on 2026-12-24, outside CI, not stored in the repository"
+  },
+  {
+   "m": 4,
+   "n": 8,
+   "k": 3,
+   "first": 12,
+   "removed": [],
+   "cnf_sha256": "a49f687b44f37a09fbe27ac1f5f3561ff7a16241b873485c8079a70c979a52b2",
+   "lrat_sha256": "e153b04acc3f9d9d4f7722967277797707dc834a302543f71771682f449b76ee",
+   "proof": "CaDiCaL 3.1.1, 256 MB, accepted by cake_lpr and lrat-check on 2026-12-24, outside CI, not stored in the repository"
+  }
+ ],
  "at_least": [
   {
    "m": 5,
@@ -22,6 +34,11 @@
   },
   {
    "m": 8,
+   "n": 8,
+   "value": 4
+  },
+  {
+   "m": 4,
    "n": 8,
    "value": 4
   }

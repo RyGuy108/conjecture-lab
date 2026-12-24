@@ -1,15 +1,15 @@
 # What this problem establishes; format in README.md. R(G) is the representation number, Rook_{m,n} = K_m x K_n (Cartesian product), as in STATEMENT.md.
 # Nothing is claimed as new: several sources could not be searched (STATEMENT.md, novelty.toml).
-# Not claimed: the knight graph on boards larger than 8 x 8 beyond R >= 4; that R(Bishop_{m,n}) is known (PROOF.md, Corollary 9, has bounds).
+# Not claimed: the knight graph on boards with n > 8 beyond R >= 4, or on boards with three rows; that R(Bishop_{m,n}) is known (PROOF.md, Corollary 9, has bounds).
 
 [[claim]]
 id = "rook_square"
 quantity = "R(Rook_{m,m}) - m for every m >= 2"
 kind = "exact"
 value = "0"
-rests_on = "PROOF.md, Theorem 1 (written here; read by no other account)"
+rests_on = "PROOF.md, Theorem 1 (written here; read line by line by one other agent of the same model family, no error found in it; not read by a person or another model)"
 previous_best = ""
-previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m = 2, 3 known, the rest listed as open; at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)"
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m = 2, 3 known, the rest listed as open (m = 2 is also Theorem 9 of Broere and Zantema); at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)"
 method = "written-proof"
 check = "unchecked"
 novelty = "none"
@@ -19,9 +19,9 @@ id = "rook_oblong"
 quantity = "R(Rook_{m,n}) - m for all n > m >= 2"
 kind = "exact"
 value = "1"
-rests_on = "PROOF.md, Theorem 1 (written here; read by no other account)"
+rests_on = "PROOF.md, Theorem 1 (written here; read line by line by one other agent of the same model family, no error found in it; not read by a person or another model)"
 previous_best = "<= 1"
-previous_best_source = "Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24); Kitaev and Pyatkin, arXiv:2609.22311v1, Section 3, lists 3 <= m <= n, n >= 4 as open"
+previous_best_source = "Broere and Zantema, arXiv:1808.01800v1, Theorem 10, and equality for m = 2 by Theorem 9 (opened 2026-12-24); Kitaev and Pyatkin, arXiv:2609.22311v1, Section 3, lists 3 <= m <= n, n >= 4 as open"
 method = "written-proof"
 check = "unchecked"
 novelty = "none"
@@ -201,3 +201,62 @@ from = ["knight_8_8_lower", "knight_8_8_upper"]
 novelty = "none"
 previous_best = ">= 4"
 previous_best_source = "one-step corollary of Pyatkin and Safarova, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24), as the 7 x 7 board contains Q_4 (PROOF.md, Section 5); printed in arXiv:2609.22311v1, Table 3: >= 3"
+
+[[claim]]
+id = "knight_4_7_upper"
+quantity = "R(Knight_{m,n})"
+parameters = { m = 4, n = 7 }
+kind = "upper"
+value = "3"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/words/18/k", m = "/words/18/m", n = "/words/18/n" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed; at least 3 there"
+
+[[claim]]
+id = "knight_4_8_upper"
+quantity = "R(Knight_{m,n})"
+parameters = { m = 4, n = 8 }
+kind = "upper"
+value = "4"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/words/19/k", m = "/words/19/m", n = "/words/19/n" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed"
+
+[[claim]]
+id = "knight_4_8_lower"
+quantity = "R(Knight_{m,n})"
+parameters = { m = 4, n = 8 }
+kind = "lower"
+value = "4"
+method = "lrat"
+check = "off-ci"
+verify = "verify_knight.py"
+record = "knight.json"
+bind = { value = "/at_least/2/value", m = "/at_least/2/m", n = "/at_least/2/n" }
+rests_on = "LRAT proof accepted by cake_lpr and lrat-check outside CI; PROOF.md, Proposition 10 and Lemma 12 (written here)"
+novelty = "none"
+previous_best = ">= 3"
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "knight_4_8_exact"
+quantity = "R(Knight_{m,n})"
+parameters = { m = 4, n = 8 }
+kind = "exact"
+value = "4"
+method = "lrat"
+check = "off-ci"
+from = ["knight_4_8_lower", "knight_4_8_upper"]
+novelty = "none"
+previous_best = ">= 3"
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)"

@@ -1,7 +1,8 @@
 # Representation numbers of rook graphs
 
 The proof below was found in the scouting round for this repository and read line by line, with some steps added, by the author of
-this file. Nobody else has checked it. Parts that a script checks are named in the last section.
+this file. Sections 1 to 3 and 6 were then read line by line by one other agent of the same model family, no error found in it; not read by a person or another model.
+After that reading, l ≤ k − 1 and the remark at the end of Section 3 were added, Section 4 was rewritten and the 4 × 8 board was added in Section 5, partly on that reader's proposal. Parts that a script checks are named in the last section.
 
 ## Definitions
 
@@ -96,13 +97,13 @@ T(v) ≤ T(a − 1, b + n − 1) < T(a, b), a contradiction. ∎
 
 ## 2. Lower bound
 
-**Proposition 7.** If m, n ≥ 2 and Rook_{m,n} has a k-uniform representing word, then lm + (k − l)n ≥ mn for some integer l with 1 ≤ l ≤ k.
+**Proposition 7.** If m, n ≥ 2 and Rook_{m,n} has a k-uniform representing word, then lm + (k − l)n ≥ mn for some integer l with 1 ≤ l ≤ k − 1.
 
 *Proof.* Let q_0 be a corner. Take all corners u with T(q_0) ≤ T(u) < T(q_0) + L, one for each value of T, in the order of T: q_0, q_1, ..., q_s. By Lemma 5 and since adding (0, kn) maps corners to corners of the same
 class and adds L to T, these corners meet all classes. So s + 1 ≥ mn. Put q_{s+1} = q_0 + (0, kn), so that T(q_{s+1}) = T(q_0) + L. By Lemma 6, applied to q_0 and q_1, then to q_1 and q_2 and so on, we can add multiples of
 τ to q_1, ..., q_{s+1}, one after the other, such that q_0 ≤ q_1 ≤ ... ≤ q_{s+1}. This changes neither the classes nor the values of T. Now q_{s+1} = q_0 + (lm, (k − l)n) for some l ∈ Z, and 0 ≤ l ≤ k because q_0 ≤ q_{s+1}. The values
 T(q_i) are strictly increasing, so consecutive points are different, and each step raises the sum of the coordinates by at least 1. Hence lm + (k − l)n ≥ s + 1 ≥ mn. If l = 0, all q_i have the same first coordinate and meet at most n < mn
-classes, a contradiction. So l ≥ 1. ∎
+classes, a contradiction. If l = k, all q_i have the same second coordinate and meet at most m < mn classes, a contradiction. So 1 ≤ l ≤ k − 1. ∎
 
 *Lower bound in Theorem 1.* Let 2 ≤ m ≤ n and let l be as in Proposition 7. Then kn ≥ lm + (k − l)n ≥ mn, so k ≥ m. If k = m, then lm + (m − l)n ≥ mn, that is, l(m − n) ≥ 0, and since l ≥ 1 this gives n ≤ m, so n = m. ∎
 
@@ -131,41 +132,53 @@ alternate. ("Next" refers to the periodic word; the differences are taken at the
 
 Together with Section 2 this proves Theorem 1. ∎
 
+*Remark.* The converse of Proposition 7 also holds, but says no more than Theorem 1: if l, h ≥ 1 and lm + hn ≥ mn, then the last step of Section 2 gives l + h ≥ R(Rook_{m,n}), and a k-uniform representing word gives a (k + 1)-uniform one (proof of
+Proposition 10). It is not claimed that a word with a chain of the given type (lm, hn) exists.
+
 The upper bound m + 1 is not new: it is Theorem 10 of Broere and Zantema (arXiv:1808.01800) for the 2-uniform word (1 2 ... n)(1 2 ... n) of K_n. The proof above does not use it.
 
 Example, m = n = 3 (letters rc): 00 10 20 | 01 11 21 | 02 00 01 | 12 22 02 | 10 20 00 | 11 12 10 | 21 01 11 | 22 02 12 | 20 21 22.
 
 ## 4. Bishop graphs
 
-**Corollary 9 (uses a cited proposition).** Let 4 ≤ m ≤ n. Then ⌊m/2⌋ + 1 ≤ R(Bishop_{m,n}) ≤ n.
+Bishop_{m,n} has the squares (r, c), 0 ≤ r < m, 0 ≤ c < n, as vertices, and two different squares are adjacent if they have the same sum r + c or the same difference r − c.
 
-*Proof.* Kitaev and Pyatkin (arXiv:2609.22311, Proposition 9) show that R(Bishop_{m,n}) is at most R(Rook_{n,n}) and at least the maximum of R(Rook_{⌊m/2⌋, ⌈m/2⌉+1}) and
-R(Rook_{⌊(m+1)/2⌋, ⌊(m+1)/2⌋}). By Theorem 1, with ⌊m/2⌋ ≥ 2 and ⌈m/2⌉ + 1 > ⌊m/2⌋, the first of these is ⌊m/2⌋ + 1. The second one is ⌊(m + 1)/2⌋ and not larger. The upper bound is n. ∎
+**Corollary 9.** Let 4 ≤ m ≤ n. Then ⌊m/2⌋ + 1 ≤ R(Bishop_{m,n}) ≤ ⌊(m + n)/2⌋.
 
-One step in the printed proof of that proposition is wrong for m = n = 2; a Lean formalisation (github.com/google-deepmind/formal-papers-2026, folder arxiv/2609.22311, seen
-only in search results) reports this and proves the proposition as stated.
+*Proof.* Lower bound: let a = ⌊m/2⌋ and b = ⌈m/2⌉ + 1, so 2 ≤ a < b and a + b − 1 = m ≤ n. The squares (i + j, i − j + b − 1) with 0 ≤ i < a and 0 ≤ j < b lie on the board, since both coordinates are between 0 and a + b − 2. The sum is 2i + b − 1 and the
+difference is 2j − b + 1. So the squares are different, and two of them are adjacent exactly when they have the same i or the same j: they induce Rook_{a,b}. By Theorem 1, R(Rook_{a,b}) = a + 1, and deleting letters from a word shows R(Bishop_{m,n}) ≥ a + 1.
+
+Upper bound: let q = ⌊(m + n)/2⌋. Adjacent squares have r + c of the same parity, so the graph is the disjoint union of its two colour classes, with no edges between them. In one class all sums have one parity, and all differences have the same one. The sums take values among the m + n − 1 integers 0, ..., m + n − 2, and
+the differences among the m + n − 1 integers −(n − 1), ..., m − 1. So each takes at most ⌈(m + n − 1)/2⌉ = q values in the class. A square is determined by its sum and its difference, so (r, c) ↦ (r + c, r − c) embeds the class as an induced subgraph in Rook_{q,q}, and by Theorem 1 the class has a q-uniform representing word. The product of the words for
+the two classes represents the whole graph: a letter x of the first word and a letter y of the second one give x...xy...y with q ≥ 2 copies of each, and do not alternate. ∎
+
+The lower bound is that of Kitaev and Pyatkin (arXiv:2609.22311, Proposition 9), with the value from Theorem 1 put in. Their upper bound is R(Rook_{n,n}), which is n by Theorem 1.
+
+*Remark (on the printed proof of that proposition).* It says that for m ≤ n the graph Bishop_{m,n} is an induced subgraph of Rook_{n,n}. For 2 ≤ m ≤ n this is not so. Rook_{n,n} is the line graph of K_{n,n}. The first two rows of the board contain in each colour class an induced path on n vertices, one square in each column. A set of n edges of K_{n,n} whose line graph is a
+path on n vertices forms a path with n edges, which has n + 1 vertices. There are no edges between the colour classes, so the two paths in K_{n,n} would have no vertex in common, and K_{n,n} would have at least 2n + 2 vertices. Only each colour class embeds. The statement of the proposition is not affected, since the two words can be written one after the other as above.
 
 ## 5. Knight graphs
 
 Knight_{m,n} has the squares (r, c), 0 ≤ r < m, 0 ≤ c < n, as vertices, and two squares are adjacent if they differ by 1 in one coordinate and by 2 in the other one.
 
-**Proposition 10 (computer-assisted).** Let B be the 5 × 6 board without its four corner squares. The knight graph on B has no 3-uniform representing word. Hence R(Knight_{m,n}) ≥ 4 for all m ≥ 5, n ≥ 6.
+**Proposition 10 (computer-assisted).** Let B be the 5 × 6 board without its four corner squares. The knight graph on B has no 3-uniform representing word, and neither has Knight_{4,8}. Hence R(Knight_{m,n}) ≥ 4 for every
+board that contains a 5 × 6 or a 4 × 8 board, that is, for all 4 ≤ m ≤ n except (4, 4), (4, 5), (4, 6), (4, 7) and (5, 5).
 
-*Proof of the second statement from the first.* Knight_{m,n} contains Knight_{5,6} and so the knight graph on B as an induced subgraph. Deleting letters from a k-uniform representing word leaves one for the induced subgraph. It remains to go
+*Proof of the second statement from the first.* If n ≥ 8, the board contains 4 × 8; if 5 ≤ m ≤ n and n ≥ 6, it contains 5 × 6; the five pairs named are what is left. So Knight_{m,n} contains Knight_{4,8} or the knight graph on B as an induced subgraph. Deleting letters from a k-uniform representing word leaves one for the induced subgraph. It remains to go
 from "no 3-uniform word" to R ≥ 4: if v is a k-uniform word that represents G and π is the word of the first occurrences in v in their order, then πv is a (k + 1)-uniform word that represents G. Indeed, if x and y alternate in v and x
 occurs first, then π has x before y and πv restricts to xy(xy)^k. If they do not alternate in v, they do not in πv. So a graph without a 3-uniform word has no 1- or 2-uniform one. ∎
 
-*Proof of the first statement.* By Lemma 12 it is equivalent to the unsatisfiability of the CNF printed by `gen_cnf.py 5 6 3 14 0 5 24 29`, with first letter (2, 2). CaDiCaL 3.1.1 found it unsatisfiable, and its LRAT proof was
-accepted by cake_lpr and by lrat-check. This was done outside CI. The script verify_knight.py checks only that the CNF is the right one. ∎
+*Proof of the first statement.* By Lemma 12 it is equivalent to the unsatisfiability of the two CNFs printed by `gen_cnf.py 5 6 3 14 0 5 24 29`, with first letter (2, 2), and by `gen_cnf.py 4 8 3 12`, with first letter (1, 4). CaDiCaL 3.1.1 found both unsatisfiable, and the LRAT proofs were
+accepted by cake_lpr and by lrat-check. This was done outside CI. The script verify_knight.py checks only that the CNFs are the right ones. ∎
 
-**Corollary 11.** R(Knight_{m,n}) = 4 for 5 ≤ m ≤ n ≤ 8 except for m = n = 5, where it is 3.
+**Corollary 11.** Let 4 ≤ m ≤ n. Then R(Knight_{m,n}) = 3 for (m, n) = (4, 4), (4, 5), (4, 6), (4, 7), (5, 5), and R(Knight_{m,n}) ≥ 4 for all other pairs. For n ≤ 8 the value for the other pairs is 4.
 
-*Proof.* The word for Knight_{8,8} in result.json is 4-uniform and represents it (checked by verify.py). Deleting letters gives 4-uniform words for the smaller boards. The lower bound 4 is Proposition 10. For m = n = 5, result.json has a 3-uniform word, and
-Knight_{5,5} contains Knight_{4,4}, which is not 2-representable (Kitaev and Pyatkin, arXiv:2609.22311, Section 2.5). ∎
+*Proof.* The word for Knight_{8,8} in result.json is 4-uniform and represents it (checked by verify.py). Deleting letters gives 4-uniform words for the smaller boards. The lower bound 4 is Proposition 10. For Knight_{5,5} and
+Knight_{4,7}, result.json has 3-uniform words, and the second one gives 3-uniform words for (4, 4), (4, 5) and (4, 6). All five graphs contain Knight_{4,4}, which is not 2-representable (Kitaev and Pyatkin, arXiv:2609.22311, Section 2.5) and not complete. ∎
 
 **Remark (boards of size at least 7 × 7).** For m, n ≥ 7 the bound R(Knight_{m,n}) ≥ 4 follows in one step from a published theorem. The 16 squares
 (0, 3) + e_1(1, −2) + e_2(1, 2) + e_3(2, −1) + e_4(2, 1), e_i ∈ {0, 1}, lie on the 7 × 7 board, are different, and induce the 4-dimensional cube Q_4 (test_problem.py). Pyatkin and Safarova (Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114)
-proved that Q_4 has no 3-uniform word; problems/representation_number_cube5 in this repository replays a short search for it. No board 5 × n with n ≤ 12 and none of the boards 6 × 6, 6 × 7, 6 × 8 contains Q_4 as an induced
+proved that Q_4 has no 3-uniform word; problems/representation_number_cube5 in this repository replays a short search for it. No board 5 × n with n ≤ 12 and none of the boards 4 × 8, 6 × 6, 6 × 7, 6 × 8 contains Q_4 as an induced
 subgraph (a computer check with networkx, not repeated in CI). So Proposition 10 is needed for these boards.
 
 ## 6. Why the two searches are right
@@ -191,7 +204,8 @@ the stack never becomes empty, and the script cannot finish without an error. Th
 
 ## 7. What is checked by program
 
-- verify.py: the words for Rook_{m,n} with 2 ≤ m ≤ 6, m ≤ n ≤ m + 2, for Knight_{5,5}, Knight_{5,6} and Knight_{8,8}, on all pairs of letters; and by its own search that Rook_{2,2}, Rook_{2,3}, Rook_{3,4}, Rook_{4,5} have no k-uniform representing word for k = 1, 2, 3, 4.
-- test_problem.py: the words of Section 3 for all 2 ≤ m ≤ 7, m ≤ n ≤ 9; Lemmas 2, 3 and 5 and Proposition 7 on random representing words.
-- verify_knight.py: that the CNF is the one of Proposition 10.
-- Not checked by program: the proofs of Lemmas 0 to 6, Propositions 7 and 8 for general m and n, Lemmas 12 and 13, Corollary 9.
+- verify.py: the words for Rook_{m,n} with 2 ≤ m ≤ 6, m ≤ n ≤ m + 2, for Knight_{5,5}, Knight_{4,7}, Knight_{4,8}, Knight_{5,6} and Knight_{8,8}, on all pairs of letters; and by its own search that Rook_{2,2}, Rook_{2,3}, Rook_{3,4}, Rook_{4,5} have no k-uniform representing word for k = 1, 2, 3, 4.
+- test_problem.py: the words of Section 3 for all 2 ≤ m ≤ 7, m ≤ n ≤ 9; Lemmas 2, 3 and 5 and the inequality of Proposition 7 on 40 representing words that come from Proposition 8 (random walks that meet all classes) with random exchanges of neighbours, so not on representing words of every kind; the two embeddings and the
+  words of Section 4 for 4 ≤ m ≤ n ≤ 8, and the induced paths of the remark.
+- verify_knight.py: that the CNFs are the two of Proposition 10, and that they are the ones whose proofs were accepted outside CI.
+- Not checked by program: the proofs of Lemmas 0 to 6, Propositions 7 and 8 for general m and n, Lemmas 12 and 13, Corollary 9 for general m and n. Outside this repository the second reader tested the lemmas and the chain of Proposition 7 on 383 words found by a SAT solver, not made by the walks; no failure.

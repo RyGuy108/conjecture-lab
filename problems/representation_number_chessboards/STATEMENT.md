@@ -20,8 +20,8 @@ proved)" (p. 17) and "Knight_{m,n} for n ≥ m ≥ 3, which is also conceivable 
 **What is recorded here.**
 
 1. For 2 ≤ m ≤ n: R(Rook_{m,n}) = m if m = n, and m + 1 if m < n (written proof, PROOF.md, Theorem 1).
-2. R(Knight_{m,n}) ≥ 4 for all m ≥ 5, n ≥ 6, and R(Knight_{m,n}) = 4 for 5 ≤ m ≤ n ≤ 8 except (5, 5) (computer-assisted). So representation number 3 for all these boards is
-   not possible.
+2. For 4 ≤ m ≤ n: R(Knight_{m,n}) = 3 for (4, 4), (4, 5), (4, 6), (4, 7), (5, 5), and R(Knight_{m,n}) ≥ 4 for all other pairs, with equality for n ≤ 8 (computer-assisted). So representation number 3 for all
+   n ≥ m ≥ 3 is not possible. Boards with three rows are not treated here.
 
 There is no Lean statement.
 
@@ -40,24 +40,26 @@ There is no Lean statement.
 - **Sources, opened 2026-12-24 (text extracted from the PDF):**
   - Kitaev, Pyatkin, arXiv:2609.22311v1. Table 2a and p. 14: R(Rook_{2,2}) = 2, R(Rook_{2,n}) = 3 for n ≥ 3 (Theorem 8), R(Rook_{3,3}) = 3; a computer search found no 3-uniform word for
     Rook_{3,4}, "We do not regard this computation as a proof; establishing or refuting the suggested lower bound remains open". Proposition 9: bounds for bishop graphs by rook graphs. Table 3: R(Knight_{m,n}) = 2 for the boards with
-    m ≤ 2, (3, 3) and (3, 4), and at least 3 for the larger ones with m ≥ 3.
+    m ≤ 2 except (1, 1), where it is 1, and for (3, 3) and (3, 4), and at least 3 for the larger ones with m ≥ 3.
   - B. Broere, H. Zantema, arXiv:1808.01800v1, Theorem 10: if G is k-representable and k > 1, then G □ K_n is (k + n − 1)-representable. With G = K_n and k = 2 this gives R(Rook_{m,n}) ≤ m + 1. The source cites the paper but not this consequence.
+    Theorem 9: R(K_n □ K_2) = n for n ≤ 3 and 3 for n > 3, so the case m = 2 of the formula was known in 2018, before Theorem 8 of the source.
+  - E. Srinivasan, R. Hariharasubramanian, arXiv:2402.17105v1, on words for Cartesian products: upper bounds only (Corollary 2.1: G □ H is (R(G) + R(H) + min(|G|, |H|))-representable, which is weaker here than Theorem 10 above); no lower bound.
   - **Not read:** the final version in Acta Informatica; Z. Hefty, P. Horn, C. Muir, A. Owens, J. Combin. Theory Ser. A 223 (2026) 106215 (closed), which has lower bounds for representation numbers.
-- **What is known:** the values above; R(Rook_{m,n}) ≤ m + 1. For K_3 □ K_n with n ≥ 4 the value 4 follows in one step from Theorem 10 and the finite search that the source's authors already report without regarding it as a proof.
+- **What is known:** the values above; R(Rook_{m,n}) ≤ m + 1 for 2 ≤ m ≤ n (for m = 1 the value is 1). For K_3 □ K_n with n ≥ 4 the value 4 follows in one step from Theorem 10 and the finite search that the source's authors already report without regarding it as a proof.
   For knight boards with m, n ≥ 7, R ≥ 4 also follows in one step: they contain the cube Q_4 as an induced subgraph (PROOF.md, Remark in Section 5), and Q_4 has no 3-uniform word (A. V. Pyatkin, A. I. Safarova,
   Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1; read for problems/representation_number_cube5). The source does not mention this.
-  The other values for 4 ≤ m ≤ n, the bound for knight boards with m = 5, 6 and the 4-uniform words were not found in the places listed.
-- **Verdict:** open problems printed in September 2026. This problem adds a proof for all rook graphs, not yet read by a second person or model, and a certified lower bound with matching words for the knight. No
+  The other values for 4 ≤ m ≤ n, the bound for knight boards with m = 4, 5, 6 and the 4-uniform words were not found in the places listed.
+- **Verdict:** open problems printed in September 2026. This problem adds a proof for all rook graphs, read by one other agent of the same model family but not by a person or another model, and lower bounds with LRAT proofs checked outside CI and matching words for the knight. No
   novelty claim is made: see the gaps above.
 
 ## Target screen
 
-- **Why this target:** two of the five open problems of a recent paper; the rook case is a clean formula.
+- **Why this target:** two of the four open problems of a recent paper; the rook case is a clean formula.
 - **Best known and the gap:** 3 ≤ R(Rook_{m,n}) ≤ m + 1 for n ≥ m ≥ 3 with (m, n) ≠ (3, 3); 3 ≤ R(Knight_{m,n}) for m ≥ 5.
 - **What would count:** full: a formula for all m, n. Partial: exact values for small boards with certificates, or one board that excludes the value 3.
 - **First attack:** SAT for small boards, then the structure of the words: each row and each column repeats a fixed cyclic order.
 
 ## Plan
 
-PROOF.md has the proof for rook graphs. verify.py tests words for small boards from the definition and shows small lower bounds by its own search. The knight bound is a CNF with an LRAT proof checked outside CI;
-verify_knight.py rebuilds the CNF.
+PROOF.md has the proof for rook graphs. verify.py tests words for small boards from the definition and shows small lower bounds by its own search. The knight bounds are two CNFs with LRAT proofs checked outside CI;
+verify_knight.py rebuilds the CNFs.

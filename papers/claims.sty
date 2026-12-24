@@ -1960,12 +1960,12 @@
   no graph in R\_6(28) contains C\_5[C\_5] minus a vertex as an induced subgraph & STATEMENT.md gives no published form of this statement & SAT proof checked in CI by this repository's own checker only; rests on an argument no script checks \\
   none of the 8 recorded graphs of R\_6(27) is an induced subgraph of a graph in R\_6(28) & STATEMENT.md: Dyson-McKay, arXiv:2604.08215, state that the known order-27 graphs do not extend (no number to compare) & SAT proof checked in CI by this repository's own checker only; rests on an argument no script checks \\}
 \claim@def{representation_number_chessboards/rook_square}{0}{R(Rook\_\{m,m\}) - m for every m $\ge$ 2 $=$ 0}%
-  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m $=$ 2, 3 known, the rest listed as open; at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
-  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m $=$ 2, 3 known, the rest listed as open; at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m $=$ 2, 3 known, the rest listed as open (m $=$ 2 is also Theorem 9 of Broere and Zantema); at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m $=$ 2, 3 known, the rest listed as open (m $=$ 2 is also Theorem 9 of Broere and Zantema); at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
   {written proof, not reviewed; rests on an argument no script checks}
 \claim@def{representation_number_chessboards/rook_oblong}{1}{R(Rook\_\{m,n\}) - m for all n $>$ m $\ge$ 2 $=$ 1}%
   {$\le$ 1}%
-  {Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24); Kitaev and Pyatkin, arXiv:2609.22311v1, Section 3, lists 3 $\le$ m $\le$ n, n $\ge$ 4 as open}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 10, and equality for m $=$ 2 by Theorem 9 (opened 2026-12-24); Kitaev and Pyatkin, arXiv:2609.22311v1, Section 3, lists 3 $\le$ m $\le$ n, n $\ge$ 4 as open}%
   {written proof, not reviewed; rests on an argument no script checks}
 \claim@def{representation_number_chessboards/rook_3_4_upper}{4}{R(Rook\_\{3,4\}) $\le$ 4}%
   {$\le$ 4}%
@@ -2015,8 +2015,24 @@
   {$\ge$ 4}%
   {one-step corollary of Pyatkin and Safarova, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24), as the 7 x 7 board contains Q\_4 (PROOF.md, Section 5); printed in arXiv:2609.22311v1, Table 3: $\ge$ 3}%
   {lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_4_7_upper}{3}{R(Knight\_\{4,7\}) $\le$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed; at least 3 there}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed; at least 3 there}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_4_8_upper}{4}{R(Knight\_\{4,8\}) $\le$ 4}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_4_8_lower}{4}{R(Knight\_\{4,8\}) $\ge$ 4}%
+  {$\ge$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/knight_4_8_exact}{4}{R(Knight\_\{4,8\}) $=$ 4}%
+  {$\ge$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)}%
+  {lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
 \@namedef{claim@rows@representation_number_chessboards}{%
-  R(Rook\_\{m,m\}) - m for every m $\ge$ 2 $=$ 0 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m $=$ 2, 3 known, the rest listed as open; at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  R(Rook\_\{m,m\}) - m for every m $\ge$ 2 $=$ 0 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m $=$ 2, 3 known, the rest listed as open (m $=$ 2 is also Theorem 9 of Broere and Zantema); at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
   R(Rook\_\{m,n\}) - m for all n $>$ m $\ge$ 2 $=$ 1 & $\le$ 1 & written proof, not reviewed; rests on an argument no script checks \\
   R(Rook\_\{3,4\}) $\le$ 4 & $\le$ 4 & re-checked by \texttt{verify.py} in CI on every pull request \\
   R(Rook\_\{3,4\}) $\ge$ 4 & $\ge$ 3 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
@@ -2029,7 +2045,11 @@
   R(Knight\_\{5,6\}) $=$ 4 & $\ge$ 3 & lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
   R(Knight\_\{8,8\}) $\le$ 4 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed & re-checked by \texttt{verify.py} in CI on every pull request \\
   R(Knight\_\{8,8\}) $\ge$ 4 & $\ge$ 4 & SAT proof checked once outside CI; rests on an argument no script checks \\
-  R(Knight\_\{8,8\}) $=$ 4 & $\ge$ 4 & lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\}
+  R(Knight\_\{8,8\}) $=$ 4 & $\ge$ 4 & lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{4,7\}) $\le$ 3 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed; at least 3 there & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{4,8\}) $\le$ 4 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{4,8\}) $\ge$ 4 & $\ge$ 3 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R(Knight\_\{4,8\}) $=$ 4 & $\ge$ 3 & lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\}
 \claim@def{ring_loading_beta/beta_lower}{9/8}{beta $\ge$ 9/8}%
   {$\ge$ 9/8}%
   {Maks23, AlphaEvolve problem repository issue \#12, 8 Oct 2026 (stored copy read 2026-12-12)}%
