@@ -4,19 +4,43 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-t_3(4) <= 91: K_{7,91} is not 4-choosable, so ch(K_{7,n}) = 5 for 91 <= n <= 1450 (the upper
-bound 5 for n < 1451 is from arXiv:2612.00371). Previous upper bound 122 (from K_{6,122}).
-The lower bound is 36 (end of the proof of Theorem 6.2 of arXiv:2612.00371; corrected from 33
-on 2026-12-22, see the review below), so 36 <= t_3(4) <= 91.
+**t_3(4) = 91** (2026-12-24): K_{7,n} is 4-choosable if and only if n <= 90. The 4-list assignment on K_{7,91}
+with no proper colouring is unique up to renaming colours and permuting the vertices of each side.
+
+- **Upper bound, t_3(4) <= 91** (2026-12-17, `result.json`, `verify.py`). It is an evaluation of a published method: Theorem 4.2 and
+  Lemma 4.3 of arXiv:2612.00371 give 91 at once for the small side used here. So nothing is claimed for it beyond the number.
+- **Lower bound, t_3(4) >= 91** (2026-12-24, `classes.json.gz`, `verify_exact.py`). All families of seven 4-lists with no hitting
+  set of 3 colours are enumerated: 142,879 up to isomorphism, 568,965,183 labelled. Each needs at least 91
+  lists on the large side, and only one of them needs exactly 91. The method is that of Section 5 of arXiv:2612.00371,
+  which carried it out for (k, l) = (2,3), (2,4) and (3,3). The best bound before was 36, from the same paper.
+
+With t_4(3) = 7 and t_2(5) = 1451 (arXiv:2612.00371, a preprint; neither checked here) this gives ch(K_{7,n}) = 4 for 7 <= n <= 90
+and 5 for 91 <= n <= 1450, which was the missing threshold for K_{7,n}.
 
 The assignment (`result.json`): take K_{3,3} on six small-side vertices, double the edges of
 one perfect matching, and give each vertex its 4 incident edges as colours; the seventh
 small-side vertex gets 4 new colours. Its minimal hitting sets are a perfect matching plus one
 colour of the seventh list (64, size 4, all forced onto the large side) or a 4-edge minimal
 edge cover plus one colour of the seventh list (108, size 5). The large side is the 64 forced
-sets plus 27 four-colour sets covering the 108 size-5 ones. Each 4-set lies in at most 4 of them, so 27 is the least possible for this family: 91 lists.
+sets plus 27 four-colour sets covering the 108 size-5 ones. Each 4-set lies in at most 4 of them, and exactly 27 lie in 4.
 
-## How it was checked
+## How the lower bound is proved and checked
+
+The proof is in the docstring of `verify_exact.py`: the reduction, two weight bounds (A by Kraft's inequality, B by
+degrees), completeness by a mass formula, and uniqueness. The script uses integers only and no solver, and trusts nothing in the
+data: it re-checks that every class is admissible, that no two are isomorphic, that their orbits add up
+to a labelled count which it finds in another way, and the bound for each class. About 70 s.
+
+Off-CI, 2026-12-24, by two helpers of account B, the second working from the statement alone before it saw the first one's work:
+- three enumeration programs with different methods (one in C, two in C++) give the same 142,879 classes, and a
+  fourth program without isomorphism classes gives the same 568,965,183;
+- bounds from exact fractional packings give at least 92 for all classes but one;
+- the enumerators reproduce the counts printed in Table 1 of arXiv:2612.00371 for (2,3), (2,4) and (3,3), and the
+  values t_2(3) = 13, t_3(3) = 11 and t_2(4) = 122.
+
+What a reviewer should look at first: the completeness step (count_labelled in `verify_exact.py`), then bound A.
+
+## How the upper bound was checked
 
 - `uv run python problems/choice_threshold_k7n/verify.py` (exit 0, about 1 s): all 16,384
   colourings of the small side are tried, and each uses every colour of some large-side list.
@@ -28,7 +52,7 @@ sets plus 27 four-colour sets covering the 108 size-5 ones. Each 4-set lies in a
 
 ## Review
 
-None yet; `partial` needs no receipt.
+The lower bound of 2026-12-24 is not reviewed by another account. The review below is of the upper bound.
 
 ### Review by account D, 2026-12-22
 
@@ -153,7 +177,7 @@ opened.
 - Simulated annealing over general 7-list families (any colour supports, 8 runs of 20,000 to
   40,000 moves, from B_3 and from random graph cores; local scripts, not committed): best 91,
   always a 6-list graph core of the same type.
-- Not searched: all graph cores on 7 lists; families with colours shared by 3 or 4 lists
+- [Settled on 2026-12-24 by the full enumeration.] Not searched: all graph cores on 7 lists; families with colours shared by 3 or 4 lists
   beyond what the annealing reached. No lower-bound work yet: the exhaustive enumeration of
   admissible families has 568,965,183 labelled support patterns (counted by a C program),
   before symmetry.

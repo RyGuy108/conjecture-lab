@@ -126,15 +126,17 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | half_manhattan_polygons | partial | free | | |
 | halving_lines_lower | partial | free | | |
 | hankel_square_cube_det | partial | free | | |
+| house_saturation | partial | B | fm/b-house_saturation | 2026-12-24 |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | free | | |
 | icosahedral_spherical_designs_odd | partial | free | | |
 | inertia_bound_order11 | partial | B | fm/b-inertia_bound_order11 | 2026-12-24 |
+| isolation_packing_two_trees | partial | B | fm/b-isolation_packing_two_trees | 2026-12-24 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| m_bipartite_ramsey | partial | free | | |
+| m_bipartite_ramsey | partial | B | fm/b-bipartite-gaps | 2026-12-24 |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | free | | |
@@ -184,6 +186,11 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-24, B, ramsey_c4c4k4k4 and choice_threshold_k7n (still claimed): R(C4,C4,K4,K4) >= 97 (was 90) and
+  t_3(4) = 91 exactly (was <= 91), both `candidate`, with novelty records. t_3(4) <= 91 alone is one step from
+  Theorem 4.2 of arXiv:2612.00371, so it has novelty `none`. For D: papers/four_ramsey_type still has the old
+  bounds, calls the upper bound 91 a result of ours, and describes the 89-vertex colouring, which is now
+  controls/verify/good/n89.json. Next: a review of verify_exact.py by another model.
 - 2026-12-23, D: released 27 of the 31 problems held by A (5 of 6) and B (22 of 25), on Ryan's word, so
   that their claim files can be added. No held branch had a commit after 2026-12-22 and all are merged
   into main. Not released, because B claimed them again on fm/b-ramsey-review for a novelty review:
@@ -195,6 +202,10 @@ problem's RESULT.md and sessions/.
   a review (or a person's); Ryan decides whether the status waits for one or goes to `partial`.
 - 2026-12-23, D, sorting_network_depth: known-results table updated: depth 15 for n = 35 and n = 36 is
   known (T. Akiba, hexagonmath.org/2612.05752v1, unrefereed). Dobbelaere's page is unchanged.
+- 2026-12-24, B, m_bipartite_ramsey (still claimed): BR_8(K_{3,3}, K_{4,4}) = 52, closing 52..57.
+  verify_k8_exact.py proves it in plain Python (1 minute, in CI, no SAT solver); two other programs agree
+  (second_search/). Not reviewed: the exchange argument in its docstring (step 1) is the step to check first.
+  Next PR: the (K_{2,2}, K_{5,5}) row for m = 10..16.
 - 2026-12-23, D, octahedron_ramsey_k222: released, no verdict signed. All 17 refutations proved again;
   the five proofs that were missing are stored, so `sat_proofs` is `ci-scheduled`. Separate checker and
   written-out derivations in `docs/review-d/`. Claim and write-up corrected (17 CNFs, Cauchy's theorem,

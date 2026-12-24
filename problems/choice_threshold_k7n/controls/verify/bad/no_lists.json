@@ -1,0 +1,11 @@
+{
+ "description": "List assignment on K_{7,n} with 4-lists and no proper colouring. small_side: the 7 lists; large_side: the n lists. Colours are integers.",
+ "list_size": 4,
+ "small_side": [],
+ "large_side": [],
+ "n": 0,
+ "minimal_hitting_set_sizes": {
+  "4": 64,
+  "5": 108
+ }
+}
