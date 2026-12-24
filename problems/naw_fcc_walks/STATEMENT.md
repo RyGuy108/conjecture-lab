@@ -48,7 +48,7 @@ forbids w_(i+1) - w_(i-1) being a nearest-neighbour vector. a(n) is the number o
 - **What is known:** a(0..15) on OEIS; Ishinabe 1990 is the longest earlier fcc series
   (14 steps); Torrie–Whittington 1977 had 12.
 - **Verdict:** open as a table extension. This problem adds a(16), counted by two
-  independently written programs; new as far as checked.
+  independently written programs; no earlier source found (searches of 2026-12-17).
 
 ## Target screen
 

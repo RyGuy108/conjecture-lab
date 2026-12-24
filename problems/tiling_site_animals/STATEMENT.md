@@ -62,8 +62,8 @@ beyond the published ones (16 and 13 terms respectively).
   group, fixed(n) = 12 free(n) minus the counts of animals with a non-trivial symmetry,
   and those symmetric counts are cheap (burnside.py, 28 s for all n). So the fixed counts
   to n = 20 and 16 were derivable from published data before this problem.
-- **Verdict:** new to A378416 and A379178, but not a new enumeration. The terms added here
-  were not in those OEIS entries; they follow from the published free counts, which
+- **Verdict:** not a new enumeration. The terms added here were not in the OEIS entries
+  A378416 and A379178; they follow from the published free counts, which
   burnside.py confirms for every n.
 
 ## Target screen

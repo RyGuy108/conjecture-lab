@@ -98,6 +98,8 @@ def main(argv: list[str] | None = None) -> int:
         f"A336742: recount n<={LIMIT} ok, OEIS terms ok, {len(new)} new terms "
         f"a({len(OEIS)})..a({len(terms) - 1}) agree across programs"
     )
+    low = ", ".join(str(t["values"][0]) for t in terms[: LIMIT + 1])
+    print(f"CLAIM: A336742: a(n) = {low} for every n from 0 to {LIMIT}")
     return 0
 
 

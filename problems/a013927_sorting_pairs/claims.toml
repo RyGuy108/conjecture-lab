@@ -1,0 +1,32 @@
+# What this problem establishes; format in README.md.
+# verify.py replays the moves, so it carries the upper bounds; a(29) = 551 and a(35) = 805 also need
+# Winkler's cited lower bound. The record holds no number to bind (only the move lists), so these are
+# existence claims. Not claimed: anything about a(24), a(26) or other n, or the search's dead ends.
+
+[[claim]]
+id = "a013927_29"
+kind = "existence"
+statement = "A013927: a solution of 551 moves for n = 29, so a(29) <= 551, and a(29) = 551 given Winkler's lower bound"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "Winkler's lower bound a(n) >= ceil(n(2n-1)/3), cited (STATEMENT.md; proved again by Strehler, arXiv:2612.11309); no script checks it"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published value for n = 29 (OEIS A013927 page and arXiv:2612.11309, opened 2026-12-17)"
+
+[[claim]]
+id = "a013927_35"
+kind = "existence"
+statement = "A013927: a solution of 805 moves for n = 35, so a(35) <= 805, and a(35) = 805 given Winkler's lower bound"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "Winkler's lower bound a(n) >= ceil(n(2n-1)/3), cited (STATEMENT.md; proved again by Strehler, arXiv:2612.11309); no script checks it"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published value for n = 35 (OEIS A013927 page and arXiv:2612.11309, opened 2026-12-17)"

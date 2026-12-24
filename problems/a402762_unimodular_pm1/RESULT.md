@@ -1,10 +1,10 @@
-# Result: A402762: ±1 polynomials with |f| >= 1 on the unit circle, new term a(31)
+# Result: A402762: ±1 polynomials with |f| >= 1 on the unit circle, term a(31)
 
 Status, claim, checks, and review live in `status.toml` at the repo root, not here.
 
 ## Outcome
 
-One new term of OEIS A402762: **a(31) = 120151336**. Two runs of the decision code (program A
+One term of OEIS A402762 with no earlier source found (searches of 2026-12-18): **a(31) = 120151336**. Two runs of the decision code (program A
 with a 240-point grid and representatives e_0 = e_1 = +1; program B with a 211-point grid and
 representatives e_0 = e_31 = +1) give the same value, with the 2 undecided polynomials of each
 run decided exactly. Both programs reproduce every published term they were run on (A: all

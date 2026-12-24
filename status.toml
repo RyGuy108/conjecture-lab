@@ -3,11 +3,10 @@
 # `conjecture-lab check` fails if the two disagree. Keys are documented in README.md.
 
 [problems.a013927_sorting_pairs]
-title = "A013927: sorting pairs in bins, new terms at Winkler's bound"
+title = "A013927: sorting pairs in bins, terms at Winkler's bound"
 status = "partial"
-claim = "a(29) = 551 and a(35) = 805 (OEIS A013927, Winkler's sorting pairs in bins): explicit solutions with exactly ceil(n(2n-1)/3) moves, Winkler's lower bound, replayed exactly by verify.py. New terms (OEIS and arXiv:2612.11309 list n <= 23, 25, 27, and 2^k + 1). a(24) and a(26), stated open in arXiv:2612.11309, remain open; no solution of the phase-A skeleton exists for even n tried."
+claim = "a(29) = 551 and a(35) = 805 (OEIS A013927, Winkler's sorting pairs in bins): explicit solutions with exactly ceil(n(2n-1)/3) moves, Winkler's lower bound, replayed exactly by verify.py. No earlier source found (searches of 2026-12-17; OEIS and arXiv:2612.11309 list n <= 23, 25, 27, and 2^k + 1). a(24) and a(26), stated open in arXiv:2612.11309, remain open; no solution of the phase-A skeleton exists for even n tried."
 verify = ["verify.py"]
-claims = "pending-new"
 
 [problems.a063880_primitive_omega]
 title = "OEIS A063880: no other primitive term with few distinct primes"
@@ -16,11 +15,10 @@ claim = "Conjecture (OEIS A063880, Eldar 2024; formal-conjectures unique_primiti
 verify = ["verify.py"]
 
 [problems.a067599_fixed_point]
-title = "A067599: a fixed point of the prime-factorization encoding"
+title = "A067599: no small fixed point of the prime-factorization encoding"
 status = "partial"
-claim = "No n >= 2 with a(n) = n (OEIS A067599, exponent 1 written; formal-conjectures OeisA67599.conjecture stays open) of the form n = m*P^e, P the largest prime of n, with m <= 10^7, for e >= 2 (any P) and for e = 1 with P of at most 400 digits; hence no fixed point for 2 <= n <= 3*10^7. Re-derived by verify.py. The plain range is not new (literature recheck 2026-12-19): GitHub DicksonWu654/conjecture-attempts (Nov 2026) reports a direct sweep to 10^8 and constrained tuples to 10^19 - 1; our m*P^e family still reaches n far beyond 10^19 for small m. Prior OEIS range: below 3*10^6 (Hasler 2013)."
+claim = "No n >= 2 with a(n) = n (OEIS A067599, exponent 1 written; formal-conjectures OeisA67599.conjecture stays open) of the form n = m*P^e, P the largest prime of n, with m <= 10^7, for e >= 2 with P < 3317044064679887385961981 (the search found no integer solution for larger P either; verify.py does not check that) and for e = 1 with P of at most 400 digits; hence no fixed point for 2 <= n <= 3*10^7. Re-derived by verify.py. The plain range is not new (literature recheck 2026-12-19): GitHub DicksonWu654/conjecture-attempts (Nov 2026) reports a direct sweep to 10^8 and constrained tuples to 10^19 - 1; our m*P^e family still reaches n far beyond 10^19 for small m. Prior OEIS range: below 3*10^6 (Hasler 2013)."
 verify = ["verify.py"]
-claims = "pending"
 
 [problems.a083753_palindrome_divisors]
 title = "OEIS A083753: smallest palindrome with exactly n divisors"
@@ -53,18 +51,16 @@ claim = "a(6) not settled. Round 10: lower bound a(6) >= 59580612918660 (round 8
 verify = ["verify.py"]
 
 [problems.a399762_mesirov_sweet]
-title = "A399762 and A398229: Mesirov-Sweet continuant counts over GF(2), new terms"
+title = "A399762 and A398229: Mesirov-Sweet continuant counts over GF(2), terms for n = 23"
 status = "partial"
-claim = "New terms for n = 23 of OEIS A399762 (min over monic degree-n g in GF(2)[x] of the number N(g) of p with all partial quotients of g/p of degree <= 2) and A398229 (sum of N(g)^2): A399762(23) = 10758 and A398229(23) = 22663994150072096 (OEIS has n = 1..22, D. Niedbala Giraudin 2026; re-read 2026-12-18). Each computed by two C programs (tail tables with carry-less multiplication and an x -> x+1 fold; plain recursion) that agree on min, sum of squares and total = 2^23 Fibonacci(24) and reproduce the published terms; verify.py checks agreement, the totals and the OEIS terms and recounts n <= 11 by the Euclidean algorithm. The Mesirov-Sweet conjecture itself is already checked beyond n = 23 (n <= 27 per OEIS; a reported preprint of the same author, not located, goes to degree 33 and may list A399762(23)). n = 24 computed by one program only (min 17790, sumsq 118668676316360320; unconfirmed, not claimed). Not submitted to OEIS."
+claim = "Terms for n = 23 of OEIS A399762 (min over monic degree-n g in GF(2)[x] of the number N(g) of p with all partial quotients of g/p of degree <= 2) and A398229 (sum of N(g)^2): A399762(23) = 10758 and A398229(23) = 22663994150072096 (OEIS has n = 1..22, D. Niedbala Giraudin 2026; re-read 2026-12-18); no earlier source found (searches of 2026-12-18). Each computed by two C programs (tail tables with carry-less multiplication and an x -> x+1 fold; plain recursion) that agree on min, sum of squares and total = 2^23 Fibonacci(24) and reproduce the published terms; verify.py checks agreement, the totals and the OEIS terms and recounts n <= 11 by the Euclidean algorithm. The Mesirov-Sweet conjecture itself is already checked beyond n = 23 (n <= 27 per OEIS; a reported preprint of the same author, not located, goes to degree 33 and may list A399762(23)). n = 24 computed by one program only (min 17790, sumsq 118668676316360320; unconfirmed, not claimed). Not submitted to OEIS."
 verify = ["verify.py"]
-claims = "pending-new"
 
 [problems.a402762_unimodular_pm1]
-title = "A402762: ±1 polynomials with |f| >= 1 on the unit circle, new term a(31)"
+title = "A402762: ±1 polynomials with |f| >= 1 on the unit circle, term a(31)"
 status = "partial"
-claim = "New term of OEIS A402762 (degree-n polynomials with coefficients +-1 and |f(z)| >= 1 on |z| = 1): a(31) = 120151336 (OEIS has a(0..30), S. Manyama 2026; re-read 2026-12-18). Computed by two runs of one decision code with different grids and orbit representatives (C, double precision for the grid filter and the interval certification, exact Sturm decision of the 2 undecided cases per run); both reproduce every published term they were run on. The count rests on floating-point decisions with fixed margins, not on a rigorous error bound (RESULT.md); 400 sampled n = 31 decisions re-decided exactly agree. verify.py checks agreement and the OEIS terms and recounts a(0..10) exactly (Sturm sequences over Fraction). Not submitted to OEIS."
+claim = "Term of OEIS A402762 (degree-n polynomials with coefficients +-1 and |f(z)| >= 1 on |z| = 1): a(31) = 120151336 (OEIS has a(0..30), S. Manyama 2026; re-read 2026-12-18); no earlier source found (searches of 2026-12-18). Computed by two runs of one decision code with different grids and orbit representatives (C, double precision for the grid filter and the interval certification, exact Sturm decision of the 2 undecided cases per run); both reproduce every published term they were run on. The count rests on floating-point decisions with fixed margins, not on a rigorous error bound (RESULT.md); 400 sampled n = 31 decisions re-decided exactly agree. verify.py checks agreement and the OEIS terms and recounts a(0..10) exactly (Sturm sequences over Fraction). Not submitted to OEIS."
 verify = ["verify.py"]
-claims = "pending-new"
 
 [problems.bb6_holdouts]
 title = "Busy beaver BB(6): deciding holdout machines"
@@ -73,7 +69,7 @@ status = "open"
 [problems.bh_ramsey_small]
 title = "Small B_h-Ramsey numbers BR_3(k) and BR_4(k)"
 status = "partial"
-claim = "BR_3(k) = 3, 7, 10, 17, 21 and BR_4(k) = 3, 5, 10, 13, 18 for k = 1..5 (BR_h(k): least n such that [1, n] has no partition into at most k B_h sets; a set is B_h if its h-multisets have distinct sums; the definition of arXiv:2111.08076). Checked in CI: for each value v, verify.py checks an explicit partition of [1, v - 1] and finds no partition of [1, v] by its own exhaustive search; the same for the control SR(k) = BR_2(k) = 3, 8, 15, 25, k <= 4 (known values, tabulated in arXiv:2309.08553 and credited there to Liang, Li, Xiu, Xu 2013, a source not read). A second route for five of these upper bounds (h = 2, 3, 4 with k = 4; h = 3, 4 with k = 5) is checked off-CI only: the CNFs of gen_cnf.py (SHA-256 in sat_runs.json, which no check reads) are unsatisfiable, with CaDiCaL 3.1.1 LRAT proofs accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md) and by cake_lpr, and DRAT proofs accepted by drat-trim (account D, 2026-12-23, Review in RESULT.md); no proof is stored. Computational evidence, no certificate, not in CI: BR_3(6) = 28 and BR_4(6) = 25 (lower bounds by partitions checked by verify.py; upper bounds by exhaustive searches: search_dfs.c and search_ordered.c for both, search.py for h = 4, and account D's docs/review-d/bh_ramsey_small_search.c for both). Lower bounds by explicit partitions checked by verify.py: BR_3(k) >= 35, 41, 46, 52 and BR_4(k) >= 29, 33, 37, 41 for k = 7..10. verify.py pins only the k <= 5 table; the k >= 6 numbers are those of result.json. No value of BR_h(k) for h >= 3 was found in arXiv, OEIS, zbMATH Open, OpenAlex, DataCite or GitHub (2026-12-22 and 2026-12-23; arXiv:2111.08076 gives asymptotics only); not shown to be a first table: MathSciNet and Google Scholar were not searched."
+claim = "BR_3(k) = 3, 7, 10, 17, 21 and BR_4(k) = 3, 5, 10, 13, 18 for k = 1..5 (BR_h(k): least n such that [1, n] has no partition into at most k B_h sets; a set is B_h if its h-multisets have distinct sums; the definition of arXiv:2111.08076). Checked in CI: for each value v, verify.py checks an explicit partition of [1, v - 1] and finds no partition of [1, v] by its own exhaustive search; the same for the control SR(k) = BR_2(k) = 3, 8, 15, 25, k <= 4 (known values, tabulated in arXiv:2309.08553 and credited there to Liang, Li, Xiu, Xu 2013, a source not read). A second route for five of these upper bounds (h = 2, 3, 4 with k = 4; h = 3, 4 with k = 5) is checked off-CI in one step, that the CNFs of gen_cnf.py say what is claimed: no CI script rebuilds them (SHA-256 in sat_runs.json, which verify.py does not read). They are unsatisfiable, with CaDiCaL 3.1.1 LRAT proofs accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md) and by cake_lpr, and DRAT proofs accepted by drat-trim (account D, 2026-12-23, Review in RESULT.md). These five LRAT proofs are now stored (proofs/manifest.json) and cake_lpr checks them in CI, two on every pull request and three weekly. Computational evidence, no certificate, not in CI: BR_3(6) = 28 and BR_4(6) = 25 (lower bounds by partitions checked by verify.py; upper bounds by exhaustive searches: search_dfs.c and search_ordered.c for both, search.py for h = 4, and account D's docs/review-d/bh_ramsey_small_search.c for both). Lower bounds by explicit partitions checked by verify.py: BR_3(k) >= 35, 41, 46, 52 and BR_4(k) >= 29, 33, 37, 41 for k = 7..10. verify.py pins only the k <= 5 table; the k >= 6 numbers are those of result.json. No value of BR_h(k) for h >= 3 was found in arXiv, OEIS, zbMATH Open, OpenAlex, DataCite or GitHub (2026-12-22 and 2026-12-23; arXiv:2111.08076 gives asymptotics only); not shown to be a first table: MathSciNet and Google Scholar were not searched."
 verify = ["verify.py"]
 sat_proofs = "off-ci"
 claims = "pending"
@@ -103,14 +99,12 @@ title = "Choice number of K_{8,n}: the 6-choosability threshold t_2(6)"
 status = "partial"
 claim = "Reproduction, not new: t_2(6) = 21038 was published first by T. Correia, 'The third choice-number threshold and DP-coloring of complete bipartite graphs', Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026; v2.0 doi:10.5281/zenodo.25260769), which proves Conjecture 8.1 of arXiv:2612.00371 for every l >= 6 and (its Theorem B, read 2026-12-22) shows that exactly three left families attain the threshold for every l >= 6, the same three as here (unrefereed, AI-assisted; its proof not checked here). Our independent check: K_{8,21038} is not 6-choosable (canonical family, every colouring of the small side checked), and every family of eight 6-lists has cov >= 21038 by the paper's Thms 2.2, 4.2, 7.3, 7.6 plus full type C/T/S sweeps and integer certificates; exactly three families attain it up to isomorphism (all three assignments checked). Reviewed step by step by account D on 2026-12-22 and found to hold; stays partial because there is no frozen statement"
 verify = ["verify.py"]
-claims = "pending"
 
 [problems.choice_threshold_k9n]
 title = "Choice number of K_{9,n}: the 7-choosability threshold t_2(7)"
 status = "partial"
 claim = "Reproduction, not new: t_2(7) = 363671 was published first by T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026; v2.0 doi:10.5281/zenodo.25260769), which proves Conjecture 8.1 of arXiv:2612.00371 for every l >= 6 (literature recheck 2026-12-19; unrefereed, not checked here). Our independent check: K_{9,363671} is not 7-choosable (canonical family with an explicit completion, every minimal hitting set checked), and every family of nine 7-lists has cov >= 363671 by the paper's Thms 2.2, 4.2, 7.3, 7.6 plus full type C/T/S sweeps and integer certificates; exactly three families attain it up to isomorphism (F_0, (0,1,0),(1,1,0)^6 and (0,0,0),(1,1,0)^6; all three 363671-list assignments checked), so the extremal family is not unique at l = 7. The three families are those of Correia's Theorem B (read 2026-12-22), so the classification is a reproduction too. Second methods: a block DP for every type C weight (no eq. (18)) and a brute-force check of all 7^9 small-side colourings for each extremal assignment (independent/allcolourings.c, local run). Reviewed step by step by account D on 2026-12-22 and found to hold; stays partial because there is no frozen statement"
 verify = ["verify.py", "verify_types.py", "verify_dp.py", "verify_extremal.py"]
-claims = "pending"
 
 [problems.chromatic_gallai_ramsey_cliques]
 title = "Chromatic Gallai-Ramsey numbers for cliques (Budden-Poudel)"
@@ -152,11 +146,10 @@ claim = "Reproduction, not new: C6-free graphs with 98, 101, 105, 108 edges on 3
 verify = ["verify.py"]
 
 [problems.fermat_digit_sum_prime]
-title = "Prime digit sums of Fermat numbers beyond n = 11 (OEIS A108301)"
+title = "No prime digit sum of a Fermat number for n = 12 to 35 (OEIS A108301)"
 status = "partial"
-claim = "Reproduction, not new (literature recheck 2026-12-19): the terms a(28..35) were published first in 'Nine Further Terms of OEIS A108301 and Their Compositeness' (anonymous, Pilcraft), Zenodo doi:10.5281/zenodo.24083898 (10 Nov 2026), with a(28..33) cross-checked and a(34..36) provisional; our values agree with it for every n = 28..35, so our two-method a(34), a(35) are an independent confirmation of its provisional terms. No prime a(n) for 12 <= n <= 35, a(n) = decimal digit sum of 2^(2^n)+1 (formal-conjectures OeisA108301.conjecture). n <= 30 checked by verify.py (CPython str) against search.py (GMP); a(31), a(32) by search.py, one manual verify.py run (646 s) and both chunked.py methods (terms_31_32.json); a(33), a(34), a(35) each by two chunked.py methods (different splits, GMP vs CPython leaf conversion) that agree and pass exact invariants (position-class digit sums against F_n mod 10^12-1, last 40 digits, digit count) (terms_33.json, terms_34.json, terms_35.json). conjecture-lab check runs verify.py on n <= 30 only."
+claim = "Reproduction, not new (literature recheck 2026-12-19): the terms a(28..35) were published first in 'Nine Further Terms of OEIS A108301 and Their Compositeness' (anonymous, Pilcraft), Zenodo doi:10.5281/zenodo.24083898 (10 Nov 2026), with a(28..33) cross-checked and a(34..36) provisional; our values agree with it for every n = 28..35, so our two-method a(34), a(35) are a separate recomputation of its provisional terms. No prime a(n) for 12 <= n <= 35, a(n) = decimal digit sum of 2^(2^n)+1 (formal-conjectures OeisA108301.conjecture). n <= 30: verify.py (CPython str) recomputes the values recorded by search.py (GMP); a(31), a(32) by search.py, one manual verify.py run (646 s) and both chunked.py methods (terms_31_32.json); a(33), a(34), a(35) each by two chunked.py methods (different splits, GMP vs CPython leaf conversion) that agree and pass exact invariants (position-class digit sums against F_n mod 10^12-1, last 40 digits, digit count) (terms_33.json, terms_34.json, terms_35.json). conjecture-lab check runs verify.py on n <= 30 only."
 verify = ["verify.py"]
-claims = "pending"
 
 [problems.fractran_bbf24]
 title = "Fractran busy beaver BBf(24): deciding holdouts"
@@ -199,16 +192,14 @@ verify = ["verify.py"]
 [problems.half_manhattan_polygons]
 title = "Self-avoiding polygons on the half-Manhattan lattice (OEIS A336742)"
 status = "partial"
-claim = "Fourteen new terms of OEIS A336742 (self-avoiding cycles of length 2n on the half-Manhattan lattice, E-W streets alternately one-way, N-S two-way): a(23..36) = 51894886362, 205420633520, 816624163018, 3259225963170, 13055466213540, 52473638492982, 211571974053146, 855561120573610, 3469258526739618, 14103914152082999, 57476669428988291, 234763278378049541, 960944812779609853, 3941343653030845464 (OEIS has a(0..22), S. A. Irvine 2020, by direct search; re-read 2026-12-21). Counted by two independently written finite-lattice transfer-matrix programs (parenthesis states with touch flags and a row-parity form of the rule; directed form with arc labels and inclusion-exclusion over strip heights) that agree and reproduce every published term and, with the rule off, the square-lattice polygon counts A002931; a separate checker session's own transfer matrix gives the same a(23..35). verify.py checks agreement and the OEIS terms and recounts a(0..13) by direct search on the directed lattice. No longer series found in the literature; new as far as checked. a(37), a(38) from one program only, not claimed. Not submitted to OEIS."
+claim = "Fourteen terms of OEIS A336742 (self-avoiding cycles of length 2n on the half-Manhattan lattice, E-W streets alternately one-way, N-S two-way): a(23..36) = 51894886362, 205420633520, 816624163018, 3259225963170, 13055466213540, 52473638492982, 211571974053146, 855561120573610, 3469258526739618, 14103914152082999, 57476669428988291, 234763278378049541, 960944812779609853, 3941343653030845464 (OEIS has a(0..22), S. A. Irvine 2020, by direct search; re-read 2026-12-21). Counted by two independently written finite-lattice transfer-matrix programs (parenthesis states with touch flags and a row-parity form of the rule; directed form with arc labels and inclusion-exclusion over strip heights) that agree and reproduce every published term and, with the rule off, the square-lattice polygon counts A002931; a separate checker session's own transfer matrix gives the same a(23..35). verify.py checks agreement and the OEIS terms and recounts a(0..13) by direct search on the directed lattice. No longer series and no earlier source found (searches of 2026-12-21). a(37), a(38) from one program only, not claimed. Not submitted to OEIS."
 verify = ["verify.py"]
-claims = "pending-new"
 
 [problems.halving_lines_lower]
 title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
 status = "partial"
 claim = "h(34) >= 81 and h(36) >= 87: explicit sets of 34 and 36 integer points with no three collinear and 81 and 87 halving lines, checked by verify.py (all triples, direct side counts, plain ints). Superseded, per the review of 2026-12-22: deleting four and two points from R. Chappell's public 38-point crossing-number set (github.com/rhyschappell/rcn-records, records/n038.asc, 4 Aug 2026, 98 halving lines) leaves sets with 82 and 90 halving lines, so h(34) >= 82 and h(36) >= 90 (docs/review-d/halving_lines_h34_82.json and halving_lines_h36_90.json, accepted by verify.py and by a separate count). Earlier values found: 79 and 84 (Bereg-Haghpanah, CALDAM 2020, point-set column) and 80 and 84 in public crossing-number sets, which seeded the search. Upper bounds as listed by Bereg-Haghpanah (pseudoline bounds): h(34) <= 86, h(36) <= 94. Reviewed on 2026-12-22 by account D (RESULT.md)."
 verify = ["verify.py"]
-claims = "pending"
 
 [problems.hankel_square_cube_det]
 title = "Nonzero determinants of square-sum and cube-sum 0/1 Hankel matrices (A228624), finite check"
@@ -282,16 +273,14 @@ sat_proofs = "off-ci"
 [problems.naw_bcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"
 status = "partial"
-claim = "New terms of OEIS A336906 (n-step self-avoiding walks on the bcc lattice with no non-contiguous adjacencies): a(17) = 5514055728440, a(18) = 29605912267400 (OEIS has a(0..16), S. A. Irvine 2020; re-read 2026-12-17). Each counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; a different lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..8) by a third method (pure Python). Earlier bcc series: Torrie-Whittington, J. Phys. A 10 (1977) 1345, to 13 terms; no longer series found (recheck 2026-12-17). Not submitted to OEIS."
+claim = "Terms of OEIS A336906 (n-step self-avoiding walks on the bcc lattice with no non-contiguous adjacencies): a(17) = 5514055728440, a(18) = 29605912267400 (OEIS has a(0..16), S. A. Irvine 2020; re-read 2026-12-17). Each counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; a different lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..8) by a third method (pure Python). Earlier bcc series: Torrie-Whittington, J. Phys. A 10 (1977) 1345, to 13 terms; no longer series and no earlier source of these terms found (searches of 2026-12-17). Not submitted to OEIS."
 verify = ["verify.py"]
-claims = "pending-new"
 
 [problems.naw_fcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the fcc lattice (OEIS A336907)"
 status = "partial"
-claim = "New term of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non-contiguous adjacencies): a(16) = 24724822825740 (OEIS has a(0..15), S. A. Irvine 2020; re-read 2026-12-17). Counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; the primitive lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..7) by a third method (pure Python). Earlier fcc series: Ishinabe, Phys. Rev. A 41 (1990) 2919, Table I, to 14 steps (read 2026-12-17; 12 times its values equals a(1) and a(3..14) here; its N = 2 entry counts all 132 two-step SAWs), and Torrie-Whittington, J. Phys. A 10 (1977) 1345, to 12; a(16) new as far as checked. Not submitted to OEIS."
+claim = "Term of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non-contiguous adjacencies): a(16) = 24724822825740 (OEIS has a(0..15), S. A. Irvine 2020; re-read 2026-12-17). Counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; the primitive lattice basis with direct neighbour scans) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(0..7) by a third method (pure Python). Earlier fcc series: Ishinabe, Phys. Rev. A 41 (1990) 2919, Table I, to 14 steps (read 2026-12-17; 12 times its values equals a(1) and a(3..14) here; its N = 2 entry counts all 132 two-step SAWs), and Torrie-Whittington, J. Phys. A 10 (1977) 1345, to 12; no earlier source of a(16) found (searches of 2026-12-17). Not submitted to OEIS."
 verify = ["verify.py"]
-claims = "pending-new"
 
 [problems.octahedron_ramsey_k222]
 title = "Two-colour Ramsey number of the octahedron K_{2,2,2}"
@@ -360,7 +349,6 @@ title = "q-ary covering codes K_q(n,R) for 6 <= q <= 21"
 status = "partial"
 claim = "Reproduction, no record: explicit linear codes over Z_7 (checked by verify.py over every word of Z_7^n) give K_7(7,3) <= 343 and K_7(8,5) <= 49, equal to the best known upper bounds (Keri 2011, unchanged in arXiv:2608.19872 and in the Mapika/coldcase table at 56a8cce). One-core local search found no 342-word code for K_7(7,3) (best 29 words uncovered) and no 48-word code for K_7(8,5) (best 156), and from random starts did not reach a 1300-word cover for K_6(7,2) (incumbent 1296); no upper bound improved."
 verify = ["verify.py"]
-claims = "pending"
 
 [problems.quadratic_vdw_four_colour]
 title = "Four-colour quadratic polynomial van der Waerden numbers W(x^2 + jx; 4)"
@@ -372,7 +360,7 @@ claims = "pending-new"
 [problems.rado_three_colour_ax_ay_bz]
 title = "Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29"
 status = "partial"
-claim = "R3(15, b) >= 15^3 b for b = 26, 28, 29 by explicit colourings checked by verify.py; R3(15, b) <= 15^3 b for the same b as computational evidence (subset SAT, CaDiCaL 1.9.5, LRAT proofs checked only by the folder's own check_lrat.py). So R3(15, 26) = 87750, R3(15, 28) = 94500, R3(15, 29) = 97875 as Conjecture 1.2 of arXiv:2505.12085 predicts; these b are outside the paper's Table 2 (b <= 25). CI checks only that each refuted CNF matches its recorded hash; the proofs are checked off-CI and are not stored. Re-checked off-CI on 2026-12-22 by account D: all 36 recorded refutations, including b = 26, 28, 29, regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
+claim = "R3(15, b) >= 15^3 b for b = 26, 28, 29 by explicit colourings checked by verify.py; R3(15, b) <= 15^3 b for the same b as computational evidence (subset SAT, CaDiCaL 1.9.5, LRAT proofs checked only by the folder's own check_lrat.py). So R3(15, 26) = 87750, R3(15, 28) = 94500, R3(15, 29) = 97875 as Conjecture 1.2 of arXiv:2505.12085 predicts; these b are outside the paper's Table 2 (b <= 25). verify.py checks only that each refuted CNF is a sub-instance with the recorded hash. LRAT proofs of all 36 recorded refutations, made anew with CaDiCaL 3.1.1, are stored (proofs/manifest.json); cake_lpr checks one of them in CI on every pull request and the others weekly. Re-checked off-CI on 2026-12-22 by account D: all 36 recorded refutations, including b = 26, 28, 29, regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
 verify = ["verify.py"]
 sat_proofs = "off-ci"
 claims = "pending"
@@ -380,7 +368,7 @@ claims = "pending"
 [problems.rado_three_colour_b11]
 title = "Three-colour Rado number of ax + 11y = 11z"
 status = "partial"
-claim = "R3(a) = a^3 + a^2 + 23a + 1 for 17 <= a <= 32, a != 22: upper bound by SAT (CaDiCaL 1.7.3, LRAT proofs verified by drat-trim lrat-check), lower bound by Theorem 1.3 of arXiv:2505.12085. For 34 <= a <= 52, a != 44, computational evidence for the same value: the instance restricted to S = {1} u {x <= N(a): x = 1 mod a or 11 | x} (4,853 integers at a = 34, 15,664 at a = 52) is UNSAT by CaDiCaL 1.9.5, with LRAT proofs checked only by two checkers written in this repo (check_lrat.py and lrat_check.c; drat-trim not run); verify_subset.py checks each CNF is a sub-instance. a = 22, 33, 44 are outside the hypotheses. Open for every a >= 53. An unreviewed preprint (doi:10.5281/zenodo.25131076, December 2026) claims a proof of the formula for all a; not checked here. CI checks only that each refuted CNF matches its recorded hash; the proofs are checked off-CI and are not stored. Re-checked off-CI on 2026-12-22 by account D: all 48 refutations (full instances a = 17..32, subset instances a = 17..52) regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
+claim = "R3(a) = a^3 + a^2 + 23a + 1 for 17 <= a <= 32, a != 22: upper bound by SAT (CaDiCaL 1.7.3, LRAT proofs verified by drat-trim lrat-check), lower bound by Theorem 1.3 of arXiv:2505.12085. For 34 <= a <= 52, a != 44, computational evidence for the same value: the instance restricted to S = {1} u {x <= N(a): x = 1 mod a or 11 | x} (4,853 integers at a = 34, 15,664 at a = 52) is UNSAT by CaDiCaL 1.9.5, with LRAT proofs checked only by two checkers written in this repo (check_lrat.py and lrat_check.c; drat-trim not run); verify_subset.py checks each CNF is a sub-instance. a = 22, 33, 44 are outside the hypotheses. Open for every a >= 53. An unreviewed preprint (doi:10.5281/zenodo.25131076, December 2026) claims a proof of the formula for all a; not checked here. The verify scripts check only that each refuted CNF matches its recorded hash. LRAT proofs made anew with CaDiCaL 3.1.1 are stored (proofs/manifest.json) for 40 of the 48 refutations: all 33 subset instances (a = 17..52) and the full instances a = 17..24; cake_lpr checks eight of them in CI on every pull request and the others weekly. The full instances a = 25..32 have no stored proof. Re-checked off-CI on 2026-12-22 by account D: all 48 refutations (full instances a = 17..32, subset instances a = 17..52) regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
 verify = ["verify.py", "verify_subset.py"]
 sat_proofs = "off-ci"
 lean_module = "ConjectureLab.Problems.RadoThreeColourB11"
@@ -443,7 +431,6 @@ title = "Spencer discrepancy constant (Tao C_10c): lower bound from small matric
 status = "partial"
 claim = "Reproduction, not new: C_10c >= 5/sqrt(8) from the 8 x 8 Hamming-code matrix over {-1,0,1} of Huang et al. (arXiv:2610.24944, page 10c of Tao's list), re-checked exactly over all 2^7 sign classes by verify.py. No matrix beating 5/sqrt(8) found by 300 s tabu searches at n = 13 (entries in (1/2)Z, (1/4)Z), 14, 15 (ternary and (1/2)Z), 18, 19, 20 (ternary); see RESULT.md."
 verify = ["verify.py"]
-claims = "pending"
 
 [problems.sumfree_partition_cyclic]
 title = "Largest subsets of Z/nZ that split into two or three sum-free sets (OEIS A396815, A396816)"
@@ -517,9 +504,8 @@ verify = ["verify.py", "verify_selfdual_4.py", "verify_selfdual_5.py", "verify_s
 [problems.tiling_site_animals]
 title = "Site animals on the rhombille and kisrhombille node graphs (OEIS A378416, A379178)"
 status = "partial"
-claim = "New to OEIS A378416/A379178, but derivable from published data, not a new enumeration (literature recheck 2026-12-17): OEIS A343398 (rhombille, to n = 20, Bert Dobbelaere 2025) and A344213 (kisrhombille, to n = 16, Dobbelaere 2025) count the same node sets up to rotation and reflection, and burnside.py converts the fixed counts below into those free counts exactly for every n (Burnside over p6m, symmetric animals counted separately). Terms of A378416 (fixed site animals on the rhombille/dice node graph): a(17..20) = 6088153317, 25925200860, 110715903838, 474051035790; and of A379178 (kisrhombille node graph): a(14..16) = 40482709263, 263515632497, 1722320092124 (OEIS has 16 and 13 terms, J. Peters 2024; re-read 2026-12-17). Each new term counted by two independently written C programs (Redelmeier on a periodic incidence table; geometric enumeration rooted at the maximum node) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(1..9) and a(1..7) by a third method (pure Python); the Burnside match with Dobbelaere's independent free counts is a further check. Not submitted to OEIS."
+claim = "Not listed in OEIS A378416/A379178 (re-read 2026-12-17), but derivable from published data, so not a new enumeration: OEIS A343398 (rhombille, to n = 20, Bert Dobbelaere 2025) and A344213 (kisrhombille, to n = 16, Dobbelaere 2025) count the same node sets up to rotation and reflection, and burnside.py converts the fixed counts below into those free counts exactly for every n (Burnside over p6m, symmetric animals counted separately). Terms of A378416 (fixed site animals on the rhombille/dice node graph): a(17..20) = 6088153317, 25925200860, 110715903838, 474051035790; and of A379178 (kisrhombille node graph): a(14..16) = 40482709263, 263515632497, 1722320092124 (OEIS has 16 and 13 terms, J. Peters 2024; re-read 2026-12-17). Each of these terms counted by two independently written C programs (Redelmeier on a periodic incidence table; geometric enumeration rooted at the maximum node) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(1..9) and a(1..7) by a third method (pure Python); the Burnside match with Dobbelaere's independent free counts is a further check. Not submitted to OEIS."
 verify = ["verify.py"]
-claims = "pending-new"
 
 [problems.total_collapse_primes]
 title = "Total-collapse primes: complete lists beyond 10^6"

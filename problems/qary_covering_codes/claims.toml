@@ -1,0 +1,33 @@
+# What this problem establishes; format in README.md. Both bounds are reproductions of Keri's table.
+# Not claimed: that the codes are linear (test_problem.py compares them with search.py; verify.py does
+# not check it), and the failed local searches below the bounds (no script repeats them, no logs kept).
+
+[[claim]]
+id = "k7_7_3"
+kind = "upper"
+quantity = "K_q(n,R)"
+parameters = { q = 7, n = 7, R = 3 }
+value = "343"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/codes/0/M", q = "/codes/0/q", n = "/codes/0/n", R = "/codes/0/R" }
+novelty = "none"
+previous_best = "<= 343"
+previous_best_source = "Keri's 2011 table (not opened), as parsed in github.com/Mapika/coldcase at 56a8cce and unchanged in arXiv:2608.19872 (STATEMENT.md; opened 2026-12-14)"
+
+[[claim]]
+id = "k7_8_5"
+kind = "upper"
+quantity = "K_q(n,R)"
+parameters = { q = 7, n = 8, R = 5 }
+value = "49"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/codes/1/M", q = "/codes/1/q", n = "/codes/1/n", R = "/codes/1/R" }
+novelty = "none"
+previous_best = "<= 49"
+previous_best_source = "Keri's 2011 table (not opened), as parsed in github.com/Mapika/coldcase at 56a8cce and unchanged in arXiv:2608.19872 (STATEMENT.md; opened 2026-12-14)"

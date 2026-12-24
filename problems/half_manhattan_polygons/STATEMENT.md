@@ -65,7 +65,8 @@ program here reproduces a(0..22).
 - **What is known:** a(0..22) on OEIS, from Irvine's direct search (2020). No longer series
   found.
 - **Verdict:** open as a table extension. This problem adds terms beyond a(22), each
-  counted by two independently written transfer-matrix programs; new as far as checked.
+  counted by two independently written transfer-matrix programs; no earlier source found
+  (searches of 2026-12-21).
 
 ## Target screen
 

@@ -45,7 +45,7 @@ misformalization found.
   - formal-conjectures `FormalConjectures/OEIS/108301.lean` (clone `fcc65ae9`, read locally).
   - Kuberwastaken/c5-k4, `results/expansion/oeis3_20260826/a108301.md` and `a108301_run1.log` (raw GitHub, unreviewed repo): reports no prime a(n) for 11 < n <= 25 (two digit-sum methods); its run log stops with a str-conversion limit error.
 - **What is known:** a(n) for n <= 27 (OEIS b-file); among them the primes are exactly n = 0, 1, 5, 6, 7, 11 (OEIS comment; the c5-k4 audit checks to n = 25; the n <= 27 values are re-checked here). Heuristic: a(n) ~ 4.5 · 0.30103 · 2^n, a(n) ≡ F_n ≡ 2 (mod 3), so a prime is expected now and then but nothing forces one.
-- **Verdict:** open (re-checked twice on 2026-12-13). No published value of a(n) for n >= 28 was found. Computing a(n) for n = 28, 29, ... is new data; a prime value would settle the formal-conjectures statement.
+- **Verdict:** open (re-checked twice on 2026-12-13). No published value of a(n) for n >= 28 was found. (The recheck of 2026-12-19 below found a(28..35) published.) A prime value would settle the formal-conjectures statement.
 
 ### Literature recheck 2026-12-19
 

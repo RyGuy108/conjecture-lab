@@ -10,7 +10,7 @@ h(34) >= 79 and h(36) >= 84 (point-set column of Bereg–Haghpanah's table, CALD
 80 and 84 halving lines in the public 2026 crossing-number sets (see STATEMENT.md), the
 drawings that Patel (Zenodo, Dec 2026) proves crossing-optimal; a second independent check
 (2026-12-17) also found 80 and 84 as the best earlier sets and recounted 81 and 87 for the
-sets here. New lower bounds, pending review. For comparison, Bereg–Haghpanah's pseudoline bounds are
+sets here. Larger values, 82 and 90, are now known (Review of 2026-12-22 below). For comparison, Bereg–Haghpanah's pseudoline bounds are
 81 <= h~(34) <= 86 and 88 <= h~(36) <= 94, so h(34) <= 86 and h(36) <= 94.
 
 ## How it was checked

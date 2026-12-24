@@ -86,6 +86,8 @@ def main(argv: list[str] | None = None) -> int:
         err = check_witness(w)
         if err:
             return fail(err)
+    for w in ws:
+        print(f"CLAIM: h({w['n']}) >= {w['halving_lines']}")
     return 0
 
 

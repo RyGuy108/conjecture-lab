@@ -63,8 +63,8 @@ and k halving lines shows h(n) >= k. No Lean challenge.
   - Best values found for n = 28..100 (published or counted from public sets) are in
     `bar.txt`; the only claim found above it is h(32) >= 77 (Zenodo 25168218, unverified).
 - **Verdict:** open. For n = 34 and n = 36 no point set with more than 80 and 84 halving lines
-  was found (rechecked 2026-12-17, including Patel 2026). This problem adds explicit integer point sets: new lower bounds where they beat
-  the values above, pending review.
+  was found (rechecked 2026-12-17, including Patel 2026). This problem adds explicit integer point sets with 81 and 87 halving lines. Larger
+  values, 82 and 90, are now known (RESULT.md, Review of 2026-12-22).
 
 ## Target screen
 

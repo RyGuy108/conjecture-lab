@@ -1,4 +1,4 @@
-# Result: A067599: a fixed point of the prime-factorization encoding
+# Result: A067599: no small fixed point of the prime-factorization encoding
 
 Status, claim, checks, and review live in `status.toml` at the repo root, not here.
 
@@ -9,12 +9,13 @@ supersede the novelty statements below.
 
 No fixed point found. With n = m·P^e (P the largest prime of n, e its exponent, m = n/P^e):
 
-- there is no n >= 2 with a(n) = n and m <= 10^7, when e >= 2 (any P), or when e = 1 and P has at
-  most 400 digits;
+- there is no n >= 2 with a(n) = n and m <= 10^7, when e >= 2, or when e = 1 and P has at
+  most 400 digits (for e >= 2, verify.py covers P < 3317044064679887385961981, where it can prove primality; that larger P
+  give no integer solution either rests on search.py);
 - in particular (every n <= 3·10^7 has m <= 10^7) there is **no fixed point with 2 <= n <= 3·10^7**,
   ten times Hasler's bound 3·10^6 (OEIS A067599, 2013).
 
-This is new data (no search beyond 3·10^6 was found, see STATEMENT.md), not a resolution:
+The plain range is not new (STATEMENT.md, recheck 2026-12-19), and this is not a resolution:
 `OeisA67599.conjecture` stays open. Record: `result.json`.
 
 Shape of the e = 1 case. P·(m - 10) = a(m)·10^(L+1) + 1 with L = len(P) forces

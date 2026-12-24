@@ -114,6 +114,8 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"A336907: recount n<={LIMIT} ok, OEIS terms ok, new terms {new} agree across programs"
     )
+    low = ", ".join(str(t["values"][0]) for t in terms[: LIMIT + 1])
+    print(f"CLAIM: A336907: a(n) = {low} for every n from 0 to {LIMIT}")
     return 0
 
 

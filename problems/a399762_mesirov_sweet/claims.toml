@@ -1,0 +1,33 @@
+# What this problem establishes; format in README.md.
+# No script recomputes n = 23, so both values are off-ci. Not claimed: the single-program n = 24 values,
+# anything about the Mesirov-Sweet conjecture, or the recount of published terms (n <= 11) in verify.py.
+
+[[claim]]
+id = "a399762_23"
+kind = "exact"
+quantity = "A399762(n)"
+parameters = { n = 23 }
+value = "10758"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/terms/22/values/0/min", n = "/terms/22/n" }
+rests_on = "runs of program_a_tails.c (data/helper_res_ms3_n21_23.txt) and program_b_plain.c (data/helper_orig_n23.txt), 2026-12-18; verify.py checks only that the two recorded values agree and that the total is 2^n Fibonacci(n+1)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS lists n = 1..22 only (opened 2026-12-18); a reported preprint through degree 33 was not located and may tabulate A399762(23)"
+
+[[claim]]
+id = "a398229_23"
+kind = "exact"
+quantity = "A398229(n)"
+parameters = { n = 23 }
+value = "22663994150072096"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/terms/22/values/0/sumsq", n = "/terms/22/n" }
+rests_on = "runs of program_a_tails.c (data/helper_res_ms3_n21_23.txt) and program_b_plain.c (data/helper_orig_n23.txt), 2026-12-18; verify.py checks only that the two recorded values agree and that the total is 2^n Fibonacci(n+1)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS lists n = 1..22 only (opened 2026-12-18); a reported preprint through degree 33 was not located and may tabulate A399762(23)"
