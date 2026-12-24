@@ -117,7 +117,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | cyclic_ramsey_nested_matching | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
-| four_colour_torus_decay | open | B | fm/b-mathphys-r7 | 2026-12-24 |
+| four_colour_torus_decay | open | B | fm/b-fourcolour | 2026-12-24 |
 | fractran_bbf24 | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | free | | |
@@ -135,58 +135,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | icosahedron_spin_jump | partial | B | fm/b-icosahedron | 2026-12-24 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| m_bipartite_ramsey | partial | free | | |
-| magnetic_vortex_degeneracy | open | free | | |
-| matmul_small_formats | open | free | | |
-| mixed_oa_strength3 | partial | free | | |
-| naw_bcc_walks | partial | free | | |
-| naw_fcc_walks | partial | free | | |
-| octahedron_ramsey_k222 | partial | free | | |
-| one_plus_n_vortex_equilibria | partial | free | | |
-| ordered_ramsey_alt_paths | partial | free | | |
-| ordered_ramsey_five_vertex | partial | free | | |
-| ordered_ramsey_k4_minus_edge | partial | free | | |
-| percolation_threshold_bounds | partial | free | | |
-| petersen_ramsey_lower | open | free | | |
-| planar_hypohamiltonian_35 | partial | free | | |
-| planar_non4choosable_small | partial | free | | |
-| q8_c4_free_extremal | withdrawn | free | | |
-| qary_covering_codes | partial | free | | |
-| quadratic_vdw_four_colour | partial | free | | |
-| rado_three_colour_ax_ay_bz | partial | free | | |
-| rado_three_colour_b11 | partial | free | | |
-| ramsey_c4c4k4k4 | partial | free | | |
-| regular_induced_six_lower | partial | free | | |
-| ring_loading_beta | partial | free | | |
-| schur_number_two | proved | free | | |
-| small_arithmetic_circuits | partial | free | | |
-| small_folkman_numbers | partial | free | | |
-| sorting_network_depth | open | free | | |
-| spencer_discrepancy_lower | partial | free | | |
-| sumfree_partition_cyclic | partial | free | | |
-| sun_2ab_prime_cycles | partial | free | | |
-| sun_primitive_root_cycles | partial | free | | |
-| symmetric_spherical_designs | partial | free | | |
-| tetrahedral_spherical_designs | partial | free | | |
-| tetrahedral_spherical_designs_46_50 | partial | free | | |
-| tetrahedral_spherical_designs_52_54 | partial | free | | |
-| tetrahedral_spherical_designs_62_64 | partial | free | | |
-| tetrahedral_spherical_designs_66 | partial | free | | |
-| tetrahedral_spherical_designs_high | partial | free | | |
-| three_body_orbit_proofs | partial | free | | |
-| tiling_site_animals | partial | free | | |
-| total_collapse_primes | partial | free | | |
-| turan_3graphs_flag | open | free | | |
-| turan_four_uniform_small | partial | free | | |
-| udg_five_chromatic_disks | partial | free | | |
-| van_der_waerden_lower | partial | free | | |
-| weak_schur_lower | partial | free | | |
-<<<<<<< HEAD
-| m_bipartite_ramsey | partial | free | | |
-| magnetic_vortex_degeneracy | open | B | fm/b-mathphys-r7 | 2026-12-24 |
-=======
 | m_bipartite_ramsey | partial | B | fm/b-bipartite-gaps | 2026-12-24 |
->>>>>>> origin/main
+| magnetic_vortex_degeneracy | open | B | fm/b-magvortex | 2026-12-24 |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | free | | |
