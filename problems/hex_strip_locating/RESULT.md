@@ -45,7 +45,7 @@ within the budget, so a complete search ends quickly. When it ends, the bound fo
 - `uv run python -m problems.hex_strip_locating.search --upto 200`: the sets of Theorem B tested by the definition for all k <= 200 not divisible by 3 (40 s).
 - Off CI, single core, g++ with -O2 (exact versions below): `g++ -O2 -o lower_a lower_a.cpp && ./lower_a 23 25` and `g++ -O2 -o lower_b lower_b.cpp && ./lower_b 23 25`; arguments k and s. A run that ends prints CERTIFIED. Both ended for all 7 <= k <= 23 not divisible by 3
   (`data/lower_runs.json`), with the same least value for each k. That value is minus the largest shortfall 2j - s * (defects in j columns) over the stretches searched. The programs book some defects one or two columns apart, so it need not agree, but it does for every k; this is a cross-check, not a proof.
-  Longest runs: lower_a 112 s and about 1 GB for k = 22; lower_b 11 s for k = 22, 270 s for k = 28.
+  Longest runs: lower_a 112 s and about 1 GB for k = 22; lower_b 11 s for k = 22, 270 s for k = 28, 25 min for k = 31.
   With s one smaller, that is a bound slightly above the optimum (k = 4, 5 in lower_a; k = 7 in lower_b), the programs report NOT CERTIFIED, as they should. For some k this refusal takes very long, because the search grows without end; lower_b with k = 8, s = 9 was stopped after 60 s.
 - lower_a.cpp uses the same states as verify.py (both by the same author, in different languages). lower_b.cpp uses other states and another first list; it was written after lower_a.cpp by the same author. Two scouts of the same account had programs of their own, seen only as descriptions before these were written, that reported the same lower bounds for k <= 13 (one of them k = 14 too).
 
