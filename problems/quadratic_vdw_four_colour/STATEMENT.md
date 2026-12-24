@@ -73,6 +73,25 @@ not in Table 1 of the source.
       problem); nothing new on these numbers.
     - WebFetch arxiv.org/abs/2611.14913: v1 only (12 Nov 2026), but the tool served a stored
       copy dated 2026-11-21, so a version after that date would not have shown.
+  - Refresh (2026-12-24, searches by a helper that was not shown this folder, then compared with
+    it; the hit below was opened again by the writer of this entry):
+    - GitHub repository search (11 queries) and code search (about 25 queries: names, ids,
+      phrases). **Hit:** charlieoneill11/maths-releases, folder quadratic-differences, which has
+      all six values W(x^2 + jx; 4), j = 2, 3, 4, 5, 6, 8 (see Sources). Also
+      google-deepmind/formal-conjectures (states C_4 as open), ysmouhib repositories and
+      zaprice/polyvdw: none of the values recorded here.
+    - arXiv:2611.14913: v1 only, no ancillary files. alphaXiv: 4 searches, 30 hits looked at;
+      nothing on these values. The math.CO listings were not walked day by day.
+    - DataCite API, "polynomial van der Waerden" (18 records) and "quadratic van der Waerden" (4),
+      all looked at; a combined query for 2026 was cut off after about 17. Only W(x^2; 4) = 58.
+    - Papers that cite the sources: OpenAlex (5) and Crossref (20), all looked at; none has these
+      values. MathWorld: only the nine values of arXiv:2611.14913. leapsinbounds.org and
+      zerothesis.com: only arithmetic-progression van der Waerden numbers.
+    - W. Gasarch's pages (gkkp.pdf, sq.pdf, justin.pdf, course slides of 2013, 2025 and 2026),
+      through fetch summaries, not page by page: no exact four-colour value except W(x^2; 4) = 58.
+    - Distance graphs and T-colourings: two web searches, 15 hits looked at by title; nothing.
+    - **Could not be read, so no statement about them:** OEIS search, Zenodo's own search and API,
+      Semantic Scholar, zbMATH. Not tried: Google Scholar, MathSciNet.
 - **Sources opened (2026-12-13, read through a fetch tool's summary; re-read the PDF before
   any claim):**
   - Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913 (dated Sept 2026 in the PDF,
@@ -130,19 +149,43 @@ not in Table 1 of the source.
     (Canakci et al.) through Proposition 2.1 (W(E x^2; 4) = 57E + 1); Section 4 writes
     57 < C_4 < 64 and the Conclusion 57 <= C_4 <= 64 (only C_4 >= 57 and C_4 <= 64 are
     shown); no open question about specific (e, f) beyond determining C_4.
-- **What is known:** the nine exact values and the bounds above, all from arXiv:2611.14913;
-  W(x^2; 4) = 58 (Canakci et al., cited there); older and much larger upper bounds in the
-  GKKP notes and in Price's polyvdw paper (same four-colour numbers); small three-colour
-  values in the GKKP notes (justin.pdf, Appendix B). This problem adds, not reviewed:
-  W(x^2 + jx; 4) = 82, 81, 75, 89, 73, 53 for j = 2, 3, 4, 5, 6, 8 (2026-12-13) and 29 more
-  exact values W(e x^2 + f x; 4) for coprime e + f <= 14 (2026-12-14; RESULT.md).
-- **Verdict (2026-12-14):** zaprice/polyvdw is now checked and holds no exact four-colour
-  value, so the values recorded here are new versus every source opened (arXiv:2611.14913,
-  MathWorld, the GKKP notes in both versions, Price's results/bounds.tex). Not searched:
-  Canakci et al. itself (cited only through arXiv:2611.14913), and any source not indexed by
-  the searches above.
+  - **C. O'Neill, M. Kirkby and "Astra", "The optimal constant for four-colour quadratic van der
+    Waerden numbers", 25 November 2026**, charlesponeill.com/maths-releases/quadratic-differences/
+    and github.com/charlieoneill11/maths-releases (folder quadratic-differences; first commit
+    2026-11-25). README and LaTeX source (paper/main.tex, sha256 7f67c03c...34fa) opened
+    2026-12-24; not found on arXiv. Theorem 2: W(x^2 + jx; 4) = 58, 97, 82, 81, 75, 89, 73, 49, 53
+    for j = 0, ..., 8, with colourings printed and DRAT proofs of the upper bounds checked by
+    drat-trim; its colourings were re-checked here, its DRAT files were not replayed. Theorem 1:
+    W(ex^2 + fx; 4) <= 57|e| + 39|f| + 1 for all (e, f) != (0, 0), hence C_4 = 57. Also
+    W <= 57e + 11f + 1 for e >= 6f > 0, and W <= 64e + 10f + 1 - 2 min(8f, e + f, 2e) for
+    e, f >= 0 (not both 0) with f not in {e, 2e, ..., 8e}. A remark after the proof of Theorem 2
+    names the graphs on 41 and 45 points that belong to 2x^2 + 3x and 2x^2 + 5x.
+  - Canakci et al., arXiv:2312.01159, read 2026-12-24: W(x^2; 4) = 58; squares and cubes only.
+- **What is known:**
+  - Table 1 of arXiv:2611.14913 (nine values) and W(x^2; 4) = 58 (Canakci et al.).
+  - W(x^2 + jx; 4) for j = 2, 3, 4, 5, 6, 8, C_4 = 57 and the general bound above: O'Neill, Kirkby
+    and Astra, 25 November 2026. The run here was on 13 December 2026, so it is the later one.
+  - W(2x^2 + 3x; 4) = (81 + 1)/2 = 41 and W(2x^2 + 5x; 4) = (89 + 1)/2 = 45 follow from that paper
+    by Proposition 2.9 of arXiv:2611.14913: W(x^2 + fx; r) = 2 W(2x^2 + fx; r) - 1 for odd f.
+  - W(5x^2 + 9x; 4) = 73 is not printed in a source read, but the methods of arXiv:2611.14913 reach
+    it in a few steps: its Proposition 3.2 gives the lower bound, and an independent-set count on
+    the 37 odd integers, as in its Theorem 2.10, gives the upper bound.
+  - By the same Proposition 2.9, W(x^2 + 11x; 4) = 45 and W(2x^2 + 11x; 4) = 23 are one result.
+  - Older, much larger upper bounds: the GKKP notes and Price's polyvdw paper. Small three-colour
+    values: the GKKP notes (justin.pdf, Appendix B).
+- **Verdict (2026-12-24): settled for the target; nothing here is claimed as new.** This replaces the
+  verdict of 2026-12-14, which called the values new because the paper of 25 November had not been
+  found. The six target values were published before the run here, so this problem reproduces them
+  with its own colourings and its own exhaustive search. Two more values follow in one line from
+  published ones and one is within reach of published methods. For the other recorded pairs no
+  earlier source was found in the places listed above that could be read, but each is a plain finite
+  computation that any SAT solver settles, and beside the published bound for all (e, f) it has no
+  independent interest. So every claim in claims.toml has novelty "none".
 
 ## Target screen
+
+Written on 2026-12-13, before the paper of 25 November 2026 was found; kept as the record of why
+the target was picked. The gap it names was already closed then.
 
 - **Why this target:** a named finite gap left by a 2026 paper, with tiny instances (at most
   97 vertices, 4 colours) and a plain pairwise check for the lower bound.
