@@ -9,7 +9,8 @@ Two results of different strength.
 1. **Exact check, in CI, N = 3 to 100.** The limit potential V of Barry, Hall and Wayne (arXiv:1012.1002) has exactly three critical points up to rotation and relabelling, each
    nondegenerate. The Hessian indices are 2 (regular N-gon), 0 (class A) and 1 (class B). The source proves N = 3 and reports numerical searches for N <= 100.
 2. **Written proof, unreviewed, every N >= 3** (PROOF.md). The same for every N, and for V_kappa with every kappa > (N-1)/N (Theorem 1'). Two critical points for the log gas on the circle in a cosine field (Proposition 3). Exactly
-   three relative equilibria of the true (N+1)-vortex problem for small eps != 0 whose weak vortices stay at mutual distances >= m (Corollary 2).
+   three relative equilibria of the true (N+1)-vortex problem for small eps != 0 whose weak vortices have mutual distances >= m in the scaling with angular velocity 1 or -1,
+   counted up to rotation, translation, scaling and relabelling (Corollary 2).
 
 What each part rests on:
 
