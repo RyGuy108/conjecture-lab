@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from itertools import combinations
+from itertools import combinations, pairwise
 from pathlib import Path
 
 import pytest
@@ -58,7 +58,7 @@ def test_brute_force_agrees_for_q2() -> None:
 def represents(word: list[int], n: int) -> bool:
     for x, y in combinations(range(1 << n), 2):
         run = [z for z in word if z in (x, y)]
-        if all(a != b for a, b in zip(run, run[1:])) != verify.adjacent(x, y):
+        if all(a != b for a, b in pairwise(run)) != verify.adjacent(x, y):
             return False
     return True
 

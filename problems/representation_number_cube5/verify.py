@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import json
 import sys
-from itertools import combinations
+from itertools import combinations, pairwise
 from pathlib import Path
 
 RECORDED = Path(__file__).with_name("result.json")
@@ -64,7 +64,7 @@ def check_word(entry: dict) -> tuple[int, int]:
         fail(f"Q_{n}: some letter does not occur exactly {k} times")
     for x, y in combinations(range(size), 2):
         merged = sorted([(p, x) for p in places[x]] + [(p, y) for p in places[y]])
-        alternate = all(a[1] != b[1] for a, b in zip(merged, merged[1:]))
+        alternate = all(a[1] != b[1] for a, b in pairwise(merged))
         if alternate != adjacent(x, y):
             fail(f"Q_{n}: letters {x} and {y} {'alternate' if alternate else 'do not alternate'}")
     if set(entry) != {"n", "k", "word"}:
@@ -130,7 +130,7 @@ def patterns(n: int, k: int) -> list[tuple[bool, list[tuple[int, int]], list[tup
 
     def pattern(x: int, y: int) -> list[tuple[int, int]]:
         run = [e for i in range(k) for e in (x * k + i, y * k + i)]
-        return list(zip(run, run[1:]))
+        return list(pairwise(run))
 
     return [(adjacent(x, y), pattern(x, y), pattern(y, x)) for x, y in combinations(range(1 << n), 2)]
 

@@ -49,7 +49,7 @@ None yet.
 
 - **Q_7 with k = 4: not decided.** Words u s(u) ... s⁷(u) with s of order 8 and no repeated letter in u, u beginning with 0, were tried for all eight conjugacy classes of s that contain a 4-cycle with a flip and have order 8:
   CaDiCaL 3.1.1 says that seven classes have none (up to 144 s each). The class with cycles −4 −2 −1 (notation of search.py) had no answer after 1500 s. These answers have no certificates and say nothing about words without such a symmetry.
-- **Q_8:** no word of this shape for k = 4 with s a flipped 8-cycle (order 16), nor for k = 5 with s of order 20 (cycles ±5 −2 ±1). Only R(Q_8) ≤ 6 is known here.
+- **Q_8:** no word of this shape for k = 4 or k = 5 with s a flipped 8-cycle (order 16), nor for k = 5 with s of order 20 (cycles ±5 −2 ±1). Only R(Q_8) ≤ 6 is known here.
 - **Symmetric words that read backwards as an image of themselves** (block length as above, reflection between two blocks) do not exist for n = 4, 5, 6 and k = 4 in the classes tried.
 - **The poset route of Hefty et al. does not give R(Q_5) ≤ 4.** Their Theorem 28 bounds R(Q_n) by the dimension of the poset of height two in which each even vertex lies below its odd neighbours. A SAT computation
   (no certificate) says that this dimension is greater than 4 for n = 5 and n = 6, and at most 5 for n = 5.
