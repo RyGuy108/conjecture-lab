@@ -1,0 +1,34 @@
+# What this problem establishes; format in README.md.
+# Not claimed: that OeisA67599.conjecture is settled either way, or anything for e >= 2 with a prime P
+# of 3317044064679887385961981 or more (verify.py cannot prove such a P prime and passes it over).
+# The plain range is below an earlier public sweep.
+
+[[claim]]
+id = "no_fixed_point_family"
+kind = "range"
+statement = "A067599: no fixed point a(n) = n of the form n = m*P^e (P the largest prime of n), with e >= 2 and P below 3317044064679887385961981 or with e = 1 and P of at most 400 digits, for every m up to 10000000"
+value = "10000000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/M" }
+rests_on = "the size bound that ends the loop over e, the root search for e >= 2 and the m = 1 case with e >= 15 (arguments in verify.py's comments and docstring)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published bound for this family; the recheck of 2026-12-19 reports constrained tuples to 10^19 - 1 (DicksonWu654/conjecture-attempts), a different family"
+
+[[claim]]
+id = "no_fixed_point_plain"
+kind = "range"
+statement = "A067599: no n with a(n) = n, for every n from 2 up to 30000000"
+value = "30000000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/exhaustive_bound" }
+rests_on = "every n <= 3M is m*P^e with m <= M, since P >= 3 when m >= 2 (STATEMENT.md), with the arguments of no_fixed_point_family"
+novelty = "none"
+previous_best = ">= 100000000"
+previous_best_source = "GitHub DicksonWu654/conjecture-attempts, direct sweep over 2..10^8 (STATEMENT.md, literature recheck 2026-12-19)"

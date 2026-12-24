@@ -1,4 +1,4 @@
-# A013927: sorting pairs in bins, new terms at Winkler's bound
+# A013927: sorting pairs in bins, terms at Winkler's bound
 
 - **Field:** math
 - **Source:** OEIS A013927 (Brightwell, Littman, Winkler); M. Strehler, "Reversing piles of two
@@ -28,7 +28,7 @@ that n = 6 is the only n where the bound is not reached (a(6) = 23 > 22). No Lea
   of the right, in destination labels), and says n = 24 (bound 376) and n = 26 (bound 442) are
   open: no solution of that length was found.
 - **Verdict:** open beyond n = 27 except n = 33; a(24) and a(26) are explicitly open. A solution
-  at the bound for any other n is a new term.
+  at the bound for any other n is a term that these sources do not list.
 
 ## Target screen
 

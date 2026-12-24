@@ -77,6 +77,9 @@ def main(argv: list[str]) -> int:
         print(f"FAIL: recorded solutions {found} differ from the claim {CLAIMED}")
         return 1
     print("PASS")
+    for n, m in found.items():
+        print(f"CLAIM: A013927: a solution of {m} moves for n = {n}, so a({n}) <= {m}, "
+              f"and a({n}) = {m} given Winkler's lower bound")
     return 0
 
 

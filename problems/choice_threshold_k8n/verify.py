@@ -416,21 +416,31 @@ def check_lower(certs, record) -> str | None:
 
 
 def main(argv: list[str]) -> int:
-    if argv:
-        data = json.loads(Path(argv[0]).read_text())
+    data = json.loads(Path(argv[0]).read_text()) if argv else None
+    full = data is None or ("check" not in data and "type_c" in data)  # result.json or a copy of it
+    if not full:
         kind = data.get("check")
         err = check_upper(data) if kind == "upper" else check_certificate(data) if kind == "certificate" \
             else f"unknown check {kind!r}"
     else:
-        record = json.loads(HERE.joinpath("result.json").read_text())
+        record = json.loads(HERE.joinpath("result.json").read_text()) if data is None else data
         with gzip.open(HERE.joinpath("certificates.json.gz"), "rt") as f:
             certs = json.load(f)["families"]
         err = check_upper(record) or check_lower(certs, record) or check_extremal(certs, record)
     if err:
         print("FAIL:", err)
         return 1
-    print("OK" if argv else f"OK: t_2(6) = {TARGET}; K_(8,{TARGET}) is not 6-choosable and every K_(8,n) with n < {TARGET} is; "
+    print("OK" if not full else f"OK: t_2(6) = {TARGET}; K_(8,{TARGET}) is not 6-choosable and every K_(8,n) with n < {TARGET} is; "
           "exactly three families attain it")
+    if full:
+        small = record["small_side"]
+        size, n = len(small[0]), len(record["large_side"])
+        name = f"t_{len(small) - size}({size})"
+        for relation in ("<=", ">=", "="):
+            print(f"CLAIM: {name} {relation} {n}")
+        with gzip.open(HERE.joinpath("extremal.json.gz"), "rt") as f:
+            families = 1 + len(json.load(f)["families"])  # F_0 and the two that check_extremal passed
+        print(f"CLAIM: up to isomorphism, exactly {families} families of {len(small)} {size}-lists have covering number {name} = {n}")
     return 0
 
 

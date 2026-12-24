@@ -1,10 +1,10 @@
-# Result: A399762 and A398229: Mesirov-Sweet continuant counts over GF(2), new terms
+# Result: A399762 and A398229: Mesirov-Sweet continuant counts over GF(2), terms for n = 23
 
 Status, claim, checks, and review live in `status.toml` at the repo root, not here.
 
 ## Outcome
 
-New terms for n = 23: **A399762(23) = 10758** (min N(g), attained by 2 polynomials, the first
+Terms for n = 23, no earlier source found (searches of 2026-12-18): **A399762(23) = 10758** (min N(g), attained by 2 polynomials, the first
 being g = x^23 + x^16 + x^8 + x) and **A398229(23) = 22663994150072096** (sum N(g)^2). Two
 programs that fill the histogram of N(g) differently agree on min, sum of squares and total
 (388962975744 = 2^23 Fibonacci(24)), and both reproduce the published terms n = 1..20

@@ -66,7 +66,7 @@ Every fixed point n has exactly one such (m, P, e).
   - formal-conjectures `FormalConjectures/OEIS/67599.lean` (local clone `e9d6584`).
 - **What is known:** no n with 2 <= n < 3·10^6 has a(n) = n (Hasler 2013, OEIS comment). No
   proof of non-existence and no larger search found.
-- **Verdict:** open. Any search beyond 3·10^6 is new data; a witness would settle the
+- **Verdict:** open. (The recheck of 2026-12-19 below found a larger published sweep.) A witness would settle the
   formal-conjectures statement (it would still need review before `proved` here).
 
 ### Literature recheck 2026-12-19

@@ -1,0 +1,18 @@
+# What this problem establishes; format in README.md.
+# No script recomputes a(31), and the two runs decide almost every case in floating point. Not claimed:
+# the recount of published terms (a(0..10)) in verify.py.
+
+[[claim]]
+id = "a402762_31"
+kind = "exact"
+quantity = "A402762 a(n)"
+parameters = { n = 31 }
+value = "120151336"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/terms/30/values/0", n = "/terms/30/n" }
+rests_on = "two runs of one decision code (program_a_e0e1.c, program_b_e0en.c; data/L31.log, data/P31.log) deciding in double precision with fixed margins, with no rigorous error bound (RESULT.md, Floating point); border cases decided by border_exact.py; 400 sampled decisions re-decided by sample_check.py (data/sample_check_n31.txt)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: OEIS A402762 lists a(0..30) only (opened 2026-12-18)"

@@ -112,6 +112,12 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"witness: a({w}) = {byn[w]['a']} is prime")
     print(f"OK: {len(byn)} terms re-checked ({path.name})")
+    for n, t in byn.items():
+        print(f"CLAIM: A108301 a({n}) = {t['a']}")
+    if "claim_no_prime" in data:
+        lo, hi = data["claim_no_prime"]
+        if lo <= hi:
+            print(f"CLAIM: A108301: the decimal digit sum a(n) of 2^(2^n)+1 is not prime for any n from {lo} up to {hi}")
     return 0
 
 

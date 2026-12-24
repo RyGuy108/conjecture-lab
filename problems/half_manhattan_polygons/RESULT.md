@@ -4,8 +4,8 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-Fourteen new terms of OEIS A336742, a(23)..a(36), each counted by two independently
-written finite-lattice transfer-matrix programs that agree on every n and reproduce all
+Fourteen terms of OEIS A336742, a(23)..a(36), with no earlier source found (searches of
+2026-12-21), each counted by two independently written finite-lattice transfer-matrix programs that agree on every n and reproduce all
 published terms a(0..22) (OEIS re-read 2026-12-21: data and b-file to n = 22, no
 "Extended by" line):
 

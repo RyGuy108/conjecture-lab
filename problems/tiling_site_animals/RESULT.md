@@ -4,8 +4,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-New terms, each counted by two independently written programs that agree, and that also
-reproduce every published term:
+Terms not listed in these OEIS entries (read 2026-12-17) and derivable from published data (below),
+each counted by two independently written programs that agree, and that also reproduce every
+published term:
 
 - **A378416** (rhombille / dice node graph): a(17) = 6088153317, a(18) = 25925200860,
   a(19) = 110715903838, a(20) = 474051035790 (OEIS has a(1..16), J. Peters 2024).
@@ -19,7 +20,7 @@ The OEIS pages were re-read on 2026-12-17: still 16 and 13 terms, keyword "more"
 n = 20) and A344213 (to n = 16) count the same animals up to rotation and reflection, with
 the last terms by Bert Dobbelaere (June 2025). `burnside.py` converts the fixed counts
 above into those free counts exactly, for every n (data/burnside_full.txt). So these terms
-are new to A378416 and A379178 but not a new enumeration; the match with Dobbelaere's
+were not listed in A378416 and A379178 but are not a new enumeration; the match with Dobbelaere's
 independent counts also confirms them.
 
 ## How it was checked

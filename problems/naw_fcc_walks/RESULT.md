@@ -4,7 +4,8 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-One new term of OEIS A336907: **a(16) = 24724822825740**. It was counted by two
+One term of OEIS A336907, **a(16) = 24724822825740**, with no earlier source found (searches of
+2026-12-17). It was counted by two
 independently written programs that agree on every n they share and reproduce all published
 terms a(0..15). The OEIS page was re-read on 2026-12-17: 16 terms, b-file to n = 15,
 keyword "more", no "Extended by" line. Not submitted to OEIS (that needs Ryan's yes).

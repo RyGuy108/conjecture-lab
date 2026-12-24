@@ -1,0 +1,35 @@
+# What this problem establishes; format in README.md. Neither value below is the best known:
+# h(34) >= 82 and h(36) >= 90 follow by deleting points from R. Chappell's public 38-point set
+# (docs/review-d/halving_lines_h34_82.json and halving_lines_h36_90.json, checked in CI by
+# tests/test_second_checks.py; not claims of this problem). The upper bounds on h(34) and h(36)
+# are cited and not claimed.
+
+[[claim]]
+id = "h34_lower"
+quantity = "h(n)"
+parameters = { n = 34 }
+kind = "lower"
+value = "81"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/0/halving_lines", n = "/witnesses/0/n" }
+novelty = "none"
+previous_best = ">= 82"
+previous_best_source = "deletion from R. Chappell's 38-point set, github.com/rhyschappell/rcn-records records/n038.asc of 4 Aug 2026; docs/review-d/halving_lines_h34_82.json (RESULT.md, Review of 2026-12-22)"
+
+[[claim]]
+id = "h36_lower"
+quantity = "h(n)"
+parameters = { n = 36 }
+kind = "lower"
+value = "87"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/witnesses/1/halving_lines", n = "/witnesses/1/n" }
+novelty = "none"
+previous_best = ">= 90"
+previous_best_source = "deletion from R. Chappell's 38-point set, github.com/rhyschappell/rcn-records records/n038.asc of 4 Aug 2026; docs/review-d/halving_lines_h36_90.json (RESULT.md, Review of 2026-12-22)"

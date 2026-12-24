@@ -10,8 +10,8 @@ supersede the novelty statements below.
 t_2(6) = 21038: K_{8,n} is 6-choosable exactly when n < 21038, so ch(K_{8,n}) >= 7 if and
 only if n >= 21038. This is Conjecture 8.1 of arXiv:2612.00371 at l = 6 (canonical
 optimality, t_2(6) = U_2(6)). The upper bound is the paper's canonical family (Theorem 3.2);
-the lower bound is new here and uses the paper's Theorems 2.2, 4.2, 7.3 and 7.6 as published
-and cited, together with the three finite sweeps below. The claim is `partial` until a review
+the lower bound (published first by Correia, see STATEMENT.md) uses the paper's Theorems 2.2,
+4.2, 7.3 and 7.6 as published and cited, together with the three finite sweeps below. The claim is `partial` until a review
 receipt exists (METHOD.md, section 6).
 
 **Upper bound** (`result.json`): the small side is the canonical family F_0 (six disjoint

@@ -41,14 +41,15 @@ a colouring exactly and prints the implied bound.
     arXiv:2311.13582 (DMGT 45(3), 2025): upper bound 177. Abstract read 2026-12-18.
 - **What is known:** 87 <= R(C4, C4, K4, K4) <= 177 (survey rev. 18, April 2026). The survey
   and Xu et al.'s 2018 book both point out that the gap is wide.
-- **Verdict:** open. A colouring of K_88 or larger is a new lower bound.
+- **Verdict:** open. A colouring of K_88 or larger raises the survey's lower bound.
 
 ### Literature recheck 2026-12-19
 
 L. Boza, "Multicolor Ramsey Numbers Involving C4: Improved Bounds and an Equality", Zenodo
 doi:10.5281/zenodo.23961944 (v1.0, 4 Nov 2026; certificates doi:10.5281/zenodo.23959832), gives
 an explicit 4-colouring of K87 built from Paley(17), so R(C4,C4,K4,K4) >= 88, and a new upper
-bound 173. Our K89 colouring (>= 90) still improves it by two. Missed in the first checks
+bound 173. Our K89 colouring gives >= 90, two above it; no earlier
+source for >= 90 was found (searches of 2026-12-17 to 2026-12-22). Missed in the first checks
 because it is on Zenodo only and postdates survey revision 18.
 
 ## Target screen

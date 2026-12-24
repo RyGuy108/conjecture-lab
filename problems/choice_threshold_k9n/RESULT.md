@@ -10,8 +10,8 @@ supersede the novelty statements below.
 t_2(7) = 363671: K_{9,n} is 7-choosable exactly when n < 363671, so ch(K_{9,n}) >= 8 if and
 only if n >= 363671. This is Conjecture 8.1 of arXiv:2612.00371 at l = 7 (canonical
 optimality, t_2(7) = U_2(7) = N(7,2) + 7 * 5^5 = 341796 + 21875). The upper bound is the
-paper's canonical family (Theorem 3.2) with an explicit completion; the lower bound is new here
-and uses the paper's Theorems 2.2, 4.2, 7.3 and 7.6 as published and cited (all stated for
+paper's canonical family (Theorem 3.2) with an explicit completion; the lower bound (published
+first by Correia, see STATEMENT.md) uses the paper's Theorems 2.2, 4.2, 7.3 and 7.6 as published and cited (all stated for
 every l >= 3; Table 3 has a row for l = 7), together with the three finite sweeps below. The
 paper itself only reached 7^7 / 4 <= t_2(7) <= 363671 at l = 7. The claim is `partial` until a
 review receipt exists (METHOD.md, section 6). The pipeline is the one used for t_2(6) in

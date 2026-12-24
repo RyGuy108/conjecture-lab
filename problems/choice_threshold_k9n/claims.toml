@@ -1,0 +1,58 @@
+# What this problem establishes; format in README.md. All of it reproduces T. Correia's preprint
+# (Zenodo doi:10.5281/zenodo.25259903). Only the upper bound is checked whole by one script; the
+# lower bound and the classification take four scripts, cited theorems and hand lemmas, so no
+# line below them is printed by a script. The brute force over all 7^9 small-side colourings
+# (independent/allcolourings.c, not run by CI) is not a claim.
+
+[[claim]]
+id = "t2_7_upper"
+quantity = "t_k(l)"
+parameters = { k = 2, l = 7 }
+kind = "upper"
+value = "363671"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "assignment.json.gz"
+bind = { value = "/n" }
+novelty = "none"
+previous_best = "= 363671"
+previous_best_source = "T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)"
+
+[[claim]]
+id = "t2_7_lower"
+quantity = "t_k(l)"
+parameters = { k = 2, l = 7 }
+kind = "lower"
+value = "363671"
+method = "written-proof"
+check = "off-ci"
+rests_on = "cited, not proved here: arXiv:2612.00371 Lemma 2.1, Theorems 2.2, 4.2, 7.3 and 7.6 (STATEMENT.md, Sources); hand re-derivation of Lemma 2.1, Theorem 2.2, Lemma 7.1, Lemma 7.4, eq. (18) and identity (25) (Review in choice_threshold_k8n/RESULT.md and in this RESULT.md, account D, 2026-12-22); finite checks run by CI, each covering only a part: verify.py (type C sweep and certificates), verify_types.py (types T and S)"
+novelty = "none"
+previous_best = "= 363671"
+previous_best_source = "T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)"
+
+[[claim]]
+id = "t2_7_exact"
+quantity = "t_k(l)"
+parameters = { k = 2, l = 7 }
+kind = "exact"
+value = "363671"
+method = "written-proof"
+check = "off-ci"
+from = ["t2_7_lower", "t2_7_upper"]
+novelty = "none"
+previous_best = "= 363671"
+previous_best_source = "T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)"
+
+[[claim]]
+id = "t2_7_extremal"
+kind = "nonexistence"
+statement = "up to isomorphism, only the three families F_0, (0,1,0),(1,1,0)^6 and (0,0,0),(1,1,0)^6 of nine 7-lists have covering number t_2(7) = 363671"
+value = ""
+method = "written-proof"
+check = "off-ci"
+rests_on = "claim t2_7_lower and what it rests on; a type C family is fixed up to isomorphism by its configuration (RESULT.md); finite checks run by CI, each covering only a part: verify.py (certificates), verify_dp.py (no type C weight equals 363671), verify_types.py (types T and S above it), verify_extremal.py (the three tied configurations and two of the assignments)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no value to compare: T. Correia, Zenodo doi:10.5281/zenodo.25259903, Theorem B, gives the same three families (STATEMENT.md, recheck of 2026-12-22)"

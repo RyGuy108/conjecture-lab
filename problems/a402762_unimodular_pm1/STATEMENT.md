@@ -1,4 +1,4 @@
-# A402762: ±1 polynomials with |f| >= 1 on the unit circle, new term a(31)
+# A402762: ±1 polynomials with |f| >= 1 on the unit circle, term a(31)
 
 - **Field:** math (combinatorics of Littlewood polynomials)
 - **Source:** OEIS A402762 (S. Manyama, Nov 26 2026), keywords "hard,more"; linked to
