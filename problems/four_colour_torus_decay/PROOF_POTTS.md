@@ -6,7 +6,7 @@ and S. Lu, arXiv:2611.11049 (who gives the squaring inequality, Lemma 2 below, i
 back to OpenAI's proof of the periodic spin-one Haldane gap. The step from a small free-energy error to
 uniqueness in the translation-invariant class follows H. Tasaki, arXiv:2610.34330. The whole scheme (one
 finite inequality on doubled boxes gives a gap, one limit of all periodic boxes, and a unique periodic Gibbs
-state, with chessboard estimates) is already in the manuscript of E. Sussman and L. Alpoge on
+state, with chessboard estimates) is already in the manuscript of Sussman and Alpoge on
 three-dimensional SU(2) lattice gauge theory (GitHub, ethanwsussman/Yang--Mills-LLM-experiment, file
 YM3/YM3_II.tex, section "A finite-lattice criterion for confinement"). Its own README calls that manuscript
 largely machine written and not vetted. It is credited here for the scheme, and nothing below rests on it. For

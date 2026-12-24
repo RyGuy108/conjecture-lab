@@ -8,8 +8,14 @@ classical Ising weights, and S. Lu, arXiv:2611.11049, gives the sharp form of th
 inequality (Lemma 2 below) and an asymmetric recursion. Both papers were opened. The argument for
 uniqueness in the translation-invariant class (Theorem D) follows a scheme that H. Tasaki,
 arXiv:2610.34330 (opened), used for ground states of the spin-one chain: a free-energy error that
-tends to zero on large blocks, together with a bound on exponential moments per block. What is done
-here is to carry this out for 4-colourings, with an exact finite input.
+tends to zero on large blocks, together with a bound on exponential moments per block. The whole
+scheme, with one limit of all periodic boxes, chessboard estimates and a unique periodic Gibbs state
+from one finite inequality, is already in the manuscript of Sussman and Alpoge on three-dimensional
+SU(2) lattice gauge theory (GitHub, ethanwsussman/Yang--Mills-LLM-experiment, YM3/YM3_II.tex, section
+"A finite-lattice criterion for confinement"; statements read, proofs not). Its repository calls it
+largely machine written and not vetted, so it is credited for the scheme and nothing here rests on
+it. What is done here is to carry this out for 4-colourings, with an exact finite input.
+PROOF_POTTS.md extends the result to positive temperature and to 3 and 5 colours.
 
 **What this answers of Sokal's Problem 3.2.** A. D. Sokal (arXiv:cond-mat/0004231, Problem 3.2,
 opened) asks to prove "uniqueness of the infinite-volume Gibbs measure and exponential decay of
@@ -20,7 +26,8 @@ all Gibbs measures. NOT shown: decay in a finite box with arbitrary boundary col
 the tail field, or anything about Glauber dynamics. So the problem is answered only in part, and the
 uniqueness half of it stays open for q = 4.
 
-Status: written 2026-12-24. No second reader yet. Sections 1 and 2 use numbers that `verify.py`
+Status: written 2026-12-24. Read in full by a second agent of the same model family on 2026-12-24
+(RESULT.md, "Second reading"); no person and no other model has read it. Sections 1 and 2 use numbers that `verify.py`
 recomputes and checks; Sections 3 to 5 (Theorems B, C, D) rest on the text alone.
 
 ## 0. Notation and results

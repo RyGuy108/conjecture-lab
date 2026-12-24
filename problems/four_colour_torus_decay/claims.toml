@@ -1,8 +1,9 @@
 # What this problem establishes; format in README.md. Nothing is claimed new. Uniform proper
 # 4-colourings of the square lattice: T_W is the row transfer matrix on colourings of the cycle C_W.
-# NOT claimed: uniqueness among all Gibbs measures, decay in boxes with arbitrary boundary colours,
-# any other number of colours, positive temperature. The three written-proof claims have had no
-# second reader.
+# NOT claimed: uniqueness among all Gibbs measures, decay in boxes with arbitrary boundary colours. The claims
+# whose id starts with potts_ are about the antiferromagnetic Potts model with weight w per equal pair; C_2 is a double
+# edge there. A claim about verify_potts.py is "ci" only if the script recomputes every coefficient it uses. No person has
+# read the written proofs.
 
 [[claim]]
 id = "count_8_8"
@@ -78,7 +79,7 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { value = "/gap_all" }
-rests_on = "PROOF.md Lemmas 1 to 7 and Theorem A (written proof, no second reader): the script checks the counts and every numerical inequality, the step to all W is the doubling recursion proved there; lambda_1 > 0 is simple and lambda_2 is any other eigenvalue of largest modulus"
+rests_on = "PROOF.md Lemmas 1 to 7 and Theorem A (written proof, read by no person): the script checks the counts and every numerical inequality, the step to all W is the doubling recursion proved there; lambda_1 > 0 is simple and lambda_2 is any other eigenvalue of largest modulus"
 novelty = "none"
 previous_best = ""
 previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24); the criterion is that of Grover, arXiv:2611.07400, and Lu, arXiv:2611.11049 (both opened 2026-12-24)"
@@ -93,7 +94,7 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { value = "/gap_even" }
-rests_on = "PROOF.md Lemmas 1 to 7 and Theorem A (written proof, no second reader): the script checks the counts and every numerical inequality, the step to all even W is the doubling recursion proved there; lambda_1 > 0 is simple and lambda_2 is any other eigenvalue of largest modulus"
+rests_on = "PROOF.md Lemmas 1 to 7 and Theorem A (written proof, read by no person): the script checks the counts and every numerical inequality, the step to all even W is the doubling recursion proved there; lambda_1 > 0 is simple and lambda_2 is any other eigenvalue of largest modulus"
 novelty = "none"
 previous_best = ""
 previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24); the criterion is that of Grover, arXiv:2611.07400, and Lu, arXiv:2611.11049 (both opened 2026-12-24)"
@@ -105,7 +106,7 @@ kind = "existence"
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Theorem B, which uses Theorem A (claim gap_all_widths) and Lemma 8; no second reader yet"
+rests_on = "PROOF.md, Theorem B, which uses Theorem A (claim gap_all_widths) and Lemma 8; read by no person"
 novelty = "none"
 previous_best = ""
 previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24); one half of the q = 4 case of Problem 3.2 in Sokal, arXiv:cond-mat/0004231 (opened 2026-12-24), for periodic boundary conditions only"
@@ -117,7 +118,7 @@ kind = "existence"
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Theorem C, which uses Theorem A (claims gap_all_widths, gap_even_widths) and Lemma 8; no second reader yet"
+rests_on = "PROOF.md, Theorem C, which uses Theorem A (claims gap_all_widths, gap_even_widths) and Lemma 8; read by no person"
 novelty = "none"
 previous_best = ""
 previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24)"
@@ -129,7 +130,235 @@ kind = "existence"
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Theorem D, which uses Theorem C and Lemmas 4, 6, 7; no second reader yet. Uniqueness among all Gibbs measures is not shown"
+rests_on = "PROOF.md, Theorem D, which uses Theorem C and Lemmas 4, 6, 7; read by no person. Uniqueness among all Gibbs measures is not shown"
 novelty = "none"
 previous_best = ""
 previous_best_source = "none found for q = 4 (STATEMENT.md, searches of 2026-12-24); the scheme of proof is that of Tasaki, arXiv:2610.34330 (opened 2026-12-24), for spin chains"
+
+[[claim]]
+id = "potts_q5_gap_all"
+quantity = "sup over 0 <= w <= 1 and W >= 2 of |lambda_2(T_W)|/lambda_1(T_W) for the q = 5 Potts model"
+kind = "upper"
+value = "77/100"
+method = "exhaustive"
+check = "ci"
+verify = "verify_potts.py"
+record = "potts_q5.json.gz"
+bind = { value = "/gap_all" }
+rests_on = "PROOF_POTTS.md, Lemmas 1 to 9 and Theorem A (written proof, read by no person). The script recomputes every coefficient of every polynomial it uses, checks the inequalities on cells that cover the interval of w, and checks every numerical inequality of the recursion"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for this statement (STATEMENT.md, searches of 2026-12-24). A stronger property, strong spatial mixing, is published for w >= 0.127: Goldberg, Jalsenius, Martin, Paterson, arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "potts_q5_gap_even"
+quantity = "sup over 0 <= w <= 1 and even W >= 2 of |lambda_2(T_W)|/lambda_1(T_W) for the q = 5 Potts model"
+kind = "upper"
+value = "37/50"
+method = "exhaustive"
+check = "ci"
+verify = "verify_potts.py"
+record = "potts_q5.json.gz"
+bind = { value = "/gap_even" }
+rests_on = "PROOF_POTTS.md, Lemmas 1 to 9 and Theorem A (written proof, read by no person). The script recomputes every coefficient of every polynomial it uses, checks the inequalities on cells that cover the interval of w, and checks every numerical inequality of the recursion"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for this statement (STATEMENT.md, searches of 2026-12-24). A stronger property, strong spatial mixing, is published for w >= 0.127: Goldberg, Jalsenius, Martin, Paterson, arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "potts_q4_upper_gap_all"
+quantity = "sup over 3/32 <= w <= 1 and W >= 2 of |lambda_2(T_W)|/lambda_1(T_W) for the q = 4 Potts model"
+kind = "upper"
+value = "47/50"
+method = "exhaustive"
+check = "ci"
+verify = "verify_potts.py"
+record = "potts_q4_upper.json.gz"
+bind = { value = "/gap_all" }
+rests_on = "PROOF_POTTS.md, Lemmas 1 to 9 and Theorem A (written proof, read by no person). The script recomputes every coefficient of every polynomial it uses, checks the inequalities on cells that cover the interval of w, and checks every numerical inequality of the recursion"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for this statement (STATEMENT.md, searches of 2026-12-24). A stronger property, strong spatial mixing, is published for w >= 0.262: Goldberg, Jalsenius, Martin, Paterson, arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "potts_q4_upper_gap_even"
+quantity = "sup over 3/32 <= w <= 1 and even W >= 2 of |lambda_2(T_W)|/lambda_1(T_W) for the q = 4 Potts model"
+kind = "upper"
+value = "91/100"
+method = "exhaustive"
+check = "ci"
+verify = "verify_potts.py"
+record = "potts_q4_upper.json.gz"
+bind = { value = "/gap_even" }
+rests_on = "PROOF_POTTS.md, Lemmas 1 to 9 and Theorem A (written proof, read by no person). The script recomputes every coefficient of every polynomial it uses, checks the inequalities on cells that cover the interval of w, and checks every numerical inequality of the recursion"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for this statement (STATEMENT.md, searches of 2026-12-24). A stronger property, strong spatial mixing, is published for w >= 0.262: Goldberg, Jalsenius, Martin, Paterson, arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "potts_q3_upper_gap_all"
+quantity = "sup over 19/64 <= w <= 1 and W >= 2 of |lambda_2(T_W)|/lambda_1(T_W) for the q = 3 Potts model"
+kind = "upper"
+value = "24/25"
+method = "exhaustive"
+check = "ci"
+verify = "verify_potts.py"
+record = "potts_q3_upper.json.gz"
+bind = { value = "/gap_all" }
+rests_on = "PROOF_POTTS.md, Lemmas 1 to 9 and Theorem A (written proof, read by no person). The script recomputes every coefficient of every polynomial it uses, checks the inequalities on cells that cover the interval of w, and checks every numerical inequality of the recursion"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for this statement (STATEMENT.md, searches of 2026-12-24). A stronger property, strong spatial mixing, is published for w >= 0.393: Goldberg, Jalsenius, Martin, Paterson, arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "potts_q3_upper_gap_even"
+quantity = "sup over 19/64 <= w <= 1 and even W >= 2 of |lambda_2(T_W)|/lambda_1(T_W) for the q = 3 Potts model"
+kind = "upper"
+value = "47/50"
+method = "exhaustive"
+check = "ci"
+verify = "verify_potts.py"
+record = "potts_q3_upper.json.gz"
+bind = { value = "/gap_even" }
+rests_on = "PROOF_POTTS.md, Lemmas 1 to 9 and Theorem A (written proof, read by no person). The script recomputes every coefficient of every polynomial it uses, checks the inequalities on cells that cover the interval of w, and checks every numerical inequality of the recursion"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for this statement (STATEMENT.md, searches of 2026-12-24). A stronger property, strong spatial mixing, is published for w >= 0.393: Goldberg, Jalsenius, Martin, Paterson, arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "potts_q4_gap_all"
+quantity = "sup over 0 <= w <= 1 and W >= 2 of |lambda_2(T_W)|/lambda_1(T_W) for the q = 4 Potts model"
+kind = "upper"
+value = "24/25"
+method = "exhaustive"
+check = "off-ci"
+verify = "verify_potts.py"
+record = "potts_q4.json.gz"
+bind = { value = "/gap_all" }
+rests_on = "PROOF_POTTS.md, Lemmas 1 to 9 and Theorem A (written proof, read by no person). Off CI: the coefficients for C_7 x C_8, C_7 x C_16, C_8 x C_8, C_8 x C_16 and C_16 x P_7 were computed by crosscheck_potts.c and by a second program (RESULT.md); in CI verify_potts.py compares only their values at w = 0, 1 and 2, recomputes the other polynomials in full, and checks every inequality"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for this statement (STATEMENT.md, searches of 2026-12-24). A stronger property, strong spatial mixing, is published for w >= 0.262: Goldberg, Jalsenius, Martin, Paterson, arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "potts_q4_gap_even"
+quantity = "sup over 0 <= w <= 1 and even W >= 2 of |lambda_2(T_W)|/lambda_1(T_W) for the q = 4 Potts model"
+kind = "upper"
+value = "47/50"
+method = "exhaustive"
+check = "off-ci"
+verify = "verify_potts.py"
+record = "potts_q4.json.gz"
+bind = { value = "/gap_even" }
+rests_on = "PROOF_POTTS.md, Lemmas 1 to 9 and Theorem A (written proof, read by no person). Off CI: the coefficients for C_7 x C_8, C_7 x C_16, C_8 x C_8, C_8 x C_16 and C_16 x P_7 were computed by crosscheck_potts.c and by a second program (RESULT.md); in CI verify_potts.py compares only their values at w = 0, 1 and 2, recomputes the other polynomials in full, and checks every inequality"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for this statement (STATEMENT.md, searches of 2026-12-24). A stronger property, strong spatial mixing, is published for w >= 0.262: Goldberg, Jalsenius, Martin, Paterson, arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "potts_q3_gap_all"
+quantity = "sup over 61/256 <= w <= 1 and W >= 2 of |lambda_2(T_W)|/lambda_1(T_W) for the q = 3 Potts model"
+kind = "upper"
+value = "973/1000"
+method = "exhaustive"
+check = "off-ci"
+verify = "verify_potts.py"
+record = "potts_q3.json.gz"
+bind = { value = "/gap_all" }
+rests_on = "PROOF_POTTS.md, Lemmas 1 to 9 and Theorem A (written proof, read by no person). Off CI: the coefficients for C_8 x C_8, C_8 x C_16 and C_16 x P_9 were computed by crosscheck_potts.c and by a second program (RESULT.md); in CI verify_potts.py compares only their values at w = 0, 1 and 2, recomputes the other polynomials in full, and checks every inequality"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for this statement (STATEMENT.md, searches of 2026-12-24). A stronger property, strong spatial mixing, is published for w >= 0.393: Goldberg, Jalsenius, Martin, Paterson, arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "potts_q3_gap_even"
+quantity = "sup over 61/256 <= w <= 1 and even W >= 2 of |lambda_2(T_W)|/lambda_1(T_W) for the q = 3 Potts model"
+kind = "upper"
+value = "97/100"
+method = "exhaustive"
+check = "off-ci"
+verify = "verify_potts.py"
+record = "potts_q3.json.gz"
+bind = { value = "/gap_even" }
+rests_on = "PROOF_POTTS.md, Lemmas 1 to 9 and Theorem A (written proof, read by no person). Off CI: the coefficients for C_8 x C_8, C_8 x C_16 and C_16 x P_9 were computed by crosscheck_potts.c and by a second program (RESULT.md); in CI verify_potts.py compares only their values at w = 0, 1 and 2, recomputes the other polynomials in full, and checks every inequality"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for this statement (STATEMENT.md, searches of 2026-12-24). A stronger property, strong spatial mixing, is published for w >= 0.393: Goldberg, Jalsenius, Martin, Paterson, arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "potts_q4_seed_q"
+quantity = "sup over 0 <= w <= 1 of 1 - Z(16,16;w)/Z(8,16;w)^2 for q = 4"
+kind = "upper"
+value = "353/2000"
+method = "exhaustive"
+check = "off-ci"
+verify = "verify_potts.py"
+record = "potts_q4.json.gz"
+bind = { value = "/q_seed" }
+rests_on = "PROOF_POTTS.md, Lemmas 1 and 5 (written proof, read by no person). Off CI: the coefficients for C_7 x C_8, C_7 x C_16, C_8 x C_8, C_8 x C_16 and C_16 x P_7 were computed by crosscheck_potts.c and by a second program (RESULT.md); in CI verify_potts.py compares only their values at w = 0, 1 and 2, recomputes the other polynomials in full, and checks every inequality"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for this statement (STATEMENT.md, searches of 2026-12-24). A stronger property, strong spatial mixing, is published for w >= 0.262: Goldberg, Jalsenius, Martin, Paterson, arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "potts_q4_seed_p"
+quantity = "sup over 0 <= w <= 1 of 1 - Z(8,16;w)/Z(8,8;w)^2 for q = 4"
+kind = "upper"
+value = "13/125"
+method = "exhaustive"
+check = "off-ci"
+verify = "verify_potts.py"
+record = "potts_q4.json.gz"
+bind = { value = "/p_seed" }
+rests_on = "PROOF_POTTS.md, Lemmas 1 and 5 (written proof, read by no person). Off CI: the coefficients for C_7 x C_8, C_7 x C_16, C_8 x C_8, C_8 x C_16 and C_16 x P_7 were computed by crosscheck_potts.c and by a second program (RESULT.md); in CI verify_potts.py compares only their values at w = 0, 1 and 2, recomputes the other polynomials in full, and checks every inequality"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for this statement (STATEMENT.md, searches of 2026-12-24). A stronger property, strong spatial mixing, is published for w >= 0.262: Goldberg, Jalsenius, Martin, Paterson, arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "potts_torus_decay"
+statement = "for the q-state antiferromagnetic Potts model on the square lattice with weight w per equal neighbouring pair, where (q = 4, 0 <= w <= 1), (q = 5, 0 <= w <= 1) or (q = 3, 61/256 <= w <= 1): on every torus C_n x C_m, n, m >= 2, and for functions A, B of the colours in two boxes with sides at most r at l-infinity torus distance d, |Cov(A,B)| <= 2 exp(max(20, 2ar)) |A|_inf |B|_inf exp(-a d), with a = 1/100 for q = 4 and 5 and a = 1/125 for q = 3"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF_POTTS.md, Theorem B, which uses Theorem A (claims potts_q4_gap_all, potts_q5_gap_all, potts_q3_gap_all) and Lemma 9; read by no person"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for the whole interval (STATEMENT.md, searches of 2026-12-24). Strong spatial mixing, which implies uniqueness among all Gibbs measures, is published for q = 4 and w >= 0.262, q = 5 and w >= 0.127, q = 3 and w >= 0.393: arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24). The scheme of proof is that of Grover, Lu, Tasaki, and Sussman and Alpoge (PROOF_POTTS.md, first paragraph)"
+
+[[claim]]
+id = "potts_torus_limit"
+statement = "for the q-state antiferromagnetic Potts model on the square lattice with weight w per equal neighbouring pair, where (q = 4, 0 <= w <= 1), (q = 5, 0 <= w <= 1) or (q = 3, 61/256 <= w <= 1): the torus measures converge weakly, as min(n,m) tends to infinity in any way, to one Gibbs measure mu_w, with error at most 2 exp(max(20, 2ar)) |f|_inf exp(-a min(n,m)/2) on functions f of an r x r box, a as in potts_torus_decay, and |Cov(A,B)| <= g^d (Var A Var B)^(1/2) under mu_w for square-integrable A, B that depend on the half planes at x_1 <= 0 and x_1 >= d, with g = 0.94, 0.74, 0.97 for q = 4, 5, 3"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF_POTTS.md, Theorem C, which uses Theorem A for all and for even widths and Lemma 9; read by no person"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for the whole interval (STATEMENT.md, searches of 2026-12-24). Strong spatial mixing, which implies uniqueness among all Gibbs measures, is published for q = 4 and w >= 0.262, q = 5 and w >= 0.127, q = 3 and w >= 0.393: arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24). The scheme of proof is that of Grover, Lu, Tasaki, and Sussman and Alpoge (PROOF_POTTS.md, first paragraph)"
+
+[[claim]]
+id = "potts_uniqueness"
+statement = "for the q-state antiferromagnetic Potts model on the square lattice with weight w per equal neighbouring pair, where (q = 4, 0 <= w <= 1), (q = 5, 0 <= w <= 1) or (q = 3, 61/256 <= w <= 1): mu_w is the only translation-invariant Gibbs measure, the only Gibbs measure invariant under some finite-index subgroup of Z^2, and the only translation-invariant equilibrium state; and for every local V and eps > 0 there are c, l_0 > 0, independent of w, such that for every l >= l_0 and every boundary condition, proper or not, the average of V over the l x l box differs from mu_w(V) by more than eps with probability at most exp(-c l^2)"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF_POTTS.md, Theorem D, which uses Theorem C and Lemmas 7 and 8; read by no person. Uniqueness among all Gibbs measures is not shown"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for the whole interval (STATEMENT.md, searches of 2026-12-24). Strong spatial mixing, which implies uniqueness among all Gibbs measures, is published for q = 4 and w >= 0.262, q = 5 and w >= 0.127, q = 3 and w >= 0.393: arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24). The scheme of proof is that of Grover, Lu, Tasaki, and Sussman and Alpoge (PROOF_POTTS.md, first paragraph)"
+
+[[claim]]
+id = "potts_free_energy"
+statement = "for the q-state antiferromagnetic Potts model on the square lattice with weight w per equal neighbouring pair, where (q = 4, 0 <= w <= 1), (q = 5, 0 <= w <= 1) or (q = 3, 61/256 <= w <= 1): the free energy per site is continuously differentiable in beta = -log w on the interval of beta >= 0 that belongs to w, with derivative -2 mu_w(two neighbours have equal colours), and the derivative is Lipschitz with one finite constant on the whole interval"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF_POTTS.md, Corollary E, which uses Theorems B, C and D; read by no person"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for the whole interval (STATEMENT.md, searches of 2026-12-24). Strong spatial mixing, which implies uniqueness among all Gibbs measures, is published for q = 4 and w >= 0.262, q = 5 and w >= 0.127, q = 3 and w >= 0.393: arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24). The scheme of proof is that of Grover, Lu, Tasaki, and Sussman and Alpoge (PROOF_POTTS.md, first paragraph)"

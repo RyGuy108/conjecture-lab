@@ -39,7 +39,7 @@ from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).parent
-RECORDED = [HERE / f"potts_{name}.json.gz" for name in ("q4_upper", "q3_upper", "q5")]
+RECORDED = [HERE.joinpath(f"potts_{name}.json.gz") for name in ("q4_upper", "q3_upper", "q5")]
 WORK = 45_000_000  # polynomials up to this much work are run with all coefficients
 DEPTH = 60  # cells are never halved below 2^-60
 KEYS = {"q", "w0", "seed", "height", "ring", "path", "q_seed", "p_seed", "gap_even", "gap_all", "decay"}
