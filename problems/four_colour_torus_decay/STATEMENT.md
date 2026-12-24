@@ -112,7 +112,7 @@ et al., and Achlioptas, Molloy, Moore, Van Bussel, as cited by Platnick and Rand
 temperature no proof of decay in any periodic or infinite setting was found. The doubling criterion is
 known and is due to the papers above.
 
-**Verdict:** partly settled here, by a written proof that has had no second reader. The proof covers decay on all
+**Verdict:** partly settled here, by a written proof read once by a second agent of the same model, by no person and no other model. The proof covers decay on all
 tori and uniqueness among Gibbs measures invariant under a finite-index group of translations. Uniqueness
 among all Gibbs measures for q = 4 stays open. No statement about novelty is made.
 

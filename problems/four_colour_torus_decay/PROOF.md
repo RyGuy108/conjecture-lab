@@ -20,7 +20,7 @@ all Gibbs measures. NOT shown: decay in a finite box with arbitrary boundary col
 the tail field, or anything about Glauber dynamics. So the problem is answered only in part, and the
 uniqueness half of it stays open for q = 4.
 
-Status: written 2026-12-24. No second reader yet. Sections 1 and 2 use numbers that `verify.py`
+Status: written 2026-12-24. Read once by a second agent of the same model, by no person and no other model. Sections 1 and 2 use numbers that `verify.py`
 recomputes and checks; Sections 3 to 5 (Theorems B, C, D) rest on the text alone.
 
 ## 0. Notation and results
