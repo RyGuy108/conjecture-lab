@@ -128,7 +128,7 @@ A claim may be called new only once another account has redone its novelty searc
 | icosahedral_spherical_designs_odd | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| m_bipartite_ramsey | partial | free | | |
+| m_bipartite_ramsey | partial | B | fm/b-bipartite-gaps | 2026-12-24 |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | B | fm/b-naw-bcc | 2026-12-17 |
