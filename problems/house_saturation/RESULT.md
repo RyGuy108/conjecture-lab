@@ -27,7 +27,7 @@ The extremal graphs for even n are listed for n = 6, 8, 10, 12, 14 only (`result
 - `uv run python problems/house_saturation/verify.py` (4 s of CPU time): recomputes everything in `result.json` that is marked as CI above from the definition of the house. It
   builds all connected house-free graphs with at most sat(n, house) edges by adding vertices. search.py, which wrote the record, adds edges instead and uses a different test for the
   added edge. The entries under `large` are only tested as graphs (house-saturated, right number of edges, no repetition, families for odd n); that the lists are complete is off-CI.
-- Controls: 3 good, 15 bad (wrong values, a missing, repeated or altered extremal graph, right graphs under a wrong n, empty and truncated lists, a float).
+- Controls: 3 good, 16 bad (wrong values, a missing, repeated or altered extremal graph, right graphs under a wrong n, empty and truncated lists, a float).
   `uv run pytest problems/house_saturation` (20 s) also compares both house tests with all placements of the house in random graphs, compares the two enumerations, and shows that the
   enumeration by itself rejects the value 11 for n = 8.
 - Off-CI enumeration, with nauty 2.8.8 (Ubuntu package 2.8.8+ds-5, `nauty-geng`) and gcc 13.3.0 (`gcc -O3`), run on 2026-12-24:
@@ -43,7 +43,7 @@ The extremal graphs for even n are listed for n = 6, 8, 10, 12, 14 only (`result
 
   The number of graphs read for N = 14 equals geng's own count (`-u`), 224238805 + 648723984.
 
-  For N = 10 (0:16) `sat_cover` read 413286 graphs; 7 of those kept have 14 edges and none has fewer. For N = 15 the run was made after Theorem B was written: it predicts nine graphs, of which K(4)
+  For N = 10 (0:16) `sat_cover` read 413286 graphs; 7 of those kept have 14 edges and none has fewer; `sat_paths` keeps the same 7 (0:14). For N = 15 the run was made after Theorem B was written: it predicts nine graphs, of which K(4)
   has leaves, and the eight found are the other eight (`offci/extremal_15_mindeg2.txt`, compared in the tests).
 
   The two filters share geng, so a fault in geng would hit both; for n <= 9 verify.py and search.py do not use geng and agree. `sat_paths.c` was written first, by another session;
