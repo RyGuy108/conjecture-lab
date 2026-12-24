@@ -38,8 +38,10 @@ The extremal graphs for even n are listed for n = 6, 8, 10, 12, 14 only (`result
   | 11 | 0:15 | 468239 / 6 | the same 6 | seconds |
   | 12 | 0:17 | 7543962 / 7 | the same 7 | 8 s |
   | 13 | 0:18 | 42198052 / 7 | the same 7 | 45 s, 35 s |
-  | 14 | 0:20 | 872962789 / 10 | 0:19 only: 224238805 / 0 | not recorded, 3 min |
-  | 15 | 0:21, minimum degree >= 2 (`-d2`) | 129575610 / 8 | not run | 5 min |
+  | 14 | 0:20 | 872962789 / 10 | the same 10 (run as 0:19 and 20:20: 224238805 / 0 and 648723984 / 10) | not recorded, 12 min |
+  | 15 | 0:21, minimum degree >= 2 (`-d2`) | 129575610 / 8 | the same 8 | 5 min, 4 min |
+
+  The number of graphs read for N = 14 equals geng's own count (`-u`), 224238805 + 648723984.
 
   For N = 10 (0:16) `sat_cover` read 413286 graphs; 7 of those kept have 14 edges and none has fewer. For N = 15 the run was made after Theorem B was written: it predicts nine graphs, of which K(4)
   has leaves, and the eight found are the other eight (`offci/extremal_15_mindeg2.txt`, compared in the tests).

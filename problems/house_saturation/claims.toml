@@ -53,7 +53,7 @@ method = "exhaustive"
 check = "off-ci"
 record = "result.json"
 bind = { value = "/large/4/n" }
-rests_on = "completeness of nauty's geng 2.8.8; two filter programs, offci/sat_cover.c and offci/sat_paths.c, gave the same graphs for n <= 13; for n = 14 both found none with at most 19 edges (RESULT.md)"
+rests_on = "completeness of nauty's geng 2.8.8; two filter programs, offci/sat_cover.c and offci/sat_paths.c, gave the same graphs for every n here (RESULT.md)"
 novelty = "none"
 previous_best = ""
 previous_best_source = "no value for n >= 10 found in the places listed in STATEMENT.md (2026-12-24)"
