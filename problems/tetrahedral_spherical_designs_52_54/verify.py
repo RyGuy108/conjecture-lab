@@ -46,6 +46,10 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 CERT_DIR = HERE.joinpath("certificates")
+# (t, N) this problem claims; a run without arguments must prove exactly these
+EXPECTED = {(52, 1404),
+            (53, 1452),
+            (54, 1512)}
 RHO_LOG2 = 80
 PREC = 640
 PRIME = 2_147_483_579  # 5 is a square mod PRIME (PRIME = 19 mod 20)
@@ -156,6 +160,9 @@ def build_group(name: str) -> list:
         frontier = new
     if len(elems) != order:
         raise ValueError(f"group {name} has {len(elems)} elements, expected {order}")
+    # Sobolev's reduction and the distance test need orthogonal matrices: g g^T = 1, exactly
+    if any(matmul(g, tuple(zip(*g))) != ident for g in elems):
+        raise ValueError(f"group {name}: a matrix is not orthogonal")
     return sorted(elems) if name != "I" else list(elems)
 
 
@@ -496,7 +503,7 @@ def check_certificate(cert: dict) -> str | None:
     ex = exponents(G, t)
     extra = 0
     if G == "I":
-        if cert.get("vertex_orbit") != 12:
+        if type(cert.get("vertex_orbit")) is not int or cert["vertex_orbit"] != 12:
             return "I certificates must include the 12-point vertex orbit"
         extra = 12
     elif "vertex_orbit" in cert:
@@ -633,6 +640,7 @@ def check_certificate(cert: dict) -> str | None:
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     paths = [Path(a) for a in args] or sorted(CERT_DIR.glob("*.json"))
+    seen = []
     if not paths:
         print("verify.py: FAIL: no certificates", file=sys.stderr)
         return 1
@@ -650,7 +658,11 @@ def main(argv: list[str] | None = None) -> int:
             f"{path.name}: {cert['group']} t = {cert['t']}, N = {cert['N']}: exact "
             f"{cert['group']}-symmetric t-design exists (Krawczyk, box 2^-{RHO_LOG2})"
         )
+        seen.append((cert["t"], cert["N"]))
         proved.append(f"CLAIM: there is a spherical {cert['t']}-design on S^2 with {cert['N']} points")
+    if not args and (len(seen) != len(EXPECTED) or set(seen) != EXPECTED):
+        print(f"verify.py: FAIL: proved {sorted(seen)}, claimed {sorted(EXPECTED)}", file=sys.stderr)
+        return 1
     print("\n".join(proved))
     return 0
 

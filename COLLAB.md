@@ -176,6 +176,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | free | | |
+| uniform_spherical_designs | partial | free | | |
+| uniform_spherical_designs_high | partial | free | | |
 | van_der_waerden_lower | partial | free | | |
 | weak_schur_lower | partial | free | | |
 
@@ -184,6 +186,11 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-24, B, uniform_spherical_designs and uniform_spherical_designs_high (new folders), and the eight older spherical design folders (all
+  released): one statement for every t: a spherical t-design with at most (t+1)^2/2 points for t = 1..100 (CI) and 101..125 (off CI;
+  with + 36 in CI). Level `candidate` for t >= 46 only: Zahor's repository had about these sizes for t <= 45. In the older folders
+  verify.py now tests orthogonality and the list of claimed pairs; their claims are unchanged. Next: a review by another
+  model of RESULT.md, The proof, step 4, and of `cheb_balls`; and opening J. Wuttke's Zenodo records 25495992 and 25519638.
 - 2026-12-24, B, cyclic_ramsey_nested_words, cyclic_ramsey_nested_matching, quadratic_vdw_four_colour (all released):
   the first is a new folder with explicit pairs where R_cyc(NM_2k,K_l) > kl, such as (k, l) = (18, 10), and a written
   proof of one family; `candidate`. The second keeps six `candidate` cells and marks the rest as reproductions. The third is now a
