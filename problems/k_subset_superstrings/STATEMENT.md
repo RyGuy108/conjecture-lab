@@ -108,8 +108,9 @@ against WIR Table 1.
 
 Also (second recheck the same day): the Weissenfels-Iurlano-Raidl paper (p. 11) says that the optimum is
 C(n,3)+2 for 3 not dividing n and C(n,4)+3 for odd n != 7. So (13,3), (9,4), (11,4), (13,4) are
-known values; the six others claimed here are not covered by it. (Changed on 2026-12-23: the 1983
-paper it cites for this is not read, so the four values are credited to Jackson 1993 below.)
+known values; the six others claimed here are not covered by it. (Updated 2026-12-23: the paper
+reports these values from Lonc, Traczyk and Truszczynski 1983 (p. 11, Remark 3), which is not read.
+The four values are also theorems of Jackson 1993, read in full, and are credited to him below.)
 
 ### Literature recheck 2026-12-21 (existence of universal cycles; entries beyond the WIR table)
 
@@ -222,9 +223,11 @@ Copies supplied by Ryan and kept outside this repository. Pages are the printed 
     length of our string. For all other recorded pairs it is longer than ours (615 for (12,4)).
 
 **Still not read:** Z. Lonc, T. Traczyk, M. Truszczyński, "Optimal f-graphs for the family of all
-k-subsets of an n-set", Data Base File Organization, 1983, pp. 247-270 (not read; as reported by Dębski
-and Lonc 2016, p. 2325). They attribute no exact value to it, so none is credited to it here; the four
-pairs of the note of 2026-12-19 are covered by Jackson 1993, which was read. Also not read:
+k-subsets of an n-set", Data Base File Organization, 1983, pp. 247-270 (not read; exact values as reported
+by Weissenfels, Iurlano and Raidl 2026, p. 11, Remark 3: C(n,3) + 2 when 3 does not divide n, with no range
+of n stated, and C(n,4) + 3 for odd n != 7). Dębski and Lonc 2016 (p. 2325) report only an asymptotic length
+from it. The four pairs of the note of 2026-12-19 are also covered by Jackson 1993, which was read, and are
+credited to Jackson. Also not read:
 Lipski 1978, Chung-Diaconis-Graham 1992, Stevens et al. 2002, Jackson's unpublished work. MathSciNet,
 zbMATH and Google Scholar were not searched. While the 1983 paper is unread, nothing here is called new.
 
