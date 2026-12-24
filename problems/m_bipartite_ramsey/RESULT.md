@@ -116,8 +116,10 @@ m = 17 the least n is 13 (turn K_{13,17}); it is 17 if n >= m is required, the p
 - **Check in CI.** `verify_row55.py` checks the three colourings from the definition and rebuilds the three CNFs
   (SHA-256). It does not check unsatisfiability; the stored LRAT proofs do.
 - **LRAT proofs** (`python3 search_row55.py prove M N 5 DIR`): 186,716,812 bytes for K_{10,21}, 272,261,120
-  for K_{11,20}, 899,578,949 for K_{13,17}. Each accepted by two LRAT checkers of this repository,
-  `lrat_check.c` and `docs/review-d/m_bipartite_ramsey_lrat.c`.
+  for K_{11,20}, 899,578,949 for K_{13,17}. Each accepted on 2026-12-24 by cake_lpr (the commit pinned in
+  `proofs/manifest.json`; 7, 9 and 30 s), by drat-trim's `lrat-check` (commit 2e3b2dc), and by two LRAT checkers
+  of this repository, `lrat_check.c` and `docs/review-d/m_bipartite_ramsey_lrat.c`. cake_lpr rejected the
+  K_{10,21} proof cut short and the K_{10,21} proof given with the K_{11,20} formula.
 - **Other routes, no stored proofs** (account B, so not a review): a separately written program that splits on the
   five rows with fewest red edges refuted every case with two solvers and reproduced all published
   (K_{2,2}, K_{3,3}) and (K_{2,2}, K_{4,4}) values; its author also rebuilt the three CNFs from the docstring alone
