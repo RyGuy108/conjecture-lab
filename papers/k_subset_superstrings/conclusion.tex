@@ -1,0 +1,58 @@
+
+\section{Claims of the first version that are withdrawn}\label{sec:withdrawn}
+
+The version of 21 December 2026, titled \emph{New explicit constructions: sorting and majority circuits, $k$-subset
+superstrings and a mixed orthogonal array}, claimed three more results as improvements. They were not: better values were
+already public, or, for the array, follow in one step from a published one. We found this in a review on 22 December 2026.
+\begin{itemize}
+  \item \emph{Boolean circuits.} We gave circuits over the full binary basis with $57$, $81$ and $41$ gates for
+        $\mathrm{SORT}_{12}$, $\mathrm{SORT}_{16}$ and $\mathrm{MAJ}_{13}$. Circuits with $56$, $79$ and $39$ gates were public
+        on 8 and 9 December 2026~\cite{booleancircuits}. We evaluated the public circuits on all inputs, and they are correct.
+  \item \emph{The pair $(10,5)$.} We gave $m(10,5)\le 264$. The value is $m(10,5)=260$: a string of length $260$ by H.~Jurksch
+        is printed in the solution of the IBM ``Ponder This'' puzzle of November 2018~\cite{ponderthis2018}, and $\beta(10,5)=260$. We checked
+        that all $252$ subsets occur in it. The length $264$ itself also follows from a string that D\k{e}bski and Lonc describe
+        \cite[(3), p.~2327]{debskilonc2016}.
+  \item \emph{Orthogonal array.} We gave an $\mathrm{OA}(80;5^1 2^{11};3)$. An $\mathrm{OA}(80;5^1 2^{12};3)$ follows by
+        doubling the $\mathrm{OA}(40;5^1 2^6;3)$ of Brouwer, Cohen and Nguyen~\cite{bcn2006}.
+\end{itemize}
+The circuits, the string and the array were correct objects. Two statements about the remaining results were wrong as well. We said
+that the method for $(12,4)$ was exhausted at length $508$ (see after Proposition~\ref{prop:cut}), and that a 2026
+table lists all ten pairs of Theorem~\ref{thm:ucycles} as open; it lists six of them as open.
+
+\section{Open problems}\label{sec:open}
+
+For $(12,4)$ the range is now $504\le m(12,4)\le 507$. A cover of length $\beta$ must meet every inequality in the proof of
+\eqref{eq:beta} with equality; for $(12,4)$ this means that each of the twelve symbols occurs exactly $42$ times. By
+Proposition~\ref{prop:cut}, a shorter cover from a symmetric sequence needs another permutation or a longer block. The pair $(9,6)$ is also
+open: $\beta(9,6)=91$, and the shortest cover we know has length $93$ \cite[Table~7]{weissenfels2026thesis}.
+
+\begin{problem}\label{prob:strings}
+Determine $m(12,4)$. More generally, does every optimal $P^n_k$-cover come from
+a universal cycle whenever one exists, as conjectured by Weissenfels, Iurlano and
+Raidl~\cite[Conj.~1]{wir2026}?
+\end{problem}
+
+For $k = 6$ with $\gcd(n,6) > 1$ the conjecture of Chung, Diaconis and Graham was open in 2016~\cite[p.~2324]{debskilonc2016}; it is
+settled for large $n$ in~\cite{glock2020euler}. For small $n$, Lemma~\ref{lem:block} gives a practical
+way to search for explicit cycles whenever some permutation acts freely; $(10,6)$ is one instance.
+
+\section*{Data availability}
+The strings, search programs, checkers and controls are in the public repository
+\url{https://github.com/RyGuy108/conjecture-lab}~\cite{conjlab}. This paper refers to the commit
+\begin{center}\texttt{\repocommit}.\end{center}
+\noindent
+The folder \path{problems/k_subset_superstrings/} holds the strings (\path{result.json}), the search code, the checker
+\path{verify.py} with its good and bad controls, and a record of the method, the dead ends and
+the run times (\path{RESULT.md}). The $507$ string and the second scripts are in \path{docs/review-d/}. The first version of this paper
+referred to ancillary files with further checkers; these were never public, and nothing here rests on them.
+
+\section*{Use of AI and computational resources}
+AI coding agents (Anthropic's Claude, through Claude Code) wrote the search programs and the checkers of
+this paper and ran them. They also corrected its text, including the passages that are new in this
+version. No independent novelty review of the results has passed yet. The
+author set the direction of the project and the kind of problems to target, chose which problems and results to pursue, and is
+responsible for every claim.
+
+The checks are arranged so that a reader need not trust the search code or the author. Every bound is supported by a string that is
+printed in this paper, and a reader can check it with a few lines of code. The searches ran on one core of a $4$-core Linux cloud
+machine; the longest run that produced a printed string took about $17$ minutes.

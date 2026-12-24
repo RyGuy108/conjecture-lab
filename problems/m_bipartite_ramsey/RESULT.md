@@ -12,8 +12,9 @@ K_{m'', value} with m'' <= m (`unsat.json`); monotonicity in both sides (STATEME
 the pair into the exact value. Every UNSAT half has a text LRAT proof accepted by drat-trim's
 `lrat-check` (an established checker; `drat_trim_lrat_check.log`) on the CNF that
 verify_unsat.py rebuilds, so every upper bound below is proved by an independently checked
-certificate (AGENTS.md), given the encoding argument in verify_unsat.py's docstring. The
-results were reviewed on 2026-12-22 (see Review).
+certificate (AGENTS.md), given the encoding argument in verify_unsat.py's docstring; the one
+exception is BR_8(K_{3,3}, K_{4,4}), which uses no SAT solver (its own section below). The
+results, except BR_8(K_{3,3}, K_{4,4}) = 52, were reviewed on 2026-12-22 (see Review).
 
 | pair | m | value | status |
 | --- | --- | --- | --- |
@@ -23,7 +24,7 @@ results were reviewed on 2026-12-22 (see Review).
 | K_{2,2}, K_{5,5} | 10 | 21 <= BR_10 <= 22 | bounds; no earlier source found (K_{10,21} undecided in 300 s) |
 | K_{3,3}, K_{4,4} | 6 | **86** | elementary (see below); not found printed |
 | K_{3,3}, K_{4,4} | 7 | **74** | no earlier source found |
-| K_{3,3}, K_{4,4} | 8 | 52 <= BR_8 <= 57 | bounds; no earlier source found (51 and 60 from the SAT runs; 52 and 57 from the review of 2026-12-22, recorded in bounds.json) |
+| K_{3,3}, K_{4,4} | 8 | **52** | exhaustive search without a SAT solver, 2026-12-24 (below); no earlier source found, several sources unread; not reviewed |
 | K_{2,2}, K_{3,3} | 4; 5, 6; 7, 8 | 15; 12; 9 | reproduction (Bi-Chartrand-Zhang 2018) |
 | K_{3,3}, K_{3,3} | 5, 6; 7, 8 | 41; 29 | reproduction (Bi-Chartrand-Zhang 2019) |
 | K_{2,2}, K_{4,4} | 5; 6, 7; 8; 9..13 | 26; 22; 16; 14 | reproduction (Rowshan, DMGT 2024) |
@@ -97,6 +98,41 @@ K_{4,4} each of the 15 row 4-sets is all blue on at most 3 columns, so n <= 2*20
   wrong encoding letter, no LRAT check named, empty list.
 - `python3 -m pytest problems/m_bipartite_ramsey` runs all of the above.
 
+### BR_8(K_{3,3}, K_{4,4}) = 52, 2026-12-24 (account B)
+
+K_{8,51} has a good colouring (`k8_exact.json`, the colouring from the review of 2026-12-22) and K_{8,52}
+has none. `python3 problems/m_bipartite_ramsey/verify_k8_exact.py` checks both in plain Python, with exact
+integers and no solver: about 1 minute on 4 cores, 4 CPU-minutes. Its docstring has the whole proof:
+
+1. A column is the set R of its red rows. An exchange argument makes all |R| equal to 3 or 4.
+2. The 3-sets then form a multigraph on 8 points with A >= 32 edges in which every 4 points span at most 3.
+3. Such systems are built up one point at a time: 3, 20, 195, 25402 classes on 4, 5, 6, 7 points.
+4. Adding the 8th point gives 179553 systems that pass two counting tests; none leaves room for the
+   52 - A columns with 4 red rows.
+
+**A mistake found and fixed on the way.** The first version counted some wasted room twice in `cover` and so
+could reject systems that do extend. A test that follows known colourings of K_{8,51} through the search
+caught it (`test_k8_exact.py`, `test_no_step_loses_a_known_colouring_of_k8_51`). The fixed script gives the
+same answer.
+
+**Other programs** (`second_search/`, written by separate agents of account B that did not see each other's
+work; same model, so not a review):
+- `ext.cpp` adds rows to whole colourings instead: 64, 2014, 96712 classes on 5, 6, 7 rows, and none extends to
+  52 columns (98 billion nodes, 43 minutes on one core). `cpcheck.py` solved the last stage again for all
+  96712 with OR-tools CP-SAT, each to proven optimality: the maximum is 51.
+- `naive.cpp` repeats the last step of verify_k8_exact.py with no pruning beyond the defining inequalities:
+  7,954,865,764 completions of the 25402 classes, 42,310,861 with a possible A, none extends (512 s).
+- `labelled.cpp` confirms the class numbers 3, 20, 195, 25402 by orbit counting.
+- An earlier C++ version of the same decomposition (not kept) had the same mistake as the first Python version.
+
+Least certain step: the exchange argument (step 1), a written proof; it was tested on 550 random colourings.
+There is no machine-checked certificate. `bounds.json` and `verify_bounds.py` (52..57, next section) stay as
+they were: their upper bound needs only a two-line count.
+
+Prior art (searches of 2026-12-24, full list in STATEMENT.md): no source read states a value or bound for
+BR_8(K_{3,3}, K_{4,4}). Published or public Zarankiewicz bounds give at most <= 56: A. Canli's
+z(8,n;4,4) <= 4n + 36 (GitHub, not peer reviewed) with the count of red triples.
+
 ### Bounds for BR_8(K_{3,3}, K_{4,4}), recorded 2026-12-23 by account D
 
 52 <= BR_8(K_{3,3}, K_{4,4}) <= 57. Both ends come from the review of 2026-12-22 below and are now
@@ -115,8 +151,8 @@ exact arithmetic, runs in CI with the other verify scripts).
   (lower bound 53 with the same colouring, upper bound 56 or 58, weights too small, negative
   weight, one edge flipped, a column dropped, m = 9 claimed, roles of red and blue swapped,
   empty list, float, truncated file).
-- The earlier bounds 51 and 60 (SAT, uncertified) are superseded. Between 52 and 57 nothing is
-  known here; the integer program's bound n <= 55 is floating point and proves nothing.
+- The earlier bounds 51 and 60 (SAT, uncertified) are superseded. The exact value is in the section above
+  (2026-12-24).
 - Written by account D, who also wrote the review below, so this part has had no independent
   check: it needs a review by a different model.
 

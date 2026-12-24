@@ -26,13 +26,17 @@ RECORDED = Path(__file__).with_name("result.json")
 SMALL, SIZE, MAX_N = 7, 4, 91
 
 
-def check(data: dict) -> str | None:
+def check(data: object) -> str | None:
+    if not isinstance(data, dict):
+        return "input is not a JSON object"
     small, large = data.get("small_side"), data.get("large_side")
     if not isinstance(small, list) or not isinstance(large, list):
         return "missing small_side or large_side"
     if len(small) != SMALL:
         return f"small side has {len(small)} lists, expected {SMALL}"
-    if not 1 <= len(large) <= MAX_N or data.get("n") != len(large):
+    if type(data.get("list_size")) is not int or data["list_size"] != SIZE:
+        return f"list_size must be the integer {SIZE}"
+    if not 1 <= len(large) <= MAX_N or type(data.get("n")) is not int or data["n"] != len(large):
         return f"large side has {len(large)} lists (n field {data.get('n')}), expected 1..{MAX_N}"
     for x in small + large:
         if not isinstance(x, list) or len(x) != SIZE or len(set(x)) != SIZE:
@@ -60,6 +64,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"verify.py: FAIL ({path}): {err}", file=sys.stderr)
         return 1
     print(f"verify.py: ok, K_(7,{len(data['large_side'])}) with these 4-lists has no proper colouring")
+    print(f"CLAIM: t_3(4) <= {len(data['large_side'])}")
     return 0
 
 
