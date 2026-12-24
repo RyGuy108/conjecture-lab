@@ -1,0 +1,6 @@
+== selfdual_7 type=isosceles:0 prec=256 n=72 pv=128 nv=36 q=0.135 logrho=-130 newton=3 shift=0 frac=0 scaleT=1 tamper=-1
+  gen 0: N=1544 newton_corr=2^-116.2 |Psi_N|=2^3.8 Kw=2.91 idx=1 t=47.4s
+  gen 1: N=1544 newton_corr=2^-206.1 |Psi_N|=2^3.8 Kw=2.91 idx=1 t=94.5s
+  check: PROVED why=0 bad_segment=-1 seg_margin=3.85e-10 end_margin=0.25 dmin>=2.19816e-05 least_period=PROVED within_2^-90_of_seed=yes time_check=36.4s
+RESULT {"name":"selfdual_7","type":"isosceles","idx":1,"verdict":"PROVED","within_2^-90_of_seed":true,"least_period":true,"N":1544,"n":72,"prec":256,"nv":36,"pv":128,"q":0.135,"log2_radius_xy":-130,"log2_radius_T":-128,"r0":6.30395e-41,"dmin_lower":2.1981562e-05,"seg_margin":3.855e-10,"end_margin":0.25,"x":"[0.1549010743044208427041219596482413058853167521979650078482297847981141670933817470453944079054115231 +/- 7.12e-102]","y":"[0.6460870372874911408792882204257747443630885261484547504964279082809812681187606431231565876678954655 +/- 1.12e-102]","T":"[4.757852677053144817132623576725678942181759423446301955113537987112686337619056748026590584742593072 +/- 7.95e-101]","J_T_absE_3_2":"[30.5184098897391830205229288275 +/- 5.33e-30]","sec_gen":94.5,"sec_check":36.4}
+exit=0

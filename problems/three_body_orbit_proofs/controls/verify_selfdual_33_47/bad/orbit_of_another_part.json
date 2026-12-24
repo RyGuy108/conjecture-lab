@@ -1,0 +1,23 @@
+{
+ "orbits": [
+  {
+   "name": "table1_ic2",
+   "source": "arXiv:2308.16159 Table 1, i.c. 2 (same orbit as i.c. 1)",
+   "x": "0.20815094099721241496659892075009882e-4",
+   "y": "0.18872009777437048186293267026882646e0",
+   "T": "0.13906231911063024951694149536454744e1",
+   "bits": 192,
+   "order": 28,
+   "var_order": 12,
+   "step_tol_bits": 150,
+   "radius_exp": 90,
+   "radius_T_exp": 90,
+   "components": [
+    0,
+    1,
+    2
+   ],
+   "min_sq_dist_at_least": "1/2000000000"
+  }
+ ]
+}
