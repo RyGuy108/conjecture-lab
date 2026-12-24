@@ -10,7 +10,12 @@ from itertools import combinations
 
 import pytest
 
-from problems.isolation_packing_two_trees import census, search, verify
+from problems.isolation_packing_two_trees import (
+    census,
+    search,
+    second_checker,
+    verify,
+)
 
 
 def test_verify_accepts_recorded_result() -> None:
@@ -22,6 +27,26 @@ def test_examples_in_the_record_are_the_ones_search_builds() -> None:
     assert record["three_tree"] == search.from_graph6(search.THREE_TREE)
     assert record["outerplanar_double"] == search.from_expression(search.OUTERPLANAR)
     assert record["large_mop"] == search.LARGE_MOP
+
+
+def test_second_checker() -> None:
+    """The program of another author accepts the record and the tables in PROOF.md, and refuses changed lists."""
+    assert second_checker.main([]) == 0
+    bad = search.HERE / "controls" / "verify" / "bad"
+    for name in (
+        "a_profile_missing",
+        "a_one_cost_entry_lower_by_one",
+        "a_final_inequality_fails",
+        "b_one_cost_entry_lower_by_one",
+        "c_all_marked_linked",
+    ):
+        assert second_checker.main([str(bad / f"{name}.json")]) == 1, name
+
+
+def test_gomez_gutierrez_graph() -> None:
+    """RESULT.md: two 4-cycles x1 y1 x2 y2 and x3 y3 x4 y4 joined by x2 y3 have gamma = 3, not 2 rho = 4."""
+    edges = [(x + d, y + d) for d in (0, 4) for x in (0, 1) for y in (2, 3)] + [(1, 6)]
+    assert verify.parameters(8, edges)[1:] == (2, 3) == census.values(8, edges)[1:]
 
 
 @pytest.mark.skipif(shutil.which("g++") is None, reason="needs g++")

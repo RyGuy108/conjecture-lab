@@ -7,7 +7,7 @@ Run from the repo root:
 What it does, from the definitions, in exact integer arithmetic (standard library only):
 
 1. Control. For every rooted graph that the gluing operations build on at most 5 vertices, and for a fixed
-   list of larger ones, the tables given by the gluing formulas (PROOF.md, Lemmas 1-4) are compared with
+   list of larger ones, the tables given by the gluing formulas (PROOF.md, Lemmas 1-3) are compared with
    tables found by running over all vertex subsets.
 2. Certificates. For each of the three profile lists: every listed profile satisfies the final inequality,
    the base cases are covered, and every combination of two listed profiles (and of the named exceptional

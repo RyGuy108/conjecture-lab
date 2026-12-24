@@ -57,7 +57,8 @@ In each case also: equality for every value of rho. Proofs: PROOF.md. There is n
   - zerothesis.com and leapsinbounds.org, front pages: no domination, isolation or packing numbers of graphs.
   - Two screenings of this problem by other sessions, earlier on the same day, had searched for follow-ups of the source with the same result.
   - **Not searched:** Google Scholar and Zenodo's own search (both refuse automated access), House of Graphs (the site needs JavaScript and was not reached), OEIS (host not reachable; no
-    integer sequence is claimed), MathSciNet, zbMATH, MathOverflow, theses.
+    integer sequence is claimed), MathSciNet, zbMATH, MathOverflow, theses other than the next one.
+  - G. Boyer, "On Variations of Isolation in Graphs", thesis, Clemson University 2025: partly searched by a second agent (about 5/6 of the text, through a fetch tool): no packing number and no sun.
 - **Sources opened** (2026-12-24):
   - The source, arXiv:2606.18172v1, page text through alphaXiv, all 20 pages.
   - R. Gómez, J. Gutiérrez, "Domination and packing in graphs", arXiv:2402.05088v2 (8 February 2024, the current arXiv version), all 12 pages. Theorem 6:

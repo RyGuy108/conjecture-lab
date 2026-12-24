@@ -1,5 +1,5 @@
-# What this problem establishes; format in README.md. The three theorems rest on PROOF.md, which nobody but
-# its author has read; verify.py checks the finite conditions in it (the certificate_* claims) and the examples.
+# What this problem establishes; format in README.md. The three theorems rest on PROOF.md, which no other
+# model and no person has reviewed (RESULT.md, Review); verify.py checks the finite conditions in it (the certificate_* claims) and the examples.
 # Not claimed: that the lists are shortest, that 345 is the least order for large_mop, or anything about novelty.
 
 [[claim]]
@@ -109,7 +109,7 @@ record = "result.json"
 bind = { statement = "/statements/outerplanar_double" }
 novelty = "none"
 previous_best = ""
-previous_best_source = "none searched for"
+previous_best_source = "the graphs G'_k of Gomez-Gutierrez, arXiv:2402.05088v2, p. 10 (connected, outerplanar), are said there to have gamma = 2 rho = 2k, but gamma(G'_2) = 3 (opened 2026-12-24; journal version not read); no other source searched for"
 
 [[claim]]
 id = "large_mop"

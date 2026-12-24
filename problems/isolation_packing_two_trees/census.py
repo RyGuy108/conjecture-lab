@@ -7,7 +7,8 @@ outerplanar) or `three` (3-trees). Every graph of the class with at most N verti
 isomorphism (canonical labels from nauty's labelg, which must be installed as `nauty-labelg` or `labelg`),
 and iota, rho and gamma are found by exhaustive search. Prints, for each order, the number of graphs, the
 largest iota - rho, gamma - 2 rho, iota - 2 rho and gamma - iota - rho, and the graph6 codes of the graphs at the bounds
-gamma = 2 rho (mop), iota = 2 rho (outerplanar) and iota > rho (all classes but outerplanar).
+gamma = 2 rho (mop), iota = 2 rho (outerplanar) and iota > rho (all classes but outerplanar); last the number of
+graphs with gamma = 2 rho >= 4.
 """
 
 from __future__ import annotations
@@ -122,14 +123,17 @@ def main() -> int:
         graphs = spanning(layer) if name == "outerplanar" else layer
         worst = [-n, -2 * n, -2 * n, -2 * n]
         tight = []
+        double = []  # gamma = 2 rho with rho >= 2
         for code in graphs:
             iota, rho, gamma = values(*decode(code))
             worst = [max(worst[0], iota - rho), max(worst[1], gamma - 2 * rho), max(worst[2], iota - 2 * rho), max(worst[3], gamma - iota - rho)]
             hit = {"mop": gamma == 2 * rho or iota > rho, "outerplanar": iota == 2 * rho}.get(name, iota > rho)
+            if gamma == 2 * rho >= 4:
+                double.append(code)
             if hit:
                 tight.append(code)
         shown = " ".join(tight[:6])
-        print(f"{name} n={n}: {len(graphs)} graphs, max iota-rho {worst[0]}, gamma-2rho {worst[1]}, iota-2rho {worst[2]}, gamma-iota-rho {worst[3]}; hits {len(tight)} {shown}", flush=True)
+        print(f"{name} n={n}: {len(graphs)} graphs, max iota-rho {worst[0]}, gamma-2rho {worst[1]}, iota-2rho {worst[2]}, gamma-iota-rho {worst[3]}; hits {len(tight)} {shown}; gamma = 2 rho >= 4: {len(double)}", flush=True)
         if n == last:
             return 0
         layer = canonical({encode(n + 1, new) for code in layer for new in grow(base, *decode(code))})

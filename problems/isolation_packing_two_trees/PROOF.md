@@ -1,6 +1,6 @@
 # Proofs
 
-Written by the author of this record and not yet reviewed by anyone else. The finite conditions (A), (B)
+Written by the author of this record. Not reviewed by another model or by a person; a second agent of the same model family re-derived the lemmas (RESULT.md, Review). The finite conditions (A), (B)
 and (C) below are checked by `verify.py`; everything else here is a written argument. Section 9 says which
 is which.
 
@@ -144,7 +144,7 @@ V(H1) ∩ V(H2) = {a}. With roots a, b for H,
 
 *Proof.* The vertex z is no root of H, so by the argument of Lemma 0 its state in H2 must be one of I, D, U, and each
 set that fits in H2 with a promise-free z does so with one of them. The rest is the proof of Lemma 1 for the single
-root a. (w = Z may be left out, since a root in state Z may also be given A.) QED
+root a. (For the table of a graph, w = Z could be left out, since a root in state Z may also be given A. A profile need not have r(x, A) >= r(x, Z), so for profiles all three w are needed.) QED
 
 Write p + E for the union of p with E in the sense of Lemma 1, applied to tables. It adds the edge ab. Exchanging the roots
 transposes the tables; call this the mirror image. Lemma 3 with the mirror image hangs a part on b.
@@ -163,6 +163,8 @@ tables p1 * p2 computed by Lemmas 1-3 are s-covered by p, then H1 * H2 is s-cove
 *Proof.* Let t1, t2, t be the integers in question. The formulas are minima (maxima) of sums of one entry of each table
 and a constant. So they are monotone, and adding s t1 and s t2 to the entries of F1 and F2 adds s (t1 + t2) to the result; the same for
 R with t1 + t2. Hence f_H <= F + s (t1 + t2 + t) and r_H >= R + t1 + t2 + t. QED
+
+The same holds for several operations in a row: take for p the table p1 * p2 itself (t = 0) and apply the lemma again. Section 6 uses this for a series followed by the union with E.
 
 **Lemma 5.** Let H be s-covered by p. Let either G = H and p+ = p, or let H not contain the edge ab, G = H plus the edge ab, and p+ = p + E. Write j(p) for the minimum of
 the cost table of p+ over the pairs of states without P (Lemma 0) and k(p) for the maximum of its packing table. If j(p) <= s k(p) - d, then iota(G) <= s rho(G) - d
@@ -250,7 +252,7 @@ gamma = 2 (no vertex is adjacent to all others; two vertices of the middle trian
 ## 6. Theorem C
 
 Let G be a connected outerplanar graph with n >= 2 vertices. If n >= 3, adding edges as long as the graph stays outerplanar gives a MOP on the same
-vertices, so G is a spanning subgraph of a MOP M; if n = 2, let M = G = K2. Let ab be an outer edge of M (ab itself, if n = 2). Now ab need not be an edge of G, and the
+vertices (an outerplanar graph on n >= 3 vertices to which no edge can be added is a polygon with all its bounded faces triangles; standard), so G is a spanning subgraph of a MOP M; if n = 2, let M = G = K2. Let ab be an outer edge of M (ab itself, if n = 2). Now ab need not be an edge of G, and the
 tables are those of the parts as they are, with the edge ab if it is present.
 
 A **part** is a rooted graph (H; a, b) that is a spanning subgraph of K2 or of a MOP M with outer edge ab (or K2 itself), such that every component of H
@@ -276,7 +278,7 @@ A profile now also says whether it is for linked or for not linked parts, and "c
 
 **Proof of the inequality.** By induction on the number of vertices every part is one of the four named ones or is 2-covered by a profile of the list. For 2 vertices the
 parts are K2 and O. For more, use the decomposition above, Lemmas 1, 2 and 4, and (C2). If G is covered, Lemma 5 with d = 1 gives
-iota(G) <= 2 rho(G) - 1. K2, P3 and P4 have iota = rho = 1. For a single vertex iota = 0 and rho = 1. In C5 the set N[v] misses
+iota(G) <= 2 rho(G) - 1. K2 and P3 have iota = rho = 1, and P4 has iota = 1 and rho = 2 (its two ends), so the inequality holds for all three. For a single vertex iota = 0 and rho = 1. In C5 the set N[v] misses
 an edge for every v, so iota = 2 (two adjacent vertices suffice), and rho = 1. QED
 
 For an outerplanar graph with several components, add up: iota(G) <= 2 rho(G) - m, where m is the number of components that are not C5.
@@ -394,5 +396,6 @@ Hang at b (row p, column q)
 - `verify.py` (in CI) checks (A0)-(A2), (B0)-(B3) and (C0)-(C2) in full, with the formulas of Lemmas 1-3. It also compares these formulas with tables found directly from the definitions
   of section 2, for all gluings that lead to at most 5 vertices and for some larger ones, and finds iota, rho and gamma by exhaustive search for the members k = 1, ..., 4 of the three families, for
   the sun, C5 and the two single graphs in `result.json`.
+- `second_checker.py`, a program of another author, in test_problem.py: (A0)-(A2), (B0)-(B3) and (C0)-(C2) again, and every entry of the tables in section 8.
 - Not checked by program: Lemmas 0-6 as general statements, the decompositions in sections 5 and 6, and the lower and upper bounds in section 7 for k >= 5.
 - Evidence, not proof: `census.py` (off CI) finds no violation among all small graphs of each class (RESULT.md).
