@@ -363,7 +363,7 @@ Sources: `leaps-in-bounds`, `zerothesis`, `zenodo`, `oeis`, `arxiv-12-months`, `
 `product`, `direct-sum`, `recursive`, `deletion`, `table`, `corollary`.
 
 `new-reviewed` needs the receipt `reviews/<slug>/novelty-<claim id>.toml`, by another account on
-another model, and that reviewer's own record of the same form. That record must be committed before
+a model that is not a Claude model, or by a person, and that reviewer's own record of the same form. That record must be committed before
 any receipt for this version of the claim, and never changed, renamed or squashed afterwards; a
 search done again needs a new file name. The author's record must still be the one in the reviewed
 commit; later searches are added to it. A shallow clone cannot check a receipt.
@@ -377,7 +377,7 @@ date = 2026-12-23
 author_account = "D"                   # as in the author's record in novelty.toml
 author_model = "model id"
 reviewer_account = "A"                 # must differ from the author's; as in the blind record
-reviewer_model = "model id, or human"  # must differ from the author's unless human
+reviewer_model = "model id, or human"  # not a Claude model, and not the author's
 blind_record = "reviews/my_problem/novelty-w44_lower-blind.toml"
 blind_commit = "<40-character hash>"   # the commit that added blind_record
 comparison = "what each side found that the other missed, and how it was settled"
