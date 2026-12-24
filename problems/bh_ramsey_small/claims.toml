@@ -1,0 +1,368 @@
+# What this problem establishes; format in README.md. BR_h(k) as in STATEMENT.md. Nothing is claimed as new.
+# Not claimed: the controls BR_2(k), k <= 4 (known values); the SAT route for five upper bounds (no claim
+# rests on it); that no better lower bound exists for k >= 7 (search limits, not upper bounds).
+# The upper bounds BR_3(6) <= 28 and BR_4(6) <= 25 are off-CI searches with no certificate.
+
+[[claim]]
+id = "br3_1"
+quantity = "BR_h(k)"
+parameters = { h = 3, k = 1 }
+kind = "exact"
+value = "3"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/exact/4/value", h = "/exact/4/h", k = "/exact/4/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br3_2"
+quantity = "BR_h(k)"
+parameters = { h = 3, k = 2 }
+kind = "exact"
+value = "7"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/exact/5/value", h = "/exact/5/h", k = "/exact/5/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br3_3"
+quantity = "BR_h(k)"
+parameters = { h = 3, k = 3 }
+kind = "exact"
+value = "10"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/exact/6/value", h = "/exact/6/h", k = "/exact/6/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br3_4"
+quantity = "BR_h(k)"
+parameters = { h = 3, k = 4 }
+kind = "exact"
+value = "17"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/exact/7/value", h = "/exact/7/h", k = "/exact/7/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br3_5"
+quantity = "BR_h(k)"
+parameters = { h = 3, k = 5 }
+kind = "exact"
+value = "21"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/exact/8/value", h = "/exact/8/h", k = "/exact/8/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br4_1"
+quantity = "BR_h(k)"
+parameters = { h = 4, k = 1 }
+kind = "exact"
+value = "3"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/exact/9/value", h = "/exact/9/h", k = "/exact/9/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br4_2"
+quantity = "BR_h(k)"
+parameters = { h = 4, k = 2 }
+kind = "exact"
+value = "5"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/exact/10/value", h = "/exact/10/h", k = "/exact/10/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br4_3"
+quantity = "BR_h(k)"
+parameters = { h = 4, k = 3 }
+kind = "exact"
+value = "10"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/exact/11/value", h = "/exact/11/h", k = "/exact/11/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br4_4"
+quantity = "BR_h(k)"
+parameters = { h = 4, k = 4 }
+kind = "exact"
+value = "13"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/exact/12/value", h = "/exact/12/h", k = "/exact/12/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br4_5"
+quantity = "BR_h(k)"
+parameters = { h = 4, k = 5 }
+kind = "exact"
+value = "18"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/exact/13/value", h = "/exact/13/h", k = "/exact/13/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br3_6_lower"
+quantity = "BR_h(k)"
+parameters = { h = 3, k = 6 }
+kind = "lower"
+value = "28"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/evidence/0/value", h = "/evidence/0/h", k = "/evidence/0/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br3_6_upper"
+quantity = "BR_h(k)"
+parameters = { h = 3, k = 6 }
+kind = "upper"
+value = "28"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/evidence/0/value", h = "/evidence/0/h", k = "/evidence/0/k" }
+rests_on = "no certificate and not in CI: exhaustive runs of search_dfs.c (2,644,302,359 nodes) and search_ordered.c (13,122,249,961 nodes), RESULT.md, How it was checked; repeated by docs/review-d/bh_ramsey_small_search.c (RESULT.md, Review by account D); verify.py does not repeat them"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br3_6_exact"
+quantity = "BR_h(k)"
+parameters = { h = 3, k = 6 }
+kind = "exact"
+value = "28"
+method = "exhaustive"
+check = "off-ci"
+from = ["br3_6_lower", "br3_6_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br4_6_lower"
+quantity = "BR_h(k)"
+parameters = { h = 4, k = 6 }
+kind = "lower"
+value = "25"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/evidence/1/value", h = "/evidence/1/h", k = "/evidence/1/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br4_6_upper"
+quantity = "BR_h(k)"
+parameters = { h = 4, k = 6 }
+kind = "upper"
+value = "25"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/evidence/1/value", h = "/evidence/1/h", k = "/evidence/1/k" }
+rests_on = "no certificate and not in CI: exhaustive runs of search_dfs.c, search.py and search_ordered.c, RESULT.md, How it was checked; repeated by docs/review-d/bh_ramsey_small_search.c (RESULT.md, Review by account D); verify.py does not repeat them"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br4_6_exact"
+quantity = "BR_h(k)"
+parameters = { h = 4, k = 6 }
+kind = "exact"
+value = "25"
+method = "exhaustive"
+check = "off-ci"
+from = ["br4_6_lower", "br4_6_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br3_7_lower"
+quantity = "BR_h(k)"
+parameters = { h = 3, k = 7 }
+kind = "lower"
+value = "34"
+strict = true
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/lower_bounds/0/greater_than", h = "/lower_bounds/0/h", k = "/lower_bounds/0/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br3_8_lower"
+quantity = "BR_h(k)"
+parameters = { h = 3, k = 8 }
+kind = "lower"
+value = "40"
+strict = true
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/lower_bounds/1/greater_than", h = "/lower_bounds/1/h", k = "/lower_bounds/1/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br3_9_lower"
+quantity = "BR_h(k)"
+parameters = { h = 3, k = 9 }
+kind = "lower"
+value = "45"
+strict = true
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/lower_bounds/2/greater_than", h = "/lower_bounds/2/h", k = "/lower_bounds/2/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br3_10_lower"
+quantity = "BR_h(k)"
+parameters = { h = 3, k = 10 }
+kind = "lower"
+value = "51"
+strict = true
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/lower_bounds/3/greater_than", h = "/lower_bounds/3/h", k = "/lower_bounds/3/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br4_7_lower"
+quantity = "BR_h(k)"
+parameters = { h = 4, k = 7 }
+kind = "lower"
+value = "28"
+strict = true
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/lower_bounds/4/greater_than", h = "/lower_bounds/4/h", k = "/lower_bounds/4/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br4_8_lower"
+quantity = "BR_h(k)"
+parameters = { h = 4, k = 8 }
+kind = "lower"
+value = "32"
+strict = true
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/lower_bounds/5/greater_than", h = "/lower_bounds/5/h", k = "/lower_bounds/5/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br4_9_lower"
+quantity = "BR_h(k)"
+parameters = { h = 4, k = 9 }
+kind = "lower"
+value = "36"
+strict = true
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/lower_bounds/6/greater_than", h = "/lower_bounds/6/h", k = "/lower_bounds/6/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"
+
+[[claim]]
+id = "br4_10_lower"
+quantity = "BR_h(k)"
+parameters = { h = 4, k = 10 }
+kind = "lower"
+value = "40"
+strict = true
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/lower_bounds/7/greater_than", h = "/lower_bounds/7/h", k = "/lower_bounds/7/k" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md: no numerical value or bound of BR_h(k) for h >= 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)"

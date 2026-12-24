@@ -1,0 +1,79 @@
+# What this problem establishes; format in README.md. All of it is reproduction (D. Gerloski, 2026;
+# STATEMENT.md, recheck of 2026-12-19). Not claimed: R_ord(K_4,P_7^alt) <= 23 and R_ord(K_4,P_6^alt)
+# <= 19 (not shown); R_ord(K_3,P_6^alt) >= 13 (only a control, not in result.json); solver timings,
+# dead ends, and the off-CI regenerations of the proofs.
+
+[[claim]]
+id = "k3_p9_lower"
+quantity = "R_ord(K_a,P_b^alt)"
+parameters = { a = 3, b = 9 }
+kind = "lower"
+value = "20"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/lower_bounds/1/claim", a = "/lower_bounds/1/a", b = "/lower_bounds/1/b" }
+novelty = "none"
+previous_best = ">= 20"
+previous_best_source = "arXiv:2604.16188, Table 9 (STATEMENT.md; opened 2026-12-13); = 20 posted by D. Gerloski, GitHub DylanGerloski/ordered-ramsey-K3-P9alt (STATEMENT.md, recheck of 2026-12-19)"
+
+[[claim]]
+id = "k3_p9_upper"
+quantity = "R_ord(K_a,P_b^alt)"
+parameters = { a = 3, b = 9 }
+kind = "upper"
+value = "20"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { statement = "/unsat/0/claim", a = "/unsat/0/a", b = "/unsat/0/b" }
+rests_on = "CNF soundness argument in the verify_unsat.py docstring; verify_unsat.py rebuilds the CNF and matches its hash, cake_lpr checks the stored LRAT proof (proofs/manifest.json)"
+novelty = "none"
+previous_best = "<= 20"
+previous_best_source = "D. Gerloski, GitHub DylanGerloski/ordered-ramsey-K3-P9alt, commits 19 and 28 Nov 2026 (STATEMENT.md, recheck of 2026-12-19)"
+
+[[claim]]
+id = "k3_p9_exact"
+quantity = "R_ord(K_a,P_b^alt)"
+parameters = { a = 3, b = 9 }
+kind = "exact"
+value = "20"
+method = "lrat"
+check = "ci-scheduled"
+from = ["k3_p9_lower", "k3_p9_upper"]
+novelty = "none"
+previous_best = "= 20"
+previous_best_source = "D. Gerloski, GitHub DylanGerloski/ordered-ramsey-K3-P9alt, commits 19 and 28 Nov 2026 (STATEMENT.md, recheck of 2026-12-19)"
+
+[[claim]]
+id = "k4_p7_lower"
+quantity = "R_ord(K_a,P_b^alt)"
+parameters = { a = 4, b = 7 }
+kind = "lower"
+value = "23"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { statement = "/lower_bounds/0/claim", a = "/lower_bounds/0/a", b = "/lower_bounds/0/b" }
+novelty = "none"
+previous_best = ">= 23"
+previous_best_source = "D. Gerloski, GitHub DylanGerloski/ordered-ramsey-K3-P9alt, K_22 colouring (STATEMENT.md, recheck of 2026-12-19)"
+
+[[claim]]
+id = "k3_p6_upper"
+quantity = "R_ord(K_a,P_b^alt)"
+parameters = { a = 3, b = 6 }
+kind = "upper"
+value = "13"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_unsat.py"
+record = "unsat.json"
+bind = { statement = "/unsat/1/claim", a = "/unsat/1/a", b = "/unsat/1/b" }
+rests_on = "CNF soundness argument in the verify_unsat.py docstring; verify_unsat.py rebuilds the CNF and matches its hash, cake_lpr checks the stored LRAT proof (proofs/manifest.json)"
+novelty = "none"
+previous_best = "<= 13"
+previous_best_source = "arXiv:2604.16188, Table 15 (STATEMENT.md; opened 2026-12-13)"

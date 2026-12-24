@@ -1,0 +1,48 @@
+# What this problem establishes; format in README.md. C_B2(f) is the least number of two-input gates
+# (any of the 16 functions) in a circuit for f. All three bounds are weaker than the published ones in
+# previous_best. Not claimed: any lower bound or minimality, or that these sizes are new.
+
+[[claim]]
+id = "sort12"
+quantity = "C_B2(SORT_n)"
+parameters = { n = 12 }
+kind = "upper"
+value = "57"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/circuits/0/size", n = "/circuits/0/n" }
+novelty = "none"
+previous_best = "<= 56"
+previous_best_source = "github.com/alexanderskulikov/boolean-circuits, commit a20bca2; simulated on every input (RESULT.md, Review by account D, 2026-12-22)"
+
+[[claim]]
+id = "sort16"
+quantity = "C_B2(SORT_n)"
+parameters = { n = 16 }
+kind = "upper"
+value = "81"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/circuits/1/size", n = "/circuits/1/n" }
+novelty = "none"
+previous_best = "<= 79"
+previous_best_source = "github.com/alexanderskulikov/boolean-circuits, commit 96d989d; simulated on every input (RESULT.md, Review by account D, 2026-12-22)"
+
+[[claim]]
+id = "maj13"
+quantity = "C_B2(MAJ_n)"
+parameters = { n = 13 }
+kind = "upper"
+value = "41"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/circuits/2/size", n = "/circuits/2/n" }
+novelty = "none"
+previous_best = "<= 39"
+previous_best_source = "github.com/alexanderskulikov/boolean-circuits, commit 827ded0; simulated on every input (RESULT.md, Review by account D, 2026-12-22)"

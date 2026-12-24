@@ -82,6 +82,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
     shown = ", ".join(f"a = {e['a']} (n = {e['n']})" for e in entries)
     print(f"verify: ok: no monochromatic solution, so R3 > n, for {shown}")
+    for e in entries:
+        print(f"CLAIM: R3({e['a']}) >= {e['n'] + 1}")
     return 0
 
 

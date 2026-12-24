@@ -103,7 +103,7 @@ No Lean statement (Lean cannot be built on the machine this record was started o
     arihantlodha-cmd preprint claims a full proof of Conjecture 1.1 with LRAT certificates for
     a ≤ 64, so it is settled in a (unreviewed) preprint. The same preprint covers b = 11, the
     lab's `rado_three_colour_b11`.
-  - Conjecture 1.2 at a = 17 (b = 18, …, 33): new, but n = 17³b ≥ 88,434 for every b; kept as
+  - Conjecture 1.2 at a = 17 (b = 18, …, 33): no earlier source found (searches of 2026-12-13), but n = 17³b ≥ 88,434 for every b; kept as
     a follow-up once a = 15 works.
   - Even a in ax + ay = bz: no conjectured formula (the paper says the data do not allow one).
   - a(x − y) = bz: settled for a ≥ b + 2 (Chang–De Loera–Wesley, as cited by

@@ -310,6 +310,23 @@ def _no_reals(token: str) -> int:
     raise ValueError(f"non-integer number {token} in record")
 
 
+def print_claims(rec: dict) -> None:
+    """The checked record as CLAIM lines (claims.toml)."""
+    cex, fams = rec["counterexample_conj_3_10"], rec["families"]
+    print(f"CLAIM: the graph G({cex['q']}, {cex['a0']}) has no Hamilton cycle, so Sun's Conjecture 3.10 "
+          f"fails at q = {cex['q']}, a0 = {cex['a0']}")
+    pairs = ", ".join(f"({q}, {a})" for q, a in fams["F"]["no_cycle"])
+    print(f"CLAIM: among prime powers q >= {fams['F']['lo']} and all a0 in F_q, G(q, a0) has no Hamilton "
+          f"cycle exactly for (q, a0) in {pairs}, checked for every prime power q up to {fams['F']['hi']}")
+    names = {"S": "Sun's Conjecture 3.8 (sums)", "D": "Sun's Conjecture 3.8 (differences)",
+             "H": "Conjecture 3.7(ii) of Sun and Hou (sums)",
+             "K": "Conjecture 3.7(ii) of Sun and Hou (differences)"}
+    for fam, name in names.items():
+        listed = ", ".join(str(p) for p in fams[fam]["no_cycle"])
+        print(f"CLAIM: {name}: the primes p >= {fams[fam]['lo']} without a cycle are exactly {listed}, "
+              f"checked for every prime up to {fams[fam]['hi']}")
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     path = Path(args[0]) if args else RECORDED
@@ -330,6 +347,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(f"verify.py: OK {path.name}: " + "; ".join(
         f"{f} [{fams[f]['lo']},{fams[f]['hi']}] no_cycle={fams[f]['no_cycle']}" for f in FAMILIES))
+    print_claims(rec)
     return 0
 
 

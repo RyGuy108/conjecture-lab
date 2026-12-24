@@ -1,0 +1,618 @@
+# What this problem establishes; format in README.md. R3(a) is for ax + 11y = 11z (STATEMENT.md).
+# Upper bounds R3(a) <= a^3 + a^2 + 23a + 1 for every a in 17..52 except 22, 33, 44 (33 values, each from
+# a SAT refutation on a subset of the integers). Lower bounds, and so exact values: a = 17, 18, 19 only.
+# Not claimed: any lower bound for a >= 20 (no script or record; it is Theorem 1.3 of arXiv:2505.12085),
+# so no exact value there; the full-instance runs in sat_upper.json (no listed script reads them);
+# anything for a >= 53; the conjecture for general a.
+
+[[claim]]
+id = "a17_lower"
+quantity = "R3(a)"
+parameters = { a = 17 }
+kind = "lower"
+value = "5594"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = { at = "/colourings/0/n", plus = 1 }, a = "/colourings/0/a" }
+novelty = "none"
+previous_best = "= 5594"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a18_lower"
+quantity = "R3(a)"
+parameters = { a = 18 }
+kind = "lower"
+value = "6571"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = { at = "/colourings/1/n", plus = 1 }, a = "/colourings/1/a" }
+novelty = "none"
+previous_best = "= 6571"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a19_lower"
+quantity = "R3(a)"
+parameters = { a = 19 }
+kind = "lower"
+value = "7658"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = { at = "/colourings/2/n", plus = 1 }, a = "/colourings/2/a" }
+novelty = "none"
+previous_best = "= 7658"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a17_upper"
+quantity = "R3(a)"
+parameters = { a = 17 }
+kind = "upper"
+value = "5594"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/0/n", a = "/runs/0/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = "= 5594"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a18_upper"
+quantity = "R3(a)"
+parameters = { a = 18 }
+kind = "upper"
+value = "6571"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/1/n", a = "/runs/1/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = "= 6571"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a19_upper"
+quantity = "R3(a)"
+parameters = { a = 19 }
+kind = "upper"
+value = "7658"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/2/n", a = "/runs/2/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = "= 7658"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a20_upper"
+quantity = "R3(a)"
+parameters = { a = 20 }
+kind = "upper"
+value = "8861"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/3/n", a = "/runs/3/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = "= 8861"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a21_upper"
+quantity = "R3(a)"
+parameters = { a = 21 }
+kind = "upper"
+value = "10186"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/4/n", a = "/runs/4/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = "= 10186"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a23_upper"
+quantity = "R3(a)"
+parameters = { a = 23 }
+kind = "upper"
+value = "13226"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/5/n", a = "/runs/5/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = "= 13226"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a24_upper"
+quantity = "R3(a)"
+parameters = { a = 24 }
+kind = "upper"
+value = "14953"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/6/n", a = "/runs/6/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = "= 14953"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a25_upper"
+quantity = "R3(a)"
+parameters = { a = 25 }
+kind = "upper"
+value = "16826"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/7/n", a = "/runs/7/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = "= 16826"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a26_upper"
+quantity = "R3(a)"
+parameters = { a = 26 }
+kind = "upper"
+value = "18851"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/8/n", a = "/runs/8/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = "= 18851"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a27_upper"
+quantity = "R3(a)"
+parameters = { a = 27 }
+kind = "upper"
+value = "21034"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/9/n", a = "/runs/9/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = "= 21034"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a28_upper"
+quantity = "R3(a)"
+parameters = { a = 28 }
+kind = "upper"
+value = "23381"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/10/n", a = "/runs/10/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = "= 23381"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a29_upper"
+quantity = "R3(a)"
+parameters = { a = 29 }
+kind = "upper"
+value = "25898"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/11/n", a = "/runs/11/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = "= 25898"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a30_upper"
+quantity = "R3(a)"
+parameters = { a = 30 }
+kind = "upper"
+value = "28591"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/12/n", a = "/runs/12/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = "= 28591"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+
+[[claim]]
+id = "a31_upper"
+quantity = "R3(a)"
+parameters = { a = 31 }
+kind = "upper"
+value = "31466"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/13/n", a = "/runs/13/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a32_upper"
+quantity = "R3(a)"
+parameters = { a = 32 }
+kind = "upper"
+value = "34529"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/14/n", a = "/runs/14/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a34_upper"
+quantity = "R3(a)"
+parameters = { a = 34 }
+kind = "upper"
+value = "41243"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/15/n", a = "/runs/15/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a35_upper"
+quantity = "R3(a)"
+parameters = { a = 35 }
+kind = "upper"
+value = "44906"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/16/n", a = "/runs/16/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a36_upper"
+quantity = "R3(a)"
+parameters = { a = 36 }
+kind = "upper"
+value = "48781"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/17/n", a = "/runs/17/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a37_upper"
+quantity = "R3(a)"
+parameters = { a = 37 }
+kind = "upper"
+value = "52874"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/18/n", a = "/runs/18/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a38_upper"
+quantity = "R3(a)"
+parameters = { a = 38 }
+kind = "upper"
+value = "57191"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/19/n", a = "/runs/19/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a39_upper"
+quantity = "R3(a)"
+parameters = { a = 39 }
+kind = "upper"
+value = "61738"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/20/n", a = "/runs/20/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a40_upper"
+quantity = "R3(a)"
+parameters = { a = 40 }
+kind = "upper"
+value = "66521"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/21/n", a = "/runs/21/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a41_upper"
+quantity = "R3(a)"
+parameters = { a = 41 }
+kind = "upper"
+value = "71546"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/22/n", a = "/runs/22/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a42_upper"
+quantity = "R3(a)"
+parameters = { a = 42 }
+kind = "upper"
+value = "76819"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/23/n", a = "/runs/23/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a43_upper"
+quantity = "R3(a)"
+parameters = { a = 43 }
+kind = "upper"
+value = "82346"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/24/n", a = "/runs/24/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a45_upper"
+quantity = "R3(a)"
+parameters = { a = 45 }
+kind = "upper"
+value = "94186"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/25/n", a = "/runs/25/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a46_upper"
+quantity = "R3(a)"
+parameters = { a = 46 }
+kind = "upper"
+value = "100511"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/26/n", a = "/runs/26/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a47_upper"
+quantity = "R3(a)"
+parameters = { a = 47 }
+kind = "upper"
+value = "107114"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/27/n", a = "/runs/27/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a48_upper"
+quantity = "R3(a)"
+parameters = { a = 48 }
+kind = "upper"
+value = "114001"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/28/n", a = "/runs/28/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a49_upper"
+quantity = "R3(a)"
+parameters = { a = 49 }
+kind = "upper"
+value = "121178"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/29/n", a = "/runs/29/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a50_upper"
+quantity = "R3(a)"
+parameters = { a = 50 }
+kind = "upper"
+value = "128651"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/30/n", a = "/runs/30/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a51_upper"
+quantity = "R3(a)"
+parameters = { a = 51 }
+kind = "upper"
+value = "136426"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/31/n", a = "/runs/31/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a52_upper"
+quantity = "R3(a)"
+parameters = { a = 52 }
+kind = "upper"
+value = "144509"
+method = "lrat"
+check = "off-ci"
+verify = "verify_subset.py"
+record = "subset_upper.json"
+bind = { value = "/runs/32/n", a = "/runs/32/a" }
+rests_on = "unsatisfiability of the recorded CNF: its LRAT proof, stored and listed in proofs/manifest.json (cake_lpr in the proofs job), not read by verify_subset.py, which checks only that the CNF is a sub-instance with the recorded hash"
+novelty = "none"
+previous_best = ""
+previous_best_source = "STATEMENT.md gives no published upper bound at a >= 31; an unreviewed preprint (doi:10.5281/zenodo.25131076, README read 2026-12-13, not checked here) claims the formula for every a"
+
+[[claim]]
+id = "a17_exact"
+quantity = "R3(a)"
+parameters = { a = 17 }
+kind = "exact"
+value = "5594"
+method = "lrat"
+check = "off-ci"
+novelty = "none"
+previous_best = "= 5594"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+from = ["a17_lower", "a17_upper"]
+
+[[claim]]
+id = "a18_exact"
+quantity = "R3(a)"
+parameters = { a = 18 }
+kind = "exact"
+value = "6571"
+method = "lrat"
+check = "off-ci"
+novelty = "none"
+previous_best = "= 6571"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+from = ["a18_lower", "a18_upper"]
+
+[[claim]]
+id = "a19_exact"
+quantity = "R3(a)"
+parameters = { a = 19 }
+kind = "exact"
+value = "7658"
+method = "lrat"
+check = "off-ci"
+novelty = "none"
+previous_best = "= 7658"
+previous_best_source = "arXiv:2505.12085, Table 1 (STATEMENT.md; read by a helper agent, 2026-12-12)"
+from = ["a19_lower", "a19_upper"]
