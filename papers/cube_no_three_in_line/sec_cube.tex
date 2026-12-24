@@ -1,0 +1,431 @@
+\providecommand{\repofile}[1]{\path{#1}}
+
+\section{No three collinear points in the cube grid}\label{sec:cube3}
+
+\subsection{Background}
+The no-three-in-line problem asks for the largest set of points of the $n\times n$ grid with no
+three on a line. It goes back to a chessboard puzzle of Dudeney~\cite{dudeney1917} (see
+\cite{porwood2007,prellberg2026cpsat}). Each row holds at most two points, so the answer $D(n)$
+is at most $2n$. Configurations with $2n$ points are now known for $2\le n\le 60$, found by
+constraint programming under a rotational symmetry~\cite{prellberg2026cpsat}. For large $n$ the
+picture is different. A probabilistic heuristic going back to Guy and Kelly~\cite{guykelly1968}
+suggests that only about $(\pi/\sqrt3)\,n\approx 1.81\,n$ points can be placed, and the best
+general constructions, based on modular hyperbolas, give $\frac32 n-o(n)$
+points~\cite{hall1975}; both statements are as summarised in~\cite{prellberg2026cpsat}, in February
+2026. Preprints of December 2026 report larger constants than $\frac32$, namely $1.5389$~\cite{wupeng2026}
+and $1.505$~\cite{prellberg2026wavefront}; we have not checked them.
+
+Pór and Wood~\cite{porwood2007} considered the same question in the cube $\{0,\dots,n-1\}^3$ and
+proved that the answer is $\Theta(n^2)$. Their motivation came from graph drawing: a set of
+grid points with no three collinear is exactly a three-dimensional grid drawing of a complete
+graph in which no edge passes through a vertex, so the problem bounds the volume of such
+drawings~\cite{porwood2007}.
+
+\begin{definition}
+For $n \ge 1$ let $G_n = \{0,\dots,n-1\}^3$. Let $a(n)$ be the largest size of a set
+$S \subseteq G_n$ with no three distinct points of $S$ on a line of $\mathbb{R}^3$. Equivalently,
+$(q-p)\times(r-p) \ne 0$ for all distinct $p,q,r \in S$.
+\end{definition}
+
+Collinearity is in $\mathbb{R}^3$, not modulo $n$. Since $G_n\subset G_{n+1}$, the sequence
+$a(n)$ is non-decreasing. It is OEIS A399138~\cite{oeisA399138}.
+
+\begin{lemma}\label{lem:cube-upper}
+$a(n)\le 2n^2$. More precisely, if $S\subseteq G_n$ has no three collinear points and $\ell_i(S)$
+is the number of lines parallel to the $i$-th coordinate axis that meet $S$ in exactly one point,
+and $z_i(S)$ the number that miss $S$, then $|S| = 2n^2-\ell_i(S)-2z_i(S)$ for $i=1,2,3$.
+\end{lemma}
+
+\begin{proof}
+The $n^2$ lines parallel to a fixed axis partition $G_n$, each holds $n$ cells, and each holds at
+most two points of $S$. Summing the number of points over these lines gives the identity, and
+$\ell_i,z_i\ge 0$ gives the bound.
+\end{proof}
+
+The bound is attained at $n=2$ and not for $n=1$ or $3\le n\le 6$, by the values quoted below. For $n=7$
+and $9\le n\le 11$ the reported upper bounds quoted below, which we have not checked, are smaller than
+$2n^2$; for $n=8$ and $n\ge 12$ we know of no such bound. The same count applied to the $n$ planes perpendicular
+to one axis gives nothing better: each plane is an $n\times n$ grid with no three collinear
+points, so it holds at most $D(n)\le 2n$ points, and $n\cdot 2n=2n^2$ again. The lemma is useful
+as a bookkeeping device. It says that the distance $2n^2-|S|$ of a set from the trivial bound
+is paid for by axis-parallel lines that carry fewer than two points, and it lets one compare
+constructions by where they lose.
+
+\emph{Known values.} Kudriashov~\cite{kudriashov2026cube} determined
+$a(1),\dots,a(6)=1,8,16,28,40,64$, with SAT proofs for the upper bounds and explicit witnesses for
+the lower bounds. The proofs are DRAT-checked for the instances decided in one call; for $n=6$ the
+split instances carry no stored certificates~\cite[Sec.~3.6]{kudriashov2026cube}. He also observed a layer structure in the
+optima. For $n=2,3,4,6$ the two outer layers perpendicular to each axis hold the planar maximum
+$2n$ and the inner layers hold $2n-2$, which gives $2\cdot 2n+(n-2)(2n-2)=2n^2-2n+4$ and
+reproduces $8,16,28,64$. For $n=5$ this profile is infeasible and the optimum $40$ has the uniform
+profile $8,8,8,8,8$; the analogous profile is also infeasible for $n=7$ \cite[Sec.~3.3]{kudriashov2026cube}.
+So the small cases do not suggest a formula.
+
+\subsection{Previous bounds}
+Table~\ref{tab:cube-known} collects the bounds we found for $n\le 13$. For $n = 7$ the best
+lower bound is $74$ (Z.~Zhuang, in a comment to~\cite{oeisA399138}, and
+Nishida~\cite[Prop.~5]{nishida2026}). The lower bounds for $8 \le n \le 11$ come from symmetric
+CP-SAT searches in~\cite{kudriashov2026cube}; the largest of these is $a(11) \ge 164$
+\cite[Table~2]{kudriashov2026cube}. There the search is restricted to sets invariant under a
+subgroup of the symmetry group of the cube (order $48$): CP-SAT is run over the orbits of cells
+for each of the $33$ conjugacy classes of subgroups, with a limit of $25$ to $40$ minutes per
+class \cite[Sec.~3.4]{kudriashov2026cube}. For the class of order $12$ the solver proved that
+$116$ and $138$ are the largest invariant sets at $n=9$ and $n=10$, so improving those bounds
+needs a set outside that class (and $117$ has since been found at $n=9$~\cite{usta2026cube}). The best group size lies in the middle: at $n=8$ the full group allows only
+$80$ points, while classes of order $4$ give $94$. A preprint of 18 December
+2026~\cite{usta2026cube} reports $a(9)\ge 117$ and upper bounds $a(9)\le 158$, $a(10)\le 198$
+and $a(11)\le 239$, obtained by enumerating full planar layers and formalised in Lean; it states
+nothing for $n\ge 12$. 
+For prime $p$ the quadric construction below gives $a(p) \ge p^2$
+\cite{porwood2007}, \cite[Prop.~3.1]{kudriashov2026cube}. For $n = 13$ this gives $a(13) \ge 169$,
+the best bound we found in print. For $n = 12$ the inclusion $G_{11} \subset G_{12}$ gives
+$a(12) \ge a(11) \ge 164$. The OEIS entry, the Zenodo
+record~\cite{kudriashov2026zenodoA399138} (version 1.7) and the other sources we checked stop at
+$n = 11$ apart from the $p^2$ bound.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrll}
+\hline
+$n$ & $2n^2$ & lower bound & $|S|/n^2$ & source of the lower bound \\
+\hline
+$1$--$6$ & & $a(n)=1,8,16,28,40,64$ & & exact, SAT proofs~\cite{kudriashov2026cube} (see text for $n=6$) \\
+$7$ & $98$ & $74$ & $1.51$ & OEIS comment~\cite{oeisA399138}; \cite{nishida2026} \\
+$8$ & $128$ & $94$ & $1.47$ & CP-SAT over orbits, order-$4$ groups~\cite{kudriashov2026cube} \\
+$9$ & $162$ & $117$ & $1.44$ & \cite{usta2026cube} ($116$ in~\cite{kudriashov2026cube}) \\
+$10$ & $200$ & $138$ & $1.38$ & CP-SAT, order-$12$ class~\cite{kudriashov2026cube} \\
+$11$ & $242$ & $164$ & $1.36$ & CP-SAT, order-$12$ class~\cite{kudriashov2026cube} \\
+$12$ & $288$ & $164$ & $1.14$ & inclusion $G_{11}\subset G_{12}$ only \\
+$13$ & $338$ & $169$ & $1.00$ & $p^2$, Proposition~\ref{prop:quadric} \\
+\hline
+\end{tabular}
+\caption{Bounds on $a(n)$ before this note. The only upper bound we know for $n\ge 12$ is
+$2n^2$ (Lemma~\ref{lem:cube-upper}); for $9\le n\le 11$ see~\cite{usta2026cube}. For $n=7$ the OEIS
+entry links a proof of $a(7)\le 90$, and two Zenodo records of 20 and 21 December 2026 report
+$a(7)\le 82$~\cite{wessel2026} and $a(7)\le 80$~\cite{yu2026}; we have not checked these.}
+\label{tab:cube-known}
+\end{table}
+
+\subsection{The quadric construction}
+The only general construction of order $n^2$ that we know for every prime is the following.
+We recall the argument of~\cite[Prop.~3.1]{kudriashov2026cube}, since it is short and explains
+the structure that our sets do not have.
+
+\begin{proposition}[{\cite{porwood2007}, \cite[Prop.~3.1]{kudriashov2026cube}}]\label{prop:quadric}
+Let $p$ be an odd prime, let $d$ be a quadratic non-residue modulo $p$, and let
+$Q(x,y)=x^2-dy^2$. Then
+\[
+S_p=\{(x,y,\,Q(x,y)\bmod p) : 0\le x,y<p\}\subseteq G_p
+\]
+has $p^2$ points and no three of them are collinear.
+\end{proposition}
+
+\begin{proof}
+The form $Q$ is anisotropic: $Q(a,b)\equiv 0 \pmod p$ only for $a\equiv b\equiv 0$: if
+$b\not\equiv 0$ this would give $d\equiv (a/b)^2$, and if $b\equiv 0$ then $a^2\equiv 0$. Suppose three points of $S_p$ lie on a line. Their projections to the
+$(x,y)$-plane are distinct, because the third coordinate is a function of the first two, so they
+lie on a line $\{(x_0+ta,\,y_0+tb)\}$ with $(a,b)\ne(0,0)$ primitive and parameters
+$t_1,t_2,t_3$ that are distinct integers. As the points lie in $G_p$, $|t_i-t_j|<p$, so the $t_i$
+are distinct modulo $p$. Along this line $Q(x_0+ta,y_0+tb)=Q(a,b)t^2+\lambda t+\mu$ for integers
+$\lambda,\mu$. Collinearity in $\mathbb{R}^3$ makes the third coordinates $z_i$ an affine function
+$z_i=\alpha t_i+\beta$ with rational $\alpha,\beta$ whose denominators divide $t_2-t_1$, hence are
+prime to $p$. So the quadratic $Q(a,b)t^2+(\lambda-\alpha)t+(\mu-\beta)$ vanishes modulo $p$ at three residues that are
+distinct modulo $p$. A polynomial of degree at most $2$ over $\mathbb{F}_p$ with three roots is
+zero, so $Q(a,b)\equiv 0$, hence $a\equiv b\equiv 0\pmod p$, which contradicts $(a,b)$ primitive.
+\end{proof}
+
+Pór and Wood used $Q=x^2+y^2$, which is anisotropic exactly when $p\equiv 3\pmod 4$; the choice
+$x^2-dy^2$ covers every odd prime~\cite[Sec.~3.5]{kudriashov2026cube}, \cite{oeisA399138}. In the
+language of Lemma~\ref{lem:cube-upper}, $S_p$ meets every line parallel to the third axis in
+exactly one point, so $\ell_3(S_p)=p^2$ and the construction uses exactly half of the trivial
+bound. For $n=13$ it gives $169$ points. For $n=12$ the largest prime grid that fits is $G_{11}$,
+which gives $121$, below the inclusion bound $164$.
+
+\subsection{The bounds for \texorpdfstring{$n=12$ and $n=13$}{n=12 and n=13}}\label{sec:cube-bounds}
+Let $H$ be the group of the $12$ maps of $G_n$ to itself that permute the three coordinates,
+optionally followed by the central inversion $v\mapsto (n-1)\mathbf{1}-v$. It is isomorphic to
+$S_3\times C_2$, and it is the group with which the repository's search reproduced the lower
+bounds $116$, $138$ and $164$ of~\cite{kudriashov2026cube} for $n=9,10,11$ (at $n=9$ one below the
+$117$ of~\cite{usta2026cube}).
+
+\begin{theorem}\label{thm:cube3}
+$a(12) \ge \cubetwelve$ and $a(13) \ge \cubethirteen$. Hence $\cubetwelve\le a(12)\le 288$ and
+$\cubethirteen\le a(13)\le 338$.
+\end{theorem}
+
+The upper bounds are those of Lemma~\ref{lem:cube-upper}.
+
+\begin{proof}
+Tables~\ref{tab:cube12} and~\ref{tab:cube13} list sets of $\cubetwelve$ points in $G_{12}$ and $\cubethirteen$
+points in $G_{13}$. No three of their points are collinear; this is a finite check of
+$\binom{194}{3}=1{,}198{,}144$ and $\binom{222}{3}=1{,}798{,}940$ triples, described under
+Verification below. Lemma~\ref{lem:cube-orbit} reduces it to checking that $3{,}860$ and $4{,}862$
+reduced vectors are pairwise distinct within each of $20$ and $22$ lists.
+\end{proof}
+
+Both sets are unions of $H$-orbits, so each is determined by one point per orbit.
+
+\begin{lemma}\label{lem:cube-orbit}
+Let $S\subseteq G_n$ be invariant under a group $\Gamma$ of affine bijections of $G_n$, and let
+$R\subseteq S$ contain one point of each $\Gamma$-orbit in $S$. For $p\in S$ and $q\ne p$ let
+$\delta_p(q)$ be the vector $q-p$ divided by the gcd of its coordinates, with the sign chosen so
+that its first non-zero coordinate is positive. Then $S$ has no three collinear points if and
+only if, for every $p\in R$, the vectors $\delta_p(q)$, $q\in S\setminus\{p\}$, are pairwise
+distinct.
+\end{lemma}
+
+\begin{proof}
+Three distinct points $p,q,r$ are collinear exactly when $\delta_p(q)=\delta_p(r)$. If $p,q,r\in S$
+are collinear, choose $g\in\Gamma$ with $g(p)\in R$. Since $g$ is affine and maps $S$ onto
+itself, $g(p),g(q),g(r)$ are three collinear points of $S$, so $\delta_{g(p)}(g(q))=\delta_{g(p)}(g(r))$.
+The converse is clear.
+\end{proof}
+
+For our sets $|R|=20$ and $|R|=22$, which gives $20\cdot 193=3{,}860$ and $22\cdot
+221=4{,}862$ vectors.
+
+\emph{How to read the tables.} Coordinates are written in base $13$ with digits
+$0,\dots,9,\mathtt{a},\mathtt{b},\mathtt{c}$. Row $x$ of Tables~\ref{tab:cube12}
+and~\ref{tab:cube13} lists the points $(x,y,z)$ of the layer $\{x\}\times\{0,\dots,n-1\}^2$ as
+two-character strings $yz$, sorted, and the second column gives the number of points in the layer.
+For example the first entry \texttt{00} of row $0$ in Table~\ref{tab:cube12} is the point
+$(0,0,0)$, and \texttt{aa} is $(0,10,10)$. Table~\ref{tab:cube-reps} gives the same sets more
+compactly, as the lexicographically least point $xyz$ of each $H$-orbit; an exponent gives the
+size of the orbit when it is not $12$. The sets are also in the files \path{tabu_n12_k194.txt} and
+\path{tabu_n13_k222.txt} of \repofile{problems/cube_no_three_in_line/data/}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{rrl}
+\hline
+$x$ & $\#$ & points $yz$ of the layer $x$ \\
+\hline
+$0$ & 20 & \texttt{00 07 13 24 31 37 42 45 54 58 69 6a 70 73 85 89 96 98 a6 aa} \\
+$1$ & 19 & \texttt{03 18 1b 26 29 30 33 4a 5b 62 78 7a 81 87 92 a4 a7 b1 b5} \\
+$2$ & 16 & \texttt{04 16 19 27 3b 40 48 5b 61 72 84 91 9a a9 b3 b5} \\
+$3$ & 16 & \texttt{01 07 10 13 2b 31 44 4a 6b 70 79 97 a4 aa b2 b6} \\
+$4$ & 16 & \texttt{02 05 1a 20 28 34 3a 43 50 82 8b 99 a1 a3 b8 bb} \\
+$5$ & 10 & \texttt{04 08 1b 2b 40 80 9a a9 b1 b2} \\
+$6$ & 10 & \texttt{09 0a 12 21 3b 7b 90 a0 b3 b7} \\
+$7$ & 16 & \texttt{00 03 18 1a 22 30 39 6b 78 81 87 93 9b a1 b6 b9} \\
+$8$ & 16 & \texttt{05 09 11 17 24 42 4b 50 71 77 8a 90 a8 ab b4 ba} \\
+$9$ & 16 & \texttt{06 08 12 21 2a 37 49 5a 60 73 7b 80 94 a2 a5 b7} \\
+$a$ & 19 & \texttt{06 0a 14 17 29 34 3a 41 43 59 60 71 88 8b 92 95 a0 a3 b8} \\
+$b$ & 20 & \texttt{11 15 23 25 32 36 48 4b 51 52 63 67 76 79 84 8a 97 a8 b4 bb} \\
+\hline
+\end{tabular}
+\caption{A set of $194$ points in $G_{12}$ with no three collinear. Row $x$, entry $yz$ is the
+point $(x,y,z)$; digits $\mathtt{a}=10$, $\mathtt{b}=11$.}\label{tab:cube12}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{rrl}
+\hline
+$x$ & $\#$ & points $yz$ of the layer $x$ \\
+\hline
+$0$ & 20 & \texttt{01 08 10 25 39 45 47 52 54 6b 74 79 80 8a 93 97 a8 aa b6 bb} \\
+$1$ & 21 & \texttt{00 16 1c 23 28 32 45 4b 54 59 61 6c 79 82 8b 95 97 b4 b8 c1 c6} \\
+$2$ & 16 & \texttt{05 13 18 2c 31 3a 4c 50 55 66 81 9a a3 a9 c2 c4} \\
+$3$ & 16 & \texttt{09 12 21 2a 47 5b 5c 74 7b 90 9c a2 b5 b7 c5 c9} \\
+$4$ & 15 & \texttt{05 07 15 1b 2c 37 50 51 70 73 ab b1 ba c2 cc} \\
+$5$ & 18 & \texttt{02 04 14 19 20 25 3b 3c 40 41 52 89 8c 91 98 b3 c3 c8} \\
+$6$ & 10 & \texttt{0b 11 1c 26 62 6a a6 b0 bb c1} \\
+$7$ & 18 & \texttt{04 09 19 34 3b 40 43 7a 8b 8c 90 91 a7 ac b3 b8 c8 ca} \\
+$8$ & 15 & \texttt{00 0a 12 1b 21 59 5c 7b 7c 95 a0 b1 b7 c5 c7} \\
+$9$ & 16 & \texttt{03 07 15 17 2a 30 3c 51 58 70 71 85 a2 ab ba c3} \\
+$a$ & 16 & \texttt{08 0a 23 29 32 4b 66 77 7c 80 92 9b a0 b4 b9 c7} \\
+$b$ & 21 & \texttt{06 0b 14 18 35 37 41 4a 53 60 6b 73 78 81 87 9a a4 a9 b0 b6 cc} \\
+$c$ & 20 & \texttt{11 16 22 24 35 39 42 4c 53 58 61 78 7a 85 87 93 a7 bc c4 cb} \\
+\hline
+\end{tabular}
+\caption{A set of $222$ points in $G_{13}$ with no three collinear. Row $x$, entry $yz$ is the
+point $(x,y,z)$; digits $\mathtt{a}=10$, $\mathtt{b}=11$, $\mathtt{c}=12$.}\label{tab:cube13}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{rl}
+\hline
+$n$ & orbit representatives $xyz$ (orbit size $12$ unless shown) \\
+\hline
+$12$ & \parbox[t]{0.8\textwidth}{\raggedright \texttt{000}$^{2}$ \texttt{007}$^{6}$ \texttt{013} \texttt{024} \texttt{037} \texttt{045} \texttt{058} \texttt{069} \texttt{06a} \texttt{089} \texttt{0aa}$^{6}$ \texttt{118}$^{6}$ \texttt{126} \texttt{129} \texttt{133}$^{6}$ \texttt{14a} \texttt{178} \texttt{227}$^{6}$ \texttt{248} \texttt{344}$^{6}$} \\[2pt]
+$13$ & \parbox[t]{0.8\textwidth}{\raggedright \texttt{001}$^{6}$ \texttt{008}$^{6}$ \texttt{025} \texttt{039} \texttt{045} \texttt{047} \texttt{06b} \texttt{079} \texttt{08a} \texttt{0aa}$^{6}$ \texttt{0bb}$^{6}$ \texttt{116}$^{6}$ \texttt{123} \texttt{128} \texttt{145} \texttt{14b} \texttt{159} \texttt{179} \texttt{23a} \texttt{255}$^{6}$ \texttt{266}$^{6}$ \texttt{347}} \\
+\hline
+\end{tabular}
+\caption{The two sets as unions of $H$-orbits: $1+6+13=20$ orbits of sizes $2,6,12$ for $n=12$
+($2+36+156=194$ points) and $7+15=22$ orbits of sizes $6,12$ for $n=13$ ($42+180=222$ points).}
+\label{tab:cube-reps}
+\end{table}
+
+\subsection{Structure of the two sets}
+We computed the following properties directly from the witnesses. They are not used in the
+proof of Theorem~\ref{thm:cube3}, but they show what kind of objects these are and where they lose
+against the bound $2n^2$.
+
+\emph{Symmetry.} The stabiliser of each set in the symmetry group of the cube (order $48$) is
+exactly $H$: no quarter-turn, no reflection in a single coordinate and no other element outside
+$H$ preserves either set. Every orbit of size $6$ in Table~\ref{tab:cube-reps} consists of points
+with two equal coordinates. The only orbit of size $2$ is $\{(0,0,0),(11,11,11)\}$, two opposite
+corners on the main diagonal of $G_{12}$.
+
+\emph{Layers.} Because $H$ permutes the axes and the inversion maps the layer $x_i=t$ to the layer
+$x_i=n-1-t$, the number of points per layer is the same along all three axes and reads the same
+backwards. Table~\ref{tab:cube-layers} gives it. No layer reaches the planar maximum $2n$ ($24$
+and $26$); the fullest layers hold $20$ and $21$ points. The layers are full near the faces and
+sparse in the middle: the two middle layers of $G_{12}$ and the middle layer of $G_{13}$ hold $10$
+points each. The $164$-point set for $n=11$ in the repository, found by the same search with the
+same group, has the same shape: its profile along every axis is
+$18,19,16,12,11,12,11,12,16,19,18$. The concentration is sharper when measured by depth, the
+distance $\min_i\min(x_i,n-1-x_i)$ of a cell to the boundary of the cube. For $n=12$ the numbers
+of points at depth $0,1,2,3$ are $110,60,18,6$, and no point has depth $4$ or $5$: the central
+$4\times4\times4$ block is empty. The boundary holds $42\%$ of the cells but $57\%$ of the points.
+For $n=13$ the counts at depth $0,\dots,3$ are $108,78,24,12$, and the central $5\times5\times5$
+block is empty; the boundary holds $39\%$ of the cells and $49\%$ of the points.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{cl}
+\hline
+$n$, $|S|$ & points per layer (every axis) \\
+\hline
+$12$, $194$ & $20, 19, 16, 16, 16, 10, 10, 16, 16, 16, 19, 20$ \\
+$13$, $222$ & $20, 21, 16, 16, 15, 18, 10, 18, 15, 16, 16, 21, 20$ \\
+\hline
+\end{tabular}
+\caption{Layer profiles of the two witnesses. By the symmetry under $H$ they are the same for the
+three axes.}\label{tab:cube-layers}
+\end{table}
+
+\emph{Where the sets lose.} By Lemma~\ref{lem:cube-upper} the deficit $2n^2-|S|$, which is $94$
+for $n=12$ and $116$ for $n=13$, equals $\ell_i+2z_i$ for each axis $i$. For $n=12$ the $144$
+lines parallel to each axis split as $(68,58,18)$ lines with two, one and no points, and
+$58+2\cdot18=94$. For $n=13$ the $169$ lines parallel to each axis split as $(87,48,34)$, and
+$48+2\cdot 34=116$. So $47\%$ and $51\%$ of the axis-parallel lines are full. The quadric set
+$S_{13}$ has no full line in the third direction, where every line holds one point, which is why
+it stops at $n^2$.
+
+\emph{Local optimality.} Both sets are maximal: every cell of $G_n\setminus S$ lies on a line
+through two points of $S$. They are maximal in a stronger sense. Call a cell $c\notin S$
+\emph{blocked $m$ times} if exactly $m$ pairs of $S$ span a line through $c$, so that adding $c$
+would create $m$ collinear triples. For $n=12$ no empty cell is blocked once and $6$ of the
+$1534$ empty cells are blocked twice; for $n=13$ none is blocked once and $24$ of the $1975$ are
+blocked twice. Moreover, for every point $p\in S$, every empty cell is still blocked by a pair of
+$S\setminus\{p\}$. So removing one point frees no cell: no exchange of one point for one new
+cell gives a set with no three collinear points, and an improvement must remove at least two
+points.
+
+\emph{Comparison with the trend.} The ratios $|S|/n^2$ of the bounds in
+Table~\ref{tab:cube-known} for $7\le n\le 11$ decrease slowly, from $1.51$ to $1.36$. Our sets give
+$194/144\approx 1.35$ and $222/169\approx 1.31$, which continue that decrease. This says only that
+our bounds are not out of line with the bounds for $n\le 11$; it is not evidence about the
+growth of $a(n)$.
+
+\subsection{How the sets were found}
+We used the repository's tabu search
+\repofile{problems/cube_no_three_in_line/c3l_ls.c} (Section~\ref{sec:methods-search}), written in
+C and compiled with \texttt{gcc -O2}. It works on \emph{units}, the orbits of cells under a chosen
+group; with $H$ there are $182$ units for $n=12$ and $231$ for $n=13$. For every grid line $L$
+(a line holding at least three cells; there are $109{,}732$ for $n=12$ and $177{,}601$ for $n=13$)
+it keeps the number $\mathrm{cnt}(L)$ of chosen cells on $L$, and it minimises
+$E=3\sum_L\max(0,\mathrm{cnt}(L)-2)-2|S|$. Each step adds or removes the unit with the best change
+of $E$ (ties broken at random); the change is kept up to date incrementally for every unit. A
+flipped unit is tabu for $5$ to $10$ steps, unless flipping it gives a feasible set larger than
+the best so far. Whenever the set has no line with three chosen cells and is larger than the best
+so far it is saved. After $200{,}000$ steps without improvement the search restarts from the best
+set with four random units removed. The search uses only integer arithmetic.
+
+The bounds in the first drafts of this section were $179$ and $205$. Those sets were found first,
+by the min-conflicts search \repofile{problems/cube_no_three_in_line/noline_ls.c} without any
+symmetry: one run for $n=12$ from a random set of $160$ points ($300$ seconds), and one for $n=13$
+from $185$ points ($360$ seconds), each stopping one collinear triple short of the next size. The
+symmetric runs with $H$, made later, gave the larger sets of Theorem~\ref{thm:cube3}.
+
+Table~\ref{tab:cube-runs} lists the runs that produced and tested the two sets, all on
+21 December 2026, one core each, four at a time. For $n=12$ all four seeds reached $194$ and
+nothing larger, and the four $194$-point sets are identical. For $n=13$ seeds $1$ and $4$ reached
+the same $222$-point set, after $127.5$ and $154.7$ seconds, while seeds $2$ and $3$ stopped at two
+different $218$-point sets. We then ran the search without symmetry ($1728$ and $2197$ units),
+started from the best symmetric set, twice for each $n$ (tabu tenure $5$ to $10$ and default
+restarts; tenure $10$ to $20$ with restarts after $50{,}000$ steps removing eight units). None of
+these runs found a larger set. In total the twelve runs used $5{,}400$ core-seconds. Runs stop on
+wall-clock time, so a rerun can stop at a different step; the recorded sets are the certificate.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rllrrr}
+\hline
+$n$ & group & seeds & limit (s) & best sizes & time to best (s) \\
+\hline
+$12$ & $H$ & $1,2,3,4$ & $480,480,450,420$ & $194,194,194,194$ & $1.9,22.2,97.9,258.7$ \\
+$13$ & $H$ & $1,2,3,4$ & $480,480,450,420$ & $222,218,218,222$ & $127.5,254.5,148.0,154.7$ \\
+$12$ & none, from the $194$ & $1,2$ & $450,420$ & $194,194$ & no gain \\
+$13$ & none, from the $222$ & $1,2$ & $450,420$ & $222,222$ & no gain \\
+\hline
+\end{tabular}
+\caption{Runs of \texttt{c3l\_ls} on 21 December 2026 (one core each).}\label{tab:cube-runs}
+\end{table}
+
+As controls, the same program reaches the exact values $a(5)=40$ and $a(6)=64$ in under a
+second, and the lower bounds of~\cite{kudriashov2026cube}: $a(8)\ge 94$ without symmetry, and
+$a(9)\ge116$, $a(10)\ge138$ and $a(11)\ge164$ with the group
+$H$, each within $60$ seconds. For $n=7$ it finds only $73$ points, with or without symmetry,
+below the known $a(7)\ge74$~\cite{oeisA399138}.
+
+\emph{Dead ends.} At $n=7,\dots,11$ the repository tried eleven groups with this program, among
+them the cyclic rotation of the axes with and without the central inversion, the coordinate
+permutations, a coordinate swap, and the half-turn and the quarter-turn about an axis; every run
+at $n=8,\dots,11$ stopped at or below the published bound. At $n=11$, six
+runs of $90$ seconds started from the $164$-point set with the symmetry partly or fully removed
+found nothing larger, and at $n=8$ the min-conflicts search restricted to small groups gave only
+$88$ to $90$ points. At $n=12,13$ the search without symmetry started from the two sets found
+nothing larger in $870$ seconds per $n$ (Table~\ref{tab:cube-runs}). We have not tried groups
+other than $H$ at $n=12,13$. We do not read the size of the difference from the
+earlier bounds as a measure of difficulty.
+
+\subsection{Verification}
+The repository checker \repofile{problems/cube_no_three_in_line/verify.py} is separate from the
+search code. For each witness it checks that the coordinates are integers in $\{0,\dots,n-1\}$,
+that the points are distinct, that their number equals the claimed size, and that
+$(q-p)\times(r-p)\ne0$ for all $\binom{k}{3}$ triples, in exact integer arithmetic
+($1{,}198{,}144$ and $1{,}798{,}940$ triples for the two sets). The repository's \repofile{problems/cube_no_three_in_line/result.json} at the cited commit holds
+nineteen witnesses: the $194$- and $222$-point sets, the earlier $179$- and $205$-point sets, sets
+for $n=14,\dots,18$ that this paper does not discuss, and ten reproductions of known bounds.
+% numbers.py: C1
+CI runs \repofile{verify.py} on this file for every pull request; it accepts all nineteen
+(\cubetime{} on an \cubemachine). It is tested on two good control sets (quadric sets for $p=5$ and $p=7$) and on six bad
+ones: a set with one collinear triple, a coordinate out of range, a repeated point, a non-integer
+coordinate, a wrong claimed size, and the $205$-point set with one point moved onto a line through
+two others. It rejects all six, also in CI.
+
+A second script, \repofile{docs/review-d/cube_no_three_in_line_check.py}, was written separately and
+shares no code with the first. It gives each pair $p,q$ of points the name
+$(\delta_p(q),\,p\times\delta_p(q))$ of the line through them; no three points are collinear exactly
+when no name occurs twice. This takes $O(|S|^2)$ gcd computations instead of $O(|S|^3)$ cross
+products, and the two methods agree on both sets. With the option \path{--structure} it also
+recomputes the symmetry, layer, depth, axis-line and blocking counts of the previous subsections, and
+with \path{--paper} it compares Tables~\ref{tab:cube12}, \ref{tab:cube13} and~\ref{tab:cube-reps}
+with the recorded sets. We ran it by hand on 23 December 2026 and it reports no difference; CI does
+not run it.
+
+\subsection{Remarks and open problems}
+\begin{enumerate}
+\item The gap to the only upper bound we know is large: $\cubetwelve\le a(12)\le 288$ and
+$\cubethirteen\le a(13)\le 338$ (Problem~\ref{prob:cube}). We know of no upper bound below $2n^2$ for $n\ge 12$; the layer
+enumeration of~\cite{usta2026cube} stops at $n=11$, and the SAT proofs
+of~\cite{kudriashov2026cube} at $n=6$.
+\item The layer pattern $2n^2-2n+4$ observed for $n=2,3,4,6$~\cite{kudriashov2026cube} would give
+$268$ and $316$. It is infeasible at $n=5$ and $n=7$, and nothing is known about it beyond $n=7$.
+Our sets are far from it: their outer layers hold $20$ points, not $2n$.
+\item Is $\cubetwelve$ the largest $H$-invariant set in $G_{12}$? Four seeds found the same set, which
+suggests it, but the search is not exhaustive. With $182$ units ($231$ for $n=13$) the question is
+a small exact problem over orbits, of the kind that Kudriashov's CP-SAT sweep settled for a class
+of order $12$ at $n=9$ and $n=10$~\cite{kudriashov2026cube}. If the answer is yes, improving the
+bound needs another group or none; at $n=8$ groups of order $4$ did best~\cite{kudriashov2026cube}.
+\end{enumerate}

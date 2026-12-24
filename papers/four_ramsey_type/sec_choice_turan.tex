@@ -1,0 +1,671 @@
+\providecommand{\texorpdfstring}[2]{#1}
+
+\section{The choice-number threshold \texorpdfstring{$t_3(4)$}{t3(4)}}
+\label{sec:choice}
+
+\subsection*{Background}
+A \emph{list assignment} $L$ on a graph gives each vertex $v$ a set $L(v)$ of colours. The
+graph is \emph{$\ell$-choosable} if for every $L$ with all $|L(v)|=\ell$ it has a proper
+colouring $c$ with $c(v)\in L(v)$ for every $v$. The \emph{choice number} $\mathrm{ch}(G)$ is
+the least such $\ell$. Choosability was introduced by Erd\H{o}s, Rubin and Taylor
+\cite{ErdosRubinTaylor1979}, who showed among other things that $K_{\ell,\ell^\ell}$ is not
+$\ell$-choosable. Complete bipartite graphs are the basic test case: for fixed $m$ the
+function $n\mapsto \mathrm{ch}(K_{m,n})$ is nondecreasing and at most $m+1$
+\cite{AllaganEtAl2026}, so it is a step function with at most $m$ steps, and the problem is
+to find where the steps are.
+
+Following Allagan, Bobga, Pereyra, Ngwane and Gao \cite{AllaganEtAl2026}, for $\ell\ge 1$ and
+$k\ge 0$ let $t_k(\ell)$ be the least $n$ such that $K_{\ell+k,n}$ is not $\ell$-choosable.
+Then $\mathrm{ch}(K_{m,n})\ge r+1$ if and only if $n\ge t_{m-r}(r)$, so the thresholds
+determine every function $\mathrm{ch}(K_{m,\cdot})$. Two families are known exactly:
+$t_0(\ell)=\ell^\ell$ \cite{ErdosRubinTaylor1979} and $t_1(\ell)=\ell^\ell-(\ell-1)^\ell$
+\cite{HoffmanJohnson1993}. For $k\ge 2$ the exact values are sparse. The value $t_2(3)=13$ goes
+back to F\"uredi ($K_{5,13}$ is not $3$-choosable) and to Shende and Tesman
+\cite{ShendeTesman1995} ($K_{5,12}$ is $3$-choosable), as stated in \cite{Gazit2006}; see also \cite{HoffmanJohnsonWantland1996}. The
+preprint \cite{AllaganEtAl2026} proves $t_2(3)=13$, $t_3(3)=11$, $t_2(4)=122$ and $t_2(5)=1451$, the
+last two being new there. With $t_2(4)=122$ the function $\mathrm{ch}(K_{6,n})$ is
+completely known \cite[Cor.~5.3]{AllaganEtAl2026}. A preprint of Correia \cite{Correia2026} gives
+$t_2(\ell)$ for $\ell\ge 6$ and does not treat $t_3$.
+
+For $K_{7,n}$ the six thresholds are
+\[
+  t_5(2)=2,\quad t_4(3)=7,\quad t_3(4)=\;?,\quad t_2(5)=1451,
+\]
+\[
+  t_1(6)=6^6-5^6=31031,\quad t_0(7)=7^7=823543,
+\]
+Here $t_5(2)=2$ is elementary, since $K_{7,2}$ contains $K_{2,4}$. The value $t_4(3)=7$ holds
+because $K_{7,7}$ is not $3$-choosable \cite{ErdosRubinTaylor1979} and every bipartite graph on at
+most $13$ vertices is $3$-choosable (Hanson, MacGillivray and Toft
+\cite{HansonMacGillivrayToft1996}, cited after \cite[Rem.~5.4]{AllaganEtAl2026}). The last three
+values are from \cite{AllaganEtAl2026} and the two formulas above. So $t_3(4)$, the least $n$ with
+$K_{7,n}$ not $4$-choosable, is the only missing step of $\mathrm{ch}(K_{7,n})$; Figure~1(b)
+of \cite{AllaganEtAl2026} asserts only $\mathrm{ch}(K_{7,n})\le 5$ for $n<1451$. The
+dynamic survey of Vasudevan, Somasundaram and Narayanan \cite{VasudevanEtAl2026}, written
+before \cite{AllaganEtAl2026}, lists $K_{7,q}$ as open for $8\le q\le 31031$. The case
+$(k,\ell)=(3,4)$ is the smallest one with $k=3$ and $\ell>k$, and \cite{AllaganEtAl2026}
+does not treat it.
+
+\subsection*{The covering formulation}
+Let $F=(L_1,\dots,L_{\ell+k})$ be the lists on the small side $M$ of $K_{\ell+k,n}$. A
+\emph{hitting set} of $F$ is a set of colours meeting every $L_i$, and $\mathcal H(F)$ is
+the family of inclusion-minimal hitting sets. Both sides of $K_{m,n}$ are independent, so a
+proper colouring is a choice $c(v)\in L(v)$ on $M$ together with, for every vertex $u$ of
+the large side, a colour of $L(u)$ not used on $M$. This gives the covering criterion
+\cite[Lemma~2.1]{AllaganEtAl2026}: the assignment has no proper colouring if and only if
+every member of $\mathcal H(F)$ contains some large-side list. For $F$ with $\min_{T\in
+\mathcal H(F)}|T|\ge \ell$ (\emph{admissible} $F$), let $\mathrm{cov}_\ell(F)$ be the least
+number of $\ell$-sets such that every member of $\mathcal H(F)$ contains one of them. Then
+\begin{equation}\label{eq:tk-cov}
+  t_k(\ell)=\min\{\mathrm{cov}_\ell(F): F \text{ an admissible family of } \ell+k
+  \text{ lists of size } \ell\},
+\end{equation}
+and every $T\in\mathcal H(F)$ with $|T|=\ell$ must itself be a large-side list
+(\emph{forced} sets) \cite[Sec.~2]{AllaganEtAl2026}. The weight $W_\ell(F)=\sum_{T\in
+\mathcal H(F)}\ell^{-|T|}$ gives the lower bound $\mathrm{cov}_\ell(F)\ge \ell^\ell
+W_\ell(F)$ \cite[Thm.~2.2]{AllaganEtAl2026}.
+
+Two tools of \cite{AllaganEtAl2026} explain the shape of our construction. First, when
+every colour lies in at most two lists, $F$ is the family $K_G$ of edge sets at the vertices
+of a multigraph $G$ (a shared colour is an edge, a private colour a loop), and the minimal
+hitting sets of $K_G$ are exactly the minimal edge covers of $G$, that is, for loopless $G$,
+spanning unions of vertex-disjoint stars \cite[Lemma~4.3]{AllaganEtAl2026}. Second, adjoining $b$
+pairwise
+disjoint new lists (\emph{isolated} lists) to such a core multiplies the minimal hitting sets
+by transversals of the new lists, and when all minimal hitting sets $Q$ of the core satisfy
+$\ell-b\le|Q|\le \ell$ the weighted bound is attained:
+$\mathrm{cov}_\ell(K\oplus b)=\ell^\ell W_\ell(K)$ \cite[Thm.~4.2]{AllaganEtAl2026}. The
+extremal family for $t_2(4)=122$ is of this type, a $5$-vertex multigraph core with one
+isolated list \cite[Thm.~5.2(ii)]{AllaganEtAl2026}.
+
+\subsection*{Previous bounds}
+Since $K_{7,n}$ contains $K_{6,n}$, $t_3(4)\le t_2(4)=122$ \cite[Thm.~5.2]{AllaganEtAl2026}.
+Earlier, $K_{6,125}$ (Eaton, see Tuza \cite{Tuza1997}; also Chia and Chia \cite{ChiaChia2007}) and
+$K_{6,123}$ (Gazit \cite{Gazit2006}) were shown not to be $4$-choosable, which gave
+$t_3(4)\le 125$ and $t_3(4)\le 123$.
+Inequality~(11) of \cite{AllaganEtAl2026}, $t_k(\ell)\ge\lfloor \ell^\ell/2^k\rfloor+1$,
+gives $t_3(4)\ge 33$. The sharper inequality stated after the proof of
+\cite[Thm.~6.2]{AllaganEtAl2026}, $t_k(\ell)\ge
+\bigl\lceil\ell^\ell/\bigl(2^k(1-k/(\ell(\ell+k)))\bigr)\bigr\rceil$,
+gives $t_3(4)\ge\lceil 256\cdot 28/(8\cdot 25)\rceil=\lceil 35.84\rceil=36$. So the known range
+was $36\le t_3(4)\le 122$.
+The canonical block family $\mathcal B_3$ of \cite{Allagan2026Axioms,AllaganEtAl2026}
+(four disjoint blocks and three disjoint transversal centres) has $N(4,3)=60$ forced sets
+by formula~(2) of \cite{AllaganEtAl2026}; its exact covering number, computed with the
+integer program described below, is $104$.
+
+\begin{theorem}\label{thm:choice}
+$K_{7,91}$ is not $4$-choosable, so $t_3(4)\le 91$. % by hand: choice_threshold_k7n has no claim file
+With the results of \cite{AllaganEtAl2026}, $36\le t_3(4)\le 91$, % by hand: choice_threshold_k7n has no claim file
+and the choice number of $K_{7,n}$ equals $5$ for $91\le n\le 1450$.
+\end{theorem}
+
+The second sentence uses the inequality above for the $36$, that $K_{7,n}$ is $5$-choosable for
+$n<t_2(5)=1451$ \cite[Thm.~7.13]{AllaganEtAl2026}, and that $4$-choosability is inherited by
+subgraphs. The preprint \cite{AllaganEtAl2026} is not refereed, and we did not check its proof of
+Theorem~7.13.
+
+\subsection*{The small side: a doubled \texorpdfstring{$K_{3,3}$}{K3,3}}
+Let $H$ be the multigraph obtained from $K_{3,3}$, with parts $\{a_1,a_2,a_3\}$ and
+$\{b_1,b_2,b_3\}$, by doubling the three edges $a_ib_i$. It has $12$ edges, no loops, and
+every vertex has degree $4$. The edges are the colours $0,\dots,11$:
+\begin{center}
+\begin{tabular}{c|ccc}
+       & $b_1$ & $b_2$ & $b_3$\\ \hline
+ $a_1$ & $0,1$ & $2$   & $3$\\
+ $a_2$ & $4$   & $5,6$ & $7$\\
+ $a_3$ & $8$   & $9$   & $10,11$
+\end{tabular}
+\end{center}
+The seven small-side lists are $L(x)=$ the four edges of $H$ at $x$, for the six vertices of
+$H$, and four new colours for a seventh vertex $z$:
+\begin{align*}
+  L(a_1)&=\{0,1,2,3\}, & L(a_2)&=\{4,5,6,7\}, & L(a_3)&=\{8,9,10,11\},\\
+  L(b_1)&=\{0,1,4,8\}, & L(b_2)&=\{2,5,6,9\}, & L(b_3)&=\{3,7,10,11\},\\
+  L(z)&=\{12,13,14,15\}.
+\end{align*}
+In the notation above the small side is $K_H\oplus 1$. Every colour of $H$ lies in exactly
+two lists, so a choice of colours for the six vertices of $H$ is a set of edges of $H$
+meeting every vertex, that is, an edge cover.
+
+\begin{lemma}\label{lem:covers}
+The minimal edge covers of $H$, counting parallel edges as different, are
+\begin{enumerate}
+\item[(a)] the $16$ perfect matchings, with $3$ edges each, and
+\item[(b)] $27$ covers with $4$ edges, each the union of a star $a_i b_j, a_i b_{j'}$ and a
+star $b_l a_m, b_l a_{m'}$, where $\{j,j',l\}=\{m,m',i\}=\{1,2,3\}$.
+\end{enumerate}
+There are no others. No cover in (b) contains a perfect matching.
+\end{lemma}
+
+\begin{proof}
+A minimal edge cover is a spanning union of vertex-disjoint stars with at least one edge
+each \cite[Lemma~4.3]{AllaganEtAl2026}; in particular it never uses both of two parallel
+edges. A cover with $j$ star components has $6-j$ edges. Three components means three
+single edges, a perfect matching. One component would be a star with $5$ leaves, which is
+impossible since the simple degree in $H$ is $3$. With two components on $6$ vertices, a
+star $K_{1,3}$ plus an edge would leave the two vertices outside the big star on the same
+side of $K_{3,3}$, with no edge between them; so both components are paths $K_{1,2}$. A
+$K_{1,2}$ in a bipartite graph has its centre on one side and both leaves on the other, so one
+star is centred at some $a_i$ and the other at some $b_l$ (two stars centred on the same side
+would need four vertices on the other side), and $(i,l)$ determines the
+underlying simple edges as in (b).
+
+Now count parallel copies. A perfect matching is a permutation $\sigma$ of $\{1,2,3\}$, and
+each fixed point gives a doubled edge with two copies; summing $2^{\mathrm{fix}(\sigma)}$
+over $S_3$ gives $8+3\cdot 2+2\cdot 1=16$. For the shape $(i,l)$ in (b), the star at $a_i$
+uses the doubled edge $a_ib_i$ if and only if $i\ne l$, and the star at $b_l$ uses $a_lb_l$
+if and only if $l\ne i$. So the $3$ shapes with $i=l$ give one cover each and the $6$ shapes
+with $i\ne l$ give $4$ each: $3+24=27$. Finally, a cover in (b) is minimal, so it cannot
+contain the cover formed by a perfect matching.
+\end{proof}
+
+The $27$ covers of type (b) are
+\begin{center}\small
+\begin{tabular}{@{}l@{}}
+$\{0,2,7,10\}$ $\{0,2,7,11\}$ $\{0,3,5,9\}$ $\{0,3,6,9\}$ $\{0,4,9,10\}$ $\{0,4,9,11\}$
+$\{0,5,7,8\}$ $\{0,6,7,8\}$ $\{1,2,7,10\}$\\
+$\{1,2,7,11\}$ $\{1,3,5,9\}$ $\{1,3,6,9\}$ $\{1,4,9,10\}$ $\{1,4,9,11\}$ $\{1,5,7,8\}$
+$\{1,6,7,8\}$ $\{2,3,4,8\}$ $\{2,4,7,9\}$\\
+$\{2,5,8,10\}$ $\{2,5,8,11\}$ $\{2,6,8,10\}$ $\{2,6,8,11\}$ $\{3,4,5,10\}$ $\{3,4,5,11\}$
+$\{3,4,6,10\}$ $\{3,4,6,11\}$ $\{3,7,8,9\}$
+\end{tabular}
+\end{center}
+where $\{2,3,4,8\}$, $\{2,4,7,9\}$ and $\{3,7,8,9\}$ are the shapes with $i=l$.
+
+\subsection*{The large side and the proof}
+The $91$ lists of the large side are
+\begin{itemize}
+  \item $M\cup\{g\}$ for each of the $16$ perfect matchings $M$ of $H$ and each
+        $g\in L(z)=\{12,13,14,15\}$ ($64$ lists), and
+  \item the $27$ four-edge minimal covers of Lemma~\ref{lem:covers}(b) ($27$ lists).
+\end{itemize}
+The stored lists in \path{problems/choice_threshold_k7n/result.json} \cite{conjlab} are
+exactly these (checked by computer). This is the completion that the proof of
+\cite[Thm.~4.2]{AllaganEtAl2026} builds for the core $K_H$ with one isolated list: each
+minimal cover of size $3$ is completed by one colour of the isolated list in all four ways,
+and each minimal cover of size $4$ is taken as it is. What we add is the choice of the
+core $H$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:choice}]
+Let $c$ be a colouring of the seven small-side vertices from their lists. For each vertex
+$x$ of $H$ the colour $c(x)$ is an edge of $H$ at $x$, so $C=\{c(x): x\in V(H)\}$ is an edge
+cover of $H$, and it contains a minimal edge cover $C'$. If $C'$ is a perfect matching, the
+large side has the list $C'\cup\{c(z)\}$. Otherwise, by Lemma~\ref{lem:covers}, $C'$ has
+four edges and is itself a large-side list. In both cases some large-side vertex $w$ has
+$L(w)$ inside the set of colours used on the small side. Since $w$ is adjacent to all seven
+small-side vertices, $c$ does not extend to $w$. So no list colouring exists.
+\end{proof}
+
+\subsection*{Why 91 is optimal for this small side}
+The colour sets used by colourings of the small side that are minimal under inclusion are
+$M\cup\{g\}$ ($16\cdot 4=64$ sets of size $4$) and $C'\cup\{g\}$ with $C'$ a cover of type (b)
+($27\cdot 4=108$ sets of size $5$). Indeed every colour set used is $C\cup\{c(z)\}$ with $C$
+an edge cover; every minimal edge cover is used by some colouring (in a star forest give each
+leaf its edge and each centre any of its edges); and no $M\cup\{g\}$ lies inside a
+$C'\cup\{g'\}$ because $C'$ contains no perfect matching.
+
+\begin{proposition}\label{prop:choice-opt}
+Every family of $4$-sets such that each of these $172$ minimal colour sets contains one of
+them has at least $91$ members. So $\mathrm{cov}_4(K_H\oplus 1)=91$.
+\end{proposition}
+
+\begin{proof}
+A $4$-set inside a $4$-set equals it, so all $64$ sets $M\cup\{g\}$ belong to the family,
+and none of them lies inside a $5$-set $C'\cup\{g'\}$. It remains to show that a $4$-set $S$
+lies inside at most four of the $108$ sets $C'\cup\{g\}$; then at least $108/4=27$ further
+members are needed. If $S$ contains two colours of $L(z)$ it lies in none of them. If $S$
+contains none, then $S\subseteq C'\cup\{g\}$ forces $S=C'$, and $S$ lies in exactly the
+four sets $C'\cup\{g\}$, $g\in L(z)$. If $S$ contains exactly one colour $g$, write
+$S=T\cup\{g\}$ with $T$ a set of three edges; then $S\subseteq C'\cup\{g'\}$ forces $g'=g$
+and $T\subseteq C'$. Three of the four edges of a shape $(i,l)$ contain both edges of one of
+its two stars, say the two edges $a_ib_j,a_ib_{j'}$ at $a_i$. In any shape $(i',l')$, an edge
+$a_ib_j$ lies in the star at $a_{i'}$ only if $i'=i$, and in the star at $b_{l'}$ only if
+$l'=j$ and $i'\ne i$. Two edges at $a_i$ cannot both lie in the star at $b_{l'}$, and cannot
+lie one in each star (that needs $i'=i$ and $i'\ne i$), so both lie in the star at $a_i$,
+$i'=i$, and $l'$ is the third index $l$. The same holds with the roles of the sides
+exchanged. So $T$ determines the shape, and only the parallel copy of the fourth edge is
+free: at most two covers $C'$ contain $T$. In all cases $S$ lies in at most four of the
+$108$ sets.
+\end{proof}
+
+Proposition~\ref{prop:choice-opt} is also an instance of \cite[Thm.~4.2]{AllaganEtAl2026}:
+the minimal edge covers of $H$ have sizes $3$ and $4$, so the theorem applies with $b=1$
+and gives $\mathrm{cov}_4(K_H\oplus 1)=4^4W_4(K_H)=4\cdot 16+27=91$. The direct argument
+above shows which $4$-sets do the work. A computer check agrees with every count used: the
+minimal colour sets are exactly the $64+108$ sets described, a $4$-set lies in at most $4$
+of the $108$ sets when it has no colour of $L(z)$ and in at most $2$ when it has one, and no
+perfect matching lies inside a four-edge cover.
+
+\subsection*{How it was found}
+The search code \path{problems/choice_threshold_k7n/search.py} works with the covering
+criterion directly. For a family $F$ of seven $4$-lists it lists the minimal hitting sets by
+going through the $4^7=16384$ selections, keeps the forced sets, and solves the set-cover
+problem for the remaining minimal hitting sets as an integer program with HiGHS (variables:
+the $4$-subsets of the minimal hitting sets of size $5$ to $7$; one covering row per such
+set). For the family above it rebuilds \path{result.json} in seconds and finds
+that $27$ extra lists are optimal for it.
+
+The families searched were \emph{graph cores}: a multigraph $G$ on $r\le 7$ of the lists,
+each edge a colour shared by its two ends, with the unused slots filled by private colours,
+plus $7-r$ isolated lists. The option \texttt{-{}-cores} runs over all multigraphs on $6$
+lists with every degree at most $4$, one per isomorphism class, each with one isolated
+list. There are $1228$ classes, all admissible. The minimum completion is $91$, attained only
+by the doubled $K_{3,3}$; the next values, according to the solver, are $96$, $96$, $96$ and $97$.
+This pass is slow in pure Python: a rerun on a loaded machine was stopped after $19$ minutes.
+We recounted the $1228$ classes with a separate script
+(\path{docs/review-d/choice_threshold_k7n_check.py}, option \texttt{-{}-cores}) and
+evaluated the lower bound $4^4W_4(F)$ of \cite[Thm.~2.2]{AllaganEtAl2026} for each, without
+an integer program: it is at least $91$ for every class, with equality only for the doubled
+$K_{3,3}$, and the second smallest value is $95.3125$. So within this class the minimum $91$
+does not depend on the solver.
+
+Two other approaches did not go below $91$. The canonical block family $\mathcal B_3$ needs
+$60$ forced and $44$ further lists, $104$ in all. Simulated annealing over general
+seven-list families (any colour supports; $8$ runs of $20{,}000$ to $40{,}000$ moves, started
+from $\mathcal B_3$ and from random graph cores) reached $91$ and nothing lower,
+always at a six-list graph core of the same type. These scripts were local and are not in
+the repository.
+
+\subsection*{Verification}
+The script \path{problems/choice_threshold_k7n/verify.py} checks the definition and
+nothing else, and CI runs it on every pull request. It checks the recorded assignment: $7$
+small-side lists and $91$ large-side lists, each
+with $4$ distinct integer colours. (It accepts any record with at most $91$ large-side lists whose
+number equals the entry $n$.) Then, for each of the $4^7=16384$ colourings $c$ of the
+small side from its lists, it finds a large-side list contained in the set of colours that
+$c$ uses. It does not use the edge-cover description, the covering criterion or any code from
+the search. It runs in under a second. The controls in
+\path{controls/verify/} are a relabelled copy (accepted) and five near misses (rejected):
+one list removed (two files), a repeated colour, six small-side lists, and a five-colour
+list. The separate script \path{docs/review-d/choice_threshold_k7n_check.py}, run by hand, uses only
+the Python standard library and tries all $2^{16}$ sets of small-side colours instead of the
+$4^7$ colourings. It also finds that each of the $91$ families obtained by deleting one large-side
+list has a proper colouring. So every
+large-side list is needed, as Proposition~\ref{prop:choice-opt} predicts.
+
+\subsection*{What remains}
+The range is now $36\le t_3(4)\le 91$. In units of $4^4$, the upper bound is
+$91/256\approx 0.355$. For comparison, $t_k(\ell)/\ell^\ell\ge \Gamma_k\ge 2^{-k}$ for every
+$\ell$, and Conjecture~8.2 of \cite{AllaganEtAl2026} is equivalent to
+$\Gamma_k=(1-e^{-1})^k$, which for $k=3$ is about $0.253$ \cite[Sec.~6.2 and
+Conj.~8.2]{AllaganEtAl2026}.
+The construction is optimal among graph cores on six lists with one isolated list, but
+not shown optimal in general. Not searched: graph cores on all seven lists, and families in
+which some colour lies in three or four lists beyond what the annealing visited. An exact
+value needs a lower-bound argument over all admissible families of seven $4$-lists, for
+example the incidence enumeration that \cite[Sec.~5]{AllaganEtAl2026} uses for $t_2(4)$.
+Call a \emph{labelled support pattern} the function that gives, for each set of at least two of
+the seven lists, the number of colours lying in exactly those lists. Before symmetry reduction the
+enumeration has $568{,}965{,}183$ labelled support patterns of admissible families (counted in ten
+seconds by \path{docs/review-d/choice_support_patterns.c}); we have not attempted it.
+
+\section{Turán numbers \texorpdfstring{$T(n,7,4)$}{T(n,7,4)} for \texorpdfstring{$16\le n\le 20$}{16 <= n <= 20}}
+\label{sec:turan}
+
+\subsection*{Background}
+For $1\le r\le k\le n$ the Turán number $T(n,k,r)$ is the least number of $r$-subsets
+(blocks) of an $n$-set such that every $k$-subset contains at least one block. Equivalently
+it is the least number of edges of an $n$-vertex $r$-graph with independence number less than
+$k$, and $\binom nr-T(n,k,r)$ is the largest number of edges of an $r$-graph on $n$ vertices
+with no complete subgraph on $k$ vertices \cite{Sidorenko2021}. For graphs ($r=2$) the
+values were found by Mantel for $k=3$ and by Turán for all $k$ \cite{Turan1941}
+(see \cite{Sidorenko2021}). For
+$k>r>2$ not a single Turán density $t(k,r)=\lim_n T(n,k,r)/\binom nr$ is known
+\cite{Sidorenko2021}; see the surveys \cite{Sidorenko1995,Keevash2011}. Turán conjectured
+$t(k,r)=((r-1)/(k-1))^{r-1}$ when $r-1$ divides $k-1$ \cite{Turan1969}; Sidorenko showed that
+this fails for $r=4$, for instance $t(7,4)\le 443/5120<1/8$ \cite[Prop.~6.1]{Sidorenko2021}.
+For $r=4$ the first case of the conjecture with $k>r$ is $k=7$, so $T(n,7,4)$ is where the
+conjectured pattern first fails, and its small values are a natural place to compare
+constructions.
+
+Taking complements, a $4$-set $B$ lies in a $7$-set $S$ if and only if $[n]\setminus S$
+lies in $[n]\setminus B$. So $T(n,k,r)$ equals the covering number $C(n,n-r,n-k)$, the least
+number of $(n-r)$-subsets covering every $(n-k)$-subset. The covering tables of Gordon
+\cite{GordonCovering} and the archive of Markstr\"om \cite{MarkstromArchive} are the main
+sources of small values \cite{Sidorenko2021}. For $n=16$ the covering number $C(16,12,9)$ has
+strength $t=9$ and lies outside the La Jolla covering tables, which stop at $t=8$; for $n\ge
+17$ the strength is $n-7\ge 10$.
+
+\subsection*{Previous bounds}
+Katona, Nemetz and Simonovits \cite{KatonaNemetzSimonovits1964}, as well as
+Sch\"onheim \cite{Schonheim1964}, showed that $T(n,k,r)/\binom nr$ is nondecreasing in $n$
+\cite{Sidorenko2021}. In integer form:
+\begin{equation}\label{eq:kns}
+  T(n,k,r)\ \ge\ \Bigl\lceil \tfrac{n}{n-r}\,T(n-1,k,r)\Bigr\rceil .
+\end{equation}
+For a proof, take an optimal family $\mathcal F$ on $[n]$. For each vertex $v$, the blocks
+avoiding $v$ meet every $k$-subset of $[n]\setminus\{v\}$, so at least $T(n-1,k,r)$ blocks
+avoid $v$. Each block avoids exactly $n-r$ vertices, so $(n-r)|\mathcal F|\ge
+n\,T(n-1,k,r)$. The same argument read the other way bounds $T(n-1)$ from above: deleting a
+vertex of largest degree from a family of $b$ blocks on $[n]$ leaves a family on $n-1$
+vertices with at most $b-\lceil rb/n\rceil$ blocks, so
+\begin{equation}\label{eq:kns-down}
+  T(n-1,k,r)\ \le\ T(n,k,r)-\Bigl\lceil \tfrac{r}{n}\,T(n,k,r)\Bigr\rceil .
+\end{equation}
+
+Sidorenko \cite[Sec.~6]{Sidorenko2021} tabulates $T(n,7,4)$ for $8\le n\le 16$:
+\begin{center}
+\begin{tabular}{rcccccccccc}
+$n$ & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16\\ \hline
+$T(n,7,4)$ & 2 & 5 & 10 & 17 & 26 & 38--39 & 54--56 & 74--80 & 99--108
+\end{tabular}
+\end{center}
+The values for $n\le 12$ are from Markstr\"om's archive \cite{MarkstromArchive}, those for
+$13\le n\le 15$ from Gordon's covering tables \cite{GordonCovering}, and the upper bound $108$
+for $n=16$ is credited in the table to ``$H_2$ from Example~4.3'' of \cite{Sidorenko2021}: it is
+the number of edges of an induced subgraph on $16$ vertices of the $32$-vertex $4$-graph $H_2$ (written
+$G_2$ in the example itself).
+The lower bounds for $n=13,\dots,16$ coincide with what \eqref{eq:kns} gives from the row
+before:
+$\lceil 13\cdot 26/9\rceil=38$, $\lceil 14\cdot 38/10\rceil=54$,
+$\lceil 15\cdot 54/11\rceil=74$ and $\lceil 16\cdot 74/12\rceil=99$. Perkinson has since posted
+preprints with the exact values $T(13,7,4)=39$ \cite{Perkinson2026T13} and $T(14,7,4)=56$
+\cite{Perkinson2026T14}. They are not refereed. With \eqref{eq:kns} the second gives
+$T(15,7,4)\ge\lceil 15\cdot 56/11\rceil=77$ and $T(16,7,4)\ge\lceil 16\cdot 77/12\rceil=103$, as
+noted in \cite{Perkinson2026T14}.
+We found no published value of $T(n,7,4)$ for $n\ge 17$. The graph $H_2$ gives bounds there too:
+the smallest induced subgraphs we found on $17$, $18$, $19$ and $20$ vertices have $146$, $192$,
+$247$ and $312$ edges % numbers.py: "restriction of Sidorenko's Example 4.3"
+(\path{docs/review-d/turan_four_uniform_small_prior_constructions.py}).
+
+\begin{theorem}\label{thm:turan}
+$T(16,7,4)\le \turanub{16}$, $T(17,7,4)\le \turanub{17}$, $T(18,7,4)\le \turanub{18}$,
+$T(19,7,4)\le \turanub{19}$ and $T(20,7,4)\le \turanub{20}$.
+\end{theorem}
+
+These bounds follow from a lemma of Linek. For $n=20$ the bound restates
+\cite[Lemma~4.2]{Linek2007}: in a certain system of $285$ four-element blocks on $20$ points,
+every $7$ points contain a block. The other four follow by deleting points
+(Lemma~\ref{lem:deletion}). We found the five families by computer search before we knew of
+Linek's paper, and we found no source that states the bounds for Tur\'an numbers. The
+following table gives the resulting ranges. The column ``from $99$'' applies
+\eqref{eq:kns} to Sidorenko's $T(16,7,4)\ge 99$. The column ``from $56$'' applies it to
+Perkinson's $T(14,7,4)=56$ \cite{Perkinson2026T14}. Neither column is a new result.
+\begin{center}
+\begin{tabular}{rrrr}
+  $n$ & lower bound from $99$ & lower bound from $56$ & upper bound (Thm.~\ref{thm:turan})\\
+  \hline
+  16 &  99 & 103 & \turanub{16}\\
+  17 & 130 & 135 & \turanub{17}\\
+  18 & 168 & 174 & \turanub{18}\\
+  19 & 213 & 221 & \turanub{19}\\
+  20 & 267 & 277 & \turanub{20}
+\end{tabular}
+\end{center}
+
+\subsection*{A Steiner quadruple system of order 20 behind all five bounds}
+The five families for $k=7$ in \path{problems/turan_four_uniform_small/result.json} were found by
+computer search, described below. (The file also holds four families for $T(n,6,4)$, which this
+paper does not use.) Afterwards we found that the $285$-block family for
+$n=20$ is a Steiner quadruple system with a simple description, and that this one object
+proves all five bounds by deleting points. The construction is a classical one, and Linek
+\cite[Lemma~4.2]{Linek2007} had already proved that its simplest case, $\varepsilon\equiv 0$
+below, has the property we need. This gives a
+proof of Theorem~\ref{thm:turan} that can be checked by hand.
+
+A \emph{Steiner quadruple system} $\mathrm{SQS}(v)$ is a family of $4$-subsets (blocks) of a
+$v$-set such that every $3$-subset lies in exactly one block. Counting shows that it has
+$\lambda_0=\binom v3/4$ blocks, each point lies in $\lambda_1=\binom{v-1}2/3$ blocks, each
+pair in $\lambda_2=(v-2)/2$ blocks, and each triple in $\lambda_3=1$. Two blocks share at
+most two points. For $v=10$ these numbers are $30,12,4,1$ and for $v=20$ they are
+$285,57,9,1$. Hanani~\cite{Hanani1960} proved that an $\mathrm{SQS}(v)$ exists exactly when
+$v\equiv 2$ or $4\pmod 6$ (or $v\le 1$), and the survey of Lindner and Rosa~\cite{LindnerRosa1978}
+describes the classical recursive constructions, among them doubling.
+
+Fix an $\mathrm{SQS}(10)$ $(X,\mathcal Q)$. For instance, on $X=\{0,\dots,9\}$ the $30$
+blocks
+\begin{center}\small\ttfamily
+\begin{tabular}{@{}l@{}}
+0124 0139 0156 0178 0237 0259 0268 0346 0358 0457 0489 0679 1238 1257 1269\\
+1345 1367 1468 1479 1589 2349 2356 2458 2467 2789 3478 3579 3689 4569 5678
+\end{tabular}
+\end{center}
+form one (every one of the $120$ triples lies in exactly one of them). In an
+$\mathrm{SQS}(10)$, the blocks disjoint from a given block $B$ number
+$30-4\cdot 12+6\cdot 4-4\cdot 1+1=3$ by inclusion and exclusion. They lie in the $6$-set
+$X\setminus B$, and two of them meet in at least two points (two $4$-subsets of a $6$-set)
+and at most two (two blocks of an SQS), so their complements in $X\setminus B$ are three
+disjoint pairs $P_1,P_2,P_3$ and the three blocks are $(X\setminus B)\setminus P_i$. Each
+point of $X\setminus B$ lies in exactly two of them. Call these three blocks the
+\emph{triangle} of $B$.
+
+The next definition is the classical doubling construction, as Linek gives it
+\cite[Sec.~4]{Linek2007}; it was used before by Doyen and Vandensavel
+(\cite{DoyenVandensavel1971}, cited after \cite{Linek2007}). The choice $\varepsilon\equiv 0$ is
+what Linek calls evenly doubling.
+
+\begin{definition}\label{def:double}
+Let $\varepsilon:\mathcal Q\to\mathbb Z_2$. The $4$-graph $D(\varepsilon)$ has the $20$
+points $X\times\mathbb Z_2$ and the following blocks:
+\begin{enumerate}
+\item[(i)] $\{x,y\}\times\mathbb Z_2$ for each pair $\{x,y\}\subseteq X$ ($45$ blocks);
+\item[(ii)] $\{(x,f(x)):x\in Q\}$ for each $Q\in\mathcal Q$ and each $f:Q\to\mathbb Z_2$ with
+$\sum_{x\in Q}f(x)=\varepsilon(Q)$ ($30\cdot 8=240$ blocks).
+\end{enumerate}
+\end{definition}
+
+That every $D(\varepsilon)$ is an $\mathrm{SQS}(20)$ is part of the classical construction, and the
+case $\varepsilon\equiv 0$ of the next theorem is Linek's Lemma~4.2 \cite{Linek2007}. What we add
+is the condition on the triangles for other $\varepsilon$ and a different proof.
+
+\begin{theorem}[for $\varepsilon\equiv 0$, Linek {\cite[Lemma~4.2]{Linek2007}}]\label{thm:sqs20}
+For every $\varepsilon$, $D(\varepsilon)$ is an $\mathrm{SQS}(20)$. If
+$\varepsilon(Q_1)+\varepsilon(Q_2)+\varepsilon(Q_3)=0$ for the triangle $Q_1,Q_2,Q_3$ of every
+block, in particular if $\varepsilon\equiv 0$, then every $7$ points of $D(\varepsilon)$
+contain a block.
+\end{theorem}
+
+\begin{proof}
+Write $\pi:X\times\mathbb Z_2\to X$ for the projection and call $\pi^{-1}(x)$ a fibre. A
+triple meeting some fibre twice, say $\{(x,0),(x,1),(y,j)\}$, lies in the block
+$\{x,y\}\times\mathbb Z_2$ of type (i) and in no block of type (ii), which meet each fibre at
+most once. A triple $\{(x,i),(y,j),(w,h)\}$ with $x,y,w$ distinct lies in no block of type
+(i); it lies in a block of type (ii) exactly when $Q$ is the unique block of $\mathcal Q$
+containing $\{x,y,w\}$ and $f$ takes the values $i,j,h$ there, and then the value of $f$ at
+the fourth point of $Q$ is fixed by the parity condition. So every triple lies in exactly one
+block, and $D(\varepsilon)$ is an $\mathrm{SQS}(20)$.
+
+Now let $S$ be a set of $7$ points, and let $d$ be the number of fibres that $S$ contains
+entirely. If $d\ge 2$, two full fibres $\pi^{-1}(x),\pi^{-1}(y)$ form a block of type (i)
+inside $S$.
+
+If $d=1$, let $\pi^{-1}(x_0)\subseteq S$; then $Y=\pi(S)$ has $6$ points, and $S$ has exactly
+one point over each $x\in Y\setminus\{x_0\}$. The blocks of $\mathcal Q$ through $x_0$,
+with $x_0$ removed, form a Steiner triple system on the $9$ points $X\setminus\{x_0\}$. Its
+$5$-subset $F=Y\setminus\{x_0\}$ contains a triple: otherwise each of the $10$ pairs inside
+$F$ lies in a triple whose third point is one of the $4$ points outside $F$; but the triples
+through an outside point $p$ split the other $8$ points into $4$ disjoint pairs, at most $2$
+of which lie inside the $5$-set $F$, so the $4$ outside points account for at most $8$ pairs.
+Hence some $Q\in\mathcal Q$ has $x_0\in Q\subseteq Y$. Let $f$ take on $Q\setminus\{x_0\}$
+the values of the points of $S$ over it, and choose $f(x_0)$ so that $\sum_Q f=\varepsilon(Q)$.
+Both points over $x_0$ are in $S$, so the block $\{(x,f(x)):x\in Q\}$ lies inside $S$.
+
+If $d=0$, then $Y=\pi(S)$ has $7$ points and $S=\{(x,g(x)):x\in Y\}$ for some
+$g:Y\to\mathbb Z_2$. Let $B$ be the block of $\mathcal Q$ containing the $3$-set
+$X\setminus Y$. Then $X\setminus B\subseteq Y$, so the triangle $Q_1,Q_2,Q_3$ of $B$ lies in
+$Y$. If none of the blocks $\{(x,g(x)):x\in Q_i\}$ were in $D(\varepsilon)$, then
+$\sum_{x\in Q_i}g(x)=\varepsilon(Q_i)+1$ for $i=1,2,3$. Adding the three equations, the left
+side counts each point of $X\setminus B$ twice and is $0$, while the right side is
+$\varepsilon(Q_1)+\varepsilon(Q_2)+\varepsilon(Q_3)+1=1$. This contradiction gives a block
+inside $S$.
+\end{proof}
+
+The triangle condition is also necessary. For each $7$-set $Y\subseteq X$ the five blocks of
+$\mathcal Q$ inside $Y$ (disjoint from the $3$-set $X\setminus Y$, so by inclusion and exclusion
+$30-3\cdot 12+3\cdot 4-1=5$ of them) have rank $4$ over $\mathbb Z_2$, and the only dependency among them is a
+triangle (computed for all $120$ sets $Y$ and the $\mathrm{SQS}(10)$ above). So if the
+condition fails at the triangle of $B$, the parity equations for the $7$-sets $Y\supseteq
+X\setminus B$ have a solution $g$, and its graph is an independent $7$-set.
+
+\begin{lemma}\label{lem:deletion}
+Let $D$ be an $\mathrm{SQS}(20)$ and $Z$ a set of $s$ points. The number of blocks of $D$
+disjoint from $Z$ is $228$, $180$, $140$ for $s=1,2,3$, and for $s=4$ it is $107$ if $Z$ is
+not a block and $108$ if it is.
+\end{lemma}
+
+\begin{proof}
+By inclusion and exclusion the number is $\sum_{J\subseteq Z}(-1)^{|J|}\lambda_J$, where
+$\lambda_J$ is the number of blocks containing $J$; $\lambda_J=285,57,9,1$ for $|J|=0,1,2,3$,
+and for $|J|=4$ it is $1$ or $0$ as $J$ is a block or not. This gives $285-57=228$,
+$285-2\cdot 57+9=180$, $285-3\cdot 57+3\cdot 9-1=140$ and
+$285-4\cdot 57+6\cdot 9-4+[Z\in D]=107+[Z\in D]$.
+\end{proof}
+
+If every $7$ points of $D$ contain a block, the same holds for the blocks of $D$ disjoint from
+$Z$ on the $20-s$ points outside $Z$. Together, Theorem~\ref{thm:sqs20} with
+$\varepsilon\equiv 0$ and Lemma~\ref{lem:deletion} prove Theorem~\ref{thm:turan}. The same
+counting with $s=5$ gives $80$ blocks when the five deleted points contain no block, which
+is the La Jolla upper bound for $T(15,7,4)$ \cite{GordonCovering} again, and $s=6$ gives at least
+$58>56$.
+
+The stored families relate to this picture as follows (all computed). The $285$-block family
+in \path{result.json} is an $\mathrm{SQS}(20)$. Its automorphism group has order $2880$, is
+transitive on the $20$ points, and preserves a partition of the points into $10$ pairs. With
+these pairs as fibres the family is $D(\varepsilon)$ for the $\mathrm{SQS}(10)$ printed above
+(which is the quotient of the family by the pairs) and an $\varepsilon$ with $14$ values equal
+to $1$ that satisfies the triangle condition. It is not isomorphic to $D(0)$, although $D(0)$
+also has an automorphism group of order $2880$. The stored $228$- and $180$-block families are
+exactly the blocks of the stored $\mathrm{SQS}(20)$ avoiding the point $20$, and avoiding the
+points $19$ and $20$. The stored $140$- and $107$-block families, which were polished by local
+search, are not isomorphic to any family obtained by deleting three points, or four points
+that do not form a block, from the stored $\mathrm{SQS}(20)$ or from $D(0)$. So for $n=16$
+there are witnesses of two different kinds: the deleted Steiner systems, which already give the
+bound, and the searched family below, which is a second witness not isomorphic to them.
+
+\begin{remark}
+The method stops at order $20$. An $\mathrm{SQS}(22)$ has $385$ blocks with $\lambda_1=70$,
+$\lambda_2=10$, $\lambda_3=1$, and a $6$-set contains at most $3$ blocks (their complements are
+disjoint pairs, as above). Deleting $6$ points would leave at most
+$385-6\cdot 70+15\cdot 10-20+3=98$ blocks on $16$ points. Since $T(16,7,4)\ge 99$
+\cite{Sidorenko2021}, every $\mathrm{SQS}(22)$ has $7$ points containing no block.
+For the same reason deleting points from an $\mathrm{SQS}(20)$ cannot give $106$ blocks at
+$n=16$: Lemma~\ref{lem:deletion} always gives $107$ or $108$.
+\end{remark}
+
+\subsection*{The searched 107-block family}
+The $107$ blocks for $n=16$ stored in \path{result.json} are listed below, with the vertices
+written $1,\dots,9,A,B,\dots,G$ (so $A=10$ and $G=16$) and a block written as its four
+vertices.
+\begin{center}\small\ttfamily
+\begin{tabular}{@{}l@{}}
+123G 1245 1268 127F 129A 134C 135F 136B 137A 13DE 1478 149B\\
+14EF 156D 157B 15AE 15CG 169C 16FG 179E 18AC 18BD 18EG 19DG\\
+1ABF 1BCE 1CDF 235C 236F 238B 239D 246D 247E 249F 24AB 24CG\\
+2578 259E 25BF 267B 26AC 26EG 27AG 27CD 289C 28EF 2ADE 2BDG\\
+345G 3469 348A 34DF 3567 35AD 35BE 368E 378C 379G 37BF 38DG\\
+39AE 39BC 3AFG 3CEF 4579 458D 45AF 467G 46AE 46BC 47AC 47BD\\
+489E 48FG 4ADG 4BEG 4CDE 568B 569G 56CF 57EF 589F 58AG 58CE\\
+59AB 59CD 5DFG 678F 67AD 67CE 689A 69DF 6ABG 6BDE 6CDG 789D\\
+79AF 7ABE 7BCG 7DEG 89BG 8ADF 8BCF 9BEF 9CFG ABCD ACEG
+\end{tabular}
+\end{center}
+Its statistics (computed): four vertices have degree $26$ and twelve have degree $27$; the
+$120$ pairs have codegrees $5$ ($80$ pairs), $6$ ($38$) and $7$ ($2$). Every triple lies in at
+most one block ($428$ triples in one, $132$ in none), so the family is a partial Steiner
+quadruple system, like the deleted $\mathrm{SQS}(20)$. Two blocks meet in at most two points.
+Of the $11{,}440$ seven-subsets, $2991$ contain exactly one block, and the largest number of
+blocks in a seven-subset is $7$ ($20$ subsets). There are $2121$ six-subsets with no block, the
+maximum independent sets. Removing any single block uncovers some seven-subset. The family has
+no nontrivial automorphism, and it is not invariant under the translations of
+$\mathbb Z_2^4$; an integer program restricted to families with that symmetry has optimum
+exactly $108$, the bound in Sidorenko's table.
+
+The families for $n=17,\dots,20$ have vertex degrees $32$ or $33$, $40$, $48$ and $57$; the last
+three are regular, and all four are partial Steiner quadruple systems with pair codegrees
+$6$--$7$, $7$--$8$, $8$ and $9$. All five families have about $0.0588\binom n4$ blocks. For
+each $n\in\{17,\dots,20\}$, deleting a vertex of largest degree leaves a family whose size
+is exactly the stored bound at $n-1$ (for example $140-33=107$), so the five bounds are tight with respect to
+\eqref{eq:kns-down}. In particular a family of $139$ blocks at $n=17$ would have a vertex of
+degree at least $\lceil 4\cdot 139/17\rceil=33$ and would give $T(16,7,4)\le 106$.
+
+\subsection*{How they were found}
+The $107$-block family came from a weighted local search over $4$-subsets
+(\path{search.c}, driven by \path{search.py}). It keeps $b$ blocks and a weight on each
+uncovered $7$-subset. Each step picks a random uncovered $7$-subset, adds its non-tabu
+$4$-subset that covers the most uncovered weight, removes the block whose removal uncovers the
+least weight, makes the removed block tabu for $10$ to $19$ steps, and adds $1$ to the weight of
+every uncovered $7$-subset. With seed $1$ and $b=107$ it reaches zero uncovered $7$-subsets
+after $158{,}500$ steps, in a few seconds, and reproduces the stored family exactly; seeds $2$
+to $6$ also reach $107$ within a minute each. The same search reproduces the table's upper
+bounds $2,5,10,17,26,39,56,80$ for $8\le n\le 15$ and improves none of them.
+
+For $n\ge 17$ we added one vertex at a time (\path{extend.py}). A $7$-subset of $[n+1]$
+avoiding the new vertex is already covered. One containing it is $S\cup\{n+1\}$ for a
+$6$-subset $S$ of $[n]$, and is covered when $S$ contains an old block or when a new block
+$T\cup\{n+1\}$ has $T\subseteq S$. So the new blocks are $T\cup\{n+1\}$ for a set of
+$3$-subsets $T$ meeting every block-free $6$-subset of $[n]$, chosen by a time-limited
+integer program (HiGHS). A second local search (\path{rwls.c}, with incremental scores, so
+that it scales past $n=16$), seeded with the result, then removed blocks where it could. From
+the $107$-block family this gave $107+35=142$ at $n=17$, cut to $140$ by \path{rwls.c} in $2$
+seconds; then $181$ at $n=18$, cut to $180$; then $228$ and $285$ directly from the extension
+step. Extending two other $107$-block families with $600$-second programs and polishing gave
+$140$ again, and a $900$-second program for $n=19$ gave $228$ again. The integer programs stop
+on a time limit, so reruns can give different families; \path{verify.py} re-checks the stored
+ones.
+
+In hindsight the extension from $n=19$ to $n=20$ added $57$ blocks through the new point whose
+other three points form a Steiner triple system on the $19$ old points, and so completed the
+$228$-block family to an $\mathrm{SQS}(20)$. The search was not told about Steiner systems.
+
+\subsection*{What was tried for 106 blocks}
+These runs are recorded in \path{RESULT.md} of the problem folder. The scripts of the integer
+programs and of the large-neighbourhood search below are not in the repository.
+\begin{itemize}
+\item Local search (\path{search.c}) at $b=106$: three seeds for $20$ minutes each, best $16$
+uncovered seven-subsets; at $b=105$, best $29$.
+\item \path{rwls.c} at $b=106$: $25$ minutes on each of two seeds and $20$ minutes from each of
+two stored $107$-block families, never below $10$ uncovered seven-subsets.
+\item Integer programs (HiGHS 1.16) over families invariant under a permutation group of
+$[16]$: under the translations of $\mathbb Z_2^4$ the optimum is exactly $108$, solved to
+optimality in $130$ seconds; under $\mathbb Z_5$ (three $5$-cycles and a fixed point) the best
+found in $60$ seconds had $110$ blocks, with LP bound $60$; under $\mathbb Z_3$ (five $3$-cycles
+and a fixed point, $610$ orbit variables) the best in $30$ minutes had $108$ blocks, with LP
+bound $62$.
+\item Large-neighbourhood search from two $107$-block families: remove $14$ to $40$ blocks at
+random or near a random $3$-set and re-cover the uncovered seven-subsets with the fewest blocks
+by an integer program; about $8000$ rounds in $25$ minutes never used fewer blocks than were
+removed.
+\item Vertex deletion from the $n=17$ families gives only $107$, since their largest degree is
+at most $35$ in the $140$- to $142$-block families and \eqref{eq:kns-down} needs degree $34$ at
+$140$ blocks.
+\end{itemize}
+For $n=17$, a re-cover-one-vertex pass on the $140$-block family (drop the blocks through a
+vertex and re-solve its link) found no saving in $20$ minutes, and the extension program for
+$n=21$ did not finish within $15$ minutes.
+
+\subsection*{Verification}
+The script \path{problems/turan_four_uniform_small/verify.py} checks each family on its
+own, and CI runs it on every pull request. It checks that the blocks are distinct, strictly
+increasing $4$-subsets of
+$\{1,\dots,n\}$ and that their number equals the claimed bound. Then it goes through all
+$\binom{n}{7}$ seven-subsets ($11{,}440$ for $n=16$ and $77{,}520$ for $n=20$) and looks
+up each of their $35$ four-subsets among the blocks. It uses integers only and no code from
+the search. The whole file, with the four families for $k=6$, passes in
+\claimtime{turan_four_uniform_small/t16_7_4_upper}. Its controls include the
+table values for $8\le n\le 15$ (accepted) and $21$ near misses (rejected), % numbers.py: "controls turan_four_uniform_small"
+among them one
+block removed, a claim of $106$ with $107$ blocks, a duplicate or unsorted block, vertices $0$
+and $17$ at $n=16$, the $n=16$ family read as $n=17$ or as $k=6$, and a $25$-block family for
+$T(12,7,4)=26$. A second script, \path{docs/review-d/turan_four_uniform_small_check.py}, run by hand,
+works from the blocks up: it marks every seven-subset that contains a given block and counts the
+marked ones, and it checks the complementary covering design as well. It also finds that each
+family stops covering when any one block is removed, and with the option \texttt{-{}-paper} it
+recomputes the statistics of this section, the necessity of the triangle condition and the block
+counts of Lemma~\ref{lem:deletion} for every deleted set of size $s\le 4$ in the stored
+$\mathrm{SQS}(20)$ and in $D(0)$.
+For Theorem~\ref{thm:sqs20} with $\varepsilon\equiv 0$ and the $\mathrm{SQS}(10)$ printed
+above, \path{docs/review-d/turan_linek_doubled_sqs.py}, also run by hand, builds $D(0)$, checks that
+every triple of points lies in exactly one block, finds no $7$-set without a block, and repeats the
+last check after deleting $1$, $2$, $3$ and $4$ points.
+
+\subsection*{What remains}
+The open ranges are $103\le T(16,7,4)\le \turanub{16}$ (or $99\le T(16,7,4)\le \turanub{16}$ using refereed
+bounds only) and the ranges in the table above for $17\le n\le 20$. By \eqref{eq:kns-down},
+lowering the bound at $n=17,18,19$ or $20$ by one block would propagate downwards: a $139$-block family
+at $n=17$ gives $106$ at $n=16$, a $179$-block family at $n=18$ gives $139$ at $n=17$, and so on.
+The deletion argument cannot reach $106$, so a better family at $n=16$ must use triples in more
+than one block or must not come from a Steiner quadruple system. All these families have density about $0.0588$, below Sidorenko's asymptotic bound
+$t(7,4)\le 443/5120\approx 0.0865$. Since $T(n,7,4)/\binom n4$ increases with $n$ to
+$t(7,4)$, finite upper bounds say nothing about $t(7,4)$, while finite lower bounds do: for
+example $T(16,7,4)\ge 99$ gives $t(7,4)\ge 99/1820>0.054$.

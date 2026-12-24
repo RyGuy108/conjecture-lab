@@ -1,0 +1,43 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\_}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{claims}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\repofile}[1]{\path{#1}}
+\newcommand{\repocommit}{74ccd0f0605661350f2f476261d0bb55c9eeb111} % set to the release commit before submission
+% The two cube bounds and the time of their check, from problems/cube_no_three_in_line/claims.toml.
+\newcommand{\cubetwelve}{\claimvalue{cube_no_three_in_line/a12_lower}}
+\newcommand{\cubethirteen}{\claimvalue{cube_no_three_in_line/a13_lower}}
+\newcommand{\cubetime}{\claimtime{cube_no_three_in_line/a12_lower}}
+\newcommand{\cubemachine}{\claimmachine{cube_no_three_in_line/a12_lower}}
+
+\title[No-three-in-line sets in the cube]{Lower bounds for no-three-in-line sets in the \texorpdfstring{$12^3$ and $13^3$}{12x12x12 and 13x13x13} grids}
+\author{Ryan Shankar}
+\address{The University of Texas at Austin, Austin, TX, USA}
+\email{ryanshankar@utexas.edu}
+\date{21 December 2026; corrected 23 December 2026}
+\subjclass[2020]{52C10}
+\keywords{no-three-in-line problem, cube grid, tabu search, computer search}
+
+\begin{document}
+
+\input{intro}
+\input{sec_cube}
+\input{conclusion}
+
+
+\input{references}
+
+\end{document}
