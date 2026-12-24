@@ -143,7 +143,7 @@ A claim may be called new only once another account has redone its novelty searc
 | planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | B | fm/b-qary | 2026-12-14 |
-| quadratic_vdw_four_colour | partial | B | fm/b-qvdw-2 | 2026-12-14 |
+| quadratic_vdw_four_colour | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | rado_three_colour_ax_ay_bz | partial | B | fm/b-rado-other-b | 2026-12-13 |
 | rado_three_colour_b11 | partial | B | fm/b-rado-a34 | 2026-12-13 |
 | ramsey_c4c4k4k4 | partial | A | fm/a-round3-ramsey-c4 | 2026-12-18 |
