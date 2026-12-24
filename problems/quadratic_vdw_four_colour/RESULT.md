@@ -4,6 +4,25 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Where this stands (2026-12-24): a reproduction, nothing here is claimed as new.** The text below this
+paragraph was written on 13 and 14 December 2026; where it says "new", read this paragraph instead.
+
+- The six target values W(x^2 + jx; 4) for j = 2, 3, 4, 5, 6, 8 were published on 25 November 2026, before the run here:
+  C. O'Neill, M. Kirkby and "Astra", "The optimal constant for four-colour quadratic van der Waerden numbers",
+  Theorem 2 (github.com/charlieoneill11/maths-releases, folder quadratic-differences). The values agree.
+- The same paper proves C_4 = 57, so the question about C_4 below is settled there.
+- W(2x^2 + 3x; 4) and W(2x^2 + 5x; 4) follow in one line from it by Proposition 2.9 of arXiv:2611.14913, and
+  W(5x^2 + 9x; 4) is within reach of the methods of that paper.
+- For the other pairs (e, f) no earlier source was found, but each is a small finite computation that any SAT solver
+  settles. They are recorded as computations, with novelty "none" (`claims.toml`).
+
+**Checks redone (2026-12-24).** `verify.py` now searches with bit sets, so `result_slow.json` runs in CI too, and it prints
+one CLAIM line for each of the 42 + 3 entries. Off-CI, a helper of account B recomputed every recorded value with its own code, with LRAT
+proofs accepted by its own checker. That covers the values listed below as SAT only, and three pairs listed as not
+determined: W(7x^2 + 4x; 4) = 210, W(8x^2 + 5x; 4) = 353, W(13x^2 + x; 4) = 365. Lower bounds only, by colourings,
+for (8, 1) >= 293, (8, 3) >= 233, (9, 2) >= 265, (10, 1) >= 391, (9, 4) >= 277, (10, 3) >= 301, (11, 2) >= 329,
+(12, 1) >= 479. These off-CI values are not in the record and are not claimed.
+
 Partial (not reviewed). With W(P; 4) as in Definition 1.3 of arXiv:2611.14913 (d over all
 integers, so D(x^2 + jx) also holds m(j - m) for 0 < m < j):
 

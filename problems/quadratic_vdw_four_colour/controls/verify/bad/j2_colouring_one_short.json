@@ -8,7 +8,7 @@
    "e": 1,
    "f": 2,
    "W": 82,
-   "source": "new; arXiv:2611.14913 Lemma 4.2 gives only W <= 97",
+   "source": "reproduces O'Neill, Kirkby and Astra (25 November 2026), Theorem 2",
    "colouring": "01012123202013120231302020231302020231303020231313120231313120232303010131302013"
   }
  ]

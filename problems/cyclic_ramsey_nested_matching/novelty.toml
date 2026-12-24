@@ -1,0 +1,616 @@
+# The searches behind the candidates in claims.toml (METHOD.md, section 10; format in README.md).
+# Made on 2026-12-24 by agents of account B, on top of those of 2026-12-13, 14 and 17 (STATEMENT.md). "COULD NOT BE
+# READ" marks a place that refused or failed: nothing is known about it, and it does not count as "nothing
+# found". R(k,l) stands for R_cyc(NM_2k,K_l). Only the upper bounds have no earlier source; the lower bounds kl are elementary (RESULT.md).
+
+[[record]]
+claim = "k_k5_l4_exact"
+date = 2026-12-24
+account = "B"
+model = "claude-opus-5-6"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "https://leapsinbounds.org/, the whole family table, read in a real browser on 2026-12-24"
+found = "Ramsey-type families there: two-colour, three-colour, triangles, book, multiplicity, van der Waerden and Schur. No family for cyclic Ramsey numbers."
+
+[[record.search]]
+source = "zerothesis"
+query = "https://zerothesis.com/ in a real browser on 2026-12-24: the page with all 97 challenges, searched for \"Ramsey\", \"choosab\" and \"colouring\""
+found = "One Ramsey challenge there, the classical two-colour R(k,l). No cyclic or ordered Ramsey family."
+
+[[record.search]]
+source = "zenodo"
+query = "Zenodo's own search in a real browser on 2026-12-24, sorted by newest: \"nested matching(s)\" OR \"cyclic Ramsey\" OR \"circular word(s)\" OR \"palindromic subsequence(s)\" OR \"necklace folding\"; and metadata.title:(Ramsey AND (quadrilateral OR C4 OR multicolor OR multicolour OR cyclic OR K4))"
+found = "First query: 26 hits, all titles read, about 14 descriptions read. Second query: 29 hits, 24 titles and 15 descriptions read. On this topic: D. Stephen 24981570 (concept 24954490), R_cyc(NM_2k,K_3) = 3k for k = 7..10 and >= 3k for all k; Jung 25548745 (earlier versions 24788023 and 25311857) and Bai 25332343, nested matchings against monotone paths; Gupta 25551523, multicolour nested matchings. None is about K_l with l >= 4. Descriptions were read, not the files."
+
+[[record.search]]
+source = "zenodo"
+query = "DataCite on 2026-12-24: titles with cyclic AND ramsey; creator Stephen; \"nested matching(s)\"; descriptions with \"cyclic Ramsey\" AND nested"
+found = "24 records for the first query and 17 for the last, none on nested matchings against K_l with l >= 4. Another query, R_cyc with words for cliques, was cut off by the tool. The index did not return this project's own deposit, so absence there is weak evidence."
+
+[[record.search]]
+source = "oeis"
+query = "https://oeis.org/search in a real browser on 2026-12-24"
+found = "COULD NOT BE READ: the search page answered \"Your request was blocked\", and no other query was tried. The recorded values are kl, so a value search would not tell this table from others."
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv on 2026-12-24: a search for papers on this topic since 2026-11-01 and four topic searches without a date, about 35 hits (their exact wording was not kept); hexagonmath.org own search: \"cyclic Ramsey\", \"nested matching\", \"circular word\""
+found = "arXiv:2611.08375 and arXiv:2611.26896 were the only relevant papers since 2026-11-01, and neither gives a value or an upper bound for this cell. hexagonmath.org: 0, 4 and 4 works, none on this quantity. The arXiv listings of math.CO for 2026-11 (1547 entries) and 2026-12 (1751 entries) were opened in a real browser and their titles searched by keyword (Ramsey, nested, circular, palindrom and others; not all read by eye): the same two papers only. arxiv.org search for \"cyclic Ramsey\": 6 hits, all titles read, nothing further."
+
+[[record.search]]
+source = "github"
+query = "GitHub search on 2026-12-24. Code: \"cyclic Ramsey\" nested; R_cyc nested; 2604.16188; 2611.08375; \"Conjecture 4.36\" ramsey; variants with K_4 and K_l. Repositories: cyclic ramsey; nested matching ramsey; ordered ramsey; 2611.08375; 2604.16188"
+found = "Nothing on nested matchings against K_l with l >= 4 in the first 30 hits of each query, apart from this repository. Repositories that claim Conjecture 4.32 (nested matchings against monotone paths): ProofFactory/cyclic-ramsey-conjecture-4-32, AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers, and for odd k kanzaki-chiya/odd-cyclic-ramsey. Read in a real browser on 2026-12-24: the READMEs of AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers and kanzaki-chiya/odd-cyclic-ramsey, and the main TeX file of ProofFactory/cyclic-ramsey-conjecture-4-32 (not its input files). All are about nested matchings against monotone paths; none mentions Conjecture 4.36 or K_l."
+
+[[record.search]]
+source = "house-of-graphs"
+not_applicable = "the object is a red/blue colouring of a complete graph with its vertices in a fixed cyclic order; House of Graphs stores single graphs without such an order"
+
+[[record.search]]
+source = "surveys-tables"
+query = "arXiv:2604.16188, Table 28, cell (k, l) = (5, 4) (there a = 10, b = 4); arXiv:2611.08375, Table 1; zbMATH and MathSciNet"
+found = "The cell reads >= 20, a lower bound only. Table 1 has no small values. COULD NOT BE READ: zbMATH (a human check, left alone); MathSciNet was not tried. The survey arXiv:2502.02155 is on ordered, not cyclic, numbers and was seen by title only."
+
+[[record.search]]
+source = "google-scholar"
+query = "\"cyclic Ramsey\" \"nested matching\", since 2026, one try in a real browser on 2026-12-24"
+found = "COULD NOT BE READ: Google Scholar answered with a human check, which was left alone. No cited-by list was read there."
+
+[[record.search]]
+source = "record-holder"
+query = "arXiv:2604.16188 (Basic, Damnjanovic, Stevanovic, Stosic), Table 28 and Conjecture 4.36, version 1, the only one seen; arXiv:2611.08375 (Kucheriya, Petr, Yan); arXiv:2611.26896 and arXiv:2607.06817 (Damnjanovic and others); D. Stephen, Zenodo 24954490"
+found = "Conjecture 4.36 says 20 here, and it is false for large k (arXiv:2611.08375, Theorem 4.1), so it proves no upper bound. The later papers have nothing on nested matchings against K_l for small k. Stephen has l = 3 only."
+
+[[record.construction]]
+kind = "doubling"
+tried = "blow-up of a colouring for a smaller k"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "a circular word or colouring built from two smaller ones"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "two colourings side by side on two arcs"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "R(k,l) <= R(k,l-1) + 2k - 1, from a vertex of low red degree, with the values known for l - 1"
+result = "R(5,4) <= R(5,3) + 9 = 24, above 20."
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "monotonicity: R(k,l) <= R(k',l') for k' >= k and l' >= l, from the exact values of Table 28"
+result = "No larger cell of that table is exact, so no upper bound follows."
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "arXiv:2604.16188, Table 28"
+result = "It prints >= 20 and no upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "at most (k-1)n red edges in a good colouring (arXiv:2611.08375, Proposition 3.2) and Turan's theorem"
+result = "n <= (2k-1)(l-1) = 27 for a good colouring, so R <= 28, above 20. Conjecture 4.36 is not a theorem."
+reaches = "no"
+
+[[record]]
+claim = "k_k4_l6_exact"
+date = 2026-12-24
+account = "B"
+model = "claude-opus-5-6"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "https://leapsinbounds.org/, the whole family table, read in a real browser on 2026-12-24"
+found = "Ramsey-type families there: two-colour, three-colour, triangles, book, multiplicity, van der Waerden and Schur. No family for cyclic Ramsey numbers."
+
+[[record.search]]
+source = "zerothesis"
+query = "https://zerothesis.com/ in a real browser on 2026-12-24: the page with all 97 challenges, searched for \"Ramsey\", \"choosab\" and \"colouring\""
+found = "One Ramsey challenge there, the classical two-colour R(k,l). No cyclic or ordered Ramsey family."
+
+[[record.search]]
+source = "zenodo"
+query = "Zenodo's own search in a real browser on 2026-12-24, sorted by newest: \"nested matching(s)\" OR \"cyclic Ramsey\" OR \"circular word(s)\" OR \"palindromic subsequence(s)\" OR \"necklace folding\"; and metadata.title:(Ramsey AND (quadrilateral OR C4 OR multicolor OR multicolour OR cyclic OR K4))"
+found = "First query: 26 hits, all titles read, about 14 descriptions read. Second query: 29 hits, 24 titles and 15 descriptions read. On this topic: D. Stephen 24981570 (concept 24954490), R_cyc(NM_2k,K_3) = 3k for k = 7..10 and >= 3k for all k; Jung 25548745 (earlier versions 24788023 and 25311857) and Bai 25332343, nested matchings against monotone paths; Gupta 25551523, multicolour nested matchings. None is about K_l with l >= 4. Descriptions were read, not the files."
+
+[[record.search]]
+source = "zenodo"
+query = "DataCite on 2026-12-24: titles with cyclic AND ramsey; creator Stephen; \"nested matching(s)\"; descriptions with \"cyclic Ramsey\" AND nested"
+found = "24 records for the first query and 17 for the last, none on nested matchings against K_l with l >= 4. Another query, R_cyc with words for cliques, was cut off by the tool. The index did not return this project's own deposit, so absence there is weak evidence."
+
+[[record.search]]
+source = "oeis"
+query = "https://oeis.org/search in a real browser on 2026-12-24"
+found = "COULD NOT BE READ: the search page answered \"Your request was blocked\", and no other query was tried. The recorded values are kl, so a value search would not tell this table from others."
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv on 2026-12-24: a search for papers on this topic since 2026-11-01 and four topic searches without a date, about 35 hits (their exact wording was not kept); hexagonmath.org own search: \"cyclic Ramsey\", \"nested matching\", \"circular word\""
+found = "arXiv:2611.08375 and arXiv:2611.26896 were the only relevant papers since 2026-11-01, and neither gives a value or an upper bound for this cell. hexagonmath.org: 0, 4 and 4 works, none on this quantity. The arXiv listings of math.CO for 2026-11 (1547 entries) and 2026-12 (1751 entries) were opened in a real browser and their titles searched by keyword (Ramsey, nested, circular, palindrom and others; not all read by eye): the same two papers only. arxiv.org search for \"cyclic Ramsey\": 6 hits, all titles read, nothing further."
+
+[[record.search]]
+source = "github"
+query = "GitHub search on 2026-12-24. Code: \"cyclic Ramsey\" nested; R_cyc nested; 2604.16188; 2611.08375; \"Conjecture 4.36\" ramsey; variants with K_4 and K_l. Repositories: cyclic ramsey; nested matching ramsey; ordered ramsey; 2611.08375; 2604.16188"
+found = "Nothing on nested matchings against K_l with l >= 4 in the first 30 hits of each query, apart from this repository. Repositories that claim Conjecture 4.32 (nested matchings against monotone paths): ProofFactory/cyclic-ramsey-conjecture-4-32, AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers, and for odd k kanzaki-chiya/odd-cyclic-ramsey. Read in a real browser on 2026-12-24: the READMEs of AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers and kanzaki-chiya/odd-cyclic-ramsey, and the main TeX file of ProofFactory/cyclic-ramsey-conjecture-4-32 (not its input files). All are about nested matchings against monotone paths; none mentions Conjecture 4.36 or K_l."
+
+[[record.search]]
+source = "house-of-graphs"
+not_applicable = "the object is a red/blue colouring of a complete graph with its vertices in a fixed cyclic order; House of Graphs stores single graphs without such an order"
+
+[[record.search]]
+source = "surveys-tables"
+query = "arXiv:2604.16188, Table 28, cell (k, l) = (4, 6) (there a = 8, b = 6); arXiv:2611.08375, Table 1; zbMATH and MathSciNet"
+found = "The cell reads >= 23, a lower bound only. Table 1 has no small values. COULD NOT BE READ: zbMATH (a human check, left alone); MathSciNet was not tried. The survey arXiv:2502.02155 is on ordered, not cyclic, numbers and was seen by title only."
+
+[[record.search]]
+source = "google-scholar"
+query = "\"cyclic Ramsey\" \"nested matching\", since 2026, one try in a real browser on 2026-12-24"
+found = "COULD NOT BE READ: Google Scholar answered with a human check, which was left alone. No cited-by list was read there."
+
+[[record.search]]
+source = "record-holder"
+query = "arXiv:2604.16188 (Basic, Damnjanovic, Stevanovic, Stosic), Table 28 and Conjecture 4.36, version 1, the only one seen; arXiv:2611.08375 (Kucheriya, Petr, Yan); arXiv:2611.26896 and arXiv:2607.06817 (Damnjanovic and others); D. Stephen, Zenodo 24954490"
+found = "Conjecture 4.36 says 24 here, and it is false for large k (arXiv:2611.08375, Theorem 4.1), so it proves no upper bound. The later papers have nothing on nested matchings against K_l for small k. Stephen has l = 3 only."
+
+[[record.construction]]
+kind = "doubling"
+tried = "blow-up of a colouring for a smaller k"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "a circular word or colouring built from two smaller ones"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "two colourings side by side on two arcs"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "R(k,l) <= R(k,l-1) + 2k - 1, from a vertex of low red degree, with the values known for l - 1"
+result = "R(4,6) <= R(4,5) + 7 = 27, above 24."
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "monotonicity: R(k,l) <= R(k',l') for k' >= k and l' >= l, from the exact values of Table 28"
+result = "No larger cell of that table is exact, so no upper bound follows."
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "arXiv:2604.16188, Table 28"
+result = "It prints >= 23 and no upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "at most (k-1)n red edges in a good colouring (arXiv:2611.08375, Proposition 3.2) and Turan's theorem"
+result = "n <= (2k-1)(l-1) = 35 for a good colouring, so R <= 36, above 24. Conjecture 4.36 is not a theorem."
+reaches = "no"
+
+[[record]]
+claim = "k_k3_l8_exact"
+date = 2026-12-24
+account = "B"
+model = "claude-opus-5-6"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "https://leapsinbounds.org/, the whole family table, read in a real browser on 2026-12-24"
+found = "Ramsey-type families there: two-colour, three-colour, triangles, book, multiplicity, van der Waerden and Schur. No family for cyclic Ramsey numbers."
+
+[[record.search]]
+source = "zerothesis"
+query = "https://zerothesis.com/ in a real browser on 2026-12-24: the page with all 97 challenges, searched for \"Ramsey\", \"choosab\" and \"colouring\""
+found = "One Ramsey challenge there, the classical two-colour R(k,l). No cyclic or ordered Ramsey family."
+
+[[record.search]]
+source = "zenodo"
+query = "Zenodo's own search in a real browser on 2026-12-24, sorted by newest: \"nested matching(s)\" OR \"cyclic Ramsey\" OR \"circular word(s)\" OR \"palindromic subsequence(s)\" OR \"necklace folding\"; and metadata.title:(Ramsey AND (quadrilateral OR C4 OR multicolor OR multicolour OR cyclic OR K4))"
+found = "First query: 26 hits, all titles read, about 14 descriptions read. Second query: 29 hits, 24 titles and 15 descriptions read. On this topic: D. Stephen 24981570 (concept 24954490), R_cyc(NM_2k,K_3) = 3k for k = 7..10 and >= 3k for all k; Jung 25548745 (earlier versions 24788023 and 25311857) and Bai 25332343, nested matchings against monotone paths; Gupta 25551523, multicolour nested matchings. None is about K_l with l >= 4. Descriptions were read, not the files."
+
+[[record.search]]
+source = "zenodo"
+query = "DataCite on 2026-12-24: titles with cyclic AND ramsey; creator Stephen; \"nested matching(s)\"; descriptions with \"cyclic Ramsey\" AND nested"
+found = "24 records for the first query and 17 for the last, none on nested matchings against K_l with l >= 4. Another query, R_cyc with words for cliques, was cut off by the tool. The index did not return this project's own deposit, so absence there is weak evidence."
+
+[[record.search]]
+source = "oeis"
+query = "https://oeis.org/search in a real browser on 2026-12-24"
+found = "COULD NOT BE READ: the search page answered \"Your request was blocked\", and no other query was tried. The recorded values are kl, so a value search would not tell this table from others."
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv on 2026-12-24: a search for papers on this topic since 2026-11-01 and four topic searches without a date, about 35 hits (their exact wording was not kept); hexagonmath.org own search: \"cyclic Ramsey\", \"nested matching\", \"circular word\""
+found = "arXiv:2611.08375 and arXiv:2611.26896 were the only relevant papers since 2026-11-01, and neither gives a value or an upper bound for this cell. hexagonmath.org: 0, 4 and 4 works, none on this quantity. The arXiv listings of math.CO for 2026-11 (1547 entries) and 2026-12 (1751 entries) were opened in a real browser and their titles searched by keyword (Ramsey, nested, circular, palindrom and others; not all read by eye): the same two papers only. arxiv.org search for \"cyclic Ramsey\": 6 hits, all titles read, nothing further."
+
+[[record.search]]
+source = "github"
+query = "GitHub search on 2026-12-24. Code: \"cyclic Ramsey\" nested; R_cyc nested; 2604.16188; 2611.08375; \"Conjecture 4.36\" ramsey; variants with K_4 and K_l. Repositories: cyclic ramsey; nested matching ramsey; ordered ramsey; 2611.08375; 2604.16188"
+found = "Nothing on nested matchings against K_l with l >= 4 in the first 30 hits of each query, apart from this repository. Repositories that claim Conjecture 4.32 (nested matchings against monotone paths): ProofFactory/cyclic-ramsey-conjecture-4-32, AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers, and for odd k kanzaki-chiya/odd-cyclic-ramsey. Read in a real browser on 2026-12-24: the READMEs of AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers and kanzaki-chiya/odd-cyclic-ramsey, and the main TeX file of ProofFactory/cyclic-ramsey-conjecture-4-32 (not its input files). All are about nested matchings against monotone paths; none mentions Conjecture 4.36 or K_l."
+
+[[record.search]]
+source = "house-of-graphs"
+not_applicable = "the object is a red/blue colouring of a complete graph with its vertices in a fixed cyclic order; House of Graphs stores single graphs without such an order"
+
+[[record.search]]
+source = "surveys-tables"
+query = "arXiv:2604.16188, Table 28, cell (k, l) = (3, 8) (there a = 6, b = 8); arXiv:2611.08375, Table 1; zbMATH and MathSciNet"
+found = "The cell reads >= 24, a lower bound only. Table 1 has no small values. COULD NOT BE READ: zbMATH (a human check, left alone); MathSciNet was not tried. The survey arXiv:2502.02155 is on ordered, not cyclic, numbers and was seen by title only."
+
+[[record.search]]
+source = "google-scholar"
+query = "\"cyclic Ramsey\" \"nested matching\", since 2026, one try in a real browser on 2026-12-24"
+found = "COULD NOT BE READ: Google Scholar answered with a human check, which was left alone. No cited-by list was read there."
+
+[[record.search]]
+source = "record-holder"
+query = "arXiv:2604.16188 (Basic, Damnjanovic, Stevanovic, Stosic), Table 28 and Conjecture 4.36, version 1, the only one seen; arXiv:2611.08375 (Kucheriya, Petr, Yan); arXiv:2611.26896 and arXiv:2607.06817 (Damnjanovic and others); D. Stephen, Zenodo 24954490"
+found = "Conjecture 4.36 says 24 here, and it is false for large k (arXiv:2611.08375, Theorem 4.1), so it proves no upper bound. The later papers have nothing on nested matchings against K_l for small k. Stephen has l = 3 only."
+
+[[record.construction]]
+kind = "doubling"
+tried = "blow-up of a colouring for a smaller k"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "a circular word or colouring built from two smaller ones"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "two colourings side by side on two arcs"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "R(k,l) <= R(k,l-1) + 2k - 1, from a vertex of low red degree, with the values known for l - 1"
+result = "R(3,8) <= R(3,7) + 5 = 26, above 24."
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "monotonicity: R(k,l) <= R(k',l') for k' >= k and l' >= l, from the exact values of Table 28"
+result = "No larger cell of that table is exact, so no upper bound follows."
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "arXiv:2604.16188, Table 28"
+result = "It prints >= 24 and no upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "at most (k-1)n red edges in a good colouring (arXiv:2611.08375, Proposition 3.2) and Turan's theorem"
+result = "n <= (2k-1)(l-1) = 35 for a good colouring, so R <= 36, above 24. Conjecture 4.36 is not a theorem."
+reaches = "no"
+
+[[record]]
+claim = "k_k6_l4_exact"
+date = 2026-12-24
+account = "B"
+model = "claude-opus-5-6"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "https://leapsinbounds.org/, the whole family table, read in a real browser on 2026-12-24"
+found = "Ramsey-type families there: two-colour, three-colour, triangles, book, multiplicity, van der Waerden and Schur. No family for cyclic Ramsey numbers."
+
+[[record.search]]
+source = "zerothesis"
+query = "https://zerothesis.com/ in a real browser on 2026-12-24: the page with all 97 challenges, searched for \"Ramsey\", \"choosab\" and \"colouring\""
+found = "One Ramsey challenge there, the classical two-colour R(k,l). No cyclic or ordered Ramsey family."
+
+[[record.search]]
+source = "zenodo"
+query = "Zenodo's own search in a real browser on 2026-12-24, sorted by newest: \"nested matching(s)\" OR \"cyclic Ramsey\" OR \"circular word(s)\" OR \"palindromic subsequence(s)\" OR \"necklace folding\"; and metadata.title:(Ramsey AND (quadrilateral OR C4 OR multicolor OR multicolour OR cyclic OR K4))"
+found = "First query: 26 hits, all titles read, about 14 descriptions read. Second query: 29 hits, 24 titles and 15 descriptions read. On this topic: D. Stephen 24981570 (concept 24954490), R_cyc(NM_2k,K_3) = 3k for k = 7..10 and >= 3k for all k; Jung 25548745 (earlier versions 24788023 and 25311857) and Bai 25332343, nested matchings against monotone paths; Gupta 25551523, multicolour nested matchings. None is about K_l with l >= 4. Descriptions were read, not the files."
+
+[[record.search]]
+source = "zenodo"
+query = "DataCite on 2026-12-24: titles with cyclic AND ramsey; creator Stephen; \"nested matching(s)\"; descriptions with \"cyclic Ramsey\" AND nested"
+found = "24 records for the first query and 17 for the last, none on nested matchings against K_l with l >= 4. Another query, R_cyc with words for cliques, was cut off by the tool. The index did not return this project's own deposit, so absence there is weak evidence."
+
+[[record.search]]
+source = "oeis"
+query = "https://oeis.org/search in a real browser on 2026-12-24"
+found = "COULD NOT BE READ: the search page answered \"Your request was blocked\", and no other query was tried. The recorded values are kl, so a value search would not tell this table from others."
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv on 2026-12-24: a search for papers on this topic since 2026-11-01 and four topic searches without a date, about 35 hits (their exact wording was not kept); hexagonmath.org own search: \"cyclic Ramsey\", \"nested matching\", \"circular word\""
+found = "arXiv:2611.08375 and arXiv:2611.26896 were the only relevant papers since 2026-11-01, and neither gives a value or an upper bound for this cell. hexagonmath.org: 0, 4 and 4 works, none on this quantity. The arXiv listings of math.CO for 2026-11 (1547 entries) and 2026-12 (1751 entries) were opened in a real browser and their titles searched by keyword (Ramsey, nested, circular, palindrom and others; not all read by eye): the same two papers only. arxiv.org search for \"cyclic Ramsey\": 6 hits, all titles read, nothing further."
+
+[[record.search]]
+source = "github"
+query = "GitHub search on 2026-12-24. Code: \"cyclic Ramsey\" nested; R_cyc nested; 2604.16188; 2611.08375; \"Conjecture 4.36\" ramsey; variants with K_4 and K_l. Repositories: cyclic ramsey; nested matching ramsey; ordered ramsey; 2611.08375; 2604.16188"
+found = "Nothing on nested matchings against K_l with l >= 4 in the first 30 hits of each query, apart from this repository. Repositories that claim Conjecture 4.32 (nested matchings against monotone paths): ProofFactory/cyclic-ramsey-conjecture-4-32, AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers, and for odd k kanzaki-chiya/odd-cyclic-ramsey. Read in a real browser on 2026-12-24: the READMEs of AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers and kanzaki-chiya/odd-cyclic-ramsey, and the main TeX file of ProofFactory/cyclic-ramsey-conjecture-4-32 (not its input files). All are about nested matchings against monotone paths; none mentions Conjecture 4.36 or K_l."
+
+[[record.search]]
+source = "house-of-graphs"
+not_applicable = "the object is a red/blue colouring of a complete graph with its vertices in a fixed cyclic order; House of Graphs stores single graphs without such an order"
+
+[[record.search]]
+source = "surveys-tables"
+query = "arXiv:2604.16188, Table 28, cell (k, l) = (6, 4) (there a = 12, b = 4); arXiv:2611.08375, Table 1; zbMATH and MathSciNet"
+found = "The cell reads >= 23, a lower bound only. Table 1 has no small values. COULD NOT BE READ: zbMATH (a human check, left alone); MathSciNet was not tried. The survey arXiv:2502.02155 is on ordered, not cyclic, numbers and was seen by title only."
+
+[[record.search]]
+source = "google-scholar"
+query = "\"cyclic Ramsey\" \"nested matching\", since 2026, one try in a real browser on 2026-12-24"
+found = "COULD NOT BE READ: Google Scholar answered with a human check, which was left alone. No cited-by list was read there."
+
+[[record.search]]
+source = "record-holder"
+query = "arXiv:2604.16188 (Basic, Damnjanovic, Stevanovic, Stosic), Table 28 and Conjecture 4.36, version 1, the only one seen; arXiv:2611.08375 (Kucheriya, Petr, Yan); arXiv:2611.26896 and arXiv:2607.06817 (Damnjanovic and others); D. Stephen, Zenodo 24954490"
+found = "Conjecture 4.36 says 24 here, and it is false for large k (arXiv:2611.08375, Theorem 4.1), so it proves no upper bound. The later papers have nothing on nested matchings against K_l for small k. Stephen has l = 3 only."
+
+[[record.construction]]
+kind = "doubling"
+tried = "blow-up of a colouring for a smaller k"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "a circular word or colouring built from two smaller ones"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "two colourings side by side on two arcs"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "R(k,l) <= R(k,l-1) + 2k - 1, from a vertex of low red degree, with the values known for l - 1"
+result = "R(6,4) <= R(6,3) + 11 = 29, above 24."
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "monotonicity: R(k,l) <= R(k',l') for k' >= k and l' >= l, from the exact values of Table 28"
+result = "No larger cell of that table is exact, so no upper bound follows."
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "arXiv:2604.16188, Table 28"
+result = "It prints >= 23 and no upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "at most (k-1)n red edges in a good colouring (arXiv:2611.08375, Proposition 3.2) and Turan's theorem"
+result = "n <= (2k-1)(l-1) = 33 for a good colouring, so R <= 34, above 24. Conjecture 4.36 is not a theorem."
+reaches = "no"
+
+[[record]]
+claim = "k_k5_l5_exact"
+date = 2026-12-24
+account = "B"
+model = "claude-opus-5-6"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "https://leapsinbounds.org/, the whole family table, read in a real browser on 2026-12-24"
+found = "Ramsey-type families there: two-colour, three-colour, triangles, book, multiplicity, van der Waerden and Schur. No family for cyclic Ramsey numbers."
+
+[[record.search]]
+source = "zerothesis"
+query = "https://zerothesis.com/ in a real browser on 2026-12-24: the page with all 97 challenges, searched for \"Ramsey\", \"choosab\" and \"colouring\""
+found = "One Ramsey challenge there, the classical two-colour R(k,l). No cyclic or ordered Ramsey family."
+
+[[record.search]]
+source = "zenodo"
+query = "Zenodo's own search in a real browser on 2026-12-24, sorted by newest: \"nested matching(s)\" OR \"cyclic Ramsey\" OR \"circular word(s)\" OR \"palindromic subsequence(s)\" OR \"necklace folding\"; and metadata.title:(Ramsey AND (quadrilateral OR C4 OR multicolor OR multicolour OR cyclic OR K4))"
+found = "First query: 26 hits, all titles read, about 14 descriptions read. Second query: 29 hits, 24 titles and 15 descriptions read. On this topic: D. Stephen 24981570 (concept 24954490), R_cyc(NM_2k,K_3) = 3k for k = 7..10 and >= 3k for all k; Jung 25548745 (earlier versions 24788023 and 25311857) and Bai 25332343, nested matchings against monotone paths; Gupta 25551523, multicolour nested matchings. None is about K_l with l >= 4. Descriptions were read, not the files."
+
+[[record.search]]
+source = "zenodo"
+query = "DataCite on 2026-12-24: titles with cyclic AND ramsey; creator Stephen; \"nested matching(s)\"; descriptions with \"cyclic Ramsey\" AND nested"
+found = "24 records for the first query and 17 for the last, none on nested matchings against K_l with l >= 4. Another query, R_cyc with words for cliques, was cut off by the tool. The index did not return this project's own deposit, so absence there is weak evidence."
+
+[[record.search]]
+source = "oeis"
+query = "https://oeis.org/search in a real browser on 2026-12-24"
+found = "COULD NOT BE READ: the search page answered \"Your request was blocked\", and no other query was tried. The recorded values are kl, so a value search would not tell this table from others."
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv on 2026-12-24: a search for papers on this topic since 2026-11-01 and four topic searches without a date, about 35 hits (their exact wording was not kept); hexagonmath.org own search: \"cyclic Ramsey\", \"nested matching\", \"circular word\""
+found = "arXiv:2611.08375 and arXiv:2611.26896 were the only relevant papers since 2026-11-01, and neither gives a value or an upper bound for this cell. hexagonmath.org: 0, 4 and 4 works, none on this quantity. The arXiv listings of math.CO for 2026-11 (1547 entries) and 2026-12 (1751 entries) were opened in a real browser and their titles searched by keyword (Ramsey, nested, circular, palindrom and others; not all read by eye): the same two papers only. arxiv.org search for \"cyclic Ramsey\": 6 hits, all titles read, nothing further."
+
+[[record.search]]
+source = "github"
+query = "GitHub search on 2026-12-24. Code: \"cyclic Ramsey\" nested; R_cyc nested; 2604.16188; 2611.08375; \"Conjecture 4.36\" ramsey; variants with K_4 and K_l. Repositories: cyclic ramsey; nested matching ramsey; ordered ramsey; 2611.08375; 2604.16188"
+found = "Nothing on nested matchings against K_l with l >= 4 in the first 30 hits of each query, apart from this repository. Repositories that claim Conjecture 4.32 (nested matchings against monotone paths): ProofFactory/cyclic-ramsey-conjecture-4-32, AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers, and for odd k kanzaki-chiya/odd-cyclic-ramsey. Read in a real browser on 2026-12-24: the READMEs of AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers and kanzaki-chiya/odd-cyclic-ramsey, and the main TeX file of ProofFactory/cyclic-ramsey-conjecture-4-32 (not its input files). All are about nested matchings against monotone paths; none mentions Conjecture 4.36 or K_l."
+
+[[record.search]]
+source = "house-of-graphs"
+not_applicable = "the object is a red/blue colouring of a complete graph with its vertices in a fixed cyclic order; House of Graphs stores single graphs without such an order"
+
+[[record.search]]
+source = "surveys-tables"
+query = "arXiv:2604.16188, Table 28, cell (k, l) = (5, 5) (there a = 10, b = 5); arXiv:2611.08375, Table 1; zbMATH and MathSciNet"
+found = "The cell reads >= 24, a lower bound only. Table 1 has no small values. COULD NOT BE READ: zbMATH (a human check, left alone); MathSciNet was not tried. The survey arXiv:2502.02155 is on ordered, not cyclic, numbers and was seen by title only."
+
+[[record.search]]
+source = "google-scholar"
+query = "\"cyclic Ramsey\" \"nested matching\", since 2026, one try in a real browser on 2026-12-24"
+found = "COULD NOT BE READ: Google Scholar answered with a human check, which was left alone. No cited-by list was read there."
+
+[[record.search]]
+source = "record-holder"
+query = "arXiv:2604.16188 (Basic, Damnjanovic, Stevanovic, Stosic), Table 28 and Conjecture 4.36, version 1, the only one seen; arXiv:2611.08375 (Kucheriya, Petr, Yan); arXiv:2611.26896 and arXiv:2607.06817 (Damnjanovic and others); D. Stephen, Zenodo 24954490"
+found = "Conjecture 4.36 says 25 here, and it is false for large k (arXiv:2611.08375, Theorem 4.1), so it proves no upper bound. The later papers have nothing on nested matchings against K_l for small k. Stephen has l = 3 only."
+
+[[record.construction]]
+kind = "doubling"
+tried = "blow-up of a colouring for a smaller k"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "a circular word or colouring built from two smaller ones"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "two colourings side by side on two arcs"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "R(k,l) <= R(k,l-1) + 2k - 1, from a vertex of low red degree, with the values known for l - 1"
+result = "R(5,5) <= R(5,4) + 9 = 29, with the value R(5,4) = 20 recorded here, above 25."
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "monotonicity: R(k,l) <= R(k',l') for k' >= k and l' >= l, from the exact values of Table 28"
+result = "No larger cell of that table is exact, so no upper bound follows."
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "arXiv:2604.16188, Table 28"
+result = "It prints >= 24 and no upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "at most (k-1)n red edges in a good colouring (arXiv:2611.08375, Proposition 3.2) and Turan's theorem"
+result = "n <= (2k-1)(l-1) = 36 for a good colouring, so R <= 37, above 25. Conjecture 4.36 is not a theorem."
+reaches = "no"
+
+[[record]]
+claim = "k_k7_l4_exact"
+date = 2026-12-24
+account = "B"
+model = "claude-opus-5-6"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "https://leapsinbounds.org/, the whole family table, read in a real browser on 2026-12-24"
+found = "Ramsey-type families there: two-colour, three-colour, triangles, book, multiplicity, van der Waerden and Schur. No family for cyclic Ramsey numbers."
+
+[[record.search]]
+source = "zerothesis"
+query = "https://zerothesis.com/ in a real browser on 2026-12-24: the page with all 97 challenges, searched for \"Ramsey\", \"choosab\" and \"colouring\""
+found = "One Ramsey challenge there, the classical two-colour R(k,l). No cyclic or ordered Ramsey family."
+
+[[record.search]]
+source = "zenodo"
+query = "Zenodo's own search in a real browser on 2026-12-24, sorted by newest: \"nested matching(s)\" OR \"cyclic Ramsey\" OR \"circular word(s)\" OR \"palindromic subsequence(s)\" OR \"necklace folding\"; and metadata.title:(Ramsey AND (quadrilateral OR C4 OR multicolor OR multicolour OR cyclic OR K4))"
+found = "First query: 26 hits, all titles read, about 14 descriptions read. Second query: 29 hits, 24 titles and 15 descriptions read. On this topic: D. Stephen 24981570 (concept 24954490), R_cyc(NM_2k,K_3) = 3k for k = 7..10 and >= 3k for all k; Jung 25548745 (earlier versions 24788023 and 25311857) and Bai 25332343, nested matchings against monotone paths; Gupta 25551523, multicolour nested matchings. None is about K_l with l >= 4. Descriptions were read, not the files."
+
+[[record.search]]
+source = "zenodo"
+query = "DataCite on 2026-12-24: titles with cyclic AND ramsey; creator Stephen; \"nested matching(s)\"; descriptions with \"cyclic Ramsey\" AND nested"
+found = "24 records for the first query and 17 for the last, none on nested matchings against K_l with l >= 4. Another query, R_cyc with words for cliques, was cut off by the tool. The index did not return this project's own deposit, so absence there is weak evidence."
+
+[[record.search]]
+source = "oeis"
+query = "https://oeis.org/search in a real browser on 2026-12-24"
+found = "COULD NOT BE READ: the search page answered \"Your request was blocked\", and no other query was tried. The recorded values are kl, so a value search would not tell this table from others."
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv on 2026-12-24: a search for papers on this topic since 2026-11-01 and four topic searches without a date, about 35 hits (their exact wording was not kept); hexagonmath.org own search: \"cyclic Ramsey\", \"nested matching\", \"circular word\""
+found = "arXiv:2611.08375 and arXiv:2611.26896 were the only relevant papers since 2026-11-01, and neither gives a value or an upper bound for this cell. hexagonmath.org: 0, 4 and 4 works, none on this quantity. The arXiv listings of math.CO for 2026-11 (1547 entries) and 2026-12 (1751 entries) were opened in a real browser and their titles searched by keyword (Ramsey, nested, circular, palindrom and others; not all read by eye): the same two papers only. arxiv.org search for \"cyclic Ramsey\": 6 hits, all titles read, nothing further."
+
+[[record.search]]
+source = "github"
+query = "GitHub search on 2026-12-24. Code: \"cyclic Ramsey\" nested; R_cyc nested; 2604.16188; 2611.08375; \"Conjecture 4.36\" ramsey; variants with K_4 and K_l. Repositories: cyclic ramsey; nested matching ramsey; ordered ramsey; 2611.08375; 2604.16188"
+found = "Nothing on nested matchings against K_l with l >= 4 in the first 30 hits of each query, apart from this repository. Repositories that claim Conjecture 4.32 (nested matchings against monotone paths): ProofFactory/cyclic-ramsey-conjecture-4-32, AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers, and for odd k kanzaki-chiya/odd-cyclic-ramsey. Read in a real browser on 2026-12-24: the READMEs of AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers and kanzaki-chiya/odd-cyclic-ramsey, and the main TeX file of ProofFactory/cyclic-ramsey-conjecture-4-32 (not its input files). All are about nested matchings against monotone paths; none mentions Conjecture 4.36 or K_l."
+
+[[record.search]]
+source = "house-of-graphs"
+not_applicable = "the object is a red/blue colouring of a complete graph with its vertices in a fixed cyclic order; House of Graphs stores single graphs without such an order"
+
+[[record.search]]
+source = "surveys-tables"
+query = "arXiv:2604.16188, Table 28, cell (k, l) = (7, 4) (there a = 14, b = 4); arXiv:2611.08375, Table 1; zbMATH and MathSciNet"
+found = "The cell reads >= 25, a lower bound only. Table 1 has no small values. COULD NOT BE READ: zbMATH (a human check, left alone); MathSciNet was not tried. The survey arXiv:2502.02155 is on ordered, not cyclic, numbers and was seen by title only."
+
+[[record.search]]
+source = "google-scholar"
+query = "\"cyclic Ramsey\" \"nested matching\", since 2026, one try in a real browser on 2026-12-24"
+found = "COULD NOT BE READ: Google Scholar answered with a human check, which was left alone. No cited-by list was read there."
+
+[[record.search]]
+source = "record-holder"
+query = "arXiv:2604.16188 (Basic, Damnjanovic, Stevanovic, Stosic), Table 28 and Conjecture 4.36, version 1, the only one seen; arXiv:2611.08375 (Kucheriya, Petr, Yan); arXiv:2611.26896 and arXiv:2607.06817 (Damnjanovic and others); D. Stephen, Zenodo 24954490"
+found = "Conjecture 4.36 says 28 here, and it is false for large k (arXiv:2611.08375, Theorem 4.1), so it proves no upper bound. The later papers have nothing on nested matchings against K_l for small k. Stephen has l = 3 only."
+
+[[record.construction]]
+kind = "doubling"
+tried = "blow-up of a colouring for a smaller k"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "a circular word or colouring built from two smaller ones"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "two colourings side by side on two arcs"
+result = "The construction gives colourings, so lower bounds only. The lower bound kl is elementary already. The value needs the upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "R(k,l) <= R(k,l-1) + 2k - 1, from a vertex of low red degree, with the values known for l - 1"
+result = "R(7,4) <= R(7,3) + 13 = 34, with the value R(7,3) = 21, above 28."
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "monotonicity: R(k,l) <= R(k',l') for k' >= k and l' >= l, from the exact values of Table 28"
+result = "No larger cell of that table is exact, so no upper bound follows."
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "arXiv:2604.16188, Table 28"
+result = "It prints >= 25 and no upper bound."
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "at most (k-1)n red edges in a good colouring (arXiv:2611.08375, Proposition 3.2) and Turan's theorem"
+result = "n <= (2k-1)(l-1) = 39 for a good colouring, so R <= 40, above 28. Conjecture 4.36 is not a theorem."
+reaches = "no"
