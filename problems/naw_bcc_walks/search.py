@@ -38,6 +38,9 @@ def compile_and_run(src: str, args: list[str]) -> str:
 
 
 def parse_counts(text: str) -> dict[int, int]:
+    c = halves_runs()
+    d = {int(n): int(v) for _, n, v in (line.split() for line in (DATA / "program_d.txt").read_text().splitlines() if line)}
+    terms += [{"n": n, "values": [c.pop(n), d[n]]} for n in range(max(a) + 1, max(d) + 1)]
     out = {}
     for line in text.splitlines():
         m = re.fullmatch(r"\s*(\d+)\s+(\d+)\s*", line)
@@ -52,6 +55,18 @@ def summed(files: list[str], first: int) -> dict[int, int]:
     return {n: sum(r[n] for r in runs) for n in runs[0] if n >= first}
 
 
+def halves_runs() -> dict[int, int]:
+    """Program C (program_c_halves.cpp): one file per split p+q in data/program_c; all splits of one n must agree."""
+    out: dict[int, int] = {}
+    for f in sorted((DATA / "program_c").glob("bcc_*.out")):
+        for line in f.read_text().splitlines():
+            m = re.fullmatch(r"bcc part 0/1 .* a\((\d+)\) part-sum (\d+)", line)
+            assert m, (f.name, line)
+            n, total = int(m[1]), int(m[2])
+            assert out.setdefault(n, total) == total, f.name
+    return out
+
+
 def record() -> int:
     a = parse_counts((DATA / "C1_naw_18_merged.txt").read_text())
     b = summed([f"B_naw18_{r}.txt" for r in range(4)], 8)
@@ -59,8 +74,8 @@ def record() -> int:
     for n in range(max(a) + 1):
         vals = [a[n]] + ([b[n]] if n in b else [])
         terms.append({"n": n, "values": vals})
-    out = {"description": "A336906: n-step neighbour-avoiding SAWs on bcc; values = [program A, program B] (B only for n >= 8)",
-           "terms": terms}
+    out = {"description": "A336906: n-step neighbour-avoiding SAWs on bcc; values = [program A, program B] to n = 18 (B only for n >= 8), then [program C, program D]",
+           "terms": terms, "one_program_only": {str(n): v for n, v in sorted(c.items()) if n > max(a)}}
     (HERE / "result.json").write_text(json.dumps(out, indent=1) + "\n")
     return 0
 
