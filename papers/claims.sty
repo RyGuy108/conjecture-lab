@@ -397,6 +397,27 @@
 \@namedef{claim@rows@cage_degree6_girth9_10}{%
   n(6,9) $\le$ 3960 & $\le$ 3420 & re-checked by \texttt{verify.py} in CI on every pull request \\
   n(6,10) $\le$ 6480 & $\le$ 4896 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{choice_threshold_k7n/t3_4_upper}{91}{t\_3(4) $\le$ 91}%
+  {$\le$ 122}%
+  {t\_2(4) $=$ 122, Theorem 5.2 of arXiv:2612.00371v1, with K\_\{6,122\} inside K\_\{7,122\} (opened 2026-12-24); Theorem 4.2 with Lemma 4.3 there gives 91 in one step}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{choice_threshold_k7n/t3_4_lower}{91}{t\_3(4) $\ge$ 91}%
+  {$\ge$ 36}%
+  {last display in the proof of Theorem 6.2 of arXiv:2612.00371v1 evaluated at k $=$ 3, l $=$ 4 (opened 2026-12-24; the number 36 is not printed there)}%
+  {re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{choice_threshold_k7n/t3_4_exact}{91}{t\_3(4) $=$ 91}%
+  {no value published; arXiv:2612.00371v1 implies 36 $\le$ t\_3(4) $\le$ 122 (opened 2026-12-24)}%
+  {no value published; arXiv:2612.00371v1 implies 36 $\le$ t\_3(4) $\le$ 122 (opened 2026-12-24)}%
+  {lower bound re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{choice_threshold_k7n/t3_4_unique}{}{the 4-list assignment on K\_(7,91) with no proper colouring is unique up to renaming colours and permuting the vertices of each side}%
+  {none found (searches in novelty.toml)}%
+  {none found (searches in novelty.toml)}%
+  {re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@choice_threshold_k7n}{%
+  t\_3(4) $\le$ 91 & $\le$ 122 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  t\_3(4) $\ge$ 91 & $\ge$ 36 & re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks \\
+  t\_3(4) $=$ 91 & no value published; arXiv:2612.00371v1 implies 36 $\le$ t\_3(4) $\le$ 122 (opened 2026-12-24) & lower bound re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  the 4-list assignment on K\_(7,91) with no proper colouring is unique up to renaming colours and permuting the vertices of each side & none found (searches in novelty.toml) & re-checked by \texttt{verify\_exact.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{choice_threshold_k8n/t2_6_upper}{21038}{t\_2(6) $\le$ 21038}%
   {$=$ 21038}%
   {T. Correia, Zenodo doi:10.5281/zenodo.25259903 (v1.0, 15 Dec 2026), unrefereed (STATEMENT.md, recheck of 2026-12-19; LaTeX source read 2026-12-22)}%
@@ -1938,6 +1959,12 @@
   R3(17) $=$ 5594 & $=$ 5594 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\
   R3(18) $=$ 6571 & $=$ 6571 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\
   R3(19) $=$ 7658 & $=$ 7658 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked once outside CI; rests on an argument no script checks \\}
+\claim@def{ramsey_c4c4k4k4/r_c4c4k4k4_lower}{97}{R(C4, C4, K4, K4) $\ge$ 97}%
+  {$\ge$ 88}%
+  {L. Boza, Multicolor Ramsey Numbers Involving C4, Zenodo preprint doi:10.5281/zenodo.23961944 v1.0 (4 Nov 2026), Theorem 6.1, unrefereed (full text opened 2026-12-24; its K\_87 rebuilt and checked)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@ramsey_c4c4k4k4}{%
+  R(C4, C4, K4, K4) $\ge$ 97 & $\ge$ 88 & re-checked by \texttt{verify.py} in CI on every pull request \\}
 \claim@def{regular_induced_six_lower/n6_lower}{28}{N\_6 $\ge$ 28}%
   {$\ge$ 28}%
   {Dyson and McKay, arXiv:2604.08215v1, Theorem 1.2 (opened 2026-12-21)}%
