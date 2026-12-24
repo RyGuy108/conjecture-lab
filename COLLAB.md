@@ -117,7 +117,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | cyclic_ramsey_nested_matching | partial | B | fm/b-ramsey-review | 2026-12-24 |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
-| four_colour_torus_decay | open | B | fm/b-mathphys-r7 | 2026-12-24 |
+| four_colour_torus_decay | partial | B | fm/b-mathphys-r7 | 2026-12-24 |
 | fractran_bbf24 | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | free | | |
