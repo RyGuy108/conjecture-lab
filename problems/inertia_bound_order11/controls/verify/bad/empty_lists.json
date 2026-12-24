@@ -1,6 +1,7 @@
 {
 "least_order": 11,
 "order_11_exceptions": 3,
+"hermitian_up_to_order": 11,
 "not_attained": [
 
 ],

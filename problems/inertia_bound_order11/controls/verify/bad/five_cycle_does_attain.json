@@ -1,6 +1,7 @@
 {
 "least_order": 5,
 "order_11_exceptions": 1,
+"hermitian_up_to_order": 11,
 "not_attained": [
 {"g6":"DUW","sets":[[0,1,2,3,4],[0,1,2,3,4]]}
 ],

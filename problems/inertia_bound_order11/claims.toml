@@ -33,10 +33,12 @@ previous_best_source = "STATEMENT.md: no count for order 11 found in the places 
 [[claim]]
 id = "hermitian_order_at_most_11"
 kind = "range"
-statement = "every graph attains the inertia bound with a complex Hermitian weight matrix, for all orders n = 1..11"
+statement = "every graph attains the inertia bound with a complex Hermitian weight matrix, for all orders up to 11"
 value = "11"
 method = "exhaustive"
 check = "off-ci"
+record = "result.json"
+bind = { value = "/hermitian_up_to_order" }
 rests_on = "for order 11 the same list as exceptions_of_order_11; the matrices themselves are checked in CI; PROOF.md, Theorem 6.3, unreviewed"
 novelty = "none"
 previous_best = ">= 10"

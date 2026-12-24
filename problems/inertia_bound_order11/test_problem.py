@@ -85,6 +85,7 @@ BAD = {
     "critical must be a non-empty list": set_value("critical", []),
     "no matrix for a graph of not_attained plus the edge": lambda d: d["one_edge_more"].pop(),
     "for the graphs under not_attained": lambda d: d["hermitian"].pop(),
+    "hermitian_up_to_order is not": set_value("hermitian_up_to_order", 12),
     "expected the keys": lambda d: d.pop("hermitian"),
     "order 9: the list differs": drop_order_9,
     "is listed twice under critical": swap_order_9_for_a_copy,

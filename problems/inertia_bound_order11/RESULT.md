@@ -54,14 +54,14 @@ Python 3.13.18, gcc 13.3.0, nauty 2.8.8, on a shared 4-core machine (Xeon, 2.1 G
     critical_extend.c reads all 12,005,168 graphs of order 10 and adds a vertex: the same 573 after dropping
     disconnected ones and repeats (7 s). By alpha = 1, 2, 3, 4, 5 they are 1, 56, 432, 83, 1.
   - `python3 problems/inertia_bound_order11/verify.py --order-11` generates them in plain Python by a third
-    method (PROOF.md, section 7), with no nauty: VERIFY11.
+    method (PROOF.md, section 7), with no nauty, and finds exactly the listed 573 (6.7 min).
   - An earlier filter by another helper of this account (one alpha computation per edge deleted) gave the same 573.
   - No published count of alpha-critical graphs was found to compare with. One part can be compared: with alpha = 2,
     connected or not, they are the complements of the maximal triangle-free graphs, and the generator gives
     1, 2, 3, 4, 6, 10, 16, 31, 61 of them for n = 3..11, as OEIS A216783 has.
 - **Matrices:** `uv run python problems/inertia_bound_order11/search.py` rebuilds result.json (80 s, seed 20261224).
   It uses floating point only to propose integer matrices. The largest entry for a critical graph is 20.
-- **Tests:** `uv run pytest problems/inertia_bound_order11`: 21 changed records rejected with the expected
+- **Tests:** `uv run pytest problems/inertia_bound_order11`: 22 changed records rejected with the expected
   message; the generator against the definition on all graphs of order at most 7 (networkx atlas); the isomorphism
   code on the same atlas; eigenvalue counts and minors against sympy; the graphs of Corollary 4.3 for n = 12, 13;
   none of the three graphs is an induced subgraph of Paley 17 (so, given 2, all induced subgraphs of Paley 17 on

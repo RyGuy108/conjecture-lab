@@ -3,7 +3,7 @@
 Run from the repo root:
     python3 problems/inertia_bound_order11/verify.py          # the recorded result, about 20 s
     python3 problems/inertia_bound_order11/verify.py PATH     # another input, e.g. a control
-    python3 problems/inertia_bound_order11/verify.py --order-11     # also item 3 for order 11: 7 to 17 minutes
+    python3 problems/inertia_bound_order11/verify.py --order-11     # also item 3 for order 11: about 7 minutes
 
 A weight matrix of a graph G is a real symmetric (or, where stated, Hermitian) matrix W with zero
 diagonal and W[i][j] = 0 for every non-edge ij; edges may have weight 0. nn(W) is the number of
@@ -40,7 +40,7 @@ import sys
 from pathlib import Path
 
 RECORDED = Path(__file__).with_name("result.json")
-KEYS = {"least_order", "order_11_exceptions", "critical", "not_attained", "one_edge_more", "hermitian"}
+KEYS = {"least_order", "order_11_exceptions", "hermitian_up_to_order", "critical", "not_attained", "one_edge_more", "hermitian"}
 FULL_ORDER = 10  # orders up to this one are generated on every run
 
 
@@ -341,7 +341,8 @@ def entries(data: dict, key: str, keys: set[str]) -> list[dict]:
 
 def check(data: object, full_order: int = FULL_ORDER) -> list[str]:
     need(isinstance(data, dict) and set(data) == KEYS, f"expected the keys {sorted(KEYS)}")
-    need(type(data["least_order"]) is int and type(data["order_11_exceptions"]) is int, "values must be integers")
+    values = [data[key] for key in ("least_order", "order_11_exceptions", "hermitian_up_to_order")]
+    need(all(type(x) is int for x in values), "values must be integers")
 
     # 1. graphs that no real weight matrix serves
     bad: dict[tuple[int, int], list[int]] = {}
@@ -406,6 +407,8 @@ def check(data: object, full_order: int = FULL_ORDER) -> list[str]:
         need(hermitian_matrix_attains(rows, entry["re"], entry["im"]), f"{entry['g6']}: the Hermitian matrix fails")
         hermitian.add(canonical(rows))
     need(hermitian == set(bad), "the Hermitian matrices are not for the graphs under not_attained")
+
+    need(data["hermitian_up_to_order"] == max(listed), "hermitian_up_to_order is not the largest order listed")
 
     # 3. completeness up to order 10; the slow part, so last
     need(listed.get(1) == {canonical([0])}, "order 1: the one-vertex graph is missing")

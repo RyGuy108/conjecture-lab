@@ -148,6 +148,7 @@ def main(out: Path) -> None:
     result = {
         "least_order": 11,
         "order_11_exceptions": len(special),
+        "hermitian_up_to_order": 11,
         "not_attained": [{"g6": g6(X), "sets": S} for X, S in special],
         "critical": critical,
         "one_edge_more": [{"g6": g6(Y), "w": find(Y, rng, 20000)} for Y in more],

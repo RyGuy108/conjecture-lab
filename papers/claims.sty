@@ -1123,6 +1123,27 @@
   there is a spherical 47-design on S\textasciicircum{}2 with 1152 points & $\le$ 2304 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is a spherical 55-design on S\textasciicircum{}2 with 1572 points & $\le$ 3136 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is a spherical 61-design on S\textasciicircum{}2 with 1932 points & $\le$ 3844 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{inertia_bound_order11/least_order}{11}{least order of a graph whose inertia bound is attained by no real symmetric weight matrix $=$ 11}%
+  {$\ge$ 11}%
+  {Elzinga and Gregory, Electron. J. Linear Algebra 20 (2010) 468-489, p. 486 (all graphs of order $\le$ 10 attain it, own computer search, no certificates; that page read through a page-reading tool 2026-12-24). Upper bound $\le$ 16: Sinkovic, arXiv:1609.02826v1, Theorem 22 (read 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{inertia_bound_order11/exceptions_of_order_11}{3}{number of graphs of order 11 whose inertia bound is attained by no real symmetric weight matrix $=$ 3}%
+  {STATEMENT.md: no count for order 11 found in the places listed}%
+  {STATEMENT.md: no count for order 11 found in the places listed}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{inertia_bound_order11/hermitian_order_at_most_11}{11}{every graph attains the inertia bound with a complex Hermitian weight matrix, for all orders up to 11}%
+  {$\ge$ 10}%
+  {follows from the real case n $\le$ 10 of Elzinga and Gregory (2010), p. 486; no Hermitian statement for order 11 found}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{inertia_bound_order11/connected_exceptions_every_order}{}{for every n $\ge$ 11 some connected graph of order n has an inertia bound attained by no real symmetric weight matrix}%
+  {STATEMENT.md: known for order 16 and 17 (Sinkovic, arXiv:1609.02826v1); without connectedness larger orders follow at once by adding isolated vertices}%
+  {STATEMENT.md: known for order 16 and 17 (Sinkovic, arXiv:1609.02826v1); without connectedness larger orders follow at once by adding isolated vertices}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@inertia_bound_order11}{%
+  least order of a graph whose inertia bound is attained by no real symmetric weight matrix $=$ 11 & $\ge$ 11 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  number of graphs of order 11 whose inertia bound is attained by no real symmetric weight matrix $=$ 3 & STATEMENT.md: no count for order 11 found in the places listed & checked outside CI, not re-run there; rests on an argument no script checks \\
+  every graph attains the inertia bound with a complex Hermitian weight matrix, for all orders up to 11 & $\ge$ 10 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  for every n $\ge$ 11 some connected graph of order n has an inertia bound attained by no real symmetric weight matrix & STATEMENT.md: known for order 16 and 17 (Sinkovic, arXiv:1609.02826v1); without connectedness larger orders follow at once by adding isolated vertices & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{k_subset_superstrings/m10_4_upper}{213}{m(10,4) $\le$ 213}%
   {$\le$ 213}%
   {Hurlbert, SIAM J. Discrete Math. 7 (1994), p. 604: Jackson found a universal cycle by computer; the cycle is not printed (read 2026-12-23)}%
