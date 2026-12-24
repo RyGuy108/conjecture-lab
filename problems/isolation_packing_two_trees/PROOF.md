@@ -164,12 +164,11 @@ tables p1 * p2 computed by Lemmas 1-3 are s-covered by p, then H1 * H2 is s-cove
 and a constant. So they are monotone, and adding s t1 and s t2 to the entries of F1 and F2 adds s (t1 + t2) to the result; the same for
 R with t1 + t2. Hence f_H <= F + s (t1 + t2 + t) and r_H >= R + t1 + t2 + t. QED
 
-**Lemma 5.** Let p+ be p if ab is an edge of the graphs meant, or p + E if it is still to be added. Let j(p) be the
-minimum of the cost table of p+ over promise-free states (as in Lemma 0) and k(p) the maximum of its packing table. If
-j(p) <= s k(p) - d and H is s-covered by p, then the graph G (H, or H plus the edge ab) has iota(G) <= s rho(G) - d
-(or gamma(G) <= s rho(G) - d, with g).
+**Lemma 5.** Let H be s-covered by p. Let either G = H and p+ = p, or let H not contain the edge ab, G = H plus the edge ab, and p+ = p + E. Write j(p) for the minimum of
+the cost table of p+ over the pairs of states without P (Lemma 0) and k(p) for the maximum of its packing table. If j(p) <= s k(p) - d, then iota(G) <= s rho(G) - d
+(or gamma(G) <= s rho(G) - d, with g in place of f).
 
-*Proof.* By Lemmas 0, 1 and 4: iota(G) <= j(p) + s t <= s (k(p) + t) - d <= s rho(G) - d. QED
+*Proof.* By Lemma 0 and Lemma 4 (E is covered by its own tables, with t = 0), for some integer t: iota(G) <= j(p) + s t <= s (k(p) + t) - d <= s rho(G) - d. QED
 
 ## 4. Theorem A
 

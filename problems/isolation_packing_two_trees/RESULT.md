@@ -31,7 +31,7 @@ Gómez and Gutiérrez.
 2. conditions (A), (B) and (C) of PROOF.md for the three lists of `result.json` (9, 19 and 99 profiles);
 3. the sun, C5, the 3-tree, the 10-vertex outerplanar graph and the members k = 1, ..., 4 of the three families by exhaustive search, and the 345-vertex MOP by the formulas.
 
-Controls: one good record with other lists for A and B, and 24 bad ones (one entry changed by one, a missing profile, an empty or cut list, a list under
+Controls: one good record with other lists for A, B and C, and 24 bad ones (one entry changed by one, a missing profile, an empty or cut list, a list under
 the wrong label, wrong types, changed graphs, better statements).
 
 **Not checked by any program:** the written lemmas of PROOF.md as general statements (the structure of K4-free chordal graphs, the exactness of the formulas for all sizes, and that covering is
@@ -39,7 +39,8 @@ inherited), and the lower and upper bounds for the families beyond k = 4.
 
 **Off CI, by separate programs (2026-12-24, one core each, Python 3.13 and g++):**
 
-- `certificate.cpp` finds the lists, with its own implementation of the formulas, and re-checks them before printing (`search.py`).
+- `certificate.cpp` finds such lists, with its own implementation of the formulas, and re-checks them before printing (`search.py`). The lists for A and B in `result.json` come from it (15 and 30 s). The
+  list for C comes from an earlier version of the same program; the 25-minute run set in `search.py` gave 104 profiles, which `verify.py` accepts too (they are in the good control).
 - An earlier check program for A on 2-trees, written by another session before this one and not in this repository, accepts its own list of 10
   profiles (1.4 s). The formulas of this record were derived before that program was opened; the two agree.
 - `census.py` does not use the formulas. It builds every graph of a class up to isomorphism (nauty's labelg for canonical labels) and finds the parameters by exhaustive

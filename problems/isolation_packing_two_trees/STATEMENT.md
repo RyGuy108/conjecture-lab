@@ -55,7 +55,7 @@ In each case also: equality for every value of rho. Proofs: PROOF.md. There is n
     paulklemstine/Lean, "Packing isolating sets exist in finite block graph", which cites the source; its article was read from a clone: it
     treats complete graphs and paths and leaves its conjecture on block graphs open. Its file names were searched for outerplanar and 2-tree: nothing.
   - zerothesis.com and leapsinbounds.org, front pages: no domination, isolation or packing numbers of graphs.
-  - The two scout reports of this round (2026-12-24) had searched for follow-ups of the source with the same result.
+  - Two screenings of this problem by other sessions, earlier on the same day, had searched for follow-ups of the source with the same result.
   - **Not searched:** Google Scholar and Zenodo's own search (both refuse automated access), House of Graphs (the site needs JavaScript and was not reached), OEIS (host not reachable; no
     integer sequence is claimed), MathSciNet, zbMATH, MathOverflow, theses.
 - **Sources opened** (2026-12-24):
