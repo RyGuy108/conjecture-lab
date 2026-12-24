@@ -103,7 +103,8 @@ for (9,6), beating our 98; and its Table 7 has 265 for (10,5) and 509 for (12,4)
 and 508 improve the thesis by one each, not the WIR table's 294 and 549. Every other entry we
 claim (Table 7: 131, 134, 217, 225, 342, 484, 821, 295, 733, 1336) is still beaten by our exact
 covers. The thesis's printed strings were re-checked to cover every subset. Not read:
-Tabatabai's 2018 TU Graz thesis and Lonc-Traczyk-Truszczynski 1981. verify.py still compares
+Tabatabai's 2018 TU Graz thesis and Lonc-Traczyk-Truszczynski 1983 (not read; exact values as
+reported by Weissenfels, Iurlano and Raidl 2026, p. 11). verify.py still compares
 against WIR Table 1.
 
 Also (second recheck the same day): the Weissenfels-Iurlano-Raidl paper (p. 11) says that the optimum is
