@@ -12,10 +12,10 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { value = "/n_max" }
-rests_on = "PROOF.md, Lemma 1, Lemma 2 and equation (3.3): critical points with |S| = a > 0 are the eigenpolynomials of T(a) for the eigenvalue a^2 with N distinct zeros on the unit circle, and the N-gon is the only one with S = 0 (algebra, proved there for every N; verify.py expands the identity behind Lemma 1 for N = 3, 4, 5 only)"
+rests_on = "PROOF.md, sections 2 and 3 (Lemma 1, Lemma 2, equation (3.3), simple spectrum of T(a) and its splitting into two sectors): critical points with |S| = a > 0 are the eigenpolynomials of T(a) for the eigenvalue a^2 with N distinct zeros on the unit circle, and the N-gon is the only one with S = 0 (algebra, proved there for every N; verify.py expands the identity behind Lemma 1 for N = 3, 4, 5 only)"
 novelty = "none"
 previous_best = ""
-previous_best_source = "Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): the count proved for N = 2 and 3, numerically observed for N <= 100 (sections 4.2, 4.3, 5.2)"
+previous_best_source = "Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): the count proved for N = 2 and 3, numerically observed for N <= 100 (sections 4.2, 4.3, 5.2). The case N = 3 is known, also from Barry and Hoyer-Leitzel, arXiv:1508.07520 (14 labelled equilibria); only N >= 4 goes beyond the sources read"
 
 [[claim]]
 id = "count_all_n"
@@ -27,7 +27,7 @@ check = "unchecked"
 rests_on = "PROOF.md, Theorem 1 (proved there); cited: Perron's theorem, the oscillation theorem for regular Sturm-Liouville problems with separated boundary conditions, the fundamental theorem of Morse theory (Milnor, Theorem 3.5)"
 novelty = "none"
 previous_best = ""
-previous_best_source = "Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): N = 3 proved; at least three families for N >= 3 if all critical points are nondegenerate (Corollary 1); exactly three only numerically"
+previous_best_source = "Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): N = 3 proved; at least three families for N >= 3 if all critical points are nondegenerate (Corollary 1); exactly three only numerically. The case N = 3 is known, also from Barry and Hoyer-Leitzel, arXiv:1508.07520 (14 labelled equilibria); only N >= 4 goes beyond the sources read"
 
 [[claim]]
 id = "count_all_kappa"
@@ -55,7 +55,7 @@ previous_best_source = "Buividovich, Dunne, Valgushev, arXiv:1512.09021 (opened 
 
 [[claim]]
 id = "small_circulation"
-statement = "for every N >= 3 and every m > 0 below the smallest mutual distance in the three configurations of claim count_all_n there is eps_0 > 0 such that for 0 < |eps| < eps_0 the planar (N+1)-vortex problem with circulations 1, eps, ..., eps has exactly three relative equilibria, up to rotation, translation and relabelling of the weak vortices, whose weak vortices have mutual distances at least m in the scaling with angular velocity 1 or -1; for eps > 0 exactly one of the three is linearly stable"
+statement = "for every N >= 3 and every m > 0 below the smallest mutual distance in the three configurations of claim count_all_n there is eps_0 > 0 such that for 0 < |eps| < eps_0 the planar (N+1)-vortex problem with circulations 1, eps, ..., eps has exactly three relative equilibria, up to rotation, translation, scaling and relabelling of the weak vortices, whose weak vortices have mutual distances at least m in the scaling with angular velocity 1 or -1; for eps > 0 exactly one of the three is linearly stable"
 kind = "existence"
 value = ""
 method = "written-proof"

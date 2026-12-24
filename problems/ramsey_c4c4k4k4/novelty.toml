@@ -1,0 +1,100 @@
+# Searches and one-step constructions behind the claim; format in README.md. Two helpers of account B
+# searched from the statement alone and a third read with a browser what refuses plain fetches. A place that
+# could not be read is recorded as such: it is not a place where nothing was found.
+
+[[record]]
+claim = "r_c4c4k4k4_lower"
+date = 2026-12-24
+account = "B"
+model = "claude-opus-5-6"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "leapsinbounds.org front page with the whole family table, 2026-12-24"
+found = "Ramsey-type families there: two-colour, three-colour, triangles, book, multiplicity, van der Waerden, Schur. No family for four-colour C4/K4 numbers."
+
+[[record.search]]
+source = "zerothesis"
+query = "zerothesis.com, list of 97 challenges, by keyword Ramsey"
+found = "one Ramsey challenge, classical two-colour; nothing on this number"
+
+[[record.search]]
+source = "zenodo"
+query = "zenodo.org search, newest first: 'Ramsey AND K4 AND C4' (4 hits); 'metadata.title:(Ramsey AND (quadrilateral OR C4 OR multicolor OR multicolour OR cyclic OR K4))' (29 hits); creators Boza or Basmaci with Ramsey (8 hits). DataCite: 'Ramsey AND K_4 AND C_4' (8 hits) and titles with Ramsey created 23-24 Dec (66)"
+found = "Boza 23961944 (>= 88, <= 173, still v1.0) and its data 23959832; Basmaci 25526813, R(C4,C4,C4,K4) >= 36, another number; the lab's own deposit 25500145 with >= 90. Nothing else on this number. 5 of the 29 titles were not looked at."
+
+[[record.search]]
+source = "oeis"
+not_applicable = "a single Ramsey number, not a sequence (the site's search also refused the browser)"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "math.CO listings of November and December 2026 (3298 titles) by keyword on the loaded pages; arXiv abstract search 'multicolor Ramsey C_4 K_4'; alphaXiv, 8 searches by recency"
+found = "Wesley arXiv:2509.03784 (does not mention this number) and asymptotic papers such as arXiv:2612.29846. January to October 2026 was covered by keyword searches only, not by walking the listing."
+
+[[record.search]]
+source = "github"
+query = "about 65 code and repository searches (C4,C4,K4,K4; multicolor Ramsey quadrilateral; 87 177; author names); READMEs of NoamMarom1/ramsey-lower-bounds, chrispbsmolen/ramsey-witnesses, JuloJC/multicolour-ramsey-numbers"
+found = "tables that repeat 87..177; Marom has R(C4,C4,C4,K4) >= 37, another number. alejandrozarco/ramsey-cells COULD NOT BE READ (described as two-colour cells)."
+
+[[record.search]]
+source = "house-of-graphs"
+query = "text search 'Ramsey' (6626 graphs), sorted by vertices, first 15"
+found = "no graph with 83 to 100 vertices; the site stores single graphs, not colourings"
+
+[[record.search]]
+source = "surveys-tables"
+query = "Radziszowski, Small Ramsey Numbers, DS1 rev. 18 (24 Apr 2026), sections 6.2, 6.3.3(a), 6.7"
+found = "6.3.3(a): 87 <= R(C4,C4,K4,K4) <= 177. Item 6.2(s) cites a 2002 manuscript of Xu and Xie that could not be obtained; the book of Xu, Liang, Luo (2018) was not opened."
+
+[[record.search]]
+source = "google-scholar"
+query = "one search on 2026-12-24"
+found = "COULD NOT BE READ: human check. In its place: OpenAlex citations of Xu, Shao, Radziszowski 2009 (8) and of Boza 2026 (0), and Semantic Scholar citations of arXiv:2311.13582 (1): nothing further. zbMATH also showed a human check; MathSciNet not tried."
+
+[[record.search]]
+source = "record-holder"
+query = "L. Boza: arXiv and Zenodo records, OpenAlex author list (26 titles); S. Radziszowski: publication page, survey page"
+found = "no later work on this number; Boza's later deposit is on Schur numbers"
+
+[[record.construction]]
+kind = "doubling"
+tried = "the doubling theorems of DS1 6.2(g), (h), (l)"
+result = "do not apply: they need clique colours of order at least 5 or a triangle colour"
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "Bevan's product (R(C4,C4)-1)(R(K4,K4)-1)+1; (C4,C4,K4) with K4 from R(C4,C4,K4) >= 20; unequal blocks from the best known (C4,C4), (C4,C4,K4) and (C4,C4,K4,K4) pieces"
+result = "86; 58; 86"
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "disjoint union with a K4 colour between the parts (48 + 19 vertices, from the best known pieces)"
+result = "68 (79 if the extra term of the Xu-Xie theorem carried over)"
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "adding vertices to the 85-vertex product as in Xu, Shao, Radziszowski (one) and Boza (two); repeating their attachment; Boza's template with more free edges, given to CaDiCaL"
+result = "87; 88; their attachment cannot be repeated (counting argument); the template gives 92 in 79 s and no answer for 93 in 540 s. A solver search, not a one-step construction"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "monotonicity from numbers with fewer colours or smaller graphs, and from larger known colourings"
+result = "at most 52, from R(C4,K4,K4); no larger colouring is known to delete from"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "DS1 rev. 18 section 6.3.3 and the table in Boza, Radziszowski arXiv:2311.13582"
+result = "87"
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "sum colourings on Z_n (n = 89, 91) including merged colour classes of difference-set colourings; star and degree bounds of DS1 6.6(f); 6.7(h)"
+result = "sum colourings are impossible by a count; 86; 53"
+reaches = "no"

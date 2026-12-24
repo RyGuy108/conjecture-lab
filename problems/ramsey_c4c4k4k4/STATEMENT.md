@@ -39,17 +39,36 @@ a colouring exactly and prints the implied bound.
     the survey and the paper's abstract page).
   - [BoRa] L. Boza, S. P. Radziszowski, "Some upper bounds on Ramsey numbers involving C4",
     arXiv:2311.13582 (DMGT 45(3), 2025): upper bound 177. Abstract read 2026-12-18.
-- **What is known:** 87 <= R(C4, C4, K4, K4) <= 177 (survey rev. 18, April 2026). The survey
+- **What is known:** 88 <= R(C4, C4, K4, K4) <= 173 (Boza, Zenodo preprint, Nov 2026; recheck below); the
+  survey (rev. 18, April 2026) has 87 <= R <= 177. The survey
   and Xu et al.'s 2018 book both point out that the gap is wide.
-- **Verdict:** open. A colouring of K_88 or larger is a new lower bound.
+- **Verdict:** open. This problem gives R >= 97; no earlier source for any bound above 88 was found
+  (searches to 2026-12-24, below).
 
 ### Literature recheck 2026-12-19
 
 L. Boza, "Multicolor Ramsey Numbers Involving C4: Improved Bounds and an Equality", Zenodo
 doi:10.5281/zenodo.23961944 (v1.0, 4 Nov 2026; certificates doi:10.5281/zenodo.23959832), gives
 an explicit 4-colouring of K87 built from Paley(17), so R(C4,C4,K4,K4) >= 88, and a new upper
-bound 173. Our K89 colouring (>= 90) still improves it by two. Missed in the first checks
+bound 173. Our K89 colouring (>= 90) is two above it. Missed in the first checks
 because it is on Zenodo only and postdates survey revision 18.
+
+### Searches of 2026-12-24
+
+Two agents searched blind, from the statement alone, and a third read with a browser the sites that
+refuse plain fetches. novelty.toml has the queries source by source. In short:
+
+- Read in the original: DS1 rev. 18, section 6.3.3(a) (87..177); Xu, Shao, Radziszowski 2009 in full (Theorem 2
+  adds one vertex to the 85-vertex product: 87); Boza 2026 in full (Section 6: 16 recoloured edges and two
+  added vertices: 88; Corollary 5.3: <= 173); Boza, Radziszowski arXiv:2311.13582; Wesley arXiv:2509.03784
+  (R(K3,K4,C4,C4) >= 49, nothing on this number); Xu, Xie, Exoo, Radziszowski, EJC 11 (2004) R35 (Theorem 6
+  adds one vertex to each of several blocks, for cliques only: the closest ancestor of the construction used here).
+- Product theorems with the best known pieces give at most 86 (constructions in novelty.toml).
+- **Bounds up to 92 are routine.** One of the blind agents left the edges between the first 2 or 3 vertices of the
+  blocks free, as Boza does, and CaDiCaL found valid colourings on 88, 89, 90 and 91 vertices in 1 s to 79 s;
+  92 vertices was open after 540 s.
+- Could not be read: Google Scholar and zbMATH (human checks), OEIS search (blocked), the 2002 manuscript [XuX2] that
+  DS1 6.2(s) cites, the book of Xu, Liang and Luo (2018). MathSciNet was not tried.
 
 ## Target screen
 

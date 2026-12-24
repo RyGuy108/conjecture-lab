@@ -18,7 +18,8 @@ What is checked, for every N in the recorded range (which has to start at 3 and 
      error bounds, and the Hessian of V has kernel (1, .., 1) and the recorded number of negative eigenvalues.
   5. The identity that links the potential to R_a (PROOF.md, Lemma 1) is expanded for N = 3, 4, 5.
   6. The numbers printed by Barry, Hall and Wayne (arXiv:1012.1002, sections 4.2, 4.3) for N = 3, 4.
-With Lemma 1 and Lemma 2 of PROOF.md (algebra, valid for every N), 1 to 3 give the exact count.
+With sections 2 and 3 of PROOF.md (Lemma 1, Lemma 2, the case a = 0, simple spectrum, equation (3.3);
+algebra, valid for every N), 1 to 3 give the exact count.
 
 All arithmetic is on Python integers. Real numbers are intervals [lo, hi] of integers in units of
 2^-WORK, rounded outward. Nothing is imported from this folder.
@@ -298,7 +299,7 @@ class CircleProfile:
     """z^(-n/2) P(z) at z = e^(it), divided by 1, sin t, cos(t/2) or sin(t/2): a polynomial in x = cos t.
 
     P has coefficients p_0..p_r and p_(n-k) = s p_k. The degree is r and the leading coefficient a
-    positive multiple of p_0 = 1. f_j below is cos jt, sin jt / sin t, cos (j+1/2)t / cos(t/2),
+    positive multiple of p_0 = 1. f_j below is cos jt, sin (j+1)t / sin t, cos (j+1/2)t / cos(t/2),
     sin (j+1/2)t / sin(t/2); each satisfies f_(j+1) = 2x f_j - f_(j-1).
     """
 
@@ -427,7 +428,7 @@ def check_class(n: int, entry: dict, cells: dict, matrices: dict, levels: dict, 
         need(len(found) == 1, f"N = {n}: recorded a of class {name} is not a zero of the level polynomial")
         cells[s].remove(found[0])
         a = found[0]
-        # a^2 is the largest eigenvalue: q_k = (-1)^k p_k > 0 for all k (Perron, PROOF.md section 3)
+        # a^2 is the largest eigenvalue: q_k = (-1)^k p_k > 0 for all k (Perron, PROOF.md Lemmas 4, 5)
         p = eigenvector(matrices[s], a)
         need(all(sign(e) == (-1) ** k for k, e in enumerate(p)), "not the largest eigenvalue of the sector")
     profile = CircleProfile(n, s, p)
