@@ -1,29 +1,29 @@
 """Check the finite input and the uniform gap for the antiferromagnetic Potts model, for every w in an interval.
 
 Run from the repo root:
-    uv run python problems/four_colour_torus_decay/verify_potts.py                 # the three records
+    uv run python problems/four_colour_torus_decay/verify_potts.py                 # records that are recomputed in full
     uv run python problems/four_colour_torus_decay/verify_potts.py PATH            # one record, e.g. a control
-    uv run python problems/four_colour_torus_decay/verify_potts.py --full [PATH]   # hours: every coefficient
+    uv run python problems/four_colour_torus_decay/verify_potts.py --full [PATH]   # every coefficient; hours for q = 4 from w = 0
 
 A colouring has weight w^(number of edges whose ends have the same colour). Z(n,m;w) is the total
 weight of the q-colourings of the torus C_n x C_m, where C_2 has a double edge. N_h(w) is the total
 weight for C_2N x P_h, with N the seed size and P_h the path on h vertices. Both are polynomials in w with
-nonnegative integer coefficients. A record holds q, w0, N, h, the polynomials and four constants. In
+nonnegative integer coefficients. A record holds q, w0, N, h, the polynomials and five constants. In
 exact integers and fractions:
 
-1. CELLS (PROOF_POTTS.md, Lemma 3). A polynomial with coefficients >= 0 does not decrease on [0,1].
+1. CELLS (PROOF_POTTS.md, Lemma 5). A polynomial with coefficients >= 0 does not decrease on [0,1].
    So on a cell [a,b] a product of such polynomials is at least its value at a and at most its value
    at b. [w0,1] is cut into dyadic cells, by halving, until on each cell the value at a of the side
    that must be large beats the value at b of the other side. This proves for all w in [w0,1]
        q_N = 1 - Z(2N,2N)/Z(N,2N)^2 <= q_seed   through Z(2N,2N) >= (N_h/N_(h-2))^N,
        p_N = 1 - Z(N,2N)/Z(N,N)^2 <= p_seed,
        Z(W,2N) (1 + g^N) >= Z(W,N)^2   for the widths 2 <= W < N, g the claimed gap.
-2. RECURSION AND WIDTHS (Lemmas 2 and 4 to 7): the bounds for N, 2N, 4N, ... and the gap for every
+2. RECURSION AND WIDTHS (Lemmas 3, 4 and 6 to 8): the bounds for N, 2N, 4N, ... and the gap for every
    range [M,2M] of widths, down to a tail that a closed form covers.
-3. POLYNOMIALS. A polynomial is recomputed in full (all coefficients) when q^(sites) <= 1100 for its
-   transfer matrix. For a larger one the value at w = 0 and the value at w = 2 are recomputed, and
-   the value at w = 1 is compared with q^(vertices): this is a test of the recorded coefficients, not
-   a proof of them. With --full every coefficient of every polynomial is recomputed.
+3. POLYNOMIALS. All coefficients are recomputed when the work, (orbits of states) x (states) x (vertices),
+   is at most WORK. For a larger polynomial only its values at w = 0, 1 and 2 are recomputed, and a line
+   that starts with NOTE says so: this tests the recorded coefficients and does not prove them.
+   crosscheck_potts.c computed all of them outside CI (RESULT.md). With --full nothing is left out.
 
 The step from the inequalities to all widths is the written proof in PROOF_POTTS.md. Decay on tori,
 the limit and uniqueness are not checked here.
@@ -39,8 +39,8 @@ from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).parent
-RECORDED = [HERE / f"potts_q{q}.json.gz" for q in (4, 5, 3)]
-SMALL = 1100  # transfer matrices up to this size are run with all coefficients
+RECORDED = [HERE / f"potts_{name}.json.gz" for name in ("q4_upper", "q3_upper", "q5")]
+WORK = 45_000_000  # polynomials up to this much work are run with all coefficients
 DEPTH = 60  # cells are never halved below 2^-60
 KEYS = {"q", "w0", "seed", "height", "ring", "path", "q_seed", "p_seed", "gap_even", "gap_all", "decay"}
 Poly = list[int]
@@ -83,13 +83,13 @@ def closed_walks(q: int, m: int, cyclic: bool, lengths: tuple[int, ...], shift: 
 
     A = D^(1/2) B D^(1/2) on the q^m states of a cycle or path with m sites, D = w^(equal neighbours in
     the state), B(s,t) = w^(#i with s_i = t_i). So tr A^n is the total weight of C_n x C_m or C_n x P_m. As A
-    is symmetric, tr A^(2k) = sum over s of |A^k e_s|^2 = sum over s, t of D(s) D(t) y(t)^2 with y = B (D B)^(k-1) e_s, and
-    the sum over s needs one s from each orbit. Several start vectors are held side by side in one
-    integer, in fields that are wide enough for every sum that occurs, so no carry passes between fields."""
-    w = 0 if shift is None else 1 << shift
+    is symmetric, tr A^(2k) = sum over s of |A^k e_s|^2 = sum over s, t of D(s) D(t) y(t)^2 with
+    y = B (D B)^(k-1) e_s, and the sum over s needs one s from each orbit (Lemma 1). Several start vectors are
+    held side by side in one integer, in fields wide enough for every sum that occurs, so no carry passes
+    between fields."""
     bonds = [(i, i + 1) for i in range(m - 1)] + ([(m - 1, 0)] if cyclic else [])
     equal = [sum(s[i] == s[j] for i, j in bonds) for s in itertools.product(range(q), repeat=m)]
-    power = [w**e for e in range(len(bonds) + 1)]
+    w = 0 if shift is None else 1 << shift
     steps = max(lengths) // 2
     # an entry after k rounds is at most (q - 1 + w)^(m k) w^(bonds (k-1)), the sum of q old values at most q + w times it
     width = ((q + w) ** (m * steps + 1) * max(w, 1) ** (len(bonds) * steps)).bit_length() // 8 + 1
@@ -105,26 +105,30 @@ def closed_walks(q: int, m: int, cyclic: bool, lengths: tuple[int, ...], shift: 
             for _ in range(m):
                 # Take off the first site and write its new colour c as the last site: the new value is
                 # the sum over the old colours, with weight w instead of 1 for the old colour c.
-                new: list[int] = []
-                extend = new.extend
-                for old in zip(*(vector[c * part : (c + 1) * part] for c in range(q)), strict=True):
-                    total = sum(old)
+                old = [vector[c * part : (c + 1) * part] for c in range(q)]
+                total = [sum(x) for x in zip(*old, strict=True)]
+                for c in range(q):
                     if shift is None:
-                        extend([total - x for x in old])
+                        vector[c::q] = [t - x for t, x in zip(total, old[c], strict=True)]
                     else:
-                        extend([total - x + (x << shift) for x in old])
-                vector = new
+                        vector[c::q] = [t - x + (x << shift) for t, x in zip(total, old[c], strict=True)]
             if 2 * k in result:
-                sums = [0] * len(block)
+                sums = [[0] * (len(bonds) + 1) for _ in block]  # by the number of equal neighbours in t
                 for y, e in zip(vector, equal, strict=True):
-                    if y and power[e]:
+                    if len(block) == 1:
+                        sums[0][e] += y * y
+                    elif y:
                         data = y.to_bytes(width * len(block), "little")
-                        for j in range(len(block)):
+                        for j, row in enumerate(sums):
                             x = int.from_bytes(data[width * j : width * (j + 1)], "little")
-                            sums[j] += power[e] * x * x
-                result[2 * k] += sum(size * power[equal[s]] * x for (s, size), x in zip(block, sums, strict=True))
+                            row[e] += x * x
+                for (s, size), row in zip(block, sums, strict=True):
+                    result[2 * k] += size * w ** equal[s] * sum(x * w**e for e, x in enumerate(row))
             if k < steps:
-                vector = [y * power[e] if y else 0 for y, e in zip(vector, equal, strict=True)]
+                if shift is None:
+                    vector = [0 if e else y for y, e in zip(vector, equal, strict=True)]
+                else:
+                    vector = [y << (shift * e) for y, e in zip(vector, equal, strict=True)]
     return result
 
 
@@ -148,7 +152,8 @@ def coefficients(q: int, m: int, cyclic: bool, lengths: tuple[int, ...]) -> dict
 def check_polynomials(q: int, m: int, cyclic: bool, recorded: dict[int, Poly], full: bool) -> None:
     lengths = tuple(sorted(recorded))
     name = f"{'C' if cyclic else 'P'}_{m}"
-    if full or q**m <= SMALL:
+    work = len(orbit_starts(q, m, cyclic)) * q**m * m * max(lengths)
+    if full or work <= WORK:
         need(coefficients(q, m, cyclic, lengths) == recorded, f"{name}: a coefficient is wrong")
         print(f"q = {q}, {name}: all coefficients recomputed", flush=True)
         return
@@ -159,7 +164,7 @@ def check_polynomials(q: int, m: int, cyclic: bool, recorded: dict[int, Poly], f
         for n, poly in recorded.items():
             value = poly[0] if shift is None else sum(c << i for i, c in enumerate(poly))
             need(value == found[n], f"{name}: wrong value at w = {0 if shift is None else 2}")
-    print(f"q = {q}, {name}: values at w = 0, 1, 2 agree", flush=True)
+    print(f"NOTE: q = {q}, {name}: only the values at w = 0, 1, 2 were recomputed, not every coefficient", flush=True)
 
 
 # ---------- inequalities for all w in an interval ----------
