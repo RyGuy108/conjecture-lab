@@ -1,0 +1,83 @@
+# What this problem establishes; format in README.md. Types T, K, B and the graph F are defined in PROOF.md, section 1.
+# Not claimed: anything about the extremal graphs for even n beyond the recorded lists, or anything as new. The novelty record is
+# incomplete (STATEMENT.md lists the sources that could not be searched), so every level is "none".
+
+[[claim]]
+id = "small_values"
+kind = "range"
+statement = "sat(n, house) = 5, 8, 9, 10, 12 for n = 5, 6, 7, 8, 9"
+value = "9"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/small_to" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "a reproduction: the same values are in the table of Jambulapati and Faudree, A Collection of Results on Saturation Numbers, 2014 (opened 2026-12-24 as extracted text with misaligned columns)"
+
+[[claim]]
+id = "upper_bound"
+kind = "range"
+statement = "sat(5, house) <= 5, sat(8, house) <= 10 and sat(n, house) <= ceil(3(n-1)/2) for every other n from 5 to 40"
+value = "40"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/upper_to" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "no general upper bound for the house found in the places listed in STATEMENT.md (2026-12-24)"
+
+[[claim]]
+id = "families"
+kind = "range"
+statement = "every graph of type T, K or B on n vertices is house-saturated with 3(n-1)/2 edges, for every odd n from 7 to 21"
+value = "21"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/odd_to" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-24)"
+
+[[claim]]
+id = "larger_values"
+kind = "range"
+statement = "sat(n, house) = 14, 15, 17, 18 for n = 10, 11, 12, 13"
+value = "13"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/large/3/n" }
+rests_on = "completeness of nauty's geng 2.8.8; two filter programs, offci/sat_cover.c and offci/sat_paths.c, gave the same graphs (RESULT.md)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no value for n >= 10 found in the places listed in STATEMENT.md (2026-12-24)"
+
+[[claim]]
+id = "theorem_a"
+kind = "nonexistence"
+statement = "no house-saturated graph on n >= 5 vertices has fewer than 3(n-1)/2 edges, except the 5-cycle (n = 5) and K_4 with one leaf at each vertex (n = 8, 10 edges); so sat(n, house) = ceil(3(n-1)/2) for every n >= 5 except n = 5 (value 5) and n = 8 (value 10)"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, sections 2 to 5 and 7, read by nobody but its author; check_lemmas.py and components.py test parts of it"
+novelty = "none"
+previous_best = ""
+previous_best_source = "posed as open: Hua and Peng, arXiv:2606.22006v2, Problem 5.2 (opened 2026-12-24)"
+
+[[claim]]
+id = "theorem_b"
+kind = "existence"
+statement = "for every odd n >= 7 the house-saturated graphs on n vertices with exactly 3(n-1)/2 edges are the graphs of types T, K and B of PROOF.md, and for n = 7 also the graph F"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, sections 3 to 7, read by nobody but its author; the complete lists for n = 7, 9 (verify.py) and n = 11, 13 (off-CI) agree"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-24)"

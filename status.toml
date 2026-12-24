@@ -206,6 +206,12 @@ status = "partial"
 claim = "For n <= 10000 (i, j = 1..n): det[i+j square] = 0 exactly for n in {1,2,4,6,7,11,14,15,21} and det[i+j cube] = 0 exactly for 126 n, the largest 176 (exact integer kernel vectors); every other n has det != 0 (nonzero modulo 2^31-1). Checked by verify.py (Berlekamp-Massey with a Hankel lemma proved in RESULT.md) and, in review, off-CI by plain elimination with no lemma (docs/review-d/hankel_square_cube_det_check.c). Squares: reproduces the zeros of the OEIS b-file (n <= 400) and extends the checked range. Cubes: OEIS has no data; a comment in GitHub lefttosolve2/open-math-agents (2026-11-28) reports exact computations that would give det != 0 for 176 < n <= 350000, with no program or data public, so a larger range is asserted there; the one here has a public check that can be re-run. Sun's conjectures (n > 21, n > 176) stay open; C evidence only (unverified) to n <= 200000. Reviewed by account D on 2026-12-23 (RESULT.md): holds with these corrections."
 verify = ["verify.py"]
 
+[problems.house_saturation]
+title = "Saturation number of the house graph (5-cycle plus a chord)"
+status = "partial"
+claim = "House = 5-cycle plus one chord, subgraphs not necessarily induced, graphs not necessarily connected. Checked in CI from the definition: sat(n, house) = 5, 8, 9, 10, 12 for n = 5..9 (values already in a 2014 table of Jambulapati and Faudree) with all extremal graphs, and constructions with ceil(3(n-1)/2) edges for 5 <= n <= 40 (5 edges for n = 5, 10 for n = 8). Off-CI enumeration, two filter programs: 14, 15, 17, 18 for n = 10..13. Written proof in PROOF.md, unreviewed: sat(n, house) = ceil(3(n-1)/2) for every n >= 5 except n = 5 (value 5) and n = 8 (value 10), which would answer Problem 5.2 of Hua and Peng, arXiv:2606.22006, and for odd n >= 7 the complete list of extremal graphs. Not found elsewhere in the places listed in STATEMENT.md; OEIS, Zenodo, House of Graphs, Google Scholar and MathSciNet were not searched."
+verify = ["verify.py"]
+
 [problems.hypercube_decycling]
 title = "Decycling number of the hypercube Q_n for n = 9..13"
 status = "partial"

@@ -126,6 +126,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | half_manhattan_polygons | partial | free | | |
 | halving_lines_lower | partial | free | | |
 | hankel_square_cube_det | partial | free | | |
+| house_saturation | partial | B | fm/b-house_saturation | 2026-12-24 |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
