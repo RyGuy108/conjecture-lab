@@ -19,8 +19,9 @@ Entry ids are those of the fix list of 22 December 2026.
   no earlier source was found, with the dates of the searches and what was not searched or opened.
 - **B-25** (Section 2.4): "not yet reviewed" is replaced by what the review of 22 December 2026 did, and by the
   statement that no independent novelty review has passed yet.
-- The statement on tools is now "Use of AI and computational resources". It says that AI agents wrote and ran the code and
-  corrected the text. "Arranged independent novelty checks" is removed.
+- The statement on tools is now "Use of AI and computational resources". It says that AI agents wrote and ran the code,
+  searched the literature, and drafted and corrected the text, under the author's direction. "Arranged independent novelty
+  checks" is removed.
 
 ## Corrections
 
@@ -59,6 +60,7 @@ Entry ids are those of the fix list of 22 December 2026.
   checks run in CI and which were run by hand.
 - Cited commit: was efb611de; the new one is printed under Data availability.
 - `numbers.py` prints the counts of Section 2.3 and of the remark in Section 5.
+- The check time of Sections 2.2 and 3.7 is now said to be measured on the machine named, not in CI.
 
 ## Not changed
 
