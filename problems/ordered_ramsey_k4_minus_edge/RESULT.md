@@ -107,7 +107,7 @@ agrees with the values here.
 ### Review by account D, 2026-12-25 (all 21 values; a review of correctness, not of novelty)
 
 Reviewer: account D on `claude-fable-5-2`; the author is account B on a Claude Opus model, so this is another
-model, and no person has reviewed the record. Commit reviewed: REVIEWED_COMMIT (the folder is unchanged since
+model, and no person has reviewed the record. Commit reviewed: 39cdbf8e7e3c8b8e78799390426dacbdea36dbca (the folder is unchanged since
 1533814, where the work started on 2026-12-24). The long solver runs were done by a helper on the same model under
 my direction; I checked its findings myself as listed below. The checker is
 `docs/review-d/ordered_ramsey_k4_minus_edge_fable_check.py` (standard library, integers only, nothing imported from
