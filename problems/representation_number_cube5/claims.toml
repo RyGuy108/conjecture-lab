@@ -1,0 +1,177 @@
+# What this problem establishes; format in README.md. R(G) is the representation number and Q_n the n-cube, as in STATEMENT.md.
+# Nothing here is new: the values were announced in doi:10.5281/zenodo.23296522 on 11 Oct 2026 (STATEMENT.md).
+# Not claimed: the value of R(Q_7) (it is 4 or 5); anything about words without the symmetry used in search.py that were not found.
+
+[[claim]]
+id = "q4_upper"
+quantity = "R(Q_n)"
+parameters = { n = 4 }
+kind = "upper"
+value = "4"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/words/3/k", n = "/words/3/n" }
+novelty = "none"
+previous_best = "= 4"
+previous_best_source = "Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24)"
+
+[[claim]]
+id = "q5_upper"
+quantity = "R(Q_n)"
+parameters = { n = 5 }
+kind = "upper"
+value = "4"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/words/4/k", n = "/words/4/n" }
+novelty = "none"
+previous_best = "<= 4"
+previous_best_source = "Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)"
+
+[[claim]]
+id = "q6_upper"
+quantity = "R(Q_n)"
+parameters = { n = 6 }
+kind = "upper"
+value = "4"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/words/5/k", n = "/words/5/n" }
+novelty = "none"
+previous_best = "<= 4"
+previous_best_source = "Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)"
+
+[[claim]]
+id = "q7_upper"
+quantity = "R(Q_n)"
+parameters = { n = 7 }
+kind = "upper"
+value = "5"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/words/6/k", n = "/words/6/n" }
+novelty = "none"
+previous_best = "<= 5"
+previous_best_source = "Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)"
+
+[[claim]]
+id = "q4_lower"
+quantity = "R(Q_n)"
+parameters = { n = 4 }
+kind = "lower"
+value = "4"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/at_least/3/value", n = "/at_least/3/n" }
+rests_on = "PROOF.md, Lemmas 1 to 6 (written here): the search of verify.py goes through all words"
+novelty = "none"
+previous_best = "= 4"
+previous_best_source = "Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24)"
+
+[[claim]]
+id = "q5_lower"
+quantity = "R(Q_n)"
+parameters = { n = 5 }
+kind = "lower"
+value = "4"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/at_least/4/value", n = "/at_least/4/n" }
+rests_on = "PROOF.md, Lemmas 1 to 6 (written here): the search of verify.py goes through all words; Q_4 is an induced subgraph of Q_5"
+novelty = "none"
+previous_best = ">= 4"
+previous_best_source = "Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24), with Q_4 an induced subgraph of Q_5"
+
+[[claim]]
+id = "q6_lower"
+quantity = "R(Q_n)"
+parameters = { n = 6 }
+kind = "lower"
+value = "4"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/at_least/5/value", n = "/at_least/5/n" }
+rests_on = "PROOF.md, Lemmas 1 to 6 (written here): the search of verify.py goes through all words; Q_4 is an induced subgraph of Q_6"
+novelty = "none"
+previous_best = ">= 4"
+previous_best_source = "Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24), with Q_4 an induced subgraph of Q_6"
+
+[[claim]]
+id = "q4_exact"
+quantity = "R(Q_n)"
+parameters = { n = 4 }
+kind = "exact"
+value = "4"
+method = "exhaustive"
+check = "ci"
+from = ["q4_lower", "q4_upper"]
+novelty = "none"
+previous_best = "= 4"
+previous_best_source = "Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24)"
+
+[[claim]]
+id = "q5_exact"
+quantity = "R(Q_n)"
+parameters = { n = 5 }
+kind = "exact"
+value = "4"
+method = "exhaustive"
+check = "ci"
+from = ["q5_lower", "q5_upper"]
+novelty = "none"
+previous_best = "= 4"
+previous_best_source = "Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)"
+
+[[claim]]
+id = "q6_exact"
+quantity = "R(Q_n)"
+parameters = { n = 6 }
+kind = "exact"
+value = "4"
+method = "exhaustive"
+check = "ci"
+from = ["q6_lower", "q6_upper"]
+novelty = "none"
+previous_best = "= 4"
+previous_best_source = "Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)"
+
+[[claim]]
+id = "least_n"
+quantity = "min{n : R(Q_n) < n}"
+kind = "exact"
+value = "5"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/least_n_below" }
+rests_on = "PROOF.md, Lemmas 1 to 6 (written here)"
+novelty = "none"
+previous_best = "= 5"
+previous_best_source = "Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)"
+
+[[claim]]
+id = "all_n"
+quantity = "max{R(Q_n) - n : n >= 6}"
+kind = "upper"
+value = "-2"
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Corollary: R(Q_6) = 4 (claim q6_exact) and Theorem 7 of Broere and Zantema, arXiv:1808.01800v1 (cited, not reproved)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Broere and Zantema, arXiv:1808.01800v1, Theorem 8 (opened 2026-12-24) has R(Q_n) <= n; O(log n / log log n) for large n, without a constant, is Theorem 28 of doi:10.37236/12806"
