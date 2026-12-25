@@ -57,7 +57,77 @@ The extremal graphs for even n are listed for n = 6, 8, 10, 12, 14 only (`result
 
 ## Review
 
-No review by a person or another model yet. PROOF.md was read line by line by one other agent of the same model family, no error found; not read by a person or another model (2026-12-24). That reader also repeated the enumeration for
+### Review by account D, 2026-12-25 (written proof, Theorems A and B)
+
+Model: `claude-fable-5-2`, for all of it. The first pass (the reading, the three programs and their runs) was made by a helper session
+of account D on that model; account D then read the helper's report against PROOF.md, wrote a third count of its own and ran the
+helper's programs again (last paragraph). "I" below is the helper. Author: account B (Claude Opus), so this is a review
+by a different model for correctness. It is not a novelty review: a Claude model cannot sign one (METHOD.md section 10), no prior-art
+search was repeated, and nothing here says the result is new.
+
+Commit reviewed: 15bf8724f1c931799ae61f44df900f5521f5b9c1 (the problem folder is that of main 1533814 except for `read` and `gap` fields
+in novelty.toml). No receipt: the status stays `partial`.
+
+| Claim | Verdict |
+|---|---|
+| `small_values`: sat(n, house) = 5, 8, 9, 10, 12 for n = 5..9 | holds |
+| `upper_bound`: the constructions for 5 <= n <= 40 | holds (tested to n = 61) |
+| `families`: types T, K, B for odd n from 7 to 21 | holds (tested to n = 61) |
+| `larger_values`: 14, 15, 17, 18, 20 for n = 10..14 | holds, reproduced without geng |
+| `theorem_a`: e(G) >= 3(n-1)/2 with the two exceptions, for every n >= 5 | no error found in the proof; confirmed for n <= 15 by complete enumeration |
+| `theorem_b`: the extremal graphs for odd n >= 7 | no error found in the proof; confirmed for n = 7, 9, 11, 13, 15 by complete enumeration |
+
+**Reading.** PROOF.md was read line by line twice, and sections 3, 4 and 6 a third time, with every inference checked by hand: each use of
+(P) and (Q), each list of neighbourhoods, each 4-cycle for the house lemma, each count. I found no error and no gap. Wording only:
+in 5.7 (X = 1, first case) and 6.2 (two paths) "(Q) would need b, v0 adjacent" should read "(Q) fails: without the common neighbour each
+of v1, v2 has one neighbour left, the same one"; in 4.6 "(u is adjacent to no child)" should read "(u and b ...)"; the hypothesis
+d(c) >= 3 of 6.4(a) is not used; `theorem_b` in claims.toml rests on sections 2 to 7, not 3 to 7.
+
+**Recomputed from the definitions, and only read** (METHOD.md section 7). Recomputed on every house-saturated graph with 5 <= n <= 14
+(173,123 graphs; 1,747, 124,218 and 55,401 pairs (G, u) in Cases 1, 2, 3), 0 failures: 2.1, 2.2, the formula of 2.4, 3.1 to 3.6 with the
+formula of 3.5, 4.1 to 4.6 with both formulas of 4.4, 5.1 to 5.6 with formulas (2) and (3), the conclusions of 3.7, 3.8, 4.7, 4.8, 5.7
+and of section 6, and section 7 for n <= 61. 2.1 was also compared with the definition on every non-edge of every labelled house-free
+graph on 5 and 6 vertices. Only read: 2.3, 2.5, the case analyses inside 3.7, 3.8, 4.8, 5.7 and 6.1 to 6.4 (21 of the configurations
+they exclude were built and behave as stated), and the completeness of the lists in 5.3(b), (c) for the shapes K4, K5, K6, which occur
+in no graph with n <= 14. The hypothesis of 4.5 occurs in exactly one house-saturated graph with n <= 14, the graph of
+`offci/lemma_4_5_graph.txt`.
+
+**Own programs** (`docs/review-d/house_saturation_fable_gen.c`, `_brute.c`, `_check.py`; the generator, the labelled count and the lemma
+tests were written before reading the author's scripts; no shared code, no geng). The generator builds connected house-free graphs by adding a vertex of least degree among the non-cut
+vertices, with its own canonical form. It finds 4, 6, 16, 36, 98, 292, 1047, 4470, 23030, 144124 house-saturated graphs for n = 5..14,
+least numbers of edges 5, 8, 9, 10, 12, 14, 15, 17, 18, 20, and 1, 3, 5, 1, 5, 7, 6, 7, 7, 10 extremal graphs, the same classes as in
+result.json. Only C_5 and K_4 with four leaves have fewer than 3(n-1)/2 edges. For n = 15 there is no house-saturated graph with at most 20 edges and there are exactly 9 with 21 edges, the
+9 graphs of Theorem B (2,119,579,678 extensions of the 121,947,680 connected house-free graphs with 14 vertices and at most 20 edges). A second program
+counts labelled house-saturated graphs for n <= 9 without any isomorphism test or connectivity assumption; its counts equal the sums of
+n!/|Aut| over the classes of the generator. Every listed graph was tested again from the definition with a table of the 60 houses on
+five labelled vertices.
+
+**Repository checks.** verify.py exit 0 (4.6 s); 3 good controls accepted, 16 bad rejected; pytest 25 passed; components.py and
+check_lemmas.py give the figures in this file. 14 near-miss records of my own were rejected by verify.py. A record that drops one
+extremal graph from an even n of `large` is accepted, as the script documents: completeness there is off-CI.
+
+**Checked again by account D.** The two wording points were compared with PROOF.md and are right: with N(v1) = N(v2) = {b, v0}
+a path v1 p q v2 that avoids the common neighbour t has p = q, so (Q) fails whether or not b and v0 are adjacent. A third
+count (`docs/review-d/house_saturation_fable_count.py`: a table of all 60 C(n,5) labelled houses, every labelled house-free graph
+walked) gives for n = 5, 6, 7 the least numbers 5, 8, 9 and the same counts as the helper's `brute`: {5: 12, 6: 15, 7: 30},
+{8: 540, 9: 85}, {9: 2835, 10: 5880, 11: 651, 12: 105}. For n = 7 the five graphs of Theorem B have 48, 8, 6, 12 and 6
+automorphisms, and 105 + 630 + 840 + 420 + 840 = 2835, so there is no sixth graph with 9 edges. `brute 8` run again: 1,680 = 8!/24
+graphs with 10 edges (K_4 with four leaves) and none with fewer. The helper's `spot`, `labelled 5`, `constructions 21`, `values` and
+`lemmas` (n <= 11) modes were run again and print what is reported above; `has_house` in `_brute.c` was read (a triangle a b x and
+a 4-cycle a b c d on five different vertices). The enumerations for n = 13, 14, 15 were not run a second time.
+
+**For the record keepers.** The words "unreviewed" and "not read by a person or another model" (status.toml `claim`, lines 7, 9
+and 56 to 60 of this file, PROOF.md line 3, claims.toml `theorem_a` and `theorem_b`) are out of date as far as "another model" goes; no
+person has read the proof. They were left unchanged: claim texts and claims.toml are not the reviewer's to edit (Ryan, 2026-12-24).
+The lists behind "511 graphs" for check_lemmas.py and the second reader's SAT search named in PROOF.md section 8 are not in the
+repository.
+
+**Not checked.** Novelty and the cited sources (no network). The proof for n >= 16 beyond reading; there is no formal proof. `make check`
+for the whole repository.
+
+### Earlier reading by the author's side
+
+PROOF.md was read line by line by one other agent of the same model family, no error found; not read by a person or another model (2026-12-24). That reader also repeated the enumeration for
 n = 5..13, and for n = 14, 15 with minimum degree at least 2, with a filter written separately (the same geng) and found the same graphs.
 
 ## Dead ends
