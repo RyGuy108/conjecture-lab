@@ -196,14 +196,77 @@ author. verify_branch.py and check_branch.cpp share the file branch.json.gz, the
 
 ## Review
 
-Review: one reading by a second agent of the same model on 2026-12-24, both parts, with separate check code: no error found. No person and no
-other model has read it; the deduction in PROOF.md and the four checkers still need that.
+### Review by account D, 2026-12-25 (a partial review: both proofs read, all programs run, the code of the interval programs not read)
+
+Model: `claude-fable-5-2`, for all of it (no helper). Author: account A or B on Claude Opus, so this is a reading by a different model for
+correctness. It is not a novelty review: no source was opened and no search was repeated, and nothing here is called new.
+
+Commit read: 3a081f998a1113b6efe9f58da5d7eadf9e47540e (the folder was last changed in d2000bac808fd3eddd9035015818edc92047998b). `reviewed_commit` is **not** set, because two things
+that the claim rests on were not checked independently: the code of the interval programs in `single_jump/`, and the certificate of part 2
+(branch.json.gz). The folder still waits for a full review.
+
+| Part | Verdict |
+|---|---|
+| PROOF.md, part 1: the window, the bounds for h*, the jump (Lemma 3, Propositions 4 and 5, the Theorem) | holds: text reworked by hand; the record checked again with separate code |
+| PROOF.md, part 2: the ground states above h* (Proposition 6 to Corollary 11) | no error found in the text; the certificate checked only by the authors' two programs, which I ran; the conclusion agrees with my numerical minimization |
+| PROOF_LOWFIELD.md: Lemmas L1 to L9, sections 5 to 7, Theorem L, Corollary L10 | no error found in the text, every step reworked by hand |
+| Propositions X, T, P and the gluing (the interval computation) | run again in full on another compiler and processor, records identical; the code was not read |
+
+**By hand.** PROOF.md, both parts, before this session's second half; PROOF_LOWFIELD.md line by line: Lemma L1 (the axis, the chamber, the sign of alpha),
+L2 with its addition, L3 (the substitution z = (b/4) m* + y, concavity in the box, that C >= 0 on the complement of m), L4, L5 (the contraction, the
+invertibility of J, uniqueness in the larger ball), L6 (om = 0, the splitting p = p_0 + p_1, Phi'' by Cramer's rule), L7 (independence of the three
+functionals, the derivative of Phi at alpha_0), L8 (Taylor and Euler), L9 (i) to (v), the use of L9 for the division by t_0^6, the argument near the axis
+e3, section 6 (the chain of inequalities; in (ii) the matrix R = B^T B - I, the sums over a layer, the cube roots of unity, the signs eps_i), and
+section 7. No error found.
+
+**By separate programs** (`docs/review-d/icosahedron_spin_jump_fable_check.py`; it loads no code from this folder).
+
+- `facts` (exact arithmetic in Q(sqrt 5), under 1 s): 28 statements, 0 failures. (F1) to (F5): the products N_u.N_v, the graph of the rule and an
+  isomorphism with the edge list of result.json, AN = -rN, N^T N = 4I, the minimal polynomial and the traces that give the multiplicities 1, 5, 3, 3,
+  the rank of the N_v N_v^T, the three reflections, their angles and the group of order 120 they generate, the layers of e3 with J and K, and that
+  every layer meets the mirror plane.
+- `sos` (about 1 minute): 21 statements, 0 failures. From result.json: 120 automorphisms by a search of my own; the two test states; the deduction of
+  the window and of the bounds for h*, written out again (the bound of the window exceeds the test energies by 3.3 * 10^-7; 2.9380619 < h* < 2.9380761);
+  both polynomial identities at 12 random points of the twelve spheres over the field with p^2 elements, p = 2^61 - 1, which is another method than the
+  comparison of classes of monomials in verify.py; and all eight matrices positive definite by an exact bound: numpy proposes a shift and a factor, and the
+  remainder is computed in integers (least eigenvalues about 4 * 10^-10 to 1.5 * 10^-9, shifts at least 2.1 * 10^-10, remainders at most 1.6 * 10^-15).
+- `numeric` (floating point, evidence only, 48 s): 32 statements, 0 failures. The least energy of 400 descents from random states at 14 fields from 0 to
+  7.5 agrees with the 4-theta family below h*, the decagon family between h* and h_sat and the aligned state above, to 5 * 10^-9; no state found has M
+  in the window; h* = 2.93806899746 as the zero of F_3 - E_u, the jump from 4.714614902 to 5.107838151; and at the ten fields from 2.2 on, every
+  descent that reaches the least energy has the z components of the state of the family (largest difference 3.4 * 10^-4). At smaller fields the
+  descents do not separate the axes, whose energies differ by a quantity of the size h^6, so part (ii) of Theorem L is not tested there.
+
+**The authors' programs, run at the commit read** (Apple M1 Pro, Python 3.13.18, Apple clang 21.0.0). verify.py exit 0 (8 s) with its five CLAIM lines;
+verify_branch.py exit 0 (5 s); check2 exit 0, ACCEPTED (3 s); check_branch exit 0, ACCEPTED, 77 matrices (13 s); check_lemmas.py exit 0, 217
+statements, 165,608 cases, 0 failures (31 s); controls 1 good and 17 bad, 1 good and 21 bad, through `uv run conjecture-lab check`, exit 0;
+`uv run pytest problems/icosahedron_spin_jump`: 46 passed, 1 skipped (155 s). The skipped test is the sample of the interval computation, which
+asks for an x86 processor.
+
+**The interval computation, on another platform.** `single_jump/run.py` does not run on this machine as it is, for two reasons that have nothing to do
+with the mathematics: the flag -mavx does not exist for an arm64 target, and on a file system that ignores case the program `t` and the folder `T` of
+the work folder are the same name. I ran it unchanged through a compiler wrapper that drops -mavx, with the work folder on a case-sensitive volume:
+`--sample` exit 0 (T/0, P/0 and X/20 are the recorded files); the full run with 6 jobs ends with VERIFIED after 193 s, the interval operations pass
+their 2,000,000 random tests, all 63 + 57 + 47 slabs finish, glue.py and the second check of all boxes pass, and 169 of 169 files are identical to the
+recorded run, the X records included. `controls.py`: 12 of 12 changed inputs fail as they must. So the records do not depend on g++ or on x86.
+This is a second run of the same code, not a check of the code.
+
+**Not checked.** The code of core.hpp, x.cpp, t.cpp, p.cpp, corollary.cpp and glue.py line by line; check_tp.py (needs python-flint, not installed);
+the certificate of part 2 with separate code; verify.py, verify_branch.py and the two C++ checkers line by line; search.py and `builder/`; every source
+(Schroeder, Schmidt, Schnack and Luban 2005 and the others in STATEMENT.md) and the literature search; the cited textbook facts of section 8.
+
+**For the authors.** (1) run.py and the test in test_problem.py could drop -mavx where the target is not x86 and name the three programs so that they
+do not collide with the folders T, P, X. (2) Nothing else.
+
+### Earlier readings by the author's side
+
+PROOF.md: one reading by a second agent of the same model on 2026-12-24, both parts, with separate check code: no error found. Before 2026-12-25 no person and no
+other model had read it; the four checkers still need a reading by a person or another model.
 
 PROOF_LOWFIELD.md and `single_jump/`: one reading by a second agent of the same model on 2026-12-25, with separate check code: every step was derived again; no wrong step; verdict "holds after repairs". All repairs are in:
 a sentence on T columns that only touch a P patch, with the test in glue.py extended to them; a sentence on why the coefficients a_k vanish on the whole patch; one line of corollary.cpp that used a rounded product as if it were
 exact (the repair changed the last printed digit of the size of the jump); a test for floating-point exceptions at the end of each program; two comments. None changed a record or a number in the text. Its own checks included a
 direct evaluation of the bound at 15,120 points of 2520 boxes, 174 of the tightest boxes in 200-bit balls, true zeros of 18 patches, and 3 million random interval operations against exact integers.
-No person and no other model has read this part either. It is the part that most needs it: the computation (X above all), Lemma L9 and Lemma L7.
+Before 2026-12-25 no person and no other model had read this part either. It is the part that most needs it: the computation (X above all), Lemma L9 and Lemma L7. The review above reworked Lemmas L7 and L9 and ran the computation again, but did not read its code.
 
 ## Dead ends
 

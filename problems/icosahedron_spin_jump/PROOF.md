@@ -1,7 +1,7 @@
 # Proof: the magnetization jump of the classical Heisenberg icosahedron
 
-Written 2026-12-24. Read once by a second agent of the same model (2026-12-24, no error found); not yet
-read by a person or another model. What a script checks and what only this text shows is said at each step. Part 1 proves that the magnetization jumps at one field h*. Part 2 finds all ground
+Written 2026-12-24. Read once by a second agent of the same model (2026-12-24, no error found), and by account D on another model on 2026-12-25
+(no error found; RESULT.md, Review, says what that review covers); not yet read by a person. What a script checks and what only this text shows is said at each step. Part 1 proves that the magnetization jumps at one field h*. Part 2 finds all ground
 states above h*, and with them the exact upper end of the jump as a function of h*. Part 3, the ground states below h* and the proof that there is no other
 jump, is in PROOF_LOWFIELD.md; it uses parts 1 and 2, and they do not use it.
 

@@ -148,8 +148,8 @@ yet. The question on the problem board is the statement (h) with weaker bounds f
   a lower bound for the energy over all states that is sharp enough to exclude the values of M in between.
 - **What would count:** full: that E is not differentiable at exactly one h > 0, with the location. Partial: that a jump
   exists, with a certified interval for the field and a lower bound for its size. The second was recorded first, then all ground states above the jump. The
-  full statement was reached on 2026-12-25 with the ground states below the jump (g), as a written proof with an interval computation, which no person
-  and no other model has checked.
+  full statement was reached on 2026-12-25 with the ground states below the jump (g), as a written proof with an interval computation. Account D read the proof on another model on 2026-12-25 and ran the
+  computation again, without reading its code (RESULT.md, Review); no person has checked it.
 - **First attack:** one sum-of-squares certificate at one field close to h* excludes a window of M at all fields at once
   (PROOF.md, Lemma 3), so finitely many exact identities are enough.
 
