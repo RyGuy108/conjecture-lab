@@ -120,6 +120,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | fractran_bbf24 | partial | free | | |
+| gated_transversals_cubic | partial | B | fm/b-gated_transversals_cubic | 2026-12-24 |
 | generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | free | | |
 | girth_five_chromatic | partial | free | | |

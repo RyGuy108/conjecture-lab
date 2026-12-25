@@ -167,6 +167,12 @@ claim = "No holdout decided. For [14/15, 1/66, 9/2, 121/3, 5/7, 10/11] (the bbch
 verify = ["verify.py"]
 non_cnf_hash_keys = ["holdout_list_sha256"]
 
+[problems.gated_transversals_cubic]
+title = "Smallest claw-free subcubic graphs with no (1,1,3,3,4)-packing colouring"
+status = "partial"
+claim = "By an unreviewed written proof (PROOF.md) with a finite check: every connected claw-free subcubic graph (maximum degree at most 3) on at most 36 vertices with no (1,1,3,3,4)-packing colouring is T(K_4) (12 vertices) or one of four graphs on 36 vertices, three of them cubic. So the least order of such a graph other than T(K_4), asked for in Romaniello, arXiv:2610.33803v1, Section 6, is 36; the upper bound 36, by T(R_3), is that paper's. verify.py (CI) recomputes the finite parts: the tables for shortening strings of path vertices, triangles and diamonds, the completeness of the list of 3075 connected cubic multigraphs on 2 to 12 vertices, 38467 forest colourings, and by exhaustive search that T(K_4) and the four graphs have no colouring. By hand only: that shortening a string keeps a graph without a colouring, and the reduction to those cases. Off CI, a separate program that uses only the splitting into triangles, diamonds and path vertices found no other graph up to 32 vertices. Not found elsewhere in the places listed; OEIS, House of Graphs, Zenodo, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+
 [problems.generalized_schur_four_colour]
 title = "Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)"
 status = "partial"
