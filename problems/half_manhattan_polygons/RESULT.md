@@ -32,7 +32,7 @@ Program C ran twice at N = 38, modulo 2^64 and modulo 2^62 - 57 (2026-12-24 and 
 the product of the two moduli, so the two residues give a(37) and a(38) exactly (`search.load_c`, a test). They equal program A's 128-bit counts. A
 prediction from a(2..36) by differential approximants, made before the comparison, had given both to within 1e8 and 3e9.
 
-Numerical only (39 terms, differential approximants, data/program_c_N38/notes.md): growth constant 2.097433(3) per 2 steps, exponent -2.5000(3), that is, the
+Numerical only (39 terms, differential approximants, data/program_c_N38/notes.md): growth constant 2.097433(3) per step (so a(n) grows like 4.39923^n), exponent -2.5000(3), that is, the
 usual exponent of two-dimensional polygons. The quoted errors are judged from the spread and are not bounds. Not submitted to OEIS (that needs Ryan's yes).
 
 ## How it was checked
