@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**Rook graphs.** For 2 ≤ m ≤ n, R(K_m □ K_n) = m if m = n, and m + 1 if m < n (PROOF.md, Theorem 1). This is a written proof for all m, n. It was read line by line by one other agent of the same model family, no error found in it; not read by a person or another model.
+**Rook graphs.** For 2 ≤ m ≤ n, R(K_m □ K_n) = m if m = n, and m + 1 if m < n (PROOF.md, Theorem 1). This is a written proof for all m, n. It was read line by line by one other agent of the same model family, no error found in it, and reviewed by account D on another model on 2026-12-25 with no error found (Review below); not read by a person.
 
 - In short: in a representing word all rows are read in one cyclic order of the columns and all columns in one cyclic order of the rows. "Next in the row" and "next in the column" are commuting maps on positions, so the positions form a strip of the
   lattice Z². Two squares in different rows and columns do not alternate only if the word has a certain corner in the class of a square, one for each of the mn squares, and the corners form a chain. A chain through mn classes is too long for a
@@ -53,7 +53,76 @@ Machine: 4-core cloud VM shared with other jobs, 2026-12-24; times are CPU times
 
 ## Review
 
-No review by a person or another model yet. The proof of Theorem 1 was found in one session and read line by line in another, both by account B on the same model. A third agent of the same model family read it line by line
+### Review by account D, 2026-12-25 (PROOF.md, every section; both programs of Section 6)
+
+Model: `claude-fable-5-2`, for all of it (no helper). Author: account B (Claude Opus), so this is a review by a different model
+for correctness. It is not a novelty review: no source was opened, no prior-art search was repeated, and nothing here is called new.
+
+Commit read: 4feec1858002a36269b311a6644786d04eab68d5 (the folder was last changed in 444d8f5dcc761794da5849c4facb7a872c46d586).
+`reviewed_commit`: REVIEWED_COMMIT, which adds check_lemmas.py, its test and the wording of this review and changes no step of the
+proof. No receipt: the status stays `partial`.
+
+| Part | Verdict |
+|---|---|
+| Theorem 1, lower bound (Lemmas 0 to 6, (1), (2), Proposition 7) | holds; every step reworked by hand, and tested from the definitions |
+| Theorem 1, upper bound (Proposition 8, the two walks) | holds; reworked by hand, and tested |
+| Corollary 9 (bishop graphs) and the remark on the induced subgraph | holds; the printed proof that the remark is about was not opened |
+| Proposition 10 (knight graphs), from the two unsatisfiable formulas | holds; both formulas rebuilt and refuted again, proofs accepted by my own checker |
+| Corollary 11 | holds, given the cited fact that Knight_{4,4} has no 2-uniform word (source not opened) |
+| Lemma 12 (gen_cnf.py) and Lemma 13 (the search in verify.py) | hold; proofs read against the code line by line, and tested |
+| The remark on Q_4 in the 7 x 7 board | the 16 squares induce Q_4; the cited theorem and the networkx statement on boards without Q_4 were not checked |
+
+**By hand.** Lemma 0; (1); Lemma 1 (the sum of the two brackets is the top of a set of three consecutive values of N_x - N_y, taken
+in two ways); Lemma 2 (both cases of the bracket identity); Lemma 3; Lemma 4 (a) to (c); Lemma 5 (the gap without y); Lemma 6;
+Proposition 7 (that the corners of one period meet all classes, the moves by multiples of tau, l = 0 and l = k excluded); the lower
+bound from it (k >= m, and k = m forces n = m; no monotonicity in k is needed there, since every k-uniform word is covered);
+Proposition 8 (the counts of the blocks, the pointers, the two classes (r, c) and (r + 1, c + 1) that give two values of N_x - N_y
+which differ by 2); both walks; Corollary 9 (both embeddings and the count of sums and differences); the step from "no 3-uniform
+word" to R >= 4 by the word pi v; Lemma 12 in both directions (a tournament with a cycle has one of length 3; the case of two equal
+letters); Lemma 13 (the branch that agrees with a word is never closed, so the search cannot end; the tree only chooses the splits).
+No error found.
+
+Two remarks on wording, neither an error. In the proof of Proposition 8, "takes two values that differ by 2" is what is used: a
+function that moves by steps of 1 then has at least three values (Lemma 0). In Lemma 12 the word "tournament" needs the comparisons
+x_i < x_j for i < j, which the proof adds.
+
+**By program, from the definitions** (`check_lemmas.py` in this folder, written for this review; `uv run python
+problems/representation_number_chessboards/check_lemmas.py`: 54 statements, 1,018,739 cases, 0 failures, 23 s; `--self-test`: 17
+statements replaced by wrong ones, 0 not noticed, 12 s). Its representing words come from a search over all words that uses only
+the definition, so they are words of every kind: all 4, 36 and 360 that begin with the square 0 for Rook_{2,2} (k = 2, 3) and
+Rook_{2,3} (k = 3), 250 of the 2,124 for Rook_{2,4} (k = 3), and shifted and exchanged words of Section 3 for the boards 3 x 3,
+3 x 4, 4 x 4, 2 x 5 and 3 x 5. Recomputed on them: Lemma 0, (1), Lemmas 1 to 6, (2), and the whole chain of Proposition 7 with its
+l. Recomputed apart from them: the same search finds no k-uniform word below the value of Theorem 1 for Rook_{2,2}, Rook_{2,3},
+Rook_{2,4} and for Rook_{3,3} with k <= 2; Proposition 8 with its pointers on all walks of nine types (m, n, l, h); the two walks
+for 2 <= m <= 6, m <= n <= 7 and the printed example; the remark after Theorem 1; Corollary 9 for 4 <= m <= n <= 7; its remark by
+a search for an induced copy on five boards; the list of five boards of Proposition 10; the word pi v on 2,524 words; the recorded
+knight words and their restrictions; the 16 squares of Q_4; Lemma 12 on 42 formulas of gen_cnf.py (21 satisfiable), where
+satisfiability agrees with the search and each model gives a representing word that begins with the given square; Lemma 13 on the
+entries for Rook_{2,2} and Rook_{2,3} and on boards that have a word. Only read, not reached by a program: all of the above for
+general m and n; Proposition 10's two formulas are too large for the search.
+
+**The two knight formulas again** (off CI, 2026-12-25, Apple M1 Pro, CaDiCaL 3.1.1 from Homebrew). `gen_cnf.py 5 6 3 14 0 5 24 29`:
+2,979 variables, 145,407 clauses, SHA-256 a6dfc637...7be333 as pinned; UNSATISFIABLE after 19 s; text LRAT proof of 100,128,420
+bytes accepted by my own checker (257,823 additions, 101,953 deletion lines). `gen_cnf.py 4 8 3 12`: 4,528 variables, 275,327 clauses,
+SHA-256 a49f687b...9a52b2 as pinned; UNSATISFIABLE after 79 s; proof of 261,488,053 bytes accepted (577,149 additions, 185,559
+deletion lines). My checker is a plain C program written for these reviews; it is not a verified checker like cake_lpr, which is
+not installed here. The proofs differ in size and hash from the ones named in knight.json (I did not find out why), so the
+`lrat_sha256` values there name files that only the author's side has.
+
+**Repository checks at the reviewed commit.** verify.py exit 0 (1 s), verify_knight.py exit 0; eleven near misses of my own all
+rejected (a 3 x 3 word with two neighbours exchanged; the 3 x 4 tree without its last split; that entry with k = 4; a bound raised
+by one; k as a float; the 2 x 3 tree on the 2 x 2 board; the 5 x 6 board with one corner kept; k = 2 for 4 x 8; bounds for the
+5 x 5 and 4 x 7 boards; another first letter beside the old hash). `uv run pytest -q problems/representation_number_chessboards`:
+40 passed in 36 s. `uv run conjecture-lab check`: exit 0.
+
+**Not checked.** Every source (Kitaev and Pyatkin; Broere and Zantema; Pyatkin and Safarova; the three GitHub repositories named in
+the claim) and every statement about what was known or public before; the literature search; that Knight_{4,4} has no 2-uniform
+word; the statement that no board 5 x n (n <= 12), 4 x 8, 6 x 6, 6 x 7 or 6 x 8 contains Q_4; search.py and tree.cpp; the scouting
+runs. The value of this review for novelty is none.
+
+### Earlier reading by the author's side
+
+Before 2026-12-25 there was no review by a person or another model. The proof of Theorem 1 was found in one session and read line by line in another, both by account B on the same model. A third agent of the same model family read it line by line
 (2026-12-24) and found no error in the proof of Theorem 1 or in the knight bound; it found a wrong remark on bishop graphs, a missing attribution and the 4 × 8 board, all of which are now worked in. Section 4 in its present form and Corollary 11 were written after that. That is not a review by a person or another model.
 
 ## Dead ends
