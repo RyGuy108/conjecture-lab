@@ -50,7 +50,7 @@ No Lean challenge.
     K_4^-: 12, [14, 17], [15, 16], [13, 14] with, in Section 4.3: "The lower bounds shown here
     are the known exact Ramsey numbers, proven in [8] and [48]" ([48] is Overman et al., [8] is
     Balko, Cibulka, Král, Kynčl 2015, not opened here); the upper ends are their flag-algebra
-    bounds. So they treat 12, 14, 15, 13 as known. (Corrected 2026-12-23 in review: this entry
+    bounds. So they treat 12, 14, 15, 13 as known. (Corrected 2026-12-23 in the draft review of that day: this entry
     used to say they treat three classes as open.)
   - Bašić, Damnjanović, Stevanović, Stošić, arXiv:2604.16188 (Apr 2026) and Kucheriya, Petr,
     Yan, arXiv:2611.08375 (Nov 2026): SAT and proofs for paths, cycles, stars, cliques,
@@ -84,7 +84,7 @@ citing Overman et al. (nothing beyond the sources above). Repository contents ou
 repo were not opened. No source gives certified values, and none gives a value that differs
 from the ones here (after the 2026-12-23 correction above, none at all).
 
-Added in review, 2026-12-23: OpenAlex lists of works citing Overman et al. (2) and Brosch et al.
+Added in the draft review of 2026-12-23: OpenAlex lists of works citing Overman et al. (2) and Brosch et al.
 (4), and one alphaXiv search ("ordered Ramsey number, K_4 minus an edge, diamond, SAT"): nothing
 on ordered K_4^-.
 
@@ -98,9 +98,14 @@ on ordered K_4^-.
   refutations (verify_unsat.py plus two independent LRAT checkers); partial: any single cell.
 - **First attack:** direct CNF (one variable per edge, two clauses per 4-subset, colour-swap
   unit) with CaDiCaL; cube-and-conquer on a few edges if a case is slow.
-- **Correction (2026-12-23, review):** "left open" and "inconsistent prior record" above were
+- **Correction (2026-12-23, draft review):** "left open" and "inconsistent prior record" above were
   this record's own misreadings. Overman et al. printed the values and Brosch et al. cite them as
   known; the target is a certification of known values.
+- **Correction (2026-12-25, review):** the two LRAT checkers named above are this repo's own
+  (lrat_check.c and check_lrat.py, written by one account), and check_lrat.py ran on 99 of the 393
+  proofs; the established checkers (drat-trim, lrat-check, cake_lpr) were run in the second pass
+  (RESULT.md). The intervals under "Best known and the gap" are a known value and a flag-algebra
+  upper bound, not a gap in what was known.
 
 ## Plan
 
@@ -109,4 +114,5 @@ writes result.json and the cube CNFs. verify.py re-checks each colouring over al
 with separate code. verify_unsat.py rebuilds every refuted CNF with its own code and checks its
 SHA-256 against unsat.json; the LRAT proofs are made by the CaDiCaL binary and checked outside
 CI by lrat_check.c, and some of them also by check_lrat.py (both copied from
-problems/ordered_ramsey_five_vertex; RESULT.md says which).
+problems/ordered_ramsey_five_vertex; RESULT.md says which). Since 2026-12-23 the 69 diagonal CNFs
+also have stored proofs from a second run, checked in CI by cake_lpr (proofs/manifest.json).

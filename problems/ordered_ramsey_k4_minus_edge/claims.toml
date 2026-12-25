@@ -1,7 +1,9 @@
 # What this problem establishes; format in README.md. Nothing is new: every value is printed in
-# Overman et al., Table 1. Claimed: the 4 diagonal and 9 off-diagonal values up to reflection. NOT
-# claimed, though recorded and certified: the mirror cases (D34,D34), (D24,D24), (D34,D24),
-# (D34,D14), (D34,D23), (D34,D13), (D24,D14), (D24,D23). The upper bounds are off-ci because
+# Overman et al., Table 1. Listed below: the 4 diagonal and 9 off-diagonal values up to reflection. Not
+# listed below, though the status claim covers them: the mirror cases. (D34,D34) and (D24,D24) have
+# their own colourings and CNFs in the records. (D34,D24), (D34,D14), (D34,D23), (D34,D13), (D24,D14),
+# (D24,D23) have their own colourings; their upper bounds follow from the listed pair by reversing the
+# vertex order and have no CNF of their own. The upper bounds are off-ci because
 # `sat_proofs` is off-ci; verify_unsat.py rebuilds the CNFs and checks no proof.
 
 [[claim]]

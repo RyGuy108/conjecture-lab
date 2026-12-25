@@ -38,3 +38,10 @@ last quarter for checking results and writing the outcome and next question belo
 
 Certify the full off-diagonal table of Overman et al. (21 pairs); the screen already shows
 at least two printed off-diagonal values that disagree with CaDiCaL.
+
+## Correction (added 2026-12-25 by the reviewer; the text above is left as it was written)
+
+Three statements above are wrong and were withdrawn in RESULT.md on 2026-12-23: the K_4^- cells of
+arXiv:2511.04364 Table 6 were not open (its Section 4.3 calls the values known); the table of Overman
+et al. is not inconsistent and prints 15, not 14, for (D13, D14); no printed value disagrees with
+CaDiCaL. All 21 entries of their table equal the values in this record.
