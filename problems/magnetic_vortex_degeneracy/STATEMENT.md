@@ -80,7 +80,7 @@ Not claimed: that lambda* is unique or its value; the exact index or kernel for 
   For the non-magnetic vortex, notes on a public problem page (Physics Commons, PC-90156) give index/n^2 -> 0.7577... for large n (unrefereed; only part of the page was read).
   So the constant 1/2 of Theorem 2 is not expected to be sharp.
 - **Verdict:** both questions were posed as open on 2026-12-04, and no answer was found in the places listed. The record is incomplete (see "Not opened"), so the novelty level is `none`.
-  This problem adds a written proof, read once by a second agent of the same model, by no person and no other model, and an exact check of the numbers in it.
+  This problem adds a written proof, read once by a second agent of the same model and reviewed by account D on another model on 2026-12-25 with no error found (a review of correctness, not of novelty), by no person, and an exact check of the numbers in it.
 
 ## Target screen
 
