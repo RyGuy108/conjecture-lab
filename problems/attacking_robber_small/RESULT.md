@@ -20,7 +20,7 @@ Rules and definitions are in STATEMENT.md; proofs in PROOF.md. All graphs are co
 5. **Order 13, checked off-CI only.** Exactly 26 connected graphs of order 13 have cc ≥ 4; all have cc = 4 and maximum degree 4. Exactly one of them has c = 2, the graph of item 2;
    the others have c = 3. The list is in `order13.json`.
 
-What is not established: any review of the hand proofs by a person or another model; n_gap(3), n_cc(5) (between 14 and 19, PROOF.md, Section 6); a hand proof for order 12.
+What is not established: any review of the hand proofs by a person (another model reviewed them, see Review); n_gap(3), n_cc(5) (between 14 and 19, PROOF.md, Section 6); a hand proof for order 12.
 
 **On the upper bounds.** Once the two graphs are known, cc ≥ 4 follows in one step from Lemma 3.1 of arXiv:2612.35905 (no 4-cycle, minimum degree 3, no vertex of degree 3 in a triangle, domination number 4). The
 content is the lower bounds and the uniqueness.
@@ -38,6 +38,7 @@ Python 3.13, g++ and nauty as given below; times are CPU time on a shared 4-core
 | Items 1 and 2: generation of all connected graphs with n ≤ 12 not settled by the guard lemma, exact game on each | `uv run python problems/attacking_robber_small/verify.py` | 11 s | CI |
 | Controls: 1 good (relabelled graphs), 21 bad | `uv run conjecture-lab check` | | CI |
 | Solver on known values, guard lemma against the exact game (every set D of the lemma, as a starting position, on random graphs), generator against a random walk through cubic graphs, the 19-vertex graph, parts of the order 13 list | `uv run pytest problems/attacking_robber_small` | 25 s | CI |
+| PROOF.md on small cases from the definitions, with a second solver and a generator of another design (reviewer's, 2026-12-25); 9 wrong statements that must be noticed | `python3 problems/attacking_robber_small/check_lemmas.py`, `--self-test` | 33 s, 49 s | CI (through pytest) |
 | Orders 7 to 12 in C++ with nauty | `uv run python problems/attacking_robber_small/search.py` | 1 s | off-CI |
 | Order 13 in C++ | `uv run python problems/attacking_robber_small/search.py 13` | 40 s | off-CI |
 | Order 13 in Python with verify.py's routines | `uv run python problems/attacking_robber_small/recount.py 13 DIR` | about 35 min | off-CI |
@@ -57,7 +58,60 @@ Python 3.13, g++ and nauty as given below; times are CPU time on a shared 4-core
 
 ## Review
 
-No review by a person or another model yet.
+### Review by account D, 2026-12-25 (a review of correctness, not of novelty)
+
+Reviewer: account D on `claude-fable-5-2`; the author is account B on a Claude Opus model, so this is another model, and no
+person has read the proofs. Commit reviewed: b4920cee8b69d0abed6080b372f52b76ae61e4a3.
+
+**Verdict: no error found. n_cc(4) = 12 with the single graph `K?ABEagE`gH_`, and n_gap(2) = 13, hold on every check made.**
+Nothing here judges whether the result is known elsewhere; novelty.toml says which places were not searched.
+
+What was done.
+
+- PROOF.md was read line by line and every step reworked by hand: Lemmas 1 to 6, Theorems A to C, Corollary D, the
+  completeness of the generation (Section 4) and Section 6. No false step. Three remarks, none a gap: (R2) is used in the form
+  "a robber who attacks one of two cops on a vertex is caught"; Step 4 of the generation needs the marks fixed before the step,
+  as the text has it; and the statement of Section 4 is empty for fewer than three vertices.
+- The source, arXiv:2612.35905, was opened: the rules (p. 2), Observation 1.1, Lemma 3.1, the graph on 14 vertices
+  (Construction 3.2, Proposition 3.3) and Question 7.2 with the sentence after it are as STATEMENT.md quotes them.
+- A lemma check was added, `check_lemmas.py` (58 statements, 36,976 cases, 0 failures, 33 s), and `lemma_check` now names it.
+  It uses no code of this folder. It has its own solver of the game, written from the rules, which agrees with a second,
+  slower solution by plain backward counting on all connected graphs with at most 5 vertices, and (a one-off comparison, not
+  in the repo) with verify.py's solver on 1,096 graphs in both games. With it:
+  - Lemma 2 is tested more sharply than its conclusion: for every set D that satisfies its hypothesis, on 80 sparse random
+    graphs with 7 to 11 vertices, the cops standing on D win against every placement of the robber, and for a seventh of
+    these sets also when the cops that the proof leaves in place may move only to catch. The same for Lemma 4 with
+    D = {v, x, y}. The structure the proof of kind (a) derives (a path, at most two edges out, |B| <= 2, B guarded) is
+    checked on every component met.
+  - Lemma 5: all graphs H on at most 7 vertices were run through the hypothesis of Lemma 4; the graphs left over are none for
+    at most 5 vertices, 3K2 for 6, and exactly the five graphs of the lemma for 7. Lemma 6, the "settles" claims and
+    Theorem A's construction (four copies) are checked on small cases; cc <= 3 holds for all 996 connected graphs with at most 7
+    vertices, and c <= cc <= min(gamma, 2c) for all with at most 6.
+  - **The generation, by a program of another design** (no marks; H = G - N[v] runs through all graphs up to isomorphism,
+    a branch is dropped only when Lemma 4 already holds for sets that no later edge changes, and every finished graph is
+    tested against Lemma 2 as stated): for orders 4 to 11 no graph is left, for order 12 six graphs are left, two cubic and
+    four of maximum degree 4, and three cops lose on exactly one of them, `K?ABEagE`gH_` (19 s). Its solver gives cc = 4,
+    c = 3 for that graph and c = 2, cc = 4 for `L?ABEagE`gH``c`.
+  - Theorem C by hand and by program: the pairs at distance at least 3 in G_12 form a 4-cycle and an 8-cycle, so no three
+    vertices dominate; the other cubic graph of girth 5 has domination number 3; the 19-vertex graph of Section 6 is
+    4-regular of girth 5 with domination number 5.
+  - Self-test: nine wrong versions (Lemma 2 without "low", kind (b) with D in place of D - d, Lemma 4 with the union,
+    Theorem A with n/4, a list of Lemma 5 without C7, and four more) are all noticed.
+- The folder's checks, run again: `verify.py` exit 0 (11 s); controls 1 good and 21 bad, as they must; pytest 9 passed with the
+  new test. Near misses of our own for `verify.py`: ten false or malformed records (the other cubic graph of girth 5, order
+  11, a gap graph with c = 3, k = 5, a float, a graph given twice, no graph, a missing part, two more) all rejected, and one
+  relabelling of G_12 accepted, as it must be.
+- Order 13. All 26 graphs of `order13.json` were solved with the reviewer's solver: pairwise not isomorphic, three cops lose
+  and four win on each, the recorded c is right (so exactly one has c = 2), and Lemma 2 applies to no three vertices of
+  any of them (8 s). That there are no others was not confirmed: the reviewer's generator for order 13
+  (`check_lemmas.py --order 13`) had not finished when this was written. So "exactly 26" still rests on the author's two
+  programs of one design and on the third program of the earlier reader, which is not in the repository.
+
+Not checked: Reed's paper (not opened; the theorem is used as cited, and Theorem A depends on it); arXiv:1308.2843 and
+arXiv:2408.02225; the literature search and novelty.toml; `search.cpp`, `search.py` and `recount.py` (not read, not run);
+`verify.py` was run but not read line by line, its result being reproduced by the other program.
+
+### Before this review
 
 On 2026-12-24 a second agent of the same model family, which had not written any of this, read the rules in the source and PROOF.md line by line. This is not a review by another model. Its findings:
 

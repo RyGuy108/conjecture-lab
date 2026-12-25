@@ -56,13 +56,12 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 
 CADICAL = os.environ.get("CADICAL", "/opt/homebrew/bin/cadical")
-SCRATCH = os.environ.get(
-    "K4E_SCRATCH", "/private/tmp/claude-501/s/680183856194/scratchpad/ordered"
-)
+SCRATCH = os.environ.get("K4E_SCRATCH", os.path.join(tempfile.gettempdir(), "k4e_fable_check"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROBLEM = os.path.join(HERE, "..", "..", "problems", "ordered_ramsey_k4_minus_edge")
 TIMEOUT_S = int(os.environ.get("K4E_TIMEOUT", "1800"))  # seconds per solver run

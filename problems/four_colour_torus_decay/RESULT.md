@@ -5,7 +5,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 ## Outcome
 
 Two written proofs with exact finite inputs: proper 4-colourings (PROOF.md, `verify.py`), and the antiferromagnetic Potts model
-(PROOF_POTTS.md, `verify_potts.py`), which is described in its own section below. No person has read either proof.
+(PROOF_POTTS.md, `verify_potts.py`), which is described in its own section below. No person has read either proof; account D reviewed both on another model (Review).
 
 **Proper 4-colourings.**
 
@@ -163,6 +163,62 @@ square tori of any side (Section 6), the two shorter ranges have their own parag
 seed inequalities for real w certified a second time, by tangents and chords in log w; spectra, the double edges at W = 2, the reflection bound with half weights and the boundary bound tested numerically.
 
 ## Review
+
+### Review by account D, 2026-12-25 (both proofs; a review of correctness, not of novelty)
+
+Reviewer: account D on `claude-fable-5-2`; the authors' account runs on a Claude Opus model, so this is another model, and no
+person has read either proof. Commit reviewed: e989f5a9cebc806641cef0c2512e8e2139612367. The reviewer's program is
+`docs/review-d/four_colour_torus_decay_fable_check.py`; it was written from PROOF.md and PROOF_POTTS.md before the folder's programs
+were read, and uses no code of this folder.
+
+**Verdict: no error found in PROOF.md or PROOF_POTTS.md.** Every step of both files was worked through by hand, and every number
+that a step uses was computed again. One slip was corrected in this commit: Lemma 4 of PROOF.md said "if f(q_N) <= 1", and the
+proof needs f(q_N) < 1 (Lemma 2 is applied with u = 1 - (1 - f(q_N))(1 - q_N)^2, which must be below 1); PROOF_POTTS.md already
+had "< 1", and the lemma is only used with f(q_N) below 1/50. Nothing else in a proof was changed.
+
+Recomputed by the reviewer (2,246 statements, 0 failures):
+
+- `exact` (1,442 statements, 212 s, exact integers and fractions). The transfer-matrix formulas (0.1) and (1.1) against a count of all
+  colourings of small tori and cylinders at integer weights, with the double edge for C_2, and Z(n,m) = Z(m,n). The integers of
+  PROOF.md, Section 1: Z(W,8) and Z(W,16) for W = 2, ..., 8, N_5 and N_7, with full 0/1 matrices and no use of symmetry (so not by
+  Lemma 1), modulo 13 primes and the Chinese remainder theorem; all equal the printed integers. The seed q_8, p_8; the table of
+  Section 2 from Lemma 4; the five cases of the proof of Theorem A with the printed ratios; Lemma 7; the constants of Lemma 8,
+  Lemma 9 and Theorems B and C (1700, 2400, 4100, 215000 and the others). For PROOF_POTTS.md: the three tables from the seeds of
+  Lemma 5, the level K, the inequalities of Lemmas 6, 7 and 8 at every level, the two shorter ranges, and the constants of Lemmas 9
+  and 10 and Theorems B and C.
+- `spectra` (223 statements, floating point). Eigenvalues of T_W for W = 2, ..., 8 for proper 4-colourings, and for the Potts weights
+  at several w for q = 4 (W <= 6), q = 5 (W <= 5) and q = 3 (W <= 8): the largest eigenvalue is simple and the ratios are below the
+  bounds of Theorem A (largest ratios found: 0.604 against 0.94 for proper 4-colourings at W = 8, 0.39 against 0.74 for q = 5,
+  0.645 against 0.97 for q = 3), and Lemma 8 holds for the k tried.
+- `potts` (241 statements, floating point). Lemma 5 of PROOF_POTTS.md at 7 or 8 values of w for each q, the ends of the ranges
+  included: q_(N_0), p_(N_0) and the inequality for the widths below N_0, from traces computed from the definition; at q = 4, w = 0
+  these equal the exact counts.
+- `records` (340 statements, floating point). Every polynomial in the five Potts records at five values of w against the same
+  traces, to nine digits.
+
+Read and found sound, in `verify_potts.py`: `value`, `on_interval` (the cells that turn finitely many evaluations into an inequality
+for all w) and `check` (which inequality is asked of which polynomials, the degrees, and that coefficients are >= 0).
+
+Checked by reading only, since no program can check them: the proofs of Lemmas 1 to 9 of PROOF.md and 1 to 10 of PROOF_POTTS.md,
+Theorems B, C and D of both files, Sections 5.1 to 5.6 of PROOF.md, and Corollary E. The points the authors named (PROOF_POTTS.md
+5.3 and Lemma 7(b); PROOF.md 5.3, 5.4, Lemma 8, Case 2 of Theorem B) were read with most care; no gap was found.
+
+The folder's own checks, run again: `verify.py` exit 0; `verify_potts.py` exit 0 on its three default records and on
+`potts_q4.json.gz` and `potts_q3.json.gz`; `check_lemmas.py` 143 statements, 34,805 cases, 0 failures, and `--controls` 80 changed
+formulas, all noticed; pytest 64 passed.
+
+Not checked:
+
+- No source was opened: arXiv:2611.07400, arXiv:2611.11049, arXiv:2610.34330, arXiv:cond-mat/0004231, arXiv:math-ph/0507067 and
+  the others named in the proofs. So the credits, and the
+  statement that the doubling criterion is theirs, are the authors'. The literature search was not repeated.
+- The coefficients of the Potts polynomials were not computed again as polynomials, only tested at five points each. For q = 4 below
+  w = 3/32 and q = 3 below w = 19/64 the largest polynomials therefore rest on the authors' two programs, on the three values that CI
+  recomputes, and on that test. `verify_potts.py --full` (hours) was not run.
+- Not read: `verify.py` (every number it checks was computed again independently), the routines of `verify_potts.py` that recompute
+  coefficients, `crosscheck.c`, `crosscheck_potts.c` and the search programs.
+
+### Before this review
 
 No review by a person or another model yet; the readings by agents of the same model are recorded below. A reader should look first at PROOF_POTTS.md 5.3 (half weights) and Lemma 7(b), and at PROOF.md 5.3 (cells that share lines, and the two changes of reading
 direction), 5.4 (uniformity in the boundary condition), Lemma 8, and Case 2 of Theorem B.
