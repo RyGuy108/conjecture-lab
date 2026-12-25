@@ -93,7 +93,8 @@ lattice (rule off) V=0 is used and a new component may start in any row. QED
  N=38 mod 2^64, K=64, in several resumed pieces with v3, v4, v5 (runs/N38_mod_2pow64*). Pieces stopped several times on their own memory limit
   ("memory limit" lines in the log) and were restarted from part files; no result of a stopped part is used. Slow heavy parts were due to linear-probing clusters
   (records written in slot order of one table, read into a smaller one with the same hash); fixed in v5 by a salt per table. Speed problem only.
-  a(2..36) of both runs agree. a(37) < 2^64 and a(38) = residue + 3*2^64: decided by the independent prediction of predict.py
+  a(2..36) of both runs agree. N=38 mod p=2^62-57 (24 and 25 Dec, 3 workers, resumed three times after a stopped machine and its memory limit; the log
+  holds all pieces). The two residues fix a(37) and a(38) = residue + 3*2^64, since a(n) <= 3^(2n-1) < 2^64 p. Before that run: prediction of predict.py
   (approximants from a(2..36) only): a(37) 1.619645128892945e19 +- 1.7e8, a(38) 6.667777378334726e19 +- 3.1e9; exact minus predicted: -9.0e7, -2.4e9.
  Table: a336742_n2_38.txt. Source of all runs: rowtm2.cpp (= v5; v3, v4 differ only in memory handling / hash salt).
 

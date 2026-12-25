@@ -108,9 +108,19 @@ def load_dir(d: Path, prefix: str) -> dict[tuple[int, int], dict[int, int]]:
     return outs
 
 
+MODULI = {"N38_mod_2pow64.txt": 2**64, "N38_mod_4611686018427387847.txt": 2**62 - 57}
+
+
 def load_c() -> dict[int, int]:
-    """Program C's counts. Its run at N = 38 worked modulo 2^64; the table adds 3 * 2^64 to a(38) (see RESULT.md)."""
-    return {int(n): int(v) for n, v in (line.split() for line in (C_RUN / "a336742_n2_38.txt").read_text().splitlines() if line)}
+    """Program C's counts, from its two runs at N = 38 alone. The moduli are coprime (one is odd) and a(n) <= 3^(2n-1) is less than
+    their product: a cycle leaves its leftmost top vertex eastward, then has at most 3 choices at each of 2n - 1 steps."""
+    (m, p), (r, s) = MODULI.values(), (
+        {int(a): int(b) for a, b in (line.split() for line in (C_RUN / name).read_text().splitlines() if line and line[0] != "#")}
+        for name in MODULI
+    )
+    if not r.keys() == s.keys() == set(range(2, 39)) or 3**75 >= m * p:
+        raise ValueError("program C's runs do not determine a(2..38)")
+    return {n: r[n] + m * ((s[n] - r[n]) * pow(m, -1, p) % p) for n in sorted(r)}
 
 
 def record() -> int:

@@ -28,10 +28,9 @@ published terms a(0..22) (OEIS re-read 2026-12-21: data and b-file to n = 22, no
 | 37 | 16196451288839722524 |
 | 38 | 66677773780974912970 |
 
-The run of program C for a(37) and a(38) worked modulo 2^64. So for these two terms the second program confirms program A's 128-bit
-values modulo 2^64; it does not exclude an error in A that is a multiple of 2^64 (for a(38), of 27 percent or more of the value). A prediction from
-a(2..36) by differential approximants, made before the comparison, gives a(37) and a(38) to within 1e8 and 3e9, so such an error is not credible.
-That prediction is numerical evidence, not a proof.
+Program C ran twice at N = 38, modulo 2^64 and modulo 2^62 - 57 (2026-12-24 and 25). Each count is at most 3^(2n-1), which for n <= 38 is less than
+the product of the two moduli, so the two residues give a(37) and a(38) exactly (`search.load_c`, a test). They equal program A's 128-bit counts. A
+prediction from a(2..36) by differential approximants, made before the comparison, had given both to within 1e8 and 3e9.
 
 Numerical only (39 terms, differential approximants, data/program_c_N38/notes.md): growth constant 2.097433(3) per 2 steps, exponent -2.5000(3), that is, the
 usual exponent of two-dimensional polygons. The quoted errors are judged from the spread and are not bounds. Not submitted to OEIS (that needs Ryan's yes).
@@ -58,7 +57,8 @@ usual exponent of two-dimensional polygons. The quoted errors are judged from th
   61 min wall (data/program_b_N36/).
 - Program C, `program_c_rowsweep.cpp` (account B, 2026-12-24, written from the definition by a helper that saw neither this folder nor the values): sweeps
   whole rows from top to bottom, states are cut columns with a matching, no bounding box, no strip sizes and no inclusion-exclusion; its pruning bounds are proved in
-  data/program_c_N38/notes.md. N = 36 modulo the prime 2^62 - 57 in 51 min, N = 38 modulo 2^64. Build: g++ -O3 -march=native -fopenmp.
+  data/program_c_N38/notes.md. N = 36 modulo the prime 2^62 - 57 in 51 min; N = 38 modulo 2^64 and
+  modulo that prime, in resumed pieces, one to two hours each on 3 cores. Build: g++ -O3 -march=native -fopenmp.
 - Both programs reproduce the square-lattice polygon counts OEIS A002931 with the rule
   switched off, and `brute_force.c` (square-lattice polygons by depth-first search, rule
   checked on each) reproduces A002931 and A336742 for small n; `test_problem.py` runs all

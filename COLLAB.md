@@ -198,8 +198,7 @@ problem's RESULT.md and sessions/.
   and pairwise distinctness; one `candidate` claim for the sixteen. verify.py now pins names, seeds and radii. Next: a review by another model of
   second_proof/NOTES.md, Lemma S first; Yi Yu's Zenodo record 25450358 (restricted files).
 - 2026-12-24, B, half_manhattan_polygons, naw_bcc_walks, naw_fcc_walks: a(37), a(38) of A336742, a(19) of A336906 and a(17) of A336907 by two programs each;
-  verify.py now recounts to a(25), a(17) and a(16) in full. `candidate` for the terms beyond that. All are OEIS extensions, not papers. Next: program C of
-  half_manhattan_polygons at N = 38 modulo 2^62 - 57, which would make a(37) and a(38) free of the modulo 2^64 remark.
+  verify.py now recounts to a(25), a(17) and a(16) in full. `candidate` for the terms beyond that. All are OEIS extensions, not papers.
 - 2026-12-24, B, uniform_spherical_designs and uniform_spherical_designs_high (new folders), and the eight older spherical design folders (all
   released): one statement for every t: a spherical t-design with at most (t+1)^2/2 points for t = 1..100 (CI) and 101..125 (off CI;
   with + 36 in CI). Level `candidate` for t >= 46 only: Zahor's repository had about these sizes for t <= 45. In the older folders
