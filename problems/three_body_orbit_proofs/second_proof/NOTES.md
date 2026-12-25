@@ -188,5 +188,5 @@ selfdual_1 is proved by Lemma B.)
 - selfdual_4 and selfdual_5 also pass with the other test (brake at T/2, syzygy at T/4).
 
 ## 8. State
-All 17 proved with 2^-130 (SUMMARY_rho130.txt), again with 2^-110 (selfdual_5 2^-118), J values pairwise disjoint. Second checker done for
-selfdual_1, selfdual_4, selfdual_7, table1_ic2 when this was written (later ones: logs_second_checker/); ./run_chk.sh does the others (10-25 min each).
+All 17 proved with 2^-130 (SUMMARY_rho130.txt), again with 2^-110 (selfdual_5 2^-118), J values pairwise disjoint. The second checker chk.py accepted
+all 17 (logs_second_checker/; 5 to 25 min each, ./run_chk.sh repeats them).

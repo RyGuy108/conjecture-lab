@@ -174,7 +174,7 @@ segments, Taylor coefficients in Arb balls, remainders from Cauchy estimates on 
 
 Theory, table of hypotheses with the line that checks each, scope: `second_proof/NOTES.md`. Output: `SUMMARY.txt`, `logs/`. 38 negative tests:
 `negatives.txt`. Run by account B on 2026-12-24 with FLINT/Arb 3.0.1; not run in CI. A third program, `chk.py` (python-flint, existence and lemma
-hypotheses only), reads the certificates and accepted 12 of the seventeen so far: selfdual_1, 4, 6, 7, 15, 23, 29, 43, sol_17, sol_19, table1_ic2, table1_ic4 (`logs_second_checker/`). The three programs were written by the
+hypotheses only), reads the certificates and accepted all seventeen (`logs_second_checker/`). The three programs were written by the
 same model, so a review by another one is still needed; start with Lemma S in NOTES.md, the source of every truncation bound. (The
 session that merged this work re-derived Lemmas S, K, B, R and P and the constants (S3) to (S5) by hand on 2026-12-24 and found no gap; it is the same model.)
 

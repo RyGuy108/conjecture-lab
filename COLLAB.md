@@ -196,7 +196,7 @@ problem's RESULT.md and sessions/.
 
 - 2026-12-24, B, three_body_orbit_proofs: a second proof (second_proof/, Krawczyk on multiple shooting, off CI) of all seventeen orbits, with least periods
   and pairwise distinctness; one `candidate` claim for the sixteen. verify.py now pins names, seeds and radii. Next: a review by another model of
-  second_proof/NOTES.md, Lemma S first; Yi Yu's Zenodo record 25450358 (restricted files); chk.py on the remaining orbits.
+  second_proof/NOTES.md, Lemma S first; Yi Yu's Zenodo record 25450358 (restricted files).
 - 2026-12-24, B, half_manhattan_polygons, naw_bcc_walks, naw_fcc_walks: a(37), a(38) of A336742, a(19) of A336906 and a(17) of A336907 by two programs each;
   verify.py now recounts to a(25), a(17) and a(16) in full. `candidate` for the terms beyond that. All are OEIS extensions, not papers. Next: program C of
   half_manhattan_polygons at N = 38 modulo 2^62 - 57, which would make a(37) and a(38) free of the modulo 2^64 remark.
