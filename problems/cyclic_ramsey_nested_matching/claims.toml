@@ -1,5 +1,5 @@
 # What this problem establishes; format in README.md. NM_2k, K_l, MP_l and R_cyc are defined in
-# STATEMENT.md. Six cells of R_cyc(NM_2k,K_l) with l >= 4 are candidates: no earlier source for their
+# STATEMENT.md. Six cells of R_cyc(NM_2k,K_l) with l >= 4: no earlier source for their
 # upper bounds was found (novelty.toml; the record of a cell stands under its exact claim). The l = 3
 # cells reproduce D. Stephen's Zenodo record. The two MP cells reproduce claimed public proofs of
 # Conjecture 4.32 of arXiv:2604.16188. The lower bounds are elementary (RESULT.md).
@@ -47,7 +47,7 @@ value = "20"
 method = "lrat"
 check = "ci-scheduled"
 from = ["k_k5_l4_lower", "k_k5_l4_upper"]
-novelty = "candidate"
+novelty = "none"
 previous_best = ">= 20"
 previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell"
 
@@ -91,7 +91,7 @@ value = "24"
 method = "lrat"
 check = "ci-scheduled"
 from = ["k_k4_l6_lower", "k_k4_l6_upper"]
-novelty = "candidate"
+novelty = "none"
 previous_best = ">= 23"
 previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell"
 
@@ -135,7 +135,7 @@ value = "24"
 method = "lrat"
 check = "ci-scheduled"
 from = ["k_k3_l8_lower", "k_k3_l8_upper"]
-novelty = "candidate"
+novelty = "none"
 previous_best = ">= 24"
 previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell"
 
@@ -179,7 +179,7 @@ value = "24"
 method = "lrat"
 check = "ci-scheduled"
 from = ["k_k6_l4_lower", "k_k6_l4_upper"]
-novelty = "candidate"
+novelty = "none"
 previous_best = ">= 23"
 previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell"
 
@@ -223,7 +223,7 @@ value = "25"
 method = "lrat"
 check = "ci-scheduled"
 from = ["k_k5_l5_lower", "k_k5_l5_upper"]
-novelty = "candidate"
+novelty = "none"
 previous_best = ">= 24"
 previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell"
 
@@ -267,7 +267,7 @@ value = "28"
 method = "lrat"
 check = "ci-scheduled"
 from = ["k_k7_l4_lower", "k_k7_l4_upper"]
-novelty = "candidate"
+novelty = "none"
 previous_best = ">= 25"
 previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell"
 

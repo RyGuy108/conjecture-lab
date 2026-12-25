@@ -7,9 +7,9 @@
 
 \section{Concluding remarks and open problems}\label{sec:open}
 
-The four results leave gaps of very different sizes. One value is now exact, the intervals for
-$T(n,7,4)$ and $R_{\mathrm{ord}}(G_6)$ are at most eight units wide, and those for
-$R(C_4,C_4,K_4,K_4)$ and $t_3(4)$ are wide. Table~\ref{tab:gaps} lists the current ranges.
+The four results leave gaps of very different sizes. Two values are now exact, the intervals for
+$T(n,7,4)$ and $R_{\mathrm{ord}}(G_6)$ are at most eight units wide, and the one for
+$R(C_4,C_4,K_4,K_4)$ is wide. Table~\ref{tab:gaps} lists the current ranges.
 Below we record, for each problem, what we tried beyond the reported result and what would be
 needed to go further.
 
@@ -20,8 +20,8 @@ needed to go further.
 \hline
 Quantity & Range & Lower bound & Upper bound\\
 \hline
-$R(C_4,C_4,K_4,K_4)$ & $[90,173]$ & Thm.~\ref{thm:c4c4k4k4} & \cite{Boza2026C4}\\ % by hand: ramsey_c4c4k4k4 has no claim file
-$t_3(4)$ & $[36,91]$ & \cite[after Thm.~6.2]{AllaganEtAl2026} & Thm.~\ref{thm:choice}\\ % by hand: choice_threshold_k7n has no claim file
+$R(C_4,C_4,K_4,K_4)$ & $[\cklb,173]$ & Thm.~\ref{thm:c4c4k4k4} & \cite{Boza2026C4}\\
+$t_3(4)$ & $\choicet$ & Thm.~\ref{thm:choice} & Thm.~\ref{thm:choice}, from \cite{AllaganEtAl2026}\\
 $T(16,7,4)$ & $[103,\turanub{16}]$ & \eqref{eq:kns}, \cite{Perkinson2026T14} & Thm.~\ref{thm:turan}, from \cite{Linek2007}\\
 $T(n,7,4)$, $n=17,\dots,20$ & $[135,\turanub{17}]$, $[174,\turanub{18}]$, & \eqref{eq:kns}, \cite{Perkinson2026T14} & Thm.~\ref{thm:turan}, from \cite{Linek2007}\\
  & $[221,\turanub{19}]$, $[277,\turanub{20}]$ & & \\
@@ -30,39 +30,31 @@ $R_{\mathrm{ord}}(G_6)$ & $[\ordval{g6_lower},33]$ & Thm.~\ref{thm:ordered} & \c
 \hline
 \end{tabular}
 \caption{Current ranges. The upper bound $173$ for $R(C_4,C_4,K_4,K_4)$ is from a preprint;
-the refereed bound is $177$~\cite{BozaRadziszowski2025}. The lower bound $36$ for $t_3(4)$ is from a
-preprint too. The lower bounds $103,\dots,277$ for
+the refereed bound is $177$~\cite{BozaRadziszowski2025}. The lower bounds $\cklb$ and $t_3(4)\ge\choicet$ are of
+24 December 2026 and have not been reviewed yet. The lower bounds $103,\dots,277$ for
 $T(n,7,4)$ apply the averaging inequality~\eqref{eq:kns} to Perkinson's unrefereed value
 $T(14,7,4)=56$; from Sidorenko's refereed $T(16,7,4)\ge 99$ they are $99$, $130$, $168$, $213$
 and $267$.}
 \label{tab:gaps}
 \end{table}
 
-For $R(C_4,C_4,K_4,K_4)$ the gap is wide, and the lower side is where computation helps. Two
-annealing chains at $n=90$, each started from the $89$-vertex colouring with one vertex added
-(about $400$ restarts, roughly $13$ CPU minutes), ended with two forbidden copies at best.
-Colourings invariant under $\mathbb{Z}_{17}$ did much worse, with hundreds of violations on $85$
-vertices in an early run. The $89$-vertex colouring has no non-trivial automorphism, but it is
-close to the Paley blow-up (Section~\ref{sec:c4c4k4k4}).
+For $R(C_4,C_4,K_4,K_4)$ the gap is wide, and the lower side is where computation helps. Annealing on all
+edges stopped at $89$ vertices. Fixing the split-block shape of Section~\ref{sec:c4-k96}, in which no $K_4$ can
+occur, led to $96$; the same shape stops at $100$ vertices at the latest. % claim: ramsey_c4c4k4k4/r_c4c4k4k4_lower = 97
 
 \begin{problem}\label{prob:c4}
-Is there a colouring of $K_{90}$ with no monochromatic $C_4$ in two colours and no monochromatic
-$K_4$ in the other two? Is there a description of a good colouring of $K_{89}$, or of a larger
-one, as a Paley blow-up with a rule for the repaired pairs and the added vertices?
+Is there a colouring of $K_{97}$ with no monochromatic $C_4$ in two colours and no monochromatic % claim: ramsey_c4c4k4k4/r_c4c4k4k4_lower = 97
+$K_4$ in the other two? Is there a rule for the recoloured pairs of a split-block colouring that avoids
+$4$-cycles without a search?
 \end{problem}
 
-For $t_3(4)$, the exhaustive pass over the $1228$ isomorphism classes of multigraph cores on six
-lists (with one private list) gives $91$ only for the core of Section~\ref{sec:choice}; the
-next values are $96$, $96$, $96$ and $97$. Families whose core uses all seven lists were not
-searched exhaustively. The lower bound $36$ comes from a general inequality and has not been
-approached by computation. An exhaustive search for it starts from $568{,}965{,}183$ labelled
-support patterns (Section~\ref{sec:choice}) before symmetry is removed. The integer-certificate
-method of Allagan et
-al.~\cite{AllaganEtAl2026}, which settled $t_2(4)$ and $t_2(5)$, is the natural tool.
+For $t_3(4)$, the value $\choicet$ rests on a list of $142{,}879$ classes of families and on a program that
+checks that the list is complete (Section~\ref{sec:choice}). The next threshold with $k=3$ is $t_3(5)$.
+Whether the same enumeration is feasible there we have not tried to find out.
 
 \begin{problem}\label{prob:t34}
-Determine $t_3(4)$, the least $n$ for which $K_{7,n}$ is not $4$-choosable. In particular, is
-$t_3(4)=91$?
+Is there a proof of $t_3(4)\ge \choicet$ that does not list the families, for example by a weight argument like the
+one that gives $36$?
 \end{problem}
 
 For $T(16,7,4)$, the bound $\turanub{16}$ follows from Linek's lemma, and no family of $106$ blocks
@@ -103,7 +95,8 @@ The four results are in the following problem folders of the repository.
   \item $T(n,7,4)$: \path{problems/turan_four_uniform_small/};
   \item $G_5$ and $G_6$: \path{problems/ordered_ramsey_five_vertex/}.
 \end{itemize}
-Each problem folder holds the witness (\path{result.json}), the search code, the checker
+Each problem folder holds the witness (\path{result.json}; for $t_3(4)\ge\choicet$ the list \path{classes.json.gz}, checked by
+\path{verify_exact.py}), the search code, the checker
 \path{verify.py} with its good and bad controls, and a record of the method, the dead ends and
 the run times (\path{RESULT.md}). The second scripts of Section~\ref{sec:methods-check} are in
 \path{docs/review-d/}. A few side computations were run with scripts that are not in the repository;
@@ -117,16 +110,17 @@ repository's release \texttt{proofs-2026-12}; \path{proofs/manifest.json} gives 
 
 \section*{Use of AI and computational resources}
 AI coding agents (Anthropic's Claude, through Claude Code) wrote the search programs and the checkers of
-this paper and ran them. They also corrected its text, including the passages that are new in this
-version. No independent novelty review of the results has passed yet. The author set the direction of the
+this paper and ran them, searched the literature, and drafted and corrected the text, under the author's
+direction. No independent novelty review of the results has passed yet. The author set the direction of the
 project and the kind of problems to target, chose which problems and results to pursue, and is responsible
 for every claim.
 
-The checks are arranged so that a reader need not trust the search code or the author. Every bound
-is supported by an explicit object, given in this paper or in the repository, and checked
+The checks are arranged so that a reader need not trust the search code or the author. Apart from the
+lower bound on $t_3(4)$, every bound is supported by an explicit object, given in this paper or in the repository, and checked
 by two short programs that share no code with the searches and use only exact arithmetic
 (Section~\ref{sec:methods-check}); the repository's own checkers are shown to reject near misses
-(Section~\ref{sec:methods-controls}). The one non-existence result rests on an LRAT proof
+(Section~\ref{sec:methods-controls}). The lower bound on $t_3(4)$ rests on a stored list of cases and one
+script of the repository that checks it. The other non-existence result rests on an LRAT proof
 accepted by drat-trim, an established checker, and by the formally verified checker
 \texttt{cake\_lpr}, and on an encoding that a separate script
 rebuilds from the definition (Section~\ref{sec:methods-lrat}). The SAT solver was CaDiCaL~1.9.5

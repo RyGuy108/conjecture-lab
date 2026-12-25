@@ -16,9 +16,12 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\repofile}[1]{\path{#1}}
-\newcommand{\repocommit}{74ccd0f0605661350f2f476261d0bb55c9eeb111} % set to the release commit before submission
+\newcommand{\repocommit}{15338140f6c4ad66b87aa6d20d6d37139d30932d} % set to the release commit before submission
 % Bounds from the claim files: \turanub{16} is the bound on T(16,7,4), \ordval{g6_lower} the one on G_6.
-% R(C4,C4,K4,K4) >= 90 and t_3(4) <= 91 are typed by hand; those two problems have no claim file.
+% A number typed by hand that depends on a claim has the comment "claim: <problem>/<claim id> = <value>" on
+% its line; `conjecture-lab check` fails when the claim's value is another one.
+\newcommand{\cklb}{\claimvalue{ramsey_c4c4k4k4/r_c4c4k4k4_lower}}
+\newcommand{\choicet}{\claimvalue{choice_threshold_k7n/t3_4_exact}}
 \newcommand{\turanub}[1]{\claimvalue{turan_four_uniform_small/t#1_7_4_upper}}
 \newcommand{\ordval}[1]{\claimvalue{ordered_ramsey_five_vertex/#1}}
 % Other numbers added after the version of 21 December 2026 are printed by numbers.py in this folder.
@@ -27,7 +30,7 @@
 \author{Ryan Shankar}
 \address{The University of Texas at Austin, Austin, TX, USA}
 \email{ryanshankar@utexas.edu}
-\date{21 December 2026; corrected 23 December 2026}
+\date{21 December 2026; corrected 25 December 2026}
 \subjclass[2020]{05C55, 05D10, 05C15, 05B40}
 \keywords{Ramsey numbers, ordered Ramsey numbers, choosability, Tur\'an numbers, SAT, LRAT,
 computer search}

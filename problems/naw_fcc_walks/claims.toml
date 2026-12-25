@@ -28,6 +28,6 @@ check = "off-ci"
 record = "result.json"
 bind = { value = "/terms/17/values/0", n = "/terms/17/n" }
 rests_on = "two programs written apart, not repeated by verify.py: program_c_halves.cpp (at least two different cuts, data/program_c/) and program_d_halves.py (data/program_d.txt). Both cut the walk in the middle and use the symmetry group, so they share the method (proof in the docstring of verify.py)"
-novelty = "candidate"
+novelty = "none"
 previous_best = ""
 previous_best_source = "no published a(17) found: OEIS A336907 ends at a(15) (novelty.toml, 2026-12-24)"

@@ -12,6 +12,7 @@ import datetime as dt
 import hashlib
 import json
 import platform
+import re
 import subprocess
 import time
 from collections.abc import Callable
@@ -168,10 +169,49 @@ def check(root: Path, problems: list[Problem]) -> list[str]:
                 errors.append(f"{RUNS}: {key} is not a listed verify script")
             elif run.get("sha256") != _fingerprint(by_slug[slug], script):
                 errors.append(f"{RUNS}: {key} or its record changed since it was timed; run `conjecture-lab time-checks {slug}`")
+        errors += check_text(root, problems)
     except (claims.ClaimsError, OSError):
         return [f"{STYLE} was not compared: a claim file or a timed script cannot be read"]
     except RunsError as exc:
         return [str(exc)]
+    return errors
+
+
+_NO_FILE = re.compile(r"([a-z][a-z0-9_]*) has no claim file")
+# `% claim: <problem>/<claim id> = <value>` beside a number typed by hand that depends on the claim.
+_TIED = re.compile(r"claim: ([a-z][a-z0-9_]*/[a-z][a-z0-9_]*) = ([^\s;]+)")
+_SWALLOWED = re.compile(r"claim: \S+ = [^\s;]+\s+\S")
+_NAMED = re.compile(r"\\claim(?:value|text|previous|source|checked|time|machine|new)\{([^{}#\\]+)\}")
+
+
+def check_text(root: Path, problems: list[Problem]) -> list[str]:
+    """The papers' own lines against the claim files. A number that a macro prints is current by
+    itself; this finds the ones that are typed by hand, and names that no longer exist."""
+    values: dict[str, str] = {}
+    with_file = set()
+    for problem in problems:
+        for claim in claims.load(problem) or []:
+            values[f"{problem.slug}/{claim.id}"] = claim.value
+            with_file.add(problem.slug)
+    errors = []
+    for path in sorted((root / "papers").glob("*/*.tex")):
+        if path.parent.name == "build":
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            where = f"{path.relative_to(root).as_posix()}:{number}"
+            for slug in _NO_FILE.findall(line):
+                if slug in with_file:
+                    errors.append(f"{where} says {slug} has no claim file, but it has one; use \\claimvalue")
+            for name in _NAMED.findall(line):
+                if name not in values:
+                    errors.append(f"{where} names the claim {name}, which does not exist")
+            if _SWALLOWED.search(line):
+                errors.append(f"{where} has text after its `claim:` comment, which LaTeX does not print; start a new line")
+            for name, typed in _TIED.findall(line):
+                if name not in values:
+                    errors.append(f"{where} is tied to the claim {name}, which does not exist")
+                elif values[name] != typed:
+                    errors.append(f"{where} was written for {name} = {typed}, which is now {values[name]}; correct the text")
     return errors
 
 

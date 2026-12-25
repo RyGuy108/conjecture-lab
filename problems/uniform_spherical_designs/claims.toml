@@ -29,6 +29,6 @@ verify = "verify.py"
 record = "result.json"
 bind = { value = "/t_last" }
 rests_on = "Sobolev's theorem (averaging over the group), Molien's formula, Brouwer's fixed point theorem, and the bounds for the chart and for the rounding written out in RESULT.md, The proof; no script checks these arguments"
-novelty = "candidate"
+novelty = "none"
 previous_best = ""
 previous_best_source = "no proof with at most (t+1)^2/2 points found for t >= 46; found: (t+1)^2 points, Chen-Frommer-Lang, Numer. Math. 117 (2011), t <= 100 (STATEMENT.md, 2026-12-24)"

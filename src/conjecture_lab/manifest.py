@@ -36,6 +36,10 @@ _FIELDS: dict[str, type] = {
     "challenge_sha256": str,
     "review": str,
     "claims": str,
+    "source": list,
+    "statement": str,
+    "lemma_check": str,
+    "reviewed_commit": str,
 }
 
 
@@ -59,6 +63,10 @@ class Problem:
     challenge_sha256: str = ""
     review: str = ""
     claims: str = ""
+    source: tuple[str, ...] = ()
+    statement: str = ""
+    lemma_check: str = ""
+    reviewed_commit: str = ""
 
     @property
     def settled(self) -> bool:
@@ -90,6 +98,10 @@ class Problem:
             "challenge_sha256": self.challenge_sha256,
             "review": self.review,
             "claims": self.claims,
+            "source": list(self.source),
+            "statement": self.statement,
+            "lemma_check": self.lemma_check,
+            "reviewed_commit": self.reviewed_commit,
         }
         return {k: v for k, v in table.items() if v or k in ("title", "status")}
 
@@ -161,6 +173,10 @@ def _problem(root: Path, slug: str, table: object) -> Problem:
         challenge_sha256=table.get("challenge_sha256", "").strip().lower(),
         review=table.get("review", ""),
         claims=table.get("claims", ""),
+        source=tuple(table.get("source", ())),
+        statement=table.get("statement", "").strip(),
+        lemma_check=table.get("lemma_check", ""),
+        reviewed_commit=table.get("reviewed_commit", ""),
     )
 
 

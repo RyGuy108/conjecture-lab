@@ -11,51 +11,80 @@ model = "account B's model, see COLLAB.md"
 source = "leaps-in-bounds"
 query = "front page of leapsinbounds.org, list of topics"
 found = "no spectral or independence-number topic"
+read = "partly"
+gap = "the front page only"
 
 [[record.search]]
 source = "zerothesis"
 query = "front page of zerothesis.com, list of topics"
 found = "no spectral or independence-number topic"
+read = "partly"
+gap = "the front page only"
 
 [[record.search]]
 source = "zenodo"
 query = "\"inertia bound\" in Zenodo's own search and in the DataCite API"
 found = "not searched: Zenodo refuses the fetch tool and the DataCite call failed; a web search for a Zenodo data set on this found none"
+read = "no"
 
 [[record.search]]
 source = "oeis"
 query = "1,2,2,5,10,31,113 and 'alpha-critical graphs' in OEIS search; entry A216783"
 found = "search pages not searched: OEIS refuses the fetch tool there. A216783 (maximal triangle-free graphs) read: agrees with the alpha = 2 part of our lists"
+read = "partly"
+gap = "the search pages refused the tool; one entry was read"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv: 'inertia bound', 'weight matrix', 'independence number', 'not tight', by recency; no walk through the full listing of math.CO"
 found = "2611.27000, 2611.24865, 2605.00524, 2606.01761 and older papers; none has an example of order 11 to 15 or a real-versus-Hermitian example. The full listing was not searched"
+read = "partly"
+gap = "the full listing was not searched"
 
 [[record.search]]
 source = "github"
 query = "gh search repos 'inertia bound', 'Cvetkovic bound', 'alpha-critical graphs', 'alpha critical graph'; gh search code for 'inertia bound' with 'independence number', the graph6 code JRqi|lvr~o?, 'alpha-critical' geng graph6"
 found = "three unrelated repositories; no code"
+read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
 query = "graph meta-directory page"
 found = "no list of alpha-critical graphs; single-graph search not used"
+read = "partly"
+gap = "the page of lists only, no search for single graphs"
 
 [[record.search]]
 source = "surveys-tables"
 query = "no survey or table of small graphs by tightness of the inertia bound found; Kwan-Wigderson arXiv:2312.04925 and Rooney's thesis 2014 read for examples (in part). Counts of alpha-critical graphs: C. E. Larson, blog post of 2014-09-21 (read); B. L. Small, thesis, Washington State University 2015 (library page only)"
 found = "no example below order 16; Larson's counts for orders 6 to 9 agree with ours; Small's tables up to 13 vertices were not seen and may hold the count for order 11"
+read = "partly"
+gap = "arXiv:2312.04925 and Rooney's thesis were read in part, Small's thesis was not seen"
 
 [[record.search]]
 source = "google-scholar"
 query = "inertia bound not tight 11 vertices"
 found = "not searched: Google Scholar refuses the fetch tool; ordinary web searches were made instead (STATEMENT.md)"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "J. Sinkovic: arXiv:1609.02826v1, research page, 2017 CMS abstract; Elzinga and Gregory 2010"
 found = "the 2017 abstract announces a project with Z. Dockstader that looked for such graphs; its results are not public as far as found. NOT SETTLED: he has to be asked"
+read = "partly"
+gap = "the results of the 2017 project are not public"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
+read = "no"
 
 [[record.construction]]
 kind = "doubling"
@@ -109,51 +138,80 @@ model = "account B's model, see COLLAB.md"
 source = "leaps-in-bounds"
 query = "front page of leapsinbounds.org, list of topics"
 found = "no spectral or independence-number topic"
+read = "partly"
+gap = "the front page only"
 
 [[record.search]]
 source = "zerothesis"
 query = "front page of zerothesis.com, list of topics"
 found = "no spectral or independence-number topic"
+read = "partly"
+gap = "the front page only"
 
 [[record.search]]
 source = "zenodo"
 query = "\"inertia bound\" in Zenodo's own search and in the DataCite API"
 found = "not searched: Zenodo refuses the fetch tool and the DataCite call failed; a web search for a Zenodo data set on this found none"
+read = "no"
 
 [[record.search]]
 source = "oeis"
 query = "1,2,2,5,10,31,113 and 'alpha-critical graphs' in OEIS search; entry A216783"
 found = "search pages not searched: OEIS refuses the fetch tool there. A216783 (maximal triangle-free graphs) read: agrees with the alpha = 2 part of our lists"
+read = "partly"
+gap = "the search pages refused the tool; one entry was read"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv: 'inertia bound', 'weight matrix', 'independence number', 'not tight', by recency; no walk through the full listing of math.CO"
 found = "2611.27000, 2611.24865, 2605.00524, 2606.01761 and older papers; none has an example of order 11 to 15 or a real-versus-Hermitian example. The full listing was not searched"
+read = "partly"
+gap = "the full listing was not searched"
 
 [[record.search]]
 source = "github"
 query = "gh search repos 'inertia bound', 'Cvetkovic bound', 'alpha-critical graphs', 'alpha critical graph'; gh search code for 'inertia bound' with 'independence number', the graph6 code JRqi|lvr~o?, 'alpha-critical' geng graph6"
 found = "three unrelated repositories; no code"
+read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
 query = "graph meta-directory page"
 found = "no list of alpha-critical graphs; single-graph search not used"
+read = "partly"
+gap = "the page of lists only, no search for single graphs"
 
 [[record.search]]
 source = "surveys-tables"
 query = "no survey or table of small graphs by tightness of the inertia bound found; Kwan-Wigderson arXiv:2312.04925 and Rooney's thesis 2014 read for examples (in part). Counts of alpha-critical graphs: C. E. Larson, blog post of 2014-09-21 (read); B. L. Small, thesis, Washington State University 2015 (library page only)"
 found = "no example below order 16; Larson's counts for orders 6 to 9 agree with ours; Small's tables up to 13 vertices were not seen and may hold the count for order 11"
+read = "partly"
+gap = "arXiv:2312.04925 and Rooney's thesis were read in part, Small's thesis was not seen"
 
 [[record.search]]
 source = "google-scholar"
 query = "inertia bound not tight 11 vertices"
 found = "not searched: Google Scholar refuses the fetch tool; ordinary web searches were made instead (STATEMENT.md)"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "J. Sinkovic: arXiv:1609.02826v1, research page, 2017 CMS abstract; Elzinga and Gregory 2010"
 found = "the 2017 abstract announces a project with Z. Dockstader that looked for such graphs; its results are not public as far as found. NOT SETTLED: he has to be asked"
+read = "partly"
+gap = "the results of the 2017 project are not public"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
+read = "no"
 
 [[record.construction]]
 kind = "doubling"
@@ -207,51 +265,80 @@ model = "account B's model, see COLLAB.md"
 source = "leaps-in-bounds"
 query = "front page of leapsinbounds.org, list of topics"
 found = "no spectral or independence-number topic"
+read = "partly"
+gap = "the front page only"
 
 [[record.search]]
 source = "zerothesis"
 query = "front page of zerothesis.com, list of topics"
 found = "no spectral or independence-number topic"
+read = "partly"
+gap = "the front page only"
 
 [[record.search]]
 source = "zenodo"
 query = "\"inertia bound\" in Zenodo's own search and in the DataCite API"
 found = "not searched: Zenodo refuses the fetch tool and the DataCite call failed; a web search for a Zenodo data set on this found none"
+read = "no"
 
 [[record.search]]
 source = "oeis"
 query = "1,2,2,5,10,31,113 and 'alpha-critical graphs' in OEIS search; entry A216783"
 found = "search pages not searched: OEIS refuses the fetch tool there. A216783 (maximal triangle-free graphs) read: agrees with the alpha = 2 part of our lists"
+read = "partly"
+gap = "the search pages refused the tool; one entry was read"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv: 'inertia bound', 'weight matrix', 'independence number', 'not tight', by recency; no walk through the full listing of math.CO"
 found = "2611.27000, 2611.24865, 2605.00524, 2606.01761 and older papers; none has an example of order 11 to 15 or a real-versus-Hermitian example. The full listing was not searched"
+read = "partly"
+gap = "the full listing was not searched"
 
 [[record.search]]
 source = "github"
 query = "gh search repos 'inertia bound', 'Cvetkovic bound', 'alpha-critical graphs', 'alpha critical graph'; gh search code for 'inertia bound' with 'independence number', the graph6 code JRqi|lvr~o?, 'alpha-critical' geng graph6"
 found = "three unrelated repositories; no code"
+read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
 query = "graph meta-directory page"
 found = "no list of alpha-critical graphs; single-graph search not used"
+read = "partly"
+gap = "the page of lists only, no search for single graphs"
 
 [[record.search]]
 source = "surveys-tables"
 query = "no survey or table of small graphs by tightness of the inertia bound found; Kwan-Wigderson arXiv:2312.04925 and Rooney's thesis 2014 read for examples (in part). Counts of alpha-critical graphs: C. E. Larson, blog post of 2014-09-21 (read); B. L. Small, thesis, Washington State University 2015 (library page only)"
 found = "no example below order 16; Larson's counts for orders 6 to 9 agree with ours; Small's tables up to 13 vertices were not seen and may hold the count for order 11"
+read = "partly"
+gap = "arXiv:2312.04925 and Rooney's thesis were read in part, Small's thesis was not seen"
 
 [[record.search]]
 source = "google-scholar"
 query = "inertia bound not tight 11 vertices"
 found = "not searched: Google Scholar refuses the fetch tool; ordinary web searches were made instead (STATEMENT.md)"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "J. Sinkovic: arXiv:1609.02826v1, research page, 2017 CMS abstract; Elzinga and Gregory 2010"
 found = "the 2017 abstract announces a project with Z. Dockstader that looked for such graphs; its results are not public as far as found. NOT SETTLED: he has to be asked"
+read = "partly"
+gap = "the results of the 2017 project are not public"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
+read = "no"
 
 [[record.construction]]
 kind = "doubling"

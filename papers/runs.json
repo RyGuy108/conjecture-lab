@@ -1,4 +1,16 @@
 {
+ "choice_threshold_k7n/verify.py": {
+  "date": "2026-12-25",
+  "machine": "x86_64, Python 3.13.18",
+  "seconds": 0,
+  "sha256": "cd7ed5ebc58087caa39e4bf6e81f727adf0260d89064a24299234e12cb9505fc"
+ },
+ "choice_threshold_k7n/verify_exact.py": {
+  "date": "2026-12-25",
+  "machine": "x86_64, Python 3.13.18",
+  "seconds": 57,
+  "sha256": "c18f46e04d010ac17423c90d43de3b6bb644e2d64dae995b8d809373f93c7c73"
+ },
  "cube_no_three_in_line/verify.py": {
   "date": "2026-12-23",
   "machine": "Apple M1 Pro, Python 3.13.18",
@@ -28,6 +40,12 @@
   "machine": "Apple M1 Pro, Python 3.13.18",
   "seconds": 0,
   "sha256": "2ad798e1fbb7faeacc5af0384e65b342a885436b1e03583a2cd2ae3728c0ded3"
+ },
+ "ramsey_c4c4k4k4/verify.py": {
+  "date": "2026-12-25",
+  "machine": "x86_64, Python 3.13.18",
+  "seconds": 0,
+  "sha256": "521e1a8beebe6d17b6b9466e4cfdb2c5bf0e8b2404baf5637df4d4cdcf576d94"
  },
  "turan_four_uniform_small/verify.py": {
   "date": "2026-12-23",

@@ -7,6 +7,10 @@ before every session.
 **New account, start here:** read COLLAB.md and METHOD.md, claim a free problem below, and
 follow both.
 
+**Updated 2026-12-25 (Ryan's yes):** `conjecture-lab new` makes no folder while more than 10 folders wait for a
+review by a different model (18 today), and it now needs `--source` and `--statement`, which it compares with every folder and with `excluded.toml`. See the
+hand-off note of that day, and METHOD.md sections 2, 6, 7 and 10.
+
 **Updated 2026-12-23 (Ryan's rule):** Fable checking Opus, or any Claude model checking another,
 counts as a different model for correctness (the receipts for `proved` and `disproved`), but not
 for calling a result new. `new-reviewed` needs a person or a model that is not a Claude model
@@ -194,6 +198,18 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-25, A, five changes to the rules and the tools, after comparing this lab with C. Davis's repository (Ryan asked for all five). No mathematics changed.
+  1. **Unread sources.** Every entry in `novelty.toml` says how much was read (`read`, and `gap` for a part), and there are two new sources, `ai-trackers` and
+     `forward-citations`. A claim with a source that nobody read is `none`. All 27 `candidate` claims (10 folders) went to `none`: 12 have another unread source, OEIS in each
+     case; the other 15 lack only the trackers. The readings were taken from the words of each record; nothing was searched again. To get a claim back: read what is missing, add a record
+     with `previous_best_quote`, and set `candidate`.
+  2. **Limit.** No new folder while more than 10 wait for review. It counts folders with a PROOF.md or a `novelty.toml` and no `reviewed_commit`. Folders already on
+     branches are not blocked, but they count once merged. Reviewers: set `reviewed_commit` in `status.toml` to the commit you checked.
+  3. **Proofs.** A folder with a PROOF.md needs `lemma_check` in `status.toml`: a `check_lemmas.py` that starts from the definitions, or `pending`. Eight of ten are `pending`. B: the unmerged
+     branches with a PROOF.md need that line, and `read` in their novelty records, or the check fails after merging main.
+  4. **Paper A** (papers/four_ramsey_type) has R(C4,C4,K4,K4) >= 97 and t_3(4) = 91, marked as not reviewed yet, and credits t_3(4) <= 91 to arXiv:2612.00371. When a review is in, correct
+     its sentences "no person ... has reviewed". Nothing was sent to the journal.
+  5. **Closed targets.** `excluded.toml` has 11, all from our own records. Add to it whenever a search finds that something is settled.
 - 2026-12-25, B, eight new graph theory folders, all released, all `partial` with novelty `none`: house_saturation (PROOF.md: every n),
   isolation_packing_two_trees (Theorems A to C), inertia_bound_order11, representation_number_chessboards (rook graphs: every size),
   attacking_robber_small and gated_transversals_cubic. No earlier source was found for these six, but Google Scholar, MathSciNet, zbMATH and
