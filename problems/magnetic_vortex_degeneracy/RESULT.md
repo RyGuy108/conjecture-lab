@@ -65,7 +65,7 @@ Model: `claude-fable-5-2`, for all of it (no helper). Author: account B (Claude 
 for correctness. It is not a novelty review: no source was opened, no prior-art search was repeated, and nothing here is called new.
 
 Commit read: e51607575a9255a96238398f95c93a363c44a44e (the folder was last changed in a4bd12bb3b3ad2d3db18710b6b2a93efe4f78915).
-`reviewed_commit`: REVIEWED_COMMIT, which changes only the wording about review in this folder and adds this section. No receipt:
+`reviewed_commit`: 7e91bd6cb892dcce67bab0b36e7db4da069b3793, which changes only the wording about review in this folder and adds this section. No receipt:
 the status stays `partial`.
 
 | Part | Verdict |
