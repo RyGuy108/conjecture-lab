@@ -7,6 +7,10 @@ before every session.
 **New account, start here:** read COLLAB.md and METHOD.md, claim a free problem below, and
 follow both.
 
+**Updated 2026-12-25 (Ryan's yes):** `conjecture-lab new` makes no folder while more than 10 folders wait for a
+review by a different model (18 today), and it now needs `--source` and `--statement`, which it compares with every folder and with `excluded.toml`. See the
+hand-off note of that day, and METHOD.md sections 2, 6, 7 and 10.
+
 **Updated 2026-12-23 (Ryan's rule):** Fable checking Opus, or any Claude model checking another,
 counts as a different model for correctness (the receipts for `proved` and `disproved`), but not
 for calling a result new. `new-reviewed` needs a person or a model that is not a Claude model
@@ -103,7 +107,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | a303933_opan_six_primes | partial | free | | |
 | a399762_mesirov_sweet | partial | free | | |
 | a402762_unimodular_pm1 | partial | free | | |
-| attacking_robber_small | partial | B | fm/b-attacking_robber_small | 2026-12-24 |
+| attacking_robber_small | partial | free | | |
 | bb6_holdouts | open | free | | |
 | bh_ramsey_small | partial | free | | |
 | cage_degree6_girth9_10 | partial | free | | |
@@ -121,7 +125,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | fermat_digit_sum_prime | partial | free | | |
 | four_colour_torus_decay | partial | B | fm/b-potts-all-t | 2026-12-24 |
 | fractran_bbf24 | partial | free | | |
-| gated_transversals_cubic | partial | B | fm/b-gated_transversals_cubic | 2026-12-24 |
+| gated_transversals_cubic | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | free | | |
 | girth_five_chromatic | partial | free | | |
@@ -130,19 +134,19 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | half_manhattan_polygons | partial | free | | |
 | halving_lines_lower | partial | free | | |
 | hankel_square_cube_det | partial | free | | |
-| hex_strip_locating | partial | B | fm/b-hex_strip_locating | 2026-12-24 |
-| house_saturation | partial | B | fm/b-house_saturation | 2026-12-24 |
+| hex_strip_locating | partial | free | | |
+| house_saturation | partial | free | | |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | free | | |
 | icosahedral_spherical_designs_odd | partial | free | | |
 | icosahedron_spin_jump | partial | B | fm/b-icosahedron-branch | 2026-12-24 |
-| inertia_bound_order11 | partial | B | fm/b-inertia_bound_order11 | 2026-12-24 |
-| isolation_packing_two_trees | partial | B | fm/b-isolation_packing_two_trees | 2026-12-24 |
+| inertia_bound_order11 | partial | free | | |
+| isolation_packing_two_trees | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| m_bipartite_ramsey | partial | B | fm/b-bipartite-gaps | 2026-12-24 |
+| m_bipartite_ramsey | partial | free | | |
 | magnetic_vortex_degeneracy | partial | B | fm/b-magvortex | 2026-12-24 |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
@@ -164,8 +168,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | rado_three_colour_b11 | partial | free | | |
 | ramsey_c4c4k4k4 | partial | free | | |
 | regular_induced_six_lower | partial | free | | |
-| representation_number_chessboards | partial | B | fm/b-representation_number_chessboards | 2026-12-24 |
-| representation_number_cube5 | partial | B | fm/b-representation_number_cube5 | 2026-12-24 |
+| representation_number_chessboards | partial | free | | |
+| representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | proved | free | | |
 | small_arithmetic_circuits | partial | free | | |
@@ -198,6 +202,30 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-25, A, five changes to the rules and the tools, after comparing this lab with C. Davis's repository (Ryan asked for all five). No mathematics changed.
+  1. **Unread sources.** Every entry in `novelty.toml` says how much was read (`read`, and `gap` for a part), and there are two new sources, `ai-trackers` and
+     `forward-citations`. A claim with a source that nobody read is `none`. All 27 `candidate` claims (10 folders) went to `none`: 12 have another unread source, OEIS in each
+     case; the other 15 lack only the trackers. The readings were taken from the words of each record; nothing was searched again. To get a claim back: read what is missing, add a record
+     with `previous_best_quote`, and set `candidate`.
+  2. **Limit.** No new folder while more than 10 wait for review. It counts folders with a PROOF.md or a `novelty.toml` and no `reviewed_commit`. Folders already on
+     branches are not blocked, but they count once merged. Reviewers: set `reviewed_commit` in `status.toml` to the commit you checked.
+  3. **Proofs.** A folder with a PROOF.md needs `lemma_check` in `status.toml`: a `check_lemmas.py` that starts from the definitions, or `pending`. Eight of ten are `pending`. B: the unmerged
+     branches with a PROOF.md need that line, and `read` in their novelty records, or the check fails after merging main.
+  4. **Paper A** (papers/four_ramsey_type) has R(C4,C4,K4,K4) >= 97 and t_3(4) = 91, marked as not reviewed yet, and credits t_3(4) <= 91 to arXiv:2612.00371. When a review is in, correct
+     its sentences "no person ... has reviewed". Nothing was sent to the journal.
+  5. **Closed targets.** `excluded.toml` has 11, all from our own records. Add to it whenever a search finds that something is settled.
+- 2026-12-25, B, eight new graph theory folders, all released, all `partial` with novelty `none`: house_saturation (PROOF.md: every n),
+  isolation_packing_two_trees (Theorems A to C), inertia_bound_order11, representation_number_chessboards (rook graphs: every size),
+  attacking_robber_small and gated_transversals_cubic. No earlier source was found for these six, but Google Scholar, MathSciNet, zbMATH and
+  Zenodo's own search were not used. hex_strip_locating and representation_number_cube5 are reproductions of public work, credited there.
+  The proofs were read a second time only by the same family of model. Next: a review by another model of each PROOF.md, house_saturation first;
+  and asking J. Sinkovic about the 2017 student project before anything is said about novelty for inertia_bound_order11.
+- 2026-12-24, B, three_body_orbit_proofs: a second proof (second_proof/, Krawczyk on multiple shooting, off CI) of all seventeen orbits, with least periods
+  and pairwise distinctness; one `candidate` claim for the sixteen. verify.py now pins names, seeds and radii. Next: a review by another model of
+  second_proof/NOTES.md, Lemma S first; Yi Yu's Zenodo record 25450358 (restricted files).
+- 2026-12-24, B, half_manhattan_polygons, naw_bcc_walks, naw_fcc_walks: a(37), a(38) of A336742, a(19) of A336906 and a(17) of A336907 by two programs each;
+  verify.py now recounts to a(25), a(17) and a(16) in full. `candidate` for the terms beyond that. All are OEIS extensions, not papers. Next: program C of
+  half_manhattan_polygons at N = 38 modulo 2^62 - 57, which would make a(37) and a(38) free of the modulo 2^64 remark.
 - 2026-12-24, B, uniform_spherical_designs and uniform_spherical_designs_high (new folders), and the eight older spherical design folders (all
   released): one statement for every t: a spherical t-design with at most (t+1)^2/2 points for t = 1..100 (CI) and 101..125 (off CI;
   with + 36 in CI). Level `candidate` for t >= 46 only: Zahor's repository had about these sizes for t <= 45. In the older folders
@@ -223,10 +251,14 @@ problem's RESULT.md and sessions/.
   a review (or a person's); Ryan decides whether the status waits for one or goes to `partial`.
 - 2026-12-23, D, sorting_network_depth: known-results table updated: depth 15 for n = 35 and n = 36 is
   known (T. Akiba, hexagonmath.org/2612.05752v1, unrefereed). Dobbelaere's page is unchanged.
-- 2026-12-24, B, m_bipartite_ramsey (still claimed): BR_8(K_{3,3}, K_{4,4}) = 52, closing 52..57.
+- 2026-12-24, B, m_bipartite_ramsey: released. BR_m(K_{2,2}, K_{5,5}) = 21 for m = 10, 20 for m = 11 and 12,
+  17 for m = 13..16 (m = 16 follows from published tables). Three CaDiCaL proofs accepted by cake_lpr and by
+  drat-trim's lrat-check, stored in the release `proofs-2026-12-part2`. Not reviewed: the symmetry argument in
+  the docstring of verify_row55.py is the step to check first. Not called new: H.-M. Nitzschke's dissertation
+  (TU Braunschweig 1984) and other sources in STATEMENT.md are unread.
+- 2026-12-24, B, m_bipartite_ramsey: BR_8(K_{3,3}, K_{4,4}) = 52, closing 52..57.
   verify_k8_exact.py proves it in plain Python (1 minute, in CI, no SAT solver); two other programs agree
   (second_search/). Not reviewed: the exchange argument in its docstring (step 1) is the step to check first.
-  Next PR: the (K_{2,2}, K_{5,5}) row for m = 10..16.
 - 2026-12-23, D, octahedron_ramsey_k222: released, no verdict signed. All 17 refutations proved again;
   the five proofs that were missing are stored, so `sat_proofs` is `ci-scheduled`. Separate checker and
   written-out derivations in `docs/review-d/`. Claim and write-up corrected (17 CNFs, Cauchy's theorem,

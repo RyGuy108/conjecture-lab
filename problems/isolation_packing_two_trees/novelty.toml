@@ -12,50 +12,75 @@ model = "account B's model, see COLLAB.md"
 source = "leaps-in-bounds"
 query = "front page of leapsinbounds.org (stored copy of 2026-12-23)"
 found = "lists cages, degree-diameter, snakes, Zarankiewicz and book Ramsey numbers; no domination, packing or isolation numbers of graphs"
+read = "partly"
+gap = "a stored copy of the front page"
 
 [[record.search]]
 source = "zerothesis"
 query = "front page of zerothesis.com"
 found = "graph entries are colouring, max-cut, triangles, Ramsey, Zarankiewicz; nothing on these parameters"
+read = "partly"
+gap = "the front page only"
 
 [[record.search]]
 source = "zenodo"
 query = "DataCite: \"isolation number\" AND packing"
 found = "3 results: the source and two papers on graph products. Zenodo's own search was not searched: it refuses automated access"
+read = "partly"
+gap = "DataCite only; Zenodo's own search refuses automated access"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "every item of the math.CO RSS files 2025-12-20 to 2026-12-23 in ehijano/rss_fetch (13,783 items), filtered by two regular expressions on title and abstract (STATEMENT.md), about 100 titles read; alphaXiv keyword searches (STATEMENT.md)"
 found = "the source arXiv:2606.18172 and domination-packing papers for other classes; nothing that states or proves the claim"
+read = "full"
 
 [[record.search]]
 source = "github"
 query = "code: \"2606.18172\"; \"isolation number\" \"outerplanar\"; \"isolation number\" \"packing number\" outerplanar; \"gamma(G)\" \"2rho(G)\" \"sun graph\"; \"vertex-edge domination\" \"2-tree\". repositories: isolation number packing number graph; domination packing outerplanar"
 found = "paulklemstine/Lean has a page on packing isolating sets in block graphs that cites the source; it treats complete graphs and paths only. Nothing on the claim"
+read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
 query = "not searched: the site needs JavaScript and was not reached"
 found = "not searched: the site needs JavaScript and was not reached"
+read = "no"
 
 [[record.search]]
 source = "surveys-tables"
 query = "no survey table for these ratios is known to the author; related-work sections of arXiv:2606.18172v1, 2503.05562v1, 2602.18402v1, 2607.13424v1 and 2612.25776v1 read"
 found = "gamma <= 2 rho for treewidth 2 (2503.05562v1, Theorem 1.9) is the strongest statement found"
+read = "full"
 
 [[record.search]]
 source = "google-scholar"
 query = "not searched: refuses automated access; ordinary web searches were made instead (STATEMENT.md)"
 found = "not searched: refuses automated access"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the journal version, Discrete Math. 348 (2025) 114393, was not read"
 found = "no answer to the question, and no later version of the source"
+read = "partly"
+gap = "the journal version of arXiv:2402.05088 was not read"
 
 [[record.search]]
 source = "oeis"
 not_applicable = "no integer sequence is claimed"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "pith.science, papers that cite arXiv:2606.18172 (from the record-holder entry)"
+found = "arXiv:2612.08962 and arXiv:2607.13424; no answer to the question"
+read = "full"
 
 [[record.construction]]
 kind = "doubling"
@@ -103,50 +128,75 @@ model = "account B's model, see COLLAB.md"
 source = "leaps-in-bounds"
 query = "front page of leapsinbounds.org (stored copy of 2026-12-23)"
 found = "lists cages, degree-diameter, snakes, Zarankiewicz and book Ramsey numbers; no domination, packing or isolation numbers of graphs"
+read = "partly"
+gap = "a stored copy of the front page"
 
 [[record.search]]
 source = "zerothesis"
 query = "front page of zerothesis.com"
 found = "graph entries are colouring, max-cut, triangles, Ramsey, Zarankiewicz; nothing on these parameters"
+read = "partly"
+gap = "the front page only"
 
 [[record.search]]
 source = "zenodo"
 query = "DataCite: \"isolation number\" AND packing"
 found = "3 results: the source and two papers on graph products. Zenodo's own search was not searched: it refuses automated access"
+read = "partly"
+gap = "DataCite only; Zenodo's own search refuses automated access"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "every item of the math.CO RSS files 2025-12-20 to 2026-12-23 in ehijano/rss_fetch (13,783 items), filtered by two regular expressions on title and abstract (STATEMENT.md), about 100 titles read; alphaXiv keyword searches (STATEMENT.md)"
 found = "the source arXiv:2606.18172 and domination-packing papers for other classes; nothing that states or proves the claim"
+read = "full"
 
 [[record.search]]
 source = "github"
 query = "code: \"2606.18172\"; \"isolation number\" \"outerplanar\"; \"isolation number\" \"packing number\" outerplanar; \"gamma(G)\" \"2rho(G)\" \"sun graph\"; \"vertex-edge domination\" \"2-tree\". repositories: isolation number packing number graph; domination packing outerplanar"
 found = "paulklemstine/Lean has a page on packing isolating sets in block graphs that cites the source; it treats complete graphs and paths only. Nothing on the claim"
+read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
 query = "not searched: the site needs JavaScript and was not reached"
 found = "not searched: the site needs JavaScript and was not reached"
+read = "no"
 
 [[record.search]]
 source = "surveys-tables"
 query = "no survey table for these ratios is known to the author; related-work sections of arXiv:2606.18172v1, 2503.05562v1, 2602.18402v1, 2607.13424v1 and 2612.25776v1 read"
 found = "gamma <= 2 rho for treewidth 2 (2503.05562v1, Theorem 1.9) is the strongest statement found"
+read = "full"
 
 [[record.search]]
 source = "google-scholar"
 query = "not searched: refuses automated access; ordinary web searches were made instead (STATEMENT.md)"
 found = "not searched: refuses automated access"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the journal version, Discrete Math. 348 (2025) 114393, was not read"
 found = "no answer to the question, and no later version of the source"
+read = "partly"
+gap = "the journal version of arXiv:2402.05088 was not read"
 
 [[record.search]]
 source = "oeis"
 not_applicable = "no integer sequence is claimed"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "pith.science, papers that cite arXiv:2606.18172 (from the record-holder entry)"
+found = "arXiv:2612.08962 and arXiv:2607.13424; no answer to the question"
+read = "full"
 
 [[record.construction]]
 kind = "doubling"
@@ -194,50 +244,75 @@ model = "account B's model, see COLLAB.md"
 source = "leaps-in-bounds"
 query = "front page of leapsinbounds.org (stored copy of 2026-12-23)"
 found = "lists cages, degree-diameter, snakes, Zarankiewicz and book Ramsey numbers; no domination, packing or isolation numbers of graphs"
+read = "partly"
+gap = "a stored copy of the front page"
 
 [[record.search]]
 source = "zerothesis"
 query = "front page of zerothesis.com"
 found = "graph entries are colouring, max-cut, triangles, Ramsey, Zarankiewicz; nothing on these parameters"
+read = "partly"
+gap = "the front page only"
 
 [[record.search]]
 source = "zenodo"
 query = "DataCite: \"isolation number\" AND packing"
 found = "3 results: the source and two papers on graph products. Zenodo's own search was not searched: it refuses automated access"
+read = "partly"
+gap = "DataCite only; Zenodo's own search refuses automated access"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "every item of the math.CO RSS files 2025-12-20 to 2026-12-23 in ehijano/rss_fetch (13,783 items), filtered by two regular expressions on title and abstract (STATEMENT.md), about 100 titles read; alphaXiv keyword searches (STATEMENT.md)"
 found = "the source arXiv:2606.18172 and domination-packing papers for other classes; nothing that states or proves the claim"
+read = "full"
 
 [[record.search]]
 source = "github"
 query = "code: \"2606.18172\"; \"isolation number\" \"outerplanar\"; \"isolation number\" \"packing number\" outerplanar; \"gamma(G)\" \"2rho(G)\" \"sun graph\"; \"vertex-edge domination\" \"2-tree\". repositories: isolation number packing number graph; domination packing outerplanar"
 found = "paulklemstine/Lean has a page on packing isolating sets in block graphs that cites the source; it treats complete graphs and paths only. Nothing on the claim"
+read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
 query = "not searched: the site needs JavaScript and was not reached"
 found = "not searched: the site needs JavaScript and was not reached"
+read = "no"
 
 [[record.search]]
 source = "surveys-tables"
 query = "no survey table for these ratios is known to the author; related-work sections of arXiv:2606.18172v1, 2503.05562v1, 2602.18402v1, 2607.13424v1 and 2612.25776v1 read"
 found = "gamma <= 2 rho for treewidth 2 (2503.05562v1, Theorem 1.9) is the strongest statement found"
+read = "full"
 
 [[record.search]]
 source = "google-scholar"
 query = "not searched: refuses automated access; ordinary web searches were made instead (STATEMENT.md)"
 found = "not searched: refuses automated access"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the journal version, Discrete Math. 348 (2025) 114393, was not read"
 found = "no answer to the question, and no later version of the source"
+read = "partly"
+gap = "the journal version of arXiv:2402.05088 was not read"
 
 [[record.search]]
 source = "oeis"
 not_applicable = "no integer sequence is claimed"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "pith.science, papers that cite arXiv:2606.18172 (from the record-holder entry)"
+found = "arXiv:2612.08962 and arXiv:2607.13424; no answer to the question"
+read = "full"
 
 [[record.construction]]
 kind = "doubling"

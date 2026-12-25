@@ -10,51 +10,76 @@ model = "account B's model, see COLLAB.md"
 source = "leaps-in-bounds"
 query = "web search: leapsinbounds.org OR zerothesis.com graph saturation number house graph sat(n,H)"
 found = "nothing from the site; the site itself was not searched"
+read = "no"
 
 [[record.search]]
 source = "zerothesis"
 query = "the same web search"
 found = "nothing from the site; the site itself was not searched"
+read = "no"
 
 [[record.search]]
 source = "zenodo"
 query = "web search: zenodo \"saturation number\" house graph C5 with chord exact value 2026"
 found = "no Zenodo record in the results; not searched: Zenodo and DataCite themselves, the hosts were not reachable from the machine used"
+read = "no"
 
 [[record.search]]
 source = "oeis"
 query = "5,8,9,10,12,14,15,17,18"
 found = "not searched: oeis.org was not reachable from the machine used"
+read = "no"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv: house graph saturation number (newest first); house-saturated, theta graph, C5 plus chord since 2026-06-01; saturation number, minimum saturated graphs since 2026-09-01"
 found = "no result on the house; it is posed as open in arXiv:2606.22006 and listed as undetermined in arXiv:2608.16069. Not done: the full math.CO listing of the last twelve months"
+read = "partly"
+gap = "the full listing was not walked"
 
 [[record.search]]
 source = "github"
 query = "gh search repos and gh search code: house-saturated; sat(n, house); \"saturation number\" \"house graph\"; house_saturated"
 found = "nothing relevant"
+read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
 query = "house-saturated"
 found = "not searched: houseofgraphs.org was not reachable from the machine used"
+read = "no"
 
 [[record.search]]
 source = "surveys-tables"
 query = "dynamic survey DS19v2 (2021): house, theta graph, C5 with a chord, complement of P5; Jambulapati and Faudree 2014, table for n = 5..9"
 found = "survey: no occurrence found through a tool that answers questions on its text. Table: house values read as 5, 8, 9, 10, 12, nothing for general n"
+read = "partly"
+gap = "the dynamic survey was searched through a tool that answers questions on its text"
 
 [[record.search]]
 source = "google-scholar"
 query = "house graph saturation number"
 found = "not searched: no access"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "arXiv papers of Hua and Peng and of Bian, Cui, Ji and Ma: 2606.22006v2, 2606.22011v1 and v3, 2608.16069v1"
 found = "open problem in the first, listed as undetermined in the third, no solution in any; the forthcoming paper of Ji et al. (by 2606.22011v1, p. 17, on two other 5-vertex graphs) was not found"
+read = "partly"
+gap = "a forthcoming paper of Ji et al. was not found"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
+read = "no"
 
 [[record.construction]]
 kind = "doubling"

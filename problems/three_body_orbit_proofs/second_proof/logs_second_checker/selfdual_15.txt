@@ -1,0 +1,13 @@
+1837cc76c9a5562c89df33123dbda83c6747ff5f8bbeb58a9524e4e3d19e24ec  selfdual_15.cert
+0 ok 0.3s
+100 ok 32.8s
+200 ok 77.2s
+300 ok 107.9s
+400 ok 146.1s
+500 ok 181.9s
+600 ok 217.9s
+700 ok 250.8s
+800 ok 279.9s
+900 ok 314.2s
+1000 ok 344.1s
+VERIFIED syzygy N=1037 largest k/R: segments 4.678e-16, end 0.25 log2 rho -130.0 FLINT 3.6.0 358s

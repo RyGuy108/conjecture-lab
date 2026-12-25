@@ -14,46 +14,70 @@ not_applicable = "a collection of Ramsey-type bounds; representation numbers of 
 source = "zerothesis"
 query = "none"
 found = "not searched: not tried from this machine"
+read = "no"
 
 [[record.search]]
 source = "zenodo"
 query = "none"
 found = "not searched: Zenodo and DataCite answer HTTP 403 at the proxy"
+read = "no"
 
 [[record.search]]
 source = "oeis"
 query = "none"
 found = "not searched: HTTP 403 at the proxy"
+read = "no"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv keyword searches of 2026-12-24 listed in STATEMENT.md"
 found = "only the source (arXiv:2609.22311); the full listing of math.CO was not walked"
+read = "partly"
+gap = "keyword searches only"
 
 [[record.search]]
 source = "github"
 query = "code search: rook graph representation number word-representable; 'word-representable' rook; 2609.22311; 'word-representable' knight"
 found = "17, 22, 7 and 11 hits; a Lean formalisation of the source and a catalog, both with the questions open; text fragments only"
+read = "partly"
+gap = "text fragments only"
 
 [[record.search]]
 source = "house-of-graphs"
 query = "none"
 found = "not searched: HTTP 403 at the proxy"
+read = "no"
 
 [[record.search]]
 source = "surveys-tables"
 query = "Tables 2a, 2b and 3 of arXiv:2609.22311v1"
 found = "rook: entry (3, n >= 4) open; knight: >= 3 for m >= 3 except (3,3), (3,4)"
+read = "full"
 
 [[record.search]]
 source = "google-scholar"
 query = "none"
 found = "not searched: not reachable"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "S. Kitaev, A. Pyatkin: arXiv:2609.22311, 2609.20881 (abstract), 2611.08553; doi:10.33048/daio.2026.33.858"
 found = "no value for rook graphs with m >= 3 other than (3,3), none for knight graphs with m >= 4; the Acta Informatica version not read"
+read = "partly"
+gap = "arXiv:2609.20881 was read as an abstract only, the Acta Informatica version not at all"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
+read = "no"
 
 [[record.construction]]
 kind = "doubling"
@@ -107,46 +131,70 @@ not_applicable = "a collection of Ramsey-type bounds; representation numbers of 
 source = "zerothesis"
 query = "none"
 found = "not searched: not tried from this machine"
+read = "no"
 
 [[record.search]]
 source = "zenodo"
 query = "none"
 found = "not searched: Zenodo and DataCite answer HTTP 403 at the proxy"
+read = "no"
 
 [[record.search]]
 source = "oeis"
 query = "none"
 found = "not searched: HTTP 403 at the proxy"
+read = "no"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv keyword searches of 2026-12-24 listed in STATEMENT.md"
 found = "only the source (arXiv:2609.22311); the full listing of math.CO was not walked"
+read = "partly"
+gap = "keyword searches only"
 
 [[record.search]]
 source = "github"
 query = "code search: rook graph representation number word-representable; 'word-representable' rook; 2609.22311; 'word-representable' knight"
 found = "17, 22, 7 and 11 hits; a Lean formalisation of the source and a catalog, both with the questions open; text fragments only"
+read = "partly"
+gap = "text fragments only"
 
 [[record.search]]
 source = "house-of-graphs"
 query = "none"
 found = "not searched: HTTP 403 at the proxy"
+read = "no"
 
 [[record.search]]
 source = "surveys-tables"
 query = "Tables 2a, 2b and 3 of arXiv:2609.22311v1"
 found = "rook: entry (3, n >= 4) open; knight: >= 3 for m >= 3 except (3,3), (3,4)"
+read = "full"
 
 [[record.search]]
 source = "google-scholar"
 query = "none"
 found = "not searched: not reachable"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "S. Kitaev, A. Pyatkin: arXiv:2609.22311, 2609.20881 (abstract), 2611.08553; doi:10.33048/daio.2026.33.858"
 found = "no value for rook graphs with m >= 3 other than (3,3), none for knight graphs with m >= 4; the Acta Informatica version not read"
+read = "partly"
+gap = "arXiv:2609.20881 was read as an abstract only, the Acta Informatica version not at all"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
+read = "no"
 
 [[record.construction]]
 kind = "doubling"

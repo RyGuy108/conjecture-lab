@@ -1,0 +1,14 @@
+68eff2d612166bb863a064cace7890e04e86f75ec08bca12002b3941f098fe4d  table1_ic2.cert
+0 ok 0.5s
+100 ok 69.4s
+200 ok 166.9s
+300 ok 254.0s
+400 ok 312.9s
+500 ok 386.8s
+600 ok 453.5s
+700 ok 535.4s
+800 ok 584.3s
+900 ok 651.2s
+1000 ok 738.2s
+1100 ok 798.5s
+VERIFIED brake N=1126 largest k/R: segments 7.838e-11, end 0.25 log2 rho -130.0 FLINT 3.6.0 817s

@@ -15,46 +15,70 @@ not_applicable = "a collection of Ramsey-type bounds; representation numbers of 
 source = "zerothesis"
 query = "none"
 found = "not searched: not tried from this machine"
+read = "no"
 
 [[record.search]]
 source = "zenodo"
 query = "web search: \"representation number\" hypercube \"Q_5\" OR \"Q_6\" OR \"5-cube\" OR \"6-cube\" word-representable 4-representable word SAT github OR zenodo 2026"
 found = "nothing relevant in the web search; Zenodo and DataCite themselves not searched: HTTP 403 at the proxy"
+read = "no"
 
 [[record.search]]
 source = "oeis"
 query = "1, 2, 3, 4, 4, 4"
 found = "not searched: HTTP 403 at the proxy"
+read = "no"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv keyword searches of 2026-12-24 listed in STATEMENT.md (word-representable, representation number, Boolean cube; published after 2025-12-24)"
 found = "nothing on R(Q_n) for n >= 5; the full listing of math.CO was not walked"
+read = "partly"
+gap = "keyword searches only"
 
 [[record.search]]
 source = "github"
 query = "code search: \"word-representable\" hypercube; hypercube representation number word-representable; cube k-representable word-representable; \"word-representable\" \"R(Q\""
 found = "45, 41, 4 and 1 hits; the fragments shown concern other questions; files not opened"
+read = "partly"
+gap = "fragments only, files not opened"
 
 [[record.search]]
 source = "house-of-graphs"
 query = "none"
 found = "not searched: HTTP 403 at the proxy"
+read = "no"
 
 [[record.search]]
 source = "surveys-tables"
 query = "S. Kitaev, V. Pyatkin survey and the book of Kitaev and Lozin"
 found = "not searched: not read; both are older than the question of 2024"
+read = "no"
 
 [[record.search]]
 source = "google-scholar"
 query = "none"
 found = "not searched: not reachable"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "Pyatkin and Safarova 2026 (doi:10.33048/daio.2026.33.858); Hefty, Horn, Muir and Owens 2024 (doi:10.37236/12806) and 2026 (doi:10.1016/j.jcta.2026.106215)"
 found = "the first two read: both state the question as open; the third, JCTA 223 (2026) 106215, not read (closed)"
+read = "partly"
+gap = "J. Combin. Theory A 223 (2026) 106215 was not read"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
+read = "no"
 
 [[record.construction]]
 kind = "doubling"

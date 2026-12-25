@@ -1,7 +1,29 @@
 # Changes since the version of 21 December 2026
 
-No bound changed. The main correction is the source of the five Turán bounds. Section, table and theorem
-numbers are those of the new version. Entry ids are those of the fix list of 22 December 2026.
+Two results changed, and both are waiting for a review by a person or a different AI model: R(C4,C4,K4,K4) >= 97
+(was 90) and t_3(4) = 91 exactly (was <= 91). The main correction is the source of the five Turán bounds. Section, table and theorem
+numbers are those of the version of 23 December, except where the first section below says otherwise. Entry ids are
+those of the fix list of 22 December 2026.
+
+## The two results of 24 December (25 December 2026)
+
+- **R(C4,C4,K4,K4) >= 97** (abstract, Tables 1 to 3 and 6, Theorem 3.1, Sections 3 and 7): was 90, from a colouring of K_89. Now a
+  colouring of K_96, with a new Section 3.4 that describes it and proves why it has no K_4 in colours 2 and 3 (Proposition 3.3). The
+  colouring of K_89 stays, as an earlier one, and its file is now controls/verify/good/n89.json.
+- **t_3(4) = 91** (abstract, Tables 1, 2 and 6, Theorem 4.1, Sections 4 and 7): was 36 <= t_3(4) <= 91. New: the lower bound, by a complete list of
+  142,879 classes of families, and that the assignment on K_{7,91} is unique. Section 4 describes the list and what the script checks.
+- **Credit for t_3(4) <= 91** (abstract, Sections 1 and 4): was presented as a result of ours with no earlier source. Now says that Theorem 4.2 with
+  Lemma 4.3 of Allagan et al. gives it in one step.
+- The abstract and Sections 1, 2.6, 3 and 4 say that no person and no other AI model has reviewed the two new results.
+- Section 3.4 credits Xu, Xie, Exoo and Radziszowski (2004) with adding a vertex to each of several blocks, and says that bounds up to 92 also
+  come out of Boza's method with a SAT solver.
+- Sections 3.10 and 7: "Attempts at n = 90 failed", the open question about K_90, the open question whether t_3(4) = 91, and the suggestion to search with blocks
+  of six vertices are replaced, since the new results answer them.
+- Sections 1 and 2: two results now rest on a proof that something does not exist, not one. The lower bound on t_3(4) has one checker in the
+  repository, not two, and the paper says so.
+- The cited commit is now one that holds these results, and the control counts are those of that commit (19 good, 89 bad).
+- The numbers that were typed by hand because "the problem has no claim file" now come from the claim files, and the check fails when a paper and the
+  records differ.
 
 ## Turán numbers (Section 5)
 
@@ -30,8 +52,8 @@ numbers are those of the new version. Entry ids are those of the fix list of 22 
 
 ## Title, date and claims of novelty
 
-- The statement on tools is now "Use of AI and computational resources". It says that AI agents wrote and ran the code and
-  corrected the text, and that no independent novelty review has passed yet. "Arranged independent novelty checks" is
+- The statement on tools is now "Use of AI and computational resources". It says that AI agents wrote and ran the code,
+  searched the literature, and drafted and corrected the text, under the author's direction, and that no independent novelty review has passed yet. "Arranged independent novelty checks" is
   removed.
 - The two other papers of the project are cited with the titles of their corrected versions.
 - Title: "New bounds for ..." is now "Bounds for ...". The date line adds "corrected 23 December 2026".

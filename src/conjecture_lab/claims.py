@@ -62,7 +62,13 @@ SOURCES = (
     "surveys-tables",
     "google-scholar",
     "record-holder",
+    "ai-trackers",
+    "forward-citations",
 )
+# How much of a source was read. `partly` needs `gap`, which says what was left out.
+READ = ("full", "partly", "no")
+# Google Scholar answers agents with a human check, so another citation index may stand in for it.
+STAND_IN = {"google-scholar": "forward-citations"}
 CONSTRUCTIONS = ("doubling", "product", "direct-sum", "recursive", "deletion", "table", "corollary")
 
 _REQUIRED: dict[str, type] = {
@@ -577,21 +583,43 @@ def _entries_errors(record: dict, key: str, field_name: str, required: tuple[str
         if not isinstance(name, str) or name not in required:
             errors.append(f"unknown {field_name} {name!r} (one of {', '.join(required)})")
             continue
-        extra = sorted(set(row) - {field_name, "not_applicable", "reaches", *text_keys})
+        allowed = {"read", "gap"} if key == "search" else {"reaches"}
+        extra = sorted(set(row) - {field_name, "not_applicable", *allowed, *text_keys})
         if extra:
             errors.append(f"{name}: unknown keys {', '.join(extra)}")
         if "not_applicable" in row:
-            if not _text(row["not_applicable"]) or any(k in row for k in (*text_keys, "reaches")):
+            if not _text(row["not_applicable"]) or any(k in row for k in (*text_keys, *allowed)):
                 errors.append(f"{name}: not_applicable needs a reason and stands alone")
         else:
             errors += [f"{name}: missing `{k}`" for k in text_keys if not _text(row.get(k))]
             if key == "construction" and row.get("reaches") not in ("yes", "no"):
                 errors.append(f"{name}: `reaches` must say yes or no: does it reach the claimed value?")
+            if key == "search":
+                errors += _reading_errors(name, row)
         seen.add(name)
     missing = [name for name in required if name not in seen]
     if missing:
         errors.append(f"no entry for {', '.join(missing)}; a source that cannot apply says why")
     return errors
+
+
+def _reading_errors(name: str, row: dict) -> list[str]:
+    if row.get("read") not in READ:
+        return [f"{name}: `read` must be one of {', '.join(READ)}: how much of the source was read?"]
+    if row["read"] == "partly" and not _text(row.get("gap")):
+        return [f"{name}: read = 'partly' needs `gap`: what was not read"]
+    if row["read"] != "partly" and "gap" in row:
+        return [f"{name}: `gap` goes with read = 'partly' only"]
+    return []
+
+
+def unread(records: list[dict]) -> list[str]:
+    """The sources that apply and that nobody read, in any of these records of one claim. The
+    stand-in of a source counts as that source."""
+    rows = [row for record in records for row in record.get("search", [])]
+    read = {row["source"] for row in rows if "not_applicable" in row or row["read"] != "no"}
+    looked_up = {row["source"] for row in rows if row.get("read") in ("full", "partly")}
+    return [s for s in SOURCES if s not in read and STAND_IN.get(s) not in looked_up]
 
 
 def record_errors(record: object) -> list[str]:
@@ -600,9 +628,11 @@ def record_errors(record: object) -> list[str]:
         return ["must be a table"]
     errors = [
         f"unknown key `{k}`"
-        for k in sorted(set(record) - {"claim", "date", "account", "model", "search", "construction"})
+        for k in sorted(set(record) - {"claim", "date", "account", "model", "previous_best_quote", "search", "construction"})
     ]
     errors += [f"missing `{k}`" for k in ("claim", "account", "model") if not _text(record.get(k))]
+    if "previous_best_quote" in record and not _text(record["previous_best_quote"]):
+        errors.append("`previous_best_quote` must be the line or table cell itself; leave it out if there is none")
     if not _is_date(record.get("date")):
         errors.append("`date` must be a TOML date")
     elif record["date"] > dt.date.today():
@@ -673,6 +703,16 @@ def _novelty_errors(root: Path, problem: Problem, claims: list[Claim]) -> list[s
         own = [r for r in records if r["claim"] == claim.id]
         if not own:
             errors.append(f"claim {claim.id} is {claim.novelty!r} and needs a record in {NOVELTY}")
+        elif missing := unread(own):
+            errors.append(
+                f"claim {claim.id}: nobody has read {', '.join(missing)}, so its novelty must be 'none' until "
+                "someone has (METHOD.md section 10)"
+            )
+        if own and claim.previous_best and not any("previous_best_quote" in r for r in own):
+            errors.append(
+                f"claim {claim.id} is {claim.novelty!r} and needs `previous_best_quote` in {NOVELTY}: the line or "
+                "table cell that gives the previous best, copied from its source"
+            )
         if not _beats(claim):
             errors.append(
                 f"claim {claim.id} does not improve on its previous_best {claim.previous_best}, so its "
@@ -775,6 +815,8 @@ def _receipt_errors(root: Path, problem: Problem, claim: Claim, own: list[dict])
         errors.append(f"{where}: the reviewer had already written in {NOVELTY}, so their search was not blind")
     if data["date"] < redone[0]["date"]:
         errors.append(f"{where} is dated before the reviewer's own search")
+    if missing := unread(redone):
+        errors.append(f"{data['blind_record']}: the reviewer did not read {', '.join(missing)}")
     if kinds := _reaching(redone[0]):
         errors.append(f"{data['blind_record']}: {', '.join(kinds)} reaches the value, so the claim is not new")
 

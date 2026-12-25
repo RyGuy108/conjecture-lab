@@ -1,0 +1,26 @@
+c747f71ae251f5c1c8fa514129540a349d3f3cb923a0811f6933a7223c435d68  selfdual_5.cert
+0 ok 0.2s
+100 ok 25.5s
+200 ok 48.7s
+300 ok 70.8s
+400 ok 89.6s
+500 ok 117.3s
+600 ok 145.4s
+700 ok 168.0s
+800 ok 192.5s
+900 ok 218.4s
+1000 ok 243.1s
+1100 ok 267.8s
+1200 ok 294.8s
+1300 ok 319.3s
+1400 ok 340.6s
+1500 ok 360.7s
+1600 ok 382.4s
+1700 ok 406.5s
+1800 ok 423.4s
+1900 ok 441.4s
+2000 ok 462.7s
+2100 ok 488.1s
+2200 ok 507.4s
+2300 ok 524.5s
+VERIFIED brake N=2318 largest k/R: segments 1.993e-06, end 0.25 log2 rho -130.0 FLINT 3.6.0 527s

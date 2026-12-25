@@ -1,5 +1,5 @@
 {
- "description": "A336907: n-step neighbour-avoiding SAWs on fcc; values = [program A, program B] (B only for n >= 8)",
+ "description": "A336907: n-step neighbour-avoiding SAWs on fcc; values = [program A, program B] to n = 16 (B only for n >= 8), then [program C, program D]",
  "terms": [
   {
    "n": 0,
@@ -111,6 +111,19 @@
     24724822825740,
     24724822825740
    ]
+  },
+  {
+   "n": 17,
+   "values": [
+    161334270752988,
+    161334270752988
+   ]
   }
- ]
+ ],
+ "one_program_only": {
+  "18": 1052197410854820,
+  "19": 6859106457171372,
+  "20": 44694802811041260,
+  "21": 291126925521870996
+ }
 }

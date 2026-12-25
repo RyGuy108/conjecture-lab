@@ -1,7 +1,8 @@
 # What this problem establishes; format in README.md. Nothing is claimed new. One claim per part script (and
 # per test); selfdual_1 is a control, already certified by Takimoto (2026). NOT claimed: that the recorded
-# x0, y0, T0 are the catalogue's values (no script compares them; account D did by hand, RESULT.md Review);
-# that the orbits are distinct; uniqueness, least period or stability.
+# x0, y0, T0 are the catalogue's values (verify.py compares them with a copy of the catalogue's digits, which account D compared by hand, RESULT.md Review);
+# uniqueness or stability; least period and
+# distinctness only in the last claim, which is checked off CI by a second program (second_proof/).
 
 [[claim]]
 id = "orbits_table1"
@@ -114,3 +115,16 @@ rests_on = "the reflection lemma and the brake lemma (proved in RESULT.md, How i
 novelty = "none"
 previous_best = ""
 previous_best_source = "no earlier proof found for these free-fall orbits (searches of 2026-12-18 to 2026-12-22; MathSciNet and zbMATH not searched, the orbit lists inside other records not all read)"
+
+[[claim]]
+id = "sixteen_orbits"
+statement = "for each of the sixteen orbits of the record other than selfdual_1 there is a collision-free periodic free fall of three unit masses (bodies 2 and 3 at rest at (-1/2, 0) and (1/2, 0), body 1 at rest at (x, y)) with x, y and T within 2^-90 of the recorded x0, y0 and T0 and T its least period, and no two of the sixteen agree up to translation, rotation, reflection, scaling, relabelling, time shift and time reversal"
+kind = "existence"
+value = ""
+method = "witness"
+check = "off-ci"
+record = "result.json"
+rests_on = "the lemmas B, R, P, S and Theorem K proved in second_proof/NOTES.md, and FLINT/Arb 3.0.1 with GMP and gcc; run of 2026-12-24, second_proof/SUMMARY.txt. Existence is also shown in CI by the claims above, by other code and another method"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no proof found for any of the sixteen; Takimoto (alphaXiv 2612.interval-certification-three-body-brake-orbits, Oct 2026) certifies seven other free-fall orbits of the catalogue (STATEMENT.md, 2026-12-24)"
