@@ -265,3 +265,11 @@ def test_thresholds_of_corollary_7():
     # Theorem 9 alone for l = 9 (j = 3)
     k, n = 3 * 9 + 18, 8 * (3 * 8 + 27)
     assert -(-9 * k // (n - 9 * k)) * k + 1 == 6076
+
+
+def test_check_lemmas_from_the_definitions():
+    """PROOF.md's statements on small cases (METHOD.md section 7), and that the check can fail."""
+    from problems.cyclic_ramsey_nested_words import check_lemmas
+
+    assert check_lemmas.main([]) == 0
+    assert check_lemmas.main(["--self-test"]) == 0

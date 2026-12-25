@@ -61,7 +61,8 @@ All runs on one core (`nice -n 10`), CaDiCaL 1.7.3 (`/usr/bin/cadical`), drat-tr
   `controls/verify_unsat/`: good = unsat.json; bad = wrong CNF hash, wrong clause count,
   missing instance, lrat_check not "accepted", truncated proof, a proof with a broken final
   step, a valid proof of another instance, an in-repo proof marked external, a wrong hash for
-  an external instance, the proved CNF of one cycle type recorded for another.
+  an external instance, the proved CNF of one cycle type recorded for another, a new external
+  instance that is not marked unsatisfiable, and a new external instance with a wrong hash (12 files).
 - Clause counts agree between the Python builder and the independent C generator `c/gen.c`
   for every instance (e.g. 35284 for 29x1, 871872 for 13x1, 4491810 for 7x1).
 - Solver and checker runs (CNFs written by `verify_unsat.py --write DIR`; commands
@@ -174,7 +175,8 @@ of Paley, K_30 extensions of Paley, float and boolean sizes, a one-sided flip, K
 is not induced) and 3 true ones accepted. verify_unsat.py: 22 rejected, among them the extension CNF with one clause dropped, its
 hash recomputed, and a genuine proof of that weaker CNF.
 
-**Defects** (none changes a verdict; left for the authors):
+**Defects** (none changes a verdict; 3, 4 and 6 were corrected by the reviewer on 2026-12-25, when the freeze on claim texts
+ended; 1, 2 and 5 are left for the authors):
 
 1. verify_unsat.py never reads `cnf_vars` or `meaning`. A record with `"cnf_vars": 16` for cyclic29x1 (again: exit 0), with
    `"cnf_vars": 15.0`, or with a `meaning` that names another cycle type (3^10, which nobody refuted) is accepted. The printed

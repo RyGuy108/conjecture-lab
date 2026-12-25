@@ -108,10 +108,23 @@ Not reached by a small case and only read: the statement "for all r > 2 B_max" i
 **Re-run.** `verify.py`: exit 0; controls 3 good accepted, 28 bad rejected. `verify_lowgroup.py`: exit 0 (bounds 6, 11, 16);
 controls 3 good accepted, 15 bad rejected. `uv run pytest -q problems/cyclic_ramsey_nested_words`: 20 passed.
 
-**Defects.** None in the mathematics. Two notes: (1) `lemma_check` in status.toml is still `pending`, so under METHOD.md
-section 7 this proof does not yet count as reviewed, whatever this section says; the program above could serve as the model for
-the author's `check_lemmas.py`. (2) The `claim` in status.toml ends "not reviewed"; claim texts are not the reviewer's to change
-(Ryan, 2026-12-24), so it was left as it is.
+**Defects.** None in the mathematics.
+
+**Added on 2026-12-25 (account D, `claude-fable-5-2`).** The folder had `lemma_check = "pending"`, and under METHOD.md section 7 a
+proof without a check from the definitions does not count as reviewed. I wrote `check_lemmas.py` in this folder (42 statements,
+458,333 cases, 0 failures, about 5 s; `--self-test` plants five false statements, among them Lemma 2 with 5 in place of 6 and
+Lemma 4 without the term 2 floor(t/2), and each is caught), and `test_problem.py` runs it. It shares no code with verify.py,
+verify_lowgroup.py or search.py: the largest nested system is computed by a window recursion that is first compared with a literal
+enumeration of all sequences (1). By number: **recomputed** Section 0; the construction, the set-up with (2) and (3), the bounds
+for single q, Lemma 2, Lemma 3 and Theorem 1 for r = 4..12; Lemma 4 with the three parts of its proof; the colourings built in
+Corollary 5; the arithmetic of Corollaries 5, 6, 7 and every entry of the table of Corollary 7; in Corollary 8 the value
+R_2(k) = 2k, the N nested matchings and the upper bound on three exact values; Theorem 9 with its Claim for j = 2 (r = 4..8) and
+j = 3 (r = 4..7); Section 4 with M(w) of all eleven words and the pattern for even r <= 16 and odd r <= 15. **Only read**: the
+case analysis inside the proof of Lemma 2; the reduction "one run settles all r > B" in the proof of the Claim; Konig's and
+Turan's theorems and the limit in Corollary 8. **Not opened**: Theorem 4.1 of arXiv:2611.08375. PROOF.md now has a Section 5 that
+lists this, and its status line, the `claim` in status.toml and `theorem_1` in claims.toml no longer say "not reviewed" (the
+freeze on claim texts ended on 2026-12-25). Those are the only changes to PROOF.md since the commit read; `reviewed_commit` names
+the commit that holds them. No person has read the proof.
 
 **Not checked.** arXiv:2611.08375 and every other source; the annealing search and how the words were found; the pattern of
 Section 4 for r other than those of the recorded words; any search for smaller k.

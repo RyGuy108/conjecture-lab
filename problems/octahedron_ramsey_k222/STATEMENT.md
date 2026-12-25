@@ -118,5 +118,6 @@ all four) and exits 0 only if neither colour has a copy.
 Symmetric K_30 screens: for a permutation sigma of prime order, a CNF with one variable per
 edge orbit of <sigma> and, for every copy of K_{2,2,2}, the clauses "not all red" and "not
 all blue". c/gen.c builds it for search; verify_unsat.py rebuilds it independently in
-Python, and an UNSAT answer counts only with an LRAT proof accepted by drat-trim. Lean:
+Python, and an UNSAT answer counts only with an LRAT proof accepted by cake_lpr
+(`proofs/manifest.json`; the first plan named drat-trim). Lean:
 nothing planned.

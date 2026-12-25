@@ -4,9 +4,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-- **Written proof, unreviewed** (PROOF.md, Theorem A): sat(n, house) = ceil(3(n-1)/2) for every n >= 5 except sat(5, house) = 5 (the
+- **Written proof, reviewed by another model, not by a person** (PROOF.md, Theorem A): sat(n, house) = ceil(3(n-1)/2) for every n >= 5 except sat(5, house) = 5 (the
   5-cycle) and sat(8, house) = 10 (K_4 with a leaf at each vertex). If it holds, it answers Problem 5.2 of Hua and Peng, arXiv:2606.22006.
-- **Written proof, unreviewed** (PROOF.md, Theorem B): for odd n >= 7 the extremal graphs are three explicit families, T, K and B, and one more graph F for
+- **Written proof, reviewed by another model, not by a person** (PROOF.md, Theorem B): for odd n >= 7 the extremal graphs are three explicit families, T, K and B, and one more graph F for
   n = 7: 5 graphs for n = 7, and p + 2 for n >= 9, where p is the number of partitions of (n-3)/2 into at most three parts.
 - **By program, in CI:** the values 5, 8, 9, 10, 12 for n = 5..9 and all extremal graphs for these n; the upper bound for n <= 40; the three families for odd n <= 21.
 - **By program, off-CI:** the values and all extremal graphs for the larger n in the table.
@@ -53,7 +53,7 @@ The extremal graphs for even n are listed for n = 6, 8, 10, 12, 14 only (`result
   (511 graphs, each from every vertex of minimum degree); `python3 check_lemmas.py --random 20000` on 20000 random ones with 8 to 18 vertices. No failure. Case 3 has 328 and 3436 (graph, root) pairs in these runs.
   Lemma 4.5 is reached by none of these graphs; `python3 check_lemmas.py offci/lemma_4_5_graph.txt` tests it on one graph with 14 vertices (12 times, no failure; also in the tests).
   Such tests can refute a lemma; they do not check an argument.
-- The text of PROOF.md was read line by line by one other agent of the same model family, no error found; not read by a person or another model. By the author's own judgement the steps to attack first are 6.3 and 6.4 (Theorem B only), 5.5 and 5.7 (Theorem A), and 4.5, 4.6.
+- The text of PROOF.md was read line by line by one other agent of the same model family and then by account D on another model (Review below), no error found; not read by a person. By the author's own judgement the steps to attack first are 6.3 and 6.4 (Theorem B only), 5.5 and 5.7 (Theorem A), and 4.5, 4.6.
 
 ## Review
 
@@ -116,11 +116,14 @@ graphs with 10 edges (K_4 with four leaves) and none with fewer. The helper's `s
 `lemmas` (n <= 11) modes were run again and print what is reported above; `has_house` in `_brute.c` was read (a triangle a b x and
 a 4-cycle a b c d on five different vertices). The enumerations for n = 13, 14, 15 were not run a second time.
 
-**For the record keepers.** The words "unreviewed" and "not read by a person or another model" (status.toml `claim`, lines 7, 9
-and 56 to 60 of this file, PROOF.md line 3, claims.toml `theorem_a` and `theorem_b`) are out of date as far as "another model" goes; no
-person has read the proof. They were left unchanged: claim texts and claims.toml are not the reviewer's to edit (Ryan, 2026-12-24).
-The lists behind "511 graphs" for check_lemmas.py and the second reader's SAT search named in PROOF.md section 8 are not in the
-repository.
+**Records brought up to date on 2026-12-25** (the freeze on claim texts ended that day). The words "unreviewed" and "not read by
+... another model" were replaced in the `claim` of status.toml, in the Outcome and "How it was checked" above, in the status line of
+PROOF.md and in `theorem_a` and `theorem_b` of claims.toml; `theorem_b` now names sections 2 to 7, on which its proof rests (it uses 2.1,
+2.2 and 2.4). Nothing else in PROOF.md was changed: the three wording points above are left to the author, and none is an error (in
+5.7 and 6.2 the printed reason is also a true one, since a path v1 p q v2 needs p and q to be b and v0 in some order, and these are
+not adjacent). `reviewed_commit` in status.toml names the commit that holds this status line, which differs from the commit read
+(15bf872) in PROOF.md by that one line. No person has read the proof. The lists behind "511 graphs" for check_lemmas.py and the
+second reader's SAT search named in PROOF.md section 8 are still not in the repository.
 
 **Not checked.** Novelty and the cited sources (no network). The proof for n >= 16 beyond reading; there is no formal proof. `make check`
 for the whole repository.
