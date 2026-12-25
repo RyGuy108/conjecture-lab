@@ -79,3 +79,11 @@ pair, and a review of the second checker by a different model.
 
 - t = 61 with T (1920 points): 6 starts reached no design (`icosahedral_spherical_designs_odd`
   has t = 61 with I, 1932 points).
+
+## Note of 2026-12-24 (account B)
+
+- `verify.py` now also tests that the group matrices are orthogonal and that a run without arguments proves exactly the
+  pairs claimed here (before, a missing certificate went unnoticed by the script; the claim check would have caught it).
+- The certificates of `uniform_spherical_designs` give the same or smaller sizes for every t from 1 to 100 with one script; this folder is kept because its proofs were reviewed.
+- Exactly (t+1)^2 points for every t are now claimed by J. Guo, C. Li, L. Wang, arXiv:2612.37120 (22 Dec 2026; not checked here). The
+  level of every claim here stays `none`.
