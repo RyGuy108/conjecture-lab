@@ -17,8 +17,8 @@ Gibbs measures, for q = 4 and w >= 0.262, q = 5 and w >= 0.127, q = 3 and w >= 0
 This file extends PROOF.md, which treats proper 4-colourings (w = 0, q = 4). It can be read alone. Status:
 written 2026-12-24. `verify_potts.py` checks the numbers in Lemma 5 and every numerical inequality in Section
 2; RESULT.md says which coefficients of which polynomials it recomputes. Sections 3 to 6 rest on the text
-alone. Read once by a second agent of the same model on 2026-12-24 (RESULT.md); no person and no other model has
-read it.
+alone. Read once by a second agent of the same model on 2026-12-24 and reviewed for correctness by account D on
+another model on 2026-12-25 (RESULT.md, "Review"); no person has read it.
 
 ## Not checked by program
 

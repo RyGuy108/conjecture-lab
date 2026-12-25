@@ -170,7 +170,8 @@ class. For q = 5 at w = 0, Platnick and Randall prove a contraction estimate on 
 repositories of December 2026 claim uniqueness (challenge PC-657 of physics-commons; seen by title, not checked). For q = 3 at w = 0
 algebraic decay is expected.
 
-**Verdict:** partly settled here, by a written proof that no person has read. The proof covers decay on all
+**Verdict:** partly settled here, by a written proof that no person has read (reviewed by another model on
+2026-12-25: RESULT.md, Review). The proof covers decay on all
 tori and uniqueness among Gibbs measures invariant under a finite-index group of translations. Uniqueness
 among all Gibbs measures for q = 4 stays open. No statement about novelty is made.
 

@@ -27,7 +27,8 @@ the tail field, or anything about Glauber dynamics. So the problem is answered o
 uniqueness half of it stays open for q = 4.
 
 Status: written 2026-12-24. Read in full by a second agent of the same model family on 2026-12-24
-(RESULT.md, "Second reading"); no person and no other model has read it. Sections 1 and 2 use numbers that `verify.py`
+(RESULT.md, "Second reading") and reviewed for correctness by account D on another model on 2026-12-25
+(RESULT.md, "Review"); no person has read it. Sections 1 and 2 use numbers that `verify.py`
 recomputes and checks; Sections 3 to 5 (Theorems B, C, D) rest on the text alone.
 
 ## Not checked by program
@@ -172,7 +173,7 @@ For even N let
 By (0.1), 1 - q_N is the sum of the squares of the weights |lambda|^N/Z(N,2N) of T_{2N}, and 1 - p_N
 the same for T_N. So both are in [0,1).
 
-**Lemma 4 (doubling).** For even N: p_{2N} <= f(q_N) and, if f(q_N) <= 1, q_{2N} <=
+**Lemma 4 (doubling).** For even N: p_{2N} <= f(q_N) and, if f(q_N) < 1, q_{2N} <=
 f(1 - (1 - f(q_N))(1 - q_N)^2).
 
 Proof. 1 - p_{2N} = Z(4N,2N)/Z(2N,2N)^2 = (sum w^4)/(sum w^2)^2 for the weights
