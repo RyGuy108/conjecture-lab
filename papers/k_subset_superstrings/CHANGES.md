@@ -19,7 +19,7 @@ Section and theorem numbers are those of the new version. Entry ids are those of
   not read. The 1983 paper of Lonc, Traczyk and Truszczynski is cited as not read, with the exact values as reported by Weissenfels,
   Iurlano and Raidl (p. 11), and with the note that Debski and Lonc report only an asymptotic length from it.
 - **Ancillary files** were never public. The paper now names the checkers in the repository and says which run in CI.
-- **Use of AI**: the statement says that AI agents wrote and ran the code and corrected the text, and that no independent
-  novelty review has passed yet.
+- **Use of AI**: the statement says that AI agents wrote and ran the code, searched the literature, and drafted and corrected
+  the text, under the author's direction, and that no independent novelty review has passed yet.
 - "Improved", "new" and "first" are removed as claims about our results.
 - Not changed: the ten universal cycles, their blocks and the proof of the lower bound.
