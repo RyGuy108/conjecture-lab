@@ -30,16 +30,40 @@ E(h) = -5 sqrt 5 - 2 h - 5 (h - 1)^2/(4 + sqrt 5). For h >= 5 + sqrt 5 the state
 (f) Behind (d): every state with M >= 5 has exchange energy H_0 >= -5 sqrt 5 + (M - 2) + (4 + sqrt 5)(M - 2)^2/20. For M > 5
 equality holds only for the decagon states and the state with all spins along the field.
 
-In units of the saturation field 5 + sqrt 5 this is 0.40602 < h*/h_sat < 0.40604. The paper counts every edge twice, so
-its field is B = 2h: 5.87612 < B_c < 5.87616. PROOF.md has the proof and the conversion.
+(g) *Below the jump.* For 0 < h < h* the ground states are exactly the 4-theta states s3(h), up to automorphisms of the graph, rotations about the field
+and reflections in planes that contain it. A 4-theta state belongs to a 3-fold axis of the icosahedron. The axis divides the vertices into four layers of three; the spins of
+layer i have one polar angle t_i, and each keeps the azimuth of its vertex around the axis. The angles of s3(h) are the critical point of the energy that continues the
+vertex directions themselves from h = 0 (PROOF_LOWFIELD.md, sections 1 and 4).
+(h) *Exactly one jump.* So E is differentiable at every h > 0 except at h*, and it is not differentiable at h*: there is exactly one field h > 0 at which the
+magnetization of the ground states jumps. On (0, h*) the magnetization increases strictly and continuously.
+(i) 2.93806899745 < h* < 2.93806899747. The jump goes from a value between 4.71461490 and 4.71461491 to a value between 5.10783815 and 5.10783816; its size
+lies between 0.39322324 and 0.39322325.
 
-Not claimed: that there is no other jump at fields between 0 and h*, the shape of the ground states below h*, the exact lower end of the
-jump, or the exact value of h*. There is no Lean challenge.
+Parts (a) to (f) are checked in CI, up to the written deductions. Parts (g) to (i) rest in addition on an interval computation of about ten minutes that CI repeats only in part.
+
+In units of the saturation field 5 + sqrt 5 the bounds in (b) read 0.40602 < h*/h_sat < 0.40604. The paper counts every edge twice, so
+its field is B = 2h: 5.87612 < B_c < 5.87616. PROOF.md has the proof of (a) to (f) and the conversion, PROOF_LOWFIELD.md that of (g) to (i).
+
+Not claimed: the exact value of h*, which is enclosed as the zero of an analytic function; closed formulas for the angles t_i(h); anything about positive temperature,
+hysteresis or quantum spins. There is no Lean challenge, and no part of this is a Lean proof.
 
 ## Literature check
 
-Three passes, all on 2026-12-24: the one that chose the target, one while the record of the jump was written, and one for the
-ground states above the jump.
+Four passes: three on 2026-12-24 (the one that chose the target, one while the record of the jump was written, and one for the
+ground states above the jump) and a short one on 2026-12-25 for the statement "exactly one jump".
+
+**Fourth pass, 2026-12-25, on parts (g) to (i) (queries as typed):**
+
+- GitHub, on the problem board lefttosolve2/open-math-agents, which asks for exactly (h). Code search "heisenberg-icosahedron-single-metamagnetic-transition" in that repository:
+  three files, the question (content/chemistry/problems.json), a Lean file with the question (statements/, with the source and the wording of the question at its head) and an index (data/cs_lean.json). Outside it
+  only copies of the board's lists, in two repositories. Issues "heisenberg-icosahedron": none. Pull requests with that name: one, 353665, opened and merged on 2026-12-24 (16:20 to
+  16:28 UTC), whose text names the problem and no result. We could not list its files; as no file with a solution is found, we take it to be the one that added the Lean question. Commit search:
+  the two commits of that pull request. **So no answer to the board's question was found as of 2026-12-25.** The repository itself and the board's web page were not open to us, only the search.
+- The board accepts only a Lean 4 proof. What is here is a written proof with an interval computation, so it does not count as an answer there.
+- alphaXiv, "rigorous or computer-assisted proof that the classical Heisenberg antiferromagnet on the icosahedron has exactly one magnetization jump, or proof of its low-field ground states",
+  keywords classical Heisenberg, icosahedron, magnetization jump, proof, ground states, newest first: 1604.05206, 2511.06004, 1410.3444, 2311.17205, 2207.11077, 2005.10487, 1710.00318 and others. No proof.
+- Web: classical Heisenberg antiferromagnet icosahedron exactly one metamagnetic transition magnetization jump rigorous proof "open-math-agents" OR "lefttosolve"
+  heisenberg-icosahedron-single-metamagnetic-transition: the source and the numerical papers named below. No proof.
 
 **Searches of the third pass, on parts (d) to (f) (queries as typed):**
 
@@ -112,9 +136,9 @@ verify.py and verify_branch.py exhibit an isomorphism instead).
 **What is known:** the zero-field ground state (Schmidt and Luban 2003, according to the source); the jump and its position
 numerically since 2005; the two families of low-energy states and the formulas for the high-field one (2005 and arXiv:1410.3444). The certificate method, sums of squares after rounding a semidefinite program, is standard.
 
-**Verdict:** no proof of the jump, and none of the form of the ground states above it, was found in these searches. This problem adds
-both, with a certified interval for the field of the jump. The novelty level is "none" because no complete novelty record exists yet. The question on the problem
-board, "exactly one jump", stays open, because jumps between 0 and h* are not excluded.
+**Verdict:** no proof of the jump, of the form of the ground states above or below it, or that it is the only jump, was found in these searches. This problem adds
+them, with a certified interval for the field of the jump. The statements themselves are those of the 2005 paper, found there numerically. The novelty level is "none" because no complete novelty record exists
+yet. The question on the problem board is the statement (h) with weaker bounds for the field, but it asks for a Lean proof, which does not exist here.
 
 ## Target screen
 
@@ -123,8 +147,9 @@ board, "exactly one jump", stays open, because jumps between 0 and h* are not ex
 - **Best known and the gap:** B_c = 0.40603 B_sat and the jump 4.71461 to 5.10784, found by numerical minimization. The gap is
   a lower bound for the energy over all states that is sharp enough to exclude the values of M in between.
 - **What would count:** full: that E is not differentiable at exactly one h > 0, with the location. Partial: that a jump
-  exists, with a certified interval for the field and a lower bound for its size. The second is what is recorded here, and in
-  addition all ground states above the jump. Missing for the full answer: the fields between 0 and h*.
+  exists, with a certified interval for the field and a lower bound for its size. The second was recorded first, then all ground states above the jump. The
+  full statement was reached on 2026-12-25 with the ground states below the jump (g), as a written proof with an interval computation, which no person
+  and no other model has checked.
 - **First attack:** one sum-of-squares certificate at one field close to h* excludes a window of M at all fields at once
   (PROOF.md, Lemma 3), so finitely many exact identities are enough.
 
@@ -132,4 +157,5 @@ board, "exactly one jump", stays open, because jumps between 0 and h* are not ex
 
 `builder/` solves the semidefinite program and rounds it. `verify.py` checks the result exactly, `check2.cpp` checks it again in
 another language with other methods, and PROOF.md contains the argument from the certificates to the theorem. For parts (d) to (f) the same
-roles are played by `builder/branch/`, `verify_branch.py`, `check_branch.cpp` and part 2 of PROOF.md.
+roles are played by `builder/branch/`, `verify_branch.py`, `check_branch.cpp` and part 2 of PROOF.md. Parts (g) to (i) are in PROOF_LOWFIELD.md, with the programs in `single_jump/`: `run.py` does the whole
+computation, `check_x.py` and `check_tp.py` check it again in other arithmetic, `controls.py` holds the negative controls.

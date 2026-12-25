@@ -145,7 +145,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | free | | |
 | icosahedral_spherical_designs_odd | partial | free | | |
-| icosahedron_spin_jump | partial | B | fm/b-icosahedron-branch | 2026-12-24 |
+| icosahedron_spin_jump | partial | B | fm/b-icosahedron-single-jump | 2026-12-25 |
 | inertia_bound_order11 | partial | free | | |
 | isolation_packing_two_trees | partial | free | | |
 | k_subset_superstrings | partial | free | | |

@@ -2,7 +2,8 @@
 
 Written 2026-12-24. Read once by a second agent of the same model (2026-12-24, no error found); not yet
 read by a person or another model. What a script checks and what only this text shows is said at each step. Part 1 proves that the magnetization jumps at one field h*. Part 2 finds all ground
-states above h*, and with them the exact upper end of the jump as a function of h*.
+states above h*, and with them the exact upper end of the jump as a function of h*. Part 3, the ground states below h* and the proof that there is no other
+jump, is in PROOF_LOWFIELD.md; it uses parts 1 and 2, and they do not use it.
 
 ## Not checked by program
 
@@ -358,13 +359,13 @@ mu(2.93806) < mu(h*) < mu(2.93808), and the script checks 5.10782 < mu(2.93806) 
 the supremum is below a = 4.7228, and mu(2.93806) - 4.7228 > 0.3850. QED
 
 *Remarks.* 1. By Propositions 6 and 9, for each M with 5 <= M <= 12 the minimum of H_0 over the states with this magnetization is e(M); a decagon state attains it for M < 12.
-2. The number h* is not found exactly here. Its exact value would follow from the energy of the ground states below h*, because E(h*) = E_u(h*).
+2. The number h* is not found exactly here. PROOF_LOWFIELD.md encloses it as the zero of F_3 - E_u, where F_3 is the energy of the ground states below h*, because E(h*) = E_u(h*).
 3. The reflection z -> -z maps ground states at h to ground states at -h and changes the sign of M. So Theorem 10 also describes all ground states at h < -h*.
 4. In the units of the 2005 paper mu(h) = 2 + 10 (B/2 - 1)/(4 + r). Its numerical value M_2 = 5.10784 agrees with (b).
 
 ## Not shown
 
-- That h* is the only field h > 0 at which the magnetization jumps. Further jumps at fields between 0 and h* are not excluded.
-- What the ground states at fields below h* are (the "4-theta" family of the paper), and the exact lower end of the jump.
-- The exact value of h*. The upper end is exact only as a function of h*.
+- In parts 1 and 2: that h* is the only field h > 0 at which the magnetization jumps, and what the ground states at fields below h* are (the "4-theta" family of the
+  paper). Both are shown in PROOF_LOWFIELD.md, with a computation that CI does not repeat in full.
+- The exact value of h*. The ends of the jump are exact only as functions of h*.
 - Anything about positive temperature, hysteresis, or quantum spins.

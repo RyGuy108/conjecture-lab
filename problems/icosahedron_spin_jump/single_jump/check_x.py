@@ -144,4 +144,4 @@ if __name__ == "__main__":
         ks = list(map(int, a))
     b = sum(slab(k, base=folder) for k in ks)
     print("CHECK X", *a, "OK" if b == 0 else f"FAILED on {b} boxes")
-    raise SystemExit(b != 0)
+    raise SystemExit(int(b != 0))

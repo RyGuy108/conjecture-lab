@@ -462,9 +462,10 @@ with s'_v = B s_v for all v, where s'_v are the spins of s and s_v those of s3(h
 s_v = 0 for all v. We show R = 0.
 
 Write S_i = sin t_i and, from here on, c_i = cos t_i. In layer i the spins are (S_i cos f, S_i sin f, c_i) with f = f_i, f_i + 120, f_i - 120 degrees.
-For real a_0, b_0 and complex k, l that depend on R only, and for v with the angle f,
+For v with the angle f this gives, with real a_0, b_0 and complex k, l that depend on R only,
 
-    s_v.R s_v = a_0 S_i^2 + b_0 c_i^2 + Re(k c_i S_i e^{if} + l S_i^2 e^{2if}),    a_0 = (R_11 + R_22)/2,  b_0 = R_33.
+    s_v.R s_v = a_0 S_i^2 + b_0 c_i^2 + Re(k c_i S_i e^{if} + l S_i^2 e^{2if}),
+    a_0 = (R_11 + R_22)/2,  b_0 = R_33,  k = 2 (R_13 - i R_23),  l = (R_11 - R_22)/2 - i R_12.
 
 The sum over a layer gives a_0 S_i^2 + b_0 c_i^2 = 0. For i = 3, 4 we have 0 < c_3 < c_4 and S_i^2 = 1 - c_i^2, so a_0 = b_0 = 0. What is left is,
 after division by S_i > 0,
