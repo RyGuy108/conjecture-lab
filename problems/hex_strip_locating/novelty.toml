@@ -1,0 +1,122 @@
+# Not a complete record in the sense of METHOD.md section 10: several sources could not be reached
+# or were not walked. It is not needed: the github search below found earlier proofs of the same result, so the
+# record is a reproduction and every claim has novelty "none".
+
+[[record]]
+claim = "lower_all_k"
+date = 2026-12-24
+account = "B"
+model = "account B's model, see COLLAB.md"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "web search: leapsinbounds.org locating-dominating density grid strip record"
+found = "not searched: the site itself was not opened; the web search showed no page of it"
+read = "no"
+
+[[record.search]]
+source = "zerothesis"
+query = "none"
+found = "not searched: site not opened"
+read = "no"
+
+[[record.search]]
+source = "zenodo"
+query = "web search: site:zenodo.org locating-dominating hexagonal grid strips density conjecture Gomes Wakabayashi; zenodo locating-dominating hexagonal strip density 2026 preprint"
+found = "not searched on Zenodo or DataCite: both hosts are blocked from the working machine; the web searches showed no Zenodo record. Two exist and settle the question: doi:10.5281/zenodo.24927841 (Tsujimura, 7 Dec 2026) and doi:10.5281/zenodo.25166098 (Bakhodirkhodzhaev, 13 Dec 2026), found through GitHub"
+read = "no"
+
+[[record.search]]
+source = "oeis"
+query = "none"
+found = "not searched: host blocked from the working machine"
+read = "no"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv: four queries on locating-dominating sets in hexagonal strips and Conjecture 9 (STATEMENT.md)"
+found = "keyword searches only, the listing of the last twelve months was not walked: the source, 2608.02882, 2612.23312, 2610.03227, 2610.32192, none with a lower bound for k >= 7"
+read = "partly"
+gap = "keyword searches only"
+
+[[record.search]]
+source = "github"
+query = "repository search: hexagonal strip; locating-dominating; locating dominating hexagonal strip; Wakabayashi conjecture. Code search: 2608.01574; locating-dominating hexagonal strip; locating-dominating brick wall; Conjecture 9 locating-dominating"
+found = "retortpasta/hexagonal-strip-locating-dominating-conj-9 (Saito, 9 Dec 2026): the upper bound for every k and the defect identity; it leaves the lower bound open for k >= 11. TimurAutomation/hexagonal-strip-locating-domination (Bakhodirkhodzhaev, 13 Dec 2026): the exact densities for k >= 13 not divisible by 3, credited to Tsujimura, 7 Dec 2026"
+read = "full"
+
+[[record.search]]
+source = "house-of-graphs"
+not_applicable = "the graphs are infinite strips; no finite graph is claimed"
+
+[[record.search]]
+source = "surveys-tables"
+query = "Table 1 and Theorem 8 of arXiv:2608.01574v1"
+found = "exact values for H_1 to H_6 and multiples of 3; for k = 7, 8 upper bounds only. D. Jean's online bibliography, named there, was not opened"
+read = "partly"
+gap = "D. Jean's online bibliography was not opened"
+
+[[record.search]]
+source = "google-scholar"
+query = "none"
+found = "not searched: not reachable from the working tools"
+read = "no"
+
+[[record.search]]
+source = "record-holder"
+query = "arXiv:2608.01574v1, 2608.02882 (abstract), the USP copies of the LAGOS 2025 and ETC 2025 abstracts; Saito's repository"
+found = "no lower bound above 1/3 for k >= 7"
+read = "partly"
+gap = "arXiv:2608.02882 was read as an abstract only"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
+read = "no"
+
+[[record.construction]]
+kind = "doubling"
+tried = "stacking two strips (Theorem 5 of the source)"
+result = "gives upper bounds only, weaker than the claimed value; no lower bound"
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+not_applicable = "no product structure for densities of strips"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "stacking strips of heights 3 and 7, 3 and 8, as in Theorem 8(c), (d) of the source"
+result = "37/110 for k = 10 and 37/110 for k = 11, above the claimed values"
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "stacking a set for H_k infinitely often (Corollary 7 of the source)"
+result = "lower bound 1/3 only"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "removing a boundary row from an optimal set for a strip of height divisible by 3"
+result = "not a lower bound argument; no use here"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "Table 1 of the source"
+result = "stops at k = 6"
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "Saito's defect identity with D >= 0; density 1/3 of the whole grid (Honkala and Laihonen, as cited)"
+result = "both give the lower bound 1/3 only"
+reaches = "no"

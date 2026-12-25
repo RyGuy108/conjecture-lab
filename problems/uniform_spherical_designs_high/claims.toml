@@ -1,0 +1,33 @@
+# What this problem establishes; format in README.md. A design has distinct points and equal weights. Not claimed: that any size
+# is least, that the sizes differ from numerical designs known since 2013-2018, or anything about t > 125.
+# The sizes themselves are in the record; the statement gives only the bound they satisfy.
+# Method "exhaustive" here means one certificate for each t of the range.
+
+[[claim]]
+id = "t101_125"
+kind = "range"
+statement = "there is a spherical t-design on S^2 with at most (t+1)^2/2 + 36 points for every t from 101 to 125"
+value = "125"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/t_last" }
+rests_on = "Sobolev's theorem (averaging over the group), Molien's formula, Brouwer's fixed point theorem, and the bounds for the chart and for the rounding written out in RESULT.md, The proof; no script checks these arguments"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no proof with about t^2/2 points found; found: (t+1)^2 points, Guo-Li-Wang arXiv:2612.37120 (22 Dec 2026, proof not checked by us), and to t = 160 as reported by An-Chen arXiv:1611.02785 (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "half_t101_125"
+kind = "range"
+statement = "there is a spherical t-design on S^2 with at most (t+1)^2/2 points for every t from 101 to 125"
+value = "125"
+method = "exhaustive"
+check = "off-ci"
+record = "result_half.json"
+bind = { value = "/t_last" }
+rests_on = "running verify.py on result_half.json outside CI (about 20 minutes, over the limit of 600 s for a CI probe; CI covers all t but 101, 104, 106 and 110 through result.json and test_problem.py); Sobolev's theorem (averaging over the group), Molien's formula, Brouwer's fixed point theorem, and the bounds for the chart and for the rounding written out in RESULT.md, The proof; no script checks these arguments"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no proof with about t^2/2 points found; found: (t+1)^2 points, Guo-Li-Wang arXiv:2612.37120 (22 Dec 2026, proof not checked by us), and to t = 160 as reported by An-Chen arXiv:1611.02785 (STATEMENT.md, 2026-12-24)"

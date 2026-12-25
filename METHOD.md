@@ -15,27 +15,9 @@ general statement (AGENTS.md, "Scope honesty").
 
 Before any work, and again before a status changes, look for an earlier resolution of the
 exact statement. Search under the conjecture's name, its authors' names, the objects
-involved, equivalent formulations, and the source's statement number. Places to look:
-
-- arXiv, Google Scholar, zbMATH, MathSciNet, and papers that cite the source
-- OEIS, for any integer sequence involved
-- erdosproblems.com, for Erdős problems
-- Mathlib and `google-deepmind/formal-conjectures`, whose docstrings often record solutions
-- DataCite (`https://api.datacite.org/dois?query=...`), which indexes Zenodo, figshare, and
-  ResearchGate preprints that title searches miss
-- GitHub, for personal Lean and proof repositories (`gh search repos "<terms>"`)
-- Leaps in Bounds (leapsinbounds.org) and zerothesis.com, which collect recent records with
-  certificates for Ramsey, Schur, van der Waerden and similar numbers; check them before
-  calling any combinatorial bound new
-- trackers of machine-found results, which list recent AI and agent claims (for example
-  Lee Marshall's ai-math-results, the Omega Institute tracker and Principia Math); an
-  unreviewed claim found there is prior art to check, never a result to build on
-- Zenodo itself, House of Graphs (for any graph record), the standard survey or table for the
-  quantity (the dynamic survey, Brouwer's tables, the OEIS entry and its links), and the recent
-  papers and repositories of whoever holds the current record
-- GitHub code search as well as repository search (`gh search code "<value or name>"`): a record
-  may exist only as a data file in someone's repository
-- every arXiv listing of the last twelve months in the subject class, not only a keyword search
+involved, equivalent formulations, and the source's statement number. The places to look, and what
+counts as having read them, are in **docs/prior-art-venues.md**, the one list for this section and section 10.
+When earlier work turns up somewhere that is not on it, add the place there.
 
 A claim that something is new needs more than these searches: section 10.
 
@@ -43,6 +25,12 @@ Record every search, including the ones that found nothing, in the Literature ch
 exact statement is already settled, either stop or continue as a reproduction and say so. If a
 prior resolution turns up after a claim was made, set the status to `withdrawn` with a claim
 that names the earlier source.
+
+**Closed targets.** A target that earlier work has settled goes into `excluded.toml`, with the source of the
+problem, its statement number and the earlier work, whether or not work on it had started here. `conjecture-lab new`
+asks for the source and the statement number of each new target. It compares them with that list and with
+every folder, on main, in the checkout and on unmerged branches. A target from the same source as an earlier folder needs a reason why it is another one, and a closed
+target is only taken up on purpose, as a reproduction.
 
 ## 3. Screen the target
 
@@ -82,6 +70,13 @@ with the command that regenerates them.
 | `proved` / `disproved` | the frozen `Claim` is settled, checked, and has a review receipt |
 | `withdrawn` | an earlier claim was wrong or already resolved elsewhere; `claim` says which |
 
+**Review comes before new problems.** A folder waits for a review when it has a written proof (PROOF.md) or a novelty record,
+and no person or different model has reviewed it. While more than 10 folders wait, `conjecture-lab new` makes no new one
+(Ryan's yes, 2026-12-25). Easy and obscure targets are as welcome as before; the limit only sets the order. Work in
+existing folders is not limited. Lowering a claim's novelty level does not take a folder off the list. A review does: the reviewer writes the Review section of RESULT.md,
+naming the commit, and sets `reviewed_commit` in `status.toml`. When a folder gets a new proof or a stronger claim later,
+take `reviewed_commit` out again.
+
 A merged pull request never changes a status by itself. `proved` and `disproved` need a review
 receipt from a different reviewer on a different model, or a person (AGENTS.md).
 
@@ -95,8 +90,18 @@ claim, this checklist, and a receipt with every field filled in except the revie
 2. Compare STATEMENT.md and the challenge: same quantifiers, domains and edge cases.
 3. Reconstruct the argument or computation from RESULT.md instead of trusting its prose.
 4. Write at least one near-miss input of your own and confirm the verify script rejects it.
-5. Search for prior art again under the exact statement.
-6. Write the Review section of RESULT.md and commit the receipt.
+5. For a written proof, recompute the lemmas and the displayed formulas from the definitions (below), and list in
+   the Review section, by number, which ones you recomputed and which you only read.
+6. Search for prior art again under the exact statement.
+7. Write the Review section of RESULT.md and commit the receipt, or for a `partial` problem set `reviewed_commit`.
+
+**Test a proof against its definitions.** A program that evaluates a formula as it is printed agrees with the
+printed formula, also when a factor was lost on the way to it. So every PROOF.md has a `check_lemmas.py` that takes small cases,
+computes the objects of each lemma directly from the definitions in STATEMENT.md, and compares both sides of each displayed
+equality or inequality with them. It never takes a value from the proof's own formulas. `problems/house_saturation/check_lemmas.py`
+is the model. A lemma that no small case reaches is listed in PROOF.md as not checked by program. `lemma_check` in `status.toml`
+names the script, and CI runs it (from `verify` or from test_problem.py). `lemma_check = "pending"` says that it is still to be written; such a
+proof cannot count as reviewed.
 
 ## 8. More than one account
 
@@ -130,25 +135,25 @@ format.
 
 | Level | Meaning | May be called new, first or exact in a paper, an abstract or a claim? |
 | --- | --- | --- |
-| `none` | a reproduction, a check of a published result, or a negative result | no |
-| `candidate` | the author's novelty record is complete | no |
+| `none` | a reproduction, a check of a published result, a negative result, or a claim whose novelty record has a source that nobody read | no |
+| `candidate` | the author's novelty record is complete: every source that applies was read, in full or in part | no |
 | `new-reviewed` | a person or a non-Claude model redid the record blind and agreed | yes |
 
 **Novelty record.** `problems/<slug>/novelty.toml` holds, for each claim above `none`, who
 searched, when, and for every source below the exact query and what it found. A source that
 cannot apply is recorded as not applicable, with the reason; it is never left out.
 
-- Leaps in Bounds, and zerothesis.com
-- Zenodo, through its own search and DataCite
-- OEIS
-- arXiv: the last twelve months of the subject class in full, plus keyword searches
-- GitHub: code search and repository search
-- House of Graphs
-- the standard surveys and tables for the quantity, naming the cell that was read
-- Google Scholar
-- the recent papers and repositories of whoever holds the previous best
+The sources are the headings of docs/prior-art-venues.md. Each entry also says how much was read:
 
-The previous best is read in its original source, not in a summary and not in this repository.
+- `read = "full"`: every result of the query, or the whole table or page named;
+- `read = "partly"`, with `gap`: what was left out;
+- `read = "no"`: the site refused, asked for a human check, or was not opened.
+
+A source that nobody read is not a source where nothing was found. A claim with one is `none`, however long the record.
+Only Google Scholar has a stand-in: a list of citing works from another index, under `forward-citations`.
+
+The previous best is read in its original source, not in a summary and not in this repository, and
+`previous_best_quote` in the record holds the line or table cell that gives it, copied from there.
 
 **One-step constructions.** The same file records, for each claim, an attempt to reach or
 beat the value in one step from known results: doubling; products and blow-ups; direct sums;
@@ -188,9 +193,11 @@ for it, the account preparing the submission goes through this list and records 
 in the pull request:
 
 1. `conjecture-lab novelty-fresh` passes for every problem the paper uses.
-2. Every result the paper calls new, first or exact is `new-reviewed` in its claim file.
+2. Every result the paper calls new, first or exact is `new-reviewed` in its claim file. The paper names each `gap`
+   in the novelty records of its claims, and each result that no different model or person has reviewed.
 3. Every number, table and bound in the paper equals the one in the claim files and run logs,
-   and is generated from them wherever a generator exists. The build is from a clean checkout of
+   and is generated from them wherever a generator exists. A number typed by hand that depends on a claim has the
+   comment `% claim: <problem>/<claim id> = <value>` on its line, so that the check fails when the claim moves on. The build is from a clean checkout of
    a commit on main with CI green.
 4. Every "proved", "verified" and "checked" says how: in CI, off-CI by a named checker, or not
    yet. An upper bound whose proof is not checked in CI is described as such.

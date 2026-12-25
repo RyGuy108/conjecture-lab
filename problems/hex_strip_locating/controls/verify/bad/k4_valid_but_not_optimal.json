@@ -1,0 +1,18 @@
+{
+ "problem": "minimum density of a locating-dominating set in the k-row hexagonal strip",
+ "cases": [
+  {
+   "k": 4,
+   "density": [
+    7,
+    20
+   ],
+   "rows": [
+    ".O.O.O.O.O",
+    "..........",
+    "O.O.O.O.O.",
+    ".O..O.O..O"
+   ]
+  }
+ ]
+}

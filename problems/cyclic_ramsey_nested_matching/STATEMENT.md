@@ -86,17 +86,27 @@ k >= 1, l >= 3. Conjecture 4.36 (Bašić et al.): R_cyc(NM_2k, K_l) = kl for k >
   3.9 and its proof, Theorem 4.1, concluding remarks) and arXiv:2604.16188 (text around
   Conjecture 4.36): neither states a general lower bound R_cyc(NM_2k, K_l) >= kl; 3.9 is for
   MP_l only (RESULT.md, "A general lower bound").
-- **What is known:** the table entries above (Kissat, no certificates); Prop. 3.9 lower
-  bounds for 4.32; Theorem 4.1 (asymptotic disproof of 4.36). No small (k, l) is known with
-  R_cyc(NM_2k, K_l) > kl.
-- **Verdict:** open. Exact small values would give the first data on the true values after
-  the disproof, and finite checks of the open half of 4.32.
-
 - **Recheck (2026-12-17):** forward citations of arXiv:2604.16188 (OpenAlex) found the Zenodo record
   doi:10.5281/zenodo.24954490 (D. Stephen, v1.1.0, 2026-12-08): R_cyc(NM_2k, K_3) = 3k for k = 7..9
   (LRAT and Lean 4), k = 10 by SAT (LRAT only), and R_cyc(NM_2k, K_3) >= 3k for all k in Lean. So the
   l = 3 results here are reproductions. Re-read arXiv:2611.08375 Table 1: Conjecture 4.36 is false
   only for large k (Theorem 4.1); no small values are stated.
+- **Refresh (2026-12-24; exact queries in `novelty.toml`):**
+  - Conjecture 4.32 (monotone paths): public claimed proofs in the repositories
+    ProofFactory/cyclic-ramsey-conjecture-4-32 (29 Nov 2026) and AlessandroTesi8/cyclic-ramsey-lean (22 Dec
+    2026, Lean), and for k >= 3, l >= 5 in yukun-impa/papers (Dec 2026). None was checked here. S. Jung, Zenodo 25548745
+    (first version 24788023), has the cases NM_4 for all l and MP_3 for all k; Bai, Zenodo 25332343,
+    has NM_6 for all l.
+  - Conjecture 4.36 (K_l): nothing found on l >= 4 beyond Table 28 of arXiv:2604.16188 and Theorem 4.1 of
+    arXiv:2611.08375. Explicit pairs (k, l) with a value above kl are in ../cyclic_ramsey_nested_words.
+  - Could not be read: Google Scholar and zbMATH (human checks), the OEIS search page (refused).
+    MathSciNet was not tried.
+- **What is known (2026-12-24):** Table 28 (Kissat, no certificates); l = 3 for k <= 10 (Stephen); 4.32, by
+  claimed proofs; 4.36 is false for large k (Theorem 4.1 of arXiv:2611.08375), and already at (k, l) = (18, 10)
+  by an explicit word in ../cyclic_ramsey_nested_words.
+- **Verdict:** no earlier source was found for six cells with l >= 4, but the search has gaps (`novelty.toml`): (k, l) = (5, 4), (4, 6), (3, 8), (6, 4), (5, 5), (7, 4).
+  Each is the exact value kl. The lower bound kl is elementary; the content is the upper bound, a finite SAT
+  computation with a checked proof. The l = 3 cells and the two monotone-path cells are reproductions.
 
 ## Target screen
 

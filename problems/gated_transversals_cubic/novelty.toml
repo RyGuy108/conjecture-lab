@@ -1,0 +1,244 @@
+# What was searched on 2026-12-24 for the two claims. The record is INCOMPLETE: entries that begin with
+# "not searched" or "not opened" name places that were not reached. So both claims stay at level "none".
+
+[[record]]
+claim = "least_order"
+date = 2026-12-24
+account = "B"
+model = "account B's model, see COLLAB.md"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "web search: leapsinbounds.org OR zerothesis.com OR zenodo packing coloring claw-free subcubic graphs smallest graph computer search 2026"
+found = "not searched directly: the host was not reachable from the machine used. The web search gave no page of it"
+read = "no"
+
+[[record.search]]
+source = "zerothesis"
+query = "the same web search"
+found = "not searched directly: the host was not reachable. The web search gave no page of it"
+read = "no"
+
+[[record.search]]
+source = "zenodo"
+query = "the same web search"
+found = "not searched directly: Zenodo and DataCite were not reachable. The web search gave no record of it"
+read = "no"
+
+[[record.search]]
+source = "oeis"
+query = "1, 0, 0 (orders 12, 13, 14) ... 4 (order 36)"
+found = "not searched: oeis.org was not reachable from the machine used"
+read = "no"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv: (1,1,3,3,4)-packing colouring, claw-free subcubic graph, gated independent odd-cycle transversal, newest first; packing coloring, subcubic graph, claw-free since 2026-10-24"
+found = "the source (2610.33803), which states the question as open, and 2608.02566, which asks whether such a graph exists; nothing on the least order. Not done: the full math.CO listing of the last twelve months"
+read = "partly"
+gap = "the full listing was not walked"
+
+[[record.search]]
+source = "github"
+query = "gh api search/code: 2610.33803; packing coloring claw-free subcubic; (1,1,3,3,4) packing; gated transversal cubic; triangle expansion packing colouring; search/repositories: 2610.33803; packing coloring claw-free subcubic; packing coloring subcubic; S-packing coloring; gated transversal"
+found = "feeds of arXiv listings, and three repositories on other packing colourings (cloned; nothing on (1,1,3,3,4)); nothing on this question"
+read = "full"
+
+[[record.search]]
+source = "house-of-graphs"
+query = "the four graph6 strings of result.json"
+found = "not searched: houseofgraphs.org was not reachable from the machine used"
+read = "no"
+
+[[record.search]]
+source = "surveys-tables"
+query = "Bresar, Ferme, Klavzar, Rall, A survey on packing colorings (2020)"
+found = "not opened; it is older than the question (August and October 2026)"
+read = "no"
+
+[[record.search]]
+source = "google-scholar"
+query = "(1,1,3,3,4)-packing coloring claw-free subcubic"
+found = "not searched: no access"
+read = "no"
+
+[[record.search]]
+source = "record-holder"
+query = "Romaniello, arXiv:2610.33803v1; Mortada, El Zein, Al Hajjar, arXiv:2608.02566v1 (both opened); titles of the later papers of these authors found by alphaXiv"
+found = "upper bound 36 in the first, stated as an open question there; no lower bound in either"
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
+read = "no"
+
+[[record.construction]]
+kind = "doubling"
+tried = "nothing: the least order needs a lower bound, which no single graph gives; the upper bound is the known graph T(R_3)"
+result = "does not apply to the lower bound"
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "nothing: as for doubling"
+result = "does not apply"
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "disjoint unions with T(K_4)"
+result = "order 13, but not connected, so outside the question"
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "triangle expansion T(G) of the cubic graphs G on 12 vertices with no gated independent odd-cycle transversal (Romaniello, Theorem 4.2)"
+result = "gives two of the four graphs of order 36, and by itself no lower bound for graphs that are not expansions"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "deleting any one vertex or edge from the four graphs (crosscheck.py listed)"
+result = "deleting one of two particular links of the second graph gives the first; every other graph so obtained has a colouring"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "no table for this sequence was found in the sources opened"
+result = "nothing"
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "Theorem 4 of arXiv:2608.02566 ((1,1,3,3,3)-packing colourings) and Theorems 4.2, 5.1, 5.2 of arXiv:2610.33803"
+result = "the first says nothing about the sequence (1,1,3,3,4); the others treat triangle expansions of simple cubic graphs and give no bound for the other claw-free subcubic graphs"
+reaches = "no"
+
+[[record]]
+claim = "count_36"
+date = 2026-12-24
+account = "B"
+model = "account B's model, see COLLAB.md"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "web search: leapsinbounds.org OR zerothesis.com OR zenodo packing coloring claw-free subcubic graphs smallest graph computer search 2026"
+found = "not searched directly: the host was not reachable from the machine used. The web search gave no page of it"
+read = "no"
+
+[[record.search]]
+source = "zerothesis"
+query = "the same web search"
+found = "not searched directly: the host was not reachable. The web search gave no page of it"
+read = "no"
+
+[[record.search]]
+source = "zenodo"
+query = "the same web search"
+found = "not searched directly: Zenodo and DataCite were not reachable. The web search gave no record of it"
+read = "no"
+
+[[record.search]]
+source = "oeis"
+query = "1, 0, 0 (orders 12, 13, 14) ... 4 (order 36)"
+found = "not searched: oeis.org was not reachable from the machine used"
+read = "no"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv: (1,1,3,3,4)-packing colouring, claw-free subcubic graph, gated independent odd-cycle transversal, newest first; packing coloring, subcubic graph, claw-free since 2026-10-24"
+found = "the source (2610.33803), which states the question as open, and 2608.02566, which asks whether such a graph exists; nothing on the least order. Not done: the full math.CO listing of the last twelve months"
+read = "partly"
+gap = "the full listing was not walked"
+
+[[record.search]]
+source = "github"
+query = "gh api search/code: 2610.33803; packing coloring claw-free subcubic; (1,1,3,3,4) packing; gated transversal cubic; triangle expansion packing colouring; search/repositories: 2610.33803; packing coloring claw-free subcubic; packing coloring subcubic; S-packing coloring; gated transversal"
+found = "feeds of arXiv listings, and three repositories on other packing colourings (cloned; nothing on (1,1,3,3,4)); nothing on this question"
+read = "full"
+
+[[record.search]]
+source = "house-of-graphs"
+query = "the four graph6 strings of result.json"
+found = "not searched: houseofgraphs.org was not reachable from the machine used"
+read = "no"
+
+[[record.search]]
+source = "surveys-tables"
+query = "Bresar, Ferme, Klavzar, Rall, A survey on packing colorings (2020)"
+found = "not opened; it is older than the question (August and October 2026)"
+read = "no"
+
+[[record.search]]
+source = "google-scholar"
+query = "(1,1,3,3,4)-packing coloring claw-free subcubic"
+found = "not searched: no access"
+read = "no"
+
+[[record.search]]
+source = "record-holder"
+query = "Romaniello, arXiv:2610.33803v1; Mortada, El Zein, Al Hajjar, arXiv:2608.02566v1 (both opened); titles of the later papers of these authors found by alphaXiv"
+found = "upper bound 36 in the first, stated as an open question there; no lower bound in either"
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
+read = "no"
+
+[[record.construction]]
+kind = "doubling"
+tried = "nothing: the least order needs a lower bound, which no single graph gives; the upper bound is the known graph T(R_3)"
+result = "does not apply to the lower bound"
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "nothing: as for doubling"
+result = "does not apply"
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "disjoint unions with T(K_4)"
+result = "order 13, but not connected, so outside the question"
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "triangle expansion T(G) of the cubic graphs G on 12 vertices with no gated independent odd-cycle transversal (Romaniello, Theorem 4.2)"
+result = "gives two of the four graphs of order 36, and by itself no lower bound for graphs that are not expansions"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "deleting any one vertex or edge from the four graphs (crosscheck.py listed)"
+result = "deleting one of two particular links of the second graph gives the first; every other graph so obtained has a colouring"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "no table for this sequence was found in the sources opened"
+result = "nothing"
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "Theorem 4 of arXiv:2608.02566 ((1,1,3,3,3)-packing colourings) and Theorems 4.2, 5.1, 5.2 of arXiv:2610.33803"
+result = "the first says nothing about the sequence (1,1,3,3,4); the others treat triangle expansions of simple cubic graphs and give no bound for the other claw-free subcubic graphs"
+reaches = "no"

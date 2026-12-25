@@ -1,0 +1,34 @@
+# What this problem establishes; format in README.md. A design has distinct points and equal weights. Not claimed: that any size
+# is least, that the sizes differ from numerical designs known since 2013-2018, or anything about t > 100.
+# The sizes themselves are in the record; the statement gives only the bound they satisfy.
+# Method "exhaustive" here means one certificate for each t of the range.
+
+[[claim]]
+id = "t1_100"
+kind = "range"
+statement = "there is a spherical t-design on S^2 with at most (t+1)^2/2 points for every t from 1 to 100"
+value = "100"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/t_last" }
+rests_on = "Sobolev's theorem (averaging over the group), Molien's formula, Brouwer's fixed point theorem, and the bounds for the chart and for the rounding written out in RESULT.md, The proof; no script checks these arguments"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not claimed as more than a reproduction: for t <= 45 certificates with at most (t+1)^2/2 + 1 points were posted before by Zahor (GitHub, 8 Dec 2026); (t+1)^2 points: Chen-Frommer-Lang, Numer. Math. 117 (2011), t <= 100"
+
+[[claim]]
+id = "t46_100"
+kind = "range"
+statement = "there is a spherical t-design on S^2 with at most (t+1)^2/2 points for every t from 46 to 100"
+value = "100"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/t_last" }
+rests_on = "Sobolev's theorem (averaging over the group), Molien's formula, Brouwer's fixed point theorem, and the bounds for the chart and for the rounding written out in RESULT.md, The proof; no script checks these arguments"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no proof with at most (t+1)^2/2 points found for t >= 46; found: (t+1)^2 points, Chen-Frommer-Lang, Numer. Math. 117 (2011), t <= 100 (STATEMENT.md, 2026-12-24)"

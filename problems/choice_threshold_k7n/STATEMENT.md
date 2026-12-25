@@ -48,7 +48,29 @@ not known: t_5(2) = 2, t_4(3) = 7, t_2(5) = 1451, t_1(6) = 31031, t_0(7) = 82354
   t_3(4) <= t_2(4) = 122, since K_{7,n} contains K_{6,n}. The paper's canonical block family
   B_3 (4 disjoint blocks and 3 disjoint transversal centres) is not evaluated there for
   (k, l) = (3, 4); computed here it needs 104 lists.
-- **Verdict:** open. This problem adds the upper bound t_3(4) <= 91 (new as far as checked).
+- **Verdict:** settled here: t_3(4) = 91 (2026-12-24), reviewed for correctness by account D on 2026-12-24 (RESULT.md). The upper bound is an
+  evaluation of a published method. No earlier source for the value or for a lower bound above 36 was found.
+
+### Searches of 2026-12-24
+
+Two helpers searched blind, from the statement alone, and a third read with a browser what refuses plain
+fetches. novelty.toml has the queries source by source. In short:
+
+- arXiv:2612.00371 (v1 is still the only version; full text read). What it already contains:
+  - the reduction to coverings of minimal hitting sets (Lemma 2.1) and weight bounds for them (Theorem 2.2);
+  - **the upper bound 91 in one step**: Theorem 4.2 (isolated lists) with Lemma 4.3 (edge covers), applied to
+    K_{3,3} with a doubled perfect matching and one isolated list, gives 4 * 16 + 27 = 91. The paper evaluates the
+    recipe only for k = 2, and its public program graph_core_search.py is fixed to k = 2;
+  - the method of the lower bound (Section 5: enumerate the incidence patterns, reduce by symmetry, certify by weights),
+    carried out there for (k, l) = (2,3), (2,4) and (3,3) only. Problem 8.4 asks for more such classifications.
+  It prints neither 36 nor 122 for t_3(4); both follow from it. For n < 1451 it asserts only ch(K_{7,n}) <= 5.
+- Its code archive (github.com/aallagan/choice-number-thresholds, README and search programs read) has no run for (3,4).
+  The same author's newer repositories (joins-and-hitting-sets and others) treat other graphs.
+- Hsu, Zenodo 25119666: his Theorem 3 gives 192 here. Correia, Zenodo 25260769, Calin 25126731, Allagan, Lee, Calin, Gao 25587288:
+  k = 2 only. Castro Puertas, hexagonmath 2612.06139 (n(4) = 40, unreviewed): gives only t_3(4) >= 33.
+- He, Zenodo 25181389 ("A sharp gap for weighted minimal vertex covers"): **not read**; Zenodo removed the record as spam on 18 Dec 2026.
+- Not read: Google Scholar and zbMATH (human checks), OEIS search and erdosproblems.com/629 (blocked), Hoffman and Johnson
+  1993 and 1998 (print). MathSciNet was not tried.
 
 ## Target screen
 

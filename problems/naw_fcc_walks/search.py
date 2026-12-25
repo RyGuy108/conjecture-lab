@@ -54,6 +54,18 @@ def summed(files: list[str], first: int) -> dict[int, int]:
     return {n: sum(r[n] for r in runs) for n in runs[0] if n >= first}
 
 
+def halves_runs() -> dict[int, int]:
+    """Program C (program_c_halves.cpp): one file per split p+q in data/program_c; all splits of one n must agree."""
+    out: dict[int, int] = {}
+    for f in sorted((DATA / "program_c").glob("fcc_*.out")):
+        for line in f.read_text().splitlines():
+            m = re.fullmatch(r"fcc part 0/1 .* a\((\d+)\) part-sum (\d+)", line)
+            assert m, (f.name, line)
+            n, total = int(m[1]), int(m[2])
+            assert out.setdefault(n, total) == total, f.name
+    return out
+
+
 def record() -> int:
     # program A ranks each print the unsplit counts for n <= K = 6; take those from rank 0
     a_runs = [parse_counts((DATA / f"A16_{r}.log").read_text()) for r in range(4)]
@@ -64,9 +76,12 @@ def record() -> int:
     for n in range(max(a) + 1):
         vals = [a[n]] + ([b[n]] if n in b else [])
         terms.append({"n": n, "values": vals})
+    c = halves_runs()
+    d = {int(n): int(v) for _, n, v in (line.split() for line in (DATA / "program_d.txt").read_text().splitlines() if line)}
+    terms += [{"n": n, "values": [c.pop(n), d[n]]} for n in range(max(a) + 1, max(d) + 1)]
     out = {
-        "description": "A336907: n-step neighbour-avoiding SAWs on fcc; values = [program A, program B] (B only for n >= 8)",
-        "terms": terms,
+        "description": "A336907: n-step neighbour-avoiding SAWs on fcc; values = [program A, program B] to n = 16 (B only for n >= 8), then [program C, program D]",
+        "terms": terms, "one_program_only": {str(n): v for n, v in sorted(c.items()) if n > max(a)}
     }
     (HERE / "result.json").write_text(json.dumps(out, indent=1) + "\n")
     return 0

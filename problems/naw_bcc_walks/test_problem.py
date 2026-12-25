@@ -19,7 +19,14 @@ def test_verify_accepts_recorded_result() -> None:
 
 def test_new_terms_recorded() -> None:
     terms = json.loads((HERE / "result.json").read_text())["terms"]
-    assert len(terms) == 19
+    assert len(terms) == 20
+
+
+def test_programs_c_and_d_repeat_the_older_terms() -> None:
+    """Programs C and D were also run on terms that programs A and B had counted."""
+    terms = {t["n"]: t["values"][0] for t in json.loads((HERE / "result.json").read_text())["terms"]}
+    c = search.halves_runs()
+    assert all(c[n] == terms[n] for n in c if n in terms) and 18 in c
 
 
 @pytest.mark.parametrize("path", sorted((HERE / "controls" / "verify" / "good").glob("*.json")))

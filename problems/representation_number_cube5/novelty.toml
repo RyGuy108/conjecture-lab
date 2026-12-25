@@ -1,0 +1,121 @@
+# Searches and one-step attempts behind the claims about Q_5 and Q_6. The record is incomplete (several required
+# sources could not be reached, and one paper of the holders of the question was not read), so every claim has novelty "none".
+
+[[record]]
+claim = "least_n"
+date = 2026-12-24
+account = "B"
+model = "account B's model, see COLLAB.md"
+
+[[record.search]]
+source = "leaps-in-bounds"
+not_applicable = "a collection of Ramsey-type bounds; representation numbers of words are not of that kind"
+
+[[record.search]]
+source = "zerothesis"
+query = "none"
+found = "not searched: not tried from this machine"
+read = "no"
+
+[[record.search]]
+source = "zenodo"
+query = "web search: \"representation number\" hypercube \"Q_5\" OR \"Q_6\" OR \"5-cube\" OR \"6-cube\" word-representable 4-representable word SAT github OR zenodo 2026"
+found = "nothing relevant in the web search; Zenodo and DataCite themselves not searched: HTTP 403 at the proxy"
+read = "no"
+
+[[record.search]]
+source = "oeis"
+query = "1, 2, 3, 4, 4, 4"
+found = "not searched: HTTP 403 at the proxy"
+read = "no"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv keyword searches of 2026-12-24 listed in STATEMENT.md (word-representable, representation number, Boolean cube; published after 2025-12-24)"
+found = "nothing on R(Q_n) for n >= 5; the full listing of math.CO was not walked"
+read = "partly"
+gap = "keyword searches only"
+
+[[record.search]]
+source = "github"
+query = "code search: \"word-representable\" hypercube; hypercube representation number word-representable; cube k-representable word-representable; \"word-representable\" \"R(Q\""
+found = "45, 41, 4 and 1 hits; the fragments shown concern other questions; files not opened"
+read = "partly"
+gap = "fragments only, files not opened"
+
+[[record.search]]
+source = "house-of-graphs"
+query = "none"
+found = "not searched: HTTP 403 at the proxy"
+read = "no"
+
+[[record.search]]
+source = "surveys-tables"
+query = "S. Kitaev, V. Pyatkin survey and the book of Kitaev and Lozin"
+found = "not searched: not read; both are older than the question of 2024"
+read = "no"
+
+[[record.search]]
+source = "google-scholar"
+query = "none"
+found = "not searched: not reachable"
+read = "no"
+
+[[record.search]]
+source = "record-holder"
+query = "Pyatkin and Safarova 2026 (doi:10.33048/daio.2026.33.858); Hefty, Horn, Muir and Owens 2024 (doi:10.37236/12806) and 2026 (doi:10.1016/j.jcta.2026.106215)"
+found = "the first two read: both state the question as open; the third, JCTA 223 (2026) 106215, not read (closed)"
+read = "partly"
+gap = "J. Combin. Theory A 223 (2026) 106215 was not read"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
+read = "no"
+
+[[record.construction]]
+kind = "doubling"
+tried = "Broere and Zantema, Theorem 7: a (k+1)-uniform word for G x K_2 from a k-uniform word for G, with G = Q_4 and k = 4"
+result = "R(Q_5) <= 5 only, since R(Q_4) = 4"
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "the bound R(G x H) <= R(G) + R(H) + min(|G|, |H|) of arXiv:2402.17105, Corollary 2.1, with Q_5 = Q_4 x K_2, Q_3 x Q_2"
+result = "above 5 in every case"
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+not_applicable = "a cube is connected and is no disjoint union or join of smaller graphs"
+
+[[record.construction]]
+kind = "recursive"
+tried = "iterating the K_2 product from Q_4"
+result = "n for every n, never below"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "restriction of a word for a larger graph: a 4-uniform word for Q_6 gives one for Q_5, but no word for Q_6 was found in print"
+result = "no published starting object"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "tables of representation numbers in arXiv:2609.35842 and Pyatkin and Safarova 2026"
+result = "no cube beyond n = 4"
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "Theorem 28 of Hefty et al. rests on R(Q_n) <= dimension of the poset of height two in which even vertices lie below their odd neighbours; computed with CaDiCaL 1.9.5 whether that dimension is at most 4. Also R(G) <= ceil(N/4) for bipartite graphs (arXiv:2609.35842)"
+result = "the dimension is not at most 4 for n = 5 and n = 6 and is at most 5 for n = 5 (solver answers, no certificate kept), so this route gives R(Q_5) <= 5 only; the second bound gives 8"
+reaches = "no"

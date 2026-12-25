@@ -4,6 +4,27 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
+**Where this stands (2026-12-24).** The notes below this paragraph were written earlier; where they say "new",
+read this paragraph instead.
+
+- Six cells with l >= 4: R_cyc(NM_2k, K_l) = kl for (k, l) = (5, 4), (4, 6), (3, 8), (6, 4), (5, 5),
+  (7, 4). No earlier source for the upper bounds was found (`novelty.toml`, with the places that could not be read).
+- Reproductions: the l = 3 cells (D. Stephen, Zenodo 24954490), and the two monotone-path cells (6, 5) and (8, 4),
+  which follow from claimed public proofs of Conjecture 4.32 (named in STATEMENT.md; not checked here).
+- The lower bound kl for all k and l is elementary and is not claimed. For odd k the colouring of
+  Proposition 3.2 of arXiv:2611.08375, on kl - 1 points, already gives it.
+- The value kl does not persist: ../cyclic_ramsey_nested_words has explicit pairs with a larger value, the smallest k found
+  being 18 (with l = 10).
+
+**Second computation (2026-12-24, off-CI).** A helper of account B that was given only the statements wrote its own
+encoding and its own LRAT checker. For the six cells and the l = 3 and monotone-path cells it found a colouring at one point
+less and a refutation at the value, each proof accepted. The encoding was tested against the literal definition on
+all colourings of up to 5 points and on random ones of up to 10. Cell (7, 4) needs symmetry breaking in both computations.
+
+**Off-CI evidence, not claimed.** R_cyc(NM_8, K_7) = 28: colouring of 27 points, refutation at 28 accepted by that
+checker, proof not stored. (6, 5) at 30 points and (8, 4) at 32 gave no answer in 2400 s each. Conjecture 4.32 also held in 25
+further cells with 3 <= k <= 12.
+
 **2026-12-17 prior-art note (literature recheck).** The l = 3 values below, R_cyc(NM_14, K_3) = 21,
 R_cyc(NM_16, K_3) = 24, R_cyc(NM_18, K_3) = 27 and R_cyc(NM_20, K_3) = 30, and the l = 3 lower bound
 R_cyc(NM_2k, K_3) >= 3k for every k, were published before this folder's runs (2026-12-13/14) in

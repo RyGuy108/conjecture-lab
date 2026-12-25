@@ -85,7 +85,12 @@ def test_freeze_pins_the_challenge_once(repo: Path) -> None:
 
 def test_cli_new_then_check(repo: Path, monkeypatch: pytest.MonkeyPatch, capsys) -> None:
     monkeypatch.chdir(repo)
-    assert cli.main(["new", "cli_demo", "--title", "CLI demo"]) == 0
+    source = ["--source", "arXiv:2412.14933v2", "--statement", "Conjecture 3.10", "--no-fetch"]
+    with pytest.raises(SystemExit):
+        cli.main(["new", "cli_demo", "--title", "CLI demo"])
+    assert "--source, --statement" in capsys.readouterr().err
+    assert cli.main(["new", "cli_demo", "--title", "CLI demo", *source]) == 0
+    assert "- **Source:** arXiv:2412.14933, Conjecture 3.10. <" in (repo / "problems/cli_demo/STATEMENT.md").read_text()
     assert "problems/cli_demo/RESULT.md" in capsys.readouterr().out
     assert cli.main(["check"]) == 1  # the README table does not list the new problem yet
     assert "status table is out of date" in capsys.readouterr().err
@@ -93,7 +98,7 @@ def test_cli_new_then_check(repo: Path, monkeypatch: pytest.MonkeyPatch, capsys)
     capsys.readouterr()
     assert cli.main(["check"]) == 0
     assert "checked 1 problem(s), 0 settled: ok" in capsys.readouterr().out
-    assert cli.main(["new", "cli_demo", "--title", "again"]) == 1
+    assert cli.main(["new", "cli_demo", "--title", "again", *source]) == 1
 
 
 def test_cli_check_fails_on_unreviewed_claim(

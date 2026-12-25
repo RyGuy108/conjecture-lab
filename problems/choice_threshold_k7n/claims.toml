@@ -1,0 +1,61 @@
+# What this problem establishes; format in README.md. Not claimed: ch(K_{7,n}) for any n (it rests on t_4(3) = 7
+# and t_2(5) = 1451 of arXiv:2612.00371, a preprint, which no script here checks); any priority for the upper bound, which follows from
+# Theorem 4.2 and Lemma 4.3 of that paper; that 91 is least among six-list graph cores (now a special case of t3_4_lower).
+
+[[claim]]
+id = "t3_4_upper"
+quantity = "t_k(l)"
+parameters = { k = 3, l = 4 }
+kind = "upper"
+value = "91"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/n", l = "/list_size" }
+novelty = "none"
+previous_best = "<= 122"
+previous_best_source = "t_2(4) = 122, Theorem 5.2 of arXiv:2612.00371v1, with K_{6,122} inside K_{7,122} (opened 2026-12-24); Theorem 4.2 with Lemma 4.3 there gives 91 in one step"
+
+[[claim]]
+id = "t3_4_lower"
+quantity = "t_k(l)"
+parameters = { k = 3, l = 4 }
+kind = "lower"
+value = "91"
+method = "exhaustive"
+check = "ci"
+verify = "verify_exact.py"
+record = "classes.json.gz"
+bind = { value = "/lower_bound", k = "/k", l = "/l" }
+rests_on = "the reduction to minimal hitting sets, bounds A and B and the mass formula, proved in the docstring of verify_exact.py"
+novelty = "none"
+previous_best = ">= 36"
+previous_best_source = "last display in the proof of Theorem 6.2 of arXiv:2612.00371v1 evaluated at k = 3, l = 4 (opened 2026-12-24; the number 36 is not printed there)"
+
+[[claim]]
+id = "t3_4_exact"
+quantity = "t_k(l)"
+parameters = { k = 3, l = 4 }
+kind = "exact"
+value = "91"
+method = "exhaustive"
+check = "ci"
+from = ["t3_4_upper", "t3_4_lower"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "no value published; arXiv:2612.00371v1 implies 36 <= t_3(4) <= 122 (opened 2026-12-24)"
+
+[[claim]]
+id = "t3_4_unique"
+statement = "the 4-list assignment on K_(7,91) with no proper colouring is unique up to renaming colours and permuting the vertices of each side"
+kind = "existence"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify_exact.py"
+record = "classes.json.gz"
+rests_on = "the uniqueness argument in the docstring of verify_exact.py"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found (searches in novelty.toml)"

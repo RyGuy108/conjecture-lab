@@ -1,0 +1,111 @@
+# What this problem establishes; format in README.md. NM_2k, K_l and R_cyc are defined in STATEMENT.md.
+# Conjecture 4.36 of arXiv:2604.16188, R_cyc(NM_2k,K_l) = kl, was already refuted for every fixed l >= 3
+# and arbitrarily large k: Kucheriya, Petr and Yan, arXiv:2611.08375, Theorem 4.1. The claims here are
+# explicit cases only. Not called new: no earlier source with an explicit k was found
+# so far, but the search has gaps (novelty.toml). Every value here exceeds kl.
+# NOT claimed: that a case is the smallest; the other five words of result.json ((33,10), (37,12),
+# (45,13), (67,7), (137,8)), which verify.py checks and PROOF.md uses; Theorem 9 and Corollary 7 of
+# PROOF.md; "for all large k", which follows from the theorem just cited (PROOF.md, Corollary 8);
+# anything for l <= 6.
+
+[[claim]]
+id = "k18_l10_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 36, l = 10 }
+kind = "lower"
+value = "181"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/entries/0/n", plus = 1 }, l = "/entries/0/l" }
+novelty = "none"
+previous_best = ">= 180"
+previous_best_source = "kl = 180: elementary (residue colouring, ../cyclic_ramsey_nested_matching/RESULT.md), and the value of Conjecture 4.36 of arXiv:2604.16188; no larger bound with an explicit k found in print (searched 2026-12-24)"
+
+[[claim]]
+id = "k30_l7_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 60, l = 7 }
+kind = "lower"
+value = "211"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/entries/1/n", plus = 1 }, l = "/entries/1/l" }
+novelty = "none"
+previous_best = ">= 210"
+previous_best_source = "kl = 210: elementary (residue colouring, ../cyclic_ramsey_nested_matching/RESULT.md), and the value of Conjecture 4.36 of arXiv:2604.16188; no larger bound with an explicit k found in print (searched 2026-12-24)"
+
+[[claim]]
+id = "k42_l8_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 84, l = 8 }
+kind = "lower"
+value = "337"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/entries/2/n", plus = 1 }, l = "/entries/2/l" }
+novelty = "none"
+previous_best = ">= 336"
+previous_best_source = "kl = 336: elementary (residue colouring, ../cyclic_ramsey_nested_matching/RESULT.md), and the value of Conjecture 4.36 of arXiv:2604.16188; no larger bound with an explicit k found in print (searched 2026-12-24)"
+
+[[claim]]
+id = "k31_l9_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 62, l = 9 }
+kind = "lower"
+value = "281"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/entries/3/n", plus = 1 }, l = "/entries/3/l" }
+novelty = "none"
+previous_best = ">= 279"
+previous_best_source = "kl = 279: elementary (residue colouring, ../cyclic_ramsey_nested_matching/RESULT.md; for odd k also the colouring of arXiv:2611.08375, Proposition 3.2, on kl - 1 points), and the value of Conjecture 4.36 of arXiv:2604.16188; no larger bound with an explicit k found in print (searched 2026-12-24)"
+
+[[claim]]
+id = "k35_l9_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 70, l = 9 }
+kind = "lower"
+value = "321"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/entries/4/n", plus = 1 }, l = "/entries/4/l" }
+novelty = "none"
+previous_best = ">= 315"
+previous_best_source = "kl = 315: elementary (residue colouring, ../cyclic_ramsey_nested_matching/RESULT.md; for odd k also the colouring of arXiv:2611.08375, Proposition 3.2, on kl - 1 points), and the value of Conjecture 4.36 of arXiv:2604.16188; no larger bound with an explicit k found in print (searched 2026-12-24)"
+
+[[claim]]
+id = "k40_l11_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 80, l = 11 }
+kind = "lower"
+value = "451"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/entries/6/n", plus = 1 }, l = "/entries/6/l" }
+novelty = "none"
+previous_best = ">= 440"
+previous_best_source = "kl = 440: elementary (residue colouring, ../cyclic_ramsey_nested_matching/RESULT.md), and the value of Conjecture 4.36 of arXiv:2604.16188; no larger bound with an explicit k found in print (searched 2026-12-24)"
+
+[[claim]]
+id = "theorem_1"
+statement = "R_cyc(NM_{2(l+8)},K_l) >= l^2+9l-9 for every l >= 10"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "Theorem 1 of PROOF.md, a written proof by hand, read by two agents of this account on the same model, which counts as no review; test_problem.py compares it with the exact maximum for l = 5..13"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no bound with an explicit k found in print (searched 2026-12-24). With k = l + 8 the statement exceeds kl by l - 9. PROOF.md proves it for l >= 5, but for l <= 9 it is no better than the elementary bound kl. For each fixed l, arXiv:2611.08375, Theorem 4.1, gives (l-1+sqrt(l-1)+o(1))k for arbitrarily large k that are not named"

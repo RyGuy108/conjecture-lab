@@ -1,0 +1,246 @@
+# What was searched on 2026-12-24 for the two exact values. The record is INCOMPLETE: entries that begin with
+# "not searched" name places that were not reached. So every claim stays at level "none".
+
+[[record]]
+claim = "four_cops_order"
+date = 2026-12-24
+account = "B"
+model = "account B's model, see COLLAB.md"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "web search: leapsinbounds.org OR zerothesis.com cops and robbers attacking robber smallest graph"
+found = "not searched directly: the site was not opened. The web search gave no page of it"
+read = "no"
+
+[[record.search]]
+source = "zerothesis"
+query = "the same web search"
+found = "not searched directly: the site was not opened. The web search gave no page of it"
+read = "no"
+
+[[record.search]]
+source = "zenodo"
+query = "web search limited to zenodo.org, houseofgraphs.org, oeis.org, figshare.com: cops and attacking robbers cc-number graph dataset"
+found = "not searched directly: zenodo.org and api.datacite.org are not reachable from this machine. The web search gave two Zenodo records on the usual cop number (Petersen graphs with lazy cops, daisy cubes), read by title only, and nothing on attacks"
+read = "no"
+
+[[record.search]]
+source = "oeis"
+query = "the web search of the previous entry; intended direct query: 1, 4, 7, 12 and cops robbers"
+found = "not searched directly: oeis.org is not reachable from this machine"
+read = "no"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv discover_papers, three queries on attacking robbers, cc-number, smallest graphs (STATEMENT.md), one of them newest first"
+found = "only the source itself (arXiv:2612.35905). Not done: the full listing of the last twelve months of math.CO"
+read = "partly"
+gap = "the listing of the last twelve months was not walked"
+
+[[record.search]]
+source = "github"
+query = "gh search repos: attacking robbers; cops robbers attacking. gh search code: attacking robber cops graph; attacking robber cc-number; 2612.35905; attacking robber Question 7.2; Ks?A@SUH?oh_"
+found = "blakestone-x/math has a folder on Question 7.3 of the source, whose note says that the order thresholds of Question 7.2 are not treated; read as search excerpts only. The graph6 string is only in lists of cubic graphs"
+read = "partly"
+gap = "the note of blakestone-x/math was read as search excerpts only"
+
+[[record.search]]
+source = "house-of-graphs"
+query = "the web search named under zenodo"
+found = "not searched directly: houseofgraphs.org is not reachable from this machine. The graph is one of the two cubic graphs of girth 5 on 12 vertices, so it is surely stored there; whether a cc-number is recorded is not known"
+read = "no"
+
+[[record.search]]
+source = "surveys-tables"
+query = "arXiv:2612.35905, Sections 1, 3 and 7; arXiv:2408.02225, Section 5; F. Brendle's thesis (KIT 2025), contents and conclusion"
+found = "no table of cc-numbers. The best values in print are 14 vertices for both quantities"
+read = "full"
+
+[[record.search]]
+source = "google-scholar"
+query = "none"
+found = "not searched: no access from this machine"
+read = "no"
+
+[[record.search]]
+source = "record-holder"
+query = "the source and its authors' pages: Brendle's thesis; two slide sets by Lacaze-Masmonteil, through a page reader"
+found = "the slides ask for the minimum order as an open problem; no value below 14"
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
+read = "no"
+
+[[record.construction]]
+kind = "doubling"
+tried = "two copies of a graph with cc = 2 joined by an edge or a path"
+result = "cc >= 4 needs domination number 4; two copies of P_4 joined have cc <= 3 by PROOF.md, Theorem B, and the orders below 12 are excluded by it"
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "the source's bounds for Cartesian and strong products"
+result = "products with cc = 4 named in the source: Q_3 strong Q_3 (64 vertices)"
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "disjoint unions"
+result = "not connected"
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "Constructions 3.2 and 3.6 of the source"
+result = "14 vertices for k = 2, larger beyond"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "deleting vertices from the 14-vertex graph of Construction 3.2 of the source"
+result = "not tried separately. The exhaustive runs list all graphs of orders 12 and 13"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "the list of the two cubic graphs of girth 5 on 12 vertices"
+result = "the witness of order 12 is one of them: the upper bound 12 follows from Lemma 3.1 of the source once the domination number is known to be 4. The lower bound and the uniqueness do not"
+reaches = "yes"
+
+[[record.construction]]
+kind = "corollary"
+tried = "Lemma 3.1 of the source for the graphs of order 12 and 13; Reed's theorem for the lower bound"
+result = "both upper bounds are one-step corollaries of Lemma 3.1 and cc <= 2c. Reed's theorem alone gives nothing for graphs with vertices of degree 1 or 2"
+reaches = "yes"
+
+[[record]]
+claim = "gap_two_order"
+date = 2026-12-24
+account = "B"
+model = "account B's model, see COLLAB.md"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "web search: leapsinbounds.org OR zerothesis.com cops and robbers attacking robber smallest graph"
+found = "not searched directly: the site was not opened. The web search gave no page of it"
+read = "no"
+
+[[record.search]]
+source = "zerothesis"
+query = "the same web search"
+found = "not searched directly: the site was not opened. The web search gave no page of it"
+read = "no"
+
+[[record.search]]
+source = "zenodo"
+query = "web search limited to zenodo.org, houseofgraphs.org, oeis.org, figshare.com: cops and attacking robbers cc-number graph dataset"
+found = "not searched directly: zenodo.org and api.datacite.org are not reachable from this machine. The web search gave two Zenodo records on the usual cop number (Petersen graphs with lazy cops, daisy cubes), read by title only, and nothing on attacks"
+read = "no"
+
+[[record.search]]
+source = "oeis"
+query = "the web search of the previous entry; intended direct query: 1, 4, 7, 12 and cops robbers"
+found = "not searched directly: oeis.org is not reachable from this machine"
+read = "no"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv discover_papers, three queries on attacking robbers, cc-number, smallest graphs (STATEMENT.md), one of them newest first"
+found = "only the source itself (arXiv:2612.35905). Not done: the full listing of the last twelve months of math.CO"
+read = "partly"
+gap = "the listing of the last twelve months was not walked"
+
+[[record.search]]
+source = "github"
+query = "gh search repos: attacking robbers; cops robbers attacking. gh search code: attacking robber cops graph; attacking robber cc-number; 2612.35905; attacking robber Question 7.2; Ks?A@SUH?oh_"
+found = "blakestone-x/math has a folder on Question 7.3 of the source, whose note says that the order thresholds of Question 7.2 are not treated; read as search excerpts only. The graph6 string is only in lists of cubic graphs"
+read = "partly"
+gap = "the note of blakestone-x/math was read as search excerpts only"
+
+[[record.search]]
+source = "house-of-graphs"
+query = "the web search named under zenodo"
+found = "not searched directly: houseofgraphs.org is not reachable from this machine. The graph is one of the two cubic graphs of girth 5 on 12 vertices, so it is surely stored there; whether a cc-number is recorded is not known"
+read = "no"
+
+[[record.search]]
+source = "surveys-tables"
+query = "arXiv:2612.35905, Sections 1, 3 and 7; arXiv:2408.02225, Section 5; F. Brendle's thesis (KIT 2025), contents and conclusion"
+found = "no table of cc-numbers. The best values in print are 14 vertices for both quantities"
+read = "full"
+
+[[record.search]]
+source = "google-scholar"
+query = "none"
+found = "not searched: no access from this machine"
+read = "no"
+
+[[record.search]]
+source = "record-holder"
+query = "the source and its authors' pages: Brendle's thesis; two slide sets by Lacaze-Masmonteil, through a page reader"
+found = "the slides ask for the minimum order as an open problem; no value below 14"
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
+read = "no"
+
+[[record.construction]]
+kind = "doubling"
+tried = "two copies of a graph with cc = 2 joined by an edge or a path"
+result = "cc >= 4 needs domination number 4; two copies of P_4 joined have cc <= 3 by PROOF.md, Theorem B, and the orders below 12 are excluded by it"
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "the source's bounds for Cartesian and strong products"
+result = "products with cc = 4 named in the source: Q_3 strong Q_3 (64 vertices)"
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "disjoint unions"
+result = "not connected"
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "Constructions 3.2 and 3.6 of the source"
+result = "14 vertices for k = 2, larger beyond"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "deleting vertices from the 14-vertex graph of Construction 3.2 of the source"
+result = "not tried separately. The exhaustive runs list all graphs of orders 12 and 13"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "the list of the two cubic graphs of girth 5 on 12 vertices"
+result = "the witness of order 12 is one of them: the upper bound 12 follows from Lemma 3.1 of the source once the domination number is known to be 4. The lower bound and the uniqueness do not"
+reaches = "yes"
+
+[[record.construction]]
+kind = "corollary"
+tried = "Lemma 3.1 of the source for the graphs of order 12 and 13; Reed's theorem for the lower bound"
+result = "both upper bounds are one-step corollaries of Lemma 3.1 and cc <= 2c. Reed's theorem alone gives nothing for graphs with vertices of degree 1 or 2"
+reaches = "yes"

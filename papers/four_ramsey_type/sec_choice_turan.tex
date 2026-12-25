@@ -95,12 +95,18 @@ by formula~(2) of \cite{AllaganEtAl2026}; its exact covering number, computed wi
 integer program described below, is $104$.
 
 \begin{theorem}\label{thm:choice}
-$K_{7,91}$ is not $4$-choosable, so $t_3(4)\le 91$. % by hand: choice_threshold_k7n has no claim file
-With the results of \cite{AllaganEtAl2026}, $36\le t_3(4)\le 91$, % by hand: choice_threshold_k7n has no claim file
-and the choice number of $K_{7,n}$ equals $5$ for $91\le n\le 1450$.
+$t_3(4)=\choicet$: the graph $K_{7,91}$ is not $4$-choosable and $K_{7,90}$ is. Up to renaming % claim: choice_threshold_k7n/t3_4_exact = 91
+colours and permuting the vertices of each side, $K_{7,91}$ has exactly one assignment of lists of % claim: choice_threshold_k7n/t3_4_exact = 91
+size $4$ without a proper colouring. With the results of \cite{AllaganEtAl2026}, the choice number of
+$K_{7,n}$ equals $4$ for $7\le n\le 90$ and $5$ for $91\le n\le 1450$. % claim: choice_threshold_k7n/t3_4_exact = 91
 \end{theorem}
 
-The second sentence uses the inequality above for the $36$, that $K_{7,n}$ is $5$-choosable for
+The two halves have different standing. The upper bound is not a new idea: Theorem~4.2 of
+\cite{AllaganEtAl2026}, with Lemma~4.3 there, gives it in one step for the small side below. The lower bound
+and the uniqueness are an exhaustive computation of 24 December 2026, by the method that \cite[Sec.~5]{AllaganEtAl2026}
+uses for $t_2(3)$, $t_2(4)$ and $t_3(3)$. A second AI model has repeated it with its own programs (Section~\ref{sec:methods-lit}); no person has reviewed it.
+
+The last sentence of the theorem uses $t_4(3)=7$, that $K_{7,n}$ is $5$-choosable for
 $n<t_2(5)=1451$ \cite[Thm.~7.13]{AllaganEtAl2026}, and that $4$-choosability is inherited by
 subgraphs. The preprint \cite{AllaganEtAl2026} is not refereed, and we did not check its proof of
 Theorem~7.13.
@@ -173,8 +179,8 @@ $\{3,4,6,10\}$ $\{3,4,6,11\}$ $\{3,7,8,9\}$
 \end{center}
 where $\{2,3,4,8\}$, $\{2,4,7,9\}$ and $\{3,7,8,9\}$ are the shapes with $i=l$.
 
-\subsection*{The large side and the proof}
-The $91$ lists of the large side are
+\subsection*{The large side and the proof of the upper bound}
+The $91$ lists of the large side are % claim: choice_threshold_k7n/t3_4_upper = 91
 \begin{itemize}
   \item $M\cup\{g\}$ for each of the $16$ perfect matchings $M$ of $H$ and each
         $g\in L(z)=\{12,13,14,15\}$ ($64$ lists), and
@@ -187,7 +193,7 @@ minimal cover of size $3$ is completed by one colour of the isolated list in all
 and each minimal cover of size $4$ is taken as it is. What we add is the choice of the
 core $H$.
 
-\begin{proof}[Proof of Theorem~\ref{thm:choice}]
+\begin{proof}[Proof that $t_3(4)\le\choicet$]
 Let $c$ be a colouring of the seven small-side vertices from their lists. For each vertex
 $x$ of $H$ the colour $c(x)$ is an edge of $H$ at $x$, so $C=\{c(x): x\in V(H)\}$ is an edge
 cover of $H$, and it contains a minimal edge cover $C'$. If $C'$ is a perfect matching, the
@@ -276,29 +282,48 @@ number equals the entry $n$.) Then, for each of the $4^7=16384$ colourings $c$ o
 small side from its lists, it finds a large-side list contained in the set of colours that
 $c$ uses. It does not use the edge-cover description, the covering criterion or any code from
 the search. It runs in under a second. The controls in
-\path{controls/verify/} are a relabelled copy (accepted) and five near misses (rejected):
-one list removed (two files), a repeated colour, six small-side lists, and a five-colour
+\path{controls/verify/} are a relabelled copy (accepted) and twelve near misses and malformed files (rejected), among them
+one list removed, a repeated colour, six small-side lists and a five-colour
 list. The separate script \path{docs/review-d/choice_threshold_k7n_check.py}, run by hand, uses only
 the Python standard library and tries all $2^{16}$ sets of small-side colours instead of the
 $4^7$ colourings. It also finds that each of the $91$ families obtained by deleting one large-side
 list has a proper colouring. So every
 large-side list is needed, as Proposition~\ref{prop:choice-opt} predicts.
 
+\subsection*{The lower bound}
+Call a \emph{labelled support pattern} the function that gives, for each set of at least two of
+the seven lists, the number of colours lying in exactly those lists. By \eqref{eq:tk-cov} it is enough to
+show $\mathrm{cov}_4(F)\ge\choicet$ for one family $F$ from each isomorphism class of admissible families, and up to names of
+colours a family is given by its labelled support pattern. There are $142{,}879$ classes. They are % numbers.py: "t_3(4) >= 91"
+stored in \path{problems/choice_threshold_k7n/classes.json.gz}, and \path{verify_exact.py} in the same folder checks
+four things, with integers only and without a solver.
+\begin{enumerate}
+  \item Every stored family is admissible: no three colours meet all seven lists.
+  \item No two stored families are isomorphic; their canonical forms differ.
+  \item The list is complete. The sum of $7!/|\mathrm{Aut}(F)|$ over the classes is $568{,}965{,}183$, and this equals the number of
+        labelled support patterns of admissible families, which the script counts in another way, without isomorphism.
+        A third count, by \path{docs/review-d/choice_support_patterns.c}, was made before the enumeration and gives the same number.
+  \item Every class needs at least $\choicet$ lists on the large side. The script uses the weight bound
+        $4^4W_4(F)$ of \cite[Thm.~2.2]{AllaganEtAl2026} and a second bound by degrees: a minimal hitting set $T$
+        with more than four colours has weight $\min 1/\deg(C)$ over the $4$-sets $C\subset T$, where $\deg(C)$ counts
+        such sets that contain $C$; the weights of the $T$ that contain one $C$ add up to at most $1$, so
+        $\mathrm{cov}_4(F)$ is at least the number of forced sets plus the total weight.
+\end{enumerate}
+Exactly one class does not need more than $\choicet$ lists, the doubled $K_{3,3}$ with an isolated list. It has $64$ forced sets
+and $108$ larger minimal hitting sets, no $4$-set lies in more than four of the latter, and exactly $27$ lie in
+four, so the large side is determined. This gives the uniqueness in Theorem~\ref{thm:choice}. The script takes about a minute, and
+CI runs it on every pull request. The review of Section~\ref{sec:methods-lit} wrote a separate enumeration, which compares each family with all its
+$5040$ relabelled copies and uses no invariants (\path{docs/review-d/choice_threshold_k7n_fable_exact.c}). It gave the same classes, and a count of all labelled patterns by
+plain search gave the same total. On the cases $t_2(3)$, $t_2(4)$ and $t_3(3)$ the same programs give the published values $13$, $122$ and $11$.
+
 \subsection*{What remains}
-The range is now $36\le t_3(4)\le 91$. In units of $4^4$, the upper bound is
-$91/256\approx 0.355$. For comparison, $t_k(\ell)/\ell^\ell\ge \Gamma_k\ge 2^{-k}$ for every
+In units of $4^4$, the threshold is
+$91/256\approx 0.355$. % claim: choice_threshold_k7n/t3_4_exact = 91
+For comparison, $t_k(\ell)/\ell^\ell\ge \Gamma_k\ge 2^{-k}$ for every
 $\ell$, and Conjecture~8.2 of \cite{AllaganEtAl2026} is equivalent to
 $\Gamma_k=(1-e^{-1})^k$, which for $k=3$ is about $0.253$ \cite[Sec.~6.2 and
 Conj.~8.2]{AllaganEtAl2026}.
-The construction is optimal among graph cores on six lists with one isolated list, but
-not shown optimal in general. Not searched: graph cores on all seven lists, and families in
-which some colour lies in three or four lists beyond what the annealing visited. An exact
-value needs a lower-bound argument over all admissible families of seven $4$-lists, for
-example the incidence enumeration that \cite[Sec.~5]{AllaganEtAl2026} uses for $t_2(4)$.
-Call a \emph{labelled support pattern} the function that gives, for each set of at least two of
-the seven lists, the number of colours lying in exactly those lists. Before symmetry reduction the
-enumeration has $568{,}965{,}183$ labelled support patterns of admissible families (counted in ten
-seconds by \path{docs/review-d/choice_support_patterns.c}); we have not attempted it.
+The threshold rests on the enumeration above, and that is the first thing for a referee to check.
 
 \section{Turán numbers \texorpdfstring{$T(n,7,4)$}{T(n,7,4)} for \texorpdfstring{$16\le n\le 20$}{16 <= n <= 20}}
 \label{sec:turan}

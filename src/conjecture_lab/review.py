@@ -12,18 +12,39 @@ import datetime as dt
 import subprocess
 from pathlib import Path
 
+from conjecture_lab.claims import NOVELTY
 from conjecture_lab.manifest import SETTLED, Problem
+
+PROOF = "PROOF.md"
+# `conjecture-lab new` makes no folder while more folders than this wait for a review.
+REVIEW_LIMIT = 10
 
 CHECKLIST = """\
 1. Check out exactly this commit in a fresh clone: git checkout {commit}
 2. Re-run every check: make check (or the pytest, check and Lean audit steps CI runs).
 3. Read STATEMENT.md and the challenge (if any) side by side: same quantifiers, domains, edge cases.
 4. Reconstruct the argument or computation yourself from RESULT.md; do not take its prose on trust.
+   With a PROOF.md: compute both sides of its displayed formulas from the definitions, not from the
+   formulas as printed, and run check_lemmas.py. The Review section lists, by number, which lemmas
+   and formulas you recomputed and which you did not.
 5. Try to break the verify script: write at least one near-miss input of your own and confirm it fails.
 6. Search for prior art again (METHOD.md section 2) under the exact statement.
 7. Write the Review section of RESULT.md (verdict, what you re-ran, what you could not check)
    and commit the receipt below at reviews/{slug}/{status}.toml with verdict "approve" or "reject".
 """
+
+
+def waiting(problems: list[Problem]) -> list[str]:
+    """The folders with a written proof, or a search for earlier work behind a claim, that nobody on
+    another model (or a person) has reviewed. Changing a claim's novelty level does not take a
+    folder off this list; only a review does (`reviewed_commit` in status.toml, or a receipt)."""
+    return [
+        p.slug
+        for p in problems
+        if p.status == "partial"
+        and not p.reviewed_commit
+        and ((p.path / PROOF).is_file() or (p.path / NOVELTY).is_file())
+    ]
 
 
 class ReviewError(Exception):

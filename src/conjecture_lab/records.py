@@ -9,7 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from conjecture_lab import claims, lean, proofs, receipts
+from conjecture_lab import claims, lean, proofs, receipts, review
 from conjecture_lab.manifest import (
     LEAN_CHALLENGE_PREFIX,
     LEAN_PROBLEM_PREFIX,
@@ -33,6 +33,7 @@ _DYNAMIC_IMPORT_MODULES = frozenset({"importlib", "runpy"})
 _FLOAT_MODULES = frozenset({"cmath", "decimal", "numpy", "scipy", "statistics", "mpmath"})
 # The integer-valued parts of `math`, which verify.py may use.
 _EXACT_MATH = frozenset({"comb", "factorial", "gcd", "isqrt", "lcm", "perm", "prod"})
+LEMMAS_PENDING = "pending"  # `lemma_check` in status.toml, until the script is written
 _LITERATURE_PLACEHOLDER = "<Done before any other work."
 _SCREEN_PLACEHOLDER = "<Fill in before the first session."
 # How the README table words `sat_proofs`.
@@ -126,6 +127,7 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
     errors.extend(proofs.check_problem(root, problem))
     errors.extend(claims.check_problem(root, problem))
     errors.extend(_check_lean_fields(root, problem))
+    errors.extend(f"{name}: {e}" for e in check_proof_review(problem))
 
     if problem.status != "open":
         if not problem.claim:
@@ -145,6 +147,38 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
             )
         for script in problem.verify:
             errors.extend(f"{name}: {e}" for e in _check_controls_present(problem, script))
+    return errors
+
+
+def check_proof_review(problem: Problem) -> list[str]:
+    """A written proof has a script that tests its lemmas and formulas from the definitions, or says
+    that this is still to be done; and a review by another model names the commit it read."""
+    errors = []
+    script, commit = problem.lemma_check, problem.reviewed_commit
+    if not (problem.path / review.PROOF).is_file():
+        if script:
+            errors.append(f"has no {review.PROOF}, so drop `lemma_check` from {MANIFEST}")
+    elif not script:
+        errors.append(
+            f"has a {review.PROOF}, so {MANIFEST} needs `lemma_check`: the script that computes both sides of its "
+            f"formulas from the definitions (METHOD.md section 7), or {LEMMAS_PENDING!r}"
+        )
+    elif script == LEMMAS_PENDING:
+        if commit or problem.settled:
+            errors.append(f"lemma_check is {LEMMAS_PENDING!r}, so its proof cannot count as reviewed yet")
+    elif Path(script).name != script or Path(script).suffix != ".py" or not (problem.path / script).is_file():
+        errors.append(f"lemma_check {script!r} is not a script in the problem folder")
+    elif script not in (*problem.verify, "test_problem.py"):
+        tests = problem.path / "test_problem.py"
+        if not tests.is_file() or script.removesuffix(".py") not in tests.read_text(encoding="utf-8"):
+            errors.append(f"lemma_check {script} is not run in CI: list it under `verify` or run it in test_problem.py")
+    if commit:
+        result = problem.path / "RESULT.md"
+        text = section(result.read_text(encoding="utf-8"), "Review") if result.is_file() else None
+        if not re.fullmatch(r"[0-9a-f]{40}", commit):
+            errors.append("`reviewed_commit` must be a full 40-character commit hash")
+        elif commit not in (text or ""):
+            errors.append(f"the Review section of RESULT.md does not name the reviewed_commit {commit[:12]}")
     return errors
 
 
@@ -456,10 +490,10 @@ def status_table(problems: list[Problem]) -> str:
             checks.append(f"SAT proofs: {SAT_PROOFS_LABEL[p.sat_proofs]}")
         if p.lean_theorems:
             checks.append("Lean " + ", ".join(f"`{t.rsplit('.', 1)[-1]}`" for t in p.lean_theorems))
-        review = f"[receipt]({p.review})" if p.review else "none"
+        reviewed = f"[receipt]({p.review})" if p.review else "none"
         lines.append(
             f"| [{_cell(p.title)}](problems/{p.slug}/) | {p.status} | {_cell(p.claim) or 'no claim yet'} | "
-            f"{', '.join(checks) or 'none'} | {claims.novelty_label(p)} | {review} |"
+            f"{', '.join(checks) or 'none'} | {claims.novelty_label(p)} | {reviewed} |"
         )
     return "\n".join(lines)
 

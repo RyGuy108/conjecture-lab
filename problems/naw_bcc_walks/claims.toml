@@ -1,36 +1,21 @@
-# What this problem establishes; format in README.md. verify.py counts only n <= 8 itself. It does not
-# run the two C programs or read data/; for n > 8 it only compares result.json with itself and with OEIS.
-# Not claimed: that any term is new; agreement of either C program with any published term as a
-# statement of its own.
+# What this problem establishes; format in README.md. verify.py recounts n <= 17 itself: to 8 by direct search, then by cutting each walk
+# in the middle. Beyond that it only compares the recorded values. The terms are in no source we could read, but they are not hard to get:
+# a direct search on one machine reaches a(17) in under half an hour. Longer terms from one program only are in the record and are not claims.
 
 [[claim]]
-id = "recount_to_8"
+id = "recount_to_17"
 kind = "range"
-statement = "A336906: a(n) = 1, 8, 56, 296, 1640, 8984, 49256, 266600, 1448072 for every n from 0 to 8"
-value = "8"
+statement = "A336906: a(n) = 1, 8, 56, 296, 1640, 8984, 49256, 266600, 1448072, 7820984, 42316952, 227940584, 1229803016, 6612947048, 35605181720, 191204813288, 1027868658200, 5514055728440 for every n from 0 to 17"
+value = "17"
 method = "exhaustive"
 check = "ci"
 verify = "verify.py"
 record = "result.json"
-bind = { value = "/terms/8/n" }
+bind = { value = "/terms/17/n" }
+rests_on = "the bijection of THE CUT and the symmetry count proved in the docstring of verify.py"
 novelty = "none"
 previous_best = ">= 16"
-previous_best_source = "OEIS A336906: data a(0..16), S. A. Irvine 2020 (STATEMENT.md; read 2026-12-17)"
-
-[[claim]]
-id = "a17"
-kind = "exact"
-quantity = "A336906 a(n)"
-parameters = { n = 17 }
-value = "5514055728440"
-method = "exhaustive"
-check = "off-ci"
-record = "result.json"
-bind = { value = "/terms/17/values/0", n = "/terms/17/n" }
-rests_on = "recorded runs not repeated by verify.py: program_a_symmetric.c (data/C1_naw_18_r0.log and r1.log, merged in data/C1_naw_18_merged.txt) and program_b_basis.c (data/B_naw18_0.txt to B_naw18_3.txt), run times in RESULT.md, How it was checked; search.py --record rebuilds result.json from those logs"
-novelty = "none"
-previous_best = ""
-previous_best_source = "no published a(17) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17)"
+previous_best_source = "OEIS A336906: data a(0..16), S. A. Irvine 2020 (STATEMENT.md; read 2026-12-17 and 2026-12-24); a(17) is not in it"
 
 [[claim]]
 id = "a18"
@@ -42,7 +27,22 @@ method = "exhaustive"
 check = "off-ci"
 record = "result.json"
 bind = { value = "/terms/18/values/0", n = "/terms/18/n" }
-rests_on = "recorded runs not repeated by verify.py: program_a_symmetric.c (data/C1_naw_18_r0.log and r1.log, merged in data/C1_naw_18_merged.txt) and program_b_basis.c (data/B_naw18_0.txt to B_naw18_3.txt), run times in RESULT.md, How it was checked; search.py --record rebuilds result.json from those logs"
+rests_on = "four programs, not repeated by verify.py: program_a_symmetric.c and program_b_basis.c (direct search, logs in data/), program_c_halves.cpp and program_d_halves.py (walks cut in the middle; data/program_c/, RESULT.md)"
 novelty = "none"
 previous_best = ""
-previous_best_source = "no published a(18) found: OEIS A336906 ends at a(16) (STATEMENT.md; searches of 2026-12-17)"
+previous_best_source = "no published a(18) found: OEIS A336906 ends at a(16) (novelty.toml, 2026-12-24)"
+
+[[claim]]
+id = "a19"
+kind = "exact"
+quantity = "A336906 a(n)"
+parameters = { n = 19 }
+value = "158688978672872"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/terms/19/values/0", n = "/terms/19/n" }
+rests_on = "two programs written apart, not repeated by verify.py: program_c_halves.cpp (at least two different cuts, data/program_c/) and program_d_halves.py (data/program_d.txt). Both cut the walk in the middle and use the symmetry group, so they share the method (proof in the docstring of verify.py)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no published a(19) found: OEIS A336906 ends at a(16) (novelty.toml, 2026-12-24)"

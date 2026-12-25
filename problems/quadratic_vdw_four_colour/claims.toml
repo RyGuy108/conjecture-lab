@@ -1,0 +1,681 @@
+# What this problem establishes; format in README.md. Written by make_claims.py, not by hand.
+# W(P; 4) is Definition 1.3 of arXiv:2611.14913 (d over all integers; STATEMENT.md). Nothing is
+# claimed new: the values are published, follow in one line from published ones, or are plain finite
+# computations of no independent interest beside the published general bound (STATEMENT.md, Verdict).
+# NOT claimed: the values and lower bounds of RESULT.md that rest on SAT runs outside this folder,
+# and C_4 = 57.
+
+[[claim]]
+id = "w_1_1"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 1, f = 1 }
+kind = "exact"
+value = "97"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/0/W", e = "/entries/0/e", f = "/entries/0/f" }
+novelty = "none"
+previous_best = "= 97"
+previous_best_source = "Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)"
+
+[[claim]]
+id = "w_2_1"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 2, f = 1 }
+kind = "exact"
+value = "49"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/1/W", e = "/entries/1/e", f = "/entries/1/f" }
+novelty = "none"
+previous_best = "= 49"
+previous_best_source = "Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)"
+
+[[claim]]
+id = "w_3_1"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 3, f = 1 }
+kind = "exact"
+value = "33"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/2/W", e = "/entries/2/e", f = "/entries/2/f" }
+novelty = "none"
+previous_best = "= 33"
+previous_best_source = "Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)"
+
+[[claim]]
+id = "w_2_7"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 2, f = 7 }
+kind = "exact"
+value = "25"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/3/W", e = "/entries/3/e", f = "/entries/3/f" }
+novelty = "none"
+previous_best = "= 25"
+previous_best_source = "Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)"
+
+[[claim]]
+id = "w_1_7"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 1, f = 7 }
+kind = "exact"
+value = "49"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/4/W", e = "/entries/4/e", f = "/entries/4/f" }
+novelty = "none"
+previous_best = "= 49"
+previous_best_source = "Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)"
+
+[[claim]]
+id = "w_2_9"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 2, f = 9 }
+kind = "exact"
+value = "29"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/5/W", e = "/entries/5/e", f = "/entries/5/f" }
+novelty = "none"
+previous_best = "= 29"
+previous_best_source = "Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)"
+
+[[claim]]
+id = "w_1_9"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 1, f = 9 }
+kind = "exact"
+value = "57"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/6/W", e = "/entries/6/e", f = "/entries/6/f" }
+novelty = "none"
+previous_best = "= 57"
+previous_best_source = "Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)"
+
+[[claim]]
+id = "w_3_7"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 3, f = 7 }
+kind = "exact"
+value = "41"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/7/W", e = "/entries/7/e", f = "/entries/7/f" }
+novelty = "none"
+previous_best = "= 41"
+previous_best_source = "Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)"
+
+[[claim]]
+id = "w_3_11"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 3, f = 11 }
+kind = "exact"
+value = "17"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/8/W", e = "/entries/8/e", f = "/entries/8/f" }
+novelty = "none"
+previous_best = "= 17"
+previous_best_source = "Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913, Table 1 (opened 2026-12-13)"
+
+[[claim]]
+id = "w_1_2"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 1, f = 2 }
+kind = "exact"
+value = "82"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/9/W", e = "/entries/9/e", f = "/entries/9/f" }
+novelty = "none"
+previous_best = "= 82"
+previous_best_source = "O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2"
+
+[[claim]]
+id = "w_1_3"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 1, f = 3 }
+kind = "exact"
+value = "81"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/10/W", e = "/entries/10/e", f = "/entries/10/f" }
+novelty = "none"
+previous_best = "= 81"
+previous_best_source = "O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2"
+
+[[claim]]
+id = "w_1_4"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 1, f = 4 }
+kind = "exact"
+value = "75"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/11/W", e = "/entries/11/e", f = "/entries/11/f" }
+novelty = "none"
+previous_best = "= 75"
+previous_best_source = "O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2"
+
+[[claim]]
+id = "w_1_5"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 1, f = 5 }
+kind = "exact"
+value = "89"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/12/W", e = "/entries/12/e", f = "/entries/12/f" }
+novelty = "none"
+previous_best = "= 89"
+previous_best_source = "O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2"
+
+[[claim]]
+id = "w_1_6"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 1, f = 6 }
+kind = "exact"
+value = "73"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/13/W", e = "/entries/13/e", f = "/entries/13/f" }
+novelty = "none"
+previous_best = "= 73"
+previous_best_source = "O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2"
+
+[[claim]]
+id = "w_1_8"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 1, f = 8 }
+kind = "exact"
+value = "53"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/14/W", e = "/entries/14/e", f = "/entries/14/f" }
+novelty = "none"
+previous_best = "= 53"
+previous_best_source = "O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2"
+
+[[claim]]
+id = "w_1_0"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 1, f = 0 }
+kind = "exact"
+value = "58"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/15/W", e = "/entries/15/e", f = "/entries/15/f" }
+novelty = "none"
+previous_best = "= 58"
+previous_best_source = "Canakci et al., arXiv:2312.01159 (opened 2026-12-24)"
+
+[[claim]]
+id = "w_2_3"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 2, f = 3 }
+kind = "exact"
+value = "41"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/16/W", e = "/entries/16/e", f = "/entries/16/f" }
+novelty = "none"
+previous_best = "= 41"
+previous_best_source = "not printed in this form; W(1 x^2 + 3 x; 4) = 81 in O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2, and W(x^2 + fx; r) = 2 W(2x^2 + fx; r) - 1 for odd f, arXiv:2611.14913, Proposition 2.9"
+
+[[claim]]
+id = "w_3_2"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 3, f = 2 }
+kind = "exact"
+value = "63"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/17/W", e = "/entries/17/e", f = "/entries/17/f" }
+novelty = "none"
+previous_best = "<= 203"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_4_1"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 4, f = 1 }
+kind = "exact"
+value = "118"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/18/W", e = "/entries/18/e", f = "/entries/18/f" }
+novelty = "none"
+previous_best = "<= 257"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_5_1"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 5, f = 1 }
+kind = "exact"
+value = "93"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/19/W", e = "/entries/19/e", f = "/entries/19/f" }
+novelty = "none"
+previous_best = "<= 319"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_2_5"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 2, f = 5 }
+kind = "exact"
+value = "45"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/20/W", e = "/entries/20/e", f = "/entries/20/f" }
+novelty = "none"
+previous_best = "= 45"
+previous_best_source = "not printed in this form; W(1 x^2 + 5 x; 4) = 89 in O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), Theorem 2, and W(x^2 + fx; r) = 2 W(2x^2 + fx; r) - 1 for odd f, arXiv:2611.14913, Proposition 2.9"
+
+[[claim]]
+id = "w_3_4"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 3, f = 4 }
+kind = "exact"
+value = "75"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/21/W", e = "/entries/21/e", f = "/entries/21/f" }
+novelty = "none"
+previous_best = "<= 221"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_4_3"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 4, f = 3 }
+kind = "exact"
+value = "81"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/22/W", e = "/entries/22/e", f = "/entries/22/f" }
+novelty = "none"
+previous_best = "<= 273"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_5_2"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 5, f = 2 }
+kind = "exact"
+value = "146"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/23/W", e = "/entries/23/e", f = "/entries/23/f" }
+novelty = "none"
+previous_best = "<= 327"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_3_5"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 3, f = 5 }
+kind = "exact"
+value = "79"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/24/W", e = "/entries/24/e", f = "/entries/24/f" }
+novelty = "none"
+previous_best = "<= 231"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_5_3"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 5, f = 3 }
+kind = "exact"
+value = "145"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/25/W", e = "/entries/25/e", f = "/entries/25/f" }
+novelty = "none"
+previous_best = "<= 335"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_7_1"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 7, f = 1 }
+kind = "exact"
+value = "131"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/26/W", e = "/entries/26/e", f = "/entries/26/f" }
+novelty = "none"
+previous_best = "<= 411"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the near-axis theorem, e >= 6f; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_4_5"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 4, f = 5 }
+kind = "exact"
+value = "113"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/27/W", e = "/entries/27/e", f = "/entries/27/f" }
+novelty = "none"
+previous_best = "<= 291"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_7_3"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 7, f = 3 }
+kind = "exact"
+value = "203"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/28/W", e = "/entries/28/e", f = "/entries/28/f" }
+novelty = "none"
+previous_best = "<= 459"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_9_1"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 9, f = 1 }
+kind = "exact"
+value = "229"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/29/W", e = "/entries/29/e", f = "/entries/29/f" }
+novelty = "none"
+previous_best = "<= 525"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the near-axis theorem, e >= 6f; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_1_10"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 1, f = 10 }
+kind = "exact"
+value = "53"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/30/W", e = "/entries/30/e", f = "/entries/30/f" }
+novelty = "none"
+previous_best = "<= 161"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_3_8"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 3, f = 8 }
+kind = "exact"
+value = "35"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/31/W", e = "/entries/31/e", f = "/entries/31/f" }
+novelty = "none"
+previous_best = "<= 261"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_4_7"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 4, f = 7 }
+kind = "exact"
+value = "97"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/32/W", e = "/entries/32/e", f = "/entries/32/f" }
+novelty = "none"
+previous_best = "<= 311"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_1_11"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 1, f = 11 }
+kind = "exact"
+value = "45"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/33/W", e = "/entries/33/e", f = "/entries/33/f" }
+novelty = "none"
+previous_best = "<= 171"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24); the same result as W(2 x^2 + 11 x; 4) = 23, by Proposition 2.9 of arXiv:2611.14913"
+
+[[claim]]
+id = "w_5_7"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 5, f = 7 }
+kind = "exact"
+value = "175"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/34/W", e = "/entries/34/e", f = "/entries/34/f" }
+novelty = "none"
+previous_best = "<= 371"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_7_5"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 7, f = 5 }
+kind = "exact"
+value = "297"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/35/W", e = "/entries/35/e", f = "/entries/35/f" }
+novelty = "none"
+previous_best = "<= 475"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_1_12"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 1, f = 12 }
+kind = "exact"
+value = "55"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/36/W", e = "/entries/36/e", f = "/entries/36/f" }
+novelty = "none"
+previous_best = "<= 181"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_2_11"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 2, f = 11 }
+kind = "exact"
+value = "23"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/37/W", e = "/entries/37/e", f = "/entries/37/f" }
+novelty = "none"
+previous_best = "<= 231"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24); the same result as W(1 x^2 + 11 x; 4) = 45, by Proposition 2.9 of arXiv:2611.14913"
+
+[[claim]]
+id = "w_3_10"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 3, f = 10 }
+kind = "exact"
+value = "81"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/38/W", e = "/entries/38/e", f = "/entries/38/f" }
+novelty = "none"
+previous_best = "<= 281"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_4_9"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 4, f = 9 }
+kind = "exact"
+value = "76"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/39/W", e = "/entries/39/e", f = "/entries/39/f" }
+novelty = "none"
+previous_best = "<= 331"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_1_13"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 1, f = 13 }
+kind = "exact"
+value = "65"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/40/W", e = "/entries/40/e", f = "/entries/40/f" }
+novelty = "none"
+previous_best = "<= 191"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_5_9"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 5, f = 9 }
+kind = "exact"
+value = "73"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/41/W", e = "/entries/41/e", f = "/entries/41/f" }
+novelty = "none"
+previous_best = "<= 391"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24); the value is within reach of the methods of Kumthekar, Gasarch, Regli, Whitehouse, arXiv:2611.14913 (RESULT.md)"
+
+[[claim]]
+id = "w_5_4"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 5, f = 4 }
+kind = "exact"
+value = "150"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result_slow.json"
+bind = { value = "/entries/0/W", e = "/entries/0/e", f = "/entries/0/f" }
+novelty = "none"
+previous_best = "<= 343"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_5_6"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 5, f = 6 }
+kind = "exact"
+value = "169"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result_slow.json"
+bind = { value = "/entries/1/W", e = "/entries/1/e", f = "/entries/1/f" }
+novelty = "none"
+previous_best = "<= 361"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"
+
+[[claim]]
+id = "w_5_8"
+quantity = "W(e x^2 + f x; 4)"
+parameters = { e = 5, f = 8 }
+kind = "exact"
+value = "115"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result_slow.json"
+bind = { value = "/entries/2/W", e = "/entries/2/e", f = "/entries/2/f" }
+novelty = "none"
+previous_best = "<= 381"
+previous_best_source = "general bound: O'Neill, Kirkby, 'Astra', The optimal constant for four-colour quadratic van der Waerden numbers, 25 November 2026, github.com/charlieoneill11/maths-releases (LaTeX source opened 2026-12-24), the corollary on the 350-point set, f not in e, ..., 8e; no earlier exact value found (STATEMENT.md, 2026-12-24)"

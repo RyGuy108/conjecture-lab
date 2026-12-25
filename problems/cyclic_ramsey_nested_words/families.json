@@ -1,0 +1,8 @@
+{
+ "definition": "run-length profiles of Theorem 9 in PROOF.md: period p = jr + 1, letters s mod r, runs of type ar + b have the length given as [a, b, length], all other runs have length 1; low_group_max bounds g_0 + ... + g_D for every r >= 4",
+ "families": [
+  {"j": 1, "D": 2, "low_group_max": 6, "heavy": [[0, 0, 7], [0, 1, 2], [1, 0, 4]]},
+  {"j": 2, "D": 4, "low_group_max": 11, "heavy": [[0, 0, 3], [0, 1, 6], [0, 2, 8], [1, 2, 5]]},
+  {"j": 3, "D": 6, "low_group_max": 16, "heavy": [[0, 0, 8], [0, 1, 15], [0, 2, 3], [1, 1, 2], [2, 1, 2], [2, 2, 2]]}
+ ]
+}

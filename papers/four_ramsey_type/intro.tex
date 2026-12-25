@@ -3,19 +3,22 @@
 We report bounds for four Ramsey-type problems: a four-colour Ramsey number, a
 choosability threshold for complete bipartite graphs, a hypergraph Tur\'an number and two
 ordered Ramsey numbers. Each bound was found by computer search. Each is certified by an
-explicit object that a short standalone program checks in exact integer arithmetic, and the one
-non-existence statement is certified by an LRAT proof accepted by drat-trim and by the formally
-verified checker \texttt{cake\_lpr}. The results, with the earlier values we found, are:
-$R(C_4,C_4,K_4,K_4)\ge 90$ (earlier $88$, in an unrefereed % by hand: ramsey_c4c4k4k4 has no claim file
-preprint, and $87$ in the dynamic survey); $K_{7,91}$ is not $4$-choosable, so
-$t_3(4)\le 91$ (earlier $122$); % by hand: choice_threshold_k7n has no claim file
+explicit object that a standalone program checks in exact integer arithmetic. The two statements
+that something does not exist are certified by an LRAT proof, accepted by drat-trim and by the formally
+verified checker \texttt{cake\_lpr}, and by a complete list of cases that such a program checks.
+The results, with the earlier values we found, are:
+$R(C_4,C_4,K_4,K_4)\ge \cklb$ (earlier $88$, in an unrefereed
+preprint, and $87$ in the dynamic survey); $t_3(4)=\choicet$, that is, $K_{7,n}$ is $4$-choosable
+exactly for $n<\choicet$ (earlier $36\le t_3(4)\le 122$);
 the Tur\'an numbers $T(n,7,4)$ are at most $\turanub{16}$, $\turanub{17}$, $\turanub{18}$,
 $\turanub{19}$ and $\turanub{20}$ for $n=16,\dots,20$; and
 $R_{\mathrm{ord}}(G_5)=\ordval{g5_exact}$ (earlier $19\le R_{\mathrm{ord}}(G_5)\le 30$) and
 $R_{\mathrm{ord}}(G_6)\ge \ordval{g6_lower}$ (earlier $24$) for two $5$-vertex ordered graphs of
 Brosch, Lidick\'y, Miyasaki and Puges. The five Tur\'an bounds follow, by deleting points, from a
 lemma of Linek (J. Combin. Des., 2007) on the doubled Steiner quadruple system of
-order $10$; Sidorenko's 1995 survey has $108$ at $n=16$. Witnesses, programs and checkers are public.
+order $10$; Sidorenko's 1995 survey has $108$ at $n=16$. The upper bound on $t_3(4)$ follows in one step
+from a theorem of Allagan et al. The bound $\cklb$ and the lower bound on $t_3(4)$ are of 24 December 2026;
+a second AI model has checked both, and no person has. Witnesses, programs and checkers are public.
 \end{abstract}
 
 \maketitle
@@ -91,9 +94,10 @@ that program has been shown to reject a deliberately corrupted
 witness''~\cite{kudriashov2026cube}.
 
 \subsection*{Results}
-This paper reports four results of this kind from one project~\cite{conjlab}. Three rest only
-on explicit finite objects. The fourth includes the exact value $R_{\mathrm{ord}}(G_5)=19$,
-whose upper bound rests on an LRAT proof of unsatisfiability. Table~\ref{tab:summary} lists the
+This paper reports four results of this kind from one project~\cite{conjlab}. Two rest only
+on explicit finite objects. The other two include an exact value each: the upper bound in
+$R_{\mathrm{ord}}(G_5)=19$ rests on an LRAT proof of unsatisfiability, and the lower bound in
+$t_3(4)=\choicet$ on a complete list of families of lists. Table~\ref{tab:summary} lists the
 results and the earlier bounds we found.
 
 \begin{table}[ht]
@@ -103,8 +107,8 @@ results and the earlier bounds we found.
 \hline
 Problem & Earlier & Source of earlier & This paper & Sec.\\
 \hline
-$R(C_4,C_4,K_4,K_4)$ & $\ge 88$ & \cite{Boza2026C4} & $\ge 90$ & \ref{sec:c4c4k4k4}\\ % by hand: ramsey_c4c4k4k4 has no claim file
-$t_3(4)$ (choosability of $K_{7,n}$) & $\le 122$ & \cite[Thm.~5.2]{AllaganEtAl2026} & $\le 91$ & \ref{sec:choice}\\ % by hand: choice_threshold_k7n has no claim file
+$R(C_4,C_4,K_4,K_4)$ & $\ge 88$ & \cite{Boza2026C4} & $\ge \cklb$ & \ref{sec:c4c4k4k4}\\
+$t_3(4)$ (choosability of $K_{7,n}$) & $36..122$ & \cite[Thms.~5.2, 6.2]{AllaganEtAl2026} & $=\choicet$ & \ref{sec:choice}\\
 $T(16,7,4)$ & $\le 108$ & \cite[Constr.~9]{Sidorenko1995}, \cite[Sec.~6]{Sidorenko2021} & $\le \turanub{16}$ & \ref{sec:turan}\\
 $T(17,7,4)$, $T(18,7,4)$ & $\le 146, 192$ & from \cite[Ex.~4.3]{Sidorenko2021} & $\le \turanub{17}, \turanub{18}$ & \ref{sec:turan}\\ % numbers.py: "restriction of Sidorenko's Example 4.3"
 $T(19,7,4)$, $T(20,7,4)$ & $\le 247, 312$ & from \cite[Ex.~4.3]{Sidorenko2021} & $\le \turanub{19}, \turanub{20}$ & \ref{sec:turan}\\ % numbers.py: same lines
@@ -121,9 +125,9 @@ lemma of Linek~\cite{Linek2007} by deleting points (Section~\ref{sec:turan}).}
 \subsection*{What is new and what is not}
 We separate the claims as follows.
 \begin{itemize}
-  \item \emph{No earlier source found.} We found no earlier source (searches of 17 to 22 December
-        2026, Section~\ref{sec:methods-lit}) for $R(C_4,C_4,K_4,K_4)\ge 90$, % by hand: ramsey_c4c4k4k4 has no claim file
-        $t_3(4)\le 91$, % by hand: choice_threshold_k7n has no claim file
+  \item \emph{No earlier source found.} We found no earlier source (searches of 17 to 24 December
+        2026, Section~\ref{sec:methods-lit}) for $R(C_4,C_4,K_4,K_4)\ge \cklb$,
+        $t_3(4)\ge \choicet$,
         $R_{\mathrm{ord}}(G_5)\le \ordval{g5_upper}$ and
         $R_{\mathrm{ord}}(G_6)\ge \ordval{g6_lower}$. This does not settle that they are new. We
         have not read I.~Damnjanovi\'c's doctoral thesis of 2026, whose abstract says that it
@@ -135,7 +139,9 @@ We separate the claims as follows.
         $87$), and $t_2(4)=122$, which gives $t_3(4)\le 122$, is from an arXiv preprint of
         30 November 2026; the refereed literature gives $125$~\cite{ChiaChia2007,Tuza1997}, and a
         2006 preprint of Gazit gives $123$~\cite{Gazit2006}.
-  \item \emph{Consequences of a known construction.} The upper bounds on $T(n,7,4)$ for
+  \item \emph{Consequences of known results.} The upper bound $t_3(4)\le \choicet$ is one evaluation of
+        a theorem of Allagan et al.~\cite[Thm.~4.2 with Lemma~4.3]{AllaganEtAl2026}, for a small side that
+        they do not consider. The upper bounds on $T(n,7,4)$ for
         $16\le n\le 20$ follow in one step from Linek's evenly doubled Steiner quadruple system of
         order $10$, in which every $7$ points contain a block~\cite[Lemma~4.2]{Linek2007}, by
         deleting points. We found the bounds by computer search before we knew of that lemma. We
@@ -169,8 +175,9 @@ takes.
 \hline
 Result & Method (Sec.~\ref{sec:methods-search}, \ref{sec:methods-exact}) & Search time & Check\\
 \hline
-$R(C_4,C_4,K_4,K_4)\ge 90$ & simulated annealing on edge colours & $86$\,s (last step) & under $1$\,s\\ % by hand: ramsey_c4c4k4k4 has no claim file; 86 s in RESULT.md, verify.py 0.07 s on 23 December 2026
-$t_3(4)\le 91$ & exhaustive core search, integer program & seconds (program) & under $1$\,s\\ % by hand: choice_threshold_k7n has no claim file; verify.py 0.06 s on 23 December 2026
+$R(C_4,C_4,K_4,K_4)\ge \cklb$ & annealing, split-block shape & about $30$\,s & \claimtime{ramsey_c4c4k4k4/r_c4c4k4k4_lower}\\ % 30 s in RESULT.md
+$t_3(4)\le \choicet$ & exhaustive core search, integer program & seconds (program) & \claimtime{choice_threshold_k7n/t3_4_upper}\\
+$t_3(4)\ge \choicet$ & exhaustive enumeration of families & not recorded & \claimtime{choice_threshold_k7n/t3_4_lower}\\
 $T(n,7,4)$, $16\le n\le 20$ & weighted local search; integer programs & seconds ($n=16$) & \claimtime{turan_four_uniform_small/t16_7_4_upper}\\
 $R_{\mathrm{ord}}(G_5)$, $R_{\mathrm{ord}}(G_6)$ & SAT (CaDiCaL), LRAT proof & $120$\,s (proof) & \claimtime{ordered_ramsey_five_vertex/g6_lower}; $5.7$\,s\\ % numbers.py: "proof by CaDiCaL 1.9.5"; 120 s in RESULT.md
 \hline
@@ -183,19 +190,20 @@ the LRAT proof.}
 \end{table}
 
 \subsection{Searching for witnesses}\label{sec:methods-search}
-The colouring of $K_{89}$ and the Tur\'an families were found by local search: a
+The colourings of $K_{96}$ and $K_{89}$ and the Tur\'an families were found by local search: a % claim: ramsey_c4c4k4k4/r_c4c4k4k4_lower = 97
 configuration of fixed size is changed one element at a time so as to lower a count of
 violations, and a configuration with count zero is a witness. The violation count is the
 number of forbidden monochromatic copies for the colouring and the number of uncovered
 $7$-subsets for the Tur\'an families. Two variants were used.
 \begin{itemize}
-  \item \emph{Simulated annealing} (Metropolis acceptance at a decreasing temperature) on all
-        edge colours of $K_{89}$, grown one vertex at a time from the $85$-vertex Paley
-        blow-up.
+  \item \emph{Simulated annealing} (Metropolis acceptance at a decreasing temperature). For $K_{89}$ it
+        ran on all edge colours, grown one vertex at a time from the $85$-vertex Paley blow-up. For
+        $K_{96}$ it ran only on colourings of a shape that cannot contain a forbidden $K_4$ % claim: ramsey_c4c4k4k4/r_c4c4k4k4_lower = 97
+        (Section~\ref{sec:c4c4k4k4}), so that only the $4$-cycles are counted.
   \item \emph{Weighted local search} over families of $4$-subsets for the Tur\'an numbers, in
         which uncovered $7$-subsets gain weight while they stay uncovered.
 \end{itemize}
-The list assignment for $K_{7,91}$ comes from an exhaustive pass over small multigraph cores
+The list assignment for $K_{7,91}$ comes from an exhaustive pass over small multigraph cores % claim: choice_threshold_k7n/t3_4_upper = 91
 followed by an integer program, and the ordered Ramsey colourings from a SAT solver
 (Section~\ref{sec:methods-exact}). Some Tur\'an searches fix a permutation group of the vertex
 set to shrink the search space. Such a restriction gives bounds only in the direction of the
@@ -206,11 +214,12 @@ translations of $\mathbb{Z}_2^4$ (Section~\ref{sec:turan}).
 
 The searches used one core of a shared $4$-core Linux cloud machine; the repository does not
 record which. The times of \texttt{verify.py} were measured on 23 December 2026
-(\claimmachine{ordered_ramsey_five_vertex/g6_lower}). The search programs are
+(\claimmachine{ordered_ramsey_five_vertex/g6_lower}), those for $R(C_4,C_4,K_4,K_4)$ and $t_3(4)$ on 25 December
+2026 on a cloud machine (\claimmachine{ramsey_c4c4k4k4/r_c4c4k4k4_lower}). The search programs are
 in C (compiled with \texttt{gcc -O2}) and Python $3.13$, and times are wall-clock unless we say CPU
 time. Runs that stop
 on a time limit are not reproducible step for step, so for those the recorded witness is the
-certificate. The $89$-vertex colouring, the $107$-block Tur\'an family and the LRAT proof are
+certificate. The $96$-vertex and $89$-vertex colourings, the $107$-block Tur\'an family and the LRAT proof are
 reproduced byte for byte by the commands in the repository.
 
 \subsection{Exact solvers}\label{sec:methods-exact}
@@ -224,7 +233,9 @@ used only as a source of a witness, which is then checked as in
 Section~\ref{sec:methods-check}; nothing rests on the solver's answer ``satisfiable''.
 
 \subsection{The certificate for non-existence}\label{sec:methods-lrat}
-Only one result needs a proof that an object does not exist: $R_{\mathrm{ord}}(G_5)\le 19$.
+Two results need a proof that an object does not exist. For $t_3(4)\ge \choicet$ the certificate is a list of
+all families of seven $4$-lists that matter, up to isomorphism, with a program that shows that the list is
+complete (Section~\ref{sec:choice}). The other is $R_{\mathrm{ord}}(G_5)\le 19$, treated here.
 The statement ``some red/blue colouring of $K_{19}$ has no monochromatic copy of $G_5$'' is
 written as a CNF formula with one variable per pair, two clauses per increasing $5$-tuple and
 one unit clause that fixes a colour by symmetry ($171$ variables, $23{,}257$ clauses).
@@ -244,12 +255,12 @@ SAT steps of Boza~\cite{Boza2026C4}. What remains to be trusted is the encoding,
 separate script re-derives, and the proof checker. Section~\ref{sec:ordered} gives the details.
 
 \subsection{Checkers}\label{sec:methods-check}
-Every result has two checkers, and neither imports any search code.
+Every result but the lower bound on $t_3(4)$ has two checkers. No checker imports any search code.
 \begin{enumerate}
   \item In the repository~\cite{conjlab}, each problem folder has a script \path{verify.py}
         that reads the recorded witness from \path{result.json} and checks the definition
-        directly. CI runs these scripts on every pull request, and each accepts its witnesses in
-        under a second (Table~\ref{tab:methods}). The repository's rules forbid floating point in
+        directly. CI runs these scripts on every pull request; Table~\ref{tab:methods} gives their
+        times. The repository's rules forbid floating point in
         these scripts: no float
         literals, no \texttt{float}, no \texttt{/}, no \texttt{numpy}; only integers,
         \texttt{Fraction}, \texttt{//} and \texttt{math.isqrt}. Where possible the check uses a
@@ -261,9 +272,11 @@ Every result has two checkers, and neither imports any search code.
         (the name of the problem folder followed by \path{_check.py}) that uses only the Python
         standard library and exact arithmetic. These were written separately from the first scripts, for the review
         described in Section~\ref{sec:methods-lit}, and use other methods: all
-        $\binom{89}{4}$ four-subsets of the colouring of $K_{89}$, all $2^{16}$ sets of
+        four-subsets of the vertices for the colourings of $K_{96}$ and $K_{89}$, all $2^{16}$ sets of
         small-side colours for the list assignment, and the $7$-subsets above each block of a
-        Tur\'an family. They were run by hand, last on 23 December 2026, and are not part of CI.
+        Tur\'an family. They were run by hand, last on 25 December 2026, and are not part of CI. The
+        lower bound $t_3(4)\ge \choicet$ has no such second script in the repository
+        (Section~\ref{sec:choice}).
 \end{enumerate}
 The second scripts also recompute many of the sizes, counts and tables printed in the result
 sections.
@@ -276,18 +289,18 @@ takes an optional input file, must accept every file in its folder
 bad controls are near misses that a faulty check might accept: one block removed with the
 claim lowered, one edge colour flipped, a list with a repeated colour, a family read with the
 wrong $n$, a float, a truncated record. At the cited commit the four problem folders of this
-paper hold $14$ good and $56$ bad controls, % numbers.py: "controls, all four folders"
+paper hold $19$ good and $89$ bad controls, % numbers.py: "controls, all four folders"
 counting those of the encoding check
 \path{verify_unsat.py} of Section~\ref{sec:ordered}; CI runs all of them on every pull request.
 The scripts in \path{docs/review-d/} also check minimality: without any one of the $107$ blocks
-of the stored Tur\'an family for $n=16$, or any one of the $91$ large-side lists, the check fails.
+of the stored Tur\'an family for $n=16$, or any one of the $91$ large-side lists, the check fails. % claim: choice_threshold_k7n/t3_4_upper = 91
 
 The searches have controls too: the same programs were run on cases with known answers. The
 Tur\'an search reproduces the upper bounds in Sidorenko's table for $8\le n\le 15$, and the ordered
 Ramsey search reproduces two exact values of Table~7 of~\cite{BroschEtAl2025}.
 
 \subsection{Literature checks and review}\label{sec:methods-lit}
-For each problem we searched arXiv, Zenodo and the web between 17 and 22 December 2026 and, for
+For each problem we searched arXiv, Zenodo and the web between 17 and 24 December 2026 and, for
 some of the problems, the dynamic survey~\cite{DS1rev18}, GitHub, the papers citing the main
 sources, OEIS and the public pages of the Leaps in Bounds registry~\cite{leapsinbounds}. The
 queries differ from problem to problem. They are recorded in \path{STATEMENT.md} and
@@ -298,8 +311,16 @@ lemma~\cite{Linek2007}, so they are not exhaustive. The earlier
 bounds in Table~\ref{tab:summary} are the best we found; some come from preprints, and the
 sections say which.
 
-On 22 December 2026 a second AI agent, which had not done the work, reviewed the four results
-under the author's direction: it re-ran the checkers, wrote the second scripts of
+The bound $R(C_4,C_4,K_4,K_4)\ge \cklb$ and the lower bound $t_3(4)\ge \choicet$ were found on
+24 December 2026. The same day an agent running on another Claude model reviewed both for correctness, under the author's
+direction, and found that they hold. It tested the colouring of $K_{96}$ with its own program, on all four-subsets
+and through the hypotheses of Proposition~\ref{prop:c4-split}, and it repeated the enumeration behind $t_3(4)$ % claim: ramsey_c4c4k4k4/r_c4c4k4k4_lower = 97
+with its own programs, by other methods. The programs are in \path{docs/review-d/} (names with \path{_fable_}) and
+the reviews in \path{RESULT.md} of each folder. The review did not look for earlier sources, and no person has reviewed the two results.
+
+On 22 December 2026 a second AI agent, which had not done the work, reviewed the results as they then
+stood ($R(C_4,C_4,K_4,K_4)\ge 90$, $t_3(4)\le 91$ and the bounds of Sections~\ref{sec:turan}
+and~\ref{sec:ordered}) under the author's direction: it re-ran the checkers, wrote the second scripts of
 Section~\ref{sec:methods-check} and corrected the records (\path{RESULT.md} of each folder). The
-repository's formal review ends in a signed receipt for a fixed commit; none of the four results
+repository's formal review ends in a signed receipt for a fixed commit; none of the results
 has one.

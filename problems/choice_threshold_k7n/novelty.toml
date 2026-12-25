@@ -1,0 +1,366 @@
+# Searches and one-step constructions behind the claims; format in README.md. Two helpers of account B searched
+# from the statement alone and a third read with a browser what refuses plain fetches. A place that could not be
+# read is recorded as such. The upper bound has no record: it follows from Theorem 4.2 of arXiv:2612.00371.
+
+[[record]]
+claim = "t3_4_lower"
+date = 2026-12-24
+account = "B"
+model = "claude-opus-5-6"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "leapsinbounds.org, the whole family table, 2026-12-24"
+found = "no family for choosability or list colouring"
+read = "full"
+
+[[record.search]]
+source = "zerothesis"
+query = "zerothesis.com, list of 97 challenges, by keyword"
+found = "nothing on choosability"
+read = "full"
+
+[[record.search]]
+source = "zenodo"
+query = "zenodo.org search 'choosable OR choosability OR \"choice number\" OR \"list chromatic\"' (77 hits, 75 titles seen); 'hitting sets / vertex covers / minimal transversals' with bipartite, Property B or deficit (34 hits, first 19 seen); DataCite by title and phrase"
+found = "Hsu 25119666 (Theorem 3 gives 192 here), Correia 25260769, Calin 25126731, Lee 24837339, Allagan-Lee-Calin-Gao 25587288 (all k = 2), the lab's own deposit 25500145 (upper bound 91). He 25181389, on weighted minimal vertex covers, COULD NOT BE READ: removed by Zenodo as spam on 18 Dec 2026."
+read = "partly"
+gap = "record 25181389 was removed by the site; some titles were not seen"
+
+[[record.search]]
+source = "oeis"
+query = "oeis.org search '1451,122' on 2026-12-24"
+found = "COULD NOT BE READ: the site blocked the browser"
+read = "no"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "math.CO listings of November and December 2026 (3298 titles) by keyword on the loaded pages (choosab, choice, list colouring); arXiv abstract search 'choice number' with 'complete bipartite'; alphaXiv, 6 searches"
+found = "arXiv:2612.00371 (the source; still v1) and the survey arXiv:2606.31702, which lists K_{7,q} as open for 8 <= q <= 31031. January to October 2026 was covered by keyword searches only."
+read = "partly"
+gap = "January to October 2026 was covered by keyword searches only"
+
+[[record.search]]
+source = "github"
+query = "about 45 code and repository searches (2612.00371, K_{7,91}, t_3(4), choosable, complete bipartite); aallagan's repositories; kpcpark/deficit2-choice-threshold"
+found = "aallagan/choice-number-thresholds: its enumerator exits unless (k, l) is (2,3), (2,4) or (3,3), and no log treats (3,4). Only this lab's repository has a bound for K_{7,n} with 4-lists."
+read = "full"
+
+[[record.search]]
+source = "house-of-graphs"
+not_applicable = "the objects are list assignments on complete bipartite graphs, which the site does not store"
+
+[[record.search]]
+source = "surveys-tables"
+query = "Vasudevan, Somasundaram, Narayanan, arXiv:2606.31702, Section 6.6 and Table 1; arXiv:2612.00371, Table 1 and Figure 1"
+found = "K_{7,q} 'remains unsolved' for 8 <= q <= 31031; for n < 1451 'only ch(K_{7,n}) <= 5 is asserted'"
+read = "full"
+
+[[record.search]]
+source = "google-scholar"
+query = "one search on 2026-12-24"
+found = "COULD NOT BE READ: human check. In its place: OpenAlex citations of arXiv:2612.00371 (5, all named above or on k = 2). zbMATH also showed a human check, erdosproblems.com/629 was blocked, MathSciNet not tried. Hoffman and Johnson, Panamer. Math. J. 8 (1998), was not found online."
+read = "no"
+
+[[record.search]]
+source = "record-holder"
+query = "J. Allagan and coauthors: arXiv, Zenodo, GitHub (all repositories by date), Axioms 15 (2026) 252"
+found = "nothing for seven lists of size 4. A manuscript behind the repository joins-and-hitting-sets is not public. Their method would settle this case with modest effort, so an independent result may appear."
+read = "partly"
+gap = "a manuscript behind the repository joins-and-hitting-sets is not public"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "OpenAlex, works that cite arXiv:2612.00371 (moved here from the google-scholar entry)"
+found = "5, all named above or on k = 2"
+read = "full"
+
+[[record.construction]]
+kind = "doubling"
+tried = "doubling colours or lists of the extremal families for smaller parameters"
+result = "gives upper bounds only, none below 91"
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "the general inequality of Theorem 6.2 of arXiv:2612.00371 (l^l / 2^k and its refinement); Hsu's star products"
+result = "lower bounds 33 and 36; the star products give upper bounds only (192)"
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "splitting the seven lists into independent parts, with known values for the parts"
+result = "treats only disconnected families; says nothing about the others"
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "t_3(4) from t_2(4) = 122, t_3(3) = 11 and t_4(3) = 7 by removing a list or a colour"
+result = "bounds of 11 and below"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "monotonicity: K_{7,n} inside larger graphs with known choice number; the order bound n(4) >= 40 of Castro Puertas (unreviewed)"
+result = "33"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "Table 1 of arXiv:2612.00371, the tables of Axioms 15 (2026) 252 and of the survey arXiv:2606.31702"
+result = "no entry for seven lists of size 4"
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "Theorems 2.2, 4.2, 6.2, 6.3 and Conjecture 8.2 of arXiv:2612.00371 at k = 3, l = 4"
+result = "lower bounds 33 and 36; even Conjecture 8.2 would give only 65. Theorem 4.2 gives the upper bound 91, not the lower bound"
+reaches = "no"
+
+[[record]]
+claim = "t3_4_exact"
+date = 2026-12-24
+account = "B"
+model = "claude-opus-5-6"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "leapsinbounds.org, the whole family table, 2026-12-24"
+found = "no family for choosability or list colouring"
+read = "full"
+
+[[record.search]]
+source = "zerothesis"
+query = "zerothesis.com, list of 97 challenges, by keyword"
+found = "nothing on choosability"
+read = "full"
+
+[[record.search]]
+source = "zenodo"
+query = "zenodo.org search 'choosable OR choosability OR \"choice number\" OR \"list chromatic\"' (77 hits, 75 titles seen); 'hitting sets / vertex covers / minimal transversals' with bipartite, Property B or deficit (34 hits, first 19 seen); DataCite by title and phrase"
+found = "Hsu 25119666 (Theorem 3 gives 192 here), Correia 25260769, Calin 25126731, Lee 24837339, Allagan-Lee-Calin-Gao 25587288 (all k = 2), the lab's own deposit 25500145 (upper bound 91). He 25181389, on weighted minimal vertex covers, COULD NOT BE READ: removed by Zenodo as spam on 18 Dec 2026."
+read = "partly"
+gap = "record 25181389 was removed by the site; some titles were not seen"
+
+[[record.search]]
+source = "oeis"
+query = "oeis.org search '1451,122' on 2026-12-24"
+found = "COULD NOT BE READ: the site blocked the browser"
+read = "no"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "math.CO listings of November and December 2026 (3298 titles) by keyword on the loaded pages (choosab, choice, list colouring); arXiv abstract search 'choice number' with 'complete bipartite'; alphaXiv, 6 searches"
+found = "arXiv:2612.00371 (the source; still v1) and the survey arXiv:2606.31702, which lists K_{7,q} as open for 8 <= q <= 31031. January to October 2026 was covered by keyword searches only."
+read = "partly"
+gap = "January to October 2026 was covered by keyword searches only"
+
+[[record.search]]
+source = "github"
+query = "about 45 code and repository searches (2612.00371, K_{7,91}, t_3(4), choosable, complete bipartite); aallagan's repositories; kpcpark/deficit2-choice-threshold"
+found = "aallagan/choice-number-thresholds: its enumerator exits unless (k, l) is (2,3), (2,4) or (3,3), and no log treats (3,4). Only this lab's repository has a bound for K_{7,n} with 4-lists."
+read = "full"
+
+[[record.search]]
+source = "house-of-graphs"
+not_applicable = "the objects are list assignments on complete bipartite graphs, which the site does not store"
+
+[[record.search]]
+source = "surveys-tables"
+query = "Vasudevan, Somasundaram, Narayanan, arXiv:2606.31702, Section 6.6 and Table 1; arXiv:2612.00371, Table 1 and Figure 1"
+found = "K_{7,q} 'remains unsolved' for 8 <= q <= 31031; for n < 1451 'only ch(K_{7,n}) <= 5 is asserted'"
+read = "full"
+
+[[record.search]]
+source = "google-scholar"
+query = "one search on 2026-12-24"
+found = "COULD NOT BE READ: human check. In its place: OpenAlex citations of arXiv:2612.00371 (5, all named above or on k = 2). zbMATH also showed a human check, erdosproblems.com/629 was blocked, MathSciNet not tried. Hoffman and Johnson, Panamer. Math. J. 8 (1998), was not found online."
+read = "no"
+
+[[record.search]]
+source = "record-holder"
+query = "J. Allagan and coauthors: arXiv, Zenodo, GitHub (all repositories by date), Axioms 15 (2026) 252"
+found = "nothing for seven lists of size 4. A manuscript behind the repository joins-and-hitting-sets is not public. Their method would settle this case with modest effort, so an independent result may appear."
+read = "partly"
+gap = "a manuscript behind the repository joins-and-hitting-sets is not public"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "OpenAlex, works that cite arXiv:2612.00371 (moved here from the google-scholar entry)"
+found = "5, all named above or on k = 2"
+read = "full"
+
+[[record.construction]]
+kind = "doubling"
+tried = "doubling colours or lists of the extremal families for smaller parameters"
+result = "gives upper bounds only, none below 91"
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "the general inequality of Theorem 6.2 of arXiv:2612.00371 (l^l / 2^k and its refinement); Hsu's star products"
+result = "lower bounds 33 and 36; the star products give upper bounds only (192)"
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "splitting the seven lists into independent parts, with known values for the parts"
+result = "treats only disconnected families; says nothing about the others"
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "t_3(4) from t_2(4) = 122, t_3(3) = 11 and t_4(3) = 7 by removing a list or a colour"
+result = "bounds of 11 and below"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "monotonicity: K_{7,n} inside larger graphs with known choice number; the order bound n(4) >= 40 of Castro Puertas (unreviewed)"
+result = "33"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "Table 1 of arXiv:2612.00371, the tables of Axioms 15 (2026) 252 and of the survey arXiv:2606.31702"
+result = "no entry for seven lists of size 4"
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "Theorems 2.2, 4.2, 6.2, 6.3 and Conjecture 8.2 of arXiv:2612.00371 at k = 3, l = 4"
+result = "lower bounds 33 and 36; even Conjecture 8.2 would give only 65. Theorem 4.2 gives the upper bound 91, not the lower bound; the exact value needs the enumeration"
+reaches = "no"
+
+[[record]]
+claim = "t3_4_unique"
+date = 2026-12-24
+account = "B"
+model = "claude-opus-5-6"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "leapsinbounds.org, the whole family table, 2026-12-24"
+found = "no family for choosability or list colouring"
+read = "full"
+
+[[record.search]]
+source = "zerothesis"
+query = "zerothesis.com, list of 97 challenges, by keyword"
+found = "nothing on choosability"
+read = "full"
+
+[[record.search]]
+source = "zenodo"
+query = "zenodo.org search 'choosable OR choosability OR \"choice number\" OR \"list chromatic\"' (77 hits, 75 titles seen); 'hitting sets / vertex covers / minimal transversals' with bipartite, Property B or deficit (34 hits, first 19 seen); DataCite by title and phrase"
+found = "Hsu 25119666 (Theorem 3 gives 192 here), Correia 25260769, Calin 25126731, Lee 24837339, Allagan-Lee-Calin-Gao 25587288 (all k = 2), the lab's own deposit 25500145 (upper bound 91). He 25181389, on weighted minimal vertex covers, COULD NOT BE READ: removed by Zenodo as spam on 18 Dec 2026."
+read = "partly"
+gap = "record 25181389 was removed by the site; some titles were not seen"
+
+[[record.search]]
+source = "oeis"
+query = "oeis.org search '1451,122' on 2026-12-24"
+found = "COULD NOT BE READ: the site blocked the browser"
+read = "no"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "math.CO listings of November and December 2026 (3298 titles) by keyword on the loaded pages (choosab, choice, list colouring); arXiv abstract search 'choice number' with 'complete bipartite'; alphaXiv, 6 searches"
+found = "arXiv:2612.00371 (the source; still v1) and the survey arXiv:2606.31702, which lists K_{7,q} as open for 8 <= q <= 31031. January to October 2026 was covered by keyword searches only."
+read = "partly"
+gap = "January to October 2026 was covered by keyword searches only"
+
+[[record.search]]
+source = "github"
+query = "about 45 code and repository searches (2612.00371, K_{7,91}, t_3(4), choosable, complete bipartite); aallagan's repositories; kpcpark/deficit2-choice-threshold"
+found = "aallagan/choice-number-thresholds: its enumerator exits unless (k, l) is (2,3), (2,4) or (3,3), and no log treats (3,4). Only this lab's repository has a bound for K_{7,n} with 4-lists."
+read = "full"
+
+[[record.search]]
+source = "house-of-graphs"
+not_applicable = "the objects are list assignments on complete bipartite graphs, which the site does not store"
+
+[[record.search]]
+source = "surveys-tables"
+query = "Vasudevan, Somasundaram, Narayanan, arXiv:2606.31702, Section 6.6 and Table 1; arXiv:2612.00371, Table 1 and Figure 1"
+found = "K_{7,q} 'remains unsolved' for 8 <= q <= 31031; for n < 1451 'only ch(K_{7,n}) <= 5 is asserted'"
+read = "full"
+
+[[record.search]]
+source = "google-scholar"
+query = "one search on 2026-12-24"
+found = "COULD NOT BE READ: human check. In its place: OpenAlex citations of arXiv:2612.00371 (5, all named above or on k = 2). zbMATH also showed a human check, erdosproblems.com/629 was blocked, MathSciNet not tried. Hoffman and Johnson, Panamer. Math. J. 8 (1998), was not found online."
+read = "no"
+
+[[record.search]]
+source = "record-holder"
+query = "J. Allagan and coauthors: arXiv, Zenodo, GitHub (all repositories by date), Axioms 15 (2026) 252"
+found = "nothing for seven lists of size 4. A manuscript behind the repository joins-and-hitting-sets is not public. Their method would settle this case with modest effort, so an independent result may appear."
+read = "partly"
+gap = "a manuscript behind the repository joins-and-hitting-sets is not public"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "OpenAlex, works that cite arXiv:2612.00371 (moved here from the google-scholar entry)"
+found = "5, all named above or on k = 2"
+read = "full"
+
+[[record.construction]]
+kind = "doubling"
+tried = "doubling colours or lists of the extremal families for smaller parameters"
+result = "gives examples, not uniqueness"
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "the general inequality of Theorem 6.2 of arXiv:2612.00371 (l^l / 2^k and its refinement); Hsu's star products"
+result = "lower bounds 33 and 36; the star products give upper bounds only (192)"
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "splitting the seven lists into independent parts, with known values for the parts"
+result = "treats only disconnected families; says nothing about the others"
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "t_3(4) from t_2(4) = 122, t_3(3) = 11 and t_4(3) = 7 by removing a list or a colour"
+result = "bounds of 11 and below"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "monotonicity: K_{7,n} inside larger graphs with known choice number; the order bound n(4) >= 40 of Castro Puertas (unreviewed)"
+result = "33"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "Table 1 of arXiv:2612.00371, the tables of Axioms 15 (2026) 252 and of the survey arXiv:2606.31702"
+result = "no entry for seven lists of size 4"
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "Theorems 2.2, 4.2, 6.2, 6.3 and Conjecture 8.2 of arXiv:2612.00371 at k = 3, l = 4"
+result = "for this small side Lemma 2.3 gives a unique completion; nothing excludes other small sides"
+reaches = "no"

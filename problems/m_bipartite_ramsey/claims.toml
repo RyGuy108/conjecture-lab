@@ -242,16 +242,91 @@ id = "br10_25_upper"
 quantity = "BR_m(K_{s,s},K_{t,t})"
 parameters = { m = 10, s = 2, t = 5 }
 kind = "upper"
-value = "22"
+value = "21"
 method = "lrat"
 check = "ci-scheduled"
-verify = "verify_unsat.py"
-record = "unsat.json"
-bind = { value = "/unsat/10/n", m = "/unsat/10/m", s = "/unsat/10/s", t = "/unsat/10/t" }
-rests_on = "CNF soundness proved in the verify_unsat.py docstring, using the doubly lexicographic ordering theorem (Lubiw 1987; Flener et al. 2002) and the sequential counter (Sinz 2005), cited"
+verify = "verify_row55.py"
+record = "row55.json"
+bind = { value = "/unsat/0/n", m = "/unsat/0/m", s = "/unsat/0/s", t = "/unsat/0/t" }
+rests_on = "CNF soundness proved in the verify_row55.py docstring; the UNSAT answers are checked by cake_lpr through proofs/manifest.json; no review yet"
 novelty = "none"
-previous_best = "<= 30"
-previous_best_source = "STATEMENT.md, literature check of 2026-12-21"
+previous_best = "<= 24"
+previous_best_source = "Zarankiewicz tables of arXiv:1604.01257, 2203.02283 and 2411.18842 (read 2026-12-24), RESULT.md"
+
+[[claim]]
+id = "br10_25_exact"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 10, s = 2, t = 5 }
+kind = "exact"
+value = "21"
+method = "lrat"
+check = "ci-scheduled"
+from = ["br10_25_lower", "br10_25_upper"]
+novelty = "none"
+previous_best = ""
+previous_best_source = "no published value found (STATEMENT.md, searches of 2026-12-24; unread sources listed there)"
+
+[[claim]]
+id = "br11_25_upper"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 11, s = 2, t = 5 }
+kind = "upper"
+value = "20"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_row55.py"
+record = "row55.json"
+bind = { value = "/unsat/1/n", m = "/unsat/1/m", s = "/unsat/1/s", t = "/unsat/1/t" }
+rests_on = "CNF soundness proved in the verify_row55.py docstring; the UNSAT answers are checked by cake_lpr through proofs/manifest.json; no review yet"
+novelty = "none"
+previous_best = "<= 23"
+previous_best_source = "Zarankiewicz tables of arXiv:1604.01257, 2203.02283 and 2411.18842 (read 2026-12-24), RESULT.md"
+
+[[claim]]
+id = "br12_25_lower"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 12, s = 2, t = 5 }
+kind = "lower"
+value = "20"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/witnesses/20/n", plus = 1 }, m = "/witnesses/20/m", s = "/witnesses/20/s", t = "/witnesses/20/t" }
+novelty = "none"
+previous_best = ">= 17"
+previous_best_source = "the K_{16,16} colouring of arXiv:1604.01257, Theorem 6 (read 2026-12-24)"
+
+[[claim]]
+id = "br13_25_upper"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 13, s = 2, t = 5 }
+kind = "upper"
+value = "17"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify_row55.py"
+record = "row55.json"
+bind = { value = "/unsat/2/n", m = "/unsat/2/m", s = "/unsat/2/s", t = "/unsat/2/t" }
+rests_on = "CNF soundness proved in the verify_row55.py docstring; the UNSAT answers are checked by cake_lpr through proofs/manifest.json; no review yet"
+novelty = "none"
+previous_best = "<= 20"
+previous_best_source = "Zarankiewicz tables of arXiv:1604.01257, 2203.02283 and 2411.18842 (read 2026-12-24), RESULT.md"
+
+[[claim]]
+id = "br16_25_lower"
+quantity = "BR_m(K_{s,s},K_{t,t})"
+parameters = { m = 16, s = 2, t = 5 }
+kind = "lower"
+value = "17"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/witnesses/21/n", plus = 1 }, m = "/witnesses/21/m", s = "/witnesses/21/s", t = "/witnesses/21/t" }
+novelty = "none"
+previous_best = ">= 17"
+previous_best_source = "arXiv:1604.01257, Theorem 6 (read 2026-12-24)"
 
 [[claim]]
 id = "br8_34_lower"
@@ -269,17 +344,17 @@ previous_best = ""
 previous_best_source = "STATEMENT.md gives no published value or bound for this case"
 
 [[claim]]
-id = "br8_34_upper"
+id = "br8_34_exact"
 quantity = "BR_m(K_{s,s},K_{t,t})"
 parameters = { m = 8, s = 3, t = 4 }
-kind = "upper"
-value = "57"
-method = "witness"
+kind = "exact"
+value = "52"
+method = "exhaustive"
 check = "ci"
-verify = "verify_bounds.py"
-record = "bounds.json"
-bind = { value = "/bounds/0/upper", m = "/bounds/0/m", s = "/bounds/0/s", t = "/bounds/0/t" }
-rests_on = "the counting argument proved in the verify_bounds.py docstring and RESULT.md"
+verify = "verify_k8_exact.py"
+record = "k8_exact.json"
+bind = { value = "/value", m = "/m", s = "/s", t = "/t" }
+rests_on = "the written proof in the verify_k8_exact.py docstring (exchange to column sizes 3 and 4, thresholds, pruning rules); no review yet"
 novelty = "none"
 previous_best = ""
-previous_best_source = "STATEMENT.md gives no published value or bound for this case"
+previous_best_source = "no published value or bound found (STATEMENT.md, searches of 2026-12-21 and 2026-12-24; unread sources listed there)"
