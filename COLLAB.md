@@ -127,11 +127,14 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | half_manhattan_polygons | partial | free | | |
 | halving_lines_lower | partial | free | | |
 | hankel_square_cube_det | partial | free | | |
+| house_saturation | partial | B | fm/b-house_saturation | 2026-12-24 |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | free | | |
 | icosahedral_spherical_designs_odd | partial | free | | |
+| inertia_bound_order11 | partial | B | fm/b-inertia_bound_order11 | 2026-12-24 |
+| isolation_packing_two_trees | partial | B | fm/b-isolation_packing_two_trees | 2026-12-24 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | B | fm/b-bipartite-gaps | 2026-12-24 |

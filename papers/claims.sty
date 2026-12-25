@@ -1217,6 +1217,37 @@
 \@namedef{claim@rows@hankel_square_cube_det}{%
   det [i+j is a square], i, j $=$ 1..n, is 0 exactly for n in \{1, 2, 4, 6, 7, 11, 14, 15, 21\} among all n from 1 to 10000 & $=$ 400 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   det [i+j is a cube], i, j $=$ 1..n, is 0 for exactly 126 values of n, the largest 176, among all n from 1 to 10000 & $=$ 350000 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{house_saturation/small_values}{9}{sat(n, house) $=$ 5, 8, 9, 10, 12 for n $=$ 5, 6, 7, 8, 9}%
+  {a reproduction: the same values are in the table of Jambulapati and Faudree, A Collection of Results on Saturation Numbers, 2014 (opened 2026-12-24 as extracted text with misaligned columns)}%
+  {a reproduction: the same values are in the table of Jambulapati and Faudree, A Collection of Results on Saturation Numbers, 2014 (opened 2026-12-24 as extracted text with misaligned columns)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{house_saturation/upper_bound}{40}{sat(5, house) $\le$ 5, sat(8, house) $\le$ 10 and sat(n, house) $\le$ ceil(3(n-1)/2) for every other n from 5 to 40}%
+  {no general upper bound for the house found in the places listed in STATEMENT.md (2026-12-24)}%
+  {no general upper bound for the house found in the places listed in STATEMENT.md (2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{house_saturation/families}{21}{every graph of type T, K or B on n vertices is house-saturated with 3(n-1)/2 edges, for every odd n from 7 to 21}%
+  {not found in the places listed in STATEMENT.md (2026-12-24)}%
+  {not found in the places listed in STATEMENT.md (2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{house_saturation/larger_values}{14}{sat(n, house) $=$ 14, 15, 17, 18, 20 for n $=$ 10, 11, 12, 13, 14}%
+  {no value for n $\ge$ 10 found in the places listed in STATEMENT.md (2026-12-24)}%
+  {no value for n $\ge$ 10 found in the places listed in STATEMENT.md (2026-12-24)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{house_saturation/theorem_a}{}{no house-saturated graph on n $\ge$ 5 vertices has fewer than 3(n-1)/2 edges, except the 5-cycle (n $=$ 5) and K\_4 with one leaf at each vertex (n $=$ 8, 10 edges); so sat(n, house) $=$ ceil(3(n-1)/2) for every n $\ge$ 5 except n $=$ 5 (value 5) and n $=$ 8 (value 10)}%
+  {posed as open: Hua and Peng, arXiv:2606.22006v2, Problem 5.2 (opened 2026-12-24)}%
+  {posed as open: Hua and Peng, arXiv:2606.22006v2, Problem 5.2 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{house_saturation/theorem_b}{}{for every odd n $\ge$ 7 the house-saturated graphs on n vertices with exactly 3(n-1)/2 edges are the graphs of types T, K and B of PROOF.md, and for n $=$ 7 also the graph F}%
+  {not found in the places listed in STATEMENT.md (2026-12-24)}%
+  {not found in the places listed in STATEMENT.md (2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@house_saturation}{%
+  sat(n, house) $=$ 5, 8, 9, 10, 12 for n $=$ 5, 6, 7, 8, 9 & a reproduction: the same values are in the table of Jambulapati and Faudree, A Collection of Results on Saturation Numbers, 2014 (opened 2026-12-24 as extracted text with misaligned columns) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  sat(5, house) $\le$ 5, sat(8, house) $\le$ 10 and sat(n, house) $\le$ ceil(3(n-1)/2) for every other n from 5 to 40 & no general upper bound for the house found in the places listed in STATEMENT.md (2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  every graph of type T, K or B on n vertices is house-saturated with 3(n-1)/2 edges, for every odd n from 7 to 21 & not found in the places listed in STATEMENT.md (2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  sat(n, house) $=$ 14, 15, 17, 18, 20 for n $=$ 10, 11, 12, 13, 14 & no value for n $\ge$ 10 found in the places listed in STATEMENT.md (2026-12-24) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  no house-saturated graph on n $\ge$ 5 vertices has fewer than 3(n-1)/2 edges, except the 5-cycle (n $=$ 5) and K\_4 with one leaf at each vertex (n $=$ 8, 10 edges); so sat(n, house) $=$ ceil(3(n-1)/2) for every n $\ge$ 5 except n $=$ 5 (value 5) and n $=$ 8 (value 10) & posed as open: Hua and Peng, arXiv:2606.22006v2, Problem 5.2 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  for every odd n $\ge$ 7 the house-saturated graphs on n vertices with exactly 3(n-1)/2 edges are the graphs of types T, K and B of PROOF.md, and for n $=$ 7 also the graph F & not found in the places listed in STATEMENT.md (2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{hypercube_decycling/q5_upper}{14}{decycling(Q\_5) $\le$ 14}%
   {$=$ 14}%
   {Beineke-Vandell exact value, Table 2.1 of Y. Zou, PhD thesis, MUN 2006 (opened 2026-12-21)}%
@@ -1366,6 +1397,73 @@
   there is a spherical 47-design on S\textasciicircum{}2 with 1152 points & $\le$ 2304 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is a spherical 55-design on S\textasciicircum{}2 with 1572 points & $\le$ 3136 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is a spherical 61-design on S\textasciicircum{}2 with 1932 points & $\le$ 3844 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{inertia_bound_order11/least_order}{11}{least order of a graph whose inertia bound is attained by no real symmetric weight matrix $=$ 11}%
+  {$\ge$ 11}%
+  {Elzinga and Gregory, Electron. J. Linear Algebra 20 (2010) 468-489, p. 486 (all graphs of order $\le$ 10 attain it, own computer search, no certificates; that page read through a page-reading tool 2026-12-24). Upper bound $\le$ 16: Sinkovic, arXiv:1609.02826v1, Theorem 22 (read 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{inertia_bound_order11/exceptions_of_order_11}{3}{number of graphs of order 11 whose inertia bound is attained by no real symmetric weight matrix $=$ 3}%
+  {STATEMENT.md: no count for order 11 found in the places listed}%
+  {STATEMENT.md: no count for order 11 found in the places listed}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{inertia_bound_order11/hermitian_order_at_most_11}{11}{every graph attains the inertia bound with a complex Hermitian weight matrix, for all orders up to 11}%
+  {$\ge$ 10}%
+  {follows from the real case n $\le$ 10 of Elzinga and Gregory (2010), p. 486; no Hermitian statement for order 11 found}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{inertia_bound_order11/connected_exceptions_every_order}{}{for every n $\ge$ 11 some connected graph of order n has an inertia bound attained by no real symmetric weight matrix}%
+  {STATEMENT.md: known for order 16 and 17 (Sinkovic, arXiv:1609.02826v1); without connectedness larger orders follow at once by adding isolated vertices}%
+  {STATEMENT.md: known for order 16 and 17 (Sinkovic, arXiv:1609.02826v1); without connectedness larger orders follow at once by adding isolated vertices}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@inertia_bound_order11}{%
+  least order of a graph whose inertia bound is attained by no real symmetric weight matrix $=$ 11 & $\ge$ 11 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  number of graphs of order 11 whose inertia bound is attained by no real symmetric weight matrix $=$ 3 & STATEMENT.md: no count for order 11 found in the places listed & checked outside CI, not re-run there; rests on an argument no script checks \\
+  every graph attains the inertia bound with a complex Hermitian weight matrix, for all orders up to 11 & $\ge$ 10 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  for every n $\ge$ 11 some connected graph of order n has an inertia bound attained by no real symmetric weight matrix & STATEMENT.md: known for order 16 and 17 (Sinkovic, arXiv:1609.02826v1); without connectedness larger orders follow at once by adding isolated vertices & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{isolation_packing_two_trees/theorem_a}{}{there is no chordal graph without K4 whose isolation number exceeds its packing number; so iota $\le$ rho for every 2-tree and every maximal outerplanar graph}%
+  {asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota $\le$ gamma $\le$ 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota $\le$ gamma $\le$ 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/theorem_b}{}{there is no maximal outerplanar graph other than the 6-vertex sun with gamma $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and gamma $=$ 2k - 1}%
+  {gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their journal version not read, their arXiv v2 does not state it)}%
+  {gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their journal version not read, their arXiv v2 does not state it)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/theorem_c}{}{there is no connected outerplanar graph other than C5 with iota $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and iota $=$ 2k - 1}%
+  {iota $\le$ gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {iota $\le$ gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/certificate_a}{}{a list of 9 profiles meets the conditions of PROOF.md, section 4 (iota $\le$ rho for K4-free chordal graphs)}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/certificate_b}{}{a list of 19 profiles meets the conditions of PROOF.md, section 5 (gamma $\le$ 2 rho - 1 for maximal outerplanar graphs other than the sun)}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/certificate_c}{}{a list of 99 profiles meets the conditions of PROOF.md, section 6 (iota $\le$ 2 rho - 1 for connected outerplanar graphs other than C5)}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/three_tree}{}{there is a 3-tree on 11 vertices with isolation number 2 and packing number 1}%
+  {arXiv:2606.18172v1, p. 15, gets chordal graphs with unbounded iota/rho by doubling the vertices of split graphs (opened 2026-12-24)}%
+  {arXiv:2606.18172v1, p. 15, gets chordal graphs with unbounded iota/rho by doubling the vertices of split graphs (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{isolation_packing_two_trees/outerplanar_double}{}{there is a connected outerplanar graph on 10 vertices with domination number 4 and packing number 2}%
+  {the graphs G'\_k of Gomez-Gutierrez, arXiv:2402.05088v2, p. 10 (connected, outerplanar), are said there to have gamma $=$ 2 rho $=$ 2k, but gamma(G'\_2) $=$ 3 (opened 2026-12-24; journal version not read); no other source searched for}%
+  {the graphs G'\_k of Gomez-Gutierrez, arXiv:2402.05088v2, p. 10 (connected, outerplanar), are said there to have gamma $=$ 2 rho $=$ 2k, but gamma(G'\_2) $=$ 3 (opened 2026-12-24; journal version not read); no other source searched for}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{isolation_packing_two_trees/large_mop}{}{there is a maximal outerplanar graph on 345 vertices with domination number 101, isolation number 35 and packing number 65}%
+  {none searched for}%
+  {none searched for}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@isolation_packing_two_trees}{%
+  there is no chordal graph without K4 whose isolation number exceeds its packing number; so iota $\le$ rho for every 2-tree and every maximal outerplanar graph & asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota $\le$ gamma $\le$ 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no maximal outerplanar graph other than the 6-vertex sun with gamma $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and gamma $=$ 2k - 1 & gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their journal version not read, their arXiv v2 does not state it) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no connected outerplanar graph other than C5 with iota $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and iota $=$ 2k - 1 & iota $\le$ gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  a list of 9 profiles meets the conditions of PROOF.md, section 4 (iota $\le$ rho for K4-free chordal graphs) & no such list was found in the sources of STATEMENT.md & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  a list of 19 profiles meets the conditions of PROOF.md, section 5 (gamma $\le$ 2 rho - 1 for maximal outerplanar graphs other than the sun) & no such list was found in the sources of STATEMENT.md & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  a list of 99 profiles meets the conditions of PROOF.md, section 6 (iota $\le$ 2 rho - 1 for connected outerplanar graphs other than C5) & no such list was found in the sources of STATEMENT.md & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a 3-tree on 11 vertices with isolation number 2 and packing number 1 & arXiv:2606.18172v1, p. 15, gets chordal graphs with unbounded iota/rho by doubling the vertices of split graphs (opened 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a connected outerplanar graph on 10 vertices with domination number 4 and packing number 2 & the graphs G'\_k of Gomez-Gutierrez, arXiv:2402.05088v2, p. 10 (connected, outerplanar), are said there to have gamma $=$ 2 rho $=$ 2k, but gamma(G'\_2) $=$ 3 (opened 2026-12-24; journal version not read); no other source searched for & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a maximal outerplanar graph on 345 vertices with domination number 101, isolation number 35 and packing number 65 & none searched for & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{k_subset_superstrings/m10_4_upper}{213}{m(10,4) $\le$ 213}%
   {$\le$ 213}%
   {Hurlbert, SIAM J. Discrete Math. 7 (1994), p. 604: Jackson found a universal cycle by computer; the cycle is not printed (read 2026-12-23)}%
