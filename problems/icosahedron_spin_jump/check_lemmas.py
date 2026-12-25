@@ -2,8 +2,8 @@
 actual states. Not a proof. The tests of part 3 are in check_lowfield.py and run from here.
 
 Run from the repo root:
-    uv run python problems/icosahedron_spin_jump/check_lemmas.py             # all statements, @T1@
-    uv run python problems/icosahedron_spin_jump/check_lemmas.py --controls  # each printed formula changed in turn
+    uv run python problems/icosahedron_spin_jump/check_lemmas.py             # all statements, 30 to 40 s
+    uv run python problems/icosahedron_spin_jump/check_lemmas.py --controls  # each printed formula changed in turn, about 60 s
 
 What is on the two sides. PRINTED holds the formulas and numbers of PROOF.md, copied by hand; they appear only as the
 claimed side of a comparison. The other side is computed from the definitions in STATEMENT.md: the graph from twelve
@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 import sys
 from collections import Counter
 from collections.abc import Callable
@@ -29,7 +30,9 @@ from itertools import combinations, product
 from pathlib import Path
 
 import networkx as nx
-import numpy as np
+
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")  # small matrices: more threads only cost time
+import numpy as np  # noqa: E402
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))  # check_lowfield.py is found as a script and under pytest

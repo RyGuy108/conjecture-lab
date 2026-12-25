@@ -1,4 +1,4 @@
-"""The whole rigorous computation for PROOF_LOWFIELD.md from nothing: about 10 minutes on one core.
+"""The whole rigorous computation for PROOF_LOWFIELD.md from nothing: about 12 minutes on one core.
 
     uv run python problems/icosahedron_spin_jump/single_jump/run.py [--work DIR] [--jobs N] [--keep] [--sample]
 

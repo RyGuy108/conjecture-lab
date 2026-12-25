@@ -1,7 +1,7 @@
 # Proof, part 3: the ground states below h*, and only one jump
 
 Written 2026-12-25. Read once by a second agent of the same model on 2026-12-25: no wrong step, small repairs, which are in this text. It has been
-read by no person and by no other model. The proof uses a rigorous computation of about ten minutes, which is not run in CI.
+read by no person and by no other model. The proof uses a rigorous computation of about 12 minutes, which is not run in CI.
 
 Parts 1 and 2 are in PROOF.md. They show that the magnetization jumps at one field h*, and find all ground states above h*. This part finds all ground
 states at the fields 0 < h < h* and with that excludes every other jump.
@@ -15,7 +15,7 @@ states at the fields 0 < h < h* and with that excludes every other jump.
 the definitions, in floating point, and changes each formula in turn to see that the test notices it. It is a test at finitely many points, not a
 proof. These steps it does not test:
 
-- Propositions X, T and P for all points of their domains. The programs in `single_jump/` do that; the test looks at a few hundred points.
+- Propositions X, T and P for all points of their domains. The programs in `single_jump/` do that; the test looks at about a hundred points.
 - Lemma L5 for power series. The test uses it at single points t, where the series are numbers. That the algebra W is complete, and that its elements
   are analytic, is standard.
 - Lemma L6, that a quotient of determinants without a zero keeps its sign on a patch, and Lemma L7, that the class is a manifold near s*. The test
@@ -84,10 +84,13 @@ with cos t_i = c_i/|e3|. Its state is called s3(h), and F_3(h) = H_h(s3(h)) and 
 
 ## Result
 
-**Theorem L.** (i) E(h) = F_3(h) for 0 <= h <= h*. (ii) For 0 < h < h* the ground states are exactly the images of the 4-theta state s3(h) under the
-automorphisms of the graph and under O(2), that is, rotations about the field and reflections in planes that contain it. In particular they all have
-the same magnetization M_3(h). (iii) E is differentiable at every h > 0 except at h*, and it is not differentiable at h*. So there is exactly one
-field h > 0 at which the magnetization of the ground states jumps.
+**Theorem L.**
+
+- (i) E(h) = F_3(h) for 0 <= h <= h*.
+- (ii) For 0 < h < h* the ground states are exactly the images of the 4-theta state s3(h) under the automorphisms of the graph and under O(2), that
+  is, rotations about the field and reflections in planes that contain it. In particular they all have the same magnetization M_3(h).
+- (iii) E is differentiable at every h > 0 except at h*, and it is not differentiable at h*. So there is exactly one field h > 0 at which the
+  magnetization of the ground states jumps.
 
 **Corollary L10 [C: corollary.cpp].** M_3' lies between 1.524 and 2.273 on [0, TOP], so the magnetization of the ground states increases strictly on
 (0, h*). Further
@@ -106,11 +109,11 @@ axis. Section 5 checks that the pieces fit together, and section 6 draws the con
 
 ## Two lemmas on classes
 
-**Lemma L1 (every state has an axis).** *Every state is mapped by an automorphism of the graph to a state that lies in C(e) for some e in D and has
-alpha >= 0. For every state in a class C(e) with e in D, |alpha| <= sum over v of |m_v| < 9.*
+**Lemma L1 (every state has an axis).** Every state is mapped by an automorphism of the graph to a state that lies in C(e) for some e in D and has
+alpha >= 0. For every state in a class C(e) with e in D, |alpha| <= sum over v of |m_v| < 9.
 
 Proof. N^T x and N^T y are two vectors in R^3, so some e other than 0 is orthogonal to both; if there are several, take any. Then Ne.x = Ne.y = 0. Let
-g be in I_h, N_{pi v} = g N_v, and let s' be the state with s'_{pi v} = s_v. Then N^T x' = sum of x_v N_{pi v} = g N^T x, and the same for y. So ge is
+g be in I_h, N_pi(v) = g N_v, and let s' be the state with s'_pi(v) = s_v. Then N^T x' = sum of x_v N_pi(v) = g N^T x, and the same for y. So ge is
 orthogonal to N^T x' and N^T y'. By (F4) we can choose g with ge in the chamber. There t > 0, because t = 0 forces u = w = 0. Scaling gives e =
 (u,w,1) with (u,w) in D. Now take g = -1. It maps N^T z to -N^T z and so changes the sign of alpha = e.N^T z, and it keeps N^T x and N^T y orthogonal
 to e. So alpha >= 0 can be reached.
@@ -118,16 +121,16 @@ to e. So alpha >= 0 can be reached.
 The bound |alpha| <= sum |m_v| holds since |z_v| <= 1. Its right side is a convex function of (u,w), and at the corners (0,0), (49/128, 0), (0, 5/8)
 of a triangle that contains D it is less than 9 ([C]: x.cpp). QED
 
-**Lemma L2 (dual bound).** *Let L be a real diagonal 12 x 12 matrix, C = A + L, and s in C(e) with alpha(s) = alpha. Suppose p.Cp >= 0 for all p in
-R^12 orthogonal to m. Then*
+**Lemma L2 (dual bound).** Let L be a real diagonal 12 x 12 matrix, C = A + L, and s in C(e) with alpha(s) = alpha. Suppose p.Cp >= 0 for all p in
+R^12 orthogonal to m. Then
 
     H_h(s) >= D_L(h,e,alpha) := -(tr L)/2 + inf over all z in R^12 with m.z = alpha of (z.Cz/2 - h 1.z).
 
 Proof. As |s_v| = 1, H_h(s) = (x.Cx + y.Cy + z.Cz)/2 - (tr L)/2 - h 1.z. Here x and y are orthogonal to m, so x.Cx >= 0 and y.Cy >= 0. QED
 
-*Addition (when the bound is attained).* *Suppose moreover that Cx = -n1 m, Cy = -n2 m and Cz = h1 - n3 m for real numbers n1, n2, n3. Then H_h(s) =
+*Addition (when the bound is attained).* Suppose moreover that Cx = -n1 m, Cy = -n2 m and Cz = h1 - n3 m for real numbers n1, n2, n3. Then H_h(s) =
 D_L(h,e,alpha) = Phi(h,e,alpha). If in addition p.Cp > 0 for all p orthogonal to m that are not in span(x,y), then the states s' in C(e) with
-alpha(s') = alpha and H_h(s') = H_h(s) are exactly those with x', y' and z' - z in span(x,y).*
+alpha(s') = alpha and H_h(s') = H_h(s) are exactly those with x', y' and z' - z in span(x,y).
 
 Proof. x.Cx = -n1 m.x = 0, and y.Cy = 0 in the same way. The function k(z) = z.Cz/2 - h 1.z is convex on the affine space m.z = alpha, since C >= 0 on
 the vectors orthogonal to m. Its gradient at z is -n3 m, which is orthogonal to that space, so z is a minimum of k on it. This gives H_h(s) = D_L, and
@@ -144,14 +147,14 @@ Conversely p.Cp = 0 for p in span(x,y), because Cx and Cy are multiples of m. QE
 Let m* = N(0,0,1)^T and dm = N(u,w,0)^T, so m = m* + dm. By (F2) |m*|^2 = 4, dm.m* = 0 and 1.m* = 0. A box is a product of four intervals for p =
 (h,u,w,alpha).
 
-**Lemma L3 (boxes).** *Let L be a real diagonal matrix, C = A + L, kappa = m*.Cm*, q = Cm*, and let U be an affine function of h. For p =
-(h,u,w,alpha) and y in R^12 orthogonal to m* let b = alpha - dm.y and*
+**Lemma L3 (boxes).** Let L be a real diagonal matrix, C = A + L, kappa = m*.Cm*, q = Cm*, and let U be an affine function of h. For p = (h,u,w,alpha)
+and y in R^12 orthogonal to m* let b = alpha - dm.y and
 
     psi(p,y) = y.Cy/2 + (b/4) q.y + kappa b^2/32 - h 1.y - (tr L)/2 - U(h).
 
-*Let p_c be the centre of a box, b_c = alpha_c - dm_c.y, and let psi_1 be psi with kappa b^2 replaced by kappa (2 b b_c - b_c^2). Put psi~ = psi if
+Let p_c be the centre of a box, b_c = alpha_c - dm_c.y, and let psi_1 be psi with kappa b^2 replaced by kappa (2 b b_c - b_c^2). Put psi~ = psi if
 kappa <= 0, and psi~ = psi_1 if kappa >= 0. If psi~(p,y) > 0 at the 16 corners p of the box for all y orthogonal to m*, then H_h(s) > U(h) for all
-points (h,u,w,alpha) of the box and all states s in C(e), e = (u,w,1), with alpha(s) = alpha.*
+points (h,u,w,alpha) of the box and all states s in C(e), e = (u,w,1), with alpha(s) = alpha.
 
 Proof. The vectors z with m.z = alpha are exactly z = (b/4) m* + y with y orthogonal to m* and b = alpha - dm.y, and for them z.Cz/2 - h 1.z - (tr
 L)/2 - U(h) = psi(p,y). Fix y. Then b is an affine function of p, and b_c is constant. If kappa <= 0, psi is an affine function of p plus a concave
@@ -170,13 +173,13 @@ exact state, close to s3(h_c). Let F_c = H_{h_c}(s_c) and M_c = M(s_c). Then
 
     E(h) <= H_h(s_c) = F_c - (h - h_c) M_c =: U(h).
 
-**Proposition X [C: x.cpp].** *Let HX = 1485/512 = 2.900390625. For 0 <= h <= HX, e in D and 0 <= alpha <= 9 at least one of the following holds.*
+**Proposition X [C: x.cpp].** Let HX = 1485/512 = 2.900390625. For 0 <= h <= HX, e in D and 0 <= alpha <= 9 at least one of the following holds.
 
-- *(h,u,w,alpha) lies in an accepted box: H_h(s) > U(h) >= E(h) for all s in C(e) with alpha(s) = alpha, so there is no ground state among them;*
-- *alpha > sum |m_v|, so there is no such state (Lemma L1);*
-- *(h,u,w,alpha) lies in one of finitely many boxes called tube boxes.*
+- (h,u,w,alpha) lies in an accepted box: H_h(s) > U(h) >= E(h) for all s in C(e) with alpha(s) = alpha, so there is no ground state among them;
+- alpha > sum |m_v|, so there is no such state (Lemma L1);
+- (h,u,w,alpha) lies in one of finitely many boxes called tube boxes.
 
-*A second cover, for h = HX only, has the same three kinds of boxes, and for its accepted boxes H_h(s) > U(h) + 0.0036.*
+A second cover, for h = HX only, has the same three kinds of boxes, and for its accepted boxes H_h(s) > U(h) + 0.0036.
 
 How it is shown. The program bisects the boxes [slab of h] x [0, 49/128] x [0, 5/8] x [0, 9], which contain D since 49/128 > phi^-2 and 5/8 > 1/phi.
 All ends are dyadic numbers, hence exact. The record is the bisection tree with a letter for each leaf: S, the box is certainly outside D; A, alpha >
@@ -189,8 +192,8 @@ in intervals, where the columns of Q are an orthonormal basis of the space ortho
 arithmetic that they are positive definite. If the interval of kappa contains 0 the box is refused. There are 63 slabs with 1,235,906 accepted boxes
 and 114,468 tube boxes. Which boxes are called tube boxes is a free choice; section 5 deals with all of them.
 
-**Lemma L4 (fields between HX and h*).** *Let s be a ground state at h with HX <= h < h*, in C(e) with e in D, and alpha = alpha(s) >= 0. Then
-(HX,u,w,alpha) lies in a tube box of the second cover.*
+**Lemma L4 (fields between HX and the jump).** Let s be a ground state at h with HX <= h < h*, in C(e) with e in D, and alpha = alpha(s) >= 0. Then
+(HX,u,w,alpha) lies in a tube box of the second cover.
 
 Proof. By (P1) M(s) < a. For the test state s_c of the box of the second cover that contains (HX,u,w,alpha),
 
@@ -233,15 +236,15 @@ symmetric matrix. A zero consists of a state s with m.x = m.y = 0 (and m.z = alp
 A *patch* is a box for the parameters, written with t_i in [-1,1] as (h,u,w) = centre + (radii times (t_0,t_1,t_2)), and for system 3 also alpha = A_0
 + g.(t_0,t_1,t_2) + q_0 t_3. On a patch the coefficients of G are polynomials of degree <= 1 in t, and those of its quadratic part Q are constants.
 
-**Lemma L5 (Newton-Kantorovich).** *Let W be the algebra of the power series in t with absolutely summable coefficients, with the l1 norm |.|_1 of the
+**Lemma L5 (Newton-Kantorovich).** Let W be the algebra of the power series in t with absolutely summable coefficients, with the l1 norm |.|_1 of the
 coefficients. (It is a Banach algebra; its elements are continuous for |t_i| <= 1 and analytic inside.) Let X~ be a vector of n polynomials in t, J a
-real n x n matrix and w_i > 0 weights. For v in W^n put |v| = max over i of |v_i|_1/w_i, and use the corresponding operator norm for matrices. Let*
+real n x n matrix and w_i > 0 weights. For v in W^n put |v| = max over i of |v_i|_1/w_i, and use the corresponding operator norm for matrices. Let
 
     Y >= |J G(X~)|,    Z1 >= |I - J DG(X~)|,    Z2 >= |J Q(d,d')| for all d, d' with |d|, |d'| <= 1,
 
-*where Q(d,d') is the symmetric bilinear map with Q(d,d) = Q(d). If rho > 0 satisfies Y + Z1 rho + Z2 rho^2 <= rho and Z1 + 2 Z2 rho < 1, then there
-is exactly one X* in W^n with |X* - X~| <= rho and G(X*) = 0, and DG(X*(t)) is invertible for every t with all |t_i| <= 1. If moreover rho' >= rho and
-Z1 + 2 Z2 rho' < 1, then for each fixed such t the map G has at most one zero in the ball of radius rho' around X~(t).*
+where Q(d,d') is the symmetric bilinear map with Q(d,d) = Q(d). If rho > 0 satisfies Y + Z1 rho + Z2 rho^2 <= rho and Z1 + 2 Z2 rho < 1, then there is
+exactly one X* in W^n with |X* - X~| <= rho and G(X*) = 0, and DG(X*(t)) is invertible for every t with all |t_i| <= 1. If moreover rho' >= rho and Z1
++ 2 Z2 rho' < 1, then for each fixed such t the map G has at most one zero in the ball of radius rho' around X~(t).
 
 Proof. As G has degree 2 in X, G(X~ + d) = G(X~) + DG(X~) d + Q(d) exactly. Let T(d) = d - J G(X~ + d) = -J G(X~) + (I - J DG(X~)) d - J Q(d). For |d|
 <= rho, |T(d)| <= Y + Z1 rho + Z2 rho^2 <= rho. And Q(d) - Q(d') = Q(d - d', d + d'), so T has the Lipschitz constant Z1 + 2 Z2 rho < 1 on this ball.
@@ -251,15 +254,15 @@ statement is the same contraction for numbers instead of power series, at one t.
 
 (In the programs Z2 is computed with the absolute values of the coefficients of Q, which bounds |J Q(d,d')| as required.)
 
-**Lemma L6 (what is checked on a patch of system 3, and what follows).** *Let tau = 3/8. Suppose that on a patch*
+**Lemma L6 (what is checked on a patch of system 3, and what follows).** Let tau = 3/8. Suppose that on a patch
 
-- *(a) Lemma L5 applies to system 3 and gives X* = (x, y, z, lam, n1, n2, n3, om), with state s*;*
-- *(b) x.x^ + y.y^ > 0;*
-- *(c) A + L + tau (m m^T + x x^T + y y^T) is positive definite, L = diag(lam);*
-- *(d) DG(X*) with the row and column of n3 deleted is invertible, and the (n3,n3) entry of DG(X*)^-1 is negative at t = 0.*
+- (a) Lemma L5 applies to system 3 and gives X* = (x, y, z, lam, n1, n2, n3, om), with state s*;
+- (b) x.x^ + y.y^ > 0;
+- (c) A + L + tau (m m^T + x x^T + y y^T) is positive definite, L = diag(lam);
+- (d) DG(X*) with the row and column of n3 deleted is invertible, and the (n3,n3) entry of DG(X*)^-1 is negative at t = 0.
 
-*Then om = 0 and Phi(h,e,alpha) = H_h(s*) on the patch, A + L is positive on the vectors orthogonal to m that are not in span(x,y), and for fixed
-(h,e) Phi is an analytic function of alpha for |t_3| < 1 with Phi'' > 0.*
+Then om = 0 and Phi(h,e,alpha) = H_h(s*) on the patch, A + L is positive on the vectors orthogonal to m that are not in span(x,y), and for fixed (h,e)
+Phi is an analytic function of alpha for |t_3| < 1 with Phi'' > 0.
 
 Proof. Multiply the first equation of the zero by y, the second by x, and subtract. As m.x = m.y = 0 and A + L is symmetric, om (y.y^ + x.x^) = 0, so
 om = 0 by (b). With C = A + L the equations are now Cx = -n1 m, Cy = -n2 m, Cz = h1 - n3 m.
@@ -284,30 +287,29 @@ minus the sum of the norms of the others minus this number is shown to be positi
 checked.* For the matrix D_2, which is DG without row and column n3, and an approximate inverse J_2 the program shows |I - J_2 D_2| < 1 in a weighted
 norm for all X within the error of X~.
 
-**Proposition T [C: t.cpp].** *There are 1689 columns. A column is a box for (h,u,w), written with t_0, t_1, t_2 as above, together with an interval
-lo + g.(t_0,t_1,t_2) <= alpha <= hi + g.(t_0,t_1,t_2). The boxes cover [0, TOP] x D. Each column is covered by patches of system 3, 21,797 in all,
-which satisfy (a) to (d) of Lemma L6 and overlap in alpha.*
+**Proposition T [C: t.cpp].** There are 1689 columns. A column is a box for (h,u,w), written with t_0, t_1, t_2 as above, together with an interval lo
++ g.(t_0,t_1,t_2) <= alpha <= hi + g.(t_0,t_1,t_2). The boxes cover [0, TOP] x D. Each column is covered by patches of system 3, 21,797 in all, which
+satisfy (a) to (d) of Lemma L6 and overlap in alpha.
 
 So for every column and every (h,e) in its box, Phi(h,e,.) is differentiable and strictly convex on the interval of the column.
 
 # 4. Comparison of the axes
 
-**Lemma L7 (alpha free).** *Let X* be a zero of system 2 at (h,e) with (b) and (c) of Lemma L6, let s* be its state and alpha_0 = m.z. Suppose that
+**Lemma L7 (alpha free).** Let X* be a zero of system 2 at (h,e) with (b) and (c) of Lemma L6, let s* be its state and alpha_0 = m.z. Suppose that
 alpha_0 is not 0 and is an inner point of the interval of a T column whose box contains (h,e), and that (x_v,y_v) is not (0,0) for some v with m_v not
-0. Then alpha_0 is the minimum point of Phi(h,e,.) on that interval. Put F(h,e) = H_h(s*).*
+0. Then alpha_0 is the minimum point of Phi(h,e,.) on that interval. Put F(h,e) = H_h(s*).
 
 Proof. As in Lemma L6, om = 0, and s* satisfies the hypotheses of Lemma L2 and its addition with n3 = 0. So H_h(s*) = Phi(h,e,alpha_0). Since Phi is
 strictly convex, it is enough to show that its derivative is 0 at alpha_0.
 
-*There is a smooth curve s(tau) in C(e) with s(0) = s* and (d/dtau) alpha(s(tau)) not 0 at tau = 0.* On the tangent space of (S^2)^12 at s* consider
-the three linear functionals ds -> m.dx, m.dy, m.dz. Suppose that c_1 m.dx + c_2 m.dy + c_3 m.dz vanishes on it for a vector c = (c_1,c_2,c_3) other
-than 0. Then for each v the vector m_v c is parallel to s_v, so s_v = +-c/|c| whenever m_v is not 0. Let k be the sum over these v of +-m_v/|c|, with
-the same signs. Then 0 = m.x = c_1 k, 0 = m.y = c_2 k and alpha_0 = c_3 k, which is not 0. So k is not 0, c_1 = c_2 = 0, and x_v = y_v = 0 whenever
-m_v is not 0. This contradicts the hypothesis. So the three functionals are linearly independent, C(e) is a manifold near s*, and the curve exists.
+Claim: there is a smooth curve s(q) in C(e) with s(0) = s* and (d/dq) alpha(s(q)) not 0 at q = 0. On the tangent space of (S^2)^12 at s* consider the
+three linear functionals ds -> m.dx, m.dy, m.dz. Suppose that c_1 m.dx + c_2 m.dy + c_3 m.dz vanishes on it for a vector c = (c_1,c_2,c_3) other than
+0. Then for each v the vector m_v c is parallel to s_v, so s_v = +-c/|c| whenever m_v is not 0. Let k be the sum over these v of +-m_v/|c|, with the
+same signs. Then 0 = m.x = c_1 k, 0 = m.y = c_2 k and alpha_0 = c_3 k, which is not 0. So k is not 0, c_1 = c_2 = 0, and x_v = y_v = 0 whenever m_v is
+not 0. This contradicts the hypothesis. So the three functionals are linearly independent, C(e) is a manifold near s*, and the curve exists.
 
-s* is a critical point of H_h on C(e), because n3 = 0. So H_h(s(tau)) has derivative 0 at tau = 0. Now Phi(h,e,alpha(s(tau))) <= H_h(s(tau)), with
-equality at tau = 0, and Phi is differentiable. So the difference has a minimum at tau = 0, and Phi'(alpha_0) times the derivative of alpha(s(tau)) is
-0. QED
+s* is a critical point of H_h on C(e), because n3 = 0. So H_h(s(q)) has derivative 0 at q = 0. Now Phi(h,e,alpha(s(q))) <= H_h(s(q)), with equality at
+q = 0, and Phi is differentiable. So the difference has a minimum at q = 0, and Phi'(alpha_0) times the derivative of alpha(s(q)) is 0. QED
 
 So F(h,e) = min of Phi(h,e,.) over the interval of the column. By section 5 this holds for every column whose box contains (h,e). As this minimum does
 not mention X*, F(h,e) depends only on (h,e), not on the patch of system 2 or the vectors x^, y^ that were used to find it, and the same is true of
@@ -329,11 +331,11 @@ applies, and
 
     F_3(h) = H_h(s3(h)) = F(h,e3).
 
-**Lemma L8 (energy of a critical point).** *Let X* be the zero of Lemma L5 and d_i = w_i rho. Then*
+**Lemma L8 (energy of a critical point).** Let X* be the zero of Lemma L5 and d_i = w_i rho. Then
 
     |Lag(X*) - Lag(X~)|_1 <= (1/2) sum over i, j of |DG(X~)_ij|_1 d_i d_j + 2 Lag_3(d),
 
-*where Lag_3 is the cubic part of Lag in X with all coefficients replaced by their absolute values.*
+where Lag_3 is the cubic part of Lag in X with all coefficients replaced by their absolute values.
 
 Proof. Let d' = X* - X~, so |d'_i|_1 <= d_i, and let c(d') be the cubic part of Lag. Taylor's formula is exact: Lag(X*) = Lag(X~) + G(X~).d' +
 d'.DG(X~)d'/2 + c(d'). From G(X*) = 0 we get G(X~) = -DG(X~) d' - Q(d'), and Q(d').d' = 3 c(d') by Euler's formula, as Q is the gradient of c. So
@@ -344,11 +346,11 @@ Lag(X*) - Lag(X~) = -d'.DG(X~)d'/2 - 2 c(d'). QED
 For small h the axes differ very little: F(h,e) - F(h,e3) is of the size h^6. A fixed numerical error would hide that. The next lemma shows that all
 lower powers cancel exactly, so that one may divide by h^6.
 
-**Lemma L9.** *There is an even polynomial c of degree at most 4 such that for each e in D*
+**Lemma L9.** There is an even polynomial c of degree at most 4 such that for each e in D
 
     F(h,e) = c(h) + O(h^6)    as h -> 0+.
 
-*c does not depend on e; the constant in O(h^6) may.*
+c does not depend on e; the constant in O(h^6) may.
 
 Proof. (i) *The field 0.* For every state H_0(s) = (x.Ax + y.Ay + z.Az)/2 >= -(r/2)(|x|^2 + |y|^2 + |z|^2) = -6r, as -r is the least eigenvalue of A.
 Equality holds exactly if x, y, z lie in the column space of N, that is s = NB with a 3 x 3 matrix B. Then N_v.(BB^T)N_v = 1 = N_v.N_v for all v, so
@@ -367,7 +369,7 @@ near N of codimension 3, and its tangent space at N meets the kernel only in 0. 
 implicit function theorem, for small b in R^3 the function H_0(s) - b.(sum of the s_v) has exactly one critical point sigma(b) on S near N; it is the
 minimum there, and sigma(b) and the value f(b) depend analytically on b.
 
-(iii) *Symmetry.* Let g be in I_h, N_{pi v} = gN_v. The map s -> s' with s'_{pi v} = g s_v fixes N, and P(s') = g P(s) g^T, so it maps S to S. Also
+(iii) *Symmetry.* Let g be in I_h, N_pi(v) = gN_v. The map s -> s' with s'_pi(v) = g s_v fixes N, and P(s') = g P(s) g^T, so it maps S to S. Also
 H_0(s') = H_0(s), and b.(sum of the s'_v) = (g^T b).(sum of the s_v). So f(gb) = f(b). Hence each homogeneous part of the Taylor series of f is an
 invariant polynomial of I_h. The ring of these polynomials is generated by invariants of the degrees 2, 6 and 10. So the parts of degree at most 5 are
 multiples of 1, |b|^2 and |b|^4, and
@@ -386,20 +388,20 @@ lies in the interval of the T column for small h. Therefore
 
     F(h,e) <= Phi(h,e,alpha(s'')) <= H_h(s'') = H_0(sigma(b')) - b'.(sum of the sigma(b')_v) = f(b') = c(h) + O(h^6). QED
 
-**Use of Lemma L9 (why one may divide by h^6).** On a patch with centre h = 0 the function D = F - F_3 is in the algebra W: D = sum over k of t_0^k
-a_k(t_1,t_2). Lemma L9 for e and for e3 says that D = O(h^6) as h -> 0+ at each fixed e. So for k < 6 a_k vanishes at the points of D in the patch.
-The lower left corner of the tile is a point of D with u phi^2 + w phi < 1 (else the tile is skipped), so these points contain an open set, and a_k,
-analytic for |t_1|, |t_2| < 1, is 0. This is an identity of power series on the whole patch, so what follows holds for all |t_0| <= 1, not only for
-small h. The programs compute a polynomial p with |D - p|_1 <= err. Deleting from D - p all monomials with k < 6 does not increase the norm, and it
-leaves D unchanged. Dividing by t_0^6 is an isometry on what is left. With p_6 the part of p with k >= 6,
+**Use of Lemma L9 (why one may divide by h^6).** On a patch with centre h = 0 the function Delta = F - F_3 is in the algebra W: Delta = sum over k of
+t_0^k a_k(t_1,t_2). Lemma L9 for e and for e3 says that Delta = O(h^6) as h -> 0+ at each fixed e. So for k < 6 a_k vanishes at the points of D in the
+patch. The lower left corner of the tile is a point of D with u phi^2 + w phi < 1 (else the tile is skipped), so these points contain an open set, and
+a_k, analytic for |t_1|, |t_2| < 1, is 0. This is an identity of power series on the whole patch, so what follows holds for all |t_0| <= 1, not only
+for small h. The programs compute a polynomial p with |Delta - p|_1 <= err. Deleting from Delta - p all monomials with k < 6 does not increase the
+norm, and it leaves Delta unchanged. Dividing by t_0^6 is an isometry on what is left. With p_6 the part of p with k >= 6,
 
-    |D/t_0^6 - p_6/t_0^6|_1 <= err.
+    |Delta/t_0^6 - p_6/t_0^6|_1 <= err.
 
-So no further error term is needed. (In this paragraph D is the function, except in "points of D", where it is the triangle.)
+So no further error term is needed.
 
 ## Every other axis is worse
 
-**Proposition P [C: p.cpp].** *F(h,e) > F_3(h) for 0 < h <= TOP and all e in D other than e3.*
+**Proposition P [C: p.cpp].** F(h,e) > F_3(h) for 0 < h <= TOP and all e in D other than e3.
 
 How it is shown. There are 47 slabs of h with 2411 patches of system 2; the first slab is [0, 19/64]. D is covered by tiles in the (u,w) plane. The
 patch of a tile has 3/2 times its radii, so |t_1|, |t_2| <= 2/3 on the tile. On each patch Lemma L5 (polynomials of degree 6), (b) and (c) are
@@ -453,8 +455,8 @@ by the definition of Phi, by Lemma L7, by Proposition P and by the definition of
 and at 0 and h* it follows by continuity.
 
 **(ii).** The equalities give e = e3 by Proposition P and alpha = alpha_0 by strict convexity. So s and s3(h) are states in C(e3) with the same alpha
-and the same energy, and the addition to Lemma L2 applies to s3(h) = (x,y,z). It says that the columns x', y' and z' - z of s lie in span(x,y). So
-there is a matrix
+and the same energy, and the addition to Lemma L2 applies to s3(h) = (x,y,z), by condition (c) as in the proof of Lemma L6. It says that the columns
+x', y' and z' - z of s lie in span(x,y). So there is a matrix
 
     B = [C 0; c^T 1],    C a 2 x 2 matrix, c in R^2,
 
@@ -467,8 +469,8 @@ For v with the angle f this gives, with real a_0, b_0 and complex k, l that depe
     s_v.R s_v = a_0 S_i^2 + b_0 c_i^2 + Re(k c_i S_i e^{if} + l S_i^2 e^{2if}),
     a_0 = (R_11 + R_22)/2,  b_0 = R_33,  k = 2 (R_13 - i R_23),  l = (R_11 - R_22)/2 - i R_12.
 
-The sum over a layer gives a_0 S_i^2 + b_0 c_i^2 = 0. For i = 3, 4 we have 0 < c_3 < c_4 and S_i^2 = 1 - c_i^2, so a_0 = b_0 = 0. What is left is,
-after division by S_i > 0,
+The sum over a layer gives a_0 S_i^2 + b_0 c_i^2 = 0. As S_i^2 = 1 - c_i^2, this says a_0 + (b_0 - a_0) c_i^2 = 0. For i = 3, 4 the numbers c_i^2 are
+different, since 0 < c_3 < c_4, so a_0 = b_0 = 0. What is left is, after division by S_i > 0,
 
     Re((k c_i e^{i f_i} + l' S_i e^{-2i f_i}) zeta) = 0    for the three cube roots of unity zeta,    l' = the conjugate of l,
 

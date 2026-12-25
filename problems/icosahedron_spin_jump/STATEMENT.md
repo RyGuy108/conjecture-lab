@@ -39,7 +39,7 @@ magnetization of the ground states jumps. On (0, h*) the magnetization increases
 (i) 2.93806899745 < h* < 2.93806899747. The jump goes from a value between 4.71461490 and 4.71461491 to a value between 5.10783815 and 5.10783816; its size
 lies between 0.39322324 and 0.39322325.
 
-Parts (a) to (f) are checked in CI, up to the written deductions. Parts (g) to (i) rest in addition on an interval computation of about ten minutes that CI repeats only in part.
+Parts (a) to (f) are checked in CI, up to the written deductions. Parts (g) to (i) rest in addition on an interval computation of about 12 minutes that CI repeats only in part.
 
 In units of the saturation field 5 + sqrt 5 the bounds in (b) read 0.40602 < h*/h_sat < 0.40604. The paper counts every edge twice, so
 its field is B = 2h: 5.87612 < B_c < 5.87616. PROOF.md has the proof of (a) to (f) and the conversion, PROOF_LOWFIELD.md that of (g) to (i).

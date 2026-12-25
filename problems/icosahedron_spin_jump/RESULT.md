@@ -22,7 +22,7 @@ With H_h = sum over the 30 edges of s_i.s_j - h M on the icosahedron graph, unit
   (0.39322324, 0.39322325).
 - On the way: E(2.938069) >= -20.068083. The two test states show E(2.938069) <= -20.06808028.
 
-The last three points before that rest on PROOF_LOWFIELD.md and on an interval computation of about ten minutes (`single_jump/`) that CI does not repeat in full. The others are checked in
+The three points on the fields below h*, on the single jump and on the sharper numbers rest on PROOF_LOWFIELD.md and on an interval computation of about 12 minutes (`single_jump/`) that CI does not repeat in full. The others are checked in
 CI up to the deductions in PROOF.md.
 
 This is the jump reported in Phys. Rev. Lett. 94, 207203 (2005) from numerical minimization (there B_c = 2h* = 5.87614, M from
@@ -55,7 +55,7 @@ cd problems/icosahedron_spin_jump
 gunzip -c branch.json.gz > /tmp/branch.json
 g++ -O2 -std=c++17 -o /tmp/check_branch check_branch.cpp && /tmp/check_branch /tmp/branch.json result.json    # 15 to 25 s
 uv run python problems/icosahedron_spin_jump/check_lemmas.py       # 30 to 35 s; with --controls about 60 s
-uv run python problems/icosahedron_spin_jump/single_jump/run.py       # the whole low-field computation, @TOTAL@ on one core
+uv run python problems/icosahedron_spin_jump/single_jump/run.py       # the whole low-field computation, 12 minutes on one core
 uv run conjecture-lab check          # all problems
 uv run pytest problems/icosahedron_spin_jump
 ```
@@ -121,12 +121,30 @@ A build with `-fsanitize=undefined` gives the same output and no report (18 s).
 of an Intel Xeon at 2.10 GHz):
 
 ```text
-@LOG@
+compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 -O2 -mavx -frounding-math -ffp-contract=off
+exact checks passed; layers [[0, 2, 4], [5, 8, 9], [6, 10, 11], [1, 3, 7]]   [0 s]
+interval operations: 2000000 random tests   [1 s]
+T: all 57 slabs finished   [166 s]
+P: all 47 slabs finished   [47 s]
+X: all 63 slabs finished   [408 s]
+T: slabs 57 columns 1689 cover the triangle, patches overlap; h range 0 24069/8192
+P: slabs 47 patches 2411 cover; pairs with T columns 23884, distance of alpha_0 from the ends >= 0.245456
+h=0: 4|e| inside the T intervals by 0.272322; least alpha_0 2.735457
+X: slabs 63 tube boxes 114468 pairs 183500, distance from the ends of the T intervals >= 0.052890
+GLUE OK   [8 s]
+M_3'(h) on [0,TOP]: POSITIVE, between 1.524198 and 2.272506
+branch starts at cos t_i=N_v.e3, h=0: yes
+h* in [2.9380689974594128,2.9380689974617971]
+M_3(h*) in [4.71461490465077,4.71461490465632]
+mu(h*) in [5.10783815130322,5.10783815130704]; jump in [0.393223246646896,0.393223246656275]   [3 s]
+second check of the boxes: CHECK X all:0/1 OK   [98 s]
+compared with the recorded run: 169 of 169 files identical
+VERIFIED   [731 s]
 ```
 
-The output shows 1,235,906 accepted boxes and 114,468 tube boxes in 63 slabs of h (X), 1689 columns with 21,797 patches in 57 slabs (T), and 2411 patches in 47 slabs (P). The SHA-256 sums of all 167 uncompressed
+The logs of the slabs add up to 1,235,906 accepted boxes and 114,468 tube boxes in 63 slabs of h (X), 1689 columns with 21,797 patches in 57 slabs (T), and 2411 patches in 47 slabs (P). The SHA-256 sums of all 167 uncompressed
 record files are in `single_jump/SHA256SUMS`; the T and P records are in `single_jump/records/`, the X records (20 MB) are not kept. Four full runs gave identical record files: the author's,
-the second reader's, and two with the code here, after the repairs of the second reading. (The code was also reformatted with clang-format and ruff; the programs compiled before and after that were
+the second reader's, and two with the code here, after the repairs of the second reading. (The earlier of these two stopped before the last line, because check_x.py returned a wrong exit code after accepting all boxes; that is repaired.) (The code was also reformatted with clang-format and ruff; the programs compiled before and after that were
 byte-identical.) One slab each of T, P and X (28, 25, 38) also gives the same file when compiled with -O0. T and P use only +, -, *, / and the square root. X takes its multipliers from a floating-point solver that uses the logarithm of
 the C library, so another library may give other, equally valid records.
 
@@ -134,7 +152,7 @@ the C library, so another library may give other, equally valid records.
 repository) was run once, on the same records, before they were moved here: all 2411 P patches and 10,897 of the 21,797 T patches pass, 37 of the latter only after they were cut into 8, because its norms are coarser. It takes
 about 35 minutes for P and 2 hours for all of T.
 
-*Negative controls* (`uv run python problems/icosahedron_spin_jump/single_jump/controls.py DIR`, DIR the work folder of a finished run; @CT@): all 13 fail as they must. Fields above h*; the 2-fold or the 5-fold axis as the reference; alpha windows that
+*Negative controls* (`uv run python problems/icosahedron_spin_jump/single_jump/controls.py DIR`, DIR the work folder of a finished run; 25 s): all 12 fail as they must. Fields above h*; the 2-fold or the 5-fold axis as the reference; alpha windows that
 are too wide on either side; multipliers changed by 0.1; boxes enlarged 1.5 times; one box, one column, one alpha patch or one P patch taken out of a record; an accepted box called a tube box.
 
 pytest compiles the programs, runs the slabs T 0, P 0 and X 20, compares them with the recorded run, glues them with the recorded T and P, and runs five of the controls (about 20 s; skipped without g++ or AVX).

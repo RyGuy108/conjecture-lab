@@ -2,8 +2,8 @@
 
     uv run python problems/icosahedron_spin_jump/single_jump/controls.py DIR [--sample]
 
-DIR is the work folder of a finished run.py (its programs t, p, x and its records are used, and it is not changed). About a
-minute. --sample needs only DIR from run.py --sample and does five of the thirteen.
+DIR is the work folder of a finished run.py (its programs t, p, x and its records are used, and it is not changed). About
+25 s. --sample needs only DIR from run.py --sample and does five of the twelve.
 """
 
 import gzip

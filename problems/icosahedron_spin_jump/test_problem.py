@@ -1,5 +1,5 @@
 """Tests for problems/icosahedron_spin_jump: the records verify twice, the controls behave, and a sample of the interval
-computation for the fields below h* (single_jump/, about ten minutes in full) gives the recorded files."""
+computation for the fields below h* (single_jump/, about 12 minutes in full) gives the recorded files."""
 
 from __future__ import annotations
 
@@ -114,7 +114,7 @@ def missing() -> str:
 @pytest.mark.skipif(bool(missing()), reason=missing() or "nothing is missing")
 def test_lowfield_sample_and_negative_controls(tmp_path: Path) -> None:
     """Compiles the interval programs, runs one slab each of T, P and X, compares them with the recorded run, glues them with the
-    recorded T and P, and runs five of the thirteen negative controls. About 20 s. The full run is single_jump/run.py."""
+    recorded T and P, and runs five of the twelve negative controls. About 20 s. The full run is single_jump/run.py."""
     run = [sys.executable, LOWFIELD / "run.py", "--work", tmp_path, "--sample"]
     done = subprocess.run(run, capture_output=True, text=True)
     assert done.returncode == 0 and done.stdout.endswith("GLUE OK\nSAMPLE OK\n"), done.stdout + done.stderr
