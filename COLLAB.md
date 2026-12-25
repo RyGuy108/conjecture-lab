@@ -127,6 +127,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | half_manhattan_polygons | partial | free | | |
 | halving_lines_lower | partial | free | | |
 | hankel_square_cube_det | partial | free | | |
+| hex_strip_locating | partial | B | fm/b-hex_strip_locating | 2026-12-24 |
 | house_saturation | partial | B | fm/b-house_saturation | 2026-12-24 |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
@@ -157,6 +158,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | rado_three_colour_b11 | partial | free | | |
 | ramsey_c4c4k4k4 | partial | free | | |
 | regular_induced_six_lower | partial | free | | |
+| representation_number_chessboards | partial | B | fm/b-representation_number_chessboards | 2026-12-24 |
+| representation_number_cube5 | partial | B | fm/b-representation_number_cube5 | 2026-12-24 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | proved | free | | |
 | small_arithmetic_circuits | partial | free | | |
