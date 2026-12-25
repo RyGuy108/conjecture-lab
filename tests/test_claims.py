@@ -490,6 +490,8 @@ def test_a_candidate_needs_a_complete_novelty_record(repo: Path) -> None:
         ({"oeis": {"query": "W(3)", "found": "nothing", "read": "partly"}}, "oeis: read = 'partly' needs `gap`"),
         ({"oeis": {"query": "W(3)", "found": "nothing", "gap": "x"}}, "oeis: `gap` goes with read = 'partly' only"),
         ({"oeis": {"not_applicable": "no sequence", "read": "no"}}, "oeis: not_applicable needs a reason and stands alone"),
+        ({"github": {"not_applicable": "no code is involved"}}, "github: covers every subject, so it cannot be `not_applicable`"),
+        ({"arxiv-12-months": {"not_applicable": "no"}}, "arxiv-12-months: covers every subject"),
         ({"product": {"tried": "it", "result": "8", "reaches": "no", "read": "full"}}, "product: unknown keys read"),
         ({"quote": " "}, "`previous_best_quote` must be the line or table cell itself"),
         ({"quote": None}, "needs `previous_best_quote`"),
