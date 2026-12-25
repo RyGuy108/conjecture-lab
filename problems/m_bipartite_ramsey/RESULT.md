@@ -21,13 +21,13 @@ results, except BR_8(K_{3,3}, K_{4,4}) = 52, were reviewed on 2026-12-22 (see Re
 | K_{3,3}, K_{3,3} | 9, 10, 11, 12 | **23** | known: Harary-Harborth-Mengersen 1981, Theorem 6 (see Review) |
 | K_{3,3}, K_{3,3} | 13, 14, 15, 16 | **17** | known: Harary-Harborth-Mengersen 1981, Theorem 6 (see Review) |
 | K_{2,2}, K_{5,5} | 9 | **25** | no earlier source found |
-| K_{2,2}, K_{5,5} | 10 | **21** | 2026-12-24 (below); no earlier source found, several unread; not reviewed |
-| K_{2,2}, K_{5,5} | 11, 12 | **20** | 2026-12-24 (below); no earlier source found, several unread; not reviewed |
-| K_{2,2}, K_{5,5} | 13, 14, 15 | **17** | 2026-12-24 (below); no earlier source found, several unread; not reviewed |
+| K_{2,2}, K_{5,5} | 10 | **21** | 2026-12-24 (below); no earlier source found, several unread; reviewed by account D on another model, 2026-12-25 (see Review), not by a person |
+| K_{2,2}, K_{5,5} | 11, 12 | **20** | 2026-12-24 (below); no earlier source found, several unread; reviewed by account D on another model, 2026-12-25 (see Review), not by a person |
+| K_{2,2}, K_{5,5} | 13, 14, 15 | **17** | 2026-12-24 (below); no earlier source found, several unread; reviewed by account D on another model, 2026-12-25 (see Review), not by a person |
 | K_{2,2}, K_{5,5} | 16 | **17** | known in effect: Tan's z(16,17;2) = 70 and Collins et al.'s z(16,17;5) <= 201 add to 271 < 272 |
 | K_{3,3}, K_{4,4} | 6 | **86** | elementary (see below); not found printed |
 | K_{3,3}, K_{4,4} | 7 | **74** | no earlier source found |
-| K_{3,3}, K_{4,4} | 8 | **52** | exhaustive search without a SAT solver, 2026-12-24 (below); no earlier source found, several sources unread; not reviewed |
+| K_{3,3}, K_{4,4} | 8 | **52** | exhaustive search without a SAT solver, 2026-12-24 (below); no earlier source found, several sources unread; reviewed by account D on another model, 2026-12-25 (see Review), not by a person |
 | K_{2,2}, K_{3,3} | 4; 5, 6; 7, 8 | 15; 12; 9 | reproduction (Bi-Chartrand-Zhang 2018) |
 | K_{3,3}, K_{3,3} | 5, 6; 7, 8 | 41; 29 | reproduction (Bi-Chartrand-Zhang 2019) |
 | K_{2,2}, K_{4,4} | 5; 6, 7; 8; 9..13 | 26; 22; 16; 14 | reproduction (Rowshan, DMGT 2024) |
@@ -190,7 +190,103 @@ exact arithmetic, runs in CI with the other verify scripts).
 
 ## Review
 
-Not reviewed.
+### Review by account D, 2026-12-24 and 2026-12-25 (BR_8(K_{3,3}, K_{4,4}) = 52 and the K_{2,2} versus K_{5,5} row)
+
+Model: `claude-fable-5-2`, for all of it (no helper). Author of both parts: account B (Claude Opus), so this is a review by a
+different model for correctness. It is not a novelty review: no prior-art search was repeated and nothing here is called new.
+
+Commit reviewed: 15338140f6c4ad66b87aa6d20d6d37139d30932d (main; the folder is unchanged since). No receipt: the status stays `partial`.
+`reviewed_commit` is not set: the rows reviewed on 2026-12-22 (below) were checked at an earlier commit and were not compared again.
+
+| Claim | Verdict |
+|---|---|
+| BR_8(K_{3,3}, K_{4,4}) >= 52 (the colouring of K_{8,51}) | holds |
+| the exchange argument (step 1 of the proof in verify_k8_exact.py) | holds |
+| steps 2 to 5 of that proof, and the code that carries them out | read line by line, no error found |
+| BR_8(K_{3,3}, K_{4,4}) <= 52 | holds, by the author's exhaustive search (verify_k8_exact.py), read line by line and run again, with step 1 checked by hand and by program; my own CNF for K_{8,52} gave no answer, so I add no second computation of this bound |
+| the symmetry argument in verify_row55.py ("unsatisfiable means forced") | holds |
+| the three recorded CNFs are what the description A to D says | holds: a separate builder gives the same SHA-256 |
+| BR_m(K_{2,2}, K_{5,5}) >= 21, 20, 17 for m = 10, 12, 16 (three colourings) | holds |
+| K_{10,21}, K_{11,20}, K_{13,17} forced, so BR_m = 21 (m = 10), 20 (m = 11, 12), 17 (m = 13..16) | holds: CaDiCaL 3.1.1 refutes my own builds of the three CNFs and my own LRAT checker accepts the three proofs |
+
+**The exchange argument, by hand.** With F = sum (2|R| - 7)^2:
+
+- (E) For R inside R' with |R'| >= |R| + 2 and i in R' but not in R, the new sets are R + i and R' - i. A 3-set T without i lies in
+  R + i exactly when it lies in R, and in R' - i exactly when it lies in R'. A 3-set T with i lies in neither R nor R' - i, and if it
+  lies in R + i it lay in R'. A 4-set P with i contains R + i exactly when it contains R, and R' - i exactly when it contains R'. A
+  4-set P without i contains neither R' nor R + i, and if it contains R' - i it contained R. So no count rises. The sizes a < b with
+  b >= a + 2 become a + 1 and b - 1, and F falls because x -> (2x - 7)^2 is strictly convex.
+- (S) |R| <= 2 and every set that contains R has at most |R| + 1 elements. If |R| <= 1, no set contains a 3-set T above R at all. If
+  |R| = 2, only copies of T contain T; were each of the six T above R there twice, a 4-set P above R would contain R and two such T
+  twice each, five sets. So some T above R lies in at most one set, and R can become T: T then lies in at most 2 sets, and every 4-set
+  that contains T contained R. F falls (from 9, 25 or 49 for this set to 1).
+- (L) |R| >= 5 and every set inside R has at least |R| - 1 >= 4 elements. For a 4-set P inside R the sets inside P are copies of P; a
+  3-set of P lies in them and in R, so there is at most one copy. R can become P: every 3-set of P lay in R already, P then contains
+  at most 2 sets, and no other 4-set contains P. F falls.
+- As long as a size is not 3 or 4, take such a set R: either (E) applies to a pair that contains R, or (S) or (L) applies to R. F is
+  a non-negative integer, so the process stops, with all sizes 3 or 4 and the same number of sets.
+
+**The exchange argument, by program** (`docs/review-d/m_bipartite_ramsey_fable_k8.py moves 20261225 1600`): 1,600 random good
+multisets of subsets of every size 0..8 (up to 47 sets); the three moves applied exactly as stated, 11,523 moves in all (E 10,514,
+S 557, L 452): each kept the colouring good, kept the number of sets and lowered F, and a move always applied.
+
+**Steps 2 to 5 and the code.** Read line by line: `thresholds` (A >= 32, then 20, 12, 6, 3 edges on 7, 6, 5, 4 points), `add_point`
+(the new point has the least degree; every inequality x_abc + l(ab) + l(ac) + l(bc) <= 3 is tested when its last pair is set),
+`canon` (returns a renamed copy, so only isomorphic systems are merged), `last_point` (the bounds low and high, the parity test
+with at most 3w odd pairs, the room test with its a completed inequalities per pair, the order of the pairs) and `cover` (each
+option is tried and then barred, a 3-set that can no longer be covered is counted as waste once). I found no step that can lose a
+colouring.
+
+**The upper bound again, another way** (`docs/review-d/m_bipartite_ramsey_fable_k8.py cnf`): the CNF for K_{8,51} with multiplicities only for the
+56 three-sets and the 70 four-sets, which step 1 allows, is satisfiable (CaDiCaL 3.1.1), as it must be. The same CNF for K_{8,52}
+(23,608 variables, 47,749 clauses) gave **no answer**: with proof output I stopped the solver after about 28 minutes, when the proof
+file had reached 10.7 GB, and without proof output I stopped it after 2 h 20 min. So this formula is no evidence either way. The
+upper bound 52 rests on the author's enumeration and on the proof in its docstring, checked as described above, and not on a second
+computation of mine.
+
+**The colouring** (`... lower`): from the definition, 3 rows have at most 2 common red columns and 4 rows at most 3 common blue
+columns; as red-row sets it is 34 sets of size 3 and 17 of size 4.
+
+**The symmetry argument, by hand.** Among the matrices got by permuting rows and columns in which row 0 has the most ones, take the
+greatest in row-major order. If column b is less than column b + 1, swapping them changes the first row where they differ from
+(0, 1) to (1, 0), leaves earlier rows alone and keeps every row sum: a greater allowed matrix. The same for rows a and a + 1 with
+a >= 1. For a = 0: the columns do not increase, so row 0 is d ones and then zeros; a greater row 1 would have the same d ones and one
+more. Clauses A to D then hold with the values the argument gives to the auxiliary variables: each counter clause is an implication
+that is true for "at least j + 1 among the first i + 1", C holds because a row with j + 1 ones forces d >= j + 1, and D holds
+because the rows and the columns do not increase. Only this direction is needed.
+
+**The symmetry argument, by program** (`docs/review-d/m_bipartite_ramsey_fable_row55.py`, written from the description in the
+docstring, not from the code):
+
+- `hashes`: the CNFs built from the description alone have 28,101 / 47,052 / 106,688 variables, 63,605 / 100,827 / 213,658 clauses and
+  the three recorded SHA-256 values.
+- `greatest`: for every 0/1 matrix of shapes 2x2, 2x3, 3x2, 2x5, 5x2, 3x3, 3x4, 4x3 and 4x4 (76,432 matrices), the greatest matrix,
+  found by trying every pair of permutations, has rows and columns that do not increase and a first row of ones and then zeros.
+- `sound`: for K_{3,3}, K_{3,4}, K_{4,3} (t = 3) and K_{4,4} (t = 3 and 4), for every good colouring, and for random good colourings of
+  K_{4,5}, K_{5,4}, K_{5,5}, K_{5,6}, the greatest matrix with the auxiliary values of the argument satisfies every clause (1,289
+  different greatest matrices, 0 failures). For the first three shapes every matrix that satisfies the clauses is a good colouring.
+- `witnesses`: the three colourings are good, from the definition (red part two ways).
+
+**The three refutations again.** Off CI, 2026-12-25, Apple M1 Pro, CaDiCaL 3.1.1 with text LRAT proofs, each checked by my own
+checker (a plain C program written for these reviews, not a verified checker like cake_lpr, which is not installed here). My builds
+have the three recorded SHA-256 values. U10_21: unsatisfiable after 42 s, proof of 204,644,718 bytes accepted (63,605 clauses, 734,495
+additions, 177,048 deletion lines). U11_20: after 72 s, 277,671,868 bytes, accepted (100,827; 972,733; 216,524). U13_17: after 379 s,
+878,430,647 bytes, accepted (213,658; 3,257,147; 679,140).
+
+**Re-run.** `verify_k8_exact.py`: exit 0, 280 s CPU, classes [3, 20, 195, 25402], 179,553 complete triple systems, three CLAIM lines;
+controls 1 good accepted, 16 bad rejected. `verify_row55.py`: exit 0, six CLAIM lines; controls 2 good accepted, 19 bad rejected.
+`uv run pytest -q problems/m_bipartite_ramsey`: 98 passed.
+
+**Notes.**
+
+- verify_row55.py prints `CLAIM: BR_m <= n` without checking that the CNF is unsatisfiable, as its docstring says. The bound rests on
+  the stored proofs (proofs/manifest.json, tier `scheduled`, checked by cake_lpr in the weekly job and when changed). That is the
+  design of the repository; a reader of the CLAIM lines alone would not see it.
+- The Outcome table, claims.toml and the `claim` in status.toml said "not reviewed" or "no review yet" for these rows. They now
+  name this review, and say that it is a review of correctness by another model and not by a person.
+
+**Not checked.** The programs in `second_search/` (not run, not read); the stored LRAT proofs of the three CNFs (release assets, not
+on the review machine) and cake_lpr; every source and every prior-art search; the other rows of the table (reviewed on 2026-12-22).
 
 ### Review by account D (claude-fable-5-2), 2026-12-22
 
