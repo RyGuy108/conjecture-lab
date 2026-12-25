@@ -47,7 +47,7 @@ Machine: 4-core cloud VM shared with other jobs, 2026-12-24; times are CPU times
 ### Review by account D, 2026-12-25 (a review of correctness, not of novelty)
 
 Reviewer: account D on `claude-fable-5-2`; the author is account B on a Claude Opus model, so this is another model, and no person
-has read the proof. Commit reviewed: REVIEWED_COMMIT.
+has read the proof. Commit reviewed: b96bfb02d79c473313541809c64df5114fd93fe2.
 
 **Verdict: no error found. R(Q_n) = 1, 2, 3, 4, 4, 4 for n = 1, ..., 6 and R(Q_7) <= 5 hold on every check made.** None of this
 is presented as a discovery: STATEMENT.md names the earlier announcement of the same values and the earlier proof for Q_4.

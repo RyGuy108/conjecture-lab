@@ -61,7 +61,7 @@ Python 3.13, g++ and nauty as given below; times are CPU time on a shared 4-core
 ### Review by account D, 2026-12-25 (a review of correctness, not of novelty)
 
 Reviewer: account D on `claude-fable-5-2`; the author is account B on a Claude Opus model, so this is another model, and no
-person has read the proofs. Commit reviewed: REVIEWED_COMMIT.
+person has read the proofs. Commit reviewed: b4920cee8b69d0abed6080b372f52b76ae61e4a3.
 
 **Verdict: no error found. n_cc(4) = 12 with the single graph `K?ABEagE`gH_`, and n_gap(2) = 13, hold on every check made.**
 Nothing here judges whether the result is known elsewhere; novelty.toml says which places were not searched.
