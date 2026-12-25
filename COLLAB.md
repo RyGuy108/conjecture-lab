@@ -206,6 +206,12 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-25, D (on `claude-fable-5-2`), fourth batch of reviews for correctness; none is a novelty review. `reviewed_commit` set, no error
+  found: gated_transversals_cubic (check_lemmas.py added; Lemma 9 in full and all graphs up to 21 vertices done again with the reviewer's own
+  program; eight wording corrections, among them 38,462 forest colourings and not 38,467, and that the off-CI program covers minimum degree at
+  least 2; verify.py now refuses a float range, but still takes the last of two equal keys), cyclic_ramsey_nested_matching (all 15 refuted
+  cells done again with a separate formula; the general lower bound read), naw_bcc_walks (the three terms counted by a direct search;
+  verify.py cannot notice a change of a(18) or a(19) made in every list, as its claim says). Each RESULT.md, Review, says what was not checked.
 - 2026-12-25, D (on `claude-fable-5-2`), third batch of reviews for correctness; none is a novelty review. `reviewed_commit` set, no error
   found: four_colour_torus_decay (both proofs read, the finite input of PROOF.md recomputed exactly, the Potts polynomials only tested at single
   weights; Lemma 4 of PROOF.md now says "< 1"), attacking_robber_small (check_lemmas.py added, with a second solver and a generator of another
