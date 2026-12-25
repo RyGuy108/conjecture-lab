@@ -20,6 +20,29 @@ written 2026-12-24. `verify_potts.py` checks the numbers in Lemma 5 and every nu
 alone. Read once by a second agent of the same model on 2026-12-24 (RESULT.md); no person and no other model has
 read it.
 
+## Not checked by program
+
+`check_lemmas.py` computes both sides of the numbered statements and displayed formulas below on small tori, from the definitions, in
+floating point, and changes each formula in turn to see that the test notices it. It is a test on finitely many
+cases, not a proof. It does not test:
+
+- Statements for all w in U: they are tested at single weights, among them the lower ends 0 and 61/256 of the three ranges and 3/32 and 19/64 of
+  the shorter ones. The covering by cells in Lemma 5 is the work of `verify_potts.py`.
+- Lemma 5 at q = 3 for q_8, which needs N_9/N_7 on C_16 (too slow here; `verify_potts.py` has it), and q_(N_0) itself, which needs
+  Z(2N_0,2N_0). The seed inequality (2.1) is tested on rings of length 4, 6 and 8.
+- Theorem A for all widths on spectra: these are computed for q^W up to 1100 (at w = 0 up to 1100 proper words). For the other widths the inequalities behind the
+  three cases of the proof are recomputed.
+- The bounds of Theorem B and Theorem C(a) on actual tori: C(r) is more than 9 * 10^8, so no torus in reach could violate them. Tested
+  instead: (3.2), the four terms and the errors of Case 1, the general form 2e/(1-e) of Lemma 10, and the arithmetic of every
+  constant. Lemma 10 and (4.1) themselves need W >= 4000.
+- Theorem C(a), (b): that the limit mu_w exists and is a Gibbs measure on Z^2. The Gibbs property is tested on tori, and C(c) for rows on
+  C_2 and C_4, not for mu_w.
+- Theorem D (a) and (5.6), whose constants c, l_0 and C(N,r,q) the text does not give; (b) and (c), which are statements about measures on Z^2.
+- Steps that pass to a limit: the definition of F, where the test uses the upper bound (log L_W)/W at the widths it has, and the limits N to infinity in Corollary E, and everything in 5.4 to 5.6 that starts with "for all
+  large l". For the finite steps inside them (counts of windows and sites, the exponents, the inequalities for
+  entropies) both sides are computed.
+- The bound k for phi_N'' in Corollary E (the count of edges and the formula phi_N'' = Var(M)/N^2 are tested), and results quoted from other papers.
+
 ## 0. Model and results
 
 Q is a set of q colours and w = exp(-beta) is in [0,1]. A colouring s of a finite graph is any map to Q; its
@@ -214,17 +237,17 @@ Lemma 5 and Lemma 4 the script computes upper bounds for N = N_0, 2N_0, 4N_0, ..
 | q = 4: N | 8 | 16 | 32 | 64 | 128 = K |
 |---|---|---|---|---|---|
 | q_N | .1765 | .1297 | .0562 | .00775 | .000124 |
-| p_N | .104 | .0230 | .0112 | .00177 | .0000306 |
+| p_N | .104 | .0230 | .0111 | .00177 | .0000305 |
 
 | q = 5: N | 6 | 12 | 24 = K |
 |---|---|---|---|
 | q_N | .067 | .0116 | .000277 |
-| p_N | .037 | .00259 | .0000679 |
+| p_N | .037 | .00258 | .0000679 |
 
 | q = 3: N | 8 | 16 | 32 | 64 | 128 | 256 = K |
 |---|---|---|---|---|---|---|
-| q_N | .193 | .170 | .115 | .0404 | .00377 | .0000288 |
-| p_N | .116 | .0287 | .0207 | .00826 | .000884 | .00000715 |
+| q_N | .193 | .169 | .114 | .0404 | .00377 | .0000288 |
+| p_N | .116 | .0286 | .0206 | .00826 | .000883 | .00000714 |
 
 **Lemma 8 (tail).** Let y = 2.1 q_K with the bound of the table. For N = 2^j K, j >= 0: q_N <= y^(2^j)/2.1 and
 p_N <= y^(2^j), and p_N <= 0.12 y^(2^j) if j >= 1.

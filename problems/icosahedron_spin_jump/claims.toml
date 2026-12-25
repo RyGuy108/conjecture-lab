@@ -112,7 +112,7 @@ previous_best_source = ""
 [[claim]]
 id = "branch_equality"
 kind = "nonexistence"
-statement = "no state with M > 5 has H_0 = -5 sqrt(5) + (M - 2) + (4 + sqrt(5)) (M - 2)^2 / 20, except the decagon states (STATEMENT.md, part (d)) and the state with all spins up"
+statement = "no state with M > 5 has H_0 = -5 sqrt(5) + (M - 2) + (4 + sqrt(5)) (M - 2)^2 / 20, except the decagon states and the state with all spins up"
 value = ""
 method = "exhaustive"       # a sum-of-squares certificate, valid for all states at once; no case search
 check = "ci"

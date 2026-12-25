@@ -33,6 +33,7 @@ the jump, the exact h*.
 | above the jump: the 77 positive definite matrices over Q(sqrt 5) | branch.json.gz | verify_branch.py (leading minors, exact), check_branch.cpp (congruence, diagonal dominance, with error terms) |
 | above the jump: the identity for the average over the automorphisms | branch.json.gz | verify_branch.py (class sums, integers), check_branch.cpp (all 120 images in x, y, z, modulo seven primes with a size bound) |
 | above the jump: the 73 relations, the ten-vertex graph, the numbers | branch.json.gz, result.json | verify_branch.py, check_branch.cpp |
+| the lemmas and displayed formulas of PROOF.md, on explicit states | PROOF.md | check_lemmas.py (floating point; a test of the text, not a proof) |
 | the argument from these facts to the theorems | PROOF.md | see Review |
 
 ```sh
@@ -44,6 +45,7 @@ uv run python problems/icosahedron_spin_jump/verify_branch.py      # 4 to 6 s
 cd problems/icosahedron_spin_jump
 gunzip -c branch.json.gz > /tmp/branch.json
 g++ -O2 -std=c++17 -o /tmp/check_branch check_branch.cpp && /tmp/check_branch /tmp/branch.json result.json    # 15 to 25 s
+uv run python problems/icosahedron_spin_jump/check_lemmas.py       # 20 to 30 s; with --controls 40 to 50 s
 uv run conjecture-lab check          # all problems
 uv run pytest problems/icosahedron_spin_jump
 ```
@@ -102,6 +104,11 @@ ACCEPTED: H_0 >= -5 sqrt 5 + (M - 2) + (4 + sqrt 5)(M - 2)^2 / 20 for M >= 5, an
 ```
 
 A build with `-fsanitize=undefined` gives the same output and no report (18 s).
+
+`check_lemmas.py` tests the text of PROOF.md: 92 statements, about 115000 cases. The graph comes from the coordinates of the regular
+icosahedron, energies from sums over edges, ground states at 18 fields from minimization with 60 random starts each, and the certificates are evaluated at random
+states. It found no wrong formula. With `--controls` it replaces each of the 58 printed formulas and numbers by a wrong one, and every change is noticed.
+pytest runs both. What it does not reach is listed at the top of PROOF.md.
 
 **Controls.** The good control is another certificate, from a rerun of `builder/`, with a weaker statement. There are 17 bad
 ones, and both checkers reject each of them: g or the energy floor raised by 10^-9; one matrix entry changed by one unit of

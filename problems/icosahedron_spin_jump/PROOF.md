@@ -4,6 +4,26 @@ Written 2026-12-24. Read once by a second agent of the same model (2026-12-24, n
 read by a person or another model. What a script checks and what only this text shows is said at each step. Part 1 proves that the magnetization jumps at one field h*. Part 2 finds all ground
 states above h*, and with them the exact upper end of the jump as a function of h*.
 
+## Not checked by program
+
+`check_lemmas.py` computes both sides of the numbered statements and displayed formulas of the two parts below on explicit states, from the
+definitions, in floating point (the numbers of Lemma 2 and (3) to (6) in fractions), and changes each formula in turn to see that the
+test notices it. It is a test on finitely many states and fields, not a proof. These steps it does not test:
+
+- The exact form of the two identities and of the positivity in Lemma 1 and Proposition 6. They are tested at random states and through eigenvalues
+  in floating point; `verify.py`, `check2.cpp`, `verify_branch.py` and `check_branch.cpp` do them exactly. The paragraphs on how these four
+  programs work (class sums, the integer matrix L with remainder R, the counts 485, 113680, 1467 and 373578, the seven primes) describe those programs.
+- Part 1, Lemma 3 and (a) for every real h, Lemma 4 for every pair of fields, and (b) for every field: tested at 40, 18 and 18 fields.
+- Part 1, proof of (b): the set T and its supremum, and that h* is unique. The test finds h* numerically as the field where the lowest
+  energies of the two kinds of states agree.
+- Part 1, proof of (c): the limits of ground states along sequences of fields (compactness). The two limit states are found by minimization.
+- Part 1, the remark after Proposition 5 with d_A and d_B: at fields between h* and h0 + d_B it speaks of ground states that the theorem excludes, so there is
+  no case to test; the inequalities it comes from are tested for all states of the pool.
+- Lemma 7, that f(s) = 0 makes every P_B(gs) vanish: the forms are evaluated at the states with f = 0, where they vanish, but the implication is an argument.
+- Lemma 8 (c), that equality forces alpha conj(beta) = 0, and Proposition 9 for all real z_a: tested on the minima found from 300 random
+  starts and on all z_a in multiples of 1/4.
+- Section "Not shown" and the quoted statements of the literature.
+
 # Part 1: the jump
 
 ## Setting

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from problems.icosahedron_spin_jump import search, verify, verify_branch
+from problems.icosahedron_spin_jump import check_lemmas, search, verify, verify_branch
 
 HERE = Path(__file__).parent
 BAD = sorted((HERE / "controls" / "verify" / "bad").iterdir())
@@ -72,3 +72,14 @@ def test_second_checker_of_the_branch(tmp_path: Path) -> None:
     for name in BRANCH_BAD_SECOND:
         plain.write_bytes(gzip.decompress((HERE / "controls" / "verify_branch" / "bad" / f"{name}.json.gz").read_bytes()))
         assert subprocess.run([program, plain, HERE / "result.json"]).returncode == 1, name
+
+
+def test_lemmas_against_the_definitions(capsys: pytest.CaptureFixture[str]) -> None:
+    """check_lemmas.py: both sides of the formulas of PROOF.md, computed from the definitions."""
+    assert check_lemmas.main([]) == 0
+    assert "0 failures" in capsys.readouterr().out
+
+
+def test_lemma_check_notices_every_changed_formula() -> None:
+    assert set(check_lemmas.CONTROLS) == set(check_lemmas.PRINTED)
+    assert check_lemmas.undetected() == []

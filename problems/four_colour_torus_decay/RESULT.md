@@ -30,6 +30,7 @@ of Tasaki (arXiv:2610.34330). Nothing is claimed about novelty.
 | recursion bounds q_N, p_N for N = 8..128, all inequalities behind Theorem A | `verify.py` (exact fractions) |
 | Lemmas 1 to 7: from these numbers to every W | PROOF.md only |
 | Theorems B, C, D | PROOF.md only |
+| the lemmas and displayed formulas of both proofs on small tori | `check_lemmas.py` (floating point; a test of the text, not a proof) |
 | small instances of three steps (sharpness of Lemma 2, lists on even cycles, reflected strips) | `test_problem.py` |
 
 ## How it was checked
@@ -50,7 +51,13 @@ Python 3.13.18, gcc 13.3.0, one core of an Intel Xeon at 2.6 GHz.
   repository). The colourings of C_8 x P_h agree when read along the two directions, for h = 2,...,5 (test).
 - For Z(8,16) the two programs use the same direction (rows of length 8): rows of length 16 would need the trace
   of a matrix of size 43 million. They differ in method (symmetry classes with exact integers, against all rows modulo primes).
-- `uv run pytest problems/four_colour_torus_decay`: 24 tests, about 45 s.
+- `uv run python problems/four_colour_torus_decay/check_lemmas.py`: 25 to 30 s, 143 statements of PROOF.md and PROOF_POTTS.md, about 35,000
+  cases. Partition functions, spectra and expectations come from the definitions, by listing colourings where possible; the formulas of the
+  text are only the other side of the comparison. With `--controls` (about 50 s) it replaces each of the 80 printed formulas and numbers by a
+  wrong one, and every change is noticed. pytest runs both. It found no false step. It found nine entries of the tables of q_N and p_N in PROOF_POTTS.md, Section 2, that were
+  one unit in the third digit above the value rounded up; they are corrected there. The old entries were valid upper bounds, and no step uses the printed tables. The first
+  section of each proof lists what the script does not reach.
+- `uv run pytest problems/four_colour_torus_decay`: 64 tests, about 80 s (26 of them in `test_problem.py`).
 - Controls: two good (the record; weaker constants with coarser rounding) and fourteen bad: each main
   count off by one, one digit of Z(8,16) changed, a changed small-width count, the two gap constants exchanged,
   each gap constant too small, p and q exchanged, q_16 rounded down by one unit, a shortened chain, a

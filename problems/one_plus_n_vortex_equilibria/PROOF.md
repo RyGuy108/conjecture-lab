@@ -498,3 +498,18 @@ one sector also meet a^2, for example N = 78, s = +1, with three positive zeros.
 - Morse theory: J. Milnor, Morse Theory, Theorem 3.5. Hypotheses: a smooth function without degenerate critical points whose sublevel sets are compact. Confirmed in Lemma 7.
 
 The three textbooks were not reopened for this text; the theorems are standard and are quoted from memory.
+
+## 12. Not checked by program
+
+`check_lemmas.py` (run by test_problem.py) computes both sides of the displayed formulas of sections 1 to 9 in floating point for small N (3 to 9, 3 to 7
+where critical points are searched) and a few values of a, kappa and eps. The critical points come from Newton's method on the numerical derivatives of V_kappa and E_a, the
+equilibria of section 9 from Newton's method on (9.1). It is a test, not a proof. It does not reach:
+
+- every statement "for all N, a, kappa": only the listed small cases are computed. That no critical point is missed there is evidence from random starts.
+- The theorems used from outside (Perron, the oscillation theorem, Morse theory, Theorem 2 of Barry, Hall and Wayne). Their conclusions are tested on the cases: signs of p_k, number of zeros of each level,
+  indices, eigenvalues of the linearised equations of motion.
+- Lemma 7, the topology: X is a connected manifold with fundamental group Z, the sublevel sets of E_a are compact, homotopy type of the CW complex.
+- Lemma 4, the shift that makes the matrix nonnegative, and section 6, smoothness of theta^(i)(a): existence statements without a number to compare.
+- Section 9: existence of eps_0, eps_1, eps_2, smoothness of rho and R in (9.6), the compactness argument on Q, and the choice of disjoint neighbourhoods. The script takes |eps| = 0.001 only.
+- Section 9, translating and resting configurations: excluded by the identities sum Gamma_j qdot_j = 0 and omega sum Gamma_j |q_j|^2 = N eps (1 + (N-1) eps/2), which are tested; the exclusion itself is not.
+- Section 9, the steps between (9.3) and (9.4) (R^2 <= 1 + (1 + R^2)/4 + R^2/4) and |z_i - z_j| >= |Z_i - Z_j| - |r_i - 1| - |r_j - 1| >= m/2: only the conclusions R^2 <= 5/2, (9.4) and |Z_i - Z_j| >= m/5 are tested.

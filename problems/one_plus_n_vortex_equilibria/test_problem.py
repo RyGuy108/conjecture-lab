@@ -6,6 +6,8 @@ The numerical tests at the end are evidence for single steps of PROOF.md (floati
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from fractions import Fraction
 from pathlib import Path
 
@@ -13,7 +15,7 @@ import numpy as np
 import pytest
 import sympy
 
-from problems.one_plus_n_vortex_equilibria import search, verify
+from problems.one_plus_n_vortex_equilibria import check_lemmas, search, verify
 
 HERE = Path(__file__).parent
 CONTROLS = HERE / "controls" / "verify"
@@ -191,3 +193,20 @@ def test_small_circulation(n: int, eps: float) -> None:
     assert len(found) == 3
     for got, c in zip(sorted(found, reverse=True), cases):
         assert abs(got - c["a"] / 2**40) < 0.05
+
+
+def test_check_lemmas() -> None:
+    """Both sides of the formulas of PROOF.md on small cases. The script also changes one coefficient in each formula that it
+    marks with c, and exits with 1 if such a change passes."""
+    script = HERE / "check_lemmas.py"
+    done = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, timeout=600)
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert " 0 failures" in done.stdout and " 0 of them not noticed" in done.stdout
+
+
+def test_check_lemmas_reports_a_misprint(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(check_lemmas, "wrong_run", True)
+    check_lemmas.failures.clear()
+    check_lemmas.polynomial_equation()
+    for name in ("Lemma 1 (3.1)", "Lemma 2 (3.2) at critical points of E_a", "(3.3) sum z_j = c/a"):
+        assert check_lemmas.failures[name], name

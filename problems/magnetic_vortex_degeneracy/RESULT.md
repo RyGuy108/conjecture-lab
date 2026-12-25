@@ -18,7 +18,8 @@ Not shown: uniqueness or the value of the critical coupling; the exact index for
 | Lemma 9: P > 0 on [0, 30], 30^3 P(30)^2 = 100467/100000 >= 1, residual < 0 on [0, 30] | verify.py, Fractions, own Sturm count | yes |
 | Lemma 10: J = -111599628004169621/343266597273600000 | verify.py, exact integration; search.py, sympy | yes |
 | Identities (I1) to (I8), including the block matrices from the quadratic form | verify.py, own Laurent polynomials; most also by hand in PROOF.md | yes |
-| All analysis: Lemmas 1 to 13, Theorems 1 and 2 | written proof only | no |
+| Lemmas 1 to 13, Theorems 1 and 2: displayed formulas and conclusions on numerical vortices | check_lemmas.py, floating point, 150 statements compared with values from the definitions, 118 of them also with a changed coefficient that must fail; evidence only | yes |
+| All analysis: Lemmas 1 to 13, Theorems 1 and 2 | written proof only (PROOF.md, section 10, lists what check_lemmas.py does not reach) | no |
 | Formulas against the numerical spectrum, n = 3, 4 | search.py --numerics, floating point, evidence only | one small case |
 
 Commands, from the repo root:
@@ -26,7 +27,8 @@ Commands, from the repo root:
 - `uv run python problems/magnetic_vortex_degeneracy/verify.py` (0.1 s)
 - `uv run python problems/magnetic_vortex_degeneracy/search.py OUT.json` (1 s) rebuilds `result.json` byte for byte
 - `OPENBLAS_NUM_THREADS=1 uv run python problems/magnetic_vortex_degeneracy/search.py --numerics` (77 s)
-- `uv run pytest problems/magnetic_vortex_degeneracy` (3 s)
+- `uv run python problems/magnetic_vortex_degeneracy/check_lemmas.py` (35 s, one core)
+- `uv run pytest problems/magnetic_vortex_degeneracy` (45 s)
 - `uv run conjecture-lab check --part 44/88` (this problem was 44th of 88 on this date; the command has no option for a slug)
 
 Versions: CPython 3.13.18, sympy 1.14.0, numpy 2.5.5, Linux x86_64. Run on 2026-12-24.

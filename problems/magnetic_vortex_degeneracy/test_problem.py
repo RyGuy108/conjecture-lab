@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 import sympy as sp
 
-from problems.magnetic_vortex_degeneracy import search, verify
+from problems.magnetic_vortex_degeneracy import check_lemmas, search, verify
 
 HERE = Path(__file__).resolve().parent
 CONTROLS = HERE / "controls" / "verify"
@@ -83,3 +83,20 @@ def test_numerics_run() -> None:
     env = os.environ | {"OPENBLAS_NUM_THREADS": "1"}
     root = HERE.parent.parent
     assert subprocess.run([sys.executable, "-c", NUMERICS], cwd=root, env=env, timeout=300).returncode == 0
+
+
+def test_check_lemmas() -> None:
+    """Both sides of the formulas of PROOF.md on small cases. The script also changes one coefficient in each formula that it
+    marks with c, and exits with 1 if such a change passes."""
+    script = HERE / "check_lemmas.py"
+    done = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, timeout=600)
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert " 0 failures" in done.stdout and " 0 of them not noticed" in done.stdout
+
+
+def test_check_lemmas_reports_a_misprint(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(check_lemmas, "wrong_run", True)
+    check_lemmas.failures.clear()
+    check_lemmas.setting()
+    for name in ("(9) Q = D^2 E + |Theta* z|^2, Q from (5)", "(11) q_m, matrix of the zeroth-order terms"):
+        assert check_lemmas.failures[name], name

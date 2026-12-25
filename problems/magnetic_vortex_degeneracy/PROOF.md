@@ -482,3 +482,23 @@ negative. Then for n >= n_0 and every such m, mu_1^(m)(Mn^2) < 0. By Lemma 12 mu
 real dimensions of ker L in X_m, m not 1.
 
 Both parts allow theta closer to 1, eta smaller and then M larger, so one choice serves both; take the larger n_0. []
+
+## 10. Not checked by program
+
+`check_lemmas.py` (run by test_problem.py) computes both sides of the displayed formulas in floating point for numerical vortices: n = 1 to 4 and lambda between 1 and 15, n = 3, 4, 5 and lambda up to 3600 for
+Section 6, n = 6 and lambda = 144, 900 for Theorem 2. The vortex is found from the radial energy, the form Q and its blocks from (5) and (10) on a grid in the plane. It is a test, not a proof. It does not reach:
+
+- every statement "for all n, lambda, r", and what holds only in a limit: "for n >= n_0" and the count (1/2 - delta) n^2 of Theorem 2 (n_0 is not explicit), the terms o(1) there, and delta_n in Theorem 1(c), which is tested at lambda = 1.02 only.
+- (E1), and the tools (E2).
+- Lemma 1: the maximum principle arguments of (a), (b), the bootstrap from gamma to n in (c) and the integral estimate in (d). Their conclusions are tested on the numerical vortices.
+- Lemma 3, the weak limit, and Lemma 4, steps 2 to 4 (implicit function theorem, compactness, open and closed set). Tested: the formulas and the bounds used there, that three starts of Newton's method give
+  the same solution, and that a small change of lambda gives a small change of the solution.
+- Section 4: closedness of Q, self-adjointness, Theta*Theta >= c > 0. Lemma 6: finite dimension of the spectral subspaces; only its pointwise inequalities are tested.
+- Lemma 7: density of C_c^oo in D_m.
+- Lemma 8 as a general statement: its identity, the inequality for (rho g^2 W')' and the conclusion U <= g are tested for the barriers of Lemma 9 and of Theorem 2.
+- Section 7: the limits chi_R -> chi and the contraction for v_-; uniqueness of the decaying solution. The orders at 0 are tested by ratios at r = 0.05 and 0.1.
+- Lemma 12: that a kernel field has only the Fourier modes given (its conclusion, dimension 2n, is tested on the modes 0 to 2n + 1).
+- Lemma 13: the inequality with w' -> 0; the changes of D_A xi and D_A psi and the continuity of single eigenvalues are tested.
+- Theorem 2: the asymptotic count of eigenfunctions in the squares, and part (b) as a statement; the inequalities (17) and the bound of q_m[u] are tested.
+- Estimates inside proofs that are not computed one by one: Lemma 3, the lower bound of Q_r[k] with xi^2/D_1 and eta^2/D_2; Lemma 4, step 1, the equation of w = log(U_1/U_2) for two solutions; Section 7 (i), the
+  integral for r|chi'|; Lemma 11, the bound of |F h h'| and the orders of r y.y' at 0; Lemma 12, the bounds of h_k and w_k; Theorem 2, the last bound of q_m[u]/int f^2 rho d rho. The statements that they lead to are tested.

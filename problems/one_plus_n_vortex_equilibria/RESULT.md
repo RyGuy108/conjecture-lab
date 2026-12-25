@@ -55,6 +55,8 @@ Python 3.13.18, sympy 1.14.0, mpmath 1.3.0, numpy 2.5.5, one core, 2026-12-24.
 - Controls in controls/verify: good (2: N = 3 to 4, N = 3 to 9), bad (22: wrong a, cosine, index or sector, a missing, repeated or extra case, class or level, a range that starts at 4, B replaced by a copy of A, a float, `true` for 1, a truncated file, a wrong scale).
 - `uv run python problems/one_plus_n_vortex_equilibria/search.py` (7 min 23 s): writes result.json (mpmath, 90 digits). Not a proof.
 - `uv run python problems/one_plus_n_vortex_equilibria/search.py --random` (2 min 44 s with other jobs running): evidence only. Newton's method on grad V from 1500 random starts for each N = 3..10, without the eigenvalue problem. It met exactly the three values of |S| in the table, with 2, 1 and 0 negative eigenvalues.
+- `uv run python problems/one_plus_n_vortex_equilibria/check_lemmas.py` (21 s, one core, run in CI by test_problem.py): exit 0, 151 statements and displayed formulas of PROOF.md, sections 1 to 10, each compared in floating
+  point with values computed from the definitions for small N. 114 of them are run again with one coefficient changed, and each of these must fail. Evidence, not a proof; PROOF.md, section 12, lists what it does not reach.
 - `uv run pytest problems/one_plus_n_vortex_equilibria`: controls; the product of the two sector polynomials against the determinant of the unfolded matrix for N = 3..14 (sympy), with Sturm counts; the loss of a further level at N = 78 is refused; floating-point tests of (3.3), Lemma 3, Lemma 5 with (5.1), Lemma 7 and
   the two identities of section 8 for N = 3..12 and kappa - (N-1)/N = 0.001, 0.05, 2; Newton's method on the true vortex equations for eps = +-0.001.
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from problems.four_colour_torus_decay import search, verify
+from problems.four_colour_torus_decay import check_lemmas, search, verify
 
 HERE = Path(__file__).parent
 
@@ -130,3 +130,14 @@ def test_reflected_strips_give_the_transpose() -> None:
         assert all(mirror[i][j] == plain[j][i] for i in size for j in size)
         traces.append(sum(plain[i][j] ** 2 for i in size for j in size))
     assert traces[0] == traces[1]
+
+
+def test_lemmas_against_the_definitions(capsys: pytest.CaptureFixture[str]) -> None:
+    """check_lemmas.py: both sides of the formulas of PROOF.md and PROOF_POTTS.md, computed from the definitions."""
+    assert check_lemmas.main([]) == 0
+    assert "0 failures" in capsys.readouterr().out
+
+
+def test_lemma_check_notices_every_changed_formula() -> None:
+    assert set(check_lemmas.CONTROLS) == set(check_lemmas.PRINTED)
+    assert check_lemmas.undetected() == []

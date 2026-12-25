@@ -30,6 +30,29 @@ Status: written 2026-12-24. Read in full by a second agent of the same model fam
 (RESULT.md, "Second reading"); no person and no other model has read it. Sections 1 and 2 use numbers that `verify.py`
 recomputes and checks; Sections 3 to 5 (Theorems B, C, D) rest on the text alone.
 
+## Not checked by program
+
+`check_lemmas.py` computes both sides of the numbered statements and displayed formulas below on small tori, from
+the definitions, in floating point (the four large counts of Section 1 also modulo two primes), and changes each
+formula in turn to see that the test notices it. It is a test on finitely many cases, not a proof. Where the text
+needs sizes that no program lists, the same step is tested at N = 2 and 4 in the Potts model, for q = 2 to 5 and
+several weights, since the lemmas on doubling do not depend on the model. It does not test:
+
+- Theorem A for W >= 8 on a spectrum: the spectra are computed for W = 2 to 7. For the larger widths the inequalities
+  between q_N, p_N, y and the powers of 0.96 and 0.94 are recomputed. The bounds q_N, p_N for N >= 16 and Z(16,16) are out of
+  reach; the seed inequalities are tested on rings of length 4, 6 and 8.
+- The bounds of Theorem B and Theorem C(a) on actual tori: C(r) is more than 9 * 10^8, so no torus in reach could violate them.
+  Tested instead: the trace formulas (3.2), the four terms and the errors of Case 1, the general form 2e/(1-e) of Lemma 9, and
+  the arithmetic of every constant. Lemma 9 and (4.1) themselves need W >= 4000.
+- Theorem C(a), (b): that the limit mu exists and is a Gibbs measure on Z^2. The Gibbs property is tested on tori, and C(c) for rows on
+  C_2 and C_4, not for mu.
+- Theorem D (a) and (5.6), whose constants c, l_0 and C(N,r) the text does not give; (b) and (c), which are statements about
+  measures on Z^2.
+- Steps that pass to a limit: the definition of F, where the test uses the upper bound (log L_W)/W at W = 4 or 6, and everything in 5.4 to 5.6 that starts with "for all
+  large l". For the finite steps inside them (counts of windows and sites, the exponents, the inequalities for
+  entropies) both sides are computed.
+- The remark on the asymmetric recursion of Lu (Section 6, (1)), and results quoted from other papers.
+
 ## 0. Notation and results
 
 A colouring is always a proper colouring with the colours {0,1,2,3}. For n >= 2 let C_n be the cycle
