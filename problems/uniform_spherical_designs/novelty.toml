@@ -11,31 +11,43 @@ model = "claude-opus-5-6"
 source = "leaps-in-bounds"
 query = "leapsinbounds.org, front page family table (57 entries), read as a fetched summary on 2026-12-24; its longer constants page was not walked"
 found = "Tammes problem and sphere coverings only; nothing on spherical designs"
+read = "partly"
+gap = "the longer constants page was not walked; the front page was read as a summary"
 
 [[record.search]]
 source = "zerothesis"
 query = "zerothesis.com, list of 97 challenges, read as a fetched summary on 2026-12-24"
 found = "Tammes, Thomson, convex-hull volume, spherical codes; nothing on spherical designs"
+read = "partly"
+gap = "read as a fetched summary, not on the page"
 
 [[record.search]]
 source = "zenodo"
 query = "zenodo.org search page, newest first: 'spherical design' (37 hits, 33 titles seen); 'spherical designs' OR 'spherical t-design(s)' (54 hits, about 40 titles seen); title:(spherical AND (design OR designs OR quadrature OR cubature)) created since 1 Sep 2026 (16, all seen); (quadrature OR cubature) AND sphere AND ('equal weight' OR Chebyshev OR Krawczyk) (8, all seen); DataCite"
 found = "Besevic 24692552 (30 Nov 2026): product Gauss rules of about this size, but with unequal weights, so not designs in our sense (description read, files not). van 's Gravesande 25546351: rules on SO(3) to degree 23. He 25122625: 192 points, t = 19. Wuttke, s2quadrature 25495992 and s2q-explore 25519638 ('discover, prove, and visualize quadrature rules on the sphere', 22 Dec 2026): record pages read, ARCHIVES COULD NOT BE OPENED (our shell cannot reach the site), nor the project's GitLab pages (human check)"
+read = "partly"
+gap = "the archives of Wuttke's records 25495992 and 25519638 and the project's pages could not be opened; some titles were not seen"
 
 [[record.search]]
 source = "oeis"
-query = "none made"
-found = "NOT SEARCHED: oeis.org refuses our shell and blocked the browser on 2026-12-24. The claim is a bound for a range of t, not a list of least values"
+query = "2026-12-25: A007828 (largest t for n points, n <= 64), A076868 (least size for each t, t <= 11), and the index lines on spherical designs"
+found = "conjectured least sizes for small t from Hardin-Sloane 1996; no bound and no existence statement for the t of this claim"
+read = "partly"
+gap = "read as fetched summaries (A007828 as a copy of 18 October 2026); histories and a search for the sizes were not read"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "arXiv search page, newest first: 'spherical design' (136 hits, newest 20 read, back to 14 Sep 2026), 'spherical t-design' (77 hits, newest 25 read, back to Mar 2025); alphaXiv, several questions; the full subject listings were not walked"
 found = "Guo-Li-Wang 2612.37120 (exactly (t+1)^2 points, every t); Xu-Xu 2612.32057 (N >= c t^2, c > 0.7351, t above a threshold that is not given; remark: could reach 0.6164); Xu-Xu 2609.15016 (54 t^2). None gives a constant near 1/2 for any t"
+read = "partly"
+gap = "the full subject listings were not walked"
 
 [[record.search]]
 source = "github"
 query = "repository search 'spherical design(s)' pushed since 1 Oct 2026, 's2quadrature', 'spherical designs certified'; code search 'spherical design' with krawczyk, interval certificate, arb certified existence, kantorovich (first 25-30 paths of each)"
 found = "dmytrozahor/spherical-designs-certified (8 Dec 2026): certificates for t <= 45 only, about (t+1)^2/2 + 1 points (even t) or fewer than (t+1)^2/2 (odd t >= 9); FTLgj/spherical-t-designs: code of 2612.37120; jblack874: t <= 21. Nothing for t >= 46. Issues and forks not read"
+read = "partly"
+gap = "issues and forks were not read; the first 25 to 30 paths of each search only"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -45,16 +57,34 @@ not_applicable = "no graph is involved"
 source = "surveys-tables"
 query = "An-Zhuang survey arXiv:2601.11963v2, section 2.3; Womersley's tables (t <= 180, antipodal odd t <= 325); Gräf's table of quadrature rules on S^2 and thesis Table 6.2; Hardin-Sloane 1996, Table II"
 found = "the survey reports interval proofs only with (t+1)^2 points (t <= 100, and to t = 160 in a thesis that we did not see). The tables list numerical designs of about our sizes, without proof"
+read = "partly"
+gap = "the thesis reported to reach t = 160 was not seen"
 
 [[record.search]]
 source = "google-scholar"
 query = "one search on 2026-12-24 (spherical designs with interval arithmetic, computer-assisted or Krawczyk, since 2025)"
 found = "COULD NOT BE READ: human check. In its place: OpenAlex, all 59 works that cite Chen-Frommer-Lang 2011, by title: no proof with fewer points. zbMATH Open showed a human check on 2026-12-24 (account D searched it on 2026-12-22 without a find); full MathSciNet not searched"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "Chen, Frommer, Lang (OpenAlex, citing works); Zahor (GitHub, all commits); R. Womersley's and M. Gräf's pages; An, Chen and coauthors (survey, arXiv)"
 found = "no proof with about t^2/2 points for t >= 46"
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = """2026-12-25: Lee Marshall's ai-math-results (list of results, code search), the Omega Institute's trureturing (issue and code search), openai/math (code search), Principia Math (front page) and awesome-ai-proofs (list), for "spherical design", "spherical designs", "spherical t-design", quadrature"""
+found = "no existence result for designs on S^2 at given t; the Omega Institute has tight spherical 4-designs and harmonic strength only"
+read = "partly"
+gap = "searched by these words, not walked in full; Principia Math's page of all projects did not load; the lists of ai-math-results and awesome-ai-proofs were copies of 15 November and 13 December 2026"
+
+[[record.search]]
+source = "forward-citations"
+query = "OpenAlex, works that cite Chen-Frommer-Lang 2011 (moved here from the google-scholar entry)"
+found = "all 59 works, by title: no proof with fewer points"
+read = "partly"
+gap = "read by title only"
 
 [[record.construction]]
 kind = "doubling"

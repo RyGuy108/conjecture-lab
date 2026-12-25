@@ -44,10 +44,15 @@ def new_problem(
     field: str = "math",
     with_lean: bool = False,
     today: dt.date | None = None,
+    sources: tuple[str, ...] = (),
+    statement: str = "",
+    related: dict[str, str] | None = None,
 ) -> list[Path]:
     """Render templates/problem/ into problems/<slug>/ and add an open entry to status.toml.
 
     with_lean also renders the challenge (the statement to freeze) and the proof module.
+    `sources` and `statement` say where the statement comes from, and `related` why this target
+    differs from each earlier one of the same source (targets.py); STATEMENT.md shows both.
     """
     if not SLUG_RE.match(slug):
         raise ScaffoldError(f"slug must match {SLUG_RE.pattern} (it is also a Python package name)")
@@ -73,6 +78,8 @@ def new_problem(
         "date": (today or dt.date.today()).isoformat(),
         "lean_module": module,
         "challenge_module": challenge,
+        "source": f"{', '.join(sources)}, {statement}. " if sources else "",
+        "related": "".join(f"- **Not the same as {name}:** {why}\n" for name, why in (related or {}).items()),
     }
     rendered = {
         target / template.name.removesuffix(".tmpl"): _render(template, values)
@@ -93,6 +100,8 @@ def new_problem(
         status="open",
         lean_module=module if with_lean else "",
         challenge=challenge_file.relative_to(root).as_posix() if with_lean else "",
+        source=tuple(sources),
+        statement=statement,
     )
     manifest.write(root, [*problems, entry])
     return [*rendered, root / manifest.MANIFEST]

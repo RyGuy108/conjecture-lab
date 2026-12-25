@@ -11,31 +11,42 @@ model = "claude-opus-5-6"
 source = "leaps-in-bounds"
 query = "leapsinbounds.org, front page family table (57 entries) and most of the constants page (fetched summaries, 2026-12-24)"
 found = "nothing on self-avoiding walks or polygons"
+read = "partly"
+gap = "most of the constants page, read as fetched summaries"
 
 [[record.search]]
 source = "zerothesis"
 query = "zerothesis.com, list of 97 challenges (fetched summary, 2026-12-24)"
 found = "nothing on self-avoiding walks or polygons"
+read = "partly"
+gap = "read as a fetched summary, not on the page"
 
 [[record.search]]
 source = "zenodo"
 query = "zenodo.org search page, newest first, ('self-avoiding' OR 'lattice walks' OR 'lattice polygons') AND (enumeration OR series OR count* OR Manhattan OR bcc OR fcc OR 'neighbour-avoiding' OR 'neighbor-avoiding'): 58 hits, the newest 18 titles read; DataCite: 'neighbour-avoiding' walk (3), 'neighbor-avoiding' (12), A336906, A336907, A363208, A363209 (0 each)"
 found = "nothing on neighbour-avoiding walks on this lattice. 25523286 and 25235588 (connective constants of the bcc and fcc lattices): descriptions only, files not read"
+read = "partly"
+gap = "40 of the 58 titles were not seen; files of 25523286 and 25235588 were not read"
 
 [[record.search]]
 source = "oeis"
 query = "A336907 with its b-file, A363209, A174319, A038746 and others"
 found = "A336907 ends at a(15); A363209 counts the same walks up to symmetry and reversal, to 11 steps only. The value search COULD NOT BE READ (refused)"
+read = "partly"
+gap = "the value search was refused"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv, 5 searches, 3 of them for the last twelve months; the first 50 of 203 recent cond-mat.stat-mech titles"
 found = "nothing. The twelve-month listing was not walked in full"
+read = "partly"
+gap = "the twelve-month listing was not walked in full"
 
 [[record.search]]
 source = "github"
 query = "code search for the first terms after the published ones, also divided by 2 and by the number of first steps; repository search, 7 queries"
 found = "only this repository; joeis has the generator for the OEIS terms"
+read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -45,16 +56,34 @@ not_applicable = "counts on an infinite lattice, no finite graph is recorded"
 source = "surveys-tables"
 query = "Torrie-Whittington, J. Phys. A 10 (1977) 1345; Ishinabe, Phys. Rev. A 41 (1990) 2919; Barrett-Benesch 1992; Schram-Barkema-Bisseling, arXiv:1703.09340"
 found = "Ishinabe: 14 steps on the fcc lattice (table read 2026-12-17); Torrie-Whittington: 12 (abstract only)"
+read = "partly"
+gap = "Torrie-Whittington was read as an abstract only"
 
 [[record.search]]
 source = "google-scholar"
 query = "not opened for this problem; a search for another problem on 2026-12-24 met a human check"
 found = "COULD NOT BE READ. In its place: OpenAlex, 'neighbour-avoiding walks' (58) and 'neighbor-avoiding walks' (22), citing works of the papers above, by title: nothing longer. zbMATH and MathSciNet not read"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "S. A. Irvine: OEIS entry and joeis program; Arndt and Legradi: A363209"
 found = "no longer data"
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = """2026-12-25: Lee Marshall's ai-math-results (list of results, code search), the Omega Institute's trureturing (issue and code search), openai/math (code search), Principia Math (front page) and awesome-ai-proofs (list), for "self-avoiding", "neighbor-avoiding", "neighbour-avoiding", A336907"""
+found = "nothing on these walks"
+read = "partly"
+gap = "searched by these words, not walked in full; Principia Math's page of all projects did not load; the lists of ai-math-results and awesome-ai-proofs were copies of 15 November and 13 December 2026"
+
+[[record.search]]
+source = "forward-citations"
+query = "OpenAlex, works that cite the papers under surveys-tables (moved here from the google-scholar entry)"
+found = "nothing longer"
+read = "partly"
+gap = "read by title only"
 
 [[record.construction]]
 kind = "doubling"

@@ -6,6 +6,7 @@ Reads the recorded witnesses and prints each number with a label. A comment in t
 names the label a number comes from. Python standard library only, integers only.
 """
 
+import gzip
 import json
 import subprocess
 import sys
@@ -47,10 +48,55 @@ def k4_free(colour, c, n):
     return True
 
 
+def matrix(name):
+    rows = json.loads((PROBLEMS / "ramsey_c4c4k4k4" / name).read_text())["rows"]
+    return len(rows), [[None if x == "-" else int(x) for x in row] for row in rows]
+
+
+def colouring_k96():
+    """The split-block structure of the recorded colouring, read off the matrix, with the conditions (A)
+    and (B) of problems/ramsey_c4c4k4k4/LEMMA.md. Vertices of a block are consecutive; a block has a
+    sixth vertex when it and the first one form a pair of colour 2 or 3."""
+    n, col = matrix("result.json")
+    print(f"K{n}: edges per colour", [sum(row.count(c) for row in col) // 2 for c in range(4)])
+    blocks, start = [], 0
+    while start < n:
+        six = start + 5 < n and col[start][start + 5] > 1 and all(col[v][start + 5] < 2 for v in range(start + 1, start + 5))
+        blocks.append(list(range(start, start + 5 + six)))
+        start += 5 + six
+    beta = {v: t for t, block in enumerate(blocks) for v in block}
+    assert len(blocks) == 17 and len(beta) == n
+    split = {t: col[b[0]][b[5]] for t, b in enumerate(blocks) if len(b) == 6}
+
+    def product(s, t):
+        return 2 if (s - t) % 17 in QR else 3
+
+    inside = [(u, v) for u, v in combinations(range(n), 2) if beta[u] == beta[v]]
+    assert [(u, v) for u, v in inside if col[u][v] > 1] == [(blocks[t][0], blocks[t][5]) for t in split]
+    cross = [(u, v) for u, v in combinations(range(n), 2) if beta[u] != beta[v]]
+    changed = [(u, v) for u, v in cross if col[u][v] != product(beta[u], beta[v])]
+    assert all(col[u][v] < 2 for u, v in changed)
+    full = {}
+    for t, c in split.items():
+        u, w = blocks[t][0], blocks[t][5]
+        near = [y for y in range(17) if y != t and product(t, y) == c]
+        thin = [y for y in near if all(col[p][u] < 2 or col[p][w] < 2 for p in blocks[y])]
+        full[t] = [y for y in near if y not in thin]
+        assert all(product(y, z) != c for y, z in combinations(full[t], 2))                    # (A)
+    for x, y in combinations(split, 2):
+        assert not (split[x] == split[y] == product(x, y) and y in full[x] and x in full[y])   # (B)
+    print(f"K{n}: split blocks and their colours {split}")
+    print(f"K{n}: full blocks {full}")
+    print(f"K{n}: pairs inside blocks {len(inside)}, between blocks {len(cross)}, of these recoloured to 0 or 1: {len(changed)}")
+
+
+def exact_choice():
+    data = json.loads(gzip.decompress((PROBLEMS / "choice_threshold_k7n/classes.json.gz").read_bytes()))
+    print(f"t_{data['k']}({data['l']}) >= {data['lower_bound']}: {len(data['classes'])} classes")
+
+
 def colouring_k89():
-    rows = json.loads((PROBLEMS / "ramsey_c4c4k4k4/result.json").read_text())["rows"]
-    n = len(rows)
-    col = [[None if x == "-" else int(x) for x in row] for row in rows]
+    n, col = matrix("controls/verify/good/n89.json")
     beta = [v // 5 for v in range(85)] + [0, 13, 3, 14]
 
     def product(s, t):
@@ -123,7 +169,9 @@ def turan():
 
 if __name__ == "__main__":
     controls()
+    colouring_k96()
     colouring_k89()
     choice()
+    exact_choice()
     ordered()
     turan()

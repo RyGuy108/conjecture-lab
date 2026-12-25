@@ -11,16 +11,22 @@ model = "claude-opus-5-6"
 source = "leaps-in-bounds"
 query = "leapsinbounds.org, front page family table (57 entries), read as a fetched summary on 2026-12-24"
 found = "nothing on orbits or on proofs for differential equations"
+read = "partly"
+gap = "read as a fetched summary of the front page"
 
 [[record.search]]
 source = "zerothesis"
 query = "zerothesis.com, list of 97 challenges, read as a fetched summary on 2026-12-24"
 found = "nothing on the three-body problem"
+read = "partly"
+gap = "read as a fetched summary, not on the page"
 
 [[record.search]]
 source = "zenodo"
 query = "zenodo.org search page, newest first: ('three-body' OR '3-body') AND (certif* OR interval OR 'computer-assisted' OR rigorous OR Krawczyk) AND (orbit OR orbits) (81 hits, 13 of the newest 20 titles read); ('free-fall' OR 'free fall' OR brake) AND 'three-body' (the newest 15 titles read)"
 found = "Takimoto 23830274 (13 rows of another catalogue, seven of them free-fall orbits of this one, none of the sixteen). Yi Yu 25557443 (21 spatial choreographies). Yang 25532883 (one free-fall orbit, masses 1, 3/4, 1/2). Yi Yu 25450358, 'Interval second-check data for planar periodic three-body orbits' (20 Dec 2026): FILES RESTRICTED, COULD NOT BE READ; its description names orbits 350, 366, 475 and 574 of a catalogue that it does not name, so an overlap is not excluded. Records 24593127, 24634223, 24399058, 25329603, 25242800, 25184396: descriptions read on 2026-12-18 only, their orbit lists not all read"
+read = "partly"
+gap = "the files of record 25450358 are restricted; most of the older titles and several orbit lists were not read"
 
 [[record.search]]
 source = "oeis"
@@ -30,11 +36,14 @@ not_applicable = "no integer sequence is involved"
 source = "arxiv-12-months"
 query = "alphaXiv searches (certified, interval and computer-assisted proofs of three-body periodic orbits; free-fall and brake orbits); papers 2612.31057, 2612.37210, 2611.41774, 2503.00432 read in the relevant parts; the full listings of math.DS and nlin.CD were not walked"
 found = "proofs for other orbits only: spatial choreographies (2612.37210); 2611.41774 is on first syzygies and proves no periodic orbit"
+read = "partly"
+gap = "the full listings were not walked"
 
 [[record.search]]
 source = "github"
 query = "repositories tkmt-lab/three-body-brake-orbit-certificates (6f43f9e), bochencs/opb-p32-three-body-orbits (4d197fd, 33 planar orbits), martinezmarcos/open-conjectures (a8c11fb), jpcpais01/ouroboros (37e1ce9), HandsomeSteven666/three-body-free-fall-orbit-stability (5709197), stevejtrettel/three-body-brake-orbits (95e3a9a); issues 866 and 4760 of OpenRSI physics-commons (stored copies)"
 found = "none of the sixteen. Takimoto's rows 11, 15 and 16, never compared in print with this catalogue, have T|E|^(3/2) = 40.0994, 45.7248 and 45.8506; the sixteen have other values (second_proof/SUMMARY.txt). No orbit of the 33 is a brake orbit, since their words are cyclically reduced and not empty"
+read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -44,16 +53,33 @@ not_applicable = "no graph is involved"
 source = "surveys-tables"
 query = "Hristov, Hristova, Dmitrasinovic, Tanikawa, arXiv:2308.16159, Tables 1 and 2"
 found = "numerical values, no proof claimed. The catalogue site db2.fmi.uni-sofia.bg COULD NOT BE READ on 2026-12-24 (refused); the 80-digit seeds were taken from it by earlier sessions, and account D compared them with it on 2026-12-22"
+read = "partly"
+gap = "the catalogue site refused access"
 
 [[record.search]]
 source = "google-scholar"
 query = "not opened for this problem; a search for another problem on 2026-12-24 met a human check"
 found = "COULD NOT BE READ. zbMATH Open (human check) and full MathSciNet not searched. In its place: OpenAlex, works citing arXiv:2308.16159 (2026-12-22): no proofs"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "Takimoto (article, repository, claims.json); Hristov and coauthors (arXiv)"
 found = "no later version with more rows as of 2026-10-30"
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = """2026-12-25: Lee Marshall's ai-math-results (list of results, code search), the Omega Institute's trureturing (issue and code search), openai/math (code search), Principia Math (front page) and awesome-ai-proofs (list), for "three-body", "periodic orbit", choreography, "free-fall", "brake orbit""""
+found = "no periodic orbit of the gravitational three-body problem"
+read = "partly"
+gap = "searched by these words, not walked in full; Principia Math's page of all projects did not load; the lists of ai-math-results and awesome-ai-proofs were copies of 15 November and 13 December 2026"
+
+[[record.search]]
+source = "forward-citations"
+query = "OpenAlex, works that cite arXiv:2308.16159, 2026-12-22 (moved here from the google-scholar entry)"
+found = "no proofs"
+read = "full"
 
 [[record.construction]]
 kind = "doubling"

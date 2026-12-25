@@ -101,7 +101,7 @@ the sizes were known numerically, so the paper would rest on completeness of the
 
 ## Sources not read
 
-Wuttke's two archives (above), Google Scholar (human check on 2026-12-24), full MathSciNet, OEIS, S. Chen's thesis (2017), issues and forks of the two
+Wuttke's two archives (above), Google Scholar (human check on 2026-12-24), full MathSciNet, S. Chen's thesis (2017), issues and forks of the two
 GitHub repositories, the journal version of Gräf-Potts.
 
 ## Dead ends

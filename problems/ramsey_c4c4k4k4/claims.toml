@@ -11,6 +11,6 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { value = "/lower_bound" }
-novelty = "candidate"
+novelty = "none"
 previous_best = ">= 88"
 previous_best_source = "L. Boza, Multicolor Ramsey Numbers Involving C4, Zenodo preprint doi:10.5281/zenodo.23961944 v1.0 (4 Nov 2026), Theorem 6.1, unrefereed (full text opened 2026-12-24; its K_87 rebuilt and checked)"

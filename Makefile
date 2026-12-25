@@ -29,8 +29,8 @@ audit: build ## project-wide axiom audit, frozen statements, and the audit's own
 
 check: test records proofs audit
 
-new: ## make new SLUG=my_problem TITLE="..." [LEAN=1]
-	uv run conjecture-lab new $(SLUG) --title "$(TITLE)" $(if $(LEAN),--lean)
+new: ## make new SLUG=my_problem TITLE="..." SOURCE=arXiv:... STATEMENT="Conjecture 3.10" [LEAN=1]
+	uv run conjecture-lab new $(SLUG) --title "$(TITLE)" --source "$(SOURCE)" --statement "$(STATEMENT)" $(if $(LEAN),--lean)
 
 freeze: ## make freeze SLUG=my_problem: pin the challenge's SHA-256 in status.toml
 	uv run conjecture-lab freeze $(SLUG)

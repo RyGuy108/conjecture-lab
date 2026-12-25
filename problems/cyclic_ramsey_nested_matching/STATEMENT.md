@@ -104,7 +104,7 @@ k >= 1, l >= 3. Conjecture 4.36 (Bašić et al.): R_cyc(NM_2k, K_l) = kl for k >
 - **What is known (2026-12-24):** Table 28 (Kissat, no certificates); l = 3 for k <= 10 (Stephen); 4.32, by
   claimed proofs; 4.36 is false for large k (Theorem 4.1 of arXiv:2611.08375), and already at (k, l) = (18, 10)
   by an explicit word in ../cyclic_ramsey_nested_words.
-- **Verdict:** six cells with l >= 4 are kept as candidates: (k, l) = (5, 4), (4, 6), (3, 8), (6, 4), (5, 5), (7, 4).
+- **Verdict:** no earlier source was found for six cells with l >= 4, but the search has gaps (`novelty.toml`): (k, l) = (5, 4), (4, 6), (3, 8), (6, 4), (5, 5), (7, 4).
   Each is the exact value kl. The lower bound kl is elementary; the content is the upper bound, a finite SAT
   computation with a checked proof. The l = 3 cells and the two monotone-path cells are reproductions.
 
