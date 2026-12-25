@@ -21,6 +21,14 @@ The record has three lists.
   gives R_cyc(NM_2k, K_l) >= n + 1.
 - "entries": the bounds claimed for each (kind, k, l); each must be backed by the lists above.
 
+`lower_bounds.json` has the same form with an empty "unsat" list. It holds one colouring for each
+lower bound in claims.toml, so those bounds can be checked without any CNF.
+
+For each entry the script prints a line "CLAIM: R_cyc(NM_2k,K_l) >= N" (and "<= N" if the entry has
+an upper bound) at the end, after everything has been re-verified. A line with "<=" rests on more than
+this script: on the LRAT proof of the rebuilt CNF, which it does not read, and on the symmetry
+argument in RESULT.md where "sb" is "lex".
+
 Exit 0 only if everything re-verifies. Integer arithmetic only.
 """
 
@@ -380,6 +388,16 @@ def main(argv: list[str] | None = None) -> int:
         return fail("record needs lists colourings, unsat, entries")
     if not entries:
         return fail("no entries")
+    if not all(isinstance(row, dict) for row in [*cols, *unsats, *entries]):
+        return fail("each colouring, unsat record and entry must be an object")
+    # refuse at once an upper bound that no listed refutation could give; the checks that count
+    # follow, and the entries are compared again with what they have shown
+    for ent in entries:
+        key, hi = tuple(ent.get(x) for x in ("kind", "k", "l")), ent.get("at_most")
+        if hi is not None and not any(
+            tuple(u.get(x) for x in ("kind", "k", "l")) == key and u.get("n") == hi for u in unsats
+        ):
+            return fail(f"entry {key}: at_most {hi} not backed by an UNSAT record")
     lower: dict[tuple, int] = {}
     upper: dict[tuple, int] = {}
     for c in cols:
@@ -422,6 +440,11 @@ def main(argv: list[str] | None = None) -> int:
             return fail(f"entry {key}: at_most {hi} not backed by an UNSAT record")
         if hi is not None and hi < lo:
             return fail(f"entry {key}: at_most < at_least")
+    for ent in entries:
+        name = f"R_cyc(NM_{2 * ent['k']},{ent['kind']}_{ent['l']})"
+        print(f"CLAIM: {name} >= {ent['at_least']}")
+        if ent.get("at_most") is not None:
+            print(f"CLAIM: {name} <= {ent['at_most']}")
     print("verified")
     return 0
 

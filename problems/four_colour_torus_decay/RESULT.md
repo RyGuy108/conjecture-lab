@@ -105,7 +105,9 @@ whole ranges at q = 4 and q = 3 are marked `off-ci`. The value at w = 0 of the q
 - `crosscheck_potts.c` (this folder): exact integers with GMP 6.3.0, w replaced by a power of two larger than any coefficient, no prime moduli.
 - The scouting program that first produced the polynomials (tr.cpp and polys.py, not in the repository): evaluation at w = 0, 1, ..., degree
   + 2 modulo 31-bit primes, interpolation, Chinese remaindering with one spare prime.
-- @AGREE@
+- On 2026-12-24 `crosscheck_potts.c` was run for every polynomial of the five records: all 39 runs (one for each record and strip, all lengths) gave the recorded coefficients. The
+  scouting program's stored output holds all polynomials for q = 4 and 5 and the three largest strips for q = 3 (C_8, C_16 x P_7, C_16 x P_9); it equals the records there too. The smaller
+  strips for q = 3 are recomputed in full by `verify_potts.py`.
 - `search_potts.py` builds the records from `crosscheck_potts.c`, or compares them with it.
 
 **Commands and times** (Python 3.13.18, gcc 13.3.0, GMP 6.3.0, one core of an Intel Xeon at 2.6 GHz).
@@ -114,7 +116,7 @@ whole ranges at q = 4 and q = 3 are marked `off-ci`. The value at w = 0 of the q
 - `uv run python problems/four_colour_torus_decay/verify_potts.py problems/four_colour_torus_decay/potts_q4.json.gz`: 144 s; the same with `potts_q3.json.gz`: 167 s. `conjecture-lab check`
   runs these two once as well; for this problem it takes about 8 minutes in all.
 - `gcc -O3 -march=native -o /tmp/crosscheck_potts problems/four_colour_torus_decay/crosscheck_potts.c -lgmp`, then `/tmp/crosscheck_potts q sites
-  cyclic lengths`: @CT@
+  cyclic lengths`: under 11 s for each strip except these, on three cores at once: C_8 at q = 3 44 s, C_7 at q = 4 81 s, C_16 x P_7 at q = 4 350 s, C_8 at q = 4 1505 s, C_16 x P_9 at q = 3 3063 s
 - `uv run pytest problems/four_colour_torus_decay/test_potts.py`: 38 tests, 9 s. They compare the polynomials with the definition on small tori
   (double edges included), test the ring filling of Section 5.2 for all lists and for 8000 random boundary conditions, most of them improper, and check the
   reflection step with half weights in exact fractions at w = 1/4.
@@ -122,7 +124,7 @@ whole ranges at q = 4 and q = 3 are marked `off-ci`. The value at w = 0 of the q
   single edge instead of the double edge for C_2, each constant one step too small, a range that starts too low, a negative coefficient, a missing width.
 
 **Limit of the test at three points.** A changed large polynomial in `potts_q4.json.gz` or `potts_q3.json.gz` whose values at w = 0, 1 and 2 are right
-would pass in CI. `--full` closes this gap and takes hours in Python for q = 4 (estimated from single orbits: more than 3 hours for C_8 alone; not run).
+would pass in CI. The comparison modulo 2^61 - 1 recorded under Second reading and `crosscheck_potts.c` cover this off CI. `--full` closes this gap and takes hours in Python for q = 4 (estimated from single orbits: more than 3 hours for C_8 alone; not run).
 
 **Changes against the scouting notes.** The notes had the theorems with their own script. They were read line by line; no false step was found. Changed here:
 
@@ -148,9 +150,14 @@ This is no independent review. Result: no false step. Checked with most care: th
 instead of strong irreducibility, the tail for odd widths written out, Tasaki credited, the hexagonmath.org number, the reason why Dober's paper does not apply, and
 credit for the manuscript of Sussman and Alpoge.
 
+On 2026-12-24 another agent of the same model, which had not written it, read PROOF_POTTS.md and verify_potts.py with its own check code. Result: no false step. Its repairs are in: tori in Corollary E are now
+square tori of any side (Section 6), the two shorter ranges have their own paragraph after the proof of Theorem A, and the constant at the end of 5.4 covers both signs of V. Its checks: all
+39 polynomials of the five records against a separate C program (diagonal entries straight from the definition, no reduction beyond a colour shift) at two random w modulo 2^61 - 1, 78 of 78 runs equal; the
+seed inequalities for real w certified a second time, by tangents and chords in log w; spectra, the double edges at W = 2, the reflection bound with half weights and the boundary bound tested numerically.
+
 ## Review
 
-None yet. A reader should look first at PROOF_POTTS.md 5.3 (half weights) and Lemma 7(b), and at PROOF.md 5.3 (cells that share lines, and the two changes of reading
+No review by a person or another model yet; the readings by agents of the same model are recorded below. A reader should look first at PROOF_POTTS.md 5.3 (half weights) and Lemma 7(b), and at PROOF.md 5.3 (cells that share lines, and the two changes of reading
 direction), 5.4 (uniformity in the boundary condition), Lemma 8, and Case 2 of Theorem B.
 
 ## Dead ends

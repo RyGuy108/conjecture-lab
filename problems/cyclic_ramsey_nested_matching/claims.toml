@@ -1,0 +1,548 @@
+# What this problem establishes; format in README.md. NM_2k, K_l, MP_l and R_cyc are defined in
+# STATEMENT.md. Six cells of R_cyc(NM_2k,K_l) with l >= 4 are candidates: no earlier source for their
+# upper bounds was found (novelty.toml; the record of a cell stands under its exact claim). The l = 3
+# cells reproduce D. Stephen's Zenodo record. The two MP cells reproduce claimed public proofs of
+# Conjecture 4.32 of arXiv:2604.16188. The lower bounds are elementary (RESULT.md).
+# NOT claimed: the controls (3,3), (2,4) and MP (3,4), which are published; the cells with a lower
+# bound only; R_cyc(NM_8,K_7) = 28, whose proof is not stored (RESULT.md, off-CI evidence);
+# anything about larger cells, where R_cyc(NM_2k,K_l) = kl fails (../cyclic_ramsey_nested_words).
+
+[[claim]]
+id = "k_k5_l4_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 10, l = 4 }
+kind = "lower"
+value = "20"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = "/entries/0/at_least", l = "/entries/0/l" }
+novelty = "none"
+previous_best = ">= 20"
+previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24)"
+
+[[claim]]
+id = "k_k5_l4_upper"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 10, l = 4 }
+kind = "upper"
+value = "20"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/3/at_most", l = "/entries/3/l" }
+rests_on = "RESULT.md proves that the CNF (the direct encoding and the dihedral lex-leader clauses) is satisfiable if a good colouring of K_20 exists; verify.py rebuilds the CNF and matches its hash; cake_lpr, not verify.py, checks the stored LRAT proof (proofs/manifest.json)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says = 20"
+
+[[claim]]
+id = "k_k5_l4_exact"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 10, l = 4 }
+kind = "exact"
+value = "20"
+method = "lrat"
+check = "ci-scheduled"
+from = ["k_k5_l4_lower", "k_k5_l4_upper"]
+novelty = "candidate"
+previous_best = ">= 20"
+previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell"
+
+[[claim]]
+id = "k_k4_l6_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 8, l = 6 }
+kind = "lower"
+value = "24"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = "/entries/1/at_least", l = "/entries/1/l" }
+novelty = "none"
+previous_best = ">= 23"
+previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); the value 24 = kl follows from an elementary colouring (RESULT.md)"
+
+[[claim]]
+id = "k_k4_l6_upper"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 8, l = 6 }
+kind = "upper"
+value = "24"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/5/at_most", l = "/entries/5/l" }
+rests_on = "RESULT.md proves that the CNF (the direct encoding and the dihedral lex-leader clauses) is satisfiable if a good colouring of K_24 exists; verify.py rebuilds the CNF and matches its hash; cake_lpr, not verify.py, checks the stored LRAT proof (proofs/manifest.json)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says = 24"
+
+[[claim]]
+id = "k_k4_l6_exact"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 8, l = 6 }
+kind = "exact"
+value = "24"
+method = "lrat"
+check = "ci-scheduled"
+from = ["k_k4_l6_lower", "k_k4_l6_upper"]
+novelty = "candidate"
+previous_best = ">= 23"
+previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell"
+
+[[claim]]
+id = "k_k3_l8_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 6, l = 8 }
+kind = "lower"
+value = "24"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = "/entries/2/at_least", l = "/entries/2/l" }
+novelty = "none"
+previous_best = ">= 24"
+previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24)"
+
+[[claim]]
+id = "k_k3_l8_upper"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 6, l = 8 }
+kind = "upper"
+value = "24"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/6/at_most", l = "/entries/6/l" }
+rests_on = "RESULT.md proves that the CNF (the direct encoding and the dihedral lex-leader clauses) is satisfiable if a good colouring of K_24 exists; verify.py rebuilds the CNF and matches its hash; cake_lpr, not verify.py, checks the stored LRAT proof (proofs/manifest.json)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says = 24"
+
+[[claim]]
+id = "k_k3_l8_exact"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 6, l = 8 }
+kind = "exact"
+value = "24"
+method = "lrat"
+check = "ci-scheduled"
+from = ["k_k3_l8_lower", "k_k3_l8_upper"]
+novelty = "candidate"
+previous_best = ">= 24"
+previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell"
+
+[[claim]]
+id = "k_k6_l4_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 12, l = 4 }
+kind = "lower"
+value = "24"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = "/entries/3/at_least", l = "/entries/3/l" }
+novelty = "none"
+previous_best = ">= 23"
+previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); the value 24 = kl follows from an elementary colouring (RESULT.md)"
+
+[[claim]]
+id = "k_k6_l4_upper"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 12, l = 4 }
+kind = "upper"
+value = "24"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/10/at_most", l = "/entries/10/l" }
+rests_on = "RESULT.md proves that the CNF (the interval-DP encoding) is satisfiable if a good colouring of K_24 exists; verify.py rebuilds the CNF and matches its hash; cake_lpr, not verify.py, checks the stored LRAT proof (proofs/manifest.json)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says = 24"
+
+[[claim]]
+id = "k_k6_l4_exact"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 12, l = 4 }
+kind = "exact"
+value = "24"
+method = "lrat"
+check = "ci-scheduled"
+from = ["k_k6_l4_lower", "k_k6_l4_upper"]
+novelty = "candidate"
+previous_best = ">= 23"
+previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell"
+
+[[claim]]
+id = "k_k5_l5_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 10, l = 5 }
+kind = "lower"
+value = "25"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = "/entries/4/at_least", l = "/entries/4/l" }
+novelty = "none"
+previous_best = ">= 24"
+previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); the value 25 = kl follows from an elementary colouring (RESULT.md)"
+
+[[claim]]
+id = "k_k5_l5_upper"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 10, l = 5 }
+kind = "upper"
+value = "25"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/16/at_most", l = "/entries/16/l" }
+rests_on = "RESULT.md proves that the CNF (the interval-DP encoding and the dihedral lex-leader clauses) is satisfiable if a good colouring of K_25 exists; verify.py rebuilds the CNF and matches its hash; cake_lpr, not verify.py, checks the stored LRAT proof (proofs/manifest.json)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says = 25"
+
+[[claim]]
+id = "k_k5_l5_exact"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 10, l = 5 }
+kind = "exact"
+value = "25"
+method = "lrat"
+check = "ci-scheduled"
+from = ["k_k5_l5_lower", "k_k5_l5_upper"]
+novelty = "candidate"
+previous_best = ">= 24"
+previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell"
+
+[[claim]]
+id = "k_k7_l4_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 14, l = 4 }
+kind = "lower"
+value = "28"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = "/entries/5/at_least", l = "/entries/5/l" }
+novelty = "none"
+previous_best = ">= 25"
+previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); the value 28 = kl follows from an elementary colouring (RESULT.md)"
+
+[[claim]]
+id = "k_k7_l4_upper"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 14, l = 4 }
+kind = "upper"
+value = "28"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/18/at_most", l = "/entries/18/l" }
+rests_on = "RESULT.md proves that the CNF (the interval-DP encoding and the dihedral lex-leader clauses) is satisfiable if a good colouring of K_28 exists; verify.py rebuilds the CNF and matches its hash; cake_lpr, not verify.py, checks the stored LRAT proof (proofs/manifest.json)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no upper bound printed for this cell in arXiv:2604.16188, Table 28; Conjecture 4.36 there says = 28"
+
+[[claim]]
+id = "k_k7_l4_exact"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 14, l = 4 }
+kind = "exact"
+value = "28"
+method = "lrat"
+check = "ci-scheduled"
+from = ["k_k7_l4_lower", "k_k7_l4_upper"]
+novelty = "candidate"
+previous_best = ">= 25"
+previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24); no upper bound printed for this cell"
+
+[[claim]]
+id = "k_k7_l3_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 14, l = 3 }
+kind = "lower"
+value = "21"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = "/entries/6/at_least", l = "/entries/6/l" }
+novelty = "none"
+previous_best = ">= 21"
+previous_best_source = "D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): >= 3k for every k, in Lean 4"
+
+[[claim]]
+id = "k_k7_l3_upper"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 14, l = 3 }
+kind = "upper"
+value = "21"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/4/at_most", l = "/entries/4/l" }
+rests_on = "RESULT.md proves that the CNF (the direct encoding and the dihedral lex-leader clauses) is satisfiable if a good colouring of K_21 exists; verify.py rebuilds the CNF and matches its hash; cake_lpr, not verify.py, checks the stored LRAT proof (proofs/manifest.json)"
+novelty = "none"
+previous_best = "<= 21"
+previous_best_source = "D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): LRAT certificate and Lean 4 proof"
+
+[[claim]]
+id = "k_k7_l3_exact"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 14, l = 3 }
+kind = "exact"
+value = "21"
+method = "lrat"
+check = "ci-scheduled"
+from = ["k_k7_l3_lower", "k_k7_l3_upper"]
+novelty = "none"
+previous_best = "= 21"
+previous_best_source = "D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): LRAT certificate and Lean 4 proof"
+
+[[claim]]
+id = "k_k8_l3_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 16, l = 3 }
+kind = "lower"
+value = "24"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = "/entries/7/at_least", l = "/entries/7/l" }
+novelty = "none"
+previous_best = ">= 24"
+previous_best_source = "D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): >= 3k for every k, in Lean 4"
+
+[[claim]]
+id = "k_k8_l3_upper"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 16, l = 3 }
+kind = "upper"
+value = "24"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/9/at_most", l = "/entries/9/l" }
+rests_on = "RESULT.md proves that the CNF (the interval-DP encoding) is satisfiable if a good colouring of K_24 exists; verify.py rebuilds the CNF and matches its hash; cake_lpr, not verify.py, checks the stored LRAT proof (proofs/manifest.json)"
+novelty = "none"
+previous_best = "<= 24"
+previous_best_source = "D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): LRAT certificate and Lean 4 proof"
+
+[[claim]]
+id = "k_k8_l3_exact"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 16, l = 3 }
+kind = "exact"
+value = "24"
+method = "lrat"
+check = "ci-scheduled"
+from = ["k_k8_l3_lower", "k_k8_l3_upper"]
+novelty = "none"
+previous_best = "= 24"
+previous_best_source = "D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): LRAT certificate and Lean 4 proof"
+
+[[claim]]
+id = "k_k9_l3_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 18, l = 3 }
+kind = "lower"
+value = "27"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = "/entries/8/at_least", l = "/entries/8/l" }
+novelty = "none"
+previous_best = ">= 27"
+previous_best_source = "D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): >= 3k for every k, in Lean 4"
+
+[[claim]]
+id = "k_k9_l3_upper"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 18, l = 3 }
+kind = "upper"
+value = "27"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/15/at_most", l = "/entries/15/l" }
+rests_on = "RESULT.md proves that the CNF (the interval-DP encoding) is satisfiable if a good colouring of K_27 exists; verify.py rebuilds the CNF and matches its hash; cake_lpr, not verify.py, checks the stored LRAT proof (proofs/manifest.json)"
+novelty = "none"
+previous_best = "<= 27"
+previous_best_source = "D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): LRAT certificate and Lean 4 proof"
+
+[[claim]]
+id = "k_k9_l3_exact"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 18, l = 3 }
+kind = "exact"
+value = "27"
+method = "lrat"
+check = "ci-scheduled"
+from = ["k_k9_l3_lower", "k_k9_l3_upper"]
+novelty = "none"
+previous_best = "= 27"
+previous_best_source = "D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): LRAT certificate and Lean 4 proof"
+
+[[claim]]
+id = "k_k10_l3_lower"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 20, l = 3 }
+kind = "lower"
+value = "30"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = "/entries/9/at_least", l = "/entries/9/l" }
+novelty = "none"
+previous_best = ">= 30"
+previous_best_source = "D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): >= 3k for every k, in Lean 4"
+
+[[claim]]
+id = "k_k10_l3_upper"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 20, l = 3 }
+kind = "upper"
+value = "30"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/17/at_most", l = "/entries/17/l" }
+rests_on = "RESULT.md proves that the CNF (the interval-DP encoding and the dihedral lex-leader clauses) is satisfiable if a good colouring of K_30 exists; verify.py rebuilds the CNF and matches its hash; cake_lpr, not verify.py, checks the stored LRAT proof (proofs/manifest.json)"
+novelty = "none"
+previous_best = "<= 30"
+previous_best_source = "D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): SAT result with an LRAT certificate only"
+
+[[claim]]
+id = "k_k10_l3_exact"
+quantity = "R_cyc(NM_2k,K_l)"
+parameters = { 2k = 20, l = 3 }
+kind = "exact"
+value = "30"
+method = "lrat"
+check = "ci-scheduled"
+from = ["k_k10_l3_lower", "k_k10_l3_upper"]
+novelty = "none"
+previous_best = "= 30"
+previous_best_source = "D. Stephen, Zenodo doi:10.5281/zenodo.24954490 (record description read 2026-12-17 and 2026-12-24): SAT result with an LRAT certificate only"
+
+[[claim]]
+id = "mp_k6_l5_lower"
+quantity = "R_cyc(NM_2k,MP_l)"
+parameters = { 2k = 12, l = 5 }
+kind = "lower"
+value = "22"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = "/entries/10/at_least", l = "/entries/10/l" }
+novelty = "none"
+previous_best = ">= 22"
+previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 20 (opened 2026-12-13, again 2026-12-24); Proposition 3.9 of arXiv:2611.08375"
+
+[[claim]]
+id = "mp_k6_l5_upper"
+quantity = "R_cyc(NM_2k,MP_l)"
+parameters = { 2k = 12, l = 5 }
+kind = "upper"
+value = "22"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/7/at_most", l = "/entries/7/l" }
+rests_on = "RESULT.md proves that the CNF (the direct encoding and the dihedral lex-leader clauses) is satisfiable if a good colouring of K_22 exists; verify.py rebuilds the CNF and matches its hash; cake_lpr, not verify.py, checks the stored LRAT proof (proofs/manifest.json)"
+novelty = "none"
+previous_best = "<= 22"
+previous_best_source = "claimed public proofs of Conjecture 4.32, not checked here (READMEs read 2026-12-24): GitHub ProofFactory/cyclic-ramsey-conjecture-4-32 (29 Nov 2026), AlessandroTesi8/cyclic-ramsey-lean (22 Dec 2026); yukun-impa/papers (Dec 2026)"
+
+[[claim]]
+id = "mp_k6_l5_exact"
+quantity = "R_cyc(NM_2k,MP_l)"
+parameters = { 2k = 12, l = 5 }
+kind = "exact"
+value = "22"
+method = "lrat"
+check = "ci-scheduled"
+from = ["mp_k6_l5_lower", "mp_k6_l5_upper"]
+novelty = "none"
+previous_best = "= 22"
+previous_best_source = "claimed public proofs of Conjecture 4.32, not checked here (READMEs read 2026-12-24): GitHub ProofFactory/cyclic-ramsey-conjecture-4-32 (29 Nov 2026), AlessandroTesi8/cyclic-ramsey-lean (22 Dec 2026); yukun-impa/papers (Dec 2026)"
+
+[[claim]]
+id = "mp_k8_l4_lower"
+quantity = "R_cyc(NM_2k,MP_l)"
+parameters = { 2k = 16, l = 4 }
+kind = "lower"
+value = "23"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "lower_bounds.json"
+bind = { value = "/entries/11/at_least", l = "/entries/11/l" }
+novelty = "none"
+previous_best = ">= 23"
+previous_best_source = "Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 20 (opened 2026-12-13, again 2026-12-24); Proposition 3.9 of arXiv:2611.08375"
+
+[[claim]]
+id = "mp_k8_l4_upper"
+quantity = "R_cyc(NM_2k,MP_l)"
+parameters = { 2k = 16, l = 4 }
+kind = "upper"
+value = "23"
+method = "lrat"
+check = "ci-scheduled"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/entries/8/at_most", l = "/entries/8/l" }
+rests_on = "RESULT.md proves that the CNF (the direct encoding and the dihedral lex-leader clauses) is satisfiable if a good colouring of K_23 exists; verify.py rebuilds the CNF and matches its hash; cake_lpr, not verify.py, checks the stored LRAT proof (proofs/manifest.json)"
+novelty = "none"
+previous_best = "<= 23"
+previous_best_source = "claimed public proofs of Conjecture 4.32, not checked here (READMEs read 2026-12-24): GitHub ProofFactory/cyclic-ramsey-conjecture-4-32 (29 Nov 2026), AlessandroTesi8/cyclic-ramsey-lean (22 Dec 2026)"
+
+[[claim]]
+id = "mp_k8_l4_exact"
+quantity = "R_cyc(NM_2k,MP_l)"
+parameters = { 2k = 16, l = 4 }
+kind = "exact"
+value = "23"
+method = "lrat"
+check = "ci-scheduled"
+from = ["mp_k8_l4_lower", "mp_k8_l4_upper"]
+novelty = "none"
+previous_best = "= 23"
+previous_best_source = "claimed public proofs of Conjecture 4.32, not checked here (READMEs read 2026-12-24): GitHub ProofFactory/cyclic-ramsey-conjecture-4-32 (29 Nov 2026), AlessandroTesi8/cyclic-ramsey-lean (22 Dec 2026)"
+
+[[claim]]
+id = "kl_lower_all"
+statement = "R_cyc(NM_{2k},K_l) >= kl for every k >= 1 and l >= 2"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "the proof in RESULT.md, \"A general lower bound\"; verify.py checks its colourings for k <= 10 and 2 <= l <= 10 only"
+novelty = "none"
+previous_best = ""
+previous_best_source = "elementary. Odd k: the colouring of arXiv:2611.08375, Proposition 3.2, on kl - 1 points. l = 3: D. Stephen, Zenodo doi:10.5281/zenodo.24954490, in Lean 4. (l - o(1))k for infinitely many k: Muellner and Ryzhikov, arXiv:1901.07502, Theorem 13. Sources read 2026-12-24"

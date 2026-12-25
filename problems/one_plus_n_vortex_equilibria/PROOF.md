@@ -1,7 +1,7 @@
 # The (1+N)-vortex problem with identical weak vortices: written proof
 
-Status: written 2026-12-24 for this folder from research notes that one other reader had checked. Unreviewed in this
-form. `verify.py` checks a finite range of N by a partly different route (section 10); the statements for
+Status: written 2026-12-24 for this folder. Read once in this form by a second agent of the same model (no wrong step found); no person
+and no other model has read it. `verify.py` checks a finite range of N by a partly different route (section 10); the statements for
 every N rest on this text.
 
 Results used from outside, all standard: Perron's theorem for irreducible nonnegative matrices; the oscillation theorem for
@@ -41,6 +41,11 @@ s = (-1)^N, and a_2 is the only a > 0 at which a^2 is the largest eigenvalue of 
 sector. If S is rotated to the positive real axis, the points of A and of B are the zeros of the polynomial sum p_k z^k
 of the corresponding eigenvector. Each class is its own mirror image.
 
+The case N = 3 is known: Barry, Hall and Wayne state it in their section 4.2 ("by straightforward computations"), and Barry and
+Hoyer-Leitzel (arXiv:1508.07520) find the same critical points; their labelled count 14 = 2 + 6 + 6 is these three classes. For
+N >= 4 Barry, Hall and Wayne report the three classes from numerical searches for N <= 100. N = 3 is kept here because the proof
+needs no change for it.
+
 **Theorem 1'.** Let N >= 3, let kappa > (N-1)/N be a real number, and
 
     V_kappa = - sum_{i<j} log|z_i - z_j| - (kappa/2) |S|^2.
@@ -66,7 +71,7 @@ and m = 1 are the two critical points of Proposition 3, and the number of negati
 **Corollary 2 (small circulations).** Let N >= 3 and let d be the smallest mutual distance that occurs in the three
 configurations of Theorem 1. For every m with 0 < m < d there is eps_0 = eps_0(N, m) > 0 such that for every real eps with 0 < |eps| < eps_0 the
 planar problem of N+1 point vortices with circulations 1, eps, ..., eps has exactly three
-relative equilibria, up to rotation, translation and relabelling of the N weak vortices, that, when scaled to angular
+relative equilibria, up to rotation, translation, scaling and relabelling of the N weak vortices, that, when scaled to angular
 velocity 1 or -1, have all mutual distances of weak vortices >= m. All three have angular velocity +1 in that scaling. As eps -> 0
 the strong vortex tends to the centre of vorticity and the weak ones tend to the three classes of Theorem 1.
 For 0 < eps < eps_0 (eps_0 decreased if necessary) the one near A is linearly stable and the other two are not. For -eps_0 < eps < 0 and N >= 4
@@ -410,7 +415,8 @@ Together: the kernel of Hess V_kappa is span(1), and its index is that of K: 0 f
 
 **The equations.** Identify the plane with C. The equations of motion are qdot_j = i sum_{l != j} Gamma_l/conj(q_j - q_l), with Gamma_0 = 1 and Gamma_j = eps for j >= 1 (this is equation (4) of Barry, Hall and Wayne).
 A relative equilibrium is a solution that moves rigidly: it rotates with an angular velocity omega != 0 about a point, or translates with a constant velocity v, or rests. Let |eps| < 1/(2N), so that the total circulation 1 + N eps is positive.
-sum_j Gamma_j qdot_j = 0 always. So a translating one has (1 + N eps) v = 0: it rests. A rotating one rotates about the centre of vorticity, which we put at 0. In the last two cases
+sum_j Gamma_j qdot_j = 0 always. So a translating one has (1 + N eps) v = 0: it rests. A rotating one rotates about the centre of vorticity. Put the centre of vorticity at 0. A rotating
+configuration, and one at rest (omega = 0), then satisfy
 
     omega q_j = sum_{l != j} Gamma_l/conj(q_j - q_l)     (j = 0..N, omega real).            (9.1)
 

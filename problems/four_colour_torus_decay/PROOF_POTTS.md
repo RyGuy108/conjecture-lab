@@ -17,7 +17,8 @@ Gibbs measures, for q = 4 and w >= 0.262, q = 5 and w >= 0.127, q = 3 and w >= 0
 This file extends PROOF.md, which treats proper 4-colourings (w = 0, q = 4). It can be read alone. Status:
 written 2026-12-24. `verify_potts.py` checks the numbers in Lemma 5 and every numerical inequality in Section
 2; RESULT.md says which coefficients of which polynomials it recomputes. Sections 3 to 6 rest on the text
-alone. No person has read it.
+alone. Read once by a second agent of the same model on 2026-12-24 (RESULT.md); no person and no other model has
+read it.
 
 ## 0. Model and results
 
@@ -80,7 +81,7 @@ equal pairs per site (the only equilibrium state). For w = 0, log(w) e(nu) means
 infinity otherwise, so mu_0 is the only measure of maximal entropy on the proper colourings.
 
 **Corollary E.** Let F(beta) be the free energy per site, the limit of l^(-2) log(partition function) for
-boxes, which is the same for all boundary conditions and for tori (Section 5). On the interval of all beta >=
+boxes, which is the same for all boundary conditions and for square tori (Sections 5 and 6). On the interval of all beta >=
 0 with exp(-beta) in U, F is continuously differentiable, F'(beta) = -2 mu_w(s_0 = s_(1,0)), and F' is
 Lipschitz with one finite constant. For q = 4 and 5 this interval is [0, infinity).
 
@@ -243,6 +244,12 @@ q_N^2 <= (0.51/4.41) y^(2^(j+1)). The script checks p_K <= y. QED
    (1-q_N)(1-2q_N)(1-p_N)^4, u <= 3q_N + 4p_N <= 1.91 z and u/(1-u) <= 2z. This is <= rho^N because 2y^2 <=
    rho^(2K) and y <= rho^K. The script checks the three inequalities between y and powers of rho_e and rho.
    The two bounds of u/(1-u) hold because z <= y^2 < 10^-5. QED
+
+**Two shorter ranges.** The same argument starts from N_0 = 6, through N_5/N_3 on C_12, for q = 4, U = [3/32, 1],
+with q_6 <= 0.17, p_6 <= 0.098, rho_e = 0.91, rho = 0.94, and for q = 3, U = [19/64, 1], with q_6 <= 0.185,
+p_6 <= 0.108, rho_e = 0.94, rho = 0.96; in both K = 96. Lemmas 5 to 8 and the proof of Theorem A hold word for
+word. The script recomputes all coefficients of these two records (claims potts_q4_upper_* and
+potts_q3_upper_*). Theorems B to E use only the three cases of Section 0.
 
 In every case the N that was used, call it N'(W), is N_0 for W < N_0 and can be taken as the largest N_0 2^j
 <= W otherwise. So N'(W) <= max(N_0, W), and S_W(N'(W)) <= 1.
@@ -455,7 +462,8 @@ the Gibbs measure P_xi in the box (at w = 0 it exists for every xi, as Z_xi(l) >
 By Theorem C(a), |mu_N(V) - mu_w(V)| <= C(r) exp(-aN/2) for all w in U. Choose N so large that mu_N(V) -
 mu_w(V) + 8r/N <= eps/2 and delta_N <= eps^2/16 for all w in U, and t = eps/(2N^2). The bracket is at most
 (1/16 - 1/4 + 1/8) eps^2/N^2 = -eps^2/(16N^2). N, C and kappa do not depend on w, xi or l. So the probability
-is at most exp(-eps^2 l^2/(32N^2)) for l >= l_0. Apply this to V and -V. QED
+is at most exp(-eps^2 l^2/(32N^2)) for l >= l_0. Apply this to V and -V; the sum
+of the two bounds is at most exp(-c l^2) with c = eps^2/(64N^2) for l >= l_0, after l_0 is enlarged. QED
 
 **5.5 Proof of (b).** Let nu be a translation-invariant Gibbs measure. nu(|A_l V - mu_w(V)| > eps) is the
 nu-average of the same probability under P_xi, so it tends to 0, and nu(A_l V) -> mu_w(V). By translation
@@ -493,8 +501,11 @@ with the terms log(w) e left out; for all other nu the value is minus infinity. 
 
 ## 6. Corollary E
 
-(5.3) and (5.6) with t = 0 show that l^(-2) log Z_xi(l) and l^(-2) log c_l tend to F(w), uniformly in xi. By
-(5.1) and (5.2) so does N^(-2) log Z(N,N;w) for N = N_0 2^j. Let beta >= 0 with w = exp(-beta) in U, and
+(5.3) and (5.6) with t = 0 show that l^(-2) log Z_xi(l) and l^(-2) log c_l tend to F(w), uniformly in xi. For
+the l x l torus, Z(l,l;w) <= c_l as in 5.2. For l >= 6 colour row 0 and column 0 of the torus without equal
+pairs; this is possible because they are two cycles with one common site and q >= 3. The other sites form an
+(l-1) x (l-1) box all of whose outer neighbours are coloured, so by (5.3) Z(l,l;w) >= exp(F (l-1)^2 - kappa
+(l-1)). Hence l^(-2) log Z(l,l;w) tends to F(w) for all l -> infinity, uniformly in w. Let beta >= 0 with w = exp(-beta) in U, and
 phi_N(beta) = N^(-2) log Z(N,N;exp(-beta)). With M the number of equal pairs on the torus, phi_N' =
 -E_{N,N}[M]/N^2 = -2 P_{N,N}(s_0 = s_(1,0)), which by Theorem C(a) tends to -2 mu_w(s_0 = s_(1,0)) uniformly
 in beta. So F is continuously differentiable with this derivative. Further phi_N'' = Var(M)/N^2 is N^(-2)

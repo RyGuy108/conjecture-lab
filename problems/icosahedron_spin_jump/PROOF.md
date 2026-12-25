@@ -1,7 +1,10 @@
 # Proof: the magnetization jump of the classical Heisenberg icosahedron
 
-Written 2026-12-24. Not yet read by a second person or a second model. What a script checks and what only this
-text shows is said at each step.
+Written 2026-12-24. Read once by a second agent of the same model (2026-12-24, no error found); not yet
+read by a person or another model. What a script checks and what only this text shows is said at each step. Part 1 proves that the magnetization jumps at one field h*. Part 2 finds all ground
+states above h*, and with them the exact upper end of the jump as a function of h*.
+
+# Part 1: the jump
 
 ## Setting
 
@@ -77,7 +80,7 @@ Together with Lemma 1 this gives F <= E(h0) <= H_h0(B). The script checks in Fra
     (6)  (H_h0(B) - F) / (M(B) - a) < 293808/100000 - h0.
 
 In decimals, (4) reads -20.068079947032 > -20.0680802794..., with margin 3.3 * 10^-7. The left sides of (5) and (6) are
-7.0740 * 10^-6 and 7.0630 * 10^-6; the right sides are 9 * 10^-6 and 11 * 10^-6.
+7.0739 * 10^-6 and 7.0630 * 10^-6; the right sides are 9 * 10^-6 and 11 * 10^-6.
 
 ## Lemma 3 (one certificate excludes a window at all fields)
 
@@ -152,21 +155,196 @@ With their saturation field B_sat = 2(5 + sqrt 5), that is h_sat = 5 + sqrt 5 = 
 0.40602 < B_c/B_sat < 0.40604. Their numerical values are B_c = 5.87614 = 0.40603 B_sat, M_1 = 4.71461 below and
 M_2 = 5.10784 above the jump, a jump of 0.39323. All of them agree with the theorem.
 
-*The saturation field.* Let e be the unit vector along the field, s_i = e + w_i, so |w_i|^2 = -2 w_i.e. Summing over edges and
-using that every vertex has 5 neighbours,
+That 5 + sqrt 5 is the saturation field is Theorem 10 (b) below.
 
-    H_h(s) = 30 - 12 h + (1/2) sum over the 3 components of w^T (K + (h - 5) I) w,
+# Part 2: the ground states above h*
 
-with K the adjacency matrix, whose eigenvalues are 5, sqrt 5, -1, -sqrt 5 with multiplicities 1, 3, 5, 3. So for
-h > 5 + sqrt 5 the state with all spins along e is the only ground state, and at h = 5 + sqrt 5 it is still one. For
-1 <= h < 5 + sqrt 5 it is not: the state with two antipodal spins along e and the other ten at the angle t to e with
-cos t = (h-1)/(4 + sqrt 5), its azimuths spaced as in the paper, has energy lower by 5 (h - 5 - sqrt 5)^2/(4 + sqrt 5).
-This paragraph is used only to state the ratio. The energy of that state was compared numerically with the formula, not
-proved here; the value of B_sat is the paper's.
+## Setting and result
+
+Write r = sqrt 5 > 0 and H_0 for H_h at h = 0, the exchange energy. For real M and h put
+
+    e(M) = -5 r + (M - 2) + (4 + r)(M - 2)^2 / 20,
+    mu(h) = 2 + 10 (h - 1)/(4 + r),
+    E_u(h) = -5 r - 2 h - 5 (h - 1)^2/(4 + r),
+    h_sat = 5 + r.
+
+For a state s let f(s) = H_0(s) - e(M(s)).
+
+*Decagon states.* Let p, p' be two antipodal vertices (at distance 3 in the graph). By Lemma 8 below the other ten vertices
+have a cyclic order v_0, ..., v_9 in which two of them are neighbours exactly if they are one or two steps apart. Let
+-1 < t < 1. A decagon state with parameter t has s_p = s_p' = (0, 0, 1) and, at v_k, the spin with z component t and
+azimuth phi_0 + 108 k degrees for all k, or phi_0 - 108 k degrees for all k, for some phi_0. It has M = 2 + 10 t. This
+is the high-field family of Schroeder, Schmidt, Schnack and Luban; arXiv:1410.3444, section II, gives its polar angle arccos((h-1)/(4 + sqrt 5)).
+The *all-up state* has all spins equal to (0, 0, 1), so M = 12.
+
+**Theorem 10.** Let h* be the field of the theorem of part 1.
+(a) For h* < h < h_sat the ground states at h are exactly the decagon states with t = (h - 1)/(4 + r). They have M = mu(h),
+and E(h) = E_u(h).
+(b) For h >= h_sat the all-up state is the only ground state, and E(h) = 30 - 12 h.
+(c) At h* the ground states with M > b are exactly the decagon states with M = mu(h*). All other ground states at h* have
+M < a. Also E(h*) = E_u(h*).
+
+**Corollary 11.** (a) On (h*, infinity) the magnetization of the ground states is one continuous function of h, equal to
+min(mu(h), 12), and E is differentiable there. So there is no jump above h*, neither below nor at nor above the saturation field.
+(b) The infimum of M over the ground states at all fields above h* is mu(h*), and
+5.10782 < mu(h*) < 5.10786.
+(c) The jump at h*, that is this infimum minus the supremum of M over the ground states at all fields below h*, is more than
+0.3850.
+
+## Proposition 6 (a lower bound for the exchange energy)
+
+*Every state with M >= 5 has f >= 0, that is H_0 >= e(M).*
+
+Proof. *The certificate.* On each site use z_i, u_i = x_i + i y_i and its conjugate. A monomial is a product over sites
+of z_i^k u_i^q or z_i^k conj(u_i)^q; its charge is the number of u factors minus the number of conjugate factors.
+The record branch.json.gz holds a list of blocks. A block B consists of linear combinations w_1, ..., w_n of monomials of
+one charge with coefficients in Z[r], and a symmetric n x n matrix Z with entries in Q(r). Each block carries the factor 1 or the factor M - 5.
+Put
+
+    P_B(s) = sum over i, j of Z[i,j] conj(w_i(s)) w_j(s),
+    p(s) = sum of P_B(s) over the blocks with factor 1  +  (M(s) - 5) * sum of P_B(s) over the blocks with factor M - 5.
+
+For an automorphism g of the graph let gs be the state with (gs)_i = s_g(i). The scripts check two facts.
+
+- *Positivity.* Every matrix Z is positive definite. Here r stands for the positive root: a number a + b r is counted as
+  positive when it is a positive real number for r = 2.236..., which is decided by comparing a^2 with 5 b^2.
+- *Identity.* (1/120) * (sum over the 120 automorphisms g of p(gs)) = f(s) for every state s.
+
+*From the two facts to the inequality.* The coefficients of w_i are real numbers, but w_i(s) may be complex. For the
+complex vector w(s) = A + i B with A, B real, P_B(s) = A^T Z A + B^T Z B >= 0, because Z is real, symmetric and positive definite. The polynomial p is not
+invariant under the automorphisms, and p = f does not hold. But let s be any state with M(s) >= 5. For each g the state gs has
+the same twelve spins in another order, so M(gs) = M(s) >= 5. Hence p(gs) >= 0 for each of the 120 states gs, by the first fact
+applied at gs. Their average is f(s) by the second fact, so f(s) >= 0. No property of s other than M(s) >= 5 was used. QED
+
+The factor M - 5 is the only place where M >= 5 enters. For smaller M the inequality fails somewhere: a floating-point
+minimization finds f = -0.006 at M = 4.9 (search only, not part of the proof), so the restriction cannot simply be dropped.
+
+*How the identity is checked.* On one sphere the functions z^k u^q and z^k conj(u)^q form a basis of the polynomials modulo
+x^2 + y^2 + z^2 = 1, and the products over sites form a basis for twelve spheres. The group of 240 operations generated by the automorphisms and complex
+conjugation permutes this basis. The average of p and the polynomial f are both invariant: conjugation maps p to itself because
+the matrices are symmetric. An invariant polynomial has equal coefficients on each class of basis elements, so two invariant
+polynomials are equal if the sums of their coefficients over each class are equal; and the average of p has the same class
+sums as p. `verify_branch.py` compares these sums for all 1467 classes that occur, in integers. It checks positivity by
+Sylvester's criterion: all leading principal minors, computed without division errors in Z[r], are positive.
+`check_branch.cpp` uses no classes. It expands p in x, y, z with z^2 = 1 - x^2 - y^2, adds up the 120 images, and
+compares each of the 373578 coefficients with 120 f. It computes modulo seven primes near 2^61; the coefficients a, b of a + b r are integers after
+multiplication by the denominator, a bound computed from the record shows that they are smaller than 2^323, and the
+product of the primes exceeds 2^426, so equality modulo the primes is equality. For positivity it finds an integer invertible
+X with X Z X^T strictly diagonally dominant with positive diagonal, rounding errors included.
+
+## Lemma 7 (relations at equality)
+
+*Let s be a state with f(s) = 0 and M(s) > 5. Then z_v = z_v' for antipodal vertices v, v'. Call an antipodal pair an axis, let
+z_a be the common value on the axis a, y_a = 1 - z_a, and Y the sum of the six y_a. Then*
+
+    (R1)  (z_a - z_b)(z_c - z_d) = 0             for any four different axes a, b, c, d,
+    (R2)  5 (y_a^2 - y_b^2) = (y_a - y_b) Y      for any two axes a, b,
+    (R3)  5 (sum over the axes of y_a^2) = Y^2.
+
+Proof. The numbers p(gs) are nonnegative and their average is f(s) = 0, so p(gs) = 0 for each automorphism g. All terms of
+p(gs) are nonnegative and M(gs) - 5 = M(s) - 5 > 0, so P_B(gs) = 0 for each block B with factor M - 5. As its matrix is positive definite,
+each form w_i of B vanishes at gs. So all images under automorphisms of all forms in the blocks with factor M - 5 vanish
+at s. The record writes five polynomials as explicit linear combinations, over Q(r), of such images of forms of charge 0. In them all terms
+with x or y cancel. The scripts multiply the combinations out. The first polynomial is z_v - z_v' for one antipodal pair, and its images give all
+pairs. Once z_v = z_v' is known, the other four can be read as polynomials in the six z_a, and their images under the automorphisms give
+all 45 relations (R1), all 15 relations (R2), and (R3). (`check_branch.cpp` allows linear combinations of the images.) QED
+
+## Lemma 8 (the ten vertices around an axis)
+
+*Let p, p' be antipodal and R the set of the other ten vertices.*
+(a) *p and p' are not neighbours, and each has exactly 5 neighbours in R. The graph on R has 20 edges.*
+(b) *R has a cyclic order v_0, ..., v_9 in which two vertices are neighbours exactly if they are one or two steps apart. It is unique
+up to rotation and reversal. The orders for all six axes are images of one another under the automorphisms.*
+(c) *For any real azimuths phi_v, v in R, the sum of cos(phi_v - phi_w) over the 20 edges vw in R is at least -5 r. Equality holds
+exactly if phi_{v_k} = phi_0 + 108 k degrees for all k, or phi_{v_k} = phi_0 - 108 k degrees for all k, for some phi_0.*
+
+Proof. (a) and (b) are finite checks: `verify_branch.py` lists all orders, finds 120 in all, and finds that they form one orbit. For one axis,
+rotation and reversal give 20 orders. The six axes are images of one another, since the automorphisms act transitively on the 120
+orders, so each axis has 120/6 = 20 orders, which are therefore the rotations and reversals of one. There are 30 - 10 = 20 edges in R.
+
+(c) Let B be the adjacency matrix of the graph on R in this order. It is the circulant matrix with ones at steps 1, 2, 8, 9, so the
+vectors (w^{jk})_k with w = exp(2 pi i/10), j = 0, ..., 9, are eigenvectors with the eigenvalues 2 cos(36 j) + 2 cos(72 j) (degrees). For
+j = 0, ..., 5 these are 4, r, -1, -r, -1, 0, and j and 10 - j give the same value. So the smallest eigenvalue is -r, and its
+eigenspace is spanned by the vectors for j = 3 and j = 7. Let c_k = cos phi_{v_k}, d_k = sin phi_{v_k}. The sum over the edges is
+
+    (c^T B c + d^T B d)/2 >= -r (|c|^2 + |d|^2)/2 = -r * 10/2 = -5 r.
+
+Equality holds exactly if c and d lie in the eigenspace, that is, if psi_k = c_k + i d_k has the form
+psi_k = alpha w^{3k} + beta w^{-3k} with complex alpha, beta. Now |psi_k| = 1 for all k means
+
+    |alpha|^2 + |beta|^2 + 2 Re(alpha conj(beta) w^{6k}) = 1   for k = 0, ..., 9.
+
+The numbers w^{6k} run through the fifth roots of unity, twice, and add up to 0. So |alpha|^2 + |beta|^2 = 1, and
+Re(alpha conj(beta) zeta) = 0 for each fifth root of unity zeta. Two of these are not real multiples of each other, so alpha conj(beta) = 0. Hence one of alpha, beta is
+0 and the other has modulus 1, and w^3 is the rotation by 108 degrees. Conversely both choices give equality. QED
+
+## Proposition 9 (equality)
+
+*Let s be a state with M(s) > 5. Then f(s) = 0 exactly if s is a decagon state or the all-up state.*
+
+Proof. *(Energy.)* Let s be a state with s_p = s_p' = (0, 0, 1) and z component t on the ten vertices of R. Then M = 2 + 10 t. The ten
+edges from p, p' to R contribute 10 t, and an edge vw in R contributes t^2 + (1 - t^2) cos(phi_v - phi_w). With C the sum of the
+20 cosines,
+
+    H_0(s) = 10 t + 20 t^2 + (1 - t^2) C,     e(2 + 10 t) = -5 r + 10 t + 5 (4 + r) t^2 = 10 t + 20 t^2 - 5 r (1 - t^2),
+    (*)  f(s) = (1 - t^2)(C + 5 r).
+
+For a decagon state C = -5 r by Lemma 8, and for the all-up state t = 1, so f = 0 in both cases.
+
+*(Converse.)* Let f(s) = 0 and M(s) > 5, and use Lemma 7. First, at least five of the six numbers z_a are equal. If all are equal
+this is clear. Otherwise z_a is not z_b for some axes a, b. By (R1) any two of the other four values are equal; call their common value
+t. One of z_a, z_b is not t, say z_a (else exchange the names). For two different axes c, d among the other four, (R1) for the
+pairs a, c and b, d gives (z_a - t)(z_b - t) = 0, so z_b = t. So five values are t.
+
+Let a be the remaining axis, y = y_a, and let y' = 1 - t be the value on the other five, so Y = y + 5 y'. For an axis b other than a, (R2) reads
+5 (y - y')(y + y') = (y - y')(y + 5 y'), that is 4 y (y - y') = 0. If y = y' then all six are equal and (R3) reads
+30 y^2 = 36 y^2, so y = 0 and all z_v = 1: the all-up state. If y = 0, both spins of the axis a are (0, 0, 1), and the other ten have
+z component t. Then (*) applies and gives t^2 = 1 or C = -5 r. As M = 2 + 10 t > 5, t^2 = 1 means t = 1, the all-up state. If t^2 < 1 and C = -5 r, then s is a decagon
+state by the equality case of Lemma 8. QED
+
+## Proof of Theorem 10
+
+For all real h and M, with e, mu, E_u as above (both sides are polynomials in h and M; the script compares them exactly),
+
+    (7)  e(M) - h M = E_u(h) + (4 + r)(M - mu(h))^2 / 20.
+
+So for each state s and each h, H_h(s) = f(s) + E_u(h) + (4 + r)(M(s) - mu(h))^2 / 20, and Proposition 6 gives
+
+    (8)  H_h(s) >= E_u(h) whenever M(s) >= 5, with equality exactly if f(s) = 0 and M(s) = mu(h).
+
+mu is strictly increasing, mu(h_sat) = 2 + 10 = 12, and mu(2.93806) > 5.10782 (exact check in Q(r)). By part 1, 2.93806 < h* < 2.93808 < h_sat.
+
+(a) Let h* < h < h_sat. Then 5.10782 < mu(h) < 12, so t = (mu(h) - 2)/10 = (h - 1)/(4 + r) lies between 0.31 and 1. A decagon state with this t
+exists, has M = mu(h) > 5 and f = 0, hence energy E_u(h) by (7). So E(h) <= E_u(h). Now let s be any ground state at h. By part 1 (b),
+M(s) > b > 5. So (8) applies: E(h) = H_h(s) >= E_u(h). Hence E(h) = E_u(h) and there is equality in (8): f(s) = 0 and M(s) = mu(h). By Proposition 9 s is a decagon
+state or the all-up state, and the latter has M = 12, not mu(h). A decagon state with M = mu(h) has t = (mu(h) - 2)/10. Conversely all these states have energy E_u(h) = E(h).
+
+(b) Let h >= h_sat, so h > h* and mu(h) >= 12. Let s be a ground state at h. By part 1 (b), M(s) > 5, and M(s) <= 12 since each z_i <= 1.
+By Proposition 6 and (7), H_h(s) >= e(M(s)) - h M(s), and the right side is strictly decreasing in M for M <= mu(h), so it is
+at least e(12) - 12 h = 30 - 12 h. This is the energy of the all-up state. So E(h) = 30 - 12 h, and equality forces M(s) = 12, that is all
+z_i = 1.
+
+(c) By part 1 (c) there is a ground state s_+ at h* with M(s_+) > b > 5. By (8), E(h*) = H_{h*}(s_+) >= E_u(h*). As in (a), the decagon states with M = mu(h*) exist
+and have energy E_u(h*). So E(h*) = E_u(h*), and as in (a) the ground states at h* with M > b are exactly these. By part 1 (a) every
+other ground state at h* has M < a. QED
+
+## Proof of Corollary 11
+
+(a) The values of M are those of Theorem 10, and mu(h_sat) = 12. On (h*, h_sat] E is E_u, whose derivative is
+-2 - 10 (h - 1)/(4 + r) = -mu(h), and on [h_sat, infinity) it is 30 - 12 h with derivative -12 = -mu(h_sat).
+(b) By (a) the infimum is the limit of mu(h) as h decreases to h*, which is mu(h*). As mu is increasing,
+mu(2.93806) < mu(h*) < mu(2.93808), and the script checks 5.10782 < mu(2.93806) and mu(2.93808) < 5.10786.
+(c) By the proof of part 1 (c) there is a ground state s_- at h* with M(s_-) < a, and every ground state at a field below h* has M at most M(s_-). So
+the supremum is below a = 4.7228, and mu(2.93806) - 4.7228 > 0.3850. QED
+
+*Remarks.* 1. By Propositions 6 and 9, for each M with 5 <= M <= 12 the minimum of H_0 over the states with this magnetization is e(M); a decagon state attains it for M < 12.
+2. The number h* is not found exactly here. Its exact value would follow from the energy of the ground states below h*, because E(h*) = E_u(h*).
+3. The reflection z -> -z maps ground states at h to ground states at -h and changes the sign of M. So Theorem 10 also describes all ground states at h < -h*.
+4. In the units of the 2005 paper mu(h) = 2 + 10 (B/2 - 1)/(4 + r). Its numerical value M_2 = 5.10784 agrees with (b).
 
 ## Not shown
 
-- That h* is the only field at which the magnetization jumps. Jumps below a or above b are not excluded.
-- That the ground states are the "4-theta" and "decagon" families of the paper.
-- The exact value of h*, or the exact end points of the jump.
+- That h* is the only field h > 0 at which the magnetization jumps. Further jumps at fields between 0 and h* are not excluded.
+- What the ground states at fields below h* are (the "4-theta" family of the paper), and the exact lower end of the jump.
+- The exact value of h*. The upper end is exact only as a function of h*.
 - Anything about positive temperature, hysteresis, or quantum spins.

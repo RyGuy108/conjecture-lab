@@ -21,7 +21,7 @@ eigenvalues of the Hessian. Coinciding points (collisions) are excluded, as in t
 **Statement 2 (Theorem 1').** The same for V_kappa = - sum_{i<j} log|z_i - z_j| - (kappa/2)|S|^2 with any real kappa > (N-1)/N. V differs from V_1 by the constant N/2.
 
 **Statement 3 (Corollary 2).** For N >= 3 let d be the smallest mutual distance in the three classes of Statement 1 and 0 < m < d. For all sufficiently small eps != 0, depending on N and m, the
-planar (N+1)-vortex problem with circulations 1, eps, ..., eps has exactly three relative equilibria, up to rotation, translation and
+planar (N+1)-vortex problem with circulations 1, eps, ..., eps has exactly three relative equilibria, up to rotation, translation, scaling and
 relabelling of the weak vortices, whose weak vortices are at mutual distances >= m in the scaling with angular velocity 1 or -1.
 
 **Statement 4 (Proposition 3).** For every N >= 3 and a > 0, - sum_{i<j} log|z_i - z_j| - a sum_j cos theta_j has exactly two critical points on unlabelled configurations of N distinct points, with
@@ -49,8 +49,9 @@ There is no Lean challenge.
   - Buividovich, Dunne, Valgushev, arXiv:1512.09021v2 (Phys. Rev. Lett. 116 (2016) 132001), in full, 2026-12-24.
   - Opened by the second reader, not again here: Barry, Hoyer-Leitzel, arXiv:1508.07520; Hoyer-Leitzel, Le, arXiv:2004.08437v3; Deng, Hampton, Wang, arXiv:2203.00163; 2608.19958; 2609.15090; 2610.04563; 2610.31036; 2611.19478; Alvarez, Martinez Alonso, Medina, arXiv:1610.09948; Simanek, arXiv:1501.05672; Dubickas, Pritsker, weighted Fekete points on the circle.
 - **What is known:**
-  - The source proves the count for N = 2 and N = 3, that the N-gon is nondegenerate with two negative eigenvalues, and that there are at least three families if all critical points are nondegenerate (Corollary 1). For N >= 4 "exactly three" is numerical (N = 4 "numerically observed", N <= 100 by Newton's method), and so is "exactly one negative eigenvalue" for the third family. Its Theorem 2 links linear stability for small eps to minima and maxima of V.
+  - The source gives the count for N = 2 and N = 3 (N = 3 "by straightforward computations", section 4.2), that the N-gon is nondegenerate with two negative eigenvalues, and that there are at least three families if all critical points are nondegenerate (Corollary 1). For N >= 4 "exactly three" is numerical (N = 4 "numerically observed", N <= 100 by Newton's method), and so is "exactly one negative eigenvalue" for the third family. Its Theorem 2 links linear stability for small eps to minima and maxima of V.
   - 1508.07520 finds the N = 3 critical points for identical vortices again by the Hermite method. 2004.08437 (2024 version) treats N = 4 under an assumption of symmetry and still calls the results for identical vortices numerical.
+  - Tsai (J. Nonlinear Sci. 2017; article page only) gives 8, 10, 12 or 14 relative equilibria for the (1+3)-vortex problem; 14 fits the identical case.
   - X. Wang proves trace(Hess V) > 0 for N >= 4, so V has no local maximum and no nondegenerate critical point continues to a linearly stable equilibrium for eps < 0. That consequence is his, not claimed here. No count and no index of the third family there; its README says "No claim of complete resolution of the original dynamics question."
   - 1512.09021 finds the saddles of the Gross-Witten-Wadia action (Statement 4 up to a constant) numerically at finite N, up to N = 400, with m negative modes for the saddle m. 1610.09948 characterises them for large N.
 - **Verdict:** no proof of the count for N >= 4 was found, but the search is incomplete (list above). This folder adds a written proof for every N >= 3 (unreviewed) and an exact check for N from 3 to 100. No claim of priority is made.
