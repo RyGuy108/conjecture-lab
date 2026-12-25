@@ -44,7 +44,7 @@ def source_ids(text: str) -> set[str]:
     found: set[str] = set()
     for pattern, form in _FORMS:
         def take(match: re.Match[str], form: str = form) -> str:
-            name = match.group(1).rstrip(".)/")
+            name = match.group(1).partition("#")[0].rstrip(".)/")  # a place on a page is that page
             found.add(form.format(name.lower() if form == "doi:{}" else name))
             return " "
 

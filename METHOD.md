@@ -75,7 +75,8 @@ and no person or different model has reviewed it. While more than 10 folders wai
 (Ryan's yes, 2026-12-25). Easy and obscure targets are as welcome as before; the limit only sets the order. Work in
 existing folders is not limited. Lowering a claim's novelty level does not take a folder off the list. A review does: the reviewer writes the Review section of RESULT.md,
 naming the commit, and sets `reviewed_commit` in `status.toml`. When a folder gets a new proof or a stronger claim later,
-take `reviewed_commit` out again.
+take `reviewed_commit` out again. The check refuses a `reviewed_commit` that is not a commit before HEAD, and one whose PROOF.md has
+changed since: then a reviewer reads the change and names the new commit. A folder set back to `open` stays on the list.
 
 A merged pull request never changes a status by itself. `proved` and `disproved` need a review
 receipt from a different reviewer on a different model, or a person (AGENTS.md).

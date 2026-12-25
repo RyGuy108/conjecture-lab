@@ -508,7 +508,7 @@ status = "partial"
 claim = "Sun's Conj 3.10 (arXiv:1309.1679), by a written proof (PROOF.md) that account D reviewed step by step on 2026-12-22 and found to hold; not formalised, so the status stays partial: for every prime power q > 7, G(q, a0) is Hamiltonian iff (q, a0) != (11, 2) (N(2) = N(9) = {3,8}, a reproduction). Not new: the same classification is claimed in an unrefereed Zenodo preprint (10.5281/zenodo.23307915, Oct 2026). PROOF.md re-derives Smaran's method (arXiv:2612.16111, a0 = +-1) for every a0 from Chvatal-Erdos and Jacobi sums; verify_proof.py checks exactly the uniform inequalities for q >= 8100, the per-q criterion leaving 52 exceptional q < 8100 (max 4621), the a0 = 0 construction (n <= 3000), and cycles for every a0 at the 45 exceptional q <= 1100, except (11, 2); the 7 exceptional q in [1321, 4621] are checked by verify_proof.py --all-cycles and by the C search outside CI. verify.py: all other (q, a0) with 8 <= q <= 500 have cycles; Conj 3.8 (sums p > 19, differences p > 13) and 3.7(ii) hold for p <= 10^4, thresholds sharp (C search: 3.8 to 2*10^5, 3.7(ii) to 10^5)."
 verify = ["verify.py", "verify_proof.py"]
 lemma_check = "test_problem.py"
-reviewed_commit = "d17bc72e964892b8f61a728961d1602b549c39c5"
+reviewed_commit = "c381e22fb4c76d81c5b2a0bfa3e6f83071fc4b9d"
 
 [problems.symmetric_spherical_designs]
 title = "Rigorous spherical t-designs on S^2 at Gräf's symmetric sizes for t >= 15"

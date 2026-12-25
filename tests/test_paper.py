@@ -153,6 +153,15 @@ def test_a_paper_that_lags_the_claims_fails(demo) -> None:
     assert "names the claim demo/gone" in found(r"\claimtext{demo/gone}")[0]
     assert "has text after its `claim:` comment" in found("$K_8$. % claim: demo/w_lower = 9 And so on.")[0]
     assert "tied to the claim demo/gone" in found("% claim: demo/gone = 9")[0]
+    for unread in ("claim: demo/w_lower=8", "Claim: demo/w_lower = 8", "claim:  demo/w_lower = 8", "claim: w_lower = 8",
+                   "claim: Demo/w_lower = 8", "claim: demo-x/w_lower = 8", "claim : demo/w_lower = 8"):  # fmt: skip
+        assert "`claim:` comment that cannot be compared" in found(f"$K_7$ % {unread}")[0], unread
+    assert found('% The comment "claim: <problem>/<claim id> = <value>" ties a number to a claim.') == []
+    assert found(r"$50\%$ of the claim: all of it") == []
+    (folder / "parts").mkdir()
+    (folder / "parts" / "more.tex").write_text("$K_7$ % claim: demo/w_lower = 8\n")
+    assert "papers/one/parts/more.tex:1 was written for demo/w_lower = 8, which is now 9" in found("fine")[0]
+    (folder / "parts" / "more.tex").unlink()
     assert found(r"\newcommand{\x}[1]{\claimvalue{demo/#1}}") == []
     entries[0] = replace(LOWER, value="10")
     assert "written for demo/w_lower = 9, which is now 10" in found("$K_8$ % claim: demo/w_lower = 9")[0]
