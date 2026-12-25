@@ -142,7 +142,7 @@ that each w(z u_j) occurs for i = j - 1 and i = j + 1 and that the pairs u_(i-1)
 it, corrected one test in it (a missing bracket made "two copies of z have v_0 as a common neighbour" fail for n = 12 to 14;
 the statement is true), and `test_problem.py` now runs it. PROOF.md changed since the commit read in three places only: its
 status line, the definition of defect 1, and the list in section 8 of what a program tests. `reviewed_commit` names the commit
-that holds these changes. The words "unreviewed" in the `claim` of status.toml and in claims.toml were replaced.
+that holds these changes, 7748e59fa90fc4d92293e803a933f1ed576ffe24. The words "unreviewed" in the `claim` of status.toml and in claims.toml were replaced.
 
 **Not checked.** critical_cover.c on all connected graphs of order 11 and run_order11.sh (no nauty on the review machine);
 search.py; novelty.toml and the literature record; `make check` for the whole repository. Theorem 4.1 in general and Corollary
