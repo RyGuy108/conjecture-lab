@@ -48,7 +48,7 @@ not known: t_5(2) = 2, t_4(3) = 7, t_2(5) = 1451, t_1(6) = 31031, t_0(7) = 82354
   t_3(4) <= t_2(4) = 122, since K_{7,n} contains K_{6,n}. The paper's canonical block family
   B_3 (4 disjoint blocks and 3 disjoint transversal centres) is not evaluated there for
   (k, l) = (3, 4); computed here it needs 104 lists.
-- **Verdict:** settled here: t_3(4) = 91 (2026-12-24), as far as this record's own checks go; not reviewed. The upper bound is an
+- **Verdict:** settled here: t_3(4) = 91 (2026-12-24), reviewed for correctness by account D on 2026-12-24 (RESULT.md). The upper bound is an
   evaluation of a published method. No earlier source for the value or for a lower bound above 36 was found.
 
 ### Searches of 2026-12-24
