@@ -1,0 +1,21 @@
+{
+ "statement": "Q_4 has no 3-uniform representant, as the unsatisfiability of the CNF of gen_cnf.py 4 3 (PROOF.md, Lemma 7)",
+ "solver": "CaDiCaL 3.1.1 (github.com/arminbiere/cadical commit 601d873), options -q --no-binary --lrat",
+ "checkers": "cake_lpr (github.com/tanyongkiam/cake_lpr commit 2f20b1486c), lrat-check and drat-trim (github.com/marijnheule/drat-trim commit 2e3b2dc)",
+ "runs": [
+  {
+   "command": "gen_cnf.py 4 3",
+   "result": "UNSATISFIABLE",
+   "cnf_sha256": "81b515e3205d68bd9421a90d105d3b059b38853cae18693207c81d20b5e37364",
+   "lrat_sha256": "889fa52d9312825f3e8a72819032c1e91702b45bd9d3790927819ba458b94401",
+   "accepted_by": "cake_lpr, lrat-check; the DRAT proof of the same formula by drat-trim"
+  },
+  {
+   "command": "gen_cnf.py 4 3 plain",
+   "result": "UNSATISFIABLE",
+   "cnf_sha256": "d681d6e3f45efcc5ecced085d9043d28ebdd204c9058ba8282b8e7edc1793144",
+   "lrat_sha256": "d1d5e2f116f01aacbac0e5acad1f2cbb9c992fdb83642fdb59a954c51a9d49e2",
+   "accepted_by": "cake_lpr, lrat-check; the DRAT proof of the same formula by drat-trim"
+  }
+ ]
+}

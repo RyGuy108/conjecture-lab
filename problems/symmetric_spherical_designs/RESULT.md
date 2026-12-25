@@ -192,3 +192,11 @@ in `build_group`.
   tries); T works at every t tried.
 - Group counts that would give smaller sizes (e.g. I with 180 points at t = 19, I with 300 at
   t = 24) were not tried; Gräf's table lists none of them, which suggests no real solutions.
+
+## Note of 2026-12-24 (account B)
+
+- `verify.py` now also tests that the group matrices are orthogonal and that a run without arguments proves exactly the
+  pairs claimed here (before, a missing certificate went unnoticed by the script; the claim check would have caught it).
+- The certificates of `uniform_spherical_designs` give the same or smaller sizes for every t from 1 to 100 with one script; this folder is kept because its proofs were reviewed.
+- Exactly (t+1)^2 points for every t are now claimed by J. Guo, C. Li, L. Wang, arXiv:2612.37120 (22 Dec 2026; not checked here). The
+  level of every claim here stays `none`.
