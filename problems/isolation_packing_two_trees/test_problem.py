@@ -72,3 +72,11 @@ def test_parameters_of_known_graphs() -> None:
     petersen = [(i, (i + 1) % 5) for i in range(5)] + [(i, i + 5) for i in range(5)] + [(5 + i, 5 + (i + 2) % 5) for i in range(5)]
     assert verify.parameters(10, petersen) == (3, 1, 3)
     assert verify.parameters(3, []) == (0, 3, 3)
+
+
+def test_check_lemmas_from_the_definitions() -> None:
+    """PROOF.md: both sides of the lemmas and displayed formulas on small cases, and 20 wrong statements that must be noticed."""
+    from problems.isolation_packing_two_trees import check_lemmas
+
+    assert check_lemmas.main([]) == 0
+    assert check_lemmas.main(["--self-test"]) == 0

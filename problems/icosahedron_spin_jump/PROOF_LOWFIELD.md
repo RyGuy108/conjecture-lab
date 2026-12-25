@@ -1,7 +1,7 @@
 # Proof, part 3: the ground states below h*, and only one jump
 
-Written 2026-12-25. Read once by a second agent of the same model on 2026-12-25: no wrong step, small repairs, which are in this text. It has been
-read by no person and by no other model. The proof uses a rigorous computation of about 12 minutes, which is not run in CI.
+Written 2026-12-25. Read once by a second agent of the same model on 2026-12-25: no wrong step, small repairs, which are in this text. Account D read it on another model on
+2026-12-25 and found no error in the text, but did not read the code of the interval programs (RESULT.md, Review). It has been read by no person. The proof uses a rigorous computation of about 12 minutes, which is not run in CI.
 
 Parts 1 and 2 are in PROOF.md. They show that the magnetization jumps at one field h*, and find all ground states above h*. This part finds all ground
 states at the fields 0 < h < h* and with that excludes every other jump.

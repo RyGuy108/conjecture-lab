@@ -1,5 +1,5 @@
-# What this problem establishes; format in README.md. The three theorems rest on PROOF.md, which no other
-# model and no person has reviewed (RESULT.md, Review); verify.py checks the finite conditions in it (the certificate_* claims) and the examples.
+# What this problem establishes; format in README.md. The three theorems rest on PROOF.md, which account D reviewed on
+# another model on 2026-12-25 and no person has read (RESULT.md, Review); verify.py checks the finite conditions in it (the certificate_* claims) and the examples.
 # Not claimed: that the lists are shortest, that 345 is the least order for large_mop, or anything about novelty.
 
 [[claim]]
@@ -9,7 +9,7 @@ statement = "there is no chordal graph without K4 whose isolation number exceeds
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Lemmas 0-6 and section 4 (written, unreviewed), with condition (A), which verify.py checks in CI (claim certificate_a)"
+rests_on = "PROOF.md, Lemmas 0-6 and section 4 (written; reviewed by account D on another model on 2026-12-25, not by a person), with condition (A), which verify.py checks in CI (claim certificate_a)"
 novelty = "none"
 previous_best = ""
 previous_best_source = "asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota <= gamma <= 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)"
@@ -21,7 +21,7 @@ statement = "there is no maximal outerplanar graph other than the 6-vertex sun w
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Lemmas 0-5 and sections 5 and 7 (written, unreviewed), with condition (B), which verify.py checks in CI (claim certificate_b)"
+rests_on = "PROOF.md, Lemmas 0-5 and sections 5 and 7 (written; reviewed by account D on another model on 2026-12-25, not by a person), with condition (B), which verify.py checks in CI (claim certificate_b)"
 novelty = "none"
 previous_best = ""
 previous_best_source = "gamma <= 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their journal version not read, their arXiv v2 does not state it)"
@@ -33,7 +33,7 @@ statement = "there is no connected outerplanar graph other than C5 with iota > 2
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Lemmas 0-5 and sections 6 and 7 (written, unreviewed), with condition (C), which verify.py checks in CI (claim certificate_c)"
+rests_on = "PROOF.md, Lemmas 0-5 and sections 6 and 7 (written; reviewed by account D on another model on 2026-12-25, not by a person), with condition (C), which verify.py checks in CI (claim certificate_c)"
 novelty = "none"
 previous_best = ""
 previous_best_source = "iota <= gamma <= 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)"
@@ -48,7 +48,7 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { statement = "/statements/certificate_a" }
-rests_on = "the gluing formulas of PROOF.md, Lemmas 1-3 (written, unreviewed); verify.py compares them with the definitions on small graphs"
+rests_on = "the gluing formulas of PROOF.md, Lemmas 1-3 (written; reviewed by account D on another model on 2026-12-25, not by a person); verify.py compares them with the definitions on small graphs"
 novelty = "none"
 previous_best = ""
 previous_best_source = "no such list was found in the sources of STATEMENT.md"
@@ -63,7 +63,7 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { statement = "/statements/certificate_b" }
-rests_on = "the gluing formulas of PROOF.md, Lemmas 1 and 2 (written, unreviewed); verify.py compares them with the definitions on small graphs"
+rests_on = "the gluing formulas of PROOF.md, Lemmas 1 and 2 (written; reviewed by account D on another model on 2026-12-25, not by a person); verify.py compares them with the definitions on small graphs"
 novelty = "none"
 previous_best = ""
 previous_best_source = "no such list was found in the sources of STATEMENT.md"
@@ -78,7 +78,7 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { statement = "/statements/certificate_c" }
-rests_on = "the gluing formulas of PROOF.md, Lemmas 1 and 2 (written, unreviewed); verify.py compares them with the definitions on small graphs"
+rests_on = "the gluing formulas of PROOF.md, Lemmas 1 and 2 (written; reviewed by account D on another model on 2026-12-25, not by a person); verify.py compares them with the definitions on small graphs"
 novelty = "none"
 previous_best = ""
 previous_best_source = "no such list was found in the sources of STATEMENT.md"
@@ -121,7 +121,7 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { statement = "/statements/large_mop" }
-rests_on = "the gluing formulas of PROOF.md, Lemmas 0-2 (written, unreviewed)"
+rests_on = "the gluing formulas of PROOF.md, Lemmas 0-2 (written; reviewed by account D on another model on 2026-12-25, not by a person)"
 novelty = "none"
 previous_best = ""
 previous_best_source = "none searched for"

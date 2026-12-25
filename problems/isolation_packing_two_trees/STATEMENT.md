@@ -19,7 +19,7 @@ Graphs are finite, simple and undirected; N[v] is the closed neighbourhood of v 
 Three statements are treated, each on its own:
 
 - **A.** iota(G) <= rho(G) for every chordal graph G without K4, not necessarily connected. This contains every 2-tree
-  (K2 included), so every MOP: a positive answer to the question on p. 18 of the source.
+  (K2 included), so every MOP: if the proof stands, a positive answer to the question on p. 18 of the source. Whether that question was answered elsewhere before is not known (Literature check).
 - **B.** gamma(G) <= 2 rho(G) - 1 for every MOP G other than the sun. (The sun has gamma = 2, rho = 1.) So the sun is the only MOP
   with gamma = 2 rho.
 - **C.** iota(G) <= 2 rho(G) - 1 for every connected outerplanar graph G other than C5, one vertex included. (C5 has

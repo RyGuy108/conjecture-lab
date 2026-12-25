@@ -1,6 +1,6 @@
 # Magnetic n-vortices, n >= 3: a larger index and a degenerate coupling
 
-Status: written 2026-12-24, read once by a second agent of the same model, by no person and no other model. `verify.py` checks the facts marked **[V]** with exact
+Status: written 2026-12-24, read once by a second agent of the same model and reviewed by account D on another model on 2026-12-25 with no error found (a review of correctness, not of novelty), by no person. `verify.py` checks the facts marked **[V]** with exact
 arithmetic: the two polynomial inequalities of Lemma 9, the integral J of Lemma 10 and the identities
 (I1) to (I8). Everything else is a written argument.
 

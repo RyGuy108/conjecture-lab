@@ -206,6 +206,13 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-25, D (on `claude-fable-5-2`), second batch of reviews for correctness; none is a novelty review. `reviewed_commit` set, no error
+  found: magnetic_vortex_degeneracy, isolation_packing_two_trees (check_lemmas.py added; the fact called "standard" in PROOF.md, section 6,
+  now has a proof, which its author should read). Reviewed without `reviewed_commit`: m_bipartite_ramsey (the rows of 2026-12-24; the formula
+  for K_{8,52} gave no answer in 2 h 20 min and is no evidence), icosahedron_spin_jump (both texts read, the interval run repeated on arm64 with
+  identical records, but its code and the certificate of part 2 not checked independently). For the authors of icosahedron_spin_jump:
+  `single_jump/run.py` fails on macOS because of -mavx and because `t` and `T` collide on a file system that ignores case. Each RESULT.md,
+  Review, has the details.
 - 2026-12-25, D (on `claude-fable-5-2`), reviews for correctness without taking claims; none is a novelty review, no source list was searched again.
   `reviewed_commit` set, no error found: cyclic_ramsey_nested_words, house_saturation, inertia_bound_order11 (one printed definition corrected,
   check_lemmas.py added), one_plus_n_vortex_equilibria, representation_number_chessboards (check_lemmas.py added; both knight formulas refuted
