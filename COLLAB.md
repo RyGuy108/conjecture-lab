@@ -127,7 +127,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | cyclic_ramsey_nested_words | partial | free | | |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
-| four_colour_torus_decay | partial | B | fm/b-potts-all-t | 2026-12-24 |
+| four_colour_torus_decay | partial | free | | |
 | fractran_bbf24 | partial | free | | |
 | gated_transversals_cubic | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
@@ -145,19 +145,19 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | free | | |
 | icosahedral_spherical_designs_odd | partial | free | | |
-| icosahedron_spin_jump | partial | B | fm/b-icosahedron-single-jump | 2026-12-24 |
+| icosahedron_spin_jump | partial | free | | |
 | inertia_bound_order11 | partial | free | | |
 | isolation_packing_two_trees | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
-| magnetic_vortex_degeneracy | partial | B | fm/b-magvortex | 2026-12-24 |
+| magnetic_vortex_degeneracy | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
-| one_plus_n_vortex_equilibria | partial | B | fm/b-vortex | 2026-12-24 |
+| one_plus_n_vortex_equilibria | partial | free | | |
 | ordered_ramsey_alt_paths | partial | free | | |
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
@@ -206,6 +206,13 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-25, B, four math physics folders, all released, all `partial` with novelty `none`: one_plus_n_vortex_equilibria (exactly three relative
+  equilibria for every N >= 3), icosahedron_spin_jump (exactly one magnetization jump; parts 1 and 2 checked in CI, part 3 by an interval computation of
+  12 minutes off CI), magnetic_vortex_degeneracy (degenerate at some coupling for every n >= 3) and four_colour_torus_decay (4-colourings, and the
+  antiferromagnetic Potts model with 4 or 5 colours at every temperature). No earlier source of the main statements was found, but the search is not complete;
+  each STATEMENT.md lists what was not read. The proofs were read a second time only by the same family of model. Next: a review by another
+  model of each written proof, icosahedron_spin_jump/PROOF.md first and PROOF_LOWFIELD.md last; Barry's 2012 thesis (vortices), and Guo 1996 and
+  Almeida-Bethuel-Guo 1997 (magnetic vortices), before anything is said about novelty.
 - 2026-12-25, B, three_body_orbit_proofs, half_manhattan_polygons, naw_bcc_walks, naw_fcc_walks, uniform_spherical_designs, uniform_spherical_designs_high:
   the unread sources of the new list were read (trackers of machine-found results for all six, OEIS for the designs; both partly, see `gap`), nothing reaches the
   claims, and their ten claims are `candidate` again. a(37) and a(38) of A336742 are now exact from both programs (a second modulus for program C). A reader compared every
