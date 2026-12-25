@@ -103,6 +103,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | a303933_opan_six_primes | partial | free | | |
 | a399762_mesirov_sweet | partial | free | | |
 | a402762_unimodular_pm1 | partial | free | | |
+| attacking_robber_small | partial | B | fm/b-attacking_robber_small | 2026-12-24 |
 | bb6_holdouts | open | free | | |
 | bh_ramsey_small | partial | free | | |
 | cage_degree6_girth9_10 | partial | free | | |
