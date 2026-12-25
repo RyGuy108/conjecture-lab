@@ -208,6 +208,35 @@ k_r[n] of a linear r-identifying code of length n, so 2^k words; a star marks an
 Still not read: Dhanalakshmi-Durairajan (DMAA 2019) and the 2020 survey chapter of Lobstein, Hudry and
 Charon. MathSciNet was not searched. No independent novelty review has passed.
 
+### Lengthening check 2026-12-23: does M_5(11) <= 16 follow from M_5(10) <= 15?
+
+The owner asked whether M_5(11) <= 16 follows in one step from Ranto's stated M_5(10) <= 15 (Theorem
+16) by a published lengthening result. **It does not, by any result read.** Every rule found that
+goes from length 10 to length 11 at least doubles the code, so a 15-word code gives 30 or more words.
+
+- Charon, Cohen, Hudry, Lobstein, arXiv:cs/0703066v1 (2007), read in full on 2026-12-23 (alphaXiv).
+  Theorem 5 (constructions C1 and C2) lengthens an (r, n) code C to an (r, n + p) code
+  (C + F^p) u (Y + ...), which has at least 2^p |C| words; Theorem 6 does the same while also raising
+  the radius. Remark 2: C + F^p alone works once p >= r + 1. Their open problem asks whether even
+  M_r(n + r) <= 2^r M_r(n) holds. Corollary 3, D_{2p+1}(n + 1) = M_{2p+1}(n), turns M_5(10) <= 15
+  into D_5(11) <= 15 for discriminating codes; it says nothing about M_5(11), which equals D_5(12).
+  Inequality (3) compares radii r and n - r - 1 at one length; at n = 11 the radius 5 is its own
+  mirror.
+- V. Junnila, PhD thesis (TUCS Dissertations 137, 2011), Sections 2.1 and 2.3 to 2.6, read on
+  2026-12-23 (alphaXiv). Theorem 2.3.3 (the product bounds of Exoo, Junnila, Laihonen and Ranto,
+  AAM 42 (2009)) bounds M_{r+t}(n + m) with t >= 1 by a t-identifying code of length m, which needs
+  m >= t + 1 >= 2, so it cannot add one coordinate. Theorem 2.5.1, M_1(n + 1) <= (2 + 1/(n + 1)) M_1(n),
+  is for r = 1 only. Theorems 2.6.1 and 2.6.5 are direct sums and also multiply.
+- Hudry, Junnila, Lobstein, arXiv:2402.08264v3 (2024), Section 3.4, read on 2026-12-23: whether
+  M_r(n) <= M_r(n + 1) holds for r >= 2 and large n is open, with "no progress"; even
+  M_1(n + 1) <= 2 M_1(n) is open. Monotonicity would in any case bound M_5(11) from below, not above.
+
+So the 16-word code is not a one-step consequence of the stated 15-word codes in these sources; the
+smallest size a rule read gives from M_5(10) <= 15 is 30. Not opened for this question:
+Exoo-Laihonen-Ranto (IEEE IT 53 (2007), DAM 156 (2008)) and the AAM 2009 paper itself (abstract only;
+its bounds were read in Junnila's thesis). ScienceDirect now shows a bot check, which was not worked
+around. MathSciNet was not searched.
+
 ## Target screen
 
 - **Why this target:** finite cases in a published table (Tables 2-5 of EJC 2010) that has not

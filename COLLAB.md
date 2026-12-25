@@ -175,7 +175,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | representation_number_chessboards | partial | free | | |
 | representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
-| schur_number_two | proved | free | | |
+| schur_number_two | partial | free | | |
 | small_arithmetic_circuits | partial | free | | |
 | small_folkman_numbers | partial | free | | |
 | sorting_network_depth | open | free | | |
@@ -268,8 +268,10 @@ problem's RESULT.md and sessions/.
   (the last was held by A); D adds no claim file there. Open: two verdicts, octahedron_ramsey_k222 and
   ordered_ramsey_k4_minus_edge, stay unsigned until D is back on Fable (2026-12-27).
 - 2026-12-23, D, schur_number_two: the author's model is still unknown, so D's review of 2026-12-22
-  is not counted as one by a different model. The receipt says so already. Open: `proved` needs such
-  a review (or a person's); Ryan decides whether the status waits for one or goes to `partial`.
+  is not counted as one by a different model. Ryan decided: `partial` until a person, or a model
+  confirmed to differ from the author's, reviews it. The receipt stays in reviews/ for the record;
+  status.toml no longer points to it, and a receipt whose author model is unknown is now refused
+  unless a person signs it. Open: that review.
 - 2026-12-23, D, sorting_network_depth: known-results table updated: depth 15 for n = 35 and n = 36 is
   known (T. Akiba, hexagonmath.org/2612.05752v1, unrefereed). Dobbelaere's page is unchanged.
 - 2026-12-24, B, m_bipartite_ramsey: released. BR_m(K_{2,2}, K_{5,5}) = 21 for m = 10, 20 for m = 11 and 12,

@@ -63,8 +63,16 @@ def test_check_targets_accepts_a_clean_proof_of_the_claim() -> None:
 def test_check_targets_rejects_sorry_unless_allowed() -> None:
     r = report({f"{M}.claim": STANDARD | {"sorryAx"}})
     assert lean.check_targets(r, [TARGET]) == [f"demo: {M}.claim depends on sorryAx"]
-    draft = lean.Target(label="demo", module=M, allow_sorry=True, theorems=TARGET.theorems, claim=CLAIM)
+    draft = lean.Target(label="demo", module=M, allow_sorry=True, claim=CLAIM)
     assert lean.check_targets(r, [draft]) == []
+
+
+def test_a_listed_theorem_never_depends_on_sorry() -> None:
+    r = report({f"{M}.claim": STANDARD | {"sorryAx"}, f"{M}.draft": STANDARD | {"sorryAx"}})
+    listed = lean.Target(label="demo", module=M, allow_sorry=True, theorems=TARGET.theorems, claim=CLAIM)
+    assert lean.check_targets(r, [listed]) == [
+        f"demo: {M}.claim is listed in lean_theorems but depends on sorryAx"
+    ]
 
 
 def test_check_targets_never_allows_other_axioms() -> None:
