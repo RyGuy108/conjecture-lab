@@ -50,7 +50,7 @@ at least two different cuts.
   its p-th site; for each first half the fitting second halves are counted with bit vectors. Proofs in data/program_c/notes.md. Build: g++ -O3 -march=native -fopenmp,
   needs AVX-512 VPOPCNTDQ.
 - Program D, `program_d_halves.py` (account B, another helper, plain Python integers): the same cut, other data structures, no shared code. `python3 program_d_halves.py fcc N`;
-  output in data/program_d.txt. C and D share the idea of the cut and the use of the symmetry group, so they are not as different from each other as A and B are.
+  output in data/program_d.txt (35 minutes with other jobs on the machine). C and D share the idea of the cut and the use of the symmetry group, so they are not as different from each other as A and B are.
 - A fifth program (direct search with stabilisers, not kept here) gave a(14), a(15) and a(16) again.
 
 ## Review

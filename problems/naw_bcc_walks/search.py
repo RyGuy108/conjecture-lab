@@ -38,9 +38,6 @@ def compile_and_run(src: str, args: list[str]) -> str:
 
 
 def parse_counts(text: str) -> dict[int, int]:
-    c = halves_runs()
-    d = {int(n): int(v) for _, n, v in (line.split() for line in (DATA / "program_d.txt").read_text().splitlines() if line)}
-    terms += [{"n": n, "values": [c.pop(n), d[n]]} for n in range(max(a) + 1, max(d) + 1)]
     out = {}
     for line in text.splitlines():
         m = re.fullmatch(r"\s*(\d+)\s+(\d+)\s*", line)
@@ -74,6 +71,9 @@ def record() -> int:
     for n in range(max(a) + 1):
         vals = [a[n]] + ([b[n]] if n in b else [])
         terms.append({"n": n, "values": vals})
+    c = halves_runs()
+    d = {int(n): int(v) for _, n, v in (line.split() for line in (DATA / "program_d.txt").read_text().splitlines() if line)}
+    terms += [{"n": n, "values": [c.pop(n), d[n]]} for n in range(max(a) + 1, max(d) + 1)]
     out = {"description": "A336906: n-step neighbour-avoiding SAWs on bcc; values = [program A, program B] to n = 18 (B only for n >= 8), then [program C, program D]",
            "terms": terms, "one_program_only": {str(n): v for n, v in sorted(c.items()) if n > max(a)}}
     (HERE / "result.json").write_text(json.dumps(out, indent=1) + "\n")

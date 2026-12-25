@@ -1,5 +1,5 @@
 {
- "description": "A336907: n-step neighbour-avoiding SAWs on fcc; values = [program A, program B] to n = 16, then [program_c_halves.cpp, program_d_halves.py]",
+ "description": "A336907: n-step neighbour-avoiding SAWs on fcc; values = [program A, program B] to n = 16 (B only for n >= 8), then [program C, program D]",
  "terms": [
   {
    "n": 0,

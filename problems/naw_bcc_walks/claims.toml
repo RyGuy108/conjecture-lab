@@ -46,18 +46,3 @@ rests_on = "two programs written apart, not repeated by verify.py: program_c_hal
 novelty = "candidate"
 previous_best = ""
 previous_best_source = "no published a(19) found: OEIS A336906 ends at a(16) (novelty.toml, 2026-12-24)"
-
-[[claim]]
-id = "a20"
-kind = "exact"
-quantity = "A336906 a(n)"
-parameters = { n = 20 }
-value = "851192367077384"
-method = "exhaustive"
-check = "off-ci"
-record = "result.json"
-bind = { value = "/terms/20/values/0", n = "/terms/20/n" }
-rests_on = "two programs written apart, not repeated by verify.py: program_c_halves.cpp (at least two different cuts, data/program_c/) and program_d_halves.py (data/program_d.txt). Both cut the walk in the middle and use the symmetry group, so they share the method (proof in the docstring of verify.py)"
-novelty = "candidate"
-previous_best = ""
-previous_best_source = "no published a(20) found: OEIS A336906 ends at a(16) (novelty.toml, 2026-12-24)"

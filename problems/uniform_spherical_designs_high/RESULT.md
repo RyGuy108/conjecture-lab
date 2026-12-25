@@ -46,7 +46,7 @@ and bound and without the small designs for t <= 5.
 ## How it was checked
 
 - `uv run python problems/uniform_spherical_designs_high/verify.py`: result.json, 25 certificates, exit 0, about 100 s on one core.
-- Off CI, 2026-12-24: the same script accepts every certificate of result_half.json (about 1000 s of one core, of which
+- Off CI, 2026-12-24: the same script accepts every certificate of result_half.json (about 20 minutes of one core, of which
   144 to 286 s for each of the four tetrahedral ones).
 - Second checker (`../uniform_spherical_designs/second_check.py`, Arb, separate equations and chart): every certificate of both
   records proved (`../uniform_spherical_designs/second_check.log`).

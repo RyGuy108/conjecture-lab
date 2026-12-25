@@ -19,7 +19,7 @@ def test_verify_accepts_recorded_result() -> None:
 
 def test_new_terms_recorded() -> None:
     terms = json.loads((HERE / "result.json").read_text())["terms"]
-    assert len(terms) == 21
+    assert len(terms) == 20
 
 
 def test_programs_c_and_d_repeat_the_older_terms() -> None:

@@ -189,4 +189,4 @@ selfdual_1 is proved by Lemma B.)
 
 ## 8. State
 All 17 proved with 2^-130 (SUMMARY_rho130.txt), again with 2^-110 (selfdual_5 2^-118), J values pairwise disjoint. Second checker done for
-selfdual_1, selfdual_4, selfdual_7, table1_ic2 only; ./run_chk.sh logs_second_checker <names> does the other 13 (10-25 min each).
+selfdual_1, selfdual_4, selfdual_7, table1_ic2 when this was written (later ones: logs_second_checker/); ./run_chk.sh does the others (10-25 min each).

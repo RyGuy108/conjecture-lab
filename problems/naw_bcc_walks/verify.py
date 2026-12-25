@@ -40,7 +40,7 @@ OEIS = [1, 8, 56, 296, 1640, 8984, 49256, 266600, 1448072, 7820984, 42316952, 22
         1229803016, 6612947048, 35605181720, 191204813288, 1027868658200]
 LIMIT = 8
 RECOUNT = 17  # a(9..17) are recounted by halves here
-LAST = 20  # the record holds a(0..LAST)
+LAST = 19  # the record holds a(0..LAST)
 LATTICE = "bcc"
 STEPS = [(x, y, z) for x in (1, -1) for y in (1, -1) for z in (1, -1)]
 
