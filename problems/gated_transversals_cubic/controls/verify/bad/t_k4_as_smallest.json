@@ -1,0 +1,10 @@
+{
+ "min_order": 12,
+ "graphs_at_min_order": 1,
+ "searched_up_to": 36,
+ "graphs": [
+  "K{CY?SBG?G_F"
+ ],
+ "multigraphs": "multigraphs.txt",
+ "colourings": "colourings.txt.gz"
+}
