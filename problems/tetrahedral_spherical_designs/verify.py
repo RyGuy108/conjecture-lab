@@ -41,6 +41,14 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 CERT_DIR = HERE.joinpath("certificates")
+# (t, N) this problem claims; a run without arguments must prove exactly these
+EXPECTED = {(8, 36),
+            (10, 60),
+            (12, 84),
+            (14, 108),
+            (16, 144),
+            (17, 156),
+            (18, 180)}
 RHO_LOG2 = 80
 PREC = 600
 PRIME = 2_147_483_647
@@ -142,7 +150,31 @@ def rank_mod_p(rows: list[list[int]]) -> int:
     return rank
 
 
+def check_group_and_generators() -> str | None:
+    """GROUP is a group of 12 signed permutations (so orthogonal), and F3, F4, F6 are invariant under it."""
+    maps = {(perm, s) for perm, s in GROUP}
+    if len(maps) != 12 or any(sorted(p) != [0, 1, 2] or any(abs(v) != 1 for v in s) for p, s in maps):
+        return "GROUP is not a set of 12 signed permutations"
+    for p, s in GROUP:
+        for q, u in GROUP:  # x_r -> s_r x_p(r) after x_r -> u_r x_q(r)
+            if (tuple(q[p[r]] for r in range(3)), tuple(s[r] * u[p[r]] for r in range(3))) not in maps:
+                return "GROUP is not closed"
+        for f in (F3, F4, F6):
+            image: dict = {}
+            for m, c in f.items():
+                key = [0, 0, 0]
+                for r in range(3):
+                    key[p[r]] += m[r]
+                image[tuple(key)] = image.get(tuple(key), 0) + c * prod(s[r] ** m[r] for r in range(3))
+            if image != f:
+                return "a generator is not T-invariant"
+    return None
+
+
 def check_invariant_basis(t: int) -> str | None:
+    err = check_group_and_generators()
+    if err:
+        return err
     for d in range(1, t + 1):
         prods = [
             (a, b, c, e)
@@ -357,6 +389,7 @@ def check_certificate(cert: dict) -> str | None:
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     paths = [Path(a) for a in args] or sorted(CERT_DIR.glob("*.json"))
+    seen = []
     if not paths:
         print("verify.py: FAIL: no certificates", file=sys.stderr)
         return 1
@@ -379,7 +412,11 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"{path.name}: t = {cert['t']}, N = {cert['N']}: exact T-symmetric t-design exists (Krawczyk, box 2^-{RHO_LOG2})"
         )
+        seen.append((cert["t"], cert["N"]))
         proved.append(f"CLAIM: there is a spherical {cert['t']}-design on S^2 with {cert['N']} points")
+    if not args and (len(seen) != len(EXPECTED) or set(seen) != EXPECTED):
+        print(f"verify.py: FAIL: proved {sorted(seen)}, claimed {sorted(EXPECTED)}", file=sys.stderr)
+        return 1
     for line in proved:
         print(line)
     return 0

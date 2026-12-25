@@ -265,6 +265,42 @@
   {checked outside CI, not re-run there; rests on an argument no script checks}
 \@namedef{claim@rows@a402762_unimodular_pm1}{%
   A402762 a(31) $=$ 120151336 & STATEMENT.md: OEIS A402762 lists a(0..30) only (opened 2026-12-18) & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{attacking_robber_small/four_cops_order}{12}{n\_cc(4) $=$ 12}%
+  {$\le$ 14}%
+  {Brendle, Lacaze-Masmonteil, Ueckerdt, arXiv:2612.35905v1, Construction 3.2 and Proposition 3.3 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{attacking_robber_small/four_cops_unique}{}{K?ABEagE`gH\_ is, up to isomorphism, the only connected graph of order 12 with cc $\ge$ 4}%
+  {no statement found (STATEMENT.md, searches of 2026-12-24)}%
+  {no statement found (STATEMENT.md, searches of 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{attacking_robber_small/gap_two_order}{13}{n\_gap(2) $=$ 13}%
+  {$\le$ 14}%
+  {Brendle, Lacaze-Masmonteil, Ueckerdt, arXiv:2612.35905v1, Construction 3.2 and Proposition 3.3 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{attacking_robber_small/eleven_by_hand}{}{no connected graph with at most 11 vertices has cc $\ge$ 4}%
+  {no statement found; arXiv:2612.35905v1, p. 3, reports a computer check of cc $\le$ 2 for at most 6 vertices}%
+  {no statement found; arXiv:2612.35905v1, p. 3, reports a computer check of cc $\le$ 2 for at most 6 vertices}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{attacking_robber_small/three_eighths_bound}{}{no connected graph on n vertices has cc $>$ max(3, floor(3n/8))}%
+  {known: cc $\le$ gamma, so cc $\le$ floor(n/2) by Ore's theorem, and cc $\le$ floor(3n/8) if the minimum degree is at least 3, by Reed's}%
+  {known: cc $\le$ gamma, so cc $\le$ floor(n/2) by Ore's theorem, and cc $\le$ floor(3n/8) if the minimum degree is at least 3, by Reed's}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{attacking_robber_small/order_13_count}{26}{number of connected graphs of order 13 with cc $\ge$ 4 $=$ 26}%
+  {no count found (STATEMENT.md, searches of 2026-12-24)}%
+  {no count found (STATEMENT.md, searches of 2026-12-24)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{attacking_robber_small/order_13_gap_two}{1}{number of connected graphs of order 13 with cc - c $\ge$ 2 $=$ 1}%
+  {no count found (STATEMENT.md, searches of 2026-12-24)}%
+  {no count found (STATEMENT.md, searches of 2026-12-24)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@attacking_robber_small}{%
+  n\_cc(4) $=$ 12 & $\le$ 14 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  K?ABEagE`gH\_ is, up to isomorphism, the only connected graph of order 12 with cc $\ge$ 4 & no statement found (STATEMENT.md, searches of 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  n\_gap(2) $=$ 13 & $\le$ 14 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  no connected graph with at most 11 vertices has cc $\ge$ 4 & no statement found; arXiv:2612.35905v1, p. 3, reports a computer check of cc $\le$ 2 for at most 6 vertices & written proof, not reviewed; rests on an argument no script checks \\
+  no connected graph on n vertices has cc $>$ max(3, floor(3n/8)) & known: cc $\le$ gamma, so cc $\le$ floor(n/2) by Ore's theorem, and cc $\le$ floor(3n/8) if the minimum degree is at least 3, by Reed's & written proof, not reviewed; rests on an argument no script checks \\
+  number of connected graphs of order 13 with cc $\ge$ 4 $=$ 26 & no count found (STATEMENT.md, searches of 2026-12-24) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  number of connected graphs of order 13 with cc - c $\ge$ 2 $=$ 1 & no count found (STATEMENT.md, searches of 2026-12-24) & checked outside CI, not re-run there; rests on an argument no script checks \\}
 \claim@def{bh_ramsey_small/br3_1}{3}{BR\_3(1) $=$ 3}%
   {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
   {STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched)}%
@@ -1121,6 +1157,27 @@
   halting\_steps([14/15, 1/66, 9/2, 121/3, 5/7, 10/11]) $>$ 628669494 & STATEMENT.md gives no published step count; the bbchallenge wiki (Fractran, Time Vampire; opened 2026-12-23) reports a simulation to S(328049602068474, 354891313199578), far beyond this bound, without a step count & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there are 15 parametric cases covering all n, e $\ge$ 0 such that [14/15, 1/66, 9/2, 121/3, 5/7, 10/11], run from 2*5\textasciicircum{}n*11\textasciicircum{}e, halts exactly when 3e $=$ n+2 and otherwise reaches 2*5\textasciicircum{}(n+1)*11\textasciicircum{}f(n,e) with f given by the cases, preserving e $=$ 2*n\textasciicircum{}1 + 1*n\textasciicircum{}2 (mod 7) & The rules are on the bbchallenge wiki, Fractran page, Time Vampire (S. Ligocki, 2026-11-14; opened 2026-12-23 per STATEMENT.md); it gives no proof & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   no union of residue classes of (n, e) mod M contains the macro orbit of (1,3) under [14/15, 1/66, 9/2, 121/3, 5/7, 10/11] and misses the halting line 3e $=$ n+2, for every modulus M from 2 to 1000 & STATEMENT.md gives no published value & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{gated_transversals_cubic/least_order}{36}{least order of a connected claw-free subcubic graph other than T(K\_4) with no (1,1,3,3,4)-packing colouring $=$ 36}%
+  {$\le$ 36}%
+  {Romaniello, arXiv:2610.33803v1, Theorem 1.2 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{gated_transversals_cubic/count_36}{4}{number of connected claw-free subcubic graphs of order 36 with no (1,1,3,3,4)-packing colouring $=$ 4}%
+  {$\ge$ 1}%
+  {T(R\_3): Romaniello, arXiv:2610.33803v1, Theorem 1.2 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{gated_transversals_cubic/least_order_upper}{36}{least order of a connected claw-free subcubic graph other than T(K\_4) with no (1,1,3,3,4)-packing colouring $\le$ 36}%
+  {$\le$ 36}%
+  {Romaniello, arXiv:2610.33803v1, Theorem 1.2 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{gated_transversals_cubic/count_36_lower}{4}{number of connected claw-free subcubic graphs of order 36 with no (1,1,3,3,4)-packing colouring $\ge$ 4}%
+  {$\ge$ 1}%
+  {T(R\_3): Romaniello, arXiv:2610.33803v1, Theorem 1.2 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@gated_transversals_cubic}{%
+  least order of a connected claw-free subcubic graph other than T(K\_4) with no (1,1,3,3,4)-packing colouring $=$ 36 & $\le$ 36 & written proof, not reviewed; rests on an argument no script checks \\
+  number of connected claw-free subcubic graphs of order 36 with no (1,1,3,3,4)-packing colouring $=$ 4 & $\ge$ 1 & written proof, not reviewed; rests on an argument no script checks \\
+  least order of a connected claw-free subcubic graph other than T(K\_4) with no (1,1,3,3,4)-packing colouring $\le$ 36 & $\le$ 36 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  number of connected claw-free subcubic graphs of order 36 with no (1,1,3,3,4)-packing colouring $\ge$ 4 & $\ge$ 1 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{generalized_schur_four_colour/s4_3334_lower}{77}{S(4;3,3,3,4) $\ge$ 77}%
   {$=$ 77}%
   {Ahmed-Schaal, On generalized Schur numbers, preprint (opened 2026-12-17)}%
@@ -1343,6 +1400,88 @@
 \@namedef{claim@rows@hankel_square_cube_det}{%
   det [i+j is a square], i, j $=$ 1..n, is 0 exactly for n in \{1, 2, 4, 6, 7, 11, 14, 15, 21\} among all n from 1 to 10000 & $=$ 400 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   det [i+j is a cube], i, j $=$ 1..n, is 0 for exactly 126 values of n, the largest 176, among all n from 1 to 10000 & $=$ 350000 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{hex_strip_locating/h7_exact}{26/77}{d*(H\_7) $=$ 26/77}%
+  {$=$ 26/77}%
+  {the exact value: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); that this k is covered is second-hand. Before that: Gomes-Wakabayashi, arXiv:2608.01574v1, Theorem 8(a) (opened 2026-12-24); lower bound 1/3 in the source}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{hex_strip_locating/h8_exact}{27/80}{d*(H\_8) $=$ 27/80}%
+  {$=$ 27/80}%
+  {the exact value: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); that this k is covered is second-hand. Before that: Gomes-Wakabayashi, arXiv:2608.01574v1, Theorem 8(a) (opened 2026-12-24); lower bound 1/3 in the source}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{hex_strip_locating/h10_exact}{47/140}{d*(H\_10) $=$ 47/140}%
+  {$=$ 47/140}%
+  {the exact value: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); that this k is covered is second-hand. Before that: Gomes-Wakabayashi, arXiv:2608.01574v1, p. 16 (opened 2026-12-24), and Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2; lower bound 1/3 in the source}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{hex_strip_locating/h11_exact}{48/143}{d*(H\_11) $=$ 48/143}%
+  {$=$ 48/143}%
+  {the exact value: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); that this k is covered is second-hand. Before that: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2 (opened 2026-12-24); lower bound 1/3 in Gomes-Wakabayashi, arXiv:2608.01574v1}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{hex_strip_locating/h13_exact}{74/221}{d*(H\_13) $=$ 74/221}%
+  {$=$ 74/221}%
+  {the exact value: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); also proved in the latter, Theorem 1. Before that: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2 (opened 2026-12-24); lower bound 1/3 in Gomes-Wakabayashi, arXiv:2608.01574v1}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{hex_strip_locating/h14_exact}{75/224}{d*(H\_14) $=$ 75/224}%
+  {$=$ 75/224}%
+  {the exact value: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); also proved in the latter, Theorem 1. Before that: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2 (opened 2026-12-24); lower bound 1/3 in Gomes-Wakabayashi, arXiv:2608.01574v1}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{hex_strip_locating/exact_range}{23}{d*(H\_k) $=$ 1/3 + 1/(3k(k+4)) for k $=$ 1 (mod 3) and d*(H\_k) $=$ 1/3 + 1/(3k(k+2)) for k $=$ 2 (mod 3), for every such k with 7 $\le$ k $\le$ 23}%
+  {the same values for all k, by a second-hand account: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); the latter proves them for k $\ge$ 13. Before that: upper bounds: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2; lower bound 1/3: Gomes-Wakabayashi, arXiv:2608.01574v1, Corollary 7; equality for k $\le$ 5: the same, Theorem 8 (opened 2026-12-24)}%
+  {the same values for all k, by a second-hand account: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); the latter proves them for k $\ge$ 13. Before that: upper bounds: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2; lower bound 1/3: Gomes-Wakabayashi, arXiv:2608.01574v1, Corollary 7; equality for k $\le$ 5: the same, Theorem 8 (opened 2026-12-24)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{hex_strip_locating/upper_all_k}{}{for every k $\ge$ 1 with k $=$ 1 or 2 (mod 3), H\_k has a periodic locating-dominating set of density 1/3 + 1/(3ks), where s $=$ k + 4 for k $=$ 1 (mod 3) and s $=$ k + 2 for k $=$ 2 (mod 3)}%
+  {the same: Tsujimura, 11 Nov 2026, doi:10.5281/zenodo.24136393, and 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened; cited for the attaining sets by Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, opened 2026-12-24). Before that: the same statement: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2 (opened 2026-12-24)}%
+  {the same: Tsujimura, 11 Nov 2026, doi:10.5281/zenodo.24136393, and 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened; cited for the attaining sets by Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, opened 2026-12-24). Before that: the same statement: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{hex_strip_locating/lower_all_k}{}{no locating-dominating set of the hexagonal strip H\_k has density below 1/3 + 1/(3k(k+4)) for any k $=$ 1 (mod 3), or below 1/3 + 1/(3k(k+2)) for any k $=$ 2 (mod 3)}%
+  {the same bound for all k, by a second-hand account: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); the latter proves it for k $\ge$ 13. Before that: lower bound 1/3 for all k: Gomes-Wakabayashi, arXiv:2608.01574v1, Corollary 7; left open by Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed (opened 2026-12-24)}%
+  {the same bound for all k, by a second-hand account: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); the latter proves it for k $\ge$ 13. Before that: lower bound 1/3 for all k: Gomes-Wakabayashi, arXiv:2608.01574v1, Corollary 7; left open by Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed (opened 2026-12-24)}%
+  {re-checked by \texttt{verify\_all\_k.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{hex_strip_locating/conjecture_9}{}{there is no k $\ge$ 1 for which d*(H\_k) differs from the value in Conjecture 9 of Gomes and Wakabayashi (1/3 for k $=$ 0, 1/3 + 1/(3k(k+4)) for k $=$ 1, 1/3 + 1/(3k(k+2)) for k $=$ 2 mod 3)}%
+  {proved for all k, by a second-hand account: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); the latter proves it for k $\ge$ 13 not divisible by 3. Before that: conjectured in Gomes-Wakabayashi, arXiv:2608.01574v1, p. 16; upper bound half: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2 (opened 2026-12-24)}%
+  {proved for all k, by a second-hand account: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); the latter proves it for k $\ge$ 13 not divisible by 3. Before that: conjectured in Gomes-Wakabayashi, arXiv:2608.01574v1, p. 16; upper bound half: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@hex_strip_locating}{%
+  d*(H\_7) $=$ 26/77 & $=$ 26/77 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  d*(H\_8) $=$ 27/80 & $=$ 27/80 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  d*(H\_10) $=$ 47/140 & $=$ 47/140 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  d*(H\_11) $=$ 48/143 & $=$ 48/143 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  d*(H\_13) $=$ 74/221 & $=$ 74/221 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  d*(H\_14) $=$ 75/224 & $=$ 75/224 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  d*(H\_k) $=$ 1/3 + 1/(3k(k+4)) for k $=$ 1 (mod 3) and d*(H\_k) $=$ 1/3 + 1/(3k(k+2)) for k $=$ 2 (mod 3), for every such k with 7 $\le$ k $\le$ 23 & the same values for all k, by a second-hand account: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); the latter proves them for k $\ge$ 13. Before that: upper bounds: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2; lower bound 1/3: Gomes-Wakabayashi, arXiv:2608.01574v1, Corollary 7; equality for k $\le$ 5: the same, Theorem 8 (opened 2026-12-24) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  for every k $\ge$ 1 with k $=$ 1 or 2 (mod 3), H\_k has a periodic locating-dominating set of density 1/3 + 1/(3ks), where s $=$ k + 4 for k $=$ 1 (mod 3) and s $=$ k + 2 for k $=$ 2 (mod 3) & the same: Tsujimura, 11 Nov 2026, doi:10.5281/zenodo.24136393, and 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened; cited for the attaining sets by Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, opened 2026-12-24). Before that: the same statement: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  no locating-dominating set of the hexagonal strip H\_k has density below 1/3 + 1/(3k(k+4)) for any k $=$ 1 (mod 3), or below 1/3 + 1/(3k(k+2)) for any k $=$ 2 (mod 3) & the same bound for all k, by a second-hand account: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); the latter proves it for k $\ge$ 13. Before that: lower bound 1/3 for all k: Gomes-Wakabayashi, arXiv:2608.01574v1, Corollary 7; left open by Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed (opened 2026-12-24) & re-checked by \texttt{verify\_all\_k.py} in CI on every pull request; rests on an argument no script checks \\
+  there is no k $\ge$ 1 for which d*(H\_k) differs from the value in Conjecture 9 of Gomes and Wakabayashi (1/3 for k $=$ 0, 1/3 + 1/(3k(k+4)) for k $=$ 1, 1/3 + 1/(3k(k+2)) for k $=$ 2 mod 3) & proved for all k, by a second-hand account: Tsujimura, preprint v1.0, 7 Dec 2026, doi:10.5281/zenodo.24927841, unrefereed (not opened, host blocked; as credited in Bakhodirkhodzhaev, github.com/TimurAutomation/hexagonal-strip-locating-domination, 7c45db3, 13 Dec 2026, opened 2026-12-24); the latter proves it for k $\ge$ 13 not divisible by 3. Before that: conjectured in Gomes-Wakabayashi, arXiv:2608.01574v1, p. 16; upper bound half: Saito, github.com/retortpasta/hexagonal-strip-locating-dominating-conj-9, c50749a, 9 Dec 2026, unrefereed, Theorem 2 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{house_saturation/small_values}{9}{sat(n, house) $=$ 5, 8, 9, 10, 12 for n $=$ 5, 6, 7, 8, 9}%
+  {a reproduction: the same values are in the table of Jambulapati and Faudree, A Collection of Results on Saturation Numbers, 2014 (opened 2026-12-24 as extracted text with misaligned columns)}%
+  {a reproduction: the same values are in the table of Jambulapati and Faudree, A Collection of Results on Saturation Numbers, 2014 (opened 2026-12-24 as extracted text with misaligned columns)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{house_saturation/upper_bound}{40}{sat(5, house) $\le$ 5, sat(8, house) $\le$ 10 and sat(n, house) $\le$ ceil(3(n-1)/2) for every other n from 5 to 40}%
+  {no general upper bound for the house found in the places listed in STATEMENT.md (2026-12-24)}%
+  {no general upper bound for the house found in the places listed in STATEMENT.md (2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{house_saturation/families}{21}{every graph of type T, K or B on n vertices is house-saturated with 3(n-1)/2 edges, for every odd n from 7 to 21}%
+  {not found in the places listed in STATEMENT.md (2026-12-24)}%
+  {not found in the places listed in STATEMENT.md (2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{house_saturation/larger_values}{14}{sat(n, house) $=$ 14, 15, 17, 18, 20 for n $=$ 10, 11, 12, 13, 14}%
+  {no value for n $\ge$ 10 found in the places listed in STATEMENT.md (2026-12-24)}%
+  {no value for n $\ge$ 10 found in the places listed in STATEMENT.md (2026-12-24)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{house_saturation/theorem_a}{}{no house-saturated graph on n $\ge$ 5 vertices has fewer than 3(n-1)/2 edges, except the 5-cycle (n $=$ 5) and K\_4 with one leaf at each vertex (n $=$ 8, 10 edges); so sat(n, house) $=$ ceil(3(n-1)/2) for every n $\ge$ 5 except n $=$ 5 (value 5) and n $=$ 8 (value 10)}%
+  {posed as open: Hua and Peng, arXiv:2606.22006v2, Problem 5.2 (opened 2026-12-24)}%
+  {posed as open: Hua and Peng, arXiv:2606.22006v2, Problem 5.2 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{house_saturation/theorem_b}{}{for every odd n $\ge$ 7 the house-saturated graphs on n vertices with exactly 3(n-1)/2 edges are the graphs of types T, K and B of PROOF.md, and for n $=$ 7 also the graph F}%
+  {not found in the places listed in STATEMENT.md (2026-12-24)}%
+  {not found in the places listed in STATEMENT.md (2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@house_saturation}{%
+  sat(n, house) $=$ 5, 8, 9, 10, 12 for n $=$ 5, 6, 7, 8, 9 & a reproduction: the same values are in the table of Jambulapati and Faudree, A Collection of Results on Saturation Numbers, 2014 (opened 2026-12-24 as extracted text with misaligned columns) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  sat(5, house) $\le$ 5, sat(8, house) $\le$ 10 and sat(n, house) $\le$ ceil(3(n-1)/2) for every other n from 5 to 40 & no general upper bound for the house found in the places listed in STATEMENT.md (2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  every graph of type T, K or B on n vertices is house-saturated with 3(n-1)/2 edges, for every odd n from 7 to 21 & not found in the places listed in STATEMENT.md (2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  sat(n, house) $=$ 14, 15, 17, 18, 20 for n $=$ 10, 11, 12, 13, 14 & no value for n $\ge$ 10 found in the places listed in STATEMENT.md (2026-12-24) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  no house-saturated graph on n $\ge$ 5 vertices has fewer than 3(n-1)/2 edges, except the 5-cycle (n $=$ 5) and K\_4 with one leaf at each vertex (n $=$ 8, 10 edges); so sat(n, house) $=$ ceil(3(n-1)/2) for every n $\ge$ 5 except n $=$ 5 (value 5) and n $=$ 8 (value 10) & posed as open: Hua and Peng, arXiv:2606.22006v2, Problem 5.2 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  for every odd n $\ge$ 7 the house-saturated graphs on n vertices with exactly 3(n-1)/2 edges are the graphs of types T, K and B of PROOF.md, and for n $=$ 7 also the graph F & not found in the places listed in STATEMENT.md (2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{hypercube_decycling/q5_upper}{14}{decycling(Q\_5) $\le$ 14}%
   {$=$ 14}%
   {Beineke-Vandell exact value, Table 2.1 of Y. Zou, PhD thesis, MUN 2006 (opened 2026-12-21)}%
@@ -1520,7 +1659,7 @@
   {}%
   {}%
   {re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks}
-\claim@def{icosahedron_spin_jump/branch_equality}{}{no state with M $>$ 5 has H\_0 $=$ -5 sqrt(5) + (M - 2) + (4 + sqrt(5)) (M - 2)\textasciicircum{}2 / 20, except the decagon states and the state with all spins up}%
+\claim@def{icosahedron_spin_jump/branch_equality}{}{no state with M $>$ 5 has H\_0 $=$ -5 sqrt(5) + (M - 2) + (4 + sqrt(5)) (M - 2)\textasciicircum{}2 / 20, except the decagon states (STATEMENT.md, part (d)) and the state with all spins up}%
   {}%
   {}%
   {re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks}
@@ -1536,7 +1675,7 @@
   {numerical values M\_1 $=$ 4.71461, M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)}%
   {numerical values M\_1 $=$ 4.71461, M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)}%
   {re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks}
-\claim@def{icosahedron_spin_jump/theorem_branch}{}{for h* $<$ h $<$ 5 + sqrt(5) the ground states are exactly the decagon states with M $=$ 2 + 10 (h - 1)/(4 + sqrt(5)), for h $\ge$ 5 + sqrt(5) the state with all spins up is the only one, and at h* the ground states with M $>$ 5.0992 are exactly the decagon states with M $=$ 2 + 10 (h* - 1)/(4 + sqrt(5)); so there is no magnetization jump at any h $>$ h*}%
+\claim@def{icosahedron_spin_jump/theorem_branch}{}{for h* $<$ h $<$ 5 + sqrt(5) the ground states are exactly the decagon states (STATEMENT.md, part (d)) with M $=$ 2 + 10 (h - 1)/(4 + sqrt(5)), for h $\ge$ 5 + sqrt(5) the state with all spins up is the only one, and at h* the ground states with M $>$ 5.0992 are exactly the decagon states with M $=$ 2 + 10 (h* - 1)/(4 + sqrt(5)); so there is no magnetization jump at any h $>$ h*}%
   {stated from numerical minimization, no proof: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1; formulas in Konstantinidis, arXiv:1410.3444v1, section II (both opened 2026-12-24)}%
   {stated from numerical minimization, no proof: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1; formulas in Konstantinidis, arXiv:1410.3444v1, section II (both opened 2026-12-24)}%
   {written proof, not reviewed; rests on an argument no script checks}
@@ -1548,11 +1687,78 @@
   magnetization jump at h* $>$ 3764/10000 & numerical values M\_1 $=$ 4.71461, M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   there is exactly one real h* such that every ground state at every h $<$ h* has M $<$ 4.7228 and every ground state at every h $>$ h* has M $>$ 5.0992, and at h* there are ground states of both kinds &  & written proof, not reviewed; rests on an argument no script checks \\
   no state with M $\ge$ 5 has H\_0 $<$ -5 sqrt(5) + (M - 2) + (4 + sqrt(5)) (M - 2)\textasciicircum{}2 / 20 &  & re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks \\
-  no state with M $>$ 5 has H\_0 $=$ -5 sqrt(5) + (M - 2) + (4 + sqrt(5)) (M - 2)\textasciicircum{}2 / 20, except the decagon states and the state with all spins up &  & re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks \\
+  no state with M $>$ 5 has H\_0 $=$ -5 sqrt(5) + (M - 2) + (4 + sqrt(5)) (M - 2)\textasciicircum{}2 / 20, except the decagon states (STATEMENT.md, part (d)) and the state with all spins up &  & re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks \\
   upper end of the magnetization jump at h* $>$ 510782/100000 & numerical value M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24) & re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks \\
   upper end of the magnetization jump at h* $<$ 510786/100000 & numerical value M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24) & re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks \\
   magnetization jump at h* $>$ 3850/10000 & numerical values M\_1 $=$ 4.71461, M\_2 $=$ 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24) & re-checked by \texttt{verify\_branch.py} in CI on every pull request; rests on an argument no script checks \\
-  for h* $<$ h $<$ 5 + sqrt(5) the ground states are exactly the decagon states with M $=$ 2 + 10 (h - 1)/(4 + sqrt(5)), for h $\ge$ 5 + sqrt(5) the state with all spins up is the only one, and at h* the ground states with M $>$ 5.0992 are exactly the decagon states with M $=$ 2 + 10 (h* - 1)/(4 + sqrt(5)); so there is no magnetization jump at any h $>$ h* & stated from numerical minimization, no proof: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1; formulas in Konstantinidis, arXiv:1410.3444v1, section II (both opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\}
+  for h* $<$ h $<$ 5 + sqrt(5) the ground states are exactly the decagon states (STATEMENT.md, part (d)) with M $=$ 2 + 10 (h - 1)/(4 + sqrt(5)), for h $\ge$ 5 + sqrt(5) the state with all spins up is the only one, and at h* the ground states with M $>$ 5.0992 are exactly the decagon states with M $=$ 2 + 10 (h* - 1)/(4 + sqrt(5)); so there is no magnetization jump at any h $>$ h* & stated from numerical minimization, no proof: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1; formulas in Konstantinidis, arXiv:1410.3444v1, section II (both opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{inertia_bound_order11/least_order}{11}{least order of a graph whose inertia bound is attained by no real symmetric weight matrix $=$ 11}%
+  {$\ge$ 11}%
+  {Elzinga and Gregory, Electron. J. Linear Algebra 20 (2010) 468-489, p. 486 (all graphs of order $\le$ 10 attain it, own computer search, no certificates; that page read through a page-reading tool 2026-12-24). Upper bound $\le$ 16: Sinkovic, arXiv:1609.02826v1, Theorem 22 (read 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{inertia_bound_order11/exceptions_of_order_11}{3}{number of graphs of order 11 whose inertia bound is attained by no real symmetric weight matrix $=$ 3}%
+  {STATEMENT.md: no count for order 11 found in the places listed}%
+  {STATEMENT.md: no count for order 11 found in the places listed}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{inertia_bound_order11/hermitian_order_at_most_11}{11}{every graph attains the inertia bound with a complex Hermitian weight matrix, for all orders up to 11}%
+  {$\ge$ 10}%
+  {follows from the real case n $\le$ 10 of Elzinga and Gregory (2010), p. 486; no Hermitian statement for order 11 found}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{inertia_bound_order11/connected_exceptions_every_order}{}{for every n $\ge$ 11 some connected graph of order n has an inertia bound attained by no real symmetric weight matrix}%
+  {STATEMENT.md: known for order 16 and 17 (Sinkovic, arXiv:1609.02826v1); without connectedness larger orders follow at once by adding isolated vertices}%
+  {STATEMENT.md: known for order 16 and 17 (Sinkovic, arXiv:1609.02826v1); without connectedness larger orders follow at once by adding isolated vertices}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@inertia_bound_order11}{%
+  least order of a graph whose inertia bound is attained by no real symmetric weight matrix $=$ 11 & $\ge$ 11 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  number of graphs of order 11 whose inertia bound is attained by no real symmetric weight matrix $=$ 3 & STATEMENT.md: no count for order 11 found in the places listed & checked outside CI, not re-run there; rests on an argument no script checks \\
+  every graph attains the inertia bound with a complex Hermitian weight matrix, for all orders up to 11 & $\ge$ 10 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  for every n $\ge$ 11 some connected graph of order n has an inertia bound attained by no real symmetric weight matrix & STATEMENT.md: known for order 16 and 17 (Sinkovic, arXiv:1609.02826v1); without connectedness larger orders follow at once by adding isolated vertices & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{isolation_packing_two_trees/theorem_a}{}{there is no chordal graph without K4 whose isolation number exceeds its packing number; so iota $\le$ rho for every 2-tree and every maximal outerplanar graph}%
+  {asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota $\le$ gamma $\le$ 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota $\le$ gamma $\le$ 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/theorem_b}{}{there is no maximal outerplanar graph other than the 6-vertex sun with gamma $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and gamma $=$ 2k - 1}%
+  {gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their journal version not read, their arXiv v2 does not state it)}%
+  {gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their journal version not read, their arXiv v2 does not state it)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/theorem_c}{}{there is no connected outerplanar graph other than C5 with iota $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and iota $=$ 2k - 1}%
+  {iota $\le$ gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {iota $\le$ gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/certificate_a}{}{a list of 9 profiles meets the conditions of PROOF.md, section 4 (iota $\le$ rho for K4-free chordal graphs)}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/certificate_b}{}{a list of 19 profiles meets the conditions of PROOF.md, section 5 (gamma $\le$ 2 rho - 1 for maximal outerplanar graphs other than the sun)}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/certificate_c}{}{a list of 99 profiles meets the conditions of PROOF.md, section 6 (iota $\le$ 2 rho - 1 for connected outerplanar graphs other than C5)}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {no such list was found in the sources of STATEMENT.md}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{isolation_packing_two_trees/three_tree}{}{there is a 3-tree on 11 vertices with isolation number 2 and packing number 1}%
+  {arXiv:2606.18172v1, p. 15, gets chordal graphs with unbounded iota/rho by doubling the vertices of split graphs (opened 2026-12-24)}%
+  {arXiv:2606.18172v1, p. 15, gets chordal graphs with unbounded iota/rho by doubling the vertices of split graphs (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{isolation_packing_two_trees/outerplanar_double}{}{there is a connected outerplanar graph on 10 vertices with domination number 4 and packing number 2}%
+  {the graphs G'\_k of Gomez-Gutierrez, arXiv:2402.05088v2, p. 10 (connected, outerplanar), are said there to have gamma $=$ 2 rho $=$ 2k, but gamma(G'\_2) $=$ 3 (opened 2026-12-24; journal version not read); no other source searched for}%
+  {the graphs G'\_k of Gomez-Gutierrez, arXiv:2402.05088v2, p. 10 (connected, outerplanar), are said there to have gamma $=$ 2 rho $=$ 2k, but gamma(G'\_2) $=$ 3 (opened 2026-12-24; journal version not read); no other source searched for}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{isolation_packing_two_trees/large_mop}{}{there is a maximal outerplanar graph on 345 vertices with domination number 101, isolation number 35 and packing number 65}%
+  {none searched for}%
+  {none searched for}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@isolation_packing_two_trees}{%
+  there is no chordal graph without K4 whose isolation number exceeds its packing number; so iota $\le$ rho for every 2-tree and every maximal outerplanar graph & asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota $\le$ gamma $\le$ 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no maximal outerplanar graph other than the 6-vertex sun with gamma $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and gamma $=$ 2k - 1 & gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their journal version not read, their arXiv v2 does not state it) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no connected outerplanar graph other than C5 with iota $>$ 2 rho - 1; for every k $\ge$ 1 there is one with rho $=$ k and iota $=$ 2k - 1 & iota $\le$ gamma $\le$ 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  a list of 9 profiles meets the conditions of PROOF.md, section 4 (iota $\le$ rho for K4-free chordal graphs) & no such list was found in the sources of STATEMENT.md & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  a list of 19 profiles meets the conditions of PROOF.md, section 5 (gamma $\le$ 2 rho - 1 for maximal outerplanar graphs other than the sun) & no such list was found in the sources of STATEMENT.md & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  a list of 99 profiles meets the conditions of PROOF.md, section 6 (iota $\le$ 2 rho - 1 for connected outerplanar graphs other than C5) & no such list was found in the sources of STATEMENT.md & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a 3-tree on 11 vertices with isolation number 2 and packing number 1 & arXiv:2606.18172v1, p. 15, gets chordal graphs with unbounded iota/rho by doubling the vertices of split graphs (opened 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a connected outerplanar graph on 10 vertices with domination number 4 and packing number 2 & the graphs G'\_k of Gomez-Gutierrez, arXiv:2402.05088v2, p. 10 (connected, outerplanar), are said there to have gamma $=$ 2 rho $=$ 2k, but gamma(G'\_2) $=$ 3 (opened 2026-12-24; journal version not read); no other source searched for & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a maximal outerplanar graph on 345 vertices with domination number 101, isolation number 35 and packing number 65 & none searched for & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{k_subset_superstrings/m10_4_upper}{213}{m(10,4) $\le$ 213}%
   {$\le$ 213}%
   {Hurlbert, SIAM J. Discrete Math. 7 (1994), p. 604: Jackson found a universal cycle by computer; the cycle is not printed (read 2026-12-23)}%
@@ -1874,12 +2080,12 @@
   no 2-colouring of K\_30 without a monochromatic K\_\{2,2,2\} is invariant under a permutation made of k 5-cycles and 30 - 5k fixed points, for k in 2, 3, 4, 5 & no earlier symmetry, circulant or SAT screen found for this cell (STATEMENT.md, searches of 2026-12-21 and 2026-12-23) & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
   the Paley colouring of K\_29 has no one-vertex extension to a 2-colouring of K\_30 without a monochromatic K\_\{2,2,2\} & no earlier symmetry, circulant or SAT screen found for this cell (STATEMENT.md, searches of 2026-12-21 and 2026-12-23) & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\}
 \claim@def{one_plus_n_vortex_equilibria/count_to_100}{100}{the limit potential V of the (1+N)-vortex problem with identical weak vortices has exactly three critical points up to rotation and relabelling, each nondegenerate, with Hessian indices 2, 0 and 1, for every N from 3 to 100}%
-  {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): the count proved for N $=$ 2 and 3, numerically observed for N $\le$ 100 (sections 4.2, 4.3, 5.2)}%
-  {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): the count proved for N $=$ 2 and 3, numerically observed for N $\le$ 100 (sections 4.2, 4.3, 5.2)}%
+  {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): the count proved for N $=$ 2 and 3, numerically observed for N $\le$ 100 (sections 4.2, 4.3, 5.2). The case N $=$ 3 is known, also from Barry and Hoyer-Leitzel, arXiv:1508.07520 (14 labelled equilibria); only N $\ge$ 4 goes beyond the sources read}%
+  {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): the count proved for N $=$ 2 and 3, numerically observed for N $\le$ 100 (sections 4.2, 4.3, 5.2). The case N $=$ 3 is known, also from Barry and Hoyer-Leitzel, arXiv:1508.07520 (14 labelled equilibria); only N $\ge$ 4 goes beyond the sources read}%
   {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
 \claim@def{one_plus_n_vortex_equilibria/count_all_n}{}{for every N $\ge$ 3 the limit potential V of the (1+N)-vortex problem with identical weak vortices has exactly three critical points up to rotation and relabelling, all nondegenerate and reflection symmetric: the regular N-gon with Hessian index 2, the global minimum with index 0, and one with index 1}%
-  {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): N $=$ 3 proved; at least three families for N $\ge$ 3 if all critical points are nondegenerate (Corollary 1); exactly three only numerically}%
-  {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): N $=$ 3 proved; at least three families for N $\ge$ 3 if all critical points are nondegenerate (Corollary 1); exactly three only numerically}%
+  {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): N $=$ 3 proved; at least three families for N $\ge$ 3 if all critical points are nondegenerate (Corollary 1); exactly three only numerically. The case N $=$ 3 is known, also from Barry and Hoyer-Leitzel, arXiv:1508.07520 (14 labelled equilibria); only N $\ge$ 4 goes beyond the sources read}%
+  {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): N $=$ 3 proved; at least three families for N $\ge$ 3 if all critical points are nondegenerate (Corollary 1); exactly three only numerically. The case N $=$ 3 is known, also from Barry and Hoyer-Leitzel, arXiv:1508.07520 (14 labelled equilibria); only N $\ge$ 4 goes beyond the sources read}%
   {written proof, not reviewed; rests on an argument no script checks}
 \claim@def{one_plus_n_vortex_equilibria/count_all_kappa}{}{for every N $\ge$ 3 and every real kappa $>$ (N-1)/N, V\_kappa $=$ -sum\_\{i\textless{}j\} log\textbar{}z\_i - z\_j\textbar{} - (kappa/2)\textbar{}z\_1 + ... + z\_N\textbar{}\textasciicircum{}2 on N distinct points of the unit circle has exactly three critical points up to rotation and relabelling, all nondegenerate, with Hessian indices 2 (the regular N-gon), 0 and 1}%
   {no statement for general kappa was found (STATEMENT.md, searches of 2026-12-24)}%
@@ -1889,16 +2095,16 @@
   {Buividovich, Dunne, Valgushev, arXiv:1512.09021 (opened 2026-12-24): the same two real saddles of the Gross-Witten-Wadia action, found numerically at finite N}%
   {Buividovich, Dunne, Valgushev, arXiv:1512.09021 (opened 2026-12-24): the same two real saddles of the Gross-Witten-Wadia action, found numerically at finite N}%
   {written proof, not reviewed; rests on an argument no script checks}
-\claim@def{one_plus_n_vortex_equilibria/small_circulation}{}{for every N $\ge$ 3 and every m $>$ 0 below the smallest mutual distance in the three configurations of claim count\_all\_n there is eps\_0 $>$ 0 such that for 0 $<$ \textbar{}eps\textbar{} $<$ eps\_0 the planar (N+1)-vortex problem with circulations 1, eps, ..., eps has exactly three relative equilibria, up to rotation, translation and relabelling of the weak vortices, whose weak vortices have mutual distances at least m in the scaling with angular velocity 1 or -1; for eps $>$ 0 exactly one of the three is linearly stable}%
+\claim@def{one_plus_n_vortex_equilibria/small_circulation}{}{for every N $\ge$ 3 and every m $>$ 0 below the smallest mutual distance in the three configurations of claim count\_all\_n there is eps\_0 $>$ 0 such that for 0 $<$ \textbar{}eps\textbar{} $<$ eps\_0 the planar (N+1)-vortex problem with circulations 1, eps, ..., eps has exactly three relative equilibria, up to rotation, translation, scaling and relabelling of the weak vortices, whose weak vortices have mutual distances at least m in the scaling with angular velocity 1 or -1; for eps $>$ 0 exactly one of the three is linearly stable}%
   {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): Theorem 1 continues each nondegenerate critical point; no count. For eps $<$ 0 and N $\ge$ 4 the absence of linearly stable ones is in X. Wang, GitHub vexpaer/justsomepaper (opened 2026-12-24), and is not claimed here}%
   {Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): Theorem 1 continues each nondegenerate critical point; no count. For eps $<$ 0 and N $\ge$ 4 the absence of linearly stable ones is in X. Wang, GitHub vexpaer/justsomepaper (opened 2026-12-24), and is not claimed here}%
   {written proof, not reviewed; rests on an argument no script checks}
 \@namedef{claim@rows@one_plus_n_vortex_equilibria}{%
-  the limit potential V of the (1+N)-vortex problem with identical weak vortices has exactly three critical points up to rotation and relabelling, each nondegenerate, with Hessian indices 2, 0 and 1, for every N from 3 to 100 & Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): the count proved for N $=$ 2 and 3, numerically observed for N $\le$ 100 (sections 4.2, 4.3, 5.2) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
-  for every N $\ge$ 3 the limit potential V of the (1+N)-vortex problem with identical weak vortices has exactly three critical points up to rotation and relabelling, all nondegenerate and reflection symmetric: the regular N-gon with Hessian index 2, the global minimum with index 0, and one with index 1 & Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): N $=$ 3 proved; at least three families for N $\ge$ 3 if all critical points are nondegenerate (Corollary 1); exactly three only numerically & written proof, not reviewed; rests on an argument no script checks \\
+  the limit potential V of the (1+N)-vortex problem with identical weak vortices has exactly three critical points up to rotation and relabelling, each nondegenerate, with Hessian indices 2, 0 and 1, for every N from 3 to 100 & Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): the count proved for N $=$ 2 and 3, numerically observed for N $\le$ 100 (sections 4.2, 4.3, 5.2). The case N $=$ 3 is known, also from Barry and Hoyer-Leitzel, arXiv:1508.07520 (14 labelled equilibria); only N $\ge$ 4 goes beyond the sources read & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  for every N $\ge$ 3 the limit potential V of the (1+N)-vortex problem with identical weak vortices has exactly three critical points up to rotation and relabelling, all nondegenerate and reflection symmetric: the regular N-gon with Hessian index 2, the global minimum with index 0, and one with index 1 & Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): N $=$ 3 proved; at least three families for N $\ge$ 3 if all critical points are nondegenerate (Corollary 1); exactly three only numerically. The case N $=$ 3 is known, also from Barry and Hoyer-Leitzel, arXiv:1508.07520 (14 labelled equilibria); only N $\ge$ 4 goes beyond the sources read & written proof, not reviewed; rests on an argument no script checks \\
   for every N $\ge$ 3 and every real kappa $>$ (N-1)/N, V\_kappa $=$ -sum\_\{i\textless{}j\} log\textbar{}z\_i - z\_j\textbar{} - (kappa/2)\textbar{}z\_1 + ... + z\_N\textbar{}\textasciicircum{}2 on N distinct points of the unit circle has exactly three critical points up to rotation and relabelling, all nondegenerate, with Hessian indices 2 (the regular N-gon), 0 and 1 & no statement for general kappa was found (STATEMENT.md, searches of 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
   for every N $\ge$ 3 and every a $>$ 0, E\_a $=$ -sum\_\{i\textless{}j\} log\textbar{}z\_i - z\_j\textbar{} - a sum\_j cos(theta\_j) on sets of N distinct points of the unit circle has exactly two critical points, both with invertible Hessian, one of index 0 and one of index 1 & Buividovich, Dunne, Valgushev, arXiv:1512.09021 (opened 2026-12-24): the same two real saddles of the Gross-Witten-Wadia action, found numerically at finite N & written proof, not reviewed; rests on an argument no script checks \\
-  for every N $\ge$ 3 and every m $>$ 0 below the smallest mutual distance in the three configurations of claim count\_all\_n there is eps\_0 $>$ 0 such that for 0 $<$ \textbar{}eps\textbar{} $<$ eps\_0 the planar (N+1)-vortex problem with circulations 1, eps, ..., eps has exactly three relative equilibria, up to rotation, translation and relabelling of the weak vortices, whose weak vortices have mutual distances at least m in the scaling with angular velocity 1 or -1; for eps $>$ 0 exactly one of the three is linearly stable & Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): Theorem 1 continues each nondegenerate critical point; no count. For eps $<$ 0 and N $\ge$ 4 the absence of linearly stable ones is in X. Wang, GitHub vexpaer/justsomepaper (opened 2026-12-24), and is not claimed here & written proof, not reviewed; rests on an argument no script checks \\}
+  for every N $\ge$ 3 and every m $>$ 0 below the smallest mutual distance in the three configurations of claim count\_all\_n there is eps\_0 $>$ 0 such that for 0 $<$ \textbar{}eps\textbar{} $<$ eps\_0 the planar (N+1)-vortex problem with circulations 1, eps, ..., eps has exactly three relative equilibria, up to rotation, translation, scaling and relabelling of the weak vortices, whose weak vortices have mutual distances at least m in the scaling with angular velocity 1 or -1; for eps $>$ 0 exactly one of the three is linearly stable & Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): Theorem 1 continues each nondegenerate critical point; no count. For eps $<$ 0 and N $\ge$ 4 the absence of linearly stable ones is in X. Wang, GitHub vexpaer/justsomepaper (opened 2026-12-24), and is not claimed here & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{ordered_ramsey_alt_paths/k3_p9_lower}{20}{R\_ord(K\_3,P\_9\textasciicircum{}alt) $\ge$ 20}%
   {$\ge$ 20}%
   {arXiv:2604.16188, Table 9 (STATEMENT.md; opened 2026-12-13); $=$ 20 posted by D. Gerloski, GitHub DylanGerloski/ordered-ramsey-K3-P9alt (STATEMENT.md, recheck of 2026-12-19)}%
@@ -2683,6 +2889,158 @@
   no graph in R\_6(28) contains C\_5[C\_5] as an induced subgraph & STATEMENT.md gives no published form of this statement & SAT proof checked in CI by this repository's own checker only; rests on an argument no script checks \\
   no graph in R\_6(28) contains C\_5[C\_5] minus a vertex as an induced subgraph & STATEMENT.md gives no published form of this statement & SAT proof checked in CI by this repository's own checker only; rests on an argument no script checks \\
   none of the 8 recorded graphs of R\_6(27) is an induced subgraph of a graph in R\_6(28) & STATEMENT.md: Dyson-McKay, arXiv:2604.08215, state that the known order-27 graphs do not extend (no number to compare) & SAT proof checked in CI by this repository's own checker only; rests on an argument no script checks \\}
+\claim@def{representation_number_chessboards/rook_square}{0}{R(Rook\_\{m,m\}) - m for every m $\ge$ 2 $=$ 0}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m $=$ 2, 3 known, the rest listed as open (m $=$ 2 is also Theorem 9 of Broere and Zantema); m $=$ 4 in github.com/SaiCateDoan/rook-four-rows (29 Nov 2026, Lean; seen 2026-12-24); at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m $=$ 2, 3 known, the rest listed as open (m $=$ 2 is also Theorem 9 of Broere and Zantema); m $=$ 4 in github.com/SaiCateDoan/rook-four-rows (29 Nov 2026, Lean; seen 2026-12-24); at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/rook_oblong}{1}{R(Rook\_\{m,n\}) - m for all n $>$ m $\ge$ 2 $=$ 1}%
+  {$\le$ 1}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 10, and equality for m $=$ 2 by Theorem 9 (opened 2026-12-24); Kitaev and Pyatkin, arXiv:2609.22311v1, Section 3, lists 3 $\le$ m $\le$ n, n $\ge$ 4 as open; m $=$ 3 and m $=$ 4 for all n in github.com/SaiCateDoan/rook-three-rows and rook-four-rows (29 Nov 2026, Lean; seen 2026-12-24)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/rook_3_4_upper}{4}{R(Rook\_\{3,4\}) $\le$ 4}%
+  {$\le$ 4}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/rook_3_4_lower}{4}{R(Rook\_\{3,4\}) $\ge$ 4}%
+  {$\ge$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, p. 14 (opened 2026-12-24); the authors' own computer search found no 3-uniform word, which they do not regard as a proof}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/rook_3_4_exact}{4}{R(Rook\_\{3,4\}) $=$ 4}%
+  {$\le$ 4}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/rook_4_5_upper}{5}{R(Rook\_\{4,5\}) $\le$ 5}%
+  {$\le$ 5}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/rook_4_5_lower}{5}{R(Rook\_\{4,5\}) $\ge$ 5}%
+  {$\ge$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, p. 14 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/rook_4_5_exact}{5}{R(Rook\_\{4,5\}) $=$ 5}%
+  {$\le$ 5}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_5_6_upper}{4}{R(Knight\_\{5,6\}) $\le$ 4}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_5_6_lower}{4}{R(Knight\_\{5,6\}) $\ge$ 4}%
+  {$\ge$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/knight_5_6_exact}{4}{R(Knight\_\{5,6\}) $=$ 4}%
+  {$\ge$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)}%
+  {lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_8_8_upper}{4}{R(Knight\_\{8,8\}) $\le$ 4}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_8_8_lower}{4}{R(Knight\_\{8,8\}) $\ge$ 4}%
+  {$\ge$ 4}%
+  {one-step corollary of Pyatkin and Safarova, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24), as the 7 x 7 board contains Q\_4 (PROOF.md, Section 5); printed in arXiv:2609.22311v1, Table 3: $\ge$ 3}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/knight_8_8_exact}{4}{R(Knight\_\{8,8\}) $=$ 4}%
+  {$\ge$ 4}%
+  {one-step corollary of Pyatkin and Safarova, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24), as the 7 x 7 board contains Q\_4 (PROOF.md, Section 5); printed in arXiv:2609.22311v1, Table 3: $\ge$ 3}%
+  {lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_4_7_upper}{3}{R(Knight\_\{4,7\}) $\le$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed; at least 3 there}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed; at least 3 there}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_4_8_upper}{4}{R(Knight\_\{4,8\}) $\le$ 4}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_chessboards/knight_4_8_lower}{4}{R(Knight\_\{4,8\}) $\ge$ 4}%
+  {$\ge$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)}%
+  {SAT proof checked once outside CI; rests on an argument no script checks}
+\claim@def{representation_number_chessboards/knight_4_8_exact}{4}{R(Knight\_\{4,8\}) $=$ 4}%
+  {$\ge$ 3}%
+  {Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)}%
+  {lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\@namedef{claim@rows@representation_number_chessboards}{%
+  R(Rook\_\{m,m\}) - m for every m $\ge$ 2 $=$ 0 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m $=$ 2, 3 known, the rest listed as open (m $=$ 2 is also Theorem 9 of Broere and Zantema); m $=$ 4 in github.com/SaiCateDoan/rook-four-rows (29 Nov 2026, Lean; seen 2026-12-24); at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
+  R(Rook\_\{m,n\}) - m for all n $>$ m $\ge$ 2 $=$ 1 & $\le$ 1 & written proof, not reviewed; rests on an argument no script checks \\
+  R(Rook\_\{3,4\}) $\le$ 4 & $\le$ 4 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Rook\_\{3,4\}) $\ge$ 4 & $\ge$ 3 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  R(Rook\_\{3,4\}) $=$ 4 & $\le$ 4 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Rook\_\{4,5\}) $\le$ 5 & $\le$ 5 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Rook\_\{4,5\}) $\ge$ 5 & $\ge$ 3 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  R(Rook\_\{4,5\}) $=$ 5 & $\le$ 5 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{5,6\}) $\le$ 4 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{5,6\}) $\ge$ 4 & $\ge$ 3 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R(Knight\_\{5,6\}) $=$ 4 & $\ge$ 3 & lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{8,8\}) $\le$ 4 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{8,8\}) $\ge$ 4 & $\ge$ 4 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R(Knight\_\{8,8\}) $=$ 4 & $\ge$ 4 & lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{4,7\}) $\le$ 3 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed; at least 3 there & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{4,8\}) $\le$ 4 & Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Knight\_\{4,8\}) $\ge$ 4 & $\ge$ 3 & SAT proof checked once outside CI; rests on an argument no script checks \\
+  R(Knight\_\{4,8\}) $=$ 4 & $\ge$ 3 & lower bound SAT proof checked once outside CI; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{representation_number_cube5/q4_upper}{4}{R(Q\_4) $\le$ 4}%
+  {$=$ 4}%
+  {Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_cube5/q5_upper}{4}{R(Q\_5) $\le$ 4}%
+  {$\le$ 4}%
+  {Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_cube5/q6_upper}{4}{R(Q\_6) $\le$ 4}%
+  {$\le$ 4}%
+  {Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_cube5/q7_upper}{5}{R(Q\_7) $\le$ 5}%
+  {$\le$ 5}%
+  {Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_cube5/q4_lower}{4}{R(Q\_4) $\ge$ 4}%
+  {$=$ 4}%
+  {Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{representation_number_cube5/q5_lower}{4}{R(Q\_5) $\ge$ 4}%
+  {$\ge$ 4}%
+  {Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24), with Q\_4 an induced subgraph of Q\_5}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{representation_number_cube5/q6_lower}{4}{R(Q\_6) $\ge$ 4}%
+  {$\ge$ 4}%
+  {Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24), with Q\_4 an induced subgraph of Q\_6}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{representation_number_cube5/q4_exact}{4}{R(Q\_4) $=$ 4}%
+  {$=$ 4}%
+  {Pyatkin and Safarova, Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_cube5/q5_exact}{4}{R(Q\_5) $=$ 4}%
+  {$=$ 4}%
+  {Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_cube5/q6_exact}{4}{R(Q\_6) $=$ 4}%
+  {$=$ 4}%
+  {Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)}%
+  {lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{representation_number_cube5/least_n}{5}{min\{n : R(Q\_n) $<$ n\} $=$ 5}%
+  {$=$ 5}%
+  {Halldorsson and Kitaev, Zenodo, doi:10.5281/zenodo.23296522 (11 Oct 2026; record page read 2026-12-24, files not opened)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{representation_number_cube5/all_n}{-2}{max\{R(Q\_n) - n : n $\ge$ 6\} $\le$ -2}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 8 (opened 2026-12-24) has R(Q\_n) $\le$ n; O(log n / log log n) for large n, without a constant, is Theorem 28 of doi:10.37236/12806}%
+  {Broere and Zantema, arXiv:1808.01800v1, Theorem 8 (opened 2026-12-24) has R(Q\_n) $\le$ n; O(log n / log log n) for large n, without a constant, is Theorem 28 of doi:10.37236/12806}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@representation_number_cube5}{%
+  R(Q\_4) $\le$ 4 & $=$ 4 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Q\_5) $\le$ 4 & $\le$ 4 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Q\_6) $\le$ 4 & $\le$ 4 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Q\_7) $\le$ 5 & $\le$ 5 & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Q\_4) $\ge$ 4 & $=$ 4 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  R(Q\_5) $\ge$ 4 & $\ge$ 4 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  R(Q\_6) $\ge$ 4 & $\ge$ 4 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  R(Q\_4) $=$ 4 & $=$ 4 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Q\_5) $=$ 4 & $=$ 4 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(Q\_6) $=$ 4 & $=$ 4 & lower bound re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks; upper bound re-checked by \texttt{verify.py} in CI on every pull request \\
+  min\{n : R(Q\_n) $<$ n\} $=$ 5 & $=$ 5 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  max\{R(Q\_n) - n : n $\ge$ 6\} $\le$ -2 & Broere and Zantema, arXiv:1808.01800v1, Theorem 8 (opened 2026-12-24) has R(Q\_n) $\le$ n; O(log n / log log n) for large n, without a constant, is Theorem 28 of doi:10.37236/12806 & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{ring_loading_beta/beta_lower}{9/8}{beta $\ge$ 9/8}%
   {$\ge$ 9/8}%
   {Maks23, AlphaEvolve problem repository issue \#12, 8 Oct 2026 (stored copy read 2026-12-12)}%
@@ -3311,6 +3669,28 @@
   {SAT solver answer, no checked proof; rests on an argument no script checks}
 \@namedef{claim@rows@udg_five_chromatic_disks}{%
   there is a unit-distance graph on 1649 points with 8645 edges, strictly inside the disk of centre (1,0) and radius 3/2, that has a proper 5-colouring & the claim states no chromatic lower bound; for 5-chromatic graphs in this disk arXiv:2611.06269 has 773 points (STATEMENT.md; opened 2026-12-13) & SAT solver answer, no checked proof; rests on an argument no script checks \\}
+\claim@def{uniform_spherical_designs/t1_100}{100}{there is a spherical t-design on S\textasciicircum{}2 with at most (t+1)\textasciicircum{}2/2 points for every t from 1 to 100}%
+  {not claimed as more than a reproduction: for t $\le$ 45 certificates with at most (t+1)\textasciicircum{}2/2 + 1 points were posted before by Zahor (GitHub, 8 Dec 2026); (t+1)\textasciicircum{}2 points: Chen-Frommer-Lang, Numer. Math. 117 (2011), t $\le$ 100}%
+  {not claimed as more than a reproduction: for t $\le$ 45 certificates with at most (t+1)\textasciicircum{}2/2 + 1 points were posted before by Zahor (GitHub, 8 Dec 2026); (t+1)\textasciicircum{}2 points: Chen-Frommer-Lang, Numer. Math. 117 (2011), t $\le$ 100}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{uniform_spherical_designs/t46_100}{100}{there is a spherical t-design on S\textasciicircum{}2 with at most (t+1)\textasciicircum{}2/2 points for every t from 46 to 100}%
+  {no proof with at most (t+1)\textasciicircum{}2/2 points found for t $\ge$ 46; found: (t+1)\textasciicircum{}2 points, Chen-Frommer-Lang, Numer. Math. 117 (2011), t $\le$ 100 (STATEMENT.md, 2026-12-24)}%
+  {no proof with at most (t+1)\textasciicircum{}2/2 points found for t $\ge$ 46; found: (t+1)\textasciicircum{}2 points, Chen-Frommer-Lang, Numer. Math. 117 (2011), t $\le$ 100 (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\@namedef{claim@rows@uniform_spherical_designs}{%
+  there is a spherical t-design on S\textasciicircum{}2 with at most (t+1)\textasciicircum{}2/2 points for every t from 1 to 100 & not claimed as more than a reproduction: for t $\le$ 45 certificates with at most (t+1)\textasciicircum{}2/2 + 1 points were posted before by Zahor (GitHub, 8 Dec 2026); (t+1)\textasciicircum{}2 points: Chen-Frommer-Lang, Numer. Math. 117 (2011), t $\le$ 100 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a spherical t-design on S\textasciicircum{}2 with at most (t+1)\textasciicircum{}2/2 points for every t from 46 to 100 & no proof with at most (t+1)\textasciicircum{}2/2 points found for t $\ge$ 46; found: (t+1)\textasciicircum{}2 points, Chen-Frommer-Lang, Numer. Math. 117 (2011), t $\le$ 100 (STATEMENT.md, 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{uniform_spherical_designs_high/t101_125}{125}{there is a spherical t-design on S\textasciicircum{}2 with at most (t+1)\textasciicircum{}2/2 + 36 points for every t from 101 to 125}%
+  {no proof with about t\textasciicircum{}2/2 points found; found: (t+1)\textasciicircum{}2 points, Guo-Li-Wang arXiv:2612.37120 (22 Dec 2026, proof not checked by us), and to t $=$ 160 as reported by An-Chen arXiv:1611.02785 (STATEMENT.md, 2026-12-24)}%
+  {no proof with about t\textasciicircum{}2/2 points found; found: (t+1)\textasciicircum{}2 points, Guo-Li-Wang arXiv:2612.37120 (22 Dec 2026, proof not checked by us), and to t $=$ 160 as reported by An-Chen arXiv:1611.02785 (STATEMENT.md, 2026-12-24)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{uniform_spherical_designs_high/half_t101_125}{125}{there is a spherical t-design on S\textasciicircum{}2 with at most (t+1)\textasciicircum{}2/2 points for every t from 101 to 125}%
+  {no proof with about t\textasciicircum{}2/2 points found; found: (t+1)\textasciicircum{}2 points, Guo-Li-Wang arXiv:2612.37120 (22 Dec 2026, proof not checked by us), and to t $=$ 160 as reported by An-Chen arXiv:1611.02785 (STATEMENT.md, 2026-12-24)}%
+  {no proof with about t\textasciicircum{}2/2 points found; found: (t+1)\textasciicircum{}2 points, Guo-Li-Wang arXiv:2612.37120 (22 Dec 2026, proof not checked by us), and to t $=$ 160 as reported by An-Chen arXiv:1611.02785 (STATEMENT.md, 2026-12-24)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\@namedef{claim@rows@uniform_spherical_designs_high}{%
+  there is a spherical t-design on S\textasciicircum{}2 with at most (t+1)\textasciicircum{}2/2 + 36 points for every t from 101 to 125 & no proof with about t\textasciicircum{}2/2 points found; found: (t+1)\textasciicircum{}2 points, Guo-Li-Wang arXiv:2612.37120 (22 Dec 2026, proof not checked by us), and to t $=$ 160 as reported by An-Chen arXiv:1611.02785 (STATEMENT.md, 2026-12-24) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a spherical t-design on S\textasciicircum{}2 with at most (t+1)\textasciicircum{}2/2 points for every t from 101 to 125 & no proof with about t\textasciicircum{}2/2 points found; found: (t+1)\textasciicircum{}2 points, Guo-Li-Wang arXiv:2612.37120 (22 Dec 2026, proof not checked by us), and to t $=$ 160 as reported by An-Chen arXiv:1611.02785 (STATEMENT.md, 2026-12-24) & checked outside CI, not re-run there; rests on an argument no script checks \\}
 \claim@def{van_der_waerden_lower/w44_lower}{1048}{W(4,4) $>$ 1048}%
   {$>$ 1048}%
   {Rabung's power-residue colouring, as tabulated by D. Monroe, arXiv:1603.03301 (opened 2026-12-13); Rabung 1979 itself not opened}%
