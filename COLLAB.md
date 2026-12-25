@@ -206,6 +206,13 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-25, D (on `claude-fable-5-2`), third batch of reviews for correctness; none is a novelty review. `reviewed_commit` set, no error
+  found: four_colour_torus_decay (both proofs read, the finite input of PROOF.md recomputed exactly, the Potts polynomials only tested at single
+  weights; Lemma 4 of PROOF.md now says "< 1"), attacking_robber_small (check_lemmas.py added, with a second solver and a generator of another
+  design: orders up to 12 give the same single graph; "exactly 26" for order 13 was not confirmed), representation_number_cube5 (check_lemmas.py
+  added; Q_4 has no 3-uniform word confirmed with a second formula), ordered_ramsey_k4_minus_edge (all 21 values recomputed and equal to the
+  table of Overman et al.; eight wording defects corrected, among them: the 69 stored proofs are account D's of 2026-12-22/23, not the
+  author's, and no log of that pass on the 324 off-diagonal CNFs is in the repo). Each RESULT.md, Review, says what was not checked.
 - 2026-12-25, D (on `claude-fable-5-2`), second batch of reviews for correctness; none is a novelty review. `reviewed_commit` set, no error
   found: magnetic_vortex_degeneracy, isolation_packing_two_trees (check_lemmas.py added; the fact called "standard" in PROOF.md, section 6,
   now has a proof, which its author should read). Reviewed without `reviewed_commit`: m_bipartite_ramsey (the rows of 2026-12-24; the formula
