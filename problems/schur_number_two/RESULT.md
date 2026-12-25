@@ -2,10 +2,15 @@
 
 Status, claim, checks, and review live in `status.toml` at the repo root.
 
-**Status: proved**, with the review receipt `reviews/schur_number_two/proved.toml` (account D,
-2026-12-22, commit 34a5006). A reproduction of a classical result; nothing new is claimed. The
-2026-12-03 review below was done before receipts existed and recorded neither a commit nor the
-models involved, which is why the status was `open` between 2026-12-12 and this review.
+**Status: partial** (since 2026-12-23). The Lean proof of the frozen `Claim` checks and `verify.py`
+passes; only the review is missing. A reproduction of a classical result; nothing new is claimed.
+The work's model was never recorded, so no review can yet show that its reviewer used a different
+model, and the repository requires that (or a person's review). Account D's review of 2026-12-22
+and its receipt `reviews/schur_number_two/proved.toml` are kept for the record, but `status.toml`
+no longer points to the receipt and it does not count. `proved` needs a review by a person, or by
+a model confirmed to differ from the author's. The owner decided this on 2026-12-23. The 2026-12-03
+review below was done before receipts existed and recorded neither a commit nor the models
+involved, which is why the status was `open` between 2026-12-12 and 2026-12-22.
 
 ## Outcome
 
@@ -38,7 +43,8 @@ n ≤ 7 and reproduces S(1) = 1 and S(3) = 13 from OEIS A045652.
 
 ## Review
 
-No receipt yet (see the status note above). The earlier review, kept for the record:
+No review that counts yet (see the status note above). The two earlier reviews, kept for the
+record:
 reviewed on 2026-12-03 by a separate `independent-reviewer` agent that did none of the work.
 Its verdict was **approve**:
 

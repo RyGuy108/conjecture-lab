@@ -160,6 +160,10 @@ def check_targets(report: Report, targets: list[Target]) -> list[str]:
             if theorem not in declarations:
                 errors.append(f"{target.label}: {theorem} is not declared in {target.module}")
                 continue
+            # A listed theorem is a claimed proof: `sorry` may sit in an unsettled problem's
+            # drafts, never behind a theorem that `lean_theorems` presents as a check.
+            if target.allow_sorry and SORRY in declarations[theorem]:
+                errors.append(f"{target.label}: {theorem} is listed in lean_theorems but depends on {SORRY}")
             kind, type_name = report.types.get(theorem, ("missing", "-"))
             if kind != "theorem":
                 errors.append(f"{target.label}: {theorem} is not a theorem ({kind})")

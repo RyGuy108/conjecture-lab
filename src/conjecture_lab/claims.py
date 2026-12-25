@@ -69,6 +69,9 @@ SOURCES = (
 READ = ("full", "partly", "no")
 # Google Scholar answers agents with a human check, so another citation index may stand in for it.
 STAND_IN = {"google-scholar": "forward-citations"}
+# Search engines and trackers cover every subject, so `not_applicable` is no answer for them: say `read = "no"`.
+# (A work that nothing cites yet has no forward citations, so that source is not in this list.)
+ALWAYS_APPLY = ("zenodo", "arxiv-12-months", "github", "google-scholar", "ai-trackers")
 CONSTRUCTIONS = ("doubling", "product", "direct-sum", "recursive", "deletion", "table", "corollary")
 
 _REQUIRED: dict[str, type] = {
@@ -590,6 +593,8 @@ def _entries_errors(record: dict, key: str, field_name: str, required: tuple[str
         if "not_applicable" in row:
             if not _text(row["not_applicable"]) or any(k in row for k in (*text_keys, *allowed)):
                 errors.append(f"{name}: not_applicable needs a reason and stands alone")
+            if key == "search" and name in ALWAYS_APPLY:
+                errors.append(f"{name}: covers every subject, so it cannot be `not_applicable`; search it, or say read = 'no'")
         else:
             errors += [f"{name}: missing `{k}`" for k in text_keys if not _text(row.get(k))]
             if key == "construction" and row.get("reaches") not in ("yes", "no"):

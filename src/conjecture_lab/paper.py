@@ -181,6 +181,9 @@ _NO_FILE = re.compile(r"([a-z][a-z0-9_]*) has no claim file")
 # `% claim: <problem>/<claim id> = <value>` beside a number typed by hand that depends on the claim.
 _TIED = re.compile(r"claim: ([a-z][a-z0-9_]*/[a-z][a-z0-9_]*) = ([^\s;]+)")
 _SWALLOWED = re.compile(r"claim: \S+ = [^\s;]+\s+\S")
+# Any other way of writing such a comment is not compared, so it is refused. `claim: <...` is the rule quoted.
+_COMMENT = re.compile(r"(?<!\\)%(.*)")
+_TIE_LIKE = re.compile(r"(?i)\bclaim\s*:(?!\s*<)")
 _NAMED = re.compile(r"\\claim(?:value|text|previous|source|checked|time|machine|new)\{([^{}#\\]+)\}")
 
 
@@ -194,8 +197,8 @@ def check_text(root: Path, problems: list[Problem]) -> list[str]:
             values[f"{problem.slug}/{claim.id}"] = claim.value
             with_file.add(problem.slug)
     errors = []
-    for path in sorted((root / "papers").glob("*/*.tex")):
-        if path.parent.name == "build":
+    for path in sorted((root / "papers").rglob("*.tex")):
+        if "build" in path.relative_to(root).parts:
             continue
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             where = f"{path.relative_to(root).as_posix()}:{number}"
@@ -207,6 +210,9 @@ def check_text(root: Path, problems: list[Problem]) -> list[str]:
                     errors.append(f"{where} names the claim {name}, which does not exist")
             if _SWALLOWED.search(line):
                 errors.append(f"{where} has text after its `claim:` comment, which LaTeX does not print; start a new line")
+            comment = _COMMENT.search(line)
+            if comment and len(_TIE_LIKE.findall(comment.group(1))) != len(_TIED.findall(comment.group(1))):
+                errors.append(f"{where} has a `claim:` comment that cannot be compared; write `% claim: <problem>/<claim id> = <value>`")
             for name, typed in _TIED.findall(line):
                 if name not in values:
                     errors.append(f"{where} is tied to the claim {name}, which does not exist")
