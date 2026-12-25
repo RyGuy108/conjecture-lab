@@ -1,4 +1,4 @@
-"""Count self-avoiding polygons on the half-Manhattan lattice (OEIS A336742) with two
+"""Count self-avoiding polygons on the half-Manhattan lattice (OEIS A336742) with
 independently written transfer-matrix programs, and write result.json.
 
 Run from the repo root:
@@ -13,9 +13,10 @@ Programs (C++17, g++ -O2; see the comment at the top of each file):
 - program_b_tm.cpp: written separately; directed form of the rule (traversal direction
   stored at each open end), arc labels, inclusion-exclusion over strip heights, a different
   wide/tall split, 128-bit counts.
+- program_c_rowsweep.cpp: sweeps whole rows from top to bottom; not run by this script, only its stored output is read.
 - brute_force.c: depth-first search over square-lattice polygons with a check of the rule
   on each (used for small n only).
-The long runs are kept in data/ (one file per strip); --record only parses those.
+The long runs are kept in data/ (A, B: one file per strip; C: one file per run and modulus); --record only parses those.
 """
 
 from __future__ import annotations
@@ -108,9 +109,19 @@ def load_dir(d: Path, prefix: str) -> dict[tuple[int, int], dict[int, int]]:
     return outs
 
 
+MODULI = {"N38_mod_2pow64.txt": 2**64, "N38_mod_4611686018427387847.txt": 2**62 - 57}
+
+
 def load_c() -> dict[int, int]:
-    """Program C's counts. Its run at N = 38 worked modulo 2^64; the table adds 3 * 2^64 to a(38) (see RESULT.md)."""
-    return {int(n): int(v) for n, v in (line.split() for line in (C_RUN / "a336742_n2_38.txt").read_text().splitlines() if line)}
+    """Program C's counts, from its two runs at N = 38 alone. The moduli are coprime (one is odd) and a(n) <= 3^(2n-1) is less than
+    their product: a cycle leaves its leftmost top vertex eastward, then has at most 3 choices at each of 2n - 1 steps."""
+    (m, p), (r, s) = MODULI.values(), (
+        {int(a): int(b) for a, b in (line.split() for line in (C_RUN / name).read_text().splitlines() if line and line[0] != "#")}
+        for name in MODULI
+    )
+    if not r.keys() == s.keys() == set(range(2, 39)) or 3**75 >= m * p:
+        raise ValueError("program C's runs do not determine a(2..38)")
+    return {n: r[n] + m * ((s[n] - r[n]) * pow(m, -1, p) % p) for n in sorted(r)}
 
 
 def record() -> int:

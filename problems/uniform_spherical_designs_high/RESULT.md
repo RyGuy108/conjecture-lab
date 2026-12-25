@@ -5,7 +5,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 ## Outcome
 
 For every t = 101..125 there is a spherical t-design on S^2 with the number of points in the second column (icosahedral symmetry,
-checked in CI) and one with the number in the third (group T, O or I; checked off CI).
+checked in CI) and one with the number in the third (group T, O or I; checked in CI except at t = 101, 104, 106 and 110).
 
 | t | N, result.json | N, result_half.json | (t+1)^2/2 |
 |---|---|---|---|
