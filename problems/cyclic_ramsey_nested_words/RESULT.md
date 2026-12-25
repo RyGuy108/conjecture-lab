@@ -123,8 +123,8 @@ j = 3 (r = 4..7); Section 4 with M(w) of all eleven words and the pattern for ev
 case analysis inside the proof of Lemma 2; the reduction "one run settles all r > B" in the proof of the Claim; Konig's and
 Turan's theorems and the limit in Corollary 8. **Not opened**: Theorem 4.1 of arXiv:2611.08375. PROOF.md now has a Section 5 that
 lists this, and its status line, the `claim` in status.toml and `theorem_1` in claims.toml no longer say "not reviewed" (the
-freeze on claim texts ended on 2026-12-25). Those are the only changes to PROOF.md since the commit read; `reviewed_commit` names
-the commit that holds them. No person has read the proof.
+freeze on claim texts ended on 2026-12-25). Those are the only changes to PROOF.md since the commit read; `reviewed_commit` is
+edd335754c2d28ab43660798a51cbb8765411c69, the commit that holds them. No person has read the proof.
 
 **Not checked.** arXiv:2611.08375 and every other source; the annealing search and how the words were found; the pattern of
 Section 4 for r other than those of the recorded words; any search for smaller k.

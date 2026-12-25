@@ -150,6 +150,7 @@ status = "partial"
 claim = "Explicit circular words give R_cyc(NM_36,K_10) >= 181, R_cyc(NM_60,K_7) >= 211, R_cyc(NM_84,K_8) >= 337, R_cyc(NM_62,K_9) >= 281, R_cyc(NM_70,K_9) >= 321 and R_cyc(NM_80,K_11) >= 451, each above kl, the value in Conjecture 4.36 of arXiv:2604.16188; checked from the definition by verify.py. PROOF.md proves by hand R_cyc(NM_{2(l+8)},K_l) >= l^2+9l-9 for l >= 5, which is above kl from l = 10 on. The conjecture was already refuted, for every fixed l >= 3 and large k that are not named, by Kucheriya, Petr and Yan (arXiv:2611.08375, Theorem 4.1, Nov 2026); only the explicit cases are from here. No earlier source with an explicit k was found (searches of 2026-12-24; Google Scholar, zbMATH, MathSciNet and the OEIS search not read). Not shown: the smallest k for any l, upper bounds, anything explicit for l <= 6. PROOF.md was reviewed by account D, on another model, on 2026-12-24 and found to hold (a review of correctness, not of novelty; Theorem 4.1 of arXiv:2611.08375, on which only Corollary 8 rests, was not opened in it); no person has read it."
 verify = ["verify.py", "verify_lowgroup.py"]
 lemma_check = "check_lemmas.py"
+reviewed_commit = "edd335754c2d28ab43660798a51cbb8765411c69"
 
 [problems.ex_c6_small]
 title = "Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds"
@@ -246,6 +247,7 @@ status = "partial"
 claim = "House = 5-cycle plus one chord, subgraphs not necessarily induced, graphs not necessarily connected. Checked in CI from the definition: sat(n, house) = 5, 8, 9, 10, 12 for n = 5..9 (values already in a 2014 table of Jambulapati and Faudree) with all extremal graphs, and constructions with ceil(3(n-1)/2) edges for 5 <= n <= 40 (5 edges for n = 5, 10 for n = 8). Off-CI enumeration, two filter programs: 14, 15, 17, 18, 20 for n = 10..14. Written proof in PROOF.md, read line by line by account D on another model on 2026-12-25 with no error found (a review of correctness, not of novelty; not read by a person, not formalised): sat(n, house) = ceil(3(n-1)/2) for every n >= 5 except n = 5 (value 5) and n = 8 (value 10), which would answer Problem 5.2 of Hua and Peng, arXiv:2606.22006, and for odd n >= 7 the complete list of extremal graphs. Not found elsewhere in the places listed in STATEMENT.md; OEIS, Zenodo, House of Graphs, Google Scholar and MathSciNet were not searched."
 verify = ["verify.py"]
 lemma_check = "check_lemmas.py"
+reviewed_commit = "edd335754c2d28ab43660798a51cbb8765411c69"
 
 [problems.hypercube_decycling]
 title = "Decycling number of the hypercube Q_n for n = 9..13"
