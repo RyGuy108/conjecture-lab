@@ -67,7 +67,7 @@ are mine) and wrote check_lemmas.py. Author: account A or B on Claude Opus, so t
 novelty review: no cited paper was opened, no search was repeated, and nothing here is called new.
 
 Commit read: c38e492998e1d6aa86710ab1abb142ae13e4c345; the folder was last changed in 444d8f5dcc761794da5849c4facb7a872c46d586 (git tree 6026e139424db0f88b8adb287bce018792150246, the
-same as when the reading began). `reviewed_commit`: REVIEWED_COMMIT, which adds check_lemmas.py and its test, the proof of one fact in PROOF.md,
+same as when the reading began). `reviewed_commit`: 9e86281d79120ea4d2c70e9e70733d089000f3b8, which adds check_lemmas.py and its test, the proof of one fact in PROOF.md,
 section 6, the new wording about review, and this section. No receipt: the status stays `partial`.
 
 | Statement | Verdict |

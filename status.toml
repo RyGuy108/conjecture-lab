@@ -301,6 +301,7 @@ title = "Isolation number, domination number and packing number in 2-trees and o
 status = "partial"
 claim = "Computer-assisted proofs (PROOF.md), reviewed by account D on another model on 2026-12-25 with no error found in the mathematics (a review of correctness, not of novelty; no person has read them), of three inequalities for the isolation number iota, domination number gamma and packing number rho: iota <= rho for every chordal graph without K4, so for every 2-tree and every maximal outerplanar graph (asked for the latter in arXiv:2606.18172, p. 18); gamma <= 2 rho - 1 for every maximal outerplanar graph other than the 6-vertex sun; iota <= 2 rho - 1 for every connected outerplanar graph other than C5; each with equality for every value of rho. verify.py checks the finite conditions of the proofs (lists of 9, 19 and 99 table profiles closed under the gluing operations), the gluing formulas on small graphs, and the example graphs. The written lemmas were re-derived by a second agent of the same model family and recomputed on small cases from the definitions by check_lemmas.py, and no claim of novelty is made (some required sources could not be searched)."
 verify = ["verify.py"]
+reviewed_commit = "9e86281d79120ea4d2c70e9e70733d089000f3b8"
 lemma_check = "check_lemmas.py"
 
 [problems.k_subset_superstrings]
