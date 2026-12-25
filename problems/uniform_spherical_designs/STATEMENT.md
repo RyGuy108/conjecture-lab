@@ -47,7 +47,7 @@ proved are in result.json. No Lean challenge.
   - Besevic, Zenodo 24692552 (30 Nov 2026; description read): product Gauss rules with about (D+1)(D+2)/2 nodes and
     unequal weights. These are weighted designs and not what is claimed here.
 - **What is known:** for t <= 45, posted certificates with about (t+1)^2/2 + 1 points (even t) or fewer than
-  (t+1)^2/2 (odd t). For t >= 46 the smallest sizes with a proof that we found are (t+1)^2, apart from this
+  (t+1)^2/2 (odd t >= 9). For t >= 46 the smallest sizes with a proof that we found are (t+1)^2, apart from this
   repository's own earlier certificates. Numerical designs near t^2/2 have been public since 2013-2018.
 - **Verdict:** the sizes are essentially the known numerical ones; what is added is the proof, for every t of
   the range. For t <= 45 the statement was in substance already covered by Zahor's certificates. For 46 <= t <= 100 no earlier
