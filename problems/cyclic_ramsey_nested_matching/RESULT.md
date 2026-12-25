@@ -269,7 +269,7 @@ argument is short, so it may well be known to the authors; we found no statement
 ### Review by account D, 2026-12-25 (a review of correctness, not of novelty)
 
 Reviewer: account D on `claude-fable-5-2`; the authors' runs were on Claude Opus models, so this is another model, and no
-person has reviewed the folder. Commit reviewed: REVIEWED_COMMIT.
+person has reviewed the folder. Commit reviewed: f4f14abc537b1f1513107c464b8a283f301a6dd7.
 
 **Verdict: every recorded value holds on every check made.** For each of the 15 cells with a recorded refutation
 (the six cells with l >= 4, the l = 3 cells k = 7, 8, 9, 10, the two monotone-path cells and the three controls) a formula

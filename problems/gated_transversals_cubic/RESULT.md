@@ -47,7 +47,7 @@ Commands are run from the repo root, except where a folder is named.
 
 Reviewer: account D on `claude-fable-5-2`; the author is account B on a Claude Opus model, so this is another model, and no person
 has read the proof. A helper of the reviewer on the same model did the first pass and wrote the programs; the reviewer then
-read PROOF.md in full and ran every check named below again. Commit reviewed: REVIEWED_COMMIT.
+read PROOF.md in full and ran every check named below again. Commit reviewed: f4f14abc537b1f1513107c464b8a283f301a6dd7.
 
 **Verdict: no error found in PROOF.md. The least order 36 and the count 4 hold on every check made**, given the hand proofs
 named in PROOF.md, Section 5. None of this is presented as a discovery; no literature search was made in this review.

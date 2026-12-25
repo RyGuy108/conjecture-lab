@@ -55,7 +55,7 @@ with two different cuts, a(23) twice at the cut 11 + 12 (with and without the mi
 ### Review by account D, 2026-12-25 (a review of correctness, not of novelty)
 
 Reviewer: account D on `claude-fable-5-2`; the author's programs were written on a Claude Opus model, so this is another
-model, and no person has reviewed the folder. Commit reviewed: REVIEWED_COMMIT.
+model, and no person has reviewed the folder. Commit reviewed: f4f14abc537b1f1513107c464b8a283f301a6dd7.
 
 **Verdict: the three terms hold.** A counting program written by the reviewer from STATEMENT.md gives
 a(17) = 5514055728440, a(18) = 29605912267400 and a(19) = 158688978672872, the values recorded here. Whether these
