@@ -1,8 +1,8 @@
 """Recount of neighbour-avoiding walks on the bcc lattice (A336906) and the fcc lattice (A336907)
 in plain Python integers, by cutting each walk in the middle.
 
-    python3 recount_walks.py bcc 18      # a(18), about two minutes
-    python3 recount_walks.py fcc 16      # a(16), about two minutes
+    python3 program_d_halves.py bcc 18      # a(18), about two minutes
+    python3 program_d_halves.py fcc 16      # a(16), about two minutes
 
 WHAT IS COUNTED. Walks w_0 = 0, ..., w_n with w_i, w_(i+1) nearest neighbours, all sites different and w_i, w_j not
 nearest neighbours for |i - j| > 1.

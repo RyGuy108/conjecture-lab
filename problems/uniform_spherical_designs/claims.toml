@@ -16,7 +16,7 @@ bind = { value = "/t_last" }
 rests_on = "Sobolev's theorem (averaging over the group), Molien's formula, Brouwer's fixed point theorem, and the bounds for the chart and for the rounding written out in RESULT.md, The proof; no script checks these arguments"
 novelty = "none"
 previous_best = ""
-previous_best_source = "not claimed as more than a reproduction: for t <= 45 certificates with at most (t+1)^2/2 + 1 points were posted before by Zahor (GitHub, 8 Dec 2026); (t+1)^2 points: Chen-Frommer-Lang, Numer. Math. 117 (2011), t <= 100"
+previous_best_source = "not claimed as more than a reproduction: for t <= 45 certificates with at most (t+1)^2/2 + 3.5 points (+ 1.5 at even t other than 4) were posted before by Zahor (GitHub, 8 Dec 2026); (t+1)^2 points: Chen-Frommer-Lang, Numer. Math. 117 (2011), t <= 100"
 
 [[claim]]
 id = "t46_100"

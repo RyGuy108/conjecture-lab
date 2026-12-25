@@ -1,5 +1,5 @@
-"""Count neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906) with two
-independent C programs, and write result.json.
+"""Count neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906) with
+independent programs, and write result.json.
 
 Run from the repo root:
     uv run python problems/naw_bcc_walks/search.py --run 12     # compile both, compare to n = 12
@@ -14,6 +14,7 @@ Programs (plain C, gcc -O2):
   w=(1,-1,1), neighbours of each candidate scanned directly; symmetry used only for the
   first two steps (factor 8, then second-step weights 1, 3, 3).
   Usage: naw_b N [rank P D] (ranks take depth-D prefixes round-robin; sum them).
+- program_c_halves.cpp and program_d_halves.py: cut each walk in the middle; not run by this script, only their stored output is read.
 The long runs are recorded in data/; --record only parses those logs.
 """
 
@@ -53,7 +54,7 @@ def summed(files: list[str], first: int) -> dict[int, int]:
 
 
 def halves_runs() -> dict[int, int]:
-    """Program C (program_c_halves.cpp): one file per split p+q in data/program_c; all splits of one n must agree."""
+    """Program C (program_c_halves.cpp): one file per run in data/program_c, which may hold several splits p+q; all splits of one n must agree."""
     out: dict[int, int] = {}
     for f in sorted((DATA / "program_c").glob("bcc_*.out")):
         for line in f.read_text().splitlines():

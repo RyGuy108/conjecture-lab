@@ -29,7 +29,7 @@ not_applicable = "no integer sequence is involved"
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv searches (certified, interval and computer-assisted proofs of three-body periodic orbits; free-fall and brake orbits); papers 2612.31057, 2612.37210, 2611.41774, 2503.00432 read in the relevant parts; the full listings of math.DS and nlin.CD were not walked"
-found = "proofs for other orbits only: spatial choreographies (2612.37210), first syzygies (2611.41774)"
+found = "proofs for other orbits only: spatial choreographies (2612.37210); 2611.41774 is on first syzygies and proves no periodic orbit"
 
 [[record.search]]
 source = "github"
@@ -43,7 +43,7 @@ not_applicable = "no graph is involved"
 [[record.search]]
 source = "surveys-tables"
 query = "Hristov, Hristova, Dmitrasinovic, Tanikawa, arXiv:2308.16159, Tables 1 and 2"
-found = "numerical values, no proof claimed. The catalogue site db2.fmi.uni-sofia.bg COULD NOT BE READ from here (refused); the 80-digit seeds were taken from it by an earlier session"
+found = "numerical values, no proof claimed. The catalogue site db2.fmi.uni-sofia.bg COULD NOT BE READ on 2026-12-24 (refused); the 80-digit seeds were taken from it by earlier sessions, and account D compared them with it on 2026-12-22"
 
 [[record.search]]
 source = "google-scholar"

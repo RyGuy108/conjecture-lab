@@ -35,7 +35,7 @@ found = "Guo-Li-Wang 2612.37120 (exactly (t+1)^2 points, every t); Xu-Xu 2612.32
 [[record.search]]
 source = "github"
 query = "repository search 'spherical design(s)' pushed since 1 Oct 2026, 's2quadrature', 'spherical designs certified'; code search 'spherical design' with krawczyk, interval certificate, arb certified existence, kantorovich (first 25-30 paths of each)"
-found = "dmytrozahor/spherical-designs-certified (8 Dec 2026): certificates for t <= 45 only, about (t+1)^2/2 + 1 points (even t) or fewer than (t+1)^2/2 (odd t); FTLgj/spherical-t-designs: code of 2612.37120; jblack874: t <= 21. Nothing for t >= 46. Issues and forks not read"
+found = "dmytrozahor/spherical-designs-certified (8 Dec 2026): certificates for t <= 45 only, about (t+1)^2/2 + 1 points (even t) or fewer than (t+1)^2/2 (odd t >= 9); FTLgj/spherical-t-designs: code of 2612.37120; jblack874: t <= 21. Nothing for t >= 46. Issues and forks not read"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -59,7 +59,7 @@ found = "no proof with about t^2/2 points for t >= 46"
 [[record.construction]]
 kind = "doubling"
 tried = "antipodal doubling X with -X of a design of even degree 2s gives degree 2s+1 only, with twice the points"
-result = "from a proved 2s-design with at least (s+1)^2 points it gives more points than the bound allows for the sizes known"
+result = "adding the antipodes of a 2s-design with N points gives a (2s+1)-design with 2N points, so N <= (s+1)^2 would be needed; the proved 2s-designs have about (2s+1)^2/2 points, about twice as many"
 reaches = "no"
 
 [[record.construction]]
@@ -132,7 +132,7 @@ found = "Guo-Li-Wang 2612.37120 (exactly (t+1)^2 points, every t); Xu-Xu 2612.32
 [[record.search]]
 source = "github"
 query = "repository search 'spherical design(s)' pushed since 1 Oct 2026, 's2quadrature', 'spherical designs certified'; code search 'spherical design' with krawczyk, interval certificate, arb certified existence, kantorovich (first 25-30 paths of each)"
-found = "dmytrozahor/spherical-designs-certified (8 Dec 2026): certificates for t <= 45 only, about (t+1)^2/2 + 1 points (even t) or fewer than (t+1)^2/2 (odd t); FTLgj/spherical-t-designs: code of 2612.37120; jblack874: t <= 21. Nothing for t >= 46. Issues and forks not read"
+found = "dmytrozahor/spherical-designs-certified (8 Dec 2026): certificates for t <= 45 only, about (t+1)^2/2 + 1 points (even t) or fewer than (t+1)^2/2 (odd t >= 9); FTLgj/spherical-t-designs: code of 2612.37120; jblack874: t <= 21. Nothing for t >= 46. Issues and forks not read"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -156,7 +156,7 @@ found = "no proof with about t^2/2 points for t >= 46"
 [[record.construction]]
 kind = "doubling"
 tried = "antipodal doubling X with -X of a design of even degree 2s gives degree 2s+1 only, with twice the points"
-result = "from a proved 2s-design with at least (s+1)^2 points it gives more points than the bound allows for the sizes known"
+result = "adding the antipodes of a 2s-design with N points gives a (2s+1)-design with 2N points, so N <= (s+1)^2 would be needed; the proved 2s-designs have about (2s+1)^2/2 points, about twice as many"
 reaches = "no"
 
 [[record.construction]]

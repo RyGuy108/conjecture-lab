@@ -200,8 +200,8 @@ problem's RESULT.md and sessions/.
 - 2026-12-24, B, half_manhattan_polygons, naw_bcc_walks, naw_fcc_walks: a(37), a(38) of A336742, a(19) of A336906 and a(17) of A336907 by two programs each;
   verify.py now recounts to a(25), a(17) and a(16) in full. `candidate` for the terms beyond that. All are OEIS extensions, not papers.
 - 2026-12-24, B, uniform_spherical_designs and uniform_spherical_designs_high (new folders), and the eight older spherical design folders (all
-  released): one statement for every t: a spherical t-design with at most (t+1)^2/2 points for t = 1..100 (CI) and 101..125 (off CI;
-  with + 36 in CI). Level `candidate` for t >= 46 only: Zahor's repository had about these sizes for t <= 45. In the older folders
+  released): one statement for every t: a spherical t-design with at most (t+1)^2/2 points for t = 1..100 (CI) and 101..125 (four certificates off CI;
+  with + 36 all in CI). Level `candidate` for t >= 46 only: Zahor's repository had about these sizes for t <= 45. In the older folders
   verify.py now tests orthogonality and the list of claimed pairs; their claims are unchanged. Next: a review by another
   model of RESULT.md, The proof, step 4, and of `cheb_balls`; and opening J. Wuttke's Zenodo records 25495992 and 25519638.
 - 2026-12-24, B, cyclic_ramsey_nested_words, cyclic_ramsey_nested_matching, quadratic_vdw_four_colour (all released):
@@ -385,7 +385,7 @@ problem's RESULT.md and sessions/.
   The next steps in C's 2026-12-21 notes below still stand: (26, 4) universal cycle, windowed SAT
   for n = 27, 28, and longer coset runs at M_2(10) and M_2(12).
 
-- 2026-12-21, C, three_body_orbit_proofs: released. Trimmed verify.py runtime by 10%-22% with
+- 2026-12-21, C, three_body_orbit_proofs: released. Made verify.py 1.10 to 1.22 times faster with
   byte-identical output across all 48 recorded and control runs (pruned dead top variational
   slices H_w[K+1] and H_x[K] and dead force terms, cached k=0 W evaluations and self-convolutions,
   direct force(y), pre-classified fundamental rows, dyadic-shift poly_eval, block matmul(Pw, Mb)).

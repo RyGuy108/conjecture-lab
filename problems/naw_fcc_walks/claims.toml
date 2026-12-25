@@ -1,6 +1,6 @@
 # What this problem establishes; format in README.md. verify.py recounts n <= 16 itself: to 7 by direct search, then by cutting each walk
 # in the middle. Beyond that it only compares the recorded values. The terms are in no source we could read, but they are not hard to get:
-# a direct search on one machine reaches a(16) in under half an hour. Longer terms from one program only are in the record and are not claims.
+# a direct search on one machine reaches a(16) in about 40 minutes of CPU. Longer terms from one program only are in the record and are not claims.
 
 [[claim]]
 id = "recount_to_16"

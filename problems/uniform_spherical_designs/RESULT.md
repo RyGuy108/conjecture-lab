@@ -25,10 +25,10 @@ At t = 6 the design is the 7-design with 24 points, at t = 4 the icosahedron.
 
 Compared with other work (sizes only):
 
-- Zahor's posted certificates, t <= 45: smaller here by 2 or 6 points at every even t >= 8 and at t = 15 and 29, equal at
-  t = 9 and 17, larger at the other odd t. So this is **not** the smallest proved size for each t.
+- Zahor's posted certificates, t <= 45: smaller here at every even t (by 2 or 6 points for t >= 8) and at t = 3, 5, 7, 15 and 29, equal at
+  t = 9 and 17, larger at the other odd t from 11 on. So this is **not** the smallest proved size for each t.
 - Womersley's numerical designs: smaller here at every even t from 8 to 100; larger at most odd t, where his antipodal
-  designs have about t/2 fewer points.
+  designs have 2 to 46 points fewer (they are about t/2 below the bound).
 - Gräf's numerical table (the entries read): the same size at nearly every even t listed; at t = 64, 84 and 94 ours has 12
   points fewer (2100, 3600, 4500 against 2112, 3612, 4512). Whether other tables have these sizes was not checked.
 - The older folders of this repository with t >= 46: same sizes or larger ones (47, 53, 55, 61 and 64 are smaller here).
@@ -39,7 +39,8 @@ Remark (a count, not an existence statement). With E_G(t) the number of independ
 degree <= t, k generic orbits have 2k free coordinates against E_G(t) equations, which suggests
 N_G(t) = |G| ceil(E_G(t)/2) points. |G| E_G(t) - (t+1)^2 depends only on t mod 60, and 120 more in t changes E_G(t) by an even
 number for all three groups, so N_G(t) - (t+1)^2/2 has period 120 in t; by computer (t <= 299) the least of N_T, N_O, N_I is at most
-(t+1)^2/2. So the same method could reach (t+1)^2/2 at every t, one certificate at a time.
+(t+1)^2/2. So the same method might reach (t+1)^2/2 at every t, one certificate at a time; but at t = 11, 19, 24, 29,
+34, 39 and 54 the design found here has 12 or 18 points more than this count.
 
 ## The proof
 
@@ -79,7 +80,7 @@ rounded to 128 bits with its radius raised by 2 units; the rest of the test is e
   wrong size, a design of too low degree, an extra row that reuses a design, a broken bound).
 - Second checker, `second_check.py` (Arb balls, python-flint; other groups construction, zonal functions sum_g P_l(<g a, x>) instead of
   the generators, completeness from SO(3) characters and nonzero Gram determinants, another chart, box 2^-80,
-  separation of all points in 64-bit integers): every certificate proved, 2026-12-24, about 1 to 217 s each
+  separation of all points in 64-bit integers): every certificate proved, 2026-12-24, 0.1 to 142 s each (up to 330 s for those of the second folder)
   (`second_check.log`). It was written in the same session as verify.py, by the same model.
 - A floating-point check of all degree 1..t averages over the N centre points agreed (evidence only).
 - `uv run pytest problems/uniform_spherical_designs`.
@@ -107,4 +108,4 @@ GitHub repositories, the journal version of Gräf-Potts.
 
 - In the plain Chebyshev recurrence the interval radii grow exponentially with the degree; tetrahedral designs of degree 101
   and 104 failed until the mean value form (`cheb_balls`) and rho = 2^-100 were used.
-- Tetrahedral designs of degree >= 101 cost 140 to 290 s each to verify, icosahedral ones 2 to 60 s.
+- Tetrahedral designs of degree >= 101 cost 140 to 290 s each to verify, octahedral ones 21 to 47 s and icosahedral ones 2 to 8 s (t <= 125).

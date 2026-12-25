@@ -32,22 +32,22 @@ Program C ran twice at N = 38, modulo 2^64 and modulo 2^62 - 57 (2026-12-24 and 
 the product of the two moduli, so the two residues give a(37) and a(38) exactly (`search.load_c`, a test). They equal program A's 128-bit counts. A
 prediction from a(2..36) by differential approximants, made before the comparison, had given both to within 1e8 and 3e9.
 
-Numerical only (39 terms, differential approximants, data/program_c_N38/notes.md): growth constant 2.097433(3) per step (so a(n) grows like 4.39923^n), exponent -2.5000(3), that is, the
+Numerical only (37 terms, a(2..38), differential approximants, data/program_c_N38/notes.md): growth constant 2.097433(3) per step (so a(n) grows like 4.39923^n), exponent -2.5000(3), that is, the
 usual exponent of two-dimensional polygons. The quoted errors are judged from the spread and are not bounds. Not submitted to OEIS (that needs Ryan's yes).
 
 ## How it was checked
 
 - `uv run python problems/half_manhattan_polygons/verify.py` (exit 0, about 1 minute; since 2026-12-24 it recounts a(2..25) in full by its own transfer
   matrix in Python, cut half way along the polygon, which shares no code with the C++ programs; it also equals a(28) in 4 minutes): shape,
-  counts are ints (positive for n >= 2), the two programs agree on every n, a(0..22) equal
-  OEIS, every new term has two values, and a(0..13) equal a recount by a third method
+  counts are ints (positive for n >= 2), the recorded programs agree on every n, a(0..22) equal
+  OEIS, every new term has two or three values, and a(0..13) equal a recount by a third method
   (plain Python depth-first search on the directed lattice itself, cycles followed in their
   street direction from the lowest-then-leftmost vertex). Controls: 1 good, 10 bad. A wrong
   term after a(25) on which the programs agree cannot be caught by verify.py.
 - Program A, `program_a_tm.cpp`: vertex-by-vertex column sweep, parenthesis states, touch
   flags for the strip's top and bottom rows, the parity form of the rule (STATEMENT.md),
   a sweep along x for w >= h and along y for h > w, pruning by a completion bound, 128-bit
-  counts (-DWIDE). N = 38, one strip at a time: 1061 s CPU in total, slowest strip 310 s
+  counts (-DWIDE). N = 38, one strip at a time: 1061 s in total, slowest strip 310 s
   (data/program_a_N38/; times.txt).
 - Program B, `program_b_tm.cpp` (written separately): the directed form of the rule (each
   open end stores whether the traversal leaves or enters through it), arc labels with
@@ -57,16 +57,16 @@ usual exponent of two-dimensional polygons. The quoted errors are judged from th
   61 min wall (data/program_b_N36/).
 - Program C, `program_c_rowsweep.cpp` (account B, 2026-12-24, written from the definition by a helper that saw neither this folder nor the values): sweeps
   whole rows from top to bottom, states are cut columns with a matching, no bounding box, no strip sizes and no inclusion-exclusion; its pruning bounds are proved in
-  data/program_c_N38/notes.md. N = 36 modulo the prime 2^62 - 57 in 51 min; N = 38 modulo 2^64 and
-  modulo that prime, in resumed pieces, one to two hours each on 3 cores. Build: g++ -O3 -march=native -fopenmp.
-- Both programs reproduce the square-lattice polygon counts OEIS A002931 with the rule
+  data/program_c_N38/notes.md. N = 36 modulo the prime 2^62 - 57 in 51 min; N = 38 modulo 2^64 in about
+  2 h 40 min and modulo that prime in about 1 h 45 min (3 workers), both in resumed pieces. Build: g++ -O3 -march=native.
+- Programs A and B reproduce the square-lattice polygon counts OEIS A002931 with the rule
   switched off, and `brute_force.c` (square-lattice polygons by depth-first search, rule
-  checked on each) reproduces A002931 and A336742 for small n; `test_problem.py` runs all
-  three at small sizes.
+  checked on each) reproduces A002931 and A336742 for small n; `test_problem.py` runs
+  these three at small sizes; program C's stored outputs are compared, not rerun.
 - `uv run python problems/half_manhattan_polygons/search.py --record` rebuilds result.json
   from data/; `search.py --run 18` builds both programs and compares them to 2n = 36 (a few
   seconds).
-- Both programs were written by the same author (this session); their logic shares only
+- Programs A and B were written by the same author (one session); their logic shares only
   the general finite-lattice method.
 
 ## Review
@@ -85,16 +85,17 @@ independence, and found no error.
   state. That bound is wrong (the remaining part of a polygon pairs the open ends by a
   different matching than the arcs on the left), and it undercounted from 2n = 22 on; it
   was replaced by the consecutive-gap bound before any recorded run.
-- Program B at N = 38 with 4 jobs in parallel ran out of memory (about 6 GB for the
-  largest mode-1 strip); N = 36 with 3 jobs fitted.
+- Program B at N = 38 with 4 jobs in parallel ran out of memory; N = 36 with 3 jobs fitted (about 6 GB for
+  the largest mode-1 strip).
 
 ## Could this be a paper?
 
-Not on the terms alone. The finite-lattice transfer matrix for polygons on one-way lattices is due to Enting and Guttmann (1985); this is the same method on a
+Not on the terms alone. The finite-lattice transfer matrix for polygons on one-way lattices goes back, by its title and later citations, to Enting and Guttmann (1985); this is the same method on a
 variant that they did not treat, as far as we could read. A short note would need more: the half-Manhattan lattice next to the Manhattan and L lattices, with walks as
 well as polygons, and an analysis of the exponent. The natural use of the terms is an OEIS extension.
 
 ## Sources not read
 
 Enting-Guttmann 1985 (full text), Malakis 1975, Guttmann 1983, Lin-Kao 1999; the OEIS value search and history page; Google Scholar, zbMATH, MathSciNet; the
-twelve-month arXiv listings in full. Of the 61 papers that OpenAlex lists as citing Enting-Guttmann 1985, 46 were not looked at.
+twelve-month arXiv listings in full. Of the 61 papers that OpenAlex lists as citing Enting-Guttmann 1985, only the newest 15 were
+looked at (titles), with 43 titles in Semantic Scholar.

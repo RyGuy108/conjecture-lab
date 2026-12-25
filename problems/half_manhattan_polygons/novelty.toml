@@ -34,7 +34,7 @@ found = "nothing. The twelve-month listings were not walked in full"
 
 [[record.search]]
 source = "github"
-query = "code search for each of a(23) to a(36) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
+query = "code search for each of a(23) to a(38) (the last two on 2026-12-25) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
 found = "the values occur only in this repository (two chance hits for a(23)); joeis has the direct search behind the OEIS entry"
 
 [[record.search]]
@@ -131,7 +131,7 @@ found = "nothing. The twelve-month listings were not walked in full"
 
 [[record.search]]
 source = "github"
-query = "code search for each of a(23) to a(36) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
+query = "code search for each of a(23) to a(38) (the last two on 2026-12-25) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
 found = "the values occur only in this repository (two chance hits for a(23)); joeis has the direct search behind the OEIS entry"
 
 [[record.search]]
@@ -228,7 +228,7 @@ found = "nothing. The twelve-month listings were not walked in full"
 
 [[record.search]]
 source = "github"
-query = "code search for each of a(23) to a(36) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
+query = "code search for each of a(23) to a(38) (the last two on 2026-12-25) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
 found = "the values occur only in this repository (two chance hits for a(23)); joeis has the direct search behind the OEIS entry"
 
 [[record.search]]
