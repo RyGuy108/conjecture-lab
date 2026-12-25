@@ -72,7 +72,7 @@ Versions: g++ 13.3.0; Python 3.13.18; no solver is used.
 
 Reviewer: account D on `claude-fable-5-2`; the authors are on Claude Opus models, so this is another model, and no person has
 read the proof. A helper of the reviewer on the same model did the first pass and wrote the programs; the reviewer then read
-PROOF.md in full, opened the source, and ran every check named below again. Commit reviewed: REVIEWED_COMMIT.
+PROOF.md in full, opened the source, and ran every check named below again. Commit reviewed: f6b3eec1d2c4ba2cfac6385a4822ce0f098adba4.
 
 **Verdict: no error found in the statement, PROOF.md, the check of the certificate or the recorded values.** The result is a
 reproduction, as the claim says; no literature search was made in this review, and the attributions to Tsujimura,
