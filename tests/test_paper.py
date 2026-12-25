@@ -134,3 +134,25 @@ def test_a_script_that_fails_loses_its_time(demo) -> None:
     (problems[0].path / "verify.py").write_text("raise SystemExit(1)\n")
     errors = paper.time_checks(root, problems, lambda script: records._run(root, script))
     assert "exited 1" in errors[0] and json.loads((root / paper.RUNS).read_text()) == {}
+
+
+def test_a_paper_that_lags_the_claims_fails(demo) -> None:
+    root, problems, entries = demo
+    folder = root / "papers" / "one"
+    folder.mkdir()
+    tex = folder / "main.tex"
+
+    def found(line: str) -> list[str]:
+        tex.write_text("first line\n" + line + "\n")
+        paper.write(root, problems)
+        return paper.check(root, problems)
+
+    assert found(r"$W(3)\ge \claimvalue{demo/w_lower}$, so $K_8$ % claim: demo/w_lower = 9") == []
+    assert "papers/one/main.tex:2 says demo has no claim file" in found("$W(3)\\ge 9$ % by hand: demo has no claim file")[0]
+    assert found("$V(3)\\ge 9$ % by hand: other_problem has no claim file") == []
+    assert "names the claim demo/gone" in found(r"\claimtext{demo/gone}")[0]
+    assert "has text after its `claim:` comment" in found("$K_8$. % claim: demo/w_lower = 9 And so on.")[0]
+    assert "tied to the claim demo/gone" in found("% claim: demo/gone = 9")[0]
+    assert found(r"\newcommand{\x}[1]{\claimvalue{demo/#1}}") == []
+    entries[0] = replace(LOWER, value="10")
+    assert "written for demo/w_lower = 9, which is now 10" in found("$K_8$ % claim: demo/w_lower = 9")[0]

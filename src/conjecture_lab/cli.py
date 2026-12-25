@@ -12,7 +12,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from conjecture_lab import claims, collab, controls, manifest, paper, proofs, records, review, scaffold
+from conjecture_lab import claims, collab, controls, manifest, paper, proofs, records, review, scaffold, targets
 
 
 def _report(errors: list[str], ok_message: str) -> int:
@@ -28,12 +28,46 @@ def _load(root: Path) -> list[manifest.Problem]:
     return manifest.load(root)
 
 
+def _backlog(problems: list[manifest.Problem]) -> str:
+    slugs = review.waiting(problems)
+    return f"{len(slugs)} folder(s) wait for a review by a different model (limit {review.REVIEW_LIMIT}): {', '.join(slugs) or 'none'}"
+
+
+def _named_reason(text: str) -> tuple[str, str]:
+    name, _, why = text.partition("=")
+    if not name.strip() or not why.strip():
+        raise argparse.ArgumentTypeError(f'{text!r} is not NAME="why this target is another one"')
+    return name.strip(), why.strip()
+
+
 def cmd_new(root: Path, args: argparse.Namespace) -> int:
+    problems = _load(root)
+    if len(review.waiting(problems)) > review.REVIEW_LIMIT:
+        print(f"error: no new folder now: {_backlog(problems)}. Review one of them first (METHOD.md section 7)", file=sys.stderr)
+        return 1
+    differs = dict(args.differs)
     try:
-        created = scaffold.new_problem(
-            root, args.slug, args.title, field=args.field, with_lean=args.lean
+        sources = tuple(dict.fromkeys(targets.source_id(s) for s in args.source))
+        closed = targets.load_excluded(root)
+        earlier = targets.folders(problems, set(sources))
+        elsewhere = targets.on_branches(
+            root, set(sources), {p.slug for p in problems}, remote=args.remote, fetch=not args.no_fetch
         )
-    except scaffold.ScaffoldError as exc:
+        if elsewhere is None:
+            print("warning: the other branches could not be read, so nobody's unmerged folders were compared", file=sys.stderr)
+        if silent := targets.without_source(problems):
+            print(f"note: these folders name no source that can be compared, so look at them yourself: {', '.join(silent)}", file=sys.stderr)
+        errors = targets.objections(set(sources), args.statement, earlier + (elsewhere or []), closed, differs, args.reproduces)
+        if errors:
+            return _report(errors, "")
+        related = dict(differs)
+        if args.reproduces:
+            related[args.reproduces] = "a reproduction, on purpose; the earlier result is named in excluded.toml"
+        created = scaffold.new_problem(
+            root, args.slug, args.title, field=args.field, with_lean=args.lean,
+            sources=sources, statement=args.statement.strip(), related=related,
+        )
+    except (scaffold.ScaffoldError, targets.TargetError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     for path in created:
@@ -118,6 +152,8 @@ def cmd_check(root: Path, args: argparse.Namespace) -> int:
     errors.extend(records.check_readme(root, problems))
     errors.extend(paper.check(root, problems))
     errors.extend(collab.check_board(root, problems))
+    errors.extend(targets.check(root, problems))
+    print(_backlog(problems))
     settled = sum(p.settled for p in problems)
     if pending := [p for p in problems if p.claims]:
         unreviewed = sum(p.claims == claims.PENDING_NEW for p in pending)
@@ -138,6 +174,7 @@ def cmd_claims(root: Path, args: argparse.Namespace) -> int:
     for r in claimed:
         print(f"  {r.problem} ({r.status}): {r.claimed_by} on {r.branch} since {r.since}")
     print("Free: " + (", ".join(f"{r.problem} ({r.status})" for r in free) or "none"))
+    print(_backlog(_load(root)))
     warnings = collab.overlaps(root, remote=args.remote, fetch=not args.no_fetch)
     for warning in warnings:
         print(f"overlap: {warning}", file=sys.stderr)
@@ -384,6 +421,18 @@ def main(argv: list[str] | None = None) -> int:
     new.add_argument("--title", required=True, help="one-line name of the statement")
     new.add_argument("--field", default="math", help="field label for STATEMENT.md (default: math)")
     new.add_argument("--lean", action="store_true", help="also create a challenge and a Lean module")
+    new.add_argument(
+        "--source", action="append", required=True, metavar="ID",
+        help=f"where the statement comes from: {targets.FORMS}; repeat it for a source with several",
+    )
+    new.add_argument("--statement", required=True, help='its number there, e.g. "Conjecture 3.10" or "Table 2, n = 17"')
+    new.add_argument(
+        "--differs", action="append", default=[], type=_named_reason, metavar="NAME=WHY",
+        help="why this target is not the one of an earlier folder, or excluded.toml entry, from the same source",
+    )
+    new.add_argument("--reproduces", default="", metavar="ID", help="an excluded.toml entry to reproduce on purpose")
+    new.add_argument("--remote", default="origin")
+    new.add_argument("--no-fetch", action="store_true", help="skip git fetch")
     new.set_defaults(func=cmd_new)
 
     session = sub.add_parser(

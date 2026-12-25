@@ -1,4 +1,4 @@
-# The searches behind the candidates in claims.toml (METHOD.md, section 10; format in README.md).
+# The searches behind the claims in claims.toml (METHOD.md, section 10; format in README.md).
 # Made on 2026-12-24 by agents of account B. "COULD NOT BE READ" marks a place that refused or failed: nothing
 # is known about it, and it does not count as "nothing found". What every record below already grants: that
 # R_cyc(NM_2k,K_l) = kl fails for each l >= 3 and large k is Theorem 4.1 of arXiv:2611.08375.
@@ -13,36 +13,48 @@ model = "claude-opus-5-6"
 source = "leaps-in-bounds"
 query = "https://leapsinbounds.org/, the whole family table, read in a real browser on 2026-12-24"
 found = "Ramsey-type families there: two-colour, three-colour, triangles, book, multiplicity, van der Waerden and Schur. No family for cyclic Ramsey numbers."
+read = "full"
 
 [[record.search]]
 source = "zerothesis"
 query = "https://zerothesis.com/ in a real browser on 2026-12-24: the page with all 97 challenges, searched for \"Ramsey\", \"choosab\" and \"colouring\""
 found = "One Ramsey challenge there, the classical two-colour R(k,l). No cyclic or ordered Ramsey family."
+read = "full"
 
 [[record.search]]
 source = "zenodo"
 query = "Zenodo's own search in a real browser on 2026-12-24, sorted by newest: \"nested matching(s)\" OR \"cyclic Ramsey\" OR \"circular word(s)\" OR \"palindromic subsequence(s)\" OR \"necklace folding\"; and metadata.title:(Ramsey AND (quadrilateral OR C4 OR multicolor OR multicolour OR cyclic OR K4))"
 found = "First query: 26 hits, all titles read, about 14 descriptions read. Second query: 29 hits, 24 titles and 15 descriptions read. On this topic: D. Stephen 24981570 (concept 24954490), R_cyc(NM_2k,K_3) = 3k for k = 7..10 and >= 3k for all k; Jung 25548745 (earlier versions 24788023 and 25311857) and Bai 25332343, nested matchings against monotone paths; Gupta 25551523, multicolour nested matchings. None is about K_l with l >= 4 or names a k where the value exceeds kl. Descriptions were read, not the files."
+read = "partly"
+gap = "descriptions were read, not the files; about half of the first 26 descriptions and 5 titles of the second query were not"
 
 [[record.search]]
 source = "zenodo"
 query = "DataCite, titles with cyclic AND ramsey, and titles with palindrom*, on 2026-12-24"
 found = "24 records for the first query, none on K_l with l >= 4. 27 for the second, none on circular words. The list for the second query was cut off by the tool. DataCite searches in the descriptions (\"nested matching\", \"circular words\") returned an error or irrelevant lists, so they COULD NOT BE READ and count as not done."
+read = "partly"
+gap = "the second list was cut off, and the searches in descriptions failed"
 
 [[record.search]]
 source = "oeis"
 query = "https://oeis.org/search in a real browser on 2026-12-24; the entry A318916 (longest palindromic subsequence of circular binary words)"
 found = "COULD NOT BE READ: the search page answered \"Your request was blocked\", and no other query was tried. A318916 was read: two letters only, so l = 3, and lengths up to 32. The word of 62 letters linked to it has M = 22 (computed), so k = 23 and kl = 69 > 62."
+read = "partly"
+gap = "the search page refused the browser; one entry was read"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv on 2026-12-24: a search for papers on this topic since 2026-11-01 and four topic searches without a date, about 35 hits (their exact wording was not kept); hexagonmath.org own search: \"cyclic Ramsey\", \"nested matching\", \"circular word\""
 found = "arXiv:2611.08375 and arXiv:2611.26896 were the only relevant papers since 2026-11-01, and neither names a k where the value exceeds kl for K_l. hexagonmath.org: 0, 4 and 4 works, none on this quantity. The arXiv listings of math.CO for 2026-11 (1547 entries) and 2026-12 (1751 entries) were opened in a real browser and their titles searched by keyword (Ramsey, nested, circular, palindrom and others; not all read by eye): the same two papers only. arxiv.org search for \"cyclic Ramsey\": 6 hits, all titles read, nothing further."
+read = "partly"
+gap = "the listings before November 2026 were not walked, and the two that were opened were searched by keyword"
 
 [[record.search]]
 source = "github"
 query = "GitHub search on 2026-12-24. Code: \"4.36\" with \"nested matching\"; \"Conjecture 4.36\" nested; cyclic_ramsey; \"NM_{2k}\" ramsey; \"NM_2k\"; 2604.16188; 2611.08375; 2005.12603; 1901.07502; A318916; \"palindromic subsequence\" circular word; \"necklace folding\". Repositories: cyclic ramsey; nested matching; ordered ramsey; necklace folding; 2611.08375; 2604.16188"
 found = "Nothing with an explicit k where R_cyc(NM_2k,K_l) > kl in the first 15 to 30 hits of each query. incrediblecrab/armchair-mathematics notes only that Conjecture 4.36 fails by Theorem 4.1 of arXiv:2611.08375. One query (nested matching, 4.36, counterexample) failed twice. Read in a real browser on 2026-12-24: the READMEs of AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers and kanzaki-chiya/odd-cyclic-ramsey, and the main TeX file of ProofFactory/cyclic-ramsey-conjecture-4-32 (not its input files). All are about nested matchings against monotone paths; none mentions Conjecture 4.36 or K_l."
+read = "partly"
+gap = "the first 15 to 30 hits of each query; one query failed"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -52,16 +64,33 @@ not_applicable = "the object is a red/blue colouring of a complete graph with it
 source = "surveys-tables"
 query = "arXiv:2604.16188, Table 28 (R_cyc of nested matchings against K_l) with Conjecture 4.36; arXiv:2611.08375, Table 1 and concluding remarks; zbMATH and MathSciNet"
 found = "Table 28 stops at k = 8 and l = 10 and has no entry above kl; it has no cell for (k, l) = (18, 10). Table 1 marks Conjecture 4.36 as false by Theorem 4.1, with no explicit k, and the remarks say of the true values \"for which we do not have a good guess\". COULD NOT BE READ: zbMATH (a human check, left alone); MathSciNet was not tried. Papers of G. Meszaros on separated matchings (2011) were not opened."
+read = "partly"
+gap = "zbMATH, MathSciNet and the papers of G. Meszaros on separated matchings were not read"
 
 [[record.search]]
 source = "google-scholar"
 query = "\"cyclic Ramsey\" \"nested matching\", since 2026, one try in a real browser on 2026-12-24"
 found = "COULD NOT BE READ: Google Scholar answered with a human check, which was left alone. No cited-by list was read there."
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "arXiv:2611.08375 (Kucheriya, Petr, Yan), Section 4 in full; arXiv:2604.16188 (Basic, Damnjanovic, Stevanovic, Stosic), text around Conjecture 4.36; arXiv:2611.26896 and arXiv:2607.06817 (Damnjanovic and others); arXiv:2005.12603 (Csoka, Blazsik, Kiraly, Lenger); arXiv:1901.07502 (Muellner, Ryzhikov); lists of papers citing the last two (OpenAlex, Semantic Scholar)"
 found = "Theorem 4.1 of arXiv:2611.08375 gives, for each fixed l >= 3, arbitrarily large k with R_cyc(NM_2k,K_l) >= (l-1+sqrt(l-1)+o(1))k > kl. No k is named. arXiv:2005.12603 has two letters only (l = 3) and names no word. Theorem 13 of arXiv:1901.07502 has any number of letters and tends to kl from below. The lists of citing papers had 6 and 3 entries; none has a circular construction with more than two letters, but two of them (arXiv:2404.06105, arXiv:2611.19433) were seen by title only."
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "OpenAlex and Semantic Scholar, works that cite arXiv:2005.12603 and arXiv:1901.07502 (from the record-holder entry)"
+found = "6 and 3 entries, none with a circular construction with more than two letters"
+read = "partly"
+gap = "arXiv:2404.06105 and arXiv:2611.19433 were seen by title only; nothing was looked up for arXiv:2611.08375 and arXiv:2604.16188"
 
 [[record.construction]]
 kind = "doubling"
@@ -115,36 +144,48 @@ model = "claude-opus-5-6"
 source = "leaps-in-bounds"
 query = "https://leapsinbounds.org/, the whole family table, read in a real browser on 2026-12-24"
 found = "Ramsey-type families there: two-colour, three-colour, triangles, book, multiplicity, van der Waerden and Schur. No family for cyclic Ramsey numbers."
+read = "full"
 
 [[record.search]]
 source = "zerothesis"
 query = "https://zerothesis.com/ in a real browser on 2026-12-24: the page with all 97 challenges, searched for \"Ramsey\", \"choosab\" and \"colouring\""
 found = "One Ramsey challenge there, the classical two-colour R(k,l). No cyclic or ordered Ramsey family."
+read = "full"
 
 [[record.search]]
 source = "zenodo"
 query = "Zenodo's own search in a real browser on 2026-12-24, sorted by newest: \"nested matching(s)\" OR \"cyclic Ramsey\" OR \"circular word(s)\" OR \"palindromic subsequence(s)\" OR \"necklace folding\"; and metadata.title:(Ramsey AND (quadrilateral OR C4 OR multicolor OR multicolour OR cyclic OR K4))"
 found = "First query: 26 hits, all titles read, about 14 descriptions read. Second query: 29 hits, 24 titles and 15 descriptions read. On this topic: D. Stephen 24981570 (concept 24954490), R_cyc(NM_2k,K_3) = 3k for k = 7..10 and >= 3k for all k; Jung 25548745 (earlier versions 24788023 and 25311857) and Bai 25332343, nested matchings against monotone paths; Gupta 25551523, multicolour nested matchings. None is about K_l with l >= 4 or names a k where the value exceeds kl. Descriptions were read, not the files."
+read = "partly"
+gap = "descriptions were read, not the files; about half of the first 26 descriptions and 5 titles of the second query were not"
 
 [[record.search]]
 source = "zenodo"
 query = "DataCite, titles with cyclic AND ramsey, and titles with palindrom*, on 2026-12-24"
 found = "24 records for the first query, none on K_l with l >= 4. 27 for the second, none on circular words. The list for the second query was cut off by the tool. DataCite searches in the descriptions (\"nested matching\", \"circular words\") returned an error or irrelevant lists, so they COULD NOT BE READ and count as not done."
+read = "partly"
+gap = "the second list was cut off, and the searches in descriptions failed"
 
 [[record.search]]
 source = "oeis"
 query = "https://oeis.org/search in a real browser on 2026-12-24; the entry A318916 (longest palindromic subsequence of circular binary words)"
 found = "COULD NOT BE READ: the search page answered \"Your request was blocked\", and no other query was tried. A318916 was read: two letters only, so l = 3, and lengths up to 32. The word of 62 letters linked to it has M = 22 (computed), so k = 23 and kl = 69 > 62."
+read = "partly"
+gap = "the search page refused the browser; one entry was read"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv on 2026-12-24: a search for papers on this topic since 2026-11-01 and four topic searches without a date, about 35 hits (their exact wording was not kept); hexagonmath.org own search: \"cyclic Ramsey\", \"nested matching\", \"circular word\""
 found = "arXiv:2611.08375 and arXiv:2611.26896 were the only relevant papers since 2026-11-01, and neither names a k where the value exceeds kl for K_l. hexagonmath.org: 0, 4 and 4 works, none on this quantity. The arXiv listings of math.CO for 2026-11 (1547 entries) and 2026-12 (1751 entries) were opened in a real browser and their titles searched by keyword (Ramsey, nested, circular, palindrom and others; not all read by eye): the same two papers only. arxiv.org search for \"cyclic Ramsey\": 6 hits, all titles read, nothing further."
+read = "partly"
+gap = "the listings before November 2026 were not walked, and the two that were opened were searched by keyword"
 
 [[record.search]]
 source = "github"
 query = "GitHub search on 2026-12-24. Code: \"4.36\" with \"nested matching\"; \"Conjecture 4.36\" nested; cyclic_ramsey; \"NM_{2k}\" ramsey; \"NM_2k\"; 2604.16188; 2611.08375; 2005.12603; 1901.07502; A318916; \"palindromic subsequence\" circular word; \"necklace folding\". Repositories: cyclic ramsey; nested matching; ordered ramsey; necklace folding; 2611.08375; 2604.16188"
 found = "Nothing with an explicit k where R_cyc(NM_2k,K_l) > kl in the first 15 to 30 hits of each query. incrediblecrab/armchair-mathematics notes only that Conjecture 4.36 fails by Theorem 4.1 of arXiv:2611.08375. One query (nested matching, 4.36, counterexample) failed twice. Read in a real browser on 2026-12-24: the READMEs of AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers and kanzaki-chiya/odd-cyclic-ramsey, and the main TeX file of ProofFactory/cyclic-ramsey-conjecture-4-32 (not its input files). All are about nested matchings against monotone paths; none mentions Conjecture 4.36 or K_l."
+read = "partly"
+gap = "the first 15 to 30 hits of each query; one query failed"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -154,16 +195,33 @@ not_applicable = "the object is a red/blue colouring of a complete graph with it
 source = "surveys-tables"
 query = "arXiv:2604.16188, Table 28 (R_cyc of nested matchings against K_l) with Conjecture 4.36; arXiv:2611.08375, Table 1 and concluding remarks; zbMATH and MathSciNet"
 found = "Table 28 stops at k = 8 and l = 10 and has no entry above kl; it has no cell for (k, l) = (30, 7). Table 1 marks Conjecture 4.36 as false by Theorem 4.1, with no explicit k, and the remarks say of the true values \"for which we do not have a good guess\". COULD NOT BE READ: zbMATH (a human check, left alone); MathSciNet was not tried. Papers of G. Meszaros on separated matchings (2011) were not opened."
+read = "partly"
+gap = "zbMATH, MathSciNet and the papers of G. Meszaros on separated matchings were not read"
 
 [[record.search]]
 source = "google-scholar"
 query = "\"cyclic Ramsey\" \"nested matching\", since 2026, one try in a real browser on 2026-12-24"
 found = "COULD NOT BE READ: Google Scholar answered with a human check, which was left alone. No cited-by list was read there."
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "arXiv:2611.08375 (Kucheriya, Petr, Yan), Section 4 in full; arXiv:2604.16188 (Basic, Damnjanovic, Stevanovic, Stosic), text around Conjecture 4.36; arXiv:2611.26896 and arXiv:2607.06817 (Damnjanovic and others); arXiv:2005.12603 (Csoka, Blazsik, Kiraly, Lenger); arXiv:1901.07502 (Muellner, Ryzhikov); lists of papers citing the last two (OpenAlex, Semantic Scholar)"
 found = "Theorem 4.1 of arXiv:2611.08375 gives, for each fixed l >= 3, arbitrarily large k with R_cyc(NM_2k,K_l) >= (l-1+sqrt(l-1)+o(1))k > kl. No k is named. arXiv:2005.12603 has two letters only (l = 3) and names no word. Theorem 13 of arXiv:1901.07502 has any number of letters and tends to kl from below. The lists of citing papers had 6 and 3 entries; none has a circular construction with more than two letters, but two of them (arXiv:2404.06105, arXiv:2611.19433) were seen by title only."
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "OpenAlex and Semantic Scholar, works that cite arXiv:2005.12603 and arXiv:1901.07502 (from the record-holder entry)"
+found = "6 and 3 entries, none with a circular construction with more than two letters"
+read = "partly"
+gap = "arXiv:2404.06105 and arXiv:2611.19433 were seen by title only; nothing was looked up for arXiv:2611.08375 and arXiv:2604.16188"
 
 [[record.construction]]
 kind = "doubling"
@@ -217,36 +275,48 @@ model = "claude-opus-5-6"
 source = "leaps-in-bounds"
 query = "https://leapsinbounds.org/, the whole family table, read in a real browser on 2026-12-24"
 found = "Ramsey-type families there: two-colour, three-colour, triangles, book, multiplicity, van der Waerden and Schur. No family for cyclic Ramsey numbers."
+read = "full"
 
 [[record.search]]
 source = "zerothesis"
 query = "https://zerothesis.com/ in a real browser on 2026-12-24: the page with all 97 challenges, searched for \"Ramsey\", \"choosab\" and \"colouring\""
 found = "One Ramsey challenge there, the classical two-colour R(k,l). No cyclic or ordered Ramsey family."
+read = "full"
 
 [[record.search]]
 source = "zenodo"
 query = "Zenodo's own search in a real browser on 2026-12-24, sorted by newest: \"nested matching(s)\" OR \"cyclic Ramsey\" OR \"circular word(s)\" OR \"palindromic subsequence(s)\" OR \"necklace folding\"; and metadata.title:(Ramsey AND (quadrilateral OR C4 OR multicolor OR multicolour OR cyclic OR K4))"
 found = "First query: 26 hits, all titles read, about 14 descriptions read. Second query: 29 hits, 24 titles and 15 descriptions read. On this topic: D. Stephen 24981570 (concept 24954490), R_cyc(NM_2k,K_3) = 3k for k = 7..10 and >= 3k for all k; Jung 25548745 (earlier versions 24788023 and 25311857) and Bai 25332343, nested matchings against monotone paths; Gupta 25551523, multicolour nested matchings. None is about K_l with l >= 4 or names a k where the value exceeds kl. Descriptions were read, not the files."
+read = "partly"
+gap = "descriptions were read, not the files; about half of the first 26 descriptions and 5 titles of the second query were not"
 
 [[record.search]]
 source = "zenodo"
 query = "DataCite, titles with cyclic AND ramsey, and titles with palindrom*, on 2026-12-24"
 found = "24 records for the first query, none on K_l with l >= 4. 27 for the second, none on circular words. The list for the second query was cut off by the tool. DataCite searches in the descriptions (\"nested matching\", \"circular words\") returned an error or irrelevant lists, so they COULD NOT BE READ and count as not done."
+read = "partly"
+gap = "the second list was cut off, and the searches in descriptions failed"
 
 [[record.search]]
 source = "oeis"
 query = "https://oeis.org/search in a real browser on 2026-12-24; the entry A318916 (longest palindromic subsequence of circular binary words)"
 found = "COULD NOT BE READ: the search page answered \"Your request was blocked\", and no other query was tried. A318916 was read: two letters only, so l = 3, and lengths up to 32. The word of 62 letters linked to it has M = 22 (computed), so k = 23 and kl = 69 > 62."
+read = "partly"
+gap = "the search page refused the browser; one entry was read"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv on 2026-12-24: a search for papers on this topic since 2026-11-01 and four topic searches without a date, about 35 hits (their exact wording was not kept); hexagonmath.org own search: \"cyclic Ramsey\", \"nested matching\", \"circular word\""
 found = "arXiv:2611.08375 and arXiv:2611.26896 were the only relevant papers since 2026-11-01, and neither names a k where the value exceeds kl for K_l. hexagonmath.org: 0, 4 and 4 works, none on this quantity. The arXiv listings of math.CO for 2026-11 (1547 entries) and 2026-12 (1751 entries) were opened in a real browser and their titles searched by keyword (Ramsey, nested, circular, palindrom and others; not all read by eye): the same two papers only. arxiv.org search for \"cyclic Ramsey\": 6 hits, all titles read, nothing further."
+read = "partly"
+gap = "the listings before November 2026 were not walked, and the two that were opened were searched by keyword"
 
 [[record.search]]
 source = "github"
 query = "GitHub search on 2026-12-24. Code: \"4.36\" with \"nested matching\"; \"Conjecture 4.36\" nested; cyclic_ramsey; \"NM_{2k}\" ramsey; \"NM_2k\"; 2604.16188; 2611.08375; 2005.12603; 1901.07502; A318916; \"palindromic subsequence\" circular word; \"necklace folding\". Repositories: cyclic ramsey; nested matching; ordered ramsey; necklace folding; 2611.08375; 2604.16188"
 found = "Nothing with an explicit k where R_cyc(NM_2k,K_l) > kl in the first 15 to 30 hits of each query. incrediblecrab/armchair-mathematics notes only that Conjecture 4.36 fails by Theorem 4.1 of arXiv:2611.08375. One query (nested matching, 4.36, counterexample) failed twice. Read in a real browser on 2026-12-24: the READMEs of AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers and kanzaki-chiya/odd-cyclic-ramsey, and the main TeX file of ProofFactory/cyclic-ramsey-conjecture-4-32 (not its input files). All are about nested matchings against monotone paths; none mentions Conjecture 4.36 or K_l."
+read = "partly"
+gap = "the first 15 to 30 hits of each query; one query failed"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -256,16 +326,33 @@ not_applicable = "the object is a red/blue colouring of a complete graph with it
 source = "surveys-tables"
 query = "arXiv:2604.16188, Table 28 (R_cyc of nested matchings against K_l) with Conjecture 4.36; arXiv:2611.08375, Table 1 and concluding remarks; zbMATH and MathSciNet"
 found = "Table 28 stops at k = 8 and l = 10 and has no entry above kl; it has no cell for (k, l) = (42, 8). Table 1 marks Conjecture 4.36 as false by Theorem 4.1, with no explicit k, and the remarks say of the true values \"for which we do not have a good guess\". COULD NOT BE READ: zbMATH (a human check, left alone); MathSciNet was not tried. Papers of G. Meszaros on separated matchings (2011) were not opened."
+read = "partly"
+gap = "zbMATH, MathSciNet and the papers of G. Meszaros on separated matchings were not read"
 
 [[record.search]]
 source = "google-scholar"
 query = "\"cyclic Ramsey\" \"nested matching\", since 2026, one try in a real browser on 2026-12-24"
 found = "COULD NOT BE READ: Google Scholar answered with a human check, which was left alone. No cited-by list was read there."
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "arXiv:2611.08375 (Kucheriya, Petr, Yan), Section 4 in full; arXiv:2604.16188 (Basic, Damnjanovic, Stevanovic, Stosic), text around Conjecture 4.36; arXiv:2611.26896 and arXiv:2607.06817 (Damnjanovic and others); arXiv:2005.12603 (Csoka, Blazsik, Kiraly, Lenger); arXiv:1901.07502 (Muellner, Ryzhikov); lists of papers citing the last two (OpenAlex, Semantic Scholar)"
 found = "Theorem 4.1 of arXiv:2611.08375 gives, for each fixed l >= 3, arbitrarily large k with R_cyc(NM_2k,K_l) >= (l-1+sqrt(l-1)+o(1))k > kl. No k is named. arXiv:2005.12603 has two letters only (l = 3) and names no word. Theorem 13 of arXiv:1901.07502 has any number of letters and tends to kl from below. The lists of citing papers had 6 and 3 entries; none has a circular construction with more than two letters, but two of them (arXiv:2404.06105, arXiv:2611.19433) were seen by title only."
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "OpenAlex and Semantic Scholar, works that cite arXiv:2005.12603 and arXiv:1901.07502 (from the record-holder entry)"
+found = "6 and 3 entries, none with a circular construction with more than two letters"
+read = "partly"
+gap = "arXiv:2404.06105 and arXiv:2611.19433 were seen by title only; nothing was looked up for arXiv:2611.08375 and arXiv:2604.16188"
 
 [[record.construction]]
 kind = "doubling"
@@ -319,36 +406,48 @@ model = "claude-opus-5-6"
 source = "leaps-in-bounds"
 query = "https://leapsinbounds.org/, the whole family table, read in a real browser on 2026-12-24"
 found = "Ramsey-type families there: two-colour, three-colour, triangles, book, multiplicity, van der Waerden and Schur. No family for cyclic Ramsey numbers."
+read = "full"
 
 [[record.search]]
 source = "zerothesis"
 query = "https://zerothesis.com/ in a real browser on 2026-12-24: the page with all 97 challenges, searched for \"Ramsey\", \"choosab\" and \"colouring\""
 found = "One Ramsey challenge there, the classical two-colour R(k,l). No cyclic or ordered Ramsey family."
+read = "full"
 
 [[record.search]]
 source = "zenodo"
 query = "Zenodo's own search in a real browser on 2026-12-24, sorted by newest: \"nested matching(s)\" OR \"cyclic Ramsey\" OR \"circular word(s)\" OR \"palindromic subsequence(s)\" OR \"necklace folding\"; and metadata.title:(Ramsey AND (quadrilateral OR C4 OR multicolor OR multicolour OR cyclic OR K4))"
 found = "First query: 26 hits, all titles read, about 14 descriptions read. Second query: 29 hits, 24 titles and 15 descriptions read. On this topic: D. Stephen 24981570 (concept 24954490), R_cyc(NM_2k,K_3) = 3k for k = 7..10 and >= 3k for all k; Jung 25548745 (earlier versions 24788023 and 25311857) and Bai 25332343, nested matchings against monotone paths; Gupta 25551523, multicolour nested matchings. None is about K_l with l >= 4 or names a k where the value exceeds kl. Descriptions were read, not the files."
+read = "partly"
+gap = "descriptions were read, not the files; about half of the first 26 descriptions and 5 titles of the second query were not"
 
 [[record.search]]
 source = "zenodo"
 query = "DataCite, titles with cyclic AND ramsey, and titles with palindrom*, on 2026-12-24"
 found = "24 records for the first query, none on K_l with l >= 4. 27 for the second, none on circular words. The list for the second query was cut off by the tool. DataCite searches in the descriptions (\"nested matching\", \"circular words\") returned an error or irrelevant lists, so they COULD NOT BE READ and count as not done."
+read = "partly"
+gap = "the second list was cut off, and the searches in descriptions failed"
 
 [[record.search]]
 source = "oeis"
 query = "https://oeis.org/search in a real browser on 2026-12-24; the entry A318916 (longest palindromic subsequence of circular binary words)"
 found = "COULD NOT BE READ: the search page answered \"Your request was blocked\", and no other query was tried. A318916 was read: two letters only, so l = 3, and lengths up to 32. The word of 62 letters linked to it has M = 22 (computed), so k = 23 and kl = 69 > 62."
+read = "partly"
+gap = "the search page refused the browser; one entry was read"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv on 2026-12-24: a search for papers on this topic since 2026-11-01 and four topic searches without a date, about 35 hits (their exact wording was not kept); hexagonmath.org own search: \"cyclic Ramsey\", \"nested matching\", \"circular word\""
 found = "arXiv:2611.08375 and arXiv:2611.26896 were the only relevant papers since 2026-11-01, and neither names a k where the value exceeds kl for K_l. hexagonmath.org: 0, 4 and 4 works, none on this quantity. The arXiv listings of math.CO for 2026-11 (1547 entries) and 2026-12 (1751 entries) were opened in a real browser and their titles searched by keyword (Ramsey, nested, circular, palindrom and others; not all read by eye): the same two papers only. arxiv.org search for \"cyclic Ramsey\": 6 hits, all titles read, nothing further."
+read = "partly"
+gap = "the listings before November 2026 were not walked, and the two that were opened were searched by keyword"
 
 [[record.search]]
 source = "github"
 query = "GitHub search on 2026-12-24. Code: \"4.36\" with \"nested matching\"; \"Conjecture 4.36\" nested; cyclic_ramsey; \"NM_{2k}\" ramsey; \"NM_2k\"; 2604.16188; 2611.08375; 2005.12603; 1901.07502; A318916; \"palindromic subsequence\" circular word; \"necklace folding\". Repositories: cyclic ramsey; nested matching; ordered ramsey; necklace folding; 2611.08375; 2604.16188"
 found = "Nothing with an explicit k where R_cyc(NM_2k,K_l) > kl in the first 15 to 30 hits of each query. incrediblecrab/armchair-mathematics notes only that Conjecture 4.36 fails by Theorem 4.1 of arXiv:2611.08375. One query (nested matching, 4.36, counterexample) failed twice. Read in a real browser on 2026-12-24: the READMEs of AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers and kanzaki-chiya/odd-cyclic-ramsey, and the main TeX file of ProofFactory/cyclic-ramsey-conjecture-4-32 (not its input files). All are about nested matchings against monotone paths; none mentions Conjecture 4.36 or K_l."
+read = "partly"
+gap = "the first 15 to 30 hits of each query; one query failed"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -358,16 +457,33 @@ not_applicable = "the object is a red/blue colouring of a complete graph with it
 source = "surveys-tables"
 query = "arXiv:2604.16188, Table 28 (R_cyc of nested matchings against K_l) with Conjecture 4.36; arXiv:2611.08375, Table 1 and concluding remarks; zbMATH and MathSciNet"
 found = "Table 28 stops at k = 8 and l = 10 and has no entry above kl; it has no cell for (k, l) = (31, 9). Table 1 marks Conjecture 4.36 as false by Theorem 4.1, with no explicit k, and the remarks say of the true values \"for which we do not have a good guess\". COULD NOT BE READ: zbMATH (a human check, left alone); MathSciNet was not tried. Papers of G. Meszaros on separated matchings (2011) were not opened."
+read = "partly"
+gap = "zbMATH, MathSciNet and the papers of G. Meszaros on separated matchings were not read"
 
 [[record.search]]
 source = "google-scholar"
 query = "\"cyclic Ramsey\" \"nested matching\", since 2026, one try in a real browser on 2026-12-24"
 found = "COULD NOT BE READ: Google Scholar answered with a human check, which was left alone. No cited-by list was read there."
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "arXiv:2611.08375 (Kucheriya, Petr, Yan), Section 4 in full; arXiv:2604.16188 (Basic, Damnjanovic, Stevanovic, Stosic), text around Conjecture 4.36; arXiv:2611.26896 and arXiv:2607.06817 (Damnjanovic and others); arXiv:2005.12603 (Csoka, Blazsik, Kiraly, Lenger); arXiv:1901.07502 (Muellner, Ryzhikov); lists of papers citing the last two (OpenAlex, Semantic Scholar)"
 found = "Theorem 4.1 of arXiv:2611.08375 gives, for each fixed l >= 3, arbitrarily large k with R_cyc(NM_2k,K_l) >= (l-1+sqrt(l-1)+o(1))k > kl. No k is named. arXiv:2005.12603 has two letters only (l = 3) and names no word. Theorem 13 of arXiv:1901.07502 has any number of letters and tends to kl from below. The lists of citing papers had 6 and 3 entries; none has a circular construction with more than two letters, but two of them (arXiv:2404.06105, arXiv:2611.19433) were seen by title only."
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "OpenAlex and Semantic Scholar, works that cite arXiv:2005.12603 and arXiv:1901.07502 (from the record-holder entry)"
+found = "6 and 3 entries, none with a circular construction with more than two letters"
+read = "partly"
+gap = "arXiv:2404.06105 and arXiv:2611.19433 were seen by title only; nothing was looked up for arXiv:2611.08375 and arXiv:2604.16188"
 
 [[record.construction]]
 kind = "doubling"
@@ -421,36 +537,48 @@ model = "claude-opus-5-6"
 source = "leaps-in-bounds"
 query = "https://leapsinbounds.org/, the whole family table, read in a real browser on 2026-12-24"
 found = "Ramsey-type families there: two-colour, three-colour, triangles, book, multiplicity, van der Waerden and Schur. No family for cyclic Ramsey numbers."
+read = "full"
 
 [[record.search]]
 source = "zerothesis"
 query = "https://zerothesis.com/ in a real browser on 2026-12-24: the page with all 97 challenges, searched for \"Ramsey\", \"choosab\" and \"colouring\""
 found = "One Ramsey challenge there, the classical two-colour R(k,l). No cyclic or ordered Ramsey family."
+read = "full"
 
 [[record.search]]
 source = "zenodo"
 query = "Zenodo's own search in a real browser on 2026-12-24, sorted by newest: \"nested matching(s)\" OR \"cyclic Ramsey\" OR \"circular word(s)\" OR \"palindromic subsequence(s)\" OR \"necklace folding\"; and metadata.title:(Ramsey AND (quadrilateral OR C4 OR multicolor OR multicolour OR cyclic OR K4))"
 found = "First query: 26 hits, all titles read, about 14 descriptions read. Second query: 29 hits, 24 titles and 15 descriptions read. On this topic: D. Stephen 24981570 (concept 24954490), R_cyc(NM_2k,K_3) = 3k for k = 7..10 and >= 3k for all k; Jung 25548745 (earlier versions 24788023 and 25311857) and Bai 25332343, nested matchings against monotone paths; Gupta 25551523, multicolour nested matchings. None is about K_l with l >= 4 or names a k where the value exceeds kl. Descriptions were read, not the files."
+read = "partly"
+gap = "descriptions were read, not the files; about half of the first 26 descriptions and 5 titles of the second query were not"
 
 [[record.search]]
 source = "zenodo"
 query = "DataCite, titles with cyclic AND ramsey, and titles with palindrom*, on 2026-12-24"
 found = "24 records for the first query, none on K_l with l >= 4. 27 for the second, none on circular words. The list for the second query was cut off by the tool. DataCite searches in the descriptions (\"nested matching\", \"circular words\") returned an error or irrelevant lists, so they COULD NOT BE READ and count as not done."
+read = "partly"
+gap = "the second list was cut off, and the searches in descriptions failed"
 
 [[record.search]]
 source = "oeis"
 query = "https://oeis.org/search in a real browser on 2026-12-24; the entry A318916 (longest palindromic subsequence of circular binary words)"
 found = "COULD NOT BE READ: the search page answered \"Your request was blocked\", and no other query was tried. A318916 was read: two letters only, so l = 3, and lengths up to 32. The word of 62 letters linked to it has M = 22 (computed), so k = 23 and kl = 69 > 62."
+read = "partly"
+gap = "the search page refused the browser; one entry was read"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv on 2026-12-24: a search for papers on this topic since 2026-11-01 and four topic searches without a date, about 35 hits (their exact wording was not kept); hexagonmath.org own search: \"cyclic Ramsey\", \"nested matching\", \"circular word\""
 found = "arXiv:2611.08375 and arXiv:2611.26896 were the only relevant papers since 2026-11-01, and neither names a k where the value exceeds kl for K_l. hexagonmath.org: 0, 4 and 4 works, none on this quantity. The arXiv listings of math.CO for 2026-11 (1547 entries) and 2026-12 (1751 entries) were opened in a real browser and their titles searched by keyword (Ramsey, nested, circular, palindrom and others; not all read by eye): the same two papers only. arxiv.org search for \"cyclic Ramsey\": 6 hits, all titles read, nothing further."
+read = "partly"
+gap = "the listings before November 2026 were not walked, and the two that were opened were searched by keyword"
 
 [[record.search]]
 source = "github"
 query = "GitHub search on 2026-12-24. Code: \"4.36\" with \"nested matching\"; \"Conjecture 4.36\" nested; cyclic_ramsey; \"NM_{2k}\" ramsey; \"NM_2k\"; 2604.16188; 2611.08375; 2005.12603; 1901.07502; A318916; \"palindromic subsequence\" circular word; \"necklace folding\". Repositories: cyclic ramsey; nested matching; ordered ramsey; necklace folding; 2611.08375; 2604.16188"
 found = "Nothing with an explicit k where R_cyc(NM_2k,K_l) > kl in the first 15 to 30 hits of each query. incrediblecrab/armchair-mathematics notes only that Conjecture 4.36 fails by Theorem 4.1 of arXiv:2611.08375. One query (nested matching, 4.36, counterexample) failed twice. Read in a real browser on 2026-12-24: the READMEs of AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers and kanzaki-chiya/odd-cyclic-ramsey, and the main TeX file of ProofFactory/cyclic-ramsey-conjecture-4-32 (not its input files). All are about nested matchings against monotone paths; none mentions Conjecture 4.36 or K_l."
+read = "partly"
+gap = "the first 15 to 30 hits of each query; one query failed"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -460,16 +588,33 @@ not_applicable = "the object is a red/blue colouring of a complete graph with it
 source = "surveys-tables"
 query = "arXiv:2604.16188, Table 28 (R_cyc of nested matchings against K_l) with Conjecture 4.36; arXiv:2611.08375, Table 1 and concluding remarks; zbMATH and MathSciNet"
 found = "Table 28 stops at k = 8 and l = 10 and has no entry above kl; it has no cell for (k, l) = (35, 9). Table 1 marks Conjecture 4.36 as false by Theorem 4.1, with no explicit k, and the remarks say of the true values \"for which we do not have a good guess\". COULD NOT BE READ: zbMATH (a human check, left alone); MathSciNet was not tried. Papers of G. Meszaros on separated matchings (2011) were not opened."
+read = "partly"
+gap = "zbMATH, MathSciNet and the papers of G. Meszaros on separated matchings were not read"
 
 [[record.search]]
 source = "google-scholar"
 query = "\"cyclic Ramsey\" \"nested matching\", since 2026, one try in a real browser on 2026-12-24"
 found = "COULD NOT BE READ: Google Scholar answered with a human check, which was left alone. No cited-by list was read there."
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "arXiv:2611.08375 (Kucheriya, Petr, Yan), Section 4 in full; arXiv:2604.16188 (Basic, Damnjanovic, Stevanovic, Stosic), text around Conjecture 4.36; arXiv:2611.26896 and arXiv:2607.06817 (Damnjanovic and others); arXiv:2005.12603 (Csoka, Blazsik, Kiraly, Lenger); arXiv:1901.07502 (Muellner, Ryzhikov); lists of papers citing the last two (OpenAlex, Semantic Scholar)"
 found = "Theorem 4.1 of arXiv:2611.08375 gives, for each fixed l >= 3, arbitrarily large k with R_cyc(NM_2k,K_l) >= (l-1+sqrt(l-1)+o(1))k > kl. No k is named. arXiv:2005.12603 has two letters only (l = 3) and names no word. Theorem 13 of arXiv:1901.07502 has any number of letters and tends to kl from below. The lists of citing papers had 6 and 3 entries; none has a circular construction with more than two letters, but two of them (arXiv:2404.06105, arXiv:2611.19433) were seen by title only."
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "OpenAlex and Semantic Scholar, works that cite arXiv:2005.12603 and arXiv:1901.07502 (from the record-holder entry)"
+found = "6 and 3 entries, none with a circular construction with more than two letters"
+read = "partly"
+gap = "arXiv:2404.06105 and arXiv:2611.19433 were seen by title only; nothing was looked up for arXiv:2611.08375 and arXiv:2604.16188"
 
 [[record.construction]]
 kind = "doubling"
@@ -523,36 +668,48 @@ model = "claude-opus-5-6"
 source = "leaps-in-bounds"
 query = "https://leapsinbounds.org/, the whole family table, read in a real browser on 2026-12-24"
 found = "Ramsey-type families there: two-colour, three-colour, triangles, book, multiplicity, van der Waerden and Schur. No family for cyclic Ramsey numbers."
+read = "full"
 
 [[record.search]]
 source = "zerothesis"
 query = "https://zerothesis.com/ in a real browser on 2026-12-24: the page with all 97 challenges, searched for \"Ramsey\", \"choosab\" and \"colouring\""
 found = "One Ramsey challenge there, the classical two-colour R(k,l). No cyclic or ordered Ramsey family."
+read = "full"
 
 [[record.search]]
 source = "zenodo"
 query = "Zenodo's own search in a real browser on 2026-12-24, sorted by newest: \"nested matching(s)\" OR \"cyclic Ramsey\" OR \"circular word(s)\" OR \"palindromic subsequence(s)\" OR \"necklace folding\"; and metadata.title:(Ramsey AND (quadrilateral OR C4 OR multicolor OR multicolour OR cyclic OR K4))"
 found = "First query: 26 hits, all titles read, about 14 descriptions read. Second query: 29 hits, 24 titles and 15 descriptions read. On this topic: D. Stephen 24981570 (concept 24954490), R_cyc(NM_2k,K_3) = 3k for k = 7..10 and >= 3k for all k; Jung 25548745 (earlier versions 24788023 and 25311857) and Bai 25332343, nested matchings against monotone paths; Gupta 25551523, multicolour nested matchings. None is about K_l with l >= 4 or names a k where the value exceeds kl. Descriptions were read, not the files."
+read = "partly"
+gap = "descriptions were read, not the files; about half of the first 26 descriptions and 5 titles of the second query were not"
 
 [[record.search]]
 source = "zenodo"
 query = "DataCite, titles with cyclic AND ramsey, and titles with palindrom*, on 2026-12-24"
 found = "24 records for the first query, none on K_l with l >= 4. 27 for the second, none on circular words. The list for the second query was cut off by the tool. DataCite searches in the descriptions (\"nested matching\", \"circular words\") returned an error or irrelevant lists, so they COULD NOT BE READ and count as not done."
+read = "partly"
+gap = "the second list was cut off, and the searches in descriptions failed"
 
 [[record.search]]
 source = "oeis"
 query = "https://oeis.org/search in a real browser on 2026-12-24; the entry A318916 (longest palindromic subsequence of circular binary words)"
 found = "COULD NOT BE READ: the search page answered \"Your request was blocked\", and no other query was tried. A318916 was read: two letters only, so l = 3, and lengths up to 32. The word of 62 letters linked to it has M = 22 (computed), so k = 23 and kl = 69 > 62."
+read = "partly"
+gap = "the search page refused the browser; one entry was read"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv on 2026-12-24: a search for papers on this topic since 2026-11-01 and four topic searches without a date, about 35 hits (their exact wording was not kept); hexagonmath.org own search: \"cyclic Ramsey\", \"nested matching\", \"circular word\""
 found = "arXiv:2611.08375 and arXiv:2611.26896 were the only relevant papers since 2026-11-01, and neither names a k where the value exceeds kl for K_l. hexagonmath.org: 0, 4 and 4 works, none on this quantity. The arXiv listings of math.CO for 2026-11 (1547 entries) and 2026-12 (1751 entries) were opened in a real browser and their titles searched by keyword (Ramsey, nested, circular, palindrom and others; not all read by eye): the same two papers only. arxiv.org search for \"cyclic Ramsey\": 6 hits, all titles read, nothing further."
+read = "partly"
+gap = "the listings before November 2026 were not walked, and the two that were opened were searched by keyword"
 
 [[record.search]]
 source = "github"
 query = "GitHub search on 2026-12-24. Code: \"4.36\" with \"nested matching\"; \"Conjecture 4.36\" nested; cyclic_ramsey; \"NM_{2k}\" ramsey; \"NM_2k\"; 2604.16188; 2611.08375; 2005.12603; 1901.07502; A318916; \"palindromic subsequence\" circular word; \"necklace folding\". Repositories: cyclic ramsey; nested matching; ordered ramsey; necklace folding; 2611.08375; 2604.16188"
 found = "Nothing with an explicit k where R_cyc(NM_2k,K_l) > kl in the first 15 to 30 hits of each query. incrediblecrab/armchair-mathematics notes only that Conjecture 4.36 fails by Theorem 4.1 of arXiv:2611.08375. One query (nested matching, 4.36, counterexample) failed twice. Read in a real browser on 2026-12-24: the READMEs of AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers and kanzaki-chiya/odd-cyclic-ramsey, and the main TeX file of ProofFactory/cyclic-ramsey-conjecture-4-32 (not its input files). All are about nested matchings against monotone paths; none mentions Conjecture 4.36 or K_l."
+read = "partly"
+gap = "the first 15 to 30 hits of each query; one query failed"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -562,16 +719,33 @@ not_applicable = "the object is a red/blue colouring of a complete graph with it
 source = "surveys-tables"
 query = "arXiv:2604.16188, Table 28 (R_cyc of nested matchings against K_l) with Conjecture 4.36; arXiv:2611.08375, Table 1 and concluding remarks; zbMATH and MathSciNet"
 found = "Table 28 stops at k = 8 and l = 10 and has no entry above kl; it has no cell for (k, l) = (40, 11). Table 1 marks Conjecture 4.36 as false by Theorem 4.1, with no explicit k, and the remarks say of the true values \"for which we do not have a good guess\". COULD NOT BE READ: zbMATH (a human check, left alone); MathSciNet was not tried. Papers of G. Meszaros on separated matchings (2011) were not opened."
+read = "partly"
+gap = "zbMATH, MathSciNet and the papers of G. Meszaros on separated matchings were not read"
 
 [[record.search]]
 source = "google-scholar"
 query = "\"cyclic Ramsey\" \"nested matching\", since 2026, one try in a real browser on 2026-12-24"
 found = "COULD NOT BE READ: Google Scholar answered with a human check, which was left alone. No cited-by list was read there."
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "arXiv:2611.08375 (Kucheriya, Petr, Yan), Section 4 in full; arXiv:2604.16188 (Basic, Damnjanovic, Stevanovic, Stosic), text around Conjecture 4.36; arXiv:2611.26896 and arXiv:2607.06817 (Damnjanovic and others); arXiv:2005.12603 (Csoka, Blazsik, Kiraly, Lenger); arXiv:1901.07502 (Muellner, Ryzhikov); lists of papers citing the last two (OpenAlex, Semantic Scholar)"
 found = "Theorem 4.1 of arXiv:2611.08375 gives, for each fixed l >= 3, arbitrarily large k with R_cyc(NM_2k,K_l) >= (l-1+sqrt(l-1)+o(1))k > kl. No k is named. arXiv:2005.12603 has two letters only (l = 3) and names no word. Theorem 13 of arXiv:1901.07502 has any number of letters and tends to kl from below. The lists of citing papers had 6 and 3 entries; none has a circular construction with more than two letters, but two of them (arXiv:2404.06105, arXiv:2611.19433) were seen by title only."
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "OpenAlex and Semantic Scholar, works that cite arXiv:2005.12603 and arXiv:1901.07502 (from the record-holder entry)"
+found = "6 and 3 entries, none with a circular construction with more than two letters"
+read = "partly"
+gap = "arXiv:2404.06105 and arXiv:2611.19433 were seen by title only; nothing was looked up for arXiv:2611.08375 and arXiv:2604.16188"
 
 [[record.construction]]
 kind = "doubling"
@@ -625,36 +799,48 @@ model = "claude-opus-5-6"
 source = "leaps-in-bounds"
 query = "https://leapsinbounds.org/, the whole family table, read in a real browser on 2026-12-24"
 found = "Ramsey-type families there: two-colour, three-colour, triangles, book, multiplicity, van der Waerden and Schur. No family for cyclic Ramsey numbers."
+read = "full"
 
 [[record.search]]
 source = "zerothesis"
 query = "https://zerothesis.com/ in a real browser on 2026-12-24: the page with all 97 challenges, searched for \"Ramsey\", \"choosab\" and \"colouring\""
 found = "One Ramsey challenge there, the classical two-colour R(k,l). No cyclic or ordered Ramsey family."
+read = "full"
 
 [[record.search]]
 source = "zenodo"
 query = "Zenodo's own search in a real browser on 2026-12-24, sorted by newest: \"nested matching(s)\" OR \"cyclic Ramsey\" OR \"circular word(s)\" OR \"palindromic subsequence(s)\" OR \"necklace folding\"; and metadata.title:(Ramsey AND (quadrilateral OR C4 OR multicolor OR multicolour OR cyclic OR K4))"
 found = "First query: 26 hits, all titles read, about 14 descriptions read. Second query: 29 hits, 24 titles and 15 descriptions read. On this topic: D. Stephen 24981570 (concept 24954490), R_cyc(NM_2k,K_3) = 3k for k = 7..10 and >= 3k for all k; Jung 25548745 (earlier versions 24788023 and 25311857) and Bai 25332343, nested matchings against monotone paths; Gupta 25551523, multicolour nested matchings. None is about K_l with l >= 4 or names a k where the value exceeds kl. Descriptions were read, not the files."
+read = "partly"
+gap = "descriptions were read, not the files; about half of the first 26 descriptions and 5 titles of the second query were not"
 
 [[record.search]]
 source = "zenodo"
 query = "DataCite, titles with cyclic AND ramsey, and titles with palindrom*, on 2026-12-24"
 found = "24 records for the first query, none on K_l with l >= 4. 27 for the second, none on circular words. The list for the second query was cut off by the tool. DataCite searches in the descriptions (\"nested matching\", \"circular words\") returned an error or irrelevant lists, so they COULD NOT BE READ and count as not done."
+read = "partly"
+gap = "the second list was cut off, and the searches in descriptions failed"
 
 [[record.search]]
 source = "oeis"
 query = "https://oeis.org/search in a real browser on 2026-12-24; the entry A318916 (longest palindromic subsequence of circular binary words)"
 found = "COULD NOT BE READ: the search page answered \"Your request was blocked\", and no other query was tried. A318916 was read: two letters only, so l = 3, and lengths up to 32. The word of 62 letters linked to it has M = 22 (computed), so k = 23 and kl = 69 > 62."
+read = "partly"
+gap = "the search page refused the browser; one entry was read"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv on 2026-12-24: a search for papers on this topic since 2026-11-01 and four topic searches without a date, about 35 hits (their exact wording was not kept); hexagonmath.org own search: \"cyclic Ramsey\", \"nested matching\", \"circular word\""
 found = "arXiv:2611.08375 and arXiv:2611.26896 were the only relevant papers since 2026-11-01, and neither names a k where the value exceeds kl for K_l. hexagonmath.org: 0, 4 and 4 works, none on this quantity. The arXiv listings of math.CO for 2026-11 (1547 entries) and 2026-12 (1751 entries) were opened in a real browser and their titles searched by keyword (Ramsey, nested, circular, palindrom and others; not all read by eye): the same two papers only. arxiv.org search for \"cyclic Ramsey\": 6 hits, all titles read, nothing further."
+read = "partly"
+gap = "the listings before November 2026 were not walked, and the two that were opened were searched by keyword"
 
 [[record.search]]
 source = "github"
 query = "GitHub search on 2026-12-24. Code: \"4.36\" with \"nested matching\"; \"Conjecture 4.36\" nested; cyclic_ramsey; \"NM_{2k}\" ramsey; \"NM_2k\"; 2604.16188; 2611.08375; 2005.12603; 1901.07502; A318916; \"palindromic subsequence\" circular word; \"necklace folding\". Repositories: cyclic ramsey; nested matching; ordered ramsey; necklace folding; 2611.08375; 2604.16188"
 found = "Nothing with an explicit k where R_cyc(NM_2k,K_l) > kl in the first 15 to 30 hits of each query. incrediblecrab/armchair-mathematics notes only that Conjecture 4.36 fails by Theorem 4.1 of arXiv:2611.08375. One query (nested matching, 4.36, counterexample) failed twice. Read in a real browser on 2026-12-24: the READMEs of AlessandroTesi8/cyclic-ramsey-lean, yukun-impa/papers and kanzaki-chiya/odd-cyclic-ramsey, and the main TeX file of ProofFactory/cyclic-ramsey-conjecture-4-32 (not its input files). All are about nested matchings against monotone paths; none mentions Conjecture 4.36 or K_l."
+read = "partly"
+gap = "the first 15 to 30 hits of each query; one query failed"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -664,16 +850,33 @@ not_applicable = "the object is a red/blue colouring of a complete graph with it
 source = "surveys-tables"
 query = "arXiv:2604.16188, Table 28 (R_cyc of nested matchings against K_l) with Conjecture 4.36; arXiv:2611.08375, Table 1 and concluding remarks; zbMATH and MathSciNet"
 found = "Table 28 stops at k = 8 and l = 10 and has no entry above kl; it has no cell with k = l + 8. Table 1 marks Conjecture 4.36 as false by Theorem 4.1, with no explicit k, and the remarks say of the true values \"for which we do not have a good guess\". COULD NOT BE READ: zbMATH (a human check, left alone); MathSciNet was not tried. Papers of G. Meszaros on separated matchings (2011) were not opened."
+read = "partly"
+gap = "zbMATH, MathSciNet and the papers of G. Meszaros on separated matchings were not read"
 
 [[record.search]]
 source = "google-scholar"
 query = "\"cyclic Ramsey\" \"nested matching\", since 2026, one try in a real browser on 2026-12-24"
 found = "COULD NOT BE READ: Google Scholar answered with a human check, which was left alone. No cited-by list was read there."
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "arXiv:2611.08375 (Kucheriya, Petr, Yan), Section 4 in full; arXiv:2604.16188 (Basic, Damnjanovic, Stevanovic, Stosic), text around Conjecture 4.36; arXiv:2611.26896 and arXiv:2607.06817 (Damnjanovic and others); arXiv:2005.12603 (Csoka, Blazsik, Kiraly, Lenger); arXiv:1901.07502 (Muellner, Ryzhikov); lists of papers citing the last two (OpenAlex, Semantic Scholar)"
 found = "Theorem 4.1 of arXiv:2611.08375 gives, for each fixed l >= 3, arbitrarily large k with R_cyc(NM_2k,K_l) >= (l-1+sqrt(l-1)+o(1))k > kl. No k is named. arXiv:2005.12603 has two letters only (l = 3) and names no word. Theorem 13 of arXiv:1901.07502 has any number of letters and tends to kl from below. The lists of citing papers had 6 and 3 entries; none has a circular construction with more than two letters, but two of them (arXiv:2404.06105, arXiv:2611.19433) were seen by title only."
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "OpenAlex and Semantic Scholar, works that cite arXiv:2005.12603 and arXiv:1901.07502 (from the record-holder entry)"
+found = "6 and 3 entries, none with a circular construction with more than two letters"
+read = "partly"
+gap = "arXiv:2404.06105 and arXiv:2611.19433 were seen by title only; nothing was looked up for arXiv:2611.08375 and arXiv:2604.16188"
 
 [[record.construction]]
 kind = "doubling"

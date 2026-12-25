@@ -7,7 +7,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 **Where this stands (2026-12-24).** The notes below this paragraph were written earlier; where they say "new",
 read this paragraph instead.
 
-- Six cells with l >= 4 are candidates: R_cyc(NM_2k, K_l) = kl for (k, l) = (5, 4), (4, 6), (3, 8), (6, 4), (5, 5),
+- Six cells with l >= 4: R_cyc(NM_2k, K_l) = kl for (k, l) = (5, 4), (4, 6), (3, 8), (6, 4), (5, 5),
   (7, 4). No earlier source for the upper bounds was found (`novelty.toml`, with the places that could not be read).
 - Reproductions: the l = 3 cells (D. Stephen, Zenodo 24954490), and the two monotone-path cells (6, 5) and (8, 4),
   which follow from claimed public proofs of Conjecture 4.32 (named in STATEMENT.md; not checked here).

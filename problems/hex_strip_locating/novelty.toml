@@ -12,31 +12,38 @@ model = "account B's model, see COLLAB.md"
 source = "leaps-in-bounds"
 query = "web search: leapsinbounds.org locating-dominating density grid strip record"
 found = "not searched: the site itself was not opened; the web search showed no page of it"
+read = "no"
 
 [[record.search]]
 source = "zerothesis"
 query = "none"
 found = "not searched: site not opened"
+read = "no"
 
 [[record.search]]
 source = "zenodo"
 query = "web search: site:zenodo.org locating-dominating hexagonal grid strips density conjecture Gomes Wakabayashi; zenodo locating-dominating hexagonal strip density 2026 preprint"
 found = "not searched on Zenodo or DataCite: both hosts are blocked from the working machine; the web searches showed no Zenodo record. Two exist and settle the question: doi:10.5281/zenodo.24927841 (Tsujimura, 7 Dec 2026) and doi:10.5281/zenodo.25166098 (Bakhodirkhodzhaev, 13 Dec 2026), found through GitHub"
+read = "no"
 
 [[record.search]]
 source = "oeis"
 query = "none"
 found = "not searched: host blocked from the working machine"
+read = "no"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv: four queries on locating-dominating sets in hexagonal strips and Conjecture 9 (STATEMENT.md)"
 found = "keyword searches only, the listing of the last twelve months was not walked: the source, 2608.02882, 2612.23312, 2610.03227, 2610.32192, none with a lower bound for k >= 7"
+read = "partly"
+gap = "keyword searches only"
 
 [[record.search]]
 source = "github"
 query = "repository search: hexagonal strip; locating-dominating; locating dominating hexagonal strip; Wakabayashi conjecture. Code search: 2608.01574; locating-dominating hexagonal strip; locating-dominating brick wall; Conjecture 9 locating-dominating"
 found = "retortpasta/hexagonal-strip-locating-dominating-conj-9 (Saito, 9 Dec 2026): the upper bound for every k and the defect identity; it leaves the lower bound open for k >= 11. TimurAutomation/hexagonal-strip-locating-domination (Bakhodirkhodzhaev, 13 Dec 2026): the exact densities for k >= 13 not divisible by 3, credited to Tsujimura, 7 Dec 2026"
+read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -46,16 +53,33 @@ not_applicable = "the graphs are infinite strips; no finite graph is claimed"
 source = "surveys-tables"
 query = "Table 1 and Theorem 8 of arXiv:2608.01574v1"
 found = "exact values for H_1 to H_6 and multiples of 3; for k = 7, 8 upper bounds only. D. Jean's online bibliography, named there, was not opened"
+read = "partly"
+gap = "D. Jean's online bibliography was not opened"
 
 [[record.search]]
 source = "google-scholar"
 query = "none"
 found = "not searched: not reachable from the working tools"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "arXiv:2608.01574v1, 2608.02882 (abstract), the USP copies of the LAGOS 2025 and ETC 2025 abstracts; Saito's repository"
 found = "no lower bound above 1/3 for k >= 7"
+read = "partly"
+gap = "arXiv:2608.02882 was read as an abstract only"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
+read = "no"
 
 [[record.construction]]
 kind = "doubling"

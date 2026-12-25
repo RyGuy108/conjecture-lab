@@ -67,6 +67,7 @@ title = "Least order of a graph needing four cops against an attacking robber"
 status = "partial"
 claim = "Cops and Attacking Robbers, connected graphs (Question 7.2 of arXiv:2612.35905, case k = 2, and the question after it). The least order with cc(G) >= 4 is 12, attained by exactly one graph, the cubic graph K?ABEagE`gH_ of girth 5 (c = 3, cc = 4); the least order with cc(G) - c(G) >= 2 is 13, attained by L?ABEagE`gH``c (c = 2, cc = 4). verify.py generates every connected graph of order at most 12 that the guard lemma does not settle and solves the game on each exactly; the guard lemma and the completeness of the generation are hand proofs in PROOF.md, not reviewed. Also by hand, not reviewed: no connected graph with at most 11 vertices has cc >= 4, without a computer, and cc(G) <= max(3, floor(3n/8)) for every connected graph on n vertices, given Reed's domination theorem (cited). Checked off-CI by two programs of the same design: exactly 26 connected graphs of order 13 have cc >= 4, exactly one of them with cc - c >= 2. The published upper bound for both orders is 14 (the same paper). The upper bounds 12 and 13 follow quickly from Lemma 3.1 of that paper once the graphs are known."
 verify = ["verify.py"]
+lemma_check = "pending"
 
 [problems.bb6_holdouts]
 title = "Busy beaver BB(6): deciding holdout machines"
@@ -147,6 +148,7 @@ title = "Explicit cases of R_cyc(NM_2k, K_l) > kl from circular words"
 status = "partial"
 claim = "Explicit circular words give R_cyc(NM_36,K_10) >= 181, R_cyc(NM_60,K_7) >= 211, R_cyc(NM_84,K_8) >= 337, R_cyc(NM_62,K_9) >= 281, R_cyc(NM_70,K_9) >= 321 and R_cyc(NM_80,K_11) >= 451, each above kl, the value in Conjecture 4.36 of arXiv:2604.16188; checked from the definition by verify.py. PROOF.md proves by hand R_cyc(NM_{2(l+8)},K_l) >= l^2+9l-9 for l >= 5, which is above kl from l = 10 on. The conjecture was already refuted, for every fixed l >= 3 and large k that are not named, by Kucheriya, Petr and Yan (arXiv:2611.08375, Theorem 4.1, Nov 2026); only the explicit cases are from here. No earlier source with an explicit k was found (searches of 2026-12-24; Google Scholar, zbMATH, MathSciNet and the OEIS search not read). Not shown: the smallest k for any l, upper bounds, anything explicit for l <= 6. The proof was read by two sessions on the same model only; not reviewed."
 verify = ["verify.py", "verify_lowgroup.py"]
+lemma_check = "pending"
 
 [problems.ex_c6_small]
 title = "Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds"
@@ -172,6 +174,7 @@ title = "Smallest claw-free subcubic graphs with no (1,1,3,3,4)-packing colourin
 status = "partial"
 claim = "By an unreviewed written proof (PROOF.md) with a finite check: every connected claw-free subcubic graph (maximum degree at most 3) on at most 36 vertices with no (1,1,3,3,4)-packing colouring is T(K_4) (12 vertices) or one of four graphs on 36 vertices, three of them cubic. So the least order of such a graph other than T(K_4), asked for in Romaniello, arXiv:2610.33803v1, Section 6, is 36; the upper bound 36, by T(R_3), is that paper's. verify.py (CI) recomputes the finite parts: the tables for shortening strings of path vertices, triangles and diamonds, the completeness of the list of 3075 connected cubic multigraphs on 2 to 12 vertices, 38467 forest colourings, and by exhaustive search that T(K_4) and the four graphs have no colouring. By hand only: that shortening a string keeps a graph without a colouring, and the reduction to those cases. Off CI, a separate program that uses only the splitting into triangles, diamonds and path vertices found no other graph up to 32 vertices. Not found elsewhere in the places listed; OEIS, House of Graphs, Zenodo, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
+lemma_check = "pending"
 
 [problems.generalized_schur_four_colour]
 title = "Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)"
@@ -227,12 +230,14 @@ title = "Locating-dominating density of hexagonal strips"
 status = "partial"
 claim = "Minimum density d*(H_k) of a locating-dominating set in the k-row hexagonal strip, Conjecture 9 of Gomes-Wakabayashi (arXiv:2608.01574). Reproduction, not new: the exact densities were proved earlier by Y. Tsujimura (preprint, 7 Dec 2026, doi:10.5281/zenodo.24927841; not opened, credited from the next text) and, for k >= 13, again by T. Bakhodirkhodzhaev (13 Dec 2026, doi:10.5281/zenodo.25166098), both unrefereed. Here: an independent proof, not reviewed, that d*(H_k) = 1/3 + 1/(3k(k+4)) for all k = 1 (mod 3) and 1/3 + 1/(3k(k+2)) for all k = 2 (mod 3); 1/3 for 3 | k is theirs. The lower bound is a hand proof (PROOF.md) that rests on a finite certificate of three automata checked by verify_all_k.py. The upper bound, a hand proof with explicit sets, also has earlier sources: Tsujimura (11 Nov 2026, doi:10.5281/zenodo.24136393) and Saito (GitHub, 9 Dec 2026), unrefereed. By a separate complete search the values are confirmed for k <= 14 in CI (verify.py) and for k <= 23 by two programs off CI, given Lemmas 0 to 5 (by hand, not reviewed)."
 verify = ["verify.py", "verify_all_k.py"]
+lemma_check = "pending"
 
 [problems.house_saturation]
 title = "Saturation number of the house graph (5-cycle plus a chord)"
 status = "partial"
 claim = "House = 5-cycle plus one chord, subgraphs not necessarily induced, graphs not necessarily connected. Checked in CI from the definition: sat(n, house) = 5, 8, 9, 10, 12 for n = 5..9 (values already in a 2014 table of Jambulapati and Faudree) with all extremal graphs, and constructions with ceil(3(n-1)/2) edges for 5 <= n <= 40 (5 edges for n = 5, 10 for n = 8). Off-CI enumeration, two filter programs: 14, 15, 17, 18, 20 for n = 10..14. Written proof in PROOF.md, unreviewed: sat(n, house) = ceil(3(n-1)/2) for every n >= 5 except n = 5 (value 5) and n = 8 (value 10), which would answer Problem 5.2 of Hua and Peng, arXiv:2606.22006, and for odd n >= 7 the complete list of extremal graphs. Not found elsewhere in the places listed in STATEMENT.md; OEIS, Zenodo, House of Graphs, Google Scholar and MathSciNet were not searched."
 verify = ["verify.py"]
+lemma_check = "check_lemmas.py"
 
 [problems.hypercube_decycling]
 title = "Decycling number of the hypercube Q_n for n = 9..13"
@@ -271,12 +276,14 @@ title = "Least order of a graph whose inertia bound is attained by no real symme
 status = "partial"
 claim = "Novelty not claimed: J. Sinkovic, whose 2017 project with Z. Dockstader looked for such graphs, has not been asked. Real symmetric weight matrices (zero diagonal, zeros at non-edges): the inertia (Cvetkovic) bound alpha(G) <= n0 + min(n+, n-) is attained by every graph of order at most 10 (stated by Elzinga and Gregory, 2010, from their own search, with no matrices printed; here with integer matrices for all connected alpha-critical graphs, whose list verify.py generates itself), and by no real weight matrix for the complement of the Groetzsch graph, so 11 is the least order; that part is checked in CI together with an unreviewed written proof (PROOF.md, by Sinkovic's method, arXiv:1609.02826). Exactly three graphs of order 11 do not attain it over the reals: that complement and two graphs with 23 and 24 edges (graph6 JA]E`IqrAm? and JsOgyOdCzb_); that there is no fourth rests on the list of the 573 connected alpha-critical graphs of order 11, found alike by three programs outside CI and again by a second agent of the same model family. This is about real matrices only: with complex Hermitian weight matrices every graph of order at most 11 attains the bound (Gaussian-integer matrices for the three, checked in CI; order 11 rests on the same list). Written proof only, unreviewed: for every n >= 11 some connected graph of order n does not attain it over the reals."
 verify = ["verify.py"]
+lemma_check = "pending"
 
 [problems.isolation_packing_two_trees]
 title = "Isolation number, domination number and packing number in 2-trees and outerplanar graphs"
 status = "partial"
 claim = "Unreviewed computer-assisted proofs (PROOF.md) of three inequalities for the isolation number iota, domination number gamma and packing number rho: iota <= rho for every chordal graph without K4, so for every 2-tree and every maximal outerplanar graph (asked for the latter in arXiv:2606.18172, p. 18); gamma <= 2 rho - 1 for every maximal outerplanar graph other than the 6-vertex sun; iota <= 2 rho - 1 for every connected outerplanar graph other than C5; each with equality for every value of rho. verify.py checks the finite conditions of the proofs (lists of 9, 19 and 99 table profiles closed under the gluing operations), the gluing formulas on small graphs, and the example graphs. The written lemmas were re-derived by a second agent of the same model family, but not reviewed by another model or by a person, and no claim of novelty is made (some required sources could not be searched)."
 verify = ["verify.py"]
+lemma_check = "pending"
 
 [problems.k_subset_superstrings]
 title = "Shortest k-subset superstrings (P_k^n-covers): open entries of the Weissenfels-Iurlano-Raidl table"
@@ -429,6 +436,7 @@ status = "partial"
 claim = "Representation number R (least k with a k-uniform word in which two vertices alternate exactly when they are adjacent). Rook graphs: for 2 <= m <= n, R(K_m x K_n) = m if m = n and m + 1 if m < n, by a written proof (PROOF.md, Theorem 1; unreviewed: read by one other agent of the same model family, not by a person or another model), which would answer an open problem printed by Kitaev and Pyatkin (arXiv:2609.22311, Section 3); the upper bound m + 1 is Theorem 10 of Broere and Zantema (arXiv:1808.01800), whose Theorem 9 is the case m = 2, and the case m = 3 is a one-step consequence of it and of a computer search which Kitaev and Pyatkin report but do not regard as a proof. The cases m = 3 and m = 4 (all n) were public before this record as Lean proofs in github.com/SaiCateDoan/rook-three-rows and rook-four-rows (29 Nov 2026), and m = 3 again in github.com/yLP67/rook-graph-representation (19 Dec 2026). In CI: explicit words for 2 <= m <= 6, m <= n <= m + 2, and by an exhaustive search without a solver R = 4 for 3 x 4 and R = 5 for 4 x 5. Knight graphs, 4 <= m <= n: R(Knight_{m,n}) >= 4 except for 4 x 4, 4 x 5, 4 x 6, 4 x 7 and 5 x 5, where it is 3, so the value 3 that the same paper calls conceivable for n >= m >= 3 fails on all other boards with m >= 4; from UNSAT answers for the 4 x 8 board and for the 5 x 6 board without its corners, LRAT proofs checked off-CI by cake_lpr and lrat-check; CI only rebuilds the two CNFs and compares them with pinned hashes, it does not check that they are unsatisfiable. For m, n >= 7 the bound also follows from the theorem of Pyatkin and Safarova (2026) on the cube Q_4. For n <= 8 the bound 4 is the value, by a 4-uniform word for the 8 x 8 board checked in CI, as are 3-uniform words for 4 x 7 and 5 x 5; for n > 8 only R >= 4 is known here. Nothing is claimed as new: Zenodo, OEIS, Google Scholar and MathSciNet were not searched (2026-12-24)."
 verify = ["verify.py", "verify_knight.py"]
 sat_proofs = "off-ci"
+lemma_check = "pending"
 
 [problems.representation_number_cube5]
 title = "Representation numbers of the cubes Q_4, Q_5 and Q_6"
@@ -436,6 +444,7 @@ status = "partial"
 claim = "Representation number R(Q_n) of the n-dimensional cube (least k with a k-uniform word in which two vertices alternate exactly when they are adjacent): R(Q_5) = R(Q_6) = 4, and R(Q_n) = n for n = 1, 2, 3, 4, so 5 is the least n with R(Q_n) < n. With 'much smaller than n' read as 'less than n', this is the question of Hefty, Horn, Muir and Owens (Electron. J. Combin. 31(4) (2024) P4.2, Remark 29), stated as open again by Pyatkin and Safarova (Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114). Upper bounds: explicit words, tested by verify.py on all pairs of letters from the definition; also R(Q_7) <= 5. Lower bound: Q_4 has no 3-uniform word, not our result (Pyatkin and Safarova 2026, a computer search of about 300 hours); reproved here by an exhaustive search that verify.py replays in seconds with no solver, and by an UNSAT answer with an LRAT proof checked off-CI by cake_lpr and lrat-check. R(Q_n) <= n - 2 for all n >= 6 follows with a cited theorem of Broere and Zantema (arXiv:1808.01800; written argument, unreviewed). R(Q_7) is 4 or 5, not decided. Reproduction, not new: a Zenodo deposit of Halldorsson and Kitaev (doi:10.5281/zenodo.23296522, 11 Oct 2026; record page read, files not opened) already announces 4-uniform words for Q_4, Q_5, Q_6, 5-uniform words for Q_7 and Q_8 and an LRAT proof that Q_4 has no 3-uniform word; the words and the solver-free search here were found independently."
 verify = ["verify.py"]
 sat_proofs = "off-ci"
+lemma_check = "pending"
 
 [problems.ring_loading_beta]
 title = "Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate"
@@ -496,6 +505,8 @@ title = "Sun's primitive-root cycles in finite fields, finite check"
 status = "partial"
 claim = "Sun's Conj 3.10 (arXiv:1309.1679), by a written proof (PROOF.md) that account D reviewed step by step on 2026-12-22 and found to hold; not formalised, so the status stays partial: for every prime power q > 7, G(q, a0) is Hamiltonian iff (q, a0) != (11, 2) (N(2) = N(9) = {3,8}, a reproduction). Not new: the same classification is claimed in an unrefereed Zenodo preprint (10.5281/zenodo.23307915, Oct 2026). PROOF.md re-derives Smaran's method (arXiv:2612.16111, a0 = +-1) for every a0 from Chvatal-Erdos and Jacobi sums; verify_proof.py checks exactly the uniform inequalities for q >= 8100, the per-q criterion leaving 52 exceptional q < 8100 (max 4621), the a0 = 0 construction (n <= 3000), and cycles for every a0 at the 45 exceptional q <= 1100, except (11, 2); the 7 exceptional q in [1321, 4621] are checked by verify_proof.py --all-cycles and by the C search outside CI. verify.py: all other (q, a0) with 8 <= q <= 500 have cycles; Conj 3.8 (sums p > 19, differences p > 13) and 3.7(ii) hold for p <= 10^4, thresholds sharp (C search: 3.8 to 2*10^5, 3.7(ii) to 10^5)."
 verify = ["verify.py", "verify_proof.py"]
+lemma_check = "test_problem.py"
+reviewed_commit = "d17bc72e964892b8f61a728961d1602b549c39c5"
 
 [problems.symmetric_spherical_designs]
 title = "Rigorous spherical t-designs on S^2 at Gräf's symmetric sizes for t >= 15"
