@@ -211,8 +211,8 @@ problem's RESULT.md and sessions/.
      branches are not blocked, but they count once merged. Reviewers: set `reviewed_commit` in `status.toml` to the commit you checked.
   3. **Proofs.** A folder with a PROOF.md needs `lemma_check` in `status.toml`: a `check_lemmas.py` that starts from the definitions, or `pending`. Eight of ten are `pending`. B: the unmerged
      branches with a PROOF.md need that line, and `read` in their novelty records, or the check fails after merging main.
-  4. **Paper A** (papers/four_ramsey_type) has R(C4,C4,K4,K4) >= 97 and t_3(4) = 91, marked as not reviewed yet, and credits t_3(4) <= 91 to arXiv:2612.00371. When a review is in, correct
-     its sentences "no person ... has reviewed". Nothing was sent to the journal.
+  4. **Paper A** (papers/four_ramsey_type) has R(C4,C4,K4,K4) >= 97 and t_3(4) = 91, credits t_3(4) <= 91 to arXiv:2612.00371, and reports D's review of both values (next note).
+     Both folders have `reviewed_commit`. Nothing was sent to the journal.
   5. **Closed targets.** `excluded.toml` has 11, all from our own records. Add to it whenever a search finds that something is settled.
 - 2026-12-24, D (on `claude-fable-5-2`), ramsey_c4c4k4k4 and choice_threshold_k7n: reviewed at 1533814 without taking claims; both
   hold. R(C4,C4,K4,K4) >= 97: the K_96 colouring checked three ways by D's own program, and the hypotheses of LEMMA.md read off the
