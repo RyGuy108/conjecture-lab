@@ -1,6 +1,6 @@
 # Changes since the version of 21 December 2026
 
-Two results changed, and both are waiting for a review by a person or a different AI model: R(C4,C4,K4,K4) >= 97
+Two results changed, both of 24 December and both checked by a second AI model (no person has reviewed them): R(C4,C4,K4,K4) >= 97
 (was 90) and t_3(4) = 91 exactly (was <= 91). The main correction is the source of the five Turán bounds. Section, table and theorem
 numbers are those of the version of 23 December, except where the first section below says otherwise. Entry ids are
 those of the fix list of 22 December 2026.
@@ -14,7 +14,8 @@ those of the fix list of 22 December 2026.
   142,879 classes of families, and that the assignment on K_{7,91} is unique. Section 4 describes the list and what the script checks.
 - **Credit for t_3(4) <= 91** (abstract, Sections 1 and 4): was presented as a result of ours with no earlier source. Now says that Theorem 4.2 with
   Lemma 4.3 of Allagan et al. gives it in one step.
-- The abstract and Sections 1, 2.6, 3 and 4 say that no person and no other AI model has reviewed the two new results.
+- The abstract and Sections 2.6, 3, 4 and 7 say that a second AI model has checked the two new results with its own programs, and that no person has. Section 4 describes that
+  check of t_3(4) = 91.
 - Section 3.4 credits Xu, Xie, Exoo and Radziszowski (2004) with adding a vertex to each of several blocks, and says that bounds up to 92 also
   come out of Boza's method with a SAT solver.
 - Sections 3.10 and 7: "Attempts at n = 90 failed", the open question about K_90, the open question whether t_3(4) = 91, and the suggestion to search with blocks

@@ -103,7 +103,62 @@ to minutes each), then a fresh 88 (about 150 CPU s) -> 89 (about 40 CPU s on a l
 
 ## Review
 
-The 96-vertex record is not reviewed by another account. The reviews below are of the 89-vertex record.
+The 96-vertex record was reviewed by account D on 2026-12-24 (first review below). The older reviews are of the 89-vertex record.
+
+### Review by account D, 2026-12-24 (the 96-vertex colouring)
+
+Model: `claude-fable-5-2`, for all of it (the id the session reports; no helper). Author: account B (Claude Opus), so this is a review
+by a different model for correctness. It is not a novelty review: a Claude model cannot sign one (METHOD.md section 10), no prior-art
+search was repeated, and nothing here says the bound is new.
+
+Commit reviewed: 15338140f6c4ad66b87aa6d20d6d37139d30932d (main). No receipt: the status stays `partial`.
+
+**Verdict: R(C4, C4, K4, K4) >= 97 holds.** The colouring of K_96 in result.json has no 4-cycle in colour 0 or in colour 1 and no K4 in
+colour 2 or in colour 3.
+
+| Item | Verdict |
+|---|---|
+| result.json is a symmetric colouring of all 4560 edges of K_96 with colours 0..3 | holds |
+| no monochromatic C4 in colours 0, 1; no monochromatic K4 in colours 2, 3 | holds, three ways (below) |
+| edges per colour 255, 258, 2117, 1930 | holds |
+| 17 blocks, 11 of them with a sixth vertex and one split pair each; 3 full and 5 thin blocks for each | holds, read off the matrix |
+| LEMMA.md, Theorem and Converse | proofs read line by line, correct; the bound does not rest on them |
+| "Best earlier lower bound found: 88", "no earlier source above 88" | not checked in this review |
+
+**My own checks** (`docs/review-d/ramsey_c4c4k4k4_fable_check.py`, written from STATEMENT.md, standard library, imports nothing from
+`problems/`; about 3 s):
+
+1. From the definition: all 3,321,960 four-subsets, the three 4-cycles on each (colours 0, 1) and its K4 (colours 2, 3): 0 forbidden copies.
+2. A second way: for colours 0 and 1, no two vertices have two common neighbours; for colours 2 and 3, no triangle has a common
+   neighbour of its three vertices: 0.
+3. With `--lemma`: the blocks are found from the matrix alone (two vertices go together if their colours 2 and 3 towards third vertices
+   never differ), not from data/design96.txt. This gives 17 blocks, six of 5 vertices and eleven of 6. Between two blocks only one of the
+   colours 2, 3 occurs, and that colouring of the 17 blocks has no monochromatic K4 (all 2380 four-subsets). Inside a block all pairs have
+   colour 0 or 1 except one pair in each 6-vertex block (colour 2 in two blocks, colour 3 in nine). Each split block has 3 full and 5 thin
+   blocks, and conditions (A) and (B) of LEMMA.md hold. So the theorem of LEMMA.md applies and is a second proof, by hand, that colours 2
+   and 3 have no K4. (LEMMA.md takes the block colouring to be Paley(17); I checked only what the theorem uses, that it has no monochromatic K4.)
+4. `docs/review-d/ramsey_c4c4k4k4_check.py` (the brute force of the review of 2026-12-22): 0 forbidden copies on the new record.
+
+The same program refuses all 23 bad controls (it counts 2 to 439 forbidden copies in the nine that hold a full colouring of K_89, K_96 or K_97 with a correct `lower_bound`; `n96_bound_98.json` it refuses on reading) and accepts the six good ones.
+
+**LEMMA.md.** Theorem: the first step (vertices of a K4 of colour c in different blocks force T = c between those blocks, so at most three blocks
+are met), the use of condition 1 to identify the split pair, the use of condition 3 to put the two other blocks in I_x, and the two cases
+are all correct. Converse: correct; the pairs it needs unrecoloured are never demanded by condition 3. Neither is needed for the bound.
+
+**Re-run.** `verify.py`: exit 0, 0.1 s, prints `CLAIM: R(C4, C4, K4, K4) >= 97`. Controls: 6 good accepted, 23 bad rejected.
+`uv run pytest -q problems/ramsey_c4c4k4k4`: 35 passed. verify.py read line by line: the two tests (a pair of vertices with two common
+neighbours; an edge inside a common neighbourhood) are equivalent to the definition.
+
+**Near misses of my own** (not added to controls), all rejected by verify.py: colours 1 and 2 exchanged; an Arabic-Indic digit for a colour;
+`lower_bound` 96 and 98; `n` as 96.0; one entry changed on one side of the diagonal only; `forbidden` in another order; the last row dropped
+with `n` kept. Forty random single-edge recolourings: verify.py's answer equals my own test each time.
+
+**Not checked.** `search.py rerun96` and split_search.c (how the colouring was found does not matter for the bound); the three off-CI
+programs of account B's helpers (not in the repository); the statements under "How close is it to earlier work?" and "Limits of the scheme";
+Boza's preprint and every other source; any prior-art search. The novelty level in claims.toml is the author's and was not reviewed.
+
+**Stale wording, not changed here.** `status.toml` still ends "the 96-vertex one is not reviewed". Claim texts are frozen while another
+session changes the claim rules (Ryan, 2026-12-24), so this is reported to Ryan and left as it is.
 
 ### Review by account D, 2026-12-22
 

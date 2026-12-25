@@ -104,7 +104,7 @@ $K_{7,n}$ equals $4$ for $7\le n\le 90$ and $5$ for $91\le n\le 1450$. % claim: 
 The two halves have different standing. The upper bound is not a new idea: Theorem~4.2 of
 \cite{AllaganEtAl2026}, with Lemma~4.3 there, gives it in one step for the small side below. The lower bound
 and the uniqueness are an exhaustive computation of 24 December 2026, by the method that \cite[Sec.~5]{AllaganEtAl2026}
-uses for $t_2(3)$, $t_2(4)$ and $t_3(3)$; no person and no other AI model has reviewed it.
+uses for $t_2(3)$, $t_2(4)$ and $t_3(3)$. A second AI model has repeated it with its own programs (Section~\ref{sec:methods-lit}); no person has reviewed it.
 
 The last sentence of the theorem uses $t_4(3)=7$, that $K_{7,n}$ is $5$-choosable for
 $n<t_2(5)=1451$ \cite[Thm.~7.13]{AllaganEtAl2026}, and that $4$-choosability is inherited by
@@ -312,8 +312,9 @@ four things, with integers only and without a solver.
 Exactly one class does not need more than $\choicet$ lists, the doubled $K_{3,3}$ with an isolated list. It has $64$ forced sets
 and $108$ larger minimal hitting sets, no $4$-set lies in more than four of the latter, and exactly $27$ lie in
 four, so the large side is determined. This gives the uniqueness in Theorem~\ref{thm:choice}. The script takes about a minute, and
-CI runs it on every pull request. Enumeration programs by other methods, which are not in the repository, gave the
-same classes and the same total (\path{RESULT.md}).
+CI runs it on every pull request. The review of Section~\ref{sec:methods-lit} wrote a separate enumeration, which compares each family with all its
+$5040$ relabelled copies and uses no invariants (\path{docs/review-d/choice_threshold_k7n_fable_exact.c}). It gave the same classes, and a count of all labelled patterns by
+plain search gave the same total. On the cases $t_2(3)$, $t_2(4)$ and $t_3(3)$ the same programs give the published values $13$, $122$ and $11$.
 
 \subsection*{What remains}
 In units of $4^4$, the threshold is
@@ -322,7 +323,7 @@ For comparison, $t_k(\ell)/\ell^\ell\ge \Gamma_k\ge 2^{-k}$ for every
 $\ell$, and Conjecture~8.2 of \cite{AllaganEtAl2026} is equivalent to
 $\Gamma_k=(1-e^{-1})^k$, which for $k=3$ is about $0.253$ \cite[Sec.~6.2 and
 Conj.~8.2]{AllaganEtAl2026}.
-The threshold is settled if the enumeration above is right, and that is the first thing to review.
+The threshold rests on the enumeration above, and that is the first thing for a referee to check.
 
 \section{Turán numbers \texorpdfstring{$T(n,7,4)$}{T(n,7,4)} for \texorpdfstring{$16\le n\le 20$}{16 <= n <= 20}}
 \label{sec:turan}

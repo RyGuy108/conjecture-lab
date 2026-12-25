@@ -52,7 +52,101 @@ What a reviewer should look at first: the completeness step (count_labelled in `
 
 ## Review
 
-The lower bound of 2026-12-24 is not reviewed by another account. The review below is of the upper bound.
+The lower bound, the exact value and the uniqueness statement were reviewed by account D on 2026-12-24 (first review below). The
+review of 2026-12-22 further down is of the upper bound only.
+
+### Review by account D, 2026-12-24 (t_3(4) = 91 and uniqueness)
+
+Model: `claude-fable-5-2`, for all of it (the id the session reports; no helper). Author: account B (Claude Opus), so this is a review
+by a different model for correctness. It is not a novelty review: a Claude model cannot sign one (METHOD.md section 10), no prior-art
+search was repeated, and nothing here says the value is new.
+
+Commit reviewed: 15338140f6c4ad66b87aa6d20d6d37139d30932d (main). No receipt: the status stays `partial`.
+
+| Claim | Verdict |
+|---|---|
+| `t3_4_upper`: t_3(4) <= 91 (K_{7,91} is not 4-choosable) | holds |
+| it is one step from Theorem 4.2 of arXiv:2612.00371 | holds; the step is written out below |
+| `t3_4_lower`: t_3(4) >= 91 (K_{7,90} is 4-choosable) | holds |
+| `t3_4_exact`: t_3(4) = 91 | holds |
+| `t3_4_unique`: the assignment on K_{7,91} is unique up to renaming colours and permuting each side | holds |
+| ch(K_{7,n}) = 4 for 7 <= n <= 90 and 5 for 91 <= n <= 1450 | holds given t_4(3) = 7 and t_2(5) = 1451 of the preprint, which were not checked |
+
+**Upper bound.** `docs/review-d/choice_threshold_k7n_fable_unique.py` reads result.json as data and tries all 4^7 colourings of the small
+side: each contains a whole large-side list. verify.py does the same (exit 0); it changed since the review of 2026-12-22 only by stricter
+input tests.
+
+**Where the upper bound is one step from Theorem 4.2.** I read Lemma 2.1, Theorem 2.2, Theorem 4.2, Lemma 4.3 and Section 5.1 of
+arXiv:2612.00371v1 (text of the PDF through alphaXiv, 2026-12-24). Theorem 4.2: if K has r lists of size l, r + b = l + k, and
+l - b <= |Q| <= l for every minimal hitting set Q of K, then K with b isolated lists added is admissible and its covering number is the
+sum over j of l^(l-j) h_j(K), where h_j counts the minimal hitting sets of size j. Take l = 4, k = 3, b = 1, r = 6 and K the six lists
+of the doubled K_{3,3} (vertices are lists, the 12 edges are colours, each vertex lies on 4 edges). By Lemma 4.3 its minimal hitting sets
+are the spanning forests of stars; a star here has at most 4 vertices, so there are 2 or 3 stars and 4 or 3 edges, and the hypothesis
+3 <= |Q| <= 4 holds. Counted by my own enumeration of edge sets: h_3 = 16 (perfect matchings: 8 + 3 * 2 + 2 * 1) and h_4 = 27. So the
+covering number is 4 * 16 + 27 = 91, and t_3(4) <= 91 by equation (3) of the paper. The paper applies the theorem only with k = 2 and does
+not print this number. In this repository the fact is recorded in STATEMENT.md ("Searches of 2026-12-24"), in the Outcome above, in the
+`claim` of status.toml, and in claims.toml (`t3_4_upper`: novelty `none`, `previous_best_source`). So the upper bound alone is not a result of this
+repository beyond the evaluation.
+
+**Lower bound, step by step** (docstring and code of verify_exact.py).
+
+1. *Reduction.* Correct. It is Lemma 2.1 and equation (3) of the paper: no proper colouring exactly when every minimal hitting set of the
+   small-side lists contains a large-side list; a family with a hitting set of 3 colours can always be coloured.
+2. *Bound A.* Correct. The walk from a 4-set C to a minimal hitting set T that contains it adds one colour of T in the first list still
+   missed, at most 4 choices each time and |T| - 4 steps; different T end at different nodes of the tree of such walks and none is above another, so the weights
+   4^(4-|T|) of the T that contain C add up to at most 1 (Kraft). This is Theorem 2.2 of the paper, inequalities (4) and (5).
+3. *Bound B.* Correct. A minimal hitting set of size 4 must itself be a large-side list and lies in no other minimal hitting set; a 4-set C
+   covers deg(C) of the larger ones, so with weight 1 / max deg(C) on each larger T the weights under one C add up to at most 1. It is a case of
+   the integer certificate inequality of Section 5.1 of the paper.
+4. *Code.* Read line by line: `supports`, `admissible`, `canonical` (the keys do not depend on the names of the lists, every renaming inside
+   blocks of equal keys is tried, so isomorphic rows get one form and the number of renamings that give the least image is the number of
+   automorphisms), `scaled_bound_a` (two colours with the same lists never lie in one minimal hitting set, and a chosen colour that has lost its
+   private list never gets one back, so nothing is pruned wrongly), `explicit`, `bound_b`, `count_labelled` and `check`. I found no error.
+   `check` treats a class as possibly extremal exactly when bound A <= 91 and bound B <= 91, which is right.
+5. *Completeness, with my own programs* (`docs/review-d/choice_threshold_k7n_fable_exact.c`; I had read verify_exact.py before
+   writing it, but it shares no code with it and counts in other ways: no invariants and no multigraph formula):
+   - `gen 7 4 91`: a search that keeps a multiset of masks only if it is the least of its 5040 images under renaming the lists, tested against
+     every renaming, with no invariant; admissibility straight from the definition. 142,879 classes; their orbits add up to 568,965,183.
+   - `count 7 4`: every labelled family by plain depth-first search, no symmetry, another admissibility test: 568,965,183. The two runs
+     also agree in each of the 169 cells of the table by numbers of colours in two, three and four lists.
+   - `canon 7 4 91` on the 142,879 rows of classes.json.gz: the same 142,879 forms as my own list, the same automorphism counts.
+   So the recorded list is complete, by a route that shares no code with verify_exact.py.
+6. *Bounds, with my own programs.* For 142,743 classes bound A is above 91. For the other 136, bound B (exact fractions) is at least 92,
+   except for one class, where A = 91 exactly and B = 64 + 108/4 = 91. The least value of A over all classes is 81.25, so bound B is needed.
+7. *The method on published cases.* The same program gives 8013 labelled families in 145 classes for (k, l) = (2,3), 353,391 in 958 for (2,4)
+   and 1,082,375 in 2584 for (3,3), the numbers of Table 1 of the paper, and its bounds give exactly 13, 122 and 11 there, the published
+   t_2(3), t_2(4) and t_3(3). So the bounds do not overshoot where the answer is known.
+
+**Uniqueness.** `choice_threshold_k7n_fable_unique.py` builds the one class from its masks and finds its minimal hitting sets by going
+through all subsets of its 16 colours: 64 of size 4 and 108 of size 5, a 4-set lies in at most 4 of the 108, and exactly 27 four-sets lie
+in 4. A large side of 91 lists must hold the 64, and the other 27 lists must cover 108 sets at most 4 at a time, so each covers exactly 4,
+no set twice, and they are those 27. The script checks that these 91 lists block every colouring, that each is needed, and that
+result.json is this assignment after renaming colours and reordering lists. Every other class needs at least 92 lists (step 6), and a
+family with a hitting set of 3 colours has no blocking large side at all. So the claim holds.
+
+**Re-run.** `verify_exact.py`: exit 0, 67 s, prints both CLAIM lines. `verify.py`: exit 0. Controls: verify_exact 3 good accepted and 15 bad
+rejected; verify 1 good accepted and 12 bad rejected. Run times of mine on an Apple M1 Pro, Apple clang 21.0.0, Python 3.14.7: `gen` 46 s,
+`count` 278 s, `canon` 73 s (CPU).
+
+**Near misses of my own for verify_exact.py** (not added to controls): the extremal class left out (rejected: the classes
+stand for 568,964,763 labelled families, 420 short); the extremal class replaced by another class under new list names (rejected: listed
+twice); another class replaced by the extremal class under new list names (rejected: listed twice); a class with a colour in five lists
+(rejected: not admissible); `lower_bound` 92 (rejected: the extremal class has bounds below 92); the same classes with k = 2, l = 3
+(rejected: a mask is out of range). Accepted, as they should be: every class under random new list names and in random order (both
+CLAIM lines), and `lower_bound` 90 (prints only `CLAIM: t_3(4) >= 90`, a true and weaker statement, and no uniqueness line).
+
+**Notes.** None changes a verdict.
+
+- The docstring of verify_exact.py proves the reduction and bound A without saying that they are Lemma 2.1 and Theorem 2.2 of
+  arXiv:2612.00371; RESULT.md does credit the method to Section 5 of that paper. Worth one line in the docstring when the file is next touched
+  (a change to it would need the claim checked again).
+- verify_exact.py needs both bounds; bound A alone leaves 136 classes.
+- `status.toml` still ends "the lower bound is not reviewed". Claim texts are frozen while another session changes the claim rules (Ryan,
+  2026-12-24), so this is reported to Ryan and left as it is.
+
+**Not checked.** t_4(3) = 7 and t_2(5) = 1451 (cited from the preprint); the proofs of Theorem 4.2 and Lemma 4.3 beyond reading them (the
+upper bound does not rest on them: the assignment is checked directly); the off-CI programs of account B's helpers (not in the
+repository); search.py; every prior-art search. The novelty levels in claims.toml are the author's and were not reviewed.
 
 ### Review by account D, 2026-12-22
 
