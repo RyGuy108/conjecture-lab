@@ -116,7 +116,12 @@ def check_receipt(root: Path, problem: Problem) -> list[str]:
     if _normalize(data["reviewer"]) == _normalize(data["author"]):
         errors.append(f"{name}: the reviewer must not be the author")
     author_model, reviewer_model = _normalize(data["author_model"]), _normalize(data["reviewer_model"])
-    if reviewer_model == author_model and reviewer_model != HUMAN:
+    if re.search(r"unknown|not-recorded", author_model) and reviewer_model != HUMAN:
+        errors.append(
+            f"{name}: the author's model is unknown, so no model can be shown to differ from it; "
+            "only a person (reviewer_model = 'human') may sign"
+        )
+    elif reviewer_model == author_model and reviewer_model != HUMAN:
         errors.append(
             f"{name}: reviewer_model {data['reviewer_model']!r} is the author's model; "
             "a different model (or a person) must review"
