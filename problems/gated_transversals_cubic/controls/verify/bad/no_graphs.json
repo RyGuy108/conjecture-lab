@@ -1,0 +1,8 @@
+{
+ "min_order": 36,
+ "graphs_at_min_order": 0,
+ "searched_up_to": 36,
+ "graphs": [],
+ "multigraphs": "multigraphs.txt",
+ "colourings": "colourings.txt.gz"
+}

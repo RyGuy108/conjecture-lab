@@ -1,0 +1,13 @@
+{
+  "needs_four": {
+    "k": 4,
+    "order": 12,
+    "graphs": ["K?ABEagE`gH_"],
+    "uniqueness": "K?ABEagE`gH_ is, up to isomorphism, the only connected graph of order 12 with cc >= 4"
+  },
+  "gap_two": {
+    "k": 2,
+    "order": 13,
+    "graph": "L?ABEagE`gH``c"
+  }
+}

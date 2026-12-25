@@ -1,0 +1,262 @@
+# What this problem establishes; format in README.md. R(G) is the representation number, Rook_{m,n} = K_m x K_n (Cartesian product), as in STATEMENT.md.
+# Nothing is claimed as new: several sources could not be searched (STATEMENT.md, novelty.toml).
+# Not claimed: the knight graph on boards with n > 8 beyond R >= 4, or on boards with three rows; that R(Bishop_{m,n}) is known (PROOF.md, Corollary 9, has bounds).
+
+[[claim]]
+id = "rook_square"
+quantity = "R(Rook_{m,m}) - m for every m >= 2"
+kind = "exact"
+value = "0"
+rests_on = "PROOF.md, Theorem 1 (written here; read line by line by one other agent of the same model family, no error found in it; not read by a person or another model)"
+previous_best = ""
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 2a and Section 3 (opened 2026-12-24): m = 2, 3 known, the rest listed as open (m = 2 is also Theorem 9 of Broere and Zantema); m = 4 in github.com/SaiCateDoan/rook-four-rows (29 Nov 2026, Lean; seen 2026-12-24); at most 1 by Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)"
+method = "written-proof"
+check = "unchecked"
+novelty = "none"
+
+[[claim]]
+id = "rook_oblong"
+quantity = "R(Rook_{m,n}) - m for all n > m >= 2"
+kind = "exact"
+value = "1"
+rests_on = "PROOF.md, Theorem 1 (written here; read line by line by one other agent of the same model family, no error found in it; not read by a person or another model)"
+previous_best = "<= 1"
+previous_best_source = "Broere and Zantema, arXiv:1808.01800v1, Theorem 10, and equality for m = 2 by Theorem 9 (opened 2026-12-24); Kitaev and Pyatkin, arXiv:2609.22311v1, Section 3, lists 3 <= m <= n, n >= 4 as open; m = 3 and m = 4 for all n in github.com/SaiCateDoan/rook-three-rows and rook-four-rows (29 Nov 2026, Lean; seen 2026-12-24)"
+method = "written-proof"
+check = "unchecked"
+novelty = "none"
+
+[[claim]]
+id = "rook_3_4_upper"
+quantity = "R(Rook_{m,n})"
+parameters = { m = 3, n = 4 }
+kind = "upper"
+value = "4"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/words/4/k", m = "/words/4/m", n = "/words/4/n" }
+novelty = "none"
+previous_best = "<= 4"
+previous_best_source = "Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)"
+
+[[claim]]
+id = "rook_3_4_lower"
+quantity = "R(Rook_{m,n})"
+parameters = { m = 3, n = 4 }
+kind = "lower"
+value = "4"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/at_least/3/value", m = "/at_least/3/m", n = "/at_least/3/n" }
+rests_on = "PROOF.md, Lemma 13 (written here): the search of verify.py goes through all words"
+novelty = "none"
+previous_best = ">= 3"
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, p. 14 (opened 2026-12-24); the authors' own computer search found no 3-uniform word, which they do not regard as a proof"
+
+[[claim]]
+id = "rook_3_4_exact"
+quantity = "R(Rook_{m,n})"
+parameters = { m = 3, n = 4 }
+kind = "exact"
+value = "4"
+method = "exhaustive"
+check = "ci"
+from = ["rook_3_4_lower", "rook_3_4_upper"]
+novelty = "none"
+previous_best = "<= 4"
+previous_best_source = "Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)"
+
+[[claim]]
+id = "rook_4_5_upper"
+quantity = "R(Rook_{m,n})"
+parameters = { m = 4, n = 5 }
+kind = "upper"
+value = "5"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/words/7/k", m = "/words/7/m", n = "/words/7/n" }
+novelty = "none"
+previous_best = "<= 5"
+previous_best_source = "Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)"
+
+[[claim]]
+id = "rook_4_5_lower"
+quantity = "R(Rook_{m,n})"
+parameters = { m = 4, n = 5 }
+kind = "lower"
+value = "5"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/at_least/5/value", m = "/at_least/5/m", n = "/at_least/5/n" }
+rests_on = "PROOF.md, Lemma 13 (written here): the search of verify.py goes through all words"
+novelty = "none"
+previous_best = ">= 3"
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, p. 14 (opened 2026-12-24)"
+
+[[claim]]
+id = "rook_4_5_exact"
+quantity = "R(Rook_{m,n})"
+parameters = { m = 4, n = 5 }
+kind = "exact"
+value = "5"
+method = "exhaustive"
+check = "ci"
+from = ["rook_4_5_lower", "rook_4_5_upper"]
+novelty = "none"
+previous_best = "<= 5"
+previous_best_source = "Broere and Zantema, arXiv:1808.01800v1, Theorem 10 (opened 2026-12-24)"
+
+[[claim]]
+id = "knight_5_6_upper"
+quantity = "R(Knight_{m,n})"
+parameters = { m = 5, n = 6 }
+kind = "upper"
+value = "4"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/words/16/k", m = "/words/16/m", n = "/words/16/n" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed"
+
+[[claim]]
+id = "knight_5_6_lower"
+quantity = "R(Knight_{m,n})"
+parameters = { m = 5, n = 6 }
+kind = "lower"
+value = "4"
+method = "lrat"
+check = "off-ci"
+verify = "verify_knight.py"
+record = "knight.json"
+bind = { value = "/at_least/0/value", m = "/at_least/0/m", n = "/at_least/0/n" }
+rests_on = "LRAT proof accepted by cake_lpr and lrat-check outside CI; PROOF.md, Proposition 10 and Lemma 12 (written here)"
+novelty = "none"
+previous_best = ">= 3"
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "knight_5_6_exact"
+quantity = "R(Knight_{m,n})"
+parameters = { m = 5, n = 6 }
+kind = "exact"
+value = "4"
+method = "lrat"
+check = "off-ci"
+from = ["knight_5_6_lower", "knight_5_6_upper"]
+novelty = "none"
+previous_best = ">= 3"
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "knight_8_8_upper"
+quantity = "R(Knight_{m,n})"
+parameters = { m = 8, n = 8 }
+kind = "upper"
+value = "4"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/words/17/k", m = "/words/17/m", n = "/words/17/n" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed"
+
+[[claim]]
+id = "knight_8_8_lower"
+quantity = "R(Knight_{m,n})"
+parameters = { m = 8, n = 8 }
+kind = "lower"
+value = "4"
+method = "lrat"
+check = "off-ci"
+verify = "verify_knight.py"
+record = "knight.json"
+bind = { value = "/at_least/1/value", m = "/at_least/1/m", n = "/at_least/1/n" }
+rests_on = "LRAT proof accepted by cake_lpr and lrat-check outside CI; PROOF.md, Proposition 10 and Lemma 12 (written here)"
+novelty = "none"
+previous_best = ">= 4"
+previous_best_source = "one-step corollary of Pyatkin and Safarova, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24), as the 7 x 7 board contains Q_4 (PROOF.md, Section 5); printed in arXiv:2609.22311v1, Table 3: >= 3"
+
+[[claim]]
+id = "knight_8_8_exact"
+quantity = "R(Knight_{m,n})"
+parameters = { m = 8, n = 8 }
+kind = "exact"
+value = "4"
+method = "lrat"
+check = "off-ci"
+from = ["knight_8_8_lower", "knight_8_8_upper"]
+novelty = "none"
+previous_best = ">= 4"
+previous_best_source = "one-step corollary of Pyatkin and Safarova, doi:10.33048/daio.2026.33.858, Theorem 1 (opened 2026-12-24), as the 7 x 7 board contains Q_4 (PROOF.md, Section 5); printed in arXiv:2609.22311v1, Table 3: >= 3"
+
+[[claim]]
+id = "knight_4_7_upper"
+quantity = "R(Knight_{m,n})"
+parameters = { m = 4, n = 7 }
+kind = "upper"
+value = "3"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/words/18/k", m = "/words/18/m", n = "/words/18/n" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed; at least 3 there"
+
+[[claim]]
+id = "knight_4_8_upper"
+quantity = "R(Knight_{m,n})"
+parameters = { m = 4, n = 8 }
+kind = "upper"
+value = "4"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/words/19/k", m = "/words/19/m", n = "/words/19/n" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 and p. 18 (opened 2026-12-24): finite, no upper bound printed"
+
+[[claim]]
+id = "knight_4_8_lower"
+quantity = "R(Knight_{m,n})"
+parameters = { m = 4, n = 8 }
+kind = "lower"
+value = "4"
+method = "lrat"
+check = "off-ci"
+verify = "verify_knight.py"
+record = "knight.json"
+bind = { value = "/at_least/2/value", m = "/at_least/2/m", n = "/at_least/2/n" }
+rests_on = "LRAT proof accepted by cake_lpr and lrat-check outside CI; PROOF.md, Proposition 10 and Lemma 12 (written here)"
+novelty = "none"
+previous_best = ">= 3"
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)"
+
+[[claim]]
+id = "knight_4_8_exact"
+quantity = "R(Knight_{m,n})"
+parameters = { m = 4, n = 8 }
+kind = "exact"
+value = "4"
+method = "lrat"
+check = "off-ci"
+from = ["knight_4_8_lower", "knight_4_8_upper"]
+novelty = "none"
+previous_best = ">= 3"
+previous_best_source = "Kitaev and Pyatkin, arXiv:2609.22311v1, Table 3 (opened 2026-12-24)"

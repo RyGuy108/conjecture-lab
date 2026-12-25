@@ -103,6 +103,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | a303933_opan_six_primes | partial | free | | |
 | a399762_mesirov_sweet | partial | free | | |
 | a402762_unimodular_pm1 | partial | free | | |
+| attacking_robber_small | partial | B | fm/b-attacking_robber_small | 2026-12-24 |
 | bb6_holdouts | open | free | | |
 | bh_ramsey_small | partial | free | | |
 | cage_degree6_girth9_10 | partial | free | | |
@@ -119,6 +120,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | fractran_bbf24 | partial | free | | |
+| gated_transversals_cubic | partial | B | fm/b-gated_transversals_cubic | 2026-12-24 |
 | generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | free | | |
 | girth_five_chromatic | partial | free | | |
@@ -127,11 +129,15 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | half_manhattan_polygons | partial | free | | |
 | halving_lines_lower | partial | free | | |
 | hankel_square_cube_det | partial | free | | |
+| hex_strip_locating | partial | B | fm/b-hex_strip_locating | 2026-12-24 |
+| house_saturation | partial | B | fm/b-house_saturation | 2026-12-24 |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | free | | |
 | icosahedral_spherical_designs_odd | partial | free | | |
+| inertia_bound_order11 | partial | B | fm/b-inertia_bound_order11 | 2026-12-24 |
+| isolation_packing_two_trees | partial | B | fm/b-isolation_packing_two_trees | 2026-12-24 |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | B | fm/b-bipartite-gaps | 2026-12-24 |
@@ -154,6 +160,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | rado_three_colour_b11 | partial | free | | |
 | ramsey_c4c4k4k4 | partial | free | | |
 | regular_induced_six_lower | partial | free | | |
+| representation_number_chessboards | partial | B | fm/b-representation_number_chessboards | 2026-12-24 |
+| representation_number_cube5 | partial | B | fm/b-representation_number_cube5 | 2026-12-24 |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | proved | free | | |
 | small_arithmetic_circuits | partial | free | | |

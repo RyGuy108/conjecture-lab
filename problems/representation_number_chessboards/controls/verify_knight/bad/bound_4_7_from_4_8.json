@@ -1,0 +1,21 @@
+{
+ "refutations": [
+  {
+   "m": 4,
+   "n": 8,
+   "k": 3,
+   "first": 12,
+   "removed": [],
+   "cnf_sha256": "a49f687b44f37a09fbe27ac1f5f3561ff7a16241b873485c8079a70c979a52b2",
+   "lrat_sha256": "e153b04acc3f9d9d4f7722967277797707dc834a302543f71771682f449b76ee",
+   "proof": "CaDiCaL 3.1.1, 256 MB, accepted by cake_lpr and lrat-check on 2026-12-24, outside CI, not stored in the repository"
+  }
+ ],
+ "at_least": [
+  {
+   "m": 4,
+   "n": 7,
+   "value": 4
+  }
+ ]
+}
