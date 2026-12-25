@@ -162,3 +162,11 @@ def test_order13_list() -> None:
     assert verify.isomorphic(wide[0], verify.parse_graph6("L?ABEagE`gH``c"))
     for g in graphs[::9]:
         assert verify.number_of_cops(g, True) == 4
+
+
+def test_check_lemmas_from_the_definitions() -> None:
+    """PROOF.md: the statements on small cases with a separate solver and generator, and 9 wrong statements that must be noticed."""
+    from problems.attacking_robber_small import check_lemmas
+
+    assert check_lemmas.main(["check_lemmas.py"]) == 0
+    assert check_lemmas.main(["check_lemmas.py", "--self-test"]) == 0

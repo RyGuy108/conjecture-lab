@@ -1,6 +1,6 @@
 # Proofs
 
-Written by the author of this record. A second agent of the same model family read the proofs; no person or other model has (RESULT.md, Review). What a program checks is marked **[program]**;
+Written by the author of this record. A second agent of the same model family read the proofs, and account D reviewed them for correctness on another model on 2026-12-25; no person has (RESULT.md, Review). What a program checks is marked **[program]**;
 everything else is a hand proof. Section 3 is a complete hand proof that no connected graph with at
 most 11 vertices needs four cops. Order 12 (Section 4) uses a short computation.
 
