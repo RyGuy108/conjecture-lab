@@ -244,6 +244,8 @@ def test_a_folder_set_back_to_open_still_waits(repo: Path) -> None:
 
 def test_a_place_on_a_page_is_that_page() -> None:
     assert targets.source_id("https://example.org/list#thm3") == targets.source_id("http://www.example.org/list/")
+    assert targets.source_id("https://Example.ORG/list") == "https://example.org/list"
+    assert targets.source_id("https://example.org/List") != "https://example.org/list"
 
 
 def test_the_repository_list_is_sound() -> None:
