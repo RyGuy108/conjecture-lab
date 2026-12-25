@@ -6,7 +6,10 @@ check is worse than no claim. These rules bind every agent and person working he
 
 ## Working a problem
 
-1. Create the record: `uv run conjecture-lab new <slug> --title "..." [--lean]`. This adds
+1. Create the record: `uv run conjecture-lab new <slug> --title "..." --source arXiv:<id>
+   --statement "Conjecture 3.10" [--lean]`. It refuses while more than 10 folders wait for a review by a
+   different model (review one first, METHOD.md section 6), and when the target was worked on or closed before
+   (`excluded.toml`, METHOD.md section 2). Never make a folder by hand to get past it. This adds
    `problems/<slug>/`, an `open` entry in `status.toml`, and with `--lean` a challenge file
    and a proof module.
 2. **Literature check and target screen first.** Before any search or proof, write the
@@ -42,6 +45,11 @@ check is worse than no claim. These rules bind every agent and person working he
   checked (for example "no counterexample for n ≤ 10^6") and how.
 - **Cite or prove every dependency.** A proof may rely only on published, cited results or
   results proved in this repository, never on an unreviewed claim taken as an assumption.
+- **A written proof has a check of its lemmas.** Each PROOF.md comes with a `check_lemmas.py` that computes, on small
+  cases, both sides of every displayed formula from the definitions, never from the printed formula
+  (METHOD.md section 7), and `lemma_check` in `status.toml` names it. Do not write a new PROOF.md without one.
+- **A source that was not read was not searched.** Say so with `read = "no"` in `novelty.toml`; the claim then stays at
+  novelty `none` (METHOD.md section 10).
 - **Frozen statements.** A Lean theorem counts only if its type is exactly the `Claim`
   constant of the problem's challenge, and the challenge file matches its pinned SHA-256.
   A frozen challenge never changes. If the statement was wrong, record that in RESULT.md

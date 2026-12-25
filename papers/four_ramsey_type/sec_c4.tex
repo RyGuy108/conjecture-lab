@@ -44,7 +44,7 @@ $87$ & $179$ & Xu, Shao, Radziszowski 2009 \cite{XuShaoRadziszowski2009} & colou
  & $177$ & Boza, Radziszowski 2025 \cite{BozaRadziszowski2025} & recursive inequality \\
 $87$ & $177$ & survey, rev.~18, April 2026 \cite{DS1rev18} & \\
 $88$ & $173$ & Boza, November 2026 \cite{Boza2026C4} & colouring of $K_{87}$; the same inequality \\
-$90$ & & this paper & colouring of $K_{89}$ \\ % by hand: ramsey_c4c4k4k4 has no claim file
+$\cklb$ & & this paper & colouring of $K_{96}$ \\ % claim: ramsey_c4c4k4k4/r_c4c4k4k4_lower = 97
 \hline
 \end{tabular}
 \caption{Bounds on $R(C_4,C_4,K_4,K_4)$.}
@@ -69,13 +69,16 @@ route would give only $R(C_4,C_4,K_4,K_4)\le 120$. So the gap cannot be closed f
 this inequality alone.
 
 \begin{theorem}\label{thm:c4c4k4k4}
-There is a $4$-colouring of the edges of $K_{89}$ with no monochromatic $C_4$ in colours
+There is a $4$-colouring of the edges of $K_{96}$ with no monochromatic $C_4$ in colours % claim: ramsey_c4c4k4k4/r_c4c4k4k4_lower = 97
 $0$ and $1$ and no monochromatic $K_4$ in colours $2$ and $3$. Hence
 \[
-  90 \le R(C_4,C_4,K_4,K_4) \le 173 , % by hand: ramsey_c4c4k4k4 has no claim file
+  \cklb \le R(C_4,C_4,K_4,K_4) \le 173 ,
 \]
 where the upper bound is Boza's~\cite{Boza2026C4}.
 \end{theorem}
+
+The colouring was found on 24 December 2026 and has not been reviewed by a person or by another AI model.
+The version of this paper of 21 December had $90$, from a colouring of $K_{89}$; we keep its description below.
 
 \subsection{The product colouring of \texorpdfstring{$K_{85}$}{K85}}
 Let $Q=\{1,2,4,8,9,13,15,16\}$ be the set of nonzero squares modulo $17$. The Paley graph
@@ -109,12 +112,53 @@ in $P_{17}$ or in its complement, which Lemma~\ref{lem:c4-small}(1) excludes. Th
 argument shows where the number $85=17\cdot 5$ comes from: a block of six vertices would need
 a two-colouring of $K_6$ with no monochromatic $C_4$, which Lemma~\ref{lem:c4-small}(3)
 rules out. So a product colouring of this kind has at most $85$ vertices, and a larger good
-colouring built from it has to leave the product structure somewhere. The colouring of Theorem~\ref{thm:c4c4k4k4} does so in a small and controlled way.
+colouring built from it has to leave the product structure somewhere. The colourings of $K_{96}$ and $K_{89}$ do so in a small and controlled way. % claim: ramsey_c4c4k4k4/r_c4c4k4k4_lower = 97
 
-\subsection{The colouring of \texorpdfstring{$K_{89}$}{K89}}
-The colouring is stored as an $89\times 89$ colour matrix in
+\subsection{The colouring of \texorpdfstring{$K_{96}$}{K96}}\label{sec:c4-k96}
+The colouring of Theorem~\ref{thm:c4c4k4k4} is stored as a $96\times 96$ colour matrix in % claim: ramsey_c4c4k4k4/r_c4c4k4k4_lower = 97
 \path{problems/ramsey_c4c4k4k4/result.json} \cite{conjlab}, and as plain text in
-\path{data/n89.txt} in the same folder. Its colour classes have $283$, $278$,
+\path{data/n96.txt} in the same folder. Its colour classes have $255$, $258$, $2117$ and $1930$
+edges. It again has $17$ blocks $D_t$, $t\in\mathbb{Z}_{17}$, of consecutive vertices. % numbers.py: "K96"
+Eleven of them, the \emph{split} blocks, have six vertices, and the other six have five. In a split block
+$D_t$ one pair $\{u_t,w_t\}$ has a colour $c(t)\in\{2,3\}$: colour $2$ for $t\in\{0,12\}$ and colour $3$ for
+$t\in\{5,6,7,8,9,10,13,14,16\}$. All other pairs inside blocks have colour $0$ or $1$. A pair between two
+blocks has the colour of the product, except for $299$ of the $4335$ pairs, which have colour $0$ or $1$.
+
+Those $299$ pairs are placed so that no $K_4$ of colour $2$ or $3$ can appear. Let $t$ be split and
+$c=c(t)$. The product joins $t$ in colour $c$ to eight blocks. For three of them, the \emph{full} blocks of $t$,
+nothing is required. For each vertex $p$ of the other five, at least one of $pu_t$ and $pw_t$ has colour $0$ or $1$.
+
+\begin{proposition}\label{prop:c4-split}
+Suppose that (A) no two full blocks of a split block $t$ are joined in colour $c(t)$ by the product, and (B) there
+are no two split blocks $s\ne t$ of the same colour $c$, joined in colour $c$ by the product, each of which is a
+full block of the other. Then a colouring of this shape has no $K_4$ in colour $2$ or $3$.
+\end{proposition}
+
+\begin{proof}
+Let $S$ be a $K_4$ of colour $c\in\{2,3\}$. Vertices of $S$ in different blocks have the colour of the product, so
+the blocks that $S$ meets are pairwise joined in colour $c$, and by Lemma~\ref{lem:c4-small}(1) there are at most
+three. So $S$ has two vertices in one block $D_t$. Then $t$ is split, $c(t)=c$, the two vertices are $u_t$ and $w_t$,
+and no third vertex of $S$ lies in $D_t$. Let $p\in D_y$ and $q\in D_z$ be the other two. None of the pairs from $p$ and $q$
+to $u_t$ and $w_t$ has colour $0$ or $1$, so $y$ and $z$ are full blocks of $t$. If $y\ne z$, they are joined in
+colour $c$, against (A). If $y=z$, then $y$ is split, $c(y)=c$ and $\{p,q\}=\{u_y,w_y\}$, and by the same
+argument $t$ is a full block of $y$, against (B).
+\end{proof}
+
+Conditions (A) and (B) hold for the stored colouring; \path{papers/four_ramsey_type/numbers.py} reads the blocks, the
+full blocks and both conditions off the matrix. The proposition is there to explain the colouring. The theorem does
+not rest on it, since the checker looks for every forbidden copy (Section~\ref{sec:c4-verification}). It says nothing
+about $4$-cycles in colours $0$ and $1$; those are what the search has to avoid.
+
+Adding one vertex to each of several blocks is an idea of Xu, Xie, Exoo and
+Radziszowski~\cite{XuXieExooRadziszowski2004}, for complete graphs only. The start from the product and the recolouring of cross pairs with
+the colours $0$ and $1$ are in \cite{XuShaoRadziszowski2009} and \cite{Boza2026C4}, whose added vertices are joined to all $17$ blocks
+instead of taking the place of a sixth vertex in one of them. By our own runs, bounds up to $92$ also come out of Boza's template with a SAT
+solver, so only the range above that needed the split blocks.
+
+\subsection{An earlier colouring, of \texorpdfstring{$K_{89}$}{K89}}
+This colouring gave the bound $90$ in the version of 21 December. It is stored as an $89\times 89$ colour matrix in
+\path{problems/ramsey_c4c4k4k4/controls/verify/good/n89.json} \cite{conjlab}, and as plain text in
+\path{data/n89.txt} in the folder \path{problems/ramsey_c4c4k4k4/}. Its colour classes have $283$, $278$,
 $1647$ and $1708$ edges. Colour refinement on the coloured $K_{89}$ separates all $89$
 vertices, so the colouring has no non-trivial automorphism.
 
@@ -129,7 +173,7 @@ otherwise. Call a pair $uv$ \emph{regular} if $\beta(u)\ne\beta(v)$ and $uv$ has
 when $\beta(u)-\beta(v)\in Q$ and colour $3$ otherwise, that is, if it has the colour of the
 product colouring of $P_{17}$ blown up by the blocks $B'_t$. The following facts are read
 off the matrix, and \path{docs/review-d/ramsey_c4c4k4k4_check.py} recomputes them with the option
-\texttt{-{}-paper}.
+\texttt{-{}-paper}, given this file.
 
 \begin{enumerate}
   \item[(F1)] Inside the blocks $B'_t$ there are $190$ pairs: $93$ have colour $0$, $93$
@@ -159,11 +203,11 @@ and checked that it is good. Its two added vertices do not have this form: neith
 with the product colours of any single block on more than $21$ of its $80$ pairs to the other
 blocks.
 
-\subsection{Why the colouring is good}
+\subsection{Why the colouring of \texorpdfstring{$K_{89}$}{K89} is good}
 The proof that colours $2$ and $3$ have no $K_4$ can be checked by hand from the matrix.
 
 \begin{proposition}\label{prop:c4-k4}
-The colouring of Theorem~\ref{thm:c4c4k4k4} has no $K_4$ in colour $2$ or in colour $3$.
+The colouring of $K_{89}$ has no $K_4$ in colour $2$ or in colour $3$.
 \end{proposition}
 
 \begin{proof}
@@ -215,7 +259,7 @@ block. The colour classes $0$ and $1$ have $190$ and $185$ such pairs. The remai
 no two of the $89$ vertices have two common neighbours in colour $0$ or in colour $1$, is done by
 computer (Section~\ref{sec:c4-verification}).
 
-\subsection{Which changes are needed}
+\subsection{Which changes are needed in the colouring of \texorpdfstring{$K_{89}$}{K89}}
 The $312$ pairs in colours $0$ and $1$ between two original blocks are mostly not needed. If we
 give one of them its product colour ($2$ or $3$), no $C_4$ can appear in colours $0$ or $1$,
 since we only remove edges there, and no $K_4$ of colour $2$ or $3$ can appear inside the first
@@ -228,8 +272,15 @@ neighbourhoods of the four added vertices. The other $253$ can all be returned t
 colour at once. This leaves a good colouring that differs from the product colouring on
 $4+2+63+59=128$ pairs. % numbers.py: "returned to the product colour at once"
 
-\subsection{How it was found}
-The search program \path{gsa.c} in \path{problems/ramsey_c4c4k4k4/}, driven by
+\subsection{How they were found}
+For $K_{96}$ the split blocks, their colours and their full blocks were fixed first, in a design that satisfies (A) and % claim: ramsey_c4c4k4k4/r_c4c4k4k4_lower = 97
+(B). The program \path{split_search.c} in \path{problems/ramsey_c4c4k4k4/} then anneals over the choices that are left (which of $pu_t$, $pw_t$ is
+recoloured, with which of the colours $0$ and $1$, and the colours inside the blocks). Its cost is the number
+of $4$-cycles in colours $0$ and $1$, since a $K_4$ cannot occur. At few violations it picks a $4$-cycle that is present and changes
+one of its edges; this was the step that made the search succeed. The command \texttt{search.py rerun96} gives the stored
+colouring byte for byte from \path{data/design96.txt} in about $30$ seconds on one core.
+
+For $K_{89}$ the search program \path{gsa.c} in \path{problems/ramsey_c4c4k4k4/}, driven by
 \path{search.py} in the same folder, is simulated annealing on all edge colours of $K_n$ for $n\le 128$. The cost of a colouring is
 the number of forbidden copies (monochromatic $C_4$ in colours $0,1$, monochromatic $K_4$ in
 colours $2,3$). The neighbourhoods in each colour are stored as $128$-bit masks, and the change
@@ -260,7 +311,7 @@ same output again.
 
 \subsection{Verification}\label{sec:c4-verification}
 The script \path{problems/ramsey_c4c4k4k4/verify.py} reads the matrix and checks that it
-is a symmetric assignment of a colour in $\{0,1,2,3\}$ to every edge of $K_{89}$. It then
+is a symmetric assignment of a colour in $\{0,1,2,3\}$ to every edge of $K_{96}$. It then % claim: ramsey_c4c4k4k4/r_c4c4k4k4_lower = 97
 uses a different method from the search. A graph contains a $4$-cycle exactly when two
 distinct vertices have at least two common neighbours, so for colours $0$ and $1$ it
 intersects the neighbourhoods of every pair of vertices. For colours $2$ and $3$ it looks,
@@ -268,34 +319,35 @@ for every edge $uv$ of that colour, for an edge of the same colour inside the co
 neighbourhood of $u$ and $v$. The code uses integers and sets only. It accepts the stored
 colouring in under a second, and CI runs it on every pull request. We also ran, by hand, a separate
 brute-force program, \path{docs/review-d/ramsey_c4c4k4k4_check.py}, over all
-$\binom{89}{4}=2{,}441{,}626$ four-subsets, testing the three
+$\binom{96}{4}=3{,}321{,}960$ four-subsets, testing the three
 $4$-cycles and the $K_4$ on each. It reports no forbidden copy. Both
 checkers reject each of the three colourings obtained by giving the edge between vertices $0$
 and $1$ another colour. The $85$-vertex product colouring, an earlier $88$-vertex
 colouring (\path{data/n88_first.txt}) and the $89$-vertex colouring with colours $0$ and $1$
 exchanged and colours $2$ and $3$ exchanged
-(\path{controls/verify/good/n89_colours_swapped.json}) serve as further accepted controls.
+(\path{controls/verify/good/n89_colours_swapped.json}) serve as further accepted controls, with the $89$-vertex colouring itself
+and a $95$-vertex colouring of another design.
 
 \subsection{Remarks and open problems}
 \begin{enumerate}
-  \item Attempts at $n=90$ failed. Two annealing chains from the $89$-vertex colouring plus one
+  \item Annealing on all edges failed at $n=90$; the colourings above $89$ vertices came only with the split
+        blocks. Two annealing chains from the $89$-vertex colouring plus one
         vertex (about $400$ restarts, roughly $13$ CPU minutes) reached $2$ forbidden copies at
         best. Annealing at $n=89$ from the product plus four random vertices reached $4$. A tabu
         search on the number of forbidden copies stalled near $20$ even at $n=88$, and annealing
         restricted to keep the Paley structure reached $2$ at $n=88$ where unrestricted annealing
-        succeeded. Colourings invariant under $\mathbb{Z}_{17}$ had hundreds of forbidden copies
+        succeeded. On 24 December a faster annealing program for all edges did not get below $2$ at $n=90$ either. Colourings invariant under $\mathbb{Z}_{17}$ had hundreds of forbidden copies
         at $n=85$ in an early run.
-  \item The structure (F1)--(F4) suggests a more systematic search: fix a set $T\subseteq
-        \mathbb{Z}_{17}$ of blocks of size $6$, give each one in-block pair of colour $2$ or $3$,
-        and search only over the colours of the new vertices and a small set of repair pairs.
-        We have not tried this. Each six-vertex block needs at least one in-block pair outside
-        colours $0$ and $1$, by Lemma~\ref{lem:c4-small}(3).
+  \item The scheme of Section~\ref{sec:c4-k96} has limits. By computer checks that are not in the
+        repository, at most $15$ of the $17$ blocks can be split, so it cannot pass $100$ vertices. With
+        $12$ split blocks, that is $97$ vertices, about $1900$ designs were scored, and the best three stopped % claim: ramsey_c4c4k4k4/r_c4c4k4k4_lower = 97
+        at $13$ or more $4$-cycles. This excludes nothing.
   \item We also tried the smaller number $R(C_4,K_4,K_4)$, whose lower bound $52=3\cdot 17+1$
         is listed in the survey. Seeded annealing and moves that delete one vertex and add
         another at $n=52$ reached exactly $3$ forbidden copies at best, and taking colour $0$ to
         be the $C_4$-free polarity graph $\mathrm{ER}_7$ did not come close. We make no claim
         about this number.
-  \item The gap is now $90\le R(C_4,C_4,K_4,K_4)\le 173$. % by hand: ramsey_c4c4k4k4 has no claim file
+  \item The gap is now $\cklb\le R(C_4,C_4,K_4,K_4)\le 173$.
         As noted above, the inequality
         behind the upper bound cannot go below $120$ with the present lower bound on
         $R(C_4,C_4,K_3,K_4)$.

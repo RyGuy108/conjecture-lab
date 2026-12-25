@@ -3,6 +3,7 @@ from __future__ import annotations
 import datetime as dt
 import gzip
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -447,11 +448,13 @@ def test_a_claim_that_does_not_beat_the_previous_best_is_not_new(repo: Path) -> 
     assert "does not improve on its previous_best" in found
 
 
-def novelty_record(claim: str = "w_lower", account: str = "D", model: str = "model-a", date: dt.date = TODAY, **rows) -> str:
-    text = table("record", {"claim": claim, "date": date, "account": account, "model": model})
+def novelty_record(claim: str = "w_lower", account: str = "D", model: str = "model-a", date: dt.date = TODAY, quote: str = "Table 2: W(3) > 7", **rows) -> str:
+    head = {"claim": claim, "date": date, "account": account, "model": model, "previous_best_quote": quote}
+    text = table("record", {k: v for k, v in head.items() if v is not None})
     for source in claims.SOURCES:
         row = rows.get(source, {"query": "W(3)", "found": "nothing"})
         if row:
+            row = row if "not_applicable" in row else {"read": "full", **row}
             text += table("record.search", {"source": source, **row})
     for kind in claims.CONSTRUCTIONS:
         row = rows.get(kind, {"tried": "it", "result": "8", "reaches": "no"})
@@ -483,6 +486,13 @@ def test_a_candidate_needs_a_complete_novelty_record(repo: Path) -> None:
         ({"claim": ["w_lower"]}, "missing `claim`"),
         ({"account": 5}, "missing `account`"),
         ({"oeis": {"not_applicable": False}}, "not_applicable needs a reason"),
+        ({"oeis": {"query": "W(3)", "found": "nothing", "read": "yes"}}, "oeis: `read` must be one of full, partly, no"),
+        ({"oeis": {"query": "W(3)", "found": "nothing", "read": "partly"}}, "oeis: read = 'partly' needs `gap`"),
+        ({"oeis": {"query": "W(3)", "found": "nothing", "gap": "x"}}, "oeis: `gap` goes with read = 'partly' only"),
+        ({"oeis": {"not_applicable": "no sequence", "read": "no"}}, "oeis: not_applicable needs a reason and stands alone"),
+        ({"product": {"tried": "it", "result": "8", "reaches": "no", "read": "full"}}, "product: unknown keys read"),
+        ({"quote": " "}, "`previous_best_quote` must be the line or table cell itself"),
+        ({"quote": None}, "needs `previous_best_quote`"),
         ({"product": {"tried": False, "result": "9", "reaches": "no"}}, "product: missing `tried`"),
     ],
 )
@@ -490,6 +500,36 @@ def test_a_gap_in_the_search_or_a_construction_that_reaches_the_value_fails(
     repo: Path, rows: dict, message: str
 ) -> None:
     assert message in errors(repo, entry(novelty="candidate"), novelty=novelty_record(**rows))
+
+
+UNREAD = {"query": "W(3)", "found": "COULD NOT BE READ: human check", "read": "no"}
+
+
+@pytest.mark.parametrize("source", claims.SOURCES)
+def test_a_source_that_nobody_read_leaves_a_claim_at_none(repo: Path, source: str) -> None:
+    record = novelty_record(**{source: UNREAD})
+    found = errors(repo, entry(novelty="candidate"), novelty=record)
+    if source == "google-scholar":  # the citing works in another index stand in for it, for nothing else
+        assert found == ""
+        both = novelty_record(**{source: UNREAD, "forward-citations": UNREAD})
+        assert "nobody has read google-scholar, forward-citations" in errors(repo, entry(novelty="candidate"), novelty=both)
+        skipped = novelty_record(**{source: UNREAD, "forward-citations": {"not_applicable": "nothing cites it"}})
+        assert "nobody has read google-scholar," in errors(repo, entry(novelty="candidate"), novelty=skipped)
+    else:
+        assert f"nobody has read {source}, so its novelty must be 'none'" in found
+    assert errors(repo, entry(novelty="none"), novelty=record) == ""
+
+
+def test_a_part_that_was_read_counts_and_a_later_record_fills_a_gap(repo: Path) -> None:
+    part = {"query": "W(3)", "found": "nothing", "read": "partly", "gap": "the history page"}
+    assert errors(repo, entry(novelty="candidate"), novelty=novelty_record(oeis=part)) == ""
+    later = novelty_record(oeis=UNREAD) + novelty_record(account="A", github=UNREAD)
+    assert errors(repo, entry(novelty="candidate"), novelty=later) == ""
+
+
+def test_the_list_of_venues_and_the_required_sources_agree() -> None:
+    text = (Path(__file__).resolve().parents[1] / "docs/prior-art-venues.md").read_text()
+    assert tuple(re.findall(r"^### `(.*)`$", text, re.MULTILINE)) == claims.SOURCES
 
 
 @pytest.mark.parametrize(
@@ -608,6 +648,8 @@ def test_the_blind_record_must_be_complete_unchanged_and_committed_first(reviewe
     assert "must be as it was first committed" in check()
     blind.write_text(novelty_record(account="A", model="model-b", github=None))
     assert "no entry for github" in check()
+    blind.write_text(novelty_record(account="A", model="model-b", github=UNREAD))
+    assert "the reviewer did not read github" in check()
     blind.write_text(novelty_record(account="A", model="model-b", table={"tried": "it", "result": "9", "reaches": "yes"}))
     assert "table reaches the value" in check()
     blind.write_text(text)

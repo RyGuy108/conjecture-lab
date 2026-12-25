@@ -11,31 +11,42 @@ model = "claude-opus-5-6"
 source = "leaps-in-bounds"
 query = "leapsinbounds.org, front page family table (57 entries) and most of the constants page (fetched summaries, 2026-12-24)"
 found = "nothing on self-avoiding walks or polygons"
+read = "partly"
+gap = "most of the constants page, read as fetched summaries"
 
 [[record.search]]
 source = "zerothesis"
 query = "zerothesis.com, list of 97 challenges (fetched summary, 2026-12-24)"
 found = "nothing on self-avoiding walks or polygons"
+read = "partly"
+gap = "read as a fetched summary, not on the page"
 
 [[record.search]]
 source = "zenodo"
 query = "zenodo.org search page, newest first, ('self-avoiding' OR 'lattice walks' OR 'lattice polygons') AND (enumeration OR series OR count* OR Manhattan OR bcc OR fcc OR 'neighbour-avoiding' OR 'neighbor-avoiding'): 58 hits, the newest 18 titles read"
 found = "square-lattice polygon samples (23130791), transfer matrices for narrow strips (7554261); nothing on the half-Manhattan lattice. The other 40 titles were not seen"
+read = "partly"
+gap = "40 of the 58 titles were not seen"
 
 [[record.search]]
 source = "oeis"
 query = "A336742 with its internal page (revision 11, 3 Aug 2020) and 11 neighbouring entries, among them A336724, A336726, A006781, A006782, A117633"
 found = "data to a(22), no b-file beyond it, no reference. The value search and the history page COULD NOT BE READ (refused)"
+read = "partly"
+gap = "the value search was refused"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv, 6 searches (all years, last 12 months, last 6 months); the first 50 of 446 and of 203 recent titles in math.CO and cond-mat.stat-mech"
 found = "nothing. The twelve-month listings were not walked in full"
+read = "partly"
+gap = "the twelve-month listing was not walked in full"
 
 [[record.search]]
 source = "github"
 query = "code search for each of a(23) to a(36) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
 found = "the values occur only in this repository (two chance hits for a(23)); joeis has the direct search behind the OEIS entry"
+read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -45,16 +56,33 @@ not_applicable = "counts on an infinite lattice, no finite graph is recorded"
 source = "surveys-tables"
 query = "Bennett-Wood, Cardy, Enting, Guttmann, Owczarek, cond-mat/9805146 (Manhattan polygons to 84 steps, L lattice); Guttmann-Jensen series tables; Newman-Grassberger-Ziff 2607.24975; NumberDB T157"
 found = "none treats streets that are one-way in one direction only. NOT READ: Enting-Guttmann 1985 (full text), Malakis 1975, Guttmann 1983, Lin-Kao 1999"
+read = "partly"
+gap = "Enting-Guttmann 1985, Malakis 1975, Guttmann 1983 and Lin-Kao 1999 were not read"
 
 [[record.search]]
 source = "google-scholar"
 query = "not opened for this problem; a search for another problem on 2026-12-24 met a human check"
 found = "COULD NOT BE READ. In its place: Semantic Scholar, titles citing Enting-Guttmann 1985 (43), Malakis 1975 (44), Bennett-Wood 1998 (7), Lin-Kao 1999 (2); OpenAlex, the newest 15 of 61 citing Enting-Guttmann 1985: none on this lattice. zbMATH and MathSciNet not read"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "S. A. Irvine: OEIS entry and joeis program A336742.java"
 found = "plain direct search, no longer data"
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "Semantic Scholar, titles citing Enting-Guttmann 1985 (43), Malakis 1975 (44), Bennett-Wood 1998 (7), Lin-Kao 1999 (2); OpenAlex, works citing Enting-Guttmann 1985 (moved here from the google-scholar entry)"
+found = "none on this lattice"
+read = "partly"
+gap = "read by title only; of the 61 works in OpenAlex the newest 15"
 
 [[record.construction]]
 kind = "doubling"
@@ -108,31 +136,42 @@ model = "claude-opus-5-6"
 source = "leaps-in-bounds"
 query = "leapsinbounds.org, front page family table (57 entries) and most of the constants page (fetched summaries, 2026-12-24)"
 found = "nothing on self-avoiding walks or polygons"
+read = "partly"
+gap = "most of the constants page, read as fetched summaries"
 
 [[record.search]]
 source = "zerothesis"
 query = "zerothesis.com, list of 97 challenges (fetched summary, 2026-12-24)"
 found = "nothing on self-avoiding walks or polygons"
+read = "partly"
+gap = "read as a fetched summary, not on the page"
 
 [[record.search]]
 source = "zenodo"
 query = "zenodo.org search page, newest first, ('self-avoiding' OR 'lattice walks' OR 'lattice polygons') AND (enumeration OR series OR count* OR Manhattan OR bcc OR fcc OR 'neighbour-avoiding' OR 'neighbor-avoiding'): 58 hits, the newest 18 titles read"
 found = "square-lattice polygon samples (23130791), transfer matrices for narrow strips (7554261); nothing on the half-Manhattan lattice. The other 40 titles were not seen"
+read = "partly"
+gap = "40 of the 58 titles were not seen"
 
 [[record.search]]
 source = "oeis"
 query = "A336742 with its internal page (revision 11, 3 Aug 2020) and 11 neighbouring entries, among them A336724, A336726, A006781, A006782, A117633"
 found = "data to a(22), no b-file beyond it, no reference. The value search and the history page COULD NOT BE READ (refused)"
+read = "partly"
+gap = "the value search was refused"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv, 6 searches (all years, last 12 months, last 6 months); the first 50 of 446 and of 203 recent titles in math.CO and cond-mat.stat-mech"
 found = "nothing. The twelve-month listings were not walked in full"
+read = "partly"
+gap = "the twelve-month listing was not walked in full"
 
 [[record.search]]
 source = "github"
 query = "code search for each of a(23) to a(36) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
 found = "the values occur only in this repository (two chance hits for a(23)); joeis has the direct search behind the OEIS entry"
+read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -142,16 +181,33 @@ not_applicable = "counts on an infinite lattice, no finite graph is recorded"
 source = "surveys-tables"
 query = "Bennett-Wood, Cardy, Enting, Guttmann, Owczarek, cond-mat/9805146 (Manhattan polygons to 84 steps, L lattice); Guttmann-Jensen series tables; Newman-Grassberger-Ziff 2607.24975; NumberDB T157"
 found = "none treats streets that are one-way in one direction only. NOT READ: Enting-Guttmann 1985 (full text), Malakis 1975, Guttmann 1983, Lin-Kao 1999"
+read = "partly"
+gap = "Enting-Guttmann 1985, Malakis 1975, Guttmann 1983 and Lin-Kao 1999 were not read"
 
 [[record.search]]
 source = "google-scholar"
 query = "not opened for this problem; a search for another problem on 2026-12-24 met a human check"
 found = "COULD NOT BE READ. In its place: Semantic Scholar, titles citing Enting-Guttmann 1985 (43), Malakis 1975 (44), Bennett-Wood 1998 (7), Lin-Kao 1999 (2); OpenAlex, the newest 15 of 61 citing Enting-Guttmann 1985: none on this lattice. zbMATH and MathSciNet not read"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "S. A. Irvine: OEIS entry and joeis program A336742.java"
 found = "plain direct search, no longer data"
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "Semantic Scholar, titles citing Enting-Guttmann 1985 (43), Malakis 1975 (44), Bennett-Wood 1998 (7), Lin-Kao 1999 (2); OpenAlex, works citing Enting-Guttmann 1985 (moved here from the google-scholar entry)"
+found = "none on this lattice"
+read = "partly"
+gap = "read by title only; of the 61 works in OpenAlex the newest 15"
 
 [[record.construction]]
 kind = "doubling"
@@ -205,31 +261,42 @@ model = "claude-opus-5-6"
 source = "leaps-in-bounds"
 query = "leapsinbounds.org, front page family table (57 entries) and most of the constants page (fetched summaries, 2026-12-24)"
 found = "nothing on self-avoiding walks or polygons"
+read = "partly"
+gap = "most of the constants page, read as fetched summaries"
 
 [[record.search]]
 source = "zerothesis"
 query = "zerothesis.com, list of 97 challenges (fetched summary, 2026-12-24)"
 found = "nothing on self-avoiding walks or polygons"
+read = "partly"
+gap = "read as a fetched summary, not on the page"
 
 [[record.search]]
 source = "zenodo"
 query = "zenodo.org search page, newest first, ('self-avoiding' OR 'lattice walks' OR 'lattice polygons') AND (enumeration OR series OR count* OR Manhattan OR bcc OR fcc OR 'neighbour-avoiding' OR 'neighbor-avoiding'): 58 hits, the newest 18 titles read"
 found = "square-lattice polygon samples (23130791), transfer matrices for narrow strips (7554261); nothing on the half-Manhattan lattice. The other 40 titles were not seen"
+read = "partly"
+gap = "40 of the 58 titles were not seen"
 
 [[record.search]]
 source = "oeis"
 query = "A336742 with its internal page (revision 11, 3 Aug 2020) and 11 neighbouring entries, among them A336724, A336726, A006781, A006782, A117633"
 found = "data to a(22), no b-file beyond it, no reference. The value search and the history page COULD NOT BE READ (refused)"
+read = "partly"
+gap = "the value search was refused"
 
 [[record.search]]
 source = "arxiv-12-months"
 query = "alphaXiv, 6 searches (all years, last 12 months, last 6 months); the first 50 of 446 and of 203 recent titles in math.CO and cond-mat.stat-mech"
 found = "nothing. The twelve-month listings were not walked in full"
+read = "partly"
+gap = "the twelve-month listing was not walked in full"
 
 [[record.search]]
 source = "github"
 query = "code search for each of a(23) to a(36) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
 found = "the values occur only in this repository (two chance hits for a(23)); joeis has the direct search behind the OEIS entry"
+read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
@@ -239,16 +306,33 @@ not_applicable = "counts on an infinite lattice, no finite graph is recorded"
 source = "surveys-tables"
 query = "Bennett-Wood, Cardy, Enting, Guttmann, Owczarek, cond-mat/9805146 (Manhattan polygons to 84 steps, L lattice); Guttmann-Jensen series tables; Newman-Grassberger-Ziff 2607.24975; NumberDB T157"
 found = "none treats streets that are one-way in one direction only. NOT READ: Enting-Guttmann 1985 (full text), Malakis 1975, Guttmann 1983, Lin-Kao 1999"
+read = "partly"
+gap = "Enting-Guttmann 1985, Malakis 1975, Guttmann 1983 and Lin-Kao 1999 were not read"
 
 [[record.search]]
 source = "google-scholar"
 query = "not opened for this problem; a search for another problem on 2026-12-24 met a human check"
 found = "COULD NOT BE READ. In its place: Semantic Scholar, titles citing Enting-Guttmann 1985 (43), Malakis 1975 (44), Bennett-Wood 1998 (7), Lin-Kao 1999 (2); OpenAlex, the newest 15 of 61 citing Enting-Guttmann 1985: none on this lattice. zbMATH and MathSciNet not read"
+read = "no"
 
 [[record.search]]
 source = "record-holder"
 query = "S. A. Irvine: OEIS entry and joeis program A336742.java"
 found = "plain direct search, no longer data"
+read = "full"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "Semantic Scholar, titles citing Enting-Guttmann 1985 (43), Malakis 1975 (44), Bennett-Wood 1998 (7), Lin-Kao 1999 (2); OpenAlex, works citing Enting-Guttmann 1985 (moved here from the google-scholar entry)"
+found = "none on this lattice"
+read = "partly"
+gap = "read by title only; of the 61 works in OpenAlex the newest 15"
 
 [[record.construction]]
 kind = "doubling"
