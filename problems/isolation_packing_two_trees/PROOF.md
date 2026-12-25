@@ -1,6 +1,6 @@
 # Proofs
 
-Written by the author of this record. Not reviewed by another model or by a person; a second agent of the same model family re-derived the lemmas (RESULT.md, Review). The finite conditions (A), (B)
+Written by the author of this record. A second agent of the same model family re-derived the lemmas, and account D reviewed the text on another model on 2026-12-25 with no error found in the mathematics; this is a review of correctness, not of novelty, and no person has read it (RESULT.md, Review). The finite conditions (A), (B)
 and (C) below are checked by `verify.py`; everything else here is a written argument. Section 9 says which
 is which.
 
@@ -252,7 +252,7 @@ gamma = 2 (no vertex is adjacent to all others; two vertices of the middle trian
 ## 6. Theorem C
 
 Let G be a connected outerplanar graph with n >= 2 vertices. If n >= 3, adding edges as long as the graph stays outerplanar gives a MOP on the same
-vertices (an outerplanar graph on n >= 3 vertices to which no edge can be added is a polygon with all its bounded faces triangles; standard), so G is a spanning subgraph of a MOP M; if n = 2, let M = G = K2. Let ab be an outer edge of M (ab itself, if n = 2). Now ab need not be an edge of G, and the
+vertices (an outerplanar graph on n >= 3 vertices to which no edge can be added is a polygon with all its bounded faces triangles; a proof is at the end of this section), so G is a spanning subgraph of a MOP M; if n = 2, let M = G = K2. Let ab be an outer edge of M (ab itself, if n = 2). Now ab need not be an edge of G, and the
 tables are those of the parts as they are, with the edge ab if it is present.
 
 A **part** is a rooted graph (H; a, b) that is a spanning subgraph of K2 or of a MOP M with outer edge ab (or K2 itself), such that every component of H
@@ -282,6 +282,13 @@ iota(G) <= 2 rho(G) - 1. K2 and P3 have iota = rho = 1, and P4 has iota = 1 and 
 an edge for every v, so iota = 2 (two adjacent vertices suffice), and rho = 1. QED
 
 For an outerplanar graph with several components, add up: iota(G) <= 2 rho(G) - m, where m is the number of components that are not C5.
+
+*Proof of the fact used at the start of this section* (added by the reviewer on 2026-12-25; the text called it standard and gave no source). Take a drawing with all vertices on the outer face, of an
+outerplanar graph with n >= 3 vertices to which no edge can be added. If the graph were not connected, or had a cut vertex v, then two vertices of different components, or two neighbours of v in
+different blocks that follow each other around v, could be joined through the outer face, and all vertices would still be on the outer face. So the graph is 2-connected, and the boundary of its outer
+face is a cycle through all vertices: the polygon. Every other edge is a chord of the polygon, and no two chords cross. A bounded face with more than three sides has two vertices that do not follow
+each other on it. They are not adjacent, because the chord between them would run through the face; and joining them inside the face keeps all vertices on the outer face. So every bounded face is a
+triangle. QED
 
 ## 7. The families
 
@@ -397,5 +404,8 @@ Hang at b (row p, column q)
   of section 2, for all gluings that lead to at most 5 vertices and for some larger ones, and finds iota, rho and gamma by exhaustive search for the members k = 1, ..., 4 of the three families, for
   the sun, C5 and the two single graphs in `result.json`.
 - `second_checker.py`, a program of another author, in test_problem.py: (A0)-(A2), (B0)-(B3) and (C0)-(C2) again, and every entry of the tables in section 8.
+- `check_lemmas.py` (in test_problem.py; written by the reviewer) computes both sides of the lemmas and displayed formulas on small cases from the definitions: Lemma 0, the tables of O and E,
+  Lemmas 1-3 with the mirror image, Lemmas 4 and 5 on random profiles, Lemma 6 on every edge of every connected K4-free chordal graph with at most 6 vertices, the decompositions of sections 5 and 6,
+  the three theorems on all graphs of their classes with at most 6, 10 and 7 vertices, the families for k <= 3, and every entry of section 8. It changes 20 statements in turn and must notice each change.
 - Not checked by program: Lemmas 0-6 as general statements, the decompositions in sections 5 and 6, and the lower and upper bounds in section 7 for k >= 5.
 - Evidence, not proof: `census.py` (off CI) finds no violation among all small graphs of each class (RESULT.md).
