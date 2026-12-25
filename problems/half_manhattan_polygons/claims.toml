@@ -1,38 +1,21 @@
-# What this problem establishes; format in README.md. verify.py counts only n <= 13 itself. It does not
-# run the transfer-matrix programs or read data/. Fourteen terms a(23..36) are recorded; only the two
-# largest are claimed here (a(35): largest also in data/independent_check_N35.txt; a(36): largest from
-# both programs). a(23..34), and a(37), a(38) (one program only), are not claims. Nor is the
-# agreement with the square-lattice counts A002931 (test_problem.py, small sizes only).
+# What this problem establishes; format in README.md. verify.py recounts n <= 25 itself (a pure Python transfer matrix that shares no code
+# with the C++ programs); beyond that it only compares the recorded values. a(26..35) are recorded and not claimed one by one.
+# The terms are not in any source we could read; they are not called hard to get. Not claimed: growth constants.
 
 [[claim]]
-id = "recount_to_13"
+id = "recount_to_25"
 kind = "range"
-statement = "A336742: a(n) = 1, 0, 1, 1, 2, 6, 17, 49, 156, 520, 1762, 6110, 21713, 78469 for every n from 0 to 13"
-value = "13"
+statement = "A336742: a(n) = 1, 0, 1, 1, 2, 6, 17, 49, 156, 520, 1762, 6110, 21713, 78469, 287393, 1065951, 3998286, 15140500, 57817817, 222478829, 861952579, 3360043843, 13171307962, 51894886362, 205420633520, 816624163018 for every n from 0 to 25"
+value = "25"
 method = "exhaustive"
 check = "ci"
 verify = "verify.py"
 record = "result.json"
-bind = { value = "/terms/13/n" }
-rests_on = "a(0) = 1 and a(1) = 0 are conventions (STATEMENT.md), not counted by verify.py"
+bind = { value = "/terms/25/n" }
+rests_on = "a(0) = 1 and a(1) = 0 are conventions (STATEMENT.md); the bound and the cut proved in the docstring of verify.py"
 novelty = "none"
 previous_best = ">= 22"
-previous_best_source = "OEIS A336742: data a(0..22), S. A. Irvine 2020 (STATEMENT.md; read 2026-12-21)"
-
-[[claim]]
-id = "a35"
-kind = "exact"
-quantity = "A336742 a(n)"
-parameters = { n = 35 }
-value = "960944812779609853"
-method = "exhaustive"
-check = "off-ci"
-record = "result.json"
-bind = { value = "/terms/35/values/0", n = "/terms/35/n" }
-rests_on = "recorded runs not repeated by verify.py: program_a_tm.cpp (data/program_a_N38/) and program_b_tm.cpp (data/program_b_N36/); a third count, data/independent_check_N35.txt (same model family; its program is not in the repository); the reformulation as a parity rule on square-lattice polygons (STATEMENT.md, Reformulation used by the programs)"
-novelty = "none"
-previous_best = ""
-previous_best_source = "no published a(35) found: OEIS A336742 ends at a(22) (STATEMENT.md; searches of 2026-12-21)"
+previous_best_source = "OEIS A336742: data a(0..22), S. A. Irvine 2020 (STATEMENT.md; read 2026-12-21 and 2026-12-24); a(23), a(24) and a(25) are not in it"
 
 [[claim]]
 id = "a36"
@@ -44,7 +27,37 @@ method = "exhaustive"
 check = "off-ci"
 record = "result.json"
 bind = { value = "/terms/36/values/0", n = "/terms/36/n" }
-rests_on = "recorded runs not repeated by verify.py: program_a_tm.cpp (data/program_a_N38/) and program_b_tm.cpp (data/program_b_N36/); the reformulation as a parity rule on square-lattice polygons (STATEMENT.md, Reformulation used by the programs)"
-novelty = "none"
+rests_on = "three programs of different design, not repeated by verify.py: program_a_tm.cpp (data/program_a_N38/), program_b_tm.cpp (data/program_b_N36/), program_c_rowsweep.cpp (data/program_c_N38/; written without sight of the others); for A and B the reformulation in STATEMENT.md"
+novelty = "candidate"
 previous_best = ""
-previous_best_source = "no published a(36) found: OEIS A336742 ends at a(22) (STATEMENT.md; searches of 2026-12-21)"
+previous_best_source = "no published a(36) found: OEIS A336742 ends at a(22) (novelty.toml, 2026-12-24)"
+
+[[claim]]
+id = "a37"
+kind = "exact"
+quantity = "A336742 a(n)"
+parameters = { n = 37 }
+value = "16196451288839722524"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/terms/37/values/0", n = "/terms/37/n" }
+rests_on = "two programs, not repeated by verify.py: program_a_tm.cpp with 128-bit counts (data/program_a_N38/), and program_c_rowsweep.cpp, written without sight of the first, whose run gives the count modulo 2^64 only (data/program_c_N38/)"
+novelty = "candidate"
+previous_best = ""
+previous_best_source = "no published a(37) found: OEIS A336742 ends at a(22) (novelty.toml, 2026-12-24)"
+
+[[claim]]
+id = "a38"
+kind = "exact"
+quantity = "A336742 a(n)"
+parameters = { n = 38 }
+value = "66677773780974912970"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/terms/38/values/0", n = "/terms/38/n" }
+rests_on = "two programs, not repeated by verify.py: program_a_tm.cpp with 128-bit counts (data/program_a_N38/), and program_c_rowsweep.cpp, written without sight of the first, whose run gives the count modulo 2^64 only (data/program_c_N38/)"
+novelty = "candidate"
+previous_best = ""
+previous_best_source = "no published a(38) found: OEIS A336742 ends at a(22) (novelty.toml, 2026-12-24)"

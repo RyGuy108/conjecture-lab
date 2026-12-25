@@ -1,5 +1,5 @@
 {
- "description": "A336906: n-step neighbour-avoiding SAWs on bcc; values = [program A, program B] (B only for n >= 8)",
+ "description": "A336906: n-step neighbour-avoiding SAWs on bcc; values = [program A, program B] to n = 18 (B only for n >= 8), then [program C, program D]",
  "terms": [
   {
    "n": 0,
@@ -125,6 +125,20 @@
     29605912267400,
     29605912267400
    ]
+  },
+  {
+   "n": 19,
+   "values": [
+    158688978672872,
+    158688978672872
+   ]
   }
- ]
+ ],
+ "one_program_only": {
+  "20": 851192367077384,
+  "21": 4559262490817960,
+  "22": 24435791659710584,
+  "23": 130809791633402744,
+  "24": 700617909862198088
+ }
 }

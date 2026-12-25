@@ -1,0 +1,4 @@
+bcc p=10 q=11 r=5 nodes=1084252 sites=954 prefixes=8984 classes=43 a(p)=42316952
+2773/8984 60s
+5984/8984 120s
+done 179s

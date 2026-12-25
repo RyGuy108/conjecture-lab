@@ -1,0 +1,19 @@
+63c9c8a59e625affd9ea47a337de2b92c08320b69f2e3f18c63f3dcb03d612ac  sol_17.cert
+0 ok 2.0s
+100 ok 85.2s
+200 ok 121.1s
+300 ok 164.6s
+400 ok 213.2s
+500 ok 255.9s
+600 ok 297.6s
+700 ok 341.8s
+800 ok 378.5s
+900 ok 408.3s
+1000 ok 432.5s
+1100 ok 452.1s
+1200 ok 472.0s
+1300 ok 494.8s
+1400 ok 521.4s
+1500 ok 542.7s
+1600 ok 567.0s
+VERIFIED brake N=1687 largest k/R: segments 1.055e-10, end 0.25 log2 rho -130.0 FLINT 3.6.0 595s

@@ -25,10 +25,9 @@ statement = "there is a spherical t-design on S^2 with at most (t+1)^2/2 points 
 value = "125"
 method = "exhaustive"
 check = "off-ci"
-verify = "verify.py"
 record = "result_half.json"
 bind = { value = "/t_last" }
-rests_on = "Sobolev's theorem (averaging over the group), Molien's formula, Brouwer's fixed point theorem, and the bounds for the chart and for the rounding written out in RESULT.md, The proof; no script checks these arguments"
+rests_on = "running verify.py on result_half.json outside CI (about 20 minutes, over the limit of 600 s for a CI probe; CI covers all t but 101, 104, 106 and 110 through result.json and test_problem.py); Sobolev's theorem (averaging over the group), Molien's formula, Brouwer's fixed point theorem, and the bounds for the chart and for the rounding written out in RESULT.md, The proof; no script checks these arguments"
 novelty = "candidate"
 previous_best = ""
 previous_best_source = "no proof with about t^2/2 points found; found: (t+1)^2 points, Guo-Li-Wang arXiv:2612.37120 (22 Dec 2026, proof not checked by us), and to t = 160 as reported by An-Chen arXiv:1611.02785 (STATEMENT.md, 2026-12-24)"

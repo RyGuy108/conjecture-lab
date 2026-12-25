@@ -54,3 +54,22 @@ def test_ball_product_contains_the_product() -> None:
     for x in (a[0] - a[1], a[0] + a[1]):
         for y in (b[0] - b[1], b[0] + b[1]):
             assert (m - r) * verify.ONE <= x * y <= (m + r) * verify.ONE
+
+
+HALF = {r["t"]: r for r in json.loads((HERE / "result_half.json").read_text())["designs"]}
+TETRAHEDRAL = {101, 104, 106, 110}  # 144 to 286 s each, so off CI
+
+
+def test_half_bound_rows() -> None:
+    assert sorted(HALF) == list(range(101, 126))
+    assert all(2 * r["N"] <= (t + 1) ** 2 for t, r in HALF.items())
+    in_record = {t for t, r in HALF.items() if r in RECORD["designs"]}
+    assert set(HALF) - in_record - TETRAHEDRAL == {102, 105, 109, 111, 112}
+
+
+@pytest.mark.parametrize("t", [102, 105, 109, 111, 112])
+def test_half_bound_certificate(t: int) -> None:
+    row = HALF[t]
+    cert = json.loads((HERE / "certificates" / row["design"]).read_text())
+    assert cert["t"] >= t and cert["N"] == row["N"]
+    assert verify.check_certificate(cert) is None
