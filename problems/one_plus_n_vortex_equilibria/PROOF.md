@@ -141,7 +141,8 @@ for k = 0..N, which is (1.1). For k = N+1 it is a N p_N - a N p_N = 0. QED
 
 *The case a = 0.* (3.2) reads -k(N-k) p_k = c p_k. k = N gives c = 0, then p_k = 0 for 0 < k < N, so P = z^N + p_0
 with |p_0| = 1: the regular N-gon. Conversely the N-gon satisfies (3.2) with a = c = 0. It has S = 0. So the critical points of V_kappa with
-S = 0 are exactly the regular N-gons: one class.
+S = 0 are exactly the regular N-gons: one class. (This case is known: H. Aref, Proc. R. Soc. A 467 (2011) 2168, as cited by Cors, Hall and Roberts,
+Phys. D 280-281 (2014) 44, who prove it again in Corollary 3.4.)
 
 *The case a > 0.* Put p_k = binom(N,k)^(1/2) y_k. Then T becomes the matrix J(a) with diagonal entries -k(N-k) and with both
 entries at (k, k+1) and (k+1, k) equal to
@@ -491,6 +492,8 @@ one sector also meet a^2, for example N = 78, s = +1, with three positive zeros.
 
 - A. M. Barry, G. R. Hall, C. E. Wayne, Relative equilibria of the (1+N)-vortex problem, J. Nonlinear Sci. 22 (2012) 63-83, arXiv:1012.1002. Used: the potential (15), Theorem 2. Read in the arXiv version v1 (text extraction), 2026-12-24.
 - P. V. Buividovich, G. V. Dunne, S. N. Valgushev, Complex saddles in two-dimensional gauge theory, Phys. Rev. Lett. 116 (2016) 132001, arXiv:1512.09021. Read in the arXiv version v2, 2026-12-24. Context for Proposition 3; not used. (Journal reference repeated from memory.)
+- J. M. Cors, G. R. Hall, G. E. Roberts, Uniqueness results for co-circular central configurations for power-law potentials, Phys. D 280-281 (2014) 44-47. Read in the authors' preprint, 2026-12-25.
+  They treat configurations with the centre of vorticity at the centre of the circle, so the case S = 0 only.
 - X. Wang, Non-existence of local maxima and opposite-sign linear instability in the (1+N)-vortex problem, December 2026, GitHub vexpaer/justsomepaper, folder papers/barry-hall-wayne-vortex-instability. Read 2026-12-24. Not used.
 - Perron's theorem: R. A. Horn, C. R. Johnson, Matrix Analysis, chapter 8. Hypothesis: a nonnegative irreducible matrix. Confirmed in Lemma 4 and Lemma 5.
 - Oscillation theorem: E. A. Coddington, N. Levinson, Theory of Ordinary Differential Equations, chapter 8, section 2. Hypotheses: -(p u')' + q u = lambda w u on a compact interval, p, w > 0, p in C^1, q, w continuous, real separated boundary conditions. Here p = w = e^(2a cos t),

@@ -3,7 +3,9 @@
 # E(h) = min H_h; h* is the field of the jump, whose existence and uniqueness is claim `theorem`.
 # The script checks the certificates and every inequality in the deduction; PROOF.md holds the deduction itself.
 # verify_branch.py and part 2 of PROOF.md do the same for the ground states above h*.
-# Not claimed: that there is no other jump between 0 and h*, the ground states below h*, the exact h*.
+# PROOF_LOWFIELD.md (part 3) finds the ground states between 0 and h* and concludes that h* is the only field h > 0 with a jump. It
+# rests on the interval computation in single_jump/, which CI repeats only for one slab of each kind (claims from `lowfield_computation` on).
+# Not claimed: the exact h*, a closed formula for the states below h*.
 
 [[claim]]
 id = "energy_floor"
@@ -182,3 +184,53 @@ rests_on = "PROOF.md, part 2, Theorem 10 and Corollary 11, complete there, from 
 novelty = "none"
 previous_best = ""
 previous_best_source = "stated from numerical minimization, no proof: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1; formulas in Konstantinidis, arXiv:1410.3444v1, section II (both opened 2026-12-24)"
+
+[[claim]]
+id = "lowfield_computation"
+kind = "existence"
+statement = "Propositions X, T and P of PROOF_LOWFIELD.md and the facts marked [C] in its sections 4 and 5: with interval arithmetic, for 0 <= h <= 24069/8192 and every axis e there are finitely many boxes that exclude ground states outside a tube, columns on which the class minimum is strictly convex, and patches on which the 3-fold axis has less energy than every other axis"
+value = ""
+method = "exhaustive"
+check = "off-ci"
+record = "single_jump/SHA256SUMS"
+rests_on = "single_jump/run.py (C++ with outward rounding, about 12 minutes; run in full on 2026-12-25, SHA-256 of all 167 record files in single_jump/SHA256SUMS; test_problem.py repeats one slab each of T, P and X); Lemmas L3, L5, L6 and L8 of PROOF_LOWFIELD.md, which say what the programs have to check; IEEE 754 arithmetic with upward rounding as g++ compiles it. Second checks with other code: single_jump/check_x.py for all boxes, single_jump/check_tp.py for all P patches and every second T patch"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
+
+[[claim]]
+id = "lowfield_theorem"
+kind = "existence"
+statement = "for 0 < h < h* the ground states are exactly the 4-theta states s3(h) of PROOF_LOWFIELD.md, up to automorphisms of the graph, rotations about the field and reflections in planes that contain it; so E is the energy of this family on [0, h*] and E is differentiable at every h with 0 < h < h*"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF_LOWFIELD.md, Lemmas L1 to L9, section 5 and Theorem L, complete there, from claim lowfield_computation and from part 1 of PROOF.md (claim theorem: M < 4.7228 below h*); read by a second agent of the same model, not by a person or another model"
+novelty = "none"
+previous_best = ""
+previous_best_source = "stated from numerical minimization, no proof: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1 (the 4-theta family; opened 2026-12-24)"
+
+[[claim]]
+id = "one_jump"
+kind = "existence"
+statement = "there is exactly one field h > 0 at which E is not differentiable, that is, at which the magnetization of the ground states jumps, and it is h*, with 2.93806 < h* < 2.93808"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "claims theorem (the jump at h* and its bounds), theorem_branch (no jump above h*) and lowfield_theorem (no jump below h*), and through the last one claim lowfield_computation, which is not repeated in full in CI; PROOF_LOWFIELD.md, Theorem L (iii)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "stated from numerical minimization, no proof: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, B_c = 5.87614 with B = 2h (opened 2026-12-24)"
+
+[[claim]]
+id = "jump_numbers"
+kind = "existence"
+statement = "2.93806899745 < h* < 2.93806899747, and at h* the magnetization jumps from a value between 4.71461490 and 4.71461491 to a value between 5.10783815 and 5.10783816, by an amount between 0.39322324 and 0.39322325"
+value = ""
+method = "witness"
+check = "off-ci"
+record = "single_jump/records/corollary.out"
+rests_on = "single_jump/corollary.cpp (interval arithmetic, output in single_jump/records/corollary.out); PROOF_LOWFIELD.md, Corollary L10, from Theorem L and from PROOF.md, Theorem 10 (c) and Corollary 11 (b)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "numerical values B_c = 5.87614, M_1 = 4.71461, M_2 = 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)"

@@ -1,8 +1,9 @@
-"""Test the numbered statements and the displayed formulas of PROOF.md, parts 1 and 2, on actual states. Not a proof.
+"""Test the numbered statements and the displayed formulas of PROOF.md, parts 1 and 2, and of PROOF_LOWFIELD.md, part 3, on
+actual states. Not a proof. The tests of part 3 are in check_lowfield.py and run from here.
 
 Run from the repo root:
-    uv run python problems/icosahedron_spin_jump/check_lemmas.py             # all statements, 20 to 30 s
-    uv run python problems/icosahedron_spin_jump/check_lemmas.py --controls  # each printed formula changed in turn
+    uv run python problems/icosahedron_spin_jump/check_lemmas.py             # all statements, 30 to 40 s
+    uv run python problems/icosahedron_spin_jump/check_lemmas.py --controls  # each printed formula changed in turn, about 60 s
 
 What is on the two sides. PRINTED holds the formulas and numbers of PROOF.md, copied by hand; they appear only as the
 claimed side of a comparison. The other side is computed from the definitions in STATEMENT.md: the graph from twelve
@@ -19,6 +20,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 import sys
 from collections import Counter
 from collections.abc import Callable
@@ -28,9 +30,14 @@ from itertools import combinations, product
 from pathlib import Path
 
 import networkx as nx
-import numpy as np
+
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")  # small matrices: more threads only cost time
+import numpy as np  # noqa: E402
 
 HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE))  # check_lowfield.py is found as a script and under pytest
+import check_lowfield  # noqa: E402
+
 R5 = 5**0.5
 UP = np.array([0.0, 0.0, 1.0])
 
@@ -868,7 +875,26 @@ def part_2_ground(P: dict, book: Book) -> None:
     book.equal("2 Remark 4: mu in the units of the 2005 paper", P["mu in B"](2 * h_star), 5.10784, 5e-6)
 
 
-SECTIONS: tuple[Callable[[dict, Book], None], ...] = (part_1, part_2_states, part_2_ring, part_2_ground)
+@cache
+def low_ground_states() -> dict[float, np.ndarray]:
+    """The states of lowest energy found below h*, with the vertices named as in check_lowfield.py."""
+    model = nx.Graph(list(check_lowfield.edges()))
+    names = next(nx.isomorphism.GraphMatcher(model, graph()).isomorphisms_iter())
+    out = {}
+    for h, s in ground_states().items():
+        if 0 < h < 2.93806:
+            out[h] = s[:, [names[v] for v in range(12)]]
+    return out
+
+
+def part_3_conclusion(P: dict, book: Book) -> None:
+    check_lowfield.conclusion(P, book, low_ground_states())
+
+
+PRINTED |= check_lowfield.PRINTED
+CONTROLS |= check_lowfield.CONTROLS
+SECTIONS: tuple[Callable[[dict, Book], None], ...] = (
+    part_1, part_2_states, part_2_ring, part_2_ground, *check_lowfield.SECTIONS, part_3_conclusion)
 
 
 def undetected() -> list[str]:
