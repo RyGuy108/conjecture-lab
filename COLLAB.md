@@ -103,7 +103,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | a303933_opan_six_primes | partial | free | | |
 | a399762_mesirov_sweet | partial | free | | |
 | a402762_unimodular_pm1 | partial | free | | |
-| attacking_robber_small | partial | B | fm/b-attacking_robber_small | 2026-12-24 |
+| attacking_robber_small | partial | free | | |
 | bb6_holdouts | open | free | | |
 | bh_ramsey_small | partial | free | | |
 | cage_degree6_girth9_10 | partial | free | | |
@@ -120,7 +120,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | fractran_bbf24 | partial | free | | |
-| gated_transversals_cubic | partial | B | fm/b-gated_transversals_cubic | 2026-12-24 |
+| gated_transversals_cubic | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | free | | |
 | girth_five_chromatic | partial | free | | |
@@ -129,15 +129,15 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | half_manhattan_polygons | partial | free | | |
 | halving_lines_lower | partial | free | | |
 | hankel_square_cube_det | partial | free | | |
-| hex_strip_locating | partial | B | fm/b-hex_strip_locating | 2026-12-24 |
-| house_saturation | partial | B | fm/b-house_saturation | 2026-12-24 |
+| hex_strip_locating | partial | free | | |
+| house_saturation | partial | free | | |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | free | | |
 | icosahedral_spherical_designs_odd | partial | free | | |
-| inertia_bound_order11 | partial | B | fm/b-inertia_bound_order11 | 2026-12-24 |
-| isolation_packing_two_trees | partial | B | fm/b-isolation_packing_two_trees | 2026-12-24 |
+| inertia_bound_order11 | partial | free | | |
+| isolation_packing_two_trees | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
@@ -160,8 +160,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | rado_three_colour_b11 | partial | free | | |
 | ramsey_c4c4k4k4 | partial | free | | |
 | regular_induced_six_lower | partial | free | | |
-| representation_number_chessboards | partial | B | fm/b-representation_number_chessboards | 2026-12-24 |
-| representation_number_cube5 | partial | B | fm/b-representation_number_cube5 | 2026-12-24 |
+| representation_number_chessboards | partial | free | | |
+| representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | proved | free | | |
 | small_arithmetic_circuits | partial | free | | |
@@ -194,6 +194,12 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-25, B, eight new graph theory folders, all released, all `partial` with novelty `none`: house_saturation (PROOF.md: every n),
+  isolation_packing_two_trees (Theorems A to C), inertia_bound_order11, representation_number_chessboards (rook graphs: every size),
+  attacking_robber_small and gated_transversals_cubic. No earlier source was found for these six, but Google Scholar, MathSciNet, zbMATH and
+  Zenodo's own search were not used. hex_strip_locating and representation_number_cube5 are reproductions of public work, credited there.
+  The proofs were read a second time only by the same family of model. Next: a review by another model of each PROOF.md, house_saturation first;
+  and asking J. Sinkovic about the 2017 student project before anything is said about novelty for inertia_bound_order11.
 - 2026-12-24, B, uniform_spherical_designs and uniform_spherical_designs_high (new folders), and the eight older spherical design folders (all
   released): one statement for every t: a spherical t-design with at most (t+1)^2/2 points for t = 1..100 (CI) and 101..125 (off CI;
   with + 36 in CI). Level `candidate` for t >= 46 only: Zahor's repository had about these sizes for t <= 45. In the older folders
