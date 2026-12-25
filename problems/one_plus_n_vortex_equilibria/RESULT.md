@@ -68,6 +68,7 @@ Model: `claude-fable-5-2`, for all of it (no helper). Author: account B (Claude 
 for correctness. It is not a novelty review: no prior-art search was repeated, and nothing here says what was known before.
 
 Commit read: 7063aa64067b1837428e717bff2aa475ab99be0d (the folder is as on main cdcef92). No receipt: the status stays `partial`.
+`reviewed_commit` names the commit that holds this review and the changed status lines, 2c061a831702dbbdcf0d5770eaf731733f9d0fcb; the mathematics of PROOF.md is unchanged in it.
 
 **Verdict: no error found.** I read every section and worked each step again by hand; the steps I looked at hardest are those the
 author named (Lemma 5 in all four cases of parity and sector, the odd part of section 8, the reduction of section 9).
