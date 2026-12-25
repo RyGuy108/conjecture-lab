@@ -45,7 +45,76 @@ finite check covers all r >= 4.
 
 ## Review
 
-None by a person or by a different model.
+### Review by account D, 2026-12-24
+
+Model: `claude-fable-5-2`, for all of it (no helper). Author: account B (Claude Opus; PROOF.md names `claude-opus-5-6`), so this is
+a review by a different model for correctness. It is not a novelty review: no prior-art search was repeated, no source was opened,
+and nothing here is called new.
+
+Commit reviewed: 15338140f6c4ad66b87aa6d20d6d37139d30932d (main; PROOF.md, the verify scripts and the data are unchanged since).
+No receipt: the status stays `partial`.
+
+| Part | Verdict | How |
+|---|---|---|
+| Section 0 and the set-up of Section 1 ((2), (3), "counting in a run", the bounds for one level q) | holds | read; recomputed |
+| Lemma 2 (g_0 + g_1 + g_2 <= 6), read first as asked | holds | read; recomputed |
+| Lemma 3 | holds | read; recomputed |
+| Theorem 1 (M(w) <= r + 8, so R_cyc(NM_{2(l+8)}, K_l) >= l^2 + 9l - 9 for l >= 5) | holds | read; recomputed for r = 4..12 |
+| Lemma 4 (blow-up) | holds | read; recomputed on random colourings |
+| Corollaries 5 and 6 | hold | read |
+| Corollary 7, with every number of its table | holds | read; the seven k_0 recomputed by hand |
+| Corollary 8 | holds given Theorem 4.1 of arXiv:2611.08375, which was not opened | read |
+| Theorem 9: the reduction in PROOF.md | holds | read; recomputed for r up to 9, 9, 8 |
+| Theorem 9: verify_lowgroup.py (the finite check, with its argument for all r) | no error found | code and docstring read |
+| the 11 words of result.json, and the six bounds named in the claim | hold | recomputed from the definition |
+| Section 4, the pattern of period 3r + 2 | stated as computed only; not checked beyond the five words that come from it | |
+
+**Lemma 2, line by line.** The set-up gives r + 1 >= q_1 >= ... >= q_m >= 0, one pair of runs for each level, and (3). For one
+level: 2 g_0 <= c(a), and g_q <= min(c(a), c(a - q)) for 1 <= q <= r, which is 4 for the types {0, -1}, 2 for {0, 1} and for
+{1, -1}, and 1 otherwise (r + 1 >= 5 keeps 0, 1, -1, 2, -2 apart where the proof needs it). If g_1 = 0 the sum is at most 3 + 2.
+Case A (g_1 >= 3): the runs of level 1 have types 0 and -1, and run X^1 + j has type j. The run of level 0 is one of them: j = 0
+gives 2 g_0 + g_1 <= 7, j = r gives 2 g_0 + g_1 <= 4, j = 1 gives g_0 <= 1, and 2 <= j <= r - 1 gives g_0 = 0; so g_0 + g_1 <= 5 each
+time. If g_2 = 2, the runs of level 2 have types 1 and -1 in this order (the other order needs r + 1 to divide 4), (3) puts X^2
+at X^1 - b with 0 <= b <= r and -b = 1 mod r + 1, so b = r and Y^2 = Y^1, a run of 4 points with g_1 + g_2 >= 5 right ends.
+Case B (g_1 <= 2): a sum of 7 needs (3, 2, 2); the run of level 0 then has type 0, one of the two runs of level 1 has type 0, it is
+the same run because the r + 1 runs from X^1 to Y^1 have different types, and it would hold 8 ends. Correct.
+
+**The rest, in short.** Lemma 3: the turned system is nested, its chords are the same pairs, and a level q becomes r + 1 - q.
+Lemma 4: inner and outer chords lie in one bead each; a bead with a left and a right end of proper chords would make one of the
+two inner or outer (all four cases checked); the bead multigraph is then bipartite with degrees at most t, and each of the t
+matchings of König's theorem is a red nested system of the base colouring. Corollary 6: t delta >= l k_0 gives
+R_l(k) >= (t + 1) k_0 l + 1. Corollary 7: 6299, 50143, 2206, 3631, 1761, 2369, 1756 and the two values 6076 and 3631 "from
+Theorem 9" recomputed. Corollary 8: the N classes i + j = s are nested systems, so at most (k - 1) N red edges, and the limit
+argument is right. Theorem 9: the values of a - jb for the heavy types are as printed and spread over D = 2, 4, 6; the lengths n
+and the totals r + 8, 2r + 14, 3r + 20 follow. verify_lowgroup.py: the conditions it drops only loosen the problem, a chain of
+order tests between consecutive placed levels is enough, all runs used lie less than one period apart (so counting on the line
+is counting on the circle), |m| <= D // j + 1 would do where it uses twice D // j + 2, and comparing pairs (A, B) is right for
+r > 2 B_max. families.json holds the lengths of PROOF.md.
+
+**Lemmas recomputed from the definitions** (`docs/review-d/cyclic_ramsey_nested_words_fable_check.c`; it builds each word from its
+definition, and for every cut of the circle fills a table over intervals; a level is read off the run indices, never from a
+formula of the proof):
+
+- `family J R` for J = 1 with r = 4..12, J = 2 with r = 4..9, J = 3 with r = 4..8 (20 words, up to 408 points): the length is the
+  printed one; the largest red nested system is exactly r + 8, 2r + 14, 3r + 20; the largest one that uses only the levels 0..D is
+  exactly 6, 11, 16 (Lemma 2 and the Claim), the same for the levels p - D..p (Lemma 3), and no single level between holds two chords.
+- `blow`: 800 random colourings of K_n, 3 <= n <= 9, blown up by t = 1..4: M(blow-up) <= t M + 2 floor(t/2) in all 3,200 cases, with
+  equality in 1,514.
+- `word`: each of the 11 words of result.json has the recorded length, l - 1 letters and M(w) = k - 1 exactly, and n >= kl.
+  So the six bounds of the claim hold: 181 > 180, 211 > 210, 337 > 336, 281 > 279, 321 > 315, 451 > 440.
+
+Not reached by a small case and only read: the statement "for all r > 2 B_max" in verify_lowgroup.py, Corollaries 5 to 8.
+
+**Re-run.** `verify.py`: exit 0; controls 3 good accepted, 28 bad rejected. `verify_lowgroup.py`: exit 0 (bounds 6, 11, 16);
+controls 3 good accepted, 15 bad rejected. `uv run pytest -q problems/cyclic_ramsey_nested_words`: 20 passed.
+
+**Defects.** None in the mathematics. Two notes: (1) `lemma_check` in status.toml is still `pending`, so under METHOD.md
+section 7 this proof does not yet count as reviewed, whatever this section says; the program above could serve as the model for
+the author's `check_lemmas.py`. (2) The `claim` in status.toml ends "not reviewed"; claim texts are not the reviewer's to change
+(Ryan, 2026-12-24), so it was left as it is.
+
+**Not checked.** arXiv:2611.08375 and every other source; the annealing search and how the words were found; the pattern of
+Section 4 for r other than those of the recorded words; any search for smaller k.
 
 ## Dead ends
 
