@@ -213,6 +213,16 @@ opened; the fact is standard and I used it only in the form stated). The Zenodo 
 files of arXiv:2612.16111. The C search (`cycles.c`) and `search.py`. The parts of the claim
 about Conjectures 3.8 and 3.7(ii) beyond re-running `verify.py`.
 
+
+### Later changes to PROOF.md, read by account D on 2026-12-25
+
+Model: `claude-fable-5-2`. The review above read PROOF.md at d17bc72e964892b8f61a728961d1602b549c39c5. Since then three lines of it
+changed, and no others (`git diff d17bc72e9648 c381e22fb4c7 -- problems/sun_primitive_root_cycles/PROOF.md`): the status line now
+names that review; "0.1331 phi n" became "0.1330 phi n", the correction that review asked for (the product is 0.133098); and "44 of
+the 52 fields" became "45 of the 52 fields", which is right: 45 of the 52 exceptional q in proof.json are at most 1100, and the other
+seven are the ones listed under `evidence_only`. The proof as it stands at c381e22fb4c76d81c5b2a0bfa3e6f83071fc4b9d is therefore the proof that was reviewed, and
+`reviewed_commit` in status.toml now names that commit. Nothing else was read again.
+
 ## Dead ends
 
 - (2026-12-18) The uniform argument does not reach Q0 = 7000: the r = 5 row fails there, and

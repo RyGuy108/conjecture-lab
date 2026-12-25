@@ -232,7 +232,7 @@ the scripts, so it does not break CI. Then:
    | `review` | path of the review receipt; required for `proved` and `disproved` |
    | `source`, `statement` | where the statement comes from (`["arXiv:2412.14933"]`, `"Conjecture 3.10"`); written by `conjecture-lab new` |
    | `lemma_check` | for a problem with a PROOF.md: the script that tests its lemmas from the definitions (METHOD.md section 7), or `pending` |
-   | `reviewed_commit` | for a `partial` problem: the commit that a person or a different model reviewed; the Review section of RESULT.md names it too. Without it, a folder with a PROOF.md or a novelty record waits for review |
+   | `reviewed_commit` | for a `partial` problem: the commit that a person or a different model reviewed, a commit of this repository before HEAD; the Review section of RESULT.md names it too, and a PROOF.md must not have changed since. Without it, a folder with a PROOF.md or a novelty record waits for review |
    | `claims` | `pending` or `pending-new` while the problem has no [claim file](#claim-files-and-novelty); otherwise left out |
 
 6. Ask a separate reviewer, on a different model (or a person), for a receipt before you
@@ -306,8 +306,9 @@ it is out of date. A paper loads it with `\usepackage{claims}` and names a claim
 | `\claimtime{...}`, `\claimmachine{...}` | how long its verify script took, and on what; none for a claim whose SAT proof another program checks |
 
 Where a macro does not fit, as in a number derived from the claim, put `% claim: <problem>/<claim id> = <value>` on the
-line. `conjecture-lab check` fails when that is no longer the claim's value, when a macro names a claim that does not exist, and when
-a paper says that a problem "has no claim file" and it has one.
+line. `conjecture-lab check` fails when that is no longer the claim's value, when a macro names a claim that does not exist, when
+a `claim:` comment is written in any other way (it could not be compared), and when a paper says that a problem "has no claim file"
+and it has one. It reads every `.tex` file under `papers/`, also in subfolders, except `build/`.
 
 Times come from `papers/runs.json`, which `conjecture-lab time-checks <problem>...` writes; run it on an
 idle machine. The check fails when a script or its record has changed since it was timed.

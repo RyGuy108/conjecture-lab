@@ -41,7 +41,7 @@ def waiting(problems: list[Problem]) -> list[str]:
     return [
         p.slug
         for p in problems
-        if p.status == "partial"
+        if p.status in ("open", "partial")  # setting a status back to `open` takes no folder off the list
         and not p.reviewed_commit
         and ((p.path / PROOF).is_file() or (p.path / NOVELTY).is_file())
     ]

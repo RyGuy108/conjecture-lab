@@ -186,6 +186,8 @@ def test_a_proof_names_its_lemma_check_and_a_review_its_commit(repo: Path) -> No
     assert "is not run in CI" not in "\n".join(
         records.check_proof_review(replace(problem, lemma_check="check_lemmas.py", verify=("check_lemmas.py",)))
     )
+    (folder / "test_problem.py").write_text("# check_lemmas is not run here\n")
+    assert "is not run in CI" in found(lemma_check="check_lemmas.py")
     (folder / "test_problem.py").write_text("import check_lemmas\n")
     assert found(lemma_check="check_lemmas.py") == ""
     done = {"lemma_check": "check_lemmas.py", "reviewed_commit": commit}
@@ -195,6 +197,55 @@ def test_a_proof_names_its_lemma_check_and_a_review_its_commit(repo: Path) -> No
     assert found(**done) == ""
     (folder / "PROOF.md").unlink()
     assert "has no PROOF.md, so drop `lemma_check`" in found(lemma_check="pending")
+
+
+def test_a_reviewed_commit_is_a_commit_before_head_and_the_proof_is_the_one_read(repo: Path) -> None:
+    waiting_folder(repo, "demo")
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+
+    def found(commit: str) -> str:
+        [problem] = manifest.load(repo)
+        return "\n".join(records.check_reviewed_commit(repo, replace(problem, reviewed_commit=commit)))
+
+    assert found("") == ""
+    assert "needs a git checkout" in found("0" * 40)
+    git("init", "-q")
+    git("config", "user.email", "t@example.com")
+    git("config", "user.name", "t")
+    git("commit", "-q", "--allow-empty", "-m", "before the proof")
+    before = git("rev-parse", "HEAD")
+    git("add", "-A")
+    git("commit", "-qm", "a proof")
+    read = git("rev-parse", "HEAD")
+    assert found(read) == ""
+    assert "is not in the reviewed commit" in found(before)
+    assert "is not a commit of this checkout" in found("0" * 40)
+    git("checkout", "-q", "-b", "side")
+    git("commit", "-q", "--allow-empty", "-m", "elsewhere")
+    side = git("rev-parse", "HEAD")
+    git("checkout", "-q", "-")
+    assert "is not an ancestor of HEAD" in found(side)
+    proof = repo / "problems/demo/PROOF.md"
+    proof.write_text("x\n\nA lemma added after the review.\n")
+    assert "PROOF.md changed since the reviewed commit" in found(read)
+    git("commit", "-qam", "a longer proof")
+    assert "PROOF.md changed since the reviewed commit" in found(read)
+    assert found(git("rev-parse", "HEAD")) == ""
+
+
+def test_a_folder_set_back_to_open_still_waits(repo: Path) -> None:
+    waiting_folder(repo, "demo")
+    assert review.waiting(manifest.load(repo)) == ["demo"]
+    manifest.write(repo, [replace(p, status="open") for p in manifest.load(repo)])
+    assert review.waiting(manifest.load(repo)) == ["demo"]
+
+
+def test_a_place_on_a_page_is_that_page() -> None:
+    assert targets.source_id("https://example.org/list#thm3") == targets.source_id("http://www.example.org/list/")
+    assert targets.source_id("https://Example.ORG/list") == "https://example.org/list"
+    assert targets.source_id("https://example.org/List") != "https://example.org/list"
 
 
 def test_the_repository_list_is_sound() -> None:

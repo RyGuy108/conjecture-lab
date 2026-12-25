@@ -128,6 +128,7 @@ def check_problem(root: Path, problem: Problem) -> list[str]:
     errors.extend(claims.check_problem(root, problem))
     errors.extend(_check_lean_fields(root, problem))
     errors.extend(f"{name}: {e}" for e in check_proof_review(problem))
+    errors.extend(f"{name}: {e}" for e in check_reviewed_commit(root, problem))
 
     if problem.status != "open":
         if not problem.claim:
@@ -168,10 +169,10 @@ def check_proof_review(problem: Problem) -> list[str]:
             errors.append(f"lemma_check is {LEMMAS_PENDING!r}, so its proof cannot count as reviewed yet")
     elif Path(script).name != script or Path(script).suffix != ".py" or not (problem.path / script).is_file():
         errors.append(f"lemma_check {script!r} is not a script in the problem folder")
-    elif script not in (*problem.verify, "test_problem.py"):
-        tests = problem.path / "test_problem.py"
-        if not tests.is_file() or script.removesuffix(".py") not in tests.read_text(encoding="utf-8"):
-            errors.append(f"lemma_check {script} is not run in CI: list it under `verify` or run it in test_problem.py")
+    elif script not in (*problem.verify, "test_problem.py") and not _named_in_code(
+        problem.path / "test_problem.py", script.removesuffix(".py")
+    ):
+        errors.append(f"lemma_check {script} is not run in CI: list it under `verify` or run it in test_problem.py")
     if commit:
         result = problem.path / "RESULT.md"
         text = section(result.read_text(encoding="utf-8"), "Review") if result.is_file() else None
@@ -180,6 +181,52 @@ def check_proof_review(problem: Problem) -> list[str]:
         elif commit not in (text or ""):
             errors.append(f"the Review section of RESULT.md does not name the reviewed_commit {commit[:12]}")
     return errors
+
+
+def _named_in_code(tests: Path, stem: str) -> bool:
+    """Whether the test file uses the name in its code: an import, a name or a string. A comment does not count."""
+    try:
+        tree = ast.parse(tests.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError, ValueError):
+        return False
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import | ast.ImportFrom):
+            names = [getattr(node, "module", None) or "", *(alias.name for alias in node.names)]
+        elif isinstance(node, ast.Name):
+            names = [node.id]
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            names = [node.value]
+        else:
+            continue
+        if any(stem in name for name in names):
+            return True
+    return False
+
+
+def check_reviewed_commit(root: Path, problem: Problem) -> list[str]:
+    """The commit that a review of a `partial` problem names is one of this repository's and comes before HEAD,
+    and the written proof is still the one that was read."""
+    commit = problem.reviewed_commit
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        return []  # no commit, or one that check_proof_review reports
+    git = receipts._git
+    if git(root, "rev-parse", "--is-inside-work-tree").returncode != 0:
+        return ["`reviewed_commit` needs a git checkout to be compared with"]
+    if git(root, "cat-file", "-e", f"{commit}^{{commit}}").returncode != 0:
+        return [f"reviewed_commit {commit[:12]} is not a commit of this checkout (fetch full history: fetch-depth: 0)"]
+    if git(root, "merge-base", "--is-ancestor", commit, "HEAD").returncode != 0:
+        return [f"reviewed_commit {commit[:12]} is not an ancestor of HEAD"]
+    proof = problem.path / review.PROOF
+    if proof.is_file():
+        path = proof.relative_to(root).as_posix()
+        if git(root, "cat-file", "-e", f"{commit}:{path}").returncode != 0:
+            return [f"{review.PROOF} is not in the reviewed commit {commit[:12]}, so that review did not read it"]
+        if git(root, "diff", "--quiet", commit, "--", path).returncode != 0:
+            return [
+                f"{review.PROOF} changed since the reviewed commit {commit[:12]}: a reviewer reads the change and names "
+                f"the new commit, or `reviewed_commit` comes out of {MANIFEST} (METHOD.md section 6)"
+            ]
+    return []
 
 
 def _check_lean_fields(root: Path, problem: Problem) -> list[str]:
