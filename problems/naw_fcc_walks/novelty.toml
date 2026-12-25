@@ -73,9 +73,10 @@ read = "full"
 
 [[record.search]]
 source = "ai-trackers"
-query = "none"
-found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
-read = "no"
+query = """2026-12-25: Lee Marshall's ai-math-results (list of results, code search), the Omega Institute's trureturing (issue and code search), openai/math (code search), Principia Math (front page) and awesome-ai-proofs (list), for "self-avoiding", "neighbor-avoiding", "neighbour-avoiding", A336907"""
+found = "nothing on these walks"
+read = "partly"
+gap = "searched by these words, not walked in full; Principia Math's page of all projects did not load; the lists of ai-math-results and awesome-ai-proofs were copies of 15 November and 13 December 2026"
 
 [[record.search]]
 source = "forward-citations"

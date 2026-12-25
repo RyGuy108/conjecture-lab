@@ -2,7 +2,7 @@
 
 Written by a helper that did not open ../verify.py, ../search.py, ../RESULT.md, ../STATEMENT.md or docs/. Only the numbers x, y, T,
 the orbit names and the symmetry type were taken from result.json (seeds.tsv). Line numbers refer to cap.c in this
-folder (sha256 in each log).
+folder (sha256 in logs/SOURCE_SHA256).
 
 ## 0. Setting
 
@@ -85,7 +85,7 @@ the disc |t|<=H is simply connected, so the ray values are one function. QED
 Consequences (Cauchy estimates; B_j as above, q = h/H < 1, 0 < h):
  (S3) Taylor coefficients in t at w=0: |c_m(Phi_j - u^_j)| <= B_j/H^m; so the tail from order n at t=h is <= B_j q^n/(1-q).
  (S4) d Phi_j/d w_k at w=0: |c_m| <= B_j/(s_k H^m) (m>=1), tail from order n_v <= (B_j/s_k) q^{n_v}/(1-q).
- (S5) On |t|<=H, |w_l|<=s_l/2: |d^2 Phi_j/dw_k dw_l| <= 8 B_j/(s_k s_l) (radii s/2 are left: 4B for k!=l, 2.4B for k=l).
+ (S5) On |t|<=H, |w_l|<=s_l/2: |d^2 Phi_j/dw_k dw_l| <= 8 B_j/(s_k s_l) (radii s/2 are left: 4B for k!=l, 2*4B = 8B for k=l).
       Treating t as a further variable with s_t = H the same holds on |t|<=H/2, |w_l|<=s_l/2.
 So for real w with |w_l| <= Delta_l <= s_l/2:  |D Phi_{jk}(h,w) - D Phi_{jk}(h,0)| <= (8 B_j/s_k) sum_l Delta_l/s_l.
 
@@ -156,8 +156,8 @@ backwards from Theta for brake orbits (segments b..N-1 and the tube |t|<=rho abo
 For each orbit marked PROVED with radius rho = 2^-130 (logs/) about the printed centre (x^,y^,T^), |x^-x_seed| etc. < 2^-90:
 1. There are x,y with |x-x^|,|y-y^| <= rho and T with |T-T^| <= 2 rho (brake) or 4 rho (syzygy, isosceles) such that the free fall
    from (x,y) is collision-free for all time and periodic with period T, and T is the least period.
-2. Uniqueness is only this: (x,y,Theta) is the only point of the box |.|<=rho for which Gamma = 0 at time Theta. The run
-   logs_rho110 gives the same with rho = 2^-110. (By induction over i the box for w_i contains every solution whose (dx,dy) is in the box,
+2. Uniqueness is only this: (x,y,Theta) is the only point of the box |.|<=rho for which Gamma = 0 at time Theta. An earlier
+   run (logs not in the repository) gives the same with rho = 2^-110, for selfdual_5 with 2^-118. (By induction over i the box for w_i contains every solution whose (dx,dy) is in the box,
    so uniqueness in Y gives uniqueness in (x,y,Theta).) For self-dual orbits this is
    uniqueness among orbits having the SAME symmetry at Theta near T/4. Nothing is said about other free-fall
    orbits outside the box, or about periodic orbits near by of long period or without the symmetry.
@@ -179,8 +179,8 @@ r_i(Theta+s) = -r_j(Theta-s) with the point reflection, and the orbit is still p
 selfdual_1 is proved by Lemma B.)
 
 ## 7. Tests
-- test_seg.c: true Taylor coefficients against the Cauchy bounds (max ratio 0.79 for the state, 0.14 for the columns), second-order
-  remainder against (S5), conservation of energy (2^-231) and L (2^-250), boundary gradients against finite differences.
+- test_seg.c: true Taylor coefficients against the Cauchy bounds (max ratio 0.81 for the state, 0.15 for the columns over all 17), second-order
+  remainder against (S5), conservation of energy (2^-227) and L (2^-244), boundary gradients against finite differences.
 - ext.py: one segment against mpmath odefun on the full equations for r1,r2,r3 (1e-62), half period against DOP853 (1e-11, 6e-10).
 - negatives.sh -> negatives.txt.
 - chk.py: second checker written from sections 2-3, python-flint with FLINT 3.6.0 -> logs_second_checker. It checks existence and the lemma
@@ -188,5 +188,5 @@ selfdual_1 is proved by Lemma B.)
 - selfdual_4 and selfdual_5 also pass with the other test (brake at T/2, syzygy at T/4).
 
 ## 8. State
-All 17 proved with 2^-130 (SUMMARY_rho130.txt), again with 2^-110 (selfdual_5 2^-118), J values pairwise disjoint. The second checker chk.py accepted
+All 17 proved with 2^-130 (SUMMARY.txt), again with 2^-110 (selfdual_5: 2^-118; logs not in the repository), J values pairwise disjoint. The second checker chk.py accepted
 all 17 (logs_second_checker/; 5 to 25 min each, ./run_chk.sh repeats them).

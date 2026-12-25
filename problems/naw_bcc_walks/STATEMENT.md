@@ -34,8 +34,8 @@ extend the table beyond a(16). No Lean challenge.
   problem) gives a newer fcc series only.
 - **What is known:** a(0..16) on OEIS; Torrie–Whittington 1977 had 13 bcc terms. No larger
   terms found anywhere.
-- **Verdict:** open as a table extension. This problem adds a(17) and a(18), each counted
-  by two independently written programs.
+- **Verdict:** open as a table extension. This problem adds a(17), a(18) and (2026-12-24)
+  a(19), each counted by at least two separately written programs.
 
 ## Target screen
 
@@ -50,4 +50,5 @@ extend the table beyond a(16). No Lean challenge.
 
 Two programs with different coordinates, adjacency bookkeeping and symmetry reduction (see
 search.py). verify.py checks agreement and the OEIS terms and recounts a(0..8) by a third,
-plain Python search over all 8 first steps with no symmetry.
+plain Python search over all 8 first steps with no symmetry. Since 2026-12-24 it also recounts every term to
+a(17) by cutting walks in the middle, and programs C and D, which cut in the same way, give one more term.

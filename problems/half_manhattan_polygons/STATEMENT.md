@@ -65,8 +65,8 @@ program here reproduces a(0..22).
 - **What is known:** a(0..22) on OEIS, from Irvine's direct search (2020). No longer series
   found.
 - **Verdict:** open as a table extension. This problem adds terms beyond a(22), each
-  counted by two independently written transfer-matrix programs; no earlier source found
-  (searches of 2026-12-21).
+  counted by at least two independently written transfer-matrix programs; no earlier source found
+  (searches of 2026-12-21 and 2026-12-24).
 
 ## Target screen
 
@@ -91,4 +91,4 @@ through it), arc labels instead of parentheses, exact strip height by inclusion-
 over strip heights instead of flags, a different wide/tall split, a weaker bound, 128-bit
 counts. verify.py checks that the two agree on every new term, that both reproduce a(0..22),
 and recounts a(0..LIMIT) by a third method (plain Python depth-first search on the directed
-lattice).
+lattice). Since 2026-12-24 a program C (row sweep) repeats a(2..38), and verify.py recounts a(2..25) by its own transfer matrix.
