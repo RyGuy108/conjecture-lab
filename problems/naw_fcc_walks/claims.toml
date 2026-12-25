@@ -1,6 +1,6 @@
 # What this problem establishes; format in README.md. verify.py recounts n <= 16 itself: to 7 by direct search, then by cutting each walk
 # in the middle. Beyond that it only compares the recorded values. The terms are in no source we could read, but they are not hard to get:
-# a direct search on one machine reaches a(16) in under half an hour. Longer terms from one program only are in the record and are not claims.
+# a direct search on one machine reaches a(16) in about 40 minutes of CPU. Longer terms from one program only are in the record and are not claims.
 
 [[claim]]
 id = "recount_to_16"
@@ -28,6 +28,6 @@ check = "off-ci"
 record = "result.json"
 bind = { value = "/terms/17/values/0", n = "/terms/17/n" }
 rests_on = "two programs written apart, not repeated by verify.py: program_c_halves.cpp (at least two different cuts, data/program_c/) and program_d_halves.py (data/program_d.txt). Both cut the walk in the middle and use the symmetry group, so they share the method (proof in the docstring of verify.py)"
-novelty = "none"
+novelty = "candidate"
 previous_best = ""
 previous_best_source = "no published a(17) found: OEIS A336907 ends at a(15) (novelty.toml, 2026-12-24)"

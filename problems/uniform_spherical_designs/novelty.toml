@@ -30,9 +30,10 @@ gap = "the archives of Wuttke's records 25495992 and 25519638 and the project's 
 
 [[record.search]]
 source = "oeis"
-query = "none made"
-found = "NOT SEARCHED: oeis.org refuses our shell and blocked the browser on 2026-12-24. The claim is a bound for a range of t, not a list of least values"
-read = "no"
+query = "2026-12-25: A007828 (largest t for n points, n <= 64), A076868 (least size for each t, t <= 11), and the index lines on spherical designs"
+found = "conjectured least sizes for small t from Hardin-Sloane 1996; no bound and no existence statement for the t of this claim"
+read = "partly"
+gap = "read as fetched summaries (A007828 as a copy of 18 October 2026); histories and a search for the sizes were not read"
 
 [[record.search]]
 source = "arxiv-12-months"
@@ -44,7 +45,7 @@ gap = "the full subject listings were not walked"
 [[record.search]]
 source = "github"
 query = "repository search 'spherical design(s)' pushed since 1 Oct 2026, 's2quadrature', 'spherical designs certified'; code search 'spherical design' with krawczyk, interval certificate, arb certified existence, kantorovich (first 25-30 paths of each)"
-found = "dmytrozahor/spherical-designs-certified (8 Dec 2026): certificates for t <= 45 only, about (t+1)^2/2 + 1 points (even t) or fewer than (t+1)^2/2 (odd t); FTLgj/spherical-t-designs: code of 2612.37120; jblack874: t <= 21. Nothing for t >= 46. Issues and forks not read"
+found = "dmytrozahor/spherical-designs-certified (8 Dec 2026): certificates for t <= 45 only, about (t+1)^2/2 + 1 points (even t) or fewer than (t+1)^2/2 (odd t >= 9); FTLgj/spherical-t-designs: code of 2612.37120; jblack874: t <= 21. Nothing for t >= 46. Issues and forks not read"
 read = "partly"
 gap = "issues and forks were not read; the first 25 to 30 paths of each search only"
 
@@ -73,9 +74,10 @@ read = "full"
 
 [[record.search]]
 source = "ai-trackers"
-query = "none"
-found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
-read = "no"
+query = """2026-12-25: Lee Marshall's ai-math-results (list of results, code search), the Omega Institute's trureturing (issue and code search), openai/math (code search), Principia Math (front page) and awesome-ai-proofs (list), for "spherical design", "spherical designs", "spherical t-design", quadrature"""
+found = "no existence result for designs on S^2 at given t; the Omega Institute has tight spherical 4-designs and harmonic strength only"
+read = "partly"
+gap = "searched by these words, not walked in full; Principia Math's page of all projects did not load; the lists of ai-math-results and awesome-ai-proofs were copies of 15 November and 13 December 2026"
 
 [[record.search]]
 source = "forward-citations"
@@ -87,7 +89,7 @@ gap = "read by title only"
 [[record.construction]]
 kind = "doubling"
 tried = "antipodal doubling X with -X of a design of even degree 2s gives degree 2s+1 only, with twice the points"
-result = "from a proved 2s-design with at least (s+1)^2 points it gives more points than the bound allows for the sizes known"
+result = "adding the antipodes of a 2s-design with N points gives a (2s+1)-design with 2N points, so N <= (s+1)^2 would be needed; the proved 2s-designs have about (2s+1)^2/2 points, about twice as many"
 reaches = "no"
 
 [[record.construction]]

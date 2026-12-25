@@ -44,7 +44,7 @@ gap = "the twelve-month listing was not walked in full"
 
 [[record.search]]
 source = "github"
-query = "code search for each of a(23) to a(36) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
+query = "code search for each of a(23) to a(38) (the last two on 2026-12-25) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
 found = "the values occur only in this repository (two chance hits for a(23)); joeis has the direct search behind the OEIS entry"
 read = "full"
 
@@ -73,9 +73,10 @@ read = "full"
 
 [[record.search]]
 source = "ai-trackers"
-query = "none"
-found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
-read = "no"
+query = """2026-12-25: Lee Marshall's ai-math-results (list of results, code search), the Omega Institute's trureturing (issue and code search), openai/math (code search), Principia Math (front page) and awesome-ai-proofs (list), for "self-avoiding", "half-Manhattan", A336742"""
+found = "nothing on this lattice; openai/math has self-avoiding walks on the honeycomb lattice (asymptotic theorems), the Omega Institute rooted closed walks in a three-row strip (OEIS A022444)"
+read = "partly"
+gap = "searched by these words, not walked in full; Principia Math's page of all projects did not load; the lists of ai-math-results and awesome-ai-proofs were copies of 15 November and 13 December 2026"
 
 [[record.search]]
 source = "forward-citations"
@@ -169,7 +170,7 @@ gap = "the twelve-month listing was not walked in full"
 
 [[record.search]]
 source = "github"
-query = "code search for each of a(23) to a(36) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
+query = "code search for each of a(23) to a(38) (the last two on 2026-12-25) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
 found = "the values occur only in this repository (two chance hits for a(23)); joeis has the direct search behind the OEIS entry"
 read = "full"
 
@@ -198,9 +199,10 @@ read = "full"
 
 [[record.search]]
 source = "ai-trackers"
-query = "none"
-found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
-read = "no"
+query = """2026-12-25: Lee Marshall's ai-math-results (list of results, code search), the Omega Institute's trureturing (issue and code search), openai/math (code search), Principia Math (front page) and awesome-ai-proofs (list), for "self-avoiding", "half-Manhattan", A336742"""
+found = "nothing on this lattice; openai/math has self-avoiding walks on the honeycomb lattice (asymptotic theorems), the Omega Institute rooted closed walks in a three-row strip (OEIS A022444)"
+read = "partly"
+gap = "searched by these words, not walked in full; Principia Math's page of all projects did not load; the lists of ai-math-results and awesome-ai-proofs were copies of 15 November and 13 December 2026"
 
 [[record.search]]
 source = "forward-citations"
@@ -294,7 +296,7 @@ gap = "the twelve-month listing was not walked in full"
 
 [[record.search]]
 source = "github"
-query = "code search for each of a(23) to a(36) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
+query = "code search for each of a(23) to a(38) (the last two on 2026-12-25) and for \"half-Manhattan lattice\"; repository search, 5 phrases"
 found = "the values occur only in this repository (two chance hits for a(23)); joeis has the direct search behind the OEIS entry"
 read = "full"
 
@@ -323,9 +325,10 @@ read = "full"
 
 [[record.search]]
 source = "ai-trackers"
-query = "none"
-found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
-read = "no"
+query = """2026-12-25: Lee Marshall's ai-math-results (list of results, code search), the Omega Institute's trureturing (issue and code search), openai/math (code search), Principia Math (front page) and awesome-ai-proofs (list), for "self-avoiding", "half-Manhattan", A336742"""
+found = "nothing on this lattice; openai/math has self-avoiding walks on the honeycomb lattice (asymptotic theorems), the Omega Institute rooted closed walks in a three-row strip (OEIS A022444)"
+read = "partly"
+gap = "searched by these words, not walked in full; Principia Math's page of all projects did not load; the lists of ai-math-results and awesome-ai-proofs were copies of 15 November and 13 December 2026"
 
 [[record.search]]
 source = "forward-citations"
