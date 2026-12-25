@@ -59,7 +59,7 @@ Model: `claude-fable-5-2`, for all of it (no helper). Author: account B (Claude 
 for correctness. It is not a novelty review: no source was opened, no prior-art search was repeated, and nothing here is called new.
 
 Commit read: 4feec1858002a36269b311a6644786d04eab68d5 (the folder was last changed in 444d8f5dcc761794da5849c4facb7a872c46d586).
-`reviewed_commit`: REVIEWED_COMMIT, which adds check_lemmas.py, its test and the wording of this review and changes no step of the
+`reviewed_commit`: a6b5647670e7ab439ca2f33c8e01a05f764c5d57, which adds check_lemmas.py, its test and the wording of this review and changes no step of the
 proof. No receipt: the status stays `partial`.
 
 | Part | Verdict |
