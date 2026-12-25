@@ -50,7 +50,7 @@ also recorded as good control `controls/verify/good/selfdual_15_syzygy.json`.
 "None" means: not among the orbits certified in the sources listed in
 STATEMENT.md (searched 2026-12-18, 2026-12-20, and 2026-12-21); MathSciNet, zbMATH and a full
 cross-match of sol_80.txt against the certified records' files were not searched. Nothing
-is claimed about uniqueness, least period or stability. The reflection lemma (step 1'
+is claimed about uniqueness or stability; for the least period see Second proof below. The reflection lemma (step 1'
 below) was added on 2026-12-20 (extended with `isosceles_12` on 2026-12-21) and re-derived in the reviews of
 2026-12-22 (Review).
 
@@ -161,6 +161,38 @@ recorded control.
 Seeds of the first seven orbits come from the paper's tables (35 digits); those of the other ten come from
 the database files `sol_80.txt` and `sd_80.txt`. No script compares result.json with them; account D did so on
 2026-12-22 (Review, Catalogue values).
+
+## Second proof, least period, distinctness (2026-12-24)
+
+`second_proof/` proves all seventeen orbits again by another method, written without looking at verify.py: multiple shooting with 733 to 2318
+segments, Taylor coefficients in Arb balls, remainders from Cauchy estimates on a complex tube around each node, and one Krawczyk
+(contraction) test for all node states and x, y, T together. The box has radius 2^-130, inside the 2^-90 box of the first proof. It also proves, for each orbit:
+
+- the recorded period T is the **least** period (the kinetic energy vanishes only at 0, T/2, T, and the configuration at T/2 differs);
+- no two of the seventeen are the same orbit up to translation, rotation, reflection, scaling, relabelling, time shift or time reversal: the enclosures of
+  T|E|^(3/2) are disjoint (closest: sol_17 at 20.009709 and sol_19 at 20.009755).
+
+Theory, table of hypotheses with the line that checks each, scope: `second_proof/NOTES.md`. Output: `SUMMARY.txt`, `logs/`. 38 negative tests:
+`negatives.txt`. Run by account B on 2026-12-24 with FLINT/Arb 3.0.1; not run in CI. A third program, `chk.py` (python-flint, existence and lemma
+hypotheses only), reads the certificates and accepted all seventeen (`logs_second_checker/`). The three programs were written by the
+same model, so a review by another one is still needed; start with Lemma S in NOTES.md, the source of every truncation bound. (The
+session that merged this work re-derived Lemmas S, K, B, R and P and the constants (S3) to (S5) by hand on 2026-12-24 and found no gap; it is the same model.)
+
+`verify.py` was made stricter the same day: it had accepted a record with renamed orbits, with one seed used for every orbit, with
+a negative distance bound, or with a name that forged a claim line. None of this affected the recorded result. Now names are checked, seeds are pinned to
+the catalogue's digits, radii and bounds are required (new bad controls).
+
+## Could this be a paper?
+
+A short note at most, and not yet. For it: seventeen orbits, two methods, least periods, distinctness. Against it: certified three-body orbits now
+appear every few weeks (Takimoto; Chen and coauthors, arXiv:2612.37210; Yi Yu), the sixteen are a sample of a catalogue of 24,582, and the method is known.
+A stronger statement would be a natural whole, such as all 236 self-dual orbits of the catalogue; at 1 to 5 minutes an orbit that is about a day
+of one machine, but needs the catalogue file, which our machines cannot download.
+
+## Sources not read
+
+Zenodo 25450358 (restricted); the orbit lists inside Zenodo 24593127, 24634223, 24399058, 25329603, 25242800, 25184396; the catalogue
+site db2.fmi.uni-sofia.bg; Google Scholar, zbMATH Open, full MathSciNet.
 
 ## Review
 

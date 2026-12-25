@@ -4,6 +4,7 @@ square-lattice polygon counts with the rule off, and verify.py re-checks the rec
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -37,9 +38,20 @@ def test_python_recount_matches_oeis_start() -> None:
 def test_record_rebuilds_from_data(tmp_path: Path) -> None:
     a = search.combine_a(38, search.load_dir(search.A_RUN, "o"))
     b = search.combine_b(36, search.load_dir(search.B_RUN, "b"))
+    c = search.load_c()
     terms = json.loads((HERE / "result.json").read_text())["terms"]
     for t in terms[2:]:
-        assert t["values"] == [a[t["n"]], b[t["n"]]]
+        n = t["n"]
+        assert t["values"] == ([a[n], b[n], c[n]] if n <= 36 else [a[n], c[n]])
+
+
+def test_program_c_runs_agree_with_its_table() -> None:
+    """The last count printed for each perimeter: exact below 2^64, and residues for a(38)."""
+    c = search.load_c()
+    assert c[37] < 2**64 < c[38]
+    text = (search.C_RUN / "N38_mod_2pow64.txt").read_text()
+    counts = {int(m[1]): int(m[2]) for m in re.finditer(r"^(\d+) (\d+)$", text, re.M)}
+    assert counts == {n: v % 2**64 for n, v in c.items()}
 
 
 @pytest.mark.skipif(shutil.which("g++") is None, reason="g++ not available")

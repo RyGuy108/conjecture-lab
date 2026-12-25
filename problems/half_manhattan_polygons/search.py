@@ -31,6 +31,7 @@ HERE = Path(__file__).parent
 DATA = HERE / "data"
 A_RUN = DATA / "program_a_N38"
 B_RUN = DATA / "program_b_N36"
+C_RUN = DATA / "program_c_N38"
 
 
 def build(td: Path) -> tuple[Path, Path]:
@@ -107,20 +108,25 @@ def load_dir(d: Path, prefix: str) -> dict[tuple[int, int], dict[int, int]]:
     return outs
 
 
+def load_c() -> dict[int, int]:
+    """Program C's counts. Its run at N = 38 worked modulo 2^64; the table adds 3 * 2^64 to a(38) (see RESULT.md)."""
+    return {int(n): int(v) for n, v in (line.split() for line in (C_RUN / "a336742_n2_38.txt").read_text().splitlines() if line)}
+
+
 def record() -> int:
     na, nb = 38, 36
     a = combine_a(na, load_dir(A_RUN, "o"))
     b = combine_b(nb, load_dir(B_RUN, "b"))
     terms = [{"n": 0, "values": [1]}, {"n": 1, "values": [0]}]
-    for k in range(2, min(na, nb) + 1):
-        terms.append({"n": k, "values": [a[k], b[k]]})
+    c = load_c()
+    for k in range(2, na + 1):
+        terms.append({"n": k, "values": [a[k], b[k], c[k]] if k <= nb else [a[k], c[k]]})
     data = {
-        "description": "A336742: self-avoiding polygons of perimeter 2n on the half-Manhattan lattice; values = [program A, program B]",
+        "description": "A336742: self-avoiding polygons of perimeter 2n on the half-Manhattan lattice; values = [program A, program B, program C] for n = 2..36, [program A, program C] for n = 37, 38",
         "terms": terms,
-        "program_a_only": {str(k): a[k] for k in range(nb + 1, na + 1)},
     }
     (HERE / "result.json").write_text(json.dumps(data, indent=1) + "\n")
-    print(f"wrote result.json: a(0..{nb}) from both programs, a({nb + 1}..{na}) from program A only")
+    print(f"wrote result.json: a(0..{nb}) from three programs, a({nb + 1}..{na}) from programs A and C")
     return 0
 
 

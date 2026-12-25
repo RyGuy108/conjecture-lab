@@ -10,9 +10,18 @@ Each was counted by two independently written programs that agree on every n the
 and reproduce all published terms a(0..16). The OEIS page was re-read on 2026-12-17: 17
 terms, keyword "more", no "Extended by" line. Not submitted to OEIS (that needs Ryan's yes).
 
+One further term (2026-12-24) by two other programs, which also repeat the terms above:
+
+| n | a(n) |
+|---|---|
+| 19 | 158688978672872 |
+
+From one program only, recorded under `one_program_only` in result.json and not claimed: a(20) = 851192367077384, a(21) = 4559262490817960, a(22) = 24435791659710584, a(23) = 130809791633402744, a(24) = 700617909862198088. All but the last were counted with
+at least two different cuts.
+
 ## How it was checked
 
-- `uv run python problems/naw_bcc_walks/verify.py` (exit 0, about 7 s): shape, positive ints,
+- `uv run python problems/naw_bcc_walks/verify.py` (exit 0; about 7 s before the recount by halves was added): shape, positive ints,
   agreement of the two programs on every n where both ran, a(0..16) equal to OEIS, both
   programs present for each new term, and a(0..8) recounted by a third method (plain Python
   depth-first search in Cartesian coordinates over all 8 first steps, no symmetry).
@@ -32,6 +41,15 @@ terms, keyword "more", no "Extended by" line. Not submitted to OEIS (that needs 
 - `uv run python problems/naw_bcc_walks/search.py --record` rebuilds result.json from data/;
   `search.py --run 12` compiles both programs and compares them.
 
+- `verify.py` was extended on 2026-12-24: it now recounts every term to a(17) in full by cutting each walk in the middle, in plain Python (about 1 minute). It
+  still only compares the two recorded values after that.
+- Program C, `program_c_halves.cpp` (account B, 2026-12-24, by a helper that saw neither this folder nor the values): a walk of n = p + q steps is a pair of walks from
+  its p-th site; for each first half the fitting second halves are counted with bit vectors. Proofs in data/program_c/notes.md. Build: g++ -O3 -march=native -fopenmp,
+  needs AVX-512 VPOPCNTDQ.
+- Program D, `program_d_halves.py` (account B, another helper, plain Python integers): the same cut, other data structures, no shared code. `python3 program_d_halves.py bcc N`;
+  output in data/program_d.txt (35 minutes with other jobs on the machine). C and D share the idea of the cut and the use of the symmetry group, so they are not as different from each other as A and B are.
+- A fifth program (direct search with stabilisers, not kept here) gave a(16), a(17) and a(18) again.
+
 ## Review
 
 None yet.
@@ -39,3 +57,12 @@ None yet.
 ## Dead ends
 
 None. The fcc analogue (A336907) was not attempted.
+
+## Could this be a paper?
+
+No. These are more terms of a known series; a direct search gets the first of them in under half an hour. The natural use is an OEIS extension, which should also
+link A363208 (the same walks up to symmetry and reversal; the OEIS entries do not refer to each other).
+
+## Sources not read
+
+The full text of Torrie-Whittington 1977 and Ishinabe 1990; the OEIS value search and history; Google Scholar, zbMATH, MathSciNet; the twelve-month arXiv listing in full.

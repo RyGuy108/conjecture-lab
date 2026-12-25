@@ -1,0 +1,5 @@
+== selfdual_24 type=syzygy:0 prec=256 n=72 pv=128 nv=36 q=0.135 logrho=-130 newton=3 shift=0 frac=0 scaleT=1 tamper=-1
+  gen 0: N=1605 newton_corr=2^-237.3 |Psi_N|=2^7.9 Kw=10.1 idx=0 t=40.4s
+  check: PROVED why=0 bad_segment=-1 seg_margin=8.58e-13 end_margin=0.25 dmin>=0.000123525 least_period=PROVED within_2^-90_of_seed=yes time_check=33.9s
+RESULT {"name":"selfdual_24","type":"syzygy","idx":0,"verdict":"PROVED","within_2^-90_of_seed":true,"least_period":true,"N":1605,"n":72,"prec":256,"nv":36,"pv":128,"q":0.135,"log2_radius_xy":-130,"log2_radius_T":-128,"r0":1.81731e-41,"dmin_lower":0.00012352462,"seg_margin":8.583e-13,"end_margin":0.25,"x":"[0.3089693008088684626016290590888081400560163508725937578074778581070339194487112500877556636459493277 +/- 3.09e-102]","y":"[0.4236727691821915361450457764607096968632171690646747513244200152091891584428911590814402600247190165 +/- 2.50e-101]","T":"[4.891494216243923099906379286900406207321909121989063763612405715832343820130928675050770976695582067 +/- 1.04e-101]","J_T_absE_3_2":"[42.8082189052106436357241031868 +/- 8.59e-30]","sec_gen":40.4,"sec_check":33.9}
+exit=0

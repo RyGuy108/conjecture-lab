@@ -1,0 +1,18 @@
+579cd09b4d29319725bb9ef5c3985fbe874bd156556b8d89d39a3496b14e9fd1  selfdual_7.cert
+0 ok 0.8s
+100 ok 88.7s
+200 ok 171.5s
+300 ok 266.8s
+400 ok 347.9s
+500 ok 426.0s
+600 ok 532.4s
+700 ok 622.0s
+800 ok 699.4s
+900 ok 764.9s
+1000 ok 832.9s
+1100 ok 904.9s
+1200 ok 996.7s
+1300 ok 1081.7s
+1400 ok 1177.9s
+1500 ok 1273.3s
+VERIFIED isosceles N=1544 largest k/R: segments 3.855e-10, end 0.25 log2 rho -130.0 FLINT 3.6.0 1311s

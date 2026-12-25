@@ -1,33 +1,33 @@
-# What this problem establishes; format in README.md. verify.py counts only n <= 7 itself. It does not
-# run the two C programs or read data/; for n > 7 it only compares result.json with itself and with OEIS.
-# Not claimed: that any term is new; agreement of either C program with any published term as a
-# statement of its own.
+# What this problem establishes; format in README.md. verify.py recounts n <= 16 itself: to 7 by direct search, then by cutting each walk
+# in the middle. Beyond that it only compares the recorded values. The terms are in no source we could read, but they are not hard to get:
+# a direct search on one machine reaches a(16) in under half an hour. Longer terms from one program only are in the record and are not claims.
 
 [[claim]]
-id = "recount_to_7"
+id = "recount_to_16"
 kind = "range"
-statement = "A336907: a(n) = 1, 12, 84, 564, 3804, 25308, 167796, 1108452 for every n from 0 to 7"
-value = "7"
+statement = "A336907: a(n) = 1, 12, 84, 564, 3804, 25308, 167796, 1108452, 7305132, 48043044, 315466884, 2068604028, 13549151244, 88658702484, 579649775796, 3786953782764, 24724822825740 for every n from 0 to 16"
+value = "16"
 method = "exhaustive"
 check = "ci"
 verify = "verify.py"
 record = "result.json"
-bind = { value = "/terms/7/n" }
+bind = { value = "/terms/16/n" }
+rests_on = "the bijection of THE CUT and the symmetry count proved in the docstring of verify.py"
 novelty = "none"
 previous_best = ">= 15"
-previous_best_source = "OEIS A336907: data a(0..15), S. A. Irvine 2020 (STATEMENT.md; read 2026-12-17)"
+previous_best_source = "OEIS A336907: data a(0..15), S. A. Irvine 2020 (STATEMENT.md; read 2026-12-17 and 2026-12-24); a(16) is not in it"
 
 [[claim]]
-id = "a16"
+id = "a17"
 kind = "exact"
 quantity = "A336907 a(n)"
-parameters = { n = 16 }
-value = "24724822825740"
+parameters = { n = 17 }
+value = "161334270752988"
 method = "exhaustive"
 check = "off-ci"
 record = "result.json"
-bind = { value = "/terms/16/values/0", n = "/terms/16/n" }
-rests_on = "recorded runs not repeated by verify.py: program_a_symmetric.c (data/A16_0.log to A16_3.log) and program_b_basis.c (data/B16_0.txt to B16_3.txt), run times in RESULT.md, How it was checked; search.py --record rebuilds result.json from those logs"
-novelty = "none"
+bind = { value = "/terms/17/values/0", n = "/terms/17/n" }
+rests_on = "two programs written apart, not repeated by verify.py: program_c_halves.cpp (at least two different cuts, data/program_c/) and program_d_halves.py (data/program_d.txt). Both cut the walk in the middle and use the symmetry group, so they share the method (proof in the docstring of verify.py)"
+novelty = "candidate"
 previous_best = ""
-previous_best_source = "no published a(16) found: OEIS A336907 ends at a(15) (STATEMENT.md; searches of 2026-12-17)"
+previous_best_source = "no published a(17) found: OEIS A336907 ends at a(15) (novelty.toml, 2026-12-24)"
