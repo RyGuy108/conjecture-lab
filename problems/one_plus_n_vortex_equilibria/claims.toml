@@ -1,0 +1,66 @@
+# What this problem establishes; format in README.md. Nothing here is called new: the literature search is
+# incomplete (STATEMENT.md). Not claimed: relative equilibria whose weak vortices merge as eps -> 0, unequal weak
+# circulations, kappa <= (N-1)/N, and the absence of local maxima of V for N >= 4 (X. Wang, December 2026).
+
+[[claim]]
+id = "count_to_100"
+statement = "the limit potential V of the (1+N)-vortex problem with identical weak vortices has exactly three critical points up to rotation and relabelling, each nondegenerate, with Hessian indices 2, 0 and 1, for every N from 3 to 100"
+kind = "range"
+value = "100"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/n_max" }
+rests_on = "PROOF.md, sections 2 and 3 (Lemma 1, Lemma 2, equation (3.3), simple spectrum of T(a) and its splitting into two sectors): critical points with |S| = a > 0 are the eigenpolynomials of T(a) for the eigenvalue a^2 with N distinct zeros on the unit circle, and the N-gon is the only one with S = 0 (algebra, proved there for every N; verify.py expands the identity behind Lemma 1 for N = 3, 4, 5 only)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): the count proved for N = 2 and 3, numerically observed for N <= 100 (sections 4.2, 4.3, 5.2). The case N = 3 is known, also from Barry and Hoyer-Leitzel, arXiv:1508.07520 (14 labelled equilibria); only N >= 4 goes beyond the sources read"
+
+[[claim]]
+id = "count_all_n"
+statement = "for every N >= 3 the limit potential V of the (1+N)-vortex problem with identical weak vortices has exactly three critical points up to rotation and relabelling, all nondegenerate and reflection symmetric: the regular N-gon with Hessian index 2, the global minimum with index 0, and one with index 1"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1 (proved there); cited: Perron's theorem, the oscillation theorem for regular Sturm-Liouville problems with separated boundary conditions, the fundamental theorem of Morse theory (Milnor, Theorem 3.5)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): N = 3 proved; at least three families for N >= 3 if all critical points are nondegenerate (Corollary 1); exactly three only numerically. The case N = 3 is known, also from Barry and Hoyer-Leitzel, arXiv:1508.07520 (14 labelled equilibria); only N >= 4 goes beyond the sources read"
+
+[[claim]]
+id = "count_all_kappa"
+statement = "for every N >= 3 and every real kappa > (N-1)/N, V_kappa = -sum_{i<j} log|z_i - z_j| - (kappa/2)|z_1 + ... + z_N|^2 on N distinct points of the unit circle has exactly three critical points up to rotation and relabelling, all nondegenerate, with Hessian indices 2 (the regular N-gon), 0 and 1"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1' (proved there); cited theorems as for count_all_n"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no statement for general kappa was found (STATEMENT.md, searches of 2026-12-24)"
+
+[[claim]]
+id = "fixed_field"
+statement = "for every N >= 3 and every a > 0, E_a = -sum_{i<j} log|z_i - z_j| - a sum_j cos(theta_j) on sets of N distinct points of the unit circle has exactly two critical points, both with invertible Hessian, one of index 0 and one of index 1"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Proposition 3 (proved there); cited theorems as for count_all_n"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Buividovich, Dunne, Valgushev, arXiv:1512.09021 (opened 2026-12-24): the same two real saddles of the Gross-Witten-Wadia action, found numerically at finite N"
+
+[[claim]]
+id = "small_circulation"
+statement = "for every N >= 3 and every m > 0 below the smallest mutual distance in the three configurations of claim count_all_n there is eps_0 > 0 such that for 0 < |eps| < eps_0 the planar (N+1)-vortex problem with circulations 1, eps, ..., eps has exactly three relative equilibria, up to rotation, translation, scaling and relabelling of the weak vortices, whose weak vortices have mutual distances at least m in the scaling with angular velocity 1 or -1; for eps > 0 exactly one of the three is linearly stable"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Corollary 2 (proved there from Theorem 1); the sentence on linear stability also rests on Theorem 2 of Barry, Hall, Wayne, arXiv:1012.1002, cited"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Barry, Hall, Wayne, arXiv:1012.1002 (opened 2026-12-24): Theorem 1 continues each nondegenerate critical point; no count. For eps < 0 and N >= 4 the absence of linearly stable ones is in X. Wang, GitHub vexpaer/justsomepaper (opened 2026-12-24), and is not claimed here"

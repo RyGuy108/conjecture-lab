@@ -31,13 +31,12 @@ free fall from (x, y) is collision-free, not an equilibrium, and periodic with p
 | selfdual_43 | `sd_80.txt`, self-dual 43 | syzygy at T/4 | none | 1/100000 |
 | selfdual_47 | `sd_80.txt`, self-dual 47 | syzygy at T/4 | none | 3/500000000 |
 
-Round 2026-12-21 (account C) added the 10 new orbits (`sol_15`, `sol_17`, `sol_19`, and
+Round 2026-12-21 (account C) added ten more orbits (`sol_15`, `sol_17`, `sol_19`, and
 `selfdual_15`, `23`, `24`, `29`, `33`, `43`, `47`), accelerated the exact-integer Taylor
-convolution inner loops in `verify.py` (bringing `selfdual_1` from ~2-4 min down to ~15 s and
-re-verifying all 17 orbits comfortably within the 10-minute budget), and added the `isosceles_12`
+convolution inner loops in `verify.py` (`selfdual_1` took about 30 s on 18 December and about 20 s after this round), re-verified all 17 orbits within the 10-minute limit, and added the `isosceles_12`
 reflection test (body 3 on the symmetry axis, swapping bodies 1 and 2; tested in `test_problem.py`
 and bad control `selfdual_1_isosceles_12.json`). A follow-up pass on 2026-12-21 (session
-`2026-12-21-verify-speedup.md`) further trimmed `verify.py` by 10%-22% with byte-for-byte identical
+`2026-12-21-verify-speedup.md`) made `verify.py` 1.10 to 1.22 times faster with byte-for-byte identical
 output across all 48 recorded and control runs (pruning unused top variational slices `H_w[K+1]`
 and `H_x[K]` and unused `pgx/pgy` force terms, reusing `W`'s `k = 0` evaluation and `xx, yy`
 self-convolutions in `Bser`, direct `force(y)`, pre-classified `fundamental` rows, dyadic-shift
@@ -48,7 +47,8 @@ controls/verify/good/selfdual_5_syzygy.json), a second route to the same orbit; 
 also recorded as good control `controls/verify/good/selfdual_15_syzygy.json`.
 
 "None" means: not among the orbits certified in the sources listed in
-STATEMENT.md (searched 2026-12-18, 2026-12-20, and 2026-12-21); MathSciNet, zbMATH and a full
+STATEMENT.md (searched 2026-12-18, 2026-12-20, 2026-12-21 and 2026-12-24; the files of Zenodo 25450358 are
+restricted, so an overlap with them is not excluded); MathSciNet, zbMATH and a full
 cross-match of sol_80.txt against the certified records' files were not searched. Nothing
 is claimed about uniqueness or stability; for the least period see Second proof below. The reflection lemma (step 1'
 below) was added on 2026-12-20 (extended with `isosceles_12` on 2026-12-21) and re-derived in the reviews of
@@ -58,16 +58,16 @@ below) was added on 2026-12-20 (extended with `isosceles_12` on 2026-12-21) and 
 
 `uv run python problems/three_body_orbit_proofs/verify.py problems/three_body_orbit_proofs/result.json all`
 re-runs every proof from the seeds and parameters in result.json (in parallel, one process
-per orbit; under 1 to about 5 minutes per orbit on one core of the 4-core machine used here). CI runs
-the recorded result in five parts, each in one process, so that every run stays well inside
+per orbit; under 1 to about 5 minutes per orbit on one core of the 4-core machine used here). CI runs the recorded result in eight parts, each in one process, so that every run stays well inside
 `conjecture-lab check`'s 600 s limit per run when four runs share the runner:
 `verify.py` with no arguments checks selfdual_1, table1_ic2 and table1_ic4, and
-`verify_selfdual_4.py` ... `verify_selfdual_7.py` (symbolic links to verify.py, all listed in
-status.toml) check one orbit each, chosen by the name the script runs under (verify.py's
+`verify_selfdual_4.py` ... `verify_selfdual_7.py` check one orbit each, and `verify_sol_15_19.py`,
+`verify_selfdual_15_29.py` and `verify_selfdual_33_47.py` the other ten (all symbolic links to verify.py, listed in
+status.toml), chosen by the name the script runs under (verify.py's
 PARTS). Each part run first checks that PARTS assigns every recorded orbit to exactly one
 part, and test_problem.py checks that status.toml lists every part. The part scripts' own
 controls (controls/verify_selfdual_*/) are copies of verify.py's cheap ones. Measured
-2026-12-21 with all 32 runs of this problem four at a time on the 4-core machine: verify.py
+2026-12-21, before the split into eight parts, with all 32 runs of that time four at a time on the 4-core machine: verify.py
 282 s, verify_selfdual_5.py 284 s, verify_selfdual_6.py 187 s, verify_selfdual_4.py 163 s,
 verify_selfdual_7.py 141 s, every control under 130 s (wall time, about equal to CPU
 time); every good control accepted and every bad one rejected. (Until
@@ -96,9 +96,10 @@ The argument, as verify.py implements it:
    reversible, so q(tau + s) = q(tau - s); hence q(2 tau) = q(0) with zero velocities, and
    the motion is periodic with period 2 tau, collision-free for all time, and is not an
    equilibrium because the initial acceleration is nonzero (checked).
-1'. **Reflection lemma** (self-dual 4, 6, 7). Let S be the reflection of the plane in a
+1'. **Reflection lemma** (self-dual 4, 6, 7, 15, 23, 24, 29, 33, 43, 47). Let S be the reflection of the plane in a
    line through the centre of mass (the origin of the frame used), and P either the
-   identity ("syzygy") or the swap of bodies 2 and 3 ("isosceles"); since the masses are
+   identity ("syzygy") or the swap of bodies 2 and 3 ("isosceles"; or of 1 and 2, "isosceles_12",
+   used only in a control); since the masses are
    equal, PS maps solutions of Newton's equations to solutions, and so does
    q(t) -> PS q(c - t) for any constant c (reversibility). Suppose the motion is
    collision-free on [0, s] and its state at time s is fixed by the reversing symmetry,
@@ -126,14 +127,12 @@ The argument, as verify.py implements it:
    symmetry to Montgomery, "Dropping bodies", Math. Intelligencer (2023) (cited there, not
    opened here). Their description is numerical; the proof above is self-contained and
    does not rely on a citation.
-2. **Validated flow.** Fixed-point interval arithmetic on Python integers (precision 2^-192
-   to 2^-224), every operation rounded outward. Each Taylor step (order 24) first finds a
+2. **Validated flow.** Fixed-point interval arithmetic on Python integers (precision 2^-192), every operation rounded outward. Each Taylor step (order 24 or 28) first finds a
    box W with X + [0, h] f(W) inside the interior of W, so the solution exists on the step
    and stays in W, which also bounds all pair distances away from zero; the Lagrange
    remainder is evaluated on W. The set of states reached from the parameter box is kept as
    c + C (u - u0) + B r, r in a box (Lohner's QR method; the inverse of the nearly orthogonal
-   B is enclosed rigorously). The derivative of the step map over the hull comes from an
-   order-12 Taylor expansion of the variational equation, whose remainder is bounded with a
+   B is enclosed rigorously). The derivative of the step map over the hull comes from a Taylor expansion of order 10 or 12 of the variational equation, whose remainder is bounded with a
    Gronwall estimate in a scaled norm; the mean value theorem then makes each step hold for
    every parameter in the box.
 3. **Brouwer test.** With w = (x, y, tau), the three chosen velocities (brake test) or the
@@ -159,8 +158,8 @@ matrix inverse against exact rationals on random inputs, and that search.py repr
 recorded control.
 
 Seeds of the first seven orbits come from the paper's tables (35 digits); those of the other ten come from
-the database files `sol_80.txt` and `sd_80.txt`. No script compares result.json with them; account D did so on
-2026-12-22 (Review, Catalogue values).
+the database files `sol_80.txt` and `sd_80.txt`. verify.py compares result.json with its own copy of the
+digits; account D compared the digits with the catalogue files on 2026-12-22 (Review, Catalogue values).
 
 ## Second proof, least period, distinctness (2026-12-24)
 
@@ -172,8 +171,8 @@ segments, Taylor coefficients in Arb balls, remainders from Cauchy estimates on 
 - no two of the seventeen are the same orbit up to translation, rotation, reflection, scaling, relabelling, time shift or time reversal: the enclosures of
   T|E|^(3/2) are disjoint (closest: sol_17 at 20.009709 and sol_19 at 20.009755).
 
-Theory, table of hypotheses with the line that checks each, scope: `second_proof/NOTES.md`. Output: `SUMMARY.txt`, `logs/`. 38 negative tests:
-`negatives.txt`. Run by account B on 2026-12-24 with FLINT/Arb 3.0.1; not run in CI. A third program, `chk.py` (python-flint, existence and lemma
+Theory, table of hypotheses with the line that checks each, scope: `second_proof/NOTES.md`. Output: `SUMMARY.txt`, `logs/`. 35 negative tests and 3 positive
+controls: `negatives.txt` (a doubled period passes as a period and is refused as a least period). Run by account B on 2026-12-24 with FLINT/Arb 3.0.1; not run in CI. A third program, `chk.py` (python-flint, existence and lemma
 hypotheses only), reads the certificates and accepted all seventeen (`logs_second_checker/`). The three programs were written by the
 same model, so a review by another one is still needed; start with Lemma S in NOTES.md, the source of every truncation bound. (The
 session that merged this work re-derived Lemmas S, K, B, R and P and the constants (S3) to (S5) by hand on 2026-12-24 and found no gap; it is the same model.)
@@ -187,12 +186,14 @@ the catalogue's digits, radii and bounds are required (new bad controls).
 A short note at most, and not yet. For it: seventeen orbits, two methods, least periods, distinctness. Against it: certified three-body orbits now
 appear every few weeks (Takimoto; Chen and coauthors, arXiv:2612.37210; Yi Yu), the sixteen are a sample of a catalogue of 24,582, and the method is known.
 A stronger statement would be a natural whole, such as all 236 self-dual orbits of the catalogue; at 1 to 5 minutes an orbit that is about a day
-of one machine, but needs the catalogue file, which our machines cannot download.
+of one machine, if all of them certify (self-dual 14, 44 and 45 did not with
+`verify.py`, see Dead ends), and needs the catalogue file `sd_80.txt`. Account D had it on 2026-12-22; it is not in the repository, and the site refused us on
+2026-12-24.
 
 ## Sources not read
 
 Zenodo 25450358 (restricted); the orbit lists inside Zenodo 24593127, 24634223, 24399058, 25329603, 25242800, 25184396; the catalogue
-site db2.fmi.uni-sofia.bg; Google Scholar, zbMATH Open, full MathSciNet.
+site db2.fmi.uni-sofia.bg on 2026-12-24 (its files were read in earlier rounds); Google Scholar, zbMATH Open, full MathSciNet.
 
 ## Review
 
@@ -390,8 +391,8 @@ integrator or Lean proof; CPython integer and Fraction arithmetic are trusted.
   (ratio 2.2); 2^-150 passes. Self-dual 6 likewise fails at 2^-140 (ratio 1.9) and passes at 2^-150; self-dual 7 passes at 2^-140.
 - Self-dual 2, 3 and 8 were not tried: Takimoto (2026) already certifies them (with 1, 9,
   27 and 28; STATEMENT.md).
-- Cost driver: every orbit here has a close binary encounter (pair distance 2*10^-5 to
-  3*10^-4 in a float scan), where steps shrink to about 2^-25. A regularised formulation
+- Cost driver: twelve of the seventeen orbits have a close binary encounter (pair distance 2*10^-5 to
+  3*10^-4; in the other five the least distance is 3*10^-3 to 9*10^-3), where steps shrink to about 2^-25. A regularised formulation
   would likely be much faster.
 - An earlier version multiplied interval powers h^(N+1) with fixed-point rounding, which
   lost all precision at small steps; verify.py now multiplies by the exact rational h^(N+1).

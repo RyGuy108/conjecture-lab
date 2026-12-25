@@ -1,0 +1,91 @@
+# What this problem establishes; format in README.md. The certificate claims are checked in CI by verify.py. The theorems are a
+# written proof (PROOF.md), read once by a second agent of the same model, by no person and no other model. Nothing is claimed new. Not claimed: uniqueness or the value of the critical coupling,
+# the exact index or kernel at a given lambda away from 1 (n = 3 included), or any floating-point number of search.py.
+
+[[claim]]
+id = "barrier"
+statement = "for P(s) = (34600 - 2450 s + 80 s^2 - s^3)/1000000: P > 0 on [0, 30], 30^3 P(30)^2 >= 1, and 4 s P'' + 16 P' + (11/10) P - s^3 P^3 < 0 on [0, 30]"
+kind = "existence"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no earlier value to compare; part of the proof of the claims below (Lemma 9 of PROOF.md)"
+
+[[claim]]
+id = "mode_integral"
+statement = "with the same P and q = (1 - s/40)^4: J = int_0^40 ((q + 2 s q')^2 + (1 + (1/60) s)^2 q^2 - s q^2) ds + (1801/900) (int_0^30 s^4 P^2 q^2 ds + int_30^40 s q^2 ds) equals -111599628004169621/343266597273600000, which is negative"
+kind = "existence"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no earlier value to compare; part of the proof of the claims below (Lemma 10 of PROOF.md)"
+
+[[claim]]
+id = "identities"
+statement = "the identities (I1) to (I8) of PROOF.md hold in the ring of Laurent polynomials over Q"
+kind = "existence"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "that the functions written in verify.py are the identities printed in PROOF.md, which a reader has to compare; the derivatives there use the vortex equations (2), (3) and equation (14)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no earlier value to compare; the matrices of (I8) are those of Gustafson and Sigal, arXiv:math/9904158, Section 4 (opened 2026-12-24)"
+
+[[claim]]
+id = "index_900"
+statement = "for every integer n >= 3 and every lambda >= 900, the gauge-fixed linearised operator L of the magnetic Ginzburg-Landau energy at the standard n-vortex has at least 2n negative eigenvalues, counted with real multiplicity"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1(a), Lemmas 1 to 11 (written there, read once by a second agent of the same model, by no person and no other model); the numbers of Lemmas 9 and 10 and the identities are checked by verify.py; existence of the vortex at lambda = 1, cited from Gustafson and Sigal, arXiv:math/9904158, Theorem 2"
+novelty = "none"
+previous_best = ""
+previous_best_source = "ind L >= 2(n - 1) for lambda > 1: Gustafson and Sigal, arXiv:math/9904158, Section 7, as stated in Wang, Wei, Ye, arXiv:2612.07059 (both opened 2026-12-24)"
+
+[[claim]]
+id = "degenerate_coupling"
+statement = "for every integer n >= 3 there is a lambda in (1, 900) at which the kernel of L at the standard n-vortex contains two real dimensions in angular mode n + 1, besides the two translation modes, so the n-vortex is degenerate at that lambda"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1(b), Lemmas 1 to 13 (written there, read once by a second agent of the same model, by no person and no other model), with the checked numbers and the cited existence at lambda = 1 as in index_900; Murakami, arXiv:2611.11360, is not used"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked as open in Wang, Wei, Ye, arXiv:2612.07059, Further questions (1) (opened 2026-12-24)"
+
+[[claim]]
+id = "index_near_1"
+statement = "for every integer n >= 3 there is a delta > 0 such that for 1 < lambda < 1 + delta the operator L at the standard n-vortex has exactly 2(n - 1) negative eigenvalues, counted with real multiplicity, and its kernel is spanned by the two translation modes"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1(c), Lemmas 1 to 7 and 11 to 13 (written there, read once by a second agent of the same model, by no person and no other model), with the cited existence at lambda = 1 as in index_900"
+novelty = "none"
+previous_best = ""
+previous_best_source = "ind L >= 2(n - 1) for lambda > 1: Gustafson and Sigal, arXiv:math/9904158, Section 7 (opened 2026-12-24)"
+
+[[claim]]
+id = "index_quadratic"
+statement = "for every delta in (0, 1/2) there are M >= 1 and n_0 such that for all n >= n_0: L at the standard n-vortex has at least (1/2 - delta) n^2 negative eigenvalues, counted with real multiplicity, for every lambda >= M n^2, and for every integer m with n < m <= (2 - delta) n there is a lambda in (1, M n^2) at which the kernel of L contains two real dimensions in angular mode m"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2 (written there, read once by a second agent of the same model, by no person and no other model), with the cited existence at lambda = 1 as in index_900"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no earlier statement found (searches of 2026-12-24, STATEMENT.md; two papers of 1996 and 1997 on instability at large lambda not opened)"

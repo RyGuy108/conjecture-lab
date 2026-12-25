@@ -93,12 +93,13 @@ lattice (rule off) V=0 is used and a new component may start in any row. QED
  N=38 mod 2^64, K=64, in several resumed pieces with v3, v4, v5 (runs/N38_mod_2pow64*). Pieces stopped several times on their own memory limit
   ("memory limit" lines in the log) and were restarted from part files; no result of a stopped part is used. Slow heavy parts were due to linear-probing clusters
   (records written in slot order of one table, read into a smaller one with the same hash); fixed in v5 by a salt per table. Speed problem only.
-  a(2..36) of both runs agree. a(37) < 2^64 and a(38) = residue + 3*2^64: decided by the independent prediction of predict.py
+  a(2..36) of both runs agree. N=38 mod p=2^62-57 (24 and 25 Dec, 3 workers, in three pieces, resumed after a stopped machine and its memory limit; the log
+  holds all pieces). The two residues fix a(37) and a(38) = residue + 3*2^64, since a(n) <= 3^(2n-1) < 2^64 p. Before that run: prediction of predict.py
   (approximants from a(2..36) only): a(37) 1.619645128892945e19 +- 1.7e8, a(38) 6.667777378334726e19 +- 3.1e9; exact minus predicted: -9.0e7, -2.4e9.
  Table: a336742_n2_38.txt. Source of all runs: rowtm2.cpp (= v5; v3, v4 differ only in memory handling / hash salt).
 
 ## 6. Series analysis (numerical estimates only) - series.py, predict.py
- Unbiased 2nd/3rd order differential approximants with up to 38 terms: mu = 2.097433(3), exponent 2-alpha = 1.5000(3), i.e. n^(-2.5000(3)).
+ Unbiased 2nd/3rd order differential approximants with up to 37 terms, a(2..38): mu = 2.097433(3), exponent 2-alpha = 1.5000(3), i.e. n^(-2.5000(3)).
  With the exponent fixed at 3/2: mu = 2.0974333(6). Amplitude (mu, exponent fixed): B = 0.2139(1). Quoted errors are judged from the spread over approximants
  and over the number of terms, not rigorous.
  Calibration: same program on 25 square-lattice terms: unbiased 2.638161, biased 2.6381585(4), known 2.63815853.

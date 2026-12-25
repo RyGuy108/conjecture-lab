@@ -5,7 +5,8 @@ Run from the repo root:
     uv run python problems/half_manhattan_polygons/verify.py          # the recorded result
     uv run python problems/half_manhattan_polygons/verify.py PATH     # another input, e.g. a control
 
-The record holds, for each n, the values computed by two programs. This script checks
+The record holds, for each n, the values computed by two or three programs (one conventional
+value for n = 0, 1). This script checks
 that: the record has the right shape and every value is a positive int (n >= 2); the
 programs agree on every n; the published terms a(0..22) equal OEIS A336742 (hard-coded
 below, read 2026-12-21); every term beyond them has values from two or three programs; a(2..LIMIT)
@@ -14,7 +15,7 @@ eastward iff y is even; columns two-way), following each cycle in its street dir
 its lowest, then leftmost vertex; and a(2..RECOUNT) equal a recount by a transfer matrix
 written here, which shares no code with the C++ programs. So the new terms up to a(RECOUNT)
 are recomputed, not only compared; for the terms after a(RECOUNT) this script checks the
-agreement of the two recorded values and nothing else, and it prints that.
+agreement of the recorded values and nothing else, and it prints that.
 Exact arithmetic only.
 
 THE TRANSFER MATRIX.
@@ -69,7 +70,7 @@ OEIS = [
     3998286, 15140500, 57817817, 222478829, 861952579, 3360043843, 13171307962,
 ]
 LIMIT = 13
-RECOUNT = 25  # about a minute; about 1.7 times more per further term
+RECOUNT = 25  # about a minute; about 1.9 times more per further term
 LAST = 38  # the record holds a(0..LAST)
 
 

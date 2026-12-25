@@ -5,7 +5,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 ## Outcome
 
 Two terms of OEIS A336906, **a(17) = 5514055728440** and **a(18) = 29605912267400**, with no earlier
-source found (searches of 2026-12-17).
+source found (searches of 2026-12-17 and 2026-12-24).
 Each was counted by two independently written programs that agree on every n they share
 and reproduce all published terms a(0..16). The OEIS page was re-read on 2026-12-17: 17
 terms, keyword "more", no "Extended by" line. Not submitted to OEIS (that needs Ryan's yes).
@@ -16,8 +16,8 @@ One further term (2026-12-24) by two other programs, which also repeat the terms
 |---|---|
 | 19 | 158688978672872 |
 
-From one program only, recorded under `one_program_only` in result.json and not claimed: a(20) = 851192367077384, a(21) = 4559262490817960, a(22) = 24435791659710584, a(23) = 130809791633402744, a(24) = 700617909862198088. All but the last were counted with
-at least two different cuts.
+From one program only, recorded under `one_program_only` in result.json and not claimed: a(20) = 851192367077384, a(21) = 4559262490817960, a(22) = 24435791659710584, a(23) = 130809791633402744, a(24) = 700617909862198088. a(20) to a(22) were counted
+with two different cuts, a(23) twice at the cut 11 + 12 (with and without the mirror symmetry), a(24) once.
 
 ## How it was checked
 
@@ -25,8 +25,8 @@ at least two different cuts.
   agreement of the two programs on every n where both ran, a(0..16) equal to OEIS, both
   programs present for each new term, and a(0..8) recounted by a third method (plain Python
   depth-first search in Cartesian coordinates over all 8 first steps, no symmetry).
-  Controls: 1 good, 7 bad. A wrong new term on which both programs agree cannot be caught by
-  verify.py; only a third full-size count could.
+  Controls: 1 good, 8 bad. A wrong value after a(17) on which the recorded programs agree cannot be
+  caught by verify.py.
 - Program A, `program_a_symmetric.c` (written by a helper in this session): Cartesian
   coordinates, per-site counters of adjacent walk sites, prefixes of length K expanded only
   when lexicographically minimal under the cubic group (orbit weights). Runs, gcc -O2:
@@ -42,12 +42,12 @@ at least two different cuts.
   `search.py --run 12` compiles both programs and compares them.
 
 - `verify.py` was extended on 2026-12-24: it now recounts every term to a(17) in full by cutting each walk in the middle, in plain Python (about 1 minute). It
-  still only compares the two recorded values after that.
+  only compares the recorded values after that. This recount is the same code as program D, so it is not one more independent program; A and B are the
+  independent check of the terms it covers.
 - Program C, `program_c_halves.cpp` (account B, 2026-12-24, by a helper that saw neither this folder nor the values): a walk of n = p + q steps is a pair of walks from
-  its p-th site; for each first half the fitting second halves are counted with bit vectors. Proofs in data/program_c/notes.md. Build: g++ -O3 -march=native -fopenmp,
-  needs AVX-512 VPOPCNTDQ.
+  its p-th site; for each first half the fitting second halves are counted with bit vectors. Proofs in data/program_c/notes.md. Build: g++ -O3 -march=native, needs AVX-512 VPOPCNTDQ.
 - Program D, `program_d_halves.py` (account B, another helper, plain Python integers): the same cut, other data structures, no shared code. `python3 program_d_halves.py bcc N`;
-  output in data/program_d.txt (35 minutes with other jobs on the machine). C and D share the idea of the cut and the use of the symmetry group, so they are not as different from each other as A and B are.
+  output in data/program_d.txt (about 10 minutes on one core for the last line). C and D share the idea of the cut and the use of the symmetry group, so they are not as different from each other as A and B are.
 - A fifth program (direct search with stabilisers, not kept here) gave a(16), a(17) and a(18) again.
 
 ## Review
@@ -56,7 +56,7 @@ None yet.
 
 ## Dead ends
 
-None. The fcc analogue (A336907) was not attempted.
+None. The fcc analogue is problems/naw_fcc_walks.
 
 ## Could this be a paper?
 
@@ -65,4 +65,4 @@ link A363208 (the same walks up to symmetry and reversal; the OEIS entries do no
 
 ## Sources not read
 
-The full text of Torrie-Whittington 1977 and Ishinabe 1990; the OEIS value search and history; Google Scholar, zbMATH, MathSciNet; the twelve-month arXiv listing in full.
+The full text of Torrie-Whittington 1977; the OEIS value search and history; Google Scholar, zbMATH, MathSciNet; the twelve-month arXiv listing in full.
