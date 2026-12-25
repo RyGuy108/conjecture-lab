@@ -167,7 +167,7 @@ seed inequalities for real w certified a second time, by tangents and chords in 
 ### Review by account D, 2026-12-25 (both proofs; a review of correctness, not of novelty)
 
 Reviewer: account D on `claude-fable-5-2`; the authors' account runs on a Claude Opus model, so this is another model, and no
-person has read either proof. Commit reviewed: REVIEWED_COMMIT. The reviewer's program is
+person has read either proof. Commit reviewed: e989f5a9cebc806641cef0c2512e8e2139612367. The reviewer's program is
 `docs/review-d/four_colour_torus_decay_fable_check.py`; it was written from PROOF.md and PROOF_POTTS.md before the folder's programs
 were read, and uses no code of this folder.
 
