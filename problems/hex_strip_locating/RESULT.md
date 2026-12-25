@@ -50,7 +50,7 @@ within the budget, so a complete search ends quickly. When it ends, the bound fo
   every trapezoid of the explicit sets and the count of s covers per vertex, for k < 30; the sets of Theorem B and the places of their defects for all k <= 60; the label rules against all periodic sets with (k, period) = (1, 10), (2, 6), (3, 4), where they
   accept exactly the locating-dominating sets and give the defect identity; and the search does not confirm a rate 1% above the optimum for k = 1, 2, 4.
 - `uv run python -m problems.hex_strip_locating.search --upto 200`: the sets of Theorem B tested by the definition for all k <= 200 not divisible by 3 (40 s).
-- Off CI, single core, g++ with -O2 (exact versions below): `g++ -O2 -o lower_a lower_a.cpp && ./lower_a 23 25` and `g++ -O2 -o lower_b lower_b.cpp && ./lower_b 23 25`; arguments k and s. A run that ends prints CERTIFIED. Both ended for all 7 <= k <= 23 not divisible by 3
+- Off CI, single core, g++ with -O2 (exact versions below; this must be GCC, since lower_a.cpp includes `bits/stdc++.h`, which Apple clang does not have): `g++ -O2 -o lower_a lower_a.cpp && ./lower_a 23 25` and `g++ -O2 -o lower_b lower_b.cpp && ./lower_b 23 25`; arguments k and s. A run that ends prints CERTIFIED. Both ended for all 7 <= k <= 23 not divisible by 3
   (`data/lower_runs.json`), with the same least value for each k. That value is minus the largest shortfall 2j - s * (defects in j columns) over the stretches searched. The programs book some defects one or two columns apart, so it need not agree, but it does for every k; this is a cross-check, not a proof.
   Longest runs: lower_a 112 s and about 1 GB for k = 22; lower_b 11 s for k = 22, 270 s for k = 28, 25 min for k = 31.
   With s one smaller, that is a bound slightly above the optimum (k = 4, 5 in lower_a; k = 7 in lower_b), the programs report NOT CERTIFIED, as they should. For some k this refusal takes very long, because the search grows without end; lower_b with k = 8, s = 9 was stopped after 60 s.
@@ -60,7 +60,7 @@ Versions: g++ 13.3.0; Python 3.13.18; no solver is used.
 
 ## What is weak
 
-- PROOF.md has not been reviewed. For item 1 the steps to read first are Lemma 11 (every vertex is covered s times; the automorphism that turns the strip upside down) and Lemma 13 with the paragraphs before Lemma 12 (why the labels of the edges decide the defects of a row, and why the side sites may be left out of the count).
+- PROOF.md has been reviewed by another model (Review below), not by a person. For item 1 the steps to read first are Lemma 11 (every vertex is covered s times; the automorphism that turns the strip upside down) and Lemma 13 with the paragraphs before Lemma 12 (why the labels of the edges decide the defects of a row, and why the side sites may be left out of the count).
 - Lemma 12 is a check by computer (Python; in CI), not by hand. There is no explanation of the three automata beyond the fact that they pass.
 - Theorem B needs Lemmas 6 to 10; its weakest step is Lemma 10 at the two boundaries. The sets were tested by the definition for k <= 200.
 - lower_a.cpp and lower_b.cpp share the author and Lemmas 3 to 5.
@@ -68,7 +68,65 @@ Versions: g++ 13.3.0; Python 3.13.18; no solver is used.
 
 ## Review
 
-No review by another model or by a person yet, so the status stays `partial`.
+### Review by account D, 2026-12-25 (a review of correctness, not of novelty)
+
+Reviewer: account D on `claude-fable-5-2`; the authors are on Claude Opus models, so this is another model, and no person has
+read the proof. A helper of the reviewer on the same model did the first pass and wrote the programs; the reviewer then read
+PROOF.md in full, opened the source, and ran every check named below again. Commit reviewed: REVIEWED_COMMIT.
+
+**Verdict: no error found in the statement, PROOF.md, the check of the certificate or the recorded values.** The result is a
+reproduction, as the claim says; no literature search was made in this review, and the attributions to Tsujimura,
+Bakhodirkhodzhaev and Saito were not checked.
+
+What was done.
+
+- PROOF.md, sections 0 to 5, was reworked by hand twice (helper, then reviewer). Lemmas 0 to 13, Theorems A, B and C, the
+  stronger form and the case of multiples of 3: no false step and no gap. Read only: the paragraph on lower_b.cpp in
+  section 3, which says itself that its details are not written out and that the program is a cross-check.
+- Gomes and Wakabayashi, arXiv:2608.01574v1, was opened: the definitions of N_r, of the density and of d*, Corollary 7,
+  Theorem 8 and Conjecture 9 are as STATEMENT.md says. One slip of the source is now noted in STATEMENT.md and
+  PROOF.md: its edge rule, read literally on [k] x Z, gives another graph.
+- A program of the reviewer's own, `docs/review-d/hex_strip_locating_fable_check.py` with `hex_strip_locating_fable_count.c`,
+  written before any program of the folder was read (PROOF.md had been read; its column states are of the kind that
+  section 3 describes for lower_b.cpp, whose code was not read). Run twice (helper and reviewer), last line `OK`:
+  - d*(H_k) over all locating-dominating sets, as a least cycle mean on its own column states, equals the formula for
+    k = 1, ..., 7 (62 s) and k = 8 (`--long`, 202 s); for k = 1, ..., 7 a periodic set shows that a slightly larger
+    bound fails; the column program agrees with a search through all periodic sets for small k and periods.
+  - The least number of defects of T(a), a odd, without the certificate, is 2 for k = 1, 2, 4, 5, 7; with one A fewer in
+    each row it is below 2, and for even a it is 0 or 1 (k = 2, 4, 5, 7).
+  - Lemma 12 (a) to (e) by its own search over rows of every length; raising one output of the certificate by 1 is
+    refused in 121 of 142 cases, the number given above.
+  - The lemmas on small cases and on random locating-dominating sets (40 statements in all, 0 failures); its self-test notices
+    every wrong version (10 s).
+- A lemma check was added to the folder, `check_lemmas.py` (9 s, last line `OK`; its self-test notices all 9 wrong
+  versions, 77 s), run by `test_problem.py`; `lemma_check` now names it. Not covered by it: the details of lower_b.cpp and
+  the two statements of "Sharpness" that PROOF.md gives as known by program only.
+- The folder's checks, run again: `verify.py` exit 0 and `verify_all_k.py` exit 0; controls 2 good and 16 bad for
+  `verify.py`, 1 good and 12 bad for `verify_all_k.py`, as they must be; pytest 110 passed before the new test.
+- By the helper only, not repeated by the reviewer: lower_a.cpp and lower_b.cpp, compiled with Apple clang and a local
+  stand-in for `bits/stdc++.h`, end with CERTIFIED and the least values of `data/lower_runs.json` for
+  k = 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23; near misses for `verify.py`, 12 of 12 rejected (among them two
+  locating-dominating sets of a density above the least), and for `verify_all_k.py`, 9 of 10 rejected.
+
+Corrections made in this review (none changes the result).
+
+1. The claim said "confirmed for k <= 14 in CI and for k <= 23"; both hold for the k not divisible by 3 only.
+2. STATEMENT.md and PROOF.md, section 0: the note on the source's edge rule.
+3. PROOF.md, proof of Lemma 2: the sentence on the path between two vertices was unclear and is rewritten; the bound is
+   the same.
+4. Above, under "How it was checked": the two C++ programs need GCC.
+5. The texts that said "not reviewed" (claim, claims.toml, PROOF.md, STATEMENT.md, the last lines of `verify_all_k.py`).
+
+Left for the author: `verify_all_k.py` takes the last of two equal keys of a certificate (`verify.py` refuses such input);
+this cannot make a false certificate pass, since the value read is the one checked.
+
+Not checked: the reviewer's exact computation stops at k = 8, so for larger k the values rest on the lemmas, the
+certificate and the folder's searches; lower_a.cpp, lower_b.cpp, `search.py` and `second_checker.py` were not read, and
+`second_checker.py --exact 130`, `search.py --upto 200` and lower_b for k = 25 to 32 were not run; the statements under
+Dead ends on longest runs without defects; both preprints of Tsujimura, the repositories of Bakhodirkhodzhaev and Saito
+and the other sources were not opened; the literature search and novelty.toml.
+
+### Before this review
 
 On 2026-12-24 a second agent of the same model family, which had not written any of this, re-derived the lemmas and wrote its own checker for the certificate from the text of PROOF.md. This is not a review by another model. Its findings:
 

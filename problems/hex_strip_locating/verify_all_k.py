@@ -157,7 +157,7 @@ def check(document: object) -> list[str]:
     )
     lines.append(
         "Lemma 12 of PROOF.md checked; the CLAIM follows from it by Lemmas 0 to 2, 11 and 13, "
-        "proved by hand, not reviewed"
+        "proved by hand"
     )
     lines.append(f"CLAIM: {STATEMENT}")
     return lines

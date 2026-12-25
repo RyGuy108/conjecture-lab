@@ -271,3 +271,11 @@ def test_multiples_of_three(k: int) -> None:
         for i in range(k)
     ]
     assert verify.density_of(k, rows) == Fraction(1, 3)
+
+
+def test_check_lemmas_from_the_definitions() -> None:
+    """PROOF.md: the lemmas on small cases from the definitions, and 9 wrong versions that must be noticed."""
+    from problems.hex_strip_locating import check_lemmas
+
+    assert check_lemmas.main([]) == 0
+    assert check_lemmas.main(["--self-test"]) == 0

@@ -10,7 +10,7 @@
 
 For k >= 1 the hexagonal strip H_k is the graph with vertices (i, x), 0 <= i < k, x an integer, edges
 (i, x)-(i, x+1) for all i and x, and edges (i, x)-(i+1, x) for 0 <= i < k - 1 and i + x odd ("k rows of the brick wall").
-Replacing odd by even gives an isomorphic graph.
+Replacing odd by even gives an isomorphic graph. (The source writes the vertex set as [k] x Z and the edges as u - v in {(+-1, 0), (0, (-1)^(i+j-1))} for u = (i, j); read literally, with the bounded coordinate first, that is another graph. We take the edges (+-1, 0) to run along the k rows, as the source's own statements require: its H_1 is the infinite path, with density 2/5.)
 
 A set S of vertices is locating-dominating if for every vertex v outside S the set N(v) cap S is nonempty (N(v) is the open
 neighbourhood), and N(u) cap S and N(v) cap S are different for any two distinct vertices u, v outside S.
@@ -73,7 +73,7 @@ This record is about the cases k = 1 and 2 (mod 3). There is no Lean statement.
     His text says that the source proves optimality for k <= 10; the source does not say this for k = 7, 8 and 10.
 - **Verdict:** settled elsewhere, before this record; **this record is a reproduction, not new**. Conjecture 9 was proved by Tsujimura (7 December 2026), with a second proof by Bakhodirkhodzhaev for k >= 13 (13 December 2026); explicit sets for the upper
   bound are also in Tsujimura's earlier preprint and in Saito's repository. All of these are unrefereed. What is here is an independent proof with its own finite certificate, and a separate search for single k up to 23. It was written before
-  those two proofs were known to its authors, and it has not been reviewed.
+  those two proofs were known to its authors. It was reviewed for correctness by account D on another model on 2026-12-25 (RESULT.md, Review) and by no person.
 
 ## Target screen
 
