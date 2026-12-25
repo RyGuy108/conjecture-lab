@@ -47,8 +47,8 @@ forbids w_(i+1) - w_(i-1) being a nearest-neighbour vector. a(n) is the number o
   is for the triangular lattice; it has no bcc series.
 - **What is known:** a(0..15) on OEIS; Ishinabe 1990 is the longest earlier fcc series
   (14 steps); Torrie–Whittington 1977 had 12.
-- **Verdict:** open as a table extension. This problem adds a(16), counted by two
-  independently written programs; no earlier source found (searches of 2026-12-17).
+- **Verdict:** open as a table extension. This problem adds a(16) and (2026-12-24) a(17), each counted by at least
+  two separately written programs; no earlier source found (searches of 2026-12-17 and 2026-12-24).
 
 ## Target screen
 
@@ -63,4 +63,5 @@ forbids w_(i+1) - w_(i-1) being a nearest-neighbour vector. a(n) is the number o
 
 Two programs with different coordinates, adjacency bookkeeping and symmetry reduction (see
 search.py). verify.py checks agreement and the OEIS terms and recounts a(0..7) by a third,
-plain Python search over all 12 first steps with no symmetry.
+plain Python search over all 12 first steps with no symmetry. Since 2026-12-24 it also recounts every term to
+a(16) by cutting walks in the middle, and programs C and D, which cut in the same way, give one more term.

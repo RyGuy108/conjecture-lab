@@ -1,0 +1,5 @@
+T: slabs 57 columns 1689 cover the triangle, patches overlap; h range 0 24069/8192
+P: slabs 47 patches 2411 cover; pairs with T columns 23884, distance of alpha_0 from the ends >= 0.245456
+h=0: 4|e| inside the T intervals by 0.272322; least alpha_0 2.735457
+X: slabs 63 tube boxes 114468 pairs 183500, distance from the ends of the T intervals >= 0.052890
+GLUE OK

@@ -1,0 +1,236 @@
+# What this problem establishes; format in README.md. Notation (STATEMENT.md): s_1..s_12 unit vectors on the
+# icosahedron graph, H_h = sum over the 30 edges of s_i.s_j - h M, M = sum of the z components,
+# E(h) = min H_h; h* is the field of the jump, whose existence and uniqueness is claim `theorem`.
+# The script checks the certificates and every inequality in the deduction; PROOF.md holds the deduction itself.
+# verify_branch.py and part 2 of PROOF.md do the same for the ground states above h*.
+# PROOF_LOWFIELD.md (part 3) finds the ground states between 0 and h* and concludes that h* is the only field h > 0 with a jump. It
+# rests on the interval computation in single_jump/, which CI repeats only for one slab of each kind (claims from `lowfield_computation` on).
+# Not claimed: the exact h*, a closed formula for the states below h*.
+
+[[claim]]
+id = "energy_floor"
+quantity = "E(h)"
+parameters = { h = "2938069/1000000" }
+kind = "lower"
+value = "-20068083/1000000"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/energy_floor", h = "/field" }
+rests_on = "PROOF.md, Lemma 1 (proved there): a sum of squares with positive definite matrices is nonnegative on states"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
+
+[[claim]]
+id = "window"
+kind = "nonexistence"
+statement = "for no real h does a ground state of H_h on the icosahedron graph have magnetization M with 47228/10000 <= M <= 50992/10000"
+value = ""
+method = "exhaustive"       # a sum-of-squares certificate, valid for all states at once; no case search
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "PROOF.md, Lemmas 1 to 3 (proved there; the script checks the certificate, the test states and the inequalities)"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
+
+[[claim]]
+id = "field_lower"
+quantity = "critical field h*"
+kind = "lower"
+strict = true
+value = "293806/100000"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/critical_field/above" }
+rests_on = "PROOF.md, Lemmas 1 to 4, Proposition 5 and part (b) (proved there), which also define h* and show that it exists"
+novelty = "none"
+previous_best = ""
+previous_best_source = "numerical value B_c = 5.87614 = 0.40603 B_sat with B = 2h, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)"
+
+[[claim]]
+id = "field_upper"
+quantity = "critical field h*"
+kind = "upper"
+strict = true
+value = "293808/100000"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/critical_field/below" }
+rests_on = "PROOF.md, Lemmas 1 to 4, Proposition 5 and part (b) (proved there), which also define h* and show that it exists"
+novelty = "none"
+previous_best = ""
+previous_best_source = "numerical value B_c = 5.87614 = 0.40603 B_sat with B = 2h, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)"
+
+[[claim]]
+id = "jump_size"
+quantity = "magnetization jump at h*"
+kind = "lower"
+strict = true
+value = "3764/10000"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/jump" }
+rests_on = "PROOF.md, parts (a) to (c) (proved there): the jump is larger than the width of the excluded window"
+novelty = "none"
+previous_best = ""
+previous_best_source = "numerical values M_1 = 4.71461, M_2 = 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)"
+
+[[claim]]
+id = "theorem"
+kind = "existence"
+statement = "there is exactly one real h* such that every ground state at every h < h* has M < 4.7228 and every ground state at every h > h* has M > 5.0992, and at h* there are ground states of both kinds"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, proof of (b) and (c), complete there, from the certificates and inequalities that verify.py checks; read by a second agent of the same model, not by a person or another model"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
+
+[[claim]]
+id = "branch_floor"
+kind = "nonexistence"
+statement = "no state with M >= 5 has H_0 < -5 sqrt(5) + (M - 2) + (4 + sqrt(5)) (M - 2)^2 / 20"
+value = ""
+method = "exhaustive"       # a sum-of-squares certificate, valid for all states at once; no case search
+check = "ci"
+verify = "verify_branch.py"
+record = "branch.json.gz"
+rests_on = "PROOF.md, Proposition 6 (proved there): from positive definite matrices and an identity for the average over the automorphisms to all states"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
+
+[[claim]]
+id = "branch_equality"
+kind = "nonexistence"
+statement = "no state with M > 5 has H_0 = -5 sqrt(5) + (M - 2) + (4 + sqrt(5)) (M - 2)^2 / 20, except the decagon states and the state with all spins up"
+value = ""
+method = "exhaustive"       # a sum-of-squares certificate, valid for all states at once; no case search
+check = "ci"
+verify = "verify_branch.py"
+record = "branch.json.gz"
+rests_on = "PROOF.md, Lemmas 7 and 8 and Proposition 9 (proved there): from the 73 relations and the ten-vertex graph, which the script checks, to the states"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
+
+[[claim]]
+id = "upper_end_lower"
+quantity = "upper end of the magnetization jump at h*"
+kind = "lower"
+strict = true
+value = "510782/100000"
+method = "witness"
+check = "ci"
+verify = "verify_branch.py"
+record = "branch.json.gz"
+bind = { value = "/upper_end/above" }
+rests_on = "PROOF.md, Theorem 10 and Corollary 11 (proved there): the upper end is 2 + 10 (h* - 1)/(4 + sqrt 5); the bounds for h* and the window are the claims of verify.py"
+novelty = "none"
+previous_best = ""
+previous_best_source = "numerical value M_2 = 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)"
+
+[[claim]]
+id = "upper_end_upper"
+quantity = "upper end of the magnetization jump at h*"
+kind = "upper"
+strict = true
+value = "510786/100000"
+method = "witness"
+check = "ci"
+verify = "verify_branch.py"
+record = "branch.json.gz"
+bind = { value = "/upper_end/below" }
+rests_on = "PROOF.md, Theorem 10 and Corollary 11 (proved there): the upper end is 2 + 10 (h* - 1)/(4 + sqrt 5); the bounds for h* and the window are the claims of verify.py"
+novelty = "none"
+previous_best = ""
+previous_best_source = "numerical value M_2 = 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)"
+
+[[claim]]
+id = "jump_size_branch"
+quantity = "magnetization jump at h*"
+kind = "lower"
+strict = true
+value = "3850/10000"
+method = "witness"
+check = "ci"
+verify = "verify_branch.py"
+record = "branch.json.gz"
+bind = { value = "/jump" }
+rests_on = "PROOF.md, Corollary 11 (proved there); the bounds for h* and the window are the claims of verify.py"
+novelty = "none"
+previous_best = ""
+previous_best_source = "numerical values M_1 = 4.71461, M_2 = 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)"
+
+[[claim]]
+id = "theorem_branch"
+kind = "existence"
+statement = "for h* < h < 5 + sqrt(5) the ground states are exactly the decagon states (STATEMENT.md, part (d)) with M = 2 + 10 (h - 1)/(4 + sqrt(5)), for h >= 5 + sqrt(5) the state with all spins up is the only one, and at h* the ground states with M > 5.0992 are exactly the decagon states with M = 2 + 10 (h* - 1)/(4 + sqrt(5)); so there is no magnetization jump at any h > h*"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, part 2, Theorem 10 and Corollary 11, complete there, from part 1 and the facts that verify_branch.py checks; read by a second agent of the same model, not by a person or another model"
+novelty = "none"
+previous_best = ""
+previous_best_source = "stated from numerical minimization, no proof: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1; formulas in Konstantinidis, arXiv:1410.3444v1, section II (both opened 2026-12-24)"
+
+[[claim]]
+id = "lowfield_computation"
+kind = "existence"
+statement = "Propositions X, T and P of PROOF_LOWFIELD.md and the facts marked [C] in its sections 4 and 5: with interval arithmetic, for 0 <= h <= 24069/8192 and every axis e there are finitely many boxes that exclude ground states outside a tube, columns on which the class minimum is strictly convex, and patches on which the 3-fold axis has less energy than every other axis"
+value = ""
+method = "exhaustive"
+check = "off-ci"
+record = "single_jump/SHA256SUMS"
+rests_on = "single_jump/run.py (C++ with outward rounding, about 12 minutes; run in full on 2026-12-25, SHA-256 of all 167 record files in single_jump/SHA256SUMS; test_problem.py repeats one slab each of T, P and X); Lemmas L3, L5, L6 and L8 of PROOF_LOWFIELD.md, which say what the programs have to check; IEEE 754 arithmetic with upward rounding as g++ compiles it. Second checks with other code: single_jump/check_x.py for all boxes, single_jump/check_tp.py for all P patches and every second T patch"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
+
+[[claim]]
+id = "lowfield_theorem"
+kind = "existence"
+statement = "for 0 < h < h* the ground states are exactly the 4-theta states s3(h) of PROOF_LOWFIELD.md, up to automorphisms of the graph, rotations about the field and reflections in planes that contain it; so E is the energy of this family on [0, h*] and E is differentiable at every h with 0 < h < h*"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF_LOWFIELD.md, Lemmas L1 to L9, section 5 and Theorem L, complete there, from claim lowfield_computation and from part 1 of PROOF.md (claim theorem: M < 4.7228 below h*); read by a second agent of the same model, not by a person or another model"
+novelty = "none"
+previous_best = ""
+previous_best_source = "stated from numerical minimization, no proof: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1 (the 4-theta family; opened 2026-12-24)"
+
+[[claim]]
+id = "one_jump"
+kind = "existence"
+statement = "there is exactly one field h > 0 at which E is not differentiable, that is, at which the magnetization of the ground states jumps, and it is h*, with 2.93806 < h* < 2.93808"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "claims theorem (the jump at h* and its bounds), theorem_branch (no jump above h*) and lowfield_theorem (no jump below h*), and through the last one claim lowfield_computation, which is not repeated in full in CI; PROOF_LOWFIELD.md, Theorem L (iii)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "stated from numerical minimization, no proof: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, B_c = 5.87614 with B = 2h (opened 2026-12-24)"
+
+[[claim]]
+id = "jump_numbers"
+kind = "existence"
+statement = "2.93806899745 < h* < 2.93806899747, and at h* the magnetization jumps from a value between 4.71461490 and 4.71461491 to a value between 5.10783815 and 5.10783816, by an amount between 0.39322324 and 0.39322325"
+value = ""
+method = "witness"
+check = "off-ci"
+record = "single_jump/records/corollary.out"
+rests_on = "single_jump/corollary.cpp (interval arithmetic, output in single_jump/records/corollary.out); PROOF_LOWFIELD.md, Corollary L10, from Theorem L and from PROOF.md, Theorem 10 (c) and Corollary 11 (b)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "numerical values B_c = 5.87614, M_1 = 4.71461, M_2 = 5.10784, no bound: Schroeder, Schmidt, Schnack, Luban, arXiv:cond-mat/0501558v1, Table I (opened 2026-12-24)"

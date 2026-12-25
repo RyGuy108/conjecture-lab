@@ -1,5 +1,5 @@
-"""Count neighbour-avoiding self-avoiding walks on the fcc lattice (OEIS A336907) with two
-independent C programs, and write result.json.
+"""Count neighbour-avoiding self-avoiding walks on the fcc lattice (OEIS A336907) with
+independent programs, and write result.json.
 
 Run from the repo root:
     uv run python problems/naw_fcc_walks/search.py --run 12     # compile both, compare to n = 12
@@ -14,6 +14,7 @@ Programs (plain C, gcc -O2):
   a2=(1,0,1), a3=(1,1,0), neighbours of each candidate scanned directly; symmetry used only
   for the first two steps (factor 12, then second-step weights 1, 4, 2).
   Usage: naw_fcc_b N [rank P D] (ranks take depth-D prefixes round-robin; sum them).
+- program_c_halves.cpp and program_d_halves.py: cut each walk in the middle; not run by this script, only their stored output is read.
 The long runs are recorded in data/; --record only parses those logs.
 """
 
@@ -55,7 +56,7 @@ def summed(files: list[str], first: int) -> dict[int, int]:
 
 
 def halves_runs() -> dict[int, int]:
-    """Program C (program_c_halves.cpp): one file per split p+q in data/program_c; all splits of one n must agree."""
+    """Program C (program_c_halves.cpp): one file per run in data/program_c, which may hold several splits p+q; all splits of one n must agree."""
     out: dict[int, int] = {}
     for f in sorted((DATA / "program_c").glob("fcc_*.out")):
         for line in f.read_text().splitlines():

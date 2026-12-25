@@ -45,13 +45,15 @@ def test_record_rebuilds_from_data(tmp_path: Path) -> None:
         assert t["values"] == ([a[n], b[n], c[n]] if n <= 36 else [a[n], c[n]])
 
 
-def test_program_c_runs_agree_with_its_table() -> None:
-    """The last count printed for each perimeter: exact below 2^64, and residues for a(38)."""
+def test_program_c_two_moduli() -> None:
+    """The two residues give every count, and agree with the run at N = 36 and with the stored table."""
     c = search.load_c()
-    assert c[37] < 2**64 < c[38]
-    text = (search.C_RUN / "N38_mod_2pow64.txt").read_text()
-    counts = {int(m[1]): int(m[2]) for m in re.finditer(r"^(\d+) (\d+)$", text, re.M)}
-    assert counts == {n: v % 2**64 for n, v in c.items()}
+    assert c[36] < c[37] < 2**64 < c[38]
+    for name, modulus in {**search.MODULI, "N36_mod_4611686018427387847.txt": 2**62 - 57, "a336742_n2_38.txt": 2**80}.items():
+        text = (search.C_RUN / name).read_text()
+        counts = {int(m[1]): int(m[2]) for m in re.finditer(r"^(\d+) (\d+)$", text, re.M)}
+        assert len(counts) >= 35
+        assert counts == {n: c[n] % modulus for n in counts}
 
 
 @pytest.mark.skipif(shutil.which("g++") is None, reason="g++ not available")
