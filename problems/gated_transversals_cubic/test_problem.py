@@ -138,3 +138,11 @@ def test_search_finds_and_refuses() -> None:
     found = search.forest_colouring(adj, rng)
     assert found is not None and verify.is_forest_colouring(adj, [int(c) for c in found])
     assert verify.from_graph6(search.graph6(adj)) == [sorted(a) for a in adj]
+
+
+def test_check_lemmas_from_the_definitions() -> None:
+    """PROOF.md: the statements on small cases from the definitions, and 47 wrong statements that must be noticed."""
+    from problems.gated_transversals_cubic import check_lemmas
+
+    assert check_lemmas.main([]) == 0
+    assert check_lemmas.main(["--self-test"]) == 0
