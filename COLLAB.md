@@ -12,6 +12,10 @@ counts as a different model for correctness (the receipts for `proved` and `disp
 for calling a result new. `new-reviewed` needs a person or a model that is not a Claude model
 (METHOD.md section 10; `conjecture-lab check` refuses other receipts).
 
+**Updated 2026-12-24:** account D is back on Claude Fable (`claude-fable-5-2`, the id its session reports). Its reviews of
+work by accounts A, B and C from this date count as a different model for correctness again, and each review records the model.
+What it signed while on Claude Opus (2026-12-23, note below) stays as it is.
+
 **Updated 2026-12-23:** account D now runs on Claude Opus (`claude-opus-5-6`), the same model family as
 accounts A and B. Its reviews of their work from this date do not count as a different model, until a
 later note here says it has changed; the ones it signed on `claude-fable-5-2` still do.
@@ -194,6 +198,13 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-24, D (on `claude-fable-5-2`), ramsey_c4c4k4k4 and choice_threshold_k7n: reviewed at 1533814 without taking claims; both
+  hold. R(C4,C4,K4,K4) >= 97: the K_96 colouring checked three ways by D's own program, and the hypotheses of LEMMA.md read off the
+  matrix. t_3(4) = 91 and uniqueness: D's own enumeration gives the same 142,879 classes and 568,965,183 labelled families (two routes),
+  the same single class at 91, and reproduces Table 1 and the three thresholds of arXiv:2612.00371. The upper bound alone is one step
+  from Theorem 4.2 there (written out in the review). Programs: `docs/review-d/*_fable_*`. No status, claim file or novelty level was
+  changed, and neither result is called new. Open: both `claim` texts in status.toml still say "not reviewed"; papers/four_ramsey_type
+  still has >= 90 and <= 91 (another session is changing it); a novelty review by a person or a model that is not a Claude model.
 - 2026-12-25, B, eight new graph theory folders, all released, all `partial` with novelty `none`: house_saturation (PROOF.md: every n),
   isolation_packing_two_trees (Theorems A to C), inertia_bound_order11, representation_number_chessboards (rook graphs: every size),
   attacking_robber_small and gated_transversals_cubic. No earlier source was found for these six, but Google Scholar, MathSciNet, zbMATH and
