@@ -81,3 +81,11 @@ def test_symmetric_search_finds_the_five_cube() -> None:
     assert found is not None
     assert represents(found[1], 5)
     assert search.symmetric_word(5, 4, (-4, -1)) is None
+
+
+def test_check_lemmas_from_the_definitions() -> None:
+    """PROOF.md: the lemmas on small cases from the definitions, and 8 wrong statements that must be noticed."""
+    from problems.representation_number_cube5 import check_lemmas
+
+    assert check_lemmas.main(["check_lemmas.py"]) == 0
+    assert check_lemmas.main(["check_lemmas.py", "--self-test"]) == 0

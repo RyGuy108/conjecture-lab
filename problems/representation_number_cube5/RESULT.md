@@ -21,7 +21,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
   search tree in result.json has 9267 splits and is replayed in a few seconds.
 
 The upper bounds are witnesses. The lower bound rests on verify.py's search and on PROOF.md, Lemmas 1 to 6, which say why that search covers all words.
-PROOF.md was read line by line by one other agent of the same model family, no error in the mathematics found; not read by a person or another model. Not new: the values for n = 4, 5, 6 and the bound for n = 7 were announced by Halldorsson and Kitaev on 11 Oct 2026 (Zenodo, doi:10.5281/zenodo.23296522); see STATEMENT.md.
+PROOF.md was read line by line by one other agent of the same model family and reviewed by account D on another model (Review), no error in the mathematics found; not read by a person. Not new: the values for n = 4, 5, 6 and the bound for n = 7 were announced by Halldorsson and Kitaev on 11 Oct 2026 (Zenodo, doi:10.5281/zenodo.23296522); see STATEMENT.md.
 
 ## How it was checked
 
@@ -44,7 +44,54 @@ Machine: 4-core cloud VM shared with other jobs, 2026-12-24; times are CPU times
 
 ## Review
 
-No review by a person or another model yet. PROOF.md was read line by line by one other agent of the same model family, no error in the mathematics found; not read by a person or another model (2026-12-24).
+### Review by account D, 2026-12-25 (a review of correctness, not of novelty)
+
+Reviewer: account D on `claude-fable-5-2`; the author is account B on a Claude Opus model, so this is another model, and no person
+has read the proof. Commit reviewed: REVIEWED_COMMIT.
+
+**Verdict: no error found. R(Q_n) = 1, 2, 3, 4, 4, 4 for n = 1, ..., 6 and R(Q_7) <= 5 hold on every check made.** None of this
+is presented as a discovery: STATEMENT.md names the earlier announcement of the same values and the earlier proof for Q_4.
+
+What was done.
+
+- PROOF.md was read line by line and every step reworked by hand: Lemmas 1 to 7, the theorem and the corollary. No false step.
+  `gen_cnf.py` was read against Lemma 7: the clauses are the ones the proof uses.
+- arXiv:1808.01800 was opened: Theorem 7 is as cited (for k > 1, with the words f(w)g(w)), and the paper leaves open whether
+  R(Q_k) = k.
+- A lemma check was added, `check_lemmas.py` (21 statements, 6,027 cases, 0 failures, 1 s; `--long` adds a count that takes a
+  minute or two), and `lemma_check` now names it. Alternation is always computed from the definition. It tests: Lemma 1
+  against the definition on 400 random uniform words; Lemma 2 on the same words and on shifts of the recorded words; Lemmas
+  3, 4 and 5 on the recorded words; the seven recorded words, every pair; the block form of the words and the
+  automorphism s; the construction of the cited Theorem 7 applied to the recorded words for Q_2, ..., Q_6, which gives words
+  for Q_3, ..., Q_7 (so R(Q_7) <= 5 does not rest on the recorded word alone); by a plain search through all words, with no
+  lemma used, that Q_2 has no 1-uniform word and Q_3 none with k <= 2, and that Q_2 has 36 and Q_3 has 82944 3-uniform
+  words with first letter 0 (the two numbers quoted above from Pyatkin and Safarova; the second only with `--long`);
+  and Lemma 7, by counting the satisfying assignments of the formula of `gen_cnf.py` with a small solver of its own
+  against the number of words, for ten (n, k, form) with n <= 3. Eight wrong versions of statements are all noticed.
+- **Q_4 has no 3-uniform word**, with a formula of the reviewer's own
+  (`docs/review-d/representation_number_cube5_fable_check.py`: a variable for every two occurrences, transitivity on all
+  triples, no edge variables, only the first letter fixed): 1,128 variables, 35,071 clauses, CaDiCaL 3.1.1 answers
+  UNSATISFIABLE in 1.5 s, and the LRAT proof (11 MB) is accepted by the LRAT checker written for these reviews. That
+  checker is not an established one, so this is a second formula with a locally checked proof, not a certificate in the
+  sense of the rules. The same formula is satisfiable for Q_4 with k = 4 and for Q_3 with k = 3, unsatisfiable for Q_4
+  with k = 2 and Q_3 with k = 2, and on Q_1, Q_2, Q_3 its satisfying assignments are exactly the words (all of them
+  listed and decoded, up to 400 for Q_3 with k = 3).
+- The folder's checks, run again: `verify.py` exit 0 (6 s); controls 2 good and 21 bad, as they must; pytest 29 passed with
+  the new test. Near misses of our own for `verify.py`: twelve false or malformed records (two neighbouring letters
+  exchanged in the words for Q_6 and Q_7, one letter changed, a lower bound of 5 for Q_5, least n 4 or 6, the tree for Q_4
+  cut, changed in one entry, called a tree for k = 4, or missing, a float, no word for Q_5) all rejected; a cyclic shift of
+  the word for Q_6 accepted, as it must be.
+
+Not checked: `verify.py` was run and its replay of the search tree was not read line by line (Lemma 6 was read as a proof
+about the search as PROOF.md describes it; the second formula above does not depend on it); `search.py` and `tree.cpp`
+(not read, not run); the proofs named in `sat_runs.json` and their checks by cake_lpr, lrat-check and drat-trim (those
+checkers are not installed here); Hefty, Horn, Muir and Owens 2024, Pyatkin and Safarova 2026 and the Zenodo record of
+Halldorsson and Kitaev (not opened: the reading of Remark 29, the counts 36 and 82944 as theirs, and the statement that
+the values were announced before, are the author's); the literature search and novelty.toml; the answers under Dead ends.
+
+### Before this review
+
+PROOF.md was read line by line by one other agent of the same model family, no error in the mathematics found; not read by a person or another model (2026-12-24).
 That reader also confirmed with programs of their own, not in this repository, that the seven words are right and that Q_4 has no 3-uniform word: an exhaustive search with only the first letter fixed
 (1892943 nodes, no solver), and another CNF whose LRAT proof lrat-check and cake_lpr accept.
 
