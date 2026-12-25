@@ -87,7 +87,68 @@ rounded to 128 bits with its radius raised by 2 units; the rest of the test is e
 
 ## Review
 
-None by another account or model. The author session's own second reading of verify.py on 2026-12-24 (steps 2 to 5 above, the
+### Review by account D, 2026-12-25 (step 4 of the proof, the ball arithmetic, and a floating-point cross-check)
+
+Model: `claude-fable-5-2`, for all of it (no helper). Author: account B (Claude Opus), so this is a review by a different model
+for correctness. It is not a novelty review: no source was opened, no prior-art search was repeated, and nothing here is called new.
+
+Commit reviewed: 268695881aff357888d49f2e36af4ea067091501 (main cdcef92 merged into the review branch; verify.py and the
+certificates are unchanged since main 1533814). No receipt: the status stays `partial`.
+
+**This is a partial review, and `reviewed_commit` is not set.** It covers step 4 of "The proof" (the chart and the Krawczyk test),
+step 5, and the ball routines of verify.py, as asked, by hand and with programs of my own. It does not cover steps 1 to 3 (the
+group, the invariants with Molien's count, the exact sphere means) beyond reading them in this file, and I wrote no second
+interval proof. So the existence statements still rest on verify.py and on second_check.py, both written by the author's
+session; second_check.py could not be run here (python-flint is not installed on the review machine).
+
+| Part | Verdict |
+|---|---|
+| Step 4, the chart: x on the sphere, \|x - p\| < 3 rho, \|dx/da - 2 e1\| and \|dx/db - 2 e2\| < 5 rho on the box | holds; derived again exactly |
+| The frame (p, e1, e2) that verify.py writes for stereographic coordinates (u, v) | orthonormal with determinant 1, as an identity |
+| `bmul`, `ball`, `binvsqrt` (rounding of each operation) | read line by line, no error; tested against exact rationals |
+| `_cheb` and `cheb_balls` (Chebyshev values and derivatives on a ball, mean value theorem twice) | read line by line, no error; tested against exact rationals |
+| The Jacobian assembly, `krawczyk` (scaling of the final inequality, packing to 128 bits with the radius raised) | read line by line, no error found |
+| Step 5, separation of the centres by more than 8 rho | read; the argument is right (each true point is within 3 rho of its centre) |
+| The recorded centre points are t-designs with the recorded numbers of points | agrees to double precision (evidence, not proof) |
+| Steps 1 to 3 and 6; second_check.py | not checked |
+
+**The chart, exactly** (`docs/review-d/uniform_spherical_designs_fable_chart.py`, sympy polynomials and rationals). In the frame
+x = (1 - s, 2a, 2b) / (1 + s). Then |x|^2 = 1, |x - p|^2 = 4s / (1 + s), and
+|dx/da - 2 e1|^2 = (16 a^2 + (2s(1 + s) + 4a^2)^2 + 16 a^2 b^2) / (1 + s)^4, the same with a and b exchanged. On the box s <= 2 rho^2,
+so |x - p|^2 <= 8 rho^2 < 9 rho^2 and the second quantity is at most 16 rho^2 + O(rho^4) < 25 rho^2. RESULT.md says "length at
+most 4 rho + O(rho^2)"; the docstring of verify.py says "in every coordinate". Both follow, and the code uses 5 rho.
+
+**The Krawczyk step, by hand.** With F(u) - F(0) = J(xi) u row by row (mean value theorem, a different xi for each row, each
+J(xi) inside the ball matrix J), u - Y F(u) = -Y F(0) + (1 - Y J') u for a matrix J' inside J, so row a is at most
+|Y F(0)|_a + rho sum_b |1 - Y J|_ab in absolute value. If that is below rho the map sends the closed box into itself and has a
+fixed point (Brouwer); the same inequality gives a row sum of |1 - Y J'| below 1, so Y J' is invertible, hence Y is, and
+Y F(u) = 0 gives F(u) = 0. The code tests exactly this inequality with every quantity rounded upward.
+
+**The ball routines against exact arithmetic** (`docs/review-d/uniform_spherical_designs_fable_balls.py`; this one loads verify.py,
+because its subject is that code). For random balls, with rational points taken at both ends, at the centre and inside: `bmul`
+6,000 products, `cheb_balls` 113,478 values and 113,478 derivatives for degrees up to 110, `binvsqrt` 1,500, `ball` 1,500: no
+exact value outside its ball, for the verify.py of each of the two folders. Three wrong versions are caught at once: the value
+without the mean value term (9,534 of 19,974 outside), the derivative taken at the centre only (9,305 of 19,974), a product
+without its rounding allowance (423 of 1,200).
+
+**The certificates, in floating point** (`docs/review-d/uniform_spherical_designs_fable_moments.py`, numpy; written from the
+certificate format, with the groups T, O and I built there; evidence only). For every certificate the N points were built from
+the generic orbits and the named special orbits; N is the recorded number; and sum_x P_l(<x, y>) / N for 16 random directions y is
+at most 8.48e-16 in absolute value for every l <= t, while at l = t + 1 it is at least 2.90e-04. The least distance between two points
+of one design is 3.921e-02 (the proof needs more than 8 * 2^-100). Moving one orbit by 1e-6 or leaving one orbit out is caught in
+every certificate.
+
+**Re-run.** On the review machine (Apple M1 Pro, uv Python 3.13), at the commit above: `uv run python
+problems/uniform_spherical_designs/verify.py` exit 0 after 273 s, ending with the CLAIM lines for t from 1 to 100 and for t from 46
+to 100; `uv run pytest -q problems/uniform_spherical_designs` 9 passed. The floating-point program read 100 rows and 94 certificates.
+
+**Not checked.** Steps 1 to 3 and 6 against the code; Molien's dimensions; the exact means; second_check.py and its log; the
+search programs; every source and every prior-art search. No interval proof was written a second time by a different model, so
+the folder stays on the list of folders that wait for review.
+
+### Earlier reading by the author's side
+
+The author session's own second reading of verify.py on 2026-12-24 (steps 2 to 5 above, the
 rounding of each ball operation, packing widths, scaling of the final inequality) found no gap. What it rests on: CPython integers,
 the textbook facts named in "The proof", and the reading of the code.
 

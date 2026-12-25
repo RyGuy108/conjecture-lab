@@ -1,7 +1,8 @@
 # Proofs: graphs whose inertia bound no real weight matrix attains
 
-Not reviewed by another model or a person. (A second agent of the same model family as the author read this file on
-2026-12-24, derived the lemmas again and tested them with its own programs; RESULT.md, Review.) Section 8 says which steps a program checks and which rest on this text alone.
+Reviewed by account D on another model (`claude-fable-5-2`, 2026-12-25; RESULT.md, Review), no error found in the mathematics; not
+read by a person. (Before that a second agent of the same model family as the author read this file on
+2026-12-24, derived the lemmas again and tested them with its own programs.) Section 8 says which steps a program checks and which rest on this text alone.
 The method of sections 1 to 3 is not ours: it is that of J. Sinkovic, "A graph for which the
 inertia bound is not tight" (arXiv:1609.02826v1: Lemmas 3, 11 and 14, Observation 15, the last
 credited there to Lemma 7.2 of R. J. Elzinga's 2007 thesis), applied to smaller graphs.
@@ -230,7 +231,7 @@ multiplicative.
 
 Fix a >= 1. For m >= 0 let class(a, m) hold the graphs P such that
 
-- a + 1 - m <= alpha(P) <= a, and alpha(P) = a if m = 0;
+- alpha(P) = a if m = 0, and a + 1 - m <= alpha(P) <= a if m >= 1;
 - each edge xy of P lies in a vertex set of size at least a + 1 - m that spans no edge except xy.
 
 **Lemma 7.1.** (i) class(a, 0) is the set of alpha-critical graphs with alpha = a. (ii) If P is in
@@ -268,6 +269,11 @@ is not isolated. critical_cover.c uses no extension at all: it reads all connect
   permutations and is one monomial) and that the resulting signs conflict; that the graphs one edge
   above the exceptions have weight matrices; the Hermitian matrices.
 - Checked by programs outside CI only: that there are no other connected alpha-critical graphs of order 11.
-- Not checked by any program: Facts A to C (standard), the lemmas of section 2, the argument that a
-  nonzero W[S] with alpha(G[S]) = alpha(G) = a has inertia (a, |S| - a) (Lemma 3.1, second part), Lemma
-  7.1, and Theorem 4.1 and Corollary 4.3 beyond order 11 (the tests try orders 12 and 13).
+- Tested on small cases from the definitions by check_lemmas.py (added by the reviewer on 2026-12-25, run by
+  test_problem.py; 77 statements): Facts A to C on random integer and Gaussian-integer matrices; Lemmas 2.1 to 2.4 on all
+  graphs of small order; the determinant formula, the bound alpha(G[S]) >= k + t and the sign of Lemma 3.1; every step of
+  Theorem 4.1 and Corollary 4.3 for n = 11 to 14; every row of the table of Theorem 5.1; Lemma 7.1 and the three
+  conditions of section 7 on all graphs of order at most 6. A test on cases can refute a statement; it proves none.
+- Not reached by any program: the proofs themselves; Theorem 4.1 for a general H* and Corollary 4.3 for n >= 15; that no
+  real matrix at all attains the bound for the three graphs (the steps of the proofs are tested, and random matrices as a
+  sample); section 7 for orders above 6.

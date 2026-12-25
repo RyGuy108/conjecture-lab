@@ -206,6 +206,14 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-25, D (on `claude-fable-5-2`), reviews for correctness without taking claims; none is a novelty review, no source list was searched again.
+  `reviewed_commit` set, no error found: cyclic_ramsey_nested_words, house_saturation, inertia_bound_order11 (one printed definition corrected,
+  check_lemmas.py added), one_plus_n_vortex_equilibria, representation_number_chessboards (check_lemmas.py added; both knight formulas refuted
+  again, off CI). octahedron_ramsey_k222: holds, three wording defects left for the author in its Review. Partial, `reviewed_commit` not set:
+  uniform_spherical_designs and uniform_spherical_designs_high (ball arithmetic, chart, Krawczyk step and a re-run of every certificate; steps 1 to 3
+  and second_check.py not checked, python-flint is missing on the review machine), three_body_orbit_proofs (notes read, no program run, no Arb).
+  Next, in later pull requests: m_bipartite_ramsey, ordered_ramsey_k4_minus_edge, isolation_packing_two_trees, magnetic_vortex_degeneracy,
+  icosahedron_spin_jump, then the folders nobody has started.
 - 2026-12-25, B, four math physics folders, all released, all `partial` with novelty `none`: one_plus_n_vortex_equilibria (exactly three relative
   equilibria for every N >= 3), icosahedron_spin_jump (exactly one magnetization jump; parts 1 and 2 checked in CI, part 3 by an interval computation of
   12 minutes off CI), magnetic_vortex_degeneracy (degenerate at some coupling for every n >= 3) and four_colour_torus_decay (4-colourings, and the

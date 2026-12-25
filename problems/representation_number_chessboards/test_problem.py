@@ -184,3 +184,11 @@ def test_the_four_cube_sits_in_the_seven_board() -> None:
     assert len(set(squares)) == 16
     for x, y in combinations(range(16), 2):
         assert verify.adjacent("knight", 7, squares[x], squares[y]) == ((x ^ y).bit_count() == 1)
+
+
+def test_check_lemmas_from_the_definitions() -> None:
+    """PROOF.md's statements on small cases (METHOD.md section 7), and that the check can fail."""
+    from problems.representation_number_chessboards import check_lemmas
+
+    assert check_lemmas.main([]) == 0
+    assert check_lemmas.main(["--self-test"]) == 0

@@ -1,7 +1,8 @@
 # Lower bounds for cyclic Ramsey numbers of nested matchings versus complete graphs
 
 **Status.** Written on 2026-12-24 and read against the definitions, line by line, by a second session on the
-same model (`claude-opus-5-6`). No person and no different model has reviewed it. What each part rests on:
+same model (`claude-opus-5-6`). Reviewed by account D on another model (`claude-fable-5-2`, 2026-12-24; Review in RESULT.md), no error
+found. No person has reviewed it. Section 5 says what a program tests from the definitions. What each part rests on:
 
 | Part | Rests on |
 | --- | --- |
@@ -193,3 +194,27 @@ $M(w)$ by a second method (common subsequences of the cut word and its reverse).
 The pattern: runs with letters $s \bmod r$ and lengths of period $3r+2$: $15,15,4,2^{r-2},4,5,2^{r-2},4,1^{r-1},2$. **Computed only, not proved:** for even $r$ with $4\le r\le16$ this gives $n=5r(r+8)/2$ and
 $M(w)=5r/2+14$, i.e. $n-kl=5(r-6)/2$ with $k=5r/2+15$, $l=r+1$ (for odd $r\le15$ the pattern gives $n<kl$). No word with $n\ge kl$ was found for $l=5,6$ (smallest $kl/n$ reached: 1.012 for $l=5$, 1.009 for $l=6$); this was a heuristic search and
 says nothing about existence. For $3\le l\le6$ only Corollary 8 applies.
+
+## 5. What a program tests, and what it does not
+
+`check_lemmas.py` (added by the reviewer, account D, on 2026-12-25; run by `test_problem.py`) computes both sides of the statements
+below from the definitions of Section 0 on small cases. It uses no formula of this text and no code of `verify.py`,
+`verify_lowgroup.py` or `search.py`. Such a test can refute a statement; it does not check an argument.
+
+- Section 0: the largest nested system, against a literal enumeration of all sequences (1) on circles with at most 8 points.
+- Section 1: the construction and its length; (2), (3), the order of the $q_i$, "equal $q$, same two runs", counting in a run and the
+  rule for types, on random nested systems; the bounds for single $q$, Lemma 2, Lemma 3 with the change $q'=r+1-q$, and Theorem 1 with
+  equality, for $4\le r\le12$; the arithmetic of Theorem 1 for $5\le l\le300$.
+- Section 2: the blue cliques of a blow-up; Lemma 4 and the three parts of its proof on 300 random colourings with $n\le7$, $t\le4$;
+  the colouring built in Corollary 5 on every extremal colouring for $(l,k)=(3,1),(3,2),(4,1)$; the arithmetic of Corollaries 5, 6
+  and 7 and every $k_0(l)$ of the table; in Corollary 8, $R_2(k)=2k$, the $N$ nested matchings, and the upper bound on the exact
+  values $R_3(1)=3$, $R_3(2)=6$, $R_4(1)=4$.
+- Section 3: the lengths, the map $\varphi$ and the heavy types for $4\le r\le60$; $g_q\le1$ between the groups, the Claim for the low
+  and the high group, and $M(w)\le k-1$, all with equality, for $j=2$, $4\le r\le8$ and $j=3$, $4\le r\le7$; the table of Theorem 9.
+- Section 4: every row of the table against `result.json` with $M(w)$ computed again, and the pattern for even $r\le16$ and odd $r\le15$.
+
+Not reached by a program that works from the definitions: the case analysis inside the proof of Lemma 2 (only its statement is
+tested); Lemmas 2 and 3, Theorem 1 and the Claim of Theorem 9 for larger $r$ (for all $r$ the Claim rests on `verify_lowgroup.py` and
+on the reduction to one run for $r>B$, which was read, not tested); König's theorem, Turán's theorem, the existence of the limit in
+Corollary 8 and Theorem 4.1 of arXiv:2611.08375; Corollaries 5 and 6 as statements about the numbers $R_l(k)$ beyond the four exact
+values above.

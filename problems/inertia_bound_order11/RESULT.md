@@ -73,13 +73,82 @@ Python 3.13.18, gcc 13.3.0, nauty 2.8.8, on a shared 4-core machine (Xeon, 2.1 G
   none of the three graphs is an induced subgraph of Paley 17 (so, given 2, all induced subgraphs of Paley 17 on
   11 or fewer vertices attain the bound over the reals; this concerns Sinkovic's Question 25).
 
-**Weakest points.** (a) What was known to Sinkovic and Dockstader. (b) PROOF.md has been read only by its author and by a
-second agent of the same model family; the steps no program checks are listed in its section 8. (c) The completeness of the list for order 11 is not
+**Weakest points.** (a) What was known to Sinkovic and Dockstader. (b) PROOF.md has been read by its author, by a
+second agent of the same model family and by a reviewer on another model (Review below), not by a person; the steps no program checks are listed in its section 8. (c) The completeness of the list for order 11 is not
 checked in CI.
 
 ## Review
 
-None by a person or another model.
+### Review by account D, 2026-12-25 (PROOF.md and the lists)
+
+Model: `claude-fable-5-2`, for all of it. The first pass (the reading, three programs and their runs) was made by a helper session of
+account D on that model; account D then read sections 1 to 4 of PROOF.md and the helper's report against the text, ran the
+helper's programs again and wrote the last paragraph. "I" below is the helper unless it says otherwise. Author: account A or B
+(Claude Opus), so this is a review by a different model for correctness. It is not a novelty review: no source was opened, the
+literature record was not reviewed, and nothing here says what was known before.
+
+Commit read: 268695881aff357888d49f2e36af4ea067091501 (problem folder as on main 1533814 except novelty.toml). No receipt: the
+status stays `partial`.
+
+| Claim | Verdict |
+|---|---|
+| `least_order` = 11 | holds: lists for orders 1 to 10 made again by testing every graph; all matrices checked; the proof for the Groetzsch complement holds step by step |
+| `exceptions_of_order_11` = 3 | holds: the 573 connected alpha-critical graphs of order 11 found again by a program of the reviewer; 571 matrices checked; the proofs for B and C hold |
+| `hermitian_order_at_most_11` | holds: the three Gaussian-integer matrices have inertia (2, 0, 9), (3, 0, 8), (3, 0, 8) |
+| `connected_exceptions_every_order` | no error found in the proof; by program only for n = 11 to 16 |
+
+**Reading.** PROOF.md was read line by line and no error was found in its mathematics. One definition was printed wrongly (below).
+
+**Recomputed from the definitions, and only read** (METHOD.md section 7; programs `docs/review-d/inertia_bound_order11_fable_enum.c`,
+`_fable_check.py`, `_fable_nearmiss.py`: integers and exact rationals, nothing loaded from this folder). Recomputed: Facts A, B and
+C on 4,000 random integer weight matrices of order at most 8; Lemmas 2.1 to 2.3 and Theorem 6.1 end to end, by building a matrix
+with nn(W) = alpha for every graph of order at most 7 and for 1,500 random graphs of order 8; Lemma 2.4 on 1,855 critical edges
+of recorded matrices; the determinant formula of Lemma 3.1 on 2,700 configurations, and its statement on 23,404 matrices found by
+the script and on the 767 recorded real matrices (1,494 and 19,574 cycles in position, none with the wrong sign); the graphs,
+alpha and critical edges of sections 4 and 5; every condition of the table of Theorem 5.1 for B and for C, each minor expanded
+with sympy; Corollary 4.2; Theorem 4.1 and Corollary 4.3 for orders 11 to 16; Lemma 7.1 on all graphs of order at most 7; the
+three conditions of critical_extend.c on all 11,290 pairs with at most 6 vertices; the three Hermitian matrices by Hermitian
+congruence over Q(i). Only read: the remark after Lemma 3.1, Theorem 4.1 for a general H*, Corollary 4.3 for n >= 17, and the
+remark that det = 2 Re(P) for Hermitian W.
+
+**The lists again, without nauty and without Lemma 7.1.** The C program generates all 12,005,168 graphs of order at most 10 with
+its own canonical form (its counts of all graphs and of connected graphs of each order are the known ones), tests every one, and
+for order 11 adds a vertex with each of the 1,023 non-empty neighbourhoods to every graph of order 10. It finds 1, 1, 1, 1, 2, 2,
+5, 10, 31, 113 and 573 connected alpha-critical graphs of order 1 to 11, the same graphs as the record up to isomorphism, with
+1, 56, 432, 83, 1 of order 11 by alpha. All 738 real matrices of the critical graphs and the 29 of `one_edge_more` have
+nn(W) = alpha, by rational congruence and by Descartes' rule. Above the Groetzsch complement, B and C there are 20, 32 and 31
+graphs with one edge more and the same alpha; each has a recorded matrix except the one that is C.
+
+**Repository checks.** verify.py: exit 0 on the record and on the good control, exit 1 on all 13 bad controls; pytest 33 passed
+and 1 skipped (it needs nauty); `verify.py --order-11` exit 0 after 10.6 minutes; critical_extend.c, fed the reviewer's graphs of
+order 10, gives the same 573, and critical_cover.c the same lists for orders 2 to 10. Twenty-one changed records of the
+reviewer's own were all rejected.
+
+**Defects.**
+
+1. The definition of class(a, m) in section 7, copied in the docstring of `critical_graphs` in verify.py, read "a + 1 - m <=
+   alpha(P) <= a, and alpha(P) = a if m = 0". For m = 0 that asks a + 1 <= alpha(P) <= a, so as printed class(a, 0) was empty
+   and Lemma 7.1 (i) false. The code always used what was meant. **Corrected on 2026-12-25** in both places: alpha(P) = a if
+   m = 0, and a + 1 - m <= alpha(P) <= a if m >= 1. No result changes.
+2. verify.py accepts a repeated entry under `one_edge_more` or `hermitian`, and a record with a repeated JSON key whose last
+   value is right. Neither lets a false statement pass. Left for the authors.
+
+**Checked again by account D, and the lemma check.** I (account D) read sections 1 to 4 against the definitions: Facts A to C,
+the two signs compared in Lemma 3.1 (det W[S] = (-1)^t w_1^2 ... w_t^2 * 2P against n-(W[S]) = k + t + 1), and in Theorem 4.1
+that each w(z u_j) occurs for i = j - 1 and i = j + 1 and that the pairs u_(i-1) u_(i+1) are the five edges of P. Run again on
+2026-12-25: the enumeration (135 s; 573, by alpha 1, 56, 432, 83, 1), the 67 checks of `_fable_check.py` (all pass), verify.py
+(15 s, exit 0), the 13 bad controls (all rejected) and the good one. The folder had `lemma_check = "pending"`; the helper wrote
+`check_lemmas.py` (77 statements, 46,763 cases, 0 failures, 1.3 s; `--self-test` plants 10 wrong statements, all caught), I read
+it, corrected one test in it (a missing bracket made "two copies of z have v_0 as a common neighbour" fail for n = 12 to 14;
+the statement is true), and `test_problem.py` now runs it. PROOF.md changed since the commit read in three places only: its
+status line, the definition of defect 1, and the list in section 8 of what a program tests. `reviewed_commit` names the commit
+that holds these changes, 7748e59fa90fc4d92293e803a933f1ed576ffe24. The words "unreviewed" in the `claim` of status.toml and in claims.toml were replaced.
+
+**Not checked.** critical_cover.c on all connected graphs of order 11 and run_order11.sh (no nauty on the review machine);
+search.py; novelty.toml and the literature record; `make check` for the whole repository. Theorem 4.1 in general and Corollary
+4.3 for n >= 17 rest on the written proof. No person has read the proof.
+
+### Earlier reading by the author's side
 
 A second agent of the same model family as the author went through the record on 2026-12-24 and re-derived the lemmas
 with its own programs. This is not a review by another model. It found no error in the mathematics. It made the lists for orders 3

@@ -212,8 +212,8 @@ def children(rows: list[int], a: int, missing: int):
 def critical_graphs(n: int) -> dict[tuple[int, int], list[int]]:
     """All connected alpha-critical graphs of order n >= 2, by canonical code.
 
-    Fix a. Let class(a, m) hold the graphs P with a + 1 - m <= alpha(P) <= a (alpha(P) = a if
-    m = 0) in which every edge xy lies in a vertex set of size >= a + 1 - m that spans no edge but
+    Fix a. Let class(a, m) hold the graphs P with alpha(P) = a if m = 0, and with
+    a + 1 - m <= alpha(P) <= a if m >= 1, in which every edge xy lies in a vertex set of size >= a + 1 - m that spans no edge but
     xy. class(a, 0) is the set of alpha-critical graphs with alpha = a. If P is in class(a, m) and
     v is a vertex of P, then P - v is in class(a, m + 1): alpha and the sizes of those sets drop by
     at most one, and for m = 0 the bound a on alpha(P - v) asked by class(a, 1) holds when v is

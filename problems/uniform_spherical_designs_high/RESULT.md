@@ -58,7 +58,39 @@ and bound and without the small designs for t <= 5.
 
 ## Review
 
-None by another account or model.
+### Review by account D, 2026-12-25 (the ball arithmetic, a floating-point cross-check, and every certificate run again)
+
+Model: `claude-fable-5-2`, for all of it (no helper). Author: account B (Claude Opus), so this is a review by a different model
+for correctness. It is not a novelty review: no source was opened, no prior-art search was repeated, and nothing here is called new.
+
+Commit reviewed: 268695881aff357888d49f2e36af4ea067091501 (verify.py and the certificates are unchanged since main 1533814). No
+receipt: the status stays `partial`.
+
+**This is a partial review, and `reviewed_commit` is not set.** The proof is that of `problems/uniform_spherical_designs`, and what I
+checked of it (step 4, the chart and the Krawczyk test; step 5; the ball routines) is in the Review section of that folder's
+RESULT.md, with the same limits: steps 1 to 3 were only read, I wrote no second interval proof, and second_check.py could not be run
+here (python-flint is not installed on the review machine). For this folder in particular:
+
+- **verify.py against the other folder's.** The two files differ in the docstring, the record's range and bound, the small designs
+  for t <= 5 (absent here) and the second CLAIM line for a record with 2 N <= (t+1)^2 in every row; the ball routines and the
+  Krawczyk test are the same lines. My test of the ball routines against exact rationals
+  (`docs/review-d/uniform_spherical_designs_fable_balls.py`) was run on this folder's verify.py too: no exact value outside its ball.
+- **Every certificate run again**, on the review machine (Apple M1 Pro, uv Python 3.13): `uv run python
+  problems/uniform_spherical_designs_high/verify.py` exit 0 after 116 s, with the CLAIM line for at most (t+1)^2/2 + 36 points, t from
+  101 to 125; `uv run python problems/uniform_spherical_designs_high/verify.py problems/uniform_spherical_designs_high/result_half.json`
+  exit 0 after 1,486 s, 25 certificates proved, the four tetrahedral ones (t = 101, 104, 106, 110) among them, with the second CLAIM
+  line for at most (t+1)^2/2 points; `uv run pytest -q problems/uniform_spherical_designs_high` 15 passed in 221 s.
+- **The certificates, in floating point** (`docs/review-d/uniform_spherical_designs_fable_moments.py`, numpy, evidence only): for
+  result.json 25 of 25 certificates give the recorded number of points, every moment of degree l <= t is at most 7.15e-16 in absolute
+  value, the least value at l = t + 1 is 6.77e-04, and the least distance between two points of one design is 3.227e-02; for
+  result_half.json 25 of 25 and at most 7.26e-16.
+
+**Not checked.** Steps 1 to 3 and 6 against the code; second_check.py and its log; the search programs; every source and every
+prior-art search. The folder stays on the list of folders that wait for review.
+
+### Earlier state
+
+Before 2026-12-25: none by another account or model.
 
 ## Could this be a paper?
 

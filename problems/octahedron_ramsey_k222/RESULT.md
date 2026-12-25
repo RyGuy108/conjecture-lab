@@ -13,8 +13,8 @@ adds:
    K_{2,2,2}-free circulants on Z_29 (the other is its complement), and may be the
    colouring behind Harborth and Krause's bound. That is a guess: their paper was not opened,
    and a distance colouring need not be circulant.
-2. **LRAT-checked screens of K_30** (no earlier record found, see STATEMENT.md; no review
-   verdict yet):
+2. **LRAT-checked screens of K_30** (no earlier record found, see STATEMENT.md; reviewed for
+   correctness on 2026-12-24, see Review):
    no K_{2,2,2}-free colouring of K_30 is invariant under a permutation with k cycles of
    prime length p and 30 - kp fixed points, for
    (p, k) = (29,1), (23,1), (19,1), (17,1), (13,1), (13,2), (11,1), (11,2), (7,1), (7,2), (7,3),
@@ -61,7 +61,8 @@ All runs on one core (`nice -n 10`), CaDiCaL 1.7.3 (`/usr/bin/cadical`), drat-tr
   `controls/verify_unsat/`: good = unsat.json; bad = wrong CNF hash, wrong clause count,
   missing instance, lrat_check not "accepted", truncated proof, a proof with a broken final
   step, a valid proof of another instance, an in-repo proof marked external, a wrong hash for
-  an external instance, the proved CNF of one cycle type recorded for another.
+  an external instance, the proved CNF of one cycle type recorded for another, a new external
+  instance that is not marked unsatisfiable, and a new external instance with a wrong hash (12 files).
 - Clause counts agree between the Python builder and the independent C generator `c/gen.c`
   for every instance (e.g. 35284 for 29x1, 871872 for 13x1, 4491810 for 7x1).
 - Solver and checker runs (CNFs written by `verify_unsat.py --write DIR`; commands
@@ -114,9 +115,85 @@ All runs on one core (`nice -n 10`), CaDiCaL 1.7.3 (`/usr/bin/cadical`), drat-tr
 
 ## Review
 
-No verdict yet. Account D (claude-opus-5-6, with a claude-fable-5-2 helper) checked the encoding, the
-derivations and the proofs on 2026-12-23, as recorded above. The verdict waits for a signature by a
-different model than the one that wrote the problem.
+### Review by account D, 2026-12-24
+
+Model: `claude-fable-5-2` for all of it: a helper on that model did the first pass with its own programs, and the session that
+signs this (the same model) read its report, read the encoder, and re-ran the checks marked "again" below. The check of 2026-12-23
+by account D on `claude-opus-5-6` is not counted here and was not used as evidence. Authors: accounts A and B (Claude Opus), so
+this is a review by a different model for correctness. It is not a novelty review, no prior-art search was repeated, and nothing
+here is called new.
+
+Commit reviewed: 15338140f6c4ad66b87aa6d20d6d37139d30932d (main). No receipt: the status stays `partial`.
+
+| Part of the claim | Verdict |
+|---|---|
+| (1) R(K_{2,2,2}, K_{2,2,2}) >= 30 from the Paley colouring of K_29, a reproduction | holds |
+| (2) no K_{2,2,2}-free colouring of K_30 is invariant under a permutation of type p^k 1^(30-kp), for the 16 listed (p, k) | holds |
+| (2) so the order of the automorphism group of such a colouring has no prime factor >= 7 | holds |
+| (2) the Paley colouring of K_29 has no one-vertex extension | holds |
+| (2) "verify_unsat.py rebuilds the 17 CNFs and matches their SHA-256" | holds |
+| (2) "cake_lpr checks a stored proof of each" | not checked here (no cake_lpr on the review machine); see below for what was checked instead |
+| (3) circulants: none for n = 26, 27, 28, 30, 31 and exactly two for n = 29, as evidence | holds, by a second exact program |
+| the cell stays open, 30 <= R <= 31; the citations | not checked: no source was opened |
+
+**Own programs.** `docs/review-d/octahedron_ramsey_k222_fable_check.py` (checker and CNF encoder, written from STATEMENT.md before the
+authors' scripts were read) and `docs/review-d/octahedron_ramsey_k222_fable_lrat.c` (an LRAT checker that accepts only steps proved by
+unit propagation along their hints). Standard library and C, integers only, nothing loaded from `problems/`.
+
+- *Paley(29)* (`paley`, again): no monochromatic copy in either colour, by two methods (a 4-cycle inside a common neighbourhood; all
+  475,020 six-sets with their 15 matchings). result.json is that matrix.
+- *Encoder* (`cnf P K`): one variable for each orbit of pairs, and for every one of the 8,906,625 copies of K_{2,2,2} in K_30 (593,775
+  six-sets, 15 matchings each, no shortcut) the clauses "not all red" and "not all blue". Tested against brute force on 8 small cases
+  (`selftest`, again: 0 mismatches). Its clause sets are identical to those of verify_unsat.py for all 16 cycle types and for the
+  extension (`same`, `sameext`; again for 7^4 1^2, 5^2 1^20, 13^2 1^4, 29^1 1^1 and the extension). So the authors' shortcut (copies
+  through the first vertex of each cycle and copies inside the fixed points) loses nothing, and no recorded CNF holds a
+  symmetry-breaking clause.
+- *Refutations from this encoder.* CaDiCaL 3.1.1 refuted the extension and 15 of the 16 cycle-type CNFs, each with an LRAT proof
+  accepted by the checker above. For 7^4 1^2 one run gave no answer in 30 minutes. Its clause set is closed under negating every
+  literal (`swapclosed`, again), so it is unsatisfiable once F + (x1) + (x2) and F + (x1) + (-x2) are; both were refuted with accepted
+  proofs (again: 863,399 and 1,613,371 proof steps, both accepted).
+- *Without a solver.* A complete backtracking search in plain Python refutes the extension and the 8 types with p >= 11 (39 to 1,735
+  nodes). It was stopped without an answer on 7^2 and 7^3 and not tried on the other types.
+- *Stored proofs.* The 9 proofs in `proofs/`, and the 12 asset pairs staged on the review machine (those 9 and 7x1, 7x2, 7x3), have
+  the recorded hashes and are accepted by the checker above. The stored proofs of 7x4 and 5x2 to 5x5 were not on the machine and
+  were not checked; the refutations from the reviewer's own encoder stand in for them here. The LRAT checker rejects 10 hand-made
+  bad proofs and 811 mutants of a good one.
+- *Group theory.* An element of prime order p on 30 points has type p^k 1^(30-kp) with 1 <= k <= 30/p: for p >= 7 that is 12 types,
+  all in the list. Two permutations of one type are conjugate and renaming the vertices keeps a colouring K_{2,2,2}-free, so one
+  permutation per type is enough; Cauchy's theorem does the rest. Orders 2^a 3^b 5^c are not excluded, and an element of order 5
+  would have type 5^1 1^25 or 5^6, as the record says. `docs/review-d/octahedron_ramsey_k222_derivations.md`, (ii) and (iii), was read
+  and is correct.
+- *Circulants* (`circ N`): every set of red distances, both colours: 0 for n = 26, 27, 28, 30, 31 and the Paley set and its
+  complement for n = 29.
+
+**Re-run.** `verify.py`: exit 0; controls 3 good accepted, 10 bad rejected. `verify_unsat.py`: exit 0 (228 s on a loaded machine);
+controls: the good one accepted, 12 bad rejected. `uv run pytest -q problems/octahedron_ramsey_k222`: 24 passed.
+Not run: `conjecture-lab check-proofs` (needs cake_lpr and the release assets).
+
+**Near misses of the reviewer's own** (not added to controls). verify.py: 26 false or malformed records rejected (single-pair flips
+of Paley, K_30 extensions of Paley, float and boolean sizes, a one-sided flip, K_6 with one red edge, which holds a blue copy that
+is not induced) and 3 true ones accepted. verify_unsat.py: 22 rejected, among them the extension CNF with one clause dropped, its
+hash recomputed, and a genuine proof of that weaker CNF.
+
+**Defects** (none changes a verdict; 3, 4 and 6 were corrected by the reviewer on 2026-12-25, when the freeze on claim texts
+ended; 1, 2 and 5 are left for the authors):
+
+1. verify_unsat.py never reads `cnf_vars` or `meaning`. A record with `"cnf_vars": 16` for cyclic29x1 (again: exit 0), with
+   `"cnf_vars": 15.0`, or with a `meaning` that names another cycle type (3^10, which nobody refuted) is accepted. The printed
+   CLAIM lines are right all the same: the variable count is in the CNF header, which the hash pins, and the hash is tied to the
+   cycle type by the instance name. Proposed: require an integer `cnf_vars` equal to the header's, with two bad controls, and
+   either build `meaning` in the script or say in its docstring that it is not read.
+2. The `meaning` strings in unsat.json leave out "without a monochromatic K_{2,2,2}", so read alone they are false.
+3. "Controls in `controls/verify_unsat/`" above names 10 kinds of bad control; there are 12 files
+   (`new_external_not_unsat.json` and `new_external_wrong_cnf_sha.json` are not named).
+4. STATEMENT.md, Plan: "an LRAT proof accepted by drat-trim" should read "accepted by cake_lpr (proofs/manifest.json)".
+5. "All 17 proved again by account D" above describes runs of the Opus session whose output is not the stored proof for 12 of the
+   17 (see the `solver` field of each manifest entry); it could not be checked.
+6. Wording that this review makes stale and that was left as it is, because claim texts are not the reviewer's to change (Ryan,
+   2026-12-24): "without a review verdict" in the `claim` of status.toml, and "no review verdict yet" twice in claims.toml.
+
+**Not checked.** cake_lpr on any proof; the five stored proofs named above; the eight original external proofs of account B (the
+files exist nowhere reachable); `c/oct.c`, `c/gen.c`, search.py and the annealing numbers; every source and every prior-art search.
 
 ## Dead ends
 

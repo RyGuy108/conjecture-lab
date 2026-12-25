@@ -1,7 +1,7 @@
 # The (1+N)-vortex problem with identical weak vortices: written proof
 
-Status: written 2026-12-24 for this folder. Read once in this form by a second agent of the same model (no wrong step found); no person
-and no other model has read it. `verify.py` checks a finite range of N by a partly different route (section 10); the statements for
+Status: written 2026-12-24 for this folder. Read once in this form by a second agent of the same model (no wrong step found), and reviewed by
+account D on another model (`claude-fable-5-2`, 2026-12-25; RESULT.md, Review), no error found; no person has read it. `verify.py` checks a finite range of N by a partly different route (section 10); the statements for
 every N rest on this text.
 
 Results used from outside, all standard: Perron's theorem for irreducible nonnegative matrices; the oscillation theorem for

@@ -57,7 +57,7 @@ There is no Lean challenge.
   - Tsai (J. Nonlinear Sci. 2017; article page only) gives 8, 10, 12 or 14 relative equilibria for the (1+3)-vortex problem; 14 fits the identical case.
   - X. Wang proves trace(Hess V) > 0 for N >= 4, so V has no local maximum and no nondegenerate critical point continues to a linearly stable equilibrium for eps < 0. That consequence is his, not claimed here. No count and no index of the third family there; its README says "No claim of complete resolution of the original dynamics question."
   - 1512.09021 finds the saddles of the Gross-Witten-Wadia action (Statement 4 up to a constant) numerically at finite N, up to N = 400, with m negative modes for the saddle m. 1610.09948 characterises them for large N.
-- **Verdict:** no proof of the count for N >= 4 was found, but the search is incomplete (list above). This folder adds a written proof for every N >= 3 (unreviewed) and an exact check for N from 3 to 100. No claim of priority is made.
+- **Verdict:** no proof of the count for N >= 4 was found, but the search is incomplete (list above). This folder adds a written proof for every N >= 3 (reviewed by another model on 2026-12-25, not by a person) and an exact check for N from 3 to 100. No claim of priority is made.
 
 ## Target screen
 

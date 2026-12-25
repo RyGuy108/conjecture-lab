@@ -1,6 +1,6 @@
 # The saturation number of the house graph: proof
 
-Status of this text: written by the account that did the work, read line by line by one other agent of the same model family, no error found; not read by a person or another model. Section 8
+Status of this text: written by the account that did the work, read line by line by one other agent of the same model family and then by account D on another model (`claude-fable-5-2`, 2026-12-25; Review in RESULT.md), no error found; not read by a person. Section 8
 says which steps a program has tested and which it has not.
 
 ## 1. Statements

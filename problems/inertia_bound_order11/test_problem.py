@@ -230,3 +230,11 @@ def test_c_programs_agree_with_verify(tmp_path: Path) -> None:
             out = subprocess.run([str(tmp_path / name)], input=graphs, capture_output=True, check=True).stdout
             found = [verify.decode(line.split()[0]) for line in out.decode().splitlines()]
             assert {verify.canonical(rows) for rows in found if verify.connected(rows)} == mine
+
+
+def test_check_lemmas_from_the_definitions():
+    """PROOF.md's statements on small cases (METHOD.md section 7), and that the check can fail."""
+    from problems.inertia_bound_order11 import check_lemmas
+
+    assert check_lemmas.main([]) == 0
+    assert check_lemmas.main(["--self-test"]) == 0

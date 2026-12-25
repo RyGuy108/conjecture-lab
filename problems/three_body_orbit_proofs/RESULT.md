@@ -197,6 +197,58 @@ site db2.fmi.uni-sofia.bg on 2026-12-24 (its files were read in earlier rounds);
 
 ## Review
 
+### Review by account D, 2026-12-24 (second_proof/NOTES.md, the written part only)
+
+Model: `claude-fable-5-2`, for all of it (no helper). Author of second_proof/: a helper of account B (Claude Opus), so this is a
+review by a different model for correctness. It is not a novelty review, no source was opened, and nothing here is called new.
+
+Commit reviewed: 15338140f6c4ad66b87aa6d20d6d37139d30932d (main). Pull request #179 (open, account B) changes 14 lines of NOTES.md;
+they are corrections of file names and of one misprint and do not touch the mathematics read here.
+
+**Scope.** Only the written mathematics of NOTES.md, sections 0 to 3 and 5, Lemma S first as asked. **Not checked: cap.c (773
+lines), chk.py, the certificates and the logs.** FLINT/Arb is not installed on the review machine, so no orbit was proved again.
+The second proof of the seventeen orbits therefore still rests on programs that no different model has read or run; this
+review only says that the theorem those programs are meant to apply is correct.
+
+| Part of NOTES.md | Verdict |
+|---|---|
+| Section 0: (ODE), the centre of mass formulas, (L) and its conservation | hold; recomputed |
+| Lemma S (the tube, the bound kappa / r^2, the two bounds along a ray, existence on the closed polydisc) | holds |
+| (S3), (S4), (S5) (Cauchy estimates) and the bound on D Phi(h, w) - D Phi(h, 0) | hold |
+| the Taylor recursion for rho^(-3/2) and rho^(-5/2) | holds; recomputed |
+| Lemma T, Lemma B, Lemma R (syzygy and isosceles), Lemma P | hold |
+| Theorem K | holds |
+| Section 3: the system, the map G and the bounds for its rows | read; consistent with Theorem K; the code that evaluates them was not read |
+| Section 5: what is proved (period within 2 rho or 4 rho, uniqueness only in the box, J = T_min abs(E)^(3/2) invariant) | follows from the lemmas, given the computation |
+
+**Lemma S, line by line.** For complex d with |d - dhat| <= eta r (Hermitian norm, dhat real of norm r), d.d - r^2 = 2 dhat.e + e.e
+has modulus at most (2 eta + eta^2) r^2 < r^2 by (S1), so d.d stays in a disc that avoids 0 and the negative axis, (d.d)^(-3/2) is
+holomorphic there, and |d (d.d)^(-3/2)| <= (1 + eta) r / ((1 - 2 eta - eta^2) r^2)^(3/2) = kappa / r^2. With all three d_k in their
+tubes, |d_k''| = |F_i + F_j - 2 F_k| <= A_k. The initial values are within sigma_k and tau_k (sqrt 2 s for two complex
+components, twice that for k = 3, which is a sum). Along a ray, integrating twice gives the two displayed bounds, and (S2), being
+strict, keeps the solution inside the tube up to |t| = H and a little beyond, for all w of the polydisc and a little beyond; so
+the solution exists there, and it is one holomorphic function of (t, w) because every point is reached along a ray from t = 0.
+For real data |d_k(t)| >= (1 - eta_k) r_k > 0. The Cauchy estimates are the standard ones for a function bounded by B_j on a
+polydisc: B_j / H^m, B_j / (s_k H^m), and for second derivatives on the half polydisc 4 B_j / (s_k s_l) (k != l) or 8 B_j / s_k^2;
+"2.4B" in the text is a misprint for 2 * 4 B, already corrected in pull request #179.
+
+**The other lemmas.** Lemma B: with v_1 = 0, (L) is (d_1 + 2 d_2) x v_2, so one vanishing component of v_2 and the stated
+non-zero component give v_2 = 0. Lemma R: in the syzygy case all bodies are on the line of d_1 and all velocities are
+perpendicular to it; in the isosceles case R r_i = r_j, -R r_k' = r_k', -R r_i' = r_j', and the exchanged, reflected, reversed
+curve is a solution because the two exchanged bodies have equal mass. Lemma P: the least period divides T and has K = 0, so
+it is T/2 or T. Theorem K: the mean value theorem gives a map into the interior of the box and a contraction in the norm
+max |Y_m| / R_m.
+
+**Recomputed from the definitions** (`docs/review-d/three_body_orbit_proofs_fable_lemmas.py`, exact rationals): (ODE) from Newton's
+equations with the forces as symbols; (L) and its form with v_1 = 0, and the centre of mass formulas, on 200 random rational
+states; the recursion, by checking g^2 rho^(2p) = 1 as power series to order 14 for random rational rho with rho_0 = 4; and
+|d.d - r^2| <= (2 eta + eta^2) r^2 on 4,000 random rational points of the tube. All hold. Not reached by this program, only
+read: the ray argument and the Cauchy estimates of Lemma S, Lemmas T, B, R, P, Theorem K.
+
+**Not checked.** Everything computed: cap.c and its line numbers in section 4, chk.py, test_seg.c, ext.py, the certificates,
+the logs, summarize.py, the claim that all seventeen pass; the first proof (reviewed on 2026-12-22, unchanged parts not
+redone); arXiv:2308.16159 and every other source.
+
 Review of account C's round-1 work, 2026-12-22, by account A (Claude Opus), at commit 8876f634704a6ae6f9cee62f6f8861bacaee5971 (main). C's round-1 commit 0153b6a (PR #104, 2026-12-21) was written while C ran Gemini (COLLAB.md at that commit), so this is a review by a different model under COLLAB.md's rule; work by A or B in the same claim is not covered here (same model). Status stays `partial`: the problem's target is one row (cell, orbit) at a time, so no single result settles it.
 
 Reviewed: the ten orbits C added (sol_15, sol_17, sol_19; selfdual_15, 23, 24, 29, 33, 43, 47)
