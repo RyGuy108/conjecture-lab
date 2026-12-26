@@ -1,0 +1,53 @@
+\section{Many lines: \texorpdfstring{$N\ge80$}{N >= 80}}\label{sec:large}
+
+\begin{proposition}\label{prop:large}
+Let $N\ge80$ and $0<Q<Q^*$. Then $\sum_{k\in B}D_kT_k\le0.65\,Q$.
+\end{proposition}
+
+\begin{proof}
+Here $m\ge40$, and $N$ is $2m$ or $2m+1$. The first element of $B$ is $m+1$. The next index $m+2$ is not in $B$, since it is not a multiple of $N$. With $x=k+m-1$ and $r=2m-1$ in~\eqref{eq:sum1} we get
+\begin{equation}\label{eq:sumB}
+\sum_{k\in B}D_k\le D_{m+1}+\sum_{k\ge m+3}D_k=\frac1{2m}+\frac6{(2m+1)\,2m\,(2m-2)} .
+\end{equation}
+Therefore
+\[
+Q^*\le(2m+1)^2\Bigl(\frac1{2m}+\frac6{(2m+1)\,2m\,(2m-2)}\Bigr)=2m+2+\frac1{2m}+\frac{6(2m+1)}{2m(2m-2)}\le2m+3 .
+\]
+Let $q=\sqrt Q\le\sqrt{2m+3}$. By~\eqref{eq:sj}, $s_{m-i}=q\binom{2m}i^{-1/2}$ for $0\le i<m$.
+
+\emph{The number $\sigma$.} By~\eqref{eq:E} the numbers $E_0,\dots,E_m$ are the first coefficients of the power series $\exp\bigl(\sum_{k=1}^ms_kx^k/k\bigr)$, and all its coefficients are non-negative. Hence $E_1+\dots+E_m\le e^{\sigma'}-1$ with
+$\sigma'=\sum_{k=1}^ms_k/k$. Writing $k=m-i$ gives
+\[
+\sigma'=\frac{\kappa q}m,\qquad\kappa=1+\sum_{i=1}^{m-1}\frac m{m-i}\binom{2m}i^{-1/2}.
+\]
+For $i=1,2,3$ the terms decrease in $m$, and for $m=40$ they are less than $0.115$, $0.019$ and $0.004$. For $4\le i\le m-1$ we have $\binom{2m}i\ge\binom{2m}4$, and $\sum_{i=4}^{m-1}\frac m{m-i}\le m(1+\ln m)$. So these terms together are at most
+\[
+m(1+\ln m)\binom{2m}4^{-1/2}=\sqrt6\;\frac{1+\ln m}m\,\Bigl(\frac{m^3}{(2m-1)(m-1)(2m-3)}\Bigr)^{1/2},
+\]
+which decreases in $m$ and is less than $0.150$ for $m=40$. % check_numbers.py: Section 5
+Hence $\kappa<1.3$ and
+\[
+\sigma'\le\frac{1.3\sqrt{2m+3}}m\le0.297,\qquad e^{\sigma'}-1\le1.165\,\sigma' .
+\]
+The numbers $E_j$ with $m<j<N$ repeat numbers $E_j$ with $1\le j\le m$, each at most once. So $\sigma\le2(e^{\sigma'}-1)\le2\cdot1.165\cdot1.3\,q/m\le3.03\,q/m$, and
+\[
+N\sigma\le(2m+1)\,\frac{3.03\,q}m\le6.16\,q .
+\]
+
+\emph{The numbers $T_k$.} Since $w_j\ge1$, we have $\abs{S_r}\le q$ for $1\le r\le m$. For $k=nN+r\in B$ with $n\ge1$ and $\abs r\le m$, Lemma~\ref{lem:newton}\ref{newton-d} gives
+\[
+T_k\le Q\,(1+6.16\,n)^2 .
+\]
+Every $k>m$ has this form. If $n=1$, then $k=m+1$ or $k\ge m+3$. By~\eqref{eq:sumB} these $k$ contribute at most
+\[
+7.16^2\Bigl(\frac1{2m}+\frac6{(2m+1)\,2m\,(2m-2)}\Bigr)Q\le0.643\,Q
+\]
+to the sum. If $n\ge2$, then $k\ge2N-m\ge3m$ and $1+6.16\,n\le6.66\,n$. With $x=k+m-1\ge4m-1$ we have $n\le(k+m)/N\le(x+1)/(2m)$, and $(x+1)^2\le2x(x-1)$ since $x\ge5$. By~\eqref{eq:sum2} with $r=2m-1$ and $a=4m-1$ these $k$ contribute at most
+\[
+\frac{6.66^2}{4m^2}\cdot2\sum_{x\ge4m-1}x(x-1)\binom x{2m-1}^{-1}Q
+=\frac{6.66^2}{4m^2}\cdot\frac{2(2m-1)(2m-2)(2m-3)}{2m-4}\binom{4m-4}{2m-4}^{-1}Q .
+\]
+Here $\binom{4m-4}{2m-4}\ge2^{2m-4}$, and the other factors together are less than $100$. So this part is less than $0.001\,Q$.
+\end{proof}
+
+With Corollary~\ref{cor:reduction} this proves Theorem~\ref{thm:main} for $N\ge80$.

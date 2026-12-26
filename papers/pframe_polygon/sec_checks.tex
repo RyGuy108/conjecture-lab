@@ -1,0 +1,34 @@
+\section{What was checked, and where we searched}\label{sec:checks}
+
+\subsection{Which parts depend on a program}
+The proof for $N\ge80$ and the whole of Sections~\ref{sec:series}, \ref{sec:newton}, \ref{sec:large} and~\ref{sec:lower} are by hand, except that Section~\ref{sec:lower} uses $R(q_0)\le q_0$ for $N\le81$ and~\eqref{eq:curv} for $N=5$. The program \path{verify.py} proves the following inequalities, and nothing else in the paper depends on it:
+\begin{itemize}
+\item the items~\ref{chk-a}--\ref{chk-c} of Section~\ref{sec:finite}, for $6\le N\le81$;
+\item $Q^*<7.4$ for $N=5$;
+\item the inequalities~\eqref{eq:curv} for the first ten intervals of Table~\ref{tab:five};
+\item the $40$ inequalities described in the proof of Lemma~\ref{lem:near2} for each of the last four intervals;
+\item the number $L$ in~\eqref{eq:L} and the positivity of the lower bound for~\eqref{eq:box} on all sets of the covering, for all $14$ intervals.
+\end{itemize}
+It is one file of about $600$ lines of Python, uses only the standard library, and takes about ten seconds. The input file \path{result.json} contains only parameters: the cut points, and the intervals of $t$ with $\rho$, $K$ and the method. A wrong parameter can make the program fail, but it cannot make it accept
+a false inequality. The repository runs the program automatically on every change, together with one correct input and $15$ damaged ones, which it must reject.
+
+\subsection{Further tests}
+These tests can refute a statement, but they do not check an argument.
+\begin{itemize}
+\item The script \path{check_lemmas.py} tests the statements of the lemmas on random configurations. It computes the energies directly from~\eqref{eq:energy} and the coefficients by numerical integration.
+\item The script \path{search.py} minimizes the energy numerically without using the proof, for $5\le N\le9$ and eight exponents each. For $2m-2<p<2m$ it found nothing below the energy of $\lines_N$, and at $p=2m-2.2$ it always did.
+\item The numbers and tables of this paper are recomputed by the script \path{check_numbers.py}. It also tests~\eqref{eq:ratio} and Proposition~\ref{prop:lower} for $5\le N\le9$ numerically.
+\end{itemize}
+
+\subsection{Who has read the proof}
+The original version of the proof is the file \path{PROOF.md} in the repository. A second AI model, which had not taken part in the work, read it and the program in full. It found no error in the argument and no gap; it pointed out a wrong sign in one sentence, which is right in the program and in this paper. It also wrote a program of its own. For $6\le N\le81$ that program confirms the cut points with
+bounds computed independently in exact arithmetic. For $N=5$ it covers the region of Lemma~\ref{lem:away} again, but in floating-point arithmetic, which is evidence and not a proof. It did not write the check for Lemma~\ref{lem:near2} again.
+
+This paper follows the same proof. The following passages are different and have not been read by the second model: the proof of~\eqref{eq:ratio}, which is now self-contained, the strict monotonicity in Lemma~\ref{lem:scaling}, the estimate for $n\ge2$ at the end of the proof of Proposition~\ref{prop:large}, and the arrangement of Section~\ref{sec:lower}. The author has reviewed the paper. The proof is not formalised in a proof assistant.
+
+\subsection{Where we searched}\label{sec:literature}
+We looked for earlier or simultaneous work on 26 December 2026. We searched arXiv (the pages of~\cite{Riley2026} and~\cite{BenAvEtAl2024}, which are both still at their first version, and the recent lists in classical analysis and metric geometry), alphaXiv, OpenAlex (all works since 2022 on $p$-frame potentials or energies, and the works that cite~\cite{BenAvEtAl2024}
+or, since 2024,~\cite{Hong1982}), DataCite, which includes Zenodo and figshare, the general web, and GitHub, where we also searched the full text of a large repository of results found by AI agents that the code search leaves out. We found the question stated as open in~\cite{Riley2026} and, for $N=5$, as a conjecture in~\cite{BenAvEtAl2024}, and no proof. The other
+recent papers on the subject that we found concern $p<2$, probability measures, or higher dimensions.
+
+Our tools cannot read Google Scholar, MathSciNet and zbMATH. A browser agent run by the author reported on the same day that it had found no proof there (in Google Scholar among the first ten results); we have not repeated these searches. We searched Zenodo only through DataCite. We could not open~\cite{Hong1982} and~\cite{BenedettoFickus2003} and cite them after~\cite{Riley2026} and~\cite{ChenEtAl2020}. The other sources we read in their arXiv versions.
