@@ -13,11 +13,11 @@ iota is the isolation number, gamma the domination number and rho the packing nu
 - **B.** gamma(G) <= 2 rho(G) - 1 for every MOP G other than the 6-vertex sun, with equality for every value of rho. So the sun is the only MOP with gamma = 2 rho, which the
   same source calls a conjecture of Gómez and Gutiérrez (neither their arXiv version nor Conjecture 3 of their journal version says that; RATIO.md). Proved before, too.
 - **C.** iota(G) <= 2 rho(G) - 1 for every connected outerplanar graph G other than C5, with equality for every value of rho.
-- **R** (added 2026-12-26, RATIO.md; not reviewed). The smallest MOPs other than the sun with gamma > (3/2) rho have 17 vertices, and there are exactly 15 of them, all with gamma = 5 and rho = 3 (computation, two programs). For every k >= 2 a
+- **R** (added 2026-12-26, RATIO.md; sections 1 and 2 reviewed for correctness by account D on another model, 2026-12-26, Review below; not read by a person). The smallest MOPs other than the sun with gamma > (3/2) rho have 17 vertices, and there are exactly 15 of them, all with gamma = 5 and rho = 3 (computation, two programs). For every k >= 2 a
   MOP on 7k - 4 vertices has gamma >= 2k - 1 and rho <= k (half a page, by hand).
 
 **R refutes a published conjecture.** Conjecture 3 of Gómez and Gutiérrez, Discrete Math. 348 (2025) 114393, p. 8: "For any maximal outerplanar graph G distinct from the sun graph, gamma(G) <= (3/2) rho(G)." It was tested there through 14 vertices, and it fails first at 17. The text was
-copied from the published PDF by Ryan's browser agent on 2026-12-26. arXiv:2606.18172, p. 15, describes the conjecture as the weaker Theorem B, which is true. No earlier statement that it is false was found, but one of the 15 graphs was public before (Earlier work, below). R is not reviewed yet.
+copied from the published PDF by Ryan's browser agent on 2026-12-26. arXiv:2606.18172, p. 15, describes the conjecture as the weaker Theorem B, which is true. No earlier statement that it is false was found, but one of the 15 graphs was public before (Earlier work, below). Sections 1 and 2 of RATIO.md were reviewed for correctness by account D on 2026-12-26 (Review below); the search for earlier work was not.
 
 **Earlier work.** Two public sources of 30 Nov 2026, found on 2026-12-26, were first with most of this (STATEMENT.md): the repository github.com/FlareZ123/sniper, with written proofs of Theorem A for all chordal graphs without K4, of Theorem B, and
 of an infinite family like that of R, one 17-vertex counterexample to Conjecture 3 included, though it does not mention that conjecture; and a Zenodo preprint by Zixuan He (doi:10.5281/zenodo.24665873, removed on 18 Dec 2026, abstract only), with Theorem A for MOPs and
@@ -71,6 +71,96 @@ inherited), and the lower and upper bounds for the families beyond k = 4.
 - The 345-vertex MOP: gamma = 101, iota = 35, rho = 65 also by integer programming (HiGHS through scipy 1.18.1, floating point, solved to optimality).
 
 ## Review
+
+### Review by account D, 2026-12-26 (R: RATIO.md, verify_ratio.py, ratio.json)
+
+Model: `claude-fable-5-2`, no helper. Author of R: account A on Claude Opus, so this is a review by a different model for correctness. It is not a
+novelty review: section 3 of RATIO.md and the literature record were not checked, no source was opened for it, and nothing here is called new.
+
+Commit read: ad055121944121ad36cf1b546b3e05991b261d21; the folder was last changed in 570c4a36ba5a3a06c1e988063a3ceb764c8e3fba (git tree
+3a11aaf8798b6b2a8879fcef1d0ac46f5167e1d7; RATIO.md SHA-256 0f648688..., verify_ratio.py e77abf88..., ratio.json d16d4fc0...). PROOF.md
+(SHA-256 d7380356...), verify.py, check_lemmas.py and result.json are the files of the review of 2026-12-25 below, byte for byte, so that review
+stands for A, B and C. `reviewed_commit`: REVIEWED_COMMIT, which adds this section, the sentences about review of R in
+the Outcome above, in claims.toml and in status.toml, and the reviewer's two programs. No receipt: the status stays `partial`.
+
+**Verdict: sections 1 and 2 of RATIO.md hold. No error and no gap found.**
+
+| Statement of RATIO.md | By hand | By the reviewer's program |
+|---|---|---|
+| Section 1: the graph is a MOP on 7k − 4 vertices | holds: each vertex is added on an edge that is an outer edge at that moment; 4 + 7(k − 2) + 6 | k = 2, ..., 7 |
+| Section 1: gamma ≥ 2k − 1 | holds: N[u] ∩ N[v] = {s} and s is not in N[q]; the unions differ in c' and in the block; N[z] = {z, y, b} meets none | the sets as stated, k = 2, ..., 7 |
+| Section 1: rho ≤ k | holds: b, y, z and every c lie in N[b]; in a sun any two vertices are adjacent or have a common neighbour | the sets as stated, k = 2, ..., 7 |
+| gamma = 2k − 1 and rho = k (with Theorem B) | holds | from the definitions, k = 2, ..., 7 |
+| No bound gamma ≤ c rho + d with c < 2 | holds: gamma − c rho = (2 − c)k − 1 | |
+| No MOP on at most 16 vertices but the sun has gamma > (3/2) rho | (computation) | every triangulation of the polygons with 3 to 16 corners, 39,065,521 in all: only the 2 of the hexagon that give the sun |
+| Exactly 15 MOPs on 17 vertices have it, each with gamma = 5, rho = 3 | (computation) | 510 of the 9,694,845 triangulations of the 17-gon, all with rho = 3 and gamma = 5, in 15 classes of 34 under rotation and reflection |
+| ratio.json lists these 15 | (computation) | its 15 graphs are pairwise not isomorphic and are exactly my 15 classes |
+| With 18 vertices, 84 MOPs | (computation) | 2,874 of the 35,357,670 triangulations of the 18-gon, in 84 classes, all with rho = 3 and gamma = 5 |
+| Equality gamma = (3/2) rho up to 16 vertices: from 10 vertices on, with rho = 2, gamma = 3 | (computation) | holds |
+| Least order for rho = k, gamma = 2k − 1: 10 and 17 for k = 2, 3 | (computation) | holds |
+| The same for k = 4: 24 | | not checked |
+
+**The reviewer's programs** (`docs/review-d/isolation_packing_ratio_fable_check.py` and `isolation_packing_ratio_fable_census.c`; nothing imported
+from `problems/`, only ratio.json is read). The method differs from both programs of the folder: the C program runs through every triangulation of
+the polygon with labelled corners, one by one, and finds gamma and rho of each from the definitions by branching. There are no tables and no gluing
+as in verify_ratio.py, and no generation up to isomorphism as in ratio_census.cpp.
+
+```sh
+uv run python docs/review-d/isolation_packing_ratio_fable_check.py              # exit 0, 26 seconds
+uv run python docs/review-d/isolation_packing_ratio_fable_check.py --more       # exit 0, 99 seconds: also 18 corners
+uv run python docs/review-d/isolation_packing_ratio_fable_check.py --self-test  # 10 cases
+```
+
+- A. For 3 to 11 corners (6,917 triangulations) gamma and rho by running over all vertex subsets: the same numbers as the C program.
+- B. 3 to 17 corners, 48,760,366 triangulations; the number for each polygon is the Catalan number. Each of the 15 classes was computed again by
+  subsets, and each graph has exactly one Hamilton cycle, so "isomorphic" and "equal after a rotation or reflection" are the same for them.
+- C. ratio.json against part B.
+- D. The family of section 1 for k = 2, ..., 7, built from the text: a MOP on 7k − 4 vertices, N[u], N[v], N[q], N[z] and N[b] as stated,
+  gamma = 2k − 1 and rho = k. For k = 3 it is the 4th graph of ratio.json, as RATIO.md says.
+- E. The least orders and the cases of equality in the table.
+- Self-test: 10 wrong statements, each noticed.
+
+**The folder's two programs against mine.** The numbers of labelled triangulations for every pair (rho, gamma) agree for every order from 3 to 18:
+mine with `verify_ratio.count` to 17 corners, and mine with the output of `ratio_census.cpp` (compiled and run here, 9 seconds) to 18. For 18
+corners: (1,1) 18, (2,2) 26,676, (2,3) 1,116, (3,3) 3,027,582, (3,4) 360,318, (3,5) 2,874, (4,4) 23,225,388, (4,5) 696,546, (5,5) 7,966,764,
+(6,6) 50,388.
+
+**verify_ratio.py** (read in full). `glue` is right: I worked through the three states of a root for domination and for packing, the edge table, the
+three ways to dominate the apex and the four ways to keep it in a packing; `control` compares it with the definition for all 196 marked
+triangulations with at most 8 corners (1 + 2 + 5 + 14 + 42 + 132). `check` accepts a list only if each graph is a triangulated polygon with
+2 gamma > 3 rho by search, no two agree after a rotation or reflection, and their labellings add up to the count; with the count right, the list
+is then complete. The count itself rests on `glue` for polygons larger than those in `control`; my census does not use it and gives the same
+numbers. Integers only, standard library only, nothing shared with verify.py.
+
+**Near misses for verify_ratio.py** (66 altered copies of ratio.json, kept outside the repo): 59 rejected, 7 accepted. Rejected among others: one
+graph removed, with `how_many` 14 or 15 (four places); one diagonal replaced by the other diagonal of its quadrilateral; a graph replaced by a
+turned copy of its neighbour; a diagonal dropped, given twice, replaced by a side, with a corner 17 or −1; a sixteenth graph that is a mirror
+image; `how_many` 14 and 16; `least_order` 6 with the sun, 7, 10, 16 and 18; floats, strings and `true` for integers; an extra key. The seven
+accepted all say the same true thing: the unchanged record, the graphs in reverse order, every graph turned, every graph mirrored, the diagonals of
+one graph in another order, one diagonal written as [16, 1], and `least_order` written twice with 17 last.
+
+**The folder's own checks at this commit:** `verify_ratio.py` exit 0 in 2 seconds; the good control accepted and all 13 bad controls rejected;
+`pytest problems/isolation_packing_two_trees` 11 passed in 29 seconds (g++ present, so the test of the two programs ran).
+
+**Remarks for the author (nothing was changed):**
+
+1. The second CLAIM line of verify_ratio.py has "order 17" fixed in its text and does not take it from `least_order`. No other order can pass, so
+   this is harmless.
+2. RATIO.md, section 2, gives the numbers of MOPs up to isomorphism (24,834 to 983,244). `ratio_census.cpp` prints them; I did not count classes of
+   all triangulations, only of those with gamma > (3/2) rho.
+
+**Not checked:**
+
+- Novelty, and all of section 3 of RATIO.md: the repository FlareZ123/sniper was not opened, so "its E_2 is the 14th graph" and the dates are not
+  confirmed. The literature record of 2026-12-26 in STATEMENT.md and novelty.toml was not checked.
+- The wording of Conjecture 3 in the journal and "tested there through 14 vertices": the published PDF was not seen. Boyer, Goddard and Henning,
+  p. 15, was not opened for this.
+- The least order 24 for k = 4 and the recursion to order 26 (off CI, one method).
+- The numbers of MOPs up to isomorphism for 15 to 18 vertices.
+- `ratio_census.cpp` was compiled and run and its output compared; its code was not read. `test_problem.py` was not read beyond its three new tests.
+- No Lean statement exists for R.
+
+### The author's note on R, before this review
 
 **Not covered by any review: R** (RATIO.md, verify_ratio.py, ratio_census.cpp, ratio.json and the literature record of 2026-12-26, all by account A on Claude Opus). `reviewed_commit` is therefore out of status.toml for now
 (METHOD.md, section 6). PROOF.md, verify.py, check_lemmas.py and result.json have not changed since the review below, which still stands for A, B and C: a reviewer has only R to read, and then names the new commit.
