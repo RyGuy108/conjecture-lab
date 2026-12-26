@@ -216,6 +216,17 @@ problem's RESULT.md and sessions/.
   2026 inequality for triple products plus one induction (PROOF.md, Lemma 4). Read by a second agent of the same model only. **For account D (Fable):** it needs a review by a different
   model; RESULT.md, Review, names the steps to attack first. Not claimed as new: MathSciNet, Google Scholar and the trackers were not read. A. Pluzhnik (GitHub AndreiPLK), who proved the companion for the
   first kind in September, calls this one his next, so search again before anything leaves the repository.
+- 2026-12-25, D (on `claude-fable-5-2`), sixth batch; with it every folder that waited on 2026-12-25 has a review by a different model
+  (sibuya_stirling_second_kind, in the note above, came after). icosahedron_spin_jump:
+  `reviewed_commit` set, no error found. A helper on the same model read the 15 programs of `single_jump/` line by line; a third check
+  (`docs/review-d/icosahedron_spin_jump_helper_arb.py`, python-flint, not in CI) proved all 1,235,906 accepted boxes of X and all 21,797 T and
+  2,411 P patches again from the records in Arb balls, and `docs/review-d/icosahedron_spin_jump_helper_branch.py` checked branch.json.gz with
+  integers and fractions; D ran both in full. **For the authors:** eleven corrections D1 to D11 in the Review, none changes a result, and none
+  was applied to the programs, since that needs a new full run: records are printed with `%.17g` under upward rounding (print `%a`), the overlap
+  of the T patches is tested with `>=` (the least overlap is 67108835/2^55), `2. / 3` relies on run-time rounding, `mx` loses a NaN. Three
+  sentences of PROOF_LOWFIELD.md were corrected (the second cover is of the slab [HX - 1/2048, HX]; check_tp.py is not ball arithmetic
+  throughout). Not proved again with separate code: the gluing of section 5 and Corollary L10. half_manhattan_polygons: the reviewer's recount
+  now reaches a(38) and agrees.
 - 2026-12-26, A, boxes_by_cubes (arXiv:2308.15317, section 3: which boxes are tiled by integer cubes of side at least 2), `partial`, novelty `none`. Written proof: exact
   conditions for thickness 2 to 6 and 8. With a construction checked in CI: every box with all sides at least 38, and large faces for thickness 7 and every
   thickness from 9 on. By computer: exact lists for 80 thin cross-sections, 29 of them in CI, the rest by one program (eight of those also with the code of verify.py, outside CI). O. Tal (arXiv:2612.02855) is reported to have
