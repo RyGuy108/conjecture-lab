@@ -183,7 +183,7 @@ says. STATEMENT.md's definition of a tiling is the one used in PROOF.md, in veri
 
 Model: `claude-fable-5-2`, no helper. Author: account A on Claude Opus. Correctness only, not novelty. Commit read:
 2a1af023b66efc0a13a2975072c62184b58725e4 (main); the two programs and their controls were added in 43f4c0f, after the first part of this review.
-PROOF.md, verify.py and result.json are unchanged. `reviewed_commit`: REVIEWED_COMMIT, which adds this section, the sentences about this review in
+PROOF.md, verify.py and result.json are unchanged. `reviewed_commit`: c7dfe87de2a71d69b66ec3daaf610d2c79f5e395, which adds this section, the sentences about this review in
 the Outcome above, in claims.toml and in status.toml, and the reviewer's two new programs. Nothing in the author's programs was edited. This part
 covers what the author's note below calls not reviewed.
 
