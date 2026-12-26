@@ -1072,7 +1072,6 @@ def low_modes() -> None:
         b = near(whole)
         r, U, P, B = b.r, b.U, b.P, b.B
         F, e = b.U1**2 - P**2 * U**2, b.U1 - P * U
-        noise = 1e-6 if lam < 10 else 1e-3  # third derivatives on the fine cells
         F1 = 2 * b.U1 * b.U2 - 2 * P * b.P1 * U**2 - 2 * P**2 * U * b.U1
         eq("Lemma 11 F = e(U' + PU)", F, lambda x: e * (x * b.U1 + P * U))
         for m in range(1, n + 1):
@@ -1088,19 +1087,21 @@ def low_modes() -> None:
             less("7 (ii) chi_m = r^-m v, v(0) = 1, v' = O(r)", np.abs(close.v1), 2 * np.array([0.02, 0.05, 0.1]))
             if m == 1:
                 eq("7 P is a multiple of chi_1", t.chi / t.chi[0], lambda x: (P / P[0]) ** x)
+            # chi, z and y hold the computed v = r^m chi, 0 < v <= 1, times r^-m, and that factor also multiplies the
+            # rounding error of v', v'', v''', which depends on the processor. So both sides are compared times r^m.
+            up = r**m
+            eq("(I5a) z' = (m-1) z/r - U^2 chi", up * t.z1, lambda x: up * ((m - 1) * t.z / r - x * U**2 * t.chi))
+            shift = r ** (1.0 - m)  # the factor in the formula; up / shift takes it off both sides again
             eq(
-                "(I5a) z' = (m-1) z/r - U^2 chi",
-                t.z1 / size,
-                lambda x: ((m - 1) * t.z / r - x * U**2 * t.chi) / size,
-                1e-6,
+                "7 (iii) (r^(1-m) z)' = -r^(1-m) U^2 chi",
+                up / shift * (shift * (t.z1 + (1 - m) * t.z / r)),
+                lambda x: up / shift * (-x * shift * U**2 * t.chi),
             )
-            bracket = r ** (1.0 - m) * (t.z1 + (1 - m) * t.z / r)
-            eq("7 (iii) (r^(1-m) z)' = -r^(1-m) U^2 chi", bracket, lambda x: -x * r ** (1.0 - m) * U**2 * t.chi, 1e-4)
             eq(
                 "7 (iii) Delta z",
-                lap(r, t.z1, t.z2) / size,
-                lambda x: (((m - 1) ** 2 / r**2 + U**2) * t.z - 2 * x * U * b.U1 * t.chi) / size,
-                10 * noise,
+                up * lap(r, t.z1, t.z2),
+                lambda x: up * (((m - 1) ** 2 / r**2 + U**2) * t.z - 2 * x * U * b.U1 * t.chi),
+                1e-5,
             )
             h, h1, h2 = t.h, t.h1, t.h2
             u = np.array([(t.y[0] - t.y[1]), (t.y[0] + t.y[1]), 2 * t.z, 0 * r]) / sqrt(2)
@@ -1146,13 +1147,13 @@ def low_modes() -> None:
 
             matrix = np.einsum("ij,jkr,lk->ilr", ROTATION, half(block(b, m), 4)[:4, :4], ROTATION)
             image = -(t.y2 + t.y1 / r) + np.einsum("ijr,jr->ir", matrix, t.y)
-            eq("(I5b) entries 2, 3, 4 of L_m y vanish", image[1:] / size, 0, 10 * noise)
+            eq("(I5b) entries 2, 3, 4 of L_m y vanish", up * image[1:], 0, 1e-5)
             printed = -(t.y2 + t.y1 / r) + np.einsum("ijr,jr->ir", printed_W(b, m), t.y)
             eq(
                 "(I5b) entries 2, 3, 4 of L_m y vanish",
-                lambda x: (-(t.y2 + x * t.y1 / r) + np.einsum("ijr,jr->ir", printed_W(b, m), t.y))[1:] / size,
+                lambda x: up * (-(t.y2 + x * t.y1 / r) + np.einsum("ijr,jr->ir", printed_W(b, m), t.y))[1:],
                 0,
-                10 * noise,
+                1e-5,
             )
             eq("7 L_m y = -Delta y + W_m y", printed / size, image / size)
             weight = size**2
