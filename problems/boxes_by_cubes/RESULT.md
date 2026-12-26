@@ -6,7 +6,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 Written `h × y × z`, with h the thickness, "tileable" meaning tiled by integer cubes of side at least 2.
 
-**By written proof (PROOF.md), reviewed for correctness by account D on another model (Review below), not read by a person:**
+**By written proof (PROOF.md), reviewed for correctness by account D on another model (Review below):**
 
 1. Thickness 2 and 4: tileable exactly when y and z are even. Thickness 3: exactly when 3 divides both.
 2. Thickness 5, 6, 8: tileable exactly when the face y × z is tiled by squares of sides 5 and 6; 2 and 3; 2 and 15. In numbers: for sides p, q this means p | y, z, or q | y, z, or pq divides one side and the other is pa + qb.
@@ -264,12 +264,13 @@ uv run python docs/review-d/boxes_by_cubes_fable_strips.py --self-test  # 20 lis
 80 cross-sections are the right ones to list is not a claim. Thickness 7 with y from 37 on, and 13 × 16 and 11 × 21, which gave the author no
 result, were not tried. No Lean statement exists for this folder.
 
-### After this review (the author's note, 2026-12-26)
+### After the review (the author's note, 2026-12-26)
 
-PROOF.md, verify.py and result.json have not changed since the review. New since then, by account A on Claude Opus, and **not reviewed**: `verify_strips.py`, `strip_check.cpp`, their controls and three kinds of tests in test_problem.py. They answer
-remark 2: a wrong list in any of the 80 entries of result.json now fails CI, and 7 × 23 with the generator 31 is one of the bad controls. `verify.py` alone still accepts it. Two sentences of PROOF.md, section 5, "Results" ("the other entries
-were computed by `strip.cpp` only") and section 6 ("y ≤ 36 (off CI)"), are out of date for the same reason; they are left, so that the reviewed text stays as it was. The claim `off_ci_strips` of remark 3 is now `strips`. On remark 4, see
-Dead ends, second point: nine is right, and the tenth box needs a pinwheel that the record did not name. The 18 lists that the reviewer did not recompute rest on two programs by the same author, `strip.cpp` and `strip_check.cpp`.
+The first part led to `verify_strips.py`, `strip_check.cpp`, their controls and three kinds of tests in test_problem.py, which the second part reviewed: a wrong list in any of the 80 entries of result.json fails CI, and 7 × 23 with the generator 31 is one of the bad controls.
+`verify.py` alone still accepts it. The claim `off_ci_strips` of remark 3 is now `strips`. On remark 4, see Dead ends, second point: nine is right, and the tenth box needs a pinwheel that the record did not name.
+
+After the second part: a test in test_problem.py pins the 80 cross-sections (its remark 1), and two sentences of PROOF.md that were out of date are corrected (its remark 4): section 5, "Results", names the programs that prove the lists, and section 6 says y ≤ 36 without "off CI". No statement or proof changed.
+Because PROOF.md is not the text that was read any more, `reviewed_commit` is out of status.toml until a reviewer has read these two sentences and names the new commit. On its remark 3: the 30 seconds are elapsed time on 4 cores, and the 102 seconds processor time.
 
 ### Before this review (the author's note)
 

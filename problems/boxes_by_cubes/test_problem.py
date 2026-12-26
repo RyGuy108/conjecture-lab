@@ -32,6 +32,13 @@ def test_bad_controls(path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert "CLAIM" not in capsys.readouterr().out
 
 
+def test_the_record_names_all_80_cross_sections() -> None:
+    """verify_strips.py proves the lists that the record names, however few; the claim `strips` is for these 80."""
+    listed = [(s["h"], s["y"]) for s in json.loads((HERE / "result.json").read_text())["strips"]]
+    assert len(listed) == len(set(listed)) == 80
+    assert {(7, y) for y in range(7, 37)} <= set(listed)
+
+
 def test_check_lemmas() -> None:
     subprocess.run([sys.executable, HERE / "check_lemmas.py"], check=True)
 

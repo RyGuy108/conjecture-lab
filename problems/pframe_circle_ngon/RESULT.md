@@ -11,7 +11,7 @@ N >= 5 and m = floor(N/2). Definitions are in STATEMENT.md, proofs in PROOF.md.
 
 Together with the source's own theorems and the earlier results quoted there, not checked here, the equally spaced lines would be the only minimum for every p > 2m - 2. For N = 5 this contains the last case (p > 2) of Conjecture 3.4 of arXiv:2212.04444.
 
-What is not established: a review by a person, a review of novelty, and a Lean proof. A different model reviewed the proof and verify.py for correctness (Review, below).
+What is not established: a review of novelty, and a Lean proof. A different model reviewed the proof and verify.py for correctness (Review, below).
 
 **On novelty.** Every claim has level `none`. The source is eight days old, its author expects the statement and may be working on it, and several sources were not read (STATEMENT.md). The reduction to the first m power sums by Newton's identities is the source's method; the comparison of the coefficients with binomial coefficients and the treatment of N = 5 are what is added.
 
@@ -162,6 +162,15 @@ proofs.
 **Not checked.** Novelty and the literature. Chen et al., Bilyk et al., Hong, Benedetto and Fickus and the DLMF were not opened. The report of the
 browser agent in Section 8.4. The LaTeX was not compiled (labels, references and citations were checked by a script). The box cover of Lemma 6.3 was
 not computed again: the exact one is verify.py, which was read, and mine of the review above is in floating point.
+
+### After the reviews (the author's note, 2026-12-26)
+
+- PROOF.md changed in two places since the commits that were read: Lemma 9 now says "bounded from below by −1/sin(φ/2)", as the first review asks, and the sentence at the top about who had read it is gone. So `reviewed_commit` is out of status.toml until a reviewer has read
+  this change and names the new commit. verify.py and result.json are unchanged.
+- The paper: Table 1 now has 6.205 for N = 6, and `check_numbers.py` compares every entry of both tables, and the rounded numbers in the text around them, with exact values, so a wrong rounding fails. The eight points of wording are settled: (1) the side that is halved for N = 7 is named; (2) the 1/1000 is mentioned;
+  (3) Section 8.3 describes both reviews; (4) the largest N in result.json is mentioned; (5) STATEMENT.md lists Ehler and Okoudjou and the DLMF; (6) `\repocommit` names a commit with both reviews, the reviewer's programs and check_numbers.py; (7) the section numbers are right; (8) two comparisons, not one.
+- Hong (1982) and Benedetto and Fickus (2003) have been read since, the stated results only (STATEMENT.md). The paper cites Hong's Theorem A(i) for the last statement of its Lemma 3.1.
+- On "For the author" in the first review: `tail_loss` still subtracts W(t_1) − W(t_2) twice and verify.py still accepts a smaller `n_max`; both are safe, the paper says so, and the reviewed program stays as it was.
 
 ## Dead ends
 
