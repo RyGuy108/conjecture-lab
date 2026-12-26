@@ -510,6 +510,12 @@ challenge = "ConjectureLab/Challenges/SchurNumberTwo.lean"
 challenge_sha256 = "4181e97d71dd60dc591b82c151dc6a8c5681822ccf6910ca3406bdc32de39472"
 claims = "pending"
 
+[problems.sibuya_stirling_second_kind]
+title = "Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind"
+status = "open"
+source = ["doi:10.1007/bf00049427"]
+statement = "(3.5)"
+
 [problems.small_arithmetic_circuits]
 title = "Small Boolean circuits for SUM, MAJ and SORT"
 status = "partial"
