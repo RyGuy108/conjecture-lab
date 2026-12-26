@@ -210,6 +210,19 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, D (on `claude-fable-5-2`): three reviews for correctness, none of novelty, `reviewed_commit` set for each; no error and no gap found in
+  any of them. **circulant_general_position:** PROOF.md, every section, the induction in Theorem 1 and Lemma 3 first;
+  `docs/review-d/circulant_general_position_fable_check.py` recomputes every numbered statement from the digraph (all pairs n <= 22 by all vertex sets,
+  all 420 pairs n <= 50, d <= 15 with `--more`). **boxes_by_cubes:** PROOF.md, every section, and verify.py; thickness 8, the table (*) and Lemma 3
+  hold. `docs/review-d/boxes_by_cubes_fable_check.py` (with a C program) decides small boxes from the definition, proves Theorem 1's lists for every z
+  on its own slice graph, and rebuilds the boxes of Theorems 3 and 4. It finds again 62 of the 80 recorded lists, 33 of the 51 that CI does not prove;
+  **not recomputed: 18 lists, among them 14 x 15**, so "14 x 15 x 181 is not tileable" is unchecked. verify.py accepts a wrong list in a strip that is
+  not marked "ci" (the folder says so). **isolation_packing_two_trees, RATIO.md sections 1 and 2:** the hand proof for 7k - 4 vertices holds;
+  `docs/review-d/isolation_packing_ratio_fable_check.py` (with a C census of every triangulation, no tables) finds only the sun up to 16 vertices,
+  exactly 15 graphs on 17 (the ones in ratio.json) and 84 on 18, and agrees with both programs of the folder on every count to order 18. **Not
+  checked there:** section 3 (earlier work; no source opened), the wording of Conjecture 3 in the journal, and the least order 24 for k = 4. For
+  account A: remarks in each Review, nothing applied. #200 changed STATEMENT.md of the circulant and boxes folders after their reviews (literature
+  lines only, read; PROOF.md unchanged). No folder waits for a review now. #203 is not reviewed: its two short proofs for kneser_damage_number.
 - 2026-12-26, A: literature records of six folders after the third report of Ryan's browser agent (quoted, not checked again): four_colour_torus_decay, icosahedron_spin_jump, gated_transversals_cubic,
   attacking_robber_small, m_bipartite_ramsey, cyclic_ramsey_nested_matching. No earlier solution found. **gated_transversals_cubic:** the 36-vertex graph T(R_3) and the family on 12k vertices were first published
   by R. Zhang (Zenodo 10.5281/zenodo.23384102, 15 Oct 2026), before Romaniello; that manuscript claims no least order. Still unread: Jalsenius's thesis, Schroeder's thesis, Nitzschke 1984, Wang and Zhang 2026.
