@@ -2792,6 +2792,27 @@
   W(5 x\textasciicircum{}2 + 4 x; 4) $=$ 150 & $\le$ 343 & re-checked by \texttt{verify.py} in CI on every pull request \\
   W(5 x\textasciicircum{}2 + 6 x; 4) $=$ 169 & $\le$ 361 & re-checked by \texttt{verify.py} in CI on every pull request \\
   W(5 x\textasciicircum{}2 + 8 x; 4) $=$ 115 & $\le$ 381 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{r_stable_second_hypersimplex/range_to_13}{13}{the h*-polynomial of the r-stable second hypersimplex of Z\textasciicircum{}n is log-concave without internal zeros, and h*\_i is the number of sets of 2i elements of Z\_n with at most i elements in each window of r + 1 consecutive elements, for all r $\ge$ 1 and 2r + 1 $\le$ n $\le$ 13}%
+  {Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): the h*-polynomials for r $=$ 1, for n $=$ 2r + 2 and 2r + 3, for r $=$ 2 with n odd, and single examples}%
+  {Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): the h*-polynomials for r $=$ 1, for n $=$ 2r + 2 and 2r + 3, for r $=$ 2 with n odd, and single examples}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{r_stable_second_hypersimplex/formula_all}{}{for all r $\ge$ 1 and n $\ge$ 2r + 1 the coefficient h*\_i of the r-stable second hypersimplex, the convex hull of the e\_a + e\_b with a, b at circular distance at least r mod n, is the number of sets of 2i elements of Z\_n with at most i elements in each window of r + 1 consecutive elements}%
+  {Braun, Solus, arXiv:1408.4713v3, Proposition 4.6 (opened 2026-12-26): h* as a sum of independence polynomials; no closed description for general r was found}%
+  {Braun, Solus, arXiv:1408.4713v3, Proposition 4.6 (opened 2026-12-26): h* as a sum of independence polynomials; no closed description for general r was found}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{r_stable_second_hypersimplex/log_concave_all}{}{for all r $\ge$ 1 and n $\ge$ 2r + 1 the h*-polynomial of the r-stable second hypersimplex is log-concave without internal zeros, hence unimodal}%
+  {Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): unimodality for r $=$ 1, for n $=$ 2r + 2 and 2r + 3, and for r $=$ 2, 3 with n odd; the general statement is their Conjecture 4.16}%
+  {Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): unimodality for r $=$ 1, for n $=$ 2r + 2 and 2r + 3, and for r $=$ 2, 3 with n odd; the general statement is their Conjecture 4.16}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{r_stable_second_hypersimplex/independence_polynomials_all}{}{for all r $\ge$ 1, n $\ge$ 2r + 2 and 1 $\le$ l $\le$ n for which Braun and Solus define the graph G\_\{n,r,l\}, its independence polynomial is log-concave without internal zeros, hence unimodal}%
+  {Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): stated as Conjecture 4.17}%
+  {Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): stated as Conjecture 4.17}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@r_stable_second_hypersimplex}{%
+  the h*-polynomial of the r-stable second hypersimplex of Z\textasciicircum{}n is log-concave without internal zeros, and h*\_i is the number of sets of 2i elements of Z\_n with at most i elements in each window of r + 1 consecutive elements, for all r $\ge$ 1 and 2r + 1 $\le$ n $\le$ 13 & Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): the h*-polynomials for r $=$ 1, for n $=$ 2r + 2 and 2r + 3, for r $=$ 2 with n odd, and single examples & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for all r $\ge$ 1 and n $\ge$ 2r + 1 the coefficient h*\_i of the r-stable second hypersimplex, the convex hull of the e\_a + e\_b with a, b at circular distance at least r mod n, is the number of sets of 2i elements of Z\_n with at most i elements in each window of r + 1 consecutive elements & Braun, Solus, arXiv:1408.4713v3, Proposition 4.6 (opened 2026-12-26): h* as a sum of independence polynomials; no closed description for general r was found & written proof, not reviewed; rests on an argument no script checks \\
+  for all r $\ge$ 1 and n $\ge$ 2r + 1 the h*-polynomial of the r-stable second hypersimplex is log-concave without internal zeros, hence unimodal & Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): unimodality for r $=$ 1, for n $=$ 2r + 2 and 2r + 3, and for r $=$ 2, 3 with n odd; the general statement is their Conjecture 4.16 & written proof, not reviewed; rests on an argument no script checks \\
+  for all r $\ge$ 1, n $\ge$ 2r + 2 and 1 $\le$ l $\le$ n for which Braun and Solus define the graph G\_\{n,r,l\}, its independence polynomial is log-concave without internal zeros, hence unimodal & Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): stated as Conjecture 4.17 & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{rado_three_colour_ax_ay_bz/b26_lower}{87750}{R3(15,26) $\ge$ 87750}%
   {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
   {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%

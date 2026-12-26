@@ -1,0 +1,52 @@
+# What this problem establishes; format in README.md. Nothing here is called new: the literature search is incomplete (STATEMENT.md).
+# Not claimed: anything about r-stable hypersimplices for k >= 3, or about real roots.
+
+[[claim]]
+id = "range_to_13"
+statement = "the h*-polynomial of the r-stable second hypersimplex of Z^n is log-concave without internal zeros, and h*_i is the number of sets of 2i elements of Z_n with at most i elements in each window of r + 1 consecutive elements, for all r >= 1 and 2r + 1 <= n <= 13"
+kind = "range"
+value = "13"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/n_max" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): the h*-polynomials for r = 1, for n = 2r + 2 and 2r + 3, for r = 2 with n odd, and single examples"
+
+[[claim]]
+id = "formula_all"
+statement = "for all r >= 1 and n >= 2r + 1 the coefficient h*_i of the r-stable second hypersimplex, the convex hull of the e_a + e_b with a, b at circular distance at least r mod n, is the number of sets of 2i elements of Z_n with at most i elements in each window of r + 1 consecutive elements"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem A (proved there, nothing cited; not read by a person or a different model)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Braun, Solus, arXiv:1408.4713v3, Proposition 4.6 (opened 2026-12-26): h* as a sum of independence polynomials; no closed description for general r was found"
+
+[[claim]]
+id = "log_concave_all"
+statement = "for all r >= 1 and n >= 2r + 1 the h*-polynomial of the r-stable second hypersimplex is log-concave without internal zeros, hence unimodal"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem B and Lemma 6 (Lemma 6 is a theorem of Klartag and Lehec and of Gozlan, Roberto, Samson and Tetali, proved again there; not read by a person or a different model)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): unimodality for r = 1, for n = 2r + 2 and 2r + 3, and for r = 2, 3 with n odd; the general statement is their Conjecture 4.16"
+
+[[claim]]
+id = "independence_polynomials_all"
+statement = "for all r >= 1, n >= 2r + 2 and 1 <= l <= n for which Braun and Solus define the graph G_{n,r,l}, its independence polynomial is log-concave without internal zeros, hence unimodal"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorems C and D, and the definition of the graphs in arXiv:1408.4713v3, Sections 3.3 and 4.1 (not read by a person or a different model)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): stated as Conjecture 4.17"

@@ -172,6 +172,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | free | | |
 | quadratic_vdw_four_colour | partial | free | | |
+| r_stable_second_hypersimplex | partial | free | | |
 | rado_three_colour_ax_ay_bz | partial | free | | |
 | rado_three_colour_b11 | partial | free | | |
 | ramsey_c4c4k4k4 | partial | free | | |
@@ -211,6 +212,10 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, A: new folder r_stable_second_hypersimplex, on Ryan's word. Written proof of Conjectures 4.16 and 4.17 of Braun and Solus (arXiv:1408.4713) for all parameters, with log-concavity in place of unimodality:
+  h*_i counts the 2i-subsets of Z_n with at most i elements in each window of r + 1, and a known discrete Prékopa-Leindler inequality does the rest. `partial`, novelty `none`: Zenodo was not reachable, and S. Schubr's preprint there
+  (24430652, November 2026), which has the second step for alcoved polytopes in general, was read only as an abstract. Read by one other agent of the same model only. **For account D (Fable):** it needs a review by a different model; start with Lemma 2 (uniqueness), Lemma 3
+  (both directions) and section 6 (the source's regions and graphs). Next: k >= 3, not started.
 - 2026-12-26, D (on `claude-fable-5-2`): three reviews for correctness, none of novelty, `reviewed_commit` set for each; no error and no gap found in
   any of them. **circulant_general_position:** PROOF.md, every section, the induction in Theorem 1 and Lemma 3 first;
   `docs/review-d/circulant_general_position_fable_check.py` recomputes every numbered statement from the digraph (all pairs n <= 22 by all vertex sets,

@@ -484,6 +484,15 @@ status = "partial"
 claim = "Reproduction, not new: W(x^2 + jx; 4) = 82, 81, 75, 89, 73, 53 for j = 2, 3, 4, 5, 6, 8 (Definition 1.3 of arXiv:2611.14913) were published on 25 Nov 2026 by O'Neill, Kirkby and Astra (github.com/charlieoneill11/maths-releases, Theorem 2; found 2026-12-24), who also prove C_4 = 57. Our independent check: for each of 45 pairs (e, f), verify.py checks a recorded 4-colouring of [W - 1] and shows by its own exhaustive search that [W] has none. The 45 are the six above, the nine values of Table 1 of arXiv:2611.14913, W(x^2; 4) = 58, and 29 other small (e, f), of which two follow in one line from published values and the rest are plain finite computations with no earlier source found; none is claimed as new."
 verify = ["verify.py"]
 
+[problems.r_stable_second_hypersimplex]
+title = "Log-concavity of the h*-polynomials of the r-stable second hypersimplices (Braun-Solus)"
+status = "partial"
+claim = "Let r >= 1, n >= 2r + 1, and let P be the r-stable second hypersimplex, the convex hull of the e_i + e_j with i, j at circular distance at least r mod n. By a written proof (PROOF.md, not read by a person or a different model): h*_i(P) is the number of sets of 2i elements of Z_n with at most i elements in each window of r + 1 consecutive elements; the h*-polynomial of P is log-concave without internal zeros, hence unimodal, for all n and r (Conjecture 4.16 of Braun and Solus, arXiv:1408.4713); and so are the independence polynomials I(G_{n,r,l}; x) of their Conjecture 4.17, for all n, r, l. Known before: unimodality of h* for r = 1, for n = 2r + 2 and 2r + 3, and for r = 2, 3 with n odd. The inequality behind the log-concavity is a known theorem (Klartag-Lehec; Gozlan-Roberto-Samson-Tetali), proved again in PROOF.md. verify.py (CI) confirms the formula and the log-concavity of h* for all 2r + 1 <= n <= 13 from the numbers of lattice points in the dilates of P. No earlier proof was found in the places listed in STATEMENT.md; Zenodo was not searched, a related preprint there (Schubr, November 2026) was read only as an abstract, and no priority is claimed."
+verify = ["verify.py"]
+source = ["arXiv:1408.4713"]
+statement = "Conjectures 4.16 and 4.17"
+lemma_check = "check_lemmas.py"
+
 [problems.rado_three_colour_ax_ay_bz]
 title = "Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29"
 status = "partial"
