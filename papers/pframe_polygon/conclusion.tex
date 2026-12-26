@@ -10,14 +10,14 @@ The first case is $N=7$ and $2<p<4$. The numerical experiments in~\cite[Section~
 Prove Theorem~\ref{thm:main} for small $N$, and in particular for $N=5$, without a computer.
 \end{problem}
 
-For $10\le N\le81$ the computation consists of one comparison of two numbers for each $N$, and Table~\ref{tab:finite} shows that there is room. So it is likely that the estimates of Section~\ref{sec:large} can be made to work for much smaller $N$. For $N=5$ and $p$ near $2$ the margins are small.
+For $10\le N\le81$ the computation consists of two comparisons of numbers for each $N$, $R(q_0)\le q_0$ and $q_0\ge Q^*$, and Table~\ref{tab:finite} shows that there is room. So it is likely that the estimates of Section~\ref{sec:large} can be made to work for much smaller $N$. For $N=5$ and $p$ near $2$ the margins are small.
 
 \section*{Data availability}
 The original proof, the programs, their input and the report of the second model are in the public repository
 \url{https://github.com/RyGuy108/conjecture-lab}~\cite{conjlab}. This paper refers to the commit
 \begin{center}\texttt{\repocommit}.\end{center}
 \noindent
-The folder \path{problems/pframe_circle_ngon/} holds \path{PROOF.md}, \path{verify.py}, \path{result.json}, \path{check_lemmas.py}, \path{search.py}, the good and bad inputs, and a record of the checks, the review and the dead ends (\path{RESULT.md}). The program of the second model is in \path{docs/review-d/}, and \path{check_numbers.py} is in \path{papers/pframe_polygon/}.
+The folder \path{problems/pframe_circle_ngon/} holds \path{PROOF.md}, \path{verify.py}, \path{result.json}, \path{check_lemmas.py}, \path{search.py}, the good and bad inputs, and a record of the checks, the reviews and the dead ends (\path{RESULT.md}). The programs of the second model are in \path{docs/review-d/}, and \path{check_numbers.py} is in \path{papers/pframe_polygon/}.
 
 \section*{Use of AI and computational resources}
 AI coding agents (Anthropic's Claude, through Claude Code) found and wrote the proof, wrote the programs and ran them, searched the literature, and drafted and corrected the text, under the author's direction. The second model that read the proof is also a Claude model, so the review is not independent of the company that made the first one.
