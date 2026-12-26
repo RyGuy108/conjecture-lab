@@ -1,4 +1,5 @@
-# Searches and one-step attempts. The record is incomplete (several required sources could not be reached), so every claim has novelty "none".
+# Searches and one-step attempts. The record is incomplete, so every claim has novelty "none". `date` is the day of the
+# author's own searches; what Ryan's browser agent added on 2026-12-25 (rook graphs only) says so in its entry.
 
 [[record]]
 claim = "rook_oblong"
@@ -18,9 +19,10 @@ read = "no"
 
 [[record.search]]
 source = "zenodo"
-query = "none"
-found = "not searched: Zenodo and DataCite answer HTTP 403 at the proxy"
-read = "no"
+query = "Zenodo's own search: \"2609.22311\"; \"rook graph\" AND \"representation number\" (browser agent, 2026-12-25)"
+found = "nothing relevant"
+read = "partly"
+gap = "seen by the browser agent only; DataCite not searched"
 
 [[record.search]]
 source = "oeis"
@@ -44,21 +46,24 @@ gap = "text fragments only"
 
 [[record.search]]
 source = "house-of-graphs"
-query = "none"
-found = "not searched: HTTP 403 at the proxy"
-read = "no"
+query = "rook graph (browser agent, 2026-12-25)"
+found = "several rook graphs, among them 30317 and 32441; no representation numbers"
+read = "partly"
+gap = "one search"
 
 [[record.search]]
 source = "surveys-tables"
-query = "Tables 2a, 2b and 3 of arXiv:2609.22311v1"
-found = "rook: entry (3, n >= 4) open; knight: >= 3 for m >= 3 except (3,3), (3,4)"
-read = "full"
+query = "Tables 2a, 2b and 3 of arXiv:2609.22311v1 (2026-12-24); MathSciNet \"representation number\" AND \"rook\" and the source, MR5131572; zbMATH 08265521 (browser agent, 2026-12-25)"
+found = "rook: entry (3, n >= 4) open; knight: >= 3 for m >= 3 except (3,3), (3,4). MathSciNet and zbMATH: the source only"
+read = "partly"
+gap = "two MathSciNet searches; zbMATH for the source only"
 
 [[record.search]]
 source = "google-scholar"
-query = "none"
-found = "not searched: not reachable"
-read = "no"
+query = "Kitaev Pyatkin \"rook\" \"representation number\"; Hefty Horn Muir Owens \"106215\" word; \"rook graphs\" \"word-representable\" \"Cartesian\"; \"representation number\" \"rook graphs\" word-representable (browser agent, 2026-12-25)"
+found = "about 11 results, no formula for rook graphs"
+read = "partly"
+gap = "titles and snippets; no list of citing works was shown for the source"
 
 [[record.search]]
 source = "record-holder"

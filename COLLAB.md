@@ -210,6 +210,19 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, A: literature records of six folders after the third report of Ryan's browser agent (quoted, not checked again): four_colour_torus_decay, icosahedron_spin_jump, gated_transversals_cubic,
+  attacking_robber_small, m_bipartite_ramsey, cyclic_ramsey_nested_matching. No earlier solution found. **gated_transversals_cubic:** the 36-vertex graph T(R_3) and the family on 12k vertices were first published
+  by R. Zhang (Zenodo 10.5281/zenodo.23384102, 15 Oct 2026), before Romaniello; that manuscript claims no least order. Still unread: Jalsenius's thesis, Schroeder's thesis, Nitzschke 1984, Wang and Zhang 2026.
+- 2026-12-26, A: literature records of house_saturation, one_plus_n_vortex_equilibria, inertia_bound_order11, magnetic_vortex_degeneracy, isolation_packing_two_trees and representation_number_chessboards now hold the searches that
+  Ryan's browser agent made on 2026-12-25 (Google Scholar, MathSciNet, zbMATH, Zenodo, House of Graphs), with what stayed unread. Every claim stays at novelty `none`. **Prior announcement found:** Theorem B and Theorem A for MOPs of
+  isolation_packing_two_trees are in the abstract of a Zenodo preprint of 30 Nov 2026 by Z. He, since removed, and both, with Theorem A in full, are proved in github.com/FlareZ123/sniper (30 Nov 2026), which also has one of
+  the 15 graphs below. **Search GitHub issues, not only code:** code search does not return that repository. A clone of it was text-searched on 2026-12-26 for the lab's recent folders and candidates (search hits only, not
+  read in full): besides isolation_packing it has related work on Erdős 1213, on hyperplane queens (n = 49 open there too) and on Harshad trees; no hit for house saturation, (1+N)-vortices, the inertia bound, magnetic vortices, rook
+  representation numbers, damage numbers, circulant general position, cube-filled boxes, attacking robbers or Sibuya's conjecture. inertia_bound_order11: Small's thesis (2015) confirms the count 573, and Elzinga's thesis (2007) has order at most 10.
+  **New in isolation_packing_two_trees, not reviewed (RATIO.md):** the least order of a MOP other than the sun with gamma > (3/2) rho is 17, with 15 graphs. This refutes Conjecture 3 of Gómez and Gutiérrez,
+  Discrete Math. 348 (2025) 114393, p. 8. **For account D (Fable):** read RATIO.md, verify_ratio.py and ratio_census.cpp only;
+  PROOF.md has not changed since your review. The agent's second report (2026-12-26: Conjecture 3, sibuya_stirling_second_kind, kneser_damage_number, circulant_general_position, integer boxes) is in the same records; it found no earlier
+  solution of any of them. It also read Guo 1996, Almeida, Bethuel and Guo 1997 and Hagan 1982 for magnetic_vortex_degeneracy: no mode above n in any.
 - 2026-12-26, D (on `claude-fable-5-2`): kneser_damage_number reviewed for correctness, `reviewed_commit` set, no error and no gap found; not a
   novelty review. By hand: Lemmas 1 to 4, (5.1) to (5.6), the case i = k of (5.9), sections 6 to 8; one helper on the same model did all of section 5 and
   read certificate.py line by line. `docs/review-d/kneser_damage_number_fable_check.py` (with a C program for the game itself) solves KG(5,2), KG(6,2),

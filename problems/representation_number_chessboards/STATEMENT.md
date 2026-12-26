@@ -36,7 +36,11 @@ There is no Lean statement.
     `"word-representable" knight` (11), and searches inside google-deepmind/formal-papers-2026 and 10m-u/open-problems-catalog. The first of these formalises the source in Lean 4; its README calls the case
     Rook_{3,4} an "open computational remark". The catalog lists the rook, bishop and knight questions as open (Q3061 to Q3063).
   - The scouting pass of the same day reports GitHub issue the-omega-institute/trureturing #9632 on Rook_{3,n}, closed without a solution. Not reopened here.
-  - **Not reachable from this machine:** Zenodo, DataCite, OEIS, House of Graphs. **Not searched:** Google Scholar, MathSciNet, zbMATH, the full arXiv listing of the last twelve months.
+  - **2026-12-25, by Ryan's browser agent in his own browser** (its report, quoted and not checked again here): Google Scholar, four queries (Kitaev Pyatkin "rook" "representation number"; Hefty Horn Muir Owens; "rook graphs"
+    "word-representable" with "Cartesian" and with "representation number"), about 11 results, no list of citing works shown; MathSciNet, "representation number" AND "rook" and the source (MR5131572, no citations yet), zbMATH 08265521;
+    Zenodo's own search and GitHub code, "2609.22311" and "rook graph" with "representation number"; arXiv "rook graph" "word-representable", "chessboard graphs"; House of Graphs "rook graph". It read the text of Hefty and others for rook
+    graphs and Cartesian products: nothing. arXiv:2609.20881 (Alshammari) is on tensor products. No general formula found. It did not find the GitHub repositories for m = 3 and m = 4 below, nor Theorem 10 of Broere and Zantema.
+  - **Not searched:** DataCite, OEIS, the trackers of machine-found results, the full arXiv listing of the last twelve months.
 - **Sources, opened 2026-12-24 (text extracted from the PDF):**
   - Kitaev, Pyatkin, arXiv:2609.22311v1. Table 2a and p. 14: R(Rook_{2,2}) = 2, R(Rook_{2,n}) = 3 for n ≥ 3 (Theorem 8), R(Rook_{3,3}) = 3; a computer search found no 3-uniform word for
     Rook_{3,4}, "We do not regard this computation as a proof; establishing or refuting the suggested lower bound remains open". Proposition 9: bounds for bishop graphs by rook graphs. Table 3: R(Knight_{m,n}) = 2 for the boards with
@@ -44,13 +48,14 @@ There is no Lean statement.
   - B. Broere, H. Zantema, arXiv:1808.01800v1, Theorem 10: if G is k-representable and k > 1, then G □ K_n is (k + n − 1)-representable. With G = K_n and k = 2 this gives R(Rook_{m,n}) ≤ m + 1. The source cites the paper but not this consequence.
     Theorem 9: R(K_n □ K_2) = n for n ≤ 3 and 3 for n > 3, so the case m = 2 of the formula was known in 2018, before Theorem 8 of the source.
   - E. Srinivasan, R. Hariharasubramanian, arXiv:2402.17105v1, on words for Cartesian products: upper bounds only (Corollary 2.1: G □ H is (R(G) + R(H) + min(|G|, |H|))-representable, which is weaker here than Theorem 10 above); no lower bound.
-  - **Not read:** the final version in Acta Informatica; Z. Hefty, P. Horn, C. Muir, A. Owens, J. Combin. Theory Ser. A 223 (2026) 106215 (closed), which has lower bounds for representation numbers.
+  - **Not read:** the final version of the source, Acta Informatica 63 (2026), article 33, doi:10.1007/s00236-026-00547-w (Springer answered with an error on 2026-12-25), so whether its Section 3 still lists the same open range is not known; Z. Hefty, P. Horn, C. Muir, A. Owens,
+    J. Combin. Theory Ser. A 223 (2026) 106215, which has lower bounds for representation numbers, was only searched for words by the browser agent.
 - **What is known:** the values above; R(Rook_{m,n}) ≤ m + 1 for 2 ≤ m ≤ n (for m = 1 the value is 1). For K_3 □ K_n with n ≥ 4 the value 4 follows in one step from Theorem 10 and the finite search that the source's authors already report without regarding it as a proof.
   For knight boards with m, n ≥ 7, R ≥ 4 also follows in one step: they contain the cube Q_4 as an induced subgraph (PROOF.md, Remark in Section 5), and Q_4 has no 3-uniform word (A. V. Pyatkin, A. I. Safarova,
   Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114, doi:10.33048/daio.2026.33.858, Theorem 1; read for problems/representation_number_cube5). The source does not mention this.
   The other values for 4 ≤ m ≤ n, the bound for knight boards with m = 4, 5, 6 and the 4-uniform words were not found in the places listed.
 - **Prior art found on 2026-12-24 by GitHub search:** github.com/SaiCateDoan/rook-three-rows and rook-four-rows (29 Nov 2026, Lean) prove the formula for m = 3 and for m = 4 with every n;
-  github.com/yLP67/rook-graph-representation (19 Dec 2026) proves m = 3 again. Nothing was found for m >= 5, for all m at once, or for knight graphs. Zenodo's own search, DataCite, Google Scholar and OEIS did not answer.
+  github.com/yLP67/rook-graph-representation (19 Dec 2026) proves m = 3 again. Nothing was found for m >= 5, for all m at once, or for knight graphs.
 - **Verdict:** open problems printed in September 2026. This problem adds a proof for all rook graphs, read by one other agent of the same model family and reviewed by another model on 2026-12-25 (RESULT.md, Review) but not by a person, and lower bounds with LRAT proofs checked outside CI and matching words for the knight. No
   novelty claim is made: see the gaps above.
 

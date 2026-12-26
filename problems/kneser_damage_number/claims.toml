@@ -13,7 +13,7 @@ record = "result.json"
 bind = { value = "/k2_to" }
 novelty = "none"
 previous_best = ""
-previous_best_source = "the Petersen graph, n = 5: arXiv:2608.15226v1 (opened 2026-12-26); nothing found for n >= 6 in the places listed in STATEMENT.md"
+previous_best_source = "the Petersen graph, n = 5: arXiv:2608.15226v1 (opened 2026-12-26), credited to Cox and Sanaei (2019) in A. Porter's thesis of 2022, p. 22 (seen by Ryan's browser agent); nothing found for n >= 6 in the places listed in STATEMENT.md"
 
 [[claim]]
 id = "small_k3"

@@ -44,8 +44,10 @@ vertices of a connected graph with cc(G) - c(G) >= k. Find n_cc(4) and n_gap(2),
     occurs only in lists of all cubic graphs. One repository, blakestone-x/math, has a folder on Question 7.3 of the source (ratios cc/c), whose
     prior-art note says that it does not treat the order thresholds of Question 7.2; only the search excerpts were read, because
     the repository could not be opened from this machine.
-  - Not searched: OEIS, House of Graphs, Zenodo and DataCite directly (hosts not reachable from this machine), Leaps in Bounds and zerothesis.com
-    directly, MathSciNet, zbMATH, Google Scholar, and the full arXiv listing of the last twelve months.
+  - By Ryan's browser agent in his own browser, 2026-12-26 (its report, not checked again here): Google Scholar ("attacking robbers" Brendle Ueckerdt; "attacking cop number" "smallest"; the arXiv number), MathSciNet, zbMATH, GitHub, Zenodo, House of Graphs. No minimum order found. github.com/alvinhhh/solved-conjectures,
+    results/attacking-robber/PROOF.md (commit 1fabcff), is on Question 7.1 of the source; its opening sections were read and its text searched on the same day, nothing on small orders.
+  - Not searched: OEIS and DataCite directly (hosts not reachable from this machine), Leaps in Bounds and zerothesis.com
+    directly, and the full arXiv listing of the last twelve months.
 - **Sources:**
   - The source above. Text read on 2026-12-24: Sections 1-3 and 7 in full; Sections 4 to 6 skimmed for statements on small graphs.
   - A. Bonato, S. Finbow, P. Gordinowicz, A. Haidar, W. B. Kinnersley, D. Mitsche, P. Pralat, L. Stacho, "The robber strikes back",
@@ -58,7 +60,8 @@ vertices of a connected graph with cc(G) - c(G) >= k. Find n_cc(4) and n_gap(2),
   - A. Lacaze-Masmonteil, slides "Inspire-Attacking" and "PIMS-Attacking" (author's web page), read only through a page reader's summary on 2026-12-24:
     the second asks for the minimum order with cc - c >= k as "Problem 1"; no answer given.
   - B. Reed, "Paths, stars and the number three", Combin. Probab. Comput. 5 (1996) 277-295: not opened. Its theorem (minimum degree 3 gives gamma <= 3n/8) was read as Theorem 1.1
-    of C. Bujtas, M. A. Henning, S. Klavzar, "Partial domination in supercubic graphs", arXiv:2305.19820, and in the abstract of A. V. Kostochka, B. Y. Stodolsky, Discrete Math. 309 (2009) 1142-1162.
+    of C. Bujtas, M. A. Henning, S. Klavzar, "Partial domination in supercubic graphs", arXiv:2305.19820, and in the abstract of A. V. Kostochka, B. Y. Stodolsky, Discrete Math. 309 (2009) 1142-1162. The publisher's abstract says the same (browser agent, 2026-12-26); it reports that the MathSciNet
+    review (MR1411088) gives a weaker bound for minimum degree at least 3 than for cubic graphs. This was not resolved here.
 - **What is known:**
   - c(G) <= cc(G) <= min(gamma(G), 2c(G)) (Bonato et al., Theorem 1).
   - C_7 is a smallest graph with cc = 3; the source (p. 3) reports a computer check that all connected graphs on at most six vertices have cc <= 2. So n_cc(3) = 7.

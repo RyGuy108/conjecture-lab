@@ -106,7 +106,11 @@ for classical spins, on H.-J. Schmidt's series on classical ground states, on co
 curves since 2025-10, on follow-ups of 2605.06784 and on spin polygons; five web searches with the same subjects; the 67 papers citing the PRL in Semantic Scholar, read by title;
 6 repository, 7 code, 2 commit and about 30 issue and pull request queries on GitHub. No proof found.
 
-**Could not be read or searched:** zbMATH, Crossref, OpenCitations (blocked by the network here); Google
+By Ryan's browser agent in his own browser, 2026-12-26 (its report, not checked again here): all 83 works citing the PRL in Google Scholar, screened; keyword searches; Zenodo,
+GitHub, House of Graphs. No proof of the jump, no certified interval and no proof that it is the only jump. It read the published PRL (Table I as quoted
+below) and Coffey and Trugman, Phys. Rev. Lett. 69, 176 (1992), which has no result of this kind on the icosahedron. It did not find Schroeder's thesis.
+
+**Could not be read or searched from here:** zbMATH, Crossref, OpenCitations (blocked by the network here); Google
 Scholar and MathSciNet (not tried); the PhD thesis of C. Schroeder and his movies page (not found); reference [9] of the
 source, "unpublished". Zenodo's search page (no match) and DataCite (26 records on icosahedra and Heisenberg from 2026, none relevant) were
 searched on 2026-12-24.
@@ -129,8 +133,8 @@ and says that the icosahedron "would deserve a separate treatment"), 2401.01678,
 2605.06784 (moment relaxations for lattices), cond-mat/0209157 (Schmidt and Luban, zero field). Only abstracts:
 2611.06315 (rounding of certificates), 2612.32124, 2506.05838.
 
-**Not opened:** Coffey and Trugman, Phys. Rev. Lett. 69, 176 (1992) (jumps on the dodecahedron and C60, as cited by
-Konstantinidis); Brouwer, Cohen, Neumaier, Distance-Regular Graphs (used only by check2.cpp and check_branch.cpp to recognize the graph;
+**Not opened here:** Coffey and Trugman, Phys. Rev. Lett. 69, 176 (1992) (jumps on the dodecahedron and C60, as cited by
+Konstantinidis; read by the browser agent only); Brouwer, Cohen, Neumaier, Distance-Regular Graphs (used only by check2.cpp and check_branch.cpp to recognize the graph;
 verify.py and verify_branch.py exhibit an isomorphism instead).
 
 **What is known:** the zero-field ground state (Schmidt and Luban 2003, according to the source); the jump and its position

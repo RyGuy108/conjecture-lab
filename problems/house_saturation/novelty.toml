@@ -20,9 +20,10 @@ read = "no"
 
 [[record.search]]
 source = "zenodo"
-query = "web search: zenodo \"saturation number\" house graph C5 with chord exact value 2026"
-found = "no Zenodo record in the results; not searched: Zenodo and DataCite themselves, the hosts were not reachable from the machine used"
-read = "no"
+query = "Zenodo's own search, newest first: \"2606.22006\"; \"house graph\" AND \"saturation\" (browser agent, 2026-12-25); web search: zenodo \"saturation number\" house graph C5 with chord exact value 2026"
+found = "nothing relevant"
+read = "partly"
+gap = "two queries; DataCite not searched"
 
 [[record.search]]
 source = "oeis"
@@ -45,22 +46,24 @@ read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
-query = "house-saturated"
-found = "not searched: houseofgraphs.org was not reachable from the machine used"
-read = "no"
+query = "house graph (browser agent, 2026-12-25)"
+found = "two matches; graph 1183 is the house, also named theta_{1,2,3}; no saturation number"
+read = "partly"
+gap = "one search; the entry has no list of papers on saturation"
 
 [[record.search]]
 source = "surveys-tables"
-query = "dynamic survey DS19v2 (2021): house, theta graph, C5 with a chord, complement of P5; Jambulapati and Faudree 2014, table for n = 5..9"
-found = "survey: no occurrence found through a tool that answers questions on its text. Table: house values read as 5, 8, 9, 10, 12, nothing for general n"
+query = "dynamic survey DS19v2 (2021): house, theta graph, C5 with a chord, complement of P5; Jambulapati and Faudree 2014, table for n = 5..9; MathSciNet \"saturation number\" AND \"house graph\" and the title of the source; zbMATH \"saturation number\" & \"house graph\" (browser agent, 2026-12-25)"
+found = "survey: no occurrence found through a tool that answers questions on its text. Table: house values read as 5, 8, 9, 10, 12, nothing for general n. MathSciNet: no match; zbMATH: the source only"
 read = "partly"
-gap = "the dynamic survey was searched through a tool that answers questions on its text"
+gap = "the dynamic survey was searched through a tool that answers questions on its text; its PDF was blocked for the browser agent"
 
 [[record.search]]
 source = "google-scholar"
-query = "house graph saturation number"
-found = "not searched: no access"
-read = "no"
+query = "eight queries, listed in STATEMENT.md (browser agent, 2026-12-25)"
+found = "50 to 60 entries screened by title or snippet, nothing on the house"
+read = "partly"
+gap = "titles and snippets; no list of citing works was shown for the source"
 
 [[record.search]]
 source = "record-holder"

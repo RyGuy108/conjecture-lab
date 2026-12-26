@@ -1,11 +1,14 @@
 """Tests for problems/isolation_packing_two_trees: verify.py accepts the record, search.py rebuilds its example
-graphs and finds fresh certificates that verify.py accepts, and census.py agrees with verify.py on random graphs."""
+graphs and finds fresh certificates that verify.py accepts, census.py agrees with verify.py on random graphs, and the two programs
+behind RATIO.md give the same counts."""
 
 from __future__ import annotations
 
 import json
 import random
+import re
 import shutil
+import subprocess
 from itertools import combinations
 
 import pytest
@@ -15,6 +18,7 @@ from problems.isolation_packing_two_trees import (
     search,
     second_checker,
     verify,
+    verify_ratio,
 )
 
 
@@ -80,3 +84,34 @@ def test_check_lemmas_from_the_definitions() -> None:
 
     assert check_lemmas.main([]) == 0
     assert check_lemmas.main(["--self-test"]) == 0
+
+
+def test_ratio_record() -> None:
+    assert verify_ratio.main([]) == 0
+
+
+@pytest.mark.skipif(shutil.which("g++") is None, reason="needs g++")
+def test_ratio_two_programs_agree(tmp_path) -> None:
+    """ratio_census.cpp (every MOP, from the definitions) and the tables of verify_ratio.py count the same, to order 15."""
+    exe = tmp_path / "ratio_census"
+    subprocess.run(["g++", "-O2", "-o", exe, search.HERE / "ratio_census.cpp"], check=True)
+    lines = subprocess.run([exe, "15"], capture_output=True, text=True, check=True).stdout.splitlines()
+    seen = {}
+    for line in lines:
+        if line.startswith("n="):
+            pairs = re.findall(r"\((\d+),(\d+)\):\d+=(\d+)", line)
+            seen[int(line[2:].split()[0])] = {(int(r), int(g)): int(i) for r, g, i in pairs}
+    assert seen == {n: dict(table) for n, table in verify_ratio.count(15).items()}
+
+
+def test_ratio_family_with_the_other_checker() -> None:
+    """RATIO.md, section 1: the family for k = 2, 3 has the values that verify.py finds."""
+    for k in (2, 3):
+        names, edges, _, _ = verify_ratio.family(k)
+        number = {v: i for i, v in enumerate(names)}
+        for u, v in edges:
+            number.setdefault(u, len(number))
+            number.setdefault(v, len(number))
+        plain = [(number[u], number[v]) for u, v in edges]
+        assert len(number) == 7 * k - 4 and verify.is_mop(len(number), plain)
+        assert verify.parameters(len(number), plain)[1:] == (k, 2 * k - 1)
