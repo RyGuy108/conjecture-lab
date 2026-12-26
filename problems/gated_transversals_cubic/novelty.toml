@@ -21,9 +21,10 @@ read = "no"
 
 [[record.search]]
 source = "zenodo"
-query = "the same web search"
-found = "not searched directly: Zenodo and DataCite were not reachable. The web search gave no record of it"
-read = "no"
+query = "the same web search; Zenodo by Ryan's browser agent, 2026-12-26"
+found = "R. Zhang, doi:10.5281/zenodo.23384102 (15 Oct 2026): the graphs on 12k vertices, k odd, the smallest with 36. It says (p. 6) that it claims no smallest counterexample"
+read = "partly"
+gap = "Zhang's manuscript was read by the browser agent only; DataCite was not reachable"
 
 [[record.search]]
 source = "oeis"
@@ -58,9 +59,10 @@ read = "no"
 
 [[record.search]]
 source = "google-scholar"
-query = "(1,1,3,3,4)-packing coloring claw-free subcubic"
-found = "not searched: no access"
-read = "no"
+query = "\"1,1,3,3,4\" \"claw-free\" packing 36; Romaniello \"claw-free\" \"packing\" subcubic (browser agent, 2026-12-26)"
+found = "nothing on the least order"
+read = "partly"
+gap = "seen by the browser agent only"
 
 [[record.search]]
 source = "record-holder"
@@ -142,9 +144,10 @@ read = "no"
 
 [[record.search]]
 source = "zenodo"
-query = "the same web search"
-found = "not searched directly: Zenodo and DataCite were not reachable. The web search gave no record of it"
-read = "no"
+query = "the same web search; Zenodo by Ryan's browser agent, 2026-12-26"
+found = "R. Zhang, doi:10.5281/zenodo.23384102 (15 Oct 2026): the graphs on 12k vertices, k odd, the smallest with 36. It says (p. 6) that it claims no smallest counterexample"
+read = "partly"
+gap = "Zhang's manuscript was read by the browser agent only; DataCite was not reachable"
 
 [[record.search]]
 source = "oeis"
@@ -179,9 +182,10 @@ read = "no"
 
 [[record.search]]
 source = "google-scholar"
-query = "(1,1,3,3,4)-packing coloring claw-free subcubic"
-found = "not searched: no access"
-read = "no"
+query = "\"1,1,3,3,4\" \"claw-free\" packing 36; Romaniello \"claw-free\" \"packing\" subcubic (browser agent, 2026-12-26)"
+found = "nothing on the least order"
+read = "partly"
+gap = "seen by the browser agent only"
 
 [[record.search]]
 source = "record-holder"

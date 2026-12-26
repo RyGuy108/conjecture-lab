@@ -59,9 +59,10 @@ read = "full"
 
 [[record.search]]
 source = "google-scholar"
-query = "none"
-found = "not searched: no access from this machine"
-read = "no"
+query = "\"attacking robbers\" Brendle Ueckerdt; \"attacking cop number\" \"smallest\"; 2612.35905 (browser agent, 2026-12-26)"
+found = "no minimum order found"
+read = "partly"
+gap = "seen by the browser agent only"
 
 [[record.search]]
 source = "record-holder"
@@ -181,9 +182,10 @@ read = "full"
 
 [[record.search]]
 source = "google-scholar"
-query = "none"
-found = "not searched: no access from this machine"
-read = "no"
+query = "\"attacking robbers\" Brendle Ueckerdt; \"attacking cop number\" \"smallest\"; 2612.35905 (browser agent, 2026-12-26)"
+found = "no minimum order found"
+read = "partly"
+gap = "seen by the browser agent only"
 
 [[record.search]]
 source = "record-holder"
