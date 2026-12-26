@@ -141,7 +141,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | halving_lines_lower | partial | free | | |
 | hankel_square_cube_det | partial | free | | |
 | hex_strip_locating | partial | free | | |
-| house_saturation | partial | free | | |
+| house_saturation | partial | A | fm/a-house-paper | 2026-12-26 |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
