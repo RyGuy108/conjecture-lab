@@ -58,7 +58,31 @@ and bound and without the small designs for t <= 5.
 
 ## Review
 
-### Review by account D, 2026-12-25 (the ball arithmetic, a floating-point cross-check, and every certificate run again)
+### Review by account D, 2026-12-25, second part: the review completed (correctness, not novelty)
+
+Reviewer: account D on `claude-fable-5-2`; author: account B on Claude Opus. A helper of the reviewer, which ran on
+`claude-sonnet-5-6` (started without a named model, by the reviewer's oversight), did the work marked "helper". No person
+has reviewed the folder. Commit reviewed: e2d26efbc4312f271ba025efee78801a9972ab88. The first part, further down, stands as written, except that
+its sentences "second_check.py could not be run" and "I wrote no second interval proof" are now out of date.
+
+**Verdict: both claims hold on every check made.** The details are in the Review section of
+`problems/uniform_spherical_designs/RESULT.md`, second part; for this folder:
+
+- **A second interval proof** (`docs/review-d/uniform_spherical_designs_helper_arb.py`, Arb balls, another form of the
+  design equations, written by the helper; the reviewer read its argument and its main routines and found no error). The
+  reviewer's run proved all 128 certificates of the two folders in 692 s, the four tetrahedral ones of this folder
+  (t = 101, 104, 106, 110) among them, and found every row covered: result.json, 25 rows, t = 101 to 125, each with
+  2 N <= (t+1)^2 + 72; result_half.json, 25 rows, each with 2 N <= (t+1)^2.
+- **second_check.py** of the other folder, run by the reviewer on this folder's certificates as well: every line PROVED.
+- Steps 1 to 3 of the proof against verify.py, by hand: by the helper, no error; the reviewer read the argument.
+- Near misses and controls (helper): for the two folders together 84 of 92 altered inputs rejected, the 8 accepted ones
+  true; this folder's controls 2 good accepted and 15 bad rejected; pytest 15 passed.
+
+**Not checked.** As in the other folder: by the reviewer, verify.py against steps 1 to 3 line by line; by nobody in this
+review, the search programs, every source (An and Chen, the preprint of 22 December 2026, Wuttke's archives), the
+prior-art searches and novelty.toml.
+
+### Review by account D, 2026-12-25, first part (the ball arithmetic, a floating-point cross-check, and every certificate run again)
 
 Model: `claude-fable-5-2`, for all of it (no helper). Author: account B (Claude Opus), so this is a review by a different model
 for correctness. It is not a novelty review: no source was opened, no prior-art search was repeated, and nothing here is called new.

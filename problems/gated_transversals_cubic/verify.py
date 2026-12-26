@@ -620,7 +620,7 @@ def check(path: Path) -> dict[str, int]:
     value, count, listed = record.get("min_order"), record.get("graphs_at_min_order"), record.get("graphs")
     need(type(value) is int and type(count) is int and isinstance(listed, list), "a field is missing or has a wrong type")
     need(count == len(listed) > 0, "the number of graphs differs from the list")
-    need(record.get("searched_up_to") == MAX_ORDER, "the range is not the one checked here")
+    need(type(record.get("searched_up_to")) is int and record["searched_up_to"] == MAX_ORDER, "the range is not the one checked here")
     exceptional = [from_graph6(g) for g in listed]
     need(all(len(g) == value for g in exceptional), "a listed graph has another order")
     for g in exceptional:
@@ -696,7 +696,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(f"CLAIM: least order of a connected claw-free subcubic graph other than T(K_4) with no (1,1,3,3,4)-packing colouring <= {r['value']}")
     print(f"CLAIM: number of connected claw-free subcubic graphs of order {r['value']} with no (1,1,3,3,4)-packing colouring >= {r['count']}")
-    print("The exact values (equality in both lines) follow with the unreviewed written part of PROOF.md.")
+    print("The exact values (equality in both lines) follow with the written part of PROOF.md (hand proofs).")
     return 0
 
 

@@ -1,6 +1,6 @@
 # Proofs
 
-Not reviewed by another model or by a person. A second agent of the same model family re-derived the lemmas (RESULT.md, Review). Sections 0 to 4 and the text of section 5 were written by the author of this record. Section 1 (the defect identity) and
+Reviewed for correctness by account D on another model on 2026-12-25 (RESULT.md, Review: no error found), and by no person. Before that a second agent of the authors' model family re-derived the lemmas (RESULT.md, Review). `check_lemmas.py` tests the lemmas on small cases from the definitions. Sections 0 to 4 and the text of section 5 were written by the author of this record. Section 1 (the defect identity) and
 section 4 (sets of the conjectured density for every k) have an earlier source: Y. Saito's
 unrefereed repository of 9 December 2026 (STATEMENT.md). The proofs below were found and written
 before that source was read. Section 5 has the lower bound for all k; it too was proved earlier, by Y. Tsujimura and again by T. Bakhodirkhodzhaev
@@ -13,7 +13,7 @@ For k >= 1 the **strip** H_k has the vertices (i, x), 0 <= i < k, x in Z, the ho
 has degree 3, except that the vertices of row 0 with x even and those of row k-1 with k-1+x odd
 have lost their vertical edge. So for k >= 2 the degrees are 2 and 3, and for k = 1 all degrees are 2.
 Exchanging "odd" for "even" gives an isomorphic graph (move by one column), so this is the H_k of
-Gomes and Wakabayashi (arXiv:2608.01574), whose convention differs only in that.
+Gomes and Wakabayashi (arXiv:2608.01574), whose convention differs only in that. (The source writes the vertex set as [k] x Z and the edges as u - v in {(+-1, 0), (0, (-1)^(i+j-1))} for u = (i, j). Read literally, with the first coordinate the one that is bounded, this is another graph, for k = 1 a perfect matching. The graph meant has the edges (+-1, 0) along the rows: the source calls H_1 the infinite path, with density 2/5, and its H_k has k rows.)
 
 N(v) is the open neighbourhood. A set S of vertices is **locating-dominating** (LD) if N(v) cap S is
 nonempty for every v outside S, and N(u) cap S != N(v) cap S for distinct u, v outside S.
@@ -53,9 +53,8 @@ sum_{v in W} D(v) = sum_{c in S cap W} (4 - p(c) - (d(c) - t(c))) + T = 4|S cap 
 (a) If there are numbers q >= 0 and M such that, for all n, every n consecutive columns hold at least qn - M defects, then the density of S is at least 1/3 + q/(6k).
 (b) If S is periodic with period L (invariant under x -> x + L) and has R defects in L consecutive columns, its density is 1/3 + R/(6kL).
 
-*Proof.* The distance between (i, x) and (i', x') is at least |x - x'|, and at most |x - x'| + 2k + 1: starting at (i, x), alternate vertical steps toward row i'
-with horizontal steps between two columns where the vertical edge is missing (at (j, x) with no edge toward row j+1, the vertex (j, x+1) has one when it exists, by the
-parity rule), which reaches row i' in at most 2k steps in a column at most 1 away from x; then go along the row.
+*Proof.* The distance between (i, x) and (i', x') is at least |x - x'|, and at most |x - x'| + 2k + 1: starting at (i, x), go toward row i' one row at a time: whenever the vertex reached has no vertical edge toward row i', first take one horizontal step, from column x to x+1 or from x+1 back to x
+(of two neighbours in a row exactly one has the vertical edge in a given direction, by the parity rule). This reaches row i' in at most 2k steps, in column x or x+1; then go along the row.
 So N_r(w) with w in column y contains the columns y - (r - 2k - 1), ..., y + (r - 2k - 1), without w, and lies in the columns y - r, ..., y + r.
 Hence |N_r(w)| = 2kr + O(1) and |N_r(w) cap S| = |S cap W_r| + O(1), where W_r is the set of columns y - r..y + r and O(1) depends only on k. By Lemma 1 with n = 2r + 1,
 |S cap W_r| = kn/3 + (defects in W_r)/6 + O(1). In (a) this is at least kn/3 + qn/6 + O(1); divide by

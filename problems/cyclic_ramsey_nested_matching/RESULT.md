@@ -51,7 +51,7 @@ So every cell of Table 28 with kl <= 25 now has R_cyc(NM_2k, K_l) = kl, and so d
 (9, 3) and (10, 3); for l = 3, R_cyc(NM_2k, K_3) = 3k for every k <= 10.
 None is a counterexample to Conjecture 4.36. The lower bounds come from a general
 construction proved below: R_cyc(NM_2k, K_l) >= kl for all k >= 1, l >= 2 (short argument,
-unreviewed; checked exactly by verify.py for k <= 10, 2 <= l <= 10). We found it stated in
+reviewed by account D on another model, by no person; checked exactly by verify.py for k <= 10, 2 <= l <= 10). We found it stated in
 neither arXiv:2604.16188 nor arXiv:2611.08375 (section "A general lower bound").
 
 2026-12-13 results follow. New exact values (lower bound: a colouring checked by verify.py; upper bound: CaDiCaL UNSAT
@@ -211,10 +211,10 @@ SHA-256. check_lrat.py ran out of the 3 GB budget on the 1.4 GB proofs for (10, 
 (7, 4, 28) (it holds the whole proof in memory); lrat_check.c, which streams, accepted each in
 under a minute.
 
-## A general lower bound: R_cyc(NM_2k, K_l) >= kl for all k >= 1, l >= 2 (unreviewed)
+## A general lower bound: R_cyc(NM_2k, K_l) >= kl for all k >= 1, l >= 2 (reviewed by account D, by no person)
 
-**Status: a short human-checkable argument written on 2026-12-14, not yet reviewed by anyone
-else.** `verify.py` checks the construction exactly for 1 <= k <= 10, 2 <= l <= 10 (the
+**Status: a short human-checkable argument written on 2026-12-14, reviewed for correctness by account D on
+another model on 2026-12-25 (Review below: no error found) and by no person.** `verify.py` checks the construction exactly for 1 <= k <= 10, 2 <= l <= 10 (the
 "constructions" record in result.json) as finite evidence only.
 
 **Construction.** Let n = kl - 1 and put the vertices 0, ..., n-1 on the circle in this order.
@@ -266,7 +266,56 @@ argument is short, so it may well be known to the authors; we found no statement
 
 ## Review
 
-None yet.
+### Review by account D, 2026-12-25 (a review of correctness, not of novelty)
+
+Reviewer: account D on `claude-fable-5-2`; the authors' runs were on Claude Opus models, so this is another model, and no
+person has reviewed the folder. Commit reviewed: f4f14abc537b1f1513107c464b8a283f301a6dd7.
+
+**Verdict: every recorded value holds on every check made.** For each of the 15 cells with a recorded refutation
+(the six cells with l >= 4, the l = 3 cells k = 7, 8, 9, 10, the two monotone-path cells and the three controls) a formula
+written by the reviewer has a good colouring on one point less and is unsatisfiable at the recorded value. Which of
+these values are reproductions is said under Outcome; this review made no literature search.
+
+What was done.
+
+- `docs/review-d/cyclic_ramsey_nested_matching_fable_check.py`, written from STATEMENT.md before `search.py`,
+  `search_dp.py` and the text above about the dp encoding were read; nothing is imported from the folder. Its formula has
+  a variable g(a, m, j) for "the arc of m vertices from a holds j nested red chords" and three implications; it is the
+  same recursion over arcs as the folder's dp encoding, found separately, with other variables and no shared code.
+  - `selftest` (26 s): the definitions, taken literally (all vertex sets and starting points), against the faster
+    functions on all 1,024 colourings of 5 points and 700 random ones of 6 to 9 points, 21,946 comparisons, 0 differences;
+    the formula with every edge fixed against the definitions, 584 colourings, 0 differences; "a good colouring
+    exists" by a search through all colourings of 2 to 6 points against the formula, for nine (kind, k, l), with and
+    without the symmetry clauses, 90 formulas, 0 differences; and the symmetry clauses: every colouring of 4 and 5
+    points has an image under a rotation or reflection that satisfies them.
+  - `solve`, for each cell: on one point less than the recorded value CaDiCaL 3.1.1 finds a
+    colouring, which the reviewer's functions accept; at the recorded value it answers UNSATISFIABLE and the LRAT
+    proof is accepted by the LRAT checker written for these reviews (not an established checker). No symmetry
+    clauses were needed for: K (2,4) at 8, (3,3) at 9, (5,4) at 20 (1 s), (7,3) at 21, (8,3) at 24 (3 s), (3,8) at 24
+    (32 s), (4,6) at 24 (9 s), (6,4) at 24 (26 s), (5,5) at 25 (73 s), (9,3) at 27 (76 s), (10,3) at 30 (1,075 s, a
+    proof of 3.3 GB); MP (3,4) at 10, (6,5) at 22 (2 s), (8,4) at 23 (2 s). With the symmetry clauses: K (7,4) at 28 (809 s, a proof of 1.7 GB; without
+    them no answer in 1,500 s, as in the folder's two computations) and (10,3) at 30 again (719 s).
+  - `record`: all 15 recorded colourings are good by the reviewer's functions, and the residue colouring on kl - 1
+    points is symmetric with no red NM_2k and no blue K_l for all 90 pairs k <= 10, 2 <= l <= 10 (21 of them also by
+    the literal definitions).
+- The general lower bound (section above) was read and reworked by hand: the colouring is well defined; the lengths
+  L_i of nested red chords differ by at least 2 and lie in k - 1 blocks {jl - 1, jl}; a blue K_l would order the
+  residues cyclically. No error found. The paragraph on symmetry breaking and the one on the dp encoding were read:
+  both arguments are sound.
+- The folder's checks, run again: `verify.py` exit 0 (2 min 18 s); controls 3 good and 26 bad, as they must; pytest
+  37 passed. Near misses of the reviewer's own for `verify.py`: an upper bound with no refutation behind it (three
+  kinds), a value of 21 for (5,4), a refutation recorded as not checked or filed under another k, and one edge
+  changed in the colourings for (6,4), (4,8) and MP (6,5) (two edges each) were all rejected; a rotated colouring was
+  accepted, as it must be; the record without the colouring for (6,4) at 23 was accepted, because the residue
+  construction, which `verify.py` checks for k, l <= 10, already gives that lower bound.
+
+Not checked: the folder's 15 stored proofs and their checks by cake_lpr in CI (cake_lpr and drat-trim are not
+installed here; the reviewer's pass of 2026-12-22 named in the claim was on those proofs); `search.py`, `search_dp.py`,
+`check_lrat.py` and `lrat_check.c` were not read line by line; `verify.py` was run and not read line by line; the
+second computation of 2026-12-24 by account B's helper is not in the repo and was not seen; the cell (4,7) at 28
+(off-CI evidence above) and the dead ends; D. Stephen's Zenodo record, the two public proofs of Conjecture 4.32,
+arXiv:2604.16188 and arXiv:2611.08375 were not opened in this review; the literature search and novelty.toml. The
+note in `result.json` still calls the general argument "unreviewed": the record was left as it is.
 
 ## Dead ends
 
