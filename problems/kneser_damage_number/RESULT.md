@@ -7,8 +7,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 - **Written proof, not reviewed by a different model or a person** (PROOF.md, Theorem A): dmg(KG(n, k)) = 2 C(n-2, k-1) for all k >= 2 and n >= 2k+2. The signs of some polynomials in the proof are checked by computer algebra (`certificate.py`).
 - **Written proof, same standing** (Theorem B): C(2k+1, k)/2 <= dmg(KG(2k+1, k)) <= 2 C(2k-1, k-1) for all k >= 2.
 - **By program, in CI, from the definition of the game:** 5, 8, 10, ..., 24 for k = 2, n = 5..14, and 20, 30, 42, 56 for k = 3, n = 7..10.
-- **Open here:** n = 2k+1 for k >= 5. For k = 2 the value is 5, one less than the upper bound; for k = 3 it is the upper bound 20.
-  For k = 4 see "Off-CI".
+- **Open here:** n = 2k+1 for k >= 4. For k = 2 the value is 5, one less than the upper bound; for k = 3 it is the upper bound 20; for k = 4 see "Off-CI".
 
 If Theorem A holds, it answers the question of arXiv:2608.15226 for all n except n = 2k+1. It was not found in the places listed in STATEMENT.md. Those do not include Google Scholar, MathSciNet, zbMATH, Zenodo and the trackers, so every claim is at level `none`.
 
@@ -26,7 +25,18 @@ Python 3.13, sympy, numpy as locked in `uv.lock`; all times on one cloud machine
 
 `offci/closed_family.cpp` (g++ -O3) searches for a closed family with at most B members in the case n < 3k.
 
-@@CF@@
+| n, k | B | answer | nodes | time |
+| --- | --- | --- | --- | --- |
+| 7, 3 | 19 | none | 12324 | under 1 s |
+| 8, 3 | 29 | none | 1662 | under 1 s |
+| 9, 4 | 70 | exists | 16358 | under 1 s |
+| 9, 4 | 69 | not finished | | stopped after about 25 CPU minutes |
+
+An older version of this program, run by another session on 2026-12-26, reported that no family with 69 members exists for (9, 4), which would give dmg(KG(9, 4)) = 70. That run was not repeated here, so the value is not claimed.
+
+## Review
+
+Not reviewed by a different model. Steps to attack first: Lemma 2 (the cop position C and the two types), the images (5.4) to (5.7), the expansion (5.9) for i = k, and whether the cases in `certificate.py` cover all k and n.
 
 ## Dead ends
 

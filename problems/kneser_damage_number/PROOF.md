@@ -297,7 +297,7 @@ This proves the lower bound in Theorem A for n >= 3k, and with Section 4 for all
 *Proof of Theorem B.* The upper bound is Lemma 1. Let 𝒟 be as in Lemma 2. Since 2k+1 < 3k for k >= 2 (for k = 2: 5 < 6), all members are near. R has k+1 neighbours, the k-subsets of its complement, and k of them contain y(R). So each R in 𝒟 has at most one neighbour outside 𝒟, and
 at most |𝒟| edges leave 𝒟. The graph is regular of degree k+1 on V = C(2k+1, k) vertices, with the eigenvalues (-1)^i (k+1-i), 0 <= i <= k; the second largest is k-1. So at least (k+1 - (k-1)) |𝒟| (V - |𝒟|)/V edges leave 𝒟. Hence V - |𝒟| <= V/2. ∎
 
-For k = 2 the lower bound is 5, and the cop can keep the damage at 5 (known from the source paper, and found again by `verify.py`). For k = 3 the value is 20 = 2 C(5, 2), by `verify.py`. RESULT.md says what is known for k = 4. We do not know the value for k >= 5.
+For k = 2 the lower bound is 5, and the cop can keep the damage at 5 (known from the source paper, and found again by `verify.py`). For k = 3 the value is 20 = 2 C(5, 2), by `verify.py`. RESULT.md says what is known for k = 4. We have no proof of the value for any k >= 4.
 No positive semidefinite matrix of the form (4.1) can settle this case for all k at once, since it would give the false bound 6 for the Petersen graph.
 
 ## 9. What was checked by program, and what was not

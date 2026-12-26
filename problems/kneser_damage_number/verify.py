@@ -16,7 +16,6 @@ What is recomputed, for n = 5..k2_to with k = 2 and n = 7..k3_to with k = 3:
          against every robber move: with X = R - C and Y = C - R, after the robber's move to R' and the cop's answer the
          new pair lies inside (Y, X), and neither part is empty. So there are points p, q with exactly one of them in
          every vertex the robber visits without being caught, and the claimed value is the number of such vertices.
-The entries under `off_ci` are only tested for their form.
 """
 
 from __future__ import annotations
@@ -133,17 +132,15 @@ def solve_game(n: int, k: int) -> int:
 
 
 def check(record: object) -> list[str]:
-    need(isinstance(record, dict) and set(record) == {"k2_to", "k3_to", "values", "off_ci"}, "wrong keys")
+    need(isinstance(record, dict) and set(record) == {"k2_to", "k3_to", "values"}, "wrong keys")
     assert isinstance(record, dict)
-    k2_to, k3_to, values, off_ci = record["k2_to"], record["k3_to"], record["values"], record["off_ci"]
+    k2_to, k3_to, values = record["k2_to"], record["k3_to"], record["values"]
     need(type(k2_to) is int and 6 <= k2_to <= 14 and type(k3_to) is int and 7 <= k3_to <= 11, "ranges")
     wanted = [(n, 2) for n in range(5, k2_to + 1)] + [(n, 3) for n in range(7, k3_to + 1)]
-    for rows in (values, off_ci):
-        need(isinstance(rows, list), "a list of rows is needed")
-        for row in rows:
-            need(isinstance(row, list) and len(row) == 3 and all(type(x) is int for x in row), "a row is [n, k, value]")
+    need(isinstance(values, list), "a list of rows is needed")
+    for row in values:
+        need(isinstance(row, list) and len(row) == 3 and all(type(x) is int for x in row), "a row is [n, k, value]")
     need([(n, k) for n, k, _ in values] == wanted, "the rows do not match the ranges")
-    need(all(k >= 4 and n > 2 * k for n, k, _ in off_ci), "off-CI rows are for k >= 4")
     for n, k, claimed in values:
         upper = solve_game(n, k) if (n, k) == (5, 2) else strategy_bound(n, k)
         need(claimed == upper, f"({n}, {k}): the cop can keep the damage at {upper}, the record says {claimed}")

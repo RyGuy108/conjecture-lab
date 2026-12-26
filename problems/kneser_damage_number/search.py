@@ -2,8 +2,7 @@
 
     uv run python problems/kneser_damage_number/search.py
 
-verify.py recomputes the rows under `values` from the game. The rows under `off_ci` come from offci/closed_family.cpp
-(lower bound) and the cop's strategy (upper bound); see RESULT.md.
+verify.py recomputes the rows from the game.
 """
 
 from __future__ import annotations
@@ -24,13 +23,12 @@ def record(k2_to: int = 14, k3_to: int = 10) -> dict:
         "k2_to": k2_to,
         "k3_to": k3_to,
         "values": [[n, k, damage(n, k)] for n, k in cases],
-        "off_ci": [[9, 4, damage(9, 4)]],
     }
 
 
 if __name__ == "__main__":
     data = record()
-    rows = lambda key: ",\n".join("    " + json.dumps(row) for row in data[key])
+    rows = ",\n".join("    " + json.dumps(row) for row in data["values"])
     head = f'{{\n  "k2_to": {data["k2_to"]},\n  "k3_to": {data["k3_to"]},\n'
-    body = f'  "values": [\n{rows("values")}\n  ],\n  "off_ci": [\n{rows("off_ci")}\n  ]\n}}\n'
+    body = f'  "values": [\n{rows}\n  ]\n}}\n'
     Path(__file__).with_name("result.json").write_text(head + body)
