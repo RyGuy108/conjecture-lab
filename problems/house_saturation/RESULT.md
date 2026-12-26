@@ -17,7 +17,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 | extremal graphs | 1 | 3 | 5 | 1 | 5 | 7 | 6 | 7 | 7 | 10 |
 
 The values for n = 5..9 are not ours: they are in a table of Jambulapati and Faudree (2014). The general statement was not found in the places listed in
-STATEMENT.md. Google Scholar, MathSciNet, zbMATH, Zenodo and House of Graphs were searched in part by Ryan's browser agent on 2026-12-25, with nothing found; OEIS, the trackers and a walk through the arXiv listing of the last twelve months are missing, so
+STATEMENT.md. Google Scholar, MathSciNet, zbMATH, Zenodo and House of Graphs were searched in part by Ryan's browser agent on 2026-12-25, with nothing found; OEIS, several trackers and more of arXiv were searched on 2026-12-26, also with nothing found. A full walk through the arXiv listing of the last twelve months is missing, so
 the novelty record (novelty.toml) is incomplete and every claim is at level `none`.
 
 The extremal graphs for even n are listed for n = 6, 8, 10, 12, 14 only (`result.json`); nothing general is claimed about them.
@@ -127,6 +127,56 @@ second reader's SAT search named in PROOF.md section 8 are still not in the repo
 
 **Not checked.** Novelty and the cited sources (no network). The proof for n >= 16 beyond reading; there is no formal proof. `make check`
 for the whole repository.
+
+### Review of the paper by account D, 2026-12-26 (`papers/house_saturation` against PROOF.md; correctness, not novelty)
+
+Model: `claude-fable-5-2`, no helper. Author: account A on Claude Opus. Commit read: 2a1af023b66efc0a13a2975072c62184b58725e4 (main); the files of the
+paper are the ones of e27bed4 (pull request 209). PROOF.md is unchanged since the review above, so `reviewed_commit` stays. Nothing in the paper or
+the proof was edited.
+
+**Verdict: holds. No error and no gap found.**
+
+**What the paper rearranges, checked first.**
+
+| Passage | By hand | By the reviewer's program, on all 173,123 house-saturated graphs with 5 to 14 vertices |
+|---|---|---|
+| Lemma 4.2 (neighbours of a leaf), Lemma 4.4, Proposition 4.5, Lemma 4.6 (PROOF.md 3.2 to 3.8) | hold | every statement from every vertex u that the proof allows, 0 wrong |
+| Lemma 5.2 (\|M\| is not 1 in Case 2), Lemma 5.5 (M is empty when σ(G) ≤ 0), and their use in Section 5.2 (parts of 4.8) | hold | the same |
+| Proof of Lemma 6.3 (the list of components, 5.3) | holds | the list and the claim on L_1 and L_2, by enumeration |
+| Lemma 6.6(e) (from 5.7 and 6.3) | holds, by hand for each of N_3 to N_6 | reached by no graph with at most 13 vertices and by two graphs with 14 vertices, where it holds |
+
+**The rest against PROOF.md.** Sections 2 to 7 were read line by line. No case, hypothesis or reason was lost, and every lemma is used under its
+hypotheses. Theorems 1.1 and 1.2 say what Theorems A and B of PROOF.md prove.
+
+**Section 8 against RESULT.md and the review above.** Table 1 and the other numbers agree. The sentence that exactly one house-saturated graph with at
+most 14 vertices has two links with different neighbourhoods was confirmed (it has 14 vertices).
+
+**Wording, for the author (nothing was changed).**
+
+1. Section 8.2 names fewer rearranged passages than there are: also Lemma 6.6(e) with (7.2), Lemma 2.4 in Case 1, Lemma 4.4 and Section 3. Its
+   sentence "The second model has not read these changes" is out of date after this review.
+2. Section 8.3 does not name Zhang, Bian, Gould and Ji (SSRN 6642106), which STATEMENT.md lists as unread.
+3. Section 8.1, "The numbered statements of the original version of the proof were tested on all these graphs": the review of 25 December read
+   2.3, 2.5 and the case analyses and did not recompute them. With the program below the statements of Sections 2 to 7 of the paper are tested.
+4. `\repocommit` in main.tex names a commit that does not contain numbers.py.
+5. The docstring of numbers.py says n ≤ 9 where the code stops at 8.
+6. The verdict in STATEMENT.md ("not yet reviewed") and line 20 of this file ("OEIS, the trackers and a walk through the arXiv listing of the last
+   twelve months are missing") no longer match Section 8.3 of the paper.
+
+**Commands.**
+
+```sh
+python3 papers/house_saturation/numbers.py                           # exit 0, n = 5 to 8, 0 failures
+uv run python docs/review-d/house_paper_fable_check.py               # exit 0
+uv run python docs/review-d/house_paper_fable_check.py --self-test   # five wrong variants, each noticed
+```
+
+Off CI, with the lists of all house-saturated graphs from `docs/review-d/house_saturation_fable_gen.c` (5 to 14 vertices; 23 minutes for 14):
+numbers.py gives 0 failures and reaches Lemma 6.6(e) twice; the reviewer's program tests 106 statements, 0 wrong, in under three minutes. It is own
+code with integers only and takes nothing from `problems/` or from numbers.py.
+
+**Not checked.** Novelty and the literature; no cited source was opened. The LaTeX was not compiled (labels, references and citations were checked
+by a script). Nothing was computed for 15 vertices in this review.
 
 ### Earlier reading by the author's side
 

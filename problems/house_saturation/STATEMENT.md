@@ -39,7 +39,10 @@ odd n >= 7, all house-saturated graphs with 3(n-1)/2 edges (PROOF.md, Theorem B)
     OpenAlex, works citing Hua and Peng (bull), arXiv:2606.22006 and Faudree and Gould 2013; Crossref; DataCite; Zenodo; OEIS (the values, no match); GitHub code; clones of FlareZ123/sniper and isitsolved/journal; the home pages of
     leapsinbounds.org, zerothesis.com and isitsolved.com. No value or bound for the house for general n. Read in full: Faudree and Gould 2013 (author's copy; complete graphs minus a graph on at most 4 vertices, not the house) and DS19v2 (text search: no house,
     theta graph or chord). Table 1 and Figure 3 of arXiv:2606.22011v1 show that the announced paper of Ji et al. is on the kite and on K_4 with a subdivided edge, not on the house.
-  - Still unread: Hua and Peng, "Minimum bull-saturated graphs"; a clean copy of the table of Jambulapati and Faudree (printed in J. Combin. Math. Combin. Comput. 99 (2016) 167-185); Zhang, Bian, Gould and Ji, SSRN 6642106 (by title not on the house).
+  - **2026-12-26, read since:** the manuscript of Jambulapati and Faudree (18 Nov 2014, supplied by Ryan as the PDF of Memphis Digital Commons), table on p. 6: the house column is 5, 8, 9, 10, 12 for n = 5..9, with the columns in line. No formula or bound
+    for general n. Not compared with the printed version (J. Combin. Math. Combin. Comput. 99 (2016) 167-185). By Ryan's browser agent (its reports, not checked again here): Hua and Peng, "Minimum bull-saturated graphs", pp. 1-13 with Figures 1-8, no
+    house, and Problem 1 (p. 13) names no graphs; Zhang, Bian, Gould and Ji, SSRN 6642106, all but the lower half of p. 7 and the upper half of p. 11: complete graphs minus a book, on at least 7 vertices, so not the house, which is not mentioned; p. 2 repeats
+    a question of Faudree and Gould on K_t minus a tree with fewer than t vertices, and the house (K_5 minus the path P_5) is just outside it.
     Not searched: Chinese-language journals; the arXiv listing of the last twelve months in full.
 - **Sources:**
   - arXiv:2606.22006v2, opened 2026-12-24 (full text through alphaXiv). It says that, with earlier results, the house is "the only connected graph on 5 vertices
@@ -48,7 +51,7 @@ odd n >= 7, all house-saturated graphs with 3(n-1)/2 edges (PROOF.md, Theorem B)
     three connected graphs on 5 vertices with undetermined saturation number, the kite (solved there), H_5 = C_5 plus a chord, and K_4 with an edge replaced by a path of length two.
   - A. Jambulapati, R. Faudree, "A Collection of Results on Saturation Numbers" (2014; archived at
     swap.stanford.edu from icme.stanford.edu), opened 2026-12-24 through a tool that extracts text: its table of values for
-    n = 5..9 has a column for the house, read as 5, 8, 9, 10, 12. The columns are misaligned in the extracted text (most of all at n = 5), so this reading is not certain. It states no bound for
+    n = 5..9 has a column for the house, read as 5, 8, 9, 10, 12. The columns are misaligned in the extracted text (most of all at n = 5), so this reading was not certain; it was confirmed on 2026-12-26 in the manuscript (above). It states no bound for
     general n for the house. These values are credited to it; the exception n = 8 is visible there.
   - B. L. Currie, J. R. Faudree, R. J. Faudree, J. R. Schmitt, "A survey of minimum saturated graphs", Electron. J. Combin. DS19v2 (2021), searched
     2026-12-24 through a tool that answers questions on the text: no house, theta graph or C_5 plus a chord found.
@@ -61,7 +64,7 @@ odd n >= 7, all house-saturated graphs with 3(n-1)/2 edges (PROOF.md, Theorem B)
     search again just before anything is posted.
 - **What is known:** the values for n = 5, ..., 9 (Jambulapati and Faudree, by computer). No general bound for the house was found in the places listed.
   Saturation numbers are not monotone in the graph, so the known results for C_5 or for graphs containing the house do not carry over in one step.
-- **Verdict:** stated as open in June and August 2026. This problem adds a written proof of the value for every n and of the extremal graphs for odd n, not yet reviewed.
+- **Verdict:** stated as open in June and August 2026. This problem adds a written proof of the value for every n and of the extremal graphs for odd n. A different model found no error in it (RESULT.md, Review); its novelty has not been reviewed.
   Not found elsewhere in the places listed.
 
 ## Target screen

@@ -19,8 +19,8 @@ Written `h × y × z`, with h the thickness, "tileable" meaning tiled by integer
 
 **By computer, for every length z:**
 
-6. The exact lists of z for 80 cross-sections h × y (`result.json`, "strips"), among them thickness 7 for 7 ≤ y ≤ 36. `strip.cpp` found them, and CI proves all 80 with a separate program (`verify_strips.py` with `strip_check.cpp`, added on 2026-12-26 after the review below and not reviewed). `verify.py`
-   proves 29 of them once more with code of its own ("ci": true in the record: thickness 7 for 7 ≤ y ≤ 22, and some of thickness 9, 10 and 11), and the reviewer's program found 62 of the 80 again.
+6. The exact lists of z for 80 cross-sections h × y (`result.json`, "strips"), among them thickness 7 for 7 ≤ y ≤ 36. `strip.cpp` found them, and CI proves all 80 with a separate program (`verify_strips.py` with `strip_check.cpp`, added on 2026-12-26 and reviewed in the second part of the Review below). `verify.py`
+   proves 29 of them once more with code of its own ("ci": true in the record: thickness 7 for 7 ≤ y ≤ 22, and some of thickness 9, 10 and 11), and the reviewer's programs found all 80 again (62 in the first part of the Review, all 80 in the second).
 
 The table gives the least generators of the possible z: z is possible exactly when it is a sum of them. Entries in *italics* are proved in CI by `verify_strips.py` only, the others by `verify.py` as well.
 
@@ -35,7 +35,7 @@ The table gives the least generators of the possible z: z is possible exactly wh
 | 14 | *14: 2, 7*; *15: 14, 15*; *16: 2* |
 | 15 | *15: 3, 5* |
 
-A consequence: 14 × 15 × 181 is not tileable (181 is the largest number that is no sum of 14 and 15), so the least n in item 4 lies between 15 and 38. The lower end rests on the list for 14 × 15, which `strip.cpp` and `strip_check.cpp` give and the reviewer did not recompute.
+A consequence: 14 × 15 × 181 is not tileable (181 is the largest number that is no sum of 14 and 15), so the least n in item 4 lies between 15 and 38. The lower end rests on the list for 14 × 15, which `strip.cpp` and `strip_check.cpp` give and which the reviewer recomputed in the second part of the Review.
 
 **Left open:** thickness 7 with 37 ≤ y ≤ 99 (the construction gives many boxes there, but nothing shows that the others fail); the same for each h ≥ 9; the least n in item 4.
 
@@ -178,6 +178,91 @@ says. STATEMENT.md's definition of a tiling is the one used in PROOF.md, in veri
 - `strip.cpp`, `closure.cpp`, `search.py` and `test_problem.py` were not read; `check_lemmas.py` was run and read in outline only.
 - Dead ends, the third and fourth points (7 × 33 × 94, signed tilings).
 - No Lean statement exists for this folder.
+
+### Review by account D, 2026-12-26, second part (strip_check.cpp and verify_strips.py)
+
+Model: `claude-fable-5-2`, no helper. Author: account A on Claude Opus. Correctness only, not novelty. Commit read:
+2a1af023b66efc0a13a2975072c62184b58725e4 (main); the two programs and their controls were added in 43f4c0f, after the first part of this review.
+PROOF.md, verify.py and result.json are unchanged. `reviewed_commit`: c7dfe87de2a71d69b66ec3daaf610d2c79f5e395, which adds this section, the sentences about this review in
+the Outcome above, in claims.toml and in status.toml, and the reviewer's two new programs. Nothing in the author's programs was edited. This part
+covers what the author's note below calls not reviewed.
+
+**Verdict: holds. The argument that the two programs rely on is right, and the code does what it says. No error found.** All 80 lists were found
+again with a program of my own, the 18 that the first part left out among them, with and without the symmetries.
+
+**1. The two programs, read in full** (strip_check.cpp, 240 lines; verify_strips.py, 77 lines).
+
+- *The graph.* It is the one of Lemma 3: a node gives for each cell the length by which its cube reaches beyond the plane; a step covers the cells
+  of value 0 with squares of prime side and moves the plane by the least value. `cover` always fills the first free cell, and the square that
+  covers it must have it as its least cell, so every cover is found once. Squares with the same corner are nested, so leaving the loop at the
+  first clash loses nothing. After a clash the values of the smaller square stay in `value`, which is harmless: every cell outside `filled` is
+  written again before a cover is complete. The primes up to 13 are all primes up to 16, the largest thickness allowed, and a value fits into
+  four bits. Nodes are compared by their full key, so a collision of hashes cannot merge two nodes.
+- *Symmetry.* The three reflections, and for h = y the eight maps of the square, form a group, map steps to steps of the same length and fix node
+  0. Taking the least image is therefore a choice of one node from each class, and a walk between classes from node 0 lifts to a walk between
+  nodes of the same length; only node 0 lies in its class. So the lengths of closed walks at node 0 are the same in both graphs.
+- *Step 1* (nodes that lead back to node 0) is a search in the reversed graph. With no generator the program asks whether any edge enters node
+  0; every node was reached from node 0, so this is "some tiling exists".
+- *Step 2.* If d divides dist(a) + w − dist(b) for every edge a → b between nodes that lie on closed walks at node 0, the sum over a closed walk
+  is its length and is a multiple of d. The test runs over every such edge. It is sufficient and need not be necessary; a failure only rejects.
+- *Step 3.* c is found from gens[0]/d successive multiples of d that are sums of generators, so every multiple of d from c on is a sum. The
+  lengths up to max(c − 1, largest generator) are listed exactly, node by node, and compared with the sums one by one. The set of lengths is
+  closed under addition and contains every generator (each is at most that bound and was compared), so it contains every sum; a length above
+  the bound is a multiple of d and at least c, so it is a sum. Hence "PROVED" is printed only when the two sets are equal for every z. The
+  program also refuses a generator that is a sum of smaller ones, so the list must be the least one.
+- *verify_strips.py* checks the form of the record (integers that are not booleans, y ≥ h, no cross-section twice), runs strip_check once for
+  each entry and accepts only exit 0 with the exact line "PROVED h y states". Bad arguments (exit 2: h above 16, more than 256 cells, a generator
+  above 5000 or out of order) are rejected as well.
+
+**2. One generator too many or too few.** Both are rejected, by the argument above and in every case tried: 44 altered records (kept outside the
+repository), 42 rejected and 2 accepted, each as expected. Rejected among others: for 7 × 13 the lists 30; 42; 36, 42; 30, 42, 71; 30, 42, 72
+(a sum of smaller ones); 30, 42, 78 and 30, 42, 108 (multiples of 6 that are no sums); 42, 30; 30, 30, 42. For 7 × 27 the list without its
+first, a middle or its last generator, with 178 replaced by 180, and with 180 or 4998 added. For 11 × 11 the lists 11; 30; 11, 19, 30; 11, 30,
+41. For 14 × 14 the lists 2 and 2, 7, 9; 12 × 16 with 2, 3; 10 × 20 with 2 alone; 7 × 8 with 56; `states` one too small or one too large; h and y
+exchanged; a boolean, a string, 1 or 5001 as a generator; a missing key. Accepted: seven of the recorded lists alone, and the same with one
+cross-section left out. A record with fewer cross-sections is accepted because the program proves what the record lists, and its last line
+names the number ("6 lists proved"); the claim `strips` names 80.
+
+**3. The wrong list of the first part.** 7 × 23 with the generator 31 is rejected, as the single generator ("some length is not a multiple of
+31") and next to the right one (30, 31: "the length 31 is a sum of the generators and does not occur").
+
+**4. The 18 lists that the first part left out.** Until today these rested on strip.cpp and strip_check.cpp only, both by account A: 7 × 32 to
+36; 10 × 20, 21; 11 × 16, 17, 18, 20; 12 × 16, 17; 13 × 17; 14 × 14, 15, 16; 15 × 15. All 18 were found again here, each twice, with and without
+the symmetries (the largest without them: 7 × 36 with 24,638,939 profiles, 14 × 16 with 21,480,567, 15 × 15 with 18,873,799). So no list rests
+on account A's programs alone any more, and "14 × 15 × 181 is not tileable" follows from a list that I recomputed.
+
+**The reviewer's program** (`docs/review-d/boxes_by_cubes_fable_strips.c` with the driver `boxes_by_cubes_fable_strips.py`; no code from the
+problem folder, only result.json is read):
+
+```sh
+uv run python docs/review-d/boxes_by_cubes_fable_strips.py              # exit 0, about one minute on 8 cores: all 80 lists
+uv run python docs/review-d/boxes_by_cubes_fable_strips.py --plain      # exit 0, about 5 minutes, about 10 GB: the same without the symmetries
+uv run python docs/review-d/boxes_by_cubes_fable_strips.py --self-test  # 20 lists in three ways, 14 of them wrong, each noticed
+```
+
+- It builds the same kind of graph with code of its own and covers every length in a third way, different from verify.py and strip_check.cpp:
+  for each profile and each class modulo the least generator m it finds the least length of a walk from the profile 0 (shortest paths on pairs),
+  then the least positive length P[r] of a closed walk in each class. The lengths are the sums of the generators exactly when P[0] = m and each
+  P[r] is the least sum of generators in its class. No gcd and no bound on the lengths is needed.
+- Default run: 80 lists, 0 wrong, 27,659,194 profiles up to symmetry in all, and for every list the number of profiles equals `states` in
+  result.json (the first part had not checked these numbers).
+- With `-a` the program allows cubes of every side from 2 to h, so that Lemma 1 is not used: run by hand for the 53 lists
+  with at most 20,000 states, with the symmetries, all 53 are right in that graph too. The self-test uses this mode as well.
+- The folder's own checks at this commit: `verify_strips.py` exit 0 in 27 seconds on 8 cores (102 seconds of processor time); its good control
+  accepted and its 15 bad controls rejected, each for the reason its name gives; `pytest problems/boxes_by_cubes` 37 passed.
+
+**Remarks for the author (nothing was changed).**
+
+1. verify_strips.py accepts a record with fewer cross-sections and then prints a claim for fewer (point 2). CI runs it on result.json, so the
+   claim for 80 stands; a test that the record has 80 entries would pin it.
+2. The key "ci" must be present and is not used by verify_strips.py.
+3. "How it was checked" says about 30 seconds on 4 cores for verify_strips.py; the processor time here was 102 seconds.
+4. Two sentences now out of date, left as they are: PROOF.md, section 5 ("computed by `strip.cpp` only") and section 6 ("(off CI)"), which the
+   author's note below already names.
+
+**Not checked.** Novelty. strip.cpp, closure.cpp and search.py were not read; the new tests in test_problem.py were run, not read. Whether the
+80 cross-sections are the right ones to list is not a claim. Thickness 7 with y from 37 on, and 13 × 16 and 11 × 21, which gave the author no
+result, were not tried. No Lean statement exists for this folder.
 
 ### After this review (the author's note, 2026-12-26)
 
