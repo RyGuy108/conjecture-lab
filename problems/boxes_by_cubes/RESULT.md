@@ -6,7 +6,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 Written `h × y × z`, with h the thickness, "tileable" meaning tiled by integer cubes of side at least 2.
 
-**By written proof (PROOF.md), not reviewed yet:**
+**By written proof (PROOF.md), reviewed for correctness by account D on another model (Review below), not read by a person:**
 
 1. Thickness 2 and 4: tileable exactly when y and z are even. Thickness 3: exactly when 3 divides both.
 2. Thickness 5, 6, 8: tileable exactly when the face y × z is tiled by squares of sides 5 and 6; 2 and 3; 2 and 15. In numbers: for sides p, q this means p | y, z, or q | y, z, or pq divides one side and the other is pa + qb.
@@ -52,6 +52,124 @@ uv run python problems/boxes_by_cubes/search.py strips 7 13 9 19   # exact lists
 - Off CI (gcc, 4 cores, 26 Dec 2026): the largest graphs were 7 × 36 (6.2 million slices up to symmetry), 14 × 16 (5.4 million) and 14 × 15 (4.3 million), about one to three minutes each. 13 × 16 and 11 × 21 passed the limit of 9 million slices and gave no result.
 
 ## Review
+
+### Review by account D, 2026-12-26 (PROOF.md, every section, and verify.py)
+
+Model: `claude-fable-5-2`, no helper. Author: account A on Claude Opus, so this is a review by a different model for correctness. It is not a novelty
+review: the literature search was not repeated, and nothing here is called new.
+
+Commit read: 079479c82654080d23cfd9b41d7cbcc4b7594281; the folder was last changed in c49d6a9025ee263013adfea492bc7ba95d711967 (git tree
+487ddfa5f6bd09cbbbea9ead19a0964caed5c5da; PROOF.md SHA-256 1522ac97..., verify.py 640c345f..., result.json c0671c4c...). `reviewed_commit`:
+REVIEWED_COMMIT, which adds this section, the sentences about review in the Outcome above, in claims.toml and in status.toml, and
+the reviewer's two programs. No receipt: the status stays `partial`.
+
+**Verdict: the proof holds. No error and no gap found.** Every line of PROOF.md was reworked by hand, and every numbered statement was recomputed from
+the definition of a tiling. The lists that CI does not prove (item 6 above) are a separate matter: 14 of the 51 were recomputed here, the other 37 were
+not.
+
+| Statement | By hand | By the reviewer's program |
+|---|---|---|
+| Lemma 1 (prime sides) | holds | 1,075 boxes of volume up to 600: the search with every side at least 2 and the search with prime sides agree |
+| Lemma 2 (roots of unity) | holds | used in Theorem 1 and Theorem 2, tested there |
+| Theorem 1, sufficiency | holds: the six tilings are valid | tilings painted cell by cell |
+| Theorem 1, h = 2, 3, 4 | holds | the table equals the set of closed walks, for every z, for y up to 20, 20 and 18 |
+| Theorem 1, h = 5 and h = 6 | holds, the count in the border row included | the same for y up to 18 and 16; kinds of lines, regions and row counts on painted tilings |
+| Theorem 1, h = 8 | holds: the six kinds of lines, each of the eleven entries of (*), the step u = −1, the four cases, the row count | the same for y up to 17; all six kinds occur; six tilings with an odd side |
+| Theorem 2 | holds | 5,008 cases of volume up to 350 |
+| Gluing, the pinwheel | holds | every recorded pinwheel painted cell by cell |
+| Theorem 3 (38; 40 with cubes of sides 2, 3, 5, 7) | holds, given the finite construction | all 9,880 boxes with sides 38 to 75 and all 11,480 with sides 40 to 79 rebuilt |
+| Theorem 4 | holds, given the finite construction | for h = 7 and 9 to 37, every face with sides N_h to 2N_h − 1 rebuilt |
+| Lemma 3 (slices and walks) | holds | walks against the search from the definition on the same 1,075 boxes |
+| The 29 lists marked "ci" | (computation) | all 29 found again, for every z, by another method |
+| The 51 other lists | (computation) | 14 found again: 7 × 23, 24, 25, 28; 9 × 15, 16, 18, 19; 10 × 14, 15; 11 × 11, 12, 15; 12 × 12. The other 37 were not recomputed |
+
+**The three places the author named.**
+
+1. *PROOF.md, section 2, thickness 8.* The sums of primes that give 8 are 2+2+2+2, the three orders of 2+3+3 and the two orders of 3+5; a cube of
+   side 7 would leave a gap of 1. I rebuilt the table (*) from this list: sides 2 at heights 0, 2, 3, 4, 6 lie over A ∪ N, N, B, N, C ∪ N; sides 3 at
+   heights 0, 2, 3, 5 lie over B ∪ C ∪ D, A, C, A ∪ B ∪ E; sides 5 at heights 0 and 3 lie over E and D. All eleven entries agree with PROOF.md. At
+   u = −1 the first row gives P_N = P_B = 0 and, by subtraction, P_A = P_C = 0 for every v; at v = ζ_3 the second row then gives P_D = P_E = 0, and at
+   v = ζ_5 the third row does. So the polynomial of the face vanishes at (−1, ζ_3) and (−1, ζ_5), which is "2 | y or 15 | z", and the four cases follow.
+   In the border row, n, b, a + n, c + n are even and 3 divides a, c, b + c + d and a + b + e, so for odd z the sum d + e is odd and d ≡ e (mod 3);
+   with d = 5d′ and e = 5e′ this forces |d′ − e′| ≥ 3 and z ≥ 15. Each step holds. The program checks the same facts on tilings: for each of the eleven
+   entries, the cubes of that side and height lie exactly over the named kinds of lines and that region is a union of squares of that side, and each
+   border row has the stated congruences, an odd row has d + e odd, d ≠ e and length at least 15.
+2. *Lemma 3.* The proof holds: after a cover every value is positive, so every edge has weight at least 1; squares are placed only on cells with
+   value 0, so the cubes of a walk do not overlap; a walk that ends at node 0 leaves no cube beyond z; the values stay below min(h, y). The statement
+   uses Lemma 1, as it says.
+3. *verify.py* (read in full). `build` handles the triples in an order in which every part of a cut or pinwheel comes earlier, checks each pinwheel's
+   five rectangles by area and pairwise disjointness, and stops if a part is missing. The slice graph is the one of Lemma 3. `check_lengths` follows
+   pairs (node, class of the length) with the exact length below a bound and the residue above it, which covers every z; an empty list of generators
+   is handled. It is exact integer arithmetic throughout and imports nothing from the folder. One limit, which RESULT.md states: strips not marked
+   "ci" are checked for form only (see the near misses).
+
+**The reviewer's programs** (`docs/review-d/boxes_by_cubes_fable_check.py` and `boxes_by_cubes_fable_build.c`; nothing imported from `problems/`,
+only result.json is read):
+
+```sh
+uv run python docs/review-d/boxes_by_cubes_fable_check.py              # exit 0, about 45 seconds
+uv run python docs/review-d/boxes_by_cubes_fable_check.py --self-test  # 14 cases
+```
+
+- A. From the definition alone: a search that fills the first empty cell with a cube of any side at least 2 decides all 1,075 boxes with sides from 2
+  and volume up to 600. It agrees with the same search restricted to prime sides (Lemma 1), with the closed walks (Lemma 3), and with the table of
+  Theorem 1 in 1,926 cases (box and thickness).
+- B and C. My own slice graph, and another way to cover every z than the one in verify.py: every closed walk at node 0 has a length divisible by g
+  (found from labels on the nodes), the gcd of the generators divides g, and the lengths below the conductor of the semigroup are listed. For
+  h = 2, 3, 4, 5, 6, 8 and y up to 20, 20, 18, 18, 16, 17 (103 slices, 4,246 nodes) the set of lengths equals the set that Theorem 1 gives, for
+  every z. 393 tilings drawn from the walks were painted cell by cell; all eleven kinds of lines for h = 5, 6, 8 occur in them.
+- D. Theorem 2: 5,008 cases (box and three primes) of volume up to 350.
+- E. The C program builds boxes from cubes of prime side, cuts, and the recorded pinwheels, each pinwheel painted cell by cell: 1,865,600 boxes with
+  sides up to 230 (21 cubes, 1,864,940 by a cut, 639 by a pinwheel) and 115,456 boxes with sides up to 100 from cubes of sides 2, 3, 5, 7 (136
+  pinwheels). Every box asked for by Theorems 3 and 4 is among them. The 163 built boxes of volume up to 400 have a tiling by part A. The program
+  can say no: sides 37 to 73, sides 39 to 77 with the four small cubes, and sides 38 to 75 without the pinwheels are each reported as not all built.
+- F. The recorded generators give L(h, y) for every z in 43 of the 80 cross-sections (83,198 nodes): the 29 marked "ci" and the 14 named in the
+  table.
+- Self-test: 14 cases, among them S(2, 5) in place of S(2, 15) for h = 8, a wrong entry in (*), five wrong lists of generators, cubes that overlap
+  and cubes that leave a gap. Each wrong statement is noticed.
+
+**Near misses for verify.py** (68 altered copies of result.json, kept outside the repo): 61 rejected, 7 accepted. Rejected among others: a pinwheel
+removed or with one number changed (five places), no pinwheels, `all_sides` 37 and 39, the small-cube bound 39, a face bound one lower for h = 7, 10
+and 30, a float and `true` for an integer, a thickness left out or 8 added, and for 7 × 13 the lists 30; 42; 30, 42, 72; 30, 42, 44; 6; 42, 30;
+none. The seven accepted:
+
+- the unchanged record; an extra key; `all_sides` written twice with 38 last (the last of two equal keys is taken, as in other folders);
+- `largest_cube` 1000 and the small-cube bound 41 in place of 40: both records still say something true;
+- the last small-cube pinwheel removed: true as well, since the boxes with sides 40 to 79 are still all built (my builder agrees; 17 of the 136
+  small-cube pinwheels are needed one by one for that range);
+- **7 × 23, which is not marked "ci", with the wrong generator 31: accepted.** verify.py checks such entries for form only. This is what RESULT.md,
+  item 6, and the claim `off_ci_strips` say, so it is no error, but a wrong list among the 51 would pass CI.
+
+**The folder's own checks at this commit:** `verify.py` exit 0 in 14 seconds; the good control accepted and all 15 bad controls rejected;
+`check_lemmas.py` exit 0 in 29 seconds; `pytest problems/boxes_by_cubes` 19 passed. The table of generators in the Outcome agrees with result.json in
+all 80 entries, marks included.
+
+**Statement and source.** arXiv:2308.15317v1, pages 1 to 4, read through a page-reading tool: the question is on page 4 as quoted (the quotation
+leaves out the reference marks "[BM06, LA10]" after "sufficiently large"), and results (I) and (II) of the source for rectangles are as STATEMENT.md
+says. STATEMENT.md's definition of a tiling is the one used in PROOF.md, in verify.py and in my programs.
+
+**Remarks for the author (nothing was changed):**
+
+1. check_lemmas.py prints the kinds of lines it saw: "222 2222 23 233 32 323 33 35 5 53". The kind 3, 3, 2 (C, for h = 8) is not among them, so
+   its entries of (*) were tested there only with C empty. C is the mirror image of A, and my tilings contain all six kinds.
+2. A wrong list in a strip that is not marked "ci" passes verify.py (above).
+3. Dead ends, second point: with the recorded pinwheels alone my builder misses ten boxes with sides 37 to 73, not nine: 37 × 37 × 39, 41, 48;
+   37 × 38 × 39, 43; 37 × 39 × 40, 41, 43; 37 × 41 × 43; 37 × 43 × 47. The record keeps only the pinwheels that the bounds need, so one of the ten
+   may be built by a pinwheel that is not recorded; the largest box agrees. Dead ends, first point: confirmed (without pinwheels all boxes with sides
+   51 to 101 are built, and one box with sides 50 to 99 is not).
+
+**Not checked:**
+
+- Novelty. The literature search was not repeated; Labrousse and Ramírez Alfonsín and Bower and Michael were not read, and the bound 383 in
+  STATEMENT.md was not recomputed.
+- 37 of the 51 lists outside CI, among them 7 × 26, 27 and 29 to 36 and 14 × 15. So "14 × 15 × 181 is not tileable" was not checked.
+- Whether 38, 40 and the N_h are least. PROOF.md does not claim it.
+- The numbers of "states" in result.json (they count slices up to symmetry; my graphs do not use symmetry).
+- `strip.cpp`, `closure.cpp`, `search.py` and `test_problem.py` were not read; `check_lemmas.py` was run and read in outline only.
+- Dead ends, the third and fourth points (7 × 33 × 94, signed tilings).
+- No Lean statement exists for this folder.
+
+### Before this review (the author's note)
 
 Not reviewed by a person or by a different model. The first drafts of the proofs for thickness 5 and 6 came from an earlier session of the same family of model. A reviewer should start with PROOF.md, section 2, thickness 8, then Lemma 3 and `verify.py`.
 
