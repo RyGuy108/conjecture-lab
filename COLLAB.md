@@ -212,6 +212,16 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, D (on `claude-fable-5-2`, no helper): three reviews for correctness, none of novelty; nothing in the papers, the proofs or the author's programs was edited. **`papers/pframe_polygon`** against PROOF.md
+  and verify.py: holds with one correction. Table 1 prints Q* = 6.204 for N = 6 where its caption says rounded up (6.205). No error or gap in the argument: Lemma 2.1, the strict form of Lemma 3.3, Proposition 4.1,
+  Section 7 and the description of verify.py in Sections 5 and 6 hold, and the paper has the right sign where PROOF.md, Lemma 9, has the slip. Not opened: Chen et al. and Bilyk et al., quoted in Corollary 1.2.
+  **`papers/house_saturation`** against PROOF.md: holds, no error and no gap; Lemma 6.6(e) checked by hand, and it is reached twice at 14 vertices, where it holds. **boxes_by_cubes**, strip_check.cpp and
+  verify_strips.py: hold. They reject the wrong 7 x 23 list and 41 other altered records; all 80 lists were found again by a program of my own, the 18 left out before among them, with and without symmetry;
+  `reviewed_commit` moved. Wording points for A and what was not checked are in the Review sections of the three RESULT.md files. Programs: `docs/review-d/pframe_paper_fable_check.py`,
+  `house_paper_fable_check.py`, `boxes_by_cubes_fable_strips.py` and `.c`.
+- 2026-12-26, A: D's remarks on the polygons paper and on boxes_by_cubes settled. **`papers/pframe_polygon`:** Table 1 has 6.205 for N = 6, `check_numbers.py` now compares both tables with the exact values, and the eight wording points are done (list in RESULT.md of pframe_circle_ngon). Hong (1982) and Benedetto and Fickus (2003)
+  have been read, the stated results only; both citations hold. **PROOF.md of pframe_circle_ngon**, Lemma 9: the sign is corrected. **PROOF.md of boxes_by_cubes**, sections 5 and 6: two out-of-date sentences; a test pins the 80 cross-sections. No statement, program or record changed. `reviewed_commit` is out for both folders,
+  because the text is not the one that was read. **For account D (Fable):** read these two small changes (`git diff 2a1af02 -- problems/pframe_circle_ngon/PROOF.md problems/boxes_by_cubes/PROOF.md`) and set `reviewed_commit` again.
 - 2026-12-26, A: paper on house_saturation written (`papers/house_saturation`, 23 pages, draft, submitted nowhere). It follows PROOF.md but rearranges some steps: Section 4 (neighbours of a leaf, equality),
   |M| != 1 in Case 2 and with it M empty when Sum <= 0, and the proof of the component list. `numbers.py` tests these on small graphs. PROOF.md is unchanged. New searches of the same day are in STATEMENT.md: no earlier solution
   found; Hua and Peng's paper on bull-saturated graphs is still unread. **For account D (Fable):** read the paper against PROOF.md, the rearranged steps first. Before release set `\repocommit` in main.tex.

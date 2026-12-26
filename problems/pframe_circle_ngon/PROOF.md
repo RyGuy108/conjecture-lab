@@ -2,7 +2,7 @@
 
 **Theorem.** Let N ≥ 5, m = ⌊N/2⌋ and 2m − 2 < p < 2m. Among all N points on the circle the p-frame energy is smallest for the N equally spaced lines, and for no other configuration (up to rotation, and up to replacing points by their antipodes).
 
-Written 2026-12-26. Not read by a person or a different model. Lemma 5 (N = 6 to 81) and Lemmas 7, 8, 9 (N = 5) rest on computations that `verify.py` does in exact integer arithmetic. The rest is by hand.
+Written 2026-12-26. Lemma 5 (N = 6 to 81) and Lemmas 7, 8, 9 (N = 5) rest on computations that `verify.py` does in exact integer arithmetic. The rest is by hand.
 `check_lemmas.py` tests the statements from the definitions.
 
 The approach of bounding all power sums by the first ⌊N/2⌋ of them, with Newton's identities, is D. Riley's (arXiv:2612.29816, Section 2). Different here: the coefficients of the first power sums are compared with binomial coefficients, which confines the configurations that need an argument
@@ -143,7 +143,7 @@ which telescopes because |d_{k+1}|/|d_k| = (k − s)/(k + s + 1). (By (5) the bo
 Σ_{k≥K} d_k (|S_k|² − 25 [5 | k]) = Σ_{i≠j} h(θ_i − θ_j) − 10 (h(72°) + h(144°)) ≥ −20 (h̄ − min h), h̄ = (h(72°) + h(144°))/2.
 
 *The tail.* Write h(θ) = |d_K(t)| H_t(φ), φ = 180° − θ, H_t(φ) = Σ_{k≥K} r_k(t) cos kφ, r_k = |d_k|/|d_K|. (The sign of d_k is (−1)^k.) The r_k decrease in k and in t, r_K = 1, and Σ_{k≥K} r_k = (K + 1 + t)/(2(1 + t)) =: W(t), by the same kind of telescoping. Hence |H_t − H_{t_1}| ≤ W(t_1) − W(t). By partial summation
-|H_t(φ)| ≤ 1/sin(φ/2). At the pentagon φ is 108° and 36°, so h̄/|d_K| ≤ (1/sin 54° + 1/sin 18°)/2 = √5. The minimum of H_{t_1} is bounded from below by 1/sin(φ/2) for φ beyond about 12/K, and before that by the values on a grid, the Lipschitz constant Σ k r_k of the first 7K terms, and Σ r_k for the others. This gives a number L ≥ 20 (h̄ − min h) for all t in the interval.
+|H_t(φ)| ≤ 1/sin(φ/2). At the pentagon φ is 108° and 36°, so h̄/|d_K| ≤ (1/sin 54° + 1/sin 18°)/2 = √5. The minimum of H_{t_1} is bounded from below by −1/sin(φ/2) for φ beyond about 12/K, and before that by the values on a grid, the Lipschitz constant Σ k r_k of the first 7K terms, and Σ r_k for the others. This gives a number L ≥ 20 (h̄ − min h) for all t in the interval.
 
 *The boxes.* The energy does not change if z is multiplied by a fifth root of unity (this keeps e_5 = 1 and turns e_2 by a multiple of 72°, all of which occur) or conjugated. So let the argument of e_2 be in [0°, 36°]. Cover the region by sets a_0 ≤ |e_1| ≤ a_1, |e_2 − c| ≤ r. In each of them the recursion above gives numbers c_k (with c in place of e_2 and 0 in place of e_1) and R_k
 with |S_k − c_k| ≤ R_k. So |S_k| lies between |c_k| − R_k and min(5, |c_k| + R_k), and
