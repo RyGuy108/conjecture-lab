@@ -52,8 +52,8 @@ read = "no"
 
 [[record.search]]
 source = "surveys-tables"
-query = "none"
-found = "no survey of damage numbers found; A. Porter's thesis (Mount Allison University, 2022), seen by the browser agent (2026-12-26), has the Petersen graph only (p. 22, credited to Cox and Sanaei 2019)"
+query = "D. Cox and A. Sanaei, The damage number of a graph (2019), opened as extracted text; a survey of damage numbers"
+found = "Theorem 4.2 gives 5 for the Petersen graph, Theorems 2.9 and 4.3 give n-2 <= dmg(KG(n,2)) <= 2(n-2); Kneser graphs are not named, and no survey was found; A. Porter's thesis (Mount Allison University, 2022), seen by the browser agent (2026-12-26), has the Petersen graph only (p. 22, credited to Cox and Sanaei 2019)"
 read = "partly"
 gap = "the thesis was not opened from this account"
 
@@ -78,9 +78,10 @@ read = "no"
 
 [[record.search]]
 source = "forward-citations"
-query = "none"
-found = "not searched: no list of papers citing arXiv:2608.15226 was read"
-read = "no"
+query = "OpenAlex, 2026-12-26: works citing Cox and Sanaei (2019), and works citing arXiv:2608.15226"
+found = "9 works cite Cox and Sanaei, none on Kneser graphs by title and abstract; none cites arXiv:2608.15226"
+read = "partly"
+gap = "of the 9, only arXiv:2608.15226, 2607.16382 and 2205.06956 were opened, the last without a few pages; OpenAlex may miss citing works"
 
 [[record.construction]]
 kind = "doubling"

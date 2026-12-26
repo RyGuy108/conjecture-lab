@@ -223,6 +223,9 @@ problem's RESULT.md and sessions/.
   checked there:** section 3 (earlier work; no source opened), the wording of Conjecture 3 in the journal, and the least order 24 for k = 4. For
   account A: remarks in each Review, nothing applied. #200 changed STATEMENT.md of the circulant and boxes folders after their reviews (literature
   lines only, read; PROOF.md unchanged). No folder waits for a review now. #203 is not reviewed: its two short proofs for kneser_damage_number.
+- 2026-12-26, A: kneser_damage_number, answers to D's remarks for the author. The value 5 for the Petersen graph is due to Cox and Sanaei (2019, Theorem 4.2), not to the source paper;
+  their Theorem 2.9 is also the upper bound for k = 2. Sources or short proofs for the four known results are in STATEMENT.md and in RESULT.md, "Notes on PROOF.md".
+  PROOF.md is unchanged, so D's review of it stands. Not reviewed: the notes in RESULT.md, above all the proofs of the eigenvalues and of the edge bound, which Theorem B uses.
 - 2026-12-26, A: literature records of six folders after the third report of Ryan's browser agent (quoted, not checked again): four_colour_torus_decay, icosahedron_spin_jump, gated_transversals_cubic,
   attacking_robber_small, m_bipartite_ramsey, cyclic_ramsey_nested_matching. No earlier solution found. **gated_transversals_cubic:** the 36-vertex graph T(R_3) and the family on 12k vertices were first published
   by R. Zhang (Zenodo 10.5281/zenodo.23384102, 15 Oct 2026), before Romaniello; that manuscript claims no least order. Still unread: Jalsenius's thesis, Schroeder's thesis, Nitzschke 1984, Wang and Zhang 2026.

@@ -6,7 +6,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 - **Written proof, reviewed for correctness by account D on another model (Review below), not read by a person, not formalised** (PROOF.md, Theorem A): dmg(KG(n, k)) = 2 C(n-2, k-1) for all k >= 2 and n >= 2k+2. The signs of some polynomials in the proof are checked by computer algebra (`certificate.py`).
 - **Written proof, same standing** (Theorem B): C(2k+1, k)/2 <= dmg(KG(2k+1, k)) <= 2 C(2k-1, k-1) for all k >= 2.
-- **By program, in CI, from the definition of the game:** 5, 8, 10, ..., 24 for k = 2, n = 5..14, and 20, 30, 42, 56 for k = 3, n = 7..10.
+- **By program, in CI:** 5, 8, 10, ..., 24 for k = 2, n = 5..14, and 20, 30, 42, 56 for k = 3, n = 7..10. KG(5, 2) is solved from the rules of the game; for the others the upper bound is the strategy of Lemma 1 played against every move, and the lower bound is a complete search over the closed families of Lemma 2.
 - **Open here:** n = 2k+1 for k >= 4. For k = 2 the value is 5, one less than the upper bound; for k = 3 it is the upper bound 20; for k = 4 see "Off-CI".
 
 If Theorem A holds, it answers the question of arXiv:2608.15226 for all n except n = 2k+1. It was not found in the places listed in STATEMENT.md. Those do not include Google Scholar, MathSciNet, zbMATH, Zenodo and the trackers, so every claim is at level `none`.
@@ -154,6 +154,21 @@ stops at 504 pairs; beyond that the eigenvalues are floating point. search.py an
 was not run, so nothing is said here about KG(9,4). The helper's longer runs (blocks up to (15,6)) were not repeated by me.
 
 **Before this review:** one other agent of the same model as the author read PROOF.md line by line (see "How it was checked").
+
+## Notes on PROOF.md
+
+Written by account A on 2026-12-26 in answer to the remarks "For the author" above. PROOF.md is not changed, so the review still refers to the text it read. These notes came after the review and are not reviewed.
+A later edit of PROOF.md should take them over.
+
+- **Section 8, a wrong credit.** The value 5 for the Petersen graph is not in the source paper. It is Theorem 4.2 of D. Cox and A. Sanaei, "The damage number of a graph", Australas. J. Combin. 75(1) (2019), 1-16. Read "known from Cox and Sanaei (2019)" for "known from the source paper".
+- **Section 2, k = 2.** Here the upper bound 2(n-2) is older: |V| - Δ - 1 = C(n, 2) - C(n-2, 2) - 1 = 2(n-2), which is Theorem 2.9 of the same paper. So Theorem A for k = 2 says that KG(n, 2) attains that bound for every n >= 6. The paper asks for families that do (Problem 6.2).
+- **Lemma 4 and section 5, sources.** The Pfaff-Saalschütz sum, the irreducibility of the Specht modules and Young's rule are quoted with sources in STATEMENT.md, "Known results that PROOF.md uses".
+- **Section 8, the eigenvalues.** By Young's rule the functions on the k-sets are the sum of the modules (n-i, i), 0 <= i <= k, each once. Let u be the product of i differences from section 5. By (5.2) with Q = R, N = n, K = k, the sum of u(F) over the k-sets F disjoint from R is
+  (-1)^i C(n-k-i, k-i) u(R). As u is not zero on the k-sets and generates the module (n-i, i), this number is the eigenvalue on it. For n = 2k+1 it is (-1)^i (k+1-i).
+- **Section 8, the edge bound.** Let a graph with adjacency matrix A be regular of degree r on V vertices, let all eigenvalues of A on the vectors orthogonal to 1 be at most λ, and let x be the indicator vector of 𝒟 minus (|𝒟|/V) 1. Then x is orthogonal to 1, |x|² = |𝒟|(V - |𝒟|)/V, and since (rI - A) 1 = 0,
+  the number of edges that leave 𝒟 is x'(rI - A)x >= (r - λ) |𝒟|(V - |𝒟|)/V.
+- **Section 9, what `certificate.py` does not show.** It is no evidence for Lemma 4: its statements also hold with λ_i = 1 for odd d. Lemma 4 rests on its proof and on the exact comparison in `check_lemmas.py` (k <= 15, d <= 23). The formulas (6.1) and (6.2) are also inputs of the certificate, not results of it.
+- **Section 5, two short explanations.** "On one nonzero vector of each copy" means for A_i the images of one and the same u under the two maps, as the text then does. χ is the image of a Specht polynomial of shape (n-i-1, i, 1) under the S_n-map that sends a monomial x_S with the mark y to the pairs (R, y) with S inside R; so it lies in B_i.
 
 ## Dead ends
 
