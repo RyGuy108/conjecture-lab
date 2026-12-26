@@ -1,0 +1,45 @@
+\section{What was checked, and where we searched}\label{sec:checks}
+
+\subsection{Checks by computer}
+The proof does not use a computer. The following computations test its statements for small $n$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l*{10}{r}}
+\hline
+$n$ & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14\\
+\hline
+$\sat(n,\house)$ & 5 & 8 & 9 & 10 & 12 & 14 & 15 & 17 & 18 & 20\\
+% claim: house_saturation/small_values = 9
+% claim: house_saturation/larger_values = 14
+extremal graphs & 1 & 3 & 5 & 1 & 5 & 7 & 6 & 7 & 7 & 10\\ % numbers.py: table
+house-saturated graphs & 4 & 6 & 16 & 36 & 98 & 292 & 1047 & 4470 & 23030 & 144124\\
+\hline
+\end{tabular}
+\medskip
+\caption{Values of $\sat(n,\house)$, and the numbers of isomorphism classes of extremal graphs and of all house-saturated graphs. The values for $n\le9$ are due to Jambulapati and Faudree~\cite{JambulapatiFaudree2016}.}
+\label{tab:small}
+\end{table}
+
+\begin{itemize}
+\item \emph{Small $n$.} The script \path{verify.py} finds $\sat(n,\house)$ and all extremal graphs for $5\le n\le9$ by complete enumeration, straight from the definition. It also tests the graphs of Section~\ref{sec:constructions} for all $n\le40$, and % claim: house_saturation/upper_bound = 40
+% claim: house_saturation/families = 21
+ the types $T$, $K$ and $B$ for all odd $n\le21$. It runs automatically on every change of the
+repository.
+\item \emph{Larger $n$, first enumeration.} The program \texttt{geng} of the package nauty~\cite{McKayPiperno2014} listed all connected graphs with at most $\lceil3(n-1)/2\rceil$ edges, and two filters that use different tests kept the house-saturated ones. This gives the first two rows of Table~\ref{tab:small} for $10\le n\le14$.
+\item \emph{Larger $n$, second enumeration.} A reviewing AI model wrote its own generator, without nauty. It produced all house-saturated graphs with $5\le n\le14$ (last row of the table; $173{,}123$ graphs in total), % numbers.py: total
+with the same extremal graphs. For $n=15$ it found that no house-saturated graph has fewer than $21$ edges and that exactly nine have $21$. These are the nine graphs of Theorem~\ref{thm:B}.
+\item \emph{Lemmas.} The numbered statements of the original version of the proof were tested on all these graphs, from every vertex $u$ that the proof allows, and no failure was found. The lemmas that were changed for this paper (see below) were tested again on all house-saturated graphs with $n\le13$ by the script \path{numbers.py}, with no failure. Lemma~\ref{lem:small}\ref{smallE} is not reached by this test: none of these graphs with $M=\varnothing$ has a component $N_3$, $N_4$, $N_5$ or $N_6$. The hypothesis of
+Lemma~\ref{lem:twolinks} is rare: exactly one house-saturated graph with $n\le14$ has two links with different neighbourhoods. The list in Lemma~\ref{lem:nets} was also produced by a separate enumeration, \path{components.py}.
+\end{itemize}
+
+Such tests can refute a statement, but they do not check an argument. The case analyses in Lemma~\ref{lem:leaf-equality}, Section~\ref{sec:triangle-equality}, Proposition~\ref{prop:case3} and Section~\ref{sec:equality} have been checked only by reading.
+
+\subsection{Who has read the proof}
+The original version of the proof is the file \path{PROOF.md} in the repository. A second AI model, which had not taken part in the work, read it line by line and found no error. This paper follows the same proof, but some arguments have been rearranged or shortened: the description of the neighbours of a leaf and the equality case in Section~\ref{sec:leaf}, Lemmas~\ref{lem:M}
+and~\ref{lem:Mempty}, and the proof of Lemma~\ref{lem:nets}. The second model has not read these changes. No person has reviewed either version, and the proof is not formalised in a proof assistant.
+
+\subsection{Where we searched}\label{sec:literature}
+We looked for earlier work on $\sat(n,\house)$ between 24 and 26 December 2026. We searched arXiv (the listings for ``saturation number'' and ``house graph'', and the most recent papers in combinatorics on saturation), alphaXiv, OpenAlex (including the papers that cite~\cite{HuaPeng2026bull}, \cite{HuaPeng2026some} and~\cite{FaudreeGould2013}),
+Google Scholar, MathSciNet, zbMATH, Crossref, DataCite, Zenodo, the OEIS (for the values in Table~\ref{tab:small}), the House of Graphs, GitHub, and the pages of several projects that collect results found by computers. We read the dynamic survey~\cite{CurrieEtAl2021}, the preprints~\cite{HuaPeng2026some,HuaPeng2026joins,BianEtAl2026} and~\cite{FaudreeGould2013} for any
+mention of the house. We found the problem stated as open in~\cite{HuaPeng2026some}, the values for $n\le9$ in~\cite{JambulapatiFaudree2016}, and no other result. We have not been able to read~\cite{HuaPeng2026bull}, and we have seen the table in~\cite{JambulapatiFaudree2016} only as text extracted from an earlier version, with its columns out of line. We did not search journals in Chinese.

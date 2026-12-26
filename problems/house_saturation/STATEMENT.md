@@ -35,7 +35,12 @@ odd n >= 7, all house-saturated graphs with 3(n-1)/2 edges (PROOF.md, Theorem B)
     list of citing works shown; MathSciNet, "saturation number" AND "house graph" and the title of the source, no match; zbMATH, "saturation number" & "house graph", one record, the source; Zenodo's own search,
     "2606.22006" and "house graph" AND "saturation"; GitHub code, the arXiv number and "house-saturated" (only this repository); arXiv, "house graph" AND "saturation number"; House of Graphs, "house graph", two
     matches (graph 1183 is the house, there also theta_{1,2,3}).
-  - Not searched: OEIS, DataCite, Chinese-language journals, the arXiv listing of the last twelve months in full, the trackers of machine-found results, and Leaps in Bounds and zerothesis.com themselves.
+  - **2026-12-26, for the paper** (`papers/house_saturation`): alphaXiv (three queries); arXiv, all results for "saturation number" and for "house graph", and the 100 newest math.CO abstracts on saturation; the arXiv papers of S. Ji;
+    OpenAlex, works citing Hua and Peng (bull), arXiv:2606.22006 and Faudree and Gould 2013; Crossref; DataCite; Zenodo; OEIS (the values, no match); GitHub code; clones of FlareZ123/sniper and isitsolved/journal; the home pages of
+    leapsinbounds.org, zerothesis.com and isitsolved.com. No value or bound for the house for general n. Read in full: Faudree and Gould 2013 (author's copy; complete graphs minus a graph on at most 4 vertices, not the house) and DS19v2 (text search: no house,
+    theta graph or chord). Table 1 and Figure 3 of arXiv:2606.22011v1 show that the announced paper of Ji et al. is on the kite and on K_4 with a subdivided edge, not on the house.
+  - Still unread: Hua and Peng, "Minimum bull-saturated graphs"; a clean copy of the table of Jambulapati and Faudree (printed in J. Combin. Math. Combin. Comput. 99 (2016) 167-185); Zhang, Bian, Gould and Ji, SSRN 6642106 (by title not on the house).
+    Not searched: Chinese-language journals; the arXiv listing of the last twelve months in full.
 - **Sources:**
   - arXiv:2606.22006v2, opened 2026-12-24 (full text through alphaXiv). It says that, with earlier results, the house is "the only connected graph on 5 vertices
     whose saturation number is still unknown". That sentence is not repeated here as a fact: see the next source.
@@ -48,7 +53,7 @@ odd n >= 7, all house-saturated graphs with 3(n-1)/2 edges (PROOF.md, Theorem B)
   - B. L. Currie, J. R. Faudree, R. J. Faudree, J. R. Schmitt, "A survey of minimum saturated graphs", Electron. J. Combin. DS19v2 (2021), searched
     2026-12-24 through a tool that answers questions on the text: no house, theta graph or C_5 plus a chord found.
   - arXiv:2606.22011v3 (Hua, Peng), the later version, opened 2026-12-24: no mention of the house in this version.
-  - Not read (the browser agent did not find the first two either, and the PDF of the dynamic survey was blocked for it): R. J. Faudree, R. J. Gould, "Saturation numbers for nearly complete graphs", Graphs Combin. 29 (2013); the forthcoming paper of Ji et al. (below); Hua, Peng, "Minimum bull-saturated graphs",
+  - Not read on 2026-12-24 and 25 (see 2026-12-26 above for what has been read since; the browser agent did not find the first two either, and the PDF of the dynamic survey was blocked for it): R. J. Faudree, R. J. Gould, "Saturation numbers for nearly complete graphs", Graphs Combin. 29 (2013); the forthcoming paper of Ji et al. (below); Hua, Peng, "Minimum bull-saturated graphs",
     Discrete Math. 349 (2026) 114674, where the general question (all graphs on 5 vertices not yet settled) was posed before, as quoted in arXiv:2608.16069, p. 2.
   - arXiv:2606.22011v1 (Hua, Peng, 20 Jun 2026), opened 2026-12-24, p. 17: a forthcoming paper by Ji et al. will give the saturation numbers of two 5-vertex graphs, G_{6,3} and G_7, and
     G_{6,4} is then the only connected graph on 5 vertices left open. Version 2 of arXiv:2606.22006, four days later, names the house as the one graph left, so the announced paper seems to be about two others

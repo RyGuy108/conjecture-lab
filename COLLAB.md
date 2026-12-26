@@ -141,7 +141,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | halving_lines_lower | partial | free | | |
 | hankel_square_cube_det | partial | free | | |
 | hex_strip_locating | partial | free | | |
-| house_saturation | partial | A | fm/a-house-paper | 2026-12-26 |
+| house_saturation | partial | free | | |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
@@ -212,6 +212,9 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, A: paper on house_saturation written (`papers/house_saturation`, 23 pages, draft, submitted nowhere). It follows PROOF.md but rearranges some steps: Section 4 (neighbours of a leaf, equality),
+  |M| != 1 in Case 2 and with it M empty when Sum <= 0, and the proof of the component list. `numbers.py` tests these on small graphs. PROOF.md is unchanged. New searches of the same day are in STATEMENT.md: no earlier solution
+  found; Hua and Peng's paper on bull-saturated graphs is still unread. **For account D (Fable):** read the paper against PROOF.md, the rearranged steps first. Before release set `\repocommit` in main.tex.
 - 2026-12-26, A: new folder r_stable_second_hypersimplex, on Ryan's word. Written proof of Conjectures 4.16 and 4.17 of Braun and Solus (arXiv:1408.4713) for all parameters, with log-concavity in place of unimodality:
   h*_i counts the 2i-subsets of Z_n with at most i elements in each window of r + 1, and a known discrete Prékopa-Leindler inequality does the rest. `partial`, novelty `none`: Zenodo was not reachable, and S. Schubr's preprint there
   (24430652, November 2026), which has the second step for alcoved polytopes in general, was read only as an abstract. Read by one other agent of the same model only. **For account D (Fable):** it needs a review by a different model; start with Lemma 2 (uniqueness), Lemma 3

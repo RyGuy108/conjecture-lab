@@ -1,4 +1,4 @@
-# Incomplete on purpose: several required sources could not be reached or were not walked, so the claim stays at level "none".
+# Searches of 24, 25 and 26 December 2026. Incomplete: two papers are unread and several lists were walked only in part, so the claim stays at level "none".
 
 [[record]]
 claim = "theorem_a"
@@ -8,35 +8,37 @@ model = "account B's model, see COLLAB.md"
 
 [[record.search]]
 source = "leaps-in-bounds"
-query = "web search: leapsinbounds.org OR zerothesis.com graph saturation number house graph sat(n,H)"
-found = "nothing from the site; the site itself was not searched"
-read = "no"
+query = "web search: leapsinbounds.org OR zerothesis.com graph saturation number house graph sat(n,H); home page of leapsinbounds.org opened 2026-12-26"
+found = "nothing on graph saturation on the home page"
+read = "partly"
+gap = "the home page only"
 
 [[record.search]]
 source = "zerothesis"
-query = "the same web search"
-found = "nothing from the site; the site itself was not searched"
-read = "no"
+query = "the same web search; home page of zerothesis.com opened 2026-12-26"
+found = "nothing on graph saturation on the home page"
+read = "partly"
+gap = "the home page only"
 
 [[record.search]]
 source = "zenodo"
-query = "Zenodo's own search, newest first: \"2606.22006\"; \"house graph\" AND \"saturation\" (browser agent, 2026-12-25); web search: zenodo \"saturation number\" house graph C5 with chord exact value 2026"
+query = "Zenodo's own search, newest first: \"2606.22006\"; \"house graph\" AND \"saturation\" (browser agent, 2026-12-25); web search: zenodo \"saturation number\" house graph C5 with chord exact value 2026; 2026-12-26: Zenodo and DataCite interfaces, saturation number with house, house-saturated"
 found = "nothing relevant"
 read = "partly"
-gap = "two queries; DataCite not searched"
+gap = "a few queries"
 
 [[record.search]]
 source = "oeis"
-query = "5,8,9,10,12,14,15,17,18"
-found = "not searched: oeis.org was not reachable from the machine used"
-read = "no"
+query = "5,8,9,10,12,14,15,17,18; 8,9,10,12,14,15,17,18,20; house saturated graph (2026-12-26)"
+found = "first: no match; second: A030477 and A260399, unrelated; third: none"
+read = "full"
 
 [[record.search]]
 source = "arxiv-12-months"
-query = "alphaXiv: house graph saturation number (newest first); house-saturated, theta graph, C5 plus chord since 2026-06-01; saturation number, minimum saturated graphs since 2026-09-01"
+query = "alphaXiv: house graph saturation number (newest first); house-saturated, theta graph, C5 plus chord since 2026-06-01; saturation number, minimum saturated graphs since 2026-09-01; 2026-12-26: arXiv listing search saturation number (whole list) and house graph; the 100 newest math.CO abstracts with saturated or saturation (back to April 2026)"
 found = "no result on the house; it is posed as open in arXiv:2606.22006 and listed as undetermined in arXiv:2608.16069. Not done: the full math.CO listing of the last twelve months"
 read = "partly"
-gap = "the full listing was not walked"
+gap = "the full listing of twelve months was not walked"
 
 [[record.search]]
 source = "github"
@@ -53,10 +55,10 @@ gap = "one search; the entry has no list of papers on saturation"
 
 [[record.search]]
 source = "surveys-tables"
-query = "dynamic survey DS19v2 (2021): house, theta graph, C5 with a chord, complement of P5; Jambulapati and Faudree 2014, table for n = 5..9; MathSciNet \"saturation number\" AND \"house graph\" and the title of the source; zbMATH \"saturation number\" & \"house graph\" (browser agent, 2026-12-25)"
-found = "survey: no occurrence found through a tool that answers questions on its text. Table: house values read as 5, 8, 9, 10, 12, nothing for general n. MathSciNet: no match; zbMATH: the source only"
+query = "dynamic survey DS19v2 (2021): house, theta graph, C5 with a chord, complement of P5; Jambulapati and Faudree 2014, table for n = 5..9; MathSciNet \"saturation number\" AND \"house graph\" and the title of the source; zbMATH \"saturation number\" & \"house graph\" (browser agent, 2026-12-25); 2026-12-26: full text of DS19v2 searched for house, theta, chord; Faudree and Gould 2013 read in full from the author copy"
+found = "survey: no occurrence found through a tool that answers questions on its text. Table: house values read as 5, 8, 9, 10, 12, nothing for general n. MathSciNet: no match; zbMATH: the source only. 2026-12-26: no mention in DS19v2; Faudree and Gould treat complete graphs minus a graph on at most 4 vertices, so not the house"
 read = "partly"
-gap = "the dynamic survey was searched through a tool that answers questions on its text; its PDF was blocked for the browser agent"
+gap = "the 2014 table was read only as extracted text with misaligned columns; the printed version (JCMCC 99, 2016) was not reachable"
 
 [[record.search]]
 source = "google-scholar"
@@ -67,22 +69,24 @@ gap = "titles and snippets; no list of citing works was shown for the source"
 
 [[record.search]]
 source = "record-holder"
-query = "arXiv papers of Hua and Peng and of Bian, Cui, Ji and Ma: 2606.22006v2, 2606.22011v1 and v3, 2608.16069v1"
-found = "open problem in the first, listed as undetermined in the third, no solution in any; the forthcoming paper of Ji et al. (by 2606.22011v1, p. 17, on two other 5-vertex graphs) was not found"
+query = "arXiv papers of Hua and Peng and of Bian, Cui, Ji and Ma: 2606.22006v2, 2606.22011v1 and v3, 2608.16069v1; 2026-12-26: list of arXiv papers of S. Ji; Figure 3 of 2606.22011v1"
+found = "no solution in any; by Table 1 and Figure 3 of 2606.22011v1 the forthcoming paper of Ji et al. is on the kite and on K_4 with a subdivided edge, not on the house"
 read = "partly"
-gap = "a forthcoming paper of Ji et al. was not found"
+gap = "not read: Hua and Peng, Minimum bull-saturated graphs, Discrete Math. 349 (2026) 114674; Zhang, Bian, Gould and Ji, SSRN 6642106 (by title not on the house)"
 
 [[record.search]]
 source = "ai-trackers"
-query = "none"
-found = "NOT SEARCHED: the trackers were not on the list when this record was written; added 2026-12-25"
-read = "no"
+query = "2026-12-26: text search of clones of github.com/FlareZ123/sniper (45f5eec) and isitsolved/journal; home page of isitsolved.com; AFTD problem list"
+found = "no hit for the house or for saturation numbers of graphs on five vertices"
+read = "partly"
+gap = "not every tracker on the list"
 
 [[record.search]]
 source = "forward-citations"
-query = "none"
-found = "NOT SEARCHED: added to the list on 2026-12-25; the record names no list of citing papers"
-read = "no"
+query = "OpenAlex, 2026-12-26: works citing Hua and Peng (bull), arXiv:2606.22006 and Faudree and Gould 2013"
+found = "5, 1 and 24 works, by title and abstract none on the house"
+read = "partly"
+gap = "OpenAlex only"
 
 [[record.construction]]
 kind = "doubling"

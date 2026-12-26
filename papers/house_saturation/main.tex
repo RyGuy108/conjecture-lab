@@ -1,0 +1,65 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\_\do\-}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{claims}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{claim}{Claim}[theorem]
+\renewcommand{\theclaim}{\arabic{claim}}
+\numberwithin{equation}{section}
+\setlist[enumerate,1]{label=\textup{(\alph*)}}
+
+\DeclareMathOperator{\sat}{sat}
+\DeclareMathOperator{\up}{up}
+\DeclareMathOperator{\lev}{lev}
+\DeclareMathOperator{\cyc}{cyc}
+\DeclareMathOperator{\rep}{rep}
+\DeclareMathOperator{\net}{net}
+\newcommand{\upo}{\up_{\mathrm o}}   % upper neighbours outside W
+\newcommand{\upw}{\up_{W}}          % upper neighbours in W
+\newcommand{\house}{\mathcal H}
+\newcommand{\half}{\tfrac12}
+\newcommand{\adj}{\sim}
+\newcommand{\nadj}{\not\sim}
+\newcommand{\repocommit}{6f1d63b7af609d415c426692da104832c9b08fe8} % set to the release commit before submission
+
+\title{The saturation number of the house graph}
+\author{Ryan Shankar}
+\address{The University of Texas at Austin, Austin, TX, USA}
+\email{ryanshankar@utexas.edu}
+\date{Draft of 26 December 2026}
+\subjclass[2020]{05C35}
+\keywords{saturation number, saturated graph, house graph, extremal graph}
+
+\begin{document}
+
+\input{intro}
+\input{sec_prelim}
+\input{sec_constructions}
+\input{sec_leaf}
+\input{sec_triangle}
+\input{sec_bound}
+\input{sec_equality}
+\input{sec_checks}
+\input{conclusion}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

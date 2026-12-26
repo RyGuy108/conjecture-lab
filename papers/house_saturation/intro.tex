@@ -1,0 +1,140 @@
+\begin{abstract}
+The house is the graph on five vertices obtained from a $5$-cycle by adding one chord. A graph is
+house-saturated if it contains no house as a subgraph, but adding any missing edge creates one. We prove
+that a house-saturated graph on $n\ge5$ vertices has at least $3(n-1)/2$ edges, unless it is the $5$-cycle
+or the graph obtained from $K_4$ by attaching one leaf to each vertex. Hence the saturation number of the house is
+$\lceil 3(n-1)/2\rceil$ for every $n\ge5$ except $n=5$ and $n=8$, where it is $5$ and $10$. This answers a
+question of Hua and Peng. For odd $n\ge7$ we also determine all house-saturated graphs with exactly
+$3(n-1)/2$ edges: they form three explicit families, with one more graph for $n=7$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+All graphs in this paper are finite and simple. For a graph $H$, a graph $G$ is \emph{$H$-saturated} if $G$ has no
+subgraph isomorphic to $H$, induced or not, but $G+xy$ has one for every pair $xy$ of distinct non-adjacent
+vertices of $G$. The \emph{saturation number} $\sat(n,H)$ is the least number of edges of an $H$-saturated
+graph on $n$ vertices. Erd\H{o}s, Hajnal and Moon~\cite{ErdosHajnalMoon1964} determined it for complete graphs, and K\'aszonyi and
+Tuza~\cite{KaszonyiTuza1986} proved that $\sat(n,H)=O(n)$ for every fixed $H$ with an edge; see the
+survey~\cite{CurrieEtAl2021}. There is no general way to find the constant. By a recent preprint, $\sat(n,H)/n$ need
+not even converge~\cite{LuPanZhang2026}.
+
+The \emph{house} $\house$ is the $5$-cycle with one chord: a triangle and a $4$-cycle that share an edge
+(Figure~\ref{fig:house}). It is the complement of the path on five vertices. Hua and
+Peng~\cite[Problem~5.2]{HuaPeng2026some} ask for its saturation number, and write that the house is the only
+connected graph on five vertices for which this number is still unknown. This paper answers their
+question.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,v/.style={circle,draw,fill=black,inner sep=1.4pt}]
+\node[v] (a) at (0,0) {}; \node[v] (b) at (1.2,0) {}; \node[v] (c) at (1.2,1.1) {}; \node[v] (d) at (0,1.1) {}; \node[v] (e) at (0.6,1.9) {};
+\draw (a)--(b)--(c)--(d)--(a) (d)--(e)--(c);
+\end{tikzpicture}
+\caption{The house.}
+\label{fig:house}
+\end{figure}
+
+\begin{theorem}\label{thm:A}
+Let $G$ be a house-saturated graph on $n\ge5$ vertices. Then $e(G)\ge 3(n-1)/2$, unless $G$ is the $5$-cycle
+\textup{(}$n=5$, $e(G)=5$\textup{)} or $K_4$ with one leaf attached to each vertex \textup{(}$n=8$, $e(G)=10$\textup{)}. Consequently
+\[
+\sat(5,\house)=5,\qquad \sat(8,\house)=10,\qquad \sat(n,\house)=\Bigl\lceil\frac{3(n-1)}2\Bigr\rceil\ \text{ for all other } n\ge5 .
+\]
+\end{theorem}
+
+For odd $n$ the upper bound comes from $(n-1)/2$ triangles that share one vertex. Our second result describes all graphs that attain
+the bound. A \emph{pendant triangle at $v$} consists of two further vertices of degree $2$ that are adjacent
+to each other and to $v$. We use the following graphs (Figure~\ref{fig:families}).
+\begin{itemize}
+\item \emph{Type $T(i,j,k)$}, $i,j,k\ge0$: a triangle with $i$, $j$ and $k$ pendant triangles at its three vertices; $n=3+2(i+j+k)$.
+\item \emph{Type $K(i)$}, $i\ge0$: a complete graph $K_4$ with one leaf at each of three vertices and $i$ pendant triangles at the fourth;
+$n=7+2i$.
+\item \emph{Type $B(i)$}, $i\ge0$: two non-adjacent vertices $w,y$ with three common neighbours $h,c,c'$, a path $w\,x_1\,x_2\,y$, and $i$ pendant
+triangles at $h$; $n=7+2i$.
+\item The graph $F$: vertices $u,a,b,v_1,v_2,v_3,v_4$ and the nine edges $ua$, $ub$, $av_1$, $av_4$, $bv_2$, $bv_3$, $v_1v_2$, $v_2v_3$, $v_3v_4$.
+\end{itemize}
+
+\begin{theorem}\label{thm:B}
+Let $n\ge7$ be odd. The house-saturated graphs on $n$ vertices with exactly $3(n-1)/2$ edges are the graphs of types $T$, $K$ and $B$ on
+$n$ vertices and, for $n=7$, also $F$. Up to isomorphism there are five of them for $n=7$, and $p(n)+2$ for $n\ge9$, where $p(n)$ is the number of
+partitions of $(n-3)/2$ into at most three parts.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95,v/.style={circle,draw,fill=black,inner sep=1.4pt},l/.style={font=\small}]
+% T(2,1,1)
+\begin{scope}
+\node[v] (p) at (0,0) {}; \node[v] (q) at (1.4,0) {}; \node[v] (r) at (0.7,1.2) {};
+\draw (p)--(q)--(r)--(p);
+\foreach \n/\a in {1/155,2/215} {\node[v] (s\n) at ($(p)+(\a-17:1.05)$) {}; \node[v] (t\n) at ($(p)+(\a+17:1.05)$) {}; \draw (p)--(s\n)--(t\n)--(p);}
+\node[v] (q1) at ($(q)+(-17:1.05)$) {}; \node[v] (q2) at ($(q)+(17:1.05)$) {}; \draw (q)--(q1)--(q2)--(q);
+\node[v] (r1) at ($(r)+(73:0.9)$) {}; \node[v] (r2) at ($(r)+(107:0.9)$) {}; \draw (r)--(r1)--(r2)--(r);
+\node[l] at (0.7,-1.35) {$T(2,1,1)$};
+\end{scope}
+% K(2)
+\begin{scope}[xshift=6.6cm]
+\node[v] (h) at (0,0.45) {}; \node[v] (z1) at (1.2,-0.35) {}; \node[v] (z2) at (1.2,1.25) {}; \node[v] (z3) at (2.4,0.45) {};
+\draw (h)--(z1)--(z3)--(z2)--(h) (z1)--(z2); \draw (h) to[bend left=22] (z3);
+\node[v] (l1) at (2.1,-0.75) {}; \node[v] (l2) at (2.1,1.65) {}; \node[v] (l3) at (3.3,0.45) {}; \draw (z1)--(l1) (z2)--(l2) (z3)--(l3);
+\foreach \n/\a in {1/150,2/210} {\node[v] (s\n) at ($(h)+(\a-17:1.05)$) {}; \node[v] (t\n) at ($(h)+(\a+17:1.05)$) {}; \draw (h)--(s\n)--(t\n)--(h);}
+\node[l] at (1.1,-1.35) {$K(2)$};
+\end{scope}
+% B(1)
+\begin{scope}[yshift=-4.4cm,xshift=0.7cm]
+\node[v,label={[l]above:$w$}] (w) at (0,1.3) {}; \node[v,label={[l]below:$y$}] (y) at (0,-0.5) {};
+\node[v,label={[l]right:$c$}] (c) at (0.75,0.4) {}; \node[v,label={[l]right:$c'$}] (cc) at (-0.1,0.4) {}; \node[v,label={[l,label distance=2pt]above:$h$}] (h) at (-0.95,0.4) {};
+\draw (w)--(c)--(y) (w)--(cc)--(y) (w)--(h)--(y);
+\node[v,label={[l]above:$x_1$}] (x1) at (1.9,1.3) {}; \node[v,label={[l]below:$x_2$}] (x2) at (1.9,-0.5) {}; \draw (w)--(x1)--(x2)--(y);
+\node[v] (s) at (-1.95,0.7) {}; \node[v] (t) at (-1.95,0.1) {}; \draw (h)--(s)--(t)--(h);
+\node[l] at (0,-1.45) {$B(1)$};
+\end{scope}
+% F
+\begin{scope}[yshift=-4.4cm,xshift=6.4cm]
+\node[v,label={[l]left:$u$}] (u) at (0,0.4) {}; \node[v,label={[l]above:$a$}] (a) at (0.9,1.3) {}; \node[v,label={[l]below:$b$}] (b) at (0.9,-0.5) {};
+\node[v,label={[l]left:$v_1$}] (v1) at (2.2,0.85) {}; \node[v,label={[l]left:$v_2$}] (v2) at (2.2,-0.05) {}; \node[v,label={[l]right:$v_3$}] (v3) at (3.4,-0.5) {}; \node[v,label={[l]right:$v_4$}] (v4) at (3.4,1.3) {};
+\draw (u)--(a)--(v4)--(v3)--(b)--(u) (a)--(v1)--(v2)--(b) (v2)--(v3);
+\node[l] at (1.7,-1.45) {$F$};
+\end{scope}
+\end{tikzpicture}
+\caption{Extremal graphs for odd $n$: one example of each type, and $F$.}
+\label{fig:families}
+\end{figure}
+
+For even $n$ the lists found by computer for $n\le14$ show no such simple pattern, and we make no claim about the extremal graphs
+(Section~\ref{sec:open}).
+
+\subsection*{Method}
+A graph of minimum degree at least $3$ has at least $3n/2$ edges, so we may take a vertex $u$ of degree $1$ or $2$. In a
+house-saturated graph every vertex has distance at most $3$ from $u$. We charge every edge to its end that is farther from $u$, or half to each end if
+both have the same distance, and compare the charge of each vertex other than $u$ with $3/2$. The sum of these differences is $e(G)-3(n-1)/2$. Only the following vertices can have a
+negative difference: the neighbours of $u$, leaves, and the vertices at distance $2$ from $u$ that have one neighbour closer to $u$ and none at
+the same distance. The proof pays for them locally. There are three cases: a vertex of degree $1$ (Section~\ref{sec:leaf}), minimum
+degree $2$ with a vertex of degree $2$ in a triangle (Section~\ref{sec:triangle}), and minimum degree $2$ with no such vertex
+(Sections~\ref{sec:bound} and~\ref{sec:equality}). In each case the graphs with sum zero are found as well, which gives
+Theorem~\ref{thm:B}. A reader who wants only Theorem~\ref{thm:A} can skip Lemma~\ref{lem:leaf-equality}, Section~\ref{sec:triangle-equality} and
+Section~\ref{sec:equality}.
+
+\subsection*{Earlier results}
+The values $\sat(n,\house)=5,8,9,10,12$ for $n=5,\dots,9$ are due to Jambulapati and Faudree, who computed the saturation numbers of small graphs for small
+$n$~\cite{JambulapatiFaudree2016}. The exception $n=8$ is already visible there. We found no bound for general $n$ in an earlier source.
+
+Among the subgraphs of the house, $\sat(n,C_4)=\lfloor(3n-5)/2\rfloor$ for $n\ge5$~\cite{Ollmann1972,Tuza1989} and $\sat(n,C_5)=\lceil 10(n-1)/7\rceil$ for
+$n\ge21$~\cite{Chen2009,Chen2011}. Saturation numbers are not monotone under taking subgraphs, so neither result says anything about
+$\house$. The general upper bound of K\'aszonyi and Tuza~\cite{KaszonyiTuza1986}, as stated in~\cite[Theorem~1]{FaudreeGould2013}, gives $2n-3$ for the
+house. Faudree and Gould~\cite{FaudreeGould2013} determined the saturation numbers of the graphs $K_t-E(L)$ for all graphs $L$ on at most four vertices and large $n$. The
+house is $K_5-E(P_5)$, so it is just outside that class.
+
+Hua and Peng posed the general problem of finding the saturation numbers of the remaining graphs on five vertices
+in~\cite{HuaPeng2026bull}, as quoted in~\cite[Problem~1]{BianEtAl2026}. In June 2026 they collected the known values in a
+table~\cite[Table~1]{HuaPeng2026joins}. By~\cite{HuaPeng2026some,HuaPeng2026joins}, three connected graphs were then left: the kite, the graph $K_4$ with one edge replaced by a path of length
+two, and the house. They announced a paper by Ji and coauthors on the first two. The kite has since been settled by Bian, Cui, Ji and
+Ma~\cite{BianEtAl2026}, with a value that is also $3n/2+O(1)$. We have not seen a paper on the second graph.
+
+\subsection*{Status of the results}
+We found no earlier source for Theorems~\ref{thm:A} and~\ref{thm:B}. This describes our searches, which are listed in
+Section~\ref{sec:literature}; it is not a claim of priority. The original version of the proof was read line by line by a second AI
+model, which had not done the work, and it found no error. No person has reviewed it yet, and it is not formalised. Section~\ref{sec:checks}
+says which parts have been tested by computer.
