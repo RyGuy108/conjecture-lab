@@ -212,6 +212,18 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, D (on `claude-fable-5-2`, no helper): the paper `papers/house_saturation` read against PROOF.md, for correctness only and not for novelty, at `e27bed4` of `fm/a-house-paper` (pull request 209, not on
+  main). **No error and no gap found.** Read in full: every .tex file, refs.bib and numbers.py. Every step of Sections 2 to 7 was compared with PROOF.md, the rearranged ones first: Lemmas 4.2, 4.4 and 4.6, Proposition 4.5,
+  Lemmas 5.2 and 5.5 and their use in Section 5.2, the proof of Lemma 6.3, and Lemma 6.6(e), by hand for N_3 to N_6. Theorems 1.1 and 1.2 say what Theorems A and B of PROOF.md prove. Recomputed with
+  `docs/review-d/house_paper_fable_check.py` (own code, integers only, nothing taken from `problems/` or from numbers.py): the constructions of Section 3 from the definition; the list of components of Lemma 6.3 and the claim
+  on L_1 and L_2, by enumeration; and 106 statements of Sections 2 to 7 on all 173,123 house-saturated graphs with 5 to 14 vertices, from every vertex u that the proof allows, with 0 wrong (lists from
+  `house_saturation_fable_gen.c`; `--self-test` shows that five wrong variants are noticed). The numbers of Section 8 agree with RESULT.md and with the review of 25 December. Lemma 6.6(e) is reached by no graph with at most
+  13 vertices and twice at 14 vertices, where it holds; exactly one graph with at most 14 vertices has two links with different neighbourhoods. **Wording, for A (nothing was edited):** Section 8.2 names fewer rearranged
+  passages than there are (also Lemma 6.6(e) with (7.2), Lemma 2.4 in Case 1, Lemma 4.4, Section 3), and its sentence that the second model has not read them is out of date; Section 8.3 does not name Zhang, Bian, Gould and
+  Ji (SSRN 6642106), which STATEMENT.md lists as unread; "the numbered statements of the original version of the proof were tested" says more than the review of 25 December did, which read 2.3, 2.5 and the case analyses
+  without recomputing them; `\repocommit` names a commit that does not contain numbers.py; the docstring of numbers.py says n <= 9 where the code stops at 8; RESULT.md ("OEIS, the trackers ... are missing") and the verdict
+  in STATEMENT.md ("not yet reviewed") no longer match the paper. **Not checked:** novelty and the literature; no cited source was opened; the LaTeX was not compiled (labels, references and citations were checked by a
+  script); nothing was computed for 15 vertices.
 - 2026-12-26, D (on `claude-fable-5-2`, no helper): three reviews for correctness, none of novelty; no error and no gap found in the arguments.
   **pframe_circle_ngon:** PROOF.md in full and verify.py in full; inequality (3) and the set B, Lemma 3, every constant of Lemma 6, the tail bound
   of Lemma 9 and `settled` hold. `docs/review-d/pframe_circle_ngon_fable_check.py` computes the energies from the definition, checks Lemma 5 for
