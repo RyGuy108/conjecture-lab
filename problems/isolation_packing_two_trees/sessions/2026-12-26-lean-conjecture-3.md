@@ -17,9 +17,13 @@ Fill in every field before the first search or proof attempt (METHOD.md, "Work i
 
 ## Outcome
 
-<What happened: each result with the command that reproduces it, or why the idea failed.
-Record anything that ruled out a route in RESULT.md under Dead ends as well.>
+- The first experiment agreed: the edges of `family m` printed from Lean are those of G_k for k = 2, ..., 5, with 7k - 4 vertices, 2n - 3 edges, and gamma = 2k - 1, rho = k from the definitions for k = 2, 3, 4
+  (`lean_export.lean`, `lean_family_edges.txt`, and the test `test_lean_graph_is_the_graph_of_ratio_md`). The challenge was then frozen and committed (3f14a48) before any proof.
+- `conjecture3_false : Claim`, `seventeen_vertex_case : SeventeenVertexCase` and `family_case : FamilyCase` are proved, for every k >= 2, by the hand argument. `lake build` passes;
+  `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for each.
+- The step that was expected to be hard, the induction for "maximal outerplanar", went through with one lemma for the end of a block (`block_tail`), used both for a middle block and for the last one.
+- Not done: the least order 17 and the 15 graphs are not in Lean.
 
 ## Next question
 
-<One concrete question for the next session, or "none".>
+Does an account that did not write the challenge agree that its definitions are the paper's (STATEMENT.md, the table under "The Lean statement")?

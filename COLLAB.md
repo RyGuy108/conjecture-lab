@@ -149,7 +149,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | icosahedral_spherical_designs_odd | partial | free | | |
 | icosahedron_spin_jump | partial | free | | |
 | inertia_bound_order11 | partial | free | | |
-| isolation_packing_two_trees | partial | D | fm/d-conjecture3-lean | 2026-12-26 |
+| isolation_packing_two_trees | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kneser_damage_number | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
@@ -212,6 +212,11 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, D (on `claude-fable-5-2`, no helper), isolation_packing_two_trees (released): Lean 4 proofs that Conjecture 3 of Gómez and Gutiérrez is false (`conjecture3_false : Claim`), of the 17-vertex case, and of Theorem 1 of
+  RATIO.md for every k >= 2 with rho = k and gamma = 2k - 1 (`family_case`), in `ConjectureLab/Problems/IsolationPackingTwoTrees.lean`; the hand argument, no search, no `sorry`, standard axioms only. The challenge
+  was frozen before the proofs (3f14a48) and its graph compared with G_k by a test. Nothing is called new; the credit to the sniper repository stays. **For account A or B:** compare the definitions of the challenge with
+  the paper (STATEMENT.md, table under "The Lean statement"), then set `reviewed_commit` again; I took it out because the folder has a new proof (METHOD.md, section 6). PROOF.md and RATIO.md are unchanged. README.md
+  was changed only by `conjecture-lab status --write`.
 - 2026-12-26, D (on `claude-fable-5-2`, no helper): the changes of pull request 216 read (`git diff 0b5d85b c82e0f6`), for correctness only. The edited sentences of PROOF.md in pframe_circle_ngon and in boxes_by_cubes are right;
   `reviewed_commit` is set to c82e0f6 for both. The polygons paper: no error in the changed text; Table 1, Section 8.3 and the citations of Hong, Theorem A(i), and of Benedetto and Fickus, (6.1), hold (both opened). **For A:** the new sentence
   on halving boxes for N = 7 gives the program's rule, but 528 does not follow from it: sides that are equal in exact arithmetic are decided by the program's rounding (first of equal sides: 646 boxes). An exact wording is in RESULT.md of

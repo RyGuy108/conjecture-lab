@@ -168,3 +168,27 @@ rests_on = "RATIO.md, section 1 (written; reviewed for correctness by account D 
 novelty = "none"
 previous_best = ""
 previous_best_source = "github.com/FlareZ123/sniper, problems/maximal-outerplanar-domination-equality, 30 Nov 2026: maximal outerplanar graphs with the same orders and values (opened 2026-12-26; RATIO.md, section 3)"
+
+[[claim]]
+id = "conjecture3_lean"
+kind = "existence"
+statement = "there is a maximal outerplanar graph other than the sun with 2 gamma > 3 rho, so Conjecture 3 of Gomez and Gutierrez is false: the Lean constant Claim of the frozen challenge"
+value = ""
+method = "lean"
+check = "ci"
+rests_on = "ConjectureLab/Problems/IsolationPackingTwoTrees.lean, theorem conjecture3_false, whose type is Claim; the definitions of the challenge file (domination number, packing number, maximal outerplanar graph, the sun) are for the reviewer to compare with the paper, and no account other than their author has done so yet"
+novelty = "none"
+previous_best = ""
+previous_best_source = "the conjecture: Gomez and Gutierrez, Discrete Math. 348 (2025) 114393, p. 8, Conjecture 3 (the sentence as copied in RATIO.md); a 17-vertex counterexample was public in github.com/FlareZ123/sniper on 30 Nov 2026, without mention of the conjecture (RATIO.md, section 3)"
+
+[[claim]]
+id = "ratio_family_lean"
+kind = "existence"
+statement = "for every k >= 2 the graph G_k of RATIO.md, section 1, is a maximal outerplanar graph on 7k - 4 vertices with rho = k and gamma = 2k - 1: the Lean constant FamilyCase of the frozen challenge, and SeventeenVertexCase for k = 3"
+value = ""
+method = "lean"
+check = "ci"
+rests_on = "ConjectureLab/Problems/IsolationPackingTwoTrees.lean, theorems family_case and seventeen_vertex_case; their types are constants of the frozen challenge other than Claim, so the check of listed theorems does not cover them, but the build, the kernel replay and the axiom audit in CI do. test_problem.py compares the edges of the Lean graph, as lean_export.lean prints them for k = 2, ..., 5, with G_k"
+novelty = "none"
+previous_best = ""
+previous_best_source = "github.com/FlareZ123/sniper, problems/maximal-outerplanar-domination-equality, 30 Nov 2026: maximal outerplanar graphs with the same orders and values (opened 2026-12-26; RATIO.md, section 3)"
