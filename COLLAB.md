@@ -166,6 +166,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ordered_ramsey_k4_minus_edge | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
+| pframe_circle_ngon | partial | free | | |
 | planar_hypohamiltonian_35 | partial | free | | |
 | planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
@@ -241,6 +242,11 @@ problem's RESULT.md and sessions/.
   still passes with lambda_i = 1 for odd d, so it is no evidence for Lemma 4. Also for Ryan: family B of isolation_packing_two_trees at k = 3 is a maximal
   outerplanar graph on 18 vertices with gamma = 5 and rho = 3, by `docs/review-d/isolation_packing_family_b_fable_check.py` (Review section of that folder;
   no source opened, nothing called new). No folder waits for a review now. Next for D: circulant_general_position and boxes_by_cubes once they are on main.
+- 2026-12-26, A: new folder pframe_circle_ngon, on Ryan's word (released). The range left open in arXiv:2612.29816: for N >= 5 and 2 floor(N/2) - 2 < p < 2 floor(N/2)
+  the N equally spaced lines are the only minimum of the p-frame energy on the circle. Written proof for every N; for N = 5 and 6 <= N <= 81 it rests on inequalities that verify.py
+  checks in exact integers (10 s). `partial`, novelty `none`; Riley's paper is eight days old and he knows the gap, so search again before anything leaves the repository.
+  **For account D (Fable):** it needs a review by a different model. Attack first: inequality (3) and the set B; Lemma 3 (one value of Q settles all smaller ones); the constants of
+  Lemma 6; for N = 5 the tail bound in Lemma 9 and the function `settled` in verify.py. Next, if anyone: N = 5 without a computer, or a Lean proof for N >= 80.
 - 2026-12-26, A: new folder kneser_damage_number, on Ryan's word. Written proof that dmg(KG(n,k)) = 2 C(n-2,k-1) for all k >= 2, n >= 2k+2, the question of
   arXiv:2608.15226, Section 5, and a better lower bound for n = 2k+1. Upper bound: a strategy with nested differences. Lower bound: closed families and an explicit positive semidefinite matrix;
   certificate.py checks the signs for all n and k. Read by one other agent of the same model only. Next: a review by a different model (start with Lemma 2 and section 5), and n = 2k+1 for k >= 4.

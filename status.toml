@@ -441,6 +441,15 @@ claim = "Reproduction, not new: R(P,P) >= 22 (McCarthy, arXiv:2612.06228), from 
 verify = ["verify.py"]
 sat_proofs = "unchecked"
 
+[problems.pframe_circle_ngon]
+title = "Equally spaced lines minimize the p-frame energy of N points on the circle for 2 floor(N/2) - 2 < p < 2 floor(N/2)"
+status = "partial"
+claim = "Let N >= 5 and m = floor(N/2). By a written proof (PROOF.md, not read by a person or a different model) with a finite check: for every real p with 2m - 2 < p < 2m the N equally spaced lines are, up to rotation, the only minimum of the p-frame energy, the sum of |<x_i, x_j>|^p over i != j, among all N points on the circle. This is the range that D. Riley, arXiv:2612.29816 (18 December 2026), Sections 1.3 and 2.3, leaves open and expects from numerical experiments; the method, power sums and Newton's identities, is that paper's in part. N >= 80 is by hand (Lemma 6). For N = 6 to 81 and N = 5 the proof reduces the claim to finitely many inequalities, and verify.py (CI) checks them in exact integer arithmetic; for N = 5 this is a convexity argument near the pentagon and 59,246 boxes elsewhere. Also by hand: just below p = 2m - 2 the equally spaced lines are not a minimum. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and the trackers of machine-found results were not searched for this folder, and no priority is claimed."
+verify = ["verify.py"]
+source = ["arXiv:2612.29816"]
+statement = "Section 1.3 and Section 2.3, open range"
+lemma_check = "check_lemmas.py"
+
 [problems.planar_hypohamiltonian_35]
 title = "Planar hypohamiltonian graph on 35 vertices (and planar almost hypohamiltonian on 32)"
 status = "partial"
