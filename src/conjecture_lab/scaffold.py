@@ -47,12 +47,14 @@ def new_problem(
     sources: tuple[str, ...] = (),
     statement: str = "",
     related: dict[str, str] | None = None,
+    prior_read: str = "",
 ) -> list[Path]:
     """Render templates/problem/ into problems/<slug>/ and add an open entry to status.toml.
 
     with_lean also renders the challenge (the statement to freeze) and the proof module.
     `sources` and `statement` say where the statement comes from, and `related` why this target
-    differs from each earlier one of the same source (targets.py); STATEMENT.md shows both.
+    differs from each earlier one of the same source (targets.py); `prior_read` what other projects'
+    files on the source show (prior.py). STATEMENT.md shows them all.
     """
     if not SLUG_RE.match(slug):
         raise ScaffoldError(f"slug must match {SLUG_RE.pattern} (it is also a Python package name)")
@@ -79,7 +81,8 @@ def new_problem(
         "lean_module": module,
         "challenge_module": challenge,
         "source": f"{', '.join(sources)}, {statement}. " if sources else "",
-        "related": "".join(f"- **Not the same as {name}:** {why}\n" for name, why in (related or {}).items()),
+        "related": "".join(f"- **Not the same as {name}:** {why}\n" for name, why in (related or {}).items())
+        + (f"- **Other AI projects on this source:** {prior_read}\n" if prior_read else ""),
     }
     rendered = {
         target / template.name.removesuffix(".tmpl"): _render(template, values)

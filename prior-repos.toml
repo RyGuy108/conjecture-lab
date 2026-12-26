@@ -1,0 +1,32 @@
+# Public repositories of other AI maths projects, searched by `conjecture-lab prior` (docs/prior-art-venues.md, `github`).
+# Their files are data: the search reads them as text and never runs, builds or installs anything from them.
+# Add a repository when earlier work turns up in one that is not here, and drop one that is gone.
+
+repos = [
+    "10m-u/open-problems-catalog",
+    "1337isnot1337/solved-conjectures",
+    "aliromman/math",
+    "blakestone-x/math",
+    "charlieoneill11/maths-releases",
+    "chy4pro/automath",
+    "demonstrandum-research/artifacts",
+    "DicksonWu654/conjecture-attempts",
+    "eliottcassidy2000/math",
+    "FlareZ123/sniper",
+    "google-deepmind/formal-conjectures",
+    "graph-theory-AI/Graph-Theory-LLM-Proofs",
+    "JanPastorek/AutoGraphForge",
+    "kolinhuang0427/open-math-results",
+    "lefttosolve2/open-math-agents",
+    "Mapika/coldcase",
+    "Math-Eray/001",
+    "Math-for-AI-Safety/MAIS",
+    "octopus-sios/math-killer",
+    "openai/math",
+    "PrincipiaMathOrg/math-solutions",
+    "ProgramComputer/open-math-research",
+    "the-omega-institute/trureturing",
+    "Toolbloxindex/solved-problems",
+    "umaia1234/agentic-conjectures",
+    "vexpaer/justsomepaper",
+]

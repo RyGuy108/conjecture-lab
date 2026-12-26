@@ -16,7 +16,7 @@ A sequence is **unimodal** if it rises weakly and then falls weakly. It is **log
 
 **Conjecture 4.17.** The coefficients of the independence polynomials I(G_{n,r,l}; x), 1 <= l <= n, are unimodal. The graphs come from the source's shelling of a triangulation: the vertices of G_{n,r,l} are certain points of a ladder-shaped region of lattice paths, and two are joined if they do not occur together in the minimal new face of a simplex. The definition is repeated in PROOF.md, section 6.
 
-**What this folder shows** (PROOF.md, a written proof that no person and no different model has read):
+**What this folder shows** (PROOF.md, a written proof; account D reviewed it for correctness on another model, RESULT.md, Review). Theorem A and Conjecture 4.16 are not new, see What is known:
 
 - Theorem A: h\*_i is the number of sets of 2i elements of Z_n with at most i elements in each window of r + 1 consecutive elements.
 - Theorem B: the coefficients of h\*(x) are log-concave without internal zeros, for all n and r. This contains Conjecture 4.16.
@@ -34,6 +34,7 @@ There is no Lean challenge.
   - OpenAlex: the works that cite the source (6), Sinn–Sjöberg (6) and the November preprint below (2), by title; full-text search for "stable hypersimplices" or alcoved polytopes with unimodal (50, the newest 40 by title), and for "stable hypersimplices" with unimodal or log-concave since 2018 (4). No solution.
   - alphaXiv, three queries on r-stable hypersimplices, unimodality for alcoved polytopes, and discrete Prékopa–Leindler inequalities for h\* or lattice counts. Web search, two queries. No solution.
   - A literature report by Ryan's browser agent of the same day (MathSciNet MR3780419, zbMATH, Google Scholar's four citing works, the thesis): no general proof.
+  - **Second search of the same day**, by `conjecture-lab prior`: 26 repositories of other AI projects (`prior-repos.toml`), searched for the arXiv number, the DOI and "stable hypersimplex". One repository works on the source, and it has a proof of Conjecture 4.16 (What is known). The GitHub code searches above had missed it. Conjecture 4.17 is not in its proof.
 - **Not read:** Zenodo and DataCite (the machine used cannot reach them), so in particular the full text of Schubr's preprint below; Leaps in Bounds, zerothesis.com, the trackers of machine-found results, the arXiv listings.
 - **Sources opened (2026-12-26):**
   - The source, as extracted text; Sections 3 and 4 in full.
@@ -43,11 +44,12 @@ There is no Lean challenge.
   - S. Schubr, "Discrete Jensen inequalities for alcoved lattice counts, planar flows and transportation tables", Zenodo, doi:10.5281/zenodo.24430652 (21 November 2026), **abstract only**: log N(E a) >= E log N(a) for the numbers N(a) of lattice points of type-A alcoved polytopes, with all bounds on differences varying together. The step from Theorem A to Theorem B is a case of this. The abstract does not mention h\*-polynomials or hypersimplices.
   - From the lab's notes and the report above, not opened by this account: L. Solus, thesis, University of Kentucky 2015, Corollaries 3.4.2 to 3.4.4 and 4.3.2.
 - **What is known:**
+  - **Conjecture 4.16 for all n and r, proved first by the public repository github.com/octopus-sios/math-killer** (an AI project), `results/solus-circulant-symmetric-polytope-unimodality/PROOF.md`: commits e43129d and b7d1386 of 28 November 2026, four weeks before this folder. It has the statements of Theorems A and B: the same sets of 2i elements with at most i in each window of r + 1, and log-concavity without internal zeros by rounded midpoints (it cites Halikias, Klartag and Slomka, arXiv:1911.04392, Theorem 1.2). Its proof of the formula is another one, a transfer count for beads on a circle where PROOF.md uses the source's triangulation. The repository says that the theorem is also proved in Lean (commit b213064, 12 December 2026). Read on 2026-12-26: PROOF.md of that folder and the statement of its last Lean theorem; the Lean files were not run here. The searches made before this folder's proof had not found it.
   - r = 1: h\*_i = C(n, 2i) for i ≠ 1 and h\*_1 = C(n, 2) − n (Katzman, quoted in the source), unimodal; for all hypersimplices arXiv:2612.39016.
   - n = 2r + 2: h\* = (1 + x)^(r+1) (source, Proposition 4.5). n = 2r + 3: the Lucas polynomial (source, Theorem 4.8). Both have only real roots.
   - r = 2 and n odd (source, Corollary 4.14). r = 3 and n odd: the source's Corollary 4.15 states it without the computation. **Its printed formulas for h\*_2 and h\*_3 are wrong:** for n = 9 they give 43 and 58, while the source's own Example 4.7 has 27 and 30 (and so has verify.py). The right ones are C(n, 4) − n(3n − 16) and C(n, 6) − n(n − 5)(n − 6)/2, checked for 7 <= n <= 40. The statement that these h\*-vectors are unimodal is true.
   - Gorenstein cases by general theorems: n = kr + k for the k-th hypersimplex, so n = 2r + 2 here.
-- **Verdict:** Conjectures 4.16 and 4.17 were open in the sources read. No proof was found, but the search is incomplete. The inequality behind Theorem B is known, and a recent preprint has it for exactly the kind of counts that Theorem A produces. Theorem A, or a formula equivalent to it, was not found, but it is close to the source's shelling and may be known. No claim of priority is made.
+- **Verdict:** Theorem A and Conjecture 4.16 were proved first in math-killer, so here they are a second proof, not a new result. For Conjecture 4.17 (Theorem C) no earlier proof was found, but the search is incomplete, and no claim of priority is made.
 
 ## Target screen
 

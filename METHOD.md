@@ -26,6 +26,10 @@ exact statement is already settled, either stop or continue as a reproduction an
 prior resolution turns up after a claim was made, set the status to `withdrawn` with a claim
 that names the earlier source.
 
+**Other AI projects.** `conjecture-lab new` also searches the public repositories in `prior-repos.toml` for the source. If one names it,
+read those files first; the folder is made once `--prior-read` says what they show. `conjecture-lab prior <slug>` repeats the search, before
+a status changes and again before anything leaves the repository. A match is a place to read, never a result to build on, and no match does not show that nobody was there.
+
 **Closed targets.** A target that earlier work has settled goes into `excluded.toml`, with the source of the
 problem, its statement number and the earlier work, whether or not work on it had started here. `conjecture-lab new`
 asks for the source and the statement number of each new target. It compares them with that list and with
@@ -193,7 +197,7 @@ Nothing is submitted, deposited, posted or sent without Ryan's yes (COLLAB.md). 
 for it, the account preparing the submission goes through this list and records the outcome
 in the pull request:
 
-1. `conjecture-lab novelty-fresh` passes for every problem the paper uses.
+1. `conjecture-lab novelty-fresh` passes for every problem the paper uses, and `conjecture-lab prior` was run for each on the day.
 2. Every result the paper calls new, first or exact is `new-reviewed` in its claim file. The paper names each `gap`
    in the novelty records of its claims, and each result that no different model or person has reviewed.
 3. Every number, table and bound in the paper equals the one in the claim files and run logs,

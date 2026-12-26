@@ -27,8 +27,11 @@ that n = 6 is the only n where the bound is not reached (a(6) = 23 > 22). No Lea
   meets the bound iff every move is a "standard move" (high card of the left pile with low card
   of the right, in destination labels), and says n = 24 (bound 376) and n = 26 (bound 442) are
   open: no solution of that length was found.
-- **Verdict:** open beyond n = 27 except n = 33; a(24) and a(26) are explicitly open. A solution
-  at the bound for any other n is a term that these sources do not list.
+- **Found later (2026-12-26, `conjecture-lab prior`):** github.com/FlareZ123/sniper, an AI project, `problems/winkler-card-pile-reversal`,
+  first committed on 9 December 2026, eight days before this folder. a(24) = 376 (commit 4c8fd81f1d), a(26) = 442 and a(28) = 514
+  (e6f9eee6d5), and a theorem (01bc60d9c7): if a solution at the bound for k starts with the sweep over the boundaries 1, ..., k-1, there is one for 2k-1. It lists
+  a(29) = 551, a(35) = 805 and every other odd n from 31 to 45. Later commits claim more even terms and infinite families. Read there: the README and the proof of the theorem. Checked here: the move lists for 24 and 26, by `check` in verify.py.
+- **Verdict:** a(29) and a(35) are not new, and a(24) and a(26) are no longer open. On 2026-12-17 the searches above had found no term beyond n = 27 except n = 33.
 
 ## Target screen
 

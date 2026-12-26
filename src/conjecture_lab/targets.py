@@ -166,13 +166,17 @@ def _earlier(name: str, sources: set[str], named: set[str], statement: str) -> l
     return [Earlier(name, shared, statement)] if shared else []
 
 
+def sources_of(problem: Problem) -> set[str]:
+    """The sources of a folder: those in status.toml, and those that its Source entry names."""
+    path = problem.path / "STATEMENT.md"
+    return set(problem.source) | (source_ids(named_source(path.read_text(encoding="utf-8"))) if path.is_file() else set())
+
+
 def folders(problems: list[Problem], sources: set[str]) -> list[Earlier]:
     """The folders of this checkout whose statement comes from one of these sources."""
     found = []
     for problem in problems:
-        path = problem.path / "STATEMENT.md"
-        text = named_source(path.read_text(encoding="utf-8")) if path.is_file() else ""
-        found += _earlier(problem.slug, sources, source_ids(text) | set(problem.source), problem.statement)
+        found += _earlier(problem.slug, sources, sources_of(problem), problem.statement)
     return found
 
 

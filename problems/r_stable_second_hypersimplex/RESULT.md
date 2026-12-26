@@ -6,6 +6,8 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 P(n, r) is the convex hull of the points e_i + e_j with i, j at circular distance at least r mod n, for r >= 1 and n >= 2r + 1. Definitions are in STATEMENT.md, proofs in PROOF.md.
 
+Theorems A and B are not new: github.com/octopus-sios/math-killer proved them on 28 November 2026 (STATEMENT.md, What is known).
+
 1. **A formula for all n and r** (Theorem A): h\*_i is the number of sets of 2i elements of Z_n with at most i elements in each window of r + 1 consecutive elements. So h\*_i = C(n, 2i) for i > r.
 2. **Conjecture 4.16 of arXiv:1408.4713, by a written proof and in a stronger form** (Theorem B): h\*_{i−1} h\*_{i+1} <= (h\*_i)^2, and there are no internal zeros, for all n and r. So h\* is unimodal.
 3. **Conjecture 4.17, by a written proof, also in the stronger form** (Theorem C): the independence polynomials I(G_{n,r,l}; x) are log-concave without internal zeros for all n, r, l. It follows from the same statement for lattice paths between two walls, counted by their corners that point away from a fixed path (Theorem D).
@@ -13,9 +15,9 @@ P(n, r) is the convex hull of the points e_i + e_j with i, j at circular distanc
 
 Known before: r = 1, n = 2r + 2, n = 2r + 3, and r = 2, 3 for odd n (STATEMENT.md). The inequality used for Theorem B is a published theorem (Klartag–Lehec; Gozlan–Roberto–Samson–Tetali), proved again in PROOF.md, and its use for counts of this kind is in a preprint of November 2026 by S. Schubr that could be read only as an abstract.
 
-What is not established: a review of the proof by a person, a review of novelty, and a Lean proof. A different model reviewed the proof for correctness (Review, below).
+What is not established: a review of novelty, and a Lean proof here. A different model reviewed the proof for correctness (Review, below).
 
-**On novelty.** Every claim has level `none`. No earlier proof was found, but several sources were not read (STATEMENT.md).
+**On novelty.** Every claim has level `none`. Theorems A and B were proved first in github.com/octopus-sios/math-killer. No earlier proof of Conjecture 4.17 was found, but several sources were not read (STATEMENT.md).
 
 ## How it was checked
 

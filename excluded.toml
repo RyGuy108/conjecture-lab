@@ -111,3 +111,21 @@ what = "iota <= rho for every maximal outerplanar graph, and gamma <= 2 rho - 1 
 closed_by = "this repository, isolation_packing_two_trees (24 Dec 2026, reviewed by another model), and before it the public repository github.com/FlareZ123/sniper (30 Nov 2026; the first inequality for all chordal graphs without K4) and the abstract of Z. He, doi:10.5281/zenodo.24665873 (30 Nov 2026, unrefereed, removed 18 Dec 2026, proof not read)."
 added = 2026-12-26
 record = "isolation_packing_two_trees"
+
+[[target]]
+id = "stable_second_hypersimplices_unimodal"
+source = "arXiv:1408.4713"
+statement = "Conjecture 4.16"
+what = "the h*-polynomials of the r-stable second hypersimplices are log-concave, hence unimodal, for all n and r."
+closed_by = "the public repository github.com/octopus-sios/math-killer (28 Nov 2026, results/solus-circulant-symmetric-polytope-unimodality), and this repository, r_stable_second_hypersimplex (26 Dec 2026, reviewed by another model)."
+added = 2026-12-26
+record = "r_stable_second_hypersimplex"
+
+[[target]]
+id = "sorting_pairs_terms"
+source = "OEIS:A013927"
+statement = "a(n) for 24 <= n <= 47"
+what = "a(n) equals Winkler's lower bound for every n from 24 to 47."
+closed_by = "arXiv:2612.11309 (n = 25, 27) and the public repository github.com/FlareZ123/sniper (9 Dec 2026 and later, problems/winkler-card-pile-reversal; not refereed, only its move lists for 24 and 26 were checked here)."
+added = 2026-12-26
+record = "a013927_sorting_pairs"
