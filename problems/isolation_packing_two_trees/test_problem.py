@@ -104,6 +104,18 @@ def test_ratio_two_programs_agree(tmp_path) -> None:
     assert seen == {n: dict(table) for n, table in verify_ratio.count(15).items()}
 
 
+@pytest.mark.skipif(shutil.which("g++") is None, reason="needs g++")
+def test_ratio_all_triangulations_agree(tmp_path) -> None:
+    """all_triangulations.cpp (every labelled triangulation, one by one) counts the same as the tables of verify_ratio.py, to order 13."""
+    exe, hits = tmp_path / "all_triangulations", tmp_path / "hits.txt"
+    subprocess.run(["g++", "-O2", "-std=c++17", "-o", exe, search.HERE / "all_triangulations.cpp"], check=True)
+    for n, table in verify_ratio.count(13).items():
+        out = subprocess.run([exe, str(n), hits], capture_output=True, text=True, check=True).stdout
+        seen = {(int(r), int(g)): int(i) for r, g, i in re.findall(r"\((\d+),(\d+)\)=(\d+)", out)}
+        assert seen == dict(table), n
+        assert f"total={sum(seen.values())} " in out and len(hits.read_text().splitlines()) == (2 if n == 6 else 0)
+
+
 def test_ratio_family_with_the_other_checker() -> None:
     """RATIO.md, section 1: the family for k = 2, 3 has the values that verify.py finds."""
     for k in (2, 3):

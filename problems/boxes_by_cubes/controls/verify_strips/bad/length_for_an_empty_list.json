@@ -1,0 +1,5 @@
+{
+ "strips": [
+  {"h": 7, "y": 15, "states": 1, "generators": [15], "ci": true}
+ ]
+}

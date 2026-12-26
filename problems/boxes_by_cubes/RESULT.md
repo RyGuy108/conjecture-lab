@@ -19,9 +19,10 @@ Written `h × y × z`, with h the thickness, "tileable" meaning tiled by integer
 
 **By computer, for every length z:**
 
-6. The exact lists of z for 80 cross-sections h × y (`result.json`, "strips"). CI proves 29 of them: thickness 7 for 7 ≤ y ≤ 22, and some of thickness 9, 10 and 11. The others, among them thickness 7 for 23 ≤ y ≤ 36, come from `strip.cpp`. Eight of these (7 × 23, 24, 25 and 28, 9 × 15 and 16, 11 × 11, 12 × 12) were also proved once with the code of `verify.py`, outside CI; the rest rest on one program.
+6. The exact lists of z for 80 cross-sections h × y (`result.json`, "strips"), among them thickness 7 for 7 ≤ y ≤ 36. `strip.cpp` found them, and CI proves all 80 with a separate program (`verify_strips.py` with `strip_check.cpp`, added on 2026-12-26 after the review below and not reviewed). `verify.py`
+   proves 29 of them once more with code of its own ("ci": true in the record: thickness 7 for 7 ≤ y ≤ 22, and some of thickness 9, 10 and 11), and the reviewer's program found 62 of the 80 again.
 
-The table gives the least generators of the possible z: z is possible exactly when it is a sum of them. Entries in *italics* were computed off CI only.
+The table gives the least generators of the possible z: z is possible exactly when it is a sum of them. Entries in *italics* are proved in CI by `verify_strips.py` only, the others by `verify.py` as well.
 
 | h | y: generators of z |
 | --- | --- |
@@ -34,7 +35,7 @@ The table gives the least generators of the possible z: z is possible exactly wh
 | 14 | *14: 2, 7*; *15: 14, 15*; *16: 2* |
 | 15 | *15: 3, 5* |
 
-A consequence: 14 × 15 × 181 is not tileable (181 is the largest number that is no sum of 14 and 15), so the least n in item 4 lies between 15 and 38. The lower end rests on an off-CI list.
+A consequence: 14 × 15 × 181 is not tileable (181 is the largest number that is no sum of 14 and 15), so the least n in item 4 lies between 15 and 38. The lower end rests on the list for 14 × 15, which `strip.cpp` and `strip_check.cpp` give and the reviewer did not recompute.
 
 **Left open:** thickness 7 with 37 ≤ y ≤ 99 (the construction gives many boxes there, but nothing shows that the others fail); the same for each h ≥ 9; the least n in item 4.
 
@@ -42,14 +43,17 @@ A consequence: 14 × 15 × 181 is not tileable (181 is the largest number that i
 
 ```sh
 uv run python problems/boxes_by_cubes/verify.py          # about 12 seconds: items 4 and 5, and the 29 lists marked "ci"
+uv run python problems/boxes_by_cubes/verify_strips.py   # about 30 seconds on 4 cores, needs g++: all 80 lists
 uv run python problems/boxes_by_cubes/check_lemmas.py    # about 30 seconds: the lemmas of PROOF.md on small boxes
 uv run python problems/boxes_by_cubes/search.py closure  # about 15 seconds: finds the bounds and the pinwheels again
 uv run python problems/boxes_by_cubes/search.py strips 7 13 9 19   # exact lists for 7 x 13 and 9 x 19
 ```
 
 - `verify.py` builds the boxes again from the cubes alone, by gluing and the recorded pinwheels, and checks each pinwheel's geometry. It explores the slice graph with code of its own, without the symmetries that `strip.cpp` uses.
+- `verify_strips.py` compiles `strip_check.cpp`, which proves each list for every z: it builds the slice graph up to the symmetries of the cross-section, shows with a label on each node that all lengths are multiples of the gcd of the
+  generators, and compares the lengths below the conductor of the semigroup one by one. Every number of states equals the one that `strip.cpp` gave. The 72 lists with at most 700,000 states were also proved without the symmetries (`--plain`, off CI; the tests repeat this up to 40,000 states).
 - `check_lemmas.py` compares Theorem 1 with a SAT solver on 278 boxes, reads the regions and row counts of the proof off tilings that the solver found, and compares the slice graph with the solver on 111 boxes. The solver's "no tiling" answers have no certificate; they are tests and no part of a claim.
-- Off CI (gcc, 4 cores, 26 Dec 2026): the largest graphs were 7 × 36 (6.2 million slices up to symmetry), 14 × 16 (5.4 million) and 14 × 15 (4.3 million), about one to three minutes each. 13 × 16 and 11 × 21 passed the limit of 9 million slices and gave no result.
+- The search with `strip.cpp` (off CI, gcc, 4 cores, 26 Dec 2026; repeated the same day for the 51 lists that `verify.py` does not prove, with the same answers): the largest graphs were 7 × 36 (6.2 million slices up to symmetry), 14 × 16 (5.4 million) and 14 × 15 (4.3 million), about one to three minutes each. 13 × 16 and 11 × 21 passed the limit of 9 million slices and gave no result.
 
 ## Review
 
@@ -175,6 +179,13 @@ says. STATEMENT.md's definition of a tiling is the one used in PROOF.md, in veri
 - Dead ends, the third and fourth points (7 × 33 × 94, signed tilings).
 - No Lean statement exists for this folder.
 
+### After this review (the author's note, 2026-12-26)
+
+PROOF.md, verify.py and result.json have not changed since the review. New since then, by account A on Claude Opus, and **not reviewed**: `verify_strips.py`, `strip_check.cpp`, their controls and three kinds of tests in test_problem.py. They answer
+remark 2: a wrong list in any of the 80 entries of result.json now fails CI, and 7 × 23 with the generator 31 is one of the bad controls. `verify.py` alone still accepts it. Two sentences of PROOF.md, section 5, "Results" ("the other entries
+were computed by `strip.cpp` only") and section 6 ("y ≤ 36 (off CI)"), are out of date for the same reason; they are left, so that the reviewed text stays as it was. The claim `off_ci_strips` of remark 3 is now `strips`. On remark 4, see
+Dead ends, second point: nine is right, and the tenth box needs a pinwheel that the record did not name. The 18 lists that the reviewer did not recompute rest on two programs by the same author, `strip.cpp` and `strip_check.cpp`.
+
 ### Before this review (the author's note)
 
 Not reviewed by a person or by a different model. The first drafts of the proofs for thickness 5 and 6 came from an earlier session of the same family of model. A reviewer should start with PROOF.md, section 2, thickness 8, then Lemma 3 and `verify.py`.
@@ -182,6 +193,7 @@ Not reviewed by a person or by a different model. The first drafts of the proofs
 ## Dead ends
 
 - Gluing alone, without pinwheels, reaches only "all sides at least 51" from the same cubes.
-- With gluing and pinwheels, 37 is not reached: nine boxes with smallest side 37, the largest of them 37 × 43 × 47, are not built. They may be tileable in another way.
+- With gluing and pinwheels, 37 is not reached: of the boxes with sides 37 to 73, `closure.cpp` leaves nine unbuilt, all with smallest side 37: 37 × 37 × 39 and 41; 37 × 38 × 39 and 43; 37 × 39 × 40, 41 and 43; 37 × 41 × 43; 37 × 43 × 47. They may be tileable in another way.
+  With the pinwheels of result.json alone there is a tenth, 37 × 37 × 48, because the record keeps only the pinwheels that the bounds need. That box is 37 × 37 × 14 and 37 × 37 × 34 glued, and 34 × 37 × 37 is the pinwheel [34, 37, 37, 7, 26, 11, 26] (order h, y, z, a, b, c, d as in the record). test_problem.py checks both counts.
 - For thickness 7, tilings of the face by squares of sides 6, 7 and 10 and 13 × 30 rectangles do not explain everything by gluing: 7 × 26 × 34 is a pinwheel, and 7 × 33 × 94 is neither glued nor a pinwheel of smaller boxes.
 - Signed tilings (points of the complex torus where all cubes vanish) give no condition at all for h = 7 and h ≥ 9 when both other sides vary. For fixed cross-sections they are weaker than the truth: 7 × 12 × z needs 6 | z, and signed tilings do not show it (a calculation modulo 2^61 − 1 that was not kept).

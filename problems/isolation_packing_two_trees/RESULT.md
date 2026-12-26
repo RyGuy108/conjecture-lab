@@ -35,6 +35,8 @@ machine-found results.
 ## How it was checked
 
 **R:** `uv run python problems/isolation_packing_two_trees/verify_ratio.py` (2 s, in CI) and `ratio_census.cpp` (off CI, 14 s to 18 vertices; to 15 in the tests). RATIO.md, section 2, says what each does. Controls: `controls/verify_ratio/`.
+A third program, `all_triangulations.cpp` (added 2026-12-26 after the review below, not reviewed), runs through every triangulation of the polygon with n labelled corners and finds gamma and rho of each by trying vertex sets in order of size. To 17 vertices it gives the same counts as
+`verify_ratio.py` for every pair (rho, gamma); for 17 (`./all_triangulations 17 hits.txt`, about 20 s, off CI) these are 9,694,845 triangulations, 510 of them with gamma > (3/2) rho. The tests repeat the comparison to 13 vertices.
 The rest of this section is on A, B and C.
 
 **In CI:** `uv run python problems/isolation_packing_two_trees/verify.py` (about 3 s of processor time, standard library, integers only). It checks
