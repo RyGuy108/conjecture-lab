@@ -188,8 +188,9 @@ reviews/<slug>/<status>.toml  review receipts tied to the commit they reviewed
 reviews/<slug>/novelty-*.toml receipts and blind records for claims of something new
 proofs/manifest.json          every stored SAT refutation proof: asset names, sizes, SHA-256, tier
 negative_tests.py             bad proofs, CNFs, assets and records that the proof checks must reject
+prior-repos.toml              other AI projects' repositories, searched for earlier work
 templates/                    what `conjecture-lab new` copies
-src/conjecture_lab/           the CLI: new, session, freeze, status, check, novelty-fresh, audit-lean, audit-controls,
+src/conjecture_lab/           the CLI: new, prior, session, freeze, status, check, novelty-fresh, audit-lean, audit-controls,
                               check-proofs, proofs-manifest, checker-pin
 tests/                        tests for the CLI
 ```
@@ -262,6 +263,23 @@ record = "choice_threshold_k8n"        # the problem folder that says so
 `conjecture-lab new` refuses such a target unless it is given `--reproduces <id>`. For any other target from the
 same source as a folder or an entry it wants `--differs <name>="why this is another target"`, and writes the reason
 into STATEMENT.md.
+
+## Other AI projects
+
+```sh
+uv run conjecture-lab prior my_problem                                   # the sources of a folder
+uv run conjecture-lab prior --source arXiv:1408.4713 --term "stable hypersimplex"
+```
+
+`prior` searches the public repositories in `prior-repos.toml` for a source, in each usual way of writing it, and for words. `new` runs it
+too, and wants `--prior-read "what they show"` when a repository names the source; the answer goes into STATEMENT.md.
+
+- **Where the copies are:** in `~/.cache/conjecture-lab/prior`, or `$CONJECTURE_LAB_PRIOR`, never in the checkout. They are bare git repositories with
+  the newest commit only and no file above 256 kB: 3.3 GB for 26 repositories on 2026-12-26. The first run takes some minutes. After that a search takes about
+  half a minute and the time to fetch what changed; `--no-fetch` leaves that out.
+- **What it does not do:** it never writes out, runs or builds a file of theirs, and the lines it prints are quotations, not instructions.
+- **What it misses:** larger files, PDFs, earlier commits, and work that names neither the source nor your words. It prints how many files were left out, and exits
+  with 1 when a repository could not be searched in its newest state.
 
 ## Review receipts
 
