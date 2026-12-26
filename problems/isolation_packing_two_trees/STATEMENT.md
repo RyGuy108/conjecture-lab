@@ -70,6 +70,10 @@ Added on 2026-12-26 (RATIO.md):
     gamma <= (3/2) rho for MOPs. Three web searches with that inequality. GitHub code: "2402.05088"; "maximal outerplanar" with "packing number" and domination; outerplanar with "3/2", packing, "domination number" and sun;
     "MOP" with "sun graph"; "maximal outerplanar" with Gutiérrez; two repository searches. One proposal found, lefttosolve2/open-math-agents pull request 333370 (21 Dec 2026), read: it is on Conjecture 2 of Gómez and Gutiérrez,
     gamma <= (Delta - 1) rho + 1, not on MOPs. Front pages of zerothesis.com and leapsinbounds.org again. **Nothing found on R.** For A and B, see "Prior announcement" below.
+  - **2026-12-26, second search** (this account, after the text of Conjecture 3 came in). OpenAlex: the 9 works citing the journal version, and the works citing Bonamy and others (9), Boyer and others (2), Dúcz and Gujgiczer (5), Henning and
+    others (3) and Gutiérrez and Paul (4), by title and abstract; full-text search outerplanar, domination and packing number since 2024 (20, titles). Opened again for outerplanar graphs: arXiv:2503.05562, 2602.18402, 2606.18172 and 2608.15525. Crossref: 40 titles.
+    alphaXiv; eight web searches, two of them in Spanish and Portuguese. **GitHub issues and pull requests**: "maximal outerplanar packing", "Gutierrez domination packing conjecture", "outerplanar 3/2 domination sun". The issue search led to github.com/FlareZ123/sniper, below;
+    GitHub code search returns nothing for that repository, which is why the earlier searches missed it. Not opened: doi:10.5281/zenodo.24672602 and doi:10.5281/zenodo.24902060, which cite Gutiérrez and Paul.
     Not done: Zenodo's own search (no answer), Semantic Scholar (not reachable), the trackers of machine-found results, the arXiv listings after 23 December.
   - Two screenings of this problem by other sessions, earlier on the same day, had searched for follow-ups of the source with the same result.
   - **Not searched:** Google Scholar and Zenodo's own search (both refuse automated access), House of Graphs (the site needs JavaScript and was not reached), OEIS (host not reachable; no
@@ -101,8 +105,14 @@ Added on 2026-12-26 (RATIO.md):
   (version 10.5281/zenodo.24665874), dated 30 Nov 2026. Its abstract, still in DataCite, states for every maximal outerplanar graph iota <= rho, and gamma <= 2 rho - 1 except for the sun, which is the only one with
   gamma = 2 rho; it names the same two questions of arXiv:2606.18172, and a method like the one here (finite comparisons of states at the boundary vertices). Zenodo removed the item on 18 Dec 2026 (noted here on 2026-12-24), so
   its proof could not be read, and the reason is not known here. The abstract says nothing on K4-free chordal graphs or 2-trees beyond MOPs, on C, or on R. The searches of 2026-12-24 had seen the title only.
-- **Verdict (2026-12-26):** A for MOPs and B were announced on 30 Nov 2026 by Z. He in a preprint that has since been removed, so they are not claimed as first here; no proof other than the one in this folder could be read. Not found stated
-  anywhere: A for all K4-free chordal graphs, C, and R. No claim of novelty is made: several required places are unread or were searched only in part.
+- **Earlier proofs of A and B, and of the family in R (found 2026-12-26, in the second search of that day).** The public repository github.com/FlareZ123/sniper, an AI project, read at commit 45f5eec7cb99. All of this was committed there on 30 Nov 2026 and
+  reviewed inside the project only (its issues 165, 166, 232, 233 carry the same date):
+  - `problems/maximal-outerplanar-isolation-packing`: iota <= rho for MOPs, for 2-trees and for every chordal graph without K4, which is Theorem A; also that K4 cannot be replaced by K5, and sharp constants for larger cliques.
+  - `problems/maximal-outerplanar-domination-equality`: gamma <= 2 rho - 1 for every MOP but the sun, which is Theorem B, and MOPs on 7j + 3 vertices with gamma = 2j + 1, rho = j + 1. The one with 17 vertices is among the 15 of R
+    (rebuilt and compared here). It says that the journal text of Gómez and Gutiérrez could not be retrieved, and it does not mention the bound 3/2.
+  - Theorem C, the least order 17 and the count 15 are not in these two folders. The proofs were read for their statements and not checked.
+- **Verdict (2026-12-26):** A, B and the family in R were public on 30 Nov 2026, so they are not first here. Not found stated anywhere: C, that Conjecture 3 of the journal version is false, the least order 17 and the count 15. No claim of novelty is
+  made: several required places are unread or were searched only in part.
 
 ## Target screen
 

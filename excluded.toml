@@ -108,6 +108,6 @@ id = "mop_isolation_and_domination_vs_packing"
 source = "arXiv:2606.18172"
 statement = "p. 18 (iota <= rho for MOPs) and p. 15 (the sun is the only MOP with gamma = 2 rho)"
 what = "iota <= rho for every maximal outerplanar graph, and gamma <= 2 rho - 1 for every one but the sun."
-closed_by = "this repository, isolation_packing_two_trees (24 Dec 2026, reviewed by another model), and before it the abstract of Z. He, doi:10.5281/zenodo.24665873 (30 Nov 2026, unrefereed, removed 18 Dec 2026, proof not read)."
+closed_by = "this repository, isolation_packing_two_trees (24 Dec 2026, reviewed by another model), and before it the public repository github.com/FlareZ123/sniper (30 Nov 2026; the first inequality for all chordal graphs without K4) and the abstract of Z. He, doi:10.5281/zenodo.24665873 (30 Nov 2026, unrefereed, removed 18 Dec 2026, proof not read)."
 added = 2026-12-26
 record = "isolation_packing_two_trees"

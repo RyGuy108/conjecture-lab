@@ -24,6 +24,7 @@ Written down after the first count had run, not before it.
 - Search for earlier work: nothing on the 3/2 inequality. For Theorems A (MOPs) and B it turned up the abstract of a removed Zenodo preprint of 30 Nov 2026 (STATEMENT.md, "Prior announcement").
 
 - Later the same day the text of Conjecture 3 came in (p. 8 of the journal version, RATIO.md): it is the 3/2 inequality for all MOPs but the sun, so it is false.
+- A wider search the same day found github.com/FlareZ123/sniper (30 Nov 2026), with Theorems A and B and a family that contains one of the 15 graphs (RATIO.md, section 3).
 
 ## Next question
 

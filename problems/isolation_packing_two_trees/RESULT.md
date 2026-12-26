@@ -8,19 +8,20 @@ Three theorems, each with a computer-assisted proof written out in PROOF.md. A s
 iota is the isolation number, gamma the domination number and rho the packing number (STATEMENT.md).
 
 - **A.** iota(G) <= rho(G) for every chordal graph G without K4, so for every 2-tree and every maximal outerplanar graph (MOP). If the proof stands, this answers, for all
-  2-trees, the question asked for MOPs in arXiv:2606.18172v1, p. 18. The answer for MOPs was announced before, on 30 Nov 2026 (Earlier announcement, below). Equality holds for MOPs with every value of rho. K4 cannot be replaced by K5: a
+  2-trees, the question asked for MOPs in arXiv:2606.18172v1, p. 18. Proved before, on 30 Nov 2026 (Earlier work, below). Equality holds for MOPs with every value of rho. K4 cannot be replaced by K5: a
   3-tree on 11 vertices has iota = 2, rho = 1.
 - **B.** gamma(G) <= 2 rho(G) - 1 for every MOP G other than the 6-vertex sun, with equality for every value of rho. So the sun is the only MOP with gamma = 2 rho, which the
-  same source calls a conjecture of Gómez and Gutiérrez (neither their arXiv version nor Conjecture 3 of their journal version says that; RATIO.md). Announced before, too.
+  same source calls a conjecture of Gómez and Gutiérrez (neither their arXiv version nor Conjecture 3 of their journal version says that; RATIO.md). Proved before, too.
 - **C.** iota(G) <= 2 rho(G) - 1 for every connected outerplanar graph G other than C5, with equality for every value of rho.
 - **R** (added 2026-12-26, RATIO.md; not reviewed). The smallest MOPs other than the sun with gamma > (3/2) rho have 17 vertices, and there are exactly 15 of them, all with gamma = 5 and rho = 3 (computation, two programs). For every k >= 2 a
   MOP on 7k - 4 vertices has gamma >= 2k - 1 and rho <= k (half a page, by hand).
 
 **R refutes a published conjecture.** Conjecture 3 of Gómez and Gutiérrez, Discrete Math. 348 (2025) 114393, p. 8: "For any maximal outerplanar graph G distinct from the sun graph, gamma(G) <= (3/2) rho(G)." It was tested there through 14 vertices, and it fails first at 17. The text was
-copied from the published PDF by Ryan's browser agent on 2026-12-26. arXiv:2606.18172, p. 15, describes the conjecture as the weaker Theorem B, which is true. No earlier refutation was found (STATEMENT.md); R is not reviewed yet.
+copied from the published PDF by Ryan's browser agent on 2026-12-26. arXiv:2606.18172, p. 15, describes the conjecture as the weaker Theorem B, which is true. No earlier statement that it is false was found, but one of the 15 graphs was public before (Earlier work, below). R is not reviewed yet.
 
-**Earlier announcement.** Theorem A for MOPs and Theorem B are stated in the abstract of a Zenodo preprint by Zixuan He of 30 Nov 2026 (doi:10.5281/zenodo.24665873), which Zenodo removed on 18 Dec 2026; its proof could not be read
-(STATEMENT.md). So neither is claimed as first here. What was not found elsewhere: Theorem A for K4-free chordal graphs and 2-trees, Theorem C, and R.
+**Earlier work.** Two public sources of 30 Nov 2026, found on 2026-12-26, were first with most of this (STATEMENT.md): the repository github.com/FlareZ123/sniper, with written proofs of Theorem A for all chordal graphs without K4, of Theorem B, and
+of an infinite family like that of R, one 17-vertex counterexample to Conjecture 3 included, though it does not mention that conjecture; and a Zenodo preprint by Zixuan He (doi:10.5281/zenodo.24665873, removed on 18 Dec 2026, abstract only), with Theorem A for MOPs and
+Theorem B. So A, B and the family of R are not claimed as first here. Not found elsewhere: Theorem C; that Conjecture 3 is false; the least order 17 and the count 15.
 
 Smaller observations: gamma = 2 rho does occur among connected outerplanar graphs with rho >= 2 (an example on 10 vertices is recorded), so B does not extend to
 them. No connected outerplanar graph with at most 9 vertices has gamma = 2 rho >= 4 (two programs), so 10 is the least order; `census.py` finds 10 such graphs on 10 vertices. The graphs G'_k of arXiv:2402.05088v2, p. 10 (k four-cycles in a row, joined by

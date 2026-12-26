@@ -35,7 +35,8 @@ searches over all years.
 
 Code search (`gh search code "<value or name>"`) as well as repository search: a record may exist only as
 a data file. Lean and proof repositories, Mathlib and `google-deepmind/formal-conjectures`, whose docstrings often record
-solutions.
+solutions. Search issues and pull requests too (`gh api -X GET search/issues -f q="<words> is:issue"`, and again with `is:pull-request`): code search leaves out some repositories, large ones above all.
+One of these is `FlareZ123/sniper` (an AI project, 2,289 problem folders on 2026-12-19): clone it and search its text for the arXiv number and the key terms.
 
 ### `house-of-graphs`
 
@@ -83,3 +84,4 @@ Results first recorded here as new, or as without an earlier source, and where t
 | W(x^2 + jx; 4) for six values of j | `github`, a paper that is on no preprint server |
 | the density of hexagonal strips, the words for Q_5 to Q_8 | `zenodo`, found through `github` |
 | iota <= rho and gamma <= 2 rho - 1 for maximal outerplanar graphs | `zenodo`: a preprint three weeks old and already removed; its abstract is still in DataCite |
+| iota <= rho for chordal graphs without K4; a 17-vertex counterexample to a published bound | `github`, github.com/FlareZ123/sniper: found by issue search, not returned by code search |

@@ -38,8 +38,8 @@ read = "full"
 
 [[record.search]]
 source = "github"
-query = "code: \"2606.18172\"; \"isolation number\" \"outerplanar\"; \"isolation number\" \"packing number\" outerplanar; \"gamma(G)\" \"2rho(G)\" \"sun graph\"; \"vertex-edge domination\" \"2-tree\". repositories: isolation number packing number graph; domination packing outerplanar"
-found = "paulklemstine/Lean has a page on packing isolating sets in block graphs that cites the source; it treats complete graphs and paths only. Nothing on the claim"
+query = "code: \"2606.18172\"; \"isolation number\" \"outerplanar\"; \"isolation number\" \"packing number\" outerplanar; \"gamma(G)\" \"2rho(G)\" \"sun graph\"; \"vertex-edge domination\" \"2-tree\". repositories: isolation number packing number graph; domination packing outerplanar. issues and pull requests (2026-12-26): maximal outerplanar packing; Gutierrez domination packing conjecture; outerplanar 3/2 domination sun"
+found = "PRIOR WORK: FlareZ123/sniper, problems/maximal-outerplanar-isolation-packing (30 Nov 2026), proves the claim for all chordal graphs without K4. Found through the issue search only; code search does not return it"
 read = "full"
 
 [[record.search]]
@@ -158,8 +158,8 @@ read = "full"
 
 [[record.search]]
 source = "github"
-query = "code: \"2606.18172\"; \"isolation number\" \"outerplanar\"; \"isolation number\" \"packing number\" outerplanar; \"gamma(G)\" \"2rho(G)\" \"sun graph\"; \"vertex-edge domination\" \"2-tree\". repositories: isolation number packing number graph; domination packing outerplanar"
-found = "paulklemstine/Lean has a page on packing isolating sets in block graphs that cites the source; it treats complete graphs and paths only. Nothing on the claim"
+query = "code: \"2606.18172\"; \"isolation number\" \"outerplanar\"; \"isolation number\" \"packing number\" outerplanar; \"gamma(G)\" \"2rho(G)\" \"sun graph\"; \"vertex-edge domination\" \"2-tree\". repositories: isolation number packing number graph; domination packing outerplanar. issues and pull requests (2026-12-26): maximal outerplanar packing; Gutierrez domination packing conjecture; outerplanar 3/2 domination sun"
+found = "PRIOR WORK: FlareZ123/sniper, problems/maximal-outerplanar-domination-equality (30 Nov 2026), proves the claim. Found through the issue search only; code search does not return it"
 read = "full"
 
 [[record.search]]
@@ -278,8 +278,8 @@ read = "full"
 
 [[record.search]]
 source = "github"
-query = "code: \"2606.18172\"; \"isolation number\" \"outerplanar\"; \"isolation number\" \"packing number\" outerplanar; \"gamma(G)\" \"2rho(G)\" \"sun graph\"; \"vertex-edge domination\" \"2-tree\". repositories: isolation number packing number graph; domination packing outerplanar"
-found = "paulklemstine/Lean has a page on packing isolating sets in block graphs that cites the source; it treats complete graphs and paths only. Nothing on the claim"
+query = "code: \"2606.18172\"; \"isolation number\" \"outerplanar\"; \"isolation number\" \"packing number\" outerplanar; \"gamma(G)\" \"2rho(G)\" \"sun graph\"; \"vertex-edge domination\" \"2-tree\". repositories: isolation number packing number graph; domination packing outerplanar. issues and pull requests (2026-12-26): maximal outerplanar packing; Gutierrez domination packing conjecture; outerplanar 3/2 domination sun"
+found = "paulklemstine/Lean and FlareZ123/sniper treat related questions (STATEMENT.md); nothing on connected outerplanar graphs"
 read = "full"
 
 [[record.search]]

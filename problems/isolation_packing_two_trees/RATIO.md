@@ -33,7 +33,7 @@ c < 2 holds for MOPs, also if finitely many graphs are left out.
 
 ## 2. The least order is 17
 
-**No MOP with at most 16 vertices other than the sun has gamma > (3/2) rho, and exactly 15 with 17 vertices do; each has gamma = 5 and rho = 3.** They are listed in
+**No MOP with at most 16 vertices other than the sun has gamma > (3/2) rho, and exactly 15 with 17 vertices do; each has gamma = 5 and rho = 3.** One of them was public before (section 3). They are listed in
 `ratio.json` by their diagonals, on the corners 0, ..., 16 of the polygon. This is a computation, done by two programs that share no code and no method:
 
 | Program | Method | Range | Time |
@@ -49,4 +49,9 @@ The two agree on the number of labelled triangulations for every pair (rho, gamm
 
 ## 3. Has anyone done this before?
 
-Not found, in the places searched on 2026-12-26; STATEMENT.md, Literature check, lists them and what was not read. Nothing here is called new.
+**The counterexamples, yes; that they are counterexamples, not found.** The public repository github.com/FlareZ123/sniper (an AI project), read on 2026-12-26 at commit 45f5eec7cb99, has in
+`problems/maximal-outerplanar-domination-equality/im-results/equality-certificate-agent47.md`, committed on 30 Nov 2026, MOPs E_j on 7j + 3 vertices with gamma = 2j + 1 and rho = j + 1 for every j >= 1, and says that gamma / rho tends to 2.
+These are the orders and values of section 1 with k = j + 1. Its E_2 has 17 vertices; rebuilt here from its expression, with gamma = 5 and rho = 3 from the definitions, it is the 14th graph of `ratio.json`
+(the graph of section 1 with k = 3 is the 4th). So a counterexample to Conjecture 3 was public 24 days before this folder. The authors did not have the text of the journal version and do not mention the bound 3/2.
+
+Not found, there or in the other places of STATEMENT.md: that Conjecture 3 is false, that 17 is the least order, and that there are 15 graphs. Nothing here is called new.

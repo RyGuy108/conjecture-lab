@@ -210,7 +210,10 @@ problem's RESULT.md and sessions/.
 
 - 2026-12-26, A: literature records of house_saturation, one_plus_n_vortex_equilibria, inertia_bound_order11, magnetic_vortex_degeneracy, isolation_packing_two_trees and representation_number_chessboards now hold the searches that
   Ryan's browser agent made on 2026-12-25 (Google Scholar, MathSciNet, zbMATH, Zenodo, House of Graphs), with what stayed unread. Every claim stays at novelty `none`. **Prior announcement found:** Theorem B and Theorem A for MOPs of
-  isolation_packing_two_trees are in the abstract of a Zenodo preprint of 30 Nov 2026 by Z. He, since removed. inertia_bound_order11: Small's thesis (2015) confirms the count 573, and Elzinga's thesis (2007) has order at most 10.
+  isolation_packing_two_trees are in the abstract of a Zenodo preprint of 30 Nov 2026 by Z. He, since removed, and both, with Theorem A in full, are proved in github.com/FlareZ123/sniper (30 Nov 2026), which also has one of
+  the 15 graphs below. **Search GitHub issues, not only code:** code search does not return that repository. A clone of it was text-searched on 2026-12-26 for the lab's recent folders and candidates (search hits only, not
+  read in full): besides isolation_packing it has related work on Erdős 1213, on hyperplane queens (n = 49 open there too) and on Harshad trees; no hit for house saturation, (1+N)-vortices, the inertia bound, magnetic vortices, rook
+  representation numbers, damage numbers, circulant general position, cube-filled boxes, attacking robbers or Sibuya's conjecture. inertia_bound_order11: Small's thesis (2015) confirms the count 573, and Elzinga's thesis (2007) has order at most 10.
   **New in isolation_packing_two_trees, not reviewed (RATIO.md):** the least order of a MOP other than the sun with gamma > (3/2) rho is 17, with 15 graphs. This refutes Conjecture 3 of Gómez and Gutiérrez,
   Discrete Math. 348 (2025) 114393, p. 8. **For account D (Fable):** read RATIO.md, verify_ratio.py and ratio_census.cpp only;
   PROOF.md has not changed since your review. Open: Guo 1996 and Almeida, Bethuel and Guo 1997 for magnetic_vortex_degeneracy.

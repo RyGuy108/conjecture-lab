@@ -13,7 +13,7 @@ check = "unchecked"
 rests_on = "PROOF.md, Lemmas 0-6 and section 4 (written; reviewed by account D on another model on 2026-12-25, not by a person), with condition (A), which verify.py checks in CI (claim certificate_a)"
 novelty = "none"
 previous_best = ""
-previous_best_source = "asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota <= gamma <= 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24). For maximal outerplanar graphs iota <= rho is announced in the abstract of Z. He, doi:10.5281/zenodo.24665873 (30 Nov 2026, removed from Zenodo 18 Dec 2026, proof not read; abstract read in DataCite 2026-12-26)"
+previous_best_source = "asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota <= gamma <= 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24). For maximal outerplanar graphs iota <= rho is announced in the abstract of Z. He, doi:10.5281/zenodo.24665873 (30 Nov 2026, removed from Zenodo 18 Dec 2026, proof not read; abstract read in DataCite 2026-12-26). Proved before, on 30 Nov 2026, in github.com/FlareZ123/sniper, problems/maximal-outerplanar-isolation-packing, for all chordal graphs without K4 (opened 2026-12-26)"
 
 [[claim]]
 id = "theorem_b"
@@ -25,7 +25,7 @@ check = "unchecked"
 rests_on = "PROOF.md, Lemmas 0-5 and sections 5 and 7 (written; reviewed by account D on another model on 2026-12-25, not by a person), with condition (B), which verify.py checks in CI (claim certificate_b)"
 novelty = "none"
 previous_best = ""
-previous_best_source = "gamma <= 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their arXiv v2 does not state it). The whole inequality with the sun as the only exception is announced in the abstract of Z. He, doi:10.5281/zenodo.24665873 (30 Nov 2026, removed from Zenodo 18 Dec 2026, proof not read; abstract read in DataCite 2026-12-26)"
+previous_best_source = "gamma <= 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their arXiv v2 does not state it). The whole inequality with the sun as the only exception is announced in the abstract of Z. He, doi:10.5281/zenodo.24665873 (30 Nov 2026, removed from Zenodo 18 Dec 2026, proof not read; abstract read in DataCite 2026-12-26). Proved before, on 30 Nov 2026, in github.com/FlareZ123/sniper, problems/maximal-outerplanar-domination-equality (opened 2026-12-26)"
 
 [[claim]]
 id = "theorem_c"
@@ -155,7 +155,7 @@ bind = { value = "/how_many" }
 rests_on = "as for ratio_least_order. Not reviewed"
 novelty = "none"
 previous_best = ""
-previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-26)"
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-26); one of the 15 graphs is in github.com/FlareZ123/sniper (30 Nov 2026; RATIO.md, section 3)"
 
 [[claim]]
 id = "ratio_family"
@@ -167,4 +167,4 @@ check = "unchecked"
 rests_on = "RATIO.md, section 1 (written, not reviewed); verify_ratio.py checks its steps and the values for k = 2, 3, 4"
 novelty = "none"
 previous_best = ""
-previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-26); PROOF.md, section 7, has the same bounds with 7k - 3 vertices"
+previous_best_source = "github.com/FlareZ123/sniper, problems/maximal-outerplanar-domination-equality, 30 Nov 2026: maximal outerplanar graphs with the same orders and values (opened 2026-12-26; RATIO.md, section 3)"
