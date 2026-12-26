@@ -1901,6 +1901,27 @@
   m(13,5) $\le$ 1291 & $\le$ 1291 & re-checked by \texttt{verify.py} in CI on every pull request \\
   m(18,4) $\le$ 3063 & $\le$ 3063 & re-checked by \texttt{verify.py} in CI on every pull request \\
   there is a universal cycle for the 4-element subsets of an 18-element set & Jackson's unpublished constructions for k $=$ 4, n $=$ 2 mod 8, n $\ge$ 10, as reported by Jackson-Stevens-Hurlbert 2009 (opened 2026-12-21) and Debski-Lonc 2016, p. 2324 (read 2026-12-23); no printed cycle found; existence was already claimed there & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{kneser_damage_number/small_k2}{14}{dmg(KG(5,2)) $=$ 5 and dmg(KG(n,2)) $=$ 2(n-2) for every n from 6 to 14}%
+  {the Petersen graph, n $=$ 5: arXiv:2608.15226v1 (opened 2026-12-26); nothing found for n $\ge$ 6 in the places listed in STATEMENT.md}%
+  {the Petersen graph, n $=$ 5: arXiv:2608.15226v1 (opened 2026-12-26); nothing found for n $\ge$ 6 in the places listed in STATEMENT.md}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{kneser_damage_number/small_k3}{10}{dmg(KG(n,3)) $=$ (n-2)(n-3), that is 20, 30, 42, 56, for every n from 7 to 10}%
+  {only 10 $\le$ dmg(KG(7,3)) $\le$ 20: arXiv:2608.15226v1, Section 5 (opened 2026-12-26)}%
+  {only 10 $\le$ dmg(KG(7,3)) $\le$ 20: arXiv:2608.15226v1, Section 5 (opened 2026-12-26)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{kneser_damage_number/theorem_a}{}{there are no k $\ge$ 2 and n $\ge$ 2k+2 with dmg(KG(n,k)) different from 2 C(n-2, k-1)}%
+  {stated as open: arXiv:2608.15226v1, Section 5, p. 24 (opened 2026-12-26)}%
+  {stated as open: arXiv:2608.15226v1, Section 5, p. 24 (opened 2026-12-26)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{kneser_damage_number/theorem_b}{}{there is no k $\ge$ 2 for which C(2k+1,k)/2 $\le$ dmg(KG(2k+1,k)) $\le$ 2 C(2k-1,k-1) fails}%
+  {C(2k-1,k-1) $\le$ dmg(KG(2k+1,k)) $\le$ 2 C(2k-1,k-1): arXiv:2608.15226v1, Section 5 (opened 2026-12-26)}%
+  {C(2k-1,k-1) $\le$ dmg(KG(2k+1,k)) $\le$ 2 C(2k-1,k-1): arXiv:2608.15226v1, Section 5 (opened 2026-12-26)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@kneser_damage_number}{%
+  dmg(KG(5,2)) $=$ 5 and dmg(KG(n,2)) $=$ 2(n-2) for every n from 6 to 14 & the Petersen graph, n $=$ 5: arXiv:2608.15226v1 (opened 2026-12-26); nothing found for n $\ge$ 6 in the places listed in STATEMENT.md & re-checked by \texttt{verify.py} in CI on every pull request \\
+  dmg(KG(n,3)) $=$ (n-2)(n-3), that is 20, 30, 42, 56, for every n from 7 to 10 & only 10 $\le$ dmg(KG(7,3)) $\le$ 20: arXiv:2608.15226v1, Section 5 (opened 2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there are no k $\ge$ 2 and n $\ge$ 2k+2 with dmg(KG(n,k)) different from 2 C(n-2, k-1) & stated as open: arXiv:2608.15226v1, Section 5, p. 24 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no k $\ge$ 2 for which C(2k+1,k)/2 $\le$ dmg(KG(2k+1,k)) $\le$ 2 C(2k-1,k-1) fails & C(2k-1,k-1) $\le$ dmg(KG(2k+1,k)) $\le$ 2 C(2k-1,k-1): arXiv:2608.15226v1, Section 5 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{kuramoto_small_witness/witness_44}{}{a Cayley graph on a finite abelian group of order 44 and degree 29 (mu $=$ 29/43 $>$ 2/3) has a strictly stable unsynchronized homomorphic state}%
   {Theorem 1 of Yoneda, Tatsukawa, Teramae, arXiv:2104.05954, gives this order and ratio (review of 2026-12-22 in RESULT.md)}%
   {Theorem 1 of Yoneda, Tatsukawa, Teramae, arXiv:2104.05954, gives this order and ratio (review of 2026-12-22 in RESULT.md)}%
