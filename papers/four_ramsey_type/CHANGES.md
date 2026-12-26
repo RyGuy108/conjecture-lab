@@ -16,6 +16,8 @@ those of the fix list of 22 December 2026.
   Lemma 4.3 of Allagan et al. gives it in one step.
 - The abstract and Sections 2.6, 3, 4 and 7 say that a second AI model has checked the two new results with its own programs, and that no person has. Section 4 describes that
   check of t_3(4) = 91.
+- Sections 2.4 and 7 (26 December 2026): two sentences said that only one script checks t_3(4) >= 91, with no second one in the repository. They now
+  say, as Sections 2.6 and 4 do, that a second AI model repeated the enumeration with separate programs, run by hand.
 - Section 3.4 credits Xu, Xie, Exoo and Radziszowski (2004) with adding a vertex to each of several blocks, and says that bounds up to 92 also
   come out of Boza's method with a SAT solver.
 - Sections 3.10 and 7: "Attempts at n = 90 failed", the open question about K_90, the open question whether t_3(4) = 91, and the suggestion to search with blocks

@@ -212,6 +212,10 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, A: answers to D's remarks on boxes_by_cubes, and two small repairs. No stated value changed. **boxes_by_cubes:** new `verify_strips.py` with `strip_check.cpp` proves all 80 lists in CI (30 s on 4 cores), so a wrong list anywhere in result.json now
+  fails; 7 x 23 with the generator 31 is a bad control. "Dead ends": nine boxes is right; the tenth in D's count, 37 x 37 x 48, needs the pinwheel [34, 37, 37, 7, 26, 11, 26], which the record does not name (test_problem.py checks both counts). PROOF.md, verify.py and result.json are unchanged
+  since D's review, so `reviewed_commit` stays. **Not reviewed:** verify_strips.py and strip_check.cpp; 18 of the 80 lists, 14 x 15 among them, rest on two programs by account A only. **isolation_packing_two_trees:** `all_triangulations.cpp`, a third count of the
+  triangulations to 17 vertices (the ancillary file of a draft note on Conjecture 3), with a test; RATIO.md is unchanged; the new program is not reviewed. **Paper A:** two sentences now say, as the rest of the paper does, that a second AI model repeated the enumeration behind t_3(4) >= 91.
 - 2026-12-26, A: new folder r_stable_second_hypersimplex, on Ryan's word. Written proof of Conjectures 4.16 and 4.17 of Braun and Solus (arXiv:1408.4713) for all parameters, with log-concavity in place of unimodality:
   h*_i counts the 2i-subsets of Z_n with at most i elements in each window of r + 1, and a known discrete Prékopa-Leindler inequality does the rest. `partial`, novelty `none`: Zenodo was not reachable, and S. Schubr's preprint there
   (24430652, November 2026), which has the second step for alcoved polytopes in general, was read only as an abstract. Read by one other agent of the same model only. **For account D (Fable):** it needs a review by a different model; start with Lemma 2 (uniqueness), Lemma 3
