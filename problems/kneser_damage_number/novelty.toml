@@ -1,0 +1,124 @@
+# Incomplete on purpose: several required sources were not searched or could not be reached, so the claims stay at level "none".
+
+[[record]]
+claim = "theorem_a"
+date = 2026-12-26
+account = "A"
+model = "account A's model, see COLLAB.md"
+
+[[record.search]]
+source = "leaps-in-bounds"
+query = "none"
+found = "not searched"
+read = "no"
+
+[[record.search]]
+source = "zerothesis"
+query = "none"
+found = "not searched"
+read = "no"
+
+[[record.search]]
+source = "zenodo"
+query = "damage number Kneser graph"
+found = "not searched: Zenodo and DataCite could not be reached from the machine used"
+read = "no"
+
+[[record.search]]
+source = "oeis"
+query = "5,8,10,12,14 and 20,30,42,56"
+found = "not searched"
+read = "no"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "alphaXiv, newest first: damage number of graphs; cops and robber damage; Kneser graphs"
+found = "the source paper arXiv:2608.15226 and papers on other graph classes; no solution"
+read = "partly"
+gap = "the full math.CO listing of the last twelve months was not walked"
+
+[[record.search]]
+source = "github"
+query = "gh api search/code: 2608.15226; \"damage number\" Kneser; dmg Kneser robber; \"damage number\" \"odd graph\"; KneserGraph damage cop"
+found = "seven files name the paper, as lists of papers or open problems (chy4pro/automath lists this question as open); no solution"
+read = "partly"
+gap = "code search shows the default branches that GitHub indexes, and the files found were read as excerpts only"
+
+[[record.search]]
+source = "house-of-graphs"
+query = "none"
+found = "not searched; the site has no entry for damage numbers of families as far as we know"
+read = "no"
+
+[[record.search]]
+source = "surveys-tables"
+query = "none"
+found = "no survey of damage numbers found; A. Porter's thesis (Mount Allison University, 2022) could not be downloaded"
+read = "no"
+
+[[record.search]]
+source = "google-scholar"
+query = "none"
+found = "not searched: no access"
+read = "no"
+
+[[record.search]]
+source = "record-holder"
+query = "arXiv:2608.15226v1, read in full"
+found = "the question is posed as open in Section 5, p. 24, with bounds for n = 2k+1"
+read = "partly"
+gap = "later versions or papers of the four authors were looked for only through alphaXiv and web searches"
+
+[[record.search]]
+source = "ai-trackers"
+query = "none"
+found = "not searched"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "none"
+found = "not searched: no list of papers citing arXiv:2608.15226 was read"
+read = "no"
+
+[[record.construction]]
+kind = "doubling"
+tried = "nothing: the claim is an exact value for a family of graphs"
+result = "does not apply"
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "nothing"
+result = "does not apply: Kneser graphs are not products"
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "nothing"
+result = "does not apply"
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "deleting a point, KG(n-1,k) inside KG(n,k)"
+result = "gives no bound in one step: the cop has more room in the larger graph too"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "damage number of induced subgraphs"
+result = "not monotone in an evident way, so nothing follows"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "no table of damage numbers of Kneser graphs was found"
+result = "nothing to compare with"
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "the lower bound of the source paper"
+result = "C(2k-1,k-1) for n = 2k+1 only, half the upper bound"
+reaches = "no"

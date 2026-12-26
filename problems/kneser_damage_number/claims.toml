@@ -1,0 +1,54 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md.
+# Nothing is claimed as new: the novelty record is incomplete, so every level is "none".
+
+[[claim]]
+id = "small_k2"
+kind = "range"
+statement = "dmg(KG(5,2)) = 5 and dmg(KG(n,2)) = 2(n-2) for every n from 6 to 14"
+value = "14"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/k2_to" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "the Petersen graph, n = 5: arXiv:2608.15226v1 (opened 2026-12-26); nothing found for n >= 6 in the places listed in STATEMENT.md"
+
+[[claim]]
+id = "small_k3"
+kind = "range"
+statement = "dmg(KG(n,3)) = (n-2)(n-3), that is 20, 30, 42, 56, for every n from 7 to 10"
+value = "10"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/k3_to" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "only 10 <= dmg(KG(7,3)) <= 20: arXiv:2608.15226v1, Section 5 (opened 2026-12-26)"
+
+[[claim]]
+id = "theorem_a"
+kind = "nonexistence"
+statement = "there are no k >= 2 and n >= 2k+2 with dmg(KG(n,k)) different from 2 C(n-2, k-1)"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, read line by line by one other agent of the same model only (2026-12-26, RESULT.md); not reviewed by a different model or a person, not formalised. The signs in section 6 are checked for all n and k by computer algebra (certificate.py, sympy); check_lemmas.py tests the formulas from the definitions for small n and k; k = 2, n = 6, 7, 8 rest on the search in verify.py"
+novelty = "none"
+previous_best = ""
+previous_best_source = "stated as open: arXiv:2608.15226v1, Section 5, p. 24 (opened 2026-12-26)"
+
+[[claim]]
+id = "theorem_b"
+kind = "nonexistence"
+statement = "there is no k >= 2 for which C(2k+1,k)/2 <= dmg(KG(2k+1,k)) <= 2 C(2k-1,k-1) fails"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, sections 2, 3 and 8, with the known eigenvalues of Kneser graphs; read as theorem_a. The upper bound is in the source paper"
+novelty = "none"
+previous_best = ""
+previous_best_source = "C(2k-1,k-1) <= dmg(KG(2k+1,k)) <= 2 C(2k-1,k-1): arXiv:2608.15226v1, Section 5 (opened 2026-12-26)"
