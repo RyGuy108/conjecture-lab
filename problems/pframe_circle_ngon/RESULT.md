@@ -172,6 +172,38 @@ not computed again: the exact one is verify.py, which was read, and mine of the 
 - Hong (1982) and Benedetto and Fickus (2003) have been read since, the stated results only (STATEMENT.md). The paper cites Hong's Theorem A(i) for the last statement of its Lemma 3.1.
 - On "For the author" in the first review: `tail_loss` still subtracts W(t_1) − W(t_2) twice and verify.py still accepts a smaller `n_max`; both are safe, the paper says so, and the reviewed program stays as it was.
 
+### Second reading by account D, 2026-12-26 (the changes of pull request 216 only)
+
+Model: `claude-fable-5-2`, no helper. Correctness only, not novelty. Commit read: c82e0f6221677fc5cd3564a5c4eb159b3d77150c (main); read was `git diff 0b5d85b c82e0f6`, not the whole
+paper again. `reviewed_commit`: c82e0f6221677fc5cd3564a5c4eb159b3d77150c. Nothing in the paper, the proof or the author's programs was edited.
+
+- **PROOF.md.** The two changes are right: Lemma 9 now has "bounded from below by −1/sin(φ/2)", which is the bound that follows from
+  \|H_t(φ)\| ≤ 1/sin(φ/2) and the one verify.py uses; the sentence at the top about who had read the text is gone. No statement or step changed.
+- **The paper.** No error found in the changed text. Table 1 has 6.205 for N = 6. `check_numbers.py` exits 0 and now reads both tables from the
+  .tex files; with 6.204, or one quotient, cut point or Q* changed by 0.001, it fails (four altered copies, kept outside the repository). Of the
+  eight points of wording, seven are settled: the 1/1000, Section 8.3, the largest N in result.json, the sources in STATEMENT.md, `\repocommit`
+  (51dfcbb contains both reviews, the reviewer's programs and check_numbers.py), the section numbers, and the two comparisons.
+- **Section 8.3** says of my reviews what was done: PROOF.md and verify.py read in full, the paper compared with both line by line, no error in the
+  argument, the sign in PROOF.md and the number in Table 1 pointed out; cut points for 6 ≤ N ≤ 81 confirmed in exact arithmetic; for N = 5 the
+  region of Lemma 6.3 covered again and (6.6) and the inequalities of Lemma 6.2 tested, in floating point only.
+- **Hong.** Opened from the PDF that Ryan supplied (European J. Combin. 3 (1982) 255–258). Theorem A(i) on page 255 reads "when t + 1 ≤ n ≤ 2t + 1,
+  X is a regular n-gon", its footnote says that the points need not be distinct, and Lemma 1 gives the condition as the vanishing of the power sums
+  for k = 1, ..., t. With t = m this is the last statement of Lemma 3.1, so the citation holds. Benedetto and Fickus, Section 6, formula (6.1),
+  has the double sum over all m and n, so "where the constant terms i = j are included" holds too.
+- **One point of wording is settled only in part: the boxes for N = 7 (Section 5, item (c)).** The new sentence gives the rule of the program
+  correctly ("across the side i for which w_i(h_i − l_i)² is largest (the first such side if there is a tie)"). But the number 528 does not follow
+  from that rule. In the integers of the program no two of the three numbers are ever exactly equal, while for 184 of its boxes two or three of
+  them are equal up to rounding, that is, equal in exact arithmetic; there the rounding decides. With the first of the equal sides the count is 646,
+  with the middle one 611 and with the last 520 (the program's own bounds, run by hand; `docs/review-d/pframe_paper_fable_check.py` also gets 646
+  with bounds of its own). Every choice ends, so the proof does not depend on it. A wording that is exact: "... across a side i for which
+  w_i(h_i − l_i)² is largest. Often two or three of these numbers are equal, and then the rounding of the program decides; so the number of boxes
+  belongs to this program, which ends after looking at 528 boxes."
+- Two smaller points: Section 8.2, "compares the tables with the text entry by entry", would be clearer as "reads both tables from the source of
+  this paper and compares every entry with the computed value"; in the proof of Lemma 6.3 the 1/1000 is added to the bound from the grid points,
+  not to the bound −1/sin(φ/2) beyond them, which needs none.
+- `docs/review-d/pframe_paper_fable_check.py` now holds 6.205 and again requires that Q* is rounded up; with 6.204 it fails.
+- **Not checked.** The rest of the paper was not read again. Of Hong and of Benedetto and Fickus only the cited statements were read. Novelty.
+
 ## Dead ends
 
 - Linear programming bounds (two-point bounds) are not sharp in this range: for N = 5, 6, 7 a discretised program gives a value 0.003 to 3 percent below the energy of the equally spaced lines. So a proof has to use that there are N points.
