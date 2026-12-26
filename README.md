@@ -26,7 +26,7 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **753 single claims**. A script in CI checks 557 of them, 143 were checked by program outside CI, 52 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **753 single claims**. A script in CI checks 557 of them, 134 were checked by program outside CI, 61 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 

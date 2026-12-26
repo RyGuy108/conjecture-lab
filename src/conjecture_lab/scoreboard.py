@@ -70,8 +70,8 @@ def scoreboard(root: Path, problems: list[Problem]) -> str:
     by_tier = Counter(tier(p) for p in problems)
     recorded = [c for p in problems for c in _claims(p)]
     in_ci = sum(c.check in _CI for c in recorded)
-    off_ci = sum(c.check == "off-ci" for c in recorded)
-    written = sum(c.check == "unchecked" and c.method == "written-proof" for c in recorded)
+    written = sum(c.check not in _CI and c.method == "written-proof" for c in recorded)
+    off_ci = sum(c.check == "off-ci" and c.method != "written-proof" for c in recorded)
     evidence = len(recorded) - in_ci - off_ci - written
     new = sum(c.novelty == "new-reviewed" for c in recorded)
     path = root / proofs.MANIFEST
