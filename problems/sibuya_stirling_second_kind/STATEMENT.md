@@ -18,6 +18,7 @@ is strictly decreasing. Written without fractions: (m-1)^2 (n-m) S(n,m)^2 > m^2 
 Sibuya writes: "Numerically, it is suggested that the sequence" (3.4), a companion for the first kind, "is strictly decreasing [...] and that" (3.5) "is strictly decreasing."
 He does not use the word conjecture. The source was read as extracted text, where the square in (3.5) is damaged ("{m~)2"). It is read as (m-1)^2: with m^2 the statement would be weaker than
 his own Theorem 3.1, and A. Pluzhnik's repository (below) reads it the same way. There is no Lean statement.
+Ryan's browser agent read the scanned page on 2026-12-26 and reports the factor as (m-1)^2 (not checked again here).
 
 ## Literature check
 
