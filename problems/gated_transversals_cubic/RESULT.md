@@ -15,10 +15,11 @@ The four graphs (graph6 in `result.json`, in this order). Each consists of 12 di
 | 1 | 53 | 1 | not cubic: two vertices of degree 2, in different triangles; the second graph without one of a pair of links that join the same two triangles |
 | 2 | 54 | 1 | cubic; expansion of a multigraph with one double edge |
 | 3 | 54 | 0 | cubic; expansion of a simple cubic graph |
-| 4 | 54 | 0 | cubic; T(R_3), R_3 the ring of three diamonds (Romaniello) |
+| 4 | 54 | 0 | cubic; T(R_3), R_3 the ring of three diamonds (Zhang, Zenodo, 15 Oct 2026; Romaniello) |
 
-Not claimed: anything about order 37 or more, about gated transversals in general, or that this is new. The searches (STATEMENT.md, novelty.toml) have gaps: OEIS, House of Graphs, Zenodo,
-Google Scholar, MathSciNet and zbMATH were not searched. For the level `candidate` those are missing.
+Not claimed: anything about order 37 or more, about gated transversals in general, or that this is new. The searches (STATEMENT.md, novelty.toml) have gaps: OEIS was not searched,
+House of Graphs, Zenodo, Google Scholar, MathSciNet and zbMATH only by Ryan's browser agent, who also read Zhang's manuscript.
+That manuscript has the graph T(R_3) first and says that it claims no smallest counterexample. For the level `candidate` the gaps would have to be closed.
 
 ## How it was checked
 

@@ -64,8 +64,12 @@ written proof in PROOF.md.
     graph6 code of the Groetzsch complement, for "alpha-critical" with geng, and for "weight matrix" with
     "inertia bound" and sinkovic: nothing.
   - leapsinbounds.org and zerothesis.com front pages (pass 3): no topic of this kind.
-  - **Not searched, because the site refused or could not be reached from here (pass 3):** OEIS search pages,
-    Zenodo search, DataCite, Google Scholar. MathSciNet and zbMATH were not tried. No walk through a full
+  - **2026-12-25, by Ryan's browser agent in his own browser** (its report, quoted and not checked again here): Google Scholar, all 14 works
+    citing Sinkovic, all 14 citing Elzinga and Gregory, and about 30 results of six queries ("inertia bound" with Sinkovic, with
+    Paley, with Rooney and Small; "minimum Witt index"); MathSciNet MR3757148 (three citations) and MR2735968 (five) with both zbMATH
+    records; Zenodo's own search and GitHub code, "1609.02826" and "inertia bound"; arXiv "inertia bound", 16 records; House of Graphs
+    "inertia bound", no match. Screened by title, abstract or snippet: nothing on order 11 or on exactly three graphs.
+  - **Not searched:** OEIS search pages and DataCite (not reachable in pass 3), the trackers of machine-found results. No walk through a full
     year of arXiv math.CO was made.
 - **Sources opened** (pass 3 unless said otherwise; 2026-12-24):
   - J. Sinkovic, A graph for which the inertia bound is not tight, arXiv:1609.02826v1, whole text (published in
@@ -83,6 +87,17 @@ written proof in PROOF.md.
     for vertex-transitive graphs with n <= 12. No matrices or lists are given; order 11 is not mentioned otherwise.
     Their weight matrices must also have a nonzero entry. This changes nothing for a graph with an edge: there W = 0
     has n nonnegative eigenvalues, more than alpha, so it never attains the bound.
+  - R. J. Elzinga, The minimum Witt index of a graph, PhD thesis, Queen's University, August 2007 (Library and Archives Canada, TC-OKQ-682):
+    found by the browser agent; chapter 8, printed pages 88 and 89, opened here on 2026-12-26. Page 88: "A machine search showed that all
+    graphs on at most 10 vertices attain the bound, as do all vertex transitive graphs on at most 12 vertices." So the statement for order
+    at most 10 is from 2007, three years before the paper above. The same page gives the reduction (connected, alpha-critical, minimum
+    degree at least 3, no two equal closed neighbourhoods; referred to his page 81), and page 89 names Paley 13 as the smallest
+    vertex-transitive graph left open. Nothing on order 11. The rest of the thesis was not read.
+  - B. L. Small, On alpha-critical graphs and their construction, PhD thesis, Washington State University, May 2015 (text opened here on
+    2026-12-26). Table 4.1, printed page 17, first column, counts all alpha-critical graphs, connected or not, by order:
+    1, 2, 3, 5, 8, 13, 22, 40, 85, 227, 867, 5539, 63524 for orders 1 to 13. **This confirms 573:** the numbers of connected ones here, 1, 1, 1, 1, 2, 2,
+    5, 10, 31, 113, 573, give exactly his first eleven totals when every graph is counted by its components. So the count for order 11
+    was known, in this form, in 2015. The thesis does not treat the inertia bound.
   - C. E. Larson, "Alpha-critical Graphs", blog post of 21 September 2014
     (independencenumber.wordpress.com/2014/09/21/alpha-critical-graphs/), through a page-reading tool: the connected
     alpha-critical graphs of order 6 to 9 other than complete graphs and odd cycles number 1, 3, 9, 29. With the
@@ -102,13 +117,10 @@ written proof in PROOF.md.
     2014). Several of these (1808.10820, 1910.07339, 2505.07305, 2611.24865, 2611.27000) state the bound with
     Hermitian matrices. None names a graph on 11 to 15 vertices, or a graph on which real and Hermitian weights
     differ.
-- **Sources not read:** Elzinga's thesis (The minimum Witt index of a graph, Queen's University, 2007), the
-  published version of Sinkovic's paper, Godsil's 2004 lecture notes, Dockstader's project; and B. L. Small, On alpha-critical graphs and their
-  construction (PhD thesis, Washington State University, 2015). Its library page says that it enumerates these graphs up to
-  13 vertices. Its tables were not seen, so our 113 (order 10) and 573 (order 11) have not been compared with them. **It
-  should be read before anything is published**: it can confirm or refute 573.
-- **What is known:** the bound is attained over the reals for n <= 10 (stated by Elzinga and Gregory from their
-  own computer search, without certificates); it is not attained over the reals for a graph on 16 vertices
+- **Sources not read:** the published version of Sinkovic's paper, Godsil's 2004 lecture notes, Dockstader's project, and Elzinga's thesis outside
+  pages 88 and 89.
+- **What is known:** the bound is attained over the reals for n <= 10 (stated by Elzinga in 2007 and by Elzinga and Gregory in 2010 from a
+  computer search, without certificates); it is not attained over the reals for a graph on 16 vertices
   (Sinkovic). So the least order was known to be between 11 and 16.
 - **Verdict:** the first half of statement 1 repeats a published statement, with certificates. The value 11,
   statement 2 and statement 3 were not found in the places listed. Whether they are known is open: the 2017
