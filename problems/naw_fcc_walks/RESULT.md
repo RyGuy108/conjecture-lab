@@ -58,7 +58,7 @@ at least two different cuts.
 ### Review by account D, 2026-12-25 (a review of correctness, not of novelty)
 
 Reviewer: account D on `claude-fable-5-2`; the author's programs were written on a Claude Opus model, so this is another
-model, and no person has reviewed the folder. Commit reviewed: REVIEWED_COMMIT.
+model, and no person has reviewed the folder. Commit reviewed: 026c4a13f6f4f78a1625e927fffd51a71855a2ce.
 
 **Verdict: the two terms hold.** A counting program written by the reviewer from STATEMENT.md gives
 a(16) = 24724822825740 and a(17) = 161334270752988, the values recorded here. Whether these terms appear elsewhere was
