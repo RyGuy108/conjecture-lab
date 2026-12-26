@@ -120,6 +120,12 @@ claim = "gr^3_{1,2}(K3,K3,K3; K_i,K_j,K_k) for all i,j,k >= 2 (35 cells up to sy
 verify = ["verify.py"]
 sat_proofs = "ci-scheduled"
 
+[problems.circulant_general_position]
+title = "General position sets of the circulant digraphs Circ(n, {1, ..., d})"
+status = "open"
+source = ["arXiv:2604.15909"]
+statement = "Section 3.1, conjecture after Theorem 3.3"
+
 [problems.constant_weight_codes]
 title = "Constant-weight codes: lower bounds in Brouwer's table"
 status = "partial"
