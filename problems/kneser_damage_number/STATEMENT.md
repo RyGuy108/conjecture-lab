@@ -21,12 +21,14 @@ A vertex is damaged if the robber is on it at the end of a round (or after choos
   - alphaXiv discover_papers, damage number of graphs, cops and robber damage, Kneser graphs, newest first: the source paper and papers on other graph classes.
   - OpenAlex: "damage number" (10 works, none on Kneser graphs); Kneser graph with cops and robbers (none relevant).
   - Web search, several wordings with "damage number", "Kneser graph", "odd graph", "cops and robbers", 2026: no solution.
-  - Not searched: Google Scholar, MathSciNet, zbMATH, OEIS, House of Graphs, the arXiv listing of the last twelve months in full, Leaps in Bounds, zerothesis.com, the trackers of machine-found results; Zenodo and DataCite could not be reached from the machine used.
+  - By Ryan's browser agent in his own browser, 2026-12-26 (its report, not checked again here): the source, A. Porter's thesis, arXiv:2312.06370 and arXiv:2004.08718, and a search for the formula. It found no statement of the value for general n and k. Its report does not list the queries.
+  - Not searched, as far as is known: Google Scholar, MathSciNet, zbMATH, OEIS, House of Graphs, the arXiv listing of the last twelve months in full, Leaps in Bounds, zerothesis.com, the trackers of machine-found results; Zenodo and DataCite could not be reached from the machine used.
 - **Sources:**
   - arXiv:2608.15226v1, opened 2026-12-26, read in full. Section 5 shows C(2k-1, k-1) <= dmg(KG(2k+1, k)) <= 2 C(2k-1, k-1), and that the Petersen graph has damage number 5. "We could not close the gap between the lower and upper bounds."
   - arXiv:2612.06931, opened 2026-12-26 in part: on cop-win graphs, nothing on Kneser graphs.
-  - Not read: A. Porter's thesis (Mount Allison University, 2022) on damage numbers, which could not be downloaded; arXiv:2312.06370 and arXiv:2004.08718, on related games, cited from another agent's notes.
-- **What is known:** the two bounds above for n = 2k+1 and the value 5 for the Petersen graph, all from the source paper. Nothing for n >= 2k+2 was found.
+  - Read by the browser agent only: A. Porter, "Exploring the Damage Number of a Graph", thesis, Mount Allison University 2022, p. 22, Theorem 1.16, gives damage number 5 for the Petersen graph and credits Cox and Sanaei (2019). arXiv:2312.06370 and
+    arXiv:2004.08718 are on degrees in induced subgraphs of Kneser graphs.
+- **What is known:** the two bounds above for n = 2k+1 and the value 5 for the Petersen graph, all in the source paper; the value 5 is credited to Cox and Sanaei (2019) in Porter's thesis. Nothing for n >= 2k+2 was found.
 - **Verdict:** stated as open in August 2026. This folder adds a written proof of the value for all n >= 2k+2 and a lower bound for n = 2k+1 that is (2k+1)/(2k+2) times the upper one. Not reviewed by a different model, and not found elsewhere in the places listed.
 
 ## Target screen

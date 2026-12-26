@@ -53,8 +53,9 @@ read = "no"
 [[record.search]]
 source = "surveys-tables"
 query = "none"
-found = "no survey of damage numbers found; A. Porter's thesis (Mount Allison University, 2022) could not be downloaded"
-read = "no"
+found = "no survey of damage numbers found; A. Porter's thesis (Mount Allison University, 2022), seen by the browser agent (2026-12-26), has the Petersen graph only (p. 22, credited to Cox and Sanaei 2019)"
+read = "partly"
+gap = "the thesis was not opened from this account"
 
 [[record.search]]
 source = "google-scholar"

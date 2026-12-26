@@ -80,6 +80,9 @@ Added on 2026-12-26 (RATIO.md):
   - **Not searched:** Google Scholar and Zenodo's own search (both refuse automated access), House of Graphs (the site needs JavaScript and was not reached), OEIS (host not reachable; no
     integer sequence is claimed), MathSciNet, zbMATH, MathOverflow, theses other than the next one.
   - G. Boyer, "On Variations of Isolation in Graphs", thesis, Clemson University 2025: partly searched by a second agent (about 5/6 of the text, through a fetch tool): no packing number and no sun.
+  - **2026-12-26, on Conjecture 3 alone** (by Ryan's browser agent in his own browser, 2026-12-26 (its report, not checked again here)): Google Scholar, all 13 works citing Gómez and Gutiérrez (journal and arXiv are one entry there), full text where it was open; the two citing works in MathSciNet (MR4850923) and zbMATH
+    (Zbl 1559.05144) and the reviews; keyword searches in Scholar (about 115 results, by title), Zenodo (none), ResearchGate and GitHub issues; zbMATH lists of Gómez, Gutiérrez, Henning and Goddard. No proof and no counterexample. Not opened: the chapter
+    doi:10.1007/978-3-032-13555-1_35. It did not find the two folders of FlareZ123/sniper named below.
 - **Sources opened** (2026-12-24):
   - The source, arXiv:2606.18172v1, page text through alphaXiv, all 20 pages.
   - R. Gómez, J. Gutiérrez, "Domination and packing in graphs", arXiv:2402.05088v2 (8 February 2024, the current arXiv version), all 12 pages. Theorem 6:

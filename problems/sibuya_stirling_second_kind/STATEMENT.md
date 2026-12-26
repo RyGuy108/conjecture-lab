@@ -32,13 +32,15 @@ his own Theorem 3.1, and A. Pluzhnik's repository (below) reads it the same way.
   - arXiv API: Sibuya AND Stirling (one), "Stirling numbers of the second kind" with concavity (20). alphaXiv discover_papers on the exact statement, newest first (13): nothing on (3.5).
   - OEIS: "sibuya stirling" (no match); A008277 page searched for Sibuya, concavity, Canfield. zbMATH: "Sibuya Stirling" (first page). MathOverflow: "sibuya stirling" (one, unrelated).
     zerothesis.com front page: 97 challenges, none on Stirling numbers. Web search on the title and the statement: the source and papers citing it.
-  - Not searched: MathSciNet, Google Scholar, the full arXiv listing of the last twelve months, and the trackers of machine-found results (the two addresses tried for ai-math-results do not exist; the others were not opened).
+  - By Ryan's browser agent in his own browser, 2026-12-26 (its report, not checked again here): all 47 works citing the source in Google Scholar, screened; the records in MathSciNet and zbMATH; Pluzhnik's repository; Gy's Integers paper. Nothing that settles (3.5). It read p. 699 of the scanned original:
+    the factor in (3.5) is (m-1)^2, as used here.
+  - Not searched: the full arXiv listing of the last twelve months, and the trackers of machine-found results (the two addresses tried for ai-math-results do not exist; the others were not opened).
 - **Sources:**
   - Sibuya (1988), the paper itself (extracted text from ism.ac.jp), opened 2026-12-26. Theorem 3.1 proves (3.2): (m-1)(n-m) S(n,m)^2 > (m+1)(n-m+1) S(n,m-1) S(n,m+1).
   - R. Gy, "On certain products of three Stirling numbers", Integers 26 (2026) A108, doi:10.5281/zenodo.22082106, opened 2026-12-26, read in full. Conjecture 2.1 (triple products); its case (2.4) is the
     inequality (5) of PROOF.md. He shows that (2.4) implies Sibuya's (3.2). He does not mention (3.5).
   - R. Gy, "Bijective proofs of inequalities between triple products of Stirling numbers", preprint of 25 Sep 2026, doi:10.5281/zenodo.22960306, opened 2026-12-26, read in full (the bijection was not checked here).
-    Corollary 1.1 proves Conjecture 2.1. Not refereed as far as we know.
+    Corollary 1.1 proves Conjecture 2.1. Read again on 2026-12-26 for (3.5) only: it names neither Sibuya nor (3.5), and what it says of rows is their log-concavity. Not refereed as far as we know.
   - GitHub EvanDashRust/Conjecture-Killers, `notes/gy-stirling-proof.md`, read 2026-12-26: another proof of Gy's inequality, by ratios of prefix sums. Lemma 1 of PROOF.md is its special case.
   - A. Pluzhnik, GitHub AndreiPLK/newton-excess (last commit 7 Sep 2026) and andreiplk.github.io/works/sibuya, opened 2026-12-26: a proof of the companion (3.4) for the first kind (not checked here, not refereed). On (3.5): "It has been
     left alone just as long. It is true for every row we have checked. That one is next." His account was looked through on GitHub on 2026-12-26: nothing later on it.
