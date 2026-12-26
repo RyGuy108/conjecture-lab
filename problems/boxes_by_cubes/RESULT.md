@@ -64,8 +64,8 @@ Commit read: 079479c82654080d23cfd9b41d7cbcc4b7594281; the folder was last chang
 the reviewer's two programs. No receipt: the status stays `partial`.
 
 **Verdict: the proof holds. No error and no gap found.** Every line of PROOF.md was reworked by hand, and every numbered statement was recomputed from
-the definition of a tiling. The lists that CI does not prove (item 6 above) are a separate matter: 14 of the 51 were recomputed here, the other 37 were
-not.
+the definition of a tiling. The lists that CI does not prove (item 6 above) are a separate matter: 33 of the 51 were recomputed here (14 in the default run of my
+program, 19 more with `--more`), the other 18 were not.
 
 | Statement | By hand | By the reviewer's program |
 |---|---|---|
@@ -81,7 +81,7 @@ not.
 | Theorem 4 | holds, given the finite construction | for h = 7 and 9 to 37, every face with sides N_h to 2N_h − 1 rebuilt |
 | Lemma 3 (slices and walks) | holds | walks against the search from the definition on the same 1,075 boxes |
 | The 29 lists marked "ci" | (computation) | all 29 found again, for every z, by another method |
-| The 51 other lists | (computation) | 14 found again: 7 × 23, 24, 25, 28; 9 × 15, 16, 18, 19; 10 × 14, 15; 11 × 11, 12, 15; 12 × 12. The other 37 were not recomputed |
+| The 51 other lists | (computation) | 33 found again, for every z: 7 × 23 to 31; 9 × 15, 16 and 18 to 22; 10 × 14 to 19; 11 × 11, 12, 15, 19; 12 × 12 to 15; 13 × 13, 14, 15. The other 18 were not recomputed |
 
 **The three places the author named.**
 
@@ -108,6 +108,7 @@ only result.json is read):
 
 ```sh
 uv run python docs/review-d/boxes_by_cubes_fable_check.py              # exit 0, about 45 seconds
+uv run python docs/review-d/boxes_by_cubes_fable_check.py --more       # exit 0, about 11 minutes
 uv run python docs/review-d/boxes_by_cubes_fable_check.py --self-test  # 14 cases
 ```
 
@@ -123,8 +124,10 @@ uv run python docs/review-d/boxes_by_cubes_fable_check.py --self-test  # 14 case
   sides up to 230 (21 cubes, 1,864,940 by a cut, 639 by a pinwheel) and 115,456 boxes with sides up to 100 from cubes of sides 2, 3, 5, 7 (136
   pinwheels). Every box asked for by Theorems 3 and 4 is among them. The 163 built boxes of volume up to 400 have a tiling by part A. The program
   can say no: sides 37 to 73, sides 39 to 77 with the four small cubes, and sides 38 to 75 without the pinwheels are each reported as not all built.
-- F. The recorded generators give L(h, y) for every z in 43 of the 80 cross-sections (83,198 nodes): the 29 marked "ci" and the 14 named in the
-  table.
+- F. The recorded generators give L(h, y) for every z in 43 of the 80 cross-sections (83,198 nodes): the 29 marked "ci" and 14 others.
+- With `--more`: part A for the 2,100 boxes of volume up to 1,000 (Theorem 1 in 3,473 cases); parts B and C for y up to 30, 30, 24, 24, 20, 20
+  (142 slices, 41,263 nodes, 541 tilings painted, eight of thickness 8 with an odd side); part D in 9,727 cases of volume up to 600; part F for 62
+  of the 80 cross-sections (1,476,750 nodes): the 29 marked "ci" and the 33 named in the table.
 - Self-test: 14 cases, among them S(2, 5) in place of S(2, 15) for h = 8, a wrong entry in (*), five wrong lists of generators, cubes that overlap
   and cubes that leave a gap. Each wrong statement is noticed.
 
@@ -153,7 +156,9 @@ says. STATEMENT.md's definition of a tiling is the one used in PROOF.md, in veri
 1. check_lemmas.py prints the kinds of lines it saw: "222 2222 23 233 32 323 33 35 5 53". The kind 3, 3, 2 (C, for h = 8) is not among them, so
    its entries of (*) were tested there only with C empty. C is the mirror image of A, and my tilings contain all six kinds.
 2. A wrong list in a strip that is not marked "ci" passes verify.py (above).
-3. Dead ends, second point: with the recorded pinwheels alone my builder misses ten boxes with sides 37 to 73, not nine: 37 × 37 × 39, 41, 48;
+3. claims.toml, `off_ci_strips`, says of the lists outside CI that all but eight have "no second program". After this review 33 of the 51 have one
+   (the table above). The sentence was left as it is.
+4. Dead ends, second point: with the recorded pinwheels alone my builder misses ten boxes with sides 37 to 73, not nine: 37 × 37 × 39, 41, 48;
    37 × 38 × 39, 43; 37 × 39 × 40, 41, 43; 37 × 41 × 43; 37 × 43 × 47. The record keeps only the pinwheels that the bounds need, so one of the ten
    may be built by a pinwheel that is not recorded; the largest box agrees. Dead ends, first point: confirmed (without pinwheels all boxes with sides
    51 to 101 are built, and one box with sides 50 to 99 is not).
@@ -162,7 +167,8 @@ says. STATEMENT.md's definition of a tiling is the one used in PROOF.md, in veri
 
 - Novelty. The literature search was not repeated; Labrousse and Ramírez Alfonsín and Bower and Michael were not read, and the bound 383 in
   STATEMENT.md was not recomputed.
-- 37 of the 51 lists outside CI, among them 7 × 26, 27 and 29 to 36 and 14 × 15. So "14 × 15 × 181 is not tileable" was not checked.
+- 18 of the 51 lists outside CI: 7 × 32 to 36; 10 × 20, 21; 11 × 16, 17, 18, 20; 12 × 16, 17; 13 × 17; 14 × 14, 15, 16; 15 × 15. So
+  "14 × 15 × 181 is not tileable" was not checked.
 - Whether 38, 40 and the N_h are least. PROOF.md does not claim it.
 - The numbers of "states" in result.json (they count slices up to symmetry; my graphs do not use symmetry).
 - `strip.cpp`, `closure.cpp`, `search.py` and `test_problem.py` were not read; `check_lemmas.py` was run and read in outline only.
