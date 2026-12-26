@@ -20,8 +20,8 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 | --- | ---: |
 | **Problems** (95 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **105** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 1 |
-| 🟢 Written proof, reviewed for correctness by a different model or a person | 18 |
-| 🟡 Written proof, waiting for a review of its current text | 2 |
+| 🟢 Written proof, reviewed for correctness by a different model or a person | 20 |
+| 🟡 Written proof, waiting for a review of its current text | 0 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
@@ -39,7 +39,7 @@ Each of these has a written proof or a checkable construction in its folder, and
 
 - 🟢 **Saturation number of the house graph.** The fewest edges in a house-saturated graph on *n* vertices is ⌈3(*n*−1)/2⌉ for every *n* ≥ 5, except 5 edges for *n* = 5 and 10 for *n* = 8. The question is Problem 5.2 of Hua and Peng (arXiv:2606.22006). The values for *n* = 5 to 9 were in a 2014 table of Jambulapati and Faudree; no earlier proof found.
   [Proof](problems/house_saturation/PROOF.md) · [Result](problems/house_saturation/) · [Paper source](papers/house_saturation/)
-- 🟡 **Equally spaced lines and the p-frame energy.** Let *N* ≥ 5 and *m* = ⌊*N*/2⌋. For every real *p* with 2*m* − 2 < *p* < 2*m*, the *N* equally spaced lines are, up to rotation, the only minimum of the p-frame energy among *N* points on the circle. This is the range that D. Riley (arXiv:2612.29816) left open and expected from experiments; no earlier proof found. A different model read the proof and found no error; one sign was corrected afterwards, and that change waits for a second look.
+- 🟢 **Equally spaced lines and the p-frame energy.** Let *N* ≥ 5 and *m* = ⌊*N*/2⌋. For every real *p* with 2*m* − 2 < *p* < 2*m*, the *N* equally spaced lines are, up to rotation, the only minimum of the p-frame energy among *N* points on the circle. This is the range that D. Riley (arXiv:2612.29816) left open and expected from experiments; no earlier proof found.
   [Proof](problems/pframe_circle_ngon/PROOF.md) · [Result](problems/pframe_circle_ngon/) · [Paper source](papers/pframe_polygon/)
 - 🟢 **Conjecture 3 of Gómez and Gutiérrez is false.** They conjectured γ ≤ (3/2)ρ, domination against packing number, for every maximal outerplanar graph except the sun (Discrete Math. 348 (2025) 114393). It fails first at 17 vertices, for exactly 15 graphs, and in an infinite family γ/ρ comes as close to 2 as one likes. One of the 15 graphs, and a family of the same kind, appeared first in [FlareZ123/sniper](https://github.com/FlareZ123/sniper), which does not mention the conjecture.
   [Proof](problems/isolation_packing_two_trees/RATIO.md) · [Result](problems/isolation_packing_two_trees/)
@@ -133,9 +133,9 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 
 | | Problem | Result |
 | --- | --- | --- |
+| 🟢 | [Boxes tiled by integer cubes of side at least 2](problems/boxes_by_cubes/) | Every box with all sides at least 38 can be tiled. Exact conditions for thickness 2 to 6 and 8; other thicknesses are open in part. [Details](docs/results.md#boxes_by_cubes) |
+| 🟢 | [Equally spaced lines minimize the p-frame energy of N points on the circle for 2 floor(N/2) - 2 < p < 2 floor(N/2)](problems/pframe_circle_ngon/) | For every N ≥ 5 and every p in this range the equally spaced lines are the only minimum. [Details](docs/results.md#pframe_circle_ngon) |
 | 🟢 | [Log-concavity of the h*-polynomials of the r-stable second hypersimplices (Braun-Solus)](problems/r_stable_second_hypersimplex/) | Conjectures 4.16 and 4.17 of Braun and Solus hold. octopus-sios/math-killer proved 4.16 first. [Details](docs/results.md#r_stable_second_hypersimplex) |
-| 🟡 | [Boxes tiled by integer cubes of side at least 2](problems/boxes_by_cubes/) | Every box with all sides at least 38 can be tiled. Exact conditions for thickness 2 to 6 and 8; other thicknesses are open in part. [Details](docs/results.md#boxes_by_cubes) |
-| 🟡 | [Equally spaced lines minimize the p-frame energy of N points on the circle for 2 floor(N/2) - 2 < p < 2 floor(N/2)](problems/pframe_circle_ngon/) | For every N ≥ 5 and every p in this range the equally spaced lines are the only minimum. [Details](docs/results.md#pframe_circle_ngon) |
 | 🔵 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | A 59-point set for n = 28. S. Park published one of the same size first. [Details](docs/results.md#cube_no_four_coplanar) |
 | 🔵 | [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | Sets of 194 points for n = 12 and 222 points for n = 13, and bounds for n = 14 to 18. [Details](docs/results.md#cube_no_three_in_line) |
 | 🔵 | [Three-colour L-problem: colour the n x n grid with no monochromatic L](problems/grid_l_three_colour/) | No such colouring of the 21 × 21 grid found. The known bounds 21 ≤ R₃(L) ≤ 493 stand. [Details](docs/results.md#grid_l_three_colour) |

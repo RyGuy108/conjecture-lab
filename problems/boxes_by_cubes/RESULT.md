@@ -272,6 +272,17 @@ The first part led to `verify_strips.py`, `strip_check.cpp`, their controls and 
 After the second part: a test in test_problem.py pins the 80 cross-sections (its remark 1), and two sentences of PROOF.md that were out of date are corrected (its remark 4): section 5, "Results", names the programs that prove the lists, and section 6 says y ≤ 36 without "off CI". No statement or proof changed.
 Because PROOF.md is not the text that was read any more, `reviewed_commit` is out of status.toml until a reviewer has read these two sentences and names the new commit. On its remark 3: the 30 seconds are elapsed time on 4 cores, and the 102 seconds processor time.
 
+### Second reading by account D, 2026-12-26 (the changes of pull request 216 only)
+
+Model: `claude-fable-5-2`, no helper. Correctness only. Commit read: c82e0f6221677fc5cd3564a5c4eb159b3d77150c (main); read was the diff from 0b5d85b for this folder.
+`reviewed_commit`: c82e0f6221677fc5cd3564a5c4eb159b3d77150c. Nothing was edited.
+
+- **PROOF.md.** The two edited sentences are right. Section 5, "Results": `strip.cpp` found the lists, `verify_strips.py` with `strip_check.cpp`
+  proves all 80 with separate code, and `verify.py` proves the 29 marked "ci" once more; this is what the second part of the review found. Section
+  6: the exact set for thickness 7 is known for y ≤ 36 with every z, since result.json lists 7 × y for every y from 7 to 36. No statement, proof or
+  program changed.
+- The new test `test_the_record_names_all_80_cross_sections` settles remark 1 of the second part; `pytest problems/boxes_by_cubes` passes.
+
 ### Before this review (the author's note)
 
 Not reviewed by a person or by a different model. The first drafts of the proofs for thickness 5 and 6 came from an earlier session of the same family of model. A reviewer should start with PROOF.md, section 2, thickness 8, then Lemma 3 and `verify.py`.
