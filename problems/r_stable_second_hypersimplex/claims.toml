@@ -1,4 +1,5 @@
-# What this problem establishes; format in README.md. Nothing here is called new: the literature search is incomplete (STATEMENT.md).
+# What this problem establishes; format in README.md. Nothing here is called new: formula_all and log_concave_all were proved first elsewhere,
+# and the literature search for the rest is incomplete (STATEMENT.md).
 # Not claimed: anything about r-stable hypersimplices for k >= 3, or about real roots.
 
 [[claim]]
@@ -22,10 +23,10 @@ kind = "existence"
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Theorem A (proved there, nothing cited; reviewed for correctness by account D on another model, RESULT.md, Review; not read by a person)"
+rests_on = "PROOF.md, Theorem A (proved there, nothing cited; reviewed for correctness by account D on another model, RESULT.md, Review)"
 novelty = "none"
 previous_best = ""
-previous_best_source = "Braun, Solus, arXiv:1408.4713v3, Proposition 4.6 (opened 2026-12-26): h* as a sum of independence polynomials; no closed description for general r was found"
+previous_best_source = "Braun, Solus, arXiv:1408.4713v3, Proposition 4.6 (opened 2026-12-26): h* as a sum of independence polynomials. The formula itself is proved in github.com/octopus-sios/math-killer (28 Nov 2026), before this folder"
 
 [[claim]]
 id = "log_concave_all"
@@ -34,10 +35,10 @@ kind = "existence"
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Theorem B and Lemma 6 (Lemma 6 is a theorem of Klartag and Lehec and of Gozlan, Roberto, Samson and Tetali, proved again there; reviewed for correctness by account D on another model, RESULT.md, Review; not read by a person)"
+rests_on = "PROOF.md, Theorem B and Lemma 6 (Lemma 6 is a theorem of Klartag and Lehec and of Gozlan, Roberto, Samson and Tetali, proved again there; reviewed for correctness by account D on another model, RESULT.md, Review)"
 novelty = "none"
 previous_best = ""
-previous_best_source = "Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): unimodality for r = 1, for n = 2r + 2 and 2r + 3, and for r = 2, 3 with n odd; the general statement is their Conjecture 4.16"
+previous_best_source = "Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): unimodality for r = 1, for n = 2r + 2 and 2r + 3, and for r = 2, 3 with n odd; the general statement is their Conjecture 4.16, proved for all n and r in github.com/octopus-sios/math-killer (28 Nov 2026), before this folder"
 
 [[claim]]
 id = "independence_polynomials_all"
@@ -46,7 +47,7 @@ kind = "existence"
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Theorems C and D, and the definition of the graphs in arXiv:1408.4713v3, Sections 3.3 and 4.1 (reviewed for correctness by account D on another model, RESULT.md, Review; not read by a person)"
+rests_on = "PROOF.md, Theorems C and D, and the definition of the graphs in arXiv:1408.4713v3, Sections 3.3 and 4.1 (reviewed for correctness by account D on another model, RESULT.md, Review)"
 novelty = "none"
 previous_best = ""
-previous_best_source = "Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): stated as Conjecture 4.17"
+previous_best_source = "Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): stated as Conjecture 4.17; no earlier proof found, github.com/octopus-sios/math-killer included"
