@@ -60,7 +60,7 @@ review: the literature search was not repeated, and nothing here is called new.
 
 Commit read: 079479c82654080d23cfd9b41d7cbcc4b7594281; the folder was last changed in c49d6a9025ee263013adfea492bc7ba95d711967 (git tree
 487ddfa5f6bd09cbbbea9ead19a0964caed5c5da; PROOF.md SHA-256 1522ac97..., verify.py 640c345f..., result.json c0671c4c...). `reviewed_commit`:
-REVIEWED_COMMIT, which adds this section, the sentences about review in the Outcome above, in claims.toml and in status.toml, and
+4edd0a3a77bd0a5e2577f4cf726b40ad7a1b5d8d, which adds this section, the sentences about review in the Outcome above, in claims.toml and in status.toml, and
 the reviewer's two programs. No receipt: the status stays `partial`.
 
 **Verdict: the proof holds. No error and no gap found.** Every line of PROOF.md was reworked by hand, and every numbered statement was recomputed from
