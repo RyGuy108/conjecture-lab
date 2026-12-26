@@ -39,7 +39,7 @@ novelty review: the literature record was not checked, no source was opened, and
 
 Commit read: 6f1d63b7af609d415c426692da104832c9b08fe8; the folder was last changed in ed360ffef07158f79ffb4bb98b909e8c0f321fdf (git tree
 d3d71d086bd355d5fe5f5c5998b2dd3799fad206; PROOF.md SHA-256 5f3f893f..., verify.py d5cfd5be..., result.json 8bc17348...). `reviewed_commit`:
-REVIEWED_COMMIT, which adds this section, the sentences about review in the Outcome above, in claims.toml and in status.toml, and
+6a91d951407c4c39b5b4b62b71b4622a7514dec5, which adds this section, the sentences about review in the Outcome above, in claims.toml and in status.toml, and
 the reviewer's program. No receipt: the status stays `partial`.
 
 **Verdict: the five points under "Check first" hold, and so does the rest of PROOF.md, all of which I read. No error in the argument and no gap

@@ -42,7 +42,7 @@ novelty review: the literature record was not checked, and nothing here is calle
 
 Commit read: 6f1d63b7af609d415c426692da104832c9b08fe8; the folder was last changed in a4ae6e07597613bc44cd0122f798d106c3e37fc9 (git tree
 c092e148c1027e439312d55d17afededeb77d3e1; PROOF.md SHA-256 482c0dd5..., verify.py 4f1232d9..., result.json e0a1182b...). `reviewed_commit`:
-REVIEWED_COMMIT, which adds this section, the sentences about review in the Outcome above, in claims.toml and in status.toml, and
+6a91d951407c4c39b5b4b62b71b4622a7514dec5, which adds this section, the sentences about review in the Outcome above, in claims.toml and in status.toml, and
 the reviewer's program. No receipt: the status stays `partial`.
 
 **Verdict: Lemmas 1 to 6 and Theorems A, B, C and D hold. No error and no gap found in the argument.** One fact that Theorem A uses is stated in
