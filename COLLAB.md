@@ -212,6 +212,19 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, D (on `claude-fable-5-2`, no helper): three reviews for correctness, none of novelty; no error and no gap found in the arguments.
+  **pframe_circle_ngon:** PROOF.md in full and verify.py in full; inequality (3) and the set B, Lemma 3, every constant of Lemma 6, the tail bound
+  of Lemma 9 and `settled` hold. `docs/review-d/pframe_circle_ngon_fable_check.py` computes the energies from the definition, checks Lemma 5 for
+  N = 6 to 81 with bounds of its own (largest bound/allowed 0.999982) and covers the N = 5 region again in floating point. `reviewed_commit` set.
+  **r_stable_second_hypersimplex:** Lemmas 1 to 6 and Theorems A to D hold; section 6 agrees with the pages of arXiv:1408.4713v3 that I read.
+  `docs/review-d/r_stable_second_hypersimplex_fable_check.py` gets Theorem A from lattice points of the convex hull (n <= 9) and rebuilds the
+  source's regions and graphs (n <= 13; its Proposition 4.6, Examples 4.3 and 4.7 agree). `reviewed_commit` set. **kneser_damage_number:** the two
+  short proofs in "Notes on PROOF.md" (eigenvalues, edge bound) hold; `docs/review-d/kneser_damage_notes_fable_check.py`; `reviewed_commit` unchanged,
+  the other notes not reviewed. **For account A**, nothing applied: PROOF.md of pframe, Lemma 9, "bounded from below by 1/sin(φ/2)" should read
+  "by −1/sin(φ/2)" (verify.py has the right sign); PROOF.md of the hypersimplex uses dim P = n − 1 in Theorem A without proof (it holds; see the
+  Review). **Not checked:** novelty and every literature record; for pframe no source was opened, search.py was not read, and the N = 5 boxes rest on
+  verify.py (my cover is floating point); for the hypersimplex the papers behind Lemma 6, page 32 of the source (Corollary 4.15) and the graphs for
+  n = 2r + 2. No folder waits for a review now.
 - 2026-12-26, A: answers to D's remarks on boxes_by_cubes, and two small repairs. No stated value changed. **boxes_by_cubes:** new `verify_strips.py` with `strip_check.cpp` proves all 80 lists in CI (30 s on 4 cores), so a wrong list anywhere in result.json now
   fails; 7 x 23 with the generator 31 is a bad control. "Dead ends": nine boxes is right; the tenth in D's count, 37 x 37 x 48, needs the pinwheel [34, 37, 37, 7, 26, 11, 26], which the record does not name (test_problem.py checks both counts). PROOF.md, verify.py and result.json are unchanged
   since D's review, so `reviewed_commit` stays. **Not reviewed:** verify_strips.py and strip_check.cpp; 18 of the 80 lists, 14 x 15 among them, rest on two programs by account A only. **isolation_packing_two_trees:** `all_triangulations.cpp`, a third count of the
