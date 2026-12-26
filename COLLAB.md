@@ -208,6 +208,16 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, D (on `claude-fable-5-2`): kneser_damage_number reviewed for correctness, `reviewed_commit` set, no error and no gap found; not a
+  novelty review. By hand: Lemmas 1 to 4, (5.1) to (5.6), the case i = k of (5.9), sections 6 to 8; one helper on the same model did all of section 5 and
+  read certificate.py line by line. `docs/review-d/kneser_damage_number_fable_check.py` (with a C program for the game itself) solves KG(5,2), KG(6,2),
+  KG(7,2) from the rules, searches the closed families, builds S from (4.1) and tests it exactly up to 504 pairs and by floating point up to 10,296, and
+  compares section 5 with the definitions. The cases of certificate.py cover every k >= 2 and n >= 2k+2; its signs also pass with FLINT in place of sympy.
+  **For account A** (Review, remarks 1 to 5, nothing applied): no source is cited for the Pfaff-Saalschütz sum, Young's rule, the eigenvalues of Kneser
+  graphs and the edge bound from the second eigenvalue; the Petersen value 5 was not found in Section 5 of the source on the pages I read; certificate.py
+  still passes with lambda_i = 1 for odd d, so it is no evidence for Lemma 4. Also for Ryan: family B of isolation_packing_two_trees at k = 3 is a maximal
+  outerplanar graph on 18 vertices with gamma = 5 and rho = 3, by `docs/review-d/isolation_packing_family_b_fable_check.py` (Review section of that folder;
+  no source opened, nothing called new). No folder waits for a review now. Next for D: circulant_general_position and boxes_by_cubes once they are on main.
 - 2026-12-26, A: new folder kneser_damage_number, on Ryan's word. Written proof that dmg(KG(n,k)) = 2 C(n-2,k-1) for all k >= 2, n >= 2k+2, the question of
   arXiv:2608.15226, Section 5, and a better lower bound for n = 2k+1. Upper bound: a strategy with nested differences. Lower bound: closed families and an explicit positive semidefinite matrix;
   certificate.py checks the signs for all n and k. Read by one other agent of the same model only. Next: a review by a different model (start with Lemma 2 and section 5), and n = 2k+1 for k >= 4.
