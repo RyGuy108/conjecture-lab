@@ -505,8 +505,9 @@ def test_hashes_in_controls_are_not_the_problems_claims(tmp_path: Path) -> None:
 def test_check_runs_the_coupling(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     root, _ = coupled(tmp_path, sat_proofs="")
     (root / "README.md").write_text(
-        f"{records.TABLE_BEGIN}\n\n{records.status_table(manifest.load(root))}\n\n{records.TABLE_END}\n"
+        "\n".join([records.SCORES_BEGIN, records.SCORES_END, records.TABLE_BEGIN, records.TABLE_END, ""])
     )
+    records.write_readme(root, manifest.load(root))
     monkeypatch.chdir(root)
     assert cli.main(["check"]) == 1
     assert "does not say how the SAT refutations are checked" in capsys.readouterr().err

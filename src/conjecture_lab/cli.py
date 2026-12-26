@@ -12,7 +12,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from conjecture_lab import claims, collab, controls, manifest, paper, prior, proofs, records, review, scaffold, targets
+from conjecture_lab import claims, collab, controls, manifest, paper, prior, proofs, records, review, scaffold, scoreboard, targets
 
 
 def _report(errors: list[str], ok_message: str) -> int:
@@ -135,18 +135,12 @@ def cmd_status(root: Path, args: argparse.Namespace) -> int:
     if not args.write:
         print(records.status_table(problems))
         return 0
-    path = root / records.README
-    text = path.read_text(encoding="utf-8")
     try:
-        updated = records.render_readme(text, problems)
+        changed = records.write_readme(root, problems)
     except records.RecordError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-    if updated != text:
-        path.write_text(updated, encoding="utf-8")
-        print(f"updated the status table in {records.README}")
-    else:
-        print(f"{records.README} status table is up to date")
+    print(f"updated {' and '.join(changed)}" if changed else f"{records.README} and {scoreboard.RESULTS} are up to date")
     try:
         if collab.sync_board(root, problems):
             print(f"updated the claims board in {collab.COLLAB}")
@@ -498,12 +492,12 @@ def main(argv: list[str] | None = None) -> int:
     freeze.set_defaults(func=cmd_freeze)
 
     status = sub.add_parser("status", help="print the status table generated from status.toml")
-    status.add_argument("--write", action="store_true", help="rewrite the table in README.md")
+    status.add_argument("--write", action="store_true", help="rewrite README.md's scoreboard and tables, and docs/results.md")
     status.set_defaults(func=cmd_status)
 
     check = sub.add_parser(
         "check",
-        help="records, receipts, README table, and verify scripts with their controls",
+        help="records, receipts, README scoreboard and tables, and verify scripts with their controls",
     )
     check.add_argument(
         "--part", type=_part, default=(1, 1), metavar="K/N",

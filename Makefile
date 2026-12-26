@@ -15,7 +15,7 @@ build: ## Lean modules and the audit's controls, then a kernel replay of both
 test: ## pytest: tooling tests and every problem's search/verify tests
 	uv run pytest
 
-records: ## status.toml, README table, receipts, verify scripts and their controls
+records: ## status.toml, README tables, receipts, verify scripts and their controls
 	uv run conjecture-lab check
 
 proofs: ## negative tests, then every pr-tier stored SAT proof (needs cake_lpr and zstd; see README)
@@ -38,7 +38,7 @@ freeze: ## make freeze SLUG=my_problem: pin the challenge's SHA-256 in status.to
 paper-data: ## papers/claims.sty: the claims as LaTeX macros, for the papers
 	uv run conjecture-lab paper-data
 
-status: ## regenerate the README status table from status.toml
+status: ## regenerate the README scoreboard and tables and docs/results.md from status.toml
 	uv run conjecture-lab status --write
 
 papers: paper-data ## papers/build/<paper>.pdf and <paper>-arxiv.zip, for every paper (needs pdflatex, bibtex, zip)
