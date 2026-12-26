@@ -34,5 +34,5 @@ boxes that have one. This is a question and not a conjecture, so there is no cha
 
 ## Plan
 
-`closure.cpp` builds boxes from cubes by gluing and pinwheels and records the pinwheels. `strip.cpp` finds, for one cross-section, all lengths. `verify.py` checks both kinds of records with separate code, and `check_lemmas.py` tests the
+`closure.cpp` builds boxes from cubes by gluing and pinwheels and records the pinwheels. `strip.cpp` finds, for one cross-section, all lengths. `verify.py` checks both kinds of records with separate code (the thin lists only up to a size), `verify_strips.py` proves all lists with a third program, and `check_lemmas.py` tests the
 written proof against a SAT solver that knows only the definition. No Lean part yet.
