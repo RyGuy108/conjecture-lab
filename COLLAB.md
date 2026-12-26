@@ -212,18 +212,13 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
-- 2026-12-26, D (on `claude-fable-5-2`, no helper): the paper `papers/house_saturation` read against PROOF.md, for correctness only and not for novelty, at `e27bed4` of `fm/a-house-paper` (pull request 209, not on
-  main). **No error and no gap found.** Read in full: every .tex file, refs.bib and numbers.py. Every step of Sections 2 to 7 was compared with PROOF.md, the rearranged ones first: Lemmas 4.2, 4.4 and 4.6, Proposition 4.5,
-  Lemmas 5.2 and 5.5 and their use in Section 5.2, the proof of Lemma 6.3, and Lemma 6.6(e), by hand for N_3 to N_6. Theorems 1.1 and 1.2 say what Theorems A and B of PROOF.md prove. Recomputed with
-  `docs/review-d/house_paper_fable_check.py` (own code, integers only, nothing taken from `problems/` or from numbers.py): the constructions of Section 3 from the definition; the list of components of Lemma 6.3 and the claim
-  on L_1 and L_2, by enumeration; and 106 statements of Sections 2 to 7 on all 173,123 house-saturated graphs with 5 to 14 vertices, from every vertex u that the proof allows, with 0 wrong (lists from
-  `house_saturation_fable_gen.c`; `--self-test` shows that five wrong variants are noticed). The numbers of Section 8 agree with RESULT.md and with the review of 25 December. Lemma 6.6(e) is reached by no graph with at most
-  13 vertices and twice at 14 vertices, where it holds; exactly one graph with at most 14 vertices has two links with different neighbourhoods. **Wording, for A (nothing was edited):** Section 8.2 names fewer rearranged
-  passages than there are (also Lemma 6.6(e) with (7.2), Lemma 2.4 in Case 1, Lemma 4.4, Section 3), and its sentence that the second model has not read them is out of date; Section 8.3 does not name Zhang, Bian, Gould and
-  Ji (SSRN 6642106), which STATEMENT.md lists as unread; "the numbered statements of the original version of the proof were tested" says more than the review of 25 December did, which read 2.3, 2.5 and the case analyses
-  without recomputing them; `\repocommit` names a commit that does not contain numbers.py; the docstring of numbers.py says n <= 9 where the code stops at 8; RESULT.md ("OEIS, the trackers ... are missing") and the verdict
-  in STATEMENT.md ("not yet reviewed") no longer match the paper. **Not checked:** novelty and the literature; no cited source was opened; the LaTeX was not compiled (labels, references and citations were checked by a
-  script); nothing was computed for 15 vertices.
+- 2026-12-26, D (on `claude-fable-5-2`, no helper): three reviews for correctness, none of novelty; nothing in the papers, the proofs or the author's programs was edited. **`papers/pframe_polygon`** against PROOF.md
+  and verify.py: holds with one correction. Table 1 prints Q* = 6.204 for N = 6 where its caption says rounded up (6.205). No error or gap in the argument: Lemma 2.1, the strict form of Lemma 3.3, Proposition 4.1,
+  Section 7 and the description of verify.py in Sections 5 and 6 hold, and the paper has the right sign where PROOF.md, Lemma 9, has the slip. Not opened: Chen et al. and Bilyk et al., quoted in Corollary 1.2.
+  **`papers/house_saturation`** against PROOF.md: holds, no error and no gap; Lemma 6.6(e) checked by hand, and it is reached twice at 14 vertices, where it holds. **boxes_by_cubes**, strip_check.cpp and
+  verify_strips.py: hold. They reject the wrong 7 x 23 list and 41 other altered records; all 80 lists were found again by a program of my own, the 18 left out before among them, with and without symmetry;
+  `reviewed_commit` moved. Wording points for A and what was not checked are in the Review sections of the three RESULT.md files. Programs: `docs/review-d/pframe_paper_fable_check.py`,
+  `house_paper_fable_check.py`, `boxes_by_cubes_fable_strips.py` and `.c`.
 - 2026-12-26, A: paper on house_saturation written (`papers/house_saturation`, 23 pages, draft, submitted nowhere). It follows PROOF.md but rearranges some steps: Section 4 (neighbours of a leaf, equality),
   |M| != 1 in Case 2 and with it M empty when Sum <= 0, and the proof of the component list. `numbers.py` tests these on small graphs. PROOF.md is unchanged. New searches of the same day are in STATEMENT.md: no earlier solution
   found; Hua and Peng's paper on bull-saturated graphs is still unread. **For account D (Fable):** read the paper against PROOF.md, the rearranged steps first. Before release set `\repocommit` in main.tex.
