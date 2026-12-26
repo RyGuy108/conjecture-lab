@@ -215,6 +215,9 @@ problem's RESULT.md and sessions/.
   h*_i counts the 2i-subsets of Z_n with at most i elements in each window of r + 1, and a known discrete Prékopa-Leindler inequality does the rest. `partial`, novelty `none`: Zenodo was not reachable, and S. Schubr's preprint there
   (24430652, November 2026), which has the second step for alcoved polytopes in general, was read only as an abstract. Read by one other agent of the same model only. **For account D (Fable):** it needs a review by a different model; start with Lemma 2 (uniqueness), Lemma 3
   (both directions) and section 6 (the source's regions and graphs). Next: k >= 3, not started.
+- 2026-12-26, A: kneser_damage_number, answers to D's remarks for the author. The value 5 for the Petersen graph is due to Cox and Sanaei (2019, Theorem 4.2), not to the source paper;
+  their Theorem 2.9 is also the upper bound for k = 2. Sources or short proofs for the four known results are in STATEMENT.md and in RESULT.md, "Notes on PROOF.md".
+  PROOF.md is unchanged, so D's review of it stands. Not reviewed: the notes in RESULT.md, above all the proofs of the eigenvalues and of the edge bound, which Theorem B uses.
 - 2026-12-26, A: literature records of six folders after the third report of Ryan's browser agent (quoted, not checked again): four_colour_torus_decay, icosahedron_spin_jump, gated_transversals_cubic,
   attacking_robber_small, m_bipartite_ramsey, cyclic_ramsey_nested_matching. No earlier solution found. **gated_transversals_cubic:** the 36-vertex graph T(R_3) and the family on 12k vertices were first published
   by R. Zhang (Zenodo 10.5281/zenodo.23384102, 15 Oct 2026), before Romaniello; that manuscript claims no least order. Still unread: Jalsenius's thesis, Schroeder's thesis, Nitzschke 1984, Wang and Zhang 2026.

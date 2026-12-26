@@ -24,11 +24,21 @@ A vertex is damaged if the robber is on it at the end of a round (or after choos
   - By Ryan's browser agent in his own browser, 2026-12-26 (its report, not checked again here): the source, A. Porter's thesis, arXiv:2312.06370 and arXiv:2004.08718, and a search for the formula. It found no statement of the value for general n and k. Its report does not list the queries.
   - Not searched, as far as is known: Google Scholar, MathSciNet, zbMATH, OEIS, House of Graphs, the arXiv listing of the last twelve months in full, Leaps in Bounds, zerothesis.com, the trackers of machine-found results; Zenodo and DataCite could not be reached from the machine used.
 - **Sources:**
-  - arXiv:2608.15226v1, opened 2026-12-26, read in full. Section 5 shows C(2k-1, k-1) <= dmg(KG(2k+1, k)) <= 2 C(2k-1, k-1), and that the Petersen graph has damage number 5. "We could not close the gap between the lower and upper bounds."
+  - arXiv:2608.15226v1, opened 2026-12-26, read in full. Section 5 shows C(2k-1, k-1) <= dmg(KG(2k+1, k)) <= 2 C(2k-1, k-1). It does not mention the Petersen graph; an earlier version of this file said so by mistake. "We could not close the gap between the lower and upper bounds."
+  - D. Cox, A. Sanaei, "The damage number of a graph", Australas. J. Combin. 75(1) (2019), 1-16, https://ajc-new.maths.uq.edu.au/pdf/75/ajc_v75_p001.pdf, opened 2026-12-26 as extracted text. It introduces the parameter.
+    Theorem 4.2, p. 12: the Petersen graph has damage number 5. Theorem 2.9, p. 4: dmg(G) <= |V(G)| - Δ(G) - 1, by a cop who never moves; for KG(n, 2) this is 2(n-2), so the upper bound of Theorem A for k = 2 is theirs.
+    Theorem 4.3, p. 13, on strongly regular graphs gives dmg(KG(n, 2)) >= n-2, half the value. Kneser graphs are not named.
   - arXiv:2612.06931, opened 2026-12-26 in part: on cop-win graphs, nothing on Kneser graphs.
   - Read by the browser agent only: A. Porter, "Exploring the Damage Number of a Graph", thesis, Mount Allison University 2022, p. 22, Theorem 1.16, gives damage number 5 for the Petersen graph and credits Cox and Sanaei (2019). arXiv:2312.06370 and
     arXiv:2004.08718 are on degrees in induced subgraphs of Kneser graphs.
-- **What is known:** the two bounds above for n = 2k+1 and the value 5 for the Petersen graph, all in the source paper; the value 5 is credited to Cox and Sanaei (2019) in Porter's thesis. Nothing for n >= 2k+2 was found.
+- **What is known:** the two bounds above for n = 2k+1, from the source paper; the value 5 for the Petersen graph and n-2 <= dmg(KG(n, 2)) <= 2(n-2) for n >= 6, from the theorems of Cox and Sanaei (2019).
+  Nothing for k >= 3 and n >= 2k+2 was found.
+- **Known results that PROOF.md uses:**
+  - Pfaff-Saalschütz sum (Lemma 4): 3F2(a, b, -t; c, 1+a+b-c-t; 1) = (c-a)_t (c-b)_t / ((c)_t (c-a-b)_t) with rising factorials, t >= 0 an integer. MathWorld, "Saalschütz's Theorem", equation (1),
+    https://mathworld.wolfram.com/SaalschuetzsTheorem.html, opened 2026-12-26; it cites W. N. Bailey, Generalised Hypergeometric Series (1935), p. 9, not opened here.
+  - Irreducibility of the Specht modules and Young's rule (section 5): D. Ellis, E. Friedgut, H. Pilpel, "Intersecting families of permutations", arXiv:1011.3342v2, Theorems 14 and 15, pp. 17 and 18, opened 2026-12-26; they follow
+    B. E. Sagan, The Symmetric Group, not opened here. The rule is stated for a partition; (m-1, k, 1) is one, since m-1 >= k+1.
+  - The eigenvalues of Kneser graphs and the bound for the edges that leave a set (section 8): short proofs are in RESULT.md, "Notes on PROOF.md".
 - **Verdict:** stated as open in August 2026. This folder adds a written proof of the value for all n >= 2k+2 and a lower bound for n = 2k+1 that is (2k+1)/(2k+2) times the upper one. Reviewed for correctness by account D on another model (RESULT.md, Review), not read by a person, and not found elsewhere in the places listed.
 
 ## Target screen
