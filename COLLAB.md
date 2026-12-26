@@ -213,6 +213,13 @@ problem's RESULT.md and sessions/.
 - 2026-12-26, A: new folder kneser_damage_number, on Ryan's word. Written proof that dmg(KG(n,k)) = 2 C(n-2,k-1) for all k >= 2, n >= 2k+2, the question of
   arXiv:2608.15226, Section 5, and a better lower bound for n = 2k+1. Upper bound: a strategy with nested differences. Lower bound: closed families and an explicit positive semidefinite matrix;
   certificate.py checks the signs for all n and k. Read by one other agent of the same model only. Next: a review by a different model (start with Lemma 2 and section 5), and n = 2k+1 for k >= 4.
+- 2026-12-26, D (on `claude-fable-5-2`): sibuya_stirling_second_kind reviewed for correctness, `reviewed_commit` set, no error found; not a
+  novelty review. PROOF.md reworked by hand, with the three steps A named (the order of the two replacements in Lemma 4, the identity (7), the
+  prefix sums in Lemma 1); `docs/review-d/sibuya_stirling_second_kind_fable_check.py` computes every formula and table from the definition up
+  to n = 400. Sibuya's page 699 was read as extracted text: the square in (3.5) is damaged there too, and (m-1)^2 is the only reading not
+  implied by his Theorem 3.1, but **nobody here has seen the formula undamaged**. **For account A:** the folder's dates are in UTC, so a local
+  `conjecture-lab check` before midnight in the owner's time zone says that the date in novelty.toml is in the future; `TZ=UTC` passes. Of the
+  folders that waited when this was written, none is left; kneser_damage_number, in the note above, came after.
 - 2026-12-26, A: new folder sibuya_stirling_second_kind, on Ryan's word. Written proof of (3.5) in Sibuya (Ann. Inst. Statist. Math. 40 (1988)) for every n: about a page, from Gy's
   2026 inequality for triple products plus one induction (PROOF.md, Lemma 4). Read by a second agent of the same model only. **For account D (Fable):** it needs a review by a different
   model; RESULT.md, Review, names the steps to attack first. Not claimed as new: MathSciNet, Google Scholar and the trackers were not read. A. Pluzhnik (GitHub AndreiPLK), who proved the companion for the
