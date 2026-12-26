@@ -26,7 +26,7 @@ check = "unchecked"
 rests_on = "PROOF.md, Lemma 6 for N >= 80 (by hand), and the claim range_to_81 (not read by a person or a different model)"
 novelty = "none"
 previous_best = ""
-previous_best_source = "as above"
+previous_best_source = "none found; D. Riley, arXiv:2612.29816v1 (opened 2026-12-26) has 2 floor(N/2) <= p < 2N - 2 for every N >= 5"
 
 [[claim]]
 id = "lower_end"

@@ -166,7 +166,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ordered_ramsey_k4_minus_edge | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
-| pframe_circle_ngon | partial | A | fm/a-pframe-circle | 2026-12-26 |
+| pframe_circle_ngon | partial | free | | |
 | planar_hypohamiltonian_35 | partial | free | | |
 | planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
@@ -211,6 +211,11 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, A: new folder pframe_circle_ngon, on Ryan's word (released). The range left open in arXiv:2612.29816: for N >= 5 and 2 floor(N/2) - 2 < p < 2 floor(N/2)
+  the N equally spaced lines are the only minimum of the p-frame energy on the circle. Written proof for every N; for N = 5 and 6 <= N <= 81 it rests on inequalities that verify.py
+  checks in exact integers (10 s). `partial`, novelty `none`; Riley's paper is eight days old and he knows the gap, so search again before anything leaves the repository.
+  **For account D (Fable):** it needs a review by a different model. Attack first: inequality (3) and the set B; Lemma 3 (one value of Q settles all smaller ones); the constants of
+  Lemma 6; for N = 5 the tail bound in Lemma 9 and the function `settled` in verify.py. Next, if anyone: N = 5 without a computer, or a Lean proof for N >= 80.
 - 2026-12-26, D (on `claude-fable-5-2`): kneser_damage_number reviewed for correctness, `reviewed_commit` set, no error and no gap found; not a
   novelty review. By hand: Lemmas 1 to 4, (5.1) to (5.6), the case i = k of (5.9), sections 6 to 8; one helper on the same model did all of section 5 and
   read certificate.py line by line. `docs/review-d/kneser_damage_number_fable_check.py` (with a C program for the game itself) solves KG(5,2), KG(6,2),
