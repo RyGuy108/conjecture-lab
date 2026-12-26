@@ -1,0 +1,41 @@
+# What this problem establishes; format in README.md. Nothing here is called new: the literature search is incomplete (STATEMENT.md).
+# Not claimed: anything for p outside 2 floor(N/2) - 2 < p < 2 floor(N/2), except the corollary below; other dimensions.
+
+[[claim]]
+id = "range_to_81"
+statement = "for 5 <= N <= n and every real p with 2 floor(N/2) - 2 < p < 2 floor(N/2), the N equally spaced lines are, up to rotation, the only minimum of the p-frame energy of N points on the circle, for n = 81"
+kind = "range"
+value = "81"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/n_max" }
+rests_on = "PROOF.md, Lemmas 1 to 5 and 7 to 9: the script checks the inequalities to which these reduce the claim (proved there, not read by a person or a different model)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "D. Riley, arXiv:2612.29816v1, Sections 1.3 and 2.3 (opened 2026-12-26): proved for 2 floor(N/2) <= p < 2N - 2; this range is left open and expected from numerical experiments"
+
+[[claim]]
+id = "all_n"
+statement = "for every N >= 5 and every real p with 2 floor(N/2) - 2 < p < 2 floor(N/2), the N equally spaced lines are, up to rotation, the only minimum of the p-frame energy of N points on the circle"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Lemma 6 for N >= 80 (by hand), and the claim range_to_81 (not read by a person or a different model)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "as above"
+
+[[claim]]
+id = "lower_end"
+statement = "for every N >= 5 there is e > 0 such that for 2 floor(N/2) - 2 - e < p < 2 floor(N/2) - 2 the N equally spaced lines are not a minimum of the p-frame energy"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Section 5 (not read by a person or a different model)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found; numerical experiments for N = 5, 6, 7 in arXiv:2212.04444 (opened 2026-12-26)"
