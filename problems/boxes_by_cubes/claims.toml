@@ -1,0 +1,111 @@
+# What this problem establishes; format in README.md. "Tileable" means tiled by integer cubes of side at least 2; h, y, z are the sides.
+# Not claimed: that any of this is new (STATEMENT.md lists the sources that were not read), that the bounds 38, 40 and N_h are least,
+# or anything about boxes that the construction does not reach.
+
+[[claim]]
+id = "all_large"
+quantity = "least n such that every box with three sides at least n is tiled by cubes of side at least 2"
+kind = "upper"
+value = "38"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/all_sides" }
+rests_on = "PROOF.md, section 4: gluing, the pinwheel, and the step from sides 38 to 75 to all larger sides"
+novelty = "none"
+previous_best = "<= 384"
+previous_best_source = "our evaluation of the formula of Tripathi quoted by Labrousse and Ramirez Alfonsin (2010) for the cubes 2, 3, 5, 7; their copy was read through a page-reading tool, 2026-12-26"
+
+[[claim]]
+id = "all_large_2357"
+quantity = "least n such that every box with three sides at least n is tiled by cubes of sides 2, 3, 5 and 7"
+kind = "upper"
+value = "40"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/small_cubes/all_sides" }
+rests_on = "PROOF.md, section 4, as for all_large"
+novelty = "none"
+previous_best = "<= 384"
+previous_best_source = "as for all_large"
+
+[[claim]]
+id = "large_faces"
+kind = "existence"
+statement = "for h = 7 and for every h >= 9, all boxes h x y x z with y and z at least a bound N_h are tileable; checked are the recorded N_h for h = 7 and h = 9 to 37"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "PROOF.md, section 4; for h >= 38 it follows from all_large"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-26)"
+
+[[claim]]
+id = "thickness_7_strips"
+kind = "range"
+statement = "the tileable boxes 7 x y x z are exactly those with z in the semigroup of the recorded generators, for every z and every y from 7 to 22"
+value = "22"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/seven_to" }
+rests_on = "PROOF.md, Lemma 1 and Lemma 3"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-26)"
+
+[[claim]]
+id = "off_ci_strips"
+kind = "existence"
+statement = "the other cross-sections listed in result.json have the recorded generators, among them 7 x y for y = 23 to 36 and 14 x 15 with generators 14 and 15"
+value = ""
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+rests_on = "strip.cpp and PROOF.md, Lemmas 1 and 3; eight of the lists (RESULT.md) were also proved with the code of verify.py outside CI, the others by no second program"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-26)"
+
+[[claim]]
+id = "small_thickness"
+kind = "existence"
+statement = "exact conditions for the tileable boxes of thickness 2, 3, 4, 5, 6 and 8 (PROOF.md, Theorem 1); for 5, 6 and 8 the face must be tiled by squares of sides 5 and 6, 2 and 3, 2 and 15"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, sections 1 and 2, not read by a person or by a different model; check_lemmas.py compares the conditions with a SAT solver on 278 small boxes"
+novelty = "none"
+previous_best = ""
+previous_best_source = "posed as open: arXiv:2308.15317v1, section 3 (opened 2026-12-26)"
+
+[[claim]]
+id = "no_large_faces"
+kind = "nonexistence"
+statement = "for h = 2, 3, 4, 5, 6 and 8 there are boxes h x y x z with y and z as large as one likes that are not tileable, so the thicknesses in large_faces are all of them"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1 and Theorem 4, not reviewed"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-26)"
+
+[[claim]]
+id = "side_seven_needed"
+kind = "nonexistence"
+statement = "no box x, y, z with x odd, y not divisible by 3 and z not divisible by 5 is tiled by cubes whose sides all share a factor with 30"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2, not reviewed; a standard argument with roots of unity"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found stated for cubes in the places listed in STATEMENT.md (2026-12-26); the method is known"

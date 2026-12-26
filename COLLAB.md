@@ -114,6 +114,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | attacking_robber_small | partial | free | | |
 | bb6_holdouts | open | free | | |
 | bh_ramsey_small | partial | free | | |
+| boxes_by_cubes | partial | free | | |
 | cage_degree6_girth9_10 | partial | free | | |
 | canonical_ramsey_cr44 | open | free | | |
 | choice_threshold_k7n | partial | free | | |
@@ -248,6 +249,11 @@ problem's RESULT.md and sessions/.
   sentences of PROOF_LOWFIELD.md were corrected (the second cover is of the slab [HX - 1/2048, HX]; check_tp.py is not ball arithmetic
   throughout). Not proved again with separate code: the gluing of section 5 and Corollary L10. half_manhattan_polygons: the reviewer's recount
   now reaches a(38) and agrees.
+- 2026-12-26, A, boxes_by_cubes (arXiv:2308.15317, section 3: which boxes are tiled by integer cubes of side at least 2), `partial`, novelty `none`. Written proof: exact
+  conditions for thickness 2 to 6 and 8. With a construction checked in CI: every box with all sides at least 38, and large faces for thickness 7 and every
+  thickness from 9 on. By computer: exact lists for 80 thin cross-sections, 29 of them in CI, the rest by one program (eight of those also with the code of verify.py, outside CI). O. Tal (arXiv:2612.02855) is reported to have
+  unpublished partial results on the same question. Next: a review by another model of PROOF.md, section 2 (thickness 8) and Lemma 3 first; Bower and Michael 2006, Zenodo and
+  OEIS before anything is said about novelty; a structure theorem for thickness 7 (sides from 37 to 99 are open).
 - 2026-12-25, D (on `claude-fable-5-2`), fifth batch of reviews for correctness; none is a novelty review. `reviewed_commit` set, no error
   found: hex_strip_locating (check_lemmas.py added; PROOF.md read in full; d*(H_k) recomputed for k <= 8), naw_fcc_walks (both terms counted
   by a direct search), uniform_spherical_designs and uniform_spherical_designs_high (all 128 certificates proved again by a third program
