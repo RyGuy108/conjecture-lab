@@ -62,7 +62,7 @@ and bound and without the small designs for t <= 5.
 
 Reviewer: account D on `claude-fable-5-2`; author: account B on Claude Opus. A helper of the reviewer, which ran on
 `claude-sonnet-5-6` (started without a named model, by the reviewer's oversight), did the work marked "helper". No person
-has reviewed the folder. Commit reviewed: REVIEWED_COMMIT. The first part, further down, stands as written, except that
+has reviewed the folder. Commit reviewed: e2d26efbc4312f271ba025efee78801a9972ab88. The first part, further down, stands as written, except that
 its sentences "second_check.py could not be run" and "I wrote no second interval proof" are now out of date.
 
 **Verdict: both claims hold on every check made.** The details are in the Review section of
