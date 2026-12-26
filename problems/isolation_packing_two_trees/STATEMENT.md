@@ -73,7 +73,8 @@ Added on 2026-12-26 (RATIO.md):
   - **2026-12-26, second search** (this account, after the text of Conjecture 3 came in). OpenAlex: the 9 works citing the journal version, and the works citing Bonamy and others (9), Boyer and others (2), Dúcz and Gujgiczer (5), Henning and
     others (3) and Gutiérrez and Paul (4), by title and abstract; full-text search outerplanar, domination and packing number since 2024 (20, titles). Opened again for outerplanar graphs: arXiv:2503.05562, 2602.18402, 2606.18172 and 2608.15525. Crossref: 40 titles.
     alphaXiv; eight web searches, two of them in Spanish and Portuguese. **GitHub issues and pull requests**: "maximal outerplanar packing", "Gutierrez domination packing conjecture", "outerplanar 3/2 domination sun". The issue search led to github.com/FlareZ123/sniper, below;
-    GitHub code search returns nothing for that repository, which is why the earlier searches missed it. Not opened: doi:10.5281/zenodo.24672602 and doi:10.5281/zenodo.24902060, which cite Gutiérrez and Paul.
+    GitHub code search returns nothing for that repository, which is why the earlier searches missed it. Of the two works that cite Gutiérrez and Paul, doi:10.5281/zenodo.24672602 was opened in part
+    (its domination counterexample is on cubic graphs) and doi:10.5281/zenodo.24902060 was not.
     Not done: Zenodo's own search (no answer), Semantic Scholar (not reachable), the trackers of machine-found results, the arXiv listings after 23 December.
   - Two screenings of this problem by other sessions, earlier on the same day, had searched for follow-ups of the source with the same result.
   - **Not searched:** Google Scholar and Zenodo's own search (both refuse automated access), House of Graphs (the site needs JavaScript and was not reached), OEIS (host not reachable; no
