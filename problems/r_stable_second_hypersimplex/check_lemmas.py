@@ -14,7 +14,7 @@ import random
 import sys
 from collections import Counter
 from fractions import Fraction
-from itertools import combinations, pairwise, product
+from itertools import combinations, product
 from math import comb
 
 Point = tuple[int, int]
