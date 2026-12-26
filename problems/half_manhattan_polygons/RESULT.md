@@ -78,7 +78,8 @@ different model for correctness. It is not a novelty review: no source was opene
 verify.py, no search was repeated, and nothing here is called new. No person has reviewed the folder.
 Commit reviewed: db67f59a294d16d133dfd9265066d52a4266dfd3.
 
-**Verdict: a(23), ..., a(36) hold; a(37) and a(38) were not recounted in this review.**
+**Verdict: a(23), ..., a(38) hold.** (When this Review was first written the recount had reached a(36); the run to a(38) ended later the
+same day and is recorded below.)
 
 **A fourth program** (`docs/review-d/half_manhattan_fable_check.py` with `half_manhattan_fable_count.c`; it loads nothing from
 this folder). It was written from the definition in STATEMENT.md and does not use the reformulation: every edge carries
@@ -90,9 +91,10 @@ at each; counts are 128-bit integers.
   both with its pruning and without it.
 - `count 36 3` (2,689 s, three processes, Apple M1 Pro): a(2..22) equal OEIS A336742, and **a(23..36) equal the fourteen
   values claimed here**, digit for digit: a(36) = 3941343653030845464.
-- `count 38` was started twice. The first run was stopped by the reviewer after two hours on a loaded machine; the second
-  had not finished when this was written. So a(37) = 16196451288839722524 and a(38) = 66677773780974912970 rest, as
-  before, on programs A and C of this folder, which this review did not read.
+- `count 38 3` (9,189 s, three processes, the same machine; added on 2026-12-25 after the first version of this Review):
+  a(2..22) equal OEIS A336742 and **a(23..38) equal the sixteen values claimed here**, digit for digit:
+  a(37) = 16196451288839722524 and a(38) = 66677773780974912970. A first run of `count 38` had been stopped by the
+  reviewer after two hours on a loaded machine. So a(37) and a(38) no longer rest on programs A and C of this folder alone.
 
 **By hand.** The reformulation in STATEMENT.md (counterclockwise, east exactly where the interior is above, the parities
 0, 1, 0, 1, ... on every vertical line, one placement per shape): holds. The three arguments in the docstring of verify.py,
@@ -112,11 +114,11 @@ cut after a(26), and a changed description. **Accepted although false, 3: a(26) 
 list, and a(38) without its last digit in every list.** This is the limit that verify.py prints and the claim states:
 it recounts a(2..25), and beyond that it only tests that the recorded lists agree. A record with the same wrong value in
 every list after a(25) passes CI. It is not a defect of the proof, but it means that the terms after a(25) are held by
-the logs in `data/` and by this review's recount to a(36), not by CI.
+the logs in `data/` and by this review's recount to a(38), not by CI.
 
 **Not checked.** program_a_tm.cpp, program_b_tm.cpp, program_c_rowsweep.cpp, search.py and brute_force.c (not read, not
 run); the logs in `data/`; the code of verify.py line by line (its arguments were reworked, its recount agrees with
-mine); a(37) and a(38); OEIS itself beyond the 23 terms in verify.py; every source and every search of the Literature
+mine); OEIS itself beyond the 23 terms in verify.py; every source and every search of the Literature
 check; novelty.toml.
 
 ### Before this review
