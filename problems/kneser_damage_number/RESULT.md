@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-- **Written proof, not reviewed by a different model or a person** (PROOF.md, Theorem A): dmg(KG(n, k)) = 2 C(n-2, k-1) for all k >= 2 and n >= 2k+2. The signs of some polynomials in the proof are checked by computer algebra (`certificate.py`).
+- **Written proof, reviewed for correctness by account D on another model (Review below), not read by a person, not formalised** (PROOF.md, Theorem A): dmg(KG(n, k)) = 2 C(n-2, k-1) for all k >= 2 and n >= 2k+2. The signs of some polynomials in the proof are checked by computer algebra (`certificate.py`).
 - **Written proof, same standing** (Theorem B): C(2k+1, k)/2 <= dmg(KG(2k+1, k)) <= 2 C(2k-1, k-1) for all k >= 2.
 - **By program, in CI, from the definition of the game:** 5, 8, 10, ..., 24 for k = 2, n = 5..14, and 20, 30, 42, 56 for k = 3, n = 7..10.
 - **Open here:** n = 2k+1 for k >= 4. For k = 2 the value is 5, one less than the upper bound; for k = 3 it is the upper bound 20; for k = 4 see "Off-CI".
@@ -36,7 +36,124 @@ An older version of this program, run by another session on 2026-12-26, reported
 
 ## Review
 
-Not reviewed by a different model. Steps to attack first: Lemma 2 (the cop position C and the two types), the images (5.4) to (5.7), the expansion (5.9) for i = k, and whether the cases in `certificate.py` cover all k and n.
+### Review by account D, 2026-12-26 (PROOF.md, every section)
+
+Model: `claude-fable-5-2`. One helper on the same model reworked section 5 by hand and read certificate.py line by line; I checked its findings myself
+as listed below, and every run named here is mine unless it says otherwise. Author: account A on Claude Opus, so this is a review by a different model
+for correctness. It is not a novelty review: the literature search was not repeated, and nothing here is called new.
+
+Commit read: 54bcf6902332de4eb6569df23660026414bd9ff2; the folder was last changed in 97a0d0f4c3105830f7f4168d9a664bf36684e340 (git tree
+9ab2168dc67e4f5195265be89841ed4d1ff2d3af; PROOF.md SHA-256 e66b9516..., certificate.py 389f7a83...). `reviewed_commit`: REVIEWED_COMMIT, which adds this
+section, the sentences about review in the Outcome above, in STATEMENT.md, claims.toml and status.toml, and the reviewer's programs. No receipt: the status
+stays `partial`.
+
+**Verdict: the proof holds. No error and no gap found.** Remarks for the author are below; none of them changes a formula or a conclusion, and none was
+applied to PROOF.md.
+
+| Statement | Verdict |
+|---|---|
+| Lemma 1 (the cop's answer, nested differences, at most 2 C(n-2,k-1) damaged) | holds |
+| Lemma 2 (closed family, near and far members) | holds |
+| Lemma 3, Lemma 4, the numbers (4.2) to (4.5) | hold |
+| Section 5: the components, (5.1) to (5.13) | holds |
+| Section 6: (6.1) to (6.4), the table (a) to (e), A_(k+1); Theorem 5 | holds; the signs (a) to (e) by computer algebra, run on two systems |
+| Section 7: far members, (7.1), (7.2), k >= 4, k = 3, k = 2 | holds |
+| Theorem A: dmg(KG(n,k)) = 2 C(n-2,k-1) for k >= 2, n >= 2k+2 | holds |
+| Theorem B: C(2k+1,k)/2 <= dmg(KG(2k+1,k)) <= 2 C(2k-1,k-1) | holds |
+| result.json: k = 2, n = 5..14 and k = 3, n = 7..10 | hold; n = 5, 6, 7 with k = 2 also from the rules of the game alone |
+
+**The points the author asked to attack.**
+
+- *Lemma 2, the cop position C and the two types.* Reworked by hand. An optimal strategy of the cop exists because the number of damaged vertices is an
+  integer between 0 and the number of vertices; against it some play damages the largest set W, after finitely many moves. From then on every vertex the
+  robber can step to without being caught at once is in W already, which gives, for each R reached, a cop position C other than R with every F in the family
+  that is disjoint from R, is not C and meets C. C meets R: y in C \ R gives a star, since a set that misses R is not C. C is disjoint from R and n < 3k:
+  y outside R and C exists as n > 2k, and two k-sets in the complement of R (fewer than 2k points) meet. Otherwise R is far, and n >= 3k. The strategy may
+  depend on the history, so one R may come with several C; one is enough. By program (part C below): the smallest such family, with every C, has 5 members
+  in the Petersen graph and exactly 2 C(n-2,k-1) in the eleven other graphs searched.
+- *The images (5.4) to (5.7).* (5.1) to (5.6) derived by hand by me, for general n, k, i, with the change to the basis phi_1, psi and (5.3); (5.7) and the
+  rest of the section by the helper by hand. By program from the definitions (part F): every image in (5.4) to (5.6), for all i from 1 to k+1 and all r, in
+  eight graphs (ten with `--more`, up to n = 12, k = 5), exactly; (5.7) with its conventions for r = i-1 and r = i-2 against (5.6) in 2,624 cases.
+- *The expansion (5.9) for i = k.* Holds. For r = 0, ..., k the factor Theta_k(r) (r-k) is 0, so the two upward terms drop out whatever c_1 and c_2 are;
+  what is left is needed at r = k-2, k-1, k only (both sides are 0 below), and c_-2, c_-1, c_0 are fixed by these three values in turn, by the same formulas
+  as for i < k. For d = 2 the general c_2 would divide by g - 2 = 0, which is why the case is set apart. Checked against the definitions: the 2 x 2 matrix of
+  S on A_k, built from S itself, equals the value of the certificate's formulas at the true beta_k in every graph tried, among them (8,3), (10,4) with d = 2
+  and (9,3), (11,4) with d = 3.
+- *Do the cases of certificate.py cover every k >= 2 and n >= 2k+2?* Yes. d = 2 + e (even formulas) and d = 3 + e (odd formulas) with e >= 0. A_i: i = 1
+  with k = 2 + b; i = 2 with k = 3 + b, and i = k = 2; i = 3 + a with k = 4 + a + b, and i = k = 3 + a. B_i: i = 1 with k = 2 + b; i = 2 + a with
+  k = 3 + a + b, and i = k = 2 + a. The numbers D, X and S 1 = 0 with k = 2 + b. Every 1 <= i <= k is in exactly one case. The sign is (-1)^i for i = 1, 2
+  and both signs are tried for i >= 3. The bound is (6.3), except (6.4) on B_i for odd d and i >= 2, and both are upper bounds for beta_i by the convexity
+  argument (by hand, and as numbers for k <= 14, d <= 18). The trivial component is S 1 = 0, and A_(k+1) is done in the text; I reworked it by hand, d = 2
+  with its own numbers included. I went through every division in the program: no divisor vanishes in the range, so the cancelled fractions it tests are the formulas themselves.
+- *Theorem B.* Holds. For n = 2k+1 < 3k all members are near, a star has k of the k+1 neighbours, so at most |D| edges leave D; with second largest
+  eigenvalue k-1 at least 2 |D| (V - |D|)/V edges leave it. Part G: every eigenvalue of KG(2k+1, k) is in the list for k = 2, ..., 5, and 6 with `--more` (exactly). Part C:
+  the smallest closed family has 5 members for k = 2 and 20 for k = 3.
+
+**Also reworked by hand, by me:** Lemma 1 (the answer is a move, the new differences are (Y', X'), the pair of final sets gives p and q); Lemma 3 with
+(4.6); Lemma 4 (the sum is the 3F2 named, it is balanced, the product formula, the middle term for odd d); the reduction of (6.1) from section 5; the bounds
+(6.3) and (6.4); the lines on A_(k+1); section 7 with (7.1), the sum for u'Su, (7.2) for k >= 4 and k = 3, and the second matrix for k = 2 on B_1, B_2, A_3;
+Young's rule for (m-1, k, 1), by counting the tableaux: 1, 2, 1, 1 as the text says, and A_(k+1) exists because n >= 2k+2.
+
+**Reviewer's program** (`docs/review-d/kneser_damage_number_fable_check.py` with `kneser_damage_number_fable_game.c`; they import nothing from this folder;
+61 s, with `--more` 21 minutes; `--self-test`: 10 cases, 9 of them wrong inputs, all rejected):
+
+- A, the game from its rules, through all damaged sets, no lemma used: dmg(KG(5,2)) = 5, dmg(KG(6,2)) = 8, and with `--more` dmg(KG(7,2)) = 10
+  (2,097,151 damaged sets, 50 s, about 1 GB).
+- B, Lemma 1 for every state, every robber move and every choice of X': 120 to 1,121,400 answers in nine graphs up to (10,4), with `--more` 2,356,200 in
+  (11,5).
+- C, smallest closed family by a search of all smaller ones: 5 for (5,2); 8, 10, 12, 14, 16 for k = 2, n = 6..10; 20, 30, 42 for k = 3, n = 7, 8, 9; with
+  `--more` 18, 20 for (11,2), (12,2) and 56 for (10,3). (9,3) is the case in which (7.2) holds by 88/195 against 87/195.
+- D, exactly, for 209 pairs k <= 12, d <= 20 (435 pairs, k <= 16, d <= 30 with `--more`): Lemma 4 from the weights (4.3); D > 0 and
+  0 < X <= (n-2)/(2(m-1)); the two sums the text gives for D and XD; X for even d; D, X, pi_1 for d = 2; (7.2) for k >= 3, m >= 2k, with less than 1/10
+  to spare only at k = 3, m = 6, where X = 43/65.
+- E, S of (4.1) entry by entry: S 1 = 0 exactly in every case. Positive semidefinite, exactly, by elimination in integers: (6,2), (7,2), (8,2), (9,2),
+  (8,3), and (9,3) with `--more` (504 pairs, 855 s). By floating-point eigenvalues, which are evidence and not proof: (10,2), (11,2), (12,2), (9,3), (10,3),
+  (11,3), (10,4), (11,4), (12,4), and with `--more` (13,3), (13,4), (12,5), (13,5) (10,296 pairs); least eigenvalue of S/c above -3e-13. The kernel has
+  dimension C(n,2) for d >= 3 and more for d = 2. The second matrix of section 7: exactly for n = 6..9, floating point for n = 10..14.
+- F, section 5 against the definitions, as said above; also S phi_1 and S psi stay in the span of phi_1 and psi, the determinant there is 0 exactly for
+  i = 1, 2 and positive for i >= 3, chi and (for i = k+1) phi_2 are eigenvectors, and the dimensions add up.
+- G, the eigenvalues for Theorem B.
+
+**Not in the repository** (they load certificate.py, so they are kept outside; the helper's files likewise): the 2 x 2 matrices and the numbers on B_i from
+the definition against the certificate's formulas at the true beta_i: 56 components in ten graphs, all equal. The statements (a), (c), (d), (e) as rational
+numbers for k <= 14, d <= 18, at the bound and at the true beta_i: 10,608 evaluations, all hold. The certificate's formulas once more with FLINT polynomials
+(python-flint 0.9.0) and my own fractions and sign tests in place of sympy: 19 statements, all pass, and it fails under each of 5 alterations. The helper ran
+35 altered copies of certificate.py; I ran two of them again (below).
+
+**Folder's checks at the commit read:** verify.py exit 0 (2 s) with its two CLAIM lines; check_lemmas.py exit 0, 31 lines, all `pass` (5 s); certificate.py
+exit 0, 20 lines, all `pass` (9 s); `uv run pytest problems/kneser_damage_number`: 27 passed (22 s). `uv run conjecture-lab check`: exit 0. verify.py read in
+full. Near misses for verify.py: 32 altered records; 29 rejected (13 values one or two off, a float, a boolean and a string for a value, ranges out of
+bounds, rows missing, swapped, doubled or too long, keys missing or added), 3 accepted and true (shorter ranges), none false accepted.
+
+**Statement against the source.** arXiv:2608.15226v1 read as extracted text, pages 1 to 9, 12, 13, 15, 16 and 23 to 25. The rules on p. 4 are those of
+STATEMENT.md (the cop first, the robber may stay, a vertex is damaged if the robber is on it at the end of a round and is not caught in the following
+round; p. 6 counts the placement as round 0). The sentence quoted from p. 24 is there, with the two bounds for n = 2k+1.
+
+**For the author (not applied):**
+
+1. No source is given for four known results the proof rests on: the Pfaff-Saalschütz sum (line 98), Young's rule (line 120), the eigenvalues of Kneser
+   graphs and the bound for the edges leaving a set by the second eigenvalue (line 298). The rules ask for a citation or a proof of each. What I checked of
+   them is above: the tableaux by hand, Lemma 4 exactly for k <= 16 and d <= 30, the eigenvalues for k <= 6.
+2. STATEMENT.md, PROOF.md section 8 and claims.toml say that the source shows dmg = 5 for the Petersen graph. I did not find it on the pages read, which
+   contain all of its Section 5; pages 10, 11, 14 and 17 to 22 were not read. The value itself holds (part A).
+3. certificate.py gives no evidence for Lemma 4: with lambda_i = 1 also for odd d all 20 statements still pass (the helper's copy 05, run again by me), and
+   a wrong formula for lambda_i fails 3 of them (copy 19). Lemma 4 rests on its proof and on the exact checks. Section 9 of PROOF.md could say so, and could
+   add (5.3), (6.1), (6.2) to the list of formulas the certificate starts from.
+4. Line 127, "on one nonzero vector of each copy": for A_i the two vectors must be the images of one u under two maps, as lines 139 to 144 then do. Line
+   204: chi is the image of a Specht polynomial of shape (n-i-1, i, 1) under the map that sends x_S times the mark y to the pairs (R, y) with S in R; this
+   is why it lies in B_i.
+5. verify.py takes the upper bound, other than for (5,2), from the strategy and the count of Lemma 1, and the lower bound from the proof of Lemma 2; its
+   docstring says so, the claim sentence "from the definition of the game" is a little more than that. The docstring of certificate.py says "about a minute";
+   it takes 10 s.
+
+**Not checked:** novelty and the literature search; any source other than the pages named. The signs (a) to (e) were not derived by hand: they rest on
+computer algebra (sympy in the folder, FLINT here, the same formulas) and on the numbers above. (5.8) to (5.10) for general i < k were derived by the helper
+and are tested by the certificate's identity and by the comparison with S; by hand I did the case i = k and one line of (5.8). Schur's lemma, the
+irreducibility of the span of Specht polynomials and the four results of remark 1 are taken as known. Exact positive semidefiniteness from the definition
+stops at 504 pairs; beyond that the eigenvalues are floating point. search.py and check_lemmas.py were not read beyond their outline; offci/closed_family.cpp
+was not run, so nothing is said here about KG(9,4). The helper's longer runs (blocks up to (15,6)) were not repeated by me.
+
+**Before this review:** one other agent of the same model as the author read PROOF.md line by line (see "How it was checked").
 
 ## Dead ends
 

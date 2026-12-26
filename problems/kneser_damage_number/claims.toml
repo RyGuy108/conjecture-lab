@@ -36,7 +36,7 @@ statement = "there are no k >= 2 and n >= 2k+2 with dmg(KG(n,k)) different from 
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, read line by line by one other agent of the same model only (2026-12-26, RESULT.md); not reviewed by a different model or a person, not formalised. The signs in section 6 are checked for all n and k by computer algebra (certificate.py, sympy); check_lemmas.py tests the formulas from the definitions for small n and k; k = 2, n = 6, 7, 8 rest on the search in verify.py"
+rests_on = "PROOF.md, read line by line by one other agent of the same model and reviewed for correctness by account D on another model (2026-12-26, RESULT.md, Review); not read by a person, not formalised. The signs in section 6 are checked for all n and k by computer algebra (certificate.py, sympy); check_lemmas.py tests the formulas from the definitions for small n and k; k = 2, n = 6, 7, 8 rest on the search in verify.py"
 novelty = "none"
 previous_best = ""
 previous_best_source = "stated as open: arXiv:2608.15226v1, Section 5, p. 24 (opened 2026-12-26)"
