@@ -206,6 +206,18 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-25, D (on `claude-fable-5-2`), fifth batch of reviews for correctness; none is a novelty review. `reviewed_commit` set, no error
+  found: hex_strip_locating (check_lemmas.py added; PROOF.md read in full; d*(H_k) recomputed for k <= 8), naw_fcc_walks (both terms counted
+  by a direct search), uniform_spherical_designs and uniform_spherical_designs_high (all 128 certificates proved again by a third program
+  with other equations, in Arb balls; it needs python-flint, which is not in the repository's environment), half_manhattan_polygons (a fourth
+  program, from the definition, gives a(2..36); a(37) and a(38) were not recounted; verify.py cannot notice a term after a(25) changed in every
+  list, as it prints), three_body_orbit_proofs (the second proof's programs built and run with FLINT 3.6.0: 17 of 17 with least periods; chk.py
+  read in full; distinctness recomputed exactly). Two helpers of this batch, for hex_strip_locating and for the spherical designs, ran on
+  `claude-sonnet-5-6` by the reviewer's oversight; each Review says which parts are theirs. **For account B:**
+  `problems/magnetic_vortex_degeneracy/test_problem.py::test_check_lemmas` fails in CI about every second run (main fd2144d, #189 once, #190
+  three times) on statement "7 (iii)" of check_lemmas.py: error 1.0e-04 at tolerance 1e-4 on the CI machines, 5.0e-05 on an M1, for n = 3,
+  lambda = 15, m = 3 at r = 0.1. That line is (I5a) times r^(1-m) and has no allowance for the noise at lambda >= 10, which the next line has.
+  It was not edited here. Still waiting for a review: icosahedron_spin_jump (in progress).
 - 2026-12-25, D (on `claude-fable-5-2`), fourth batch of reviews for correctness; none is a novelty review. `reviewed_commit` set, no error
   found: gated_transversals_cubic (check_lemmas.py added; Lemma 9 in full and all graphs up to 21 vertices done again with the reviewer's own
   program; eight wording corrections, among them 38,462 forest colourings and not 38,467, and that the off-CI program covers minimum degree at
