@@ -15,7 +15,7 @@ S_4&=e_1S_3-e_2S_2+\overline{e_2}S_1-4\overline{e_1},\\
 S_k&=e_1S_{k-1}-e_2S_{k-2}+\overline{e_2}S_{k-3}-\overline{e_1}S_{k-4}+S_{k-5}\qquad(k\ge5),\quad S_0=5.
 \end{aligned}
 \end{equation}
-Here $Q=4\abs{S_1}^2+\abs{S_2}^2$, and $Q^*<7.4$ by an exact summation. % check_numbers.py: Section 7
+Here $Q=4\abs{S_1}^2+\abs{S_2}^2$, and $Q^*<7.4$ by an exact summation. % check_numbers.py: Section 6
 By Proposition~\ref{prop:criterion} we may assume that $Q<7.4$. Then
 \begin{equation}\label{eq:region}
 \abs{e_1}<1.37,\qquad\abs{e_2}\le\half\bigl(\abs{S_2}+\abs{e_1}^2\bigr)<2.3 .
@@ -156,7 +156,7 @@ For the pentagon $\varphi$ is $108^\circ$ and $36^\circ$. So $\bar h\le\abs{d_K(
 L=20\,\abs{d_K(t_1)}\bigl(\sqrt5+\mu+W(t_1)-W(t_2)\bigr)
 \end{equation}
 for all $t$ in the interval. A value of $\mu$ is found as follows. For $\varphi\ge2\arctan(6/K)$ we use the lower bound $-1/\sin(\varphi/2)$ from~\eqref{eq:abel}. For smaller $\varphi$ the program evaluates $\sum_{K\le k<8K}r_k(t_1)\cos k\varphi$ at the points $\varphi=2\arctan(i/(40K))$, $0\le i\le240$. The distance from $\varphi$ to the nearest of these points is at most
-$1/(40K)$, so between the points the sum changes by at most $\frac1{40K}\sum_{K\le k<8K}kr_k(t_1)$. The terms with $k\ge8K$ add up to at most $r_{8K}(t_1)\frac{8K+1+t_1}{2(1+t_1)}$. The program uses $\frac94$ in place of $\sqrt5$ and takes $W(t_1)-W(t_2)$ twice, which only makes $L$ larger. The values of $L$ for the $14$ intervals are between $0.0017$ and $0.0294$. % check_numbers.py: Section 7
+$1/(40K)$, so between the points the sum changes by at most $\frac1{40K}\sum_{K\le k<8K}kr_k(t_1)$. The terms with $k\ge8K$ add up to at most $r_{8K}(t_1)\frac{8K+1+t_1}{2(1+t_1)}$. The program uses $\frac94$ in place of $\sqrt5$, takes $W(t_1)-W(t_2)$ twice, and adds $\frac1{1000}$ to $\mu$, which is far more than all rounding errors. This only makes $L$ larger. The values of $L$ for the $14$ intervals are between $0.0017$ and $0.0294$. % check_numbers.py: Section 6
 
 \emph{The boxes.} If all $z_j$ are multiplied by a fifth root of unity, then $\prod_jz_j=1$ and the energy do not change, and $e_2$ is multiplied by a fifth root of unity, which can be any of the five. Complex conjugation of the $z_j$ does not change the energy either. So we may assume that the argument of $e_2$ is in $[0^\circ,36^\circ]$. By~\eqref{eq:region} the
 remaining pairs $(e_1,e_2)$ are covered by sets of the form
@@ -174,7 +174,7 @@ where $\Sigma_k=\min(5,\abs{c_k}+R_k)$ is a bound for $\abs{S_k}$. For $k=3,4$ t
 where $\abs{S_2}\ge\max(0,\abs{c_2}-R_2)$, and each term of the sum is bounded from below with the two bounds for $\abs{S_k}$ and with $\abs{d_k(t_2)}\le\abs{d_k(t)}\le\abs{d_k(t_1)}$: a term with $k\in B$ is not positive, and we use $\abs{d_k(t_1)}$; every other term is not negative, and we use $\abs{d_k(t_2)}$.
 
 The program starts with $\abs{e_1}\in[0,1.4]$ and with squares of side $0.2$ that cover the part $0\le\operatorname{Re}e_2\le2.4$, $0\le\im e_2\le1.6$ of the plane, each contained in a disk $\abs{e_2-c}\le r$. It drops a square if it lies above the line at $36^\circ$, and a set if
-$a_1+\abs c+r\le\rho$. If the lower bound for~\eqref{eq:box} is not positive, the interval for $\abs{e_1}$ is halved or the square is cut into four. The numbers are integers in units of $2^{-48}$, rounded in the safe direction. The program ends, and the lower bound is positive on every set that is left. The number of sets for which it was computed is in Table~\ref{tab:five}; the sum is $59{,}246$. % check_numbers.py: Section 7
+$a_1+\abs c+r\le\rho$. If the lower bound for~\eqref{eq:box} is not positive, the interval for $\abs{e_1}$ is halved or the square is cut into four. The numbers are integers in units of $2^{-48}$, rounded in the safe direction. The program ends, and the lower bound is positive on every set that is left. The number of sets for which it was computed is in Table~\ref{tab:five}; the sum is $59{,}246$. % check_numbers.py: Section 6
 \end{proof}
 
 By~\eqref{eq:phi} and~\eqref{eq:region}, Lemmas~\ref{lem:near1}, \ref{lem:near2} and~\ref{lem:away} prove Theorem~\ref{thm:main} for $N=5$. This completes the proof of the theorem.

@@ -29,12 +29,12 @@ apply to $\cR$. But $\cR(q)$ does not decrease in $q$ and is an upper bound for 
 \subsection{What the program checks}
 An input file contains the \emph{cut points} $q_0<q_1<\dots<q_h$ for every $N$. They were found by a search, but this plays no role for the proof. The program also computes an upper bound for $Q^*$, by summing $D_k$ over the $k\in B$ with $k<k_2$ and adding the tail from~\eqref{eq:sum1}.
 \begin{enumerate}
-\item\label{chk-a} For $10\le N\le81$ there is one cut point $q_0$. The program checks that $R(q_0)\le q_0$ and $q_0\ge Q^*$. This settles all $Q$ with $0<Q<Q^*$ at once. The largest quotient $R(q_0)/q_0$ is $0.391$, for $N=11$. % check_numbers.py: Section 6
+\item\label{chk-a} For $10\le N\le81$ there is one cut point $q_0$. The program checks that $R(q_0)\le q_0$ and $q_0\ge Q^*$. This settles all $Q$ with $0<Q<Q^*$ at once. The largest quotient $R(q_0)/q_0$ is less than $0.391$, for $N=11$. % check_numbers.py: Section 5
 \item\label{chk-b} For $N=6,8,9$ there are $11$, $2$ and $5$ cut points. The program checks that $R(q_0)\le q_0$, that $\cR(q_{i+1})\le q_i$ for $0\le i<h$, and that $q_h\ge Q^*$. This settles the intervals $(0,q_0]$, $[q_0,q_1]$, \dots, $[q_{h-1},q_h]$.
 \item\label{chk-c} For $N=7$ there is one cut point $q_0=\frac1{10}$, and the program checks that $R(q_0)\le q_0$. The remaining triples $(\abs{S_1},\abs{S_2},\abs{S_3})$ with $q_0\le Q<Q^*$ are covered by boxes
-$[l_1,h_1]\times[l_2,h_2]\times[l_3,h_3]$. In each box the bound $\cR$, computed with $s_j=h_j$ in place of~\eqref{eq:sj}, has to be at most $\sum_jw_jl_j^2$, which is a lower bound for $Q$ in the box. A box for which this fails is cut into two halves. Boxes that lie entirely in $Q\le q_0$ or in $Q\ge Q^*$ are dropped. The program ends after looking at $528$ boxes.
+$[l_1,h_1]\times[l_2,h_2]\times[l_3,h_3]$. In each box the bound $\cR$, computed with $s_j=h_j$ in place of~\eqref{eq:sj}, has to be at most $\sum_jw_jl_j^2$, which is a lower bound for $Q$ in the box. A box for which this fails is cut into two halves, across the side $i$ for which $w_i(h_i-l_i)^2$ is largest (the first such side if there is a tie). Boxes that lie entirely in $Q\le q_0$ or in $Q\ge Q^*$ are dropped. The program ends after looking at $528$ boxes.
 \end{enumerate}
-In~\ref{chk-b} each $q_{i+1}$ was chosen almost as large as possible for the given $q_i$. So it means nothing that some of these inequalities are close: the largest quotient $\cR(q_{i+1})/q_i$ is $0.99998$. Table~\ref{tab:finite} shows the data for small $N$. All data are in the file \path{result.json}.
+In~\ref{chk-b} each $q_{i+1}$ was chosen almost as large as possible for the given $q_i$. So it means nothing that some of these inequalities are close: the largest quotient $\cR(q_{i+1})/q_i$ lies between $0.99998$ and $0.99999$. Table~\ref{tab:finite} shows the data for small $N$. All data are in the file \path{result.json}.
 
 \begin{table}[ht]
 \centering
@@ -42,7 +42,7 @@ In~\ref{chk-b} each $q_{i+1}$ was chosen almost as large as possible for the giv
 \hline
 $N$ & $Q^*$ & $q_0$ & $R(q_0)/q_0$ & further cut points\\
 \hline
-$6$ & $6.204$ & $0.725$ & $0.589$ & $1.395$, $2.351$, $3.396$, $4.317$, $5.017$, $5.5$, $5.814$, $6.011$, $6.132$, $6.205$\\
+$6$ & $6.205$ & $0.725$ & $0.589$ & $1.395$, $2.351$, $3.396$, $4.317$, $5.017$, $5.5$, $5.814$, $6.011$, $6.132$, $6.205$\\
 $7$ & $9.728$ & $0.1$ & $0.903$ & none; boxes\\
 $8$ & $8.838$ & $3.439$ & $0.328$ & $8.838$\\
 $9$ & $10.836$ & $2.644$ & $0.520$ & $4.655$, $6.78$, $8.909$, $10.836$\\
