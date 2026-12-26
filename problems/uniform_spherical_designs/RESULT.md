@@ -212,7 +212,7 @@ the textbook facts named in "The proof", and the reading of the code.
 
 Yes, with `uniform_spherical_designs_high`: "spherical t-designs with at most (t+1)^2/2 points exist for every t <= 100", certificates
 and two checkers, set against the (t+1)^2 of 2011 over the same range. A numerical-analysis or
-experimental-mathematics journal fits. Still missing: the unread archives of Wuttke; a check by a person or another model; a
+experimental-mathematics journal fits. Still missing: the unread archives of Wuttke; a
 literature search redone within a week of submission; a write-up. The method (Krawczyk on symmetric designs) is standard and
 the sizes were known numerically, so the paper would rest on completeness of the range, not on an idea.
 

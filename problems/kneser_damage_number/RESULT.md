@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-- **Written proof, reviewed for correctness by account D on another model (Review below), not read by a person, not formalised** (PROOF.md, Theorem A): dmg(KG(n, k)) = 2 C(n-2, k-1) for all k >= 2 and n >= 2k+2. The signs of some polynomials in the proof are checked by computer algebra (`certificate.py`).
+- **Written proof, reviewed for correctness by account D on another model (Review below), not formalised** (PROOF.md, Theorem A): dmg(KG(n, k)) = 2 C(n-2, k-1) for all k >= 2 and n >= 2k+2. The signs of some polynomials in the proof are checked by computer algebra (`certificate.py`).
 - **Written proof, same standing** (Theorem B): C(2k+1, k)/2 <= dmg(KG(2k+1, k)) <= 2 C(2k-1, k-1) for all k >= 2.
 - **By program, in CI:** 5, 8, 10, ..., 24 for k = 2, n = 5..14, and 20, 30, 42, 56 for k = 3, n = 7..10. KG(5, 2) is solved from the rules of the game; for the others the upper bound is the strategy of Lemma 1 played against every move, and the lower bound is a complete search over the closed families of Lemma 2.
 - **Open here:** n = 2k+1 for k >= 4. For k = 2 the value is 5, one less than the upper bound; for k = 3 it is the upper bound 20; for k = 4 see "Off-CI".

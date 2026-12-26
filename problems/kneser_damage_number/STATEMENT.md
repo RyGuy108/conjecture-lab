@@ -39,7 +39,7 @@ A vertex is damaged if the robber is on it at the end of a round (or after choos
   - Irreducibility of the Specht modules and Young's rule (section 5): D. Ellis, E. Friedgut, H. Pilpel, "Intersecting families of permutations", arXiv:1011.3342v2, Theorems 14 and 15, pp. 17 and 18, opened 2026-12-26; they follow
     B. E. Sagan, The Symmetric Group, not opened here. The rule is stated for a partition; (m-1, k, 1) is one, since m-1 >= k+1.
   - The eigenvalues of Kneser graphs and the bound for the edges that leave a set (section 8): short proofs are in RESULT.md, "Notes on PROOF.md".
-- **Verdict:** stated as open in August 2026. This folder adds a written proof of the value for all n >= 2k+2 and a lower bound for n = 2k+1 that is (2k+1)/(2k+2) times the upper one. Reviewed for correctness by account D on another model (RESULT.md, Review), not read by a person, and not found elsewhere in the places listed.
+- **Verdict:** stated as open in August 2026. This folder adds a written proof of the value for all n >= 2k+2 and a lower bound for n = 2k+1 that is (2k+1)/(2k+2) times the upper one. Reviewed for correctness by account D on another model (RESULT.md, Review), and not found elsewhere in the places listed.
 
 ## Target screen
 

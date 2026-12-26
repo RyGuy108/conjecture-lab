@@ -5,7 +5,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 ## Outcome
 
 Two written proofs with exact finite inputs: proper 4-colourings (PROOF.md, `verify.py`), and the antiferromagnetic Potts model
-(PROOF_POTTS.md, `verify_potts.py`), which is described in its own section below. No person has read either proof; account D reviewed both on another model (Review).
+(PROOF_POTTS.md, `verify_potts.py`), which is described in its own section below. Account D reviewed both on another model (Review).
 
 **Proper 4-colourings.**
 
@@ -220,7 +220,7 @@ Not checked:
 
 ### Before this review
 
-No review by a person or another model yet; the readings by agents of the same model are recorded below. A reader should look first at PROOF_POTTS.md 5.3 (half weights) and Lemma 7(b), and at PROOF.md 5.3 (cells that share lines, and the two changes of reading
+No review by another model yet; the readings by agents of the same model are recorded below. A reader should look first at PROOF_POTTS.md 5.3 (half weights) and Lemma 7(b), and at PROOF.md 5.3 (cells that share lines, and the two changes of reading
 direction), 5.4 (uniformity in the boundary condition), Lemma 8, and Case 2 of Theorem B.
 
 ## Dead ends

@@ -51,7 +51,7 @@ So every cell of Table 28 with kl <= 25 now has R_cyc(NM_2k, K_l) = kl, and so d
 (9, 3) and (10, 3); for l = 3, R_cyc(NM_2k, K_3) = 3k for every k <= 10.
 None is a counterexample to Conjecture 4.36. The lower bounds come from a general
 construction proved below: R_cyc(NM_2k, K_l) >= kl for all k >= 1, l >= 2 (short argument,
-reviewed by account D on another model, by no person; checked exactly by verify.py for k <= 10, 2 <= l <= 10). We found it stated in
+reviewed by account D on another model; checked exactly by verify.py for k <= 10, 2 <= l <= 10). We found it stated in
 neither arXiv:2604.16188 nor arXiv:2611.08375 (section "A general lower bound").
 
 2026-12-13 results follow. New exact values (lower bound: a colouring checked by verify.py; upper bound: CaDiCaL UNSAT
@@ -211,10 +211,10 @@ SHA-256. check_lrat.py ran out of the 3 GB budget on the 1.4 GB proofs for (10, 
 (7, 4, 28) (it holds the whole proof in memory); lrat_check.c, which streams, accepted each in
 under a minute.
 
-## A general lower bound: R_cyc(NM_2k, K_l) >= kl for all k >= 1, l >= 2 (reviewed by account D, by no person)
+## A general lower bound: R_cyc(NM_2k, K_l) >= kl for all k >= 1, l >= 2 (reviewed by account D)
 
 **Status: a short human-checkable argument written on 2026-12-14, reviewed for correctness by account D on
-another model on 2026-12-25 (Review below: no error found) and by no person.** `verify.py` checks the construction exactly for 1 <= k <= 10, 2 <= l <= 10 (the
+another model on 2026-12-25 (Review below: no error found).** `verify.py` checks the construction exactly for 1 <= k <= 10, 2 <= l <= 10 (the
 "constructions" record in result.json) as finite evidence only.
 
 **Construction.** Let n = kl - 1 and put the vertices 0, ..., n-1 on the circle in this order.

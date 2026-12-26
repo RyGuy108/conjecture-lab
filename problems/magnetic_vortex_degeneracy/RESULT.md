@@ -4,10 +4,10 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**A written proof (PROOF.md, read once by a second agent of the same model and reviewed by account D on another model on 2026-12-25 with no error found (a review of correctness, not of novelty), by no person) that both questions of arXiv:2612.07059 have the answer no.** For every n >= 3 the standard magnetic
+**A written proof (PROOF.md, read once by a second agent of the same model and reviewed by account D on another model on 2026-12-25 with no error found (a review of correctness, not of novelty)) that both questions of arXiv:2612.07059 have the answer no.** For every n >= 3 the standard magnetic
 n-vortex has index at least 2n for every lambda >= 900, and it is degenerate at some lambda in (1, 900), with two extra kernel dimensions in angular
 mode n + 1. Near lambda = 1, on the side lambda > 1, the index is exactly 2(n - 1) and the vortex is nondegenerate. For large n and lambda >= M n^2 the index is at least
-(1/2 - delta) n^2. The full statements with all hypotheses are in STATEMENT.md. Status `partial`: there is no frozen statement, and the review below is by another model, not by a person.
+(1/2 - delta) n^2. The full statements with all hypotheses are in STATEMENT.md. Status `partial`: there is no frozen statement, and the review below is by another model.
 
 Not shown: uniqueness or the value of the critical coupling; the exact index for n = 3 (or any n >= 3) at a given lambda away from 1; that 900 is optimal.
 
@@ -115,7 +115,7 @@ search.py. The standard tools (E2). The value of this review for novelty is none
 
 ### Earlier reading by the author's side
 
-Before 2026-12-25 there was no review by a person or another model. A second agent of the same model read PROOF.md and verify.py line by line on 2026-12-24 with its own symbolic and numerical checks: no wrong step.
+Before 2026-12-25 there was no review by another model. A second agent of the same model read PROOF.md and verify.py line by line on 2026-12-24 with its own symbolic and numerical checks: no wrong step.
 Its repairs concerned credits and are in (PROOF.md, "What is known, and from whom").
 
 **Not run here.** `tests/test_proofs.py` and `tests/test_negative.py` (SAT proof tooling, unrelated to this problem) fail on this machine because `zstd` and

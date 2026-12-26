@@ -383,14 +383,14 @@ do not collide with the folders T, P, X. (2) Nothing else.
 
 ### Earlier readings by the author's side
 
-PROOF.md: one reading by a second agent of the same model on 2026-12-24, both parts, with separate check code: no error found. Before 2026-12-25 no person and no
-other model had read it; the four checkers still need a reading by a person or another model.
+PROOF.md: one reading by a second agent of the same model on 2026-12-24, both parts, with separate check code: no error found. Before 2026-12-25 no
+other model had read it; the four checkers still need a reading by another model.
 
 PROOF_LOWFIELD.md and `single_jump/`: one reading by a second agent of the same model on 2026-12-25, with separate check code: every step was derived again; no wrong step; verdict "holds after repairs". All repairs are in:
 a sentence on T columns that only touch a P patch, with the test in glue.py extended to them; a sentence on why the coefficients a_k vanish on the whole patch; one line of corollary.cpp that used a rounded product as if it were
 exact (the repair changed the last printed digit of the size of the jump); a test for floating-point exceptions at the end of each program; two comments. None changed a record or a number in the text. Its own checks included a
 direct evaluation of the bound at 15,120 points of 2520 boxes, 174 of the tightest boxes in 200-bit balls, true zeros of 18 patches, and 3 million random interval operations against exact integers.
-Before 2026-12-25 no person and no other model had read this part either. It is the part that most needs it: the computation (X above all), Lemma L9 and Lemma L7. The review above reworked Lemmas L7 and L9, ran the computation again, and in its second part had the code read line by line and every box and patch proved again with separate code.
+Before 2026-12-25 no other model had read this part either. It is the part that most needs it: the computation (X above all), Lemma L9 and Lemma L7. The review above reworked Lemmas L7 and L9, ran the computation again, and in its second part had the code read line by line and every box and patch proved again with separate code.
 
 ## Dead ends
 

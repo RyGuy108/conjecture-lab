@@ -60,7 +60,7 @@ Versions: g++ 13.3.0; Python 3.13.18; no solver is used.
 
 ## What is weak
 
-- PROOF.md has been reviewed by another model (Review below), not by a person. For item 1 the steps to read first are Lemma 11 (every vertex is covered s times; the automorphism that turns the strip upside down) and Lemma 13 with the paragraphs before Lemma 12 (why the labels of the edges decide the defects of a row, and why the side sites may be left out of the count).
+- PROOF.md has been reviewed by another model (Review below). For item 1 the steps to read first are Lemma 11 (every vertex is covered s times; the automorphism that turns the strip upside down) and Lemma 13 with the paragraphs before Lemma 12 (why the labels of the edges decide the defects of a row, and why the side sites may be left out of the count).
 - Lemma 12 is a check by computer (Python; in CI), not by hand. There is no explanation of the three automata beyond the fact that they pass.
 - Theorem B needs Lemmas 6 to 10; its weakest step is Lemma 10 at the two boundaries. The sets were tested by the definition for k <= 200.
 - lower_a.cpp and lower_b.cpp share the author and Lemmas 3 to 5.

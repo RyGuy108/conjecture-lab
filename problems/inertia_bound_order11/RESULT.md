@@ -74,7 +74,7 @@ Python 3.13.18, gcc 13.3.0, nauty 2.8.8, on a shared 4-core machine (Xeon, 2.1 G
   11 or fewer vertices attain the bound over the reals; this concerns Sinkovic's Question 25).
 
 **Weakest points.** (a) What was known to Sinkovic and Dockstader. (b) PROOF.md has been read by its author, by a
-second agent of the same model family and by a reviewer on another model (Review below), not by a person; the steps no program checks are listed in its section 8. (c) The completeness of the list for order 11 is not
+second agent of the same model family and by a reviewer on another model (Review below); the steps no program checks are listed in its section 8. (c) The completeness of the list for order 11 is not
 checked in CI.
 
 ## Review

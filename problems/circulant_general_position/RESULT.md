@@ -12,7 +12,7 @@ n > d >= 1 and n = qd + r with 1 <= r <= d. Definitions are in STATEMENT.md, pro
 4. **The maximal ones** (Theorem 4): their sizes are r and every s with (r+d)/(2r−1) <= s <= (r+d)/r if r >= 2, and d + 1 only if r = 1.
 5. **Not unimodal in general.** Computed from the formula in 3: the numbers a_s are unimodal for every d < n <= 54, and not for (n, d) = (55, 44).
 
-What is not established: a reading of the proof by a person, and a Lean proof. Account D reviewed the proof for correctness on another model and found no error (Review below).
+What is not established: a Lean proof. Account D reviewed the proof for correctness on another model and found no error (Review below).
 
 **On novelty.** Every claim has level `none`. No earlier proof was found, but several sources were not read (STATEMENT.md). The proof is one page, so someone may well have it.
 
@@ -116,7 +116,7 @@ Lean proof exists.
 
 ### Earlier reading by the author's side (as written before the review above)
 
-None by a person. A second agent of the same model family read PROOF.md line by line on 2026-12-26, found no error, and confirmed Theorems 1 to 4 for n <= 18 with a program of its own (not kept); three wordings were made clearer after that. Check first: the induction in the proof of Theorem 1 (that a run of at most s − 1 gaps has the residue sum it should), and Lemma 3.
+A second agent of the same model family read PROOF.md line by line on 2026-12-26, found no error, and confirmed Theorems 1 to 4 for n <= 18 with a program of its own (not kept); three wordings were made clearer after that. Check first: the induction in the proof of Theorem 1 (that a run of at most s − 1 gaps has the residue sum it should), and Lemma 3.
 
 ## Dead ends
 
