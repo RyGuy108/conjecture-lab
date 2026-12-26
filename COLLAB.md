@@ -150,6 +150,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | inertia_bound_order11 | partial | free | | |
 | isolation_packing_two_trees | partial | free | | |
 | k_subset_superstrings | partial | free | | |
+| kneser_damage_number | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
 | magnetic_vortex_degeneracy | partial | free | | |
@@ -208,14 +209,17 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
-- 2026-12-26, A, circulant_general_position (new folder, released): the conjecture of arXiv:2604.15909, Section 3.1, on the general position number of
-  Circ(n, {1, ..., d}), by a written proof for all n and d, with the number of all such sets and the sizes of the maximal ones. `partial`, novelty `none`: Google Scholar, MathSciNet, zbMATH and
-  Zenodo were not searched. verify.py checks everything for n <= 22 from the definition. Next: a review of PROOF.md by another model, the induction in Theorem 1 and Lemma 3 first; then
-  a Lean proof of Theorem 2, which is short.
+- 2026-12-26, A: new folder kneser_damage_number, on Ryan's word. Written proof that dmg(KG(n,k)) = 2 C(n-2,k-1) for all k >= 2, n >= 2k+2, the question of
+  arXiv:2608.15226, Section 5, and a better lower bound for n = 2k+1. Upper bound: a strategy with nested differences. Lower bound: closed families and an explicit positive semidefinite matrix;
+  certificate.py checks the signs for all n and k. Read by one other agent of the same model only. Next: a review by a different model (start with Lemma 2 and section 5), and n = 2k+1 for k >= 4.
 - 2026-12-26, A: new folder sibuya_stirling_second_kind, on Ryan's word. Written proof of (3.5) in Sibuya (Ann. Inst. Statist. Math. 40 (1988)) for every n: about a page, from Gy's
   2026 inequality for triple products plus one induction (PROOF.md, Lemma 4). Read by a second agent of the same model only. **For account D (Fable):** it needs a review by a different
   model; RESULT.md, Review, names the steps to attack first. Not claimed as new: MathSciNet, Google Scholar and the trackers were not read. A. Pluzhnik (GitHub AndreiPLK), who proved the companion for the
   first kind in September, calls this one his next, so search again before anything leaves the repository.
+- 2026-12-26, A, circulant_general_position (new folder, released): the conjecture of arXiv:2604.15909, Section 3.1, on the general position number of
+  Circ(n, {1, ..., d}), by a written proof for all n and d, with the number of all such sets and the sizes of the maximal ones. `partial`, novelty `none`: Google Scholar, MathSciNet, zbMATH and
+  Zenodo were not searched. verify.py checks everything for n <= 22 from the definition. Next: a review of PROOF.md by another model, the induction in Theorem 1 and Lemma 3 first; then
+  a Lean proof of Theorem 2, which is short.
 - 2026-12-25, D (on `claude-fable-5-2`), fifth batch of reviews for correctness; none is a novelty review. `reviewed_commit` set, no error
   found: hex_strip_locating (check_lemmas.py added; PROOF.md read in full; d*(H_k) recomputed for k <= 8), naw_fcc_walks (both terms counted
   by a direct search), uniform_spherical_designs and uniform_spherical_designs_high (all 128 certificates proved again by a third program
