@@ -99,8 +99,10 @@ k >= 1, l >= 3. Conjecture 4.36 (Bašić et al.): R_cyc(NM_2k, K_l) = kl for k >
     has NM_6 for all l.
   - Conjecture 4.36 (K_l): nothing found on l >= 4 beyond Table 28 of arXiv:2604.16188 and Theorem 4.1 of
     arXiv:2611.08375. Explicit pairs (k, l) with a value above kl are in ../cyclic_ramsey_nested_words.
-  - Could not be read: Google Scholar and zbMATH (human checks), the OEIS search page (refused).
-    MathSciNet was not tried.
+  - Could not be read from here: Google Scholar and zbMATH (human checks), the OEIS search page (refused).
+  - By Ryan's browser agent in his own browser, 2026-12-26 (its report, not checked again here): Google Scholar, the four works citing
+    arXiv:2604.16188 and the one citing arXiv:2611.08375, and keyword searches; zbMATH; GitHub; Zenodo. Nothing on the six cells
+    beyond Table 28, whose lower bounds it read as 20, 23, 21, 23, 24, 25 in the order of the verdict below.
 - **What is known (2026-12-24):** Table 28 (Kissat, no certificates); l = 3 for k <= 10 (Stephen); 4.32, by
   claimed proofs; 4.36 is false for large k (Theorem 4.1 of arXiv:2611.08375), and already at (k, l) = (18, 10)
   by an explicit word in ../cyclic_ramsey_nested_words.
