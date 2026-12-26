@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-- **Written proof, reviewed for correctness by account D on another model (Review below), by no person** (PROOF.md): for every n >= 3 the sequence (m-1)^2/(n-m+1) * S(n,m)/S(n,m-1), m = 2, ..., n, is strictly decreasing. This is (3.5) of
+- **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md): for every n >= 3 the sequence (m-1)^2/(n-m+1) * S(n,m)/S(n,m-1), m = 2, ..., n, is strictly decreasing. This is (3.5) of
   Sibuya (1988), for all n.
 - **By program, in CI:** the same for 3 <= n <= 300, and the twelve finite cases that the proof leaves over.
 

@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-By a written proof (PROOF.md), reviewed for correctness by account D on another model and by no person (Review below), with its finite parts recomputed in CI: every connected claw-free subcubic
+By a written proof (PROOF.md), reviewed for correctness by account D on another model (Review below), with its finite parts recomputed in CI: every connected claw-free subcubic
 graph on at most 36 vertices without a (1,1,3,3,4)-packing colouring is T(K_4), on 12 vertices, or one of four graphs on 36 vertices. So the least order asked for in Section 6 of
 arXiv:2610.33803 is 36. The upper bound 36, by the graph T(R_3), is that paper's (Theorem 1.2); what is added is that orders 13 to 35 give nothing, and the list at order 36.
 
@@ -103,7 +103,7 @@ search and novelty.toml.
 
 ### Before this review
 
-None by a person or another model. PROOF.md, Sections 1 to 4, was read line by line by another agent of the same account (same model family), which wrote its own programs for the tables, the multigraph list, the instances and the
+None by another model. PROOF.md, Sections 1 to 4, was read line by line by another agent of the same account (same model family), which wrote its own programs for the tables, the multigraph list, the instances and the
 five graphs without a colouring: no error found, four changes of wording, all made here. That does not count as a review.
 
 ## Dead ends

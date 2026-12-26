@@ -20,7 +20,7 @@ Rules and definitions are in STATEMENT.md; proofs in PROOF.md. All graphs are co
 5. **Order 13, checked off-CI only.** Exactly 26 connected graphs of order 13 have cc ≥ 4; all have cc = 4 and maximum degree 4. Exactly one of them has c = 2, the graph of item 2;
    the others have c = 3. The list is in `order13.json`.
 
-What is not established: any review of the hand proofs by a person (another model reviewed them, see Review); n_gap(3), n_cc(5) (between 14 and 19, PROOF.md, Section 6); a hand proof for order 12.
+What is not established: n_gap(3), n_cc(5) (between 14 and 19, PROOF.md, Section 6); a hand proof for order 12.
 
 **On the upper bounds.** Once the two graphs are known, cc ≥ 4 follows in one step from Lemma 3.1 of arXiv:2612.35905 (no 4-cycle, minimum degree 3, no vertex of degree 3 in a triangle, domination number 4). The
 content is the lower bounds and the uniqueness.

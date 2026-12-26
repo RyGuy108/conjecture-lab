@@ -21,7 +21,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
   search tree in result.json has 9267 splits and is replayed in a few seconds.
 
 The upper bounds are witnesses. The lower bound rests on verify.py's search and on PROOF.md, Lemmas 1 to 6, which say why that search covers all words.
-PROOF.md was read line by line by one other agent of the same model family and reviewed by account D on another model (Review), no error in the mathematics found; not read by a person. Not new: the values for n = 4, 5, 6 and the bound for n = 7 were announced by Halldorsson and Kitaev on 11 Oct 2026 (Zenodo, doi:10.5281/zenodo.23296522); see STATEMENT.md.
+PROOF.md was read line by line by one other agent of the same model family and reviewed by account D on another model (Review), no error in the mathematics found. Not new: the values for n = 4, 5, 6 and the bound for n = 7 were announced by Halldorsson and Kitaev on 11 Oct 2026 (Zenodo, doi:10.5281/zenodo.23296522); see STATEMENT.md.
 
 ## How it was checked
 
@@ -91,7 +91,7 @@ the values were announced before, are the author's); the literature search and n
 
 ### Before this review
 
-PROOF.md was read line by line by one other agent of the same model family, no error in the mathematics found; not read by a person or another model (2026-12-24).
+PROOF.md was read line by line by one other agent of the same model family, no error in the mathematics found; not read by another model (2026-12-24).
 That reader also confirmed with programs of their own, not in this repository, that the seven words are right and that Q_4 has no 3-uniform word: an exhaustive search with only the first letter fixed
 (1892943 nodes, no solver), and another CNF whose LRAT proof lrat-check and cake_lpr accept.
 

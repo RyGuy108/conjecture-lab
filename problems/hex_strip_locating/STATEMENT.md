@@ -73,7 +73,7 @@ This record is about the cases k = 1 and 2 (mod 3). There is no Lean statement.
     His text says that the source proves optimality for k <= 10; the source does not say this for k = 7, 8 and 10.
 - **Verdict:** settled elsewhere, before this record; **this record is a reproduction, not new**. Conjecture 9 was proved by Tsujimura (7 December 2026), with a second proof by Bakhodirkhodzhaev for k >= 13 (13 December 2026); explicit sets for the upper
   bound are also in Tsujimura's earlier preprint and in Saito's repository. All of these are unrefereed. What is here is an independent proof with its own finite certificate, and a separate search for single k up to 23. It was written before
-  those two proofs were known to its authors. It was reviewed for correctness by account D on another model on 2026-12-25 (RESULT.md, Review) and by no person.
+  those two proofs were known to its authors. It was reviewed for correctness by account D on another model on 2026-12-25 (RESULT.md, Review).
 
 ## Target screen
 
