@@ -82,3 +82,4 @@ Results first recorded here as new, or as without an earlier source, and where t
 | R(6,6;4) >= 633, the cages n(6,9) and n(6,10) | `zenodo`; `house-of-graphs` |
 | W(x^2 + jx; 4) for six values of j | `github`, a paper that is on no preprint server |
 | the density of hexagonal strips, the words for Q_5 to Q_8 | `zenodo`, found through `github` |
+| iota <= rho and gamma <= 2 rho - 1 for maximal outerplanar graphs | `zenodo`: a preprint three weeks old and already removed; its abstract is still in DataCite |

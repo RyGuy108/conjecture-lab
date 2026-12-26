@@ -14,7 +14,7 @@ bind = { value = "/least_order" }
 rests_on = "PROOF.md, reviewed by account D on another model on 2026-12-25 with no error found (not read by a person): Facts A to C (inertia bound and interlacing, standard, proved there), Lemmas 2.1 to 2.4 (reduction to connected alpha-critical graphs, nonzero weights), the sign of a minor (Lemma 3.1), Lemma 7.1 (the generator in verify.py misses nothing)"
 novelty = "none"
 previous_best = ">= 11"
-previous_best_source = "Elzinga and Gregory, Electron. J. Linear Algebra 20 (2010) 468-489, p. 486 (all graphs of order <= 10 attain it, own computer search, no certificates; that page read through a page-reading tool 2026-12-24). Upper bound <= 16: Sinkovic, arXiv:1609.02826v1, Theorem 22 (read 2026-12-24)"
+previous_best_source = "Elzinga, The minimum Witt index of a graph, PhD thesis, Queen's University 2007, ch. 8, p. 88 (all graphs of order <= 10 attain it, machine search, no certificates; page opened 2026-12-26), again in Elzinga and Gregory, Electron. J. Linear Algebra 20 (2010) 468-489, p. 486 (read through a page-reading tool 2026-12-24). Upper bound <= 16: Sinkovic, arXiv:1609.02826v1, Theorem 22 (read 2026-12-24)"
 
 [[claim]]
 id = "exceptions_of_order_11"
@@ -28,7 +28,7 @@ bind = { value = "/order_11_exceptions" }
 rests_on = "the list of the 573 connected alpha-critical graphs of order 11, whose completeness was checked outside CI by three programs (RESULT.md); PROOF.md, Theorem 6.2, reviewed by account D on another model on 2026-12-25 (not read by a person); that review made the list of 573 again with its own program, without nauty. In CI: that the three graphs are exceptions, that 573 graphs are listed, and the matrices for the other 571"
 novelty = "none"
 previous_best = ""
-previous_best_source = "STATEMENT.md: no count for order 11 found in the places listed"
+previous_best_source = "no list of exceptions of order 11 found in the places listed in STATEMENT.md. The number 573 of connected alpha-critical graphs follows from the 867 of B. L. Small, PhD thesis, Washington State University 2015, Table 4.1, p. 17 (opened 2026-12-26), which counts disconnected ones too"
 
 [[claim]]
 id = "hermitian_order_at_most_11"

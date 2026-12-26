@@ -53,6 +53,10 @@ Not claimed: that lambda* is unique or its value; the exact index or kernel for 
     search hits only. Code search "Gustafson Sigal vortex index": nothing.
   - Earlier on the same day the scouting notes for this problem recorded further queries ("bifurcation, large coupling", "Guo instability large charge",
     "giant vortex ... Landau levels", "decay modes k greater than n", "giant vortex strings stability tachyonic", nine GitHub queries): nothing found.
+  - 2026-12-25, by Ryan's browser agent in his own browser (its report, quoted and not checked again here): Google Scholar, "magnetic vortices" Wang Wei Ye "Morse index"; "Instability of symmetric vortices" Guo; "The stability of
+    magnetic vortices" Gustafson Sigal: about 13 results, no list of citing works shown. MathSciNet and zbMATH: "magnetic vortices" AND "Morse index", the title of the source, "Instability of symmetric vortices", the
+    arXiv number: the reviews of the two older papers below and the preprint record. Zenodo's own search and GitHub code: the arXiv number; "magnetic vortex" with "Morse index". arXiv: "magnetic vortex" "Ginzburg-Landau", ten
+    records. Nothing that states Theorem 1 or 2. arXiv:2511.20527 and the page PC-090156 (OpenRSI-Foundation/openrsi-physics) were looked at: no equivalent theorem seen in the parts read.
 - **Sources opened (2026-12-24, as extracted text).**
   - Wang, Wei, Ye, arXiv:2612.07059: read in full. n = 2, lambda > 1: nondegenerate, index 2. Source of the questions.
   - S. Gustafson, I. M. Sigal, The stability of magnetic vortices, arXiv:math/9904158 (Comm. Math. Phys. 212 (2000) 257-275): read in full. Theorem 2 (existence
@@ -70,9 +74,9 @@ Not claimed: that lambda* is unique or its value; the exact index or kernel for 
   - L. Almeida, Y. Guo, Dynamical instability of symmetric vortices, Rev. Mat. Iberoam. (EMS Press article 5059): read as poorly extracted text. It passes from linear to
     nonlinear instability and recalls that negative directions exist for large coupling. It does not count modes.
 - **Not opened.** Y. Guo, Comm. Pure Appl. Math. 49 (1996), "Instability of symmetric vortices with large charge and coupling constant", and L. Almeida, F. Bethuel, Y. Guo,
-  Comm. Pure Appl. Math. 50 (1997) 1295-1300: known only through the papers above, which cite them for instability at large lambda. They may use a test function in a mode
-  m > n. Also not searched or not reachable: Google Scholar, MathSciNet, zbMATH, Zenodo and DataCite; the page PC-090156 of Physics Commons; arXiv listings walked in full;
-  2511.20527 (found, not read).
+  Comm. Pure Appl. Math. 50 (1997) 1295-1300: known only through the papers above, which cite them for instability at large lambda, and through their MathSciNet reviews (MR1404325, MR1476317), which the browser agent opened and
+  which do not tell the angular mode. **They may use a test function in a mode m > n. This is the largest open point of this record: both papers have to be read before anything is said about priority.** Also not searched: DataCite, the trackers of
+  machine-found results, arXiv listings walked in full; 2511.20527 and the page PC-090156 not read in full.
 - **What is known.** n = 1: stable for every lambda; n >= 2: stable for lambda < 1, and for lambda > 1 the modes 2..n are negative, so ind L >= 2(n - 1) (Gustafson and Sigal).
   n = 2, lambda > 1: index 2 and nondegenerate (Wang, Wei, Ye). For n = 3 the qualitative part of Theorem 1(a), (b) (for some large lambda in place of 900) is close to known results:
   Remark 6 of Gustafson-Sigal with Theorem 1.2 of 2608.04976 suggests three negative modes 2, 3, 4 for large lambda, and continuity from lambda = 1 then gives a degenerate coupling. We

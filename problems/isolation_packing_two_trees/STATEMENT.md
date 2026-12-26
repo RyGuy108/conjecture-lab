@@ -27,6 +27,11 @@ Three statements are treated, each on its own:
 
 In each case also: equality for every value of rho. Proofs: PROOF.md. There is no Lean statement.
 
+Added on 2026-12-26 (RATIO.md):
+
+- **R.** The least order of a MOP other than the sun with gamma > (3/2) rho is 17, and there are exactly 15 such MOPs on 17 vertices. For every k >= 2 there is
+  a MOP on 7k - 4 vertices with gamma >= 2k - 1 and rho <= k.
+
 ## Literature check
 
 - **Searches** (all on 2026-12-24):
@@ -55,6 +60,17 @@ In each case also: equality for every value of rho. Proofs: PROOF.md. There is n
     paulklemstine/Lean, "Packing isolating sets exist in finite block graph", which cites the source; its article was read from a clone: it
     treats complete graphs and paths and leaves its conjecture on block graphs open. Its file names were searched for outerplanar and 2-tree: nothing.
   - zerothesis.com and leapsinbounds.org, front pages: no domination, isolation or packing numbers of graphs.
+  - **2026-12-25, by Ryan's browser agent in his own browser** (its report, quoted here and not checked again except where the next item says so): Google Scholar, "Boyer Goddard Henning
+    isolation packing" and "Domination and packing in graphs Gómez Gutiérrez 114393": both papers that cite the source, all 13 that cite Gómez and Gutiérrez, about 10 more results, by title or snippet.
+    MathSciNet: three searches (isolation, packing, Boyer; the titles of both papers); it holds MR4850923. zbMATH: the preprint record of the source; no list of citing papers.
+    Zenodo's own search: "2606.18172"; "isolation number" AND "packing number". House of Graphs: "isolation number packing number", no match. arXiv: "isolation number" "outerplanar". GitHub code: "2606.18172";
+    "isolation number" "outerplanar". It found nothing that states A, B or C. It missed the Zenodo item below. OEIS was not searched.
+  - **2026-12-26** (this account, for A, B and R): DataCite `outerplanar AND domination AND packing` (2 results), `"maximal outerplanar"` in 2026 (31, titles) and domination with packing in 2026 (18, titles).
+    OpenAlex: the 9 works listed as citing Gómez and Gutiérrez and the 9 citing Bonamy and others, by title; three of them opened, below. alphaXiv `discover_papers`, newest first, on a counterexample to
+    gamma <= (3/2) rho for MOPs. Three web searches with that inequality. GitHub code: "2402.05088"; "maximal outerplanar" with "packing number" and domination; outerplanar with "3/2", packing, "domination number" and sun;
+    "MOP" with "sun graph"; "maximal outerplanar" with Gutiérrez; two repository searches. One proposal found, lefttosolve2/open-math-agents pull request 333370 (21 Dec 2026), read: it is on Conjecture 2 of Gómez and Gutiérrez,
+    gamma <= (Delta - 1) rho + 1, not on MOPs. Front pages of zerothesis.com and leapsinbounds.org again. **Nothing found on R.** For A and B, see "Prior announcement" below.
+    Not done: Zenodo's own search (no answer), Semantic Scholar (not reachable), the trackers of machine-found results, the arXiv listings after 23 December.
   - Two screenings of this problem by other sessions, earlier on the same day, had searched for follow-ups of the source with the same result.
   - **Not searched:** Google Scholar and Zenodo's own search (both refuse automated access), House of Graphs (the site needs JavaScript and was not reached), OEIS (host not reachable; no
     integer sequence is claimed), MathSciNet, zbMATH, MathOverflow, theses other than the next one.
@@ -68,6 +84,12 @@ In each case also: equality for every value of rho. Proofs: PROOF.md. There is n
     version was **not read**, so that attribution rests on the source.
   - M. Bonamy, M. Csikós, A. Gujgiczer, Y. Yuditsky, "On graph classes with constant domination-packing ratio", arXiv:2503.05562v1, Theorem 1.9:
     gamma <= k rho for treewidth at most k. This proves Conjecture 3, and it does not discuss equality for MOPs.
+  - The journal version of Gómez and Gutiérrez, Discrete Math. 348 (2025) 114393. Its public page was opened on 2026-12-26: abstract, introduction and the first lines of each section, with Theorem 5,
+    gamma <= min(3 rho, (9/4) rho + t/4) for MOPs, t the number of vertices of degree at most 3. The final remarks are cut off before Conjecture 3. Ryan's browser agent had the full text open through UT Austin on
+    2026-12-25 and reports Conjecture 3 as gamma <= (3/2) rho for MOPs, "excluding the sun graph", with experiments through 14 vertices. **Its exact wording and page have still to be copied**, since
+    arXiv:2606.18172, p. 15, describes the conjecture differently (above). What follows for R: RATIO.md.
+  - M. A. Henning, P. V. Maniya, D. Pradhan, "Domination number versus packing number in graphs", Discuss. Math. Graph Theory 46 (2026) 655-676 (opened 2026-12-26): for MOPs only gamma <= 3 rho, quoted from Gómez and
+    Gutiérrez and marked as improvable; no conjecture on MOPs. J. Gutiérrez, K. Paul, arXiv:2606.29199v2 (8 Dec 2026, opened 2026-12-26): cubic graphs; nothing on MOPs.
   - Á. Dúcz, A. Gujgiczer, "Domination and packing in graphs", arXiv:2602.18402v1; W. Cames van Batenburg, "Domination-packing ratio for planar and unit disk
     graphs", arXiv:2607.13424v1; A. L. P. Vidal and others, "Domination versus packing in P5-free graphs and related classes", arXiv:2612.25776v1: read for these classes, nothing on A, B or C.
 - **What is known:**
@@ -75,11 +97,12 @@ In each case also: equality for every value of rho. Proofs: PROOF.md. There is n
     this by a set that is both a packing and isolating (Theorem 2), and says that some MOPs have no such set (p. 6).
   - gamma <= 2 rho for graphs of treewidth at most 2 (Bonamy and others), so also iota <= 2 rho; both B and C improve the constant term by one, with one exception each.
   - The source notes (p. 15) that iota/rho is unbounded for chordal graphs, and that infinitely many 2-trees have gamma = 2 rho.
-- **Open lead (2026-12-24):** a Zenodo item titled "Boundary states for isolation and domination in maximal outerplanar graphs" (record 24665874) was removed by Zenodo on
-  18 Dec 2026 before it could be read. Its content is unknown; the title is close to this problem. GitHub repository, code and issue search found nothing on these statements.
-- **Verdict:** open in the places listed, on 2026-12-24: the question behind A is asked in the source, and B is attributed there to Gómez and Gutiérrez as a conjecture. C was not
-  found stated anywhere. A for K4-free chordal graphs, and not only MOPs, is this record's extension. No claim of novelty is made, because several required places
-  could not be searched.
+- **Prior announcement of A for MOPs and of B (found 2026-12-26).** Zixuan He (University of Glasgow), "Boundary states for isolation and domination in maximal outerplanar graphs", Zenodo, doi:10.5281/zenodo.24665873
+  (version 10.5281/zenodo.24665874), dated 30 Nov 2026. Its abstract, still in DataCite, states for every maximal outerplanar graph iota <= rho, and gamma <= 2 rho - 1 except for the sun, which is the only one with
+  gamma = 2 rho; it names the same two questions of arXiv:2606.18172, and a method like the one here (finite comparisons of states at the boundary vertices). Zenodo removed the item on 18 Dec 2026 (noted here on 2026-12-24), so
+  its proof could not be read, and the reason is not known here. The abstract says nothing on K4-free chordal graphs or 2-trees beyond MOPs, on C, or on R. The searches of 2026-12-24 had seen the title only.
+- **Verdict (2026-12-26):** A for MOPs and B were announced on 30 Nov 2026 by Z. He in a preprint that has since been removed, so they are not claimed as first here; no proof other than the one in this folder could be read. Not found stated
+  anywhere: A for all K4-free chordal graphs, C, and R. No claim of novelty is made: several required places are unread or were searched only in part.
 
 ## Target screen
 

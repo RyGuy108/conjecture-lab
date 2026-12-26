@@ -8,11 +8,19 @@ Three theorems, each with a computer-assisted proof written out in PROOF.md. A s
 iota is the isolation number, gamma the domination number and rho the packing number (STATEMENT.md).
 
 - **A.** iota(G) <= rho(G) for every chordal graph G without K4, so for every 2-tree and every maximal outerplanar graph (MOP). If the proof stands, this answers, for all
-  2-trees, the question asked for MOPs in arXiv:2606.18172v1, p. 18; whether it was answered elsewhere before is not known (STATEMENT.md, Literature check). Equality holds for MOPs with every value of rho. K4 cannot be replaced by K5: a
+  2-trees, the question asked for MOPs in arXiv:2606.18172v1, p. 18. The answer for MOPs was announced before, on 30 Nov 2026 (Earlier announcement, below). Equality holds for MOPs with every value of rho. K4 cannot be replaced by K5: a
   3-tree on 11 vertices has iota = 2, rho = 1.
 - **B.** gamma(G) <= 2 rho(G) - 1 for every MOP G other than the 6-vertex sun, with equality for every value of rho. So the sun is the only MOP with gamma = 2 rho, which the
-  same source calls a conjecture of Gómez and Gutiérrez (their arXiv version does not state it; their journal version was not read).
+  same source calls a conjecture of Gómez and Gutiérrez (their arXiv version does not state it; for their journal version see RATIO.md). Announced before, too.
 - **C.** iota(G) <= 2 rho(G) - 1 for every connected outerplanar graph G other than C5, with equality for every value of rho.
+- **R** (added 2026-12-26, RATIO.md; not reviewed). The smallest MOPs other than the sun with gamma > (3/2) rho have 17 vertices, and there are exactly 15 of them, all with gamma = 5 and rho = 3 (computation, two programs). For every k >= 2 a
+  MOP on 7k - 4 vertices has gamma >= 2k - 1 and rho <= k (half a page, by hand).
+
+**What R means for the published conjecture depends on its wording.** Ryan's browser agent reports that the journal version of Gómez and Gutiérrez conjectures gamma <= (3/2) rho for every MOP but the sun, tested through 14
+vertices. If it says that, it is false from 17 vertices on. Its exact words are still to be copied; arXiv:2606.18172, p. 15, describes the conjecture as Theorem B.
+
+**Earlier announcement.** Theorem A for MOPs and Theorem B are stated in the abstract of a Zenodo preprint by Zixuan He of 30 Nov 2026 (doi:10.5281/zenodo.24665873), which Zenodo removed on 18 Dec 2026; its proof could not be read
+(STATEMENT.md). So neither is claimed as first here. What was not found elsewhere: Theorem A for K4-free chordal graphs and 2-trees, Theorem C, and R.
 
 Smaller observations: gamma = 2 rho does occur among connected outerplanar graphs with rho >= 2 (an example on 10 vertices is recorded), so B does not extend to
 them. No connected outerplanar graph with at most 9 vertices has gamma = 2 rho >= 4 (two programs), so 10 is the least order; `census.py` finds 10 such graphs on 10 vertices. The graphs G'_k of arXiv:2402.05088v2, p. 10 (k four-cycles in a row, joined by
@@ -20,10 +28,13 @@ single edges), are stated there to have gamma = 2 rho = 2k, but gamma(G'_2) = 3:
 bound gamma <= c rho + d with c < 2 holds for MOPs. gamma is not bounded in terms of iota alone: a fan with one more vertex on each path edge has
 iota = 1 and arbitrarily large gamma.
 
-No claim of novelty is made. For `candidate` the following is missing: Google Scholar, House of Graphs and Zenodo's own search (not reachable from here), and the journal version of
-Gómez and Gutiérrez.
+No claim of novelty is made. Google Scholar, MathSciNet, zbMATH, Zenodo's own search and House of Graphs were searched in part by Ryan's browser agent on 2026-12-25 (STATEMENT.md). Still missing for `candidate`: the trackers of
+machine-found results, and the exact text of the journal version of Gómez and Gutiérrez.
 
 ## How it was checked
+
+**R:** `uv run python problems/isolation_packing_two_trees/verify_ratio.py` (2 s, in CI) and `ratio_census.cpp` (off CI, 14 s to 18 vertices; to 15 in the tests). RATIO.md, section 2, says what each does. Controls: `controls/verify_ratio/`.
+The rest of this section is on A, B and C.
 
 **In CI:** `uv run python problems/isolation_packing_two_trees/verify.py` (about 3 s of processor time, standard library, integers only). It checks
 
@@ -59,6 +70,9 @@ inherited), and the lower and upper bounds for the families beyond k = 4.
 - The 345-vertex MOP: gamma = 101, iota = 35, rho = 65 also by integer programming (HiGHS through scipy 1.18.1, floating point, solved to optimality).
 
 ## Review
+
+**Not covered by any review: R** (RATIO.md, verify_ratio.py, ratio_census.cpp, ratio.json and the literature record of 2026-12-26, all by account A on Claude Opus). `reviewed_commit` is therefore out of status.toml for now
+(METHOD.md, section 6). PROOF.md, verify.py, check_lemmas.py and result.json have not changed since the review below, which still stands for A, B and C: a reviewer has only R to read, and then names the new commit.
 
 ### Review by account D, 2026-12-25 (PROOF.md, every section)
 

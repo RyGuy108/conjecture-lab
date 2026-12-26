@@ -17,7 +17,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 | extremal graphs | 1 | 3 | 5 | 1 | 5 | 7 | 6 | 7 | 7 | 10 |
 
 The values for n = 5..9 are not ours: they are in a table of Jambulapati and Faudree (2014). The general statement was not found in the places listed in
-STATEMENT.md. Those do not include OEIS, Zenodo, House of Graphs, Google Scholar, MathSciNet and zbMATH, nor a walk through the arXiv listing of the last twelve months, so
+STATEMENT.md. Google Scholar, MathSciNet, zbMATH, Zenodo and House of Graphs were searched in part by Ryan's browser agent on 2026-12-25, with nothing found; OEIS, the trackers and a walk through the arXiv listing of the last twelve months are missing, so
 the novelty record (novelty.toml) is incomplete and every claim is at level `none`.
 
 The extremal graphs for even n are listed for n = 6, 8, 10, 12, 14 only (`result.json`); nothing general is claimed about them.

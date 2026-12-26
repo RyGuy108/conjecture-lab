@@ -1,6 +1,7 @@
 # What this problem establishes; format in README.md. The three theorems rest on PROOF.md, which account D reviewed on
 # another model on 2026-12-25 and no person has read (RESULT.md, Review); verify.py checks the finite conditions in it (the certificate_* claims) and the examples.
 # Not claimed: that the lists are shortest, that 345 is the least order for large_mop, or anything about novelty.
+# The three claims named ratio_* are of 2026-12-26 and rest on RATIO.md, which nobody has reviewed.
 
 [[claim]]
 id = "theorem_a"
@@ -12,7 +13,7 @@ check = "unchecked"
 rests_on = "PROOF.md, Lemmas 0-6 and section 4 (written; reviewed by account D on another model on 2026-12-25, not by a person), with condition (A), which verify.py checks in CI (claim certificate_a)"
 novelty = "none"
 previous_best = ""
-previous_best_source = "asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota <= gamma <= 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)"
+previous_best_source = "asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota <= gamma <= 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24). For maximal outerplanar graphs iota <= rho is announced in the abstract of Z. He, doi:10.5281/zenodo.24665873 (30 Nov 2026, removed from Zenodo 18 Dec 2026, proof not read; abstract read in DataCite 2026-12-26)"
 
 [[claim]]
 id = "theorem_b"
@@ -24,7 +25,7 @@ check = "unchecked"
 rests_on = "PROOF.md, Lemmas 0-5 and sections 5 and 7 (written; reviewed by account D on another model on 2026-12-25, not by a person), with condition (B), which verify.py checks in CI (claim certificate_b)"
 novelty = "none"
 previous_best = ""
-previous_best_source = "gamma <= 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their journal version not read, their arXiv v2 does not state it)"
+previous_best_source = "gamma <= 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their arXiv v2 does not state it). The whole inequality with the sun as the only exception is announced in the abstract of Z. He, doi:10.5281/zenodo.24665873 (30 Nov 2026, removed from Zenodo 18 Dec 2026, proof not read; abstract read in DataCite 2026-12-26)"
 
 [[claim]]
 id = "theorem_c"
@@ -125,3 +126,45 @@ rests_on = "the gluing formulas of PROOF.md, Lemmas 0-2 (written; reviewed by ac
 novelty = "none"
 previous_best = ""
 previous_best_source = "none searched for"
+
+[[claim]]
+id = "ratio_least_order"
+quantity = "least order of a maximal outerplanar graph other than the sun with 2 gamma > 3 rho"
+kind = "exact"
+value = "17"
+method = "exhaustive"
+check = "ci"
+verify = "verify_ratio.py"
+record = "ratio.json"
+bind = { value = "/least_order" }
+rests_on = "the recursion in verify_ratio.py (gluing two triangulated polygons along a triangle), compared there with the definitions for all 196 cases with at most 8 corners; ratio_census.cpp, which works from the definitions, gives the same counts to order 18 (off CI). Not reviewed"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Gomez and Gutierrez, Discrete Math. 348 (2025) 114393, are reported to have tested gamma <= (3/2) rho through 14 vertices (Ryan's browser agent, 2026-12-25; exact text not copied yet)"
+
+[[claim]]
+id = "ratio_how_many"
+quantity = "number of maximal outerplanar graphs of order 17 with 2 gamma > 3 rho"
+kind = "exact"
+value = "15"
+method = "exhaustive"
+check = "ci"
+verify = "verify_ratio.py"
+record = "ratio.json"
+bind = { value = "/how_many" }
+rests_on = "as for ratio_least_order. Not reviewed"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-26)"
+
+[[claim]]
+id = "ratio_family"
+kind = "existence"
+statement = "for every k >= 2 there is a maximal outerplanar graph on 7k - 4 vertices with gamma >= 2k - 1 and rho <= k"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "RATIO.md, section 1 (written, not reviewed); verify_ratio.py checks its steps and the values for k = 2, 3, 4"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-26); PROOF.md, section 7, has the same bounds with 7k - 3 vertices"

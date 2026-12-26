@@ -139,26 +139,26 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | halving_lines_lower | partial | free | | |
 | hankel_square_cube_det | partial | free | | |
 | hex_strip_locating | partial | free | | |
-| house_saturation | partial | A | fm/a-literature-batch1 | 2026-12-26 |
+| house_saturation | partial | free | | |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
 | hypergraph_ramsey_lower | partial | free | | |
 | icosahedral_spherical_designs_odd | partial | free | | |
 | icosahedron_spin_jump | partial | free | | |
-| inertia_bound_order11 | partial | A | fm/a-literature-batch1 | 2026-12-26 |
-| isolation_packing_two_trees | partial | A | fm/a-literature-batch1 | 2026-12-26 |
+| inertia_bound_order11 | partial | free | | |
+| isolation_packing_two_trees | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kneser_damage_number | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
-| magnetic_vortex_degeneracy | partial | A | fm/a-literature-batch1 | 2026-12-26 |
+| magnetic_vortex_degeneracy | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
-| one_plus_n_vortex_equilibria | partial | A | fm/a-literature-batch1 | 2026-12-26 |
+| one_plus_n_vortex_equilibria | partial | free | | |
 | ordered_ramsey_alt_paths | partial | free | | |
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
@@ -173,7 +173,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | rado_three_colour_b11 | partial | free | | |
 | ramsey_c4c4k4k4 | partial | free | | |
 | regular_induced_six_lower | partial | free | | |
-| representation_number_chessboards | partial | A | fm/a-literature-batch1 | 2026-12-26 |
+| representation_number_chessboards | partial | free | | |
 | representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | partial | free | | |
@@ -208,6 +208,11 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, A: literature records of house_saturation, one_plus_n_vortex_equilibria, inertia_bound_order11, magnetic_vortex_degeneracy, isolation_packing_two_trees and representation_number_chessboards now hold the searches that
+  Ryan's browser agent made on 2026-12-25 (Google Scholar, MathSciNet, zbMATH, Zenodo, House of Graphs), with what stayed unread. Every claim stays at novelty `none`. **Prior announcement found:** Theorem B and Theorem A for MOPs of
+  isolation_packing_two_trees are in the abstract of a Zenodo preprint of 30 Nov 2026 by Z. He, since removed. inertia_bound_order11: Small's thesis (2015) confirms the count 573, and Elzinga's thesis (2007) has order at most 10.
+  **New in isolation_packing_two_trees, not reviewed (RATIO.md):** the least order of a MOP other than the sun with gamma > (3/2) rho is 17, with 15 graphs. **For account D (Fable):** read RATIO.md, verify_ratio.py and ratio_census.cpp only;
+  PROOF.md has not changed since your review. Open: the exact words of Conjecture 3 in the journal version of Gómez and Gutiérrez; Guo 1996 and Almeida, Bethuel and Guo 1997 for magnetic_vortex_degeneracy.
 - 2026-12-26, A: new folder kneser_damage_number, on Ryan's word. Written proof that dmg(KG(n,k)) = 2 C(n-2,k-1) for all k >= 2, n >= 2k+2, the question of
   arXiv:2608.15226, Section 5, and a better lower bound for n = 2k+1. Upper bound: a strategy with nested differences. Lower bound: closed families and an explicit positive semidefinite matrix;
   certificate.py checks the signs for all n and k. Read by one other agent of the same model only. Next: a review by a different model (start with Lemma 2 and section 5), and n = 2k+1 for k >= 4.

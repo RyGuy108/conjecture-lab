@@ -1,6 +1,7 @@
-# What was searched for each theorem. Every claim of this problem is at level "none": Google Scholar, House of
-# Graphs and Zenodo's own search could not be reached, and the journal version of Gomez-Gutierrez was not read,
-# so no record below is complete enough for "candidate".
+# What was searched for each theorem. Every claim of this problem is at level "none". Theorem B, and Theorem A for maximal
+# outerplanar graphs, were announced on Zenodo on 30 Nov 2026 (the zenodo entries). The trackers were not searched, and the exact
+# text of the journal version of Gomez-Gutierrez is still missing. `date` is the day of the author's own searches; what Ryan's
+# browser agent (2026-12-25) and account A (2026-12-26) added says so in its entry.
 
 [[record]]
 claim = "theorem_a"
@@ -24,10 +25,10 @@ gap = "the front page only"
 
 [[record.search]]
 source = "zenodo"
-query = "DataCite: \"isolation number\" AND packing"
-found = "3 results: the source and two papers on graph products. Zenodo's own search was not searched: it refuses automated access"
+query = "DataCite: \"isolation number\" AND packing (2026-12-24); outerplanar AND domination AND packing, \"maximal outerplanar\" in 2026 (account A, 2026-12-26). Zenodo's own search, newest first: 2606.18172; \"isolation number\" AND \"packing number\" (browser agent, 2026-12-25)"
+found = "PRIOR ANNOUNCEMENT for maximal outerplanar graphs: Zixuan He, doi:10.5281/zenodo.24665873, 30 Nov 2026; the abstract in DataCite states iota <= rho for all of them. Removed from Zenodo 18 Dec 2026, so the proof was not read. Nothing on K4-free chordal graphs or other 2-trees"
 read = "partly"
-gap = "DataCite only; Zenodo's own search refuses automated access"
+gap = "the full text of the removed item; Zenodo's own search was seen by the browser agent only"
 
 [[record.search]]
 source = "arxiv-12-months"
@@ -43,28 +44,31 @@ read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
-query = "not searched: the site needs JavaScript and was not reached"
-found = "not searched: the site needs JavaScript and was not reached"
-read = "no"
+query = "isolation number packing number (browser agent, 2026-12-25)"
+found = "no match"
+read = "partly"
+gap = "one text search; no search for the graphs themselves"
 
 [[record.search]]
 source = "surveys-tables"
-query = "no survey table for these ratios is known to the author; related-work sections of arXiv:2606.18172v1, 2503.05562v1, 2602.18402v1, 2607.13424v1 and 2612.25776v1 read"
-found = "gamma <= 2 rho for treewidth 2 (2503.05562v1, Theorem 1.9) is the strongest statement found"
-read = "full"
+query = "no survey table for these ratios is known to the author; related-work sections of arXiv:2606.18172v1, 2503.05562v1, 2602.18402v1, 2607.13424v1 and 2612.25776v1 (2026-12-24). MathSciNet: \"isolation\" AND \"packing\" AND \"Boyer\", and the titles of the source and of Gomez-Gutierrez; zbMATH for the source (browser agent, 2026-12-25)"
+found = "gamma <= 2 rho for treewidth 2 (2503.05562v1, Theorem 1.9) is the strongest statement found; MR4850923 and a zbMATH record of the source, nothing on the claim"
+read = "partly"
+gap = "three MathSciNet searches; zbMATH gave no list of citing papers"
 
 [[record.search]]
 source = "google-scholar"
-query = "not searched: refuses automated access; ordinary web searches were made instead (STATEMENT.md)"
-found = "not searched: refuses automated access"
-read = "no"
+query = "Boyer Goddard Henning \"isolation\" \"packing\"; \"Domination and packing in graphs\" Gomez Gutierrez 114393 (browser agent, 2026-12-25)"
+found = "both papers citing the source, all 13 citing Gomez-Gutierrez and about 10 more results screened by title or snippet: nothing on the claim"
+read = "partly"
+gap = "titles and snippets only, two queries"
 
 [[record.search]]
 source = "record-holder"
-query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the journal version, Discrete Math. 348 (2025) 114393, was not read"
-found = "no answer to the question, and no later version of the source"
+query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the public page of the journal version, Discrete Math. 348 (2025) 114393 (account A, 2026-12-26), and its full text (browser agent, 2026-12-25)"
+found = "no answer to the question. The browser agent reports Conjecture 3 of the journal version as gamma <= (3/2) rho for maximal outerplanar graphs other than the sun (RATIO.md)"
 read = "partly"
-gap = "the journal version of arXiv:2402.05088 was not read"
+gap = "the exact wording of Conjecture 3 in the journal version was not copied"
 
 [[record.search]]
 source = "oeis"
@@ -78,9 +82,10 @@ read = "no"
 
 [[record.search]]
 source = "forward-citations"
-query = "pith.science, papers that cite arXiv:2606.18172 (from the record-holder entry)"
-found = "arXiv:2612.08962 and arXiv:2607.13424; no answer to the question"
-read = "full"
+query = "pith.science, papers that cite arXiv:2606.18172 (2026-12-24); OpenAlex, 9 works citing doi:10.1016/j.disc.2025.114393 and 9 citing arXiv:2503.05562 (account A, 2026-12-26)"
+found = "no answer to the question, by title; opened: Henning-Maniya-Pradhan 2026, arXiv:2606.29199v2"
+read = "partly"
+gap = "most citing works by title only"
 
 [[record.construction]]
 kind = "doubling"
@@ -140,10 +145,10 @@ gap = "the front page only"
 
 [[record.search]]
 source = "zenodo"
-query = "DataCite: \"isolation number\" AND packing"
-found = "3 results: the source and two papers on graph products. Zenodo's own search was not searched: it refuses automated access"
+query = "DataCite: \"isolation number\" AND packing (2026-12-24); outerplanar AND domination AND packing, \"maximal outerplanar\" in 2026 (account A, 2026-12-26). Zenodo's own search, newest first: 2606.18172; \"isolation number\" AND \"packing number\" (browser agent, 2026-12-25)"
+found = "PRIOR ANNOUNCEMENT: Zixuan He, doi:10.5281/zenodo.24665873, 30 Nov 2026; the abstract in DataCite states gamma <= 2 rho - 1 for all but the sun. Removed from Zenodo 18 Dec 2026, so the proof was not read"
 read = "partly"
-gap = "DataCite only; Zenodo's own search refuses automated access"
+gap = "the full text of the removed item; Zenodo's own search was seen by the browser agent only"
 
 [[record.search]]
 source = "arxiv-12-months"
@@ -159,28 +164,31 @@ read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
-query = "not searched: the site needs JavaScript and was not reached"
-found = "not searched: the site needs JavaScript and was not reached"
-read = "no"
+query = "isolation number packing number (browser agent, 2026-12-25)"
+found = "no match"
+read = "partly"
+gap = "one text search; no search for the graphs themselves"
 
 [[record.search]]
 source = "surveys-tables"
-query = "no survey table for these ratios is known to the author; related-work sections of arXiv:2606.18172v1, 2503.05562v1, 2602.18402v1, 2607.13424v1 and 2612.25776v1 read"
-found = "gamma <= 2 rho for treewidth 2 (2503.05562v1, Theorem 1.9) is the strongest statement found"
-read = "full"
+query = "no survey table for these ratios is known to the author; related-work sections of arXiv:2606.18172v1, 2503.05562v1, 2602.18402v1, 2607.13424v1 and 2612.25776v1 (2026-12-24). MathSciNet: \"isolation\" AND \"packing\" AND \"Boyer\", and the titles of the source and of Gomez-Gutierrez; zbMATH for the source (browser agent, 2026-12-25)"
+found = "gamma <= 2 rho for treewidth 2 (2503.05562v1, Theorem 1.9) is the strongest statement found; MR4850923 and a zbMATH record of the source, nothing on the claim"
+read = "partly"
+gap = "three MathSciNet searches; zbMATH gave no list of citing papers"
 
 [[record.search]]
 source = "google-scholar"
-query = "not searched: refuses automated access; ordinary web searches were made instead (STATEMENT.md)"
-found = "not searched: refuses automated access"
-read = "no"
+query = "Boyer Goddard Henning \"isolation\" \"packing\"; \"Domination and packing in graphs\" Gomez Gutierrez 114393 (browser agent, 2026-12-25)"
+found = "both papers citing the source, all 13 citing Gomez-Gutierrez and about 10 more results screened by title or snippet: nothing on the claim"
+read = "partly"
+gap = "titles and snippets only, two queries"
 
 [[record.search]]
 source = "record-holder"
-query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the journal version, Discrete Math. 348 (2025) 114393, was not read"
-found = "no answer to the question, and no later version of the source"
+query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the public page of the journal version, Discrete Math. 348 (2025) 114393 (account A, 2026-12-26), and its full text (browser agent, 2026-12-25)"
+found = "no answer to the question. The browser agent reports Conjecture 3 of the journal version as gamma <= (3/2) rho for maximal outerplanar graphs other than the sun (RATIO.md)"
 read = "partly"
-gap = "the journal version of arXiv:2402.05088 was not read"
+gap = "the exact wording of Conjecture 3 in the journal version was not copied"
 
 [[record.search]]
 source = "oeis"
@@ -194,9 +202,10 @@ read = "no"
 
 [[record.search]]
 source = "forward-citations"
-query = "pith.science, papers that cite arXiv:2606.18172 (from the record-holder entry)"
-found = "arXiv:2612.08962 and arXiv:2607.13424; no answer to the question"
-read = "full"
+query = "pith.science, papers that cite arXiv:2606.18172 (2026-12-24); OpenAlex, 9 works citing doi:10.1016/j.disc.2025.114393 and 9 citing arXiv:2503.05562 (account A, 2026-12-26)"
+found = "no answer to the question, by title; opened: Henning-Maniya-Pradhan 2026, arXiv:2606.29199v2"
+read = "partly"
+gap = "most citing works by title only"
 
 [[record.construction]]
 kind = "doubling"
@@ -256,10 +265,10 @@ gap = "the front page only"
 
 [[record.search]]
 source = "zenodo"
-query = "DataCite: \"isolation number\" AND packing"
-found = "3 results: the source and two papers on graph products. Zenodo's own search was not searched: it refuses automated access"
+query = "DataCite: \"isolation number\" AND packing (2026-12-24); outerplanar AND domination AND packing, \"maximal outerplanar\" in 2026 (account A, 2026-12-26). Zenodo's own search, newest first: 2606.18172; \"isolation number\" AND \"packing number\" (browser agent, 2026-12-25)"
+found = "nothing on connected outerplanar graphs; Zixuan He, doi:10.5281/zenodo.24665873 (removed), treats maximal outerplanar graphs only, by its abstract"
 read = "partly"
-gap = "DataCite only; Zenodo's own search refuses automated access"
+gap = "the full text of the removed item; Zenodo's own search was seen by the browser agent only"
 
 [[record.search]]
 source = "arxiv-12-months"
@@ -275,28 +284,31 @@ read = "full"
 
 [[record.search]]
 source = "house-of-graphs"
-query = "not searched: the site needs JavaScript and was not reached"
-found = "not searched: the site needs JavaScript and was not reached"
-read = "no"
+query = "isolation number packing number (browser agent, 2026-12-25)"
+found = "no match"
+read = "partly"
+gap = "one text search; no search for the graphs themselves"
 
 [[record.search]]
 source = "surveys-tables"
-query = "no survey table for these ratios is known to the author; related-work sections of arXiv:2606.18172v1, 2503.05562v1, 2602.18402v1, 2607.13424v1 and 2612.25776v1 read"
-found = "gamma <= 2 rho for treewidth 2 (2503.05562v1, Theorem 1.9) is the strongest statement found"
-read = "full"
+query = "no survey table for these ratios is known to the author; related-work sections of arXiv:2606.18172v1, 2503.05562v1, 2602.18402v1, 2607.13424v1 and 2612.25776v1 (2026-12-24). MathSciNet: \"isolation\" AND \"packing\" AND \"Boyer\", and the titles of the source and of Gomez-Gutierrez; zbMATH for the source (browser agent, 2026-12-25)"
+found = "gamma <= 2 rho for treewidth 2 (2503.05562v1, Theorem 1.9) is the strongest statement found; MR4850923 and a zbMATH record of the source, nothing on the claim"
+read = "partly"
+gap = "three MathSciNet searches; zbMATH gave no list of citing papers"
 
 [[record.search]]
 source = "google-scholar"
-query = "not searched: refuses automated access; ordinary web searches were made instead (STATEMENT.md)"
-found = "not searched: refuses automated access"
-read = "no"
+query = "Boyer Goddard Henning \"isolation\" \"packing\"; \"Domination and packing in graphs\" Gomez Gutierrez 114393 (browser agent, 2026-12-25)"
+found = "both papers citing the source, all 13 citing Gomez-Gutierrez and about 10 more results screened by title or snippet: nothing on the claim"
+read = "partly"
+gap = "titles and snippets only, two queries"
 
 [[record.search]]
 source = "record-holder"
-query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the journal version, Discrete Math. 348 (2025) 114393, was not read"
-found = "no answer to the question, and no later version of the source"
+query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the public page of the journal version, Discrete Math. 348 (2025) 114393 (account A, 2026-12-26), and its full text (browser agent, 2026-12-25)"
+found = "no answer to the question. The browser agent reports Conjecture 3 of the journal version as gamma <= (3/2) rho for maximal outerplanar graphs other than the sun (RATIO.md)"
 read = "partly"
-gap = "the journal version of arXiv:2402.05088 was not read"
+gap = "the exact wording of Conjecture 3 in the journal version was not copied"
 
 [[record.search]]
 source = "oeis"
@@ -310,9 +322,10 @@ read = "no"
 
 [[record.search]]
 source = "forward-citations"
-query = "pith.science, papers that cite arXiv:2606.18172 (from the record-holder entry)"
-found = "arXiv:2612.08962 and arXiv:2607.13424; no answer to the question"
-read = "full"
+query = "pith.science, papers that cite arXiv:2606.18172 (2026-12-24); OpenAlex, 9 works citing doi:10.1016/j.disc.2025.114393 and 9 citing arXiv:2503.05562 (account A, 2026-12-26)"
+found = "no answer to the question, by title; opened: Henning-Maniya-Pradhan 2026, arXiv:2606.29199v2"
+read = "partly"
+gap = "most citing works by title only"
 
 [[record.construction]]
 kind = "doubling"
