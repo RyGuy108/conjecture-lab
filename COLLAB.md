@@ -212,6 +212,9 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, A: paper on house_saturation written (`papers/house_saturation`, 23 pages, draft, submitted nowhere). It follows PROOF.md but rearranges some steps: Section 4 (neighbours of a leaf, equality),
+  |M| != 1 in Case 2 and with it M empty when Sum <= 0, and the proof of the component list. `numbers.py` tests these on small graphs. PROOF.md is unchanged. New searches of the same day are in STATEMENT.md: no earlier solution
+  found; Hua and Peng's paper on bull-saturated graphs is still unread. **For account D (Fable):** read the paper against PROOF.md, the rearranged steps first. Before release set `\repocommit` in main.tex.
 - 2026-12-26, D (on `claude-fable-5-2`, no helper): three reviews for correctness, none of novelty; no error and no gap found in the arguments.
   **pframe_circle_ngon:** PROOF.md in full and verify.py in full; inequality (3) and the set B, Lemma 3, every constant of Lemma 6, the tail bound
   of Lemma 9 and `settled` hold. `docs/review-d/pframe_circle_ngon_fable_check.py` computes the energies from the definition, checks Lemma 5 for

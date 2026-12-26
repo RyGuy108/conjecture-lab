@@ -1,0 +1,181 @@
+\section{Case 2: a vertex of degree 2 in a triangle}\label{sec:triangle}
+
+In this section $G$ is a house-saturated graph on $n\ge5$ vertices with minimum degree $2$, and $u$ is a vertex of degree $2$ in a triangle $uab$. So $V_1=\{a,b\}$ and $\sigma(a)=\sigma(b)=0$. Let $A$, $B$ and $M$ be the sets of vertices of $V_2$ that
+are adjacent to $a$ only, to $b$ only, and to both. We say that the vertices of $A$ lie \emph{on the side of $a$}, and those of $B$ on the side of $b$. There are no leaves, so $\up(x)+\lev(x)\ge2$ for $x\in V_3$. We call $x\in V_3$ \emph{big} if $\up(x)\ge2$, and \emph{small} if $\up(x)=1$; a small vertex has $\lev(x)\ge1$. A child is adjacent to
+neither $u$, $a$ nor $b$.
+
+\begin{lemma}\label{lem:sides}
+There is no edge between $B\cup M$ and $A\cup M$. So a vertex of $M$ has no neighbour in $V_2$, every edge of $G[V_2]$ has both ends in $A$ or both in $B$, and $W\subseteq A\cup B$.
+\end{lemma}
+
+\begin{proof}
+If $y\in B\cup M$ and $w\in A\cup M$ were adjacent, then the $4$-cycle $a\,w\,y\,b$ and $u$, which is adjacent to $a$ and $b$, would give a house.
+\end{proof}
+
+\begin{lemma}\label{lem:M}
+We have $|M|\ne1$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $M=\{m_0\}$. We first show that $m_0$ is the only upper neighbour of each of its children $t$. Let $q\ne m_0$ be another one, say $q\adj s$ with $\{s,s'\}=\{a,b\}$. The $4$-cycle $s\,m_0\,t\,q$ and $s'$, which is adjacent to $s$ and $m_0$, give a house.
+
+Now we test $um_0$. The common neighbours are $a$ and $b$. If~\ref{Q} holds with a path that avoids $a$, this path is $u\,b\,q\,m_0$, and $q\ne a,b$ is a neighbour of $m_0$, hence a child by Lemma~\ref{lem:sides}. But $b$ is adjacent to no child. By symmetry~\ref{Q} fails. If~\ref{P} holds, there is a path $u\,s\,q\,t\,m_0$ with
+$s\in\{a,b\}$. If $t\in\{a,b\}$, then $q\ne u,m_0$ is a common neighbour of $a$ and $b$, against $|M|=1$. So $t$ is a child of $m_0$. As $q$ is adjacent to $s$ and $t$, it is an upper neighbour of $t$ other than $m_0$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:bigchild}
+Every $w\in W$ has a big child.
+\end{lemma}
+
+\begin{proof}
+Let $w\in A$. We test $wb$. The neighbours of $w$ are $a$ and its children, so $a$ is the only common neighbour. If~\ref{Q} holds, there is a path $w\,c\,q\,b$ that avoids $a$. Then $c$ is a child of $w$, and $q$ is adjacent to $b$ and $c$, so $q\in V_2$, $q\ne w$, and $c$ is big.
+
+If~\ref{P} holds, there is a path $w\,x\,y\,z\,b$ with a chord. Suppose $x=a$. Then $y\in N(a)$ and $z\in N(b)$ are adjacent, and neither is $u$, since $N(u)=\{a,b\}$. So $y\in A\cup M$ and $z\in B\cup M$, against Lemma~\ref{lem:sides}. Hence $x$ is a child of $w$. If $y\in V_2$, then $x$ is big. Otherwise $y\in V_3$, and
+$z\in V_2$ since $z$ is adjacent to $y$ and $b$. The possible chords are $wy$, $wz$, $xz$, $xb$ and $yb$. The pairs $xb$ and $yb$ are not adjacent since $x,y\in V_3$, and $wz$ is not an edge since $w\in W$. If $x\adj z$, then $x$ is big, and if $w\adj y$, then $y$ is a big child of $w$.
+\end{proof}
+
+\begin{lemma}\label{lem:sameside}
+If $M=\varnothing$, then every $w\in W$ has a child with another upper neighbour on the side of $w$.
+\end{lemma}
+
+\begin{proof}
+Let $w\in A$. We test $uw$. The only common neighbour is $a$. A path as in~\ref{Q} would be $u\,b\,q\,w$ with $q\ne a$, so $q$ would be a child adjacent to $b$, which is impossible. So~\ref{P} gives a path $u\,x\,y\,z\,w$ with a chord and $x\in\{a,b\}$. If $z=a$, then $x=b$ and $y\ne u$ is adjacent to $a$ and $b$, against
+$M=\varnothing$. So $z$ is a child of $w$. Since $y$ is adjacent to $x$ and $z$, it is an upper neighbour of $z$, and $y\ne w$. If $x=a$, then $y\in A$ and we are done. If $x=b$, then $y\in B$, and none of the chords $uy$, $uz$, $bz$, $bw$, $yw$ is present, a contradiction.
+\end{proof}
+
+\subsection{The count in Case 2}
+For $c\in V_3$ let $\upw(c)$ and $\upo(c)$ be the numbers of its upper neighbours in $W$ and outside $W$. For a big $c$ put $\varepsilon(c)=2\upo(c)+\upw(c)+\lev(c)-3$, so that
+\[
+2\sigma(c)=2\upo(c)+2\upw(c)+\lev(c)-3=\upw(c)+\varepsilon(c).
+\]
+Since $\upo(c)+\upw(c)\ge2$, we have $\varepsilon(c)\ge0$ except when $\upo(c)=0$, $\upw(c)=2$ and $\lev(c)=0$. In this case $\varepsilon(c)=-1$, the vertex $c$ has degree $2$, and both its neighbours are in $W$. We call such a vertex a \emph{link}. Let $m$ be the number of links.
+
+For $w\in W$ let $\beta(w)\ge1$ be the number of its big children (Lemma~\ref{lem:bigchild}). The sum of $\upw(c)$ over all big $c$ is the sum of $\beta(w)$ over $W$. Hence
+\begin{equation}\label{eq:case2a}
+2\sigma(G)=R+E+\sum_{w\in W}(\beta(w)-1)-m ,
+\end{equation}
+where $E\ge0$ is the sum of $\varepsilon(c)$ over all big vertices $c$ that are not links, and
+\[
+R=|M|+\sum_{x\in V_2\setminus(W\cup M)}(\lev(x)-1)+\sum_{x\in V_3\text{ small}}(\lev(x)-1)\ \ge\ |M| .
+\]
+
+Any two links $c,c'$ have a common neighbour. Otherwise there is a path $c\,s\,t\,c'$ by Lemma~\ref{lem:distance}, and $s,t\in W$ would be adjacent. Let $W_P$ be the set of vertices of $W$ that have a child that is a link. We regard the links as the edges of a multigraph on the vertex set $W_P$. Its edges meet pairwise, so
+without multiplicities it is a star or a triangle, or it is empty. Hence $|W_P|\le m+1$, with equality only for a star with $m\ge1$ edges and no repeated edge. The sum of $\beta(w)-1$ over $W$ is $2m-|W_P|+I$, where $I\ge0$ is the number of pairs $(w,c)$ with $w\in W_P$ and $c$ a big child of $w$ that is not a link, plus the sum of $\beta(w)-1$ over $W\setminus W_P$. So
+\eqref{eq:case2a} becomes
+\begin{equation}\label{eq:case2}
+2\sigma(G)=R+E+I+(m-|W_P|)\ \ge\ R+E+I-1 .
+\end{equation}
+
+\begin{lemma}\label{lem:Mempty}
+If $\sigma(G)\le0$, then $M=\varnothing$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:case2} we have $|M|\le R\le1$. Now use Lemma~\ref{lem:M}.
+\end{proof}
+
+\begin{lemma}\label{lem:twolinks}
+Let $c_1,c_2$ be links with $N(c_1)=\{w_1,y\}$ and $N(c_2)=\{w_2,y\}$, where $w_1\ne w_2$. Then each of $w_1,w_2$ has a big child that is not a link.
+\end{lemma}
+
+\begin{proof}
+By symmetry it suffices to consider $w_1$. Suppose that all its big children are links. The vertices $w_1$ and $c_2$ are not adjacent and have no common neighbour, since $w_1\in W$ has no neighbour in $V_2$. We use~\ref{D2}. Consider a path $w_1\,p\,q\,c_2$. Then $q\in\{w_2,y\}$, and $qc_2$ lies in no triangle since $w_2\nadj y$. If $p\in V_1$, then $p$ is adjacent to
+$w_1$ and $q$, both in $W$. The neighbours of a vertex of $W$ are its upper neighbour and its children, and no child is adjacent to $p$. So $w_1p$ and $pq$ lie in no triangle. If $p\in V_3$, then $p$ is a common child of $w_1$ and $q$, so it is big and hence a link. It has degree $2$, and its neighbours $w_1,q$ are not adjacent. So again
+$w_1p$ and $pq$ lie in no triangle.
+\end{proof}
+
+\begin{lemma}\label{lem:linkchild}
+Let $M=\varnothing$, and let $c$ be a link with $N(c)=\{w,y\}$. Then $w$ or $y$ has a big child other than $c$.
+\end{lemma}
+
+\begin{proof}
+Suppose not. By Lemma~\ref{lem:sameside} for $w$, the vertices $w$ and $y$ are on the same side, say in $A$. We test $ac$; the common neighbours are $w$ and $y$. A path as in~\ref{Q} that avoids $w$ is $a\,p\,y\,c$, where $p\ne a$ is a neighbour of $y$, hence a child, and cannot be adjacent to $a$. The same holds with $w$ and $y$
+exchanged. If~\ref{P} holds, there is a path $a\,x\,d\,z\,c$ with $z\in\{w,y\}$. Then $d\ne a,c$ is a child of $z$. As $x$ is adjacent to $a$ and $d$, we have $x\in V_2$, and $x\ne z$. So $d\ne c$ is a big child of $z$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:case2}
+In Case~2 we have $\sigma(G)\ge0$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\sigma(G)<0$. By~\eqref{eq:case2} we have $R=E=I=0$ and $|W_P|=m+1$, so the links form a star without repeated edges. If $m\ge2$, then Lemma~\ref{lem:twolinks} gives $I>0$. So $m=1$. Let $c$ be the only link. Since $I=0$, its neighbours have no other big child. But $M=\varnothing$ by Lemma~\ref{lem:Mempty}, and this contradicts Lemma~\ref{lem:linkchild}.
+\end{proof}
+
+\subsection{Equality in Case 2}\label{sec:triangle-equality}
+
+\begin{proposition}\label{prop:case2eq}
+If $\sigma(G)=0$ in Case~2, then $G$ is of type $T$ or of type $B(i)$ with $i\ge1$.
+\end{proposition}
+
+The proof takes the rest of this section. Let $\sigma(G)=0$. Then $M=\varnothing$ by Lemma~\ref{lem:Mempty}, and by~\eqref{eq:case2} either $|W_P|=m+1$ and $R+E+I=1$, or $|W_P|=m$ and $R=E=I=0$.
+
+\subsubsection*{The case $|W_P|=m+1$ is impossible.} The links form a star without repeated edges. If $m\ge2$, then each of the $m$ outer vertices of the star has a big child that is not a link, by Lemma~\ref{lem:twolinks}, so $I\ge2$. Hence $m=1$. Let $c$ be the link, with $N(c)=\{w,y\}$. By Lemma~\ref{lem:linkchild} we may assume that $w$ has a big child $d\ne c$, which is not a
+link. So $I=1$ and $R=E=0$, the vertex $d$ is the only big child of $w$ other than $c$, and $c$ is the only big child of $y$. By Lemma~\ref{lem:sameside} for $y$, both $w$ and $y$ are on the same side, say in $A$.
+
+We test $ac$. As in the proof of Lemma~\ref{lem:linkchild}, \ref{Q} fails and~\ref{P} gives a path $a\,x\,d'\,z\,c$, where $d'\ne c$ is a big child of $z\in\{w,y\}$ and $x\in A$ is another upper neighbour of $d'$. So $z=w$, $d'=d$, and $x\ne w$. Also $x\ne y$, since $d$ is not a child of $y$. So $x\nadj c$, and $x$ and $c$ have no common neighbour, because $w,y\in W$. We use~\ref{D2} for $c$ and $x$.
+Let $c\,s\,t\,x$ be a path, $s\in\{w,y\}$. Then $t=a$, or $t$ is a common child of $s$ and $x$; in the second case $t\ne c$ is big, so $s=w$ and $t=d$. So only the edges $cw$, $cy$, $wa$, $ya$, $ax$, $wd$ and $dx$ occur. The edges $cw$ and $cy$ lie in no triangle since $w\nadj y$, and $wa$, $ya$ lie in none since $w,y\in W$. If $r$ is a common neighbour of $a$ and $x$, then $r\in A$, because $x\nadj u,b$. Then the $4$-cycle
+$a\,x\,d\,w$ and $r$ give a house; here $r\ne w$ since $w\in W$. Finally, if $r$ is the third vertex of a triangle on $wd$ or $dx$, then the same $4$-cycle and $r$ give a house; here $r\ne a$ since $a\nadj d$, and $r\notin\{w,x\}$ since $w\nadj x$. So none of these edges lies in a triangle, a contradiction.
+
+\subsubsection*{The case $|W_P|=m$.} Now $R=E=I=0$. This means the following.
+\begin{itemize}
+\item Every vertex of $V_2\setminus W$ has exactly one neighbour in $V_2$. By Lemma~\ref{lem:sides} the set $V_2\setminus W$ splits into adjacent pairs, each on one side.
+\item Every small vertex has $\lev=1$, and every big vertex $c$ that is not a link has $\varepsilon(c)=0$.
+\item All big children of vertices of $W_P$ are links, and every vertex of $W\setminus W_P$ has exactly one big child, which is not a link.
+\item Every vertex of $V_3$ has $\lev\le1$: a link has $\lev=0$, a small vertex has $\lev=1$, and for the other big vertices $\varepsilon=0$ and $\upo+\upw\ge2$ give $\lev=3-2\upo-\upw\le1$.
+\end{itemize}
+If two links had different neighbourhoods, these would share one vertex, and Lemma~\ref{lem:twolinks} would contradict $I=0$. So $m=|W_P|\in\{0,2\}$, and if $m=2$, then there are links $c,c'$ with $N(c)=N(c')=W_P$.
+
+\begin{claim}\label{cl:WWP}
+$W=W_P$.
+\end{claim}
+
+\begin{proof}
+Let $w_1\in W\setminus W_P$, say $w_1\in A$, and let $c$ be its only big child. By Lemma~\ref{lem:sameside}, $c$ has another upper neighbour in $A$. Since $\varepsilon(c)=0$ and $\upw(c)\ge1$, the triple $(\upo(c),\upw(c),\lev(c))$ is $(1,1,0)$, $(0,3,0)$ or $(0,2,1)$.
+
+\emph{$(1,1,0)$.} Let $z\in A\setminus W$ be the other upper neighbour of $c$, and let $z'\in A$ be the neighbour of $z$ in $V_2$. The $4$-cycle $a\,z\,c\,w_1$ and $z'$, which is adjacent to $a$ and $z$, give a house.
+
+In the other two cases all upper neighbours of $c$ are in $W$. As $c$ is not a link, none of them is in $W_P$, and $c$ is the only big child of each of them. By Lemma~\ref{lem:sameside} each of them has another one on its side. Since there are at most three, they are all in $A$.
+
+\emph{$(0,3,0)$.} Let $N(c)=\{w_1,w_2,w_3\}$. We test $ac$. In a path $a\,p\,w_j\,c$ the vertex $p$ is a child of $w_j$ and not adjacent to $a$, so~\ref{Q} fails. In a path $a\,x\,r\,w_j\,c$ the vertex $r\ne c$ is a child of $w_j$, and $x$, adjacent to $a$ and $r$, is another upper neighbour of $r$. So $r$ is a second big child of $w_j$, and~\ref{P} fails.
+
+\emph{$(0,2,1)$.} Let $N(c)=\{w_1,w_2,x\}$ with $x\in V_3$. We have $x\nadj w_1,w_2$, since otherwise the $4$-cycle $a\,w_1\,c\,w_2$ and $x$ give a house. Moreover $c$ is the only neighbour of $x$ in $V_3$, since $\lev(x)\le1$.
+We test $w_1w_2$. A common child is big, so the common neighbours are $a$ and $c$, and every other neighbour of $w_1$ or $w_2$ is a small child. The vertices $a$ and $c$ are not adjacent, $a$ is adjacent to no child, and $c$ is adjacent to no child of $w_1$ or $w_2$.
+
+If~\ref{P} holds, there is a path $w_1\,s\,r\,t\,w_2$. We cannot have $\{s,t\}=\{a,c\}$, since $N(c)=\{w_1,w_2,x\}$ and $a\nadj x$. If exactly one of $s,t$ is small, say $t$, then $N(t)=\{w_2,r\}$ with $r\in V_3$. So $s\ne a$, hence $s=c$ and $r=x$, but $x$ has no neighbour in $V_3$ except $c$. If both are small, then $r\in V_3$ has $\lev(r)\ge2$,
+which is impossible. So~\ref{P} fails, and~\ref{Q} gives a path $w_1\,s\,t\,w_2$, where $s$ and $t$ must both be small. We write $x_1=s$ and $x_2=t$. Thus $N(x_1)=\{w_1,x_2\}$ and $N(x_2)=\{w_2,x_1\}$.
+
+Now consider $x_1$ and $x$. They are not adjacent and have no common neighbour. In a path $x_1\,s\,t\,x$ with $s=x_2$ we would have $t=w_2\nadj x$. So $s=w_1$, and $t$ is adjacent to $x$, so $t\ne a$ and $t$ is a child of $w_1$, that is, a neighbour of $x$ in $V_3$. So $t=c$, and $x_1\,w_1\,c\,x$ is the only path. The edge $x_1w_1$ lies in no triangle since $w_1\nadj x_2$, the edge $w_1c$ lies in none since
+$w_1\nadj w_2,x$, and $cx$ lies in none since $x\nadj w_1,w_2$. This contradicts~\ref{D2}.
+\end{proof}
+
+\begin{claim}
+If $W=\varnothing$, then $G$ is of type $T$.
+\end{claim}
+
+\begin{proof}
+A big $c$ would have $\varepsilon(c)=2\upo(c)+\lev(c)-3\ge1$. So all vertices of $V_3$ are small with $\lev=1$, and $G[V_3]$ consists of disjoint edges $xx'$ with $N(x)=\{z,x'\}$ and $N(x')=\{z',x\}$. We show $z=z'$. Suppose $z\ne z'$. If $z\adj z'$, then they are on the same side, say in $A$, and the $4$-cycle $x\,z\,z'\,x'$ and $a$ give a house. So let $z\nadj z'$. Let $z\in A$, and let $y$ be the
+neighbour of $z$ in $V_2$. Then $y\in A$ and $y\ne z'$, and $N(y)$ consists of $a$, $z$ and small children. We test $xy$; the only common neighbour is $z$. A path as in~\ref{Q} is $x\,x'\,z'\,y$, but $z'\nadj y$. If~\ref{P} holds, there is a path $x\,s\,r\,t\,y$ with a chord. If $s=x'$, then $r=z'$, and $t\in N(y)$ is adjacent to $z'$. Then $t\ne z$, and $t$ is not a child of $y$, since it would be big. So $t=a$, but the path
+$x\,x'\,z'\,a\,y$ has no chord. If $s=z$, then each of $r$ and $t$ is $a$ or a small child of $z$ or $y$, respectively; note $r\ne y$, $t\ne z$. Since $r\adj t$, both are small children, and the $4$-cycle $z\,r\,t\,y$ and $a$ give a house. So the test fails, and $z=z'$ in all cases.
+
+Hence $G$ consists of the triangle $uab$, of triangles at $a$ and at $b$ formed by the pairs in $V_2$, and of triangles at vertices of $V_2$ formed by the pairs in $V_3$. So $G$ is connected and every block is a triangle. Beyond each cut vertex there is a further block, so two cut vertices at distance at least $2$ would give two vertices at distance at least $4$. By Lemma~\ref{lem:distance} any two cut vertices are adjacent, so all of them lie in one
+triangle, and $G$ is of type $T$.
+\end{proof}
+
+\begin{claim}
+If $W\ne\varnothing$, then $G$ is of type $B(i)$ with $i\ge1$.
+\end{claim}
+
+\begin{proof}
+By Claim~\ref{cl:WWP}, $W=\{w,y\}$, and there are two links $c,c'$ with neighbours $w,y$. These are the only big children of $w$ and $y$. By Lemma~\ref{lem:sameside}, $w$ and $y$ are on the same side, say in $A$. So $N(w)$ and $N(y)$ consist of $a,c,c'$ and small children. We test $wy$; the common neighbours are $a,c,c'$. The vertex $a$ is adjacent to no child, and $c,c'$ have no neighbours other than $w$ and $y$. If~\ref{P} holds, there is a path
+$w\,s\,r\,t\,y$ with $r\ne w,y$. So $s,t\notin\{c,c'\}$. If one of them is $a$, the other one is small, and $r$ is its neighbour in $V_3$, which is not adjacent to $a$. If both are small, then $r\in V_3$ has $\lev(r)\ge2$, but every vertex of $V_3$ has $\lev\le1$. So~\ref{Q} holds with a path $w\,x_1\,x_2\,y$, in which $x_1$ and $x_2$ are small, $N(x_1)=\{w,x_2\}$ and $N(x_2)=\{y,x_1\}$.
+
+There is no big vertex other than $c$ and $c'$. It would not be a link, and $\varepsilon=0$ gives $\upw\ge1$, so it would be a child of $w$ or $y$. Suppose there is another vertex in $V_3$. Then there is another edge $x_3x_4$ with $N(x_3)=\{g,x_4\}$ and $N(x_4)=\{g',x_3\}$.
+\begin{itemize}
+\item If $g=g'=w$, we test $x_3x_1$; the only common neighbour is $w$. A path $x_3\,x_4\,t\,x_1$ that avoids $w$ does not exist, since $N(x_4)=\{w,x_3\}$. In a path $x_3\,s\,r\,t\,x_1$ we have $s\in\{w,x_4\}$ and $t\in\{w,x_2\}$. If $s=x_4$, then $r=w$ and $t=x_2\nadj w$. If $s=w$, then $t=x_2$ and $r=y\nadj w$. So the test fails. The case $g=g'=y$ is the same with $x_2$ in place of $x_1$.
+\item If $\{g,g'\}=\{w,y\}$, say $g=w$ and $g'=y$, we use~\ref{D2} for $x_1$ and $x_4$. In a path $x_1\,s\,t\,x_4$ we have $s\in\{w,x_2\}$ and $t\in\{y,x_3\}$, so the middle edge is $wx_3$ or $x_2y$. So each edge of the path has an end among $x_1,\dots,x_4$. These have degree $2$ with non-adjacent neighbours, so no edge of the path lies in a triangle.
+\item Otherwise one of $g,g'$, say $g'$, is not in $W$. If $g=w$, then $N(x_4)=\{g',x_3\}$ and $N(x_2)=\{y,x_1\}$ have no edge between them, against~\ref{D1}. If $g=y$, the same holds for $x_4$ and $x_1$. If $g\notin W$, it holds for $N(x_3)=\{g,x_4\}$ and $N(x_1)=\{w,x_2\}$.
+\end{itemize}
+So $V_3=\{c,c',x_1,x_2\}$, and vertices of $V_2\setminus W$ have no children. If there is $z\in B$, then $z\notin W$ and $N(z)=\{b,z'\}$ with $z'\in B$, and there is no edge between $N(z)$ and $N(x_1)=\{w,x_2\}$, against~\ref{D1}. So $B=\varnothing$. The rest of $A$ consists of adjacent pairs without children, which form pendant triangles at $a$, and $ub$ is one more. So $G$ is of type $B(i)$ with $h=a$ and $i\ge1$.
+\end{proof}
+
+This proves Proposition~\ref{prop:case2eq}.

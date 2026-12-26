@@ -1,0 +1,23 @@
+\section{Open questions}\label{sec:open}
+
+\begin{problem}
+Determine the house-saturated graphs on $n$ vertices with $(3n-2)/2$ edges for even $n\ge10$.
+\end{problem}
+
+For $n=6,10,12,14$ there are $3$, $7$, $7$ and $10$ of them. Some come from one graph on six vertices by adding pendant triangles, as in Proposition~\ref{prop:saturated}, but there are others with larger blocks. The method of this paper applies in principle, since $\sigma(G)=\frac12$ for these graphs, but the slack of one more half unit in every case makes the analysis much longer.
+
+According to~\cite{HuaPeng2026some,HuaPeng2026joins}, the graph $K_4$ with one edge replaced by a path of length two is the only other connected graph on five vertices for which we have not seen the saturation number in a paper.
+
+\section*{Data availability}
+The proof in its original form, the programs, the lists of extremal graphs and the report of the second model are in the public repository
+\url{https://github.com/RyGuy108/conjecture-lab}~\cite{conjlab}. This paper refers to the commit
+\begin{center}\texttt{\repocommit}.\end{center}
+\noindent
+The folder \path{problems/house_saturation/} holds the proof (\path{PROOF.md}), the graphs (\path{result.json} and \path{offci/}), the checker \path{verify.py} with its good and bad controls, the programs \path{check_lemmas.py} and \path{components.py}, and a record of the checks, the review and the dead ends (\path{RESULT.md}). The programs of the second
+model are in \path{docs/review-d/}. The script \path{numbers.py} is in \path{papers/house_saturation/}.
+
+\section*{Use of AI and computational resources}
+AI coding agents (Anthropic's Claude, through Claude Code) found and wrote the proof, wrote the programs of this paper and ran them, searched the literature, and drafted and corrected the text, under the author's direction. The second model that read the proof is also a Claude model, so the review is not independent of the company that made the first one.
+No independent novelty review of the results has passed yet. The author set the direction of the project and the kind of problems to target, chose which problems and results to pursue, and is responsible for every claim.
+
+The computations ran on $4$-core Linux cloud machines. For $n=14$, one run of the first enumeration took $12$ minutes on one core.
