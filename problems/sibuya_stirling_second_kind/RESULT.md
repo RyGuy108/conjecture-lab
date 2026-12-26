@@ -29,7 +29,7 @@ Model: `claude-fable-5-2`, for all of it (no helper). Author: account A on Claud
 It is not a novelty review: no search was repeated, of the sources only Sibuya's paper was opened, and nothing here is called new. No person has
 read the proof. The date is the one in UTC, as in the rest of this folder.
 
-Commit reviewed: REVIEWED_COMMIT.
+Commit reviewed: 6a988dc56d46417996bd0d4ea9150cbd60da9eb2.
 
 **Verdict: the proof holds. No error and no gap found.** Every step of PROOF.md was reworked by hand, every displayed formula and table was
 computed again by a separate program, and the statement was compared with the source.
