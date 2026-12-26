@@ -18,14 +18,16 @@ SAT_PROOFS = ("ci", "ci-scheduled", "off-ci", "unchecked", "ci-own-checker")
 
 HEADER = """\
 # The single source of truth for problem status. Every folder in problems/ has one table here.
-# `conjecture-lab status --write` regenerates the README table from this file, and
-# `conjecture-lab check` fails if the two disagree. Keys are documented in README.md.
+# `conjecture-lab status --write` regenerates the README's scoreboard and tables and docs/results.md from
+# this file, and `conjecture-lab check` fails if they disagree. Keys are documented in README.md.
 """
 
 # Key order is the order `write_manifest` emits.
 _FIELDS: dict[str, type] = {
     "title": str,
     "status": str,
+    "area": str,
+    "summary": str,
     "claim": str,
     "verify": list,
     "sat_proofs": str,
@@ -67,6 +69,8 @@ class Problem:
     statement: str = ""
     lemma_check: str = ""
     reviewed_commit: str = ""
+    area: str = ""
+    summary: str = ""
 
     @property
     def settled(self) -> bool:
@@ -88,6 +92,8 @@ class Problem:
         table = {
             "title": self.title,
             "status": self.status,
+            "area": self.area,
+            "summary": self.summary,
             "claim": self.claim,
             "verify": list(self.verify),
             "sat_proofs": self.sat_proofs,
@@ -177,6 +183,8 @@ def _problem(root: Path, slug: str, table: object) -> Problem:
         statement=table.get("statement", "").strip(),
         lemma_check=table.get("lemma_check", ""),
         reviewed_commit=table.get("reviewed_commit", ""),
+        area=table.get("area", ""),
+        summary=table.get("summary", "").strip(),
     )
 
 
