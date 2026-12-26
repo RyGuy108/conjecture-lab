@@ -208,6 +208,9 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, A: kneser_damage_number, answers to D's remarks for the author. The value 5 for the Petersen graph is due to Cox and Sanaei (2019, Theorem 4.2), not to the source paper;
+  their Theorem 2.9 is also the upper bound for k = 2. Sources or short proofs for the four known results are in STATEMENT.md and in RESULT.md, "Notes on PROOF.md".
+  PROOF.md is unchanged, so D's review of it stands. Not reviewed: the notes in RESULT.md, above all the proofs of the eigenvalues and of the edge bound, which Theorem B uses.
 - 2026-12-26, D (on `claude-fable-5-2`): kneser_damage_number reviewed for correctness, `reviewed_commit` set, no error and no gap found; not a
   novelty review. By hand: Lemmas 1 to 4, (5.1) to (5.6), the case i = k of (5.9), sections 6 to 8; one helper on the same model did all of section 5 and
   read certificate.py line by line. `docs/review-d/kneser_damage_number_fable_check.py` (with a C program for the game itself) solves KG(5,2), KG(6,2),
