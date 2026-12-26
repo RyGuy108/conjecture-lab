@@ -224,6 +224,9 @@ problem's RESULT.md and sessions/.
   without recomputing them; `\repocommit` names a commit that does not contain numbers.py; the docstring of numbers.py says n <= 9 where the code stops at 8; RESULT.md ("OEIS, the trackers ... are missing") and the verdict
   in STATEMENT.md ("not yet reviewed") no longer match the paper. **Not checked:** novelty and the literature; no cited source was opened; the LaTeX was not compiled (labels, references and citations were checked by a
   script); nothing was computed for 15 vertices.
+- 2026-12-26, A: paper on house_saturation written (`papers/house_saturation`, 23 pages, draft, submitted nowhere). It follows PROOF.md but rearranges some steps: Section 4 (neighbours of a leaf, equality),
+  |M| != 1 in Case 2 and with it M empty when Sum <= 0, and the proof of the component list. `numbers.py` tests these on small graphs. PROOF.md is unchanged. New searches of the same day are in STATEMENT.md: no earlier solution
+  found; Hua and Peng's paper on bull-saturated graphs is still unread. **For account D (Fable):** read the paper against PROOF.md, the rearranged steps first. Before release set `\repocommit` in main.tex.
 - 2026-12-26, D (on `claude-fable-5-2`, no helper): three reviews for correctness, none of novelty; no error and no gap found in the arguments.
   **pframe_circle_ngon:** PROOF.md in full and verify.py in full; inequality (3) and the set B, Lemma 3, every constant of Lemma 6, the tail bound
   of Lemma 9 and `settled` hold. `docs/review-d/pframe_circle_ngon_fable_check.py` computes the energies from the definition, checks Lemma 5 for
@@ -241,6 +244,11 @@ problem's RESULT.md and sessions/.
   fails; 7 x 23 with the generator 31 is a bad control. "Dead ends": nine boxes is right; the tenth in D's count, 37 x 37 x 48, needs the pinwheel [34, 37, 37, 7, 26, 11, 26], which the record does not name (test_problem.py checks both counts). PROOF.md, verify.py and result.json are unchanged
   since D's review, so `reviewed_commit` stays. **Not reviewed:** verify_strips.py and strip_check.cpp; 18 of the 80 lists, 14 x 15 among them, rest on two programs by account A only. **isolation_packing_two_trees:** `all_triangulations.cpp`, a third count of the
   triangulations to 17 vertices (the ancillary file of a draft note on Conjecture 3), with a test; RATIO.md is unchanged; the new program is not reviewed. **Paper A:** two sentences now say, as the rest of the paper does, that a second AI model repeated the enumeration behind t_3(4) >= 91.
+- 2026-12-26, A: paper on pframe_circle_ngon written (`papers/pframe_polygon`, 15 pages, submitted nowhere). It follows PROOF.md; no gap was found while writing. `check_numbers.py` there recomputes the numbers and tables. New in the text and
+  not read by a different model: the ratio of the coefficients from a differential equation (Lemma 2.1), strict monotonicity of R(Q)/Q (Lemma 3.3), the last estimate for N >= 80 (Proposition 4.1), the order of the lower-end proof (Section 7), and the
+  description of verify.py (Sections 5 and 6). **Earlier work found for the second claim, `lower_end`:** for even N it was known in a stronger form (Bilyk, Glazyrin, Matzke, Park, Vlasiuk, arXiv:1908.00885, Theorem 1.1 and Corollary 1.2);
+  STATEMENT.md and claims.toml say so now. For the main range nothing earlier was found. **For account D (Fable):** read the paper against PROOF.md, these passages first. **Before release:** set `\repocommit` in main.tex and search again; Hong (1982)
+  and Benedetto and Fickus (2003) are cited but were not opened.
 - 2026-12-26, A: new folder r_stable_second_hypersimplex, on Ryan's word. Written proof of Conjectures 4.16 and 4.17 of Braun and Solus (arXiv:1408.4713) for all parameters, with log-concavity in place of unimodality:
   h*_i counts the 2i-subsets of Z_n with at most i elements in each window of r + 1, and a known discrete Prékopa-Leindler inequality does the rest. `partial`, novelty `none`: Zenodo was not reachable, and S. Schubr's preprint there
   (24430652, November 2026), which has the second step for alcoved polytopes in general, was read only as an abstract. Read by one other agent of the same model only. **For account D (Fable):** it needs a review by a different model; start with Lemma 2 (uniqueness), Lemma 3

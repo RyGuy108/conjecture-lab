@@ -1,0 +1,180 @@
+\section{Five lines}\label{sec:five}
+
+Now $N=5$ and $m=2$. We write $p=2s$ and $s=1+t$ with $0<t<1$. By~\eqref{eq:ratio},
+\begin{equation}\label{eq:d5}
+d_1=\frac{3+t}t,\qquad d_2=1,\qquad \abs{d_k}=\prod_{l=2}^{k-1}\frac{l-1-t}{l+2+t}\quad(k\ge2),
+\end{equation}
+the sign of $d_k$ for $k\ge2$ is $(-1)^k$, and $\abs{d_k}$ is strictly decreasing in $t$ for $k\ge3$. We write $d_k(t)$ when $t$ matters. These formulas also make sense for $k\ge2$ and $t=0$. The set $B$ consists of the odd $k\ge3$ that are not divisible by $5$ and the multiples of $10$. For small $t$ the
+$\abs{d_k}$ decrease only like $k^{-3-2t}$, so the bounds of Lemma~\ref{lem:newton}, which grow linearly in $k$, cannot be used with $D_k$ as before, and dropping all terms outside $B$ loses too much.
+
+We normalize $\prod_jz_j=1$ again. Then $e_3=\overline{e_2}$, $e_4=\overline{e_1}$ and $e_5=1$, and by~\eqref{eq:newton1} and~\eqref{eq:newton2}
+\begin{equation}\label{eq:rec5}
+\begin{aligned}
+S_1&=e_1,\qquad S_2=e_1^2-2e_2,\qquad S_3=e_1S_2-e_2S_1+3\overline{e_2},\\
+S_4&=e_1S_3-e_2S_2+\overline{e_2}S_1-4\overline{e_1},\\
+S_k&=e_1S_{k-1}-e_2S_{k-2}+\overline{e_2}S_{k-3}-\overline{e_1}S_{k-4}+S_{k-5}\qquad(k\ge5),\quad S_0=5.
+\end{aligned}
+\end{equation}
+Here $Q=4\abs{S_1}^2+\abs{S_2}^2$, and $Q^*<7.4$ by an exact summation. % check_numbers.py: Section 7
+By Proposition~\ref{prop:criterion} we may assume that $Q<7.4$. Then
+\begin{equation}\label{eq:region}
+\abs{e_1}<1.37,\qquad\abs{e_2}\le\half\bigl(\abs{S_2}+\abs{e_1}^2\bigr)<2.3 .
+\end{equation}
+
+The interval $0<t<1$ is divided into the $14$ intervals of Table~\ref{tab:five}. Each has a radius $\rho$ and a length $K$. If $t$ is a common end of two intervals, we use the first of them. For $t$ in an interval, Lemma~\ref{lem:near1} ($t\le\frac25$) or Lemma~\ref{lem:near2} ($t>\frac25$) treats the configurations with $\abs{e_1}+\abs{e_2}\le\rho$, which are
+close to the regular pentagon, and Lemma~\ref{lem:away} treats the others.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llrlrr@{\qquad\quad}llrlrr}
+\hline
+\multicolumn{2}{l}{$t$ from, to} & $\rho$ & near & $K$ & boxes & \multicolumn{2}{l}{$t$ from, to} & $\rho$ & near & $K$ & boxes\\
+\hline
+\rule{0pt}{11pt}$0$ & $\frac1{50}$ & $0.16$ & \ref{lem:near1} & $40$ & $3252$ & $\frac15$ & $\frac14$ & $0.1$ & \ref{lem:near1} & $40$ & $4321$\\[4pt]
+$\frac1{50}$ & $\frac1{20}$ & $0.16$ & \ref{lem:near1} & $40$ & $8223$ & $\frac14$ & $\frac{13}{40}$ & $0.1$ & \ref{lem:near1} & $40$ & $3125$\\[4pt]
+$\frac1{20}$ & $\frac3{40}$ & $0.16$ & \ref{lem:near1} & $40$ & $6957$ & $\frac{13}{40}$ & $\frac25$ & $0.08$ & \ref{lem:near1} & $40$ & $1638$\\[4pt]
+$\frac3{40}$ & $\frac1{10}$ & $0.16$ & \ref{lem:near1} & $40$ & $6622$ & $\frac25$ & $\frac9{20}$ & $0.1$ & \ref{lem:near2} & $30$ & $900$\\[4pt]
+$\frac1{10}$ & $\frac18$ & $0.12$ & \ref{lem:near1} & $40$ & $7580$ & $\frac9{20}$ & $\frac12$ & $0.1$ & \ref{lem:near2} & $30$ & $693$\\[4pt]
+$\frac18$ & $\frac3{20}$ & $0.12$ & \ref{lem:near1} & $40$ & $5996$ & $\frac12$ & $\frac7{10}$ & $0.1$ & \ref{lem:near2} & $20$ & $803$\\[4pt]
+$\frac3{20}$ & $\frac15$ & $0.1$ & \ref{lem:near1} & $40$ & $8895$ & $\frac7{10}$ & $1$ & $0.1$ & \ref{lem:near2} & $20$ & $241$\\[4pt]
+\hline
+\end{tabular}
+\medskip
+\caption{The intervals of $t=p/2-1$ for $N=5$. ``Near'' is the lemma used for $\abs{e_1}+\abs{e_2}\le\rho$; $K$ and the number of boxes belong to Lemma~\ref{lem:away}.}
+\label{tab:five}
+\end{table}
+
+\subsection{Near the pentagon, small \texorpdfstring{$t$}{t}}
+
+\begin{lemma}\label{lem:near1}
+Let $t>0$ be in one of the intervals of Table~\ref{tab:five} up to $\frac25$, with its radius $\rho$. If $\abs{e_1}+\abs{e_2}\le\rho$ and $z$ is not a regular pentagon, then $E(z)>E(\text{pentagon})$.
+\end{lemma}
+
+\begin{proof}
+\emph{The points are close to those of a regular pentagon.} For $x=e^{i\theta}$ the polynomial
+\[
+\prod_{j}(x-z_j)=x^5-e_1x^4+e_2x^3-\overline{e_2}x^2+\overline{e_1}x-1
+\]
+is equal to
+\[
+2ie^{5i\theta/2}\Bigl[\sin\tfrac{5\theta}2-\im\bigl(e_1e^{3i\theta/2}-e_2e^{i\theta/2}\bigr)\Bigr].
+\]
+The bracket is real and differs from $\sin\frac{5\theta}2$ by at most $\rho<1$. For $j=0,\dots,4$ let $\alpha_j=2\pi j/5$. At the angles $\alpha_j-\frac\pi5$ and $\alpha_j+\frac\pi5$ the sine has absolute value $1$ and opposite signs. So the bracket has a zero in the open interval between
+them. These are five intervals and there are five roots, hence exactly one root in each. After renumbering, $z_j=e^{i\theta_j}$ with $\theta_j=\alpha_j+\delta_j$ and $\abs{\delta_j}<\frac\pi5$. At a root we have $\abs{\sin\frac{5\delta_j}2}\le\rho$, so $\abs{\delta_j}\le\frac25\arcsin\rho$. We read indices
+modulo $5$. The differences $\delta_{j+1}-\delta_j$ and $\delta_{j+2}-\delta_j$ are at most
+\[
+a:=\tfrac45\arcsin\rho
+\]
+in absolute value.
+
+\emph{The energy as a convex function of the deviations.} Let $y=y(\theta)=\cos^2(\theta/2)$. Then $f=y^{1+t}=y+tg$ with
+\begin{equation}\label{eq:g}
+g(\theta)=\frac{y^{1+t}-y}t .
+\end{equation}
+Since $y=\frac12(1+\cos\theta)$, we have $\sum_{i,j}y(\theta_i-\theta_j)=\frac12(25+\abs{S_1}^2)$, which is smallest for the pentagon. In the sum over $g$ we take together the pairs $\{j,j+1\}$, whose angle is $72^\circ$ plus $\delta_{j+1}-\delta_j$, and the pairs $\{j,j+2\}$, whose angle is $144^\circ$ plus $\delta_{j+2}-\delta_j$. For fixed $l\in\{1,2\}$ the sum over $j$ of the differences
+$\delta_{j+l}-\delta_j$ is $0$, so the first-order terms of Taylor's formula cancel. Let $\gamma_1$ and $\gamma_2$ be the minima of $g''$ over the angles within $a$ of $72^\circ$ and of $144^\circ$. Each pair occurs twice in the sum over $i\ne j$, so
+\begin{equation}\label{eq:taylor}
+E(z)-E(\text{pentagon})\ge t\,(\gamma_1A_1+\gamma_2A_2),\qquad A_l=\sum_j(\delta_{j+l}-\delta_j)^2 .
+\end{equation}
+By the discrete Fourier transform, $A_2\le\frac{3+\sqrt5}2A_1$. Indeed, for the frequency $l$ the ratio of the two sums is $\abs{1+e^{2\pi il/5}}^2=4\cos^2(\pi l/5)$, and the largest value for $l=1,\dots,4$ is $4\cos^236^\circ=\frac{3+\sqrt5}2$. Therefore the right side of~\eqref{eq:taylor} is
+positive if $A_1>0$ and
+\begin{equation}\label{eq:curv}
+\gamma_1>0\quad\text{and}\quad\gamma_1+\tfrac{3+\sqrt5}2\min(\gamma_2,0)>0 .
+\end{equation}
+If $A_1=0$, then all $\delta_j$ are equal, and $z$ is a regular pentagon.
+
+\emph{The inequalities~\eqref{eq:curv}.} From $y''=\half(1-2y)$ and $(y^s)''=\frac s2\,y^{s-1}(2s-1-2sy)$ one finds
+\begin{equation}\label{eq:gpp}
+2g''=(3-4y)+t(2-2y)-M\cdot\bigl[(1-2y)+t(3-4y)+t^2(2-2y)\bigr],\qquad M=\frac{1-y^t}t .
+\end{equation}
+The number $M$ increases in $\ln(1/y)$ and decreases in $t$, and it tends to $\ln(1/y)$ for $t\to0$. The program divides each interval of $t$ into $16$ parts and each of the two ranges of $y$ that belong to the angles above into $32$ parts. On each of the resulting cells it bounds~\eqref{eq:gpp} from below: every term in $y$ and $t$ is replaced by its value at
+the unfavourable corner, $\ln(1/y)$ is enclosed by its series, and $1-e^{-x}$ with $x=t\ln(1/y)$ by partial sums of its series. It finds that~\eqref{eq:curv} holds for all intervals up to $\frac25$. For the first interval this includes $t=0$, where $M=\ln(1/y)$.
+\end{proof}
+
+\subsection{Near the pentagon, large \texorpdfstring{$t$}{t}}
+
+\begin{lemma}\label{lem:near2}
+Let $t_1<t\le t_2$, where $[t_1,t_2]$ is one of the last four intervals of Table~\ref{tab:five}, and let $\rho$ be its radius. If $0<\abs{e_1}+\abs{e_2}\le\rho$, then $\Phi>0$.
+\end{lemma}
+
+\begin{proof}
+Let $a=\abs{e_1}$ and $b=\abs{e_2}$. We claim that it is enough to show
+\begin{equation}\label{eq:near2}
+\sum_{k\in B}\abs{d_k(t_1)}\,T_k\le d_1(t_2)\,a^2+\abs{S_2}^2 .
+\end{equation}
+Indeed, $\Phi\ge d_1(t)a^2+\abs{S_2}^2-\sum_{k\in B}\abs{d_k(t)}T_k$ and $d_1(t)\ge d_1(t_2)$. If $T_k\neq0$ for some $k\in B$, then $\abs{d_k(t)}<\abs{d_k(t_1)}$ gives $\Phi>0$. Otherwise $\Phi\ge d_1(t)a^2+\abs{S_2}^2$, and this is positive, because $S_1$ and $S_2$ are not both $0$.
+
+The proof of Lemma~\ref{lem:newton} works with $a,b,b,a$ in place of $E_1,\dots,E_4$. It gives bounds for all $T_k$, $k\in B$, that are polynomials in $a$ and $b$ with non-negative coefficients and without terms of degree less than $2$. On the right side, $\abs{S_2}\ge\abs{2b-a^2}$ and $b\le\rho$ give
+\[
+d_1(t_2)a^2+\abs{S_2}^2\ge(d_1(t_2)-4\rho)a^2+4b^2 .
+\]
+Write $(a,b)=\lambda(x\rho,(1-x)\rho)$ with $0<\lambda\le1$ and $0\le x\le1$, and let $x_0\le x\le x_1$. The left side of~\eqref{eq:near2} is at most $\lambda^2$ times its bound at $(x_1\rho,(1-x_0)\rho)$, and the right side is at least $\lambda^2$ times
+$(d_1(t_2)-4\rho)(x_0\rho)^2+4((1-x_1)\rho)^2$. So for every interval $[x_0,x_1]$ only one inequality between two numbers has to be checked. The program does this for the $40$ intervals $[\frac i{40},\frac{i+1}{40}]$.
+
+It bounds $T_k$ by the recursion (Lemma~\ref{lem:newton}\ref{newton-a}--\ref{newton-c}) for $k<40$ and by~\ref{newton-d} for $40\le k<4000$. Here $\abs{S_1}\le a$, $\abs{S_2}\le a^2+2b$ and $\sigma=2(a+b)$. For $k\ge4000$, part~\ref{newton-d} gives
+\[
+\sqrt{T_k}\le c+(k+2)\sigma,\qquad c=a+a^2+2b,
+\]
+because $5n\le k+2$. Let $s=1+t_1$. The quotient $(c+(k+2)\sigma)^2/(k^2-s^2)$ decreases in $k$, and
+\begin{equation}\label{eq:tele}
+\sum_{k\ge k_0}\abs{d_k}(k^2-s^2)=\abs{d_{k_0}}(k_0^2-s^2)\,\frac{k_0+s-1}{2(s-1)} .
+\end{equation}
+This telescopes because $\abs{d_{k+1}}/\abs{d_k}=(k-s)/(k+s+1)$, and it converges because $\abs{d_k}=O(k^{-2s-1})$ and $s>1$. So the part $k\ge4000$ is at most $\abs{d_{4000}}\cdot\frac{4000+s-1}{2(s-1)}\,(c+4002\,\sigma)^2$.
+\end{proof}
+
+\subsection{Away from the pentagon}
+
+\begin{lemma}\label{lem:away}
+Let $t>0$ be in the interval $[t_1,t_2]$ of Table~\ref{tab:five}, with $\rho$ and $K$ as given there. If $\abs{e_1}+\abs{e_2}>\rho$ and $Q<7.4$, then $\Phi>0$.
+\end{lemma}
+
+\begin{proof}
+We take the terms $k<K$ of $\Phi$ one by one and all others together.
+
+\emph{The tail.} Let $h(\theta)=\sum_{k\ge K}d_k\cos k\theta$. There are $20$ ordered pairs $i\ne j$, and in the pentagon $10$ of them have the angle $72^\circ$ and $10$ have $144^\circ$. Hence
+\begin{equation}\label{eq:tail}
+\sum_{k\ge K}d_k\bigl(\abs{S_k}^2-25\,[5\mid k]\bigr)=\sum_{i\ne j}h(\theta_i-\theta_j)-10\bigl(h(72^\circ)+h(144^\circ)\bigr)\ge-20\,(\bar h-\min h),
+\end{equation}
+where $\bar h=\half(h(72^\circ)+h(144^\circ))$. Put $\varphi=180^\circ-\theta$ and $r_k(t)=\abs{d_k(t)}/\abs{d_K(t)}$. Since the sign of $d_k$ is $(-1)^k$,
+\[
+h(\theta)=\abs{d_K(t)}\,H_t(\varphi),\qquad H_t(\varphi)=\sum_{k\ge K}r_k(t)\cos k\varphi .
+\]
+We have $r_K=1$, and $r_k(t)$ decreases in $k$ and does not increase in $t$. As for~\eqref{eq:tele}, a telescoping sum gives
+\[
+\sum_{k\ge K}r_k(t)=W(t):=\frac{K+1+t}{2(1+t)} .
+\]
+This has two consequences. First,
+\[
+\abs{H_t(\varphi)-H_{t_1}(\varphi)}\le W(t_1)-W(t)\le W(t_1)-W(t_2).
+\]
+Second, since the sums $\sum_{k=K}^n\cos k\varphi$ are at most $1/\sin(\varphi/2)$ in absolute value, summation by parts gives
+\begin{equation}\label{eq:abel}
+\abs{H_t(\varphi)}\le\frac1{\sin(\varphi/2)}\qquad(0<\varphi\le180^\circ).
+\end{equation}
+For the pentagon $\varphi$ is $108^\circ$ and $36^\circ$. So $\bar h\le\abs{d_K(t)}\cdot\half(1/\sin54^\circ+1/\sin18^\circ)=\abs{d_K(t)}\sqrt5$. If $H_{t_1}\ge-\mu$ with some $\mu\ge0$, then the right side of~\eqref{eq:tail} is at least $-L$ with
+\begin{equation}\label{eq:L}
+L=20\,\abs{d_K(t_1)}\bigl(\sqrt5+\mu+W(t_1)-W(t_2)\bigr)
+\end{equation}
+for all $t$ in the interval. A value of $\mu$ is found as follows. For $\varphi\ge2\arctan(6/K)$ we use the lower bound $-1/\sin(\varphi/2)$ from~\eqref{eq:abel}. For smaller $\varphi$ the program evaluates $\sum_{K\le k<8K}r_k(t_1)\cos k\varphi$ at the points $\varphi=2\arctan(i/(40K))$, $0\le i\le240$. The distance from $\varphi$ to the nearest of these points is at most
+$1/(40K)$, so between the points the sum changes by at most $\frac1{40K}\sum_{K\le k<8K}kr_k(t_1)$. The terms with $k\ge8K$ add up to at most $r_{8K}(t_1)\frac{8K+1+t_1}{2(1+t_1)}$. The program uses $\frac94$ in place of $\sqrt5$ and takes $W(t_1)-W(t_2)$ twice, which only makes $L$ larger. The values of $L$ for the $14$ intervals are between $0.0017$ and $0.0294$. % check_numbers.py: Section 7
+
+\emph{The boxes.} If all $z_j$ are multiplied by a fifth root of unity, then $\prod_jz_j=1$ and the energy do not change, and $e_2$ is multiplied by a fifth root of unity, which can be any of the five. Complex conjugation of the $z_j$ does not change the energy either. So we may assume that the argument of $e_2$ is in $[0^\circ,36^\circ]$. By~\eqref{eq:region} the
+remaining pairs $(e_1,e_2)$ are covered by sets of the form
+\[
+a_0\le\abs{e_1}\le a_1,\qquad\abs{e_2-c}\le r,\qquad\text{with }c\in\mathbb C .
+\]
+In such a set we approximate $S_k$ by the number $c_k$ that the recursion~\eqref{eq:rec5} gives with $0$ in place of $e_1$ and $c$ in place of $e_2$. Subtracting the two recursions gives bounds $R_k$ with $\abs{S_k-c_k}\le R_k$. They start with $R_1=a_1$ and $R_2=a_1^2+2r$, and for $k\ge5$
+\[
+R_k=a_1(\Sigma_{k-1}+\Sigma_{k-4})+(\abs c+r)(R_{k-2}+R_{k-3})+r(\abs{c_{k-2}}+\abs{c_{k-3}})+R_{k-5},\qquad R_0=0,
+\]
+where $\Sigma_k=\min(5,\abs{c_k}+R_k)$ is a bound for $\abs{S_k}$. For $k=3,4$ the recursion is changed in the obvious way, according to the first two lines of~\eqref{eq:rec5}. So $\abs{S_k}$ lies between $\max(0,\abs{c_k}-R_k)$ and $\Sigma_k$. For all $t$ in $[t_1,t_2]$ with $t>0$ this gives
+\begin{equation}\label{eq:box}
+\Phi\ge d_1(t_2)\,a_0^2+\abs{S_2}^2-L+\sum_{3\le k<K}d_k(t)\bigl(\abs{S_k}^2-25\,[5\mid k]\bigr),
+\end{equation}
+where $\abs{S_2}\ge\max(0,\abs{c_2}-R_2)$, and each term of the sum is bounded from below with the two bounds for $\abs{S_k}$ and with $\abs{d_k(t_2)}\le\abs{d_k(t)}\le\abs{d_k(t_1)}$: a term with $k\in B$ is not positive, and we use $\abs{d_k(t_1)}$; every other term is not negative, and we use $\abs{d_k(t_2)}$.
+
+The program starts with $\abs{e_1}\in[0,1.4]$ and with squares of side $0.2$ that cover the part $0\le\operatorname{Re}e_2\le2.4$, $0\le\im e_2\le1.6$ of the plane, each contained in a disk $\abs{e_2-c}\le r$. It drops a square if it lies above the line at $36^\circ$, and a set if
+$a_1+\abs c+r\le\rho$. If the lower bound for~\eqref{eq:box} is not positive, the interval for $\abs{e_1}$ is halved or the square is cut into four. The numbers are integers in units of $2^{-48}$, rounded in the safe direction. The program ends, and the lower bound is positive on every set that is left. The number of sets for which it was computed is in Table~\ref{tab:five}; the sum is $59{,}246$. % check_numbers.py: Section 7
+\end{proof}
+
+By~\eqref{eq:phi} and~\eqref{eq:region}, Lemmas~\ref{lem:near1}, \ref{lem:near2} and~\ref{lem:away} prove Theorem~\ref{thm:main} for $N=5$. This completes the proof of the theorem.

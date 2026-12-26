@@ -1,0 +1,196 @@
+\section{Case 3: the lower bound}\label{sec:bound}
+
+In this section and the next one, $G$ is a house-saturated graph on $n\ge5$ vertices with minimum degree $2$, no vertex of degree $2$ lies in a triangle, and $u$ is a vertex of degree $2$. Let $N(u)=\{a,b\}$. Then $a\nadj b$ and $\sigma(a)=\sigma(b)=-\frac12$. We shall often use the assumption on $G$ in the
+following form: \emph{the edges at a vertex of degree $2$ lie in no triangle, and a vertex that lies in a triangle has degree at least $3$.}
+
+The sets $A$, $B$, $M$ and the sides are defined as in Section~\ref{sec:triangle}. We call a vertex of $A\cup B$ \emph{supported} if it has a neighbour in $V_2$ on its own side. By Lemma~\ref{lem:alphabeta}, every $x\in V_3$ satisfies ($\alpha$) or ($\beta$).
+
+\begin{lemma}\label{lem:M3}
+A vertex of $M$ has no neighbour in $V_2$, and $|M|\ne1$.
+\end{lemma}
+
+\begin{proof}
+If $m\in M$ had a neighbour $v\in V_2$, say $v\adj a$, then the $4$-cycle $u\,a\,m\,b$ and $v$, which is adjacent to $a$ and $m$, would give a house.
+
+Suppose $M=\{m\}$. We test $um$; the common neighbours are $a$ and $b$. A path as in~\ref{Q} that avoids $a$ is $u\,b\,q\,m$, where $q\ne a,b$ is a neighbour of $m$, hence a child, and is not adjacent to $b$. By symmetry~\ref{Q} fails. So~\ref{P} gives a path $u\,s\,q\,t\,m$ with $s\in\{a,b\}$. If $t\in\{a,b\}$, then $q\ne u,m$ is a common
+neighbour of $a$ and $b$, against $|M|=1$. So $t$ is a child of $m$, and $q$, adjacent to $s$ and $t$, is another upper neighbour of $t$. We show that $t$ satisfies neither ($\alpha$) nor ($\beta$).
+
+If ($\alpha$) holds, then $t$ has an upper neighbour $z$ with a neighbour $y\in V_2$, and $z$ and $y$ have a common neighbour $s'\in\{a,b\}$. Here $z,y\ne m$, since $m$ has no neighbour in $V_2$. The $4$-cycle $s'\,z\,t\,m$ and $y$, which is adjacent to $s'$ and $z$, give a house. If ($\beta$) holds, then $t$ lies in a triangle $tzr$ with an upper neighbour $z$. If $z\ne m$, let $s'\in V_1$ be
+adjacent to $z$, and use the $4$-cycle $s'\,z\,t\,m$ and $r$, which is adjacent to $z$ and $t$; here $r\ne m$ since $z\nadj m$. If $z=m$, use the $4$-cycle $s\,m\,t\,q$ and $r$; here $r\ne q$ since $q\nadj m$. In both cases $r\notin V_1$ because $r\adj t$. We get a house in each case.
+\end{proof}
+
+So ($\alpha$) can be stated as follows: some upper neighbour of $x$ is supported.
+
+\subsection{Components of \texorpdfstring{$G[V_3]$}{G[V3]}}
+For $x\in V_3$ let $\upw(x)$ and $\upo(x)$ be the numbers of its upper neighbours in $W$ and outside $W$. For a component $K$ of $G[V_3]$ we put
+\[
+\net(K)=\sigma(K)-\tfrac12\,\bigl|\{w\in W:\ w \text{ has a child in }K\}\bigr| .
+\]
+So $K$ pays $\frac12$ to each $w\in W$ that has a child in $K$. Let $\rep(K)\ge0$ be the sum, over all $w\in W$ with a child in $K$, of the number of children of $w$ in $K$ minus one. By~\eqref{eq:sigmaK},
+\begin{equation}\label{eq:net}
+\net(K)=\sum_{x\in K}f(x)-1+\cyc(K)+\tfrac12\rep(K),\qquad f(x)=\upo(x)+\tfrac12(\upw(x)-1).
+\end{equation}
+We have $f(x)\ge0$ if $\upo(x)=0$ and $f(x)\ge\frac12$ otherwise. We say that $x$ has \emph{type} $(\upo(x),\upw(x))$.
+
+A vertex of $W$ has degree at least $2$, so it has a child. For $w\in W$ let $\tau(w)\ge1$ be the number of components of $G[V_3]$ in which $w$ has a child. Then
+\begin{equation}\label{eq:case3}
+\sigma(G)=-1+E+\frac12\sum_{w\in W}(\tau(w)-1),\qquad E=\sigma(V_2\setminus W)+\sum_K\net(K).
+\end{equation}
+Our aim is to show $E\ge1$, unless $G$ is the $5$-cycle.
+
+\begin{lemma}\label{lem:zero}
+Let $x\in V_3$ have $\upo(x)=0$, and let $K$ be its component. Then there are $w\in W$ and $r\in K$ such that $x,w,r$ are pairwise adjacent. So $d(x)\ge3$ and $\rep(K)\ge1$.
+\end{lemma}
+
+\begin{proof}
+All upper neighbours of $x$ are in $W$ and hence not supported, so ($\beta$) holds. The third vertex $r$ of the triangle is adjacent to $x$ and to some $w\in W$, so it is a child of $w$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.72cm,y=0.85cm,v/.style={circle,draw,fill=black,inner sep=1.3pt},o/.style={circle,draw,fill=white,inner sep=1.5pt},s/.style={rectangle,draw,fill=white,inner sep=2pt},l/.style={font=\small}]
+\begin{scope}
+\node[v] (x) at (0,0) {}; \node[o] (z) at (-0.4,1) {}; \node[s] (w) at (0.4,1) {}; \draw (x)--(z) (x)--(w); \node[l] at (0,-0.6) {$S_1$};
+\end{scope}
+\begin{scope}[xshift=1.7cm]
+\node[v] (x) at (0,0) {}; \node[v] (y) at (1,0) {}; \node[o] (z) at (0,1) {}; \node[o] (w) at (1,1) {}; \draw (z)--(x)--(y)--(w); \node[l] at (0.5,-0.6) {$S_2$};
+\end{scope}
+\begin{scope}[xshift=4.3cm]
+\node[v] (x) at (0,0) {}; \node[o] (z) at (-0.4,1) {}; \node[o] (w) at (0.4,1) {}; \draw (x)--(z) (x)--(w); \node[l] at (0,-0.6) {$N_1$};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\node[v] (x) at (0,0) {}; \node[o] (z) at (-0.6,1) {}; \node[s] (w) at (0,1) {}; \node[s] (w2) at (0.6,1) {}; \draw (x)--(z) (x)--(w) (x)--(w2); \node[l] at (0,-0.6) {$N_2$};
+\end{scope}
+\begin{scope}[xshift=7.9cm]
+\node[v] (x) at (0,0) {}; \node[v] (y) at (1,0) {}; \node[o] (z) at (0,1) {}; \node[o] (z2) at (0.8,1) {}; \node[s] (w) at (1.5,1) {}; \draw (z)--(x)--(y)--(w) (y)--(z2); \node[l] at (0.5,-0.6) {$N_3$};
+\end{scope}
+\begin{scope}[yshift=-2.5cm,xshift=0.2cm]
+\node[v] (x) at (0,0) {}; \node[v] (y) at (1,0) {}; \node[s] (w1) at (-0.4,1) {}; \node[s] (w0) at (0.5,1) {}; \node[s] (w2) at (1.4,1) {}; \draw (w1)--(x)--(y)--(w2) (x)--(w0)--(y); \node[l] at (0.5,-0.6) {$N_4$};
+\end{scope}
+\begin{scope}[yshift=-2.5cm,xshift=2.5cm]
+\node[v] (x) at (0,0) {}; \node[v] (y) at (1,0) {}; \node[v] (yy) at (2,0) {}; \node[o] (z) at (0,1) {}; \node[s] (w0) at (1.5,1) {}; \node[s] (w1) at (2.4,1) {}; \draw (z)--(x)--(y)--(yy)--(w1) (y)--(w0)--(yy); \node[l] at (1,-0.6) {$N_5$};
+\end{scope}
+\begin{scope}[yshift=-2.5cm,xshift=5.4cm]
+\node[v] (x) at (0,0) {}; \node[v] (y) at (1,0) {}; \node[v] (yy) at (2,0) {}; \node[v] (xx) at (3,0) {}; \node[o] (z) at (0,1) {}; \node[s] (w0) at (1.5,1) {}; \node[o] (zz) at (3,1) {}; \draw (z)--(x)--(y)--(yy)--(xx)--(zz) (y)--(w0)--(yy); \node[l] at (1.5,-0.6) {$N_6$};
+\end{scope}
+\begin{scope}[yshift=-2.5cm,xshift=8.6cm]
+\node[v] (x) at (0,0) {}; \node[v] (y) at (1,0) {}; \node[v] (yy) at (2,0) {}; \node[o] (z) at (0,1) {}; \node[o] (w0) at (1,1) {}; \node[o] (w1) at (2,1) {}; \draw (z)--(x)--(y)--(yy)--(w1) (y)--(w0); \node[l] at (1,-0.6) {$N_7$};
+\end{scope}
+\end{tikzpicture}
+\caption{The components $K$ of $G[V_3]$ with $\net(K)=0$ ($S_1$, $S_2$) and $\net(K)=\frac12$ ($N_1,\dots,N_7$). The vertices of $K$ are black. Their upper neighbours are drawn above them, as squares if they are in $W$ and as open circles otherwise. Different squares are different vertices. Two open circles may be the same vertex, unless they are adjacent to the same black vertex.}
+\label{fig:nets}
+\end{figure}
+
+\begin{lemma}\label{lem:nets}
+Every component $K$ of $G[V_3]$ has $\net(K)\ge0$. If $\net(K)=0$, then $K$ is one of
+\begin{itemize}
+\item $S_1$: one vertex of type $(1,1)$;
+\item $S_2$: two adjacent vertices of type $(1,0)$.
+\end{itemize}
+If $\net(K)=\frac12$, then $K$ is one of
+\begin{itemize}
+\item $N_1$, $N_2$: one vertex of type $(2,0)$, or of type $(1,2)$;
+\item $N_3$: two adjacent vertices $x,x'$ of types $(1,0)$ and $(1,1)$;
+\item $N_4$: two adjacent vertices of type $(0,2)$, with upper neighbours $w_0,w_1$ and $w_0,w_2$, where $w_1\ne w_2$;
+\item $N_5$: a path $x\,y\,y'$ with types $(1,0)$, $(0,1)$, $(0,2)$, where $y$ has the upper neighbour $w_0$ and $y'$ has $w_0,w_1$;
+\item $N_6$: a path $x\,y\,y'\,x'$ with types $(1,0)$, $(0,1)$, $(0,1)$, $(1,0)$, where $y$ and $y'$ have the same upper neighbour $w_0$;
+\item $N_7$: a path on three vertices of type $(1,0)$.
+\end{itemize}
+Otherwise $\net(K)\ge1$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:net}, $\net(K)$ is a multiple of $\frac12$. \emph{First suppose that $\upo(x)\ge1$ for all $x\in K$,} so $f\ge\frac12$ on $K$. If $K=\{x\}$, then $\net(K)=f(x)-1$, and $\upo(x)+\upw(x)=d(x)\ge2$. So $f(x)\ge1$, with $f(x)=1$ only for the type $(1,1)$ and $f(x)=\frac32$ only for $(2,0)$ and $(1,2)$. If $|K|=2$, then $\cyc(K)=0$. If $\rep(K)\ge1$, then both vertices
+have a neighbour in $W$, so $f\ge1$ for both and $\net(K)\ge\frac32$. If $\rep(K)=0$, then $\net(K)=\sum f-1$ is $0$ only if both vertices have type $(1,0)$, and $\frac12$ only if one has type $(1,0)$ and the other has $f=1$, that is, type $(1,1)$. If $|K|=3$, then $\net(K)\ge\frac12$, with equality only if $\cyc(K)=\rep(K)=0$ and all types are $(1,0)$; this is $N_7$. If $|K|\ge4$, then
+$\net(K)\ge1$.
+
+\emph{Now suppose that $\upo(x)=0$ for some $x\in K$.} Then $\rep(K)\ge1$ and $|K|\ge2$ by Lemma~\ref{lem:zero}. Suppose that $\net(K)\le\frac12$. Then~\eqref{eq:net} gives $\sum f+\cyc(K)\le1$, and $\rep(K)=1$ if equality holds. If $\cyc(K)\ge1$, then $\rep(K)=1$ and $f=0$ on $K$, so all vertices of $K$ have type $(0,1)$. There is only one $w\in W$ with more than one child in $K$, and it has two.
+By Lemma~\ref{lem:zero} every vertex of $K$ is one of them, so $|K|=2$ and $\cyc(K)=0$, a contradiction. So $K$ is a tree with at least two vertices.
+
+A leaf $x$ of the tree $K$ has $f(x)\ge\frac12$: this is clear if $\upo(x)\ge1$, and otherwise $d(x)\ge3$ by Lemma~\ref{lem:zero}, so $\upw(x)\ge2$. Since $\sum f\le1$, there are exactly two leaves, both have $f=\frac12$, the other vertices have $f=0$, and $\rep(K)=1$. So $\net(K)=\frac12$, and $K$ is a path. Each leaf has type $(1,0)$ or $(0,2)$, and each interior vertex has type $(0,1)$. Let $w_0$ be the vertex of $W$
+with two children $y,y'$ in $K$. By Lemma~\ref{lem:zero} every vertex of $K$ with $\upo=0$ is $y$ or $y'$, and $y\adj y'$. Conversely, $y$ and $y'$ have an upper neighbour in $W$, so they are not of type $(1,0)$, and $\upo(y)=\upo(y')=0$. So the vertices other than $y,y'$ are leaves of type $(1,0)$, and a leaf among $y,y'$ has type $(0,2)$. According to the number of leaves among $y,y'$, which is $2$, $1$ or $0$, we get $N_4$,
+$N_5$ or $N_6$. In $N_4$ we have $w_1\ne w_2$ because $\rep(K)=1$.
+\end{proof}
+
+Note that $S_1$, $S_2$, $N_1$, $N_3$, $N_5$, $N_6$ and $N_7$ contain a vertex of degree $2$. Such a vertex does not satisfy ($\beta$), so one of its upper neighbours is supported.
+
+\subsection{The case \texorpdfstring{$M=\varnothing$}{M empty}}
+
+\begin{lemma}\label{lem:AB}
+If $M=\varnothing$, then there is an edge between $A$ and $B$.
+\end{lemma}
+
+\begin{proof}
+We test $ab$; the only common neighbour is $u$. If~\ref{Q} holds, there is a path $a\,p\,q\,b$ that avoids $u$, and $pq$ is the edge we want. If~\ref{P} holds, there is a path $a\,x\,y\,z\,b$ with a chord. Here $u$ is not on the path, since the two neighbours of $u$ are its ends and the path has length $4$. So $x\in A$, $z\in B$, and $az$, $xb$ are not edges. If $xz$ is an edge, we are done. If $ay$ is an edge, then $y\in A$ and
+$yz$ is the edge we want, and if $yb$ is an edge, then $y\in B$ and $xy$ is.
+\end{proof}
+
+\begin{lemma}\label{lem:mates}
+Let $M=\varnothing$.
+\begin{enumerate}
+\item\label{matesA} Let $x\in V_3$ have two upper neighbours $z,z'$ on the same side, with common neighbour $p\in V_1$. Then no vertex other than $z'$ is adjacent to $z$ and to one of $x,p$. In particular, $z$ has no neighbour on its side except possibly $z'$.
+\item\label{matesB} Every $w\in W$ has a child with another upper neighbour on the side of $w$.
+\item\label{matesC} If $\{v,y\}$ is a component of $G[V_2]$ with $v$ and $y$ on the same side, then $v$ and $y$ have a common child $t$, and $d(t)\ge3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~\ref{matesA} is Lemma~\ref{lem:H} for the $4$-cycle $p\,z\,x\,z'$. For~\ref{matesB} and~\ref{matesC} let $v\in A$, and suppose that $v\in W$ or that $\{v,y\}$ is a component of $G[V_2]$ with $y\in A$. We test $uv$; the only common neighbour is $a$. A path as in~\ref{Q} is $u\,b\,q\,v$ with $q\adj b$, but $N(v)$ consists of $a$, possibly $y$, and children, and none of these is adjacent to $b$. So~\ref{P} gives a path
+$u\,s\,r\,q\,v$ with a chord and $s\in\{a,b\}$. If $q=a$, then $s=b$ and $r\ne u$ is a common neighbour of $a$ and $b$, against $M=\varnothing$. If $q=y$, then $r\ne v$ is a neighbour of $y$ and of $s$. So $r\notin V_1$, hence $r\in V_2$, and $v$ is the only neighbour of $y$ in $V_2$, a contradiction. So $q$ is a child of $v$, and $r$, adjacent to $s$ and $q$, is another upper neighbour of $q$. If $s=b$, then $r\in B$, and
+none of the chords $ur$, $uq$, $bq$, $bv$, $rv$ is present. So $s=a$ and $r\in A$. This proves~\ref{matesB}. In~\ref{matesC}, if $r\ne y$, then $y$ is adjacent to $v$ and $a$, against~\ref{matesA} for $q$ and its upper neighbours $v,r$. So $r=y$, and $t=q$ is a common child. It lies in the triangle $tvy$, so $d(t)\ge3$.
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+Let $M=\varnothing$.
+\begin{enumerate}
+\item\label{smallA} The two upper neighbours of the vertex of an $S_1$ are on different sides.
+\item\label{smallB} Let $xx'$ be an $S_2$ with upper neighbours $z$ and $z'$. Then $z\ne z'$, both $z$ and $z'$ are supported, and they are not adjacent vertices of the same side.
+\item\label{smallC} Every $w\in W$ has a child in a component $K$ with $\net(K)\ge\frac12$.
+\item\label{smallD} If all components $K$ of $G[V_3]$ have $\net(K)\le\frac12$, then no component of $G[V_2]$ consists of two vertices of the same side.
+\item\label{smallE} If $K$ is an $N_3$, $N_4$, $N_5$ or $N_6$, then some $w\in W$ with a child in $K$ also has a child outside $K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{smallA} Let $N(x)=\{z,w\}$ with $w\in W$. Since $d(x)=2$, one of $z,w$ is supported, and it is $z$. If $w$ were on the side of $z$, then by Lemma~\ref{lem:mates}\ref{matesA} the only possible neighbour of $z$ on its side would be $w$, which has no neighbour in $V_2$.
+
+\ref{smallB} If $z=z'$, then $x$ would be a vertex of degree $2$ in a triangle. Since $d(x)=d(x')=2$, both $z$ and $z'$ are supported. If $z$ and $z'$ were adjacent and on the same side, with common neighbour $p\in V_1$, then the $4$-cycle $x\,z\,z'\,x'$ and $p$ would give a house.
+
+\ref{smallC} By Lemma~\ref{lem:mates}\ref{matesB}, $w$ has a child with two upper neighbours on the same side. By~\ref{smallA} it is not in an $S_1$, and vertices in an $S_2$ have only one upper neighbour. Now use Lemma~\ref{lem:nets}.
+
+\ref{smallD} Otherwise, by Lemma~\ref{lem:mates}\ref{matesC}, some $t\in V_3$ has $\upo(t)\ge2$ and $d(t)\ge3$. No component in Lemma~\ref{lem:nets} with $\net\le\frac12$ has such a vertex.
+
+\ref{smallE} Suppose that all children of all these $w$ are in $K$. In $N_4$ let $x,x'$ be the vertices with upper neighbours $w_0,w_1$ and $w_0,w_2$. Then $x$ is the only child of $w_1$, so $w_0$ is on the side of $w_1$ by Lemma~\ref{lem:mates}\ref{matesB}. But $x'$ is adjacent to $w_0$ and $x$, against Lemma~\ref{lem:mates}\ref{matesA}. In $N_5$ the same argument applies to the only child $y'$ of $w_1$, with $y$ in the place of $x'$. In $N_6$ each
+child of $w_0$ has only one upper neighbour, against Lemma~\ref{lem:mates}\ref{matesB}. In $N_3$ let $x'$ be the vertex of type $(1,1)$, with upper neighbours $z'$ and $w\in W$. It is the only child of $w$, so $z'$ is on the side of $w$ by Lemma~\ref{lem:mates}\ref{matesB}. The vertex $x'$ does not satisfy ($\beta$): the third vertex of the triangle would be $x$, which has degree $2$, or an upper neighbour of $x'$, but $z'\nadj w$. So one of $z',w$ is supported, and it is $z'$. The neighbour of $z'$ on its side is not $w$, against
+Lemma~\ref{lem:mates}\ref{matesA}.
+\end{proof}
+
+We call a component of $G[V_2]$ that consists of a vertex of $A$ and a vertex of $B$ a \emph{cross pair}. Its vertices are not supported. If $M=\varnothing$, then $\sigma(v)=\frac12(\lev(v)-1)$ for $v\in V_2\setminus W$, and $\lev(v)\ge1$. Let
+\[
+X=\sum_{v\in V_2\setminus W}(\lev(v)-1),\qquad\text{so that}\qquad E=\tfrac12X+\sum_K\net(K).
+\]
+A component of $G[V_2\setminus W]$ with $p\ge2$ vertices and $q\ge p-1$ edges contributes $2q-p\ge p-2$ to $X$. So the components that contribute $0$ are pairs, and those that contribute $1$ are paths on three vertices.
+
+\begin{proposition}\label{prop:case3}
+In Case~3 we have $E\ge1$, and hence $\sigma(G)\ge0$, unless $G$ is the $5$-cycle.
+\end{proposition}
+
+\begin{proof}
+If $M\ne\varnothing$, then $|M|\ge2$ by Lemma~\ref{lem:M3}, and each vertex of $M$ has $\sigma=\frac12$, so $E\ge1$. Let $M=\varnothing$, and suppose that $E\le\frac12$. Then all nets are at most $\frac12$, and by Lemma~\ref{lem:small}\ref{smallD} every component of $G[V_2\setminus W]$ with two vertices is a cross pair.
+
+\emph{Case $X=0$.} All components of $G[V_2\setminus W]$ are cross pairs. So no vertex of $V_2$ is supported, and every vertex of $V_3$ satisfies ($\beta$) and has degree at least $3$. Of the components in Lemma~\ref{lem:nets}, only $N_2$ and $N_4$ have no vertex of degree $2$. In $N_2$ the upper neighbours of the vertex are pairwise non-adjacent, since two of them are in $W$, so ($\beta$) fails. So every component is an $N_4$, and there is at most
+one since $E\le\frac12$. This contradicts Lemma~\ref{lem:small}\ref{smallE}. So $V_3=\varnothing$, hence $W=\varnothing$, and $V_2$ consists of cross pairs. There is at least one by Lemma~\ref{lem:AB}. Suppose there are two, $\{p_1,q_1\}$ and $\{p_2,q_2\}$ with $p_i\in A$. Then $N(p_1)=\{a,q_1\}$ and $N(q_2)=\{b,p_2\}$. The only paths with three edges from $p_1$ to $q_2$ are $p_1\,a\,p_2\,q_2$ and $p_1\,q_1\,b\,q_2$, and each of their edges
+has an end of degree $2$, against~\ref{D2}. So there is one cross pair, and $G$ is a $5$-cycle.
+
+\emph{Case $X=1$.} Then all nets are $0$. By Lemma~\ref{lem:small}\ref{smallC}, $W=\varnothing$, so all components of $G[V_3]$ are of type $S_2$. The graph $G[V_2]$ consists of a path $v_1\,v_0\,v_2$ and cross pairs. By Lemma~\ref{lem:small}\ref{smallB} only supported vertices have children. Let $v_0\in A$.
+\begin{itemize}
+\item $v_1,v_2\in B$. Then $v_0,v_1,v_2$ have no children, and $N(v_1)=N(v_2)=\{b,v_0\}$. We test $v_1v_2$. For~\ref{Q}, once the common neighbour is removed, each of $v_1,v_2$ has one neighbour left, the same one, so there is no path. For~\ref{P} we need a common neighbour of $b$ and $v_0$ other than $v_1,v_2$, but $N(v_0)=\{a,v_1,v_2\}$. The test fails.
+\item One of $v_1,v_2$ is in $A$, the other in $B$; say $v_1\in A$. Then $v_1$ lies in the triangle $av_0v_1$, so $d(v_1)\ge3$ and $v_1$ has a child. The upper neighbours of its $S_2$ are supported and different, so they are $v_0$ and $v_1$. These are adjacent and on the same side, against Lemma~\ref{lem:small}\ref{smallB}.
+\item $v_1,v_2\in A$. By Lemma~\ref{lem:AB} there is a cross pair $\{p,q\}$ with $q\in B$, and $N(q)=\{b,p\}$. As before $v_1$ has a child $x$, and $N(x)=\{v_1,x'\}$ with $x'\in V_3$. There is no edge between $N(x)$ and $N(q)$, and $x,q$ have no common neighbour, against Lemma~\ref{lem:distance}.
+\end{itemize}
+So $E\ge1$ unless $G$ is the $5$-cycle, and~\eqref{eq:case3} gives $\sigma(G)\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+By Section~\ref{sec:count} and Propositions~\ref{prop:case1}, \ref{prop:case2} and~\ref{prop:case3}, every house-saturated graph on $n\ge5$ vertices other than the two exceptions has $\sigma(G)\ge0$, that is, $e(G)\ge3(n-1)/2$. The two exceptions are house-saturated by Proposition~\ref{prop:saturated}\ref{it:exc}. The upper bounds for the other $n$ are in Proposition~\ref{prop:saturated}\ref{it:odd}, \ref{it:even}.
+\end{proof}
