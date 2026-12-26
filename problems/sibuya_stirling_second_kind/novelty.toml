@@ -1,0 +1,125 @@
+# Incomplete on purpose: several required sources were not read, so the claim stays at level "none".
+
+[[record]]
+claim = "theorem"
+date = 2026-12-26
+account = "A"
+model = "account A's model, a Claude model"
+
+[[record.search]]
+source = "leaps-in-bounds"
+not_applicable = "the site lists numerical records for extremal quantities; this is an inequality for all n"
+
+[[record.search]]
+source = "zerothesis"
+query = "front page with the list of 97 challenges"
+found = "nothing on Stirling numbers"
+read = "partly"
+gap = "only the front page was read, not the single challenge pages"
+
+[[record.search]]
+source = "zenodo"
+query = "Zenodo API, newest first: Sibuya AND Stirling; \"Sibuya's 1988 conjecture\"; \"Stirling numbers\" AND (ratio OR unimodal OR concavity OR inequality). DataCite: titles with Stirling and (Sibuya or second kind or concavity); descriptions with Sibuya and Stirling"
+found = "Pluzhnik, doi:10.5281/zenodo.22282840, on the companion (3.4) for the first kind; Gy, 22082106 and 22960306, whose inequality the proof uses; nothing on (3.5)"
+read = "partly"
+gap = "of 224 DataCite titles the 40 newest were read; of the other records only titles"
+
+[[record.search]]
+source = "oeis"
+query = "sibuya stirling; the page of A008277, searched for Sibuya, concav, unimodal, Canfield"
+found = "no match for the search; A008277 links Lieb 1968 only"
+read = "partly"
+gap = "neighbouring entries and the internal page of A008277 were not read"
+
+[[record.search]]
+source = "arxiv-12-months"
+query = "arXiv API: all:Sibuya AND all:Stirling; all:\"Stirling numbers of the second kind\" AND all:concavity. alphaXiv: the statement in words, newest first"
+found = "nothing on (3.5); arXiv:2610.29893v2 treats Whitney numbers and touches only the case n-m = 2"
+read = "partly"
+gap = "the listing of math.CO of the last twelve months was not walked"
+
+[[record.search]]
+source = "github"
+query = "code: \"Sibuya\" Stirling \"second kind\" \"3.5\"; \"Log-concavity of Stirling numbers and unimodality\"; stirlingSecond Sibuya; \"(m-1)^2\" Stirling \"strictly decreasing\" second kind; Sibuya conjecture Stirling lean; the same in google-deepmind/formal-conjectures. Issues and pull requests: Sibuya Stirling"
+found = "AndreiPLK/newton-excess and AndreiPLK.github.io: (3.5) named as unproved and next, last commits 7 and 15 Sep 2026"
+read = "partly"
+gap = "code search covers default branches only and returns the first results"
+
+[[record.search]]
+source = "house-of-graphs"
+not_applicable = "no graph is involved"
+
+[[record.search]]
+source = "surveys-tables"
+query = "zbMATH: Sibuya Stirling, first page"
+found = "nothing on (3.5)"
+read = "partly"
+gap = "MathSciNet and the review of the source were not read"
+
+[[record.search]]
+source = "google-scholar"
+query = "Sibuya Stirling numbers second kind ratio"
+found = "NOT SEARCHED"
+read = "no"
+
+[[record.search]]
+source = "record-holder"
+query = "Gy: both 2026 papers in full. Pluzhnik: repositories newest first, home page, page on the conjecture. Sibuya: the source in full (extracted text)"
+found = "Gy shows that his (2.4) implies Sibuya's (3.2) and does not mention (3.5); Pluzhnik calls (3.5) the next one"
+read = "partly"
+gap = "Sibuya's later papers were not opened"
+
+[[record.search]]
+source = "ai-trackers"
+query = "two guessed addresses of ai-math-results; web search for trackers with Stirling and Sibuya"
+found = "NOT SEARCHED: no tracker was reached"
+read = "no"
+
+[[record.search]]
+source = "forward-citations"
+query = "works citing doi:10.1007/BF00049427: OpenAlex (37) and Semantic Scholar (one page of up to 100, with citing sentences); works citing Gy, Integers 26 (OpenAlex, 1)"
+found = "by title and citing sentence none treats (3.5)"
+read = "partly"
+gap = "citing sentences exist for about half of the works; apart from Gy's paper none was opened"
+
+[[record.construction]]
+kind = "doubling"
+tried = "nothing: the claim is an inequality for all n, m"
+result = "does not apply"
+reaches = "no"
+
+[[record.construction]]
+kind = "product"
+tried = "nothing: no object is built"
+result = "does not apply"
+reaches = "no"
+
+[[record.construction]]
+kind = "direct-sum"
+tried = "nothing: no object is built"
+result = "does not apply"
+reaches = "no"
+
+[[record.construction]]
+kind = "recursive"
+tried = "induction on n for (3.5) itself was not tried"
+result = "not known"
+reaches = "no"
+
+[[record.construction]]
+kind = "deletion"
+tried = "nothing: no object is built"
+result = "does not apply"
+reaches = "no"
+
+[[record.construction]]
+kind = "table"
+tried = "no table of the quantity exists; numerical evidence is mentioned by Sibuya"
+result = "gives finitely many n only"
+reaches = "no"
+
+[[record.construction]]
+kind = "corollary"
+tried = "Newton's inequality for the real-rooted row polynomials; Sibuya's (3.2); Canfield and Pomerance (2); Gy's (2.4), alone and with his bound in Lemma 2.1"
+result = "the first two are weaker; the third gives m >= 5 and large n; Gy's (2.4) alone does not give (3.5) for nine pairs (n,m), and his Lemma 2.1 is too weak elsewhere. With the ratio bound of PROOF.md, Lemma 4, it does, so the proof is a short step from Gy's inequality"
+reaches = "no"

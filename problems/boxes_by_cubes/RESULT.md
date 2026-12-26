@@ -19,7 +19,7 @@ Written `h × y × z`, with h the thickness, "tileable" meaning tiled by integer
 
 **By computer, for every length z:**
 
-6. The exact lists of z for 80 cross-sections h × y (`result.json`, "strips"). CI proves 29 of them: thickness 7 for 7 ≤ y ≤ 22, and some of thickness 9, 10 and 11. The others, among them thickness 7 for 23 ≤ y ≤ 36, come from one program (`strip.cpp`) and nobody has checked them with a second one.
+6. The exact lists of z for 80 cross-sections h × y (`result.json`, "strips"). CI proves 29 of them: thickness 7 for 7 ≤ y ≤ 22, and some of thickness 9, 10 and 11. The others, among them thickness 7 for 23 ≤ y ≤ 36, come from `strip.cpp`. Eight of these (7 × 23, 24, 25 and 28, 9 × 15 and 16, 11 × 11, 12 × 12) were also proved once with the code of `verify.py`, outside CI; the rest rest on one program.
 
 The table gives the least generators of the possible z: z is possible exactly when it is a sum of them. Entries in *italics* were computed off CI only.
 

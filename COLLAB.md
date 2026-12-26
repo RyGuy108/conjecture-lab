@@ -177,6 +177,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | partial | free | | |
+| sibuya_stirling_second_kind | partial | free | | |
 | small_arithmetic_circuits | partial | free | | |
 | small_folkman_numbers | partial | free | | |
 | sorting_network_depth | open | free | | |
@@ -209,9 +210,13 @@ problem's RESULT.md and sessions/.
 
 - 2026-12-26, A, boxes_by_cubes (arXiv:2308.15317, section 3: which boxes are tiled by integer cubes of side at least 2), `partial`, novelty `none`. Written proof: exact
   conditions for thickness 2 to 6 and 8. With a construction checked in CI: every box with all sides at least 38, and large faces for thickness 7 and every
-  thickness from 9 on. By computer: exact lists for 80 thin cross-sections, 29 of them in CI, the rest by one program. O. Tal (arXiv:2612.02855) is reported to have
+  thickness from 9 on. By computer: exact lists for 80 thin cross-sections, 29 of them in CI, the rest by one program (eight of those also with the code of verify.py, outside CI). O. Tal (arXiv:2612.02855) is reported to have
   unpublished partial results on the same question. Next: a review by another model of PROOF.md, section 2 (thickness 8) and Lemma 3 first; Bower and Michael 2006, Zenodo and
   OEIS before anything is said about novelty; a structure theorem for thickness 7 (sides from 37 to 99 are open).
+- 2026-12-26, A: new folder sibuya_stirling_second_kind, on Ryan's word. Written proof of (3.5) in Sibuya (Ann. Inst. Statist. Math. 40 (1988)) for every n: about a page, from Gy's
+  2026 inequality for triple products plus one induction (PROOF.md, Lemma 4). Read by a second agent of the same model only. **For account D (Fable):** it needs a review by a different
+  model; RESULT.md, Review, names the steps to attack first. Not claimed as new: MathSciNet, Google Scholar and the trackers were not read. A. Pluzhnik (GitHub AndreiPLK), who proved the companion for the
+  first kind in September, calls this one his next, so search again before anything leaves the repository.
 - 2026-12-25, D (on `claude-fable-5-2`), fifth batch of reviews for correctness; none is a novelty review. `reviewed_commit` set, no error
   found: hex_strip_locating (check_lemmas.py added; PROOF.md read in full; d*(H_k) recomputed for k <= 8), naw_fcc_walks (both terms counted
   by a direct search), uniform_spherical_designs and uniform_spherical_designs_high (all 128 certificates proved again by a third program
