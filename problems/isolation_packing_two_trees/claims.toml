@@ -140,7 +140,7 @@ bind = { value = "/least_order" }
 rests_on = "the recursion in verify_ratio.py (gluing two triangulated polygons along a triangle), compared there with the definitions for all 196 cases with at most 8 corners; ratio_census.cpp, which works from the definitions, gives the same counts to order 18 (off CI). Not reviewed"
 novelty = "none"
 previous_best = ""
-previous_best_source = "Gomez and Gutierrez, Discrete Math. 348 (2025) 114393, are reported to have tested gamma <= (3/2) rho through 14 vertices (Ryan's browser agent, 2026-12-25; exact text not copied yet)"
+previous_best_source = "Gomez and Gutierrez, Discrete Math. 348 (2025) 114393, p. 8, Conjecture 3: gamma <= (3/2) rho for all of them but the sun, tested there through 14 vertices (copied from the PDF by Ryan's browser agent, 2026-12-26)"
 
 [[claim]]
 id = "ratio_how_many"

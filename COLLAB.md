@@ -211,8 +211,9 @@ problem's RESULT.md and sessions/.
 - 2026-12-26, A: literature records of house_saturation, one_plus_n_vortex_equilibria, inertia_bound_order11, magnetic_vortex_degeneracy, isolation_packing_two_trees and representation_number_chessboards now hold the searches that
   Ryan's browser agent made on 2026-12-25 (Google Scholar, MathSciNet, zbMATH, Zenodo, House of Graphs), with what stayed unread. Every claim stays at novelty `none`. **Prior announcement found:** Theorem B and Theorem A for MOPs of
   isolation_packing_two_trees are in the abstract of a Zenodo preprint of 30 Nov 2026 by Z. He, since removed. inertia_bound_order11: Small's thesis (2015) confirms the count 573, and Elzinga's thesis (2007) has order at most 10.
-  **New in isolation_packing_two_trees, not reviewed (RATIO.md):** the least order of a MOP other than the sun with gamma > (3/2) rho is 17, with 15 graphs. **For account D (Fable):** read RATIO.md, verify_ratio.py and ratio_census.cpp only;
-  PROOF.md has not changed since your review. Open: the exact words of Conjecture 3 in the journal version of Gómez and Gutiérrez; Guo 1996 and Almeida, Bethuel and Guo 1997 for magnetic_vortex_degeneracy.
+  **New in isolation_packing_two_trees, not reviewed (RATIO.md):** the least order of a MOP other than the sun with gamma > (3/2) rho is 17, with 15 graphs. This refutes Conjecture 3 of Gómez and Gutiérrez,
+  Discrete Math. 348 (2025) 114393, p. 8. **For account D (Fable):** read RATIO.md, verify_ratio.py and ratio_census.cpp only;
+  PROOF.md has not changed since your review. Open: Guo 1996 and Almeida, Bethuel and Guo 1997 for magnetic_vortex_degeneracy.
 - 2026-12-26, A: new folder kneser_damage_number, on Ryan's word. Written proof that dmg(KG(n,k)) = 2 C(n-2,k-1) for all k >= 2, n >= 2k+2, the question of
   arXiv:2608.15226, Section 5, and a better lower bound for n = 2k+1. Upper bound: a strategy with nested differences. Lower bound: closed families and an explicit positive semidefinite matrix;
   certificate.py checks the signs for all n and k. Read by one other agent of the same model only. Next: a review by a different model (start with Lemma 2 and section 5), and n = 2k+1 for k >= 4.

@@ -30,7 +30,7 @@ In each case also: equality for every value of rho. Proofs: PROOF.md. There is n
 Added on 2026-12-26 (RATIO.md):
 
 - **R.** The least order of a MOP other than the sun with gamma > (3/2) rho is 17, and there are exactly 15 such MOPs on 17 vertices. For every k >= 2 there is
-  a MOP on 7k - 4 vertices with gamma >= 2k - 1 and rho <= k.
+  a MOP on 7k - 4 vertices with gamma >= 2k - 1 and rho <= k. This refutes Conjecture 3 of Gómez and Gutiérrez, Discrete Math. 348 (2025) 114393, p. 8.
 
 ## Literature check
 
@@ -81,13 +81,13 @@ Added on 2026-12-26 (RATIO.md):
     gamma <= 3 rho for MOPs. Conjecture 3 (p. 11): gamma <= 2 rho for MOPs, with the sun as an example of equality. This version does **not** conjecture that the
     sun is the only example. The source says (p. 15) of the journal version, Discrete Math. 348 (2025) 114393: "it is observed that the
     sun graph of order 6 is an example where gamma/rho = 2, and they conjecture that this is the only such MOP". The journal
-    version was **not read**, so that attribution rests on the source.
+    version says something stronger (below).
   - M. Bonamy, M. Csikós, A. Gujgiczer, Y. Yuditsky, "On graph classes with constant domination-packing ratio", arXiv:2503.05562v1, Theorem 1.9:
     gamma <= k rho for treewidth at most k. This proves Conjecture 3, and it does not discuss equality for MOPs.
   - The journal version of Gómez and Gutiérrez, Discrete Math. 348 (2025) 114393. Its public page was opened on 2026-12-26: abstract, introduction and the first lines of each section, with Theorem 5,
-    gamma <= min(3 rho, (9/4) rho + t/4) for MOPs, t the number of vertices of degree at most 3. The final remarks are cut off before Conjecture 3. Ryan's browser agent had the full text open through UT Austin on
-    2026-12-25 and reports Conjecture 3 as gamma <= (3/2) rho for MOPs, "excluding the sun graph", with experiments through 14 vertices. **Its exact wording and page have still to be copied**, since
-    arXiv:2606.18172, p. 15, describes the conjecture differently (above). What follows for R: RATIO.md.
+    gamma <= min(3 rho, (9/4) rho + t/4) for MOPs, t the number of vertices of degree at most 3. The final remarks are cut off before Conjecture 3. Ryan's browser agent opened the published PDF through UT Austin and
+    copied from p. 8 (2026-12-26): "Conjecture 3. For any maximal outerplanar graph G distinct from the sun graph, gamma(G) <= (3/2) rho(G)." By its report, the paragraph before says that all MOPs through 14 vertices were tested except the sun, whose ratio is 2, and the
+    sentence after it that the family of Figure 5(b) attains the bound. So arXiv:2606.18172, p. 15, describes the conjecture differently from its text (above). **R refutes it** (RATIO.md).
   - M. A. Henning, P. V. Maniya, D. Pradhan, "Domination number versus packing number in graphs", Discuss. Math. Graph Theory 46 (2026) 655-676 (opened 2026-12-26): for MOPs only gamma <= 3 rho, quoted from Gómez and
     Gutiérrez and marked as improvable; no conjecture on MOPs. J. Gutiérrez, K. Paul, arXiv:2606.29199v2 (8 Dec 2026, opened 2026-12-26): cubic graphs; nothing on MOPs.
   - Á. Dúcz, A. Gujgiczer, "Domination and packing in graphs", arXiv:2602.18402v1; W. Cames van Batenburg, "Domination-packing ratio for planar and unit disk

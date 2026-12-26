@@ -3,14 +3,13 @@
 Definitions are in STATEMENT.md: gamma is the domination number, rho the packing number, a MOP is a triangulated polygon. The sun is the MOP
 on 6 vertices with gamma = 2 and rho = 1. This page is not part of the review of PROOF.md (RESULT.md, Review).
 
-**Why.** Ryan's browser agent opened the journal version of Gómez and Gutiérrez (Discrete Math. 348 (2025) 114393) on 2026-12-25 and reports its Conjecture 3 as
-gamma <= (3/2) rho for every MOP other than the sun, tested there on all MOPs with at most 14 vertices. The exact wording has not been copied out yet. Boyer, Goddard and
-Henning (arXiv:2606.18172v1, p. 15) describe the conjecture of the same paper differently: the sun is the only MOP with gamma = 2 rho. So:
+**Why.** Conjecture 3 of R. Gómez and J. Gutiérrez, "Domination and packing in graphs", Discrete Math. 348 (2025) 114393, p. 8, reads
 
-- **if** the conjecture reads gamma <= (3/2) rho for all MOPs but the sun, the graphs below are counterexamples, and the smallest ones have 17 vertices;
-- if it is the one that arXiv:2606.18172 describes, it is Theorem B of PROOF.md, and this page refutes nobody.
+> For any maximal outerplanar graph G distinct from the sun graph, gamma(G) <= (3/2) rho(G).
 
-The statements below do not depend on which it is.
+**It is false: the graphs below are counterexamples, and the smallest ones have 17 vertices.** The paper tested all MOPs with at most 14 vertices, and says that an infinite family (its Figure 5(b))
+attains the bound; both agree with the counts here. Ryan's browser agent copied the conjecture out of the published PDF, opened through UT Austin, on 2026-12-26; the sentences around it are known here in its paraphrase only.
+Boyer, Goddard and Henning (arXiv:2606.18172v1, p. 15) describe the conjecture of the journal version differently: the sun is the only MOP with gamma = 2 rho. That weaker statement is true (Theorem B of PROOF.md).
 
 ## 1. A family: for every k >= 2 a MOP on 7k - 4 vertices with gamma >= 2k - 1 and rho <= k
 

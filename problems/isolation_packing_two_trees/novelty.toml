@@ -65,10 +65,10 @@ gap = "titles and snippets only, two queries"
 
 [[record.search]]
 source = "record-holder"
-query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the public page of the journal version, Discrete Math. 348 (2025) 114393 (account A, 2026-12-26), and its full text (browser agent, 2026-12-25)"
-found = "no answer to the question. The browser agent reports Conjecture 3 of the journal version as gamma <= (3/2) rho for maximal outerplanar graphs other than the sun (RATIO.md)"
+query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the public page of the journal version, Discrete Math. 348 (2025) 114393 (account A, 2026-12-26), and its full text (browser agent, 2026-12-25 and 2026-12-26)"
+found = "no answer to the question. Conjecture 3 of the journal version (p. 8) is gamma <= (3/2) rho for every maximal outerplanar graph but the sun, false by RATIO.md"
 read = "partly"
-gap = "the exact wording of Conjecture 3 in the journal version was not copied"
+gap = "the full text of the journal version was read by the browser agent only"
 
 [[record.search]]
 source = "oeis"
@@ -185,10 +185,10 @@ gap = "titles and snippets only, two queries"
 
 [[record.search]]
 source = "record-holder"
-query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the public page of the journal version, Discrete Math. 348 (2025) 114393 (account A, 2026-12-26), and its full text (browser agent, 2026-12-25)"
-found = "no answer to the question. The browser agent reports Conjecture 3 of the journal version as gamma <= (3/2) rho for maximal outerplanar graphs other than the sun (RATIO.md)"
+query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the public page of the journal version, Discrete Math. 348 (2025) 114393 (account A, 2026-12-26), and its full text (browser agent, 2026-12-25 and 2026-12-26)"
+found = "no answer to the question. Conjecture 3 of the journal version (p. 8) is gamma <= (3/2) rho for every maximal outerplanar graph but the sun, false by RATIO.md"
 read = "partly"
-gap = "the exact wording of Conjecture 3 in the journal version was not copied"
+gap = "the full text of the journal version was read by the browser agent only"
 
 [[record.search]]
 source = "oeis"
@@ -305,10 +305,10 @@ gap = "titles and snippets only, two queries"
 
 [[record.search]]
 source = "record-holder"
-query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the public page of the journal version, Discrete Math. 348 (2025) 114393 (account A, 2026-12-26), and its full text (browser agent, 2026-12-25)"
-found = "no answer to the question. The browser agent reports Conjecture 3 of the journal version as gamma <= (3/2) rho for maximal outerplanar graphs other than the sun (RATIO.md)"
+query = "arXiv:2606.18172v1 in full; its citing papers as listed by pith.science (arXiv:2612.08962, 2607.13424); arXiv:2402.05088v2 (Gomez, Gutierrez) in full; the public page of the journal version, Discrete Math. 348 (2025) 114393 (account A, 2026-12-26), and its full text (browser agent, 2026-12-25 and 2026-12-26)"
+found = "no answer to the question. Conjecture 3 of the journal version (p. 8) is gamma <= (3/2) rho for every maximal outerplanar graph but the sun, false by RATIO.md"
 read = "partly"
-gap = "the exact wording of Conjecture 3 in the journal version was not copied"
+gap = "the full text of the journal version was read by the browser agent only"
 
 [[record.search]]
 source = "oeis"

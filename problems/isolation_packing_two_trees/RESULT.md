@@ -11,25 +11,25 @@ iota is the isolation number, gamma the domination number and rho the packing nu
   2-trees, the question asked for MOPs in arXiv:2606.18172v1, p. 18. The answer for MOPs was announced before, on 30 Nov 2026 (Earlier announcement, below). Equality holds for MOPs with every value of rho. K4 cannot be replaced by K5: a
   3-tree on 11 vertices has iota = 2, rho = 1.
 - **B.** gamma(G) <= 2 rho(G) - 1 for every MOP G other than the 6-vertex sun, with equality for every value of rho. So the sun is the only MOP with gamma = 2 rho, which the
-  same source calls a conjecture of Gómez and Gutiérrez (their arXiv version does not state it; for their journal version see RATIO.md). Announced before, too.
+  same source calls a conjecture of Gómez and Gutiérrez (neither their arXiv version nor Conjecture 3 of their journal version says that; RATIO.md). Announced before, too.
 - **C.** iota(G) <= 2 rho(G) - 1 for every connected outerplanar graph G other than C5, with equality for every value of rho.
 - **R** (added 2026-12-26, RATIO.md; not reviewed). The smallest MOPs other than the sun with gamma > (3/2) rho have 17 vertices, and there are exactly 15 of them, all with gamma = 5 and rho = 3 (computation, two programs). For every k >= 2 a
   MOP on 7k - 4 vertices has gamma >= 2k - 1 and rho <= k (half a page, by hand).
 
-**What R means for the published conjecture depends on its wording.** Ryan's browser agent reports that the journal version of Gómez and Gutiérrez conjectures gamma <= (3/2) rho for every MOP but the sun, tested through 14
-vertices. If it says that, it is false from 17 vertices on. Its exact words are still to be copied; arXiv:2606.18172, p. 15, describes the conjecture as Theorem B.
+**R refutes a published conjecture.** Conjecture 3 of Gómez and Gutiérrez, Discrete Math. 348 (2025) 114393, p. 8: "For any maximal outerplanar graph G distinct from the sun graph, gamma(G) <= (3/2) rho(G)." It was tested there through 14 vertices, and it fails first at 17. The text was
+copied from the published PDF by Ryan's browser agent on 2026-12-26. arXiv:2606.18172, p. 15, describes the conjecture as the weaker Theorem B, which is true. No earlier refutation was found (STATEMENT.md); R is not reviewed yet.
 
 **Earlier announcement.** Theorem A for MOPs and Theorem B are stated in the abstract of a Zenodo preprint by Zixuan He of 30 Nov 2026 (doi:10.5281/zenodo.24665873), which Zenodo removed on 18 Dec 2026; its proof could not be read
 (STATEMENT.md). So neither is claimed as first here. What was not found elsewhere: Theorem A for K4-free chordal graphs and 2-trees, Theorem C, and R.
 
 Smaller observations: gamma = 2 rho does occur among connected outerplanar graphs with rho >= 2 (an example on 10 vertices is recorded), so B does not extend to
 them. No connected outerplanar graph with at most 9 vertices has gamma = 2 rho >= 4 (two programs), so 10 is the least order; `census.py` finds 10 such graphs on 10 vertices. The graphs G'_k of arXiv:2402.05088v2, p. 10 (k four-cycles in a row, joined by
-single edges), are stated there to have gamma = 2 rho = 2k, but gamma(G'_2) = 3: x2, y1, y4 dominate, and two vertices do not. The journal version was not read, and the upper bound proved there is not affected. The inequality gamma <= iota + rho, which would sharpen B in view of A and which holds for all MOPs with at most 15 vertices (census.py), is false: a MOP on 345 vertices has gamma = 101, iota = 35, rho = 65. The families that show equality in B also show that no
+single edges), are stated there to have gamma = 2 rho = 2k, but gamma(G'_2) = 3: x2, y1, y4 dominate, and two vertices do not. The journal version was not checked for this, and the upper bound proved there is not affected. The inequality gamma <= iota + rho, which would sharpen B in view of A and which holds for all MOPs with at most 15 vertices (census.py), is false: a MOP on 345 vertices has gamma = 101, iota = 35, rho = 65. The families that show equality in B also show that no
 bound gamma <= c rho + d with c < 2 holds for MOPs. gamma is not bounded in terms of iota alone: a fan with one more vertex on each path edge has
 iota = 1 and arbitrarily large gamma.
 
 No claim of novelty is made. Google Scholar, MathSciNet, zbMATH, Zenodo's own search and House of Graphs were searched in part by Ryan's browser agent on 2026-12-25 (STATEMENT.md). Still missing for `candidate`: the trackers of
-machine-found results, and the exact text of the journal version of Gómez and Gutiérrez.
+machine-found results.
 
 ## How it was checked
 
