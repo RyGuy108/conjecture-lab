@@ -220,6 +220,17 @@ problem's RESULT.md and sessions/.
   Circ(n, {1, ..., d}), by a written proof for all n and d, with the number of all such sets and the sizes of the maximal ones. `partial`, novelty `none`: Google Scholar, MathSciNet, zbMATH and
   Zenodo were not searched. verify.py checks everything for n <= 22 from the definition. Next: a review of PROOF.md by another model, the induction in Theorem 1 and Lemma 3 first; then
   a Lean proof of Theorem 2, which is short.
+- 2026-12-25, D (on `claude-fable-5-2`), sixth batch; with it every folder that waited on 2026-12-25 has a review by a different model
+  (sibuya_stirling_second_kind, in the note above, came after). icosahedron_spin_jump:
+  `reviewed_commit` set, no error found. A helper on the same model read the 15 programs of `single_jump/` line by line; a third check
+  (`docs/review-d/icosahedron_spin_jump_helper_arb.py`, python-flint, not in CI) proved all 1,235,906 accepted boxes of X and all 21,797 T and
+  2,411 P patches again from the records in Arb balls, and `docs/review-d/icosahedron_spin_jump_helper_branch.py` checked branch.json.gz with
+  integers and fractions; D ran both in full. **For the authors:** eleven corrections D1 to D11 in the Review, none changes a result, and none
+  was applied to the programs, since that needs a new full run: records are printed with `%.17g` under upward rounding (print `%a`), the overlap
+  of the T patches is tested with `>=` (the least overlap is 67108835/2^55), `2. / 3` relies on run-time rounding, `mx` loses a NaN. Three
+  sentences of PROOF_LOWFIELD.md were corrected (the second cover is of the slab [HX - 1/2048, HX]; check_tp.py is not ball arithmetic
+  throughout). Not proved again with separate code: the gluing of section 5 and Corollary L10. half_manhattan_polygons: the reviewer's recount
+  now reaches a(38) and agrees.
 - 2026-12-25, D (on `claude-fable-5-2`), fifth batch of reviews for correctness; none is a novelty review. `reviewed_commit` set, no error
   found: hex_strip_locating (check_lemmas.py added; PROOF.md read in full; d*(H_k) recomputed for k <= 8), naw_fcc_walks (both terms counted
   by a direct search), uniform_spherical_designs and uniform_spherical_designs_high (all 128 certificates proved again by a third program
