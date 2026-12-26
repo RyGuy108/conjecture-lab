@@ -1,4 +1,4 @@
-# Searches of 24, 25 and 26 December 2026. Incomplete: two papers are unread and several lists were walked only in part, so the claim stays at level "none".
+# Searches of 24, 25 and 26 December 2026. Incomplete: several lists were walked only in part, so the claim stays at level "none".
 
 [[record]]
 claim = "theorem_a"
@@ -58,7 +58,7 @@ source = "surveys-tables"
 query = "dynamic survey DS19v2 (2021): house, theta graph, C5 with a chord, complement of P5; Jambulapati and Faudree 2014, table for n = 5..9; MathSciNet \"saturation number\" AND \"house graph\" and the title of the source; zbMATH \"saturation number\" & \"house graph\" (browser agent, 2026-12-25); 2026-12-26: full text of DS19v2 searched for house, theta, chord; Faudree and Gould 2013 read in full from the author copy"
 found = "survey: no occurrence found through a tool that answers questions on its text. Table: house values read as 5, 8, 9, 10, 12, nothing for general n. MathSciNet: no match; zbMATH: the source only. 2026-12-26: no mention in DS19v2; Faudree and Gould treat complete graphs minus a graph on at most 4 vertices, so not the house"
 read = "partly"
-gap = "the 2014 table was read only as extracted text with misaligned columns; the printed version (JCMCC 99, 2016) was not reachable"
+gap = "the 2014 table was read in the manuscript (p. 6, clean columns, 2026-12-26), not in the printed version (JCMCC 99, 2016)"
 
 [[record.search]]
 source = "google-scholar"
@@ -72,7 +72,7 @@ source = "record-holder"
 query = "arXiv papers of Hua and Peng and of Bian, Cui, Ji and Ma: 2606.22006v2, 2606.22011v1 and v3, 2608.16069v1; 2026-12-26: list of arXiv papers of S. Ji; Figure 3 of 2606.22011v1"
 found = "no solution in any; by Table 1 and Figure 3 of 2606.22011v1 the forthcoming paper of Ji et al. is on the kite and on K_4 with a subdivided edge, not on the house"
 read = "partly"
-gap = "not read: Hua and Peng, Minimum bull-saturated graphs, Discrete Math. 349 (2026) 114674; Zhang, Bian, Gould and Ji, SSRN 6642106 (by title not on the house)"
+gap = "read by a browser agent only, 2026-12-26, no house in either: Hua and Peng, Minimum bull-saturated graphs, pp. 1-13; Zhang, Bian, Gould and Ji, SSRN 6642106, except two half pages"
 
 [[record.search]]
 source = "ai-trackers"

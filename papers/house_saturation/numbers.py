@@ -2,7 +2,7 @@
 
     python3 papers/house_saturation/numbers.py [FILE...]
 
-Without files it tests all house-saturated graphs with 5 <= n <= 9 (built here) and the recorded extremal graphs. FILE is
+Without files it tests all house-saturated graphs with 5 <= n <= 8 (built here) and the recorded extremal graphs. FILE is
 the output of docs/review-d/house_saturation_fable_gen.c, for example `gen 11 55`: lines "S n e a-b a-b ...".
 A failed statement is printed and the exit code is 1. This tests statements, not arguments.
 """
