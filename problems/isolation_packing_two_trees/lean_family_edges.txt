@@ -1,0 +1,4 @@
+M1 y b,y z,z b,c0 b,c0 y,c0 p0,c0 q0,p0 b,p0 r0,p0 s0,q0 p0,q0 r0,r0 s0,u0 p0,u0 s0,v0 r0,v0 s0
+M2 y b,y z,z b,c0 b,c0 y,c0 p0,c0 q0,p0 r0,p0 s0,q0 p0,q0 r0,r0 s0,u0 p0,u0 s0,v0 r0,v0 s0,c1 b,c1 c0,c1 p0,c1 p1,c1 q1,p1 b,p1 r1,p1 s1,q1 p1,q1 r1,r1 s1,u1 p1,u1 s1,v1 r1,v1 s1
+M3 y b,y z,z b,c0 b,c0 y,c0 p0,c0 q0,p0 r0,p0 s0,q0 p0,q0 r0,r0 s0,u0 p0,u0 s0,v0 r0,v0 s0,c1 b,c1 c0,c1 p0,c1 p1,c1 q1,p1 r1,p1 s1,q1 p1,q1 r1,r1 s1,u1 p1,u1 s1,v1 r1,v1 s1,c2 b,c2 c1,c2 p1,c2 p2,c2 q2,p2 b,p2 r2,p2 s2,q2 p2,q2 r2,r2 s2,u2 p2,u2 s2,v2 r2,v2 s2
+M4 y b,y z,z b,c0 b,c0 y,c0 p0,c0 q0,p0 r0,p0 s0,q0 p0,q0 r0,r0 s0,u0 p0,u0 s0,v0 r0,v0 s0,c1 b,c1 c0,c1 p0,c1 p1,c1 q1,p1 r1,p1 s1,q1 p1,q1 r1,r1 s1,u1 p1,u1 s1,v1 r1,v1 s1,c2 b,c2 c1,c2 p1,c2 p2,c2 q2,p2 r2,p2 s2,q2 p2,q2 r2,r2 s2,u2 p2,u2 s2,v2 r2,v2 s2,c3 b,c3 c2,c3 p2,c3 p3,c3 q3,p3 b,p3 r3,p3 s3,q3 p3,q3 r3,r3 s3,u3 p3,u3 s3,v3 r3,v3 s3

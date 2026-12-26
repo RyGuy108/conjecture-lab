@@ -19,14 +19,14 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 | Metric | Count |
 | --- | ---: |
 | **Problems** (95 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **105** |
-| ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 1 |
-| 🟢 Written proof, reviewed for correctness by a different model or a person | 20 |
+| ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 2 |
+| 🟢 Written proof, reviewed for correctness by a different model or a person | 19 |
 | 🟡 Written proof, waiting for a review of its current text | 0 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **753 single claims**. A script in CI checks 557 of them, 134 were checked by program outside CI, 61 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **755 single claims**. A script in CI checks 559 of them, 134 were checked by program outside CI, 61 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -41,7 +41,7 @@ Each of these has a written proof or a checkable construction in its folder, and
   [Proof](problems/house_saturation/PROOF.md) · [Result](problems/house_saturation/) · [Paper source](papers/house_saturation/)
 - 🟢 **Equally spaced lines and the p-frame energy.** Let *N* ≥ 5 and *m* = ⌊*N*/2⌋. For every real *p* with 2*m* − 2 < *p* < 2*m*, the *N* equally spaced lines are, up to rotation, the only minimum of the p-frame energy among *N* points on the circle. This is the range that D. Riley (arXiv:2612.29816) left open and expected from experiments; no earlier proof found.
   [Proof](problems/pframe_circle_ngon/PROOF.md) · [Result](problems/pframe_circle_ngon/) · [Paper source](papers/pframe_polygon/)
-- 🟢 **Conjecture 3 of Gómez and Gutiérrez is false.** They conjectured γ ≤ (3/2)ρ, domination against packing number, for every maximal outerplanar graph except the sun (Discrete Math. 348 (2025) 114393). It fails first at 17 vertices, for exactly 15 graphs, and in an infinite family γ/ρ comes as close to 2 as one likes. One of the 15 graphs, and a family of the same kind, appeared first in [FlareZ123/sniper](https://github.com/FlareZ123/sniper), which does not mention the conjecture.
+- ✅ **Conjecture 3 of Gómez and Gutiérrez is false.** They conjectured γ ≤ (3/2)ρ, domination against packing number, for every maximal outerplanar graph except the sun (Discrete Math. 348 (2025) 114393). Proved in Lean 4: the conjecture is false; a maximal outerplanar graph on 17 vertices, not the sun, has ρ = 3 and γ = 5; and for every *k* ≥ 2 one on 7*k* − 4 vertices has ρ = *k* and γ = 2*k* − 1, so γ/ρ comes as close to 2 as one likes. By computer enumeration, not in Lean: 17 is the least order, and exactly 15 graphs of that order fail. One of the 15 graphs, and a family of the same kind, appeared first in [FlareZ123/sniper](https://github.com/FlareZ123/sniper), which does not mention the conjecture.
   [Proof](problems/isolation_packing_two_trees/RATIO.md) · [Result](problems/isolation_packing_two_trees/)
 - 🟢 **Sibuya's 1988 conjecture on Stirling numbers.** For every *n* ≥ 3 the sequence (*m*−1)²/(*n*−*m*+1) · *S*(*n*,*m*)/*S*(*n*,*m*−1), *m* = 2, …, *n*, is strictly decreasing. The proof builds on a 2026 inequality of Gy; no earlier proof found.
   [Proof](problems/sibuya_stirling_second_kind/PROOF.md) · [Result](problems/sibuya_stirling_second_kind/)
@@ -66,13 +66,13 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 
 | | Problem | Result |
 | --- | --- | --- |
+| ✅ | [Isolation number, domination number and packing number in 2-trees and outerplanar graphs](problems/isolation_packing_two_trees/) | Conjecture 3 of Gómez and Gutiérrez is false, first at 17 vertices. Also three inequalities, two of them proved earlier in FlareZ123/sniper. [Details](docs/results.md#isolation_packing_two_trees) |
 | 🟢 | [Least order of a graph needing four cops against an attacking robber](problems/attacking_robber_small/) | The least order is 12, attained by one cubic graph. The least order where the attacking robber costs two extra cops is 13. [Details](docs/results.md#attacking_robber_small) |
 | 🟢 | [General position sets of the circulant digraphs Circ(n, {1, ..., d})](problems/circulant_general_position/) | The general position number is max(r, ⌊d/r⌋ + 1) for n = qd + r with 1 ≤ r ≤ d, as conjectured in arXiv:2604.15909. [Details](docs/results.md#circulant_general_position) |
 | 🟢 | [Smallest claw-free subcubic graphs with no (1,1,3,3,4)-packing colouring](problems/gated_transversals_cubic/) | Apart from T(K₄) on 12 vertices, the least order is 36, with exactly four graphs. [Details](docs/results.md#gated_transversals_cubic) |
 | 🟢 | [Locating-dominating density of hexagonal strips](problems/hex_strip_locating/) | The minimum density for every k not divisible by 3, by an independent proof. Y. Tsujimura's preprint (December 2026) was first. [Details](docs/results.md#hex_strip_locating) |
 | 🟢 | [Saturation number of the house graph (5-cycle plus a chord)](problems/house_saturation/) | sat(n, house) = ⌈3(n−1)/2⌉ for every n ≥ 5 except n = 5 and n = 8, and all extremal graphs for odd n ≥ 7. [Details](docs/results.md#house_saturation) |
 | 🟢 | [Least order of a graph whose inertia bound is attained by no real symmetric weight matrix](problems/inertia_bound_order11/) | The least order is 11, where exactly three graphs do not attain the bound over the reals. [Details](docs/results.md#inertia_bound_order11) |
-| 🟢 | [Isolation number, domination number and packing number in 2-trees and outerplanar graphs](problems/isolation_packing_two_trees/) | Conjecture 3 of Gómez and Gutiérrez is false, first at 17 vertices. Also three inequalities, two of them proved earlier in FlareZ123/sniper. [Details](docs/results.md#isolation_packing_two_trees) |
 | 🟢 | [Damage number of Kneser graphs KG(n, k)](problems/kneser_damage_number/) | dmg(KG(n, k)) = 2·C(n−2, k−1) for all k ≥ 2 and n ≥ 2k + 2. The case n = 2k + 1 is open for k ≥ 4. [Details](docs/results.md#kneser_damage_number) |
 | 🟢 | [Representation numbers of rook and knight graphs](problems/representation_number_chessboards/) | Rook graphs, 2 ≤ m ≤ n: m if m = n, otherwise m + 1. Others had proved m = 3 and 4 before. Knight graphs with m, n ≥ 4: at least 4 on all but five boards. [Details](docs/results.md#representation_number_chessboards) |
 | 🟢 | [Representation numbers of the cubes Q_4, Q_5 and Q_6](problems/representation_number_cube5/) | R(Q₅) = R(Q₆) = 4, so 5 is the least n with R(Qₙ) < n. Halldórsson and Kitaev announced the upper bounds earlier. [Details](docs/results.md#representation_number_cube5) |

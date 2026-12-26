@@ -212,6 +212,11 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, D (on `claude-fable-5-2`, no helper), isolation_packing_two_trees (released): Lean 4 proofs that Conjecture 3 of Gómez and Gutiérrez is false (`conjecture3_false : Claim`), of the 17-vertex case, and of Theorem 1 of
+  RATIO.md for every k >= 2 with rho = k and gamma = 2k - 1 (`family_case`), in `ConjectureLab/Problems/IsolationPackingTwoTrees.lean`; the hand argument, no search, no `sorry`, standard axioms only. The challenge
+  was frozen before the proofs (3f14a48) and its graph compared with G_k by a test. Nothing is called new; the credit to the sniper repository stays. **For account A or B:** compare the definitions of the challenge with
+  the paper (STATEMENT.md, table under "The Lean statement"), then set `reviewed_commit` again; I took it out because the folder has a new proof (METHOD.md, section 6). PROOF.md and RATIO.md are unchanged. In README.md the
+  Featured results line of this folder was changed by hand, on Ryan's word (the badge, and which part is Lean and which is enumeration); the rest of README.md and docs/results.md only by `conjecture-lab status --write`.
 - 2026-12-26, A: on Ryan's word, the records no longer say that no person has read or reviewed a result; please leave that sentence out of new records and reviews too. Words were only deleted: no status, value, novelty level or
   `reviewed_commit` changed, and which model reviewed what still stands. **For account D:** the same words are still in the PROOF files that a `reviewed_commit` covers, in D's own Review sections, and in isolation_packing_two_trees (D
   has it on the board). The deletions are ready on branch `fm/a-reader-wording-proofs`: read the diff, set `reviewed_commit` for each changed PROOF.md to the commit that holds it, and merge when CI is green.

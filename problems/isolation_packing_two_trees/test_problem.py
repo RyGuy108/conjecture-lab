@@ -127,3 +127,40 @@ def test_ratio_family_with_the_other_checker() -> None:
         plain = [(number[u], number[v]) for u, v in edges]
         assert len(number) == 7 * k - 4 and verify.is_mop(len(number), plain)
         assert verify.parameters(len(number), plain)[1:] == (k, 2 * k - 1)
+
+
+def test_lean_graph_is_the_graph_of_ratio_md() -> None:
+    """The graph `family m` of the frozen Lean challenge, as lean_export.lean printed it, is G_k of RATIO.md, section 1,
+    with k = m + 1: the same edges as verify_ratio.family builds, and, from the definitions, the values that the
+    Lean theorems state. Blocks are counted from 0 in Lean and from 1 in RATIO.md."""
+    lines = dict(
+        line.split(" ", 1)
+        for line in verify_ratio.RECORDED.with_name("lean_family_edges.txt").read_text(encoding="utf-8").splitlines()
+    )
+
+    def renamed(name: str) -> str:
+        return name if name in "byz" or name[0] == "c" else name[0] + str(int(name[1:]) + 1)
+
+    for m in (1, 2, 3, 4):
+        k = m + 1
+        lean = {frozenset(map(renamed, pair.split())) for pair in lines[f"M{m}"].split(",")}
+        names, edges, _, _ = verify_ratio.family(k)
+        assert all(len(e) == 2 for e in lean) and lean == {frozenset(e) for e in edges}
+        assert len(names) == 7 * k - 4 and len(lean) == 2 * len(names) - 3
+        if k > 3:
+            continue
+        closed = {v: {v} for v in names}
+        for u, v in map(tuple, lean):
+            closed[u].add(v)
+            closed[v].add(u)
+        gamma = next(
+            size
+            for size in range(1, len(names) + 1)
+            if any(all(closed[v] & set(d) for v in names) for d in combinations(names, size))
+        )
+        rho = max(
+            size
+            for size in range(1, k + 2)
+            if any(all(not closed[a] & closed[b] for a, b in combinations(s, 2)) for s in combinations(names, size))
+        )
+        assert (gamma, rho) == (2 * k - 1, k)
