@@ -20,7 +20,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 The word "real" cannot be dropped: by 3, statements 1 and 2 and the case n = 11 of 4 are false over Hermitian matrices.
 For n >= 12 nothing is claimed over them. Many papers since 2018 define the bound with Hermitian matrices.
 
-Statement 1 has a part that is in the literature: Elzinga and Gregory (2010) state that all graphs of order at
+Statement 1 has a part that is in the literature: Elzinga (thesis, 2007, p. 88) and Elzinga and Gregory (2010) state that all graphs of order at
 most 10 attain the bound over the reals, from their own computer search and without certificates. What this
 record adds to that part is the certificates. The method for showing that a graph does not attain the bound is
 Sinkovic's (arXiv:1609.02826). F. Ihringer's blog remark (27 July 2019) that the smallest such graph "has 16
@@ -34,12 +34,12 @@ Nothing here is claimed as unknown before; all claims have novelty level `none`.
   undergraduate project with Zach Dockstader on finding graphs whose inertia bound is not tight. The abstract gives
   no graph and no order, and no paper was found. They may have had the examples of order 11. Only Ryan can send this
   question; nothing has been sent.
-- **B. L. Small's thesis has to be read** (On alpha-critical graphs and their construction, Washington State University,
-  2015). By its library page it enumerates alpha-critical graphs up to 13 vertices, so its tables can confirm or refute 573.
-- Elzinga's thesis (Queen's University, 2007), Godsil's lecture notes (2004) and the published version of Sinkovic's
-  paper were not read.
-- OEIS search, Zenodo, DataCite and Google Scholar could not be searched from here; the arXiv listing of the last
-  twelve months was searched by keyword only (novelty.toml).
+- Godsil's lecture notes (2004) and the published version of Sinkovic's paper were not read.
+- OEIS search, DataCite and the trackers of machine-found results were not searched; the arXiv listing of the last twelve months was searched by keyword only
+  (novelty.toml). Google Scholar, MathSciNet, zbMATH, Zenodo and House of Graphs were searched in part by Ryan's browser agent on 2026-12-25: nothing on order 11.
+
+Settled on 2026-12-26 (STATEMENT.md, Sources): Elzinga's thesis, p. 88, has the statement for order at most 10 already in 2007. **B. L. Small's thesis (2015), Table 4.1, confirms the
+number 573:** its 867 alpha-critical graphs of order 11, connected or not, are what the connected ones listed here give. So the count is not new either.
 
 ## How it was checked
 

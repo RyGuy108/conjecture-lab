@@ -70,7 +70,13 @@ No Lean challenge: the claims are finite computations, checked by verify scripts
     dissertation, TU Braunschweig 1984 (zbMATH 4014762; found through OpenAlex and the Mathematics Genealogy
     Project; the first source to get); Goddard-Henning-Oellermann 2000 (abstract only); Hattingh-Henning
     1998; Beineke-Schwenk 1976; Longani 2003; Wang-Zhang 2026, doi:10.1007/s10255-026-0114-1.
-    Not searched (access refused): Google Scholar, OEIS search, Zenodo's own search, zbMATH. MathSciNet not tried.
+    After the search below five of these six are still unread, Wang-Zhang but for its zbMATH review (extremal numbers, no Ramsey value named).
+  - By Ryan's browser agent in his own browser, 2026-12-26 (its report, not checked again here): the 12 works citing Bi, Chartrand and Zhang (2018)
+    in Google Scholar; keyword searches there, in MathSciNet (MR3774134), Zenodo and GitHub. BR_m(K_{2,2}, K_{5,5}) for m >= 9 and
+    BR_m(K_{3,3}, K_{4,4}) for m = 7, 8 not found. The zbMATH review of Nitzschke's dissertation speaks of hosts K_{p,p} only.
+    It read Goddard-Henning-Oellermann 2000 in full: square hosts only, 16 <= b(2,5) <= 19 (Theorem 5, p. 90) and b(3,4) <= 29
+    (Table 4, p. 91), no value for a rectangular host.
+    Not searched (access refused): OEIS search.
 - **Sources:**
   - Z. Bi, G. Chartrand, P. Zhang, DMGT 38 (2018) 587-605, doi:10.7151/dmgt.2034: abstract read
     2026-12-21 (geodesic.mathdoc.fr page); values via the survey below.
