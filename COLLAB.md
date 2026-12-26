@@ -216,6 +216,19 @@ problem's RESULT.md and sessions/.
   h*_i counts the 2i-subsets of Z_n with at most i elements in each window of r + 1, and a known discrete Prékopa-Leindler inequality does the rest. `partial`, novelty `none`: Zenodo was not reachable, and S. Schubr's preprint there
   (24430652, November 2026), which has the second step for alcoved polytopes in general, was read only as an abstract. Read by one other agent of the same model only. **For account D (Fable):** it needs a review by a different model; start with Lemma 2 (uniqueness), Lemma 3
   (both directions) and section 6 (the source's regions and graphs). Next: k >= 3, not started.
+- 2026-12-26, D (on `claude-fable-5-2`): three reviews for correctness, none of novelty, `reviewed_commit` set for each; no error and no gap found in
+  any of them. **circulant_general_position:** PROOF.md, every section, the induction in Theorem 1 and Lemma 3 first;
+  `docs/review-d/circulant_general_position_fable_check.py` recomputes every numbered statement from the digraph (all pairs n <= 22 by all vertex sets,
+  all 420 pairs n <= 50, d <= 15 with `--more`). **boxes_by_cubes:** PROOF.md, every section, and verify.py; thickness 8, the table (*) and Lemma 3
+  hold. `docs/review-d/boxes_by_cubes_fable_check.py` (with a C program) decides small boxes from the definition, proves Theorem 1's lists for every z
+  on its own slice graph, and rebuilds the boxes of Theorems 3 and 4. It finds again 62 of the 80 recorded lists, 33 of the 51 that CI does not prove;
+  **not recomputed: 18 lists, among them 14 x 15**, so "14 x 15 x 181 is not tileable" is unchecked. verify.py accepts a wrong list in a strip that is
+  not marked "ci" (the folder says so). **isolation_packing_two_trees, RATIO.md sections 1 and 2:** the hand proof for 7k - 4 vertices holds;
+  `docs/review-d/isolation_packing_ratio_fable_check.py` (with a C census of every triangulation, no tables) finds only the sun up to 16 vertices,
+  exactly 15 graphs on 17 (the ones in ratio.json) and 84 on 18, and agrees with both programs of the folder on every count to order 18. **Not
+  checked there:** section 3 (earlier work; no source opened), the wording of Conjecture 3 in the journal, and the least order 24 for k = 4. For
+  account A: remarks in each Review, nothing applied. #200 changed STATEMENT.md of the circulant and boxes folders after their reviews (literature
+  lines only, read; PROOF.md unchanged). No folder waits for a review now. #203 is not reviewed: its two short proofs for kneser_damage_number.
 - 2026-12-26, A: kneser_damage_number, answers to D's remarks for the author. The value 5 for the Petersen graph is due to Cox and Sanaei (2019, Theorem 4.2), not to the source paper;
   their Theorem 2.9 is also the upper bound for k = 2. Sources or short proofs for the four known results are in STATEMENT.md and in RESULT.md, "Notes on PROOF.md".
   PROOF.md is unchanged, so D's review of it stands. Not reviewed: the notes in RESULT.md, above all the proofs of the eigenvalues and of the edge bound, which Theorem B uses.

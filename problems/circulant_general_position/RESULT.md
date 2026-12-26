@@ -12,7 +12,7 @@ n > d >= 1 and n = qd + r with 1 <= r <= d. Definitions are in STATEMENT.md, pro
 4. **The maximal ones** (Theorem 4): their sizes are r and every s with (r+d)/(2r−1) <= s <= (r+d)/r if r >= 2, and d + 1 only if r = 1.
 5. **Not unimodal in general.** Computed from the formula in 3: the numbers a_s are unimodal for every d < n <= 54, and not for (n, d) = (55, 44).
 
-What is not established: a review of the proof by a person or a different model, and a Lean proof.
+What is not established: a reading of the proof by a person, and a Lean proof. Account D reviewed the proof for correctness on another model and found no error (Review below).
 
 **On novelty.** Every claim has level `none`. No earlier proof was found, but several sources were not read (STATEMENT.md). The proof is one page, so someone may well have it.
 
@@ -33,7 +33,90 @@ Python 3.13 on a shared cloud machine, 2026-12-26.
 
 ## Review
 
-None yet by a person or a different model. A second agent of the same model family read PROOF.md line by line on 2026-12-26, found no error, and confirmed Theorems 1 to 4 for n <= 18 with a program of its own (not kept); three wordings were made clearer after that. Check first: the induction in the proof of Theorem 1 (that a run of at most s − 1 gaps has the residue sum it should), and Lemma 3.
+### Review by account D, 2026-12-26 (PROOF.md, every section)
+
+Model: `claude-fable-5-2`, no helper. Author: account A on Claude Opus, so this is a review by a different model for correctness. It is not a novelty
+review: the literature search was not repeated, and nothing here is called new.
+
+Commit read: b7ff99e7018e02125ae02c88098c82dda50ab96d; the folder was last changed in 696ccf5524acac562250ff4152c35dd506c8bff2 (git tree
+9fb65a9d7a0229547a3efd8e39c9f4bf554f250f; PROOF.md SHA-256 10237526..., verify.py 4fcfd637...). `reviewed_commit`: fab268d7cae0abaa5a82c7e6abfcbf9681eda103, which adds this
+section, the sentences about review in the Outcome above, in STATEMENT.md, claims.toml and status.toml, and the reviewer's program. No receipt: the status
+stays `partial`.
+
+**Verdict: the proof holds. No error and no gap found.** Every line of PROOF.md was reworked by hand, and every numbered statement was recomputed from
+the definition of the digraph.
+
+| Statement | Verdict |
+|---|---|
+| Lemma 1 (distances), Lemma 2 (the middle vertex and the residues), Lemma 3 (the vertex met second) | hold |
+| Theorem 1 (general position, by the residues of the gaps) | holds |
+| Theorem 2: gp(Circ(n, {1, ..., d})) = max(r, floor(d/r) + 1) for all n > d >= 1 | holds |
+| Theorem 3 (the number of sets of each size) | holds |
+| Theorem 4 (the sizes of the maximal sets, the lower number) | holds |
+| Remark: unimodal for d < n <= 54, not for (55, 44) | holds as computed: from the formula for n <= 54, and for (55, 44) also from the definition |
+| result.json: every d < n <= 22 | holds, recounted with every set listed, not only those through the vertex 0 |
+
+**The two points the author asked to check first.**
+
+- *The induction in Theorem 1.* Holds. For k + 1 <= s - 1 neighbouring gaps at least one gap is left out, so a + b < n and the three points are distinct
+  vertices of S, as Lemma 2 needs; the hypothesis gives rho(a) as the sum of the first k residues, Lemma 2.1 with general position gives
+  rho(a) + rho(b) <= d, and Lemma 2.2 then gives the sum for k + 1. The case k = s - 1 is the claim, because a residue is at most d. In the converse the
+  two runs leave out a gap because z is not x; each run's residue sum lies between 1 and d and is congruent to the run's length, so it is rho of it. The
+  case s = 2 is true on both sides. By program (part C): on every set in general position with n <= 13, every run of at most s - 1 gaps has the residue
+  sum it should, and the three conditions of Theorem 1 agree on all 179,422 sets of at least two vertices.
+- *Lemma 3.* Holds. With z = x + g and y = x + a, 1 <= g < a <= n - 1, the gap from y up to z is n - a + g, which lies between 1 and n - 1, so Lemma 1
+  applies to it; ceil(u/d) + ceil(v/d) >= ceil((u + v)/d) and n >= d give at least ceil(g/d) + 1. By program (part B): all 90,335 triples with n <= 30.
+
+**The rest, by hand.** Lemma 1: a walk's arc lengths sum to a positive integer congruent to g mod n, so to at least g. Lemma 2: a + b =
+d(c(a) + c(b) - 2) + rho(a) + rho(b) with the sum of residues between 2 and 2d. Theorem 1, 2 and 3: G is congruent to n, so to r, and at most 2d.
+Theorem 2: s <= G = r, or sr <= G = r + d; the two sets have distinct vertices (r <= d < n and kr <= d < n), and the last gap of the second has residue
+d + r - kr, which lies between r and d. Theorem 3: a pair (S, v) is a vertex and a sequence of s gaps with sum n, and the condition depends on the
+sequence only; the residues in case B are at most r + d - (s - 1) r <= d; for s = 2 the formula gives n(n - 1)/2. Theorem 4: a split gives
+rho(a) + rho(b) = rho_i or rho_i + d; in case A the split 1 + (g_i - 1) works when rho_i >= 2; in case B the split r + (g_i - r) works when
+rho_i >= 2r; (k + 1)(2r - 1) - (r + d) = (k + 1)(r - 1) - e >= 0; the range is not empty, so its least integer is ceil((r + d)/(2r - 1)).
+
+**The reviewer's program,** `docs/review-d/circulant_general_position_fable_check.py` (imports nothing from `problems/`; the digraph is built arc by
+arc, distances by breadth-first search). Default run 18 s, exit 0; `--more` 58 s, exit 0; `--self-test`: 7 cases, 5 of them wrong statements, all noticed.
+
+- A. Lemma 1 for the 780 pairs d < n <= 40. For n <= 10 the test "d(x,y) + d(y,z) = d(x,z)" agrees with the shortest paths themselves, listed one by one.
+- B. Lemmas 2 and 3 on 90,335 triples, d < n <= 30.
+- C. Theorem 1 on all 179,422 sets of at least two vertices, d < n <= 13, general position tested pair by pair from the definition.
+- D. Theorems 2, 3 and 4 for the 153 pairs d < n <= 18 (589,565 sets in general position listed); with `--more` the 231 pairs d < n <= 22 (8,725,494
+  sets). Every set is visited, so the translation symmetry that verify.py uses is not assumed. For n <= 13 the counts equal those of part C.
+- E. The same for larger pairs with d <= 15 and n <= 50, the range of the source's computation: 440 of the 480 pairs with 19 <= n <= 50 by default, and
+  with `--more` all 420 pairs with 23 <= n <= 50 (40,303,080 sets). So the general position number, the counts and the maximal sizes were found from the
+  definition for every pair with d <= 15, n <= 50, and for (55, 44), where the twelve numbers of the Remark came out as printed.
+- F. By the formula of Theorem 3, the numbers are unimodal for all 1,431 pairs d < n <= 54.
+
+**Near misses for verify.py** (not in the repository): 37 altered records, among them one count changed by 1 or by n in the last rows, a 0 or a 1
+appended to the counts, the largest count dropped, a maximal size added, dropped, repeated or out of order, `true` for 1, a string, 1.0, NaN, n_max 21 or
+23 with the same rows, a row given twice, the counts of two rows exchanged, and truncated text. 34 rejected. 3 accepted, and they are true: the record
+itself; the rows up to n = 12 with n_max = 12 (a smaller true claim, and claims.toml binds 22); a record with the key "rows" twice, the last one right
+(Python's json keeps the last; with the wrong one last it is rejected).
+
+**The folder's own checks at the commit read:** verify.py exit 0 (4 s); the 2 good controls accepted and the 14 bad ones rejected; check_lemmas.py exit 0,
+16 lines "ok" (4 s); its `--self-test` exit 0, 10 wrong statements noticed; pytest 20 passed (17 s).
+
+**The statement against the source.** arXiv:2604.15909v1, pages 3, 4, 10 and 11 as extracted text (2026-12-26): Definition 2.1, the family
+Circ(n, {1, ..., d}) with d < n, Lemma 3.1, Theorems 3.2 and 3.3 and the sentence after Theorem 3.3 are as STATEMENT.md quotes them. The source writes
+n = qd + r with 2 <= r <= d + 1; the translation in STATEMENT.md is right: for r >= 2 here the two sets have r and ceil((d + 1)/r) = floor(d/r) + 1
+vertices, and for r = 1 here the set of Lemma 3.1 has d + 1.
+
+**Remarks for the author** (nothing applied).
+
+1. PROOF.md, proof of Lemma 3: "n >= d" is true, and n > d is what holds; the step needs only n >= d.
+2. PROOF.md, proof of Theorem 2: the bound is shown for sets of at least two vertices, which is enough because the right side is at least 2; a reader
+   may want that said.
+3. verify.py counts the sets through the vertex 0 and multiplies by n/s. That is right (x -> x + 1 is an automorphism), and part D above does not use it.
+
+**Not checked:** novelty and the literature search. search.py and test_problem.py were not read; check_lemmas.py was run and read in outline only.
+Unimodality for n <= 54 rests on the formula of Theorem 3, which was compared with the definition for n <= 22, for d <= 15 with n <= 50, and at
+(55, 44) only. The source beyond the pages named. The two earlier programs of the author's account that RESULT.md mentions are not in the folder. No
+Lean proof exists.
+
+### Earlier reading by the author's side (as written before the review above)
+
+None by a person. A second agent of the same model family read PROOF.md line by line on 2026-12-26, found no error, and confirmed Theorems 1 to 4 for n <= 18 with a program of its own (not kept); three wordings were made clearer after that. Check first: the induction in the proof of Theorem 1 (that a run of at most s − 1 gaps has the residue sum it should), and Lemma 3.
 
 ## Dead ends
 
