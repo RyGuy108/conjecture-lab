@@ -114,7 +114,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | attacking_robber_small | partial | free | | |
 | bb6_holdouts | open | free | | |
 | bh_ramsey_small | partial | free | | |
-| boxes_by_cubes | open | A | fm/a-boxes-by-cubes | 2026-12-26 |
+| boxes_by_cubes | partial | A | fm/a-boxes-by-cubes | 2026-12-26 |
 | cage_degree6_girth9_10 | partial | free | | |
 | canonical_ramsey_cr44 | open | free | | |
 | choice_threshold_k7n | partial | free | | |
