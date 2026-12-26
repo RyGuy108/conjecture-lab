@@ -80,7 +80,7 @@ novelty review: section 3 of RATIO.md and the literature record were not checked
 Commit read: ad055121944121ad36cf1b546b3e05991b261d21; the folder was last changed in 570c4a36ba5a3a06c1e988063a3ceb764c8e3fba (git tree
 3a11aaf8798b6b2a8879fcef1d0ac46f5167e1d7; RATIO.md SHA-256 0f648688..., verify_ratio.py e77abf88..., ratio.json d16d4fc0...). PROOF.md
 (SHA-256 d7380356...), verify.py, check_lemmas.py and result.json are the files of the review of 2026-12-25 below, byte for byte, so that review
-stands for A, B and C. `reviewed_commit`: REVIEWED_COMMIT, which adds this section, the sentences about review of R in
+stands for A, B and C. `reviewed_commit`: 63b62930c04a3b15fb3ee41b74e94c69badd6fd5, which adds this section, the sentences about review of R in
 the Outcome above, in claims.toml and in status.toml, and the reviewer's two programs. No receipt: the status stays `partial`.
 
 **Verdict: sections 1 and 2 of RATIO.md hold. No error and no gap found.**
