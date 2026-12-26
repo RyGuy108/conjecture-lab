@@ -201,7 +201,7 @@ site db2.fmi.uni-sofia.bg on 2026-12-24 (its files were read in earlier rounds);
 
 Model: `claude-fable-5-2`, for all of it (no helper). Authors: accounts A, B and C; `second_proof/` is by a helper of account B
 (Claude Opus), so this is a review by a different model for correctness. It is not a novelty review: no source was opened, no
-search was repeated, and nothing here is called new. No person has reviewed the folder. Commit reviewed: REVIEWED_COMMIT.
+search was repeated, and nothing here is called new. No person has reviewed the folder. Commit reviewed: c88a918ed299422407bdeca04746053e256482d4.
 This completes the two earlier reviews below (2026-12-22: the first proof; 2026-12-24: the written mathematics of NOTES.md).
 
 **Verdict: every claim holds on every check made**: existence of the sixteen orbits and the control (CI), the second proof of
