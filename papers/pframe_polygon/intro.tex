@@ -1,0 +1,104 @@
+\begin{abstract}
+The $p$-frame energy of $N$ unit vectors in the plane is the sum of $\abs{\ip{x_i}{x_j}}^p$ over all pairs $i\ne j$. Let $N\ge5$ and $m=\lfloor N/2\rfloor$. We prove
+that for $2m-2<p<2m$ the $N$ equally spaced lines are, up to rotation, the only minimizer. A recent preprint of Riley settles $2m\le p<2N-2$, leaves this range open, and
+expects the statement from numerical experiments. Together with Riley's theorems and a theorem of Chen, Gonzalez, Goodman, Kang and Okoudjou, it follows that the equally spaced
+lines are the only minimizer for every $p>2m-2$. This bound is sharp: they are not minimizers for $p$ slightly below $2m-2$. As in Riley's work, the energy is written in terms of power sums, which are controlled by
+Newton's identities. Here the Fourier coefficients are compared with binomial coefficients, and the case $N=5$ is treated separately. For $N\ge80$ the proof is by hand. For
+$N\le81$ it reduces the statement to finitely many inequalities, which a program checks in exact integer arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For unit vectors $x_1,\dots,x_N\in\R^2$, repetitions allowed, and $p>0$ let
+\begin{equation}\label{eq:energy}
+E_p(x_1,\dots,x_N)=\sum_{i\ne j}\abs{\ip{x_i}{x_j}}^p .
+\end{equation}
+This is the \emph{$p$-frame energy} or $p$-frame potential. It goes back to Benedetto and Fickus~\cite{BenedettoFickus2003} for $p=2$ and to Ehler and
+Okoudjou~\cite{EhlerOkoudjou2012} for general $p$. It does not change when a vector is replaced by its negative, so it is an energy of $N$ lines through the origin, and small
+energy means that the lines are far from each other. It is also invariant under orthogonal maps. We call a minimizer \emph{unique} if every other minimizer
+arises from it by an orthogonal map, by replacing vectors by their negatives, and by renumbering.
+
+The \emph{equally spaced lines} are
+\[
+\lines_N=\Bigl\{\Bigl(\cos\frac{\pi j}N,\ \sin\frac{\pi j}N\Bigr):\ 0\le j<N\Bigr\}.
+\]
+They are natural candidates for minimizers, but for small $p$ they are not optimal: for even $N$ and $0<p<2$, for example, the only minimizer consists of $N/2$ copies of an orthonormal
+basis~\cite[Theorem~3.5]{EhlerOkoudjou2012}. The question is from which $p$ on they are optimal. This paper answers it for the range next to the threshold.
+
+\begin{theorem}\label{thm:main}
+Let $N\ge5$, $m=\lfloor N/2\rfloor$ and $2m-2<p<2m$. Then $\lines_N$ is the unique minimizer of the $p$-frame energy among all $N$-tuples of unit vectors in the plane.
+\end{theorem}
+
+The interval lies between two consecutive even integers. What happens at its ends and above it was known. Riley~\cite[Theorems~1.1 and~1.2]{Riley2026} proved that $\lines_N$ is the unique
+minimizer for $2m\le p<2N-2$ and for every even $p\ge2m$, and that for even $p$ with $2\le p\le2m-2$ there are uncountably many minimizers, $\lines_N$ among them. Chen,
+Gonzalez, Goodman, Kang and Okoudjou~\cite[Theorem~3.7]{ChenEtAl2020} had proved uniqueness of $\lines_N$ for $p>4m-2$. These ranges together contain every $p\ge2m$: for odd $N$ we have $4m-2=2N-4<2N-2$, and for even $N$ the one exponent
+$p=2N-2=4m-2$ that is not in the first or the third range is even.
+
+\begin{corollary}\label{cor:all}
+Let $N\ge5$ and $m=\lfloor N/2\rfloor$. Then $\lines_N$ is the unique minimizer of the $p$-frame energy for every $p>2m-2$.
+\end{corollary}
+
+This rests on the cited theorems. The one in~\cite{Riley2026} is in a preprint and has a computer-assisted part of its own, which we have not checked. For $N=5$ the corollary gives the last case, $p>2$, of
+a conjecture of Ben-Av, Chen, Goldberger, Kang and Okoudjou~\cite[Conjecture~3.4]{BenAvEtAl2024}.
+
+The exponent $2m-2$ cannot be lowered.
+
+\begin{proposition}\label{prop:lower}
+For every $N\ge5$ there is an $\varepsilon>0$ such that $\lines_N$ is not a minimizer of the $p$-frame energy for $2m-2-\varepsilon<p<2m-2$.
+\end{proposition}
+
+For even $N$ more is known. By Bilyk, Glazyrin, Matzke, Park and Vlasiuk~\cite[Theorem~1.1 and Corollary~1.2]{BilykEtAl2022} the only minimizer for $2m-4<p<2m-2$ is then the configuration of
+$m$ equally spaced lines, each taken twice. For odd $N$ we have not found the proposition in the literature. The proof in Section~\ref{sec:lower} is the same for all~$N$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.78cm,y=0.62cm,every node/.style={font=\small}]
+% rows N = 5,...,10; p from 2 to 18. Marks: this paper / Riley / Chen et al. / Bilyk et al. / open
+\foreach \row/\N/\m/\R in {0/5/2/8,1/6/3/10,2/7/3/12,3/8/4/14,4/9/4/16,5/10/5/18}{
+  \pgfmathsetmacro{\lo}{2*\m-2}\pgfmathsetmacro{\hi}{2*\m}
+  \draw[fill=black!12] (\hi,-\row-0.32) rectangle (\R,-\row+0.32);
+  \draw[pattern=north east lines] (\R,-\row-0.32) rectangle (18.7,-\row+0.32);
+  \draw[fill=black!75] (\lo,-\row-0.32) rectangle (\hi,-\row+0.32);
+  \draw (2,-\row-0.32) rectangle (\lo,-\row+0.32);
+  \node[left] at (1.8,-\row) {$N=\N$};
+}
+\foreach \row/\a/\n in {1/2/3,3/4/4,4/2/3,5/6/5}{
+  \draw[pattern=dots] (\a,-\row-0.32) rectangle (\a+2,-\row+0.32);
+}
+\foreach \p in {2,4,...,18} {\draw (\p,-5.6)--(\p,-5.75); \node[below] at (\p,-5.7) {\p};}
+\node[below] at (10,-6.4) {$p$};
+\begin{scope}[yshift=-4.9cm]
+\draw[fill=black!75] (2,0) rectangle (2.6,0.45); \node[right] at (2.6,0.2) {Theorem~\ref{thm:main}};
+\draw[fill=black!12] (6.6,0) rectangle (7.2,0.45); \node[right] at (7.2,0.2) {$\lines_N$, Riley~\cite{Riley2026}};
+\draw[pattern=north east lines] (12.2,0) rectangle (12.8,0.45); \node[right] at (12.8,0.2) {$\lines_N$, Chen et al.~\cite{ChenEtAl2020}};
+\draw[pattern=dots] (2,-0.9) rectangle (2.6,-0.45); \node[right] at (2.6,-0.7) {$N/n$ copies of $\lines_n$ with $p\in(2n-4,2n-2)$, Bilyk et al.~\cite{BilykEtAl2022}};
+\draw (15.5,-0.9) rectangle (16.1,-0.45); \node[right] at (16.1,-0.7) {open};
+\end{scope}
+\end{tikzpicture}
+\caption{Minimizers in the plane for $5\le N\le10$ and $p>2$. At an even $p\le2m-2$ there are uncountably many minimizers. The range of~\cite{ChenEtAl2020} begins at $4m-2$, so for odd $N$ it overlaps that of~\cite{Riley2026}.}
+\label{fig:known}
+\end{figure}
+
+Figure~\ref{fig:known} shows what is known for small $N$. The dotted boxes come from a theorem about probability measures: if $n$ divides $N$, then $N/n$ copies of $\lines_n$ are optimal
+for $2n-4\le p\le2n-2$~\cite[Corollary~1.2]{BilykEtAl2022}. The same theorem explains a difficulty. For $2m-2<p<2m$ the minimum of the energy over all probability measures is attained
+only by the uniform measure on $m+1$ equally spaced lines. Since $m+1<N$, a lower bound that holds for all measures cannot be sharp for $\lines_N$, and a proof has to use that there are only $N$ vectors. In
+our numerical experiments for $N=5,6,7$ the linear programming bound for $N$ points stays below the energy of $\lines_N$ as well.
+
+\subsection*{Method}
+Put $z_j=x_j^2$, where $x_j$ is read as a complex number. Then $E_p$ is a function of the angles between the $z_j$, and $\lines_N$ corresponds to the regular $N$-gon. The energy is a series
+in the squares $\abs{S_k}^2$ of the power sums $S_k=\sum_jz_j^k$, with coefficients $c_k$ that depend only on $p$ and $k$. The first $m$ coefficients are positive, and from there on
+the signs alternate. If $S_1=\dots=S_m=0$, the $z_j$ form a regular $N$-gon. In general Newton's identities bound all $S_k$ in terms of $S_1,\dots,S_m$. All this is also the basis of Riley's proof, and we took it from there.
+Riley's argument compares coefficients whose indices differ by at least two, and therefore needs $m+1$ consecutive positive coefficients~\cite[Section~2.3]{Riley2026}. In our range there are only $m$.
+
+What we add is the following. In the range $2m-2<p<2m$ the ratio $c_j/c_m$ is at least the binomial coefficient $\binom{2m}{m-j}$ for $j\le m$, and $\abs{c_k/c_m}$ is less than the reciprocal of
+$\binom{k+m-1}{2m-1}$ for $k>m$ (Lemma~\ref{lem:coef}). So either the energy is large, or the quantity
+$Q=\sum_{j\le m}\binom{2m}{m-j}\abs{S_j}^2$ is less than about $2m+3$, and then $S_1,\dots,S_{m-2}$ are very small. In the second case the bounds from Newton's identities suffice, and the exponent $p$ has
+disappeared from the inequality that is left (Proposition~\ref{prop:criterion}). A scaling argument reduces this inequality for all small $Q$ to one value of $Q$ (Lemma~\ref{lem:scaling}). For $N\ge80$ we verify it by hand (Section~\ref{sec:large}), and for $6\le N\le81$
+by a short exact computation (Section~\ref{sec:finite}). For $N=5$ this is not enough, because near $p=2$ the coefficients decrease too slowly. Section~\ref{sec:five} treats that case by a convexity argument near the regular pentagon and a covering by
+boxes elsewhere.
+
+\subsection*{Status of the results}
+We found no earlier proof of Theorem~\ref{thm:main}. This describes our searches, which are listed in Section~\ref{sec:literature}, and is not a claim of priority. The question is recent, and others may be working on it. A second AI model, which had not done the work, read the original
+version of the proof and the program and found no error in the argument. The author has reviewed the paper. The proof is not formalised. Section~\ref{sec:checks} gives the details.

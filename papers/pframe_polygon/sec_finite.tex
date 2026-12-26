@@ -1,0 +1,63 @@
+\section{A finite computation: \texorpdfstring{$6\le N\le81$}{6 <= N <= 81}}\label{sec:finite}
+
+\begin{proposition}\label{prop:finite}
+Let $6\le N\le81$. Then~\eqref{eq:criterion} holds for all $z$ with $0<Q<Q^*$.
+\end{proposition}
+
+This is proved by the program \path{verify.py} in the repository (see the end of the paper). We describe what it computes and why that is enough. All numbers are integers in units of $2^{-64}$, and every operation is rounded in the safe direction. No floating-point numbers occur.
+
+\subsection{The two bounds}
+Fix $N$ and $q>0$. The program computes upper bounds for the sum in~\eqref{eq:criterion} that are valid for all $z$ with $Q\le q$. It uses two limits:
+\[
+(k_1,k_2)=\begin{cases}(3N+m,\,40N)&\text{for }6\le N\le9,\\(N,\,40N)&\text{for }10\le N\le12,\\(N,\,4N)&\text{for }N\ge13.\end{cases}
+\]
+
+\emph{The bound $R(q)$.} Let $s_j=\sqrt{q/w_j}$, and compute $E_1,\dots,E_{N-1}$ and $\sigma$ from~\eqref{eq:E}. The program runs through $k=m+1,\dots,k_1-1$ and computes bounds $P_k\ge\abs{S_k}$ with Lemma~\ref{lem:newton}\ref{newton-a} and~\ref{newton-b}, starting from $P_k=s_k$ for $k\le m$, and
+with $P_k=N$ if $N\mid k$. It also computes the numbers $g_n$ of~\ref{newton-c}. Then it puts
+\[
+U_k=\begin{cases}P_k^2&\text{if $k<k_1$ and $N\nmid k$,}\\2Ng_n&\text{if $k=nN<k_1$,}\\(s_{\abs r}+nN\sigma)^2&\text{if $k=nN+r\ge k_1$ with $\abs r\le m$},\end{cases}\qquad\text{where }s_0=0,
+\]
+and adds $D_kU_k$ over all $k\in B$ with $k<k_2$. For $k\ge k_2$ it uses $n\ge1$ and $s_{\abs r}\le s_m$, so that $U_k\le n^2(s_m+N\sigma)^2$, and with $x=k+m-1$ also $n^2\le(x+1)^2/N^2\le2x(x-1)/N^2$. By~\eqref{eq:sum2} these $k$ together contribute at most
+\[
+(s_m+N\sigma)^2\cdot\frac2{N^2}\cdot\frac{(2m-1)(2m-2)(2m-3)}{2m-4}\binom{k_2+m-4}{2m-4}^{-1}.
+\]
+The result is a number $R(q)$ of the kind considered in Lemma~\ref{lem:scaling}. So if $R(q)\le q$, then~\eqref{eq:criterion} holds whenever $0<Q\le q$.
+
+\emph{The bound $\cR(q)$.} This is the same computation with two changes. Every bound for some $\abs{S_k}$ is replaced by $N$ if it is larger than $N$, and every $U_k$ by $N^2$ if it is larger than $N^2$. For $k\ge k_2$ the program uses $T_k\le N^2$ and~\eqref{eq:sum1}. Lemma~\ref{lem:scaling} does not
+apply to $\cR$. But $\cR(q)$ does not decrease in $q$ and is an upper bound for the sum in~\eqref{eq:criterion} whenever $Q\le q$. So if $q<q'$ and $\cR(q')\le q$, then~\eqref{eq:criterion} holds whenever $q\le Q\le q'$.
+
+\subsection{What the program checks}
+An input file contains the \emph{cut points} $q_0<q_1<\dots<q_h$ for every $N$. They were found by a search, but this plays no role for the proof. The program also computes an upper bound for $Q^*$, by summing $D_k$ over the $k\in B$ with $k<k_2$ and adding the tail from~\eqref{eq:sum1}.
+\begin{enumerate}
+\item\label{chk-a} For $10\le N\le81$ there is one cut point $q_0$. The program checks that $R(q_0)\le q_0$ and $q_0\ge Q^*$. This settles all $Q$ with $0<Q<Q^*$ at once. The largest quotient $R(q_0)/q_0$ is $0.391$, for $N=11$. % check_numbers.py: Section 6
+\item\label{chk-b} For $N=6,8,9$ there are $11$, $2$ and $5$ cut points. The program checks that $R(q_0)\le q_0$, that $\cR(q_{i+1})\le q_i$ for $0\le i<h$, and that $q_h\ge Q^*$. This settles the intervals $(0,q_0]$, $[q_0,q_1]$, \dots, $[q_{h-1},q_h]$.
+\item\label{chk-c} For $N=7$ there is one cut point $q_0=\frac1{10}$, and the program checks that $R(q_0)\le q_0$. The remaining triples $(\abs{S_1},\abs{S_2},\abs{S_3})$ with $q_0\le Q<Q^*$ are covered by boxes
+$[l_1,h_1]\times[l_2,h_2]\times[l_3,h_3]$. In each box the bound $\cR$, computed with $s_j=h_j$ in place of~\eqref{eq:sj}, has to be at most $\sum_jw_jl_j^2$, which is a lower bound for $Q$ in the box. A box for which this fails is cut into two halves. Boxes that lie entirely in $Q\le q_0$ or in $Q\ge Q^*$ are dropped. The program ends after looking at $528$ boxes.
+\end{enumerate}
+In~\ref{chk-b} each $q_{i+1}$ was chosen almost as large as possible for the given $q_i$. So it means nothing that some of these inequalities are close: the largest quotient $\cR(q_{i+1})/q_i$ is $0.99998$. Table~\ref{tab:finite} shows the data for small $N$. All data are in the file \path{result.json}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrl}
+\hline
+$N$ & $Q^*$ & $q_0$ & $R(q_0)/q_0$ & further cut points\\
+\hline
+$6$ & $6.204$ & $0.725$ & $0.589$ & $1.395$, $2.351$, $3.396$, $4.317$, $5.017$, $5.5$, $5.814$, $6.011$, $6.132$, $6.205$\\
+$7$ & $9.728$ & $0.1$ & $0.903$ & none; boxes\\
+$8$ & $8.838$ & $3.439$ & $0.328$ & $8.838$\\
+$9$ & $10.836$ & $2.644$ & $0.520$ & $4.655$, $6.78$, $8.909$, $10.836$\\
+$10$ & $10.467$ & $10.467$ & $0.108$ & none\\
+$11$ & $12.749$ & $12.749$ & $0.391$ & none\\
+$12$ & $12.446$ & $12.446$ & $0.042$ & none\\
+$20$ & $20.270$ & $20.270$ & $0.005$ & none\\
+$40$ & $40.141$ & $40.141$ & $0.001$ & none\\
+$81$ & $82.087$ & $82.087$ & $0.014$ & none\\
+\hline
+\end{tabular}
+\medskip
+\caption{Data of the computation for some $N$. The values of $Q^*$ and of the quotient are rounded up; the cut points are exact.}
+\label{tab:finite}
+\end{table}
+
+With Corollary~\ref{cor:reduction}, Propositions~\ref{prop:large} and~\ref{prop:finite} prove Theorem~\ref{thm:main} for all $N\ge6$. % claim: pframe_circle_ngon/range_to_81 = 81
+The cases $N=80$ and $N=81$ are covered twice.
