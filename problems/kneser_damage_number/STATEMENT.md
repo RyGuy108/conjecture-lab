@@ -1,42 +1,43 @@
 # Damage number of Kneser graphs KG(n, k)
 
 - **Field:** graph theory (pursuit games on graphs)
-- **Source:** arXiv:2608.15226, Section 5, p. 24, unnumbered: determine dmg(KG(n, k)). <authors, title, version and page of the source>
+- **Source:** P. Gledel, W. B. Kinnersley, B. Patkós, M. Stojaković, "On the damage number of graphs", arXiv:2608.15226v1 (15 Aug 2026), Section 5, p. 24, unnumbered:
+  "Determining dmg(KG(n, k)) is a natural open problem."
 - **Added:** 2026-12-26
 
 ## Statement
 
-<The precise statement. Define every symbol, the domain of each variable, and edge cases
-(for example whether x = y is allowed). The Lean challenge must say exactly this; name it here.>
+k >= 2 and n >= 2k+1 are integers. KG(n, k) has the k-subsets of an n-set as vertices, two of them adjacent if they are disjoint. The game has one cop and one robber, who see everything. The cop
+chooses a vertex, then the robber does. In each round the cop moves to a neighbour or stays, then the robber does the same. The cop catches the robber by being on the same vertex, and the game is then over.
+A vertex is damaged if the robber is on it at the end of a round (or after choosing the start) and is not caught in the next cop move. dmg(G) is the number of damaged vertices when the cop plays to make it small and the robber to make it large.
+
+**Target.** dmg(KG(n, k)) = 2 C(n-2, k-1) for all k >= 2 and n >= 2k+2 (PROOF.md, Theorem A). For n = 2k+1 the same number is an upper bound, and C(2k+1, k)/2 is a lower bound (Theorem B). There is no Lean statement.
 
 ## Literature check
 
-<Done before any other work. Replace this text with the four parts below (AGENTS.md,
-"Literature record").>
-
-- **Searches:** <date, where (the places listed in METHOD.md, "Check prior art"), the
-  exact query, and what it found, including searches that found nothing>
-- **Sources:** <authors, title, venue, year, DOI/arXiv id/URL; for each, whether you opened
-  it or are repeating someone else's citation (say whose), and the date you read it>
-- **What is known:** <who proved or disproved what, partial results, the best computational
-  bounds, each with its source>
-- **Verdict:** <open, settled, or partly settled, and what this problem adds: a new result,
-  a reproduction of a known one, or a check of a stated special case>
+- **Searches** (all 2026-12-26):
+  - GitHub, `gh api search/code`: "2608.15226" (7 hits, all lists of papers or of open problems, no solution; chy4pro/automath lists the question as an open candidate); "damage number" Kneser (1 hit, unrelated); dmg Kneser robber; "damage number" "odd graph";
+    KneserGraph damage cop: nothing.
+  - alphaXiv discover_papers, damage number of graphs, cops and robber damage, Kneser graphs, newest first: the source paper and papers on other graph classes.
+  - OpenAlex: "damage number" (10 works, none on Kneser graphs); Kneser graph with cops and robbers (none relevant).
+  - Web search, several wordings with "damage number", "Kneser graph", "odd graph", "cops and robbers", 2026: no solution.
+  - Not searched: Google Scholar, MathSciNet, zbMATH, OEIS, House of Graphs, the arXiv listing of the last twelve months in full, Leaps in Bounds, zerothesis.com, the trackers of machine-found results; Zenodo and DataCite could not be reached from the machine used.
+- **Sources:**
+  - arXiv:2608.15226v1, opened 2026-12-26, read in full. Section 5 shows C(2k-1, k-1) <= dmg(KG(2k+1, k)) <= 2 C(2k-1, k-1), and that the Petersen graph has damage number 5. "We could not close the gap between the lower and upper bounds."
+  - arXiv:2612.06931, opened 2026-12-26 in part: on cop-win graphs, nothing on Kneser graphs.
+  - Not read: A. Porter's thesis (Mount Allison University, 2022) on damage numbers, which could not be downloaded; arXiv:2312.06370 and arXiv:2004.08718, on related games, cited from another agent's notes.
+- **What is known:** the two bounds above for n = 2k+1 and the value 5 for the Petersen graph, all from the source paper. Nothing for n >= 2k+2 was found.
+- **Verdict:** stated as open in August 2026. This folder adds a written proof of the value for all n >= 2k+2 and a lower bound for n = 2k+1 that is (2k+1)/(2k+2) times the upper one. Not reviewed by a different model, and not found elsewhere in the places listed.
 
 ## Target screen
 
-<Fill in before the first session. Replace this text with the four parts below (METHOD.md,
-"Screen the target"). Any size of target is fine, including a special case or an obscure
-variant, as long as the scope is stated honestly.>
-
-- **Why this target:** <what makes it worth doing: a named conjecture, a special case or
-  variant, a finite case, a reproduction for practice; say which>
-- **Best known and the gap:** <the strongest prior result and exactly what it leaves open>
-- **What would count:** <a full resolution, and the partial results that would still be
-  worth recording, each stated precisely>
-- **First attack:** <one concrete approach, and why it might work here>
+- **Why this target:** a question posed by name in a recent paper, with a simple conjectured answer that small cases confirm.
+- **Best known and the gap:** a factor 2 between the bounds for n = 2k+1, nothing stated for larger n.
+- **What would count:** the value for all n >= 2k+2 (full, together with n = 2k+1); the value for k = 2, or for each k and large n (partial).
+- **First attack:** a strategy that keeps the cop at distance 2 for the upper bound. For the lower bound, look at the vertices the robber can visit after the damage has stopped growing; they form a family with a simple closure property,
+  and a semidefinite bound of Lovász-Schrijver type uses it.
 
 ## Plan
 
-<The approach: search space and encoding, what a counterexample would look like, how
-verify.py will re-check a result independently, and what Lean can check.>
+search.py writes the values, verify.py recomputes them from the game for small n: exhaustive search over closed families for the lower bound, the cop's strategy for the upper bound. The semidefinite program for small (n, k) shows which
+matrices to use; then the entries are found in closed form for all n and k (certificate.py), and check_lemmas.py compares every formula with the definitions.
