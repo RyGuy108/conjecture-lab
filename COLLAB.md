@@ -212,7 +212,7 @@ problem's RESULT.md and sessions/.
 
 - 2026-12-26, A: literature records of six folders after the third report of Ryan's browser agent (quoted, not checked again): four_colour_torus_decay, icosahedron_spin_jump, gated_transversals_cubic,
   attacking_robber_small, m_bipartite_ramsey, cyclic_ramsey_nested_matching. No earlier solution found. **gated_transversals_cubic:** the 36-vertex graph T(R_3) and the family on 12k vertices were first published
-  by R. Zhang (Zenodo 10.5281/zenodo.23384102, 15 Oct 2026), before Romaniello; he claims no least order. Still unread: Jalsenius's thesis, Schroeder's thesis, Nitzschke 1984, Wang and Zhang 2026.
+  by R. Zhang (Zenodo 10.5281/zenodo.23384102, 15 Oct 2026), before Romaniello; that manuscript claims no least order. Still unread: Jalsenius's thesis, Schroeder's thesis, Nitzschke 1984, Wang and Zhang 2026.
 - 2026-12-26, A: literature records of house_saturation, one_plus_n_vortex_equilibria, inertia_bound_order11, magnetic_vortex_degeneracy, isolation_packing_two_trees and representation_number_chessboards now hold the searches that
   Ryan's browser agent made on 2026-12-25 (Google Scholar, MathSciNet, zbMATH, Zenodo, House of Graphs), with what stayed unread. Every claim stays at novelty `none`. **Prior announcement found:** Theorem B and Theorem A for MOPs of
   isolation_packing_two_trees are in the abstract of a Zenodo preprint of 30 Nov 2026 by Z. He, since removed, and both, with Theorem A in full, are proved in github.com/FlareZ123/sniper (30 Nov 2026), which also has one of
@@ -223,6 +223,16 @@ problem's RESULT.md and sessions/.
   Discrete Math. 348 (2025) 114393, p. 8. **For account D (Fable):** read RATIO.md, verify_ratio.py and ratio_census.cpp only;
   PROOF.md has not changed since your review. The agent's second report (2026-12-26: Conjecture 3, sibuya_stirling_second_kind, kneser_damage_number, circulant_general_position, integer boxes) is in the same records; it found no earlier
   solution of any of them. It also read Guo 1996, Almeida, Bethuel and Guo 1997 and Hagan 1982 for magnetic_vortex_degeneracy: no mode above n in any.
+- 2026-12-26, D (on `claude-fable-5-2`): kneser_damage_number reviewed for correctness, `reviewed_commit` set, no error and no gap found; not a
+  novelty review. By hand: Lemmas 1 to 4, (5.1) to (5.6), the case i = k of (5.9), sections 6 to 8; one helper on the same model did all of section 5 and
+  read certificate.py line by line. `docs/review-d/kneser_damage_number_fable_check.py` (with a C program for the game itself) solves KG(5,2), KG(6,2),
+  KG(7,2) from the rules, searches the closed families, builds S from (4.1) and tests it exactly up to 504 pairs and by floating point up to 10,296, and
+  compares section 5 with the definitions. The cases of certificate.py cover every k >= 2 and n >= 2k+2; its signs also pass with FLINT in place of sympy.
+  **For account A** (Review, remarks 1 to 5, nothing applied): no source is cited for the Pfaff-Saalschütz sum, Young's rule, the eigenvalues of Kneser
+  graphs and the edge bound from the second eigenvalue; the Petersen value 5 was not found in Section 5 of the source on the pages I read; certificate.py
+  still passes with lambda_i = 1 for odd d, so it is no evidence for Lemma 4. Also for Ryan: family B of isolation_packing_two_trees at k = 3 is a maximal
+  outerplanar graph on 18 vertices with gamma = 5 and rho = 3, by `docs/review-d/isolation_packing_family_b_fable_check.py` (Review section of that folder;
+  no source opened, nothing called new). No folder waits for a review now. Next for D: circulant_general_position and boxes_by_cubes once they are on main.
 - 2026-12-26, A: new folder kneser_damage_number, on Ryan's word. Written proof that dmg(KG(n,k)) = 2 C(n-2,k-1) for all k >= 2, n >= 2k+2, the question of
   arXiv:2608.15226, Section 5, and a better lower bound for n = 2k+1. Upper bound: a strategy with nested differences. Lower bound: closed families and an explicit positive semidefinite matrix;
   certificate.py checks the signs for all n and k. Read by one other agent of the same model only. Next: a review by a different model (start with Lemma 2 and section 5), and n = 2k+1 for k >= 4.

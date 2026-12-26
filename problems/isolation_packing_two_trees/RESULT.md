@@ -126,6 +126,22 @@ the three lists; a float 0.0 in a cost table or a changed example graph passes i
 STATEMENT.md itself records as incomplete (Google Scholar, MathSciNet, zbMATH and House of Graphs not searched; one Zenodo item with a close title removed).
 The lemmas as general statements are read, not computed. census.py (needs nauty), certificate.cpp and the long runs of search.py were not run.
 
+### Addition by account D, 2026-12-26: family B at k = 3, from the definitions
+
+Model: `claude-fable-5-2`. Asked for by Ryan; only this paragraph and the program were added, so the folder and its `reviewed_commit` are as before.
+`docs/review-d/isolation_packing_family_b_fable_check.py` (mine; the graph is typed in from the words of PROOF.md, section 7; nothing is imported from this
+folder; 2 s; `--self-test`: 38 cases) goes through subsets and uses no lemma. For k = 3:
+
+- the graph has 18 vertices and 33 = 2 * 18 - 3 edges;
+- it is maximal outerplanar: it has exactly one cycle through all 18 vertices, and with the vertices on a circle in that order no two of the other 15 edges
+  cross; an outerplanar graph on n vertices has at most 2n - 3 edges, so no edge can be added;
+- gamma = 5: none of the 4,047 sets of at most 4 vertices dominates, and {b, c0, c1, s1, s2} does;
+- rho = 3: none of the 3,060 sets of 4 vertices has pairwise disjoint closed neighbourhoods, and {b, r1, r2} has.
+
+So 2 gamma = 10 > 9 = 3 rho, and gamma <= (3/2) rho fails for this maximal outerplanar graph. The same program gives (n, gamma, rho) = (4, 1, 1), (11, 3, 2)
+and (25, 7, 4) for k = 1, 2, 4, as gamma = 2k - 1 and rho = k say. Not checked by me: which published conjecture, if any, states gamma <= (3/2) rho, and
+for which graphs; I opened no source for it, and nothing here is called new.
+
 ### Earlier reading by the author's side
 
 Before 2026-12-25 there was no review by another model or by a person. The status stays `partial`: there is no frozen statement.
