@@ -1,7 +1,7 @@
 # Proof, part 3: the ground states below h*, and only one jump
 
 Written 2026-12-25. Read once by a second agent of the same model on 2026-12-25: no wrong step, small repairs, which are in this text. Account D read it on another model on
-2026-12-25 and found no error in the text, but did not read the code of the interval programs (RESULT.md, Review). It has been read by no person. The proof uses a rigorous computation of about 12 minutes, which is not run in CI.
+2026-12-25 and found no error in the text; the code of the interval programs was then read line by line by a helper of account D on that model, and every recorded box and patch was proved again in ball arithmetic with separate code (RESULT.md, Review). It has been read by no person. The proof uses a rigorous computation of about 12 minutes, which is not run in CI.
 
 Parts 1 and 2 are in PROOF.md. They show that the magnetization jumps at one field h*, and find all ground states above h*. This part finds all ground
 states at the fields 0 < h < h* and with that excludes every other jump.
@@ -179,7 +179,7 @@ exact state, close to s3(h_c). Let F_c = H_{h_c}(s_c) and M_c = M(s_c). Then
 - alpha > sum |m_v|, so there is no such state (Lemma L1);
 - (h,u,w,alpha) lies in one of finitely many boxes called tube boxes.
 
-A second cover, for h = HX only, has the same three kinds of boxes, and for its accepted boxes H_h(s) > U(h) + 0.0036.
+A second cover, of the slab [HX - 1/2048, HX], which is used at h = HX only, has the same three kinds of boxes, and for its accepted boxes H_h(s) > U(h) + 0.0036.
 
 How it is shown. The program bisects the boxes [slab of h] x [0, 49/128] x [0, 5/8] x [0, 9], which contain D since 49/128 > phi^-2 and 5/8 > 1/phi.
 All ends are dyadic numbers, hence exact. The record is the bisection tree with a letter for each leaf: S, the box is certainly outside D; A, alpha >
@@ -514,7 +514,10 @@ least value of H_0 at magnetization M, attained by the 4-theta state with M_3(h)
 - *The code itself*, in particular core.hpp (interval operations, Lemmas L5 and L8), checkI in x.cpp, column in t.cpp, patch in p.cpp, and glue.py.
   The solvers in these files only propose numbers; what they propose is then checked.
 - *Second checks* with other code and other arithmetic: check_x.py for all boxes of X, and check_tp.py (python-flint, balls of 100 bits) for all
-  patches of P and for every second patch of T. Both share the records and the author with the programs. exact.py uses integers only.
+  patches of P and for every second patch of T. In check_tp.py the polynomials are balls, but its norms are sums of doubles made safe by factors such as
+  1 + 10^-12, and its grid for Proposition P is evaluated in doubles with an allowance, so it is not ball arithmetic throughout. Both share the records
+  and the author with the programs. exact.py uses integers only. A third check, by a helper of account D with code of its own and Arb balls of 128 bits
+  (docs/review-d/icosahedron_spin_jump_helper_arb.py), proved again every accepted box of X and every patch of T and P (RESULT.md, Review).
 - *PROOF.md* for (P1) to (P3): the definition and the bounds of h*, M < 4.7228 below h*, and everything at and above h*.
 - *Cited*: the fundamental chamber of a finite reflection group, the degrees 2, 6, 10 of the invariants of I_h, the polar decomposition, the implicit
   function theorem, Danskin's theorem, and the error bound for the Cholesky decomposition, which only the second check uses. All of these are textbook
