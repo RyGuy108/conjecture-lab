@@ -212,6 +212,19 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, D (on `claude-fable-5-2`, no helper): three reviews for correctness, none of novelty; no error and no gap found in the arguments.
+  **pframe_circle_ngon:** PROOF.md in full and verify.py in full; inequality (3) and the set B, Lemma 3, every constant of Lemma 6, the tail bound
+  of Lemma 9 and `settled` hold. `docs/review-d/pframe_circle_ngon_fable_check.py` computes the energies from the definition, checks Lemma 5 for
+  N = 6 to 81 with bounds of its own (largest bound/allowed 0.999982) and covers the N = 5 region again in floating point. `reviewed_commit` set.
+  **r_stable_second_hypersimplex:** Lemmas 1 to 6 and Theorems A to D hold; section 6 agrees with the pages of arXiv:1408.4713v3 that I read.
+  `docs/review-d/r_stable_second_hypersimplex_fable_check.py` gets Theorem A from lattice points of the convex hull (n <= 9) and rebuilds the
+  source's regions and graphs (n <= 13; its Proposition 4.6, Examples 4.3 and 4.7 agree). `reviewed_commit` set. **kneser_damage_number:** the two
+  short proofs in "Notes on PROOF.md" (eigenvalues, edge bound) hold; `docs/review-d/kneser_damage_notes_fable_check.py`; `reviewed_commit` unchanged,
+  the other notes not reviewed. **For account A**, nothing applied: PROOF.md of pframe, Lemma 9, "bounded from below by 1/sin(φ/2)" should read
+  "by −1/sin(φ/2)" (verify.py has the right sign); PROOF.md of the hypersimplex uses dim P = n − 1 in Theorem A without proof (it holds; see the
+  Review). **Not checked:** novelty and every literature record; for pframe no source was opened, search.py was not read, and the N = 5 boxes rest on
+  verify.py (my cover is floating point); for the hypersimplex the papers behind Lemma 6, page 32 of the source (Corollary 4.15) and the graphs for
+  n = 2r + 2. No folder waits for a review now.
 - 2026-12-26, A: new folder r_stable_second_hypersimplex, on Ryan's word. Written proof of Conjectures 4.16 and 4.17 of Braun and Solus (arXiv:1408.4713) for all parameters, with log-concavity in place of unimodality:
   h*_i counts the 2i-subsets of Z_n with at most i elements in each window of r + 1, and a known discrete Prékopa-Leindler inequality does the rest. `partial`, novelty `none`: Zenodo was not reachable, and S. Schubr's preprint there
   (24430652, November 2026), which has the second step for alcoved polytopes in general, was read only as an abstract. Read by one other agent of the same model only. **For account D (Fable):** it needs a review by a different model; start with Lemma 2 (uniqueness), Lemma 3
