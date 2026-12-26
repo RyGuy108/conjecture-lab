@@ -71,8 +71,10 @@ Versions: g++ 13.3.0; Python 3.13.18; no solver is used.
 ### Review by account D, 2026-12-25 (a review of correctness, not of novelty)
 
 Reviewer: account D on `claude-fable-5-2`; the authors are on Claude Opus models, so this is another model, and no person has
-read the proof. A helper of the reviewer on the same model did the first pass and wrote the programs; the reviewer then read
-PROOF.md in full, opened the source, and ran every check named below again. Commit reviewed: f6b3eec1d2c4ba2cfac6385a4822ce0f098adba4.
+read the proof. A helper of the reviewer did the first pass and wrote the programs; it ran on `claude-sonnet-5-6` (started
+without a named model, by the reviewer's oversight), a third model, different from the authors' too. The reviewer then read
+PROOF.md in full, opened the source, and ran every check named below again; the helper's programs were run again and not
+read line by line. Commit reviewed: f6b3eec1d2c4ba2cfac6385a4822ce0f098adba4.
 
 **Verdict: no error found in the statement, PROOF.md, the check of the certificate or the recorded values.** The result is a
 reproduction, as the claim says; no literature search was made in this review, and the attributions to Tsujimura,
@@ -80,13 +82,13 @@ Bakhodirkhodzhaev and Saito were not checked.
 
 What was done.
 
-- PROOF.md, sections 0 to 5, was reworked by hand twice (helper, then reviewer). Lemmas 0 to 13, Theorems A, B and C, the
+- PROOF.md, sections 0 to 5, was reworked by hand twice (the helper, then the reviewer). Lemmas 0 to 13, Theorems A, B and C, the
   stronger form and the case of multiples of 3: no false step and no gap. Read only: the paragraph on lower_b.cpp in
   section 3, which says itself that its details are not written out and that the program is a cross-check.
 - Gomes and Wakabayashi, arXiv:2608.01574v1, was opened: the definitions of N_r, of the density and of d*, Corollary 7,
   Theorem 8 and Conjecture 9 are as STATEMENT.md says. One slip of the source is now noted in STATEMENT.md and
   PROOF.md: its edge rule, read literally on [k] x Z, gives another graph.
-- A program of the reviewer's own, `docs/review-d/hex_strip_locating_fable_check.py` with `hex_strip_locating_fable_count.c`,
+- A program of the helper's, `docs/review-d/hex_strip_locating_helper_check.py` with `hex_strip_locating_helper_count.c`,
   written before any program of the folder was read (PROOF.md had been read; its column states are of the kind that
   section 3 describes for lower_b.cpp, whose code was not read). Run twice (helper and reviewer), last line `OK`:
   - d*(H_k) over all locating-dominating sets, as a least cycle mean on its own column states, equals the formula for
@@ -98,7 +100,7 @@ What was done.
     refused in 121 of 142 cases, the number given above.
   - The lemmas on small cases and on random locating-dominating sets (40 statements in all, 0 failures); its self-test notices
     every wrong version (10 s).
-- A lemma check was added to the folder, `check_lemmas.py` (9 s, last line `OK`; its self-test notices all 9 wrong
+- A lemma check, written by the helper, was added to the folder, `check_lemmas.py` (9 s, last line `OK`; its self-test notices all 9 wrong
   versions, 77 s), run by `test_problem.py`; `lemma_check` now names it. Not covered by it: the details of lower_b.cpp and
   the two statements of "Sharpness" that PROOF.md gives as known by program only.
 - The folder's checks, run again: `verify.py` exit 0 and `verify_all_k.py` exit 0; controls 2 good and 16 bad for
@@ -120,7 +122,7 @@ Corrections made in this review (none changes the result).
 Left for the author: `verify_all_k.py` takes the last of two equal keys of a certificate (`verify.py` refuses such input);
 this cannot make a false certificate pass, since the value read is the one checked.
 
-Not checked: the reviewer's exact computation stops at k = 8, so for larger k the values rest on the lemmas, the
+Not checked: the exact computation of this review stops at k = 8, so for larger k the values rest on the lemmas, the
 certificate and the folder's searches; lower_a.cpp, lower_b.cpp, `search.py` and `second_checker.py` were not read, and
 `second_checker.py --exact 130`, `search.py --upto 200` and lower_b for k = 25 to 32 were not run; the statements under
 Dead ends on longest runs without defects; both preprints of Tsujimura, the repositories of Bakhodirkhodzhaev and Saito

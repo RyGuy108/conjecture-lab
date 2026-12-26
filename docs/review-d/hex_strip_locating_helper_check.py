@@ -1,6 +1,8 @@
-"""Reviewer's own check of problems/hex_strip_locating, written from the definitions (imports nothing from problems/).
+"""A check of problems/hex_strip_locating for the review by account D, written from the definitions (imports nothing from
+problems/). Written on 2026-12-25 by a helper of the reviewer that ran on `claude-sonnet-5-6`; the reviewer (`claude-fable-5-2`)
+ran it again and did not read it line by line.
 
-usage: python3 hex_strip_locating_fable_check.py [--long] [--self-test]   (--long adds k = 8, about 2 more minutes)
+usage: python3 hex_strip_locating_helper_check.py [--long] [--self-test]   (--long adds k = 8, about 2 more minutes)
 Exact integers and Fractions only. certificate.json is read as data. Compiles the .c file beside this one.
 """
 
@@ -125,8 +127,8 @@ def ball_ratio(s, w, r):
 
 
 def build():
-    out = Path(tempfile.gettempdir()) / f"hex_fable_count_{os.getpid()}"
-    subprocess.run(["cc", "-O2", "-o", str(out), str(HERE / "hex_strip_locating_fable_count.c")], check=True)
+    out = Path(tempfile.gettempdir()) / f"hex_helper_count_{os.getpid()}"
+    subprocess.run(["cc", "-O2", "-o", str(out), str(HERE / "hex_strip_locating_helper_count.c")], check=True)
     return str(out)
 
 
