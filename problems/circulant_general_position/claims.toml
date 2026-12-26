@@ -1,0 +1,64 @@
+# What this problem establishes; format in README.md. Nothing here is called new: the literature search is incomplete (STATEMENT.md).
+# Not claimed: anything about circulant digraphs with other connection sets, about the undirected circulants, or unimodality for n > 54.
+
+[[claim]]
+id = "range_to_22"
+statement = "for n = qd + r with 1 <= r <= d the general position number of Circ(n, {1, ..., d}) is max(r, floor(d/r) + 1), and the numbers of general position sets of each size and the sizes of the maximal ones are those of PROOF.md, Theorems 3 and 4, for all 1 <= d < n <= 22"
+kind = "range"
+value = "22"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/n_max" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "Chandran S.V., Di Stefano, Erskine, Haritha S., Thomas, Tuite, arXiv:2604.15909v1, p. 11 (opened 2026-12-26): their computation of the general position number for n <= 50 and d <= 15. Nothing was found on the numbers of sets or the maximal sets"
+
+[[claim]]
+id = "gp_all"
+quantity = "gp(Circ(n, {1, ..., d})) - max(r, floor(d/r) + 1) for all n > d >= 1, where n = qd + r and 1 <= r <= d"
+kind = "exact"
+value = "0"
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorems 1 and 2 (proved there, nothing cited; not read by a person or a different model)"
+novelty = "none"
+previous_best = ">= 0"
+previous_best_source = "Chandran S.V. et al., arXiv:2604.15909v1, Lemma 3.1 and Theorems 3.2 and 3.3 (opened 2026-12-26): the lower bound, the upper bound d + 1, and equality for r = 1; equality in general is the conjecture after Theorem 3.3"
+
+[[claim]]
+id = "structure"
+statement = "for n = qd + r > d with 1 <= r <= d, a set of s >= 2 vertices of Circ(n, {1, ..., d}) with cyclic gaps g_1, ..., g_s is in general position if and only if the residues of the gaps mod d, taken in 1, ..., d, sum to r, or sum to r + d with each of them at least r"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1 (proved there, nothing cited; not read by a person or a different model)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found (STATEMENT.md, searches of 2026-12-26)"
+
+[[claim]]
+id = "count_all"
+statement = "for n = qd + r > d with 1 <= r <= d and every s >= 2, s times the number of general position sets of s vertices of Circ(n, {1, ..., d}) is n [C(r-1,s-1) C(q+s-1,s-1) + C(d+r-sr+s-1,s-1) C(q+s-2,s-1)], the second product being 0 if sr > d + r"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 3 (proved there from Theorem 1; not read by a person or a different model)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found (STATEMENT.md, searches of 2026-12-26)"
+
+[[claim]]
+id = "maximal_all"
+statement = "for n = qd + r > d with 1 <= r <= d, the sizes of the maximal general position sets of Circ(n, {1, ..., d}) are d + 1 if r = 1, and otherwise r and every integer s with (r+d)/(2r-1) <= s <= (r+d)/r; so the lower general position number is d + 1 if r = 1 and min(r, ceil((r+d)/(2r-1))) otherwise"
+kind = "existence"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 4 (proved there from Theorem 1; not read by a person or a different model)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found (STATEMENT.md, searches of 2026-12-26)"

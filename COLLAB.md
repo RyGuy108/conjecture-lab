@@ -120,6 +120,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | choice_threshold_k8n | partial | free | | |
 | choice_threshold_k9n | partial | free | | |
 | chromatic_gallai_ramsey_cliques | partial | free | | |
+| circulant_general_position | partial | free | | |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
@@ -232,6 +233,10 @@ problem's RESULT.md and sessions/.
   2026 inequality for triple products plus one induction (PROOF.md, Lemma 4). Read by a second agent of the same model only. **For account D (Fable):** it needs a review by a different
   model; RESULT.md, Review, names the steps to attack first. Not claimed as new: MathSciNet, Google Scholar and the trackers were not read. A. Pluzhnik (GitHub AndreiPLK), who proved the companion for the
   first kind in September, calls this one his next, so search again before anything leaves the repository.
+- 2026-12-26, A, circulant_general_position (new folder, released): the conjecture of arXiv:2604.15909, Section 3.1, on the general position number of
+  Circ(n, {1, ..., d}), by a written proof for all n and d, with the number of all such sets and the sizes of the maximal ones. `partial`, novelty `none`: Google Scholar, MathSciNet, zbMATH and
+  Zenodo were not searched. verify.py checks everything for n <= 22 from the definition. Next: a review of PROOF.md by another model, the induction in Theorem 1 and Lemma 3 first; then
+  a Lean proof of Theorem 2, which is short.
 - 2026-12-25, D (on `claude-fable-5-2`), sixth batch; with it every folder that waited on 2026-12-25 has a review by a different model
   (sibuya_stirling_second_kind, in the note above, came after). icosahedron_spin_jump:
   `reviewed_commit` set, no error found. A helper on the same model read the 15 programs of `single_jump/` line by line; a third check
