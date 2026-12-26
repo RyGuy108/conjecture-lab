@@ -46,7 +46,7 @@ There is no Lean challenge.
 - **What is known:**
   - Source, Theorem 3.2: r <= gp <= d + 1 (with its r), and gp = d + 1 if n ≡ 1 mod d. Theorem 3.3: gp >= ceil((d + 1)/a) if n ≡ a mod d, a >= 2. By computer the larger bound is the value for n <= 50, d <= 15.
   - The survey asks for families of graphs with a unimodal general position polynomial (Section 6). It says nothing on the polynomial or the maximal sets of circulant digraphs.
-- **Verdict:** the conjecture was open in the sources read, the latest of August 2026. No proof was found, but the search is incomplete (list above). This folder adds a written proof for all n and d, which no person and no different model has read. No claim of priority is made.
+- **Verdict:** the conjecture was open in the sources read, the latest of August 2026. No proof was found, but the search is incomplete (list above). This folder adds a written proof for all n and d, which account D reviewed for correctness on another model (RESULT.md, Review) and no person has read. No claim of priority is made.
 
 ## Target screen
 

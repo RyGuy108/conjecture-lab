@@ -1,7 +1,7 @@
 # What this problem establishes; format in README.md. The three theorems rest on PROOF.md, which account D reviewed on
 # another model on 2026-12-25 and no person has read (RESULT.md, Review); verify.py checks the finite conditions in it (the certificate_* claims) and the examples.
 # Not claimed: that the lists are shortest, that 345 is the least order for large_mop, or anything about novelty.
-# The three claims named ratio_* are of 2026-12-26 and rest on RATIO.md, which nobody has reviewed.
+# The three claims named ratio_* are of 2026-12-26 and rest on RATIO.md. Its sections 1 and 2 were reviewed for correctness by account D on another model on 2026-12-26 (RESULT.md, Review); the search for earlier work was not reviewed, and no person has read it.
 
 [[claim]]
 id = "theorem_a"
@@ -137,7 +137,7 @@ check = "ci"
 verify = "verify_ratio.py"
 record = "ratio.json"
 bind = { value = "/least_order" }
-rests_on = "the recursion in verify_ratio.py (gluing two triangulated polygons along a triangle), compared there with the definitions for all 196 cases with at most 8 corners; ratio_census.cpp, which works from the definitions, gives the same counts to order 18 (off CI). Not reviewed"
+rests_on = "the recursion in verify_ratio.py (gluing two triangulated polygons along a triangle), compared there with the definitions for all 196 cases with at most 8 corners; ratio_census.cpp, which works from the definitions, gives the same counts to order 18 (off CI). Reviewed for correctness by account D on another model, 2026-12-26 (RESULT.md, Review), whose own census of all triangulations gives the same counts to order 18; not read by a person"
 novelty = "none"
 previous_best = ""
 previous_best_source = "Gomez and Gutierrez, Discrete Math. 348 (2025) 114393, p. 8, Conjecture 3: gamma <= (3/2) rho for all of them but the sun, tested there through 14 vertices (copied from the PDF by Ryan's browser agent, 2026-12-26)"
@@ -152,7 +152,7 @@ check = "ci"
 verify = "verify_ratio.py"
 record = "ratio.json"
 bind = { value = "/how_many" }
-rests_on = "as for ratio_least_order. Not reviewed"
+rests_on = "as for ratio_least_order, the review included"
 novelty = "none"
 previous_best = ""
 previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-26); one of the 15 graphs is in github.com/FlareZ123/sniper (30 Nov 2026; RATIO.md, section 3)"
@@ -164,7 +164,7 @@ statement = "for every k >= 2 there is a maximal outerplanar graph on 7k - 4 ver
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "RATIO.md, section 1 (written, not reviewed); verify_ratio.py checks its steps and the values for k = 2, 3, 4"
+rests_on = "RATIO.md, section 1 (written; reviewed for correctness by account D on another model, 2026-12-26, RESULT.md, Review; not read by a person); verify_ratio.py checks its steps and the values for k = 2, 3, 4"
 novelty = "none"
 previous_best = ""
 previous_best_source = "github.com/FlareZ123/sniper, problems/maximal-outerplanar-domination-equality, 30 Nov 2026: maximal outerplanar graphs with the same orders and values (opened 2026-12-26; RATIO.md, section 3)"
