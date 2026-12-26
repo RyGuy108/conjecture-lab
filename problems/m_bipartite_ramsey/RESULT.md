@@ -21,13 +21,13 @@ results, except BR_8(K_{3,3}, K_{4,4}) = 52, were reviewed on 2026-12-22 (see Re
 | K_{3,3}, K_{3,3} | 9, 10, 11, 12 | **23** | known: Harary-Harborth-Mengersen 1981, Theorem 6 (see Review) |
 | K_{3,3}, K_{3,3} | 13, 14, 15, 16 | **17** | known: Harary-Harborth-Mengersen 1981, Theorem 6 (see Review) |
 | K_{2,2}, K_{5,5} | 9 | **25** | no earlier source found |
-| K_{2,2}, K_{5,5} | 10 | **21** | 2026-12-24 (below); no earlier source found, several unread; reviewed by account D on another model, 2026-12-25 (see Review), not by a person |
-| K_{2,2}, K_{5,5} | 11, 12 | **20** | 2026-12-24 (below); no earlier source found, several unread; reviewed by account D on another model, 2026-12-25 (see Review), not by a person |
-| K_{2,2}, K_{5,5} | 13, 14, 15 | **17** | 2026-12-24 (below); no earlier source found, several unread; reviewed by account D on another model, 2026-12-25 (see Review), not by a person |
+| K_{2,2}, K_{5,5} | 10 | **21** | 2026-12-24 (below); no earlier source found, several unread; reviewed by account D on another model, 2026-12-25 (see Review) |
+| K_{2,2}, K_{5,5} | 11, 12 | **20** | 2026-12-24 (below); no earlier source found, several unread; reviewed by account D on another model, 2026-12-25 (see Review) |
+| K_{2,2}, K_{5,5} | 13, 14, 15 | **17** | 2026-12-24 (below); no earlier source found, several unread; reviewed by account D on another model, 2026-12-25 (see Review) |
 | K_{2,2}, K_{5,5} | 16 | **17** | known in effect: Tan's z(16,17;2) = 70 and Collins et al.'s z(16,17;5) <= 201 add to 271 < 272 |
 | K_{3,3}, K_{4,4} | 6 | **86** | elementary (see below); not found printed |
 | K_{3,3}, K_{4,4} | 7 | **74** | no earlier source found |
-| K_{3,3}, K_{4,4} | 8 | **52** | exhaustive search without a SAT solver, 2026-12-24 (below); no earlier source found, several sources unread; reviewed by account D on another model, 2026-12-25 (see Review), not by a person |
+| K_{3,3}, K_{4,4} | 8 | **52** | exhaustive search without a SAT solver, 2026-12-24 (below); no earlier source found, several sources unread; reviewed by account D on another model, 2026-12-25 (see Review) |
 | K_{2,2}, K_{3,3} | 4; 5, 6; 7, 8 | 15; 12; 9 | reproduction (Bi-Chartrand-Zhang 2018) |
 | K_{3,3}, K_{3,3} | 5, 6; 7, 8 | 41; 29 | reproduction (Bi-Chartrand-Zhang 2019) |
 | K_{2,2}, K_{4,4} | 5; 6, 7; 8; 9..13 | 26; 22; 16; 14 | reproduction (Rowshan, DMGT 2024) |

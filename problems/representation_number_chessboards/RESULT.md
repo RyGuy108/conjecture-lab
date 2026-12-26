@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**Rook graphs.** For 2 ≤ m ≤ n, R(K_m □ K_n) = m if m = n, and m + 1 if m < n (PROOF.md, Theorem 1). This is a written proof for all m, n. It was read line by line by one other agent of the same model family, no error found in it, and reviewed by account D on another model on 2026-12-25 with no error found (Review below); not read by a person.
+**Rook graphs.** For 2 ≤ m ≤ n, R(K_m □ K_n) = m if m = n, and m + 1 if m < n (PROOF.md, Theorem 1). This is a written proof for all m, n. It was read line by line by one other agent of the same model family, no error found in it, and reviewed by account D on another model on 2026-12-25 with no error found (Review below).
 
 - In short: in a representing word all rows are read in one cyclic order of the columns and all columns in one cyclic order of the rows. "Next in the row" and "next in the column" are commuting maps on positions, so the positions form a strip of the
   lattice Z². Two squares in different rows and columns do not alternate only if the word has a certain corner in the class of a square, one for each of the mn squares, and the corners form a chain. A chain through mn classes is too long for a
@@ -122,8 +122,8 @@ runs. The value of this review for novelty is none.
 
 ### Earlier reading by the author's side
 
-Before 2026-12-25 there was no review by a person or another model. The proof of Theorem 1 was found in one session and read line by line in another, both by account B on the same model. A third agent of the same model family read it line by line
-(2026-12-24) and found no error in the proof of Theorem 1 or in the knight bound; it found a wrong remark on bishop graphs, a missing attribution and the 4 × 8 board, all of which are now worked in. Section 4 in its present form and Corollary 11 were written after that. That is not a review by a person or another model.
+Before 2026-12-25 there was no review by another model. The proof of Theorem 1 was found in one session and read line by line in another, both by account B on the same model. A third agent of the same model family read it line by line
+(2026-12-24) and found no error in the proof of Theorem 1 or in the knight bound; it found a wrong remark on bishop graphs, a missing attribution and the 4 × 8 board, all of which are now worked in. Section 4 in its present form and Corollary 11 were written after that. That is not a review by another model.
 
 ## Dead ends
 

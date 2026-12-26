@@ -285,7 +285,7 @@ Model: `claude-fable-5-2`, no helper. Correctness only. Commit read: c82e0f62216
 
 ### Before this review (the author's note)
 
-Not reviewed by a person or by a different model. The first drafts of the proofs for thickness 5 and 6 came from an earlier session of the same family of model. A reviewer should start with PROOF.md, section 2, thickness 8, then Lemma 3 and `verify.py`.
+Not reviewed by a different model. The first drafts of the proofs for thickness 5 and 6 came from an earlier session of the same family of model. A reviewer should start with PROOF.md, section 2, thickness 8, then Lemma 3 and `verify.py`.
 
 ## Dead ends
 
