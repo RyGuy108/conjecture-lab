@@ -166,6 +166,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ordered_ramsey_k4_minus_edge | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
+| pframe_circle_ngon | open | A | fm/a-pframe-circle | 2026-12-26 |
 | planar_hypohamiltonian_35 | partial | free | | |
 | planar_non4choosable_small | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |

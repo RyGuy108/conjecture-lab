@@ -442,6 +442,12 @@ claim = "Reproduction, not new: R(P,P) >= 22 (McCarthy, arXiv:2612.06228), from 
 verify = ["verify.py"]
 sat_proofs = "unchecked"
 
+[problems.pframe_circle_ngon]
+title = "Equally spaced lines minimize the p-frame energy of N points on the circle for 2 floor(N/2) - 2 < p < 2 floor(N/2)"
+status = "open"
+source = ["arXiv:2612.29816"]
+statement = "Section 1.3 and Section 2.3, open range"
+
 [problems.planar_hypohamiltonian_35]
 title = "Planar hypohamiltonian graph on 35 vertices (and planar almost hypohamiltonian on 32)"
 status = "partial"
