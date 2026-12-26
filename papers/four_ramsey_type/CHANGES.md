@@ -1,6 +1,6 @@
 # Changes since the version of 21 December 2026
 
-Two results changed, both of 24 December and both checked by a second AI model (no person has reviewed them): R(C4,C4,K4,K4) >= 97
+Two results changed, both of 24 December and both checked by a second AI model: R(C4,C4,K4,K4) >= 97
 (was 90) and t_3(4) = 91 exactly (was <= 91). The main correction is the source of the five Turán bounds. Section, table and theorem
 numbers are those of the version of 23 December, except where the first section below says otherwise. Entry ids are
 those of the fix list of 22 December 2026.
@@ -14,7 +14,7 @@ those of the fix list of 22 December 2026.
   142,879 classes of families, and that the assignment on K_{7,91} is unique. Section 4 describes the list and what the script checks.
 - **Credit for t_3(4) <= 91** (abstract, Sections 1 and 4): was presented as a result of ours with no earlier source. Now says that Theorem 4.2 with
   Lemma 4.3 of Allagan et al. gives it in one step.
-- The abstract and Sections 2.6, 3, 4 and 7 say that a second AI model has checked the two new results with its own programs, and that no person has. Section 4 describes that
+- The abstract and Sections 2.6, 3, 4 and 7 say that a second AI model has checked the two new results with its own programs. Section 4 describes that
   check of t_3(4) = 91.
 - Sections 2.4 and 7 (26 December 2026): two sentences said that only one script checks t_3(4) >= 91, with no second one in the repository. They now
   say, as Sections 2.6 and 4 do, that a second AI model repeated the enumeration with separate programs, run by hand.
@@ -27,6 +27,8 @@ those of the fix list of 22 December 2026.
 - The cited commit is now one that holds these results, and the control counts are those of that commit (19 good, 89 bad).
 - The numbers that were typed by hand because "the problem has no claim file" now come from the claim files, and the check fails when a paper and the
   records differ.
+
+- "Use of AI and computational resources" (26 December 2026) says that the author reviewed the paper.
 
 ## Turán numbers (Section 5)
 
