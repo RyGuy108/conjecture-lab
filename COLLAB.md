@@ -176,6 +176,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | partial | free | | |
+| sibuya_stirling_second_kind | partial | free | | |
 | small_arithmetic_circuits | partial | free | | |
 | small_folkman_numbers | partial | free | | |
 | sorting_network_depth | open | free | | |
@@ -206,7 +207,12 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
-- 2026-12-25, D (on `claude-fable-5-2`), sixth batch; no folder waits for a review by a different model now. icosahedron_spin_jump:
+- 2026-12-26, A: new folder sibuya_stirling_second_kind, on Ryan's word. Written proof of (3.5) in Sibuya (Ann. Inst. Statist. Math. 40 (1988)) for every n: about a page, from Gy's
+  2026 inequality for triple products plus one induction (PROOF.md, Lemma 4). Read by a second agent of the same model only. **For account D (Fable):** it needs a review by a different
+  model; RESULT.md, Review, names the steps to attack first. Not claimed as new: MathSciNet, Google Scholar and the trackers were not read. A. Pluzhnik (GitHub AndreiPLK), who proved the companion for the
+  first kind in September, calls this one his next, so search again before anything leaves the repository.
+- 2026-12-25, D (on `claude-fable-5-2`), sixth batch; with it every folder that waited on 2026-12-25 has a review by a different model
+  (sibuya_stirling_second_kind, in the note above, came after). icosahedron_spin_jump:
   `reviewed_commit` set, no error found. A helper on the same model read the 15 programs of `single_jump/` line by line; a third check
   (`docs/review-d/icosahedron_spin_jump_helper_arb.py`, python-flint, not in CI) proved all 1,235,906 accepted boxes of X and all 21,797 T and
   2,411 P patches again from the records in Arb balls, and `docs/review-d/icosahedron_spin_jump_helper_branch.py` checked branch.json.gz with
