@@ -99,6 +99,70 @@ for others. No Lean.
 
 Check first: inequality (3) and the set B; Lemma 3 (why one value of Q settles all smaller ones); the constants in Lemma 6; for N = 5 the bound for the tail in Lemma 9 and the function `settled` in verify.py.
 
+### Review of the paper by account D, 2026-12-26 (`papers/pframe_polygon` against PROOF.md and verify.py; correctness, not novelty)
+
+Model: `claude-fable-5-2`, no helper. Author: account A on Claude Opus. Commit read: 2a1af023b66efc0a13a2975072c62184b58725e4 (main); the files of the
+paper are the ones of 178b83e (pull request 211). PROOF.md, verify.py and result.json are unchanged since the review above, so `reviewed_commit` stays.
+Nothing in the paper, the proof or the programs was edited.
+
+**Verdict: holds with corrections. No error in the argument and no gap found; one printed number is wrong.**
+
+**Error.** Table 1, row N = 6: the table prints Q* = 6.204 and its caption says "The values of Q* and of the quotient are rounded up". The value is
+6.2040248..., so the entry rounded up is 6.205. Nothing depends on it: the last cut point for N = 6 is 1241/200 = 6.205, which is at least Q*. The
+other nine rows are rounded up correctly.
+
+**What the paper adds or rearranges, checked first.**
+
+| Passage | By hand | By the reviewer's program |
+|---|---|---|
+| Lemma 2.1 (ratio of the coefficients from a differential equation) | holds: (1 + cos θ) f′ + s sin θ f = 0; comparing coefficients gives (k+1+s) c_(k+1) + 2k c_k + (k−1−s) c_(k−1) = 0; b_k + b_(k−1) is that left side, so b_k = −b_(k−1); k c_k → 0 because f′ is continuous, so every b_k is 0. s > 1 is enough (s > 1/2 would do) | the identity in fractions; ratio and closed form against integrals for s = 1.05, 1.5, 2.3, 3.7; d_j ≥ w_j and \|d_k\| < D_k for m = 2 to 10 |
+| Lemma 3.3 (R(Q)/Q strictly increasing) | holds: m + 1 is in B and below k_1, and the bound for \|S_(m+1)\| contains E_1 s_m = Q/√w_1, so U_(m+1) has a term of degree 4 in √Q; every other U_k/Q does not decrease | U_k as polynomials in √Q for N = 6 to 12; R(Q)/Q on a grid for N = 6 to 20, 40, 81 |
+| Proposition 4.1 (N ≥ 80) | holds: the terms i = 1, 2, 3 of κ, the bound for i ≥ 4 (0.1491 at m = 40, decreasing), κ < 1.3, σ′ ≤ 0.2961, the part n = 1 (0.6414) and the part n ≥ 2 (far below 0.001) | every constant at m = 40; κ for m = 40 to 2000; the chain with the true E_k for six values of N |
+| Section 7 (the lower end) | holds: both formulas for x^(−N/2) P(x), N sign changes for u < 1, S_1 = ... = S_(m−1) = 0 and \|S_m\| = mu, F(m−1) = 0, F = 2 c_m Φ, and F(m−1+t) ≥ ηt from Sections 4 and 5 for N ≥ 6 and from (6.5), (6.6) for N = 5, where u ≤ 4/25 is the ρ of the first interval | the configurations for N = 5 to 14 and four values of u; F on both sides of m − 1 |
+| Sections 5 and 6 (what verify.py computes) | every formula, limit and constant compared with the code: k_1 and k_2, U_k, both tails, the capped bound, items (a) to (c), Q* for N = 5, the part k ≥ 4000 of Lemma 6.2, the grid for μ, the bound L, the recursion for R_k, the squares and the 36 degrees | Table 1, the 40 inequalities of Lemma 6.2 for the last four intervals and L for the 14 intervals built again from the text of the paper |
+
+**The rest against PROOF.md.** Read line by line. No case, hypothesis or reason was lost, and every lemma is used under its hypotheses. Theorem 1.1 is
+the Theorem of PROOF.md and Proposition 1.3 is its Corollary. The sign slip of PROOF.md, Lemma 9, noted in the review above, is not in the paper:
+Section 6 has "the lower bound −1/sin(φ/2)".
+
+**Corollary 1.2 and Figure 1.** As logic they hold. For odd N, the range [2m, 2N − 2) quoted from Riley and the range (4m − 2, ∞) quoted from Chen et
+al. cover [2m, ∞), since 4m − 2 = 2N − 4; for even N only p = 2N − 2 is left, an even integer, which Riley's Theorem 1.2 covers. The rows of the
+figure for N = 5 to 10 agree with these ranges. Opened for this: Riley, arXiv:2612.29816v1 (Theorems 1.1 and 1.2, end of Section 2.3); Ben-Av et al.,
+arXiv:2212.04444v1 (Table 1, Conjecture 3.4); Ehler and Okoudjou, arXiv:1101.0140 (Theorem 3.5). **Not opened:** Chen et al. and Bilyk et al., whose
+ranges were taken as the paper quotes them.
+
+**Section 8 against RESULT.md and the review above.** The numbers agree: about ten seconds, one correct input and 15 damaged ones, and what the second
+model read and recomputed. So do the numbers of Sections 5 and 6: 528 boxes, the quotients 0.391 and 0.99998, L between 0.0017 and 0.0294, and
+59,246 squares.
+
+**Wording, for the author (nothing was changed).**
+
+1. Section 5, item (c): the text does not say which side of a box is halved for N = 7. The count "528 boxes" depends on it, because the three sides
+   tie exactly for the first box (my floating-point runs give 475, 646 and 679 for the three choices; every choice ends).
+2. Proof of Lemma 6.3: the program also adds 1/1000 to μ, which the text does not mention. It only makes L larger.
+3. Section 8.3: "have not been read by the second model" is out of date after this review. It could also say that the second model tested (6.6) in
+   floating point only.
+4. Section 8.1: result.json also holds the largest N (`n_max`); with a smaller value the program prints the claim for that n.
+5. Section 8.4, "The other sources we read": STATEMENT.md does not list Ehler and Okoudjou or the DLMF among the sources opened.
+6. `\repocommit` in main.tex (5415d6f) contains neither this review, nor the reviewer's programs, nor check_numbers.py.
+7. The section numbers that check_numbers.py prints, and those in the comments of the .tex files, are one too high (Section 5 for Section 4, and so on).
+8. Section 9: "one comparison" for each N is two (R(q_0) ≤ q_0 and q_0 ≥ Q*).
+
+**Commands.**
+
+```sh
+uv run python papers/pframe_polygon/check_numbers.py                  # exit 0, "failures: 0", about 11 seconds
+uv run python docs/review-d/pframe_paper_fable_check.py               # exit 0, 80 statements, 0 wrong, about 6 seconds
+uv run python docs/review-d/pframe_paper_fable_check.py --self-test   # six wrong variants, each noticed
+```
+
+The reviewer's program takes nothing from `problems/` or from check_numbers.py and reads only result.json. Its parts in floating point are tests, not
+proofs.
+
+**Not checked.** Novelty and the literature. Chen et al., Bilyk et al., Hong, Benedetto and Fickus and the DLMF were not opened. The report of the
+browser agent in Section 8.4. The LaTeX was not compiled (labels, references and citations were checked by a script). The box cover of Lemma 6.3 was
+not computed again: the exact one is verify.py, which was read, and mine of the review above is in floating point.
+
 ## Dead ends
 
 - Linear programming bounds (two-point bounds) are not sharp in this range: for N = 5, 6, 7 a discretised program gives a value 0.003 to 3 percent below the energy of the equally spaced lines. So a proof has to use that there are N points.
