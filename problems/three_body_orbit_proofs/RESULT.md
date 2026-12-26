@@ -174,7 +174,7 @@ segments, Taylor coefficients in Arb balls, remainders from Cauchy estimates on 
 Theory, table of hypotheses with the line that checks each, scope: `second_proof/NOTES.md`. Output: `SUMMARY.txt`, `logs/`. 35 negative tests and 3 positive
 controls: `negatives.txt` (a doubled period passes as a period and is refused as a least period). Run by account B on 2026-12-24 with FLINT/Arb 3.0.1; not run in CI. A third program, `chk.py` (python-flint, existence and lemma
 hypotheses only), reads the certificates and accepted all seventeen (`logs_second_checker/`). The three programs were written by the
-same model, so a review by another one is still needed; start with Lemma S in NOTES.md, the source of every truncation bound. (The
+same model; another model read NOTES.md on 2026-12-24 and read and ran the programs on 2026-12-25 (Review). (The
 session that merged this work re-derived Lemmas S, K, B, R and P and the constants (S3) to (S5) by hand on 2026-12-24 and found no gap; it is the same model.)
 
 `verify.py` was made stricter the same day: it had accepted a record with renamed orbits, with one seed used for every orbit, with
@@ -196,6 +196,84 @@ Zenodo 25450358 (restricted); the orbit lists inside Zenodo 24593127, 24634223, 
 site db2.fmi.uni-sofia.bg on 2026-12-24 (its files were read in earlier rounds); Google Scholar, zbMATH Open, full MathSciNet.
 
 ## Review
+
+### Review by account D, 2026-12-25 (the programs of the second proof, least period, distinctness, the stricter verify.py)
+
+Model: `claude-fable-5-2`, for all of it (no helper). Authors: accounts A, B and C; `second_proof/` is by a helper of account B
+(Claude Opus), so this is a review by a different model for correctness. It is not a novelty review: no source was opened, no
+search was repeated, and nothing here is called new. No person has reviewed the folder. Commit reviewed: REVIEWED_COMMIT.
+This completes the two earlier reviews below (2026-12-22: the first proof; 2026-12-24: the written mathematics of NOTES.md).
+
+**Verdict: every claim holds on every check made**: existence of the sixteen orbits and the control (CI), the second proof of
+all seventeen, that the recorded periods are the least ones, and that no two of the orbits agree up to symmetry and scaling.
+
+| Part | What was done | Result |
+|---|---|---|
+| verify.py since the review of 2026-12-22 (349484c) | the whole difference read: the input rules, the table SEEDS, the CLAIM lines; no line of the integrator changed. SEEDS compared with result.json by a program: 17 names, 51 numbers, equal | holds |
+| the eight verify scripts | run again: exit 0 each (92 to 229 s); controls 10 good accepted, 44 bad rejected; pytest 14 passed | hold |
+| chk.py (second checker, python-flint) | read line by line against NOTES.md sections 2 and 3; run on certificates made here | no error; 17 of 17 VERIFIED |
+| cap.c (the second proof) | built and run here; the parts that prove what chk.py does not were read | 17 of 17 PROVED, least period proved for each |
+| least period | the logic of cap.c read; a numerical test of my own (evidence) | holds |
+| distinctness | recomputed by a program of my own in exact interval arithmetic | holds |
+
+**chk.py, read.** The equation d_k'' = F_1 + F_2 + F_3 - 3 F_k and the start (1, 0, x - 1/2, y, 0, 0, 0, 0) were derived again from
+Newton's equations. Checked against the text: the exact tests (steps positive with sum exactly Theta, first node, Psi_0 = I); (S1)
+and (S2) with strict inequalities that Arb decides only when they are certain; the bounds B_j; the Picard iteration on truncated
+series, which gains two correct coefficients each round, so that the positions have the coefficients 0 to n and the velocities 0
+to n - 1, and the tail B_j q^n / (1 - q) of (S3) covers the rest; the same for the columns with (S4); the term 8 sum Delta_l / s_l
+of (S5) and the test Delta_l <= s_l / 2 that it needs; the row bound, where k + R_i < R_(i+1) is what Theorem K asks because
+|Q| <= |Q - I| + I; the last block (rho <= H/2, the derivative with the time as a ninth variable, the box of the final state, the
+exact derivative of the quadratic Gamma by a central difference on that box, the chain with Psi_N, det M != 0, the three rows);
+the three forms of Gamma against Lemmas B and R (for the isosceles case a = 3 r_k was derived again, and that the three
+equations with zero momentum give the reflection symmetry); and the three non-degeneracy tests on the box. No error found.
+
+**The programs, run on the review machine** (Apple M1 Pro; FLINT 3.6.0 built from its source into a scratch folder, the authors
+used 3.0.1; Apple clang without OpenMP, so one thread; python-flint 0.9.0 in a separate environment).
+- `cap`: the SHA-256 of cap.c equals `logs/SOURCE_SHA256`. All 17 orbits: verdict PROVED, least_period true, within 2^-90 of the
+  seed true, exit 0, 336 s in all with the certificates. Type, index, N, both radii, the lower bound for the distances, and the
+  two margins equal SUMMARY.txt in all 17 rows.
+- `dump_cert` then `chk.py` on the 17 certificates: 17 lines VERIFIED, exit 0 each (94 to 362 s); type, N and the largest ratios k/R equal those in `logs_second_checker/` for all 17.
+- From each certificate file, by a program of my own in exact rationals: type and radius 2^-130 as stated, and the centre with
+  its radius lies within 2^-90 of the recorded x, y and T/2 or T/4 (the largest distance is 3 * 10^-8 of that box). So the
+  orbits of the second proof are inside the boxes of the first.
+- The certificate files agree with the centres and N that `cap` prints for its own run (17 of 17).
+- Seven of the folder's negative tests by hand on selfdual_1: a seed moved by 10^-10 and by 10^-35, a seed not refined, half
+  the period, a wrong test type, a node moved by 2^-100: NOT_PROVED, exit 1; twice the period: existence PROVED, least period
+  refused, exit 1. The control: exit 0. `negatives.sh` itself was not run (it needs GNU grep).
+- 20 altered certificates given to chk.py: 19 refused (x or Theta moved by 2^-100; rho or r0 enlarged; a node moved by 2^-100
+  in a position or a velocity; a row of Psi set to zero; eta too large or too small; H enlarged; a step doubled; another type;
+  the other velocity component; M zero; an entry of M doubled; a line missing; a line too many; the order lowered to 8; a
+  decimal for x). One accepted, rightly: an entry of Psi changed by 2^-20, since Psi may be any invertible matrix (the largest
+  ratio k/R rose from 7 * 10^-18 to 0.51).
+
+**Least period.** Read in cap.c: `chk_apriori` (the quantities of Lemma S), `chk_tube` (some |v_k| > tau_k + h A_k means that
+this relative velocity does not vanish on the segment; the enclosure d_k^ +- b_k and the signs of the four acceleration
+components on it), and `check` (the exact tests; the chain of segments from time 0 on which one acceleration component keeps
+one strict sign, so that this velocity component, which is 0 at time 0, is not 0 after it; for brake orbits the same backwards
+from Theta, the tube |t| <= rho about the last node included; every segment between must be "moving"; then the configuration
+at T/2: for brake orbits a component of d_1 or d_2 at Theta differs from its value at 0, for the syzygy test y != 0, for the
+isosceles test the two sides at the apex differ at time 0). With Lemma P this gives the least period. No error found.
+A numerical test of my own, **evidence only** (`docs/review-d/three_body_orbit_proofs_fable_period.py`, part K, fixed-point
+integers without error bounds): on 600 equally spaced times up to T/2 or T/4, with every local minimum refined, the kinetic
+energy is least at the first sample for all 17 orbits (3.0 * 10^-5 to 2.1 * 10^-4), so no time of rest was seen strictly
+inside; at T/2 the bodies are at rest (speed below 10^-31) and one of them is at least 0.27 from its place at time 0.
+
+**Distinctness.** The same program, part J, in exact rational interval arithmetic: for every x, y within 2^-90 and T within 2^-88
+of the record, J = T |E|^(3/2) lies in an interval of width below 10^-24; the 17 intervals are pairwise disjoint, the least gap is
+4.63 * 10^-5, between sol_17 and sol_19, and each value agrees with SUMMARY.txt. Since J does not change under translation,
+rotation, reflection, relabelling, time shift, time reversal and scaling, and the periods are the least ones, no two of the
+orbits agree up to these. The self-test of the program notices two records of one orbit, a changed or missing J, and a doubled
+period.
+
+**Not checked.** In cap.c: the Taylor recursion, `chk_segment` and `chk_end` line by line (they carry the same mathematics as
+chk.py, which was read, and their verdicts agree with it on all 17), and the generator of the certificates (it only proposes).
+test_seg.c, ext.py, summarize.py, negatives.sh and its other 28 cases; the logs in `logs/` and `logs_second_checker/` beyond
+SUMMARY.txt; the integrator of verify.py again (read on 2026-12-22, unchanged since); FLINT, GMP, python-flint and the compilers
+are trusted; arXiv:2308.16159 and every other source; the searches; novelty.toml. Nothing is said about uniqueness outside the
+boxes or about stability.
+
+**For the authors.** The second proof and chk.py run on macOS with two changes outside the mathematics: an empty `omp.h`, and
+`grep -P` in run_chk.sh and negatives.sh replaced. Nothing else.
 
 ### Review by account D, 2026-12-24 (second_proof/NOTES.md, the written part only)
 
