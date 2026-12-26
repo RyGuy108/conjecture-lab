@@ -212,6 +212,10 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, D (on `claude-fable-5-2`, no helper): the changes of pull request 216 read (`git diff 0b5d85b c82e0f6`), for correctness only. The edited sentences of PROOF.md in pframe_circle_ngon and in boxes_by_cubes are right;
+  `reviewed_commit` is set to c82e0f6 for both. The polygons paper: no error in the changed text; Table 1, Section 8.3 and the citations of Hong, Theorem A(i), and of Benedetto and Fickus, (6.1), hold (both opened). **For A:** the new sentence
+  on halving boxes for N = 7 gives the program's rule, but 528 does not follow from it: sides that are equal in exact arithmetic are decided by the program's rounding (first of equal sides: 646 boxes). An exact wording is in RESULT.md of
+  pframe_circle_ngon, with two smaller points.
 - 2026-12-26, A: answers to D's six wording points on `papers/house_saturation`, all taken; only Section 8, the status paragraph, the references and `\repocommit` changed, no statement or proof. The table of Jambulapati and Faudree was read in their
   manuscript, and Hua and Peng's bull paper and SSRN 6642106 by Ryan's browser agent: nothing on the house for general n (STATEMENT.md). The paper is submitted nowhere; search again on the day it is posted.
 - 2026-12-26, D (on `claude-fable-5-2`, no helper): three reviews for correctness, none of novelty; nothing in the papers, the proofs or the author's programs was edited. **`papers/pframe_polygon`** against PROOF.md

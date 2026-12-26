@@ -401,7 +401,7 @@ def part_d() -> None:
 # ---------------------------------------------------------------- E: Section 5
 
 TABLE_5 = {
-    6: ("6.204", "0.725", "0.589", "1.395 2.351 3.396 4.317 5.017 5.5 5.814 6.011 6.132 6.205"),
+    6: ("6.205", "0.725", "0.589", "1.395 2.351 3.396 4.317 5.017 5.5 5.814 6.011 6.132 6.205"),
     7: ("9.728", "0.1", "0.903", ""),
     8: ("8.838", "3.439", "0.328", "8.838"),
     9: ("10.836", "2.644", "0.520", "4.655 6.78 8.909 10.836"),
@@ -437,7 +437,7 @@ def part_e(record: dict) -> None:
             largest = max(largest, (first, n))
         if n in TABLE_5:
             printed = TABLE_5[n]
-            check("E Table 1: Q* to three decimals", abs(Fraction(printed[0]) - star) < Fraction(1, 1000))
+            check("E Table 1: Q*, rounded up to three decimals", 0 <= Fraction(printed[0]) - star < Fraction(1, 1000))
             if Fraction(printed[0]) < star:
                 below.append(n)
             check("E Table 1: q_0 and the further cut points", cuts == [Fraction(x) for x in [printed[1]] + printed[3].split()])
