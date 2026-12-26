@@ -1,0 +1,11 @@
+{
+ "strips": [
+  {"h": 7, "y": 8, "states": 1, "generators": [], "ci": true},
+  {"h": 7, "y": 23, "states": 1925, "generators": [30], "ci": false},
+  {"h": 7, "y": 27, "states": 7391, "generators": [42, 70, 72, 80, 110, 146, 176, 178], "ci": false},
+  {"h": 9, "y": 16, "states": 898, "generators": [30], "ci": false},
+  {"h": 11, "y": 11, "states": 979, "generators": [11, 30], "ci": false},
+  {"h": 12, "y": 12, "states": 1036, "generators": [2, 3], "ci": false},
+  {"h": 13, "y": 14, "states": 29586, "generators": [14, 30], "ci": false}
+ ]
+}

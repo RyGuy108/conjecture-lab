@@ -119,8 +119,9 @@ The checks are arranged so that a reader need not trust the search code or the a
 lower bound on $t_3(4)$, every bound is supported by an explicit object, given in this paper or in the repository, and checked
 by two short programs that share no code with the searches and use only exact arithmetic
 (Section~\ref{sec:methods-check}); the repository's own checkers are shown to reject near misses
-(Section~\ref{sec:methods-controls}). The lower bound on $t_3(4)$ rests on a stored list of cases and one
-script of the repository that checks it. The other non-existence result rests on an LRAT proof
+(Section~\ref{sec:methods-controls}). The lower bound on $t_3(4)$ rests on a stored list of cases and one script of the repository that checks it in CI;
+a second AI model repeated the enumeration with separate programs, run by hand (Section~\ref{sec:methods-lit}),
+and no person has reviewed it. The other non-existence result rests on an LRAT proof
 accepted by drat-trim, an established checker, and by the formally verified checker
 \texttt{cake\_lpr}, and on an encoding that a separate script
 rebuilds from the definition (Section~\ref{sec:methods-lrat}). The SAT solver was CaDiCaL~1.9.5
