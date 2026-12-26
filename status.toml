@@ -81,6 +81,15 @@ claim = "BR_3(k) = 3, 7, 10, 17, 21 and BR_4(k) = 3, 5, 10, 13, 18 for k = 1..5 
 verify = ["verify.py"]
 sat_proofs = "off-ci"
 
+[problems.boxes_by_cubes]
+title = "Boxes tiled by integer cubes of side at least 2"
+status = "partial"
+claim = "Partial answers to a question in arXiv:2308.15317 (section 3): which boxes h x y x z are tiled by integer cubes of side at least 2 (\"tileable\")? Not reviewed, and novelty is not claimed. Written proof only (PROOF.md): exact conditions for thickness h = 2, 3, 4, 5, 6 and 8 (for 5, 6 and 8 the face y x z must be tiled by squares of sides 5 and 6, 2 and 3, 2 and 15), and if one side is odd, another is not divisible by 3 and the third is not divisible by 5, a cube of side at least 7 is needed. Written proof with a finite construction checked in CI: every box with all three sides at least 38 is tileable, and with all three sides at least 40 cubes of sides 2, 3, 5 and 7 are enough; for h = 7 and every h >= 9 all boxes with y and z at least an explicit bound N_h are tileable (N_7 = 100), and for no other h >= 2 does such a bound exist. By computer, for every length z: the exact list of tileable boxes 7 x y x z for y = 7 to 22 (CI), and for y = 23 to 36 and 37 other cross-sections outside CI, most of these by one program only. Open: thickness 7 with both other sides at least 37 and one of them below 100, thickness h >= 9 in general, and the least bound in place of 38."
+verify = ["verify.py"]
+lemma_check = "check_lemmas.py"
+source = ["arXiv:2308.15317"]
+statement = "Section 3, last open problem"
+
 [problems.cage_degree6_girth9_10]
 title = "Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10"
 status = "partial"
@@ -119,6 +128,15 @@ status = "partial"
 claim = "gr^3_{1,2}(K3,K3,K3; K_i,K_j,K_k) for all i,j,k >= 2 (35 cells up to symmetry, arguments >= 6 saturate), gr^4_{1,2}(K3 x 4; ...) for 262 of the 276 cells with arguments in {3,...,6}, and gr^4_{1,3}(K3 x 4; ...) for all 70 cells with arguments in {3,...,7} and q^4 = 3,4,6,8,10,12,26 for q = 3..8, 11; lower bounds only for the other 14 gr^4_{1,2} cells and gr^4_{1,3}(9^4) >= 17, (10^4) >= 19. Lower bounds by explicit colourings checked exactly by verify.py. Upper bounds: 361 LRAT refutations of 341 distinct CNFs, except the n = 26 cells (Chung-Graham 1983) and gr^4_{1,2}(K5 x 6) = 17; Checked in CI: verify.py rebuilds each refuted CNF and matches its hash, and cake_lpr checks the 341 stored CNF and LRAT pairs (proofs/manifest.json; the 322 small ones on each pull request, the 19 large ones only when a pull request adds or changes a proof and in the weekly job). The original proofs (accepted by drat-trim's lrat-check on 2026-12-21, drat_trim_lrat.json) are lost; the stored ones were regenerated. Re-checked off-CI on 2026-12-22 by account D: all 361 regenerated (CaDiCaL 3.1.1) and accepted by the review's own LRAT checker (docs/review-d/chromatic_gallai_ramsey_cliques_reprove.py). Known before, per that review: gr^4_{1,2}(K5 x 6) = 17 (Li-Broersma-Wang, arXiv:2011.01592, Theorem 1.11 and its construction), (5,5,5) = 9 (Budden-Wimbish 2022), the cells equal to gr_3(K3) = 11 or gr_4(K3) = 26 (extremal colourings), and the three-colour upper bounds at cells whose value equals gr^3_2 (Budden-DeJonge 2026). No source found for the remaining cells, e.g. (3,5,5), (4,6,6) and the four-colour off-diagonal tables. Reviewed on 2026-12-22 by account D (RESULT.md)."
 verify = ["verify.py"]
 sat_proofs = "ci-scheduled"
+
+[problems.circulant_general_position]
+title = "General position sets of the circulant digraphs Circ(n, {1, ..., d})"
+status = "partial"
+claim = "Let n > d >= 1 and n = qd + r with 1 <= r <= d. By a written proof (PROOF.md, not read by a person or a different model): the general position number of the circulant digraph Circ(n, {1, ..., d}) is max(r, floor(d/r) + 1) for all n and d, as conjectured in arXiv:2604.15909, Section 3.1 (there: the lower bound, the case r = 1, and a computation for n <= 50, d <= 15). Also by the written proof: a set of s >= 2 vertices is in general position if and only if the residues mod d, taken in 1..d, of the gaps between cyclically consecutive elements sum to r, or sum to r + d with each at least r; the number of such sets of each size; and the sizes of the maximal ones. verify.py (CI) confirms the number, the counts and the maximal sizes for every d < n <= 22 by going through all sets, with distances from breadth-first search. An easy target. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not searched, and no priority is claimed."
+verify = ["verify.py"]
+lemma_check = "check_lemmas.py"
+source = ["arXiv:2604.15909"]
+statement = "Section 3.1, conjecture after Theorem 3.3"
 
 [problems.constant_weight_codes]
 title = "Constant-weight codes: lower bounds in Brouwer's table"

@@ -422,6 +422,47 @@
   BR\_4(8) $>$ 32 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
   BR\_4(9) $>$ 36 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\
   BR\_4(10) $>$ 40 & STATEMENT.md: no numerical value or bound of BR\_h(k) for h $\ge$ 3 found (searches of 2026-12-17, 2026-12-22 and 2026-12-23; MathSciNet and Google Scholar not searched) & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{boxes_by_cubes/all_large}{38}{least n such that every box with three sides at least n is tiled by cubes of side at least 2 $\le$ 38}%
+  {$\le$ 384}%
+  {our evaluation of the formula of Tripathi quoted by Labrousse and Ramirez Alfonsin (2010) for the cubes 2, 3, 5, 7; their copy was read through a page-reading tool, 2026-12-26}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{boxes_by_cubes/all_large_2357}{40}{least n such that every box with three sides at least n is tiled by cubes of sides 2, 3, 5 and 7 $\le$ 40}%
+  {$\le$ 384}%
+  {as for all\_large}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{boxes_by_cubes/large_faces}{}{for h $=$ 7 and for every h $\ge$ 9, all boxes h x y x z with y and z at least a bound N\_h are tileable; checked are the recorded N\_h for h $=$ 7 and h $=$ 9 to 37}%
+  {not found in the places listed in STATEMENT.md (2026-12-26)}%
+  {not found in the places listed in STATEMENT.md (2026-12-26)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{boxes_by_cubes/thickness_7_strips}{22}{the tileable boxes 7 x y x z are exactly those with z in the semigroup of the recorded generators, for every z and every y from 7 to 22}%
+  {not found in the places listed in STATEMENT.md (2026-12-26)}%
+  {not found in the places listed in STATEMENT.md (2026-12-26)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{boxes_by_cubes/off_ci_strips}{}{the other cross-sections listed in result.json have the recorded generators, among them 7 x y for y $=$ 23 to 36 and 14 x 15 with generators 14 and 15}%
+  {not found in the places listed in STATEMENT.md (2026-12-26)}%
+  {not found in the places listed in STATEMENT.md (2026-12-26)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{boxes_by_cubes/small_thickness}{}{exact conditions for the tileable boxes of thickness 2, 3, 4, 5, 6 and 8 (PROOF.md, Theorem 1); for 5, 6 and 8 the face must be tiled by squares of sides 5 and 6, 2 and 3, 2 and 15}%
+  {posed as open: arXiv:2308.15317v1, section 3 (opened 2026-12-26)}%
+  {posed as open: arXiv:2308.15317v1, section 3 (opened 2026-12-26)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{boxes_by_cubes/no_large_faces}{}{for h $=$ 2, 3, 4, 5, 6 and 8 there are boxes h x y x z with y and z as large as one likes that are not tileable, so the thicknesses in large\_faces are all of them}%
+  {not found in the places listed in STATEMENT.md (2026-12-26)}%
+  {not found in the places listed in STATEMENT.md (2026-12-26)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{boxes_by_cubes/side_seven_needed}{}{no box x, y, z with x odd, y not divisible by 3 and z not divisible by 5 is tiled by cubes whose sides all share a factor with 30}%
+  {not found stated for cubes in the places listed in STATEMENT.md (2026-12-26); the method is known}%
+  {not found stated for cubes in the places listed in STATEMENT.md (2026-12-26); the method is known}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@boxes_by_cubes}{%
+  least n such that every box with three sides at least n is tiled by cubes of side at least 2 $\le$ 38 & $\le$ 384 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  least n such that every box with three sides at least n is tiled by cubes of sides 2, 3, 5 and 7 $\le$ 40 & $\le$ 384 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  for h $=$ 7 and for every h $\ge$ 9, all boxes h x y x z with y and z at least a bound N\_h are tileable; checked are the recorded N\_h for h $=$ 7 and h $=$ 9 to 37 & not found in the places listed in STATEMENT.md (2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  the tileable boxes 7 x y x z are exactly those with z in the semigroup of the recorded generators, for every z and every y from 7 to 22 & not found in the places listed in STATEMENT.md (2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  the other cross-sections listed in result.json have the recorded generators, among them 7 x y for y $=$ 23 to 36 and 14 x 15 with generators 14 and 15 & not found in the places listed in STATEMENT.md (2026-12-26) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  exact conditions for the tileable boxes of thickness 2, 3, 4, 5, 6 and 8 (PROOF.md, Theorem 1); for 5, 6 and 8 the face must be tiled by squares of sides 5 and 6, 2 and 3, 2 and 15 & posed as open: arXiv:2308.15317v1, section 3 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
+  for h $=$ 2, 3, 4, 5, 6 and 8 there are boxes h x y x z with y and z as large as one likes that are not tileable, so the thicknesses in large\_faces are all of them & not found in the places listed in STATEMENT.md (2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
+  no box x, y, z with x odd, y not divisible by 3 and z not divisible by 5 is tiled by cubes whose sides all share a factor with 30 & not found stated for cubes in the places listed in STATEMENT.md (2026-12-26); the method is known & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{cage_degree6_girth9_10/n6_9_upper}{3960}{n(6,9) $\le$ 3960}%
   {$\le$ 3420}%
   {Saint, Nov 2026, listed in the House of Graphs cage meta-directory, houseofgraphs.org/meta-directory/cages (opened 2026-12-17)}%
@@ -635,6 +676,32 @@
   gr\textasciicircum{}4\_\{1,3\}(K3x4;K\_9,K\_9,K\_9,K\_9) $\ge$ 17 & STATEMENT.md (literature check of 2026-12-21): no source found computing this value & SAT proof checked by cake\_lpr in CI weekly and whenever it changes \\
   gr\textasciicircum{}4\_\{1,3\}(K3x4;K\_10,K\_10,K\_10,K\_10) $\ge$ 19 & STATEMENT.md (literature check of 2026-12-21): no source found computing this value & SAT proof checked by cake\_lpr in CI weekly and whenever it changes \\
   gr\textasciicircum{}4\_\{1,2\}(K3x4;K\_5,K\_5,K\_5,K\_5,K\_5,K\_5) $\ge$ 17 & $=$ 17 & SAT proof checked by cake\_lpr in CI weekly and whenever it changes \\}
+\claim@def{circulant_general_position/range_to_22}{22}{for n $=$ qd + r with 1 $\le$ r $\le$ d the general position number of Circ(n, \{1, ..., d\}) is max(r, floor(d/r) + 1), and the numbers of general position sets of each size and the sizes of the maximal ones are those of PROOF.md, Theorems 3 and 4, for all 1 $\le$ d $<$ n $\le$ 22}%
+  {Chandran S.V., Di Stefano, Erskine, Haritha S., Thomas, Tuite, arXiv:2604.15909v1, p. 11 (opened 2026-12-26): their computation of the general position number for n $\le$ 50 and d $\le$ 15. Nothing was found on the numbers of sets or the maximal sets}%
+  {Chandran S.V., Di Stefano, Erskine, Haritha S., Thomas, Tuite, arXiv:2604.15909v1, p. 11 (opened 2026-12-26): their computation of the general position number for n $\le$ 50 and d $\le$ 15. Nothing was found on the numbers of sets or the maximal sets}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{circulant_general_position/gp_all}{0}{gp(Circ(n, \{1, ..., d\})) - max(r, floor(d/r) + 1) for all n $>$ d $\ge$ 1, where n $=$ qd + r and 1 $\le$ r $\le$ d $=$ 0}%
+  {$\ge$ 0}%
+  {Chandran S.V. et al., arXiv:2604.15909v1, Lemma 3.1 and Theorems 3.2 and 3.3 (opened 2026-12-26): the lower bound, the upper bound d + 1, and equality for r $=$ 1; equality in general is the conjecture after Theorem 3.3}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{circulant_general_position/structure}{}{for n $=$ qd + r $>$ d with 1 $\le$ r $\le$ d, a set of s $\ge$ 2 vertices of Circ(n, \{1, ..., d\}) with cyclic gaps g\_1, ..., g\_s is in general position if and only if the residues of the gaps mod d, taken in 1, ..., d, sum to r, or sum to r + d with each of them at least r}%
+  {none found (STATEMENT.md, searches of 2026-12-26)}%
+  {none found (STATEMENT.md, searches of 2026-12-26)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{circulant_general_position/count_all}{}{for n $=$ qd + r $>$ d with 1 $\le$ r $\le$ d and every s $\ge$ 2, s times the number of general position sets of s vertices of Circ(n, \{1, ..., d\}) is n [C(r-1,s-1) C(q+s-1,s-1) + C(d+r-sr+s-1,s-1) C(q+s-2,s-1)], the second product being 0 if sr $>$ d + r}%
+  {none found (STATEMENT.md, searches of 2026-12-26)}%
+  {none found (STATEMENT.md, searches of 2026-12-26)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{circulant_general_position/maximal_all}{}{for n $=$ qd + r $>$ d with 1 $\le$ r $\le$ d, the sizes of the maximal general position sets of Circ(n, \{1, ..., d\}) are d + 1 if r $=$ 1, and otherwise r and every integer s with (r+d)/(2r-1) $\le$ s $\le$ (r+d)/r; so the lower general position number is d + 1 if r $=$ 1 and min(r, ceil((r+d)/(2r-1))) otherwise}%
+  {none found (STATEMENT.md, searches of 2026-12-26)}%
+  {none found (STATEMENT.md, searches of 2026-12-26)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@circulant_general_position}{%
+  for n $=$ qd + r with 1 $\le$ r $\le$ d the general position number of Circ(n, \{1, ..., d\}) is max(r, floor(d/r) + 1), and the numbers of general position sets of each size and the sizes of the maximal ones are those of PROOF.md, Theorems 3 and 4, for all 1 $\le$ d $<$ n $\le$ 22 & Chandran S.V., Di Stefano, Erskine, Haritha S., Thomas, Tuite, arXiv:2604.15909v1, p. 11 (opened 2026-12-26): their computation of the general position number for n $\le$ 50 and d $\le$ 15. Nothing was found on the numbers of sets or the maximal sets & re-checked by \texttt{verify.py} in CI on every pull request \\
+  gp(Circ(n, \{1, ..., d\})) - max(r, floor(d/r) + 1) for all n $>$ d $\ge$ 1, where n $=$ qd + r and 1 $\le$ r $\le$ d $=$ 0 & $\ge$ 0 & written proof, not reviewed; rests on an argument no script checks \\
+  for n $=$ qd + r $>$ d with 1 $\le$ r $\le$ d, a set of s $\ge$ 2 vertices of Circ(n, \{1, ..., d\}) with cyclic gaps g\_1, ..., g\_s is in general position if and only if the residues of the gaps mod d, taken in 1, ..., d, sum to r, or sum to r + d with each of them at least r & none found (STATEMENT.md, searches of 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
+  for n $=$ qd + r $>$ d with 1 $\le$ r $\le$ d and every s $\ge$ 2, s times the number of general position sets of s vertices of Circ(n, \{1, ..., d\}) is n [C(r-1,s-1) C(q+s-1,s-1) + C(d+r-sr+s-1,s-1) C(q+s-2,s-1)], the second product being 0 if sr $>$ d + r & none found (STATEMENT.md, searches of 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
+  for n $=$ qd + r $>$ d with 1 $\le$ r $\le$ d, the sizes of the maximal general position sets of Circ(n, \{1, ..., d\}) are d + 1 if r $=$ 1, and otherwise r and every integer s with (r+d)/(2r-1) $\le$ s $\le$ (r+d)/r; so the lower general position number is d + 1 if r $=$ 1 and min(r, ceil((r+d)/(2r-1))) otherwise & none found (STATEMENT.md, searches of 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{constant_weight_codes/a23_8_7_lower}{253}{A(23,8,7) $\ge$ 253}%
   {$=$ 253}%
   {Brouwer's table of constant-weight codes, fetch-tool copy retrieved 2026-12-20, as given in STATEMENT.md (opened 2026-12-21)}%
