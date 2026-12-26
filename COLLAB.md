@@ -149,6 +149,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | inertia_bound_order11 | partial | free | | |
 | isolation_packing_two_trees | partial | free | | |
 | k_subset_superstrings | partial | free | | |
+| kneser_damage_number | open | A | fm/a-kneser-damage | 2026-12-26 |
 | kuramoto_small_witness | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
 | magnetic_vortex_degeneracy | partial | free | | |
