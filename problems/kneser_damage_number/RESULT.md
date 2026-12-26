@@ -43,7 +43,7 @@ as listed below, and every run named here is mine unless it says otherwise. Auth
 for correctness. It is not a novelty review: the literature search was not repeated, and nothing here is called new.
 
 Commit read: 54bcf6902332de4eb6569df23660026414bd9ff2; the folder was last changed in 97a0d0f4c3105830f7f4168d9a664bf36684e340 (git tree
-9ab2168dc67e4f5195265be89841ed4d1ff2d3af; PROOF.md SHA-256 e66b9516..., certificate.py 389f7a83...). `reviewed_commit`: REVIEWED_COMMIT, which adds this
+9ab2168dc67e4f5195265be89841ed4d1ff2d3af; PROOF.md SHA-256 e66b9516..., certificate.py 389f7a83...). `reviewed_commit`: f216191804c6335fa681d4fd0c821d43c177a75e, which adds this
 section, the sentences about review in the Outcome above, in STATEMENT.md, claims.toml and status.toml, and the reviewer's programs. No receipt: the status
 stays `partial`.
 
