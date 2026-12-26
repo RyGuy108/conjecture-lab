@@ -1,0 +1,28 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md.
+# Nothing is claimed as new: the novelty record is incomplete, so every level is "none".
+
+[[claim]]
+id = "small_n"
+kind = "range"
+statement = "(m-1)^2/(n-m+1) * S(n,m)/S(n,m-1) is strictly decreasing in m, 2 <= m <= n, for every n from 3 to 300"
+value = "300"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/n_to" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "numerical evidence without a range: Sibuya, Ann. Inst. Statist. Math. 40 (1988), p. 699 (opened 2026-12-26)"
+
+[[claim]]
+id = "theorem"
+kind = "nonexistence"
+statement = "there are no integers 2 <= m <= n-1 with (m-1)^2 (n-m) S(n,m)^2 <= m^2 (n-m+1) S(n,m-1) S(n,m+1); so (3.5) of Sibuya (1988) holds for every n"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, read line by line by one other agent of the same model only (2026-12-26, RESULT.md); not reviewed by a different model or a person, not formalised. Lemma 1 is a case of Gy's Corollary 1.1 (doi:10.5281/zenodo.22960306) and is proved in PROOF.md. verify.py checks the finite cases of section 4, check_lemmas.py tests the formulas"
+novelty = "none"
+previous_best = ""
+previous_best_source = "suggested without proof: Sibuya, Ann. Inst. Statist. Math. 40 (1988), p. 699 (opened 2026-12-26); stated as open by A. Pluzhnik, andreiplk.github.io/works/sibuya (opened 2026-12-26)"

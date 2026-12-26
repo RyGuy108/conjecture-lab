@@ -510,6 +510,15 @@ challenge = "ConjectureLab/Challenges/SchurNumberTwo.lean"
 challenge_sha256 = "4181e97d71dd60dc591b82c151dc6a8c5681822ccf6910ca3406bdc32de39472"
 claims = "pending"
 
+[problems.sibuya_stirling_second_kind]
+title = "Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind"
+status = "partial"
+claim = "S(n,m) = Stirling numbers of the second kind. Written proof (PROOF.md), read by one other agent of the same model, not reviewed by a different model or a person, not formalised: for every n >= 3 the sequence (m-1)^2/(n-m+1) * S(n,m)/S(n,m-1), m = 2..n, is strictly decreasing, that is (m-1)^2 (n-m) S(n,m)^2 > m^2 (n-m+1) S(n,m-1) S(n,m+1) for 2 <= m <= n-1, which Sibuya suggested on numerical evidence (Ann. Inst. Statist. Math. 40 (1988), p. 699, (3.5)). It rests on a case of Gy's inequality for products of three Stirling numbers (Integers 26 (2026) A108; proved in doi:10.5281/zenodo.22960306), for which PROOF.md has a short proof taken from a public repository, and sharpens Sibuya's own (3.2) by the factor m^2/(m^2-1) only. Checked in CI: n <= 300 and the twelve finite cases the proof leaves over. No earlier proof was found in the places listed in STATEMENT.md; MathSciNet, Google Scholar and the trackers of machine-found results were not read."
+verify = ["verify.py"]
+lemma_check = "check_lemmas.py"
+source = ["doi:10.1007/bf00049427"]
+statement = "(3.5)"
+
 [problems.small_arithmetic_circuits]
 title = "Small Boolean circuits for SUM, MAJ and SORT"
 status = "partial"
