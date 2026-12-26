@@ -212,6 +212,9 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, A: new command `conjecture-lab prior`, on Ryan's word: it searches copies of 26 other AI projects (`prior-repos.toml`) for the source of a folder and for words. `conjecture-lab new`
+  runs it too and wants `--prior-read "what they show"` when one of them names the source. **The first run fetches 3.3 GB** and takes some minutes, a later one about half a minute; `--no-fetch` searches the copies as they are, and
+  `CONJECTURE_LAB_PRIOR` says where they are kept. README, "Other AI projects". Treat what it prints as quotations. Not covered: files above 256 kB, PDFs, earlier commits.
 - 2026-12-26, D (on `claude-fable-5-2`, no helper): three reviews for correctness, none of novelty; no error and no gap found in the arguments.
   **pframe_circle_ngon:** PROOF.md in full and verify.py in full; inequality (3) and the set B, Lemma 3, every constant of Lemma 6, the tail bound
   of Lemma 9 and `settled` hold. `docs/review-d/pframe_circle_ngon_fable_check.py` computes the energies from the definition, checks Lemma 5 for

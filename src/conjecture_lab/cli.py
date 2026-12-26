@@ -1,4 +1,4 @@
-"""`conjecture-lab` command line: new, session, freeze, status, check, claims, claim, release,
+"""`conjecture-lab` command line: new, prior, session, freeze, status, check, claims, claim, release,
 review-prep, novelty-fresh, paper-data, time-checks, audit-lean, audit-controls, check-proofs, proofs-manifest,
 checker-pin."""
 
@@ -12,7 +12,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from conjecture_lab import claims, collab, controls, manifest, paper, proofs, records, review, scaffold, targets
+from conjecture_lab import claims, collab, controls, manifest, paper, prior, proofs, records, review, scaffold, targets
 
 
 def _report(errors: list[str], ok_message: str) -> int:
@@ -40,6 +40,17 @@ def _named_reason(text: str) -> tuple[str, str]:
     return name.strip(), why.strip()
 
 
+def _prior_objections(root: Path, sources: set[str], args: argparse.Namespace) -> list[str]:
+    """Other projects' files that name the source must be read before a folder is made."""
+    if not prior.load(root):
+        return []
+    results = prior.run(root, sources, update=not args.no_fetch)
+    print(prior.report(results))
+    if not any(r.matches for r in results) or args.prior_read.strip():
+        return []
+    return ['other AI maths projects name this source (above). Read those files, then add --prior-read "what they show"']
+
+
 def cmd_new(root: Path, args: argparse.Namespace) -> int:
     problems = _load(root)
     if len(review.waiting(problems)) > review.REVIEW_LIMIT:
@@ -58,6 +69,7 @@ def cmd_new(root: Path, args: argparse.Namespace) -> int:
         if silent := targets.without_source(problems):
             print(f"note: these folders name no source that can be compared, so look at them yourself: {', '.join(silent)}", file=sys.stderr)
         errors = targets.objections(set(sources), args.statement, earlier + (elsewhere or []), closed, differs, args.reproduces)
+        errors = errors or _prior_objections(root, set(sources), args)
         if errors:
             return _report(errors, "")
         related = dict(differs)
@@ -65,14 +77,37 @@ def cmd_new(root: Path, args: argparse.Namespace) -> int:
             related[args.reproduces] = "a reproduction, on purpose; the earlier result is named in excluded.toml"
         created = scaffold.new_problem(
             root, args.slug, args.title, field=args.field, with_lean=args.lean,
-            sources=sources, statement=args.statement.strip(), related=related,
+            sources=sources, statement=args.statement.strip(), related=related, prior_read=args.prior_read.strip(),
         )
-    except (scaffold.ScaffoldError, targets.TargetError) as exc:
+    except (scaffold.ScaffoldError, targets.TargetError, prior.PriorError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     for path in created:
         print(path.relative_to(root))
     return 0
+
+
+def cmd_prior(root: Path, args: argparse.Namespace) -> int:
+    problems = {p.slug: p for p in _load(root)}
+    if unknown := sorted(set(args.slugs) - set(problems)):
+        print(f"error: no such problem: {', '.join(unknown)}", file=sys.stderr)
+        return 1
+    try:
+        if not prior.load(root):
+            raise prior.PriorError(f"no {prior.LIST} in {root}")
+        sources = {targets.source_id(s) for s in args.source}
+        for slug in args.slugs:
+            own = targets.sources_of(problems[slug])
+            if not own:
+                print(f"note: {slug} names no source that can be searched for; use --term", file=sys.stderr)
+            sources |= own
+        print(f"searching for {', '.join(sorted(sources) + [repr(t) for t in args.term]) or 'nothing'}")
+        results = prior.run(root, sources, tuple(args.term), update=not args.no_fetch)
+    except (prior.PriorError, targets.TargetError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(prior.report(results, args.limit))
+    return 1 if any(r.problem for r in results) else 0
 
 
 def cmd_session(root: Path, args: argparse.Namespace) -> int:
@@ -431,9 +466,25 @@ def main(argv: list[str] | None = None) -> int:
         help="why this target is not the one of an earlier folder, or excluded.toml entry, from the same source",
     )
     new.add_argument("--reproduces", default="", metavar="ID", help="an excluded.toml entry to reproduce on purpose")
+    new.add_argument(
+        "--prior-read", default="", metavar="TEXT",
+        help=f"what the matches in {prior.LIST} show, once you have read them; goes into STATEMENT.md",
+    )
     new.add_argument("--remote", default="origin")
     new.add_argument("--no-fetch", action="store_true", help="skip git fetch")
     new.set_defaults(func=cmd_new)
+
+    prior_ = sub.add_parser(
+        "prior", help=f"search the repositories of {prior.LIST} for the source of a problem, or for words",
+        description="Exits with 1 when a repository could not be searched in its newest state. Matches are for you to read; "
+        f"they do not change the exit code. The copies are kept in ${prior.CACHE_ENV}, or {prior.DEFAULT_CACHE}.",
+    )
+    prior_.add_argument("slugs", nargs="*", metavar="slug", help="search for the sources of these folders")
+    prior_.add_argument("--source", action="append", default=[], metavar="ID", help=f"{targets.FORMS}; may be repeated")
+    prior_.add_argument("--term", action="append", default=[], metavar="WORDS", help='e.g. "stable hypersimplex"; may be repeated')
+    prior_.add_argument("--limit", type=int, default=8, help="lines shown for each repository (default: 8)")
+    prior_.add_argument("--no-fetch", action="store_true", help="search the copies as they are")
+    prior_.set_defaults(func=cmd_prior)
 
     session = sub.add_parser(
         "session", help="start a work session: problems/<slug>/sessions/<date>-<topic>.md"

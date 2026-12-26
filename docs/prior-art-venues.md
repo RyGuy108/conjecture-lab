@@ -36,7 +36,8 @@ searches over all years.
 Code search (`gh search code "<value or name>"`) as well as repository search: a record may exist only as
 a data file. Lean and proof repositories, Mathlib and `google-deepmind/formal-conjectures`, whose docstrings often record
 solutions. Search issues and pull requests too (`gh api -X GET search/issues -f q="<words> is:issue"`, and again with `is:pull-request`): code search leaves out some repositories, large ones above all.
-One of these is `FlareZ123/sniper` (an AI project, 2,289 problem folders on 2026-12-19): clone it and search its text for the arXiv number and the key terms.
+Code search finds little of what other AI projects publish, so run `uv run conjecture-lab prior <slug> --term "<key words>"` as well: it searches a copy
+of each repository in `prior-repos.toml` (README, "Other AI projects"). Read what it finds, and add a repository when earlier work turns up in one that is not listed.
 
 ### `house-of-graphs`
 
@@ -59,7 +60,7 @@ The recent papers, preprints, home page and repositories of whoever holds the pr
 ### `ai-trackers`
 
 Trackers of machine-found results, which list recent AI and agent claims: Lee Marshall's ai-math-results, the
-Omega Institute tracker and Principia Math. Name each tracker that was read. An unreviewed claim found there
+Omega Institute tracker and Principia Math. The last two are also in `prior-repos.toml`. Name each tracker that was read. An unreviewed claim found there
 is prior art to check, never a result to build on.
 
 ### `forward-citations`
