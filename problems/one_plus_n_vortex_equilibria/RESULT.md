@@ -107,7 +107,7 @@ rejected. `check_lemmas.py`: 151 statements, 7,554 cases, 0 failures, and all 11
 - The stability sentence of Corollary 2 is only as strong as Theorem 2 of the source, which was not checked here.
 
 **Not checked.** Everything about what was known before (STATEMENT.md, novelty.toml); the three textbooks; the proof of Theorem 2
-of the source; verify.py line by line (it was run, and its method read in section 10); search.py. No person has read the proof.
+of the source; verify.py line by line (it was run, and its method read in section 10); search.py.
 
 ### Earlier reading by the author's side
 

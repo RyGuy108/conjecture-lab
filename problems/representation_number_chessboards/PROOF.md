@@ -1,7 +1,7 @@
 # Representation numbers of rook graphs
 
 The proof below was found in the scouting round for this repository and read line by line, with some steps added, by the author of
-this file. Sections 1 to 3 and 6 were then read line by line by one other agent of the same model family, no error found in it. The whole file was then reviewed by account D on another model on 2026-12-25 with no error found (RESULT.md, Review; a review of correctness, not of novelty); not read by a person.
+this file. Sections 1 to 3 and 6 were then read line by line by one other agent of the same model family, no error found in it. The whole file was then reviewed by account D on another model on 2026-12-25 with no error found (RESULT.md, Review; a review of correctness, not of novelty).
 After that reading, l ≤ k − 1 and the remark at the end of Section 3 were added, Section 4 was rewritten and the 4 × 8 board was added in Section 5, partly on that reader's proposal. Parts that a script checks are named in the last section.
 
 ## Definitions

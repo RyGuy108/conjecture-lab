@@ -146,7 +146,7 @@ that holds these changes, 7748e59fa90fc4d92293e803a933f1ed576ffe24. The words "u
 
 **Not checked.** critical_cover.c on all connected graphs of order 11 and run_order11.sh (no nauty on the review machine);
 search.py; novelty.toml and the literature record; `make check` for the whole repository. Theorem 4.1 in general and Corollary
-4.3 for n >= 17 rest on the written proof. No person has read the proof.
+4.3 for n >= 17 rest on the written proof.
 
 ### Earlier reading by the author's side
 

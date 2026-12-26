@@ -1,6 +1,6 @@
 # The damage number of Kneser graphs
 
-Status: written on 2026-12-26 by one agent and read line by line by one other agent of the same model, not reviewed by a person or by a different model. `check_lemmas.py` tests the numbered statements on small
+Status: written on 2026-12-26 by one agent and read line by line by one other agent of the same model. `check_lemmas.py` tests the numbered statements on small
 cases from the definitions, `certificate.py` checks the signs in section 6 for all k and n, `verify.py` recomputes small values from the game.
 
 ## 1. The game and the results

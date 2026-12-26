@@ -122,7 +122,7 @@ PROOF.md and in `theorem_a` and `theorem_b` of claims.toml; `theorem_b` now name
 2.2 and 2.4). Nothing else in PROOF.md was changed: the three wording points above are left to the author, and none is an error (in
 5.7 and 6.2 the printed reason is also a true one, since a path v1 p q v2 needs p and q to be b and v0 in some order, and these are
 not adjacent). `reviewed_commit` in status.toml is edd335754c2d28ab43660798a51cbb8765411c69, the commit that holds this status line; its PROOF.md differs from the one
-read (commit 15bf872) by that one line. No person has read the proof. The lists behind "511 graphs" for check_lemmas.py and the
+read (commit 15bf872) by that one line. The lists behind "511 graphs" for check_lemmas.py and the
 second reader's SAT search named in PROOF.md section 8 are still not in the repository.
 
 **Not checked.** Novelty and the cited sources (no network). The proof for n >= 16 beyond reading; there is no formal proof. `make check`

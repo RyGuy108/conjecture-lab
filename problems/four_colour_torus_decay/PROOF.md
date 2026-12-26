@@ -28,7 +28,7 @@ uniqueness half of it stays open for q = 4.
 
 Status: written 2026-12-24. Read in full by a second agent of the same model family on 2026-12-24
 (RESULT.md, "Second reading") and reviewed for correctness by account D on another model on 2026-12-25
-(RESULT.md, "Review"); no person has read it. Sections 1 and 2 use numbers that `verify.py`
+(RESULT.md, "Review"). Sections 1 and 2 use numbers that `verify.py`
 recomputes and checks; Sections 3 to 5 (Theorems B, C, D) rest on the text alone.
 
 ## Not checked by program

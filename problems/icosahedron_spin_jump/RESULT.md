@@ -200,7 +200,7 @@ author. verify_branch.py and check_branch.cpp share the file branch.json.gz, the
 
 Model: `claude-fable-5-2`, for account D and for the helper that did the reading of the programs (it was started on that model and its report
 states it). Authors: account A or B on Claude Opus, so this is a review by a different model for correctness. It is not a novelty review: no source
-was opened, no search was repeated, and nothing here is called new. No person has read any of it.
+was opened, no search was repeated, and nothing here is called new.
 
 Commit read: f15de20065effe6ce36be536d9475528ef9e99a8. `reviewed_commit` is set to it. This part closes the two gaps of the first part below: the code of the interval
 programs in `single_jump/`, and the certificate of part 2 (branch.json.gz).

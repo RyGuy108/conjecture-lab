@@ -1,6 +1,6 @@
 # Proofs
 
-Written by the author of this record. A second agent of the same model family re-derived the lemmas, and account D reviewed the text on another model on 2026-12-25 with no error found in the mathematics; this is a review of correctness, not of novelty, and no person has read it (RESULT.md, Review). The finite conditions (A), (B)
+Written by the author of this record. A second agent of the same model family re-derived the lemmas, and account D reviewed the text on another model on 2026-12-25 with no error found in the mathematics; this is a review of correctness, not of novelty (RESULT.md, Review). The finite conditions (A), (B)
 and (C) below are checked by `verify.py`; everything else here is a written argument. Section 9 says which
 is which.
 

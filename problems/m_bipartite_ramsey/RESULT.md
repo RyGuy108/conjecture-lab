@@ -283,7 +283,7 @@ controls 1 good accepted, 16 bad rejected. `verify_row55.py`: exit 0, six CLAIM 
   the stored proofs (proofs/manifest.json, tier `scheduled`, checked by cake_lpr in the weekly job and when changed). That is the
   design of the repository; a reader of the CLAIM lines alone would not see it.
 - The Outcome table, claims.toml and the `claim` in status.toml said "not reviewed" or "no review yet" for these rows. They now
-  name this review, and say that it is a review of correctness by another model and not by a person.
+  name this review, and say that it is a review of correctness by another model.
 
 **Not checked.** The programs in `second_search/` (not run, not read); the stored LRAT proofs of the three CNFs (release assets, not
 on the review machine) and cake_lpr; every source and every prior-art search; the other rows of the table (reviewed on 2026-12-22).

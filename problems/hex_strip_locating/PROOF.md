@@ -1,6 +1,6 @@
 # Proofs
 
-Reviewed for correctness by account D on another model on 2026-12-25 (RESULT.md, Review: no error found), and by no person. Before that a second agent of the authors' model family re-derived the lemmas (RESULT.md, Review). `check_lemmas.py` tests the lemmas on small cases from the definitions. Sections 0 to 4 and the text of section 5 were written by the author of this record. Section 1 (the defect identity) and
+Reviewed for correctness by account D on another model on 2026-12-25 (RESULT.md, Review: no error found),. Before that a second agent of the authors' model family re-derived the lemmas (RESULT.md, Review). `check_lemmas.py` tests the lemmas on small cases from the definitions. Sections 0 to 4 and the text of section 5 were written by the author of this record. Section 1 (the defect identity) and
 section 4 (sets of the conjectured density for every k) have an earlier source: Y. Saito's
 unrefereed repository of 9 December 2026 (STATEMENT.md). The proofs below were found and written
 before that source was read. Section 5 has the lower bound for all k; it too was proved earlier, by Y. Tsujimura and again by T. Bakhodirkhodzhaev

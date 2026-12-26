@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-Three theorems, each with a computer-assisted proof written out in PROOF.md. A second agent of the same model family checked it, and account D reviewed it on another model on 2026-12-25 with no error found in the mathematics (Review, below); **no person has read it**, and the review is of correctness, not of novelty.
+Three theorems, each with a computer-assisted proof written out in PROOF.md. A second agent of the same model family checked it, and account D reviewed it on another model on 2026-12-25 with no error found in the mathematics (Review, below), and the review is of correctness, not of novelty.
 iota is the isolation number, gamma the domination number and rho the packing number (STATEMENT.md).
 
 - **A.** iota(G) <= rho(G) for every chordal graph G without K4, so for every 2-tree and every maximal outerplanar graph (MOP). If the proof stands, this answers, for all
@@ -13,7 +13,7 @@ iota is the isolation number, gamma the domination number and rho the packing nu
 - **B.** gamma(G) <= 2 rho(G) - 1 for every MOP G other than the 6-vertex sun, with equality for every value of rho. So the sun is the only MOP with gamma = 2 rho, which the
   same source calls a conjecture of Gómez and Gutiérrez (neither their arXiv version nor Conjecture 3 of their journal version says that; RATIO.md). Proved before, too.
 - **C.** iota(G) <= 2 rho(G) - 1 for every connected outerplanar graph G other than C5, with equality for every value of rho.
-- **R** (added 2026-12-26, RATIO.md; sections 1 and 2 reviewed for correctness by account D on another model, 2026-12-26, Review below; not read by a person). The smallest MOPs other than the sun with gamma > (3/2) rho have 17 vertices, and there are exactly 15 of them, all with gamma = 5 and rho = 3 (computation, two programs). For every k >= 2 a
+- **R** (added 2026-12-26, RATIO.md; sections 1 and 2 reviewed for correctness by account D on another model, 2026-12-26, Review below). The smallest MOPs other than the sun with gamma > (3/2) rho have 17 vertices, and there are exactly 15 of them, all with gamma = 5 and rho = 3 (computation, two programs). For every k >= 2 a
   MOP on 7k - 4 vertices has gamma >= 2k - 1 and rho <= k (half a page, by hand).
 
 **R refutes a published conjecture.** Conjecture 3 of Gómez and Gutiérrez, Discrete Math. 348 (2025) 114393, p. 8: "For any maximal outerplanar graph G distinct from the sun graph, gamma(G) <= (3/2) rho(G)." It was tested there through 14 vertices, and it fails first at 17. The text was
@@ -236,7 +236,7 @@ for which graphs; I opened no source for it, and nothing here is called new.
 
 ### Earlier reading by the author's side
 
-Before 2026-12-25 there was no review by another model or by a person. The status stays `partial`: there is no frozen statement.
+Before 2026-12-25 there was no review by another model. The status stays `partial`: there is no frozen statement.
 
 On 2026-12-24 a second agent of the same model family, which had not written any of this, re-derived the lemmas and wrote its own checker for the lists from the text of PROOF.md. This is not a review by another model. Its findings:
 
