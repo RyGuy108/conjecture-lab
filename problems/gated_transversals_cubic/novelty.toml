@@ -22,9 +22,9 @@ read = "no"
 [[record.search]]
 source = "zenodo"
 query = "the same web search; Zenodo by Ryan's browser agent, 2026-12-26"
-found = "R. Zhang, doi:10.5281/zenodo.23384102 (15 Oct 2026): the graphs on 12k vertices, k odd, the smallest with 36. Its abstract has nothing on the least order"
+found = "R. Zhang, doi:10.5281/zenodo.23384102 (15 Oct 2026): the graphs on 12k vertices, k odd, the smallest with 36. It says (p. 6) that it claims no smallest counterexample"
 read = "partly"
-gap = "Zhang's manuscript was not read; DataCite was not reachable"
+gap = "Zhang's manuscript was read by the browser agent only; DataCite was not reachable"
 
 [[record.search]]
 source = "oeis"
@@ -145,9 +145,9 @@ read = "no"
 [[record.search]]
 source = "zenodo"
 query = "the same web search; Zenodo by Ryan's browser agent, 2026-12-26"
-found = "R. Zhang, doi:10.5281/zenodo.23384102 (15 Oct 2026): the graphs on 12k vertices, k odd, the smallest with 36. Its abstract has nothing on the least order"
+found = "R. Zhang, doi:10.5281/zenodo.23384102 (15 Oct 2026): the graphs on 12k vertices, k odd, the smallest with 36. It says (p. 6) that it claims no smallest counterexample"
 read = "partly"
-gap = "Zhang's manuscript was not read; DataCite was not reachable"
+gap = "Zhang's manuscript was read by the browser agent only; DataCite was not reachable"
 
 [[record.search]]
 source = "oeis"

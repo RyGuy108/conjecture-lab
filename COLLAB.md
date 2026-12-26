@@ -210,6 +210,9 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, A: literature records of six folders after the third report of Ryan's browser agent (quoted, not checked again): four_colour_torus_decay, icosahedron_spin_jump, gated_transversals_cubic,
+  attacking_robber_small, m_bipartite_ramsey, cyclic_ramsey_nested_matching. No earlier solution found. **gated_transversals_cubic:** the 36-vertex graph T(R_3) and the family on 12k vertices were first published
+  by R. Zhang (Zenodo 10.5281/zenodo.23384102, 15 Oct 2026), before Romaniello; he claims no least order. Still unread: Jalsenius's thesis, Schroeder's thesis, Nitzschke 1984, Wang and Zhang 2026.
 - 2026-12-26, A: literature records of house_saturation, one_plus_n_vortex_equilibria, inertia_bound_order11, magnetic_vortex_degeneracy, isolation_packing_two_trees and representation_number_chessboards now hold the searches that
   Ryan's browser agent made on 2026-12-25 (Google Scholar, MathSciNet, zbMATH, Zenodo, House of Graphs), with what stayed unread. Every claim stays at novelty `none`. **Prior announcement found:** Theorem B and Theorem A for MOPs of
   isolation_packing_two_trees are in the abstract of a Zenodo preprint of 30 Nov 2026 by Z. He, since removed, and both, with Theorem A in full, are proved in github.com/FlareZ123/sniper (30 Nov 2026), which also has one of

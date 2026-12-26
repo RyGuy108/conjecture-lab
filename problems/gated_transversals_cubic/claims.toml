@@ -12,7 +12,7 @@ check = "unchecked"
 rests_on = "PROOF.md, Lemmas 1, 2, 3, 6, 7, 10, the counting arguments of Lemmas 8 and 9 and the end of the proof: hand proofs, reviewed for correctness by account D on another model on 2026-12-25 (RESULT.md, Review) and by no person. The finite parts named in PROOF.md are recomputed by verify.py in CI. Lemma 10 is the argument of Romaniello, arXiv:2610.33803, proof of Theorem 4.2. Checked besides, off CI and without Lemmas 2 to 10, except the first step of Lemma 6 for vertices of degree at most 1: direct.cpp finds no such graph of minimum degree at least 2 on 13 to 32 vertices (RESULT.md)."
 novelty = "none"
 previous_best = "<= 36"
-previous_best_source = "R. Zhang, Zenodo doi:10.5281/zenodo.23384102 (15 Oct 2026), abstract only read; Romaniello, arXiv:2610.33803v1 (24 Oct 2026), Theorem 1.2 (opened 2026-12-24)"
+previous_best_source = "R. Zhang, Zenodo doi:10.5281/zenodo.23384102 (15 Oct 2026), Theorem 2.3 (read by Ryan's browser agent); Romaniello, arXiv:2610.33803v1 (24 Oct 2026), Theorem 1.2 (opened 2026-12-24)"
 
 [[claim]]
 id = "count_36"
@@ -25,7 +25,7 @@ check = "unchecked"
 rests_on = "as least_order"
 novelty = "none"
 previous_best = ">= 1"
-previous_best_source = "T(R_3): R. Zhang, Zenodo doi:10.5281/zenodo.23384102 (15 Oct 2026), abstract only read; Romaniello, arXiv:2610.33803v1 (24 Oct 2026), Theorem 1.2 (opened 2026-12-24)"
+previous_best_source = "T(R_3): R. Zhang, Zenodo doi:10.5281/zenodo.23384102 (15 Oct 2026), Theorem 2.3 (read by Ryan's browser agent); Romaniello, arXiv:2610.33803v1 (24 Oct 2026), Theorem 1.2 (opened 2026-12-24)"
 
 [[claim]]
 id = "least_order_upper"
@@ -40,7 +40,7 @@ bind = { value = "/min_order" }
 rests_on = "Lemma 10 of PROOF.md, which is in Romaniello, arXiv:2610.33803, proof of Theorem 4.2. The bound itself is that paper's, and before it R. Zhang's (Zenodo, 15 Oct 2026)"
 novelty = "none"
 previous_best = "<= 36"
-previous_best_source = "R. Zhang, Zenodo doi:10.5281/zenodo.23384102 (15 Oct 2026), abstract only read; Romaniello, arXiv:2610.33803v1 (24 Oct 2026), Theorem 1.2 (opened 2026-12-24)"
+previous_best_source = "R. Zhang, Zenodo doi:10.5281/zenodo.23384102 (15 Oct 2026), Theorem 2.3 (read by Ryan's browser agent); Romaniello, arXiv:2610.33803v1 (24 Oct 2026), Theorem 1.2 (opened 2026-12-24)"
 
 [[claim]]
 id = "count_36_lower"
@@ -56,4 +56,4 @@ bind = { value = "/graphs_at_min_order", n = "/min_order" }
 rests_on = "Lemma 10 of PROOF.md"
 novelty = "none"
 previous_best = ">= 1"
-previous_best_source = "T(R_3): R. Zhang, Zenodo doi:10.5281/zenodo.23384102 (15 Oct 2026), abstract only read; Romaniello, arXiv:2610.33803v1 (24 Oct 2026), Theorem 1.2 (opened 2026-12-24)"
+previous_best_source = "T(R_3): R. Zhang, Zenodo doi:10.5281/zenodo.23384102 (15 Oct 2026), Theorem 2.3 (read by Ryan's browser agent); Romaniello, arXiv:2610.33803v1 (24 Oct 2026), Theorem 1.2 (opened 2026-12-24)"

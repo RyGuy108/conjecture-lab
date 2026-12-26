@@ -36,14 +36,15 @@ A second question of the same section, on gated independent odd-cycle transversa
   - Romaniello, arXiv:2610.33803v1, opened 2026-12-24 (full text through alphaXiv). Theorem 1.2: for odd k >= 3 the graph T(R_k), R_k the ring of k diamonds, is connected, claw-free and cubic, has 12k vertices and has no
     such colouring; the smallest, T(R_3), has 36. Theorem 4.2: for a simple cubic G, T(G) has a colouring iff G has a gated independent odd-cycle transversal.
   - R. Zhang, "A structural obstruction to (1,1,3,3,4)-packing colorings", preprint, version 0.3, 15 Oct 2026, doi:10.5281/zenodo.23384102, nine days before Romaniello. Record page and abstract read 2026-12-26: for every odd k >= 3 a connected cubic
-    claw-free graph on 12k vertices with no such colouring, the triangle expansion of a ring of k diamonds, so by this description Romaniello's T(R_k); the smallest has 36 vertices and is also checked in Lean. **The manuscript was not read** (download refused), so it is
-    not known whether it says anything on the least order. The abstract does not. The GitHub repository it names could not be opened.
+    claw-free graph on 12k vertices with no such colouring, the triangle expansion of a ring of k diamonds, so by this description Romaniello's T(R_k); the smallest has 36 vertices and is also checked in Lean. The manuscript was read by Ryan's browser agent only (all eight pages,
+    2026-12-26; its report, not checked again here): the graph is T(R_3) (p. 3, (1), Theorem 2.3, Corollary 2.4), there is no enumeration by order, and p. 6 says "We do not claim a classification of all admissible cores, the smallest
+    counterexample, or a solution to other packing coloring problems." The GitHub repository it names could not be opened.
   - M. Mortada, A. El Zein, S. Al Hajjar, "On (1,1,2,3)- and (1,1,3,3,3)-packing colorings of claw-free subcubic graphs", arXiv:2608.02566v1 (3 Aug 2026), opened 2026-12-24 (full text through alphaXiv). Theorem 4: every connected
     claw-free subcubic graph except H = T(K_4) has a (1,1,3,3,3)-packing colouring. Problem 1 asks the same for (1,1,3,3,4); "we were unable to find a counterexample". The split into
     triangles, diamonds and paths (PROOF.md, Lemma 1) is their skeleton, and is also in Oum (2011) and in Gutierrez and Ugarte (arXiv:2610.09565) for cubic graphs, as cited by Romaniello; these two were not opened.
   - Not read: the other papers of Romaniello from Oct-Nov 2026 beyond their abstracts (2610.41950, 2611.16649; the second was read by the other agent and does not treat this question).
 - **What is known:** the least order is at most 36 (Zhang, 15 Oct 2026; Romaniello, 24 Oct 2026). No lower bound beyond "not T(K_4)" was found.
-- **Verdict:** stated as open on 24 Oct 2026. This problem adds the matching lower bound and the list of graphs of order 36. Not found elsewhere in the places listed, with Zhang's manuscript unread.
+- **Verdict:** stated as open on 24 Oct 2026. This problem adds the matching lower bound and the list of graphs of order 36. Not found elsewhere in the places listed.
 
 ## Target screen
 
