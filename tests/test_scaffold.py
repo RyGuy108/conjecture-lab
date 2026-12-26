@@ -93,7 +93,7 @@ def test_cli_new_then_check(repo: Path, monkeypatch: pytest.MonkeyPatch, capsys)
     assert "- **Source:** arXiv:2412.14933, Conjecture 3.10. <" in (repo / "problems/cli_demo/STATEMENT.md").read_text()
     assert "problems/cli_demo/RESULT.md" in capsys.readouterr().out
     assert cli.main(["check"]) == 1  # the README table does not list the new problem yet
-    assert "status table is out of date" in capsys.readouterr().err
+    assert "README.md is out of date" in capsys.readouterr().err
     assert cli.main(["status", "--write"]) == 0
     capsys.readouterr()
     assert cli.main(["check"]) == 0

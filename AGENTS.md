@@ -34,8 +34,8 @@ check is worse than no claim. These rules bind every agent and person working he
    inputs for each verify script under `controls/<verify-stem>/good/` and `bad/`.
 6. **Record** the outcome in RESULT.md (what was shown, the exact commands that reproduce
    it, tool versions, run times), each established claim in `claims.toml` (format in README.md),
-   and the status and `claim` in `status.toml`. Regenerate the README table with
-   `uv run conjecture-lab status --write`.
+   and the status, `claim` and `summary` (one short line, earlier work credited) in `status.toml`. Regenerate the
+   README's scoreboard and tables and docs/results.md with `uv run conjecture-lab status --write`.
 7. **Get a review receipt** before any status becomes `proved` or `disproved`. If a claim
    turns out wrong or already resolved elsewhere, set `withdrawn` and say why in `claim`.
 
@@ -94,7 +94,7 @@ check is worse than no claim. These rules bind every agent and person working he
 ## Scope honesty
 
 - `claim` in `status.toml` says exactly what was established, with every bound and
-  condition, and nothing more. It is what the README table shows and what a receipt
+  condition, and nothing more. It is what docs/results.md shows and what a receipt
   approves; the check fails if a receipt approves a different claim.
 - Say "proved" or "disproved" only for the statement in the frozen challenge. A special
   case, a bounded range, or a conditional result is `partial`, and its claim names the case,
@@ -148,6 +148,6 @@ Use normal full sentences for:
 ## Checks
 
 `make check` runs what CI runs: pytest, record checks with every verify script and its
-controls, the README table and review receipts, `lake build` with leanchecker, the
+controls, the README tables and review receipts, `lake build` with leanchecker, the
 project-wide axiom audit, and the audit's own controls. CI's `gate` job passes only when
 all of these pass. See README.md for each step.

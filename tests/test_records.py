@@ -357,19 +357,22 @@ def test_audit_lean_reports_lean_failures(repo: Path) -> None:
     assert "Lean failed on the audit" in error and "unknown module prefix" in error
 
 
-# README table -----------------------------------------------------------------------------
+# README -----------------------------------------------------------------------------------
 
 
-def test_readme_table_must_match_the_manifest(repo: Path) -> None:
+def test_generated_pages_must_match_the_manifest(repo: Path) -> None:
     write_problem(repo, claim="")
     problems = manifest.load(repo)
     assert records.check_readme(repo, problems) == [
-        "README.md status table is out of date; run `conjecture-lab status --write`"
+        f"{name} is out of date with status.toml; run `conjecture-lab status --write`"
+        for name in ("README.md", "docs/results.md")
     ]
-    readme = repo / "README.md"
-    readme.write_text(records.render_readme(readme.read_text(), problems))
-    assert records.check_readme(repo, problems) == []
-    assert "| [Demo](problems/demo/) | open | no claim yet | none | none |" in readme.read_text()
+    assert records.write_readme(repo, problems) == ["README.md", "docs/results.md"]
+    assert records.check_readme(repo, problems) == [] and records.write_readme(repo, problems) == []
+    assert "| ⬜ | [Demo](problems/demo/) | *Open.* No result yet. |" in (repo / "README.md").read_text()
+    assert "### demo\n" in (repo / "docs/results.md").read_text()
+    (repo / "README.md").write_text("# Demo\n")
+    assert "README.md needs the lines" in records.check_readme(repo, problems)[0]
 
 
 def test_find_root_walks_up(repo: Path) -> None:
