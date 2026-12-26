@@ -39,7 +39,7 @@ Model: `claude-fable-5-2`, no helper. Author: account A on Claude Opus, so this 
 review: the literature search was not repeated, and nothing here is called new.
 
 Commit read: b7ff99e7018e02125ae02c88098c82dda50ab96d; the folder was last changed in 696ccf5524acac562250ff4152c35dd506c8bff2 (git tree
-9fb65a9d7a0229547a3efd8e39c9f4bf554f250f; PROOF.md SHA-256 10237526..., verify.py 4fcfd637...). `reviewed_commit`: REVIEWED_COMMIT, which adds this
+9fb65a9d7a0229547a3efd8e39c9f4bf554f250f; PROOF.md SHA-256 10237526..., verify.py 4fcfd637...). `reviewed_commit`: fab268d7cae0abaa5a82c7e6abfcbf9681eda103, which adds this
 section, the sentences about review in the Outcome above, in STATEMENT.md, claims.toml and status.toml, and the reviewer's program. No receipt: the status
 stays `partial`.
 

@@ -133,6 +133,7 @@ sat_proofs = "ci-scheduled"
 title = "General position sets of the circulant digraphs Circ(n, {1, ..., d})"
 status = "partial"
 claim = "Let n > d >= 1 and n = qd + r with 1 <= r <= d. By a written proof (PROOF.md, reviewed for correctness by account D on another model (RESULT.md, Review), not read by a person): the general position number of the circulant digraph Circ(n, {1, ..., d}) is max(r, floor(d/r) + 1) for all n and d, as conjectured in arXiv:2604.15909, Section 3.1 (there: the lower bound, the case r = 1, and a computation for n <= 50, d <= 15). Also by the written proof: a set of s >= 2 vertices is in general position if and only if the residues mod d, taken in 1..d, of the gaps between cyclically consecutive elements sum to r, or sum to r + d with each at least r; the number of such sets of each size; and the sizes of the maximal ones. verify.py (CI) confirms the number, the counts and the maximal sizes for every d < n <= 22 by going through all sets, with distances from breadth-first search. An easy target. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not searched, and no priority is claimed."
+reviewed_commit = "fab268d7cae0abaa5a82c7e6abfcbf9681eda103"
 verify = ["verify.py"]
 lemma_check = "check_lemmas.py"
 source = ["arXiv:2604.15909"]
