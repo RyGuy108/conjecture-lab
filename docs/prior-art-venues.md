@@ -86,3 +86,5 @@ Results first recorded here as new, or as without an earlier source, and where t
 | the density of hexagonal strips, the words for Q_5 to Q_8 | `zenodo`, found through `github` |
 | iota <= rho and gamma <= 2 rho - 1 for maximal outerplanar graphs | `zenodo`: a preprint three weeks old and already removed; its abstract is still in DataCite |
 | iota <= rho for chordal graphs without K4; a 17-vertex counterexample to a published bound | `github`, github.com/FlareZ123/sniper: found by issue search, not returned by code search |
+| Conjecture 4.16 of arXiv:1408.4713 (stable second hypersimplices) | `github`, github.com/octopus-sios/math-killer, four weeks before; not returned by code search, found by `conjecture-lab prior` |
+| a(29), a(35) of A013927 | `github`, github.com/FlareZ123/sniper, eight days before; found by `conjecture-lab prior` |

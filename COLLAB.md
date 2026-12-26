@@ -212,6 +212,10 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-26, A: two results here were not first; both were found by searching other AI projects as text. **r_stable_second_hypersimplex:** Conjecture 4.16 and the formula behind it (Theorems A and B) were proved in
+  github.com/octopus-sios/math-killer on 28 November 2026. Conjecture 4.17 is not there. PROOF.md is unchanged, so D's review stands. **a013927_sorting_pairs:** a(29), a(35), and also a(24) and a(26), which our record called open, are in
+  github.com/FlareZ123/sniper since 9 December 2026. Both are in `excluded.toml`. The sources of all other folders were searched in the 26 repositories too, and the matches that bear on a result here were read: none
+  of them shows another result of ours that was first there, house_saturation, pframe_circle_ngon and isolation_packing_two_trees included (the last was credited before). Not covered: files above 256 kB, PDFs, and five folders that name no source, searched by words only.
 - 2026-12-26, A: new command `conjecture-lab prior`, on Ryan's word: it searches copies of 26 other AI projects (`prior-repos.toml`) for the source of a folder and for words. `conjecture-lab new`
   runs it too and wants `--prior-read "what they show"` when one of them names the source. **The first run fetches 3.3 GB** and takes some minutes, a later one about half a minute; `--no-fetch` searches the copies as they are, and
   `CONJECTURE_LAB_PRIOR` says where they are kept. README, "Other AI projects". Treat what it prints as quotations. Not covered: files above 256 kB, PDFs, earlier commits.

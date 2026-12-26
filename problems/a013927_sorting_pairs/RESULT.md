@@ -4,10 +4,10 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-**a(29) = 551 and a(35) = 805: no earlier source found (searches of 2026-12-17).** result.json has a solution of exactly
+**a(29) = 551 and a(35) = 805. Not new: github.com/FlareZ123/sniper had both eight days earlier (STATEMENT.md, What is known).** result.json has a solution of exactly
 ceil(n(2n-1)/3) moves for each, which meets Winkler's lower bound. Neither n is in OEIS
 A013927 or arXiv:2612.11309 (read 2026-12-17), and neither is of the form 2^k + 1.
-**a(24) and a(26) stay open.**
+This folder has no solution for a(24) and a(26); the same repository does, and `check` in verify.py accepts both of its move lists (376 and 442 moves, run on 2026-12-26).
 
 Both solutions have the shape P + core + reverse(P) of Strehler's Lemma 9, with P his phase A
 (the waves W(ceil(f/2) <- f) for f = 2, ..., n-1) and reverse(P) played backwards with labels
