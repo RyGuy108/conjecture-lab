@@ -27,7 +27,7 @@ A vertex is damaged if the robber is on it at the end of a round (or after choos
   - arXiv:2612.06931, opened 2026-12-26 in part: on cop-win graphs, nothing on Kneser graphs.
   - Not read: A. Porter's thesis (Mount Allison University, 2022) on damage numbers, which could not be downloaded; arXiv:2312.06370 and arXiv:2004.08718, on related games, cited from another agent's notes.
 - **What is known:** the two bounds above for n = 2k+1 and the value 5 for the Petersen graph, all from the source paper. Nothing for n >= 2k+2 was found.
-- **Verdict:** stated as open in August 2026. This folder adds a written proof of the value for all n >= 2k+2 and a lower bound for n = 2k+1 that is (2k+1)/(2k+2) times the upper one. Not reviewed by a different model, and not found elsewhere in the places listed.
+- **Verdict:** stated as open in August 2026. This folder adds a written proof of the value for all n >= 2k+2 and a lower bound for n = 2k+1 that is (2k+1)/(2k+2) times the upper one. Reviewed for correctness by account D on another model (RESULT.md, Review), not read by a person, and not found elsewhere in the places listed.
 
 ## Target screen
 
