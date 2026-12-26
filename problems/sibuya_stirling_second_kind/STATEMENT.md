@@ -49,7 +49,7 @@ his own Theorem 3.1, and A. Pluzhnik's repository (below) reads it the same way.
   - arXiv:2610.29893v2 (Dong, Liu, Mao, Nov 2026), the parts on Whitney numbers of the second kind read: only the points-lines-planes case, which is n-m = 2 here, with a smaller constant.
   - Not read: E. H. Lieb, J. Combin. Theory 5 (1968) 203-206 (its result is (3.5) with m in place of (m-1)^2, by Sibuya, p. 699); E. Neuman, Zastos. Mat. 18 (1985) 645-656.
 - **What is known:** (3.2), a slightly weaker inequality, since 1988; (3.5) for m >= 5 and large n from Canfield and Pomerance. No proof or counterexample for (3.5) in general was found in the places listed.
-- **Verdict:** suggested by numerical evidence in 1988, and named as still unproved in September 2026. This problem adds a written proof for all n, not yet reviewed by a different model or a person. It is not claimed as new: the
+- **Verdict:** suggested by numerical evidence in 1988, and named as still unproved in September 2026. This problem adds a written proof for all n, reviewed for correctness by account D on another model (RESULT.md, Review) and not yet read by a person. It is not claimed as new: the
   search is incomplete, and most of the work is in Gy's inequality.
 
 ## Target screen
