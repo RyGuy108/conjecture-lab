@@ -81,6 +81,15 @@ claim = "BR_3(k) = 3, 7, 10, 17, 21 and BR_4(k) = 3, 5, 10, 13, 18 for k = 1..5 
 verify = ["verify.py"]
 sat_proofs = "off-ci"
 
+[problems.boxes_by_cubes]
+title = "Boxes tiled by integer cubes of side at least 2"
+status = "partial"
+claim = "Partial answers to a question in arXiv:2308.15317 (section 3): which boxes h x y x z are tiled by integer cubes of side at least 2 (\"tileable\")? Not reviewed, and novelty is not claimed. Written proof only (PROOF.md): exact conditions for thickness h = 2, 3, 4, 5, 6 and 8 (for 5, 6 and 8 the face y x z must be tiled by squares of sides 5 and 6, 2 and 3, 2 and 15), and if one side is odd, another is not divisible by 3 and the third is not divisible by 5, a cube of side at least 7 is needed. Written proof with a finite construction checked in CI: every box with all three sides at least 38 is tileable, and with all three sides at least 40 cubes of sides 2, 3, 5 and 7 are enough; for h = 7 and every h >= 9 all boxes with y and z at least an explicit bound N_h are tileable (N_7 = 100), and for no other h >= 2 does such a bound exist. By computer, for every length z: the exact list of tileable boxes 7 x y x z for y = 7 to 22 (CI), and for y = 23 to 36 and 37 other cross-sections outside CI, most of these by one program only. Open: thickness 7 with both other sides at least 37 and one of them below 100, thickness h >= 9 in general, and the least bound in place of 38."
+verify = ["verify.py"]
+lemma_check = "check_lemmas.py"
+source = ["arXiv:2308.15317"]
+statement = "Section 3, last open problem"
+
 [problems.cage_degree6_girth9_10]
 title = "Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10"
 status = "partial"
