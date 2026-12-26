@@ -1,0 +1,69 @@
+\section{Bounds for all power sums in terms of the first \texorpdfstring{$m$}{m}}\label{sec:newton}
+
+A rotation of the vectors $x_j$ multiplies all $z_j$ by the same number of modulus $1$ and does not change any $\abs{S_k}$. So we may assume that $\prod_jz_j=1$. Let $e_0=1,e_1,\dots,e_N$ be the elementary symmetric functions of the $z_j$. Then $e_N=1$,
+and $e_{N-k}=\overline{e_k}$ because $\overline{z_j}=z_j^{-1}$. Newton's identities are
+\begin{align}
+ke_k&=\sum_{i=1}^k(-1)^{i-1}e_{k-i}S_i\qquad(1\le k\le N),\label{eq:newton1}\\
+S_k&=\sum_{j=1}^N(-1)^{j-1}e_jS_{k-j}\qquad(k>N).\label{eq:newton2}
+\end{align}
+
+\begin{lemma}\label{lem:newton}
+Let $s_1,\dots,s_m\ge0$ be such that $\abs{S_j}\le s_j$ for $1\le j\le m$. Define $E_0=1$,
+\begin{equation}\label{eq:E}
+kE_k=\sum_{i=1}^ks_iE_{k-i}\quad(1\le k\le m),\qquad E_k=E_{N-k}\quad(m<k<N),\qquad \sigma=\sum_{j=1}^{N-1}E_j .
+\end{equation}
+Then $\abs{e_k}\le E_k$ for $0<k<N$, and the following holds.
+\begin{enumerate}
+\item\label{newton-a} For $m<k<N$ we have $\abs{S_k}\le kE_k+\sum_{j=1}^{k-1}E_j\abs{S_{k-j}}$.
+\item\label{newton-b} For $k>N$ with $N\nmid k$ we have $\abs{S_k}\le\abs{S_{k-N}}+\sum_{j=1}^{N-1}E_j\abs{S_{k-j}}$.
+\item\label{newton-c} Let $g_0=0$ and $g_n=g_{n-1}+\sum_{j=1}^{N-1}E_j\abs{S_{nN-j}}$ for $n\ge1$. Then $N^2-\abs{S_{nN}}^2\le2Ng_n$.
+\item\label{newton-d} Let $k=nN+r$ with $n\ge1$ and $\abs r\le m$. Then $\abs{S_k}\le\abs{S_{\abs r}}+nN\sigma$ if $r\ne0$, and $N^2-\abs{S_k}^2\le(nN\sigma)^2$ if $r=0$.
+\end{enumerate}
+If $S_1=\dots=S_m=0$, then $z$ is a regular $N$-gon.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:newton1} and induction, $\abs{e_k}\le E_k$ for $k\le m$. The rest follows from $\abs{e_{N-k}}=\abs{e_k}$ and $N-k\le m$ for $m<k<N$. Solving~\eqref{eq:newton1} for $S_k$ gives~\ref{newton-a}, and~\eqref{eq:newton2} gives~\ref{newton-b},
+where $\pm S_{k-N}$ is the term $j=N$.
+
+Let $\omega=(-1)^{N-1}$. The identities~\eqref{eq:newton1} with $k=N$ and~\eqref{eq:newton2} with $k=nN$, $n\ge2$, say that
+$S_{nN}$ differs from $\omega S_{(n-1)N}$ by $\sum_{j<N}(-1)^{j-1}e_jS_{nN-j}$, where $S_0=N$. By induction $\abs{S_{nN}-\omega^nN}\le g_n$. So $N-\abs{S_{nN}}\le g_n$, and $N+\abs{S_{nN}}\le2N$. This proves~\ref{newton-c}.
+
+For~\ref{newton-d} let $x$ be one of the $z_j$. It is a root of $\prod_j(x-z_j)=\sum_k(-1)^ke_kx^{N-k}$, so $\abs{x^N-\omega}\le\sum_{0<k<N}\abs{e_k}\le\sigma$. Hence $\abs{x^{nN}-\omega^n}\le n\sigma$. Multiplying by $x^r$ and summing over
+the $N$ points gives $\abs{S_{nN+r}-\omega^nS_r}\le nN\sigma$, which is the first bound, since $\abs{S_{-r}}=\abs{S_r}$. For the second put $b_j=z_j^{nN}$ and let $\bar b$ be their mean. As $\abs{b_j}=1$ and the mean minimizes the sum of the squared distances,
+\[
+N^2-\Abs{\sum_jb_j}^2=N\sum_j\abs{b_j-\bar b}^2\le N\sum_j\abs{b_j-\omega^n}^2\le N^2(n\sigma)^2 .
+\]
+
+If $S_1=\dots=S_m=0$, we can take $s_j=0$. Then $e_k=0$ for $0<k<N$, and the $z_j$ are the roots of $x^N-\omega$.
+\end{proof}
+
+The last statement is in~\cite[Lemma~2.2]{Riley2026} and goes back to Hong~\cite{Hong1982}. Bounds of the kind of~\ref{newton-d} are also in~\cite[Section~2.1]{Riley2026}. By this lemma $Q=0$ only for the regular $N$-gon. Together with Proposition~\ref{prop:criterion} we obtain:
+
+\begin{corollary}\label{cor:reduction}
+Let $N\ge5$. If~\eqref{eq:criterion} holds for all $z$ with $0<Q<Q^*$, then Theorem~\ref{thm:main} holds for this $N$.
+\end{corollary}
+
+By the definition of $Q$ we may use Lemma~\ref{lem:newton} with
+\begin{equation}\label{eq:sj}
+s_j=\sqrt{Q/w_j}\qquad(1\le j\le m).
+\end{equation}
+Inserting the bounds~\ref{newton-a}--\ref{newton-c} into each other for all $k$ below some limit $k_1\ge N$, and using~\ref{newton-d} for $k\ge k_1$, we obtain an upper bound $U_k(Q)$ for every $T_k$ with $k\in B$. Here
+$U_k(Q)$ depends only on $N$, $Q$ and $k_1$. Let
+\begin{equation}\label{eq:R}
+R(Q)=\sum_{k\in B}D_kU_k(Q),\qquad\text{so that}\qquad\sum_{k\in B}D_kT_k\le R(Q).
+\end{equation}
+
+\begin{lemma}\label{lem:scaling}
+Let $N\ge6$. Then $R(Q)$ is finite, and $R(Q)/Q$ is a strictly increasing function of $Q>0$. So if $R(q)\le q$ for one $q>0$, then~\eqref{eq:criterion} holds for all $z$ with $0<Q\le q$.
+\end{lemma}
+
+\begin{proof}
+For $k\ge k_1$ the bound $U_k(Q)$ is $O(k^2)$, and $D_k=O(k^{1-2m})$ with $2m-1\ge5$. So the sum converges.
+Every $s_j$ is a positive constant times $\sqrt Q$. So $E_1,\dots,E_{N-1}$ and $\sigma$ are polynomials in $\sqrt Q$ with non-negative coefficients and without constant term. By induction the same is true for the bounds of $\abs{S_k}$ with $N\nmid k$. In these steps a
+factor $\abs{S_{k-j}}$ with $N\mid k-j$ is bounded by $N$, but it is multiplied by $E_j$. In~\ref{newton-c} no index $nN-j$ is divisible by $N$, so every term of the bound for $g_n$ has degree at least $2$. Hence all $U_k(Q)$ are
+polynomials in $\sqrt Q$ with non-negative coefficients and without terms of degree less than $2$, and $U_k(Q)/Q$ does not decrease. For $k=m+1\in B$ the bound for $\abs{S_{m+1}}$ in~\ref{newton-a} contains the product $E_1s_m$, which is a positive multiple of $Q$, so
+$U_{m+1}(Q)/Q$ is strictly increasing.
+\end{proof}
+
+It is essential here that the trivial bound $\abs{S_k}\le N$ is not used when $N\nmid k$.

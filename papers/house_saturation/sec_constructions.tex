@@ -1,0 +1,50 @@
+\section{The upper bound}\label{sec:constructions}
+
+\begin{proposition}\label{prop:saturated}
+\begin{enumerate}
+\item\label{it:odd} Every graph of type $T(i,j,k)$ with at least five vertices, every graph of type $K(i)$ or $B(i)$, and $F$ is house-saturated and has exactly $3(n-1)/2$ edges.
+\item\label{it:exc} The $5$-cycle, and $K_4$ with one leaf attached to each vertex, are house-saturated; they have $5$ and $10$ edges.
+\item\label{it:even} For even $n\ge6$ there is a house-saturated graph with $\lceil3(n-1)/2\rceil=(3n-2)/2$ edges.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The house is $2$-connected, so a graph contains a house only if one of its blocks does. For each graph we show that no block contains a house, and we name for every
+non-edge a path as in~\ref{P}, with a chord, or a common neighbour and a path as in~\ref{Q}. We first treat a situation that occurs several times.
+
+\emph{Pendant triangles.} Let $s\,s'$ and $t\,t'$ be the pairs of two pendant triangles at the same vertex $h$. For $st$ take the path $s\,s'\,h\,t'\,t$ with chord $sh$. More generally,
+let $s\,s'$ be a pendant triangle at $h$, and let $y\ne h$ be a vertex outside it for which there is a path $h\,r\,y$. For $sy$ take $s\,s'\,h\,r\,y$ with chord $sh$. We refer
+to this as ($*$). It settles every non-edge between a pendant triangle at $h$ and a vertex that is the end of a path of length $2$ from $h$.
+
+\emph{Type $T$.} All blocks are triangles, so there is no house. The number of triangles is $(n-1)/2$. Let $xy$ be a non-edge. If $x$ and $y$ have a common neighbour $h$, they lie in different
+triangles $xx'h$ and $yy'h$, and the path $x\,x'\,h\,y'\,y$ has the chord $xh$. Otherwise there is a path $x\,p\,q\,y$, since the diameter is at most $3$. Let $x'$ be the third vertex of the triangle on $xp$. It is
+different from $q$ and $y$, and the path $x\,x'\,p\,q\,y$ has the chord $xp$.
+
+\emph{Type $K$.} Let $h,z_1,z_2,z_3$ be the vertices of the $K_4$, and let $l_i$ be the leaf at $z_i$. All blocks have at most four vertices. The number of edges is $9+3i=3(n-1)/2$. With $\{i,j,k\}=\{1,2,3\}$:
+$l_il_j$ has the path $l_i\,z_i\,h\,z_j\,l_j$ with chord $z_iz_j$; $l_iz_j$ has $l_i\,z_i\,h\,z_k\,z_j$ with chord $z_iz_j$; $l_ih$ has $l_i\,z_i\,z_j\,z_k\,h$ with chord $z_ih$. The other non-edges have an
+end in a pendant triangle at $h$ and are covered by ($*$), since $h\,z_i\,l_i$ and $h\,z_j\,z_i$ are paths.
+
+\emph{Type $B$.} The seven vertices $w,y,h,c,c',x_1,x_2$ induce a block without triangles, and the other blocks are triangles. The number of edges is $9+3i=3(n-1)/2$. For $wy$ use~\ref{Q} with the common neighbour $h$ and the
+path $w\,x_1\,x_2\,y$. For $wx_2$ use~\ref{Q} with $x_1$ and $w\,h\,y\,x_2$; the pair $yx_1$ is symmetric. Let $\{g,g',g''\}=\{h,c,c'\}$. For $gx_1$ use~\ref{Q} with $w$ and
+$g\,y\,x_2\,x_1$; the pair $gx_2$ is symmetric. For $gg'$ take the path $g\,w\,g''\,y\,g'$ with chord $wg'$. Now let $s\,s'$ be a pendant triangle at $h$. The non-edges from $s$ to $c$, $c'$, $x_1$, $x_2$ and to other pendant triangles are covered by ($*$), since
+$h\,w\,c$, $h\,w\,c'$, $h\,w\,x_1$ and $h\,y\,x_2$ are paths. For the pair $sw$ take
+$s\,h\,y\,c\,w$ with chord $hw$; the pair $sy$ is symmetric.
+
+\emph{The graph $F$.} The only triangle is $bv_2v_3$. A house would need a $4$-cycle through one edge of this triangle that avoids its third vertex. Outside the triangle, $b$, $v_2$ and $v_3$ have exactly one
+neighbour each, namely $u$, $v_1$ and $v_4$, and these three are pairwise non-adjacent. So there is no such $4$-cycle. The graph consists of this triangle and three paths of length $2$ from its vertices to $a$, so the three paths can be permuted arbitrarily by automorphisms. Up to automorphisms there are three non-edges, and each has a common neighbour $t$ and a path as in~\ref{Q}:
+\[
+uv_1:\ t=a,\ u\,b\,v_2\,v_1;\qquad uv_2:\ t=b,\ u\,a\,v_1\,v_2;\qquad ab:\ t=u,\ a\,v_1\,v_2\,b.
+\]
+
+\emph{The exceptions.} Every chord turns the $5$-cycle into a house. In the graph $K_4$ with vertices $z_1,\dots,z_4$ and leaves $l_1,\dots,l_4$, the pair $l_il_j$ has the path $l_i\,z_i\,z_k\,z_j\,l_j$ with chord $z_iz_j$, and
+$l_iz_j$ has $l_i\,z_i\,z_k\,z_m\,z_j$ with chord $z_iz_j$, where $\{i,j,k,m\}=\{1,2,3,4\}$.
+
+\emph{Even $n$.} Let $D$ have the vertices $h,g,r_1,r_2,r_3,l$ and the edges $hg$, $hr_i$, $gr_i$ $(i=1,2,3)$ and $r_1l$. Add $(n-6)/2$ pendant triangles at $h$. The number of edges is $8+3(n-6)/2=(3n-2)/2$. The block on
+$h,g,r_1,r_2,r_3$ has no $5$-cycle, because $r_1,r_2,r_3$ are pairwise non-adjacent and a $5$-cycle has no three pairwise non-adjacent vertices. The other blocks have at most three vertices. For $r_ir_j$ take
+$r_i\,h\,r_k\,g\,r_j$ with chord $hr_j$; for $lh$ take $l\,r_1\,g\,r_2\,h$ with chord $r_1h$, and $lg$ is symmetric; for $lr_j$ with $j\in\{2,3\}$ take $l\,r_1\,h\,g\,r_j$ with chord $r_1g$. The non-edges at the pendant
+triangles are covered by ($*$), since $h\,r_2\,g$, $h\,g\,r_i$ and $h\,r_1\,l$ are paths.
+\end{proof}
+
+Proposition~\ref{prop:saturated} gives the upper bounds in Theorem~\ref{thm:A}. It remains to prove the lower bound, and to show that the list in Theorem~\ref{thm:B} is complete. The count in Theorem~\ref{thm:B} is then
+easy. The degrees in $T(i,j,k)$ are $2+2i$, $2+2j$, $2+2k$ and otherwise $2$, so the graphs of type $T$ on $n$ vertices correspond to the partitions of $(n-3)/2$ into at most three parts. The graph $K(i)$ has leaves,
+$B(i)$ has a $5$-cycle and no leaf, and the graphs of type $T$ have neither. For $n=7$ there are two partitions, and $F$ is a fifth graph: it has no leaf, it has a $5$-cycle, and unlike $B(0)$ it contains a triangle.

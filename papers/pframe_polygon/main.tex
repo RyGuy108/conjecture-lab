@@ -1,0 +1,58 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\_\do\-}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage[hidelinks]{hyperref}
+\usepackage{claims}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist[enumerate,1]{label=\textup{(\alph*)}}
+
+\DeclareMathOperator{\im}{Im}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\Abs}[1]{\Bigl\lvert#1\Bigr\rvert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\lines}{\mathcal L}          % the equally spaced lines
+\newcommand{\cR}{\overline R}            % the capped bound
+\newcommand{\half}{\tfrac12}
+\newcommand{\repocommit}{5415d6f7a565352ec8029b9e5d490dcae7342b96} % set to the release commit before submission
+
+\title{Equally spaced lines and the $p$-frame energy in the plane}
+\author{Ryan Shankar}
+\address{The University of Texas at Austin, Austin, TX, USA}
+\email{ryanshankar@utexas.edu}
+\date{}
+\subjclass[2020]{52C35, 42C15, 42A05, 31C20}
+\keywords{$p$-frame potential, energy minimization, equally spaced lines, power sums, computer-assisted proof}
+
+\begin{document}
+
+\input{intro}
+\input{sec_series}
+\input{sec_newton}
+\input{sec_large}
+\input{sec_finite}
+\input{sec_five}
+\input{sec_lower}
+\input{sec_checks}
+\input{conclusion}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,193 @@
+\section{Case 3: equality}\label{sec:equality}
+
+We keep the assumptions of Section~\ref{sec:bound}.
+
+\begin{proposition}\label{prop:case3eq}
+If $\sigma(G)=0$ in Case~3, then $G$ is of type $B(0)$ or $G=F$.
+\end{proposition}
+
+The proof takes the rest of this section. Let $\sigma(G)=0$. The $5$-cycle has $\sigma=-1$, so $E\ge1$ by Proposition~\ref{prop:case3}, and~\eqref{eq:case3} gives
+\begin{equation}\label{eq:E1}
+E=1\quad\text{and}\quad \tau(w)=1\ \text{ for all } w\in W .
+\end{equation}
+So all children of a vertex of $W$ lie in one component of $G[V_3]$.
+
+\subsection{The case \texorpdfstring{$M\ne\varnothing$}{M nonempty}}
+Each vertex of $M$ contributes $\frac12$ to $E$, so $|M|=2$ by Lemma~\ref{lem:M3}. Let $M=\{m,m'\}$. All other vertices of $V_2\setminus W$ have $\lev=1$, and all nets are $0$. A child of $m$ would lie in an $S_1$ or $S_2$ and have degree $2$. Its only upper neighbour outside $W$ would be $m$, and it would have to be supported, which it is not. So $N(m)=N(m')=N(u)=\{a,b\}$.
+
+\emph{There is a cross pair.} We test $ab$. The vertices $u,m,m'$ have no neighbours except $a$ and $b$, so they are not on a path from $a$ to $b$ with three or four edges. If~\ref{Q} holds with a path $a\,s\,t\,b$, then $s\in A$, $t\in B$. If~\ref{P} holds with a path $a\,s\,r\,t\,b$, then $s\in A$, $t\in B$, and the argument for Lemma~\ref{lem:AB} gives an edge between $A$ and $B$. The ends of this edge have $\lev=1$, so they form a component
+$\{p,q\}$ of $G[V_2]$ with $p\in A$, $q\in B$. As $p$ and $q$ are not supported, a child of $p$ or $q$ in an $S_1$ or $S_2$ would violate ($\alpha$), so they have no children. Hence $N(p)=\{a,q\}$ and $N(q)=\{b,p\}$.
+
+\emph{There are no further vertices in $V_2$.} Let $v\in V_2\setminus\{m,m',p,q\}$. The other case being symmetric, let $v\in A$. Then $v$ and $q$ are not adjacent and have no common neighbour. By Lemma~\ref{lem:distance} there is a path $v\,s\,t\,q$ with an edge in a triangle, $t\in\{b,p\}$. If $t=p$, then $s=a$. The edges at $p$ lie in no triangle, so $va$ does, and $v$ is supported. Let $t=b$. Then $s\in B$, and $\{v,s\}$ is a component of $G[V_2]$. The edge $bq$
+lies in no triangle. A triangle on $vs$ would have as its third vertex a common child of $v$ and $s$, but vertices of $S_1$ and $S_2$ have only one upper neighbour outside $W$. A triangle on $sb$ would have as its third vertex a neighbour of $s$ in $B$, but $v$ is the only neighbour of $s$ in $V_2$. So this case is impossible, and $v$ is supported.
+
+So $v$ has a neighbour $y\in A$. By symmetry this holds for all vertices of $V_2\setminus\{m,m',p,q\}$, so $W=\varnothing$ and all components of $G[V_3]$ are of type $S_2$. The vertex $v$ lies in the triangle $avy$, so $d(v)\ge3$, and $v$ has a child $x$ with $N(x)=\{v,x'\}$, $x'\in V_3$. There is no edge between $N(x)$ and $N(q)=\{b,p\}$, against~\ref{D1}.
+
+So $V_2=\{m,m',p,q\}$ and $V_3=\varnothing$. The vertices $a$ and $b$ have the common neighbours $u,m,m'$ and are joined by the path $a\,p\,q\,b$, so $G$ is $B(0)$.
+
+\medskip
+\emph{From now on $M=\varnothing$.} By Lemma~\ref{lem:small}\ref{smallC} and~\eqref{eq:E1}, all children of a vertex of $W$ lie in one component $K$, and $\net(K)\ge\frac12$. So there is no $S_1$, and components with net $0$ are of type $S_2$. By Lemma~\ref{lem:small}\ref{smallE} and~\eqref{eq:E1},
+\begin{equation}\label{eq:N127}
+\text{every component with net $\tfrac12$ is an $N_1$, $N_2$ or $N_7$.}
+\end{equation}
+Since $E=\frac12X+\sum\net(K)=1$, we have $X\in\{0,1,2\}$.
+
+\subsection{The case \texorpdfstring{$X=2$}{X=2}}
+All nets are $0$. So $W=\varnothing$, all components of $G[V_3]$ are of type $S_2$, and by Lemma~\ref{lem:small}\ref{smallD} no component of $G[V_2]$ is a pair on one side. By Lemma~\ref{lem:small}\ref{smallB}, only supported vertices have children, and the two upper neighbours of an $S_2$ are different, supported, and not adjacent on the same side. A supported vertex $v$ with only one neighbour in $V_2$ has a child, because it
+lies in a triangle and so has degree at least $3$.
+
+The components of $G[V_2]$ that are not cross pairs contribute $2$ to $X$. A component with $p$ vertices that contains a cycle contributes at least $p\ge3$. So we have either a tree on four vertices, that is, a path $P_4$ or a star $K_{1,3}$, or two paths on three vertices.
+
+\begin{claim}\label{cl:nocross}
+There is no cross pair.
+\end{claim}
+
+\begin{proof}
+Let $\{p,q\}$ be a cross pair, $p\in A$, $q\in B$, so $N(p)=\{a,q\}$ and $N(q)=\{b,p\}$. Suppose $x\in V_3$, $N(x)=\{z,x'\}$. If $z\in A$, there is no edge between $N(x)$ and $N(q)$ and no common neighbour of $x$ and $q$, against Lemma~\ref{lem:distance}. If $z\in B$, use $p$. So $V_3=\varnothing$, and hence every vertex with only one neighbour in $V_2$ has this neighbour on the other side.
+
+Suppose that some component is a star or a path on three vertices with centre $v_0$, say $v_0\in A$. All its other vertices $v_i$ are in $B$, with $N(v_i)=\{b,v_0\}$. The vertices $v_0$ and $q$ are not adjacent and have no common neighbour. The paths $v_0\,s\,t\,q$ are $v_0\,v_i\,b\,q$ and $v_0\,a\,p\,q$. The edges at $v_i$, $p$ and $q$ lie in no triangle, and neither does $v_0a$, since $v_0$ is not supported. This contradicts~\ref{D2}.
+
+So there is a component that is a path $v_1\,v_2\,v_3\,v_4$. Here $v_1$ and $v_2$ are on different sides, and so are $v_3$ and $v_4$. Let $v_1\in A$, so $v_2\in B$.
+
+If $v_3\in A$ and $v_4\in B$, we consider $v_1$ and $q$, which are not adjacent and have no common neighbour. The paths are $v_1\,v_2\,b\,q$ and $v_1\,a\,p\,q$. The edges at $v_1$, $p$, $q$ lie in no triangle, and neither does $v_2b$, since $v_2$ is not supported. This contradicts~\ref{D2}.
+
+If $v_3\in B$ and $v_4\in A$, we test $v_1p$, where $N(v_1)=\{a,v_2\}$ and $N(p)=\{a,q\}$. For~\ref{Q} we would need $v_2\adj q$. For~\ref{P} we need a path $v_1\,s\,r\,t\,p$. If $s=v_2$ and $t=a$, then $r$ is a common neighbour of $v_2$ and $a$, but $N(v_2)=\{b,v_1,v_3\}$, so $r=v_1$, impossible. If $s=a$ and $t=q$, then $r\in N(q)=\{b,p\}$ is adjacent to $a$, so $r=p$, impossible. If $s=v_2$ and $t=q$, then $r=b$, and the path
+$v_1\,v_2\,b\,q\,p$ has no chord. The test fails.
+\end{proof}
+
+So $G[V_2]$ is a star $K_{1,3}$, two paths on three vertices, or a path $P_4$.
+
+\emph{A star with centre $v_0$ and leaves $v_1,v_2,v_3$.} Let $v_0\in A$. By Lemma~\ref{lem:AB} we may assume $v_1\in B$, so $N(v_1)=\{b,v_0\}$.
+\begin{itemize}
+\item If $v_2,v_3\in B$, then no vertex is supported, so $V_3=\varnothing$. The vertices $b$ and $v_0$ have the common neighbours $v_1,v_2,v_3$ and are joined by the path $b\,u\,a\,v_0$. So $G$ is $B(0)$.
+\item If exactly one of them is in $B$, say $v_2$, then $v_3$ is supported and has a child. The only supported vertices are $v_0$ and $v_3$, which are adjacent and on the same side, against Lemma~\ref{lem:small}\ref{smallB}.
+\item If $v_2,v_3\in A$, then $v_2$ has a child $x$. By Lemma~\ref{lem:small}\ref{smallB} its $S_2$ has the upper neighbours $v_2$ and $v_3$. So $N(x)=\{v_2,x'\}$ and $N(x')=\{v_3,x\}$, while $N(b)=\{u,v_1\}$. There is no edge between $N(x)$ and $N(b)$, against~\ref{D1}.
+\end{itemize}
+
+\emph{Two paths on three vertices.} By Lemma~\ref{lem:AB} one of them, $v_1\,v_0\,v_2$ with $v_0\in A$, say, has a vertex in $B$, say $v_2$. Then $N(v_2)=\{b,v_0\}$.
+
+If $v_1\in B$, then none of $v_0,v_1,v_2$ is supported, so they have no children. Hence $N(v_1)=N(v_2)=\{b,v_0\}$, and the test of $v_1v_2$ fails: for~\ref{Q}, once the common neighbour is removed, each of $v_1,v_2$ has one neighbour left, the same one, and for~\ref{P} we need a common neighbour of $b$ and $v_0$ other than $v_1$ and $v_2$, but $N(v_0)=\{a,v_1,v_2\}$.
+
+If $v_1\in A$, we test $v_1v_2$. The neighbours of $v_1$ are $a$, $v_0$ and children, so $v_0$ is the only common neighbour. A path as in~\ref{Q} is $v_1\,s\,b\,v_2$ with $s\in\{a\}\cup V_3$, but such an $s$ is not adjacent to $b$. For~\ref{P} consider a path $v_1\,s\,r\,t\,v_2$ with a chord, $t\in\{b,v_0\}$.
+\begin{itemize}
+\item $t=b$ and $r=u$. Then $s=a$, and the path $v_1\,a\,u\,b\,v_2$ has no chord.
+\item $t=b$ and $r\in B$. Then $s$ is adjacent to $r$ and $v_1$. But $a\nadj r$, the only neighbour of $v_0$ in $B$ is $v_2$, and a child of $v_1$ has no other upper neighbour.
+\item $t=v_0$. If $r=a$, then $s\ne v_0$ is a common neighbour of $a$ and $v_1$, and there is none. If $r$ is a child of $v_0$, then $s$ is a neighbour of $r$ and $v_1$. So $s\in V_3$, and $rs$ is an $S_2$ with upper neighbours $v_0$ and $v_1$, against Lemma~\ref{lem:small}\ref{smallB}.
+\end{itemize}
+
+\emph{A path $v_1\,v_2\,v_3\,v_4$.} We write the sides of $v_1,\dots,v_4$ as a word. By Lemma~\ref{lem:AB} the word $AAAA$ does not occur, so up to reversal and exchange of $A$ and $B$ we have $AAAB$, $AABA$, $AABB$, $ABBA$ or $ABAB$.
+\begin{itemize}
+\item $AAAB$. Here $v_1$ has a child $x$. The supported vertices are $v_1,v_2,v_3$, so the $S_2$ of $x$ has the upper neighbours $v_1$ and $v_3$, and $N(x)=\{v_1,x'\}$. We have $N(b)=\{u,v_4\}$. There is no edge between $N(x)$ and $N(b)$, against~\ref{D1}.
+\item $AABA$. Here $v_1$ has a child, but only $v_1$ and $v_2$ are supported, against Lemma~\ref{lem:small}\ref{smallB}.
+\item $AABB$. Here $v_1$ and $v_4$ have children. By Lemma~\ref{lem:small}\ref{smallB} each $S_2$ has one upper neighbour in $\{v_1,v_2\}$ and one in $\{v_3,v_4\}$.
+
+We first show that there is only one $S_2$. Let $xx'$ and $yy'$ be two, with $N(x)=\{z,x'\}$, $N(x')=\{z',x\}$, $N(y)=\{g,y'\}$, $N(y')=\{g',y\}$, where $z,g\in A$ and $z',g'\in B$. The vertices $x$ and $y'$ are not adjacent and have no common neighbour. In a path $x\,s\,t\,y'$ the middle edge is $zg'=v_2v_3$, or $zy$ with $z=g$, or $x'g'$ with $z'=g'$. All edges other than $v_2v_3$ are at a vertex of degree $2$. The edge $v_2v_3$ is in
+no triangle, since the other neighbours of $v_2$ are $a$, $v_1$ and children, those of $v_3$ are $b$, $v_4$ and children, and no child has two upper neighbours. This contradicts~\ref{D2}.
+
+So the only $S_2$ is $xx'$ with $N(x)=\{v_1,x'\}$ and $N(x')=\{v_4,x\}$. We test $v_1v_3$, where $N(v_1)=\{a,v_2,x\}$, $N(v_3)=\{b,v_2,v_4\}$, $N(v_2)=\{a,v_1,v_3\}$ and $N(v_4)=\{b,v_3,x'\}$. The common neighbour is $v_2$. There is no edge between $\{a,x\}$ and $\{b,v_4\}$, so~\ref{Q} fails. For~\ref{P} let $v_1\,s\,r\,t\,v_3$ be a path. If $(s,t)=(a,b)$, then $r=u$, and there is no chord. If $(s,t)=(x,v_4)$, then $r=x'$, and there is no
+chord. For the other pairs there is no $r$: the vertices $a$ and $v_4$ have no common neighbour, the only common neighbour of $a$ and $v_2$ is $v_1$, the vertex $x'$ is adjacent to neither $b$ nor $v_2$, and the only common neighbour of $v_2$ with $b$, or with $v_4$, is $v_3$. The test fails.
+\item $ABBA$. Only $v_2$ and $v_3$ are supported, and they are adjacent and on the same side. So there is no $S_2$, and $V_3=\varnothing$. The edges of $G$ are $ua$, $ub$, $av_1$, $av_4$, $bv_2$, $bv_3$, $v_1v_2$, $v_2v_3$, $v_3v_4$, so $G=F$.
+\item $ABAB$. No vertex is supported, so $V_3=\varnothing$. The edges of $G$ are $ua$, $ub$, $av_1$, $av_3$, $bv_2$, $bv_4$, $v_1v_2$, $v_2v_3$, $v_3v_4$. So $G$ has no triangle, but $v_1$ and $v_4$ are not adjacent and have no common neighbour, against Lemma~\ref{lem:distance}.
+\end{itemize}
+
+\subsection{The case \texorpdfstring{$X=1$}{X=1}}
+One component $K^*$ of $G[V_3]$ has net $\frac12$, and all others are of type $S_2$. By~\eqref{eq:N127}, $K^*$ is an $N_1$, $N_2$ or $N_7$. By Lemma~\ref{lem:small}\ref{smallD}, $G[V_2\setminus W]$ consists of a path $v_1\,v_0\,v_2$ and cross pairs. All children of vertices of $W$ are in $K^*$. So $W=\varnothing$ if $K^*$ is $N_1$ or $N_7$, and if $K^*$ is $N_2$, then $W$ consists of the two upper neighbours of its vertex that lie in $W$. Only $v_0,v_1,v_2$ can be supported.
+Let $v_0\in A$.
+
+If $K^*$ is an $N_7$, that is, a path $x_1\,x_2\,x_3$ with upper neighbours $z_1,z_2,z_3$, we use the following. The vertices $x_1$ and $x_3$ have degree $2$, so $z_1$ and $z_3$ are supported, and $x_1,x_3$ lie in no triangle. So $z_1\ne z_2$ and $z_2\ne z_3$, and $x_2$ does not satisfy ($\beta$). Hence $z_2$ is supported as well. If $z_1$ and $z_2$ were adjacent and on the same side, the $4$-cycle $x_1\,z_1\,z_2\,x_2$ and their common neighbour in $V_1$ would give a house;
+the same holds for $z_2$ and $z_3$.
+
+\subsubsection*{$v_1,v_2\in B$.} No vertex is supported, so every vertex of $V_3$ satisfies ($\beta$) and has degree at least $3$. But $N_1$ and $N_7$ contain vertices of degree $2$, and in $N_2$ the upper neighbours of the vertex are pairwise non-adjacent, so ($\beta$) fails.
+
+\subsubsection*{$v_1\in A$, $v_2\in B$.} (The case $v_1\in B$, $v_2\in A$ is the same with $v_1$ and $v_2$ exchanged.) The supported vertices are $v_0$ and $v_1$. They are adjacent and on the same side, so there is no $S_2$ by Lemma~\ref{lem:small}\ref{smallB}, and $V_3=K^*$. The vertex $v_1$ lies in the triangle $av_0v_1$, so it has a child in $K^*$.
+
+\emph{$N_7$.} By the remarks above $\{z_1,z_2\}=\{v_0,v_1\}$, but these are adjacent and on the same side, a contradiction.
+
+\emph{$N_1$.} Here $W=\varnothing$ and $N(x)=\{v_1,z\}$. As $d(x)=2$, we have $z\nadj v_1$, so $z\ne v_0$. If $z\in A$, then $v_0$ is a neighbour of $v_1$ on its side other than $z$, against Lemma~\ref{lem:mates}\ref{matesA}. If $z=v_2$, the $4$-cycle $x\,v_1\,v_0\,v_2$ and $a$, which is adjacent to $v_1$ and $v_0$, give a house. So $z=q$ for a cross pair $\{p,q\}$ with $q\in B$. We have
+\[
+N(v_1)=\{a,v_0,x\},\quad N(v_0)=\{a,v_1,v_2\},\quad N(v_2)=\{b,v_0\},\quad N(p)=\{a,q\},\quad N(q)=\{b,p,x\}.
+\]
+We test $xb$; the only common neighbour is $q$. A path as in~\ref{Q} is $x\,v_1\,s\,b$ with $s\in\{a,v_0\}$, but neither is adjacent to $b$. For~\ref{P} let $x\,s\,r\,t\,b$ be a path. If $s=q$, then $r=p$ and $t=a\nadj b$. If $s=v_1$ and $r=a$, then $t$ is a common neighbour of $a$ and $b$, so $t=u$, and the path $x\,v_1\,a\,u\,b$ has no chord. If $s=v_1$ and $r=v_0$, then $t=v_2$, and the path $x\,v_1\,v_0\,v_2\,b$ has no chord. The test fails.
+
+\emph{$N_2$.} Here $N(x)=\{z,w_1,w_2\}$ with $w_1,w_2\in W$ and $z\notin W$, and $v_1\in N(x)$. So $z=v_1$. By Lemma~\ref{lem:mates}\ref{matesA}, $w_1$ and $w_2$ are not in $A$, since $v_1$ has the neighbour $v_0$ on its side. So $N(w_1)=N(w_2)=\{b,x\}$, and
+\[
+N(v_1)=\{a,v_0,x\},\quad N(v_0)=\{a,v_1,v_2\},\quad N(v_2)=\{b,v_0\}.
+\]
+We test $v_1v_2$; the only common neighbour is $v_0$. A path as in~\ref{Q} is $v_1\,s\,b\,v_2$ with $s\in\{a,x\}$, but neither is adjacent to $b$. For~\ref{P} let $v_1\,s\,r\,t\,v_2$ be a path. If $t=v_0$, then $r=a$ and $s=x\nadj a$. If $t=b$ and $s=a$, then $r=u$, and there is no chord. If $t=b$ and $s=v_0$, then $r$ is a common neighbour of $v_0$ and $b$, so $r=v_2$, impossible. If $t=b$ and $s=x$, then $r\in\{w_1,w_2\}$, and the path
+$v_1\,x\,w_i\,b\,v_2$ has no chord. The test fails.
+
+\subsubsection*{$v_1,v_2\in A$.} All of $v_0,v_1,v_2$ are supported, and no other vertex is. By Lemma~\ref{lem:AB} there is a cross pair. The vertices $v_1$ and $v_2$ lie in triangles, so they have children. By Lemma~\ref{lem:small}\ref{smallB} every $S_2$ has the upper neighbours $v_1$ and $v_2$.
+
+\emph{$N_2$ and $N_7$.} We show first that no vertex of a cross pair has a child. This is clear for children in an $S_2$, and by the remarks above for children in an $N_7$. If $K^*=\{x\}$ is an $N_2$, then the upper neighbours of $x$ are pairwise non-adjacent, so $x$ satisfies ($\alpha$), and its upper neighbour outside $W$ is supported. So a cross pair $\{p,q\}$ with $q\in B$ has $N(q)=\{b,p\}$. Next, there is a $y\in V_3$ all of whose neighbours are in
+$\{v_0,v_1,v_2\}\cup V_3$. For $N_7$ this holds for every $y\in V_3$. For $N_2$ one of $v_1,v_2$ is not the upper neighbour of the vertex of $K^*$, so it has a child $y$ in an $S_2$. So $y$ and $q$ are not adjacent and have no common neighbour, and there is no edge between $N(y)$ and $N(q)=\{b,p\}$, against~\ref{D1}.
+
+\emph{$N_1$.} Here $W=\varnothing$ and $N(x)=\{z_1,z_2\}$, where $z_1$, say, is supported. Since $d(x)=2$, $z_1\nadj z_2$. By Lemma~\ref{lem:mates}\ref{matesA}, $z_2\notin A$, because $z_1$ has a neighbour in $A$. So $z_2=q$ for a cross pair $\{p,q\}$ with $q\in B$, and $N(q)=\{b,p,x\}$, $N(p)=\{a,q\}$. One of $v_1,v_2$ is not $z_1$, so it has a child in an $S_2$. This $S_2$ consists of $y,y'$ with $N(y)=\{v_1,y'\}$ and $N(y')=\{v_2,y\}$. The vertices $y$ and $q$ are not
+adjacent and have no common neighbour. In a path $y\,s\,t\,q$ we have $t\in\{b,p,x\}$. The vertex $y'$ is adjacent to none of these, and $v_1$ at most to $x$. So the only possible path is $y\,v_1\,x\,q$, and each of its edges is at $x$ or $y$, which have degree $2$. This contradicts~\ref{D2}.
+
+\subsection{The case \texorpdfstring{$X=0$}{X=0}}
+All components of $G[V_2\setminus W]$ are pairs, and there is a cross pair by Lemma~\ref{lem:AB}. The nets add up to $1$.
+
+\emph{Two components with net $\frac12$.} By Lemma~\ref{lem:small}\ref{smallD} all pairs are cross pairs. So no vertex is supported, and every vertex of $V_3$ satisfies ($\beta$) and has degree at least $3$. As in the proof of Proposition~\ref{prop:case3} (case $X=0$), every component of $G[V_3]$ is then an $N_4$, against~\eqref{eq:N127}.
+
+\emph{One component $K$ with $\net(K)=1$.} All others are of type $S_2$.
+
+\begin{claim}\label{cl:L}
+If some $c\in K$ has $\upo(c)\ge2$, then $K$ is one of
+\begin{itemize}
+\item $L_1$: one vertex of type $(2,1)$;
+\item $L_2$: two adjacent vertices $c,r$ of types $(2,0)$ and $(1,0)$.
+\end{itemize}
+\end{claim}
+
+\begin{proof}
+By~\eqref{eq:net}, $\sum f+\cyc(K)+\frac12\rep(K)=2$, and $f(c)\ge\frac32$. If $K=\{c\}$, then $f(c)=2$, and since $\upo(c)\ge2$ the type is $(2,1)$. Let $|K|\ge2$. If $\upo(x)=0$ for some $x\in K$, then $\rep(K)\ge1$ by Lemma~\ref{lem:zero}, so $f(c)=\frac32$, $\cyc(K)=0$, and all other vertices of $K$ have $f=0$, that is, type $(0,1)$. The tree $K$ has a leaf other than $c$, and this vertex has degree $2$ in $G$, against Lemma~\ref{lem:zero}. So
+all vertices other than $c$ have $f\ge\frac12$. Hence there is only one other vertex $r$, $f(r)=\frac12$, $f(c)=\frac32$ and $\rep(K)=0$. So $r$ has type $(1,0)$ and $c$ has type $(2,0)$.
+\end{proof}
+
+\begin{claim}\label{cl:crossonly}
+All pairs are cross pairs.
+\end{claim}
+
+\begin{proof}
+Let $\{v,y\}$ be a pair on one side, say in $A$. By Lemma~\ref{lem:mates}\ref{matesC}, $v$ and $y$ have a common child $c$. Vertices of an $S_2$ have only one upper neighbour, so $c\in K$, and $K$ is an $L_1$ or $L_2$ by Claim~\ref{cl:L}. In both, $c$ is the only vertex with two upper neighbours outside $W$, and these are $v$ and $y$. So $\{v,y\}$ is the only pair on one side, and $v$ and $y$ are the only supported vertices.
+
+If $K$ is an $L_1$, then $N(c)=\{v,y,w\}$ with $w\in W$, and $c$ is the only child of $w$. By Lemma~\ref{lem:mates}\ref{matesB}, $w\in A$. But $y$ is adjacent to $v$ and $c$, against Lemma~\ref{lem:mates}\ref{matesA} for the upper neighbours $v,w$ of $c$. If $K$ is an $L_2$, then $N(r)=\{c,z\}$. As $d(r)=2$, $z$ is supported, so $z\in\{v,y\}$, and $r$ lies in the triangle $rcz$, a contradiction.
+\end{proof}
+
+So no vertex is supported, and every vertex of $V_3$ satisfies ($\beta$) and has degree at least $3$. In particular there is no $S_2$, and $V_3=K$.
+
+\begin{claim}\label{cl:one}
+Every $x\in K$ has $\upo(x)\le1$.
+\end{claim}
+
+\begin{proof}
+Otherwise $K$ is an $L_1$ or $L_2$ by Claim~\ref{cl:L}. In $L_2$ the vertex $r$ has degree $2$. In $L_1$ let $N(c)=\{z,z',w\}$ with $w\in W$. By ($\beta$) two of these are adjacent, so $\{z,z'\}$ is a cross pair. By Lemma~\ref{lem:mates}\ref{matesB}, $w$ is on the side of one of them, say of $z$. But $z'$ is adjacent to $z$ and $c$, against Lemma~\ref{lem:mates}\ref{matesA} for the upper neighbours $z,w$ of $c$.
+\end{proof}
+
+\begin{claim}
+$W\ne\varnothing$.
+\end{claim}
+
+\begin{proof}
+Otherwise all vertices of $K$ have type $(1,0)$ by Claim~\ref{cl:one}, and~\eqref{eq:net} gives $\frac12|K|+\cyc(K)=2$. Since $\cyc(K)$ is an integer, $|K|$ is even, so $|K|=4$ and $\cyc(K)=0$, or $|K|=2$ and $\cyc(K)=1$. The second is impossible, and in the first the leaves of the tree $K$ have degree $2$.
+\end{proof}
+
+\begin{claim}\label{cl:t}
+Let $w\in W$, and let $x$ be a child of $w$ with another upper neighbour $y$ on the side of $w$. Then $x$ has an upper neighbour $t$ on the other side that lies in a triangle $xtr$. If $t\in W$, then $f(x)\ge1$, and otherwise $f(x)\ge\frac32$.
+\end{claim}
+
+\begin{proof}
+By ($\beta$) there is a triangle $xtr$ with an upper neighbour $t$ of $x$. Suppose that $t$ is on the side of $w$. Choose $w'\in\{w,y\}$ with $w'\ne t$. By Lemma~\ref{lem:mates}\ref{matesA} for the upper neighbours $t,w'$ of $x$ we have $r=w'$. So $t$ and $w'$ are adjacent and on one side, against Claim~\ref{cl:crossonly}. So $t$ is on the other side, and $x$ has at least three upper neighbours $w,y,t$. By Claim~\ref{cl:one} its type is $(0,k)$ with $k\ge3$, or $(1,k)$ with
+$k\ge2$. In the first case $f(x)\ge1$, in the second $f(x)\ge\frac32$. If $t\notin W$, we are in the second case.
+\end{proof}
+
+Now we finish the proof. Let $w\in W$. By Lemma~\ref{lem:mates}\ref{matesB} there is a child $x$ of $w$ as in Claim~\ref{cl:t}. Let $t$ and $r$ be as in that claim.
+
+Suppose first that $t\in W$. By Lemma~\ref{lem:mates}\ref{matesB}, $t$ has a child $x_1$ with another upper neighbour on the side of $t$. If $x_1=x$, then Lemma~\ref{lem:mates}\ref{matesA} for $x$ and these two upper neighbours shows that $r$ is the second one, but then $r\in V_2$ is adjacent to $t\in W$, a contradiction. So $x_1\ne x$, and $f(x_1)\ge1$ by Claim~\ref{cl:t}. As $t$ has two children in $K$, $\rep(K)\ge1$. So $\sum f+\frac12\rep(K)\ge\frac52$, a contradiction.
+
+So $t\notin W$ and $f(x)\ge\frac32$. If $r\in V_2$, then $r\adj t$ shows $r\notin W$, and $\upo(x)\ge2$, against Claim~\ref{cl:one}. So $r\in K$ is a child of $t$, and $f(r)\ge\frac12$. Hence $\sum f\ge2$, and by~\eqref{eq:net} we have $f(r)=\frac12$, $\cyc(K)=\rep(K)=0$, and all other vertices of $K$ have $f=0$. By Lemma~\ref{lem:zero} there are no other vertices, since $\rep(K)=0$. So $K=\{x,r\}$, and $r$ has type $(1,0)$ and degree $2$. But $r$ lies in the triangle
+$xtr$, a contradiction. So the case $X=0$ does not occur, and Proposition~\ref{prop:case3eq} is proved.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Let $n\ge7$ be odd, and let $G$ be a house-saturated graph on $n$ vertices with $e(G)=3(n-1)/2$, that is, $\sigma(G)=0$. By Lemma~\ref{lem:leaf-equality} and Propositions~\ref{prop:case2eq} and~\ref{prop:case3eq}, $G$ is of type $T$, $K$ or $B$, or $G=F$. Conversely these graphs are house-saturated with $3(n-1)/2$ edges by Proposition~\ref{prop:saturated}\ref{it:odd}. The number of isomorphism types was found after that proposition.
+\end{proof}

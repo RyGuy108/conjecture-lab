@@ -1,0 +1,97 @@
+\section{Case 1: a vertex of degree 1}\label{sec:leaf}
+
+Let $G$ be a house-saturated graph on $n\ge5$ vertices with a leaf. We first describe the neighbours of a leaf.
+
+\begin{lemma}\label{lem:leaves}
+Two leaves of $G$ have different neighbours, and these are adjacent. So $G$ has at most four leaves.
+\end{lemma}
+
+\begin{proof}
+Let $l,l'$ be leaves with neighbours $v,v'$. They are not adjacent, since $G$ is connected and $n>2$. If $v=v'$, then neither~\ref{P} nor~\ref{Q} can hold for $ll'$, because the
+path from $l$ to $l'$ would pass through $v$ twice. If $v\ne v'$, then $l$ and $l'$ have no common neighbour, so~\ref{P} gives a path $l\,v\,q\,v'\,l'$ with a chord. A leaf has no chord, so the
+chord is $vv'$. Five leaves would give five pairwise adjacent vertices, and these contain a house.
+\end{proof}
+
+\begin{lemma}\label{lem:leafnbr}
+Let $l$ be a leaf with neighbour $v$, and let $C$ be a component of $G[N(v)\setminus\{l\}]$. Then $C$ is a $K_2$ or a $K_3$. If $C$ is a $K_2$, then its two vertices have a common neighbour
+other than $v$.
+\end{lemma}
+
+\begin{proof}
+We use the sets $V_i$ for $u=l$ and write $a=v$. Then $V_1=\{a\}$, $V_2=N(a)\setminus\{u\}$, and $C$ is a component of $G[V_2]$. We begin with a remark. Let $w\in V_2$ and test $uw$. A path from $u$ starts with $u\,a$, and $a$ is the only common
+neighbour, so~\ref{Q} fails. Hence~\ref{P} gives a path $u\,a\,y\,z\,w$, and so
+\begin{equation}\label{eq:leafcycle}
+\text{$G$ has a $4$-cycle $a\,y\,z\,w$ with $y\in V_2$ and $z\in V_2\cup V_3$.}
+\end{equation}
+
+A path $p\,q\,r\,s$ in $G[V_2]$ would give the $5$-cycle $a\,p\,q\,r\,s$ with chord $aq$, a house. A connected graph that contains no path on four vertices is a triangle or a star, where we count $K_1$ and $K_2$ as stars. So
+it remains to exclude $K_1$ and the stars with at least two leaves, and to prove the last claim.
+
+\emph{Stars.} Let $r$ be the centre of a component of $G[V_2]$ that is a star with at least two leaves, and take the $4$-cycle $a\,y\,z\,r$ of~\eqref{eq:leafcycle}. If $z\in V_2$, then $z$ is a leaf of the star, and its only
+neighbour in $V_2$ is $r$; so $y=r$, a contradiction. Hence $z\in V_3$. Some leaf of the star is different from $y$. It is not on the cycle, and it is adjacent to $a$ and $r$, which gives a house by Lemma~\ref{lem:H}.
+
+\emph{$K_2$.} Let $\{z,z'\}$ be a component, and take the $4$-cycle $a\,y\,c\,z$ of~\eqref{eq:leafcycle}. Here $c\notin V_2$, since otherwise $c=z'$ and then $y=z$. If $y\ne z'$, then $z'$ is not on the cycle and is adjacent
+to $a$ and $z$, a house by Lemma~\ref{lem:H}. So $y=z'$, and $c\ne a$ is a common neighbour of $z$ and $z'$.
+
+\emph{$K_1$.} Let $\{w\}$ be a component, and take the $4$-cycle $a\,y\,c\,w$ of~\eqref{eq:leafcycle}. Since $w$ has no neighbour in $V_2$, we have $c\in V_3$. We apply Lemma~\ref{lem:alphabeta} to $c$. If ($\alpha$) holds, then $c$ has an
+upper neighbour $z$ with a neighbour $z'$ in $V_2$. Neither of them is $w$. The $4$-cycle $a\,z\,c\,w$ and $z'$, which is adjacent to $a$ and $z$, give a house. If ($\alpha$) fails, then by ($\beta$) there are an upper neighbour $z$ of $c$ and a vertex $c'$ such
+that $z,c,c'$ are pairwise adjacent, and $c'\in V_3$ since ($\alpha$) fails. The vertex $c$ has the upper neighbours $y$ and $w$, so it has an upper neighbour $w'\ne z$. The $4$-cycle $a\,z\,c\,w'$ and $c'$, which is adjacent to $z$ and $c$,
+give a house.
+\end{proof}
+
+\emph{From now on} $u$ is a leaf with neighbour $a$. So $V_1=\{a\}$, $\sigma(a)=-\frac12$, and every vertex of $V_2$ has exactly one upper neighbour. By Lemma~\ref{lem:leafnbr} every component of $G[V_2]$ is a $K_3$, whose vertices contribute
+$\frac32$ together, or a $K_2$, whose vertices contribute $0$. The two vertices of a component $K_2$ have a common child.
+
+We use~\eqref{eq:sigmaK} for the components $K$ of $G[V_3]$. So $\sigma(K)=-\frac12$ if $K$ consists of a leaf of $G$. If $|K|=1$ and $K$ is not a leaf, then $\sigma(K)=\up(x)-\frac32\ge\frac12$. If $|K|\ge2$, then $\sigma(K)\ge\frac12|K|-1\ge0$, and $\sigma(K)\ge1$ if some vertex of $K$ has two upper neighbours.
+
+\begin{lemma}\label{lem:leafplace}
+All leaves in $V_3$ have their neighbours in the same component of $G[V_2]$. This component is a $K_3$, and each of its vertices is adjacent to at most one leaf.
+\end{lemma}
+
+\begin{proof}
+Let $x\in V_3$ be a leaf with neighbour $z$, and suppose that $z$ lies in a component $\{z,z'\}$. Let $c$ be a common child of $z$ and $z'$. Then $a\,z'\,c$ is a path in $G[N(z)\setminus\{x\}]$, and $a\nadj c$. So this graph has a component
+that is not complete, against Lemma~\ref{lem:leafnbr}. The rest follows from Lemma~\ref{lem:leaves}.
+\end{proof}
+
+Let $m_3$ be the number of components $K_3$ of $G[V_2]$, let $\lambda$ be the number of leaves in $V_3$, and let $R$ be the sum of $\sigma(K)$ over the components $K$ of $G[V_3]$ that are not leaves. Then
+\begin{equation}\label{eq:case1}
+\sigma(G)=-\tfrac12+\tfrac32m_3-\tfrac12\lambda+R,\qquad \lambda\le3,\quad R\ge0 .
+\end{equation}
+If $\lambda>0$, then $m_3\ge1$. If $G[V_2]$ has a component $K_2$, then $R\ge\frac12$, because the common child of its vertices has two upper neighbours.
+
+\begin{lemma}\label{lem:leafV3}
+Suppose that $G[V_2]$ is a single triangle $z_1z_2z_3$, and that $z_i$ has a leaf $l_i\in V_3$. Let $x\in V_3$ be another child of $z_i$. Then $z_i$ is the only upper neighbour of $x$, and the component of $x$ in $G[V_3]$ is not a $K_2$. If each of $z_1,z_2,z_3$ is
+adjacent to a leaf in $V_3$, then this component is a $K_3$.
+\end{lemma}
+
+\begin{proof}
+Let $\{i,j,k\}=\{1,2,3\}$. By Lemma~\ref{lem:leafnbr} the components of $G[N(z_i)\setminus\{l_i\}]$ are of type $K_2$ or $K_3$, and one of them is $\{a,z_j,z_k\}$. The component $C$ of $x$ is a different one, so $C\subseteq V_3$, and no vertex of $C$ is adjacent to $z_j$ or $z_k$. This
+is the first claim. Let $K\supseteq C$ be the component of $x$ in $G[V_3]$. If $|K|=2$, then $K=C$, and by Lemma~\ref{lem:leafnbr} the two vertices of $C$ have a common neighbour other than $z_i$. It is neither in $V_2$ nor in $V_3$, a contradiction.
+
+Now suppose that every $z_j$ has a leaf in $V_3$. If $C\ne K$, then some $v\in C$ is adjacent to some $y\in K\setminus C$. Then $y\nadj z_i$, so $y$ is adjacent to $z_j$ with $j\ne i$. The $4$-cycle $v\,z_i\,z_j\,y$ and $a$, which is adjacent
+to $z_i$ and $z_j$, give a house. So $K=C$, and since $|K|\ne2$ it is a $K_3$.
+\end{proof}
+
+\begin{proposition}\label{prop:case1}
+If $G$ has a leaf, then $\sigma(G)\ge0$, or $G$ is $K_4$ with one leaf attached to each vertex.
+\end{proposition}
+
+\begin{proof}
+If $m_3=0$, then $\lambda=0$. As $n>2$, the set $V_2$ is not empty, so $G[V_2]$ has a component $K_2$ and $R\ge\frac12$. Hence $\sigma(G)\ge0$. If $m_3\ge2$, then $\sigma(G)\ge-\frac12+3-\frac32>0$. If $m_3=1$, then $\sigma(G)=1-\frac12\lambda+R\ge0$ unless $\lambda=3$ and $R=0$. In that case
+$G[V_2]$ has no component $K_2$, so it is one triangle, each of whose vertices has a leaf in $V_3$. By Lemma~\ref{lem:leafV3} a component of $G[V_3]$ that is not a leaf is a $K_3$ whose vertices have one upper neighbour each, and by~\eqref{eq:sigmaK} it contributes $\frac32$ to $R$. So there is none, and $G$ is $K_4$ with four leaves.
+\end{proof}
+
+\begin{lemma}\label{lem:leaf-equality}
+If $G$ has a leaf and $\sigma(G)=0$, then $G$ is of type $K$.
+\end{lemma}
+
+\begin{proof}
+By the last proof $m_3\le1$. We first show that $G[V_2]$ has no component $K_2$. Suppose that $\{z,z'\}$ is one, with a common child $c$. Then $R\ge\frac12$. By~\eqref{eq:case1} we have $R=\frac12$: this is clear if $m_3=0$, where $\lambda=0$, and for $m_3=1$ it follows from
+$R=\frac12\lambda-1\le\frac12$. The component of $c$ in $G[V_3]$ has $\sigma\ge\frac12$, so it has $\sigma=\frac12$, and all other components that are not leaves have $\sigma=0$. By the remarks before Lemma~\ref{lem:leafplace}, the component of $c$ is $\{c\}$ with $\up(c)=2$, so $N(c)=\{z,z'\}$, and $c$ is the only
+vertex of $V_3$ with more than one upper neighbour. We test $ac$. For~\ref{Q} we need a path $a\,p\,q\,c$ that avoids one of $z,z'$, so $q$ is the other one, say $q=z$. Then $p$ is a common neighbour of $a$ and $z$ other than $z'$, and there is none. For~\ref{P} we need a path $a\,x\,r\,q\,c$, say with $q=z$ again. Here $x\ne u$ because $u$ is a leaf,
+so $x\in V_2\setminus\{z\}$. The vertex $r$ is adjacent to $x$ and $z$, and $r\ne a$. If $r\in V_2$, then $r=z'$ and $x=z$, a contradiction. So $r\in V_3$ has the upper neighbours $x$ and $z$, and $r\ne c$, again a contradiction. The test fails.
+
+So every component of $G[V_2]$ is a $K_3$, and since $V_2\ne\varnothing$ we have $m_3=1$. Let $V_2=\{z_1,z_2,z_3\}$. By~\eqref{eq:case1}, $R=\frac12\lambda-1$. If $\lambda=3$, then $R=\frac12$, but as in the last proof $R$ is a multiple of $\frac32$. So $\lambda=2$ and $R=0$. Let the leaves be at $z_1$ and $z_2$. Every component $K$ of
+$G[V_3]$ that is not a leaf has $\sigma(K)=0$. By~\eqref{eq:sigmaK} it consists of two adjacent vertices with one upper neighbour each, and by Lemma~\ref{lem:leafV3} this upper neighbour is not $z_1$ or $z_2$. So these components form pendant triangles at $z_3$. The vertices $a,z_1,z_2,z_3$ are pairwise adjacent, with leaves at $a$, $z_1$ and
+$z_2$, and $G$ is of type $K$.
+\end{proof}

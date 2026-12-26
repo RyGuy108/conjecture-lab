@@ -1,0 +1,94 @@
+\section{Preliminaries}\label{sec:prelim}
+
+We write $x\adj y$ if $x$ and $y$ are adjacent, $N(x)$ for the set of neighbours of $x$, $d(x)$ for its degree, and $G[X]$ for the subgraph induced
+by a vertex set $X$. We write a path as the sequence of its vertices, which are always distinct.
+
+\subsection{When a new edge creates a house}
+
+\begin{lemma}\label{lem:PQ}
+Let $G$ contain no house, and let $xy$ be a non-edge of $G$. Then $G+xy$ contains a house if and only if at least one of the following holds.
+\begin{enumerate}[label=\textup{(\Alph*)},start=16]
+\item\label{P} $G$ has a path $x\,p\,q\,r\,y$ with four edges, and at least one of the pairs $xq$, $xr$, $pr$, $py$, $qy$ is an edge of $G$.
+\item\label{Q} $x$ and $y$ have a common neighbour $t$, and $G$ has a path $x\,p\,q\,y$ with three edges that avoids $t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A house consists of a $5$-cycle and one chord, and conversely a $5$-cycle with any one of its chords is a house. If $xy$ is an edge of the $5$-cycle of a
+new house, then the rest of the cycle is a path $x\,p\,q\,r\,y$ in $G$, and the chord is one of the five pairs in~\ref{P}. If $xy$ is the
+chord, then the $5$-cycle consists of a path $x\,t\,y$ and a path $x\,p\,q\,y$; this is~\ref{Q}. Both arguments can be reversed.
+\end{proof}
+
+The five pairs in~\ref{P} are the \emph{chords} of the path $x\,p\,q\,r\,y$. Most arguments below have the same form: we choose a non-edge $xy$ of
+a house-saturated graph and use that~\ref{P} or~\ref{Q} holds for it. We then say that we \emph{test} $xy$. If neither can hold, we have a
+contradiction, and we say that the test \emph{fails}.
+
+\begin{lemma}\label{lem:H}
+Let $p\,q\,r\,s$ be a $4$-cycle in a graph. If a fifth vertex is adjacent to two consecutive vertices of the cycle, then the graph contains a house.\qed
+\end{lemma}
+
+\begin{lemma}\label{lem:distance}
+Let $G$ be a house-saturated graph on at least five vertices. Then $G$ is connected and any two vertices have distance at most $3$. If $x$ and $y$ are non-adjacent
+and have no common neighbour, then $G$ has a path $x\,p\,q\,y$ with an edge that lies in a triangle of $G$.
+\end{lemma}
+
+\begin{proof}
+If $x$ and $y$ were in different components, then $xy$ would be a bridge of $G+xy$, but every edge of a house lies in a cycle. So $G$ is connected. Let
+$x$ and $y$ be non-adjacent without a common neighbour. Then~\ref{Q} fails for $xy$, so there is a path $x\,p\,q\,r\,y$ with a chord. The chords $xr$ and $py$ would
+give a common neighbour. If $pr$ is an edge, then $x\,p\,r\,y$ is a path and $pr$ lies in the triangle $pqr$. If $xq$ is an edge, take $x\,q\,r\,y$ and the
+triangle $xpq$; if $qy$ is an edge, take $x\,p\,q\,y$ and the triangle $qry$.
+\end{proof}
+
+We use Lemma~\ref{lem:distance} mostly in two negative forms. \emph{Two vertices $x$, $y$ with $x\ne y$, $x\nadj y$ and no common neighbour cannot exist if}
+\begin{enumerate}[label=\textup{(D\arabic*)}]
+\item\label{D1} \emph{no vertex of $N(x)$ is adjacent to a vertex of $N(y)$, or}
+\item\label{D2} \emph{no edge of any path $x\,p\,q\,y$ lies in a triangle.}
+\end{enumerate}
+Note that an edge at a vertex of degree $2$ lies in no triangle if the two neighbours of that vertex are not adjacent.
+
+\subsection{The count}\label{sec:count}
+Let $G$ be a house-saturated graph on $n\ge5$ vertices, and fix a vertex $u$. Let $V_i$ be the set of vertices at distance $i$ from $u$. By
+Lemma~\ref{lem:distance}, $V(G)=\{u\}\cup V_1\cup V_2\cup V_3$. For $x\in V_i$ with $i\ge1$, an \emph{upper neighbour} of $x$ is a neighbour in $V_{i-1}$ (where $V_0=\{u\}$); let
+$\up(x)\ge1$ be their number, and let $\lev(x)$ be the number of neighbours of $x$ in $V_i$. The neighbours in $V_3$ of a vertex of $V_2$ are its \emph{children}. Put
+\[
+\sigma(x)=\up(x)+\tfrac12\lev(x)-\tfrac32,\qquad \sigma(X)=\sum_{x\in X}\sigma(x)\quad\text{for } X\subseteq V(G)\setminus\{u\}.
+\]
+Every edge joins two consecutive sets $V_i$ or two vertices of the same $V_i$, so $\up(x)+\frac12\lev(x)$ sums to $e(G)$ and
+\begin{equation}\label{eq:sigma}
+\sigma(G):=\sigma\bigl(V(G)\setminus\{u\}\bigr)=e(G)-\tfrac32(n-1).
+\end{equation}
+The number $\sigma(G)$ does not depend on $u$. Theorem~\ref{thm:A} says that $\sigma(G)\ge0$ with two exceptions, and Theorem~\ref{thm:B} describes
+the graphs with $\sigma(G)=0$; note that $\sigma(G)=0$ forces $n$ to be odd. For $x\in V_1$, and for $x\in V_2$ with $\up(x)=1$, we have $\sigma(x)=\frac12(\lev(x)-1)$. Let
+\[
+W=\{x\in V_2:\ \up(x)=1,\ \lev(x)=0\}.
+\]
+Vertices of $W$ have $\sigma=-\frac12$, and all other vertices of $V_2$ have $\sigma\ge0$.
+
+Let $K$ be a component of $G[V_3]$. We put $\cyc(K)=e(K)-|K|+1\ge0$, which is $0$ if and only if $K$ is a tree. The definition of $\sigma$ gives, for every choice of $u$,
+\begin{equation}\label{eq:sigmaK}
+\sigma(K)=\sum_{x\in K}\bigl(\up(x)-\tfrac12\bigr)-1+\cyc(K).
+\end{equation}
+
+Let $\delta$ be the minimum degree of $G$. Then $\delta\ge1$ since $G$ is connected. If $\delta\ge3$, then $e(G)\ge\frac32n$ and $\sigma(G)>0$. So we may choose $u$ to be a vertex of
+degree $\delta\in\{1,2\}$, and we distinguish three cases.
+\begin{itemize}
+\item \emph{Case 1} (Section~\ref{sec:leaf}): $\delta=1$.
+\item \emph{Case 2} (Section~\ref{sec:triangle}): $\delta=2$, and some vertex of degree $2$ lies in a triangle. We take such a vertex as $u$.
+\item \emph{Case 3} (Sections~\ref{sec:bound} and~\ref{sec:equality}): $\delta=2$, and no vertex of degree $2$ lies in a triangle. We take any vertex of degree $2$ as $u$.
+\end{itemize}
+
+The following consequence of Lemma~\ref{lem:distance} is used in Cases~1 and~3.
+
+\begin{lemma}\label{lem:alphabeta}
+Suppose that no edge at $u$ lies in a triangle. Then every $x\in V_3$ satisfies at least one of the following.
+\begin{enumerate}[label=\textup{($\alph*$)}]
+\item[\textup{($\alpha$)}] Some upper neighbour $z$ of $x$ has a neighbour $y\in V_2$ such that $y$ and $z$ have a common neighbour in $V_1$.
+\item[\textup{($\beta$)}] The vertex $x$ and one of its upper neighbours lie in a common triangle.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The vertices $u$ and $x$ have distance $3$, so there is a path $u\,p\,z\,x$ with $p\in V_1$ and $z\in V_2$, one of whose edges lies in a triangle. This edge is not $up$. If it is $zx$, then
+($\beta$) holds. If it is $pz$, let $y$ be the third vertex of the triangle. Then $y\ne u$, and $y\notin V_1$ since otherwise $up$ would lie in the triangle $upy$. So
+$y\in V_2$, and ($\alpha$) holds.
+\end{proof}
