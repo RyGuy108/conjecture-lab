@@ -67,8 +67,8 @@ title = "Least order of a graph needing four cops against an attacking robber"
 status = "partial"
 claim = "Cops and Attacking Robbers, connected graphs (Question 7.2 of arXiv:2612.35905, case k = 2, and the question after it). The least order with cc(G) >= 4 is 12, attained by exactly one graph, the cubic graph K?ABEagE`gH_ of girth 5 (c = 3, cc = 4); the least order with cc(G) - c(G) >= 2 is 13, attained by L?ABEagE`gH``c (c = 2, cc = 4). verify.py generates every connected graph of order at most 12 that the guard lemma does not settle and solves the game on each exactly; the guard lemma and the completeness of the generation are hand proofs in PROOF.md, reviewed for correctness by account D on another model on 2026-12-25 and by no person (RESULT.md, Review: no error found; orders up to 12 were generated again by a program of another design, with its own solver of the game, and give the same graph). Also by hand, reviewed in the same way: no connected graph with at most 11 vertices has cc >= 4, without a computer, and cc(G) <= max(3, floor(3n/8)) for every connected graph on n vertices, given Reed's domination theorem (cited). Checked off-CI by two programs of the same design: exactly 26 connected graphs of order 13 have cc >= 4, exactly one of them with cc - c >= 2. (The reviewer solved the game again on these 26 graphs; that there are no others of order 13 was not confirmed in the review.) The published upper bound for both orders is 14 (the same paper). The upper bounds 12 and 13 follow quickly from Lemma 3.1 of that paper once the graphs are known."
 verify = ["verify.py"]
-reviewed_commit = "b4920cee8b69d0abed6080b372f52b76ae61e4a3"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "b4920cee8b69d0abed6080b372f52b76ae61e4a3"
 
 [problems.bb6_holdouts]
 title = "Busy beaver BB(6): deciding holdout machines"
@@ -86,9 +86,9 @@ title = "Boxes tiled by integer cubes of side at least 2"
 status = "partial"
 claim = "Partial answers to a question in arXiv:2308.15317 (section 3): which boxes h x y x z are tiled by integer cubes of side at least 2 (\"tileable\")? Not reviewed, and novelty is not claimed. Written proof only (PROOF.md): exact conditions for thickness h = 2, 3, 4, 5, 6 and 8 (for 5, 6 and 8 the face y x z must be tiled by squares of sides 5 and 6, 2 and 3, 2 and 15), and if one side is odd, another is not divisible by 3 and the third is not divisible by 5, a cube of side at least 7 is needed. Written proof with a finite construction checked in CI: every box with all three sides at least 38 is tileable, and with all three sides at least 40 cubes of sides 2, 3, 5 and 7 are enough; for h = 7 and every h >= 9 all boxes with y and z at least an explicit bound N_h are tileable (N_7 = 100), and for no other h >= 2 does such a bound exist. By computer, for every length z: the exact list of tileable boxes 7 x y x z for y = 7 to 22 (CI), and for y = 23 to 36 and 37 other cross-sections outside CI, most of these by one program only. Open: thickness 7 with both other sides at least 37 and one of them below 100, thickness h >= 9 in general, and the least bound in place of 38."
 verify = ["verify.py"]
-lemma_check = "check_lemmas.py"
 source = ["arXiv:2308.15317"]
 statement = "Section 3, last open problem"
+lemma_check = "check_lemmas.py"
 
 [problems.cage_degree6_girth9_10]
 title = "Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10"
@@ -134,9 +134,9 @@ title = "General position sets of the circulant digraphs Circ(n, {1, ..., d})"
 status = "partial"
 claim = "Let n > d >= 1 and n = qd + r with 1 <= r <= d. By a written proof (PROOF.md, not read by a person or a different model): the general position number of the circulant digraph Circ(n, {1, ..., d}) is max(r, floor(d/r) + 1) for all n and d, as conjectured in arXiv:2604.15909, Section 3.1 (there: the lower bound, the case r = 1, and a computation for n <= 50, d <= 15). Also by the written proof: a set of s >= 2 vertices is in general position if and only if the residues mod d, taken in 1..d, of the gaps between cyclically consecutive elements sum to r, or sum to r + d with each at least r; the number of such sets of each size; and the sizes of the maximal ones. verify.py (CI) confirms the number, the counts and the maximal sizes for every d < n <= 22 by going through all sets, with distances from breadth-first search. An easy target. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not searched, and no priority is claimed."
 verify = ["verify.py"]
-lemma_check = "check_lemmas.py"
 source = ["arXiv:2604.15909"]
 statement = "Section 3.1, conjecture after Theorem 3.3"
+lemma_check = "check_lemmas.py"
 
 [problems.constant_weight_codes]
 title = "Constant-weight codes: lower bounds in Brouwer's table"
@@ -161,8 +161,8 @@ title = "Small cyclic Ramsey numbers of nested matchings"
 status = "partial"
 claim = "R_cyc(NM_2k,K_l) = kl for (k,l) = (5,4), (4,6), (3,8), (6,4), (5,5), (7,4). No earlier source for these upper bounds was found (searches of 2026-12-13 to 2026-12-24; Google Scholar, zbMATH and MathSciNet not read); Table 28 of arXiv:2604.16188 has lower bounds only for these cells. Reproductions, not new: the l = 3 values 21, 24, 27, 30 for k = 7..10 (D. Stephen, Zenodo doi:10.5281/zenodo.24954490, 8 Dec 2026), and R_cyc(NM_12,MP_5) = 22, R_cyc(NM_16,MP_4) = 23, which follow from claimed public proofs of Conjecture 4.32 of arXiv:2604.16188 (GitHub, Nov and Dec 2026, not checked here). Lower bounds: explicit colourings of K_(kl-1) checked by verify.py; the bound kl for all k, l is elementary (RESULT.md). Upper bounds: verify.py rebuilds each refuted CNF and matches its hash, and cake_lpr checks the 15 stored CNF and LRAT pairs (proofs/manifest.json; the 4 small ones on each pull request, the 11 large ones only when a pull request adds or changes a proof and in the weekly job); the encoding and the symmetry breaking rest on the argument in RESULT.md. Re-checked off-CI on 2026-12-22 by account D (all 15 refutations regenerated and accepted by drat-trim's lrat-check) and on 2026-12-24 by account B with a second encoding. Reviewed for correctness by account D on another model on 2026-12-25, by no person (RESULT.md, Review): every recorded value holds; all 15 refuted cells were done again with a formula written by the reviewer (a colouring on one point less, a refutation at the value), the LRAT proofs accepted only by a checker written in this repo's reviews; the general lower bound argument was read, no error found. The equality with kl fails for larger k: see cyclic_ramsey_nested_words."
 verify = ["verify.py"]
-reviewed_commit = "f4f14abc537b1f1513107c464b8a283f301a6dd7"
 sat_proofs = "ci-scheduled"
+reviewed_commit = "f4f14abc537b1f1513107c464b8a283f301a6dd7"
 
 [problems.cyclic_ramsey_nested_words]
 title = "Explicit cases of R_cyc(NM_2k, K_l) > kl from circular words"
@@ -189,8 +189,8 @@ title = "Exponential decay of correlations on tori for 4-colourings of the squar
 status = "partial"
 claim = "Written proof, read once by a second agent of the same model and reviewed for correctness by account D on another model on 2026-12-25, by no person (PROOF.md; RESULT.md, Review, says what the review recomputed and what it did not check), for uniform proper 4-colourings of the square lattice. A: for every W >= 2 the largest eigenvalue of the row transfer matrix T_W on colourings of the cycle C_W is simple and all others have modulus at most 24/25 of it (47/50 for even W); verify.py recomputes the finite input in exact integers (Z(8,8) = 424518796977565508499204, Z(8,16) = 161485832045949677571622409088047299983902219364, the colourings of C_16 x P_5 and C_16 x P_7, small widths) and checks every numerical inequality, and the step to all W is the doubling recursion proved in PROOF.md. B: on every torus Z_n x Z_m with n, m >= 2, any parity and aspect ratio, covariances of functions of two boxes with sides at most r at distance d are at most 2 exp(max(20, r/50)) |A| |B| exp(-d/100). C: the torus measures converge to one Gibbs measure mu, with decay 0.94^d between half planes. D: mu is the only translation-invariant Gibbs measure, the only one invariant under a finite-index group of translations, and the only translation-invariant measure of maximal entropy. B, C and D are checked by no script. The doubling criterion is that of Grover (arXiv:2611.07400) and Lu (arXiv:2611.11049), and D follows a scheme of Tasaki (arXiv:2610.34330); the manuscript of Sussman and Alpoge on SU(2) gauge theory has the same scheme. Answers only a part of the case q = 4 of Sokal's Problem 3.2 (arXiv:cond-mat/0004231): uniqueness among all Gibbs measures, and decay in boxes with arbitrary boundary colours, are not shown. Potts part (PROOF_POTTS.md, read and reviewed in the same way): A to D hold, with constants uniform in w, for the antiferromagnetic Potts model with weight w = exp(-beta) per equal neighbouring pair for q = 4 and q = 5 at every w in [0,1] and for q = 3 at every w in [61/256,1], and the free energy is continuously differentiable in beta with Lipschitz derivative there. The other eigenvalues of T_W are at most 24/25, 77/100, 973/1000 of the largest for q = 4, 5, 3 (47/50, 37/50, 97/100 for even W). verify_potts.py checks the finite input for all w at once and recomputes every coefficient for q = 5 on [0,1], q = 4 on [3/32,1] and q = 3 on [19/64,1]; for q = 4 below 3/32 and q = 3 below 19/64 the largest polynomials were computed off CI by two programs and are compared in CI at w = 0, 1, 2 only. Strong spatial mixing, a stronger property, was published for q = 4 with w >= 0.262, q = 5 with w >= 0.127 and q = 3 with w >= 0.393 (arXiv:math-ph/0507067); below these values uniqueness among all Gibbs measures is not shown."
 verify = ["verify.py", "verify_potts.py"]
-reviewed_commit = "e989f5a9cebc806641cef0c2512e8e2139612367"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "e989f5a9cebc806641cef0c2512e8e2139612367"
 
 [problems.fractran_bbf24]
 title = "Fractran busy beaver BBf(24): deciding holdouts"
@@ -204,8 +204,8 @@ title = "Smallest claw-free subcubic graphs with no (1,1,3,3,4)-packing colourin
 status = "partial"
 claim = "By a written proof (PROOF.md), reviewed for correctness by account D on another model on 2026-12-25 and by no person (RESULT.md, Review: no error found), with a finite check: every connected claw-free subcubic graph (maximum degree at most 3) on at most 36 vertices with no (1,1,3,3,4)-packing colouring is T(K_4) (12 vertices) or one of four graphs on 36 vertices, three of them cubic. So the least order of such a graph other than T(K_4), asked for in Romaniello, arXiv:2610.33803v1, Section 6, is 36; the upper bound 36, by T(R_3), is that paper's. verify.py (CI) recomputes the finite parts: the tables for shortening strings of path vertices, triangles and diamonds, the completeness of the list of 3075 connected cubic multigraphs on 2 to 12 vertices, 38462 forest colourings for the 38467 instances (the other five are T(K_4) and the four graphs), and by exhaustive search that T(K_4) and the four graphs have no colouring. By hand only: that shortening a string keeps a graph without a colouring, and the reduction to those cases. Off CI, a separate program that uses only the splitting into triangles, diamonds and path vertices found no other graph of minimum degree at least 2 up to 32 vertices; a vertex of degree at most 1 is removed by the first step of Lemma 6 (by hand). The reviewer's own program, with no lemma used, finds only T(K_4) among all 332204 connected claw-free subcubic graphs on at most 21 vertices. Not found elsewhere in the places listed; OEIS, House of Graphs, Zenodo, Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
-reviewed_commit = "f4f14abc537b1f1513107c464b8a283f301a6dd7"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "f4f14abc537b1f1513107c464b8a283f301a6dd7"
 
 [problems.generalized_schur_four_colour]
 title = "Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)"
@@ -242,8 +242,8 @@ verify = ["verify.py"]
 title = "Self-avoiding polygons on the half-Manhattan lattice (OEIS A336742)"
 status = "partial"
 claim = "Sixteen terms of OEIS A336742 (self-avoiding cycles of length 2n on the half-Manhattan lattice, E-W streets alternately one-way, N-S two-way): a(23..38) = 51894886362, 205420633520, 816624163018, 3259225963170, 13055466213540, 52473638492982, 211571974053146, 855561120573610, 3469258526739618, 14103914152082999, 57476669428988291, 234763278378049541, 960944812779609853, 3941343653030845464, 16196451288839722524, 66677773780974912970 (OEIS has a(0..22), S. A. Irvine 2020, by direct search; re-read 2026-12-21). Counted by two independently written finite-lattice transfer-matrix programs (parenthesis states with touch flags and a row-parity form of the rule; directed form with arc labels and inclusion-exclusion over strip heights) that agree and reproduce every published term and, with the rule off, the square-lattice polygon counts A002931; both reach a(36), and the first a(38). A third program, written from the definition alone (row sweep, 2026-12-24), gives the same a(2..38) (its runs modulo 2^64 and 2^62 - 57 determine them). verify.py recounts a(2..25) in full by its own transfer matrix in Python and only compares the later values. Reviewed for correctness by account D on another model on 2026-12-25, by no person (RESULT.md, Review): a fourth program, written by the reviewer from the definition, gives the same a(2..38). No longer series and no earlier source found (searches of 2026-12-21 and 2026-12-24; Enting-Guttmann 1985 and three other papers not read in full). No novelty review. A known method on a lattice variant; the terms are of use as an OEIS extension, not as a paper. Not submitted to OEIS."
-reviewed_commit = "db67f59a294d16d133dfd9265066d52a4266dfd3"
 verify = ["verify.py"]
+reviewed_commit = "db67f59a294d16d133dfd9265066d52a4266dfd3"
 
 [problems.halving_lines_lower]
 title = "Halving lines: point sets with many halving lines (lower bounds on h(n))"
@@ -262,8 +262,8 @@ title = "Locating-dominating density of hexagonal strips"
 status = "partial"
 claim = "Minimum density d*(H_k) of a locating-dominating set in the k-row hexagonal strip, Conjecture 9 of Gomes-Wakabayashi (arXiv:2608.01574). Reproduction, not new: the exact densities were proved earlier by Y. Tsujimura (preprint, 7 Dec 2026, doi:10.5281/zenodo.24927841; not opened, credited from the next text) and, for k >= 13, again by T. Bakhodirkhodzhaev (13 Dec 2026, doi:10.5281/zenodo.25166098), both unrefereed. Here: an independent proof, reviewed for correctness by account D on another model on 2026-12-25 and by no person (RESULT.md, Review: no error found), that d*(H_k) = 1/3 + 1/(3k(k+4)) for all k = 1 (mod 3) and 1/3 + 1/(3k(k+2)) for all k = 2 (mod 3); 1/3 for 3 | k is theirs. The lower bound is a hand proof (PROOF.md) that rests on a finite certificate of three automata checked by verify_all_k.py. The upper bound, a hand proof with explicit sets, also has earlier sources: Tsujimura (11 Nov 2026, doi:10.5281/zenodo.24136393) and Saito (GitHub, 9 Dec 2026), unrefereed. By a separate complete search the values are confirmed for every k <= 14 not divisible by 3 in CI (verify.py) and for every such k <= 23 by two programs off CI, given Lemmas 0 to 5 (by hand). A program written for the review gives the same values for k <= 8 over all locating-dominating sets."
 verify = ["verify.py", "verify_all_k.py"]
-reviewed_commit = "f6b3eec1d2c4ba2cfac6385a4822ce0f098adba4"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "f6b3eec1d2c4ba2cfac6385a4822ce0f098adba4"
 
 [problems.house_saturation]
 title = "Saturation number of the house graph (5-cycle plus a chord)"
@@ -309,25 +309,25 @@ verify = ["verify.py"]
 title = "Magnetization jump of the classical Heisenberg antiferromagnet on the icosahedron"
 status = "partial"
 claim = "Classical Heisenberg antiferromagnet on the icosahedron graph: unit vectors s_i in R^3, H_h = sum over the 30 edges of s_i.s_j - h M, M = sum of the z components. Checked by verify.py and verify_branch.py from three exact sum-of-squares certificates, with the deduction written out in PROOF.md: for no real h does a ground state have 4.7228 <= M <= 5.0992; there is exactly one field h* with M < 4.7228 in every ground state below it and M > 5.0992 in every ground state above it, 2.93806 < h* < 2.93808 (0.40602 < h*/h_sat < 0.40604 with h_sat = 5 + sqrt 5); at h* the magnetization jumps by more than 0.3850. For h* < h < h_sat the ground states are exactly the decagon states: two antipodal spins along the field, the other ten with z component (h - 1)/(4 + sqrt 5) and azimuths in steps of 108 degrees around the ring; M = mu(h) = 2 + 10 (h - 1)/(4 + sqrt 5). For h >= h_sat only the state with all spins along the field is one. So there is no jump above h*, and the upper end of the jump at h* is exactly mu(h*), 5.10782 < mu(h*) < 5.10786. Shown in PROOF_LOWFIELD.md, with a computation in interval arithmetic outside CI (single_jump/, C++, about 12 minutes; CI repeats one slab of each kind): for 0 < h < h* the ground states are exactly the 4-theta states (four layers of three spins around a 3-fold axis), so there is exactly one field h > 0 at which the magnetization jumps, namely h*; 2.93806899745 < h* < 2.93806899747, and the magnetization jumps from 4.71461490... to 5.10783815.... Both written proofs were read once by a second agent of the same model. Reviewed for correctness by account D on another model on 2026-12-25, with a helper on that model: both texts reworked with no error found, all certificates checked again with separate exact code, the interval programs read line by line, and every recorded box and patch proved again in ball arithmetic with separate code; eleven corrections for the authors, none of which changes a result; the gluing and Corollary L10 were read, not proved again (RESULT.md, Review). No person has read them; nothing here is a Lean proof. This is the jump that Schroeder, Schmidt, Schnack and Luban (Phys. Rev. Lett. 94, 207203, 2005) found by numerical minimization, B_c = 2h* = 5.87614, with the same two families of states. No earlier proof found in the searches of 2026-12-24 and 2026-12-25, which are not a complete record. Not shown: the exact h*."
-reviewed_commit = "f15de20065effe6ce36be536d9475528ef9e99a8"
 verify = ["verify.py", "verify_branch.py"]
 lemma_check = "check_lemmas.py"
+reviewed_commit = "f15de20065effe6ce36be536d9475528ef9e99a8"
 
 [problems.inertia_bound_order11]
 title = "Least order of a graph whose inertia bound is attained by no real symmetric weight matrix"
 status = "partial"
 claim = "Novelty not claimed: J. Sinkovic, whose 2017 project with Z. Dockstader looked for such graphs, has not been asked. Real symmetric weight matrices (zero diagonal, zeros at non-edges): the inertia (Cvetkovic) bound alpha(G) <= n0 + min(n+, n-) is attained by every graph of order at most 10 (stated by Elzinga and Gregory, 2010, from their own search, with no matrices printed; here with integer matrices for all connected alpha-critical graphs, whose list verify.py generates itself), and by no real weight matrix for the complement of the Groetzsch graph, so 11 is the least order; that part is checked in CI together with a written proof (PROOF.md, by Sinkovic's method, arXiv:1609.02826), which account D reviewed on another model on 2026-12-25 and found to hold (a review of correctness, not of novelty; not read by a person). Exactly three graphs of order 11 do not attain it over the reals: that complement and two graphs with 23 and 24 edges (graph6 JA]E`IqrAm? and JsOgyOdCzb_); that there is no fourth rests on the list of the 573 connected alpha-critical graphs of order 11, found alike by three programs outside CI, again by a second agent of the same model family, and again by the reviewer's own program (2026-12-25, without nauty). This is about real matrices only: with complex Hermitian weight matrices every graph of order at most 11 attains the bound (Gaussian-integer matrices for the three, checked in CI; order 11 rests on the same list). Written proof only (reviewed as above; by program for n = 11 to 16): for every n >= 11 some connected graph of order n does not attain it over the reals."
 verify = ["verify.py"]
-reviewed_commit = "7748e59fa90fc4d92293e803a933f1ed576ffe24"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "7748e59fa90fc4d92293e803a933f1ed576ffe24"
 
 [problems.isolation_packing_two_trees]
 title = "Isolation number, domination number and packing number in 2-trees and outerplanar graphs"
 status = "partial"
 claim = "Computer-assisted proofs (PROOF.md), reviewed by account D on another model on 2026-12-25 with no error found in the mathematics (a review of correctness, not of novelty; no person has read them), of three inequalities for the isolation number iota, domination number gamma and packing number rho: iota <= rho for every chordal graph without K4, so for every 2-tree and every maximal outerplanar graph (asked for the latter in arXiv:2606.18172, p. 18); gamma <= 2 rho - 1 for every maximal outerplanar graph other than the 6-vertex sun; iota <= 2 rho - 1 for every connected outerplanar graph other than C5; each with equality for every value of rho. verify.py checks the finite conditions of the proofs (lists of 9, 19 and 99 table profiles closed under the gluing operations), the gluing formulas on small graphs, and the example graphs. The written lemmas were re-derived by a second agent of the same model family and recomputed on small cases from the definitions by check_lemmas.py, and no claim of novelty is made (some required sources could not be searched)."
 verify = ["verify.py"]
-reviewed_commit = "9e86281d79120ea4d2c70e9e70733d089000f3b8"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "9e86281d79120ea4d2c70e9e70733d089000f3b8"
 
 [problems.k_subset_superstrings]
 title = "Shortest k-subset superstrings (P_k^n-covers): open entries of the Weissenfels-Iurlano-Raidl table"
@@ -339,11 +339,11 @@ verify = ["verify.py"]
 title = "Damage number of Kneser graphs KG(n, k)"
 status = "partial"
 claim = "dmg(G) = number of vertices one robber can damage against one cop. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not read by a person, not formalised: dmg(KG(n,k)) = 2 C(n-2,k-1) for all k >= 2 and n >= 2k+2, and C(2k+1,k)/2 <= dmg(KG(2k+1,k)) <= 2 C(2k-1,k-1). The lower bound uses a positive semidefinite matrix whose blocks are checked for all n and k by computer algebra (certificate.py). Checked in CI from the definition of the game: k = 2 for n = 5..14 (5 for the Petersen graph, 2(n-2) for the others) and k = 3 for n = 7..10 (20, 30, 42, 56). The value for n = 2k+1 is open here for k >= 4. The question is posed in arXiv:2608.15226 (August 2026), which has the upper bound and half of it as a lower bound for n = 2k+1. No earlier solution was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH, Zenodo and the trackers of machine-found results were not read."
-reviewed_commit = "f216191804c6335fa681d4fd0c821d43c177a75e"
 verify = ["verify.py"]
-lemma_check = "check_lemmas.py"
 source = ["arXiv:2608.15226"]
 statement = "Section 5, p. 24, unnumbered: determine dmg(KG(n, k))"
+lemma_check = "check_lemmas.py"
+reviewed_commit = "f216191804c6335fa681d4fd0c821d43c177a75e"
 
 [problems.kuramoto_small_witness]
 title = "Small dense Kuramoto networks with a stable unsynchronized state"
@@ -363,8 +363,8 @@ title = "Magnetic n-vortices of degree n >= 3 become degenerate at some coupling
 status = "partial"
 claim = "Written proof (PROOF.md), read once by a second agent of the same model and reviewed by account D on another model on 2026-12-25 with no error found (a review of correctness, not of novelty; no person has read it): for every n >= 3 the gauge-fixed linearised operator L of the magnetic Ginzburg-Landau energy at the standard n-vortex (1) has at least 2n negative eigenvalues (real multiplicity) for every lambda >= 900; (2) at some lambda in (1, 900) has two kernel dimensions in angular mode n + 1 besides the translation modes, so the vortex is degenerate there; (3) for 1 < lambda < 1 + delta_n has exactly 2(n - 1) negative eigenvalues and only the translation modes in its kernel. Also, for every delta in (0, 1/2) there are M and n_0 such that for n >= n_0 the index is at least (1/2 - delta) n^2 for lambda >= M n^2, and every mode m with n < m <= (2 - delta) n has a kernel at some lambda in (1, M n^2). This answers with no the two questions in arXiv:2612.07059, Further questions (1). Cited: existence of the vortex at lambda = 1; no unrefereed preprint is used. Checked in CI by verify.py, exactly: the polynomial inequalities of the barrier lemma, the integral J = -111599628004169621/343266597273600000 of the test function, and the algebraic identities (I1) to (I8). Not shown: uniqueness or value of the critical coupling, the exact index for any n >= 3 (n = 3 included) at a given lambda away from 1. No earlier answer found in the searches of 2026-12-24, but two papers (Guo 1996; Almeida-Bethuel-Guo 1997) could not be opened and several indexes were not searched."
 verify = ["verify.py"]
-reviewed_commit = "7e91bd6cb892dcce67bab0b36e7db4da069b3793"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "7e91bd6cb892dcce67bab0b36e7db4da069b3793"
 
 [problems.matmul_small_formats]
 title = "Fast matrix multiplication schemes in small formats"
@@ -381,15 +381,15 @@ sat_proofs = "off-ci"
 title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"
 status = "partial"
 claim = "Terms of OEIS A336906 (n-step self-avoiding walks on the bcc lattice with no non-contiguous adjacencies): a(17) = 5514055728440, a(18) = 29605912267400, a(19) = 158688978672872 (OEIS has a(0..16), S. A. Irvine 2020; re-read 2026-12-24). The first two counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; a different lattice basis with direct neighbour scans) that agree and reproduce every published term; all three by two other programs that cut each walk in the middle (C++ and Python, 2026-12-24). verify.py recounts a(0..17) in full in plain Python and only compares the later values. Reviewed for correctness by account D on another model on 2026-12-25, by no person (RESULT.md, Review): a fifth program, a direct search written by the reviewer, gives the same a(17), a(18) and a(19). Earlier bcc series: Torrie-Whittington, J. Phys. A 10 (1977) 1345, to 13 terms; no longer series and no earlier source of these terms found (searches of 2026-12-17 and 2026-12-24; no novelty review). Not hard to get: an OEIS extension, not a paper. Not submitted to OEIS."
-reviewed_commit = "f4f14abc537b1f1513107c464b8a283f301a6dd7"
 verify = ["verify.py"]
+reviewed_commit = "f4f14abc537b1f1513107c464b8a283f301a6dd7"
 
 [problems.naw_fcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the fcc lattice (OEIS A336907)"
 status = "partial"
 claim = "Terms of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non-contiguous adjacencies): a(16) = 24724822825740, a(17) = 161334270752988 (OEIS has a(0..15), S. A. Irvine 2020; re-read 2026-12-24). The first counted by two independently written C programs (cubic-group symmetry reduction in Cartesian coordinates; the primitive lattice basis with direct neighbour scans) that agree and reproduce every published term; both by two other programs that cut each walk in the middle (C++ and Python, 2026-12-24). verify.py recounts a(0..16) in full in plain Python and only compares the later values. Reviewed for correctness by account D on another model on 2026-12-25, by no person (RESULT.md, Review): a fifth program, a direct search written by the reviewer, gives the same a(16) and a(17). Earlier fcc series: Ishinabe, Phys. Rev. A 41 (1990) 2919, Table I, to 14 steps (read 2026-12-17; 12 times its values equals a(1) and a(3..14) here; its N = 2 entry matches all 132 two-step SAWs instead, or is a misprint), and Torrie-Whittington, J. Phys. A 10 (1977) 1345, to 12; no earlier source of these terms found (searches of 2026-12-17 and 2026-12-24; no novelty review). Not hard to get: an OEIS extension, not a paper. Not submitted to OEIS."
-reviewed_commit = "026c4a13f6f4f78a1625e927fffd51a71855a2ce"
 verify = ["verify.py"]
+reviewed_commit = "026c4a13f6f4f78a1625e927fffd51a71855a2ce"
 
 [problems.octahedron_ramsey_k222]
 title = "Two-colour Ramsey number of the octahedron K_{2,2,2}"
@@ -403,8 +403,8 @@ title = "The (1+N)-vortex problem with identical weak vortices has exactly three
 status = "partial"
 claim = "Exact check for every N from 3 to 100 (verify.py, integer interval arithmetic): the limit potential V of Barry, Hall and Wayne (arXiv:1012.1002) for N identical weak vortices around one strong vortex has exactly three critical points up to rotation and relabelling, each nondegenerate, with Hessian indices 2 (regular N-gon), 0 and 1. The case N = 3 is known (stated in the source, by 'straightforward computations'; 14 labelled equilibria in arXiv:1508.07520, which are these three classes); for N >= 4 the source observes the three families numerically for N <= 100. Written proof (PROOF.md), read once by a second agent of the same model and reviewed by account D on another model on 2026-12-25 with no error found (a review of correctness, not of novelty; no person has read it; its statements for every N are not checked by any script): the same for every N >= 3, and for V_kappa = -sum log|z_i - z_j| - (kappa/2)|sum z_j|^2 with every kappa > (N-1)/N; exactly two critical points, of index 0 and 1, for the log gas on the circle in a field a cos theta, every a > 0; and, for circulations 1, eps, ..., eps with eps != 0 small, exactly three relative equilibria, up to rotation, translation, scaling and relabelling, whose weak vortices have mutual distances >= m when scaled to angular velocity 1 or -1 (m below the smallest distance in the three classes, eps small depending on N and m), one of them linearly stable if eps > 0 (stability by Theorem 2 of the source). Equilibria whose weak vortices merge as eps -> 0 exist for eps > 0 and are not counted. Not claimed: that V has no local maximum for N >= 4, hence no linearly stable equilibria of this kind for eps < 0 (X. Wang, GitHub vexpaer/justsomepaper, December 2026). The literature search is incomplete: the list of papers citing the source, and Barry's 2012 thesis, could not be read (STATEMENT.md)."
 verify = ["verify.py"]
-reviewed_commit = "2c061a831702dbbdcf0d5770eaf731733f9d0fcb"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "2c061a831702dbbdcf0d5770eaf731733f9d0fcb"
 
 [problems.ordered_ramsey_alt_paths]
 title = "Small ordered Ramsey numbers of cliques and monotone cycles versus alternating paths"
@@ -425,8 +425,8 @@ title = "Ordered Ramsey numbers of the orderings of K4 minus an edge"
 status = "partial"
 claim = "Certified reproduction: every ordered Ramsey number R_ord(H1, H2) with H1, H2 orderings of K_4 minus an edge (D<ab> = all pairs of 1 < 2 < 3 < 4 except {a, b}). Diagonal: R_ord(D12) = R_ord(D34) = 12, R_ord(D23) = 13, R_ord(D13) = R_ord(D24) = 14, R_ord(D14) = 15. Off-diagonal, nine pairs up to reflection: (D12, D13) = (D12, D14) = (D12, D24) = (D13, D23) = (D14, D23) = 14, (D12, D23) = (D12, D34) = 13, (D13, D14) = (D13, D24) = 15. Not new values: every one equals the uncertified Minisat Table 1 of Overman, Alm, Coffey, Langhoff (Australas. J. Combin. 88 (2024)), and arXiv:2511.04364 (Section 4.3, Table 6) cites the diagonal ones as known. What this record adds is certificates; none were found in the searches listed in STATEMENT.md (MathSciNet, zbMATH and Google Scholar not searched; Balko-Cibulka-Kral-Kyncl 2015 not opened). Corrections 2026-12-23: earlier versions said that Overman's D13 and (D13, D14) entries were wrong (both agree) and that this closes three cells arXiv:2511.04364 leaves open (that paper calls the values known). Lower bounds, checked in CI: 21 explicit colourings (all 6 diagonal and 15 off-diagonal cases) checked over all 4-subsets by verify.py. Upper bounds: CaDiCaL 1.7.3 UNSAT on 393 CNFs (colour-swap unit for diagonal cases only; D14 at N = 15 and five off-diagonal pairs split into 64 cubes each; mirror pairs by reversing the vertex order); verify_unsat.py rebuilds them and matches their hashes but checks no proof, and would accept a false bound with a recomputed hash; 393 text LRAT proofs (34.5 GB, kept outside the repo, SHA-256 in unsat.json) all checked off-CI by this repo's lrat_check.c (accepted), and 99 of them (all 69 diagonal, the 4 single off-diagonal CNFs, 26 of the 64 (D12, D24) cubes) also by check_lrat.py. Re-checked off-CI on 2026-12-22/23 by account D: all 393 solved again with CaDiCaL 3.1.1, every proof accepted by drat-trim, lrat-check and cake_lpr; the 324 off-diagonal proofs of that run were deleted afterwards and the repo holds no log of it. The 69 diagonal proofs of that run (not the author's files: 37 differ from the lrat_sha256 in unsat.json) are stored (proofs/manifest.json) and checked in CI by cake_lpr, 19 large ones only when added or changed and weekly. Literature rechecked 2026-12-23. Reviewed by account D on another model on 2026-12-25 (RESULT.md, Review; a review of correctness): all 21 values computed again with separate code, the upper bounds from solver answers, with proofs checked only for 13 single CNFs and only by checkers written in this repo; the author's 393 proofs and the off-CI pass were not checked again."
 verify = ["verify.py", "verify_unsat.py"]
-reviewed_commit = "39cdbf8e7e3c8b8e78799390426dacbdea36dbca"
 sat_proofs = "off-ci"
+reviewed_commit = "39cdbf8e7e3c8b8e78799390426dacbdea36dbca"
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
@@ -473,6 +473,12 @@ status = "partial"
 claim = "Reproduction, not new: W(x^2 + jx; 4) = 82, 81, 75, 89, 73, 53 for j = 2, 3, 4, 5, 6, 8 (Definition 1.3 of arXiv:2611.14913) were published on 25 Nov 2026 by O'Neill, Kirkby and Astra (github.com/charlieoneill11/maths-releases, Theorem 2; found 2026-12-24), who also prove C_4 = 57. Our independent check: for each of 45 pairs (e, f), verify.py checks a recorded 4-colouring of [W - 1] and shows by its own exhaustive search that [W] has none. The 45 are the six above, the nine values of Table 1 of arXiv:2611.14913, W(x^2; 4) = 58, and 29 other small (e, f), of which two follow in one line from published values and the rest are plain finite computations with no earlier source found; none is claimed as new."
 verify = ["verify.py"]
 
+[problems.r_stable_second_hypersimplex]
+title = "Log-concavity of the h*-polynomials of the r-stable second hypersimplices (Braun-Solus)"
+status = "open"
+source = ["arXiv:1408.4713"]
+statement = "Conjectures 4.16 and 4.17"
+
 [problems.rado_three_colour_ax_ay_bz]
 title = "Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29"
 status = "partial"
@@ -510,8 +516,8 @@ status = "partial"
 claim = "Representation number R (least k with a k-uniform word in which two vertices alternate exactly when they are adjacent). Rook graphs: for 2 <= m <= n, R(K_m x K_n) = m if m = n and m + 1 if m < n, by a written proof (PROOF.md, Theorem 1; read by one other agent of the same model family and reviewed by account D on another model on 2026-12-25 with no error found, a review of correctness and not of novelty; not read by a person), which would answer an open problem printed by Kitaev and Pyatkin (arXiv:2609.22311, Section 3); the upper bound m + 1 is Theorem 10 of Broere and Zantema (arXiv:1808.01800), whose Theorem 9 is the case m = 2, and the case m = 3 is a one-step consequence of it and of a computer search which Kitaev and Pyatkin report but do not regard as a proof. The cases m = 3 and m = 4 (all n) were public before this record as Lean proofs in github.com/SaiCateDoan/rook-three-rows and rook-four-rows (29 Nov 2026), and m = 3 again in github.com/yLP67/rook-graph-representation (19 Dec 2026). In CI: explicit words for 2 <= m <= 6, m <= n <= m + 2, and by an exhaustive search without a solver R = 4 for 3 x 4 and R = 5 for 4 x 5. Knight graphs, 4 <= m <= n: R(Knight_{m,n}) >= 4 except for 4 x 4, 4 x 5, 4 x 6, 4 x 7 and 5 x 5, where it is 3, so the value 3 that the same paper calls conceivable for n >= m >= 3 fails on all other boards with m >= 4; from UNSAT answers for the 4 x 8 board and for the 5 x 6 board without its corners, LRAT proofs checked off-CI by cake_lpr and lrat-check (both formulas solved again on 2026-12-25 by the reviewer, and the proofs of those runs accepted by the reviewer's own checker, also off CI); CI only rebuilds the two CNFs and compares them with pinned hashes, it does not check that they are unsatisfiable. For m, n >= 7 the bound also follows from the theorem of Pyatkin and Safarova (2026) on the cube Q_4. For n <= 8 the bound 4 is the value, by a 4-uniform word for the 8 x 8 board checked in CI, as are 3-uniform words for 4 x 7 and 5 x 5; for n > 8 only R >= 4 is known here. Nothing is claimed as new: Zenodo, OEIS, Google Scholar and MathSciNet were not searched (2026-12-24)."
 verify = ["verify.py", "verify_knight.py"]
 sat_proofs = "off-ci"
-reviewed_commit = "a6b5647670e7ab439ca2f33c8e01a05f764c5d57"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "a6b5647670e7ab439ca2f33c8e01a05f764c5d57"
 
 [problems.representation_number_cube5]
 title = "Representation numbers of the cubes Q_4, Q_5 and Q_6"
@@ -519,8 +525,8 @@ status = "partial"
 claim = "Representation number R(Q_n) of the n-dimensional cube (least k with a k-uniform word in which two vertices alternate exactly when they are adjacent): R(Q_5) = R(Q_6) = 4, and R(Q_n) = n for n = 1, 2, 3, 4, so 5 is the least n with R(Q_n) < n. With 'much smaller than n' read as 'less than n', this is the question of Hefty, Horn, Muir and Owens (Electron. J. Combin. 31(4) (2024) P4.2, Remark 29), stated as open again by Pyatkin and Safarova (Diskretn. Anal. Issled. Oper. 33(2) (2026) 97-114). Upper bounds: explicit words, tested by verify.py on all pairs of letters from the definition; also R(Q_7) <= 5. Lower bound: Q_4 has no 3-uniform word, not our result (Pyatkin and Safarova 2026, a computer search of about 300 hours); reproved here by an exhaustive search that verify.py replays in seconds with no solver, and by an UNSAT answer with an LRAT proof checked off-CI by cake_lpr and lrat-check. R(Q_n) <= n - 2 for all n >= 6 follows with a cited theorem of Broere and Zantema (arXiv:1808.01800, Theorem 7; written argument). R(Q_7) is 4 or 5, not decided. Reproduction, not new: a Zenodo deposit of Halldorsson and Kitaev (doi:10.5281/zenodo.23296522, 11 Oct 2026; record page read, files not opened) already announces 4-uniform words for Q_4, Q_5, Q_6, 5-uniform words for Q_7 and Q_8 and an LRAT proof that Q_4 has no 3-uniform word; the words and the solver-free search here were found independently. Reviewed for correctness by account D on another model on 2026-12-25, by no person (RESULT.md, Review): no error found; the words were tested again from the definition, and that Q_4 has no 3-uniform word was confirmed with a separate formula, the LRAT proof accepted only by a checker written in this repo's reviews."
 verify = ["verify.py"]
 sat_proofs = "off-ci"
-reviewed_commit = "b96bfb02d79c473313541809c64df5114fd93fe2"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "b96bfb02d79c473313541809c64df5114fd93fe2"
 
 [problems.ring_loading_beta]
 title = "Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate"
@@ -543,11 +549,11 @@ claims = "pending"
 title = "Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind"
 status = "partial"
 claim = "S(n,m) = Stirling numbers of the second kind. Written proof (PROOF.md), read by one other agent of the same model and reviewed for correctness by account D on another model on 2026-12-26 with no error found (RESULT.md, Review), read by no person, not formalised: for every n >= 3 the sequence (m-1)^2/(n-m+1) * S(n,m)/S(n,m-1), m = 2..n, is strictly decreasing, that is (m-1)^2 (n-m) S(n,m)^2 > m^2 (n-m+1) S(n,m-1) S(n,m+1) for 2 <= m <= n-1, which Sibuya suggested on numerical evidence (Ann. Inst. Statist. Math. 40 (1988), p. 699, (3.5)). It rests on a case of Gy's inequality for products of three Stirling numbers (Integers 26 (2026) A108; proved in doi:10.5281/zenodo.22960306), for which PROOF.md has a short proof taken from a public repository, and sharpens Sibuya's own (3.2) by the factor m^2/(m^2-1) only. Checked in CI: n <= 300 and the twelve finite cases the proof leaves over. No earlier proof was found in the places listed in STATEMENT.md; MathSciNet, Google Scholar and the trackers of machine-found results were not read."
-reviewed_commit = "6a988dc56d46417996bd0d4ea9150cbd60da9eb2"
 verify = ["verify.py"]
-lemma_check = "check_lemmas.py"
 source = ["doi:10.1007/bf00049427"]
 statement = "(3.5)"
+lemma_check = "check_lemmas.py"
+reviewed_commit = "6a988dc56d46417996bd0d4ea9150cbd60da9eb2"
 
 [problems.small_arithmetic_circuits]
 title = "Small Boolean circuits for SUM, MAJ and SORT"
@@ -639,8 +645,8 @@ verify = ["verify.py"]
 title = "Existence proofs for numerically found three-body periodic orbits"
 status = "partial"
 claim = "Computer-assisted existence proofs (validated Taylor integration and a Brouwer test, all in exact integer arithmetic in verify.py and its seven split symlinks) for sixteen equal-mass planar free-fall periodic orbits of Hristov, Hristova, Dmitrasinovic and Tanikawa (arXiv:2308.16159 and companion 80-digit tables sol_80.txt and sd_80.txt): Table 1 i.c. 2, Table 1 i.c. 4, sol_80.txt rows 15, 17, 19 and Table 2 self-dual orbit 5 (brake conditions at T/2), and Table 2 self-dual orbits 4, 6, 7 plus sd_80.txt self-dual orbits 15, 23, 24, 29, 33, 43, 47 (reflection-symmetry conditions at T/4: syzygy for 4, 6, 15, 23, 24, 29, 33, 43, 47 and isosceles for 7, with the reversing-symmetry lemma proved in RESULT.md). For each, a collision-free periodic free fall exists with initial position within 2^-90 of the recorded seed and half period (brake) or quarter period (reflection) within 2^-90; the recorded seeds were compared with the catalogue once, by account D on 2026-12-22, and verify.py now refuses other seeds under these names. No earlier proof found for the sixteen: they are not among the orbits certified by Takimoto (2026) or in the certification records found in the searches of 2026-12-18, 2026-12-20, 2026-12-21, 2026-12-22 and 2026-12-24; the orbit lists inside those records' files were not all read, one record of December 2026 (Yi Yu, Zenodo 25450358) has restricted files, so an overlap with it is not excluded, and MathSciNet and zbMATH were not searched. Self-dual orbit 1 is also re-proved as a control (already certified by Takimoto). The scripts show existence only. Off CI, a second program by account B (2026-12-24, second_proof/: Krawczyk test on multiple shooting in Arb balls, radius 2^-130) proves all seventeen again and also that the recorded periods are the least ones and that no two of the orbits agree up to symmetry and scaling. No uniqueness or stability. The ten orbits sol_15, 17, 19 and self-dual 15, 23, 24, 29, 33, 43, 47 were reviewed on 2026-12-22 by a different model from their author's (also certified by the verify.py of commit f063078; none is a central-symmetry orbit of Takimoto's list); all sixteen orbits and the control were reviewed again on 2026-12-22 by account D (all eight verify scripts re-run, exit 0, and a separate check in docs/review-d; RESULT.md). The second program and its checker were read in part and run again by account D on another model on 2026-12-25, by no person (RESULT.md, Review): 17 of 17 proved with least periods, the checker accepts all 17 certificates, and an exact interval computation by the reviewer gives pairwise disjoint values of T|E|^(3/2)."
-reviewed_commit = "c88a918ed299422407bdeca04746053e256482d4"
 verify = ["verify.py", "verify_selfdual_4.py", "verify_selfdual_5.py", "verify_selfdual_6.py", "verify_selfdual_7.py", "verify_sol_15_19.py", "verify_selfdual_15_29.py", "verify_selfdual_33_47.py"]
+reviewed_commit = "c88a918ed299422407bdeca04746053e256482d4"
 
 [problems.tiling_site_animals]
 title = "Site animals on the rhombille and kisrhombille node graphs (OEIS A378416, A379178)"
@@ -676,15 +682,15 @@ sat_proofs = "unchecked"
 title = "Spherical t-designs on S^2 with at most (t+1)^2/2 points for every t from 1 to 100"
 status = "partial"
 claim = "Computer-assisted existence proofs, not record point counts: for every t from 1 to 100 there is a spherical t-design on S^2 (distinct points, equal weights) with at most (t+1)^2/2 points; the sizes are in result.json (5100 points at t = 100). For t <= 5 these are the antipodal pair and Platonic solids; for t >= 6 each design is a union of orbits of the rotation group T, O or I: orbits of points near points with recorded dyadic stereographic coordinates and, for some t, exact orbits of points on rotation axes; by Sobolev's theorem the design equations reduce to a square system in invariant polynomials, and verify.py proves by a Krawczyk test in exact integer arithmetic (no floating point) that it has a solution with that many distinct points. The sizes are essentially those of numerical designs known since 2013-2018 (Gräf, Womersley), which were not proved. For t <= 45 certificates of about these sizes were posted earlier (dmytrozahor/spherical-designs-certified, GitHub, 8 Dec 2026; smaller than ours at most odd t from 11 on, larger by 2 or 6 points at even t >= 8). For t >= 46 no earlier proof with fewer than (t+1)^2 points was found in the sources listed in novelty.toml (Chen-Frommer-Lang, Numer. Math. 117 (2011), have (t+1)^2 points for t <= 100); two software archives of J. Wuttke (Zenodo, December 2026) could not be opened, and no novelty review has been done. A second checker with separate code (second_check.py, Arb) proves every certificate; it was written in the same session. Nothing about minimality. Reviewed for correctness by account D on another model on 2026-12-25, by no person (RESULT.md, Review): no error found; every certificate was proved again by a third program with other equations (Arb balls), written by the reviewer's helper on a third model and read by the reviewer; steps 1 to 3 of the proof were compared with verify.py by the helper only."
-reviewed_commit = "e2d26efbc4312f271ba025efee78801a9972ab88"
 verify = ["verify.py"]
+reviewed_commit = "e2d26efbc4312f271ba025efee78801a9972ab88"
 
 [problems.uniform_spherical_designs_high]
 title = "Spherical t-designs on S^2 with at most (t+1)^2/2 + 36 points for every t from 101 to 125"
 status = "partial"
 claim = "Computer-assisted existence proofs, not record point counts: for every t from 101 to 125 there is a spherical t-design on S^2 (distinct points, equal weights) with at most (t+1)^2/2 + 36 points (icosahedral symmetry, checked in CI), and one with at most (t+1)^2/2 points (group T, O or I, certificates in result_half.json; CI checks all but the four tetrahedral ones, t = 101, 104, 106 and 110, which were run off CI). Method, second checker and literature as in uniform_spherical_designs. Numerical designs of about these sizes were known; no earlier proof with about t^2/2 points was found at these t (proved before: (t+1)^2 points, to t = 160 as reported by An and Chen, and for every t by a preprint of 22 Dec 2026 that we did not check). Two software archives (Wuttke, Zenodo, December 2026) could not be opened, and no novelty review has been done. Nothing about minimality. Reviewed for correctness by account D on another model on 2026-12-25, by no person (RESULT.md, Review): no error found; every certificate of both records, the four tetrahedral ones included, was proved again by a third program with other equations (Arb balls), written by the reviewer's helper on a third model and read by the reviewer; steps 1 to 3 of the proof were compared with verify.py by the helper only."
-reviewed_commit = "e2d26efbc4312f271ba025efee78801a9972ab88"
 verify = ["verify.py"]
+reviewed_commit = "e2d26efbc4312f271ba025efee78801a9972ab88"
 
 [problems.van_der_waerden_lower]
 title = "Van der Waerden numbers: lower bounds"

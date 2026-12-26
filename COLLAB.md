@@ -171,6 +171,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | free | | |
 | quadratic_vdw_four_colour | partial | free | | |
+| r_stable_second_hypersimplex | open | A | fm/a-stable-hypersimplex | 2026-12-26 |
 | rado_three_colour_ax_ay_bz | partial | free | | |
 | rado_three_colour_b11 | partial | free | | |
 | ramsey_c4c4k4k4 | partial | free | | |
