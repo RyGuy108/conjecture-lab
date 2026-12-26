@@ -47,7 +47,7 @@ Let S be a set of s >= 2 vertices. In cyclic order its elements have **gaps** g_
 
 Suppose S is in general position. We show by induction on k that for 1 <= k <= s − 1 any k consecutive gaps (cyclically) have ρ(their sum) = the sum of their ρ_i. This
 is clear for k = 1. For k + 1 <= s − 1 consecutive gaps, let a be the sum of the first k and b the last one. Then a + b < n, and the points at the start, after a and after a + b
-are three distinct vertices of S. So ρ(a) + ρ(b) <= d by Lemma 2.1, and ρ(a + b) = ρ(a) + ρ(b) by Lemma 2.2, which is the sum of the k + 1 values ρ_i. For
+are three distinct vertices of S, and ρ(a) is the sum of the first k values by the induction hypothesis. So ρ(a) + ρ(b) <= d by Lemma 2.1, and ρ(a + b) = ρ(a) + ρ(b) by Lemma 2.2, which is the sum of the k + 1 values ρ_i. For
 k = s − 1 this gives G − ρ_i = ρ(...) <= d for every i.
 
 Conversely, suppose 2 holds and let x, y, z be distinct vertices of S. By Lemma 3, y can lie on a shortest path from x to z only if going up from x one meets y first. Then y = x + a and z = y + b, where a and b are sums of
@@ -67,7 +67,7 @@ s <= 1 + d/r.
 Both bounds are reached. If r >= 2, the set {0, 1, ..., r − 1} has gaps 1, ..., 1 and n − r + 1 = qd + 1, all with ρ = 1, so G = r. Let k = floor(d/r) >= 1. The set {0, r, 2r, ..., kr} has k gaps r and the gap
 n − kr = (q − 1)d + (d + r − kr), where r <= d + r − kr <= d. So G = kr + d + r − kr = r + d and every ρ_i >= r. ∎
 
-These are the two sets of Lemma 3.1 and Theorem 3.3 of the source. Its Theorem 3.2 is the case r = 1. In the source's notation its lower bound in Theorem 3.3 is ceil((d + 1)/r) = floor(d/r) + 1.
+These are the two sets of Lemma 3.1 and Theorem 3.3 of the source. Its Theorem 3.2 is the case r = 1. For r >= 2 its lower bound in Theorem 3.3 is ceil((d + 1)/r) = floor(d/r) + 1.
 
 ## 4. How many sets there are
 
@@ -102,7 +102,7 @@ So gp⁻(C) = d + 1 if r = 1, and gp⁻(C) = min(r, ceil((r + d)/(2r − 1))) if
 
 *Proof.* Since n >= 2 and any two vertices are in general position, a maximal set S has s >= 2 vertices. Adding a vertex splits one gap g_i into g_i = a + b with a, b >= 1, and ρ(a) + ρ(b) is ρ_i or ρ_i + d. So G stays the same or grows by d.
 
-*Case (A), G = r.* If some ρ_i >= 2, split g_i into 1 and g_i − 1. Then ρ(1) + ρ(g_i − 1) = 1 + (ρ_i − 1), G is still r and S is not maximal. If all ρ_i = 1, then s = r, so r >= 2. No gap can be split with G unchanged, because
+*Case (A), G = r.* Then s <= r, so r >= 2. If some ρ_i >= 2, split g_i into 1 and g_i − 1. Then ρ(1) + ρ(g_i − 1) = 1 + (ρ_i − 1), G is still r and S is not maximal. If all ρ_i = 1, then s = r. No gap can be split with G unchanged, because
 ρ(a) + ρ(b) >= 2 > ρ_i. If G grows to r + d, all values must be at least r >= 2, but one of the other s − 1 >= 1 gaps still has the value 1. So S is maximal. Hence the maximal sets of this case are those with all ρ_i = 1. They have r vertices, and they exist when r >= 2 (section 3).
 
 *Case (B), G = r + d.* G cannot grow to r + 2d, by Theorem 1. So S can be enlarged if and only if some g_i = a + b with ρ(a) + ρ(b) = ρ_i and ρ(a), ρ(b) >= r. This needs ρ_i >= 2r, and if ρ_i >= 2r then a = r works, with ρ(g_i − r) = ρ_i − r. So S is

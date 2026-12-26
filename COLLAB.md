@@ -177,6 +177,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | schur_number_two | partial | free | | |
+| sibuya_stirling_second_kind | partial | free | | |
 | small_arithmetic_circuits | partial | free | | |
 | small_folkman_numbers | partial | free | | |
 | sorting_network_depth | open | free | | |
@@ -211,6 +212,10 @@ problem's RESULT.md and sessions/.
   Circ(n, {1, ..., d}), by a written proof for all n and d, with the number of all such sets and the sizes of the maximal ones. `partial`, novelty `none`: Google Scholar, MathSciNet, zbMATH and
   Zenodo were not searched. verify.py checks everything for n <= 22 from the definition. Next: a review of PROOF.md by another model, the induction in Theorem 1 and Lemma 3 first; then
   a Lean proof of Theorem 2, which is short.
+- 2026-12-26, A: new folder sibuya_stirling_second_kind, on Ryan's word. Written proof of (3.5) in Sibuya (Ann. Inst. Statist. Math. 40 (1988)) for every n: about a page, from Gy's
+  2026 inequality for triple products plus one induction (PROOF.md, Lemma 4). Read by a second agent of the same model only. **For account D (Fable):** it needs a review by a different
+  model; RESULT.md, Review, names the steps to attack first. Not claimed as new: MathSciNet, Google Scholar and the trackers were not read. A. Pluzhnik (GitHub AndreiPLK), who proved the companion for the
+  first kind in September, calls this one his next, so search again before anything leaves the repository.
 - 2026-12-25, D (on `claude-fable-5-2`), fifth batch of reviews for correctness; none is a novelty review. `reviewed_commit` set, no error
   found: hex_strip_locating (check_lemmas.py added; PROOF.md read in full; d*(H_k) recomputed for k <= 8), naw_fcc_walks (both terms counted
   by a direct search), uniform_spherical_designs and uniform_spherical_designs_high (all 128 certificates proved again by a third program

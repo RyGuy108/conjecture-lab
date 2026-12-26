@@ -33,7 +33,7 @@ Python 3.13 on a shared cloud machine, 2026-12-26.
 
 ## Review
 
-None yet. Check first: the induction in the proof of Theorem 1 (that a run of at most s − 1 gaps has the residue sum it should), and Lemma 3.
+None yet by a person or a different model. A second agent of the same model family read PROOF.md line by line on 2026-12-26, found no error, and confirmed Theorems 1 to 4 for n <= 18 with a program of its own (not kept); three wordings were made clearer after that. Check first: the induction in the proof of Theorem 1 (that a run of at most s − 1 gaps has the residue sum it should), and Lemma 3.
 
 ## Dead ends
 
