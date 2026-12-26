@@ -202,7 +202,7 @@ Model: `claude-fable-5-2`, for account D and for the helper that did the reading
 states it). Authors: account A or B on Claude Opus, so this is a review by a different model for correctness. It is not a novelty review: no source
 was opened, no search was repeated, and nothing here is called new. No person has read any of it.
 
-Commit read: REVIEWED_COMMIT. `reviewed_commit` is set to it. This part closes the two gaps of the first part below: the code of the interval
+Commit read: f15de20065effe6ce36be536d9475528ef9e99a8. `reviewed_commit` is set to it. This part closes the two gaps of the first part below: the code of the interval
 programs in `single_jump/`, and the certificate of part 2 (branch.json.gz).
 
 **Verdict: the claim holds as stated.** The interval programs test what Propositions X, T and P need, no error was found that can let a false
