@@ -8,22 +8,34 @@ Three theorems, each with a computer-assisted proof written out in PROOF.md. A s
 iota is the isolation number, gamma the domination number and rho the packing number (STATEMENT.md).
 
 - **A.** iota(G) <= rho(G) for every chordal graph G without K4, so for every 2-tree and every maximal outerplanar graph (MOP). If the proof stands, this answers, for all
-  2-trees, the question asked for MOPs in arXiv:2606.18172v1, p. 18; whether it was answered elsewhere before is not known (STATEMENT.md, Literature check). Equality holds for MOPs with every value of rho. K4 cannot be replaced by K5: a
+  2-trees, the question asked for MOPs in arXiv:2606.18172v1, p. 18. Proved before, on 30 Nov 2026 (Earlier work, below). Equality holds for MOPs with every value of rho. K4 cannot be replaced by K5: a
   3-tree on 11 vertices has iota = 2, rho = 1.
 - **B.** gamma(G) <= 2 rho(G) - 1 for every MOP G other than the 6-vertex sun, with equality for every value of rho. So the sun is the only MOP with gamma = 2 rho, which the
-  same source calls a conjecture of Gómez and Gutiérrez (their arXiv version does not state it; their journal version was not read).
+  same source calls a conjecture of Gómez and Gutiérrez (neither their arXiv version nor Conjecture 3 of their journal version says that; RATIO.md). Proved before, too.
 - **C.** iota(G) <= 2 rho(G) - 1 for every connected outerplanar graph G other than C5, with equality for every value of rho.
+- **R** (added 2026-12-26, RATIO.md; not reviewed). The smallest MOPs other than the sun with gamma > (3/2) rho have 17 vertices, and there are exactly 15 of them, all with gamma = 5 and rho = 3 (computation, two programs). For every k >= 2 a
+  MOP on 7k - 4 vertices has gamma >= 2k - 1 and rho <= k (half a page, by hand).
+
+**R refutes a published conjecture.** Conjecture 3 of Gómez and Gutiérrez, Discrete Math. 348 (2025) 114393, p. 8: "For any maximal outerplanar graph G distinct from the sun graph, gamma(G) <= (3/2) rho(G)." It was tested there through 14 vertices, and it fails first at 17. The text was
+copied from the published PDF by Ryan's browser agent on 2026-12-26. arXiv:2606.18172, p. 15, describes the conjecture as the weaker Theorem B, which is true. No earlier statement that it is false was found, but one of the 15 graphs was public before (Earlier work, below). R is not reviewed yet.
+
+**Earlier work.** Two public sources of 30 Nov 2026, found on 2026-12-26, were first with most of this (STATEMENT.md): the repository github.com/FlareZ123/sniper, with written proofs of Theorem A for all chordal graphs without K4, of Theorem B, and
+of an infinite family like that of R, one 17-vertex counterexample to Conjecture 3 included, though it does not mention that conjecture; and a Zenodo preprint by Zixuan He (doi:10.5281/zenodo.24665873, removed on 18 Dec 2026, abstract only), with Theorem A for MOPs and
+Theorem B. So A, B and the family of R are not claimed as first here. Not found elsewhere: Theorem C; that Conjecture 3 is false; the least order 17 and the count 15.
 
 Smaller observations: gamma = 2 rho does occur among connected outerplanar graphs with rho >= 2 (an example on 10 vertices is recorded), so B does not extend to
 them. No connected outerplanar graph with at most 9 vertices has gamma = 2 rho >= 4 (two programs), so 10 is the least order; `census.py` finds 10 such graphs on 10 vertices. The graphs G'_k of arXiv:2402.05088v2, p. 10 (k four-cycles in a row, joined by
-single edges), are stated there to have gamma = 2 rho = 2k, but gamma(G'_2) = 3: x2, y1, y4 dominate, and two vertices do not. The journal version was not read, and the upper bound proved there is not affected. The inequality gamma <= iota + rho, which would sharpen B in view of A and which holds for all MOPs with at most 15 vertices (census.py), is false: a MOP on 345 vertices has gamma = 101, iota = 35, rho = 65. The families that show equality in B also show that no
+single edges), are stated there to have gamma = 2 rho = 2k, but gamma(G'_2) = 3: x2, y1, y4 dominate, and two vertices do not. The journal version was not checked for this, and the upper bound proved there is not affected. The inequality gamma <= iota + rho, which would sharpen B in view of A and which holds for all MOPs with at most 15 vertices (census.py), is false: a MOP on 345 vertices has gamma = 101, iota = 35, rho = 65. The families that show equality in B also show that no
 bound gamma <= c rho + d with c < 2 holds for MOPs. gamma is not bounded in terms of iota alone: a fan with one more vertex on each path edge has
 iota = 1 and arbitrarily large gamma.
 
-No claim of novelty is made. For `candidate` the following is missing: Google Scholar, House of Graphs and Zenodo's own search (not reachable from here), and the journal version of
-Gómez and Gutiérrez.
+No claim of novelty is made. Google Scholar, MathSciNet, zbMATH, Zenodo's own search and House of Graphs were searched in part by Ryan's browser agent on 2026-12-25 (STATEMENT.md). Still missing for `candidate`: the trackers of
+machine-found results.
 
 ## How it was checked
+
+**R:** `uv run python problems/isolation_packing_two_trees/verify_ratio.py` (2 s, in CI) and `ratio_census.cpp` (off CI, 14 s to 18 vertices; to 15 in the tests). RATIO.md, section 2, says what each does. Controls: `controls/verify_ratio/`.
+The rest of this section is on A, B and C.
 
 **In CI:** `uv run python problems/isolation_packing_two_trees/verify.py` (about 3 s of processor time, standard library, integers only). It checks
 
@@ -59,6 +71,9 @@ inherited), and the lower and upper bounds for the families beyond k = 4.
 - The 345-vertex MOP: gamma = 101, iota = 35, rho = 65 also by integer programming (HiGHS through scipy 1.18.1, floating point, solved to optimality).
 
 ## Review
+
+**Not covered by any review: R** (RATIO.md, verify_ratio.py, ratio_census.cpp, ratio.json and the literature record of 2026-12-26, all by account A on Claude Opus). `reviewed_commit` is therefore out of status.toml for now
+(METHOD.md, section 6). PROOF.md, verify.py, check_lemmas.py and result.json have not changed since the review below, which still stands for A, B and C: a reviewer has only R to read, and then names the new commit.
 
 ### Review by account D, 2026-12-25 (PROOF.md, every section)
 

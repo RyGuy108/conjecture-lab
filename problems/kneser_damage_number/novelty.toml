@@ -53,9 +53,9 @@ read = "no"
 [[record.search]]
 source = "surveys-tables"
 query = "D. Cox and A. Sanaei, The damage number of a graph (2019), opened as extracted text; a survey of damage numbers"
-found = "Theorem 4.2 gives 5 for the Petersen graph, Theorems 2.9 and 4.3 give n-2 <= dmg(KG(n,2)) <= 2(n-2); Kneser graphs are not named, and no survey was found"
+found = "Theorem 4.2 gives 5 for the Petersen graph, Theorems 2.9 and 4.3 give n-2 <= dmg(KG(n,2)) <= 2(n-2); Kneser graphs are not named, and no survey was found; A. Porter's thesis (Mount Allison University, 2022), seen by the browser agent (2026-12-26), has the Petersen graph only (p. 22, credited to Cox and Sanaei 2019)"
 read = "partly"
-gap = "A. Porter's thesis (Mount Allison University, 2022) was not read: its repository page could not be opened by the tools used"
+gap = "the thesis was not opened from this account"
 
 [[record.search]]
 source = "google-scholar"

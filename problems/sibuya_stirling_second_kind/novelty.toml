@@ -51,16 +51,17 @@ not_applicable = "no graph is involved"
 
 [[record.search]]
 source = "surveys-tables"
-query = "zbMATH: Sibuya Stirling, first page"
+query = "zbMATH: Sibuya Stirling, first page; the source's records in MathSciNet and zbMATH (browser agent, 2026-12-26)"
 found = "nothing on (3.5)"
 read = "partly"
-gap = "MathSciNet and the review of the source were not read"
+gap = "MathSciNet was seen by the browser agent only"
 
 [[record.search]]
 source = "google-scholar"
-query = "Sibuya Stirling numbers second kind ratio"
-found = "NOT SEARCHED"
-read = "no"
+query = "all 47 works citing the source (browser agent, 2026-12-26)"
+found = "none settles (3.5)"
+read = "partly"
+gap = "screened by the browser agent, most not opened"
 
 [[record.search]]
 source = "record-holder"

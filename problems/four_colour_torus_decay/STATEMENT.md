@@ -107,7 +107,10 @@ a second pass on the same day while this folder was written.
   machine-assisted": only the known papers. **The thesis was not found and not read. Goldberg et al. say that better
   bounds for q = 3, 4, 5 "will appear" in it, so the published ranges of strong spatial mixing may be larger
   than the ones quoted here.**
-- **Not searched or not readable:** zbMATH and Google Scholar (bot checks), MathSciNet, OEIS (request
+- By Ryan's browser agent in his own browser, 2026-12-26 (its report, not checked again here): Google Scholar, all 60 works citing Sokal's list and keyword searches; MathSciNet
+  (MR1835744) and zbMATH (Zbl 0999.82021), citation lists not read through; Zenodo; GitHub. No decay theorem on tori or in infinite volume for q = 4 or
+  5 at every temperature. Of Jalsenius's thesis only the ProQuest preview was seen, so its ranges are still not known.
+- **Not searched or not readable from here:** zbMATH and Google Scholar (bot checks), MathSciNet, OEIS (request
   blocked). At the second pass Zenodo and DataCite were blocked too. The page of
   physics-commons issue 1258 ("PC-932, Clarify the zero-temperature four-colour exception to strong
   spatial mixing"; search shows it closed, last updated 2026-12-24) could not be opened in the second pass; the scouting pass read it
