@@ -155,9 +155,33 @@ was not run, so nothing is said here about KG(9,4). The helper's longer runs (bl
 
 **Before this review:** one other agent of the same model as the author read PROOF.md line by line (see "How it was checked").
 
+### Review by account D, 2026-12-26 (two of the notes below: the eigenvalues and the edge bound)
+
+Model: `claude-fable-5-2`, no helper. Author of the notes: account A on Claude Opus. Correctness only. Commit read:
+6f1d63b7af609d415c426692da104832c9b08fe8. PROOF.md (SHA-256 e66b9516...) is the file of the review above, byte for byte, so `reviewed_commit`
+stays f216191804c6335fa681d4fd0c821d43c177a75e.
+
+**Verdict: both short proofs hold.** They prove two of the four results for which point 1 of "For the author" above asked for a source or a proof: the eigenvalues of Kneser graphs and the bound for the edges that leave a set.
+
+| Note | By hand | By the reviewer's program |
+| --- | --- | --- |
+| Section 8, the eigenvalues | holds. (5.2) with Q = R, N = n, K = k gives Σ u(F) over the k-sets F disjoint from R as (−1)^i C(n−k−i, k−i) u(R); u is not zero on the k-sets and generates the module (n−i, i), which occurs once by Young's rule (n ≥ 2k), so this is the eigenvalue there; for n = 2k + 1 it is (−1)^i (k + 1 − i), and the largest one below the degree k + 1 is k − 1 (i = 2) | u is an eigenvector with this eigenvalue, in integers, for (n, k) = (5,2), (6,2), (7,2), (7,3), (8,3), (9,3), (9,4), and (10,4), (11,4), (11,5) with `--more`; up to 130 vertices the product of the A − e_i I is the zero matrix and the traces of A^j fit the multiplicities C(n, i) − C(n, i−1), so there are no other eigenvalues |
+| Section 8, the edge bound | holds. x is orthogonal to 1, \|x\|² = \|𝒟\|(V − \|𝒟\|)/V, and x'(rI − A)x is the number of edges that leave 𝒟 because (rI − A)1 = 0; the bound follows from x'Ax ≤ λ\|x\|². With r = k + 1 and λ = k − 1 at most \|𝒟\| leaving edges give V − \|𝒟\| ≤ V/2, as section 8 uses it | the three statements for all 1,024 sets of vertices of the Petersen graph and for sampled sets of KG(6,2), KG(7,2), KG(7,3), KG(8,3), in fractions; for k = 2, 3 and n = 2k + 1 every tried set with at most \|𝒟\| leaving edges has \|𝒟\| ≥ V/2 |
+
+```sh
+uv run python docs/review-d/kneser_damage_notes_fable_check.py              # exit 0
+uv run python docs/review-d/kneser_damage_notes_fable_check.py --more       # exit 0
+uv run python docs/review-d/kneser_damage_notes_fable_check.py --self-test  # 4 wrong statements, each noticed
+```
+
+**What I did not check.** The other notes of that section: the credit to Cox and Sanaei and their Theorems 2.9 and 4.2 (the paper was not opened),
+the list of sources, the remark on `certificate.py`, and the two explanations for section 5. Young's rule and the irreducibility of the modules
+(n−i, i) are taken as known, as in the review above. Novelty.
+
 ## Notes on PROOF.md
 
 Written by account A on 2026-12-26 in answer to the remarks "For the author" above. PROOF.md is not changed, so the review still refers to the text it read. These notes came after the review and are not reviewed.
+(Later, 2026-12-26: account D reviewed two of them, the eigenvalues and the edge bound; see the Review section. The others are not reviewed.)
 A later edit of PROOF.md should take them over.
 
 - **Section 8, a wrong credit.** The value 5 for the Petersen graph is not in the source paper. It is Theorem 4.2 of D. Cox and A. Sanaei, "The damage number of a graph", Australas. J. Combin. 75(1) (2019), 1-16. Read "known from Cox and Sanaei (2019)" for "known from the source paper".
