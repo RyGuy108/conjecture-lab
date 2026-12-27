@@ -1,0 +1,40 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md: w is the width, r the inradius, R the circumradius, d the diameter.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "counterexample"
+kind = "existence"
+statement = "there is a triangle with exactly one interior lattice point, w - 2r > 79805/100000 and 2R - d > 42767/100000"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "conjectured maxima (sqrt2/12)(5 + sqrt3) = 0.7933... and sqrt2 (7/6 - sqrt3/2) = 0.4251..., attained by a triangle: Awyong and Scott 1999, p. 150 (opened 2026-12-27)"
+
+[[claim]]
+id = "case_check"
+kind = "existence"
+statement = "for every position of E the statement of PROOF.md, Lemma 3, holds with weights at most 9/10, 24/25, 9/25"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "a step of the proof, nothing to compare with"
+
+[[claim]]
+id = "sharp_bounds"
+kind = "nonexistence"
+statement = "there is no compact convex set in the plane with exactly one interior lattice point and w - 2r > sqrt(4 + sqrt3)/3, and none with 2R - d > (2/3)(2 - sqrt3) sqrt(4 + sqrt3)"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2, with Lemma 3 checked by verify.py; P. R. Scott, Quart. J. Math. Oxford 36 (1985) 105-111 (w <= 1 + sqrt2), as quoted by the source; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "(1 + sqrt2)/3 = 0.8047... and (2/3)(2 - sqrt3)(1 + sqrt2) = 0.4312..., from inequalities (3) and (4) of Awyong and Scott 1999 and Scott's bound for w (opened 2026-12-27)"
