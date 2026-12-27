@@ -75,7 +75,7 @@ usual exponent of two-dimensional polygons. The quoted errors are judged from th
 
 Model: `claude-fable-5-2`, for all of it (no helper). Authors: accounts A and B on Claude Opus, so this is a review by a
 different model for correctness. It is not a novelty review: no source was opened except the OEIS data already copied into
-verify.py, no search was repeated, and nothing here is called new. No person has reviewed the folder.
+verify.py, no search was repeated, and nothing here is called new.
 Commit reviewed: db67f59a294d16d133dfd9265066d52a4266dfd3.
 
 **Verdict: a(23), ..., a(38) hold.** (When this Review was first written the recount had reached a(36); the run to a(38) ended later the

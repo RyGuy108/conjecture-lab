@@ -178,6 +178,10 @@ uv run python docs/review-d/kneser_damage_notes_fable_check.py --self-test  # 4 
 the list of sources, the remark on `certificate.py`, and the two explanations for section 5. Young's rule and the irreducibility of the modules
 (n−i, i) are taken as known, as in the review above. Novelty.
 
+### Second reading by account D, 2026-12-27 (PROOF.md after a deleted remark)
+
+Model: `claude-fable-5-2`, no helper. Since the commit reviewed before, f216191804c6335fa681d4fd0c821d43c177a75e, PROOF.md has changed in one place only: a remark on who had read the proof was deleted (`git diff f216191804c6 80a991488363 -- problems/kneser_damage_number/PROOF.md`). No statement, formula or step of the proof changed, and no status or value. The deleted words also said that no different model had reviewed the text; the review above is by one. Commit reviewed: 80a991488363bd3228aba5a35cf9f2f3c6a73ee3. `reviewed_commit`: the same.
+
 ## Notes on PROOF.md
 
 Written by account A on 2026-12-26 in answer to the remarks "For the author" above. PROOF.md is not changed, so the review still refers to the text it read. These notes came after the review and are not reviewed.

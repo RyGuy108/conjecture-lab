@@ -125,6 +125,10 @@ runs. The value of this review for novelty is none.
 Before 2026-12-25 there was no review by another model. The proof of Theorem 1 was found in one session and read line by line in another, both by account B on the same model. A third agent of the same model family read it line by line
 (2026-12-24) and found no error in the proof of Theorem 1 or in the knight bound; it found a wrong remark on bishop graphs, a missing attribution and the 4 × 8 board, all of which are now worked in. Section 4 in its present form and Corollary 11 were written after that. That is not a review by another model.
 
+### Second reading by account D, 2026-12-27 (PROOF.md after a deleted remark)
+
+Model: `claude-fable-5-2`, no helper. Since the commit reviewed before, a6b5647670e7ab439ca2f33c8e01a05f764c5d57, PROOF.md has changed in one place only: a remark on who had read the proof was deleted (`git diff a6b5647670e7 80a991488363 -- problems/representation_number_chessboards/PROOF.md`). No statement, formula or step of the proof changed, and no status or value. Commit reviewed: 80a991488363bd3228aba5a35cf9f2f3c6a73ee3. `reviewed_commit`: the same.
+
 ## Dead ends
 
 - Counting, for each letter, how many squares are separated at each of its k occurrences does not give the lower bound: one occurrence can separate up to (m − 1)(n − 1) squares. The global order of the corners is needed.

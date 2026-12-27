@@ -2,7 +2,7 @@
 
 **Status.** Written on 2026-12-24 and read against the definitions, line by line, by a second session on the
 same model (`claude-opus-5-6`). Reviewed by account D on another model (`claude-fable-5-2`, 2026-12-24; Review in RESULT.md), no error
-found. No person has reviewed it. Section 5 says what a program tests from the definitions. What each part rests on:
+found. Section 5 says what a program tests from the definitions. What each part rests on:
 
 | Part | Rests on |
 | --- | --- |

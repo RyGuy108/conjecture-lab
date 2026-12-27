@@ -26,8 +26,7 @@ The statement sharpens Sibuya's own (3.2) by the factor m^2/(m^2-1).
 ### Review by account D, 2026-12-26 (correctness, not novelty)
 
 Model: `claude-fable-5-2`, for all of it (no helper). Author: account A on Claude Opus, so this is a review by a different model for correctness.
-It is not a novelty review: no search was repeated, of the sources only Sibuya's paper was opened, and nothing here is called new. No person has
-read the proof. The date is the one in UTC, as in the rest of this folder.
+It is not a novelty review: no search was repeated, of the sources only Sibuya's paper was opened, and nothing here is called new. The date is the one in UTC, as in the rest of this folder.
 
 Commit reviewed: 6a988dc56d46417996bd0d4ea9150cbd60da9eb2.
 

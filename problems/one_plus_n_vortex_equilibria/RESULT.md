@@ -107,13 +107,17 @@ rejected. `check_lemmas.py`: 151 statements, 7,554 cases, 0 failures, and all 11
 - The stability sentence of Corollary 2 is only as strong as Theorem 2 of the source, which was not checked here.
 
 **Not checked.** Everything about what was known before (STATEMENT.md, novelty.toml); the three textbooks; the proof of Theorem 2
-of the source; verify.py line by line (it was run, and its method read in section 10); search.py. No person has read the proof.
+of the source; verify.py line by line (it was run, and its method read in section 10); search.py.
 
 ### Earlier reading by the author's side
 
 A second agent of the same model read PROOF.md and verify.py on 2026-12-24 with its own check code (complex
 zeros of the full determinant for N = 3 to 100 in ball arithmetic; the full problem for N = 3 to 6 at small eps): no wrong step; its wording repairs are in.
 What a reviewer should look at first: Lemma 5 (the chain, all four parity and sector cases), section 8 (the odd part, which uses (5.1)), and the reduction in section 9. The three textbook theorems cited were quoted from memory.
+
+### Second reading by account D, 2026-12-27 (PROOF.md after a deleted remark)
+
+Model: `claude-fable-5-2`, no helper. Since the commit reviewed before, 2c061a831702dbbdcf0d5770eaf731733f9d0fcb, PROOF.md has changed in one place only: a remark on who had read the proof was deleted (`git diff 2c061a831702 80a991488363 -- problems/one_plus_n_vortex_equilibria/PROOF.md`). No statement, formula or step of the proof changed, and no status or value. Commit reviewed: 80a991488363bd3228aba5a35cf9f2f3c6a73ee3. `reviewed_commit`: the same.
 
 ## Dead ends
 

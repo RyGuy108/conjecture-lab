@@ -1,7 +1,7 @@
 # What this problem establishes; format in README.md. The three theorems rest on PROOF.md, which account D reviewed on
-# another model on 2026-12-25 and no person has read (RESULT.md, Review); verify.py checks the finite conditions in it (the certificate_* claims) and the examples.
+# another model on 2026-12-25 (RESULT.md, Review); verify.py checks the finite conditions in it (the certificate_* claims) and the examples.
 # Not claimed: that the lists are shortest, that 345 is the least order for large_mop, or anything about novelty.
-# The three claims named ratio_* are of 2026-12-26 and rest on RATIO.md. Its sections 1 and 2 were reviewed for correctness by account D on another model on 2026-12-26 (RESULT.md, Review); the search for earlier work was not reviewed, and no person has read it.
+# The three claims named ratio_* are of 2026-12-26 and rest on RATIO.md. Its sections 1 and 2 were reviewed for correctness by account D on another model on 2026-12-26 (RESULT.md, Review); the search for earlier work was not reviewed.
 
 [[claim]]
 id = "theorem_a"
@@ -10,7 +10,7 @@ statement = "there is no chordal graph without K4 whose isolation number exceeds
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Lemmas 0-6 and section 4 (written; reviewed by account D on another model on 2026-12-25, not by a person), with condition (A), which verify.py checks in CI (claim certificate_a)"
+rests_on = "PROOF.md, Lemmas 0-6 and section 4 (written; reviewed by account D on another model on 2026-12-25), with condition (A), which verify.py checks in CI (claim certificate_a)"
 novelty = "none"
 previous_best = ""
 previous_best_source = "asked for maximal outerplanar graphs in Boyer, Goddard, Henning, arXiv:2606.18172v1, p. 18 (opened 2026-12-24); iota <= gamma <= 2 rho follows from Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24). For maximal outerplanar graphs iota <= rho is announced in the abstract of Z. He, doi:10.5281/zenodo.24665873 (30 Nov 2026, removed from Zenodo 18 Dec 2026, proof not read; abstract read in DataCite 2026-12-26). Proved before, on 30 Nov 2026, in github.com/FlareZ123/sniper, problems/maximal-outerplanar-isolation-packing, for all chordal graphs without K4 (opened 2026-12-26)"
@@ -22,7 +22,7 @@ statement = "there is no maximal outerplanar graph other than the 6-vertex sun w
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Lemmas 0-5 and sections 5 and 7 (written; reviewed by account D on another model on 2026-12-25, not by a person), with condition (B), which verify.py checks in CI (claim certificate_b)"
+rests_on = "PROOF.md, Lemmas 0-5 and sections 5 and 7 (written; reviewed by account D on another model on 2026-12-25), with condition (B), which verify.py checks in CI (claim certificate_b)"
 novelty = "none"
 previous_best = ""
 previous_best_source = "gamma <= 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9; that the sun is the only MOP with equality is called a conjecture of Gomez and Gutierrez in arXiv:2606.18172v1, p. 15 (both opened 2026-12-24; their arXiv v2 does not state it). The whole inequality with the sun as the only exception is announced in the abstract of Z. He, doi:10.5281/zenodo.24665873 (30 Nov 2026, removed from Zenodo 18 Dec 2026, proof not read; abstract read in DataCite 2026-12-26). Proved before, on 30 Nov 2026, in github.com/FlareZ123/sniper, problems/maximal-outerplanar-domination-equality (opened 2026-12-26)"
@@ -34,7 +34,7 @@ statement = "there is no connected outerplanar graph other than C5 with iota > 2
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Lemmas 0-5 and sections 6 and 7 (written; reviewed by account D on another model on 2026-12-25, not by a person), with condition (C), which verify.py checks in CI (claim certificate_c)"
+rests_on = "PROOF.md, Lemmas 0-5 and sections 6 and 7 (written; reviewed by account D on another model on 2026-12-25), with condition (C), which verify.py checks in CI (claim certificate_c)"
 novelty = "none"
 previous_best = ""
 previous_best_source = "iota <= gamma <= 2 rho: Bonamy et al., arXiv:2503.05562v1, Theorem 1.9 (opened 2026-12-24)"
@@ -49,7 +49,7 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { statement = "/statements/certificate_a" }
-rests_on = "the gluing formulas of PROOF.md, Lemmas 1-3 (written; reviewed by account D on another model on 2026-12-25, not by a person); verify.py compares them with the definitions on small graphs"
+rests_on = "the gluing formulas of PROOF.md, Lemmas 1-3 (written; reviewed by account D on another model on 2026-12-25); verify.py compares them with the definitions on small graphs"
 novelty = "none"
 previous_best = ""
 previous_best_source = "no such list was found in the sources of STATEMENT.md"
@@ -64,7 +64,7 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { statement = "/statements/certificate_b" }
-rests_on = "the gluing formulas of PROOF.md, Lemmas 1 and 2 (written; reviewed by account D on another model on 2026-12-25, not by a person); verify.py compares them with the definitions on small graphs"
+rests_on = "the gluing formulas of PROOF.md, Lemmas 1 and 2 (written; reviewed by account D on another model on 2026-12-25); verify.py compares them with the definitions on small graphs"
 novelty = "none"
 previous_best = ""
 previous_best_source = "no such list was found in the sources of STATEMENT.md"
@@ -79,7 +79,7 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { statement = "/statements/certificate_c" }
-rests_on = "the gluing formulas of PROOF.md, Lemmas 1 and 2 (written; reviewed by account D on another model on 2026-12-25, not by a person); verify.py compares them with the definitions on small graphs"
+rests_on = "the gluing formulas of PROOF.md, Lemmas 1 and 2 (written; reviewed by account D on another model on 2026-12-25); verify.py compares them with the definitions on small graphs"
 novelty = "none"
 previous_best = ""
 previous_best_source = "no such list was found in the sources of STATEMENT.md"
@@ -122,7 +122,7 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { statement = "/statements/large_mop" }
-rests_on = "the gluing formulas of PROOF.md, Lemmas 0-2 (written; reviewed by account D on another model on 2026-12-25, not by a person)"
+rests_on = "the gluing formulas of PROOF.md, Lemmas 0-2 (written; reviewed by account D on another model on 2026-12-25)"
 novelty = "none"
 previous_best = ""
 previous_best_source = "none searched for"
@@ -137,7 +137,7 @@ check = "ci"
 verify = "verify_ratio.py"
 record = "ratio.json"
 bind = { value = "/least_order" }
-rests_on = "the recursion in verify_ratio.py (gluing two triangulated polygons along a triangle), compared there with the definitions for all 196 cases with at most 8 corners; ratio_census.cpp, which works from the definitions, gives the same counts to order 18 (off CI). Reviewed for correctness by account D on another model, 2026-12-26 (RESULT.md, Review), whose own census of all triangulations gives the same counts to order 18; not read by a person"
+rests_on = "the recursion in verify_ratio.py (gluing two triangulated polygons along a triangle), compared there with the definitions for all 196 cases with at most 8 corners; ratio_census.cpp, which works from the definitions, gives the same counts to order 18 (off CI). Reviewed for correctness by account D on another model, 2026-12-26 (RESULT.md, Review), whose own census of all triangulations gives the same counts to order 18"
 novelty = "none"
 previous_best = ""
 previous_best_source = "Gomez and Gutierrez, Discrete Math. 348 (2025) 114393, p. 8, Conjecture 3: gamma <= (3/2) rho for all of them but the sun, tested there through 14 vertices (copied from the PDF by Ryan's browser agent, 2026-12-26)"
@@ -164,7 +164,7 @@ statement = "for every k >= 2 there is a maximal outerplanar graph on 7k - 4 ver
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "RATIO.md, section 1 (written; reviewed for correctness by account D on another model, 2026-12-26, RESULT.md, Review; not read by a person); verify_ratio.py checks its steps and the values for k = 2, 3, 4"
+rests_on = "RATIO.md, section 1 (written; reviewed for correctness by account D on another model, 2026-12-26, RESULT.md, Review); verify_ratio.py checks its steps and the values for k = 2, 3, 4"
 novelty = "none"
 previous_best = ""
 previous_best_source = "github.com/FlareZ123/sniper, problems/maximal-outerplanar-domination-equality, 30 Nov 2026: maximal outerplanar graphs with the same orders and values (opened 2026-12-26; RATIO.md, section 3)"

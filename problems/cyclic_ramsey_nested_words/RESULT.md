@@ -124,10 +124,14 @@ case analysis inside the proof of Lemma 2; the reduction "one run settles all r 
 Turan's theorems and the limit in Corollary 8. **Not opened**: Theorem 4.1 of arXiv:2611.08375. PROOF.md now has a Section 5 that
 lists this, and its status line, the `claim` in status.toml and `theorem_1` in claims.toml no longer say "not reviewed" (the
 freeze on claim texts ended on 2026-12-25). Those are the only changes to PROOF.md since the commit read; `reviewed_commit` is
-edd335754c2d28ab43660798a51cbb8765411c69, the commit that holds them. No person has read the proof.
+edd335754c2d28ab43660798a51cbb8765411c69, the commit that holds them.
 
 **Not checked.** arXiv:2611.08375 and every other source; the annealing search and how the words were found; the pattern of
 Section 4 for r other than those of the recorded words; any search for smaller k.
+
+### Second reading by account D, 2026-12-27 (PROOF.md after a deleted remark)
+
+Model: `claude-fable-5-2`, no helper. Since the commit reviewed before, edd335754c2d28ab43660798a51cbb8765411c69, PROOF.md has changed in one place only: a remark on who had read the proof was deleted (`git diff edd335754c2d 80a991488363 -- problems/cyclic_ramsey_nested_words/PROOF.md`). No statement, formula or step of the proof changed, and no status or value. Commit reviewed: 80a991488363bd3228aba5a35cf9f2f3c6a73ee3. `reviewed_commit`: the same.
 
 ## Dead ends
 

@@ -122,7 +122,7 @@ PROOF.md and in `theorem_a` and `theorem_b` of claims.toml; `theorem_b` now name
 2.2 and 2.4). Nothing else in PROOF.md was changed: the three wording points above are left to the author, and none is an error (in
 5.7 and 6.2 the printed reason is also a true one, since a path v1 p q v2 needs p and q to be b and v0 in some order, and these are
 not adjacent). `reviewed_commit` in status.toml is edd335754c2d28ab43660798a51cbb8765411c69, the commit that holds this status line; its PROOF.md differs from the one
-read (commit 15bf872) by that one line. No person has read the proof. The lists behind "511 graphs" for check_lemmas.py and the
+read (commit 15bf872) by that one line. The lists behind "511 graphs" for check_lemmas.py and the
 second reader's SAT search named in PROOF.md section 8 are still not in the repository.
 
 **Not checked.** Novelty and the cited sources (no network). The proof for n >= 16 beyond reading; there is no formal proof. `make check`
@@ -182,6 +182,10 @@ by a script). Nothing was computed for 15 vertices in this review.
 
 PROOF.md was read line by line by one other agent of the same model family, no error found; not read by another model (2026-12-24). That reader also repeated the enumeration for
 n = 5..13, and for n = 14, 15 with minimum degree at least 2, with a filter written separately (the same geng) and found the same graphs.
+
+### Second reading by account D, 2026-12-27 (PROOF.md after a deleted remark)
+
+Model: `claude-fable-5-2`, no helper. Since the commit reviewed before, edd335754c2d28ab43660798a51cbb8765411c69, PROOF.md has changed in one place only: a remark on who had read the proof was deleted (`git diff edd335754c2d 80a991488363 -- problems/house_saturation/PROOF.md`). No statement, formula or step of the proof changed, and no status or value. Commit reviewed: 80a991488363bd3228aba5a35cf9f2f3c6a73ee3. `reviewed_commit`: the same.
 
 ## Dead ends
 

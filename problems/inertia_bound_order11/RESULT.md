@@ -146,7 +146,7 @@ that holds these changes, 7748e59fa90fc4d92293e803a933f1ed576ffe24. The words "u
 
 **Not checked.** critical_cover.c on all connected graphs of order 11 and run_order11.sh (no nauty on the review machine);
 search.py; novelty.toml and the literature record; `make check` for the whole repository. Theorem 4.1 in general and Corollary
-4.3 for n >= 17 rest on the written proof. No person has read the proof.
+4.3 for n >= 17 rest on the written proof.
 
 ### Earlier reading by the author's side
 
@@ -156,6 +156,10 @@ to 11 again (above); checked all 738 real matrices and the 29 "one edge more" by
 critical exceptions (22 graphs with one edge more and 276 with two edges more and equal alpha; only C without a matrix); checked the Hermitian matrices by
 complex elimination; and tested Lemma 3.1 on 19,574 cycles in the attaining matrices. It asked for the changes of the same day: the fixed number 573 in
 verify.py (before, a record without some graphs of order 11 was accepted), the case t = 0 in Lemma 3.1, and the sources on counts.
+
+### Second reading by account D, 2026-12-27 (PROOF.md after a deleted remark)
+
+Model: `claude-fable-5-2`, no helper. Since the commit reviewed before, 7748e59fa90fc4d92293e803a933f1ed576ffe24, PROOF.md has changed in one place only: a remark on who had read the proof was deleted (`git diff 7748e59fa90f 80a991488363 -- problems/inertia_bound_order11/PROOF.md`). No statement, formula or step of the proof changed, and no status or value. Commit reviewed: 80a991488363bd3228aba5a35cf9f2f3c6a73ee3. `reviewed_commit`: the same.
 
 ## Dead ends
 

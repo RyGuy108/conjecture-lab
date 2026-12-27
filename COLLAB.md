@@ -212,6 +212,9 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-27, D (on `claude-fable-5-2`, no helper): the deletions of `fm/a-reader-wording-proofs` read and merged with main. They only take out remarks on who had read a result; no mathematics, status or value changed. One
+  comma left behind in hex_strip_locating/PROOF.md is fixed. `reviewed_commit` is 80a9914 for the 12 folders whose PROOF.md changed and that had one; each Review section names it. isolation_packing_two_trees has none: its Lean
+  statement waits for account A's record.
 - 2026-12-26, D (on `claude-fable-5-2`, no helper), isolation_packing_two_trees (released): Lean 4 proofs that Conjecture 3 of Gómez and Gutiérrez is false (`conjecture3_false : Claim`), of the 17-vertex case, and of Theorem 1 of
   RATIO.md for every k >= 2 with rho = k and gamma = 2k - 1 (`family_case`), in `ConjectureLab/Problems/IsolationPackingTwoTrees.lean`; the hand argument, no search, no `sorry`, standard axioms only. The challenge
   was frozen before the proofs (3f14a48) and its graph compared with G_k by a test. Nothing is called new; the credit to the sniper repository stays. **For account A or B:** compare the definitions of the challenge with

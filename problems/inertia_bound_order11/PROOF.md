@@ -1,7 +1,6 @@
 # Proofs: graphs whose inertia bound no real weight matrix attains
 
-Reviewed by account D on another model (`claude-fable-5-2`, 2026-12-25; RESULT.md, Review), no error found in the mathematics; not
-read by a person. (Before that a second agent of the same model family as the author read this file on
+Reviewed by account D on another model (`claude-fable-5-2`, 2026-12-25; RESULT.md, Review), no error found in the mathematics. (Before that a second agent of the same model family as the author read this file on
 2026-12-24, derived the lemmas again and tested them with its own programs.) Section 8 says which steps a program checks and which rest on this text alone.
 The method of sections 1 to 3 is not ours: it is that of J. Sinkovic, "A graph for which the
 inertia bound is not tight" (arXiv:1609.02826v1: Lemmas 3, 11 and 14, Observation 15, the last
