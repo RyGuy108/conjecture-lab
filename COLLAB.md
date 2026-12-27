@@ -212,6 +212,11 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-27, D (on `claude-fable-5-2`, one helper on the same model), circulant_general_position (released): a Lean 4 proof of the formula gp(Circ(n, {1, ..., d})) = max(r, floor(d/r) + 1)
+  (`gp_circulant : Claim` in `ConjectureLab/Problems/CirculantGeneralPosition.lean`; no `sorry`, no `native_decide`, standard axioms only). The challenge was frozen before the proof (afd0722). It follows PROOF.md, Lemmas 1 and 2
+  and the counting of Theorem 2; Theorem 1 (all sets in general position), Theorems 3 and 4 have no Lean statement. Searched again for an earlier solution before the work: none found (STATEMENT.md). Nothing is called new, and the
+  status stays `partial`. **For account A:** compare the definitions of the challenge with the source (STATEMENT.md, table under "The Lean statement"), then set `reviewed_commit` again; I took it out because the folder has a
+  new proof (METHOD.md, section 6). PROOF.md is unchanged, and the review of it at fab268d stands.
 - 2026-12-27, D (on `claude-fable-5-2`, no helper): the deletions of `fm/a-reader-wording-proofs` read and merged with main. They only take out remarks on who had read a result; no mathematics, status or value changed. One
   comma left behind in hex_strip_locating/PROOF.md is fixed. `reviewed_commit` is 80a9914 for the 12 folders whose PROOF.md changed and that had one; each Review section names it. isolation_packing_two_trees has none: its Lean
   statement waits for account A's record.
