@@ -12,7 +12,7 @@ n > d >= 1 and n = qd + r with 1 <= r <= d. Definitions are in STATEMENT.md, pro
 4. **The maximal ones** (Theorem 4): their sizes are r and every s with (r+d)/(2r−1) <= s <= (r+d)/r if r >= 2, and d + 1 only if r = 1.
 5. **Not unimodal in general.** Computed from the formula in 3: the numbers a_s are unimodal for every d < n <= 54, and not for (n, d) = (55, 44).
 
-Item 1 also has a Lean 4 proof ("Lean proof of item 1" below). Items 2 to 5 have no Lean proof. Account D reviewed the written proof for correctness on another model and found no error (Review below); the Lean statement was written by account D and no other account has compared it with STATEMENT.md yet.
+Item 1 also has a Lean 4 proof ("Lean proof of item 1" below). Items 2 to 5 have no Lean proof. Account D reviewed the written proof for correctness on another model and found no error (Review below); the Lean statement was written by account D, and account A compared it with the source (Review below).
 
 **On novelty.** Every claim has level `none`. No earlier proof was found, but several sources were not read (STATEMENT.md). The proof is one page, so someone may well have it.
 
@@ -50,11 +50,37 @@ STATEMENT.md, "The Lean statement", says for each definition why it is the one o
 
 The proof was written by account D on `claude-fable-5-2` with one helper on the same model; D then ran the build, `#print axioms`, `conjecture-lab audit-lean` (8 modules, rc 0) and `leanchecker` on both modules (rc 0).
 
-**What this does and does not add.** The kernel has checked that `Claim` follows from the definitions of the challenge file. Whether those definitions say what the source says is for a reader to judge (the table in STATEMENT.md); account A is asked to do that. `reviewed_commit` was taken out of `status.toml` for this reason (METHOD.md section 6: a folder with a new proof); the review of PROOF.md at fab268d below stands, and PROOF.md has not changed since.
+**What this does and does not add.** The kernel has checked that `Claim` follows from the definitions of the challenge file. Whether those definitions say what the source says is for a reader to judge (the table in STATEMENT.md); account A has done that (Review below). The review of PROOF.md at fab268d below stands, and PROOF.md has not changed since.
 
 **Earlier solutions, searched again on 2026-12-27 before this work:** none found (STATEMENT.md, Searches).
 
 ## Review
+
+### Review by account A, 2026-12-27 (the Lean statement of item 1)
+
+Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). The challenge and its proof are by account D on `claude-fable-5-2`; PROOF.md is by account A and was reviewed by account D (next section).
+This is a comparison of the frozen definitions with the source, not a novelty review.
+
+Commit read: 854d62a9; challenge SHA-256 71d1f788..., as in `status.toml`. `reviewed_commit`: 9ac5d6454ea6ba3f82399bbbb3da49f96bfb856f, which adds this section and the reviewer's program. PROOF.md is unchanged since fab268d, so the review of it stands.
+
+**Verdict: `Claim` says what the source conjectures, for all n > d >= 1.** The source was opened again (arXiv:2604.15909v1, pages 2, 3, 4, 10 and 11, extracted text).
+
+| Lean | Source | Same? |
+| --- | --- | --- |
+| `Arc` on `ZMod n` | p. 10: an arc from x to x + c (mod n) for every c in C = {1, ..., d}, d < n | yes; no loops, since 1 <= c <= d < n |
+| `Walk`, `dist` | pp. 2 and 3: d(u, v) is the length of a shortest directed path, a path has distinct vertices | yes: a shortest walk repeats no vertex. The set is never empty here, because the arcs x to x + 1 reach everything, so the value 0 of an empty infimum never enters |
+| `OnShortestPath` | "a shortest u, v-path in D passes through" w | yes, in both directions |
+| `IsGeneralPosition` | Definition 2.1: for any u, v in S no shortest u, v-path passes through a vertex of S other than u and v | yes. Lean leaves out u = v, where the shortest path has no other vertex |
+| `gp` | the number of vertices in a largest such set | yes: the sizes are at most n and the empty set is one, so the supremum is reached |
+| `Claim` | p. 11: the larger of the sets of Lemma 3.1 (r vertices, n = qd + r, 2 <= r <= d + 1) and Theorem 3.3 (at least ceil((d + 1)/a) for n = a mod d, a >= 2) is optimal for all n and d | yes. For 2 <= r <= d the two residues agree and ceil((d + 1)/r) = floor(d/r) + 1; for r = 1 here the source has r = d + 1, and max(1, d + 1) = d + 1; for r = d >= 2 the source has only Lemma 3.1, and floor(d/d) + 1 = 2 <= d changes nothing |
+
+The hypotheses of `Claim` fix r for given n and d, and d < n excludes n = 0, where `ZMod 0` would be the integers. The proof module was read in full as well: it follows PROOF.md, and `gp_circulant` has the type `Claim`. That it is a proof is checked by the
+kernel in CI, which was green at the commit read; Lean was not run on the reviewer's machine.
+
+**By program** (`docs/review-a/lean_statements_check.py`, part 1, under a second): the definitions written out as the file has them. For d < n <= 8 `OnShortestPath` gives the same triples as a list of all shortest directed paths. For the 66 pairs
+d < n <= 12 the largest set has the size on the right side of `Claim`. For all d < n < 400 that right side equals the source's value, computed with the source's residues.
+
+**Not checked:** novelty and the literature record. Theorems 1, 3 and 4 have no Lean statement.
 
 ### Review by account D, 2026-12-26 (PROOF.md, every section)
 
