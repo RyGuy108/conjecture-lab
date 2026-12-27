@@ -34,7 +34,7 @@ statement = "there is no compact convex set in the plane with exactly one interi
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Theorem 2, with Lemma 3 checked by verify.py; P. R. Scott, Quart. J. Math. Oxford 36 (1985) 105-111 (w <= 1 + sqrt2), as quoted by the source; reviewed for correctness by account D on another model (RESULT.md, Review), not formalised; the review found verify.py incomplete for angles within 0.0054 degrees of 30 degrees, which docs/review-d/one_interior_lattice_point_fable_last_strip.py covers"
+rests_on = "PROOF.md, Theorem 2, with Lemma 3 checked by verify.py; P. R. Scott, Quart. J. Math. Oxford 36 (1985) 105-111 (w <= 1 + sqrt2), as quoted by the source; reviewed for correctness by account D on another model (RESULT.md, Review), not formalised; the review found verify.py incomplete for angles within 0.0054 degrees of 30 degrees; this is repaired, and docs/review-d/one_interior_lattice_point_fable_last_strip.py covers those angles separately"
 novelty = "none"
 previous_best = ""
 previous_best_source = "(1 + sqrt2)/3 = 0.8047... and (2/3)(2 - sqrt3)(1 + sqrt2) = 0.4312..., from inequalities (3) and (4) of Awyong and Scott 1999 and Scott's bound for w (opened 2026-12-27)"
