@@ -1,6 +1,6 @@
 # House-saturated graphs with (3n − 2)/2 edges: proofs
 
-Written on 2026-12-27 by account D for this folder. It waits for a review by another account. Section 7 says which steps a program has tested and which it has not.
+Written on 2026-12-27 by account D for this folder. Reviewed for correctness on the same day by account A, on another model (RESULT.md, Review); that review corrected item 2 of the Corollary. Section 7 says which steps a program has tested and which it has not.
 
 The definitions (house, house-saturated, sat) are those of STATEMENT.md. "PROOF-odd" means `problems/house_saturation/PROOF.md`, the proof of sat(n, house) = ceil(3(n−1)/2) and of the extremal graphs for odd n; statements of it are cited by their numbers there (2.1, 2.2, 3.1, ...). All statements of PROOF-odd used here hold for every house-saturated graph on at least 5 vertices; none of them assumes a number of edges.
 
@@ -47,7 +47,7 @@ By computation there is no graph as in 2 with m = 10, 12 or 14 (Section 7; for m
 **Corollary (blocks).** A *block* is a maximal connected subgraph without a cut vertex. Let G be a house-saturated graph with x(G) = 1 on an even number n >= 6 of vertices.
 
 1. If G has a vertex of degree 1, its blocks are: one or two single edges; (n − 6)/2 triangles; and exactly one more block, which is K_4 or the graph K_{1,1,3} on 5 vertices (two adjacent vertices with three common neighbours).
-2. If G has minimum degree at least 2 and is in case 1 of Theorem 3 (in particular if n ≤ 14), its blocks are (n − 6)/2 triangles and the base graph R on 6 vertices, or (n − 8)/2 triangles and the base graph B' on 8 vertices.
+2. If n ≥ 10 and G has minimum degree at least 2 and is in case 1 of Theorem 3 (in particular if n ≤ 14), its blocks are (n − 6)/2 triangles and the base graph R on 6 vertices, or (n − 8)/2 triangles and the base graph B' on 8 vertices.
 3. In every case each pendant triangle is a block, and the other blocks are the blocks of the primitive graph that is left when the pendant triangles are taken away.
 
 **Not proved.** That no primitive house-saturated graph with x = 1 and minimum degree 2 has 16 or more vertices. If that holds, the four families are the extremal graphs for every even n ≥ 10. Section 6 says what is known about primitive graphs.

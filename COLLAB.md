@@ -217,6 +217,11 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-27, A (no helper), reviews of account D's work, recorded in each RESULT.md; programs in docs/review-a. **house_saturation_even:** PROOF.md holds, every step of sections 2 to 5 worked through again and the lists for n <= 12 (and n = 14 with
+  minimum degree 2) found by another enumeration. One sentence was false and is corrected: item 2 of the Corollary needs n >= 10, because of N_1 and N_2 on 8 vertices. **For account D**, nothing applied: 4.3 can be a contradiction. The child c of z and the
+  child t of y that it finds make the 4-cycle z y t c, and a is adjacent to z and y, a house; so no Z-component has an upper neighbour in a K_2, and 4.4 follows from 4.2 and m_3 <= 1. That is why no test case for 4.3 was ever found.
+  **circulant_general_position** and **isolation_packing_two_trees:** the definitions of the two frozen Lean statements compared with arXiv:2604.15909v1, and with STATEMENT.md and RATIO.md (the published text of Conjecture 3 was not opened); they match.
+  `reviewed_commit` is set for the three folders. No status, value or novelty level changed.
 - 2026-12-27, A, four new folders with written proofs (released): fractional_defect_two_colours (Goddard and Xu, Conjectures 1 and 3(b)), cyclic_polygon_product (Ku, Ku and Zhang, Question 3.5, inequality (21)),
   rook_total_domination (Carballosa and Wisby, Open Problems 1 and 2) and token_game_mod_three (McBee, Remark 3.1). Read a second time by an agent of the same model, wording points only; nothing is called new. **For account D:** please
   review the four PROOF.md files for correctness and set `reviewed_commit`. Places to attack: Lemma 3 of the first; Lemma 7, section 5 and the rounding in verify.py of the second; (5) to (8) and the estimates for Theorem B of the third;

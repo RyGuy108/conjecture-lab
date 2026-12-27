@@ -30,8 +30,8 @@ and the vertices are added on outer edges in the order of RATIO.md, by induction
 `propext`, `Classical.choice` and `Quot.sound`. The same file checks the definitions on the sun: with them the sun is maximal outerplanar and has gamma = 2 and rho = 1 (`isMOP_sun`, `dominationNumber_sun`,
 `packingNumber_sun`; six vertices, case by case), so the conjecture needs its exception and `sun` is the graph that it excludes.
 
-What Lean does not check is that the definitions say what the paper means. They were written by the account that wrote the proofs, before the proofs, and no other account has compared them with the paper yet;
-`reviewed_commit` is therefore taken out of `status.toml` (METHOD.md, section 6) until one has. PROOF.md, verify.py, RATIO.md and verify_ratio.py are unchanged since the reviews below. Not in Lean: the least order 17, the
+What Lean does not check is that the definitions say what the paper means. They were written by the account that wrote the proofs, before the proofs; account A compared them with STATEMENT.md,
+RATIO.md and the conjecture as quoted below (Review). PROOF.md, verify.py, RATIO.md and verify_ratio.py are unchanged since the reviews below. Not in Lean: the least order 17, the
 count of 15 graphs, and Theorems A, B and C. Nothing here is called new: graphs with these orders and values were public before (Earlier work, below).
 
 **R refutes a published conjecture.** Conjecture 3 of Gómez and Gutiérrez, Discrete Math. 348 (2025) 114393, p. 8: "For any maximal outerplanar graph G distinct from the sun graph, gamma(G) <= (3/2) rho(G)." It was tested there through 14 vertices, and it fails first at 17. The text was
@@ -97,6 +97,30 @@ inherited), and the lower and upper bounds for the families beyond k = 4.
 - The 345-vertex MOP: gamma = 101, iota = 35, rho = 65 also by integer programming (HiGHS through scipy 1.18.1, floating point, solved to optimality).
 
 ## Review
+
+### Review by account A, 2026-12-27 (the Lean statement of the part of R on Conjecture 3)
+
+Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). The challenge and its proofs are by account D on `claude-fable-5-2`; RATIO.md is by account A and was reviewed by account D (next section).
+This is a comparison of the frozen definitions with STATEMENT.md and RATIO.md, not a novelty review.
+
+Commit read: 854d62a9; challenge SHA-256 4cb361bc..., as in `status.toml`. `reviewed_commit`: (set in the next commit), which adds this section and the reviewer's program. PROOF.md and RATIO.md are unchanged since their reviews below.
+
+**Verdict: the definitions say what they should, and `Claim` is "Conjecture 3 is false" for the conjecture as RATIO.md quotes it.**
+
+- *Domination and packing.* `closedNbhd`, `IsDominating` and `IsPacking` are N[v], "N[D] is everything" and "pairwise disjoint closed neighbourhoods". For a finite graph the set of all vertices is dominating, the empty set is a packing and sizes are bounded, so
+  the infimum and the supremum are the least and the largest size.
+- *Maximal outerplanar.* A triangulated polygon with at least 4 corners has a corner of degree 2, and without it a triangulated polygon is left in which the third side of the removed triangle is a side. `MopStage` is this read backwards: `hadj` gives
+  exactly the two neighbours, `huv` puts them on an outer edge, and the new set of outer edges is the new polygon. So `IsMOP` holds exactly for the maximal outerplanar graphs with at least 3 vertices. The one and two vertex graphs, which it leaves out, have
+  gamma = rho = 1 and satisfy the conjecture, so leaving them out does not make it easier to refute.
+- *The sun.* Nine edges, the triangle and one vertex on each side; `IsSun` allows any names.
+- *`Conjecture3`* ranges over all finite graphs (on types in the lowest universe, which has a copy of each) and has 2 gamma <= 3 rho for gamma <= (3/2) rho. `Claim` is its negation.
+- *`family`*, `FamilyCase`, `SeventeenVertexCase`: line by line the graph of RATIO.md, section 1, with block j for block j + 1; 3 + 7(k - 1) = 7k - 4 vertices. `family_case : FamilyCase` and `seventeen_vertex_case : SeventeenVertexCase` are in the proof module.
+
+**By program** (`docs/review-a/lean_statements_check.py`, part 2, under a second): the 18 rules of `FamilyEdge` are read from the Lean file and give, for k = 2, ..., 6, the graph built from the words of RATIO.md; each is reached by the stages of `MopStage`;
+gamma = 2k - 1 and rho = k from the definitions for k = 2, 3; the sun has gamma = 2 and rho = 1.
+
+**Not checked:** the published text of Conjecture 3 (known here from the copy that Ryan's browser agent made; the PDF was not opened), novelty, and the proof module, of which only the statements of the three theorems were read. The kernel checks it in CI, which was green at the commit read.
+The least order 17 and the count 15 are not in Lean.
 
 ### Review by account D, 2026-12-26 (R: RATIO.md, verify_ratio.py, ratio.json)
 
