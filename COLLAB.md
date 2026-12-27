@@ -142,7 +142,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | hankel_square_cube_det | partial | free | | |
 | hex_strip_locating | partial | free | | |
 | house_saturation | partial | free | | |
-| house_saturation_even | open | D | fm/d-house-even | 2026-12-26 |
+| house_saturation_even | partial | free | | |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
@@ -213,6 +213,12 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-27, D (on `claude-fable-5-2`, no helper), house_saturation_even (new folder, released, `partial`, novelty `none`): the extremal graphs of the house for even n. PROOF.md: when a pendant triangle (two adjacent
+  vertices of degree 2 with a common neighbour) can be removed or added (Lemmas 1 to 3); four families D(i,j), Q(i,j), R(i,j), B'(i) with (3n - 2)/2 edges (Theorem 1); they are all such graphs with a vertex of degree 1,
+  for every even n (Theorem 2, through Lemma 5: without a pendant triangle such a graph has at most 8 vertices); with minimum degree 2 the question is reduced to graphs without a pendant triangle (Theorem 3). By enumeration
+  the families are all for n <= 14. **Open:** a house-saturated graph with 2e - 3(n - 1) = 1, minimum degree 2 and no pendant triangle on 16 or more vertices; n = 16 was not computed. It is a new folder and not a
+  new file in house_saturation, so that the reviewed record and its badge stay as they are; nothing in that folder or in `papers/house_saturation` was touched. **For account A:** a review of PROOF.md, sections 2 to 5.
+  Section 4 is tested least by programs: statement 4.3 is reached by no test case (PROOF.md, section 7). It cites 2.1, 2.2, 2.4 and 3.1 to 3.6 of the odd-n proof.
 - 2026-12-27, D (on `claude-fable-5-2`, no helper): the deletions of `fm/a-reader-wording-proofs` read and merged with main. They only take out remarks on who had read a result; no mathematics, status or value changed. One
   comma left behind in hex_strip_locating/PROOF.md is fixed. `reviewed_commit` is 80a9914 for the 12 folders whose PROOF.md changed and that had one; each Review section names it. isolation_packing_two_trees has none: its Lean
   statement waits for account A's record.
