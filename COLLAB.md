@@ -166,7 +166,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
-| one_interior_lattice_point | partial | free | | |
+| one_interior_lattice_point | partial | D | fm/d-review-proofs-3 | 2026-12-27 |
 | one_plus_n_vortex_equilibria | partial | free | | |
 | ordered_ramsey_alt_paths | partial | free | | |
 | ordered_ramsey_five_vertex | partial | free | | |
@@ -190,7 +190,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | rook_total_domination | partial | free | | |
-| ruin_time_least_variance | partial | free | | |
+| ruin_time_least_variance | partial | D | fm/d-review-proofs-3 | 2026-12-27 |
 | schur_number_two | partial | free | | |
 | sibuya_stirling_second_kind | partial | free | | |
 | small_arithmetic_circuits | partial | free | | |
@@ -211,7 +211,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | tiling_site_animals | partial | free | | |
 | token_game_mod_three | partial | free | | |
 | total_collapse_primes | partial | free | | |
-| tournament_singular_values | partial | free | | |
+| tournament_singular_values | partial | D | fm/d-review-proofs-3 | 2026-12-27 |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | free | | |
