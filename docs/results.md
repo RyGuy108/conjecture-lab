@@ -247,12 +247,12 @@ gr^3\_{1,2}(K3,K3,K3; K\_i,K\_j,K\_k) for all i,j,k \>= 2 (35 cells up to symmet
 **[General position sets of the circulant digraphs Circ(n, {1, ..., d})](../problems/circulant_general_position/)**
 
 - **Status:** partial
-- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
-- **Checks:** `verify.py`
+- **Strength:** ✅ Lean 4 proof of the frozen statement, replayed by the kernel
+- **Checks:** `verify.py`, Lean `gp_circulant`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `fab268d7cae0`
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
-Let n \> d \>= 1 and n = qd + r with 1 \<= r \<= d. By a written proof (PROOF.md, reviewed for correctness by account D on another model (RESULT.md, Review)): the general position number of the circulant digraph Circ(n, {1, ..., d}) is max(r, floor(d/r) + 1) for all n and d, as conjectured in arXiv:2604.15909, Section 3.1 (there: the lower bound, the case r = 1, and a computation for n \<= 50, d \<= 15). Also by the written proof: a set of s \>= 2 vertices is in general position if and only if the residues mod d, taken in 1..d, of the gaps between cyclically consecutive elements sum to r, or sum to r + d with each at least r; the number of such sets of each size; and the sizes of the maximal ones. verify.py (CI) confirms the number, the counts and the maximal sizes for every d \< n \<= 22 by going through all sets, with distances from breadth-first search. An easy target. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not searched, and no priority is claimed.
+Let n \> d \>= 1 and n = qd + r with 1 \<= r \<= d. By a written proof (PROOF.md, reviewed for correctness by account D on another model (RESULT.md, Review)): the general position number of the circulant digraph Circ(n, {1, ..., d}) is max(r, floor(d/r) + 1) for all n and d, as conjectured in arXiv:2604.15909, Section 3.1 (there: the lower bound, the case r = 1, and a computation for n \<= 50, d \<= 15). Also by the written proof: a set of s \>= 2 vertices is in general position if and only if the residues mod d, taken in 1..d, of the gaps between cyclically consecutive elements sum to r, or sum to r + d with each at least r; the number of such sets of each size; and the sizes of the maximal ones. verify.py (CI) confirms the number, the counts and the maximal sizes for every d \< n \<= 22 by going through all sets, with distances from breadth-first search. The formula for the general position number also has a Lean 4 proof of the frozen statement Claim (theorem gp\_circulant; build, kernel replay and axiom audit in CI); the Lean definitions were written by the account that wrote the proof and have not yet been compared with STATEMENT.md by another account. An easy target. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not searched, and no priority is claimed.
 
 ### constant_weight_codes
 

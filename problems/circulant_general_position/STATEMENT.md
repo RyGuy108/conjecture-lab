@@ -27,7 +27,22 @@ with r = 1. So the two statements are the same.
 
 **Finite range.** All of this for every 1 <= d < n <= 22 by exhaustive computation (`verify.py`).
 
-There is no Lean challenge.
+## The Lean statement (added 2026-12-27)
+
+`ConjectureLab/Challenges/CirculantGeneralPosition.lean` states the conjecture in Lean 4 as `Claim`. It was written and frozen before any Lean proof. Mathlib has no directed distance and no general position sets, so the file defines everything itself:
+
+| Lean | What it is | Why it is the statement above |
+| --- | --- | --- |
+| `ZMod n` | the integers mod n | the vertices 0, ..., n − 1 |
+| `Arc n d x y` | y = x + c in `ZMod n` for some natural number c with 1 <= c <= d | the arcs from x to x + c, c in {1, ..., d} |
+| `Walk n d k x y` | a directed walk with exactly k arcs from x to y: built from the empty walk by putting one arc in front | walks in the digraph |
+| `dist n d x y` | the least k with `Walk n d k x y` | a walk with the least number of arcs repeats no vertex, so this is the number of arcs of a shortest directed path |
+| `OnShortestPath n d u w v` | there are walks with i arcs from u to w and j arcs from w to v, with i + j = `dist n d u v` | the two walks together are a walk from u to v with the least number of arcs, so a shortest path through w; and a shortest path through w splits into two such walks |
+| `IsGeneralPosition n d S` | for all u, v, w in the finite set S with u ≠ v, w ≠ u, w ≠ v: not `OnShortestPath n d u w v` | Definition 2.1 of the source; u and v range over all of S, so both directions are covered |
+| `gp n d` | the supremum of the sizes of the finite sets in general position | the sizes are at most n, so this is the size of a largest one |
+| `Claim` | for all natural numbers n, d, q, r with 1 <= d, d < n, n = q d + r, 1 <= r, r <= d: `gp n d = max r (d / r + 1)` | the conjecture, with r in 1..d as above; `d / r` is division of natural numbers, rounded down |
+
+`Claim` is Theorem 2 of PROOF.md only. Theorems 1, 3 and 4 have no Lean statement.
 
 ## Literature check
 
@@ -39,6 +54,12 @@ There is no Lean challenge.
     (oriented trees, permutation digraphs, the lower oriented number, the spectrum) and none on circulants. eliottcassidy2000/math, results/general_position_moore_design_and_pollock_separator_20261127, has the value 9 for (n, d) = (17, 8), which is a case of Theorem 3.2 of the source.
   - By Ryan's browser agent in his own browser, 2026-12-26 (its report, not checked again here): Theorem 3.3 of the source and the text after its proof, which reports the bound optimal for n <= 50, d <= 15 by computer; GitHub. No general proof found. Its report does not list the queries.
 - **Not read, as far as is known:** Google Scholar, MathSciNet, zbMATH, Zenodo's and DataCite's own search (the hosts are not reachable from the machine used), arXiv's own listing, OEIS, Semantic Scholar, and the trackers of machine-found results.
+- **Searches (2026-12-27, before the Lean proof):**
+  - `uv run conjecture-lab prior circulant_general_position inertia_bound_order11 --term "general position number" --term "inertia bound" --no-fetch`: 24 of 26 repositories, 604300 files. For this source: 1337isnot1337/solved-conjectures, `results/general-position-oriented-trees` (opened: the oriented-tree question of Problem 5.2 of the same paper; its README says it does not settle the other questions of that item, and it has nothing on circulant digraphs), and the-omega-institute/trureturing, two files on mobile general position in cylinders that cite the source for another matter. Not searched: eliottcassidy2000/math, lefttosolve2/open-math-agents (no copy to search).
+  - GitHub code search: "2604.15909" (this repository, 1337isnot1337/solved-conjectures and paper lists); "circulant general position" (this repository only).
+  - Research-paper search (TinyFish), "general position" circulant digraph Circ(n, {1,...,d}) conjecture proof, 2026 on: no result. alphaXiv discover_papers, general position number of circulant digraphs, newest first: the source only. OpenAlex: works since 2026 on "general position" and circulant digraph (the source only); works citing the source (one, the survey).
+  - Zenodo through a web search restricted to zenodo.org, "general position" circulant digraph general position number proof: ten results, none on this.
+  - Not searched: Google Scholar, MathSciNet, zbMATH.
 - **Sources opened (2026-12-26):**
   - The source, arXiv:2604.15909v1, Sections 1 to 3 (text extraction).
   - U. Chandran S.V., S. Klavžar, J. Tuite, "The general position problem: a survey", arXiv:2501.19385v5 (16 August 2026), Sections 5.2, 5.6 and 6 (text extraction). Section 5.6: the bounds for Circ(n, [d]) are "conjectured to be best possible". The definition of the lower general position number is quoted there from Di Stefano, Klavžar, Krishnakumar, Tuite, Yero, Discuss. Math. Graph Theory 45 (2025) 509–531, which was not opened.
