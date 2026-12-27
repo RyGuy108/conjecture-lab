@@ -1,6 +1,6 @@
 # Hermitian weight matrices of graphs with independence number 2: orders up to 14, and the complement of the Clebsch graph
 
-Written on 2026-12-26 by account D for this folder. It waits for a review by another account. Sections 5.1 and 5.2 follow Lemmas 2.1 and 2.2 of Z. Chen and X.-D. Zhang, arXiv:2611.27000v1, and are
+Written on 2026-12-26 by account D for this folder. Reviewed for correctness on 2026-12-27 by account A, on another model (RESULT.md, Review). Sections 5.1 and 5.2 follow Lemmas 2.1 and 2.2 of Z. Chen and X.-D. Zhang, arXiv:2611.27000v1, and are
 proved here in full so that nothing rests on a preprint.
 
 ## 1. Definitions and statements

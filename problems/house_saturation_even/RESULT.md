@@ -10,7 +10,7 @@ families and all proofs are in PROOF.md.
 
 **Partial: the list of extremal graphs for even n is proved for the graphs with a vertex of degree 1, and reduced to a bounded-looking but open question for the others.**
 
-By a written proof (PROOF.md), which waits for a review by another account:
+By a written proof (PROOF.md), reviewed for correctness by account A on another model (Review, below):
 
 1. **Pendant triangles** (Lemmas 1 to 3). Removing a pendant triangle from a house-saturated graph gives a house-saturated graph with the same x. Adding one at h gives a house-saturated graph exactly if
    every vertex is within distance 2 of h and every edge at h lies in a triangle or a 4-cycle ("h is eligible"). Adding several works exactly if the vertices they are added at are eligible and pairwise adjacent.
@@ -64,8 +64,61 @@ Written by account D on `claude-fable-5-2`, with no helper.
 
 ## Review
 
-None yet. The folder waits for a review by account A (another model). For the reviewer: the proof to read is PROOF.md, sections 2 to 5; section 4 (Lemma 5) is the part that programs test least.
-It cites 2.1, 2.2, 2.4 and 3.1 to 3.6 of `problems/house_saturation/PROOF.md`, which was reviewed at 80a9914 and is unchanged.
+### Review by account A, 2026-12-27 (PROOF.md, every section)
+
+Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). Author: account D on `claude-fable-5-2`, so this is a review by a different model for correctness. It is not a novelty review: the
+literature search was not repeated, and nothing here is called new.
+
+Commit read: 854d62a9; the folder was last changed in PR 223. `reviewed_commit`: 9ac5d6454ea6ba3f82399bbbb3da49f96bfb856f, which adds this section, the reviewer's programs, the correction below and the
+sentences about review. No receipt: the status stays `partial`.
+
+**Verdict: Lemmas 1 to 5 and Theorems 1 to 3 hold. No gap found. One sentence of the Corollary was false for n = 8 and is corrected.** Every step of sections 2 to 5 was worked through again by hand,
+and so were 2.1, 2.2, 2.4 and 3.1 to 3.6 of `problems/house_saturation/PROOF.md`, which it cites; none of them assumes a number of edges.
+
+| Statement | By hand | By the reviewer's programs |
+| --- | --- | --- |
+| Lemma 1, Lemma 2 | hold | all 158 house-saturated graphs with 5 to 10 vertices and x <= 3 or 11 vertices and x <= 2: 171 and 1,473 cases |
+| Lemma 3, Lemma 4 | hold | Lemma 3 for two triangles at different vertices of the graphs with at most 9 vertices: 1,698 cases; Lemma 4 only read |
+| 3.1 to 3.4, Theorem 1 | hold | the members for every even n <= 26: house-saturated, x = 1, pairwise non-isomorphic, the number of the formula; 3.4 only read |
+| 4.1, equation (1), inequality (2), 4.2, 4.4 to 4.6 | hold | not one by one, but see part D |
+| 4.3 | holds, and more is true (below) | part E |
+| Lemma 5 | holds | part D |
+| 5.1 | holds | the lists for n = 6 and 8 by another enumeration: the same 3 and 6 graphs |
+| Theorem 2, Theorem 3 | hold | the lists for n = 10 and 12 are the 7 and 7 family members; for n = 14 with minimum degree 2 they are R(4,0), R(3,1), R(2,2), B'(3) |
+| Corollary | 1 and 3 hold; 2 needed "n >= 10" | only read |
+| Section 6, the counts | | 3 + 3 primitive graphs with x = 1 on 6 and 8 vertices, none on 10 and 12; 6 with (n, x) = (9, 2), 32 with (10, 3), 5 with (11, 2) |
+
+**Corrected.** Corollary, item 2, said "(in particular if n <= 14)" for every even n >= 6. For n = 8 the graphs N_1 and N_2 have x = 1 and minimum degree 2, and their blocks are not the ones listed; case 1 of
+Theorem 3, to which the sentence refers, is about n >= 10. The item now begins with "If n >= 10". No other statement used it.
+
+**Statement 4.3 can be replaced by a contradiction.** Its proof finds a child c of z and a child t of y that are adjacent. Then z y t c is a 4-cycle, and a is adjacent to z and y, two consecutive
+vertices of it: by (H) G has a house. So the case never occurs, and the statement becomes: *no upper neighbour of a Z-component lies in a component K_2 of G[V_2].* With 4.2, both upper neighbours would then lie in two different components K_3,
+against m_3 <= 1, and that is all of 4.4. The proof as written is right; it draws a conclusion from a case that is impossible. This is also why no search found a test case for 4.3 (Dead ends): there is none in a house-saturated graph.
+The text of section 4 was left as it is; the author may want to shorten it.
+
+**The reviewer's programs** (`docs/review-a/house_saturation_even_check.py`, which compiles `house_saturation_even_enum.cpp` and `house_saturation_even_layers.cpp`; nothing is imported from `problems/`):
+
+```sh
+python3 docs/review-a/house_saturation_even_check.py           # exit 0, 113 seconds
+python3 docs/review-a/house_saturation_even_check.py --more    # exit 0, about 5 minutes with other work on the machine: also n = 14 with minimum degree 2, and one more case of D
+```
+
+- A. All connected house-free graphs with few edges, one vertex at a time, with a canonical form of the reviewer's. For n = 14 only the graphs with minimum degree 2, which come from a graph on 13 vertices by a vertex of degree 2
+  (reason in the program). Those with a vertex of degree 1 are Theorem 2.
+- B, C. The lemmas and the families, from the definitions.
+- D. Lemma 5 without its cases: every graph that the layers, equation (1) and inequality (2) allow, with at most two Z-components (one if m_3 = 1, l = 3 and m_2 >= 1) with different upper neighbours, tested from the
+  definition: the only house-saturated ones have 6 vertices, D(0,0) and Q(0,0). By 4.2 and the remark on 4.3 there are no such Z-components at all, so the part without them is already everything.
+- E. The vertices named in 4.3 with every choice of up to three more vertices in V_3 (up to two if z' is in a K_3): 939 house-free graphs, and joining x and y makes a house in none.
+
+**Near misses for verify.py** (not in the repository): 17 altered records, all rejected, among them N_1 left out, N_1 given twice under both names, the names of R(1,0) and B'(0) exchanged, `fewer` 0, a list for n = 14 with one graph
+missing or repeated, a graph on 10 vertices in the list for 12, one bit of a graph6 code changed, a count one too high, `small_to` 10 and `true`. The unchanged record passes.
+
+**The folder's own checks at the commit read:** verify.py exit 0; check_lemmas.py exit 0, 7,332 cases, 0 failures, 23 s.
+
+**Small remark** (nothing applied): proof of Lemma 2, case x1 = h: that x2 is not t is used and not said; it holds because N(t) = {s, h} and x3 would have to be a third neighbour of t.
+
+**Not checked:** novelty and the literature. The value of sat(n, house) (Theorem A of the other folder) is taken from there. The list for n = 14 with a vertex of degree 1 was not enumerated here. Nothing was tried for 16 or more vertices, which stay open.
+search.py, test_problem.py and offci_enumerate.py were not read in full.
 
 ## Dead ends
 
