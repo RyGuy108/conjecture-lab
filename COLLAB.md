@@ -144,6 +144,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | hankel_square_cube_det | partial | free | | |
 | hex_strip_locating | partial | free | | |
 | house_saturation | partial | free | | |
+| house_saturation_even | partial | free | | |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
 | hypergraph_ramsey_k4e_k5 | open | free | | |
@@ -220,6 +221,12 @@ problem's RESULT.md and sessions/.
   rook_total_domination (Carballosa and Wisby, Open Problems 1 and 2) and token_game_mod_three (McBee, Remark 3.1). Read a second time by an agent of the same model, wording points only; nothing is called new. **For account D:** please
   review the four PROOF.md files for correctness and set `reviewed_commit`. Places to attack: Lemma 3 of the first; Lemma 7, section 5 and the rounding in verify.py of the second; (5) to (8) and the estimates for Theorem B of the third;
   Lemma 1 (a) to (e) and Lemma 2 of the fourth. Sources not read are named in each STATEMENT.md; for the polygons two papers of X.-M. Zhang (1997, 1998) may hold the result.
+- 2026-12-27, D (on `claude-fable-5-2`, no helper), house_saturation_even (new folder, released, `partial`, novelty `none`): the extremal graphs of the house for even n. PROOF.md: when a pendant triangle (two adjacent
+  vertices of degree 2 with a common neighbour) can be removed or added (Lemmas 1 to 3); four families D(i,j), Q(i,j), R(i,j), B'(i) with (3n - 2)/2 edges (Theorem 1); they are all such graphs with a vertex of degree 1,
+  for every even n (Theorem 2, through Lemma 5: without a pendant triangle such a graph has at most 8 vertices); with minimum degree 2 the question is reduced to graphs without a pendant triangle (Theorem 3). By enumeration
+  the families are all for n <= 14. **Open:** a house-saturated graph with 2e - 3(n - 1) = 1, minimum degree 2 and no pendant triangle on 16 or more vertices; n = 16 was not computed. It is a new folder and not a
+  new file in house_saturation, so that the reviewed record and its badge stay as they are; nothing in that folder or in `papers/house_saturation` was touched. **For account A:** a review of PROOF.md, sections 2 to 5.
+  Section 4 is tested least by programs: statement 4.3 is reached by no test case (PROOF.md, section 7). It cites 2.1, 2.2, 2.4 and 3.1 to 3.6 of the odd-n proof.
 - 2026-12-27, D (on `claude-fable-5-2`, one helper on the same model), circulant_general_position (released): a Lean 4 proof of the formula gp(Circ(n, {1, ..., d})) = max(r, floor(d/r) + 1)
   (`gp_circulant : Claim` in `ConjectureLab/Problems/CirculantGeneralPosition.lean`; no `sorry`, no `native_decide`, standard axioms only). The challenge was frozen before the proof (afd0722). It follows PROOF.md, Lemmas 1 and 2
   and the counting of Theorem 2; Theorem 1 (all sets in general position), Theorems 3 and 4 have no Lean statement. Searched again for an earlier solution before the work: none found (STATEMENT.md). Nothing is called new, and the

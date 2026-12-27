@@ -1,0 +1,110 @@
+# What this problem establishes; format in README.md. The graphs D(i,j), Q(i,j), R(i,j), B'(i), N_1, N_2 and the words
+# "pendant triangle" and "eligible" are defined in PROOF.md, section 1. x = 2e - 3(n - 1).
+# Not claimed: that the four families are all extremal graphs for even n >= 16; anything as new. The literature search is
+# incomplete (STATEMENT.md), so every level is "none".
+
+[[claim]]
+id = "small_lists"
+kind = "range"
+statement = "up to isomorphism the house-saturated graphs on n vertices with (3n - 2)/2 edges are 3 graphs for n = 6 and 6 graphs for n = 8, the recorded ones, by an enumeration of all connected house-free graphs with at most that many edges, for n = 6 and 8"
+value = "8"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/small_to" }
+rests_on = "a house-saturated graph is connected, and a connected house-free graph arises from a smaller one by adding a vertex (docstring of verify.py)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "problems/house_saturation of this repository (2026-12-24): the three graphs for n = 6, and the single extremal graph for n = 8, which has 10 edges; the six graphs with 11 edges on 8 vertices were not listed there"
+
+[[claim]]
+id = "families"
+kind = "range"
+statement = "every graph D(i,j), Q(i,j), R(i,j), B'(i) of PROOF.md on n vertices is house-saturated with (3n - 2)/2 edges, and no two on the same n are isomorphic, for every even n from 6 to 16"
+value = "16"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/families_to" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "problems/house_saturation/PROOF.md, 7.5 (2026-12-24): the graphs D(i,0) for every even n"
+
+[[claim]]
+id = "listed"
+kind = "range"
+statement = "the recorded graphs on n vertices are house-saturated with (3n - 2)/2 edges and are exactly the graphs D(i,j), Q(i,j), R(i,j), B'(i) on n vertices, for n = 10, 12 and 14"
+value = "14"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/listed/2/n" }
+rests_on = "the recorded lists are those of problems/house_saturation/result.json for n = 12 and 14, and the enumeration of search.py for n = 10; this claim does not say that they are complete"
+novelty = "none"
+previous_best = ""
+previous_best_source = "problems/house_saturation/result.json (2026-12-24): the same graphs, as lists without a description"
+
+[[claim]]
+id = "complete_to_14"
+kind = "range"
+statement = "every house-saturated graph on n vertices with (3n - 2)/2 edges is one of the graphs D(i,j), Q(i,j), R(i,j), B'(i), for n = 10, 12 and 14"
+value = "14"
+method = "exhaustive"
+check = "off-ci"
+record = "result.json"
+bind = { value = "/listed/2/n" }
+rests_on = "n = 10: the enumeration of search.py, run by check_lemmas.py in CI through the tests. n = 12: the same enumeration off CI (offci_enumerate.py 12, RESULT.md). n = 12 and 14: the off-CI enumerations recorded in problems/house_saturation/RESULT.md, one with nauty's geng and two filter programs, one with the reviewer's own generator docs/review-d/house_saturation_fable_gen.c"
+novelty = "none"
+previous_best = ""
+previous_best_source = "problems/house_saturation/result.json (2026-12-24): the lists for n = 10, 12, 14"
+
+[[claim]]
+id = "pendant_triangle_rule"
+kind = "existence"
+statement = "for a house-saturated graph G: removing a pendant triangle gives a house-saturated graph with the same 2e - 3(n - 1); adding one at a vertex h gives a house-saturated graph if and only if every vertex of G is within distance 2 of h and every edge of G at h lies in a triangle or a 4-cycle; adding several gives one if and only if the vertices they are added at are such vertices and pairwise adjacent"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, section 2 (Lemmas 1 to 3), which uses 2.1 of problems/house_saturation/PROOF.md; written by account D, not yet reviewed by another account; check_lemmas.py tests the three lemmas from the definition on every house-saturated graph with at most 10 vertices and x <= 3"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-27)"
+
+[[claim]]
+id = "theorem_1"
+kind = "existence"
+statement = "for every even n >= 10 there are at least 3(floor((n - 6)/4) + 1) + 1 house-saturated graphs on n vertices with sat(n, house) = (3n - 2)/2 edges, pairwise non-isomorphic: the graphs D(i,j), Q(i,j), R(i,j) with i >= j >= 0, i + j = (n - 6)/2, and B'((n - 8)/2)"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, section 3; the value of sat(n, house) is Theorem A of problems/house_saturation/PROOF.md (written proof, reviewed for correctness by a different model); written by account D, not yet reviewed by another account; verify.py confirms the graphs for even n <= 16 and check_lemmas.py for even n <= 22"
+novelty = "none"
+previous_best = ""
+previous_best_source = "problems/house_saturation/PROOF.md, 7.5 (2026-12-24): one such graph for every even n, the graph D((n - 6)/2, 0)"
+
+[[claim]]
+id = "theorem_2"
+kind = "nonexistence"
+statement = "for even n >= 6 no house-saturated graph on n vertices with (3n - 2)/2 edges and a vertex of degree 1 exists other than the graphs D(i,j) and Q(i,j) with i >= j >= 0 and i + j = (n - 6)/2"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, sections 2 to 5 (Lemma 5 and Theorem 2), which use 2.1, 2.2, 2.4 and 3.1 to 3.6 of problems/house_saturation/PROOF.md and the enumeration for n = 6 and 8 (claim small_lists); written by account D, not yet reviewed by another account; statement 4.3 of the proof is reached by no test case (PROOF.md, section 7); the complete lists for n <= 14 agree"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-27)"
+
+[[claim]]
+id = "theorem_3"
+kind = "nonexistence"
+statement = "for even n >= 10 no house-saturated graph on n vertices with (3n - 2)/2 edges and minimum degree at least 2 exists other than the graphs R(i,j) and B'(i), unless removing its pendant triangles one after the other ends in a house-saturated graph without a pendant triangle that has 2e - 3(n - 1) = 1, minimum degree 2 and at least 10 vertices"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, sections 2, 3 and 5 (Theorem 3), and the enumeration for n = 6 and 8 (claim small_lists); written by account D, not yet reviewed by another account. Whether a graph as in the exception exists on 16 or more vertices is open; none exists on 10 (check_lemmas.py), 12 or 14 vertices (claim complete_to_14)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-27)"
