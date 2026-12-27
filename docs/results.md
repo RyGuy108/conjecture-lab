@@ -782,6 +782,18 @@ Terms of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non
 
 Reproduction plus partial screens; the cell stays open (30 \<= R(K222,K222) \<= 31, DS1.18 item 5.13; lower bound Harborth-Krause 2006, upper bound Lidicky-Pfender arXiv:1704.03592). (1) Reproduction, not new: R(K222,K222) \>= 30, from the Paley colouring of K\_29 (red iff i - j is a nonzero square mod 29), checked by verify.py. (2) Screens of K\_30 by SAT with LRAT proofs, reviewed by account D on another model on 2026-12-24 and found to hold (a review of correctness, not of novelty; no earlier screen found, searches of 2026-12-21 and 2026-12-23; the SIAM Review 2026 version of Lidicky-Pfender and the full Harborth-Krause paper not read, MathSciNet and Google Scholar not searched): no 2-colouring of K\_30 without a monochromatic K\_{2,2,2} is invariant under any permutation with k cycles of prime length p and 30 - kp fixed points, for (p,k) = (29,1), (23,1), (19,1), (17,1), (13,1), (13,2), (11,1), (11,2), (7,1), (7,2), (7,3), (7,4), (5,5), (5,4), (5,3), (5,2); so the automorphism group of any such colouring has an order with no prime factor \>= 7. Also the Paley colouring of K\_29 has no one-vertex extension. verify\_unsat.py rebuilds the 17 CNFs and matches their SHA-256; cake\_lpr checks a stored proof of each (the 12 large ones weekly and when changed, not on every pull request). (3) Computational evidence only (C code, no certificate): no K\_{2,2,2}-free circulant colouring of K\_n for n = 26, 27, 28, 30, 31, and exactly two (Paley and its complement) for n = 29. Not shown: cycle types 5^1 1^25 and 5^6, 3^k 1^(30-3k), 2^k 1^(30-2k) (CaDiCaL timed out or not run), and the general K\_30 case; R is still 30 or 31.
 
+### one_interior_lattice_point
+
+**[Width, inradius, circumradius and diameter of convex sets with one interior lattice point](../problems/one_interior_lattice_point/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+K is a compact convex set in the plane with exactly one interior point of the lattice Z^2; w, r, R, d are its width, inradius, circumradius and diameter. In CI, with integers: a triangle of this kind with w - 2r \> 0.79805 and 2R - d \> 0.42767, so both inequalities of the Conjecture on p. 150 of Awyong and Scott (Bull. Austral. Math. Soc. 59 (1999) 147-152), w - 2r \<= (sqrt2/12)(5 + sqrt3) = 0.7933... and 2R - d \<= sqrt2 (7/6 - sqrt3/2) = 0.4251..., are false. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: w - 2r \<= sqrt(4 + sqrt3)/3 and 2R - d \<= (2/3)(2 - sqrt3) sqrt(4 + sqrt3), with equality, in either, only for the equilateral triangle of altitude sqrt(4 + sqrt3) with the lattice points (-1, 0), (-1, -1) and (0, 1) on its sides, and its images under the symmetries of Z^2. The proof uses w \<= 1 + sqrt2 for these sets (P. R. Scott 1985, as quoted in the source) and a case check over 24096 boxes, done in CI with integers. No earlier solution was found in the places listed in STATEMENT.md, but one of the two papers that cite the source (Hillock and Scott, JIPAM 3(2) (2002), article 23) was not read, and neither were Google Scholar, MathSciNet and zbMATH.
+
 ### one_plus_n_vortex_equilibria
 
 **[The (1+N)-vortex problem with identical weak vortices has exactly three relative equilibria](../problems/one_plus_n_vortex_equilibria/)**
