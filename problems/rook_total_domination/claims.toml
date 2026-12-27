@@ -1,0 +1,53 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "explicit_sets"
+kind = "existence"
+statement = "total k-dominating sets of the n x m rook's graph with these numbers of cells: 5 x 10, k = 3: 14; 9 x 9, k = 3: 20; 12 x 12, k = 3: 27; 13 x 13, k = 3: 29; 12 x 15, k = 5: 44; 20 x 20, k = 7: 88"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "k = 3: 21 for 9 x 9, 28 for 12 x 12 and 29 for 13 x 13 in arXiv:2001.07850v4, (19); 15 for 5 x 10 from arXiv:1807.08104v1, Theorem 6.1 (both opened 2026-12-26)"
+
+[[claim]]
+id = "conditions_small_k"
+kind = "range"
+statement = "the conditions of Lemma 1 or 2 hold on every board with 2k+2 <= n <= 6k+11 and n <= m < (2k+1)n/3, for every k from 2 to 20"
+value = "20"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/k_to" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "a step of the proof in this folder; values for k = 2 and k = 3 on all boards: arXiv:1509.08208 and arXiv:1807.08104 (opened 2026-12-26)"
+
+[[claim]]
+id = "lower_bound"
+kind = "nonexistence"
+statement = "no total k-dominating set of K_n [] K_m has fewer than f(n,m,k) cells, for all n, m, k"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem A, by hand; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "weaker bounds for general k: arXiv:2001.07850v4, Lemma 2.1 (opened 2026-12-26)"
+
+[[claim]]
+id = "large_boards"
+kind = "nonexistence"
+statement = "there are no k >= 2 and m >= n >= 6k+12 with gamma_kt(K_n [] K_m) different from f(n,m,k)"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorems A, B and C, by hand; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked as Open Problems 1 and 2: arXiv:2001.07850v4, p. 19; k = 2 and 3 were known: arXiv:1509.08208, arXiv:1807.08104 (opened 2026-12-26)"
