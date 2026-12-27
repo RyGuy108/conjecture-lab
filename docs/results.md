@@ -1062,13 +1062,13 @@ gamma\_kt(K\_n \[\] K\_m) is the least number of cells of an n x m board such th
 
 **[Several gamblers: least variance of the time to ruin](../problems/ruin_time_least_variance/)**
 
-- **Status:** open
-- **Strength:** ⬜ Open or withdrawn
-- **Checks:** none
-- **Novelty:** none
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
-No claim yet.
+Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M \>= 1 of M times the maximum of N^2 - sum x\_i^2 - 2M sum (i - 1) x\_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. In CI: the least variances for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read.
 
 ### schur_number_two
 

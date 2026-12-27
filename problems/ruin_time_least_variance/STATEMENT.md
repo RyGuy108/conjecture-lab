@@ -1,42 +1,46 @@
 # Several gamblers: least variance of the time to ruin
 
-- **Field:** math
-- **Source:** doi:10.1017/apr.2016.17, Problem (7), p. 614: a strategy with the least variance of the duration. <authors, title, version and page of the source>
+- **Field:** probability (stochastic control, gambler's ruin)
+- **Source:** I. Grigorescu, Y.-C. Yao, "Maximizing the variance of the time to ruin in a multiplayer game with selection", Adv. Appl. Probab. 48 (2016) 610-630, doi:10.1017/apr.2016.17, problem (7), p. 612, and p. 614:
+  "However, for the minimization problem (7), we have yet to find a strategy that attains the minimum variance of the duration of the game."
+  The abstract calls it "the (open) problem of minimizing the variance of the time to ruin".
 - **Added:** 2026-12-27
 
 ## Statement
 
-<The precise statement. Define every symbol, the domain of each variable, and edge cases
-(for example whether x = y is allowed). The Lean challenge must say exactly this; name it here.>
+K >= 2 players hold fortunes that are integers >= 0, with N units in all. In each round a strategy chooses two players with positive fortunes, using the past and extra randomness if it likes, but not the coming flips. A fair coin is flipped, and the loser gives one unit to the winner. T is the number of rounds until one player has all N units. The mean of T is the same for all strategies.
+
+**Target.** Find a strategy with the least variance of T among all strategies, for every start.
+
+**Answer given here.** Always let two players play whose fortunes have the least difference among all pairs of players with positive fortunes (any such pair). PROOF.md also gives the least variance as a sum of maxima over partitions.
+
+There is no Lean statement.
 
 ## Literature check
 
-<Done before any other work. Replace this text with the four parts below (AGENTS.md,
-"Literature record").>
-
-- **Searches:** <date, where (the places listed in METHOD.md, "Check prior art"), the
-  exact query, and what it found, including searches that found nothing>
-- **Sources:** <authors, title, venue, year, DOI/arXiv id/URL; for each, whether you opened
-  it or are repeating someone else's citation (say whose), and the date you read it>
-- **What is known:** <who proved or disproved what, partial results, the best computational
-  bounds, each with its source>
-- **Verdict:** <open, settled, or partly settled, and what this problem adds: a new result,
-  a reproduction of a known one, or a check of a stated special case>
+- **Searches** (2026-12-26 and 2026-12-27):
+  - Citing works: OpenAlex (1), zbMATH (1) and Semantic Scholar (2, the same work as an article and as a preprint): Kehagias et al., below.
+  - OpenAlex by meaning, "minimizing the variance of the duration of a multiplayer gambler's ruin game by choosing which two players play" (first 20 read as titles), and by words, "gambler's ruin" or "time to ruin" with "variance" and "players" or "selection" since 2014 (all 6) and the newest 40 of 71 on gambler's ruin since 2025 (titles): nothing on a choice of pairs that minimizes the variance.
+  - zbMATH, "time to ruin" multiplayer variance: only the source.
+  - alphaXiv (arXiv) on strategies, variance and duration for several players, best matches and newest first: nothing. Web search with the title of the source and with the question in words: nothing. DataCite, "gambler's ruin" and "variance" (11 titles): nothing.
+  - GitHub: code, repositories, issues and pull requests, for the DOI, the authors, and words of the question: no work on it. `conjecture-lab prior` in the 27 repositories of prior-repos.toml, fetched on 2026-12-27 (one, lefttosolve2/open-math-agents, could not be updated; its earlier copy was searched): no match for the DOI or "time to ruin"; "Grigorescu" gives only other papers.
+  - The list of papers on I. Grigorescu's home page: no later paper on the question. Y.-C. Yao's page could not be reached.
+  - Not searched: Google Scholar, MathSciNet. The listings of arXiv math.PR for the last twelve months were not read one by one.
+- **Sources:**
+  - The source, read on 2026-12-27 in the author's offprint: the part on the least variance (p. 614) in full, and the sections on the largest variance in part.
+  - A. Kehagias, G. Gkyzis, A. Karakoulakis, A. Kyprianidis, "Three-Gambler Ruin Game: A Game Theoretic Analysis", Dyn. Games Appl. (2025), doi:10.1007/s13235-025-00641-7; read as arXiv:2406.07878v1 but for p. 15: each player chooses opponents to win more often; nothing on the variance.
+  - P. Diaconis, S. N. Ethier, "Gambler's ruin and the ICM", arXiv:2011.07610v3, read in part: pairs are chosen at random.
+  - S. M. Ross, "A simple solution to a multiple player gambler's ruin problem", Amer. Math. Monthly 116 (2009) 77-81: not opened; the source quotes it for the mean of T.
+- **What is known:** the mean of T does not depend on the strategy (Ross 2009). The largest variance is reached only by always playing the two largest fortunes (Grigorescu and Yao 2016, Theorem 1). For the least variance they show that always playing the two smallest fortunes is not best: from (1, 2, 2) it gives 24, and another strategy gives 22. The same example rules out playing the smallest against the largest.
+- **Verdict:** open in the source; no solution found in the places above. This folder adds a written proof.
 
 ## Target screen
 
-<Fill in before the first session. Replace this text with the four parts below (METHOD.md,
-"Screen the target"). Any size of target is fine, including a special case or an obscure
-variant, as long as the scope is stated honestly.>
-
-- **Why this target:** <what makes it worth doing: a named conjecture, a special case or
-  variant, a finite case, a reproduction for practice; say which>
-- **Best known and the gap:** <the strongest prior result and exactly what it leaves open>
-- **What would count:** <a full resolution, and the partial results that would still be
-  worth recording, each stated precisely>
-- **First attack:** <one concrete approach, and why it might work here>
+- **Why this target:** a precise question that the authors of the source call open, with a simple answer to test by computer.
+- **Best known and the gap:** two natural strategies are ruled out by one example; no candidate is left standing in the source.
+- **What would count:** an optimal strategy for every start; or for three players; or a proof that no simple one exists.
+- **First attack:** solve the dynamic programming equation of the source (Proposition 2 there) on small cases, read off the strategy, and look for a formula for the value.
 
 ## Plan
 
-<The approach: search space and encoding, what a counterexample would look like, how
-verify.py will re-check a result independently, and what Lean can check.>
+Split d^2, the cost of a round, into the simple costs s_M(d) = [d >= M] + [d >= M + 1]. For each M guess the value function, a maximum over partitions, and show the two inequalities of dynamic programming.

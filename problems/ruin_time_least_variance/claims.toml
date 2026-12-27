@@ -1,0 +1,39 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "table_16"
+kind = "existence"
+statement = "for all 914 states with at most 16 units, the least variance of T over all strategies is the number in result.json, and always playing a closest pair attains it"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "doi:10.1017/apr.2016.17, p. 614, has a strategy with the variance 22 for (1, 2, 2) (read 2026-12-27)"
+
+[[claim]]
+id = "closest_pair"
+kind = "nonexistence"
+statement = "there is no start and no strategy with a smaller variance of T than always playing two players whose fortunes have the least difference"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked as problem (7) in doi:10.1017/apr.2016.17, p. 612 and p. 614 (read 2026-12-27)"
+
+[[claim]]
+id = "value"
+kind = "existence"
+statement = "a formula for the least variance: the sum over M >= 1 of M times the maximum of N^2 - sum x_i^2 - 2M sum (i - 1) x_i over the partitions x of N that majorize the start"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not stated in the sources read (STATEMENT.md)"
