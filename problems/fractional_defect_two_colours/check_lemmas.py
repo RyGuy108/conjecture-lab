@@ -15,8 +15,8 @@ from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
-import search
+sys.path.insert(0, str(Path(__file__).parents[2]))
+from problems.fractional_defect_two_colours import search  # noqa: E402
 
 HALF = Fraction(1, 2)
 

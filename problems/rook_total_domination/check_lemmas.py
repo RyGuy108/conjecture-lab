@@ -15,8 +15,8 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).parent))
-import search
+sys.path.insert(0, str(Path(__file__).parents[2]))
+from problems.rook_total_domination import search  # noqa: E402
 
 BRUTE = [(2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8), (3, 3), (3, 4), (3, 5), (4, 4)]
 

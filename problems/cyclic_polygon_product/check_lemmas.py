@@ -15,8 +15,8 @@ from pathlib import Path
 
 import sympy as sp
 
-sys.path.insert(0, str(Path(__file__).parent))
-import search
+sys.path.insert(0, str(Path(__file__).parents[2]))
+from problems.cyclic_polygon_product import search  # noqa: E402
 
 EPS = 1e-9
 
