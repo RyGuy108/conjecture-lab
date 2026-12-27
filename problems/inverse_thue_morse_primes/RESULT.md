@@ -20,7 +20,7 @@ Python 3.13 on a cloud machine, 2026-12-27.
 | Seven wrong variants, all noticed | `... check_lemmas.py --self-test` | 2 s |
 | Controls: 3 good, 19 bad | `uv run conjecture-lab check` | |
 
-Before the folder was made, a C++ program and another Python program gave the same numbers of states, and a third checked the terms from the definition. The proof was written and re-derived by account A, on one model.
+Before the folder was made, a C++ program and another Python program gave the same numbers of states, and a third checked the terms from the definition. The proof was written by account A and read twice line by line on the same model.
 
 ## Review
 

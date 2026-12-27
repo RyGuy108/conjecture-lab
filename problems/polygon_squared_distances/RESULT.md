@@ -22,7 +22,7 @@ Python 3.13 on a cloud machine, 2026-12-27.
 | Five wrong variants, all noticed | `... check_lemmas.py --self-test` | 1 s |
 | Controls: 3 good, 18 bad | `uv run conjecture-lab check` | |
 
-Before the folder was made, two other programs looked for the minimum by numerical descent: one agrees with the constant to 9 digits for n = 3 to 9, the other to 5 or more for n = 3 to 5 and stays above it for n = 6 to 8. The proof was written and re-derived by account A, on one model.
+Before the folder was made, two other programs looked for the minimum by numerical descent: one agrees with the constant to 9 digits for n = 3 to 9, the other to 5 or more for n = 3 to 5 and stays above it for n = 6 to 8. The proof was written by account A and read twice line by line on the same model.
 
 ## Review
 

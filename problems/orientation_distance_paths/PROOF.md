@@ -7,9 +7,9 @@ with m vertices.
 
 **Theorem A.** The chromatic number of D_o(P_2k) is 1 for k = 1, 3 for k = 2 and 4 for every k >= 3.
 
-The source conjectures that it is 3 "when n is odd". For odd n the graph D_o(P_n) is bipartite (Corollary 1.1 of the source), and the sentence before speaks of clique number 3, which occurs for even n. So the conjecture is meant for even n. By Theorem A it is false for every even n >= 6.
+The source conjectures that it is 3 "when n is odd". For odd n the graph D_o(P_n) is bipartite (Corollary 1.1 of the source), and the sentence before speaks of clique number 3, which occurs for even n >= 4. So the conjecture is meant for even n. By Theorem A it is false for every even n >= 6.
 
-**Theorem B.** If some orientation D of G is isomorphic to no other orientation of G, then D_o(G) is bipartite.
+**Theorem B.** If some orientation D of G is isomorphic to no other orientation of G, that is, g(D) = D for every automorphism g of G, then D_o(G) is bipartite.
 
 The source quotes a claim of Chartrand, Erwin, Raines and Zhang that such a D lies on no odd cycle of D_o(G), says that the printed proof is incomplete, and leaves it open. Theorem B proves the claim and more.
 
@@ -33,10 +33,10 @@ Give x the colour (s_1 + ... + s_j mod 2, sign of the first s_i that is not 0), 
 Now j >= 2. Take the nine names with (s_1, s_2) in {-1, 0, 1}^2, where s_i = -1, 0, 1 is given by the pair 00, 01, 11, and with all other pairs equal to 01. Among these, two names are joined if their (s_1, s_2) differ by 1 in one place and agree in the other, and also if (s_1, s_2) is not (0, 0) and they are opposite, because t fixes 01 and swaps 00 and 11. Suppose
 that f is a proper colouring of these nine points with the elements of Z/3.
 
-Let v_0, ..., v_7 be the eight points other than (0,0) in cyclic order round the square, with indices mod 8. So v_i and v_(i+1) are joined, and v_(i+4) = -v_i is joined to v_i. Let d_i in {1, -1} be f(v_(i+1)) - f(v_i) mod 3. Round each of the four unit squares, the four steps of this kind add up to an even number between -4 and 4 that is divisible by 3, so
+Let v_0, ..., v_7 be the eight points other than (0,0) in cyclic order round the square, with indices mod 8. So v_i and v_(i+1) are joined, and v_(i+4) = -v_i is joined to v_i. For joined points u and w let d(u, w) in {1, -1} be f(w) - f(u) mod 3, so d(w, u) = -d(u, w), and let d_i = d(v_i, v_(i+1)). Round each of the four unit squares, all in the same sense, the four steps add up to an even number between -4 and 4 that is divisible by 3, so
 to 0. Adding the four squares, where the inner steps cancel, we get d_0 + ... + d_7 = 0.
 
-Let E_i = d_i + d_(i+1) + d_(i+2) + d_(i+3). It is even, lies between -4 and 4, and is not 0 mod 3, because it is f(v_(i+4)) - f(v_i) mod 3. So E_i is 2, -2, 4 or -4. As E_(i+1) - E_i = d_(i+4) - d_i is 0, 2 or -2, consecutive E_i have the same sign. But E_0 + E_4 = 0. This is a contradiction, and Theorem A holds for k >= 3.
+Let E_i = d_i + d_(i+1) + d_(i+2) + d_(i+3). It is even, lies between -4 and 4, and is not 0 mod 3, because it is f(v_(i+4)) - f(v_i) mod 3. So E_i is 2, -2, 4 or -4. As E_(i+1) - E_i = d_(i+4) - d_i is 0, 2 or -2, and a change of sign needs a jump of at least 4, all E_i have the same sign. But E_0 + E_4 = 0. This is a contradiction, and Theorem A holds for k >= 3.
 
 (This is the argument behind the theorem of Youngs that a quadrangulation of the projective plane never has chromatic number 3.)
 
@@ -47,5 +47,5 @@ Let E_i = d_i + d_(i+1) + d_(i+2) + d_(i+3). It is even, lies between -4 and 4, 
 The hypothesis says that every automorphism g of G maps D to itself. For an orientation X let d(X) be the number of edges on which X and D differ. The map g carries these edges to the edges on which g(X) and g(D) = D differ. So d(g(X)) = d(X), and d is defined on the vertices of D_o(G). Reversing one edge changes d by exactly 1. So neighbours have d of different
 parity. QED
 
-**A more general form.** Fix any orientation D and let c(g) be the number of edges on which g(D) and D differ, mod 2. Reversing an edge e of D changes the set of these edges in e and in g(e), so c(g) does not depend on D. The set for gh is the symmetric difference of the set for g and the image under g of the set for h, so c is a homomorphism from the automorphism
+**A more general form.** Fix any orientation D and let c(g) be the number of edges on which g(D) and D differ, mod 2. Reversing an edge e of D changes the set of these edges in e and in g(e), or not at all if g(e) = e, so c(g) does not depend on D. The set for gh is the symmetric difference of the set for g and the image under g of the set for h, so c is a homomorphism from the automorphism
 group to Z/2. If c = 0, then d(g(X)) = d(X) mod 2 for all g and X, as in the proof above, and D_o(G) is bipartite. For the path P_m, c of the turn is m - 1 mod 2, which gives Corollary 1.1 of the source for odd m.

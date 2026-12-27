@@ -20,7 +20,7 @@ Python 3.13 on a cloud machine, 2026-12-27.
 | Three wrong variants, all noticed | `... check_lemmas.py --self-test` | 1 s |
 | Controls: 3 good, 15 bad | `uv run conjecture-lab check` | |
 
-Before the folder was made, two other programs gave the same list up to m = 20. The proof was written and re-derived by account A, on one model.
+Before the folder was made, two other programs gave the same list up to m = 20. The proof was written by account A and read twice line by line on the same model.
 
 ## Review
 

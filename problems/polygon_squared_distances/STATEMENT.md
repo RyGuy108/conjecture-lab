@@ -9,7 +9,7 @@
 
 ## Statement
 
-Let n >= 3 and let x_1, ..., x_n be the vertices of a convex n-gon in the plane with perimeter 1. T_n is the sum of |x_i - x_j|^2 over all pairs i < j. Repeated vertices are not allowed.
+Let n >= 3 and let x_1, ..., x_n be the vertices of a convex n-gon in the plane with perimeter 1. T_n is the sum of |x_i - x_j|^2 over all pairs i < j. Repeated vertices and angles of 180 degrees are not allowed; allowing them does not change the constant.
 
 **Target.** The largest constant c_n with T_n >= c_n for all such polygons, and the polygons that come closest to it.
 

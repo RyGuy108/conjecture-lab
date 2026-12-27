@@ -21,7 +21,7 @@ Python 3.13 on a cloud machine, 2026-12-27.
 | Four wrong variants, all noticed | `... check_lemmas.py --self-test` | 1 s |
 | Controls: 3 good, 18 bad | `uv run conjecture-lab check` | |
 
-Before the folder was made, a SAT solver gave the same chromatic numbers for the paths with 2 to 12 vertices, and Theorem B was tested on 133 connected graphs. The proof was written and re-derived by account A, on one model.
+Before the folder was made, a SAT solver gave the same chromatic numbers for the paths with 2 to 12 vertices, and Theorem B was tested on 133 connected graphs. The proof was written by account A and read twice line by line on the same model.
 
 ## Review
 

@@ -6,14 +6,14 @@ The question is remaining open problem 1 on p. 354 of G. Larcher, F. Pillichsham
 
     (1)   T_n = sum_{i<j} |x_i - x_j|^2  >=  (n^2 - 1)/(8n) * P^2,
 
-and the constant is best possible for every n. For n = 3 equality holds only for the equilateral triangle. For n >= 4 equality never holds for a strictly convex polygon; polygons whose ratios T_n/P^2 tend to the constant tend, after scaling to P = 1 and moving, to the isosceles triangle with base (n-1)/(2n), with the other n - 3 vertices at the midpoint of the base.
+and the constant is best possible for every n. For n = 3 equality holds only for the equilateral triangle. For n >= 4 equality never holds for a strictly convex polygon (with an angle of 180 degrees allowed, n = 4 has equality); polygons whose ratios T_n/P^2 tend to the constant tend, after scaling to P = 1 and moving, to the isosceles triangle with base (n-1)/(2n), with the other n - 3 vertices at the midpoint of the base.
 
-**Theorem 2** (closed polygons that need not be convex). For any points x_1, ..., x_n in a Euclidean space, not all equal, with P = sum |x_{i+1} - x_i| (indices mod n):
+**Theorem 2** (closed polygons that need not be convex). Let n >= 3. For any points x_1, ..., x_n in a Euclidean space, not all equal, with P = sum |x_{i+1} - x_i| (indices mod n):
 
   - T_n >= t(n) P^2 with t(n) = 1/4 for n even and t(n) = 1/(4 cos^2(pi/(2n))) for n odd;
   - sum_{i<j} |x_i - x_j| >= s(n) P with s(n) = n/4 for n even and s(n) = (n+1)/4 for n odd.
 
-Both are best possible. A. Dumitrescu, "Metric inequalities for polygons" (arXiv:0912.3929v4), proves s(n) >= n/4, gives the examples for s(n), and has 1/8 <= t(n) <= 1/4 + o(1).
+Both are best possible in the plane and in higher dimensions. A. Dumitrescu, "Metric inequalities for polygons" (arXiv:0912.3929v4), proves s(n) >= n/4, gives the examples for s(n), and has 1/8 <= t(n) <= 1/4 + o(1).
 
 Sections 1 to 4 prove Theorem 1, section 5 proves Theorem 2.
 
@@ -32,7 +32,7 @@ Fix a member of D where S is least. Let k be the number of extreme points (corne
 
 **The extra points for k >= 3.** Now g is in the interior of K, because it is a mean with positive weight at every corner. Let d be the distance from g to the boundary of K. If an extra point were not at a boundary point nearest to g, we could move it to one; K stays the same, sum |x_i - g|^2 falls, and so does S. This contradicts
 minimality. So all extra points have distance d from g. A nearest boundary point is never a corner, since the disc of radius d about g lies in K and touches the boundary there; so it lies in the relative interior of a side and is the foot of the perpendicular from g to that side. Moving all extra points to one such foot H does not change
-sum |x_i - g|^2, so S does not grow, and we have again a minimum, with the same g. From now on all extra points are at H. If m = 0, let H be any nearest boundary point. Let v_1, ..., v_k be the corners in cyclic order, with H on the side v_1 v_2.
+sum |x_i - g|^2, so S does not grow. As S was the minimum, it is the same, and g is also the centroid of the new points, because the least value of sum |x_i - z|^2 is taken only at the centroid. From now on all extra points are at H. If m = 0, let H be any nearest boundary point. Let v_1, ..., v_k be the corners in cyclic order, with H on the side v_1 v_2.
 
 ## 2. Three corners
 
@@ -69,7 +69,7 @@ Let theta_j in (0, pi) be the interior angle at v_j, c_j = cos theta_j, s_j = si
 
     (5)   s_j = 2r for all these j, with one number r > 0.
 
-*The corners v_1 and v_2 if m > 0.* Use the coordinates of section 2, so v_1 = (-a, 0), v_2 = (b, 0), z = (0, d), a, b, d > 0, c = a + b. If v_1 moves up by e, the line v_1 v_2 moves up by eb/c at H to first order, and by nothing if v_1 moves sideways. So the equation at v_1 is 2(-a, -d) + (0, -2mdb/c) = (-1 - c_1, -s_1), and likewise at v_2. This gives
+*The corners v_1 and v_2 if m > 0.* Use the coordinates of section 2, so v_1 = (-a, 0), v_2 = (b, 0), z = (0, d), a, b, d > 0, c = a + b. If v_1 moves up by e, the line v_1 v_2 moves up by eb/c at H to first order, and by nothing if v_1 moves sideways; the tilt of the line changes the distance from z only to second order. So the equation at v_1 is 2(-a, -d) + (0, -2mdb/c) = (-1 - c_1, -s_1), and likewise at v_2. This gives
 
     (6)   2a = 1 + c_1,   2b = 1 + c_2,   2d(1 + mb/c) = s_1,   2d(1 + ma/c) = s_2,
 
@@ -87,6 +87,8 @@ Let h(x) = (1 - cos x)/x on (0, pi]. The sign of h' is that of x cos(x/2) - sin(
 
     (9)   h(x) <= h(y)   if 0 < x <= pi/2 and x <= y <= pi;   in particular h(x) <= 2/pi for 0 < x <= pi/2.
 
+Indeed the maximum of h lies between pi/2 and pi. If y comes before it, h rises from x to y; if y comes after it, h(y) >= h(pi) = h(pi/2) >= h(x).
+
 Let f in (0, pi/2] be the number with sin f = 2r. By (5) every f_j with j >= 3 (every f_j if m = 0) is f or pi - f. Let p be the number of these j with f_j = pi - f, where we take p = 0 if f = pi/2.
 
 **m = 0.** The sum of the angles is p(pi - f) + (k - p) f = 2 pi.
@@ -95,7 +97,7 @@ Let f in (0, pi/2] be the number with sin f = 2r. By (5) every f_j with j >= 3 (
   - p = 1: (k-2) f = pi and Q = (1 + cos f) + (k-1)(1 - cos f) = 2 + pi h(f) <= 4.
   - p = 2: (k-4) f = 0, so k = 4 and Q = 2(1 + cos f) + 2(1 - cos f) = 4.
   - p = 3: (6-k) f = pi with f < pi/2, so 6 - k > 2, against k >= 4.
-  - p >= 4: the sum is more than 4 pi/2. Impossible.
+  - p >= 4: each of the p angles pi - f is more than pi/2, so the sum is more than 2 pi. Impossible.
 
 **m > 0.** By (6), s_1 - s_2 = 2dm(b-a)/c = dm(c_2 - c_1)/c. So theta_1 = theta_2, or, up to a reflection, theta_1 < theta_2 and s_1 < s_2. In the second case theta_1 + theta_2 < pi, because sin does not rise from theta_1 to theta_2 if theta_1 >= pi/2 or theta_2 >= pi - theta_1. Put M = k - 2 >= 2 and
 G = sum_{j>=3} f_j = 2 pi - f_1 - f_2 = theta_1 + theta_2 < 2 pi. Then c_1 + c_2 = 2 cos(G/2) cos((theta_1 - theta_2)/2) <= 2 cos(G/2): in the first case there is equality, in the second cos(G/2) > 0. So Q <= 4 follows from
@@ -106,14 +108,14 @@ G = sum_{j>=3} f_j = 2 pi - f_1 - f_2 = theta_1 + theta_2 < 2 pi. Then c_1 + c_2
   - p = 1: G = pi + Nf with N = M - 2 >= 0 and Nf < pi. The left side is 2 + N(1 - cos f), the right side 2 + 2 sin(Nf/2). N = 0 is clear. N = 1: 2 sin^2(f/2) <= 2 sin(f/2). N = 2: 1 - cos f <= sin f, that is tan(f/2) <= 1. N >= 3: f < pi/3, N(1 - cos f) <= Nf^2/2, 2 sin(Nf/2) >= 2Nf/pi, and
     f/2 < 2/pi.
   - p = 2: G = 2 pi + (M-4) f < 2 pi, so M is 2 or 3. M = 2: both sides are 2 + 2 cos f. M = 3: G = 2 pi - f, the left side is 3 + cos f = 2 + 2 cos^2(f/2), the right side 2 + 2 cos(f/2).
-  - p = 3: 3 pi + (M-6) f = G < 2 pi with f < pi/2 gives 6 - M > 2, so M = 3. Let x = pi - f; then G = 3x with x in (pi/2, 2 pi/3). As G > pi, we have theta_1 = theta_2 = 3x/2 in (3 pi/4, pi). So c_1 < 0, and (7) and 2d <= s_1 give sin x = 2r <= s_1 = sin(3x/2) < sin(3 pi/4) < 0.71, while
+  - p = 3: 3 pi + (M-6) f = G < 2 pi with f < pi/2 gives 6 - M > 2, so M < 4, and M >= p = 3. Let x = pi - f; then G = 3x with x in (pi/2, 2 pi/3). As G > pi, we have theta_1 = theta_2 = 3x/2 in (3 pi/4, pi). So c_1 < 0, and (7) and 2d <= s_1 give sin x = 2r <= s_1 = sin(3x/2) < sin(3 pi/4) < 0.71, while
     sin x > sin(2 pi/3) > 0.86. Impossible.
-  - p >= 4: G > 4 pi/2. Impossible.
+  - p >= 4: G > 4 pi/2 = 2 pi. Impossible.
 
 So P <= Q <= 4, and S >= 1/8 by (4). This proves (2), and with it (1).
 
 **Equality and sharpness.** By sections 1 to 4, equality in (2) needs k = 3, and after moving the extra points it is the configuration at the end of section 2. For n = 3 there are no extra points and c = 1/3: the equilateral triangle. Let n >= 4. The distances e from g to the two equal sides satisfy, by areas,
-cd + 2e(1-c)/2 = cy with c = (n-1)/(2n) and d = y/n, so e = y(n-1)^2/(n(n+1)) > y/n = d since (n-1)^2 > n + 1 for n >= 4. So H is the only boundary point nearest to g, and all extra points were at H from the start. So the minimum on D is taken by one configuration only, up to congruence, and it is not strictly convex. By compactness, near-minimal
+cd + 2e(1-c)/2 = cy with c = (n-1)/(2n) and d = y/n, so e = y(n-1)^2/(n(n+1)) > y/n = d since (n-1)^2 > n + 1 for n >= 4. So H is the only boundary point nearest to g, and all extra points were at H from the start (K and g did not change when we moved them). So the minimum on D is taken by one configuration only, up to congruence, and it is not strictly convex. By compactness, near-minimal
 polygons are near it. It is a limit of strictly convex n-gons: move the n - 3 points apart, onto a very flat arc just outside the base. So the constant in (1) is best possible. QED
 
 ## 5. Proof of Theorem 2

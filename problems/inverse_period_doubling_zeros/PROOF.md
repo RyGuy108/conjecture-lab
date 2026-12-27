@@ -46,31 +46,31 @@ Let phi be the golden ratio and c = log_2 phi = 0.694... . By Lemma 3, A has O(N
 
 ## 3. The gaps of b
 
-Suppose that b is k-regular. Then so is g_n = b_{n+1} - b_n, and since A has no two consecutive numbers, g_n is 1 or 2. A k-regular sequence with finitely many values is k-automatic (J.-P. Allouche, J. Shallit, Theoret. Comput. Sci. 98 (1992) 163-197). So the set S = {n : g_n = 2} is k-automatic. We have
+Suppose that b is k-regular. Then so is g_n = b_{n+1} - b_n, because k-regular sequences are closed under shifts and differences, and since A has no two consecutive numbers, g_n is 1 or 2. A k-regular sequence with finitely many values is k-automatic (for both facts see J.-P. Allouche, J. Shallit, Theoret. Comput. Sci. 98 (1992) 163-197). So the set S = {n : g_n = 2} is k-automatic. We have
 
     (3)   S = {a_j - j - 1 : j >= 0},
 
-because g_n = 2 means that b_n + 1 = a_j for some j, and then n is the number of members of b below a_j - 1, which is a_j - 1 - j. No value is taken twice, as a_{j+1} >= a_j + 2. If a_j - j - 1 = n, then j = O(a_j^c), so a_j = n + O(n^c).
+because g_n = 2 means that b_n + 1 = a_j for some j, and then n is the number of members of b below a_j - 1, which is a_j - 1 - j. Conversely, for every j the even numbers a_j - 1 and a_j + 1 are in b, one after the other. No value is taken twice, as a_{j+1} >= a_j + 2. If a_j - j - 1 = n, then j = O(a_j^c), so a_j = n + O(n^c).
 
 ## 4. k is not a power of 2
 
-The set of base-k words, first digit first and without leading zeros, of the elements of S is an infinite regular language. By the pumping lemma it contains x y^i w for all i >= 0, with some words x, y, w and y not empty. Let y have length s. These words stand for numbers n_i = alpha k^(si) + beta with fixed rational numbers alpha > 0 and beta. By section 3 there is an element of A
+The set of base-k words, first digit first and without leading zeros, of the elements of S is an infinite regular language. By the pumping lemma it contains x y^i w for all i >= 0, with some words x, y, w and y not empty. Let y have length s. These words stand for numbers n_i = alpha k^(si) + beta with fixed rational numbers alpha and beta. Here alpha > 0, because the words have no leading zeros and get longer, so n_i tends to infinity. By section 3 there is an element of A
 that is n_i (1 + o(1)), so its logarithm to base 2 is log_2 alpha + i s log_2 k + o(1). As k is not a power of 2, log_2 k is irrational, and these numbers are dense mod 1. So for infinitely many i the fractional part lies between two fixed numbers inside (log_2(10/8), log_2(11/8)), and for large i of this kind the element of A starts with 1010 in base 2. This contradicts (2).
 
 ## 5. k is a power of 2
 
-Then S is 2-automatic. Take a finite automaton that reads base-2 words, first digit first, and accepts the elements of S. The state after the word 1 0^r is periodic in r from some r_0 on, with a period P. For m > r_0 let T_m be the set of all t with 0 <= t < 2^(m - r_0) and 2^m + t in S. The word of 2^m + t is 1 0^(m-l) followed by the word of t, of length l <= m - r_0 (l = 0 for
+Then S is 2-automatic, since for k = 2^s being k-automatic and being 2-automatic is the same. Take a finite automaton that reads base-2 words, first digit first, and accepts the elements of S. The state after the word 1 0^r is periodic in r from some r_0 on, with a period P. For m > r_0 let T_m be the set of all t with 0 <= t < 2^(m - r_0) and 2^m + t in S. The word of 2^m + t is 1 0^(m-l) followed by the word of t, of length l <= m - r_0 (l = 0 for
 t = 0). So for a given t, whether 2^m + t is in S depends only on m mod P, as long as t < 2^(m - r_0). Hence
 
     (4)   if m < m' and m = m' mod P, then T_m consists of the elements of T_m' below 2^(m - r_0).
 
 T_m is not empty for large m: let e be r_0 + 1 or r_0 + 2, whichever is even. The word 1 0^e 1 ... 1 0 1 with m + 1 digits is in A by Lemma 2. It is 2^m + z with z between 2^(m-e-1) and 2^(m-e), and the element of S that belongs to it by (3) is 2^m + z - O(2^(cm)), which is 2^m + t with 0 <= t < 2^(m - r_0) for large m.
 
-By (4), the least element of T_m is, for all large m in a residue class mod P, a constant q. Fix the residue class. Let a_j = 2^m + z be the element of A with a_j - j - 1 = 2^m + q. Then j = K_m + i, where i is the number of elements of A in [2^m, 2^m + z), so
+By (4), the least element of T_m is, for all large m in a residue class mod P, a constant q: once T_m is not empty, the later sets in the class have the same least element. Fix the residue class. Let a_j = 2^m + z be the element of A with a_j - j - 1 = 2^m + q. Then j = K_m + i, where i is the number of elements of A in [2^m, 2^m + z), so
 
     (5)   z = q + 1 + K_m + i.
 
-Among these i elements there is at most one whose digits are all 1. For every other one, 2^m + z' with z' >= 1, the word is 1 0^e followed by the word of z' with e >= 1, or it starts with 11. If e >= 1, Lemma 2 shows that z' is in A or all digits of z' are 1; so there are O(z^c) + O(log z) of these. If the word starts with 11, then z > z' >= 2^(m-1), and there are at most
-F_m + 1 = O(z^c) elements in all. So i = o(z) + O(1) as m grows, and by (5) z = K_m (1 + o(1)) = (phi^(m+1)/sqrt(5)) (1 + o(1)).
+By section 3, z = q + 1 + j = O(2^(cm)), so z < 2^(m-1) for large m. Let 2^m + z' be one of these i elements other than 2^m. As z' < z < 2^(m-1), its word is 1 0^e followed by the word of z' with e >= 1, and by Lemma 2 z' is in A or all digits of z' are 1. So
+i = O(z^c) + O(log z) = o(z), and by (5) z = K_m (1 + o(1)) = (phi^(m+1)/sqrt(5)) (1 + o(1)).
 
 So log_2 z = (m + 1)c - log_2 sqrt(5) + o(1). Along the residue class m = m_0 + hP this is dense mod 1, because Pc is irrational. As in section 4, for infinitely many m in the class z starts with 1010 in base 2. Since z = o(2^m), the word of a_j = 2^m + z is 1 0^e z with e >= 1 and with z starting with 1010. This contradicts (2). QED
