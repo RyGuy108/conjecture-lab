@@ -626,6 +626,30 @@ Novelty not claimed: J. Sinkovic, whose 2017 project with Z. Dockstader looked f
 
 The least order is not decided. Nothing is claimed as new; the literature search is incomplete (STATEMENT.md). A weight matrix of G is a complex Hermitian matrix with zero diagonal that is zero at every non-edge; nn is the number of eigenvalues \>= 0; G attains the inertia bound if some weight matrix has nn = alpha(G). (1) Checked in CI with integers: every graph with independence number 2 on at most 14 vertices has a weight matrix with exactly 2 eigenvalues \>= 0, by an exact Gaussian-integer matrix for each of the 1948 graphs on 2 to 14 vertices in which every edge is needed (the complements of the maximal triangle-free graphs, whose lists verify.py generates itself); this rests on Lemmas 1 to 3 of PROOF.md. So the least order of a graph with independence number 2 that does not attain the bound is at least 15. (2) Written proof, not checked by any program (PROOF.md, Theorem 2 and Corollary 1, after Lemmas 2.1 and 2.2 and Theorem 4.1 of Chen and Zhang, arXiv:2611.27000v1): the complement of the Clebsch graph (16 vertices, independence number 2) has nn \>= 3 for every weight matrix. With (1) the least order is 15 or 16. (3) Computed off CI (offci\_order15.py, exact matrices in order15.json.gz, re-checked with the integer code of verify.py and by a separate program in the review): of the 5036 graphs on 15 vertices with independence number 2 in which every edge is needed, 5035 have a weight matrix with exactly 2 eigenvalues \>= 0; the one left is the complement of the Clebsch graph minus a vertex. So the least order is 15 exactly if that graph has no such matrix, and 16 otherwise. Not established: whether the complement of the Clebsch graph minus a vertex attains the bound; the numerical search finds no matrix, which proves nothing, and three families of certificates gave bounds below 2 (RESULT.md). PROOF.md is by account D and was reviewed for correctness by account A on another model (RESULT.md, Review).
 
+### inverse_period_doubling_zeros
+
+**[Zeros of the inverse period-doubling sequence](../problems/inverse_period_doubling_zeros/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised: the increasing sequence of all n with u\_n = 0, where u is the inverse of the period-doubling sequence under composition of power series over the field with two elements (A317544), is not k-regular for any k \>= 2. This answers Problem 29 of N. Rampersad and M. Stipulanti (arXiv:1807.11899) with no; they prove the same for the positions of 1. In CI: for m = 3 to 22, the first index from 2^m on at which this sequence has a gap of 2, which illustrates the proof. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not read.
+
+### inverse_thue_morse_primes
+
+**[The inverse of the generalized Thue-Morse sequence for primes above 3](../problems/inverse_thue_morse_primes/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every prime p \>= 5, Conjectures 2.15, 2.16 and 2.17 of L. Merta (DMTCS 22:1 (2020) \#15, arXiv:1810.03533) hold. Let c be the inverse, under composition of power series over the field with p elements, of the sequence of digit sums in base p. Then c\_(pm+i) = 0 for (p+1)/2 \<= i \<= p-2; the non-zero terms have density 0, no run of them is longer than (p+3)/2, and there are arbitrarily long runs of zeros; the automaton of c is reset by a word of length 2 and has the structure described in the source. The source had p = 3 and 5, and p = 2 from Gawron and Ulas. For p = 5 and p = 11 the proof uses explicit words that verify.py applies in CI. Also in CI: the automata for p = 3, 5 and 7, with 28, 2236 and 571306 states. No earlier proof was found in the places listed in STATEMENT.md, but two MathDB pages on Conjectures 2.15 and 2.16 were not read, and neither were Google Scholar, MathSciNet and zbMATH.
+
 ### isolation_packing_two_trees
 
 **[Isolation number, domination number and packing number in 2-trees and outerplanar graphs](../problems/isolation_packing_two_trees/)**
@@ -806,6 +830,18 @@ R\_ord(G5) = 19 and R\_ord(G6) \>= 26 for rows 5 and 6 of Table 7 of arXiv:2511.
 
 Certified reproduction: every ordered Ramsey number R\_ord(H1, H2) with H1, H2 orderings of K\_4 minus an edge (D\<ab\> = all pairs of 1 \< 2 \< 3 \< 4 except {a, b}). Diagonal: R\_ord(D12) = R\_ord(D34) = 12, R\_ord(D23) = 13, R\_ord(D13) = R\_ord(D24) = 14, R\_ord(D14) = 15. Off-diagonal, nine pairs up to reflection: (D12, D13) = (D12, D14) = (D12, D24) = (D13, D23) = (D14, D23) = 14, (D12, D23) = (D12, D34) = 13, (D13, D14) = (D13, D24) = 15. Not new values: every one equals the uncertified Minisat Table 1 of Overman, Alm, Coffey, Langhoff (Australas. J. Combin. 88 (2024)), and arXiv:2511.04364 (Section 4.3, Table 6) cites the diagonal ones as known. What this record adds is certificates; none were found in the searches listed in STATEMENT.md (MathSciNet, zbMATH and Google Scholar not searched; Balko-Cibulka-Kral-Kyncl 2015 not opened). Corrections 2026-12-23: earlier versions said that Overman's D13 and (D13, D14) entries were wrong (both agree) and that this closes three cells arXiv:2511.04364 leaves open (that paper calls the values known). Lower bounds, checked in CI: 21 explicit colourings (all 6 diagonal and 15 off-diagonal cases) checked over all 4-subsets by verify.py. Upper bounds: CaDiCaL 1.7.3 UNSAT on 393 CNFs (colour-swap unit for diagonal cases only; D14 at N = 15 and five off-diagonal pairs split into 64 cubes each; mirror pairs by reversing the vertex order); verify\_unsat.py rebuilds them and matches their hashes but checks no proof, and would accept a false bound with a recomputed hash; 393 text LRAT proofs (34.5 GB, kept outside the repo, SHA-256 in unsat.json) all checked off-CI by this repo's lrat\_check.c (accepted), and 99 of them (all 69 diagonal, the 4 single off-diagonal CNFs, 26 of the 64 (D12, D24) cubes) also by check\_lrat.py. Re-checked off-CI on 2026-12-22/23 by account D: all 393 solved again with CaDiCaL 3.1.1, every proof accepted by drat-trim, lrat-check and cake\_lpr; the 324 off-diagonal proofs of that run were deleted afterwards and the repo holds no log of it. The 69 diagonal proofs of that run (not the author's files: 37 differ from the lrat\_sha256 in unsat.json) are stored (proofs/manifest.json) and checked in CI by cake\_lpr, 19 large ones only when added or changed and weekly. Literature rechecked 2026-12-23. Reviewed by account D on another model on 2026-12-25 (RESULT.md, Review; a review of correctness): all 21 values computed again with separate code, the upper bounds from solver answers, with proofs checked only for 13 single CNFs and only by checkers written in this repo; the author's 393 proofs and the off-CI pass were not checked again.
 
+### orientation_distance_paths
+
+**[Colouring the orientation distance graphs of paths](../problems/orientation_distance_paths/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for two questions of W. Goddard and K. Kanakadandi (Discuss. Math. Graph Theory 27 (2007) 125-136, p. 136). First: the orientation distance graph of the path with 2k vertices has chromatic number 1 for k = 1, 3 for k = 2 and 4 for every k \>= 3. The source conjectures 3 (it prints 'n odd', a slip for even, since for odd n the graph is bipartite). Second: if a graph G has an orientation that is isomorphic to no other orientation of G, then the orientation distance graph of G is bipartite; this proves a claim of Chartrand, Erwin, Raines and Zhang whose proof the source calls incomplete. In CI: the chromatic numbers for 2, 4, ..., 14 vertices, from the definition. No earlier answer was found in the places listed in STATEMENT.md, but a thesis of 2009 that cites the source was not read, and neither were Google Scholar, MathSciNet and zbMATH.
+
 ### percolation_threshold_bounds
 
 **[Rigorous bounds on the square-lattice site percolation threshold](../problems/percolation_threshold_bounds/)**
@@ -865,6 +901,18 @@ Both questions open. No counterexample found in a stated class (computational, n
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Not a record: nothing below 63 found; 27 \<= N \<= 63 stands (AAAI 2026 SAT search also failed to beat 63). Reproduction of N \<= 63 (Mirzakhani 1996): a 63-vertex non-4-choosable planar graph built from four copies of her 17-vertex block, checked exactly by verify.py (sphere triangulation, no list colouring for each apex colour). It is not her graph: the blocks agree up to colour names but share other edges; her graph, typed in from page 4 of a preprint scan, is a control and passes the same check. Computational, exhaustive: in Mirzakhani's apex scheme a smaller graph needs a forcing disk with \<= 16 vertices, and none exists among polygon dissections with one hub per face of size \>= 4 (all 2,143 disks, boundary 4..15); at 17 vertices the author's search finds only Mirzakhani's block, whose forbidding pattern is unique up to colour permutation (not repeated by the reviewer). Computational, exhaustive (2026-12-20): in the same palette model, no forcing disk with \<= 16 vertices exists among all near-triangulated disks (boundary a cycle on the apex's neighbours, inner faces triangles): every vertex of every minimum-degree-4 sphere triangulation on \<= 17 vertices from plantri 4.5 (65,619 on 16 and 357,504 on 17 vertices) tested exactly, with a reduction showing smaller gadgets need no other disks; positive control re-finds Mirzakhani's block. Computational, exhaustive (2026-12-23), reviewed by account D the same day and found to hold: the same for ANY lists. Precise form (the reviewer's wording, proof of the reduction in RESULT.md): every planar graph on at most 17 vertices can be coloured from any lists with one vertex precoloured and 4 colours at every other vertex; Mirzakhani's block plus the apex (18 vertices) cannot. Method: the statement reduces to 11,828,059 (triangulation, apex) pairs; Nullstellensatz certificates (coefficients mod 2^61-1) for all but 19, those 19 decided colourable by a hub decomposition plus SAT. The reviewer redid every pair with separate code (plantri 5.8, mod 2^31-1: the same 19 left over) and settled the 19 by exhaustive search and by SAT with LRAT proofs accepted by cake\_lpr. All of this was checked off-CI; the proofs are not stored. Consequence: each forcing block has at least 17 vertices, so a construction with one apex whose four blocks share at most 6 vertices in all, as in Mirzakhani's graph, has at least 63; constructions whose blocks overlap more, or without an apex, are not covered. No earlier source found (searches of 2026-12-23); Mirzakhani's 1996 paper, read on 2026-12-23, makes no claim about the least size of a block or about small planar graphs. The full text of the AAAI 2026 paper was not read, and no novelty review has passed. Stays partial: the question N \<= 62 is open.
+
+### polygon_squared_distances
+
+**[Least sum of squared distances in a convex polygon of given perimeter](../problems/polygon_squared_distances/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for n \>= 3 the sum T\_n of the squared distances of all pairs of vertices of a convex n-gon with perimeter P satisfies T\_n \>= (n^2 - 1)/(8n) P^2, and the constant is best possible for every n. Equality holds only for the equilateral triangle; for n \>= 4 the polygons that come close are near an isosceles triangle with base (n-1)P/(2n) and the other n - 3 vertices at the midpoint of the base. This answers remaining open problem 1 of Larcher and Pillichshammer (Amer. Math. Monthly 115 (2008), p. 354). Also proved there: the best constants for closed polygons that need not be convex, which sharpen Theorems 1 and 3 of arXiv:0912.3929. In CI: for n = 3 to 24, a strictly convex polygon with integer corners within the factor 1 + 10^-7 of the bound. Earlier bounds were 2n/(3 pi^2) P^2 and smaller. No earlier proof was found in the places listed in STATEMENT.md, but a paper of J. Januszewski (Geombinatorics XXI(3), 2012) whose title is close to the extremal example was not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### q8_c4_free_extremal
 

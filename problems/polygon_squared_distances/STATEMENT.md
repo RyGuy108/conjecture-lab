@@ -1,0 +1,41 @@
+# Least sum of squared distances in a convex polygon of given perimeter
+
+- **Field:** discrete geometry (metric inequalities)
+- **Source:** G. Larcher, F. Pillichshammer, "The Sum of Distances Between Vertices of a Convex Polygon with Unit Perimeter", Amer. Math. Monthly 115 (2008) 350-355, doi:10.1080/00029890.2008.11920535, p. 354, remaining open problem 1:
+  "Give a best possible lower bound for T_n and a corresponding convex polygon."
+  Second source, for closed polygons: A. Dumitrescu, "Metric inequalities for polygons", J. Comput. Geom. 4 (2013) 79-93, arXiv:0912.3929v4, Theorems 1 and 3.
+- **Added:** 2026-12-27
+- **Other AI projects on this source:** none of the matches is on this question. FlareZ123/sniper names a theorem of Pillichshammer on squared distances for points of given diameter, a different problem.
+
+## Statement
+
+Let n >= 3 and let x_1, ..., x_n be the vertices of a convex n-gon in the plane with perimeter 1. T_n is the sum of |x_i - x_j|^2 over all pairs i < j. Repeated vertices and angles of 180 degrees are not allowed; allowing them does not change the constant.
+
+**Target.** The largest constant c_n with T_n >= c_n for all such polygons, and the polygons that come closest to it.
+
+There is no Lean statement.
+
+## Literature check
+
+- **Searches** (2026-12-26 and 2026-12-27):
+  - `conjecture-lab prior` in the 27 repositories of prior-repos.toml, fetched on 2026-12-27: both sources, "Pillichshammer", "sum of squared distances": no work on it.
+  - OpenAlex: the 13 papers listed as citing the first source and the 3 citing the second, by title and abstract, and searches for the words of the problem. alphaXiv, two web search engines, GitHub code search: nothing with the constant (n^2-1)/(8n).
+  - Not searched: Google Scholar, MathSciNet, zbMATH. Zenodo was searched only through web search.
+- **Sources:**
+  - Both sources, opened 2026-12-26 and read.
+  - Not opened, no copy found: P. Novotny, Geombinatorics XVIII(4) (2009) and XX(3) (2011) 115-116; J. Januszewski, Geombinatorics XX(3) (2011) 110-114; and **J. Januszewski, "A convex polygon with small sum of squared distances between its vertices", Geombinatorics XXI(3) (2012) 97-100**. By its title the last one may already have the extremal
+    polygon, and even the constant. It has to be read before anything here is called new.
+  - arXiv:2612.35033 (21 December 2026), read through its abstract: a relative of the problem for area measure, not this one.
+- **What is known:** T_n > n/(4 pi^2) (first source), n/(2 pi^2) (Novotny 2009) and 2n/(3 pi^2) (Januszewski 2011), the last two as quoted by Dumitrescu, who calls the last the current best; examples with n/8 (Novotny 2009). The largest value of T_n is known (first source).
+- **Verdict:** open in the source, with later bounds that are not best possible; no solution found in the places above. This folder adds a written proof of the best constant.
+
+## Target screen
+
+- **Why this target:** a short question in a much-read journal with only a handful of follow-ups.
+- **Best known and the gap:** between about 0.068 n and 0.125 n.
+- **What would count:** the best constant for every n; or the best constant for large n.
+- **First attack:** the sum is n times the moment about the centroid, so extra vertices go to the nearest boundary point; then few corners are left.
+
+## Plan
+
+A minimum exists for polygons with repeated and flat vertices. The equations at a minimum bound the perimeter when there are four or more corners, and triangles are done by hand. search.py writes polygons close to the bound; verify.py re-checks them with integers.

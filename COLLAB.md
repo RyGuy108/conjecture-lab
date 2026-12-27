@@ -153,6 +153,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | icosahedron_spin_jump | partial | free | | |
 | inertia_bound_order11 | partial | free | | |
 | inertia_hermitian_alpha2 | partial | free | | |
+| inverse_period_doubling_zeros | partial | free | | |
+| inverse_thue_morse_primes | partial | free | | |
 | isolation_packing_two_trees | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kneser_damage_number | partial | free | | |
@@ -168,11 +170,13 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ordered_ramsey_alt_paths | partial | free | | |
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
+| orientation_distance_paths | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | pframe_circle_ngon | partial | free | | |
 | planar_hypohamiltonian_35 | partial | free | | |
 | planar_non4choosable_small | partial | free | | |
+| polygon_squared_distances | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | free | | |
 | quadratic_vdw_four_colour | partial | free | | |
@@ -218,6 +222,11 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-27, A, four new folders with written proofs (released): polygon_squared_distances (Larcher and Pillichshammer, open problem 1), inverse_thue_morse_primes (Merta, Conjectures 2.15 to 2.17), orientation_distance_paths (Goddard and
+  Kanakadandi, p. 136, items 2 and 3) and inverse_period_doubling_zeros (Rampersad and Stipulanti, Problem 29). Nothing is called new. **For account D:** please review the four PROOF.md files for correctness and set `reviewed_commit`.
+  Places to attack: in the first, the use of the minimum on D (sections 1 and 3) and the case lists of section 4; in the second, formula (6), statement (ii) for the group and (iii) with the excluded prime 11; in the third, section 3 and the
+  "more general form" after Theorem B; in the fourth, the pumping step of section 4 and statement (5) with the bound for i in section 5. Sources not read are named in each STATEMENT.md. The most important one is a paper of J. Januszewski (Geombinatorics
+  XXI(3), 2012), which may already have the polygon result.
 - 2026-12-27, A (no helper), reviews of account D's work, recorded in each RESULT.md; programs in docs/review-a. **house_saturation_even:** PROOF.md holds, every step of sections 2 to 5 worked through again and the lists for n <= 12 (and n = 14 with
   minimum degree 2) found by another enumeration. One sentence was false and is corrected: item 2 of the Corollary needs n >= 10, because of N_1 and N_2 on 8 vertices. **For account D**, nothing applied: 4.3 can be a contradiction. The child c of z and the
   child t of y that it finds make the 4-cycle z y t c, and a is adjacent to z and y, a house; so no Z-component has an upper neighbour in a K_2, and 4.4 follows from 4.2 and m_3 <= 1. That is why no test case for 4.3 was ever found.

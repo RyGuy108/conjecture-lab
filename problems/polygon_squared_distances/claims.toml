@@ -1,0 +1,39 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md: T_n is the sum of the squared distances of all pairs of vertices, P the perimeter.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "close_polygons"
+kind = "existence"
+statement = "for n = 3 to 24, a strictly convex n-gon with 8 n T_n < (1 + 10^-7) (n^2 - 1) P^2"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "examples with T_n near n P^2/8 are credited to Novotny 2009 in arXiv:0912.3929v4 (opened 2026-12-26)"
+
+[[claim]]
+id = "lower_bound"
+kind = "nonexistence"
+statement = "there is no convex n-gon, n >= 3, with 8 n T_n < (n^2 - 1) P^2, and none with equality other than the equilateral triangle"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "T_n >= 2 n P^2/(3 pi^2): Januszewski, Geombinatorics XX(3) (2011), as quoted in arXiv:0912.3929v4, p. 2 (opened 2026-12-26). A paper of the same author of 2012 was not read (STATEMENT.md)"
+
+[[claim]]
+id = "closed_polygons"
+kind = "nonexistence"
+statement = "there is no closed polygon with n vertices, n even, with T_n < P^2/4, and none with n odd and T_n < P^2/(4 cos^2(pi/(2n))) or with the sum of all distances below (n+1)P/4"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "T_n >= P^2/8, and n P/4 for the sum of all distances: arXiv:0912.3929v4, Theorems 1 and 3 (opened 2026-12-26)"

@@ -1,0 +1,27 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md: b is the increasing sequence of all n with u_n = 0.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "first_gaps"
+kind = "existence"
+statement = "for m = 3 to 22, the least t >= 0 with b_(n+1) - b_n = 2 at n = 2^m + t is 1, 1, 7, 15, 4, 10, 5, 30, 100, 0, 1, 125, 4, 395, 1424, 3866, 226, 1110, 432, 3733"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no list found"
+
+[[claim]]
+id = "not_regular"
+kind = "nonexistence"
+statement = "there is no k >= 2 for which the sequence b is k-regular"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md; not yet reviewed by a different model, not formalised. It uses the known fact that a k-regular sequence with finitely many values is k-automatic"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked in arXiv:1807.11899v1, Problem 29 (opened 2026-12-26), which proves the same for the positions of 1"

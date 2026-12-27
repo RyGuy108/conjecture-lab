@@ -1,0 +1,53 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "automaton_3"
+kind = "existence"
+statement = "p = 3: the automaton has 28 states, 20 of them in one strongly connected part, and a word of length 2 resets it"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = "= 28"
+previous_best_source = "arXiv:1810.03533v3 (opened 2026-12-26)"
+
+[[claim]]
+id = "automaton_5"
+kind = "existence"
+statement = "p = 5: the automaton has 2236 states, 2224 of them in one strongly connected part, and a word of length 2 resets it"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = "= 2236"
+previous_best_source = "arXiv:1810.03533v3 (opened 2026-12-26)"
+
+[[claim]]
+id = "automaton_7"
+kind = "existence"
+statement = "p = 7: the automaton has 571306 states, 571290 of them in one strongly connected part, and a word of length 2 resets it"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not computed in arXiv:1810.03533v3 (opened 2026-12-26)"
+
+[[claim]]
+id = "conjectures"
+kind = "nonexistence"
+statement = "there is no prime p >= 5 for which Conjecture 2.15, 2.16 or 2.17 of arXiv:1810.03533 fails"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md; not yet reviewed by a different model, not formalised. For p = 5 and p = 11 it uses explicit words, which verify.py applies in CI"
+novelty = "none"
+previous_best = ""
+previous_best_source = "p = 2, 3 and 5: arXiv:1810.03533v3 (opened 2026-12-26). Two MathDB pages on Conjectures 2.15 and 2.16 were not read (STATEMENT.md)"
