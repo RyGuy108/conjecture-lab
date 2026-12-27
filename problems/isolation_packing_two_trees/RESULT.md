@@ -16,6 +16,24 @@ iota is the isolation number, gamma the domination number and rho the packing nu
 - **R** (added 2026-12-26, RATIO.md; sections 1 and 2 reviewed for correctness by account D on another model, 2026-12-26, Review below). The smallest MOPs other than the sun with gamma > (3/2) rho have 17 vertices, and there are exactly 15 of them, all with gamma = 5 and rho = 3 (computation, two programs). For every k >= 2 a
   MOP on 7k - 4 vertices has gamma >= 2k - 1 and rho <= k (half a page, by hand).
 
+**Lean (added 2026-12-26 by account D, on `claude-fable-5-2`).** The part of R that RATIO.md proves by hand is now proved in Lean 4, in
+`ConjectureLab/Problems/IsolationPackingTwoTrees.lean`, from definitions written out in the frozen challenge `ConjectureLab/Challenges/IsolationPackingTwoTrees.lean` (STATEMENT.md has
+a table that says what each definition is and why it is the paper's notion):
+
+- `conjecture3_false : Claim`. Conjecture 3 of Gómez and Gutiérrez, as stated in the challenge, is false.
+- `seventeen_vertex_case : SeventeenVertexCase`. The graph G_3 has 17 vertices, is maximal outerplanar, is not the sun, and has rho = 3 and gamma = 5.
+- `family_case : FamilyCase`. For every k >= 2 the graph G_k has 7k - 4 vertices, is maximal outerplanar, and has rho = k and gamma = 2k - 1.
+
+The proofs are the hand argument, for every number of blocks at once: a dominating set has a vertex in N[z] and two vertices with each index, because N[u], N[v] and N[q] have no common vertex;
+b with all r and s dominates; a packing has at most one of the vertices in N[b] and at most one in each block, where any two vertices have a common closed neighbour among p, r, s; z with all v is a packing;
+and the vertices are added on outer edges in the order of RATIO.md, by induction on the blocks. Nothing is found by search, and the equalities do not use Theorem B. There is no `sorry`, no `native_decide` and no axiom beyond
+`propext`, `Classical.choice` and `Quot.sound`. The same file checks the definitions on the sun: with them the sun is maximal outerplanar and has gamma = 2 and rho = 1 (`isMOP_sun`, `dominationNumber_sun`,
+`packingNumber_sun`; six vertices, case by case), so the conjecture needs its exception and `sun` is the graph that it excludes.
+
+What Lean does not check is that the definitions say what the paper means. They were written by the account that wrote the proofs, before the proofs, and no other account has compared them with the paper yet;
+`reviewed_commit` is therefore taken out of `status.toml` (METHOD.md, section 6) until one has. PROOF.md, verify.py, RATIO.md and verify_ratio.py are unchanged since the reviews below. Not in Lean: the least order 17, the
+count of 15 graphs, and Theorems A, B and C. Nothing here is called new: graphs with these orders and values were public before (Earlier work, below).
+
 **R refutes a published conjecture.** Conjecture 3 of Gómez and Gutiérrez, Discrete Math. 348 (2025) 114393, p. 8: "For any maximal outerplanar graph G distinct from the sun graph, gamma(G) <= (3/2) rho(G)." It was tested there through 14 vertices, and it fails first at 17. The text was
 copied from the published PDF by Ryan's browser agent on 2026-12-26. arXiv:2606.18172, p. 15, describes the conjecture as the weaker Theorem B, which is true. No earlier statement that it is false was found, but one of the 15 graphs was public before (Earlier work, below). Sections 1 and 2 of RATIO.md were reviewed for correctness by account D on 2026-12-26 (Review below); the search for earlier work was not.
 
@@ -37,6 +55,12 @@ machine-found results.
 **R:** `uv run python problems/isolation_packing_two_trees/verify_ratio.py` (2 s, in CI) and `ratio_census.cpp` (off CI, 14 s to 18 vertices; to 15 in the tests). RATIO.md, section 2, says what each does. Controls: `controls/verify_ratio/`.
 A third program, `all_triangulations.cpp` (added 2026-12-26 after the review below, not reviewed), runs through every triangulation of the polygon with n labelled corners and finds gamma and rho of each by trying vertex sets in order of size. To 17 vertices it gives the same counts as
 `verify_ratio.py` for every pair (rho, gamma); for 17 (`./all_triangulations 17 hits.txt`, about 20 s, off CI) these are 9,694,845 triangulations, 510 of them with gamma > (3/2) rho. The tests repeat the comparison to 13 vertices.
+**Lean (R, the family and Conjecture 3):** `lake build` (in CI with the kernel replay and the axiom audit, `make check`); the proof module alone takes 17 s
+(`lake env lean ConjectureLab/Problems/IsolationPackingTwoTrees.lean`, Lean 4.36.0, Mathlib v4.36.0, Apple M1 Pro). `uv run conjecture-lab audit-lean` reports the axioms of every declaration and that
+`conjecture3_false` has type `Claim`. That `family m` is the graph of RATIO.md was tested before the challenge was frozen and is tested in CI: `lean_export.lean` prints its edges for m = 1, ..., 4
+(`lake env lean problems/isolation_packing_two_trees/lean_export.lean`, output in `lean_family_edges.txt`), and test_problem.py compares them with `verify_ratio.family(k)` for k = m + 1 and finds gamma and rho
+of the printed graphs from the definitions for k = 2, 3. CI does not run Lean on `lean_export.lean`; the challenge is pinned by its SHA-256, so the printed edges cannot go stale unnoticed unless that file is changed.
+
 The rest of this section is on A, B and C.
 
 **In CI:** `uv run python problems/isolation_packing_two_trees/verify.py` (about 3 s of processor time, standard library, integers only). It checks
@@ -250,6 +274,10 @@ The points most worth a reviewer's time: the statement of the states in PROOF.md
 is present; Lemma 6, case r = 1; and in section 6 the claim that the two parts of a part are parts, and that one of them is linked.
 
 ## Dead ends
+
+- Lean, 2026-12-26: `deriving Fintype` for the two small vertex types failed inside the challenge file (the derive handler under `module`); the challenge has no instances, and the proof module gives them by hand. A first
+  version of the step "two vertices of a block have a common closed neighbour" tried three witnesses in turn with `first | exact ⟨_, by simp, by simp⟩ | ...`; a failing `by simp` inside `exact` was logged and not
+  caught, so it was replaced by the argument of the hand proof (`block_hubs`, `block_common`).
 
 - gamma <= c rho + d with c = 3/2, 5/3, 7/4, 9/5: the closure diverges for MOPs, as it must (family B).
 - gamma <= iota + rho: true for all small MOPs, false in general (above).

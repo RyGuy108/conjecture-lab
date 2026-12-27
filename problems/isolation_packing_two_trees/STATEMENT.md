@@ -25,12 +25,36 @@ Three statements are treated, each on its own:
 - **C.** iota(G) <= 2 rho(G) - 1 for every connected outerplanar graph G other than C5, one vertex included. (C5 has
   iota = 2, rho = 1.)
 
-In each case also: equality for every value of rho. Proofs: PROOF.md. There is no Lean statement.
+In each case also: equality for every value of rho. Proofs: PROOF.md. There is no Lean statement of A, B or C; the part of R about Conjecture 3 has one (below).
 
 Added on 2026-12-26 (RATIO.md):
 
 - **R.** The least order of a MOP other than the sun with gamma > (3/2) rho is 17, and there are exactly 15 such MOPs on 17 vertices. For every k >= 2 there is
   a MOP on 7k - 4 vertices with gamma >= 2k - 1 and rho <= k. This refutes Conjecture 3 of Gómez and Gutiérrez, Discrete Math. 348 (2025) 114393, p. 8.
+
+### The Lean statement (added 2026-12-26)
+
+`ConjectureLab/Challenges/IsolationPackingTwoTrees.lean`, frozen before any proof was written (commit 3f14a48). It states the part of R that is
+proved by hand in RATIO.md, section 1, and nothing about the least order 17 or the count 15. Graphs are Mathlib's `SimpleGraph` on a type `V`;
+Mathlib has no domination number, packing number or outerplanar graph, so these are defined in the file:
+
+| Lean | Says | Why it is the paper's notion |
+| --- | --- | --- |
+| `closedNbhd G v` | the set made of `v` and the neighbours of `v` | N[v] above |
+| `IsDominating G D` | for every vertex `v` some member of the finite set `D` lies in N[v] | "N[S] = V(G)": every vertex is in `D` or next to a member of `D` |
+| `dominationNumber G` | the infimum of the sizes of dominating sets | gamma above; for a finite graph the set of sizes is not empty, and the infimum of a non-empty set of natural numbers is its least element |
+| `IsPacking G S` | N[u] and N[v] are disjoint for all different `u`, `v` in `S` | "pairwise disjoint closed neighbourhoods" |
+| `packingNumber G` | the supremum of the sizes of packings | rho above; for a finite graph the set of sizes is not empty and bounded, so the supremum is its greatest element |
+| `MopStage G S O`, `IsMOP G` | the part of `G` on the vertex set `S` is built from a triangle of `G` by adding, one at a time, a vertex outside `S` whose neighbours in `S` are exactly the two ends of an outer edge; `O` is the set of outer edges, and a covered edge is replaced by the two new ones. `IsMOP G`: all vertices are reached | a triangulated polygon with at least 3 vertices is a triangle, or one with one vertex less plus a vertex of degree 2 on a side of that polygon; the sides are the outer edges. The proof in RATIO.md uses this very description. Graphs with one or two vertices are left out, as above |
+| `sun`, `IsSun G` | the graph on `0, ..., 5` with the triangle `0 1 2` and `3` on `0 1`, `4` on `1 2`, `5` on `0 2`; `G` is isomorphic to it | the sun above |
+| `Conjecture3` | for every finite type `V` and graph `G` on it: if `IsMOP G` and not `IsSun G`, then `2 * dominationNumber G <= 3 * packingNumber G` | Conjecture 3 as quoted in RATIO.md, with gamma <= (3/2) rho multiplied by 2 |
+| `Claim` | `Conjecture3` does not hold | "it is false" |
+| `family m` | the graph of RATIO.md, section 1, with `m = k - 1` blocks, on `b, y, z` and seven vertices `c, p, q, r, s, u, v` for each `j < m`; block `j` there is block `i = j + 1` of RATIO.md and `c j` is its `c' = c(i-1)` | edge for edge the list of RATIO.md (the comments in the file follow its sentences); checked for k = 2, ..., 5 by printing the edges from Lean and comparing (`lean_export.lean`, test_problem.py) |
+| `FamilyCase` | for every k >= 2: `family (k - 1)` has 7k - 4 vertices, is a MOP, and has rho = k and gamma = 2k - 1 | Theorem 1 of the note; RATIO.md, section 1, has gamma >= 2k - 1 and rho <= k and gets the equalities from Theorem B, which the Lean proof does not use |
+| `SeventeenVertexCase` | `family 2` has 17 vertices, is a MOP, is not the sun, and has rho = 3 and gamma = 5 | the case k = 3 |
+
+`Conjecture3` is about graphs with at least 3 vertices only, so it asks for less than the paper's sentence if that includes K1 and K2; a counterexample to it is one to the paper's.
+The graph G_k of Ryan's note on Conjecture 3 (its Section 2) and the one of RATIO.md, section 1, are the same: the same vertices, the same edges, and the same order of adding them.
 
 ## Literature check
 
