@@ -3456,6 +3456,22 @@
   the conditions of Lemma 1 or 2 hold on every board with 2k+2 $\le$ n $\le$ 6k+11 and n $\le$ m $<$ (2k+1)n/3, for every k from 2 to 20 & a step of the proof in this folder; values for k $=$ 2 and k $=$ 3 on all boards: arXiv:1509.08208 and arXiv:1807.08104 (opened 2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request \\
   no total k-dominating set of K\_n [] K\_m has fewer than f(n,m,k) cells, for all n, m, k & weaker bounds for general k: arXiv:2001.07850v4, Lemma 2.1 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
   there are no k $\ge$ 2 and m $\ge$ n $\ge$ 6k+12 with gamma\_kt(K\_n [] K\_m) different from f(n,m,k) & asked as Open Problems 1 and 2: arXiv:2001.07850v4, p. 19; k $=$ 2 and 3 were known: arXiv:1509.08208, arXiv:1807.08104 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{ruin_time_least_variance/table_16}{}{for all 914 states with at most 16 units, the least variance of T over all strategies is the number in result.json, and always playing a closest pair attains it}%
+  {doi:10.1017/apr.2016.17, p. 614, has a strategy with the variance 22 for (1, 2, 2) (read 2026-12-27)}%
+  {doi:10.1017/apr.2016.17, p. 614, has a strategy with the variance 22 for (1, 2, 2) (read 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{ruin_time_least_variance/closest_pair}{}{there is no start and no strategy with a smaller variance of T than always playing two players whose fortunes have the least difference}%
+  {asked as problem (7) in doi:10.1017/apr.2016.17, p. 612 and p. 614 (read 2026-12-27)}%
+  {asked as problem (7) in doi:10.1017/apr.2016.17, p. 612 and p. 614 (read 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{ruin_time_least_variance/value}{}{a formula for the least variance: the sum over M $\ge$ 1 of M times the maximum of N\textasciicircum{}2 - sum x\_i\textasciicircum{}2 - 2M sum (i - 1) x\_i over the partitions x of N that majorize the start}%
+  {not stated in the sources read (STATEMENT.md)}%
+  {not stated in the sources read (STATEMENT.md)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@ruin_time_least_variance}{%
+  for all 914 states with at most 16 units, the least variance of T over all strategies is the number in result.json, and always playing a closest pair attains it & doi:10.1017/apr.2016.17, p. 614, has a strategy with the variance 22 for (1, 2, 2) (read 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no start and no strategy with a smaller variance of T than always playing two players whose fortunes have the least difference & asked as problem (7) in doi:10.1017/apr.2016.17, p. 612 and p. 614 (read 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  a formula for the least variance: the sum over M $\ge$ 1 of M times the maximum of N\textasciicircum{}2 - sum x\_i\textasciicircum{}2 - 2M sum (i - 1) x\_i over the partitions x of N that majorize the start & not stated in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{sibuya_stirling_second_kind/small_n}{300}{(m-1)\textasciicircum{}2/(n-m+1) * S(n,m)/S(n,m-1) is strictly decreasing in m, 2 $\le$ m $\le$ n, for every n from 3 to 300}%
   {numerical evidence without a range: Sibuya, Ann. Inst. Statist. Math. 40 (1988), p. 699 (opened 2026-12-26)}%
   {numerical evidence without a range: Sibuya, Ann. Inst. Statist. Math. 40 (1988), p. 699 (opened 2026-12-26)}%
