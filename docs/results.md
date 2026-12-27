@@ -326,6 +326,18 @@ R\_cyc(NM\_2k,K\_l) = kl for (k,l) = (5,4), (4,6), (3,8), (6,4), (5,5), (7,4). N
 
 Explicit circular words give R\_cyc(NM\_36,K\_10) \>= 181, R\_cyc(NM\_60,K\_7) \>= 211, R\_cyc(NM\_84,K\_8) \>= 337, R\_cyc(NM\_62,K\_9) \>= 281, R\_cyc(NM\_70,K\_9) \>= 321 and R\_cyc(NM\_80,K\_11) \>= 451, each above kl, the value in Conjecture 4.36 of arXiv:2604.16188; checked from the definition by verify.py. PROOF.md proves by hand R\_cyc(NM\_{2(l+8)},K\_l) \>= l^2+9l-9 for l \>= 5, which is above kl from l = 10 on. The conjecture was already refuted, for every fixed l \>= 3 and large k that are not named, by Kucheriya, Petr and Yan (arXiv:2611.08375, Theorem 4.1, Nov 2026); only the explicit cases are from here. No earlier source with an explicit k was found (searches of 2026-12-24; Google Scholar, zbMATH, MathSciNet and the OEIS search not read). Not shown: the smallest k for any l, upper bounds, anything explicit for l \<= 6. PROOF.md was reviewed by account D, on another model, on 2026-12-24 and found to hold (a review of correctness, not of novelty; Theorem 4.1 of arXiv:2611.08375, on which only Corollary 8 rests, was not opened in it).
 
+### ducci_two_dimensional_vanishing
+
+**[Two-dimensional Ducci sequences: which sizes always vanish](../problems/ducci_two_dimensional_vanishing/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Map D2(a)\_{i,j} = \|a\_{i,j} + a\_{i+1,j+1} - a\_{i+1,j} - a\_{i,j+1}\| on n1 x n2 integer arrays with cyclic indices (F. Breuer, Ducci sequences in higher dimensions, INTEGERS 7 (2007) A24, p. 11). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: all D2-sequences vanish if and only if min(n1, n2) \<= 2 (the 'if' direction is stated in the source); if n1 or n2 is a power of 2, every D2-sequence vanishes or is unbounded; if 4 divides n1 and n2 \>= 3 (or the reverse), some D2-sequence is unbounded. So the suggestion of the source that all D2-sequences vanish when n1 or n2 equals 4 is false. Checked exactly in CI: an explicit 4-row pattern P with D2^4(P) = 4 S(P) on the cylinder, the same identity on every 4 x n torus for n = 4..120, and a 4 x 3 array A with D2^3(A) = 2A. Not shown: the 3 x 3 divergence that the source attributes to Chamberland, and anything for sizes such as 3 x 5 where 4 divides neither side. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Clausing's Ducci matrices (Amer. Math. Monthly 2018) were not read.
+
 ### ex_c6_small
 
 **[Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds](../problems/ex_c6_small/)**
@@ -1093,6 +1105,18 @@ Game: several players hold whole-number fortunes; in each round a strategy picks
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 S(2) = 4, a reproduction of a classical result (Schur 1916; OEIS A045652), nothing new: the 2-coloring {1, 4}, {2, 3} of {1, ..., 4} has no monochromatic x + y = z (x = y allowed), and no 2-coloring of {1, ..., n} has that property for any n \>= 5. The Lean 4 proof of the frozen Claim checks (kernel decide for n = 4 and n = 5, a restriction lemma for n \> 5; lake build, leanchecker, standard axioms only), and verify.py re-checks the witness and all 32 colorings of {1, ..., 5} without a solver. Only the review is missing: the author's model was not recorded, so no review by a model known to differ from the author's has passed. The review of 2026-12-22 (reviews/schur\_number\_two/proved.toml) is kept for the record and does not count.
+
+### self_generating_numeration_based
+
+**[A self-generating numeration system of Garth, Palmer and Ta is based and greedy](../problems/self_generating_numeration_based/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+S\_F = smallest set containing 0 closed under the maps of F, in binary, in radix order (D. Garth, J. Palmer, H. Ta, Self generating sets and numeration systems, INTEGERS 9 Supplement (2009) Article 4, Section 5, p. 14). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for F = {2x, 4x+1, 16x+3, 32x+11}, S\_F is based with base 1, 2, 4, 7, 13, b\_n = b\_(n-1) + b\_(n-2) + b\_(n-4) + b\_(n-5), and greedy, which is the conjecture of the source; its non-zero elements are the binary words starting with 1 that avoid 111 and 11011. More generally, for the maps F\_d = {2^j x + c\_j : t\_j = 1} of a binary simple Parry word d = t\_1 ... t\_m, S\_F\_d is based if and only if every minimal forbidden word of the beta-shift of d is a palindrome, and then it is greedy; this covers Theorem 2 of the source, whose systems are therefore also greedy. The general characterization asked for in the source, for all F, is not given. Checked in CI: the conjecture on all 173244 elements below 2^20, greediness for all n \< b\_16 by listing all binary words of at most 16 letters, and the avoided words. The greedy-language lemma is a form of Bertrand-Mathis (1989), proved in full here. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH, OEIS and the beta-numeration surveys were not read.
 
 ### sibuya_stirling_second_kind
 

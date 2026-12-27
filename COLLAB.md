@@ -128,6 +128,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | cyclic_polygon_product | partial | free | | |
 | cyclic_ramsey_nested_matching | partial | free | | |
 | cyclic_ramsey_nested_words | partial | free | | |
+| ducci_two_dimensional_vanishing | partial | A | fm/a-ducci-and-numeration | 2026-12-27 |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | four_colour_torus_decay | partial | free | | |
@@ -192,6 +193,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | rook_total_domination | partial | free | | |
 | ruin_time_least_variance | partial | free | | |
 | schur_number_two | partial | free | | |
+| self_generating_numeration_based | partial | A | fm/a-ducci-and-numeration | 2026-12-27 |
 | sibuya_stirling_second_kind | partial | free | | |
 | small_arithmetic_circuits | partial | free | | |
 | small_folkman_numbers | partial | free | | |
