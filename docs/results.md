@@ -1298,6 +1298,18 @@ Game: take one token from one pile, or one from each of two piles; who takes the
 
 Complete lists of Igor Zhuk's total-collapse primes, whose OEIS entries say completeness above 10^6 is not established: A401667 (K(u) = (u^3 - 7u)/6 onto {-1, 0, 1}) to 10^8, A400024 (V\_8(x)^2 onto {1}) to 10^8, A400025 (V\_9(x)^2 onto {0}) to 10^8, and A402158 ((z + 2)P(z) + z onto {-2}) to 5\*10^7. No new terms: each list equals the OEIS data up to the bound; completeness on (10^6, bound\] is stated in no source found (OEIS entries and the author's repository, read 2026-12-23). Every excluded prime has a certificate (an orbit start reaching a cycle outside the target, or an explicit QR/root obstruction; codes\_\*.xz), every term was traversed in full by the C scan. verify.py re-checks coverage, every certificate below 10^5, every escape, 300 random certificates per family above, and terms \<= 2\*10^6 in full; --all-lemmas re-tests the lemma condition at every lemma-coded prime. In CI only the default run happens; in the record as written, 10,627,981 orbit certificates and 1,709,237 A402158 lemma codes above 10^5, and the traversals of 83584483 and 84814153, rested on the C scan alone. Run once outside CI at review (2026-12-23): verify.py --all-lemmas for all four families and --terms (exit 0), a re-run of the C scan with identical codes, and a separate C checker (docs/review-d/total\_collapse\_primes\_check.c, not yet reviewed by a second model): every recorded certificate of all four families re-checked with 0 failures (lemma codes of A400024 and A400025 by the lemma condition at every such prime, with an explicit cycle walked at every 16th). Reviewed by account D on 2026-12-23 (RESULT.md): holds with these corrections.
 
+### tournament_singular_values
+
+**[Largest spectral norm and least trace norm of tournament matrices](../problems/tournament_singular_values/)**
+
+- **Status:** open
+- **Strength:** ⬜ Open or withdrawn
+- **Checks:** none
+- **Novelty:** none
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+No claim yet.
+
 ### turan_3graphs_flag
 
 **[Turán densities of small 3-graphs by flag-algebra certificates](../problems/turan_3graphs_flag/)**
