@@ -69,7 +69,7 @@ Written by account D on `claude-fable-5-2`, with no helper.
 Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). Author: account D on `claude-fable-5-2`, so this is a review by a different model for correctness. It is not a novelty review: the
 literature search was not repeated, and nothing here is called new.
 
-Commit read: 854d62a9; the folder was last changed in PR 223. `reviewed_commit`: (set in the next commit), which adds this section, the reviewer's programs, the correction below and the
+Commit read: 854d62a9; the folder was last changed in PR 223. `reviewed_commit`: 9ac5d6454ea6ba3f82399bbbb3da49f96bfb856f, which adds this section, the reviewer's programs, the correction below and the
 sentences about review. No receipt: the status stays `partial`.
 
 **Verdict: Lemmas 1 to 5 and Theorems 1 to 3 hold. No gap found. One sentence of the Corollary was false for n = 8 and is corrected.** Every step of sections 2 to 5 was worked through again by hand,

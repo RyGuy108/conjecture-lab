@@ -61,7 +61,7 @@ The proof was written by account D on `claude-fable-5-2` with one helper on the 
 Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). The challenge and its proof are by account D on `claude-fable-5-2`; PROOF.md is by account A and was reviewed by account D (next section).
 This is a comparison of the frozen definitions with the source, not a novelty review.
 
-Commit read: 854d62a9; challenge SHA-256 71d1f788..., as in `status.toml`. `reviewed_commit`: (set in the next commit), which adds this section and the reviewer's program. PROOF.md is unchanged since fab268d, so the review of it stands.
+Commit read: 854d62a9; challenge SHA-256 71d1f788..., as in `status.toml`. `reviewed_commit`: 9ac5d6454ea6ba3f82399bbbb3da49f96bfb856f, which adds this section and the reviewer's program. PROOF.md is unchanged since fab268d, so the review of it stands.
 
 **Verdict: `Claim` says what the source conjectures, for all n > d >= 1.** The source was opened again (arXiv:2604.15909v1, pages 2, 3, 4, 10 and 11, extracted text).
 

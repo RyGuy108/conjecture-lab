@@ -183,6 +183,7 @@ verify = ["verify.py"]
 source = ["arXiv:2604.15909"]
 statement = "Section 3.1, conjecture after Theorem 3.3"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "9ac5d6454ea6ba3f82399bbbb3da49f96bfb856f"
 
 [problems.constant_weight_codes]
 title = "Constant-weight codes: lower bounds in Brouwer's table"
@@ -391,6 +392,7 @@ verify = ["verify.py"]
 source = ["arXiv:2606.22006"]
 statement = "Problem 5.2, the extremal graphs for even n (our wording)"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "9ac5d6454ea6ba3f82399bbbb3da49f96bfb856f"
 
 [problems.hypercube_decycling]
 title = "Decycling number of the hypercube Q_n for n = 9..13"
@@ -466,6 +468,7 @@ lean_theorems = ["ConjectureLab.Problems.IsolationPackingTwoTrees.conjecture3_fa
 challenge = "ConjectureLab/Challenges/IsolationPackingTwoTrees.lean"
 challenge_sha256 = "4cb361bcb92bd86eeb5a11e1ff59f4052a67e4a9b2c2c4bde9489c2b5d675652"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "9ac5d6454ea6ba3f82399bbbb3da49f96bfb856f"
 
 [problems.k_subset_superstrings]
 title = "Shortest k-subset superstrings (P_k^n-covers): open entries of the Weissenfels-Iurlano-Raidl table"

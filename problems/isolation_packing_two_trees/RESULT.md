@@ -103,7 +103,7 @@ inherited), and the lower and upper bounds for the families beyond k = 4.
 Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). The challenge and its proofs are by account D on `claude-fable-5-2`; RATIO.md is by account A and was reviewed by account D (next section).
 This is a comparison of the frozen definitions with STATEMENT.md and RATIO.md, not a novelty review.
 
-Commit read: 854d62a9; challenge SHA-256 4cb361bc..., as in `status.toml`. `reviewed_commit`: (set in the next commit), which adds this section and the reviewer's program. PROOF.md and RATIO.md are unchanged since their reviews below.
+Commit read: 854d62a9; challenge SHA-256 4cb361bc..., as in `status.toml`. `reviewed_commit`: 9ac5d6454ea6ba3f82399bbbb3da49f96bfb856f, which adds this section and the reviewer's program. PROOF.md and RATIO.md are unchanged since their reviews below.
 
 **Verdict: the definitions say what they should, and `Claim` is "Conjecture 3 is false" for the conjecture as RATIO.md quotes it.**
 
