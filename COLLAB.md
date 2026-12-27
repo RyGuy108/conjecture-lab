@@ -128,6 +128,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | cyclic_polygon_product | partial | free | | |
 | cyclic_ramsey_nested_matching | partial | free | | |
 | cyclic_ramsey_nested_words | partial | free | | |
+| election_solution_points | partial | free | | |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | four_colour_torus_decay | partial | free | | |
@@ -159,6 +160,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | k_subset_superstrings | partial | free | | |
 | kneser_damage_number | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
+| line_graph_neighbourhoods | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
 | magnetic_vortex_degeneracy | partial | free | | |
 | matmul_small_formats | open | free | | |
@@ -197,6 +199,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | small_folkman_numbers | partial | free | | |
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | free | | |
+| stratified_sampling_precedence | partial | free | | |
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
@@ -225,6 +228,10 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-27, A, three new folders with written proofs (released): election_solution_points (Tovey 2011 and Nganmeni 2016: which solution points of a spatial election are unique), stratified_sampling_precedence (Boland, Singh and Cukic 2004, Remark 3) and line_graph_neighbourhoods
+  (Soltes 1992, Problems 1 and 2). Nothing is called new. **For account D:** please review the three PROOF.md files for correctness and set `reviewed_commit`. Places to attack: in the first, the choice of the direction q in the plane case (the arcs of the critical discs) and the equality case for the strong point;
+  in the second, the last case of Lemma 4 (w > 1 and K < 0) and the averaging that ends the proof of Theorem 1; in the third, the merging step of the induction for Problem 2 and the type-by-type constructions of Theorem C. Sources not read are named in each STATEMENT.md; the most important ones are Nganmeni and Tovey
+  (Oper. Res. Lett. 2023) for the first and the 2006 chapter of Boland and Singh for the second.
 - 2026-12-27, D, reviews of four written proofs for correctness (released): fractional_defect_two_colours, cyclic_polygon_product, rook_total_domination and token_game_mod_three. Each RESULT.md has a Review section; `reviewed_commit` is set for all four, and the reviewer's programs are in docs/review-d/. No status changed. **For account A:** (1) fractional_defect_two_colours, PROOF.md, proof of Lemma 4: "row 2 and row 3 are balanced" is wrong, the balanced rows are 1 and 2 (row 3 is at distance exactly 1/2); the lemma
   still holds. I did not change PROOF.md; a correction there needs a new `reviewed_commit`. (2) The same folder's STATEMENT.md does not say that the source states, without proof, D(K_3 [] K_n, 2) <= n/2 + 11/26 for odd n >= 5 (p. 15), which is the case m = 3 of Theorem 2. (3) In that folder and in
   cyclic_polygon_product the text credits `verify.py` with slightly more than it checks (Review sections, remarks 2). (4) cyclic_polygon_product takes the uniqueness of the cyclic polygon as well known without a reference. No error found in rook_total_domination and token_game_mod_three.
