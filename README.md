@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (100 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **110** |
+| **Problems** (101 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **111** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 3 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 19 |
-| 🟡 Written proof, waiting for a review of its current text | 4 |
+| 🟡 Written proof, waiting for a review of its current text | 5 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **779 single claims**. A script in CI checks 571 of them, 135 were checked by program outside CI, 72 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **784 single claims**. A script in CI checks 573 of them, 136 were checked by program outside CI, 74 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -78,6 +78,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Representation numbers of rook and knight graphs](problems/representation_number_chessboards/) | Rook graphs, 2 ≤ m ≤ n: m if m = n, otherwise m + 1. Others had proved m = 3 and 4 before. Knight graphs with m, n ≥ 4: at least 4 on all but five boards. [Details](docs/results.md#representation_number_chessboards) |
 | 🟢 | [Representation numbers of the cubes Q_4, Q_5 and Q_6](problems/representation_number_cube5/) | R(Q₅) = R(Q₆) = 4, so 5 is the least n with R(Qₙ) < n. Halldórsson and Kitaev announced the upper bounds earlier. [Details](docs/results.md#representation_number_cube5) |
 | 🟡 | [Two-colourings with fractional defect: outerplanar graphs and rook's graphs](problems/fractional_defect_two_colours/) | Outerplanar graphs always have a two-colouring with fractional defect below 2, and rook's graphs with odd sides stay below the bound of Goddard and Xu. Written proof, waiting for review. [Details](docs/results.md#fractional_defect_two_colours) |
+| 🟡 | [Least order of a graph with independence number 2 whose inertia bound is attained by no Hermitian weight matrix](problems/inertia_hermitian_alpha2/) | With Hermitian weights, every graph with independence number 2 on at most 14 vertices attains the inertia bound; the Clebsch complement (16 vertices) does not, by an unreviewed proof after Chen and Zhang. Least order: 15 or 16. [Details](docs/results.md#inertia_hermitian_alpha2) |
 | 🟡 | [Total k-domination of the rook's graph](problems/rook_total_domination/) | A formula for the fewest rooks that attack every cell of an n × m board at least k times: a lower bound always, exact for m ≥ n ≥ 6k + 12. Written proof, waiting for review. [Details](docs/results.md#rook_total_domination) |
 | 🔵 | [Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10](problems/cage_degree6_girth9_10/) | n(6,9) ≤ 3960 and n(6,10) ≤ 6480. The House of Graphs records, 3420 and 4896, are better. [Details](docs/results.md#cage_degree6_girth9_10) |
 | 🔵 | [Choice number of K_{7,n}: the 4-choosability threshold t_3(4)](problems/choice_threshold_k7n/) | t₃(4) = 91: K(7,n) is 4-choosable exactly for n ≤ 90. No earlier source found for the value. [Details](docs/results.md#choice_threshold_k7n) |
