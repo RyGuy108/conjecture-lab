@@ -15,7 +15,7 @@ and the constant is best possible for every n. For n = 3 equality holds only for
 
 Both are best possible. A. Dumitrescu, "Metric inequalities for polygons" (arXiv:0912.3929v4), proves s(n) >= n/4, gives the examples for s(n), and has 1/8 <= t(n) <= 1/4 + o(1).
 
-Section 1 to 4 prove Theorem 1, section 5 proves Theorem 2.
+Sections 1 to 4 prove Theorem 1, section 5 proves Theorem 2.
 
 ## 1. Set-up
 

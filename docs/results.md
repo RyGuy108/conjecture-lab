@@ -614,6 +614,18 @@ Classical Heisenberg antiferromagnet on the icosahedron graph: unit vectors s\_i
 
 Novelty not claimed: J. Sinkovic, whose 2017 project with Z. Dockstader looked for such graphs, has not been asked. Real symmetric weight matrices (zero diagonal, zeros at non-edges): the inertia (Cvetkovic) bound alpha(G) \<= n0 + min(n+, n-) is attained by every graph of order at most 10 (stated by Elzinga, thesis, 2007, p. 88, and by Elzinga and Gregory, 2010, from a computer search, with no matrices printed; here with integer matrices for all connected alpha-critical graphs, whose list verify.py generates itself), and by no real weight matrix for the complement of the Groetzsch graph, so 11 is the least order; that part is checked in CI together with a written proof (PROOF.md, by Sinkovic's method, arXiv:1609.02826), which account D reviewed on another model on 2026-12-25 and found to hold (a review of correctness, not of novelty). Exactly three graphs of order 11 do not attain it over the reals: that complement and two graphs with 23 and 24 edges (graph6 JA\]E\`IqrAm? and JsOgyOdCzb\_); that there is no fourth rests on the list of the 573 connected alpha-critical graphs of order 11, found alike by three programs outside CI, again by a second agent of the same model family, and again by the reviewer's own program (2026-12-25, without nauty); it also agrees with the count of B. L. Small's thesis (2015, Table 4.1). This is about real matrices only: with complex Hermitian weight matrices every graph of order at most 11 attains the bound (Gaussian-integer matrices for the three, checked in CI; order 11 rests on the same list). Written proof only (reviewed as above; by program for n = 11 to 16): for every n \>= 11 some connected graph of order n does not attain it over the reals.
 
+### inertia_hermitian_alpha2
+
+**[Least order of a graph with independence number 2 whose inertia bound is attained by no Hermitian weight matrix](../problems/inertia_hermitian_alpha2/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+The least order is not decided. Nothing is claimed as new; the literature search is incomplete (STATEMENT.md). A weight matrix of G is a complex Hermitian matrix with zero diagonal that is zero at every non-edge; nn is the number of eigenvalues \>= 0; G attains the inertia bound if some weight matrix has nn = alpha(G). (1) Checked in CI with integers: every graph with independence number 2 on at most 14 vertices has a weight matrix with exactly 2 eigenvalues \>= 0, by an exact Gaussian-integer matrix for each of the 1948 graphs on 2 to 14 vertices in which every edge is needed (the complements of the maximal triangle-free graphs, whose lists verify.py generates itself); this rests on Lemmas 1 to 3 of PROOF.md, written by the author of the check and not reviewed. So the least order of a graph with independence number 2 that does not attain the bound is at least 15. (2) Written proof, not reviewed and not checked by any program (PROOF.md, Theorem 2 and Corollary 1, after Lemmas 2.1 and 2.2 and Theorem 4.1 of Chen and Zhang, arXiv:2611.27000v1): the complement of the Clebsch graph (16 vertices, independence number 2) has nn \>= 3 for every weight matrix. With (1) the least order is 15 or 16. (3) Computed off CI (offci\_order15.py, exact matrices in order15.json.gz, re-checked with the integer code of verify.py): of the 5036 graphs on 15 vertices with independence number 2 in which every edge is needed, 5035 have a weight matrix with exactly 2 eigenvalues \>= 0; the one left is the complement of the Clebsch graph minus a vertex. So the least order is 15 exactly if that graph has no such matrix, and 16 otherwise. Not established: whether the complement of the Clebsch graph minus a vertex attains the bound; the numerical search finds no matrix, which proves nothing, and three families of certificates gave bounds below 2 (RESULT.md).
+
 ### inverse_period_doubling_zeros
 
 **[Zeros of the inverse period-doubling sequence](../problems/inverse_period_doubling_zeros/)**
@@ -633,7 +645,7 @@ Written proof (PROOF.md), not yet reviewed by a different model, not formalised:
 - **Status:** partial
 - **Strength:** 🟡 Written proof, waiting for a review of its current text
 - **Checks:** `verify.py`
-- **Novelty:** claim file unreadable
+- **Novelty:** nothing new claimed
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every prime p \>= 5, Conjectures 2.15, 2.16 and 2.17 of L. Merta (DMTCS 22:1 (2020) \#15, arXiv:1810.03533) hold. Let c be the inverse, under composition of power series over the field with p elements, of the sequence of digit sums in base p. Then c\_(pm+i) = 0 for (p+1)/2 \<= i \<= p-2; the non-zero terms have density 0, no run of them is longer than (p+3)/2, and there are arbitrarily long runs of zeros; the automaton of c is reset by a word of length 2 and has the structure described in the source. The source had p = 3 and 5, and p = 2 from Gawron and Ulas. For p = 5 and p = 11 the proof uses explicit words that verify.py applies in CI. Also in CI: the automata for p = 3, 5 and 7, with 28, 2236 and 571306 states. No earlier proof was found in the places listed in STATEMENT.md, but two MathDB pages on Conjectures 2.15 and 2.16 were not read, and neither were Google Scholar, MathSciNet and zbMATH.
@@ -825,7 +837,7 @@ Certified reproduction: every ordered Ramsey number R\_ord(H1, H2) with H1, H2 o
 - **Status:** partial
 - **Strength:** 🟡 Written proof, waiting for a review of its current text
 - **Checks:** `verify.py`
-- **Novelty:** claim file unreadable
+- **Novelty:** nothing new claimed
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for two questions of W. Goddard and K. Kanakadandi (Discuss. Math. Graph Theory 27 (2007) 125-136, p. 136). First: the orientation distance graph of the path with 2k vertices has chromatic number 1 for k = 1, 3 for k = 2 and 4 for every k \>= 3. The source conjectures 3 (it prints 'n odd', a slip for even, since for odd n the graph is bipartite). Second: if a graph G has an orientation that is isomorphic to no other orientation of G, then the orientation distance graph of G is bipartite; this proves a claim of Chartrand, Erwin, Raines and Zhang whose proof the source calls incomplete. In CI: the chromatic numbers for 2, 4, ..., 14 vertices, from the definition. No earlier answer was found in the places listed in STATEMENT.md, but a thesis of 2009 that cites the source was not read, and neither were Google Scholar, MathSciNet and zbMATH.
@@ -897,7 +909,7 @@ Not a record: nothing below 63 found; 27 \<= N \<= 63 stands (AAAI 2026 SAT sear
 - **Status:** partial
 - **Strength:** 🟡 Written proof, waiting for a review of its current text
 - **Checks:** `verify.py`
-- **Novelty:** claim file unreadable
+- **Novelty:** nothing new claimed
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for n \>= 3 the sum T\_n of the squared distances of all pairs of vertices of a convex n-gon with perimeter P satisfies T\_n \>= (n^2 - 1)/(8n) P^2, and the constant is best possible for every n. Equality holds only for the equilateral triangle; for n \>= 4 the polygons that come close are near an isosceles triangle with base (n-1)P/(2n) and the other n - 3 vertices at the midpoint of the base. This answers remaining open problem 1 of Larcher and Pillichshammer (Amer. Math. Monthly 115 (2008), p. 354). Also proved there: the best constants for closed polygons that need not be convex, which sharpen Theorems 1 and 3 of arXiv:0912.3929. In CI: for n = 3 to 24, a strictly convex polygon with integer corners within the factor 1 + 10^-7 of the bound. Earlier bounds were 2n/(3 pi^2) P^2 and smaller. No earlier proof was found in the places listed in STATEMENT.md, but a paper of J. Januszewski (Geombinatorics XXI(3), 2012) whose title is close to the extremal example was not read, and neither were Google Scholar, MathSciNet and zbMATH.
