@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (95 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **105** |
+| **Problems** (96 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **106** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 3 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 18 |
-| 🟡 Written proof, waiting for a review of its current text | 0 |
+| 🟡 Written proof, waiting for a review of its current text | 1 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **756 single claims**. A script in CI checks 560 of them, 134 were checked by program outside CI, 61 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **764 single claims**. A script in CI checks 563 of them, 135 were checked by program outside CI, 65 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -76,6 +76,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Damage number of Kneser graphs KG(n, k)](problems/kneser_damage_number/) | dmg(KG(n, k)) = 2·C(n−2, k−1) for all k ≥ 2 and n ≥ 2k + 2. The case n = 2k + 1 is open for k ≥ 4. [Details](docs/results.md#kneser_damage_number) |
 | 🟢 | [Representation numbers of rook and knight graphs](problems/representation_number_chessboards/) | Rook graphs, 2 ≤ m ≤ n: m if m = n, otherwise m + 1. Others had proved m = 3 and 4 before. Knight graphs with m, n ≥ 4: at least 4 on all but five boards. [Details](docs/results.md#representation_number_chessboards) |
 | 🟢 | [Representation numbers of the cubes Q_4, Q_5 and Q_6](problems/representation_number_cube5/) | R(Q₅) = R(Q₆) = 4, so 5 is the least n with R(Qₙ) < n. Halldórsson and Kitaev announced the upper bounds earlier. [Details](docs/results.md#representation_number_cube5) |
+| 🟡 | [House-saturated graphs with the fewest edges on an even number of vertices](problems/house_saturation_even/) | For even n, four families of house-saturated graphs with sat(n, house) edges: all such graphs with a vertex of degree 1, and all for n ≤ 14; whether they are all for n ≥ 16 is open. Continues house_saturation. [Details](docs/results.md#house_saturation_even) |
 | 🔵 | [Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10](problems/cage_degree6_girth9_10/) | n(6,9) ≤ 3960 and n(6,10) ≤ 6480. The House of Graphs records, 3420 and 4896, are better. [Details](docs/results.md#cage_degree6_girth9_10) |
 | 🔵 | [Choice number of K_{7,n}: the 4-choosability threshold t_3(4)](problems/choice_threshold_k7n/) | t₃(4) = 91: K(7,n) is 4-choosable exactly for n ≤ 90. No earlier source found for the value. [Details](docs/results.md#choice_threshold_k7n) |
 | 🔵 | [Choice number of K_{8,n}: the 6-choosability threshold t_2(6)](problems/choice_threshold_k8n/) | t₂(6) = 21038, an independent check. T. Correia published the value first. [Details](docs/results.md#choice_threshold_k8n) |

@@ -1562,6 +1562,47 @@
   sat(n, house) $=$ 14, 15, 17, 18, 20 for n $=$ 10, 11, 12, 13, 14 & no value for n $\ge$ 10 found in the places listed in STATEMENT.md (2026-12-24) & checked outside CI, not re-run there; rests on an argument no script checks \\
   no house-saturated graph on n $\ge$ 5 vertices has fewer than 3(n-1)/2 edges, except the 5-cycle (n $=$ 5) and K\_4 with one leaf at each vertex (n $=$ 8, 10 edges); so sat(n, house) $=$ ceil(3(n-1)/2) for every n $\ge$ 5 except n $=$ 5 (value 5) and n $=$ 8 (value 10) & posed as open: Hua and Peng, arXiv:2606.22006v2, Problem 5.2 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
   for every odd n $\ge$ 7 the house-saturated graphs on n vertices with exactly 3(n-1)/2 edges are the graphs of types T, K and B of PROOF.md, and for n $=$ 7 also the graph F & not found in the places listed in STATEMENT.md (2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{house_saturation_even/small_lists}{8}{up to isomorphism the house-saturated graphs on n vertices with (3n - 2)/2 edges are 3 graphs for n $=$ 6 and 6 graphs for n $=$ 8, the recorded ones, by an enumeration of all connected house-free graphs with at most that many edges, for n $=$ 6 and 8}%
+  {problems/house\_saturation of this repository (2026-12-24): the three graphs for n $=$ 6, and the single extremal graph for n $=$ 8, which has 10 edges; the six graphs with 11 edges on 8 vertices were not listed there}%
+  {problems/house\_saturation of this repository (2026-12-24): the three graphs for n $=$ 6, and the single extremal graph for n $=$ 8, which has 10 edges; the six graphs with 11 edges on 8 vertices were not listed there}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{house_saturation_even/families}{16}{every graph D(i,j), Q(i,j), R(i,j), B'(i) of PROOF.md on n vertices is house-saturated with (3n - 2)/2 edges, and no two on the same n are isomorphic, for every even n from 6 to 16}%
+  {problems/house\_saturation/PROOF.md, 7.5 (2026-12-24): the graphs D(i,0) for every even n}%
+  {problems/house\_saturation/PROOF.md, 7.5 (2026-12-24): the graphs D(i,0) for every even n}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{house_saturation_even/listed}{14}{the recorded graphs on n vertices are house-saturated with (3n - 2)/2 edges and are exactly the graphs D(i,j), Q(i,j), R(i,j), B'(i) on n vertices, for n $=$ 10, 12 and 14}%
+  {problems/house\_saturation/result.json (2026-12-24): the same graphs, as lists without a description}%
+  {problems/house\_saturation/result.json (2026-12-24): the same graphs, as lists without a description}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{house_saturation_even/complete_to_14}{14}{every house-saturated graph on n vertices with (3n - 2)/2 edges is one of the graphs D(i,j), Q(i,j), R(i,j), B'(i), for n $=$ 10, 12 and 14}%
+  {problems/house\_saturation/result.json (2026-12-24): the lists for n $=$ 10, 12, 14}%
+  {problems/house\_saturation/result.json (2026-12-24): the lists for n $=$ 10, 12, 14}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{house_saturation_even/pendant_triangle_rule}{}{for a house-saturated graph G: removing a pendant triangle gives a house-saturated graph with the same 2e - 3(n - 1); adding one at a vertex h gives a house-saturated graph if and only if every vertex of G is within distance 2 of h and every edge of G at h lies in a triangle or a 4-cycle; adding several gives one if and only if the vertices they are added at are such vertices and pairwise adjacent}%
+  {not found in the places listed in STATEMENT.md (2026-12-27)}%
+  {not found in the places listed in STATEMENT.md (2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{house_saturation_even/theorem_1}{}{for every even n $\ge$ 10 there are at least 3(floor((n - 6)/4) + 1) + 1 house-saturated graphs on n vertices with sat(n, house) $=$ (3n - 2)/2 edges, pairwise non-isomorphic: the graphs D(i,j), Q(i,j), R(i,j) with i $\ge$ j $\ge$ 0, i + j $=$ (n - 6)/2, and B'((n - 8)/2)}%
+  {problems/house\_saturation/PROOF.md, 7.5 (2026-12-24): one such graph for every even n, the graph D((n - 6)/2, 0)}%
+  {problems/house\_saturation/PROOF.md, 7.5 (2026-12-24): one such graph for every even n, the graph D((n - 6)/2, 0)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{house_saturation_even/theorem_2}{}{for even n $\ge$ 6 no house-saturated graph on n vertices with (3n - 2)/2 edges and a vertex of degree 1 exists other than the graphs D(i,j) and Q(i,j) with i $\ge$ j $\ge$ 0 and i + j $=$ (n - 6)/2}%
+  {not found in the places listed in STATEMENT.md (2026-12-27)}%
+  {not found in the places listed in STATEMENT.md (2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{house_saturation_even/theorem_3}{}{for even n $\ge$ 10 no house-saturated graph on n vertices with (3n - 2)/2 edges and minimum degree at least 2 exists other than the graphs R(i,j) and B'(i), unless removing its pendant triangles one after the other ends in a house-saturated graph without a pendant triangle that has 2e - 3(n - 1) $=$ 1, minimum degree 2 and at least 10 vertices}%
+  {not found in the places listed in STATEMENT.md (2026-12-27)}%
+  {not found in the places listed in STATEMENT.md (2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@house_saturation_even}{%
+  up to isomorphism the house-saturated graphs on n vertices with (3n - 2)/2 edges are 3 graphs for n $=$ 6 and 6 graphs for n $=$ 8, the recorded ones, by an enumeration of all connected house-free graphs with at most that many edges, for n $=$ 6 and 8 & problems/house\_saturation of this repository (2026-12-24): the three graphs for n $=$ 6, and the single extremal graph for n $=$ 8, which has 10 edges; the six graphs with 11 edges on 8 vertices were not listed there & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  every graph D(i,j), Q(i,j), R(i,j), B'(i) of PROOF.md on n vertices is house-saturated with (3n - 2)/2 edges, and no two on the same n are isomorphic, for every even n from 6 to 16 & problems/house\_saturation/PROOF.md, 7.5 (2026-12-24): the graphs D(i,0) for every even n & re-checked by \texttt{verify.py} in CI on every pull request \\
+  the recorded graphs on n vertices are house-saturated with (3n - 2)/2 edges and are exactly the graphs D(i,j), Q(i,j), R(i,j), B'(i) on n vertices, for n $=$ 10, 12 and 14 & problems/house\_saturation/result.json (2026-12-24): the same graphs, as lists without a description & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  every house-saturated graph on n vertices with (3n - 2)/2 edges is one of the graphs D(i,j), Q(i,j), R(i,j), B'(i), for n $=$ 10, 12 and 14 & problems/house\_saturation/result.json (2026-12-24): the lists for n $=$ 10, 12, 14 & checked outside CI, not re-run there; rests on an argument no script checks \\
+  for a house-saturated graph G: removing a pendant triangle gives a house-saturated graph with the same 2e - 3(n - 1); adding one at a vertex h gives a house-saturated graph if and only if every vertex of G is within distance 2 of h and every edge of G at h lies in a triangle or a 4-cycle; adding several gives one if and only if the vertices they are added at are such vertices and pairwise adjacent & not found in the places listed in STATEMENT.md (2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  for every even n $\ge$ 10 there are at least 3(floor((n - 6)/4) + 1) + 1 house-saturated graphs on n vertices with sat(n, house) $=$ (3n - 2)/2 edges, pairwise non-isomorphic: the graphs D(i,j), Q(i,j), R(i,j) with i $\ge$ j $\ge$ 0, i + j $=$ (n - 6)/2, and B'((n - 8)/2) & problems/house\_saturation/PROOF.md, 7.5 (2026-12-24): one such graph for every even n, the graph D((n - 6)/2, 0) & written proof, not reviewed; rests on an argument no script checks \\
+  for even n $\ge$ 6 no house-saturated graph on n vertices with (3n - 2)/2 edges and a vertex of degree 1 exists other than the graphs D(i,j) and Q(i,j) with i $\ge$ j $\ge$ 0 and i + j $=$ (n - 6)/2 & not found in the places listed in STATEMENT.md (2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  for even n $\ge$ 10 no house-saturated graph on n vertices with (3n - 2)/2 edges and minimum degree at least 2 exists other than the graphs R(i,j) and B'(i), unless removing its pendant triangles one after the other ends in a house-saturated graph without a pendant triangle that has 2e - 3(n - 1) $=$ 1, minimum degree 2 and at least 10 vertices & not found in the places listed in STATEMENT.md (2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{hypercube_decycling/q5_upper}{14}{decycling(Q\_5) $\le$ 14}%
   {$=$ 14}%
   {Beineke-Vandell exact value, Table 2.1 of Y. Zou, PhD thesis, MUN 2006 (opened 2026-12-21)}%
