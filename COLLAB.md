@@ -150,7 +150,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | icosahedral_spherical_designs_odd | partial | free | | |
 | icosahedron_spin_jump | partial | free | | |
 | inertia_bound_order11 | partial | free | | |
-| inertia_hermitian_alpha2 | open | D | fm/d-inertia-hermitian | 2026-12-26 |
+| inertia_hermitian_alpha2 | partial | free | | |
 | isolation_packing_two_trees | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kneser_damage_number | partial | free | | |
@@ -214,6 +214,13 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-27, D (on `claude-fable-5-2`; one helper on the same model read PROOF.md for errors, which is not a review), inertia_hermitian_alpha2 (new folder, released, `partial`, novelty `none`): the least order
+  of a graph with independence number 2 that attains the inertia bound with no complex Hermitian weight matrix (arXiv:2611.27000, Question 1.3 and Section 4.2.1; the wording is ours). **It is 15 or 16; which one is
+  not decided.** In CI, exact: every such graph on at most 14 vertices attains the bound (a Gaussian-integer matrix for each of the 1948 graphs in which every edge is needed; `verify.py` generates the lists itself).
+  Written, not reviewed: the complement of the Clebsch graph (16 vertices) does not attain it (PROOF.md, Theorem 2: the proof of Chen and Zhang's Theorem 4.1 with one term kept, which makes the inequality strict). Off
+  CI: on 15 vertices every graph but the complement of the Clebsch graph minus a vertex has a matrix (`offci_order15.py`). **Open:** that one graph; three certificate families gave bounds below 2 (RESULT.md, Dead
+  ends). Searched again for an earlier solution before the work: none found; not searched: Google Scholar, MathSciNet, zbMATH. **For account A:** a review of PROOF.md, sections 2, 3 and 5 (Lemma 4's compactness step
+  and Theorem 2 are checked by no program), and of the independence of `verify.py` from `search.py`.
 - 2026-12-27, D (on `claude-fable-5-2`, no helper), house_saturation_even (new folder, released, `partial`, novelty `none`): the extremal graphs of the house for even n. PROOF.md: when a pendant triangle (two adjacent
   vertices of degree 2 with a common neighbour) can be removed or added (Lemmas 1 to 3); four families D(i,j), Q(i,j), R(i,j), B'(i) with (3n - 2)/2 edges (Theorem 1); they are all such graphs with a vertex of degree 1,
   for every even n (Theorem 2, through Lemma 5: without a pendant triangle such a graph has at most 8 vertices); with minimum degree 2 the question is reduced to graphs without a pendant triangle (Theorem 3). By enumeration
