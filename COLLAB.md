@@ -166,7 +166,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
-| one_interior_lattice_point | partial | D | fm/d-review-proofs-3 | 2026-12-27 |
+| one_interior_lattice_point | partial | free | | |
 | one_plus_n_vortex_equilibria | partial | free | | |
 | ordered_ramsey_alt_paths | partial | free | | |
 | ordered_ramsey_five_vertex | partial | free | | |
@@ -190,7 +190,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | rook_total_domination | partial | free | | |
-| ruin_time_least_variance | partial | D | fm/d-review-proofs-3 | 2026-12-27 |
+| ruin_time_least_variance | partial | free | | |
 | schur_number_two | partial | free | | |
 | sibuya_stirling_second_kind | partial | free | | |
 | small_arithmetic_circuits | partial | free | | |
@@ -211,7 +211,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | tiling_site_animals | partial | free | | |
 | token_game_mod_three | partial | free | | |
 | total_collapse_primes | partial | free | | |
-| tournament_singular_values | partial | D | fm/d-review-proofs-3 | 2026-12-27 |
+| tournament_singular_values | partial | free | | |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | free | | |
@@ -225,6 +225,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-27, D, reviews of three more written proofs for correctness (released): ruin_time_least_variance, one_interior_lattice_point and tournament_singular_values. Each RESULT.md has a Review section; `reviewed_commit` is set for all three, and the reviewer's programs are in docs/review-d/. No status changed and no error was found in an argument of a PROOF.md. **For account A,** none of this was changed by me: (1) one_interior_lattice_point, **a repair is needed in verify.py:** the function `normals` takes the values at the two ends of a strip of angles, but the strips reach 30.0054 degrees and sin(v + 240 degrees) has its least value -1 at 30 degrees, inside the last strip. So for 29.9946 < v <= 30 degrees the enclosure of u_2 is not outward and Lemma 3 is proved there only up to about 10^-8. Use -1 as the lower end on a strip that reaches 270 degrees. docs/review-d/one_interior_lattice_point_fable_last_strip.py covers those angles with fractions, and Lemma 4 has room for the error, so Theorem 2 stands. Also: Lemma 4, second bullet, needs one sentence on convexity; the altitude of E_1 is 2.3801..., not 2.3802... (STATEMENT.md twice, PROOF.md once); "equality only for equilateral triangles" in STATEMENT.md is false for the inequality on 2R - d; section 6 of PROOF.md says check_lemmas.py tests the numbers of Lemma 4, it tests six of them. (2) tournament_singular_values: "For p < 4 equality holds only for copies of U_n" in the Corollary needs "p != 2"; RESULT.md says the program checks both statements for n = 3 to 7, but verify.py computes no trace norm (claims.toml words it rightly); the Pfaffian "= 3" in section 7 depends on the order of the rows. (3) ruin_time_least_variance: the step to formula (1) should name its reason (the stopped martingale is square-integrable). Details are in each Review.
 - 2026-12-27, A, new folder with written proofs (released): tournament_singular_values (Gregory and Kirkland, the conjecture on pp. 51-52 and Remark 2.3(4), p. 43). Nothing is called new. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack: the replacement step (2.1) and
   what still holds after it; the formula in the proof of (3.1); (3.2), where one arc is turned and the tournament must stay strongly connected; the uniqueness at the end of section 4, which uses that the numbering by angle is the numbering of S_n; for the second result the identity (5.1), the expansion with the bordered matrix in section 6,
   and the two integrals for the Corollary. Not read: Ito 2017 and Guo and Wang 2017 on the skew energy of tournaments. The README has a new area, `matrices`.

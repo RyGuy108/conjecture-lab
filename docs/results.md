@@ -787,12 +787,12 @@ Reproduction plus partial screens; the cell stays open (30 \<= R(K222,K222) \<= 
 **[Width, inradius, circumradius and diameter of convex sets with one interior lattice point](../problems/one_interior_lattice_point/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `c60526313e60`
 
-K is a compact convex set in the plane with exactly one interior point of the lattice Z^2; w, r, R, d are its width, inradius, circumradius and diameter. In CI, with integers: a triangle of this kind with w - 2r \> 0.79805 and 2R - d \> 0.42767, so both inequalities of the Conjecture on p. 150 of Awyong and Scott (Bull. Austral. Math. Soc. 59 (1999) 147-152), w - 2r \<= (sqrt2/12)(5 + sqrt3) = 0.7933... and 2R - d \<= sqrt2 (7/6 - sqrt3/2) = 0.4251..., are false. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: w - 2r \<= sqrt(4 + sqrt3)/3 and 2R - d \<= (2/3)(2 - sqrt3) sqrt(4 + sqrt3), with equality, in either, only for the equilateral triangle of altitude sqrt(4 + sqrt3) with the lattice points (-1, 0), (-1, -1) and (0, 1) on its sides, and its images under the symmetries of Z^2. The proof uses w \<= 1 + sqrt2 for these sets (P. R. Scott 1985, as quoted in the source) and a case check over 24096 boxes, done in CI with integers. No earlier solution was found in the places listed in STATEMENT.md, but one of the two papers that cite the source (Hillock and Scott, JIPAM 3(2) (2002), article 23) was not read, and neither were Google Scholar, MathSciNet and zbMATH.
+K is a compact convex set in the plane with exactly one interior point of the lattice Z^2; w, r, R, d are its width, inradius, circumradius and diameter. In CI, with integers: a triangle of this kind with w - 2r \> 0.79805 and 2R - d \> 0.42767, so both inequalities of the Conjecture on p. 150 of Awyong and Scott (Bull. Austral. Math. Soc. 59 (1999) 147-152), w - 2r \<= (sqrt2/12)(5 + sqrt3) = 0.7933... and 2R - d \<= sqrt2 (7/6 - sqrt3/2) = 0.4251..., are false. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: w - 2r \<= sqrt(4 + sqrt3)/3 and 2R - d \<= (2/3)(2 - sqrt3) sqrt(4 + sqrt3), with equality, in either, only for the equilateral triangle of altitude sqrt(4 + sqrt3) with the lattice points (-1, 0), (-1, -1) and (0, 1) on its sides, and its images under the symmetries of Z^2. The proof uses w \<= 1 + sqrt2 for these sets (P. R. Scott 1985, as quoted in the source) and a case check over 24096 boxes, done in CI with integers. The review found one enclosure in that program that is not rounded outward, for angles within 0.0054 degrees of 30 degrees; a program of the reviewer covers those angles (RESULT.md, Review, point 1). No earlier solution was found in the places listed in STATEMENT.md, but one of the two papers that cite the source (Hillock and Scott, JIPAM 3(2) (2002), article 23) was not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### one_plus_n_vortex_equilibria
 
@@ -1075,12 +1075,12 @@ gamma\_kt(K\_n \[\] K\_m) is the least number of cells of an n x m board such th
 **[Several gamblers: least variance of the time to ruin](../problems/ruin_time_least_variance/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `c60526313e60`
 
-Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M \>= 1 of M times the maximum of N^2 - sum x\_i^2 - 2M sum (i - 1) x\_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. In CI: the least variances for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read.
+Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M \>= 1 of M times the maximum of N^2 - sum x\_i^2 - 2M sum (i - 1) x\_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. In CI: the least variances for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read.
 
 ### schur_number_two
 
@@ -1327,12 +1327,12 @@ Complete lists of Igor Zhuk's total-collapse primes, whose OEIS entries say comp
 **[Largest spectral norm and least trace norm of tournament matrices](../problems/tournament_singular_values/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `c60526313e60`
 
-Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for two questions of D. A. Gregory and S. J. Kirkland (Electron. J. Linear Algebra 5 (1999) 39-52). First, their conjecture on pp. 51-52: for n \>= 3 an irreducible tournament matrix of order n with the largest spectral norm is permutation similar to S\_n, the matrix of the transitive tournament with the arc 1 -\> n turned; the norm is given by an explicit equation. Second, Remark 2.3(4), p. 43: the transitive tournament has the least trace norm among all tournament matrices of order n, and only its copies have it; the same holds for det(yI + M M^T) for every y \> 0. In CI: both statements for all tournaments with 3 to 7 vertices, with whole numbers. No earlier answer was found in the places listed in STATEMENT.md. Two papers on the skew energy of tournaments (Ito 2017, Guo and Wang 2017) were not read, and Google Scholar, MathSciNet and zbMATH were not searched.
+Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for two questions of D. A. Gregory and S. J. Kirkland (Electron. J. Linear Algebra 5 (1999) 39-52). First, their conjecture on pp. 51-52: for n \>= 3 an irreducible tournament matrix of order n with the largest spectral norm is permutation similar to S\_n, the matrix of the transitive tournament with the arc 1 -\> n turned; the norm is given by an explicit equation. Second, Remark 2.3(4), p. 43: the transitive tournament has the least trace norm among all tournament matrices of order n, and only its copies have it; the same holds for det(yI + M M^T) for every y \> 0. In CI: both statements for all tournaments with 3 to 7 vertices, with whole numbers. No earlier answer was found in the places listed in STATEMENT.md. Two papers on the skew energy of tournaments (Ito 2017, Guo and Wang 2017) were not read, and Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### turan_3graphs_flag
 
