@@ -166,6 +166,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
+| one_interior_lattice_point | open | A | fm/a-lattice-one-point | 2026-12-27 |
 | one_plus_n_vortex_equilibria | partial | free | | |
 | ordered_ramsey_alt_paths | partial | free | | |
 | ordered_ramsey_five_vertex | partial | free | | |
