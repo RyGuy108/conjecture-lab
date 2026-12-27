@@ -1,43 +1,43 @@
 # Colouring the orientation distance graphs of paths
 
 - **Field:** graph theory (colouring)
-- **Source:** doi:10.7151/dmgt.1349, Section 6, items 2 and 3, p. 136. <authors, title, version and page of the source>
+- **Source:** W. Goddard, K. Kanakadandi, "Orientation distance graphs revisited", Discuss. Math. Graph Theory 27 (2007) 125-136, doi:10.7151/dmgt.1349, section 6, p. 136, items 2 and 3:
+  "What is the chromatic number of Do(Pm) for m even ... we conjecture that the chromatic number of Do(Pn) is 3 when n is odd."
+  "Chartrand et al. claim in [1] (Theorem 2.5) that if D is an orientation of G that is isomorphic to no other orientation of G, then D lies on no odd cycle in Do(G). The proof they provided is incomplete. But we were unable to provide a complete proof or a counter-example."
 - **Added:** 2026-12-27
-- **Other AI projects on this source:** No match.
+- **Other AI projects on this source:** no match in the repositories of prior-repos.toml.
 
 ## Statement
 
-<The precise statement. Define every symbol, the domain of each variable, and edge cases
-(for example whether x = y is allowed). The Lean challenge must say exactly this; name it here.>
+The orientation distance graph D_o(G) of a finite simple graph G has as vertices the orientations of G up to isomorphism. Two different vertices are joined if reversing one edge of an orientation in the one class gives an orientation in the other. P_n is the path with n vertices.
+
+**Target.**
+
+1. The chromatic number of D_o(P_n) for even n, and whether it is always 3. The source prints "n is odd" in the conjecture. This must be a slip for "even": by Corollary 1.1 of the same paper D_o(P_n) is bipartite for odd n, and its clique number is 3 for even n. As printed the conjecture is false already for n = 3.
+2. Is it true that an orientation D of G that is isomorphic to no other orientation of G lies on no odd cycle of D_o(G)?
+
+There is no Lean statement.
 
 ## Literature check
 
-<Done before any other work. Replace this text with the four parts below (AGENTS.md,
-"Literature record").>
-
-- **Searches:** <date, where (the places listed in METHOD.md, "Check prior art"), the
-  exact query, and what it found, including searches that found nothing>
-- **Sources:** <authors, title, venue, year, DOI/arXiv id/URL; for each, whether you opened
-  it or are repeating someone else's citation (say whose), and the date you read it>
-- **What is known:** <who proved or disproved what, partial results, the best computational
-  bounds, each with its source>
-- **Verdict:** <open, settled, or partly settled, and what this problem adds: a new result,
-  a reproduction of a known one, or a check of a stated special case>
+- **Searches** (2026-12-26 and 2026-12-27):
+  - `conjecture-lab prior` in the 27 repositories of prior-repos.toml, fetched on 2026-12-27: the source, "orientation distance graph": nothing.
+  - OpenAlex: one paper is listed as citing the source (below); full-text search for "orientation distance graph" gives 9 works, seen by title. Two web search engines, alphaXiv: nothing on the two questions. GitHub code search: bibliography files only.
+  - Not searched: Google Scholar, MathSciNet, zbMATH.
+- **Sources:**
+  - The source, opened 2026-12-26, read.
+  - Not read: J. Jacob, "Variations on Graph Products and Vertex Partitions", thesis, Clemson University 2009, the one paper that cites the source (the site refused); K. Kanakadandi's thesis of 2006; G. Chartrand, D. Erwin, M. Raines, P. Zhang, "Orientation distance graphs", J. Graph Theory 36 (2001) 230-241 (no free copy); two papers of 2005 and 2007 on
+    the graphs of cycles in a Chinese journal (no text found).
+- **What is known:** D_o(P_n) is bipartite for odd n; its clique number is 3 for even n >= 4 (source).
+- **Verdict:** open in the source; no solution found in the places above, but a thesis that cites it was not read. This folder adds written proofs that settle both questions.
 
 ## Target screen
 
-<Fill in before the first session. Replace this text with the four parts below (METHOD.md,
-"Screen the target"). Any size of target is fine, including a special case or an obscure
-variant, as long as the scope is stated honestly.>
-
-- **Why this target:** <what makes it worth doing: a named conjecture, a special case or
-  variant, a finite case, a reproduction for practice; say which>
-- **Best known and the gap:** <the strongest prior result and exactly what it leaves open>
-- **What would count:** <a full resolution, and the partial results that would still be
-  worth recording, each stated precisely>
-- **First attack:** <one concrete approach, and why it might work here>
+- **Why this target:** two small, precise questions left at the end of a paper with one known follow-up.
+- **Best known and the gap:** 3 is a lower bound for even n >= 4; no upper bound is stated.
+- **What would count:** the chromatic number for all even n, or a path that breaks the conjecture; a proof or a counterexample for item 2.
+- **First attack:** compute small paths; the graph is a cube with extra edges between opposite points.
 
 ## Plan
 
-<The approach: search space and encoding, what a counterexample would look like, how
-verify.py will re-check a result independently, and what Lean can check.>
+Name each orientation by its digits with the middle edge fixed. Then find a small subgraph that needs four colours, and a colouring with four colours for all lengths. verify.py builds the graphs up to 14 vertices from the definition.

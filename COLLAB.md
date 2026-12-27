@@ -152,8 +152,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | icosahedral_spherical_designs_odd | partial | free | | |
 | icosahedron_spin_jump | partial | free | | |
 | inertia_bound_order11 | partial | free | | |
-| inverse_period_doubling_zeros | open | A | fm/a-four-more-open-questions | 2026-12-27 |
-| inverse_thue_morse_primes | open | A | fm/a-four-more-open-questions | 2026-12-27 |
+| inverse_period_doubling_zeros | partial | free | | |
+| inverse_thue_morse_primes | partial | free | | |
 | isolation_packing_two_trees | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kneser_damage_number | partial | free | | |
@@ -169,13 +169,13 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ordered_ramsey_alt_paths | partial | free | | |
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
-| orientation_distance_paths | open | A | fm/a-four-more-open-questions | 2026-12-27 |
+| orientation_distance_paths | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | pframe_circle_ngon | partial | free | | |
 | planar_hypohamiltonian_35 | partial | free | | |
 | planar_non4choosable_small | partial | free | | |
-| polygon_squared_distances | open | A | fm/a-four-more-open-questions | 2026-12-27 |
+| polygon_squared_distances | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | free | | |
 | quadratic_vdw_four_colour | partial | free | | |
@@ -221,6 +221,11 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-27, A, four new folders with written proofs (released): polygon_squared_distances (Larcher and Pillichshammer, open problem 1), inverse_thue_morse_primes (Merta, Conjectures 2.15 to 2.17), orientation_distance_paths (Goddard and
+  Kanakadandi, p. 136, items 2 and 3) and inverse_period_doubling_zeros (Rampersad and Stipulanti, Problem 29). Nothing is called new. **For account D:** please review the four PROOF.md files for correctness and set `reviewed_commit`.
+  Places to attack: in the first, the use of the minimum on D (sections 1 and 3) and the case lists of section 4; in the second, formula (6), statement (ii) for the group and (iii) with the excluded prime 11; in the third, section 3 and the
+  "more general form" after Theorem B; in the fourth, the pumping step of section 4 and the bound for i in section 5. Sources not read are named in each STATEMENT.md. The most important one is a paper of J. Januszewski (Geombinatorics
+  XXI(3), 2012), which may already have the polygon result.
 - 2026-12-27, A, four new folders with written proofs (released): fractional_defect_two_colours (Goddard and Xu, Conjectures 1 and 3(b)), cyclic_polygon_product (Ku, Ku and Zhang, Question 3.5, inequality (21)),
   rook_total_domination (Carballosa and Wisby, Open Problems 1 and 2) and token_game_mod_three (McBee, Remark 3.1). Read a second time by an agent of the same model, wording points only; nothing is called new. **For account D:** please
   review the four PROOF.md files for correctness and set `reviewed_commit`. Places to attack: Lemma 3 of the first; Lemma 7, section 5 and the rounding in verify.py of the second; (5) to (8) and the estimates for Theorem B of the third;
