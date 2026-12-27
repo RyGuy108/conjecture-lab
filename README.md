@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (95 partial · 13 open · 1 withdrawn · 0 proved · 0 disproved) | **109** |
+| **Problems** (99 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **109** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 2 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 19 |
-| 🟡 Written proof, waiting for a review of its current text | 0 |
+| 🟡 Written proof, waiting for a review of its current text | 4 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
-| ⬜ Open or withdrawn | 14 |
+| ⬜ Open or withdrawn | 10 |
 
-The claim files record **755 single claims**. A script in CI checks 559 of them, 134 were checked by program outside CI, 61 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **770 single claims**. A script in CI checks 567 of them, 134 were checked by program outside CI, 68 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -76,6 +76,8 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Damage number of Kneser graphs KG(n, k)](problems/kneser_damage_number/) | dmg(KG(n, k)) = 2·C(n−2, k−1) for all k ≥ 2 and n ≥ 2k + 2. The case n = 2k + 1 is open for k ≥ 4. [Details](docs/results.md#kneser_damage_number) |
 | 🟢 | [Representation numbers of rook and knight graphs](problems/representation_number_chessboards/) | Rook graphs, 2 ≤ m ≤ n: m if m = n, otherwise m + 1. Others had proved m = 3 and 4 before. Knight graphs with m, n ≥ 4: at least 4 on all but five boards. [Details](docs/results.md#representation_number_chessboards) |
 | 🟢 | [Representation numbers of the cubes Q_4, Q_5 and Q_6](problems/representation_number_cube5/) | R(Q₅) = R(Q₆) = 4, so 5 is the least n with R(Qₙ) < n. Halldórsson and Kitaev announced the upper bounds earlier. [Details](docs/results.md#representation_number_cube5) |
+| 🟡 | [Two-colourings with fractional defect: outerplanar graphs and rook's graphs](problems/fractional_defect_two_colours/) | Outerplanar graphs always have a two-colouring with fractional defect below 2, and rook's graphs with odd sides stay below the bound of Goddard and Xu. Written proof, waiting for review. [Details](docs/results.md#fractional_defect_two_colours) |
+| 🟡 | [Total k-domination of the rook's graph](problems/rook_total_domination/) | A formula for the fewest rooks that attack every cell of an n × m board at least k times: a lower bound always, exact for m ≥ n ≥ 6k + 12. Written proof, waiting for review. [Details](docs/results.md#rook_total_domination) |
 | 🔵 | [Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10](problems/cage_degree6_girth9_10/) | n(6,9) ≤ 3960 and n(6,10) ≤ 6480. The House of Graphs records, 3420 and 4896, are better. [Details](docs/results.md#cage_degree6_girth9_10) |
 | 🔵 | [Choice number of K_{7,n}: the 4-choosability threshold t_3(4)](problems/choice_threshold_k7n/) | t₃(4) = 91: K(7,n) is 4-choosable exactly for n ≤ 90. No earlier source found for the value. [Details](docs/results.md#choice_threshold_k7n) |
 | 🔵 | [Choice number of K_{8,n}: the 6-choosability threshold t_2(6)](problems/choice_threshold_k8n/) | t₂(6) = 21038, an independent check. T. Correia published the value first. [Details](docs/results.md#choice_threshold_k8n) |
@@ -136,6 +138,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Boxes tiled by integer cubes of side at least 2](problems/boxes_by_cubes/) | Every box with all sides at least 38 can be tiled. Exact conditions for thickness 2 to 6 and 8; other thicknesses are open in part. [Details](docs/results.md#boxes_by_cubes) |
 | 🟢 | [Equally spaced lines minimize the p-frame energy of N points on the circle for 2 floor(N/2) - 2 < p < 2 floor(N/2)](problems/pframe_circle_ngon/) | For every N ≥ 5 and every p in this range the equally spaced lines are the only minimum. [Details](docs/results.md#pframe_circle_ngon) |
 | 🟢 | [Log-concavity of the h*-polynomials of the r-stable second hypersimplices (Braun-Solus)](problems/r_stable_second_hypersimplex/) | Conjectures 4.16 and 4.17 of Braun and Solus hold. octopus-sios/math-killer proved 4.16 first. [Details](docs/results.md#r_stable_second_hypersimplex) |
+| 🟡 | [Area of a cyclic polygon against the product of s - a_i](problems/cyclic_polygon_product/) | For n ≥ 5 the regular n-gon has the largest area among cyclic n-gons with the same product of the numbers s − aᵢ. Written proof, waiting for review. [Details](docs/results.md#cyclic_polygon_product) |
 | 🔵 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | A 59-point set for n = 28. S. Park published one of the same size first. [Details](docs/results.md#cube_no_four_coplanar) |
 | 🔵 | [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | Sets of 194 points for n = 12 and 222 points for n = 13, and bounds for n = 14 to 18. [Details](docs/results.md#cube_no_three_in_line) |
 | 🔵 | [Three-colour L-problem: colour the n x n grid with no monochromatic L](problems/grid_l_three_colour/) | No such colouring of the 21 × 21 grid found. The known bounds 21 ≤ R₃(L) ≤ 493 stand. [Details](docs/results.md#grid_l_three_colour) |
@@ -168,6 +171,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | --- | --- | --- |
 | 🟢 | [Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind](problems/sibuya_stirling_second_kind/) | Sibuya's sequence of ratios is strictly decreasing for every n ≥ 3, as he suggested. [Details](docs/results.md#sibuya_stirling_second_kind) |
 | 🟢 | [Sun's primitive-root cycles in finite fields, finite check](problems/sun_primitive_root_cycles/) | For every prime power q > 7 the cycle exists, except for (q, a₀) = (11, 2). An October 2026 preprint claims the same. [Details](docs/results.md#sun_primitive_root_cycles) |
+| 🟡 | [Taking one token from one or two piles: when 3 \| T decides](problems/token_game_mod_three/) | With piles of bounded size and at least three odd piles, the player to move loses exactly when 3 divides the number of tokens, with finitely many exceptions. Written proof, waiting for review. [Details](docs/results.md#token_game_mod_three) |
 | 🔵 | [A013927: sorting pairs in bins, terms at Winkler's bound](problems/a013927_sorting_pairs/) | a(29) = 551 and a(35) = 805. FlareZ123/sniper published both values earlier. [Details](docs/results.md#a013927_sorting_pairs) |
 | 🔵 | [A067599: no small fixed point of the prime-factorization encoding](problems/a067599_fixed_point/) | No fixed point for 2 ≤ n ≤ 3·10⁷. A public sweep by others reaches 10⁸. [Details](docs/results.md#a067599_fixed_point) |
 | 🔵 | [OEIS A083753: smallest palindrome with exactly n divisors](problems/a083753_palindrome_divisors/) | 31 terms for n between 46 and 100, with no earlier source found. In that range 13 odd n stay open. [Details](docs/results.md#a083753_palindrome_divisors) |
@@ -206,15 +210,6 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | ⬜ | [Busy beaver BB(6): deciding holdout machines](problems/bb6_holdouts/) | *Open.* No result yet. |
 | ⬜ | [Fast matrix multiplication schemes in small formats](problems/matmul_small_formats/) | *Open.* No result yet. |
 | ⬜ | [Sorting networks: depth and size for 18 to 40 channels](problems/sorting_network_depth/) | *Open.* No result yet. |
-
-### Not sorted yet
-
-| | Problem | Result |
-| --- | --- | --- |
-| ⬜ | [Area of a cyclic polygon against the product of s - a_i](problems/cyclic_polygon_product/) | *Open.* No result yet. |
-| ⬜ | [Two-colourings with fractional defect: outerplanar graphs and rook's graphs](problems/fractional_defect_two_colours/) | *Open.* No result yet. |
-| ⬜ | [Total k-domination of the rook's graph](problems/rook_total_domination/) | *Open.* No result yet. |
-| ⬜ | [Taking one token from one or two piles: when 3 \| T decides](problems/token_game_mod_three/) | *Open.* No result yet. |
 
 <!-- status-table:end -->
 

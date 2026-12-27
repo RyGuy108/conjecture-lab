@@ -1,0 +1,1 @@
+{"cases": [{"case": "A", "parts": 400, "margin": [25, 1000]}, {"case": "B", "parts": 400, "margin": [20, 1000], "from": [9, 10]}, {"case": "C", "parts": 400, "margin": [26, 1000]}, {"case": "D", "parts": 400, "margin": [52, 1000]}, {"case": "E", "parts": 400, "margin": [22, 1000]}, {"case": "F", "parts": 400, "margin": [19, 1000]}]}

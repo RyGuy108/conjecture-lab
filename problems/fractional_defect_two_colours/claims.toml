@@ -1,0 +1,54 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "small_outerplanar"
+kind = "range"
+statement = "D(G,2) < 2 for every outerplanar graph G whose number of vertices is at most 10"
+value = "10"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/polygon_n_to" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "Goddard and Xu, arXiv:1702.01442v2, Conjecture 1 (opened 2026-12-26): stated for all n, proved there for fans"
+
+[[claim]]
+id = "small_boards"
+kind = "range"
+statement = "D(K_m [] K_n, 2) < (m+n)/2 - 1 for all odd m, n with (m,n) different from (3,3) and 3 <= m <= n <= 11"
+value = "11"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/board_to" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "Goddard and Xu, arXiv:1702.01442v2, Conjecture 3(b) (opened 2026-12-26)"
+
+[[claim]]
+id = "theorem_1"
+kind = "nonexistence"
+statement = "there is no outerplanar graph G with D(G,2) >= 2"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, section 1, by hand; not yet reviewed by a different model, not formalised. check_lemmas.py tests the lemmas on small graphs"
+novelty = "none"
+previous_best = ""
+previous_best_source = "stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 1, p. 6 (opened 2026-12-26)"
+
+[[claim]]
+id = "theorem_2"
+kind = "nonexistence"
+statement = "there are no odd m, n >= 3 with mn > 9 and D(K_m [] K_n, 2) >= (m+n)/2 - 1"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, section 2, by hand from one explicit 3 x 5 board, which verify.py checks; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 3(b), p. 16 (opened 2026-12-26)"
