@@ -173,13 +173,16 @@ sat_proofs = "ci-scheduled"
 title = "General position sets of the circulant digraphs Circ(n, {1, ..., d})"
 status = "partial"
 area = "graphs"
-summary = "The general position number is max(r, ⌊d/r⌋ + 1) for n = qd + r with 1 ≤ r ≤ d, as conjectured in arXiv:2604.15909."
-claim = "Let n > d >= 1 and n = qd + r with 1 <= r <= d. By a written proof (PROOF.md, reviewed for correctness by account D on another model (RESULT.md, Review)): the general position number of the circulant digraph Circ(n, {1, ..., d}) is max(r, floor(d/r) + 1) for all n and d, as conjectured in arXiv:2604.15909, Section 3.1 (there: the lower bound, the case r = 1, and a computation for n <= 50, d <= 15). Also by the written proof: a set of s >= 2 vertices is in general position if and only if the residues mod d, taken in 1..d, of the gaps between cyclically consecutive elements sum to r, or sum to r + d with each at least r; the number of such sets of each size; and the sizes of the maximal ones. verify.py (CI) confirms the number, the counts and the maximal sizes for every d < n <= 22 by going through all sets, with distances from breadth-first search. An easy target. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not searched, and no priority is claimed."
+summary = "The general position number is max(r, ⌊d/r⌋ + 1) for n = qd + r with 1 ≤ r ≤ d, as conjectured in arXiv:2604.15909; this formula has a Lean 4 proof."
+claim = "Let n > d >= 1 and n = qd + r with 1 <= r <= d. By a written proof (PROOF.md, reviewed for correctness by account D on another model (RESULT.md, Review)): the general position number of the circulant digraph Circ(n, {1, ..., d}) is max(r, floor(d/r) + 1) for all n and d, as conjectured in arXiv:2604.15909, Section 3.1 (there: the lower bound, the case r = 1, and a computation for n <= 50, d <= 15). Also by the written proof: a set of s >= 2 vertices is in general position if and only if the residues mod d, taken in 1..d, of the gaps between cyclically consecutive elements sum to r, or sum to r + d with each at least r; the number of such sets of each size; and the sizes of the maximal ones. verify.py (CI) confirms the number, the counts and the maximal sizes for every d < n <= 22 by going through all sets, with distances from breadth-first search. The formula for the general position number also has a Lean 4 proof of the frozen statement Claim (theorem gp_circulant; build, kernel replay and axiom audit in CI); the Lean definitions were written by the account that wrote the proof and have not yet been compared with STATEMENT.md by another account. An easy target. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not searched, and no priority is claimed."
+lean_module = "ConjectureLab.Problems.CirculantGeneralPosition"
+lean_theorems = ["ConjectureLab.Problems.CirculantGeneralPosition.gp_circulant"]
+challenge = "ConjectureLab/Challenges/CirculantGeneralPosition.lean"
+challenge_sha256 = "71d1f788c1aa6ba11e4c4b5a1dd84c77f01859d514c8c53e3d2ebb5666e0ee0e"
 verify = ["verify.py"]
 source = ["arXiv:2604.15909"]
 statement = "Section 3.1, conjecture after Theorem 3.3"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "fab268d7cae0abaa5a82c7e6abfcbf9681eda103"
 
 [problems.constant_weight_codes]
 title = "Constant-weight codes: lower bounds in Brouwer's table"
