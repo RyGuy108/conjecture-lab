@@ -70,7 +70,7 @@ The matrices were found in floating point (`search.py`: ascent on a smooth lower
 Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). Author: account D on `claude-fable-5-2`, so this is a review by a different model for correctness. It is not a novelty review: the literature
 search was not repeated, and nothing here is called new.
 
-Commit read: dd5a1e58 (PR 225). `reviewed_commit`: (set in the next commit), which adds this section, the reviewer's programs, the two corrections below and the sentences about review. No receipt: the status stays `partial`.
+Commit read: dd5a1e58 (PR 225). `reviewed_commit`: 028fa1570d607ee14573d0d5ece4c84b693f4e24, which adds this section, the reviewer's programs, the two corrections below and the sentences about review. No receipt: the status stays `partial`.
 
 **Verdict: the proofs hold. No error and no gap found.** So the least order is 15 or 16, and the graph on 15 vertices stays open. Every step was worked through again by hand.
 
@@ -98,7 +98,7 @@ Commit read: dd5a1e58 (PR 225). `reviewed_commit`: (set in the next commit), whi
 **Corrected** (claims.toml, two notes on earlier work; no claim changed). They said that Chen and Zhang ask for graphs with independence number 2 that do not attain the bound "and give none below 16 vertices", and that they ask whether the complement of the Clebsch
 graph attains it. Question 1.3 asks for which classes the bound is attained, Section 4.2.1 is about large orders, and the graph is not mentioned in the 16 of 18 pages read (all but 9 and 10).
 
-**The reviewer's programs:** `docs/review-a/inertia_hermitian_check.py` with `inertia_hermitian_mtf.cpp` (nothing imported from `problems/`; the first 8 seconds, with `--order15` under 5 minutes; exit 0 both times).
+**The reviewer's programs:** `docs/review-a/inertia_hermitian_check.py` with `inertia_hermitian_mtf.cpp` (nothing imported from `problems/`; 8 seconds, or under 5 minutes with `--order15`; exit 0 both times).
 
 **Near misses** (not in the repository). verify.py: 13 altered copies of the record cut to 10 vertices, all rejected: a weight changed by 4000, a graph missing with the count kept or lowered, a graph twice, a zero row of Z, `least_order` 12 or an upper value 15,
 `max_order` 11 without the graphs, an entry below the diagonal, `true` for 1, the Clebsch graph changed, an edge of a graph changed, a weight on a non-edge. `offci_order15.py check`, which had not been tried on a damaged file: a graph missing, a graph twice, a float, the
