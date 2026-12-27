@@ -62,3 +62,15 @@ rests_on = "PROOF.md, Theorem 4 (proved there from Theorem 1; reviewed for corre
 novelty = "none"
 previous_best = ""
 previous_best_source = "none found (STATEMENT.md, searches of 2026-12-26)"
+
+[[claim]]
+id = "gp_all_lean"
+quantity = "gp(Circ(n, {1, ..., d})) - max(r, floor(d/r) + 1) for all n > d >= 1, where n = qd + r and 1 <= r <= d, as the Lean constant Claim of the frozen challenge"
+kind = "exact"
+value = "0"
+method = "lean"
+check = "ci"
+rests_on = "ConjectureLab/Problems/CirculantGeneralPosition.lean, theorem gp_circulant, whose type is Claim; the definitions of the challenge file (arc, walk, distance, on a shortest path, general position, gp) are for the reviewer to compare with the source (table in STATEMENT.md), and no account other than their author's has done so yet"
+novelty = "none"
+previous_best = ">= 0"
+previous_best_source = "Chandran S.V. et al., arXiv:2604.15909v1, Lemma 3.1 and Theorems 3.2 and 3.3 (opened 2026-12-26): the lower bound, the upper bound d + 1, and equality for r = 1; equality in general is the conjecture after Theorem 3.3"

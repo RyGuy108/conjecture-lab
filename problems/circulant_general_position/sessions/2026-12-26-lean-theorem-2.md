@@ -17,9 +17,8 @@ Fill in every field before the first search or proof attempt (METHOD.md, "Work i
 
 ## Outcome
 
-<What happened: each result with the command that reproduces it, or why the idea failed.
-Record anything that ruled out a route in RESULT.md under Dead ends as well.>
+`gp_circulant : Claim` is proved in `ConjectureLab/Problems/CirculantGeneralPosition.lean` (517 lines), with no `sorry` and standard axioms only. Reproduce: `lake build ConjectureLab.Problems.CirculantGeneralPosition`, `uv run conjecture-lab audit-lean`, `lake env leanchecker $(uv run conjecture-lab lean-modules)`. The route of the contract worked at the first attempt; no fact was missing from Mathlib. Differences from PROOF.md are listed in RESULT.md, "Lean proof of item 1".
 
 ## Next question
 
-<One concrete question for the next session, or "none".>
+Does Theorem 1 of PROOF.md (all sets in general position, by their gap sequences) have a short Lean proof on top of `rr_add` and `rr_pair_eq`? Not needed for `Claim`.

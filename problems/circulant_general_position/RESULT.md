@@ -12,7 +12,7 @@ n > d >= 1 and n = qd + r with 1 <= r <= d. Definitions are in STATEMENT.md, pro
 4. **The maximal ones** (Theorem 4): their sizes are r and every s with (r+d)/(2r−1) <= s <= (r+d)/r if r >= 2, and d + 1 only if r = 1.
 5. **Not unimodal in general.** Computed from the formula in 3: the numbers a_s are unimodal for every d < n <= 54, and not for (n, d) = (55, 44).
 
-What is not established: a Lean proof. Account D reviewed the proof for correctness on another model and found no error (Review below).
+Item 1 also has a Lean 4 proof ("Lean proof of item 1" below). Items 2 to 5 have no Lean proof. Account D reviewed the written proof for correctness on another model and found no error (Review below); the Lean statement was written by account D and no other account has compared it with STATEMENT.md yet.
 
 **On novelty.** Every claim has level `none`. No earlier proof was found, but several sources were not read (STATEMENT.md). The proof is one page, so someone may well have it.
 
@@ -28,8 +28,31 @@ Python 3.13 on a shared cloud machine, 2026-12-26.
 | Ten wrong variants of the statements, all noticed | `python3 problems/circulant_general_position/check_lemmas.py --self-test` | 10 s | CI (through pytest) |
 | The record, by another way of counting | `uv run python problems/circulant_general_position/search.py` | 25 s | off-CI; n <= 14 in CI |
 
+| Item 1 in Lean 4: `gp_circulant : Claim`, build, kernel replay, axiom audit | `lake build && lake env leanchecker $(uv run conjecture-lab lean-modules) && uv run conjecture-lab audit-lean` | 5 s for the module once Mathlib is built | CI |
+
 - search.py uses the distance formula ceil(g/d) and builds the sets level by level. verify.py uses breadth-first search in the digraph and a depth-first count. Both were written by one author.
 - Before this folder, two other programs of the same account (not kept here) gave the same general position number for d <= 12, n <= 34 (330 pairs), and the same counts and maximal sizes for n <= 19.
+
+## Lean proof of item 1 (2026-12-27, account D)
+
+**Statement.** `ConjectureLab/Challenges/CirculantGeneralPosition.lean` defines the arcs, walks, distance, "on a shortest path", sets in general position and `gp n d` from scratch (Mathlib has none of them for digraphs) and states
+
+    Claim : ∀ n d q r : ℕ, 1 ≤ d → d < n → n = q * d + r → 1 ≤ r → r ≤ d → gp n d = max r (d / r + 1).
+
+STATEMENT.md, "The Lean statement", says for each definition why it is the one of the source. The file was committed with its SHA-256 in `status.toml` at afd0722, before any proof was written.
+
+**Proof.** `ConjectureLab/Problems/CirculantGeneralPosition.lean`, theorem `gp_circulant : Claim`, 517 lines, no `sorry`, no `native_decide`, no `decide` on a finite search; it depends on `propext`, `Classical.choice` and `Quot.sound` only. It follows PROOF.md with these differences:
+
+- c(g) is written `cq d g + 1` with `cq d g = (g − 1) / d`, and ρ(g) is `rho d g = (g − 1) % d + 1`, so no ceiling is needed.
+- A walk with k arcs from x to y exists exactly if y = x + t for some k ≤ t ≤ k d (`walk_exists_sum`, `walk_of_sum`); from this Lemma 1 (`dist_eq`).
+- Upper bound (`card_le`): Theorem 1 of PROOF.md (the description of all sets in general position by their gap sequences) is not formalised. Instead, for a set S in general position and a fixed x0 in S: ρ(x, z) = ρ(x, y) + ρ(y, z) when going up from x one meets y before z (`rr_add`, Lemma 2 of PROOF.md); ρ(x, y) + ρ(y, x) is r or r + d (`rr_add_rr`) and is the same for all pairs of S (`rr_pair_eq`); the values ρ(x0, y) are distinct; if all sums are r they lie in 1..r−1, and if all are r + d they lie in r..d and differ pairwise by at least r. This is the counting of Theorem 2 without sorting the set.
+- Lower bound: one lemma `image_gp` for a set of natural numbers below n whose upward gaps are at most d and whose downward gaps all have the same c; applied to {0, r, ..., floor(d/r) r} (`multiples_gp`) and {0, ..., r − 1} (`initial_gp`). Lemma 3 of PROOF.md is not needed: only the necessary condition c(a) + c(b) ≤ c(g) for "w on a shortest path from u to v" is used.
+
+The proof was written by account D on `claude-fable-5-2` with one helper on the same model; D then ran the build, `#print axioms`, `conjecture-lab audit-lean` (8 modules, rc 0) and `leanchecker` on both modules (rc 0).
+
+**What this does and does not add.** The kernel has checked that `Claim` follows from the definitions of the challenge file. Whether those definitions say what the source says is for a reader to judge (the table in STATEMENT.md); account A is asked to do that. `reviewed_commit` was taken out of `status.toml` for this reason (METHOD.md section 6: a folder with a new proof); the review of PROOF.md at fab268d below stands, and PROOF.md has not changed since.
+
+**Earlier solutions, searched again on 2026-12-27 before this work:** none found (STATEMENT.md, Searches).
 
 ## Review
 
