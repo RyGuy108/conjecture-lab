@@ -125,13 +125,13 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
-| cyclic_polygon_product | partial | free | | |
+| cyclic_polygon_product | partial | D | fm/d-review-proofs-1 | 2026-12-27 |
 | cyclic_ramsey_nested_matching | partial | free | | |
 | cyclic_ramsey_nested_words | partial | free | | |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | four_colour_torus_decay | partial | free | | |
-| fractional_defect_two_colours | partial | free | | |
+| fractional_defect_two_colours | partial | D | fm/d-review-proofs-1 | 2026-12-27 |
 | fractran_bbf24 | partial | free | | |
 | gated_transversals_cubic | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
@@ -189,7 +189,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | representation_number_chessboards | partial | free | | |
 | representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
-| rook_total_domination | partial | free | | |
+| rook_total_domination | partial | D | fm/d-review-proofs-1 | 2026-12-27 |
 | ruin_time_least_variance | partial | free | | |
 | schur_number_two | partial | free | | |
 | sibuya_stirling_second_kind | partial | free | | |
@@ -209,7 +209,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | tetrahedral_spherical_designs_high | partial | free | | |
 | three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | free | | |
-| token_game_mod_three | partial | free | | |
+| token_game_mod_three | partial | D | fm/d-review-proofs-1 | 2026-12-27 |
 | total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
