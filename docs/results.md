@@ -1302,13 +1302,13 @@ Complete lists of Igor Zhuk's total-collapse primes, whose OEIS entries say comp
 
 **[Largest spectral norm and least trace norm of tournament matrices](../problems/tournament_singular_values/)**
 
-- **Status:** open
-- **Strength:** ⬜ Open or withdrawn
-- **Checks:** none
-- **Novelty:** none
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
-No claim yet.
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for two questions of D. A. Gregory and S. J. Kirkland (Electron. J. Linear Algebra 5 (1999) 39-52). First, their conjecture on pp. 51-52: for n \>= 3 an irreducible tournament matrix of order n with the largest spectral norm is permutation similar to S\_n, the matrix of the transitive tournament with the arc 1 -\> n turned; the norm is given by an explicit equation. Second, Remark 2.3(4), p. 43: the transitive tournament has the least trace norm among all tournament matrices of order n, and only its copies have it; the same holds for det(yI + M M^T) for every y \> 0. In CI: both statements for all tournaments with 3 to 7 vertices, with whole numbers. No earlier answer was found in the places listed in STATEMENT.md. Two papers on the skew energy of tournaments (Ito 2017, Guo and Wang 2017) were not read, and Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### turan_3graphs_flag
 
