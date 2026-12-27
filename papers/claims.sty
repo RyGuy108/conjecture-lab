@@ -4075,6 +4075,22 @@
   A400025: the total-collapse primes are exactly 2, 11, 73, 1297, 6733, 7393, 658871, 1295447, checked for every prime up to 100000000 & $\ge$ 1000000 & checked outside CI, not re-run there; rests on an argument no script checks \\
   A402158: the total-collapse primes p $\le$ 100000 are 3, 7, 17, 233, 1373, 1531, 5861, 27427, 52937 and no others & $\ge$ 1000000 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   A402158: the total-collapse primes are exactly 3, 7, 17, 233, 1373, 1531, 5861, 27427, 52937, 125287, checked for every prime up to 50000000 & $\ge$ 1000000 & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{tournament_singular_values/small_orders}{}{for n $=$ 3, ..., 7 exactly the copies of S\_n have the largest spectral norm among irreducible tournament matrices of order n, and exactly the copies of U\_n have the least det(yI + M M\textasciicircum{}T) for every y $>$ 0}%
+  {the spectral norm and the trace norm for n $\le$ 8 by computer: Gregory and Kirkland, pp. 43 and 52 (opened 2026-12-27)}%
+  {the spectral norm and the trace norm for n $\le$ 8 by computer: Gregory and Kirkland, pp. 43 and 52 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{tournament_singular_values/spectral_norm}{}{there is no irreducible tournament matrix M of order n $\ge$ 3 that is not permutation similar to S\_n and has a spectral norm at least that of S\_n}%
+  {conjectured by Gregory and Kirkland, doi:10.13001/1081-3810.1030, pp. 51-52, checked there for n $\le$ 8 (opened 2026-12-27)}%
+  {conjectured by Gregory and Kirkland, doi:10.13001/1081-3810.1030, pp. 51-52, checked there for n $\le$ 8 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{tournament_singular_values/trace_norm}{}{there is no tournament matrix M of order n, not permutation similar to U\_n, whose trace norm is at most that of U\_n}%
+  {asked by Gregory and Kirkland, doi:10.13001/1081-3810.1030, Remark 2.3(4), p. 43, checked there for n $\le$ 8 (opened 2026-12-27)}%
+  {asked by Gregory and Kirkland, doi:10.13001/1081-3810.1030, Remark 2.3(4), p. 43, checked there for n $\le$ 8 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@tournament_singular_values}{%
+  for n $=$ 3, ..., 7 exactly the copies of S\_n have the largest spectral norm among irreducible tournament matrices of order n, and exactly the copies of U\_n have the least det(yI + M M\textasciicircum{}T) for every y $>$ 0 & the spectral norm and the trace norm for n $\le$ 8 by computer: Gregory and Kirkland, pp. 43 and 52 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no irreducible tournament matrix M of order n $\ge$ 3 that is not permutation similar to S\_n and has a spectral norm at least that of S\_n & conjectured by Gregory and Kirkland, doi:10.13001/1081-3810.1030, pp. 51-52, checked there for n $\le$ 8 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no tournament matrix M of order n, not permutation similar to U\_n, whose trace norm is at most that of U\_n & asked by Gregory and Kirkland, doi:10.13001/1081-3810.1030, Remark 2.3(4), p. 43, checked there for n $\le$ 8 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{turan_four_uniform_small/t16_7_4_upper}{107}{T(16,7,4) $\le$ 107}%
   {$\le$ 108}%
   {A. Sidorenko, Graphs Combin. 11 (1995) 179-199, Construction 9, p. 195 (read 2026-12-23); also arXiv:2009.12955v2, Section 6 (opened 2026-12-17)}%

@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (107 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **117** |
+| **Problems** (108 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **118** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 3 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 24 |
-| 🟡 Written proof, waiting for a review of its current text | 6 |
+| 🟡 Written proof, waiting for a review of its current text | 7 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **802 single claims**. A script in CI checks 582 of them, 136 were checked by program outside CI, 83 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **805 single claims**. A script in CI checks 583 of them, 136 were checked by program outside CI, 85 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -195,6 +195,12 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | ⚪ | [No prime digit sum of a Fermat number for n = 12 to 35 (OEIS A108301)](problems/fermat_digit_sum_prime/) | No prime digit sum for 12 ≤ n ≤ 35. The terms were published on Zenodo first (November 2026). [Details](docs/results.md#fermat_digit_sum_prime) |
 | ⚪ | [Total-collapse primes: complete lists beyond 10^6](problems/total_collapse_primes/) | The lists of A401667, A400024 and A400025 are complete to 10⁸, and that of A402158 to 5·10⁷. [Details](docs/results.md#total_collapse_primes) |
 
+### Matrices and linear algebra
+
+| | Problem | Result |
+| --- | --- | --- |
+| 🟡 | [Largest spectral norm and least trace norm of tournament matrices](problems/tournament_singular_values/) | The strongly connected tournament of largest spectral norm is the transitive one with a single arc turned, as conjectured in 1999. Written proof, waiting for review. [Details](docs/results.md#tournament_singular_values) |
+
 ### Mathematical physics and dynamics
 
 | | Problem | Result |
@@ -323,7 +329,7 @@ the scripts, so it does not break CI. Then:
    | --- | --- |
    | `title` | one-line name |
    | `status` | `open`, `partial`, `proved`, `disproved`, or `withdrawn` |
-   | `area` | the README table it stands in: `graphs`, `ramsey`, `designs`, `geometry`, `spherical`, `numbers`, `physics`, `computation`; required unless `open` |
+   | `area` | the README table it stands in: `graphs`, `ramsey`, `designs`, `geometry`, `spherical`, `numbers`, `matrices`, `physics`, `computation`; required unless `open` |
    | `summary` | the result in one short line for the README, at most 240 characters, with earlier work credited; required unless `open` |
    | `claim` | exactly what is established, with every bound; shown in docs/results.md; required unless `open` |
    | `verify` | scripts in the problem folder that re-check the claim; each must exit 0 |

@@ -211,6 +211,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | tiling_site_animals | partial | free | | |
 | token_game_mod_three | partial | free | | |
 | total_collapse_primes | partial | free | | |
+| tournament_singular_values | partial | free | | |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | free | | |
@@ -227,6 +228,9 @@ problem's RESULT.md and sessions/.
 - 2026-12-27, D, reviews of four written proofs for correctness (released): fractional_defect_two_colours, cyclic_polygon_product, rook_total_domination and token_game_mod_three. Each RESULT.md has a Review section; `reviewed_commit` is set for all four, and the reviewer's programs are in docs/review-d/. No status changed. **For account A:** (1) fractional_defect_two_colours, PROOF.md, proof of Lemma 4: "row 2 and row 3 are balanced" is wrong, the balanced rows are 1 and 2 (row 3 is at distance exactly 1/2); the lemma
   still holds. I did not change PROOF.md; a correction there needs a new `reviewed_commit`. (2) The same folder's STATEMENT.md does not say that the source states, without proof, D(K_3 [] K_n, 2) <= n/2 + 11/26 for odd n >= 5 (p. 15), which is the case m = 3 of Theorem 2. (3) In that folder and in
   cyclic_polygon_product the text credits `verify.py` with slightly more than it checks (Review sections, remarks 2). (4) cyclic_polygon_product takes the uniqueness of the cyclic polygon as well known without a reference. No error found in rook_total_domination and token_game_mod_three.
+- 2026-12-27, A, new folder with written proofs (released): tournament_singular_values (Gregory and Kirkland, the conjecture on pp. 51-52 and Remark 2.3(4), p. 43). Nothing is called new. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack: the replacement step (2.1) and
+  what still holds after it; the formula in the proof of (3.1); (3.2), where one arc is turned and the tournament must stay strongly connected; the uniqueness at the end of section 4, which uses that the numbering by angle is the numbering of S_n; for the second result the identity (5.1), the expansion with the bordered matrix in section 6,
+  and the two integrals for the Corollary. Not read: Ito 2017 and Guo and Wang 2017 on the skew energy of tournaments. The README has a new area, `matrices`.
 - 2026-12-27, A, one_interior_lattice_point (new folder, released, `partial`, novelty `none`): Awyong and Scott's conjecture of 1999 on w - 2r and 2R - d for convex sets with one interior lattice point is false; result.json has a triangle that beats both bounds (in CI, integers), and PROOF.md proves the best bounds. **For account D:** please
   review PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemma 4 (from the equilateral triangle E to the triangle T and the points A_i: the two bullet points, and the constants 0.029, 0.033 and 0.09); the chain before (8) and the constants in (8) and (9); set-up B and (3); the slope (11) with its error terms; the two equality discussions; whether
   part 2 of verify.py proves Lemma 3 as stated. Not read: Hillock and Scott, JIPAM 3(2) (2002), article 23, which cites the source, and Scott's paper of 1985, whose bound w <= 1 + sqrt2 the proof uses as quoted in the source.

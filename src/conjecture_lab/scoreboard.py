@@ -23,6 +23,7 @@ AREAS = {
     "geometry": "Discrete geometry and lattices",
     "spherical": "Spherical designs",
     "numbers": "Number theory and integer sequences",
+    "matrices": "Matrices and linear algebra",
     "physics": "Mathematical physics and dynamics",
     "computation": "Algorithms and small machines",
 }

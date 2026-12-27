@@ -1,0 +1,39 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "small_orders"
+kind = "existence"
+statement = "for n = 3, ..., 7 exactly the copies of S_n have the largest spectral norm among irreducible tournament matrices of order n, and exactly the copies of U_n have the least det(yI + M M^T) for every y > 0"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "the spectral norm and the trace norm for n <= 8 by computer: Gregory and Kirkland, pp. 43 and 52 (opened 2026-12-27)"
+
+[[claim]]
+id = "spectral_norm"
+kind = "nonexistence"
+statement = "there is no irreducible tournament matrix M of order n >= 3 that is not permutation similar to S_n and has a spectral norm at least that of S_n"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "conjectured by Gregory and Kirkland, doi:10.13001/1081-3810.1030, pp. 51-52, checked there for n <= 8 (opened 2026-12-27)"
+
+[[claim]]
+id = "trace_norm"
+kind = "nonexistence"
+statement = "there is no tournament matrix M of order n, not permutation similar to U_n, whose trace norm is at most that of U_n"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 3 and Corollary; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked by Gregory and Kirkland, doi:10.13001/1081-3810.1030, Remark 2.3(4), p. 43, checked there for n <= 8 (opened 2026-12-27)"
