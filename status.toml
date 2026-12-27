@@ -356,6 +356,12 @@ verify = ["verify.py"]
 lemma_check = "check_lemmas.py"
 reviewed_commit = "80a991488363bd3228aba5a35cf9f2f3c6a73ee3"
 
+[problems.house_saturation_even]
+title = "House-saturated graphs with the fewest edges on an even number of vertices"
+status = "open"
+source = ["arXiv:2606.22006"]
+statement = "Problem 5.2, the extremal graphs for even n (our wording)"
+
 [problems.hypercube_decycling]
 title = "Decycling number of the hypercube Q_n for n = 9..13"
 status = "partial"

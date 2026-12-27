@@ -494,6 +494,18 @@ Minimum density d\*(H\_k) of a locating-dominating set in the k-row hexagonal st
 
 House = 5-cycle plus one chord, subgraphs not necessarily induced, graphs not necessarily connected. Checked in CI from the definition: sat(n, house) = 5, 8, 9, 10, 12 for n = 5..9 (values already in a 2014 table of Jambulapati and Faudree) with all extremal graphs, and constructions with ceil(3(n-1)/2) edges for 5 \<= n \<= 40 (5 edges for n = 5, 10 for n = 8). Off-CI enumeration, two filter programs: 14, 15, 17, 18, 20 for n = 10..14. Written proof in PROOF.md, read line by line by account D on another model on 2026-12-25 with no error found (a review of correctness, not of novelty; not formalised): sat(n, house) = ceil(3(n-1)/2) for every n \>= 5 except n = 5 (value 5) and n = 8 (value 10), which would answer Problem 5.2 of Hua and Peng, arXiv:2606.22006, and for odd n \>= 7 the complete list of extremal graphs. Not found elsewhere in the places listed in STATEMENT.md.
 
+### house_saturation_even
+
+**[House-saturated graphs with the fewest edges on an even number of vertices](../problems/house_saturation_even/)**
+
+- **Status:** open
+- **Strength:** ⬜ Open or withdrawn
+- **Checks:** none
+- **Novelty:** none
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+No claim yet.
+
 ### hypercube_decycling
 
 **[Decycling number of the hypercube Q\_n for n = 9..13](../problems/hypercube_decycling/)**
