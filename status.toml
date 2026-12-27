@@ -175,11 +175,11 @@ status = "partial"
 area = "graphs"
 summary = "The general position number is max(r, ⌊d/r⌋ + 1) for n = qd + r with 1 ≤ r ≤ d, as conjectured in arXiv:2604.15909; this formula has a Lean 4 proof."
 claim = "Let n > d >= 1 and n = qd + r with 1 <= r <= d. By a written proof (PROOF.md, reviewed for correctness by account D on another model (RESULT.md, Review)): the general position number of the circulant digraph Circ(n, {1, ..., d}) is max(r, floor(d/r) + 1) for all n and d, as conjectured in arXiv:2604.15909, Section 3.1 (there: the lower bound, the case r = 1, and a computation for n <= 50, d <= 15). Also by the written proof: a set of s >= 2 vertices is in general position if and only if the residues mod d, taken in 1..d, of the gaps between cyclically consecutive elements sum to r, or sum to r + d with each at least r; the number of such sets of each size; and the sizes of the maximal ones. verify.py (CI) confirms the number, the counts and the maximal sizes for every d < n <= 22 by going through all sets, with distances from breadth-first search. The formula for the general position number also has a Lean 4 proof of the frozen statement Claim (theorem gp_circulant; build, kernel replay and axiom audit in CI); the Lean definitions were written by the account that wrote the proof and have not yet been compared with STATEMENT.md by another account. An easy target. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not searched, and no priority is claimed."
+verify = ["verify.py"]
 lean_module = "ConjectureLab.Problems.CirculantGeneralPosition"
 lean_theorems = ["ConjectureLab.Problems.CirculantGeneralPosition.gp_circulant"]
 challenge = "ConjectureLab/Challenges/CirculantGeneralPosition.lean"
 challenge_sha256 = "71d1f788c1aa6ba11e4c4b5a1dd84c77f01859d514c8c53e3d2ebb5666e0ee0e"
-verify = ["verify.py"]
 source = ["arXiv:2604.15909"]
 statement = "Section 3.1, conjecture after Theorem 3.3"
 lemma_check = "check_lemmas.py"
@@ -454,6 +454,18 @@ verify = ["verify.py"]
 lemma_check = "check_lemmas.py"
 reviewed_commit = "80a991488363bd3228aba5a35cf9f2f3c6a73ee3"
 
+[problems.inverse_period_doubling_zeros]
+title = "Zeros of the inverse period-doubling sequence"
+status = "open"
+source = ["arXiv:1807.11899", "OEIS:A317544"]
+statement = "Problem 29"
+
+[problems.inverse_thue_morse_primes]
+title = "The inverse of the generalized Thue-Morse sequence for primes above 3"
+status = "open"
+source = ["arXiv:1810.03533", "doi:10.23638/dmtcs-22-1-15"]
+statement = "Conjectures 2.15, 2.16 and 2.17"
+
 [problems.isolation_packing_two_trees]
 title = "Isolation number, domination number and packing number in 2-trees and outerplanar graphs"
 status = "partial"
@@ -593,6 +605,12 @@ verify = ["verify.py", "verify_unsat.py"]
 sat_proofs = "off-ci"
 reviewed_commit = "39cdbf8e7e3c8b8e78799390426dacbdea36dbca"
 
+[problems.orientation_distance_paths]
+title = "Colouring the orientation distance graphs of paths"
+status = "open"
+source = ["doi:10.7151/dmgt.1349"]
+statement = "Section 6, items 2 and 3, p. 136"
+
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
 status = "partial"
@@ -639,6 +657,12 @@ summary = "The bound 63 stands. In constructions of Mirzakhani's kind each block
 claim = "Not a record: nothing below 63 found; 27 <= N <= 63 stands (AAAI 2026 SAT search also failed to beat 63). Reproduction of N <= 63 (Mirzakhani 1996): a 63-vertex non-4-choosable planar graph built from four copies of her 17-vertex block, checked exactly by verify.py (sphere triangulation, no list colouring for each apex colour). It is not her graph: the blocks agree up to colour names but share other edges; her graph, typed in from page 4 of a preprint scan, is a control and passes the same check. Computational, exhaustive: in Mirzakhani's apex scheme a smaller graph needs a forcing disk with <= 16 vertices, and none exists among polygon dissections with one hub per face of size >= 4 (all 2,143 disks, boundary 4..15); at 17 vertices the author's search finds only Mirzakhani's block, whose forbidding pattern is unique up to colour permutation (not repeated by the reviewer). Computational, exhaustive (2026-12-20): in the same palette model, no forcing disk with <= 16 vertices exists among all near-triangulated disks (boundary a cycle on the apex's neighbours, inner faces triangles): every vertex of every minimum-degree-4 sphere triangulation on <= 17 vertices from plantri 4.5 (65,619 on 16 and 357,504 on 17 vertices) tested exactly, with a reduction showing smaller gadgets need no other disks; positive control re-finds Mirzakhani's block. Computational, exhaustive (2026-12-23), reviewed by account D the same day and found to hold: the same for ANY lists. Precise form (the reviewer's wording, proof of the reduction in RESULT.md): every planar graph on at most 17 vertices can be coloured from any lists with one vertex precoloured and 4 colours at every other vertex; Mirzakhani's block plus the apex (18 vertices) cannot. Method: the statement reduces to 11,828,059 (triangulation, apex) pairs; Nullstellensatz certificates (coefficients mod 2^61-1) for all but 19, those 19 decided colourable by a hub decomposition plus SAT. The reviewer redid every pair with separate code (plantri 5.8, mod 2^31-1: the same 19 left over) and settled the 19 by exhaustive search and by SAT with LRAT proofs accepted by cake_lpr. All of this was checked off-CI; the proofs are not stored. Consequence: each forcing block has at least 17 vertices, so a construction with one apex whose four blocks share at most 6 vertices in all, as in Mirzakhani's graph, has at least 63; constructions whose blocks overlap more, or without an apex, are not covered. No earlier source found (searches of 2026-12-23); Mirzakhani's 1996 paper, read on 2026-12-23, makes no claim about the least size of a block or about small planar graphs. The full text of the AAAI 2026 paper was not read, and no novelty review has passed. Stays partial: the question N <= 62 is open."
 verify = ["verify.py"]
 sat_proofs = "off-ci"
+
+[problems.polygon_squared_distances]
+title = "Least sum of squared distances in a convex polygon of given perimeter"
+status = "open"
+source = ["doi:10.1080/00029890.2008.11920535", "arXiv:0912.3929"]
+statement = "Remaining open problem 1, p. 354"
 
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"

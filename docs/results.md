@@ -614,6 +614,30 @@ Classical Heisenberg antiferromagnet on the icosahedron graph: unit vectors s\_i
 
 Novelty not claimed: J. Sinkovic, whose 2017 project with Z. Dockstader looked for such graphs, has not been asked. Real symmetric weight matrices (zero diagonal, zeros at non-edges): the inertia (Cvetkovic) bound alpha(G) \<= n0 + min(n+, n-) is attained by every graph of order at most 10 (stated by Elzinga, thesis, 2007, p. 88, and by Elzinga and Gregory, 2010, from a computer search, with no matrices printed; here with integer matrices for all connected alpha-critical graphs, whose list verify.py generates itself), and by no real weight matrix for the complement of the Groetzsch graph, so 11 is the least order; that part is checked in CI together with a written proof (PROOF.md, by Sinkovic's method, arXiv:1609.02826), which account D reviewed on another model on 2026-12-25 and found to hold (a review of correctness, not of novelty). Exactly three graphs of order 11 do not attain it over the reals: that complement and two graphs with 23 and 24 edges (graph6 JA\]E\`IqrAm? and JsOgyOdCzb\_); that there is no fourth rests on the list of the 573 connected alpha-critical graphs of order 11, found alike by three programs outside CI, again by a second agent of the same model family, and again by the reviewer's own program (2026-12-25, without nauty); it also agrees with the count of B. L. Small's thesis (2015, Table 4.1). This is about real matrices only: with complex Hermitian weight matrices every graph of order at most 11 attains the bound (Gaussian-integer matrices for the three, checked in CI; order 11 rests on the same list). Written proof only (reviewed as above; by program for n = 11 to 16): for every n \>= 11 some connected graph of order n does not attain it over the reals.
 
+### inverse_period_doubling_zeros
+
+**[Zeros of the inverse period-doubling sequence](../problems/inverse_period_doubling_zeros/)**
+
+- **Status:** open
+- **Strength:** ⬜ Open or withdrawn
+- **Checks:** none
+- **Novelty:** none
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+No claim yet.
+
+### inverse_thue_morse_primes
+
+**[The inverse of the generalized Thue-Morse sequence for primes above 3](../problems/inverse_thue_morse_primes/)**
+
+- **Status:** open
+- **Strength:** ⬜ Open or withdrawn
+- **Checks:** none
+- **Novelty:** none
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+No claim yet.
+
 ### isolation_packing_two_trees
 
 **[Isolation number, domination number and packing number in 2-trees and outerplanar graphs](../problems/isolation_packing_two_trees/)**
@@ -794,6 +818,18 @@ R\_ord(G5) = 19 and R\_ord(G6) \>= 26 for rows 5 and 6 of Table 7 of arXiv:2511.
 
 Certified reproduction: every ordered Ramsey number R\_ord(H1, H2) with H1, H2 orderings of K\_4 minus an edge (D\<ab\> = all pairs of 1 \< 2 \< 3 \< 4 except {a, b}). Diagonal: R\_ord(D12) = R\_ord(D34) = 12, R\_ord(D23) = 13, R\_ord(D13) = R\_ord(D24) = 14, R\_ord(D14) = 15. Off-diagonal, nine pairs up to reflection: (D12, D13) = (D12, D14) = (D12, D24) = (D13, D23) = (D14, D23) = 14, (D12, D23) = (D12, D34) = 13, (D13, D14) = (D13, D24) = 15. Not new values: every one equals the uncertified Minisat Table 1 of Overman, Alm, Coffey, Langhoff (Australas. J. Combin. 88 (2024)), and arXiv:2511.04364 (Section 4.3, Table 6) cites the diagonal ones as known. What this record adds is certificates; none were found in the searches listed in STATEMENT.md (MathSciNet, zbMATH and Google Scholar not searched; Balko-Cibulka-Kral-Kyncl 2015 not opened). Corrections 2026-12-23: earlier versions said that Overman's D13 and (D13, D14) entries were wrong (both agree) and that this closes three cells arXiv:2511.04364 leaves open (that paper calls the values known). Lower bounds, checked in CI: 21 explicit colourings (all 6 diagonal and 15 off-diagonal cases) checked over all 4-subsets by verify.py. Upper bounds: CaDiCaL 1.7.3 UNSAT on 393 CNFs (colour-swap unit for diagonal cases only; D14 at N = 15 and five off-diagonal pairs split into 64 cubes each; mirror pairs by reversing the vertex order); verify\_unsat.py rebuilds them and matches their hashes but checks no proof, and would accept a false bound with a recomputed hash; 393 text LRAT proofs (34.5 GB, kept outside the repo, SHA-256 in unsat.json) all checked off-CI by this repo's lrat\_check.c (accepted), and 99 of them (all 69 diagonal, the 4 single off-diagonal CNFs, 26 of the 64 (D12, D24) cubes) also by check\_lrat.py. Re-checked off-CI on 2026-12-22/23 by account D: all 393 solved again with CaDiCaL 3.1.1, every proof accepted by drat-trim, lrat-check and cake\_lpr; the 324 off-diagonal proofs of that run were deleted afterwards and the repo holds no log of it. The 69 diagonal proofs of that run (not the author's files: 37 differ from the lrat\_sha256 in unsat.json) are stored (proofs/manifest.json) and checked in CI by cake\_lpr, 19 large ones only when added or changed and weekly. Literature rechecked 2026-12-23. Reviewed by account D on another model on 2026-12-25 (RESULT.md, Review; a review of correctness): all 21 values computed again with separate code, the upper bounds from solver answers, with proofs checked only for 13 single CNFs and only by checkers written in this repo; the author's 393 proofs and the off-CI pass were not checked again.
 
+### orientation_distance_paths
+
+**[Colouring the orientation distance graphs of paths](../problems/orientation_distance_paths/)**
+
+- **Status:** open
+- **Strength:** ⬜ Open or withdrawn
+- **Checks:** none
+- **Novelty:** none
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+No claim yet.
+
 ### percolation_threshold_bounds
 
 **[Rigorous bounds on the square-lattice site percolation threshold](../problems/percolation_threshold_bounds/)**
@@ -853,6 +889,18 @@ Both questions open. No counterexample found in a stated class (computational, n
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Not a record: nothing below 63 found; 27 \<= N \<= 63 stands (AAAI 2026 SAT search also failed to beat 63). Reproduction of N \<= 63 (Mirzakhani 1996): a 63-vertex non-4-choosable planar graph built from four copies of her 17-vertex block, checked exactly by verify.py (sphere triangulation, no list colouring for each apex colour). It is not her graph: the blocks agree up to colour names but share other edges; her graph, typed in from page 4 of a preprint scan, is a control and passes the same check. Computational, exhaustive: in Mirzakhani's apex scheme a smaller graph needs a forcing disk with \<= 16 vertices, and none exists among polygon dissections with one hub per face of size \>= 4 (all 2,143 disks, boundary 4..15); at 17 vertices the author's search finds only Mirzakhani's block, whose forbidding pattern is unique up to colour permutation (not repeated by the reviewer). Computational, exhaustive (2026-12-20): in the same palette model, no forcing disk with \<= 16 vertices exists among all near-triangulated disks (boundary a cycle on the apex's neighbours, inner faces triangles): every vertex of every minimum-degree-4 sphere triangulation on \<= 17 vertices from plantri 4.5 (65,619 on 16 and 357,504 on 17 vertices) tested exactly, with a reduction showing smaller gadgets need no other disks; positive control re-finds Mirzakhani's block. Computational, exhaustive (2026-12-23), reviewed by account D the same day and found to hold: the same for ANY lists. Precise form (the reviewer's wording, proof of the reduction in RESULT.md): every planar graph on at most 17 vertices can be coloured from any lists with one vertex precoloured and 4 colours at every other vertex; Mirzakhani's block plus the apex (18 vertices) cannot. Method: the statement reduces to 11,828,059 (triangulation, apex) pairs; Nullstellensatz certificates (coefficients mod 2^61-1) for all but 19, those 19 decided colourable by a hub decomposition plus SAT. The reviewer redid every pair with separate code (plantri 5.8, mod 2^31-1: the same 19 left over) and settled the 19 by exhaustive search and by SAT with LRAT proofs accepted by cake\_lpr. All of this was checked off-CI; the proofs are not stored. Consequence: each forcing block has at least 17 vertices, so a construction with one apex whose four blocks share at most 6 vertices in all, as in Mirzakhani's graph, has at least 63; constructions whose blocks overlap more, or without an apex, are not covered. No earlier source found (searches of 2026-12-23); Mirzakhani's 1996 paper, read on 2026-12-23, makes no claim about the least size of a block or about small planar graphs. The full text of the AAAI 2026 paper was not read, and no novelty review has passed. Stays partial: the question N \<= 62 is open.
+
+### polygon_squared_distances
+
+**[Least sum of squared distances in a convex polygon of given perimeter](../problems/polygon_squared_distances/)**
+
+- **Status:** open
+- **Strength:** ⬜ Open or withdrawn
+- **Checks:** none
+- **Novelty:** none
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+No claim yet.
 
 ### q8_c4_free_extremal
 

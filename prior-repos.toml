@@ -5,6 +5,7 @@
 repos = [
     "10m-u/open-problems-catalog",
     "1337isnot1337/solved-conjectures",
+    "aadrianvv/kiwi-math-slopdrop",
     "aliromman/math",
     "blakestone-x/math",
     "charlieoneill11/maths-releases",

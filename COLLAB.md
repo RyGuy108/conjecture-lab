@@ -152,6 +152,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | icosahedral_spherical_designs_odd | partial | free | | |
 | icosahedron_spin_jump | partial | free | | |
 | inertia_bound_order11 | partial | free | | |
+| inverse_period_doubling_zeros | open | A | fm/a-four-more-open-questions | 2026-12-27 |
+| inverse_thue_morse_primes | open | A | fm/a-four-more-open-questions | 2026-12-27 |
 | isolation_packing_two_trees | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kneser_damage_number | partial | free | | |
@@ -167,11 +169,13 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ordered_ramsey_alt_paths | partial | free | | |
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
+| orientation_distance_paths | open | A | fm/a-four-more-open-questions | 2026-12-27 |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | pframe_circle_ngon | partial | free | | |
 | planar_hypohamiltonian_35 | partial | free | | |
 | planar_non4choosable_small | partial | free | | |
+| polygon_squared_distances | open | A | fm/a-four-more-open-questions | 2026-12-27 |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | free | | |
 | quadratic_vdw_four_colour | partial | free | | |
