@@ -149,8 +149,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"REJECTED {path}: {error}", file=sys.stderr)
         return 1
     print(
-        f"CLAIM: for n = {orders[0]}, ..., {orders[-1]}: among the irreducible tournament matrices of order n exactly the copies of S_n have the largest spectral norm; "
-        "for every y > 0 exactly the copies of U_n have the least det(yI + M M^T), so U_n has the least trace norm"
+        f"CLAIM: for n = {orders[0]}, ..., {orders[-1]} exactly the copies of S_n have the largest spectral norm among irreducible tournament matrices of order n, "
+        "and exactly the copies of U_n have the least det(yI + M M^T) for every y > 0"
     )
     return 0
 
