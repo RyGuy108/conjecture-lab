@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (105 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **115** |
+| **Problems** (106 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **116** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 3 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 20 |
-| 🟡 Written proof, waiting for a review of its current text | 8 |
+| 🟡 Written proof, waiting for a review of its current text | 9 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **796 single claims**. A script in CI checks 579 of them, 136 were checked by program outside CI, 80 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **799 single claims**. A script in CI checks 580 of them, 136 were checked by program outside CI, 82 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -177,6 +177,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Sun's primitive-root cycles in finite fields, finite check](problems/sun_primitive_root_cycles/) | For every prime power q > 7 the cycle exists, except for (q, a₀) = (11, 2). An October 2026 preprint claims the same. [Details](docs/results.md#sun_primitive_root_cycles) |
 | 🟡 | [Zeros of the inverse period-doubling sequence](problems/inverse_period_doubling_zeros/) | The positions of 0 in the inverse period-doubling sequence are not k-regular for any k. Written proof, waiting for review. [Details](docs/results.md#inverse_period_doubling_zeros) |
 | 🟡 | [The inverse of the generalized Thue-Morse sequence for primes above 3](problems/inverse_thue_morse_primes/) | Three conjectures of Merta on the inverse of the base-p digit-sum sequence mod p hold for every prime p ≥ 5. Written proof, waiting for review. [Details](docs/results.md#inverse_thue_morse_primes) |
+| 🟡 | [Several gamblers: least variance of the time to ruin](problems/ruin_time_least_variance/) | Several gamblers, one unit per round, and you pick who plays: always playing the two closest fortunes gives the least variance of the length of the game. Written proof, waiting for review. [Details](docs/results.md#ruin_time_least_variance) |
 | 🟡 | [Taking one token from one or two piles: when 3 \| T decides](problems/token_game_mod_three/) | With piles of bounded size and at least three odd piles, the player to move loses exactly when 3 divides the number of tokens, with finitely many exceptions. Written proof, waiting for review. [Details](docs/results.md#token_game_mod_three) |
 | 🔵 | [A013927: sorting pairs in bins, terms at Winkler's bound](problems/a013927_sorting_pairs/) | a(29) = 551 and a(35) = 805. FlareZ123/sniper published both values earlier. [Details](docs/results.md#a013927_sorting_pairs) |
 | 🔵 | [A067599: no small fixed point of the prime-factorization encoding](problems/a067599_fixed_point/) | No fixed point for 2 ≤ n ≤ 3·10⁷. A public sweep by others reaches 10⁸. [Details](docs/results.md#a067599_fixed_point) |
