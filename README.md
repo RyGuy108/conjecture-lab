@@ -18,13 +18,13 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (95 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **105** |
+| **Problems** (95 partial · 13 open · 1 withdrawn · 0 proved · 0 disproved) | **109** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 2 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 19 |
 | 🟡 Written proof, waiting for a review of its current text | 0 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
-| ⬜ Open or withdrawn | 10 |
+| ⬜ Open or withdrawn | 14 |
 
 The claim files record **755 single claims**. A script in CI checks 559 of them, 134 were checked by program outside CI, 61 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
@@ -206,6 +206,15 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | ⬜ | [Busy beaver BB(6): deciding holdout machines](problems/bb6_holdouts/) | *Open.* No result yet. |
 | ⬜ | [Fast matrix multiplication schemes in small formats](problems/matmul_small_formats/) | *Open.* No result yet. |
 | ⬜ | [Sorting networks: depth and size for 18 to 40 channels](problems/sorting_network_depth/) | *Open.* No result yet. |
+
+### Not sorted yet
+
+| | Problem | Result |
+| --- | --- | --- |
+| ⬜ | [Area of a cyclic polygon against the product of s - a_i](problems/cyclic_polygon_product/) | *Open.* No result yet. |
+| ⬜ | [Two-colourings with fractional defect: outerplanar graphs and rook's graphs](problems/fractional_defect_two_colours/) | *Open.* No result yet. |
+| ⬜ | [Total k-domination of the rook's graph](problems/rook_total_domination/) | *Open.* No result yet. |
+| ⬜ | [Taking one token from one or two piles: when 3 \| T decides](problems/token_game_mod_three/) | *Open.* No result yet. |
 
 <!-- status-table:end -->
 
