@@ -295,12 +295,12 @@ Explicit sets with no three collinear give a(12) \>= 194 and a(13) \>= 222 (symm
 **[Area of a cyclic polygon against the product of s - a\_i](../problems/cyclic_polygon_product/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `85308d5540ba`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for n \>= 5 and every convex n-gon inscribed in a circle, with sides a\_i, semiperimeter s and area A, A \<= (n/(n-2))^2/(n tan(pi/n)) \* (product of (s - a\_i))^(2/n), with equality only for the regular n-gon. This is the strongest case of Question 3.5, inequality (21), of Ku, Ku and Zhang (Bull. Austral. Math. Soc. 56 (1997) 409-420), stated as a conjecture of Zhang in arXiv:math/0103210. The proof leaves six inequalities in one variable, which verify.py proves in rational arithmetic (CI). Inequality (22) of the source is not treated. No earlier proof was found in the places listed in STATEMENT.md, but two papers of X.-M. Zhang (1997, 1998) that may have one were not read, and neither were Google Scholar, MathSciNet, zbMATH and Zenodo. A lemma on the way, the right-hand part of a problem of P. Levy, is announced in earlier records of H. C. Jung.
+Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for n \>= 5 and every convex n-gon inscribed in a circle, with sides a\_i, semiperimeter s and area A, A \<= (n/(n-2))^2/(n tan(pi/n)) \* (product of (s - a\_i))^(2/n), with equality only for the regular n-gon. This is the strongest case of Question 3.5, inequality (21), of Ku, Ku and Zhang (Bull. Austral. Math. Soc. 56 (1997) 409-420), stated as a conjecture of Zhang in arXiv:math/0103210. The proof leaves six inequalities in one variable, which verify.py proves in rational arithmetic (CI). Inequality (22) of the source is not treated. No earlier proof was found in the places listed in STATEMENT.md, but two papers of X.-M. Zhang (1997, 1998) that may have one were not read, and neither were Google Scholar, MathSciNet, zbMATH and Zenodo. A lemma on the way, the right-hand part of a problem of P. Levy, is announced in earlier records of H. C. Jung.
 
 ### cyclic_ramsey_nested_matching
 
@@ -367,12 +367,12 @@ Written proof, read once by a second agent of the same model and reviewed for co
 **[Two-colourings with fractional defect: outerplanar graphs and rook's graphs](../problems/fractional_defect_two_colours/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `85308d5540ba`
 
-D(G,2) is the least possible largest defect when each vertex splits its weight 1 between two colours. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: D(G,2) \< 2 for every outerplanar graph G, and D(K\_m \[\] K\_n, 2) \< (m+n)/2 - 1 for all odd m, n \>= 3 with mn \> 9. These are Conjectures 1 and 3(b) of Goddard and Xu, arXiv:1702.01442v2. Checked in CI from the definition: the first for all outerplanar graphs with at most 10 vertices, the second for all such boards up to 11 x 11, with explicit boards. Their Conjectures 3(a) and 4 are not treated, and Conjecture 2 was refuted by others in December 2026. No earlier proof was found in the places listed in STATEMENT.md; the page on Conjecture 1 at mathdb.com, Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
+D(G,2) is the least possible largest defect when each vertex splits its weight 1 between two colours. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: D(G,2) \< 2 for every outerplanar graph G, and D(K\_m \[\] K\_n, 2) \< (m+n)/2 - 1 for all odd m, n \>= 3 with mn \> 9. These are Conjectures 1 and 3(b) of Goddard and Xu, arXiv:1702.01442v2. Checked in CI from the definition: the first for all outerplanar graphs with at most 10 vertices, the second for all such boards up to 11 x 11, with explicit boards. Their Conjectures 3(a) and 4 are not treated, and Conjecture 2 was refuted by others in December 2026. No earlier proof was found in the places listed in STATEMENT.md; the page on Conjecture 1 at mathdb.com, Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
 ### fractran_bbf24
 
@@ -1063,12 +1063,12 @@ Reproduction, not new: beta (C\_95) \>= 9/8 from Maks23's published m = 14 certi
 **[Total k-domination of the rook's graph](../problems/rook_total_domination/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `85308d5540ba`
 
-gamma\_kt(K\_n \[\] K\_m) is the least number of cells of an n x m board such that every cell has at least k of them in its row and column, itself not counted. f(n,m,k) is the minimum over a + b = k of the least integer T with T \>= an, T \>= bm and T + a floor((T-an)/2) + b floor((T-bm)/2) \>= an + bm. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: gamma\_kt \>= f for all n, m, k; gamma\_kt = f for all k \>= 2 and m \>= n \>= 6k+12; gamma\_kt = kn if n \>= 2, m \>= k and m \>= (2k+1)n/3; so gamma\_kt(K\_n \[\] K\_n)/n tends to (k^2+4k+1)/(2(k+2)) for odd k. This concerns Open Problems 1 and 2 of Carballosa and Wisby, arXiv:2001.07850v4. Checked in CI: with the theorems, gamma\_kt = f for all m \>= n \>= 2k+2 and 2 \<= k \<= 20, and explicit sets, for k = 3 of 20 cells on 9 x 9 and 27 on 12 x 12 (the source has 21 and 28). For n \< 2k+2 the formula is only a lower bound. The values for k = 2 (arXiv:1509.08208) and k = 3 (arXiv:1807.08104) and the limit for even k (the source) were known. No earlier general formula was found in the places listed in STATEMENT.md; two papers of Burchett and others (2009, 2011), Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
+gamma\_kt(K\_n \[\] K\_m) is the least number of cells of an n x m board such that every cell has at least k of them in its row and column, itself not counted. f(n,m,k) is the minimum over a + b = k of the least integer T with T \>= an, T \>= bm and T + a floor((T-an)/2) + b floor((T-bm)/2) \>= an + bm. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: gamma\_kt \>= f for all n, m, k; gamma\_kt = f for all k \>= 2 and m \>= n \>= 6k+12; gamma\_kt = kn if n \>= 2, m \>= k and m \>= (2k+1)n/3; so gamma\_kt(K\_n \[\] K\_n)/n tends to (k^2+4k+1)/(2(k+2)) for odd k. This concerns Open Problems 1 and 2 of Carballosa and Wisby, arXiv:2001.07850v4. Checked in CI: with the theorems, gamma\_kt = f for all m \>= n \>= 2k+2 and 2 \<= k \<= 20, and explicit sets, for k = 3 of 20 cells on 9 x 9 and 27 on 12 x 12 (the source has 21 and 28). For n \< 2k+2 the formula is only a lower bound. The values for k = 2 (arXiv:1509.08208) and k = 3 (arXiv:1807.08104) and the limit for even k (the source) were known. No earlier general formula was found in the places listed in STATEMENT.md; two papers of Burchett and others (2009, 2011), Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
 ### ruin_time_least_variance
 
@@ -1303,12 +1303,12 @@ Not listed in OEIS A378416/A379178 (re-read 2026-12-17), but derivable from publ
 **[Taking one token from one or two piles: when 3 \| T decides](../problems/token_game_mod_three/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `85308d5540ba`
 
-Game: take one token from one pile, or one from each of two piles; who takes the last token wins. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for each n, all but finitely many positions with piles of at most n tokens and at least three odd piles are lost for the player to move exactly when 3 divides the number of tokens T; and with f(n) = 16 n^10 + 3, a\_i \>= f(n) piles of each size i = 1, ..., n make this rule right. The second statement answers the question of Remark 3.1 in J. McBee, https://hexagonmath.org/2612.01254v1 (December 2026), on a repair of Conjecture 3.1 of arXiv:2605.23213. The proof uses a computation for n = 3 and n = 5, done from the rules in CI: the complete lists have 15, 49 and 557 exceptions for n = 3, 4, 5, the largest with 18, 24 and 54 tokens. Not shown: whether a linear f is enough. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
+Game: take one token from one pile, or one from each of two piles; who takes the last token wins. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for each n, all but finitely many positions with piles of at most n tokens and at least three odd piles are lost for the player to move exactly when 3 divides the number of tokens T; and with f(n) = 16 n^10 + 3, a\_i \>= f(n) piles of each size i = 1, ..., n make this rule right. The second statement answers the question of Remark 3.1 in J. McBee, https://hexagonmath.org/2612.01254v1 (December 2026), on a repair of Conjecture 3.1 of arXiv:2605.23213. The proof uses a computation for n = 3 and n = 5, done from the rules in CI: the complete lists have 15, 49 and 557 exceptions for n = 3, 4, 5, the largest with 18, 24 and 54 tokens. Not shown: whether a linear f is enough. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
 ### total_collapse_primes
 

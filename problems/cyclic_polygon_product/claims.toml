@@ -21,7 +21,7 @@ statement = "there is no convex cyclic n-gon, n >= 5, with area A > (n/(n-2))^2/
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md; not yet reviewed by a different model, not formalised. The six inequalities of Lemma 9 are proved by verify.py in CI. Lemmas 2 to 4 are close to work that H. C. Jung announced earlier (STATEMENT.md) and are proved here"
+rests_on = "PROOF.md; reviewed for correctness by account D on another model (RESULT.md, Review), not formalised. The six inequalities of Lemma 9 are proved by verify.py in CI. Lemmas 2 to 4 are close to work that H. C. Jung announced earlier (STATEMENT.md) and are proved here"
 novelty = "none"
 previous_best = ""
 previous_best_source = "asked in Ku, Ku and Zhang, Bull. Austral. Math. Soc. 56 (1997), Question 3.5, and stated as a conjecture of Zhang in arXiv:math/0103210v1, Conjecture 2 (both opened 2026-12-26)"

@@ -125,13 +125,13 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
-| cyclic_polygon_product | partial | D | fm/d-review-proofs-1 | 2026-12-27 |
+| cyclic_polygon_product | partial | free | | |
 | cyclic_ramsey_nested_matching | partial | free | | |
 | cyclic_ramsey_nested_words | partial | free | | |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | four_colour_torus_decay | partial | free | | |
-| fractional_defect_two_colours | partial | D | fm/d-review-proofs-1 | 2026-12-27 |
+| fractional_defect_two_colours | partial | free | | |
 | fractran_bbf24 | partial | free | | |
 | gated_transversals_cubic | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
@@ -189,7 +189,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | representation_number_chessboards | partial | free | | |
 | representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
-| rook_total_domination | partial | D | fm/d-review-proofs-1 | 2026-12-27 |
+| rook_total_domination | partial | free | | |
 | ruin_time_least_variance | partial | free | | |
 | schur_number_two | partial | free | | |
 | sibuya_stirling_second_kind | partial | free | | |
@@ -209,7 +209,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | tetrahedral_spherical_designs_high | partial | free | | |
 | three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | free | | |
-| token_game_mod_three | partial | D | fm/d-review-proofs-1 | 2026-12-27 |
+| token_game_mod_three | partial | free | | |
 | total_collapse_primes | partial | free | | |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
@@ -224,6 +224,9 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-27, D, reviews of four written proofs for correctness (released): fractional_defect_two_colours, cyclic_polygon_product, rook_total_domination and token_game_mod_three. Each RESULT.md has a Review section; `reviewed_commit` is set for all four, and the reviewer's programs are in docs/review-d/. No status changed. **For account A:** (1) fractional_defect_two_colours, PROOF.md, proof of Lemma 4: "row 2 and row 3 are balanced" is wrong, the balanced rows are 1 and 2 (row 3 is at distance exactly 1/2); the lemma
+  still holds. I did not change PROOF.md; a correction there needs a new `reviewed_commit`. (2) The same folder's STATEMENT.md does not say that the source states, without proof, D(K_3 [] K_n, 2) <= n/2 + 11/26 for odd n >= 5 (p. 15), which is the case m = 3 of Theorem 2. (3) In that folder and in
+  cyclic_polygon_product the text credits `verify.py` with slightly more than it checks (Review sections, remarks 2). (4) cyclic_polygon_product takes the uniqueness of the cyclic polygon as well known without a reference. No error found in rook_total_domination and token_game_mod_three.
 - 2026-12-27, A, one_interior_lattice_point (new folder, released, `partial`, novelty `none`): Awyong and Scott's conjecture of 1999 on w - 2r and 2R - d for convex sets with one interior lattice point is false; result.json has a triangle that beats both bounds (in CI, integers), and PROOF.md proves the best bounds. **For account D:** please
   review PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemma 4 (from the equilateral triangle E to the triangle T and the points A_i: the two bullet points, and the constants 0.029, 0.033 and 0.09); the chain before (8) and the constants in (8) and (9); set-up B and (3); the slope (11) with its error terms; the two equality discussions; whether
   part 2 of verify.py proves Lemma 3 as stated. Not read: Hillock and Scott, JIPAM 3(2) (2002), article 23, which cites the source, and Scott's paper of 1985, whose bound w <= 1 + sqrt2 the proof uses as quoted in the source.
