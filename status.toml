@@ -359,6 +359,17 @@ verify = ["verify.py"]
 lemma_check = "check_lemmas.py"
 reviewed_commit = "80a991488363bd3228aba5a35cf9f2f3c6a73ee3"
 
+[problems.house_saturation_even]
+title = "House-saturated graphs with the fewest edges on an even number of vertices"
+status = "partial"
+area = "graphs"
+summary = "For even n, four families of house-saturated graphs with sat(n, house) edges: all such graphs with a vertex of degree 1, and all for n ≤ 14; whether they are all for n ≥ 16 is open. Continues house_saturation."
+claim = "House = 5-cycle plus one chord, subgraphs not necessarily induced; x = 2e - 3(n - 1); for even n the house-saturated graphs with x = 1 are those with (3n - 2)/2 edges, which is sat(n, house) for n = 6 and every even n >= 10 (problems/house_saturation). A pendant triangle at h is a pair of adjacent vertices of degree 2 both adjacent to h. By a written proof (PROOF.md, by account D, waiting for a review by another account): (1) removing a pendant triangle from a house-saturated graph gives a house-saturated graph with the same x, and adding one at h gives a house-saturated graph if and only if every vertex is within distance 2 of h and every edge at h lies in a triangle or a 4-cycle; (2) the graphs D(i,j), Q(i,j), R(i,j) (i >= j >= 0) and B'(i) of PROOF.md, each a graph on 6 or 8 vertices with pendant triangles at one or two vertices, are house-saturated with x = 1 and pairwise non-isomorphic, which gives at least 3(floor((n - 6)/4) + 1) + 1 extremal graphs for every even n >= 10; (3) for every even n >= 6 the house-saturated graphs with (3n - 2)/2 edges and a vertex of degree 1 are exactly the D(i,j) and Q(i,j) on n vertices; (4) for even n >= 10 one with minimum degree at least 2 is an R(i,j) or B'(i), unless removing its pendant triangles ends in a graph without pendant triangle, with x = 1 and minimum degree 2, on at least 10 vertices. Checked in CI from the definition: the house-saturated graphs with (3n - 2)/2 edges are 3 for n = 6 and 6 for n = 8 (verify.py) and 7 for n = 10 (check_lemmas.py), namely the family members and for n = 8 two more graphs; the lists for n = 12 and 14 recorded in problems/house_saturation (complete by off-CI enumerations recorded there) are exactly the family members. Not established: that the four families are all extremal graphs for even n >= 16; this holds if and only if the exception in (4) never occurs, and no graph outside the families is known. The list for n = 16 was not computed. The family D(i,0) and the lists for n <= 14 are from problems/house_saturation. No earlier description of these graphs was found in the places listed in STATEMENT.md; the search is incomplete and no priority is claimed."
+verify = ["verify.py"]
+source = ["arXiv:2606.22006"]
+statement = "Problem 5.2, the extremal graphs for even n (our wording)"
+lemma_check = "check_lemmas.py"
+
 [problems.hypercube_decycling]
 title = "Decycling number of the hypercube Q_n for n = 9..13"
 status = "partial"
