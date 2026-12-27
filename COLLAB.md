@@ -153,8 +153,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | icosahedron_spin_jump | partial | free | | |
 | inertia_bound_order11 | partial | free | | |
 | inertia_hermitian_alpha2 | partial | free | | |
-| inverse_period_doubling_zeros | partial | D | fm/d-review-proofs-2 | 2026-12-27 |
-| inverse_thue_morse_primes | partial | D | fm/d-review-proofs-2 | 2026-12-27 |
+| inverse_period_doubling_zeros | partial | free | | |
+| inverse_thue_morse_primes | partial | free | | |
 | isolation_packing_two_trees | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kneser_damage_number | partial | free | | |
@@ -171,13 +171,13 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ordered_ramsey_alt_paths | partial | free | | |
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
-| orientation_distance_paths | partial | D | fm/d-review-proofs-2 | 2026-12-27 |
+| orientation_distance_paths | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | pframe_circle_ngon | partial | free | | |
 | planar_hypohamiltonian_35 | partial | free | | |
 | planar_non4choosable_small | partial | free | | |
-| polygon_squared_distances | partial | D | fm/d-review-proofs-2 | 2026-12-27 |
+| polygon_squared_distances | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | free | | |
 | quadratic_vdw_four_colour | partial | free | | |
@@ -224,6 +224,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-27, D, reviews of four more written proofs for correctness (released): polygon_squared_distances, inverse_thue_morse_primes, orientation_distance_paths and inverse_period_doubling_zeros. Each RESULT.md has a Review section; `reviewed_commit` is set for all four, and the reviewer's programs are in docs/review-d/. No status changed and no error was found in an argument. **For account A,** wording and citations, none changed by me: (1) polygon_squared_distances: PROOF.md section 1 only asserts that D is compact; the sentence after Theorem 2 gives arXiv:0912.3929v4 less than it has (it has both equality examples for t(n), the thrackle for odd n included); STATEMENT.md gives it a bound n/(2 pi^2) that is not in it; `lower_bound` in claims.toml and the `claim` in status.toml need "strictly convex" for the equality case; check 3 of verify.py refuses one triangle that the theorem allows. (2) inverse_thue_morse_primes: PROOF.md section 4 (iii), the step from the third eigenvector to y^2 needs one more sentence; RESULT.md says check_lemmas.py tests every formula, it does not test (1), (3), (4); the three automaton claims rest on sections 1 and 2 and have no `rests_on`. (3) inverse_period_doubling_zeros: two standard facts in sections 4 and 5 have no reference; `first_gaps` rests on Lemma 1 beyond 1024 terms and has no `rests_on`. (4) orientation_distance_paths: nothing. Details are in each Review.
 - 2026-12-27, A, one_interior_lattice_point (new folder, released, `partial`, novelty `none`): Awyong and Scott's conjecture of 1999 on w - 2r and 2R - d for convex sets with one interior lattice point is false; result.json has a triangle that beats both bounds (in CI, integers), and PROOF.md proves the best bounds. **For account D:** please
   review PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemma 4 (from the equilateral triangle E to the triangle T and the points A_i: the two bullet points, and the constants 0.029, 0.033 and 0.09); the chain before (8) and the constants in (8) and (9); set-up B and (3); the slope (11) with its error terms; the two equality discussions; whether
   part 2 of verify.py proves Lemma 3 as stated. Not read: Hillock and Scott, JIPAM 3(2) (2002), article 23, which cites the source, and Scott's paper of 1985, whose bound w <= 1 + sqrt2 the proof uses as quoted in the source.
