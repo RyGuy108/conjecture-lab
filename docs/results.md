@@ -631,24 +631,24 @@ The least order is not decided. Nothing is claimed as new; the literature search
 **[Zeros of the inverse period-doubling sequence](../problems/inverse_period_doubling_zeros/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `85308d5540ba`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised: the increasing sequence of all n with u\_n = 0, where u is the inverse of the period-doubling sequence under composition of power series over the field with two elements (A317544), is not k-regular for any k \>= 2. This answers Problem 29 of N. Rampersad and M. Stipulanti (arXiv:1807.11899) with no; they prove the same for the positions of 1. In CI: for m = 3 to 22, the first index from 2^m on at which this sequence has a gap of 2, which illustrates the proof. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not read.
+Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: the increasing sequence of all n with u\_n = 0, where u is the inverse of the period-doubling sequence under composition of power series over the field with two elements (A317544), is not k-regular for any k \>= 2. This answers Problem 29 of N. Rampersad and M. Stipulanti (arXiv:1807.11899) with no; they prove the same for the positions of 1. In CI: for m = 3 to 22, the first index from 2^m on at which this sequence has a gap of 2, which illustrates the proof. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not read.
 
 ### inverse_thue_morse_primes
 
 **[The inverse of the generalized Thue-Morse sequence for primes above 3](../problems/inverse_thue_morse_primes/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `85308d5540ba`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every prime p \>= 5, Conjectures 2.15, 2.16 and 2.17 of L. Merta (DMTCS 22:1 (2020) \#15, arXiv:1810.03533) hold. Let c be the inverse, under composition of power series over the field with p elements, of the sequence of digit sums in base p. Then c\_(pm+i) = 0 for (p+1)/2 \<= i \<= p-2; the non-zero terms have density 0, no run of them is longer than (p+3)/2, and there are arbitrarily long runs of zeros; the automaton of c is reset by a word of length 2 and has the structure described in the source. The source had p = 3 and 5, and p = 2 from Gawron and Ulas. For p = 5 and p = 11 the proof uses explicit words that verify.py applies in CI. Also in CI: the automata for p = 3, 5 and 7, with 28, 2236 and 571306 states. No earlier proof was found in the places listed in STATEMENT.md, but two MathDB pages on Conjectures 2.15 and 2.16 were not read, and neither were Google Scholar, MathSciNet and zbMATH.
+Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every prime p \>= 5, Conjectures 2.15, 2.16 and 2.17 of L. Merta (DMTCS 22:1 (2020) \#15, arXiv:1810.03533) hold. Let c be the inverse, under composition of power series over the field with p elements, of the sequence of digit sums in base p. Then c\_(pm+i) = 0 for (p+1)/2 \<= i \<= p-2; the non-zero terms have density 0, no run of them is longer than (p+3)/2, and there are arbitrarily long runs of zeros; the automaton of c is reset by a word of length 2 and has the structure described in the source. The source had p = 3 and 5, and p = 2 from Gawron and Ulas. For p = 5 and p = 11 the proof uses explicit words that verify.py applies in CI. Also in CI: the automata for p = 3, 5 and 7, with 28, 2236 and 571306 states. No earlier proof was found in the places listed in STATEMENT.md, but two MathDB pages on Conjectures 2.15 and 2.16 were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### isolation_packing_two_trees
 
@@ -847,12 +847,12 @@ Certified reproduction: every ordered Ramsey number R\_ord(H1, H2) with H1, H2 o
 **[Colouring the orientation distance graphs of paths](../problems/orientation_distance_paths/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `85308d5540ba`
 
-Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for two questions of W. Goddard and K. Kanakadandi (Discuss. Math. Graph Theory 27 (2007) 125-136, p. 136). First: the orientation distance graph of the path with 2k vertices has chromatic number 1 for k = 1, 3 for k = 2 and 4 for every k \>= 3. The source conjectures 3 (it prints 'n odd', a slip for even, since for odd n the graph is bipartite). Second: if a graph G has an orientation that is isomorphic to no other orientation of G, then the orientation distance graph of G is bipartite; this proves a claim of Chartrand, Erwin, Raines and Zhang whose proof the source calls incomplete. In CI: the chromatic numbers for 2, 4, ..., 14 vertices, from the definition. No earlier answer was found in the places listed in STATEMENT.md, but a thesis of 2009 that cites the source was not read, and neither were Google Scholar, MathSciNet and zbMATH.
+Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for two questions of W. Goddard and K. Kanakadandi (Discuss. Math. Graph Theory 27 (2007) 125-136, p. 136). First: the orientation distance graph of the path with 2k vertices has chromatic number 1 for k = 1, 3 for k = 2 and 4 for every k \>= 3. The source conjectures 3 (it prints 'n odd', a slip for even, since for odd n the graph is bipartite). Second: if a graph G has an orientation that is isomorphic to no other orientation of G, then the orientation distance graph of G is bipartite; this proves a claim of Chartrand, Erwin, Raines and Zhang whose proof the source calls incomplete. In CI: the chromatic numbers for 2, 4, ..., 14 vertices, from the definition. No earlier answer was found in the places listed in STATEMENT.md, but a thesis of 2009 that cites the source was not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### percolation_threshold_bounds
 
@@ -919,12 +919,12 @@ Not a record: nothing below 63 found; 27 \<= N \<= 63 stands (AAAI 2026 SAT sear
 **[Least sum of squared distances in a convex polygon of given perimeter](../problems/polygon_squared_distances/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `85308d5540ba`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for n \>= 3 the sum T\_n of the squared distances of all pairs of vertices of a convex n-gon with perimeter P satisfies T\_n \>= (n^2 - 1)/(8n) P^2, and the constant is best possible for every n. Equality holds only for the equilateral triangle; for n \>= 4 the polygons that come close are near an isosceles triangle with base (n-1)P/(2n) and the other n - 3 vertices at the midpoint of the base. This answers remaining open problem 1 of Larcher and Pillichshammer (Amer. Math. Monthly 115 (2008), p. 354). Also proved there: the best constants for closed polygons that need not be convex, which sharpen Theorems 1 and 3 of arXiv:0912.3929. In CI: for n = 3 to 24, a strictly convex polygon with integer corners within the factor 1 + 10^-7 of the bound. Earlier bounds were 2n/(3 pi^2) P^2 and smaller. No earlier proof was found in the places listed in STATEMENT.md, but a paper of J. Januszewski (Geombinatorics XXI(3), 2012) whose title is close to the extremal example was not read, and neither were Google Scholar, MathSciNet and zbMATH.
+Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for n \>= 3 the sum T\_n of the squared distances of all pairs of vertices of a convex n-gon with perimeter P satisfies T\_n \>= (n^2 - 1)/(8n) P^2, and the constant is best possible for every n. Equality holds only for the equilateral triangle; for n \>= 4 the polygons that come close are near an isosceles triangle with base (n-1)P/(2n) and the other n - 3 vertices at the midpoint of the base. This answers remaining open problem 1 of Larcher and Pillichshammer (Amer. Math. Monthly 115 (2008), p. 354). Also proved there: the best constants for closed polygons that need not be convex, which sharpen Theorems 1 and 3 of arXiv:0912.3929. In CI: for n = 3 to 24, a strictly convex polygon with integer corners within the factor 1 + 10^-7 of the bound. Earlier bounds were 2n/(3 pi^2) P^2 and smaller. No earlier proof was found in the places listed in STATEMENT.md, but a paper of J. Januszewski (Geombinatorics XXI(3), 2012) whose title is close to the extremal example was not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### q8_c4_free_extremal
 
@@ -1321,6 +1321,18 @@ Game: take one token from one pile, or one from each of two piles; who takes the
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Complete lists of Igor Zhuk's total-collapse primes, whose OEIS entries say completeness above 10^6 is not established: A401667 (K(u) = (u^3 - 7u)/6 onto {-1, 0, 1}) to 10^8, A400024 (V\_8(x)^2 onto {1}) to 10^8, A400025 (V\_9(x)^2 onto {0}) to 10^8, and A402158 ((z + 2)P(z) + z onto {-2}) to 5\*10^7. No new terms: each list equals the OEIS data up to the bound; completeness on (10^6, bound\] is stated in no source found (OEIS entries and the author's repository, read 2026-12-23). Every excluded prime has a certificate (an orbit start reaching a cycle outside the target, or an explicit QR/root obstruction; codes\_\*.xz), every term was traversed in full by the C scan. verify.py re-checks coverage, every certificate below 10^5, every escape, 300 random certificates per family above, and terms \<= 2\*10^6 in full; --all-lemmas re-tests the lemma condition at every lemma-coded prime. In CI only the default run happens; in the record as written, 10,627,981 orbit certificates and 1,709,237 A402158 lemma codes above 10^5, and the traversals of 83584483 and 84814153, rested on the C scan alone. Run once outside CI at review (2026-12-23): verify.py --all-lemmas for all four families and --terms (exit 0), a re-run of the C scan with identical codes, and a separate C checker (docs/review-d/total\_collapse\_primes\_check.c, not yet reviewed by a second model): every recorded certificate of all four families re-checked with 0 failures (lemma codes of A400024 and A400025 by the lemma condition at every such prime, with an explicit cycle walked at every 16th). Reviewed by account D on 2026-12-23 (RESULT.md): holds with these corrections.
+
+### tournament_singular_values
+
+**[Largest spectral norm and least trace norm of tournament matrices](../problems/tournament_singular_values/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for two questions of D. A. Gregory and S. J. Kirkland (Electron. J. Linear Algebra 5 (1999) 39-52). First, their conjecture on pp. 51-52: for n \>= 3 an irreducible tournament matrix of order n with the largest spectral norm is permutation similar to S\_n, the matrix of the transitive tournament with the arc 1 -\> n turned; the norm is given by an explicit equation. Second, Remark 2.3(4), p. 43: the transitive tournament has the least trace norm among all tournament matrices of order n, and only its copies have it; the same holds for det(yI + M M^T) for every y \> 0. In CI: both statements for all tournaments with 3 to 7 vertices, with whole numbers. No earlier answer was found in the places listed in STATEMENT.md. Two papers on the skew energy of tournaments (Ito 2017, Guo and Wang 2017) were not read, and Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### turan_3graphs_flag
 

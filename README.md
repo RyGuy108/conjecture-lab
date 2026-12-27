@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (107 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **117** |
+| **Problems** (108 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **118** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 3 |
-| 🟢 Written proof, reviewed for correctness by a different model or a person | 20 |
-| 🟡 Written proof, waiting for a review of its current text | 10 |
+| 🟢 Written proof, reviewed for correctness by a different model or a person | 24 |
+| 🟡 Written proof, waiting for a review of its current text | 7 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **802 single claims**. A script in CI checks 582 of them, 136 were checked by program outside CI, 83 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **805 single claims**. A script in CI checks 583 of them, 136 were checked by program outside CI, 85 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -76,10 +76,10 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Least order of a graph whose inertia bound is attained by no real symmetric weight matrix](problems/inertia_bound_order11/) | The least order is 11, where exactly three graphs do not attain the bound over the reals. [Details](docs/results.md#inertia_bound_order11) |
 | 🟢 | [Least order of a graph with independence number 2 whose inertia bound is attained by no Hermitian weight matrix](problems/inertia_hermitian_alpha2/) | With Hermitian weights, every graph with independence number 2 on at most 14 vertices attains the inertia bound; the Clebsch complement (16 vertices) does not, by a written proof after Chen and Zhang. Least order: 15 or 16. [Details](docs/results.md#inertia_hermitian_alpha2) |
 | 🟢 | [Damage number of Kneser graphs KG(n, k)](problems/kneser_damage_number/) | dmg(KG(n, k)) = 2·C(n−2, k−1) for all k ≥ 2 and n ≥ 2k + 2. The case n = 2k + 1 is open for k ≥ 4. [Details](docs/results.md#kneser_damage_number) |
+| 🟢 | [Colouring the orientation distance graphs of paths](problems/orientation_distance_paths/) | The orientation distance graph of a path with an even number n ≥ 6 of vertices has chromatic number 4, not 3 as conjectured. Written proof, reviewed for correctness by another model. [Details](docs/results.md#orientation_distance_paths) |
 | 🟢 | [Representation numbers of rook and knight graphs](problems/representation_number_chessboards/) | Rook graphs, 2 ≤ m ≤ n: m if m = n, otherwise m + 1. Others had proved m = 3 and 4 before. Knight graphs with m, n ≥ 4: at least 4 on all but five boards. [Details](docs/results.md#representation_number_chessboards) |
 | 🟢 | [Representation numbers of the cubes Q_4, Q_5 and Q_6](problems/representation_number_cube5/) | R(Q₅) = R(Q₆) = 4, so 5 is the least n with R(Qₙ) < n. Halldórsson and Kitaev announced the upper bounds earlier. [Details](docs/results.md#representation_number_cube5) |
 | 🟡 | [Two-colourings with fractional defect: outerplanar graphs and rook's graphs](problems/fractional_defect_two_colours/) | Outerplanar graphs always have a two-colouring with fractional defect below 2, and rook's graphs with odd sides stay below the bound of Goddard and Xu. Written proof, waiting for review. [Details](docs/results.md#fractional_defect_two_colours) |
-| 🟡 | [Colouring the orientation distance graphs of paths](problems/orientation_distance_paths/) | The orientation distance graph of a path with an even number n ≥ 6 of vertices has chromatic number 4, not 3 as conjectured. Written proof, waiting for review. [Details](docs/results.md#orientation_distance_paths) |
 | 🟡 | [Total k-domination of the rook's graph](problems/rook_total_domination/) | A formula for the fewest rooks that attack every cell of an n × m board at least k times: a lower bound always, exact for m ≥ n ≥ 6k + 12. Written proof, waiting for review. [Details](docs/results.md#rook_total_domination) |
 | 🔵 | [Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10](problems/cage_degree6_girth9_10/) | n(6,9) ≤ 3960 and n(6,10) ≤ 6480. The House of Graphs records, 3420 and 4896, are better. [Details](docs/results.md#cage_degree6_girth9_10) |
 | 🔵 | [Choice number of K_{7,n}: the 4-choosability threshold t_3(4)](problems/choice_threshold_k7n/) | t₃(4) = 91: K(7,n) is 4-choosable exactly for n ≤ 90. No earlier source found for the value. [Details](docs/results.md#choice_threshold_k7n) |
@@ -140,10 +140,10 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | --- | --- | --- |
 | 🟢 | [Boxes tiled by integer cubes of side at least 2](problems/boxes_by_cubes/) | Every box with all sides at least 38 can be tiled. Exact conditions for thickness 2 to 6 and 8; other thicknesses are open in part. [Details](docs/results.md#boxes_by_cubes) |
 | 🟢 | [Equally spaced lines minimize the p-frame energy of N points on the circle for 2 floor(N/2) - 2 < p < 2 floor(N/2)](problems/pframe_circle_ngon/) | For every N ≥ 5 and every p in this range the equally spaced lines are the only minimum. [Details](docs/results.md#pframe_circle_ngon) |
+| 🟢 | [Least sum of squared distances in a convex polygon of given perimeter](problems/polygon_squared_distances/) | A convex n-gon of perimeter 1 has sum of squared vertex distances at least (n² − 1)/(8n), and this is best possible for every n. Written proof, reviewed for correctness by another model. [Details](docs/results.md#polygon_squared_distances) |
 | 🟢 | [Log-concavity of the h*-polynomials of the r-stable second hypersimplices (Braun-Solus)](problems/r_stable_second_hypersimplex/) | Conjectures 4.16 and 4.17 of Braun and Solus hold. octopus-sios/math-killer proved 4.16 first. [Details](docs/results.md#r_stable_second_hypersimplex) |
 | 🟡 | [Area of a cyclic polygon against the product of s - a_i](problems/cyclic_polygon_product/) | For n ≥ 5 the regular n-gon has the largest area among cyclic n-gons with the same product of the numbers s − aᵢ. Written proof, waiting for review. [Details](docs/results.md#cyclic_polygon_product) |
 | 🟡 | [Width, inradius, circumradius and diameter of convex sets with one interior lattice point](problems/one_interior_lattice_point/) | A 1999 conjecture of Awyong and Scott on convex sets with one interior lattice point is false: a slightly larger equilateral triangle beats their bounds. Written proof that it is optimal, waiting for review. [Details](docs/results.md#one_interior_lattice_point) |
-| 🟡 | [Least sum of squared distances in a convex polygon of given perimeter](problems/polygon_squared_distances/) | A convex n-gon of perimeter 1 has sum of squared vertex distances at least (n² − 1)/(8n), and this is best possible for every n. Written proof, waiting for review. [Details](docs/results.md#polygon_squared_distances) |
 | 🔵 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | A 59-point set for n = 28. S. Park published one of the same size first. [Details](docs/results.md#cube_no_four_coplanar) |
 | 🔵 | [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | Sets of 194 points for n = 12 and 222 points for n = 13, and bounds for n = 14 to 18. [Details](docs/results.md#cube_no_three_in_line) |
 | 🔵 | [Three-colour L-problem: colour the n x n grid with no monochromatic L](problems/grid_l_three_colour/) | No such colouring of the 21 × 21 grid found. The known bounds 21 ≤ R₃(L) ≤ 493 stand. [Details](docs/results.md#grid_l_three_colour) |
@@ -174,10 +174,10 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 
 | | Problem | Result |
 | --- | --- | --- |
+| 🟢 | [Zeros of the inverse period-doubling sequence](problems/inverse_period_doubling_zeros/) | The positions of 0 in the inverse period-doubling sequence are not k-regular for any k. Written proof, reviewed for correctness by another model. [Details](docs/results.md#inverse_period_doubling_zeros) |
+| 🟢 | [The inverse of the generalized Thue-Morse sequence for primes above 3](problems/inverse_thue_morse_primes/) | Three conjectures of Merta on the inverse of the base-p digit-sum sequence mod p hold for every prime p ≥ 5. Written proof, reviewed for correctness by another model. [Details](docs/results.md#inverse_thue_morse_primes) |
 | 🟢 | [Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind](problems/sibuya_stirling_second_kind/) | Sibuya's sequence of ratios is strictly decreasing for every n ≥ 3, as he suggested. [Details](docs/results.md#sibuya_stirling_second_kind) |
 | 🟢 | [Sun's primitive-root cycles in finite fields, finite check](problems/sun_primitive_root_cycles/) | For every prime power q > 7 the cycle exists, except for (q, a₀) = (11, 2). An October 2026 preprint claims the same. [Details](docs/results.md#sun_primitive_root_cycles) |
-| 🟡 | [Zeros of the inverse period-doubling sequence](problems/inverse_period_doubling_zeros/) | The positions of 0 in the inverse period-doubling sequence are not k-regular for any k. Written proof, waiting for review. [Details](docs/results.md#inverse_period_doubling_zeros) |
-| 🟡 | [The inverse of the generalized Thue-Morse sequence for primes above 3](problems/inverse_thue_morse_primes/) | Three conjectures of Merta on the inverse of the base-p digit-sum sequence mod p hold for every prime p ≥ 5. Written proof, waiting for review. [Details](docs/results.md#inverse_thue_morse_primes) |
 | 🟡 | [Several gamblers: least variance of the time to ruin](problems/ruin_time_least_variance/) | Several gamblers, one unit per round, and you pick who plays: always playing the two closest fortunes gives the least variance of the length of the game. Written proof, waiting for review. [Details](docs/results.md#ruin_time_least_variance) |
 | 🟡 | [Taking one token from one or two piles: when 3 \| T decides](problems/token_game_mod_three/) | With piles of bounded size and at least three odd piles, the player to move loses exactly when 3 divides the number of tokens, with finitely many exceptions. Written proof, waiting for review. [Details](docs/results.md#token_game_mod_three) |
 | 🔵 | [A013927: sorting pairs in bins, terms at Winkler's bound](problems/a013927_sorting_pairs/) | a(29) = 551 and a(35) = 805. FlareZ123/sniper published both values earlier. [Details](docs/results.md#a013927_sorting_pairs) |
@@ -194,6 +194,12 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | ⚪ | [A402762: ±1 polynomials with \|f\| >= 1 on the unit circle, term a(31)](problems/a402762_unimodular_pm1/) | a(31) = 120151336. The count rests on floating-point decisions, not on a rigorous error bound. [Details](docs/results.md#a402762_unimodular_pm1) |
 | ⚪ | [No prime digit sum of a Fermat number for n = 12 to 35 (OEIS A108301)](problems/fermat_digit_sum_prime/) | No prime digit sum for 12 ≤ n ≤ 35. The terms were published on Zenodo first (November 2026). [Details](docs/results.md#fermat_digit_sum_prime) |
 | ⚪ | [Total-collapse primes: complete lists beyond 10^6](problems/total_collapse_primes/) | The lists of A401667, A400024 and A400025 are complete to 10⁸, and that of A402158 to 5·10⁷. [Details](docs/results.md#total_collapse_primes) |
+
+### Matrices and linear algebra
+
+| | Problem | Result |
+| --- | --- | --- |
+| 🟡 | [Largest spectral norm and least trace norm of tournament matrices](problems/tournament_singular_values/) | The strongly connected tournament of largest spectral norm is the transitive one with a single arc turned, as conjectured in 1999. Written proof, waiting for review. [Details](docs/results.md#tournament_singular_values) |
 
 ### Mathematical physics and dynamics
 
@@ -323,7 +329,7 @@ the scripts, so it does not break CI. Then:
    | --- | --- |
    | `title` | one-line name |
    | `status` | `open`, `partial`, `proved`, `disproved`, or `withdrawn` |
-   | `area` | the README table it stands in: `graphs`, `ramsey`, `designs`, `geometry`, `spherical`, `numbers`, `physics`, `computation`; required unless `open` |
+   | `area` | the README table it stands in: `graphs`, `ramsey`, `designs`, `geometry`, `spherical`, `numbers`, `matrices`, `physics`, `computation`; required unless `open` |
    | `summary` | the result in one short line for the README, at most 240 characters, with earlier work credited; required unless `open` |
    | `claim` | exactly what is established, with every bound; shown in docs/results.md; required unless `open` |
    | `verify` | scripts in the problem folder that re-check the claim; each must exit 0 |

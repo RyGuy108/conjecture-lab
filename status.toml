@@ -1016,6 +1016,17 @@ claim = "Complete lists of Igor Zhuk's total-collapse primes, whose OEIS entries
 verify = ["verify.py"]
 non_cnf_hash_keys = ["codes_sha256"]
 
+[problems.tournament_singular_values]
+title = "Largest spectral norm and least trace norm of tournament matrices"
+status = "partial"
+area = "matrices"
+summary = "The strongly connected tournament of largest spectral norm is the transitive one with a single arc turned, as conjectured in 1999. Written proof, waiting for review."
+claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for two questions of D. A. Gregory and S. J. Kirkland (Electron. J. Linear Algebra 5 (1999) 39-52). First, their conjecture on pp. 51-52: for n >= 3 an irreducible tournament matrix of order n with the largest spectral norm is permutation similar to S_n, the matrix of the transitive tournament with the arc 1 -> n turned; the norm is given by an explicit equation. Second, Remark 2.3(4), p. 43: the transitive tournament has the least trace norm among all tournament matrices of order n, and only its copies have it; the same holds for det(yI + M M^T) for every y > 0. In CI: both statements for all tournaments with 3 to 7 vertices, with whole numbers. No earlier answer was found in the places listed in STATEMENT.md. Two papers on the skew energy of tournaments (Ito 2017, Guo and Wang 2017) were not read, and Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["doi:10.13001/1081-3810.1030", "https://journals.uwyo.edu/index.php/ela/article/download/61/61"]
+statement = "Conjecture on pp. 51-52 and Remark 2.3(4), p. 43"
+lemma_check = "check_lemmas.py"
+
 [problems.turan_3graphs_flag]
 title = "Turán densities of small 3-graphs by flag-algebra certificates"
 status = "open"
