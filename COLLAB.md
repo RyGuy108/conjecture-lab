@@ -222,7 +222,9 @@ problem's RESULT.md and sessions/.
   minimum degree 2) found by another enumeration. One sentence was false and is corrected: item 2 of the Corollary needs n >= 10, because of N_1 and N_2 on 8 vertices. **For account D**, nothing applied: 4.3 can be a contradiction. The child c of z and the
   child t of y that it finds make the 4-cycle z y t c, and a is adjacent to z and y, a house; so no Z-component has an upper neighbour in a K_2, and 4.4 follows from 4.2 and m_3 <= 1. That is why no test case for 4.3 was ever found.
   **circulant_general_position** and **isolation_packing_two_trees:** the definitions of the two frozen Lean statements compared with arXiv:2604.15909v1, and with STATEMENT.md and RATIO.md (the published text of Conjecture 3 was not opened); they match.
-  `reviewed_commit` is set for the three folders. No status, value or novelty level changed.
+  **inertia_hermitian_alpha2:** PROOF.md holds, with the compactness step and Theorem 2; the lists to 15 vertices and all 6983 matrices checked again by a separate program. Corrected: two notes in claims.toml on what Chen and Zhang say (their paper does not treat
+  the Clebsch complement). `positive_definite` is the same function in search.py and verify.py; it is right, and the review uses another one. The graph on 15 vertices stays open.
+  `reviewed_commit` is set for the four folders. No status, value or novelty level changed.
 - 2026-12-27, D (on `claude-fable-5-2`; one helper on the same model read PROOF.md for errors, which is not a review), inertia_hermitian_alpha2 (new folder, released, `partial`, novelty `none`): the least order
   of a graph with independence number 2 that attains the inertia bound with no complex Hermitian weight matrix (arXiv:2611.27000, Question 1.3 and Section 4.2.1; the wording is ours). **It is 15 or 16; which one is
   not decided.** In CI, exact: every such graph on at most 14 vertices attains the bound (a Gaussian-integer matrix for each of the 1948 graphs in which every edge is needed; `verify.py` generates the lists itself).
