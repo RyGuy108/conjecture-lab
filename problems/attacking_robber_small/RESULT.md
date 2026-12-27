@@ -124,6 +124,10 @@ On 2026-12-24 a second agent of the same model family, which had not written any
 
 The points most worth a reviewer's time: Lemma 2, kind (a), Case B; the case C5 + K2 in Theorem B; and the completeness of the generation (PROOF.md, Section 4).
 
+### Second reading by account D, 2026-12-27 (PROOF.md after a deleted remark)
+
+Model: `claude-fable-5-2`, no helper. Since the commit reviewed before, b4920cee8b69d0abed6080b372f52b76ae61e4a3, PROOF.md has changed in one place only: a remark on who had read the proof was deleted (`git diff b4920cee8b69 80a991488363 -- problems/attacking_robber_small/PROOF.md`). No statement, formula or step of the proof changed, and no status or value. Commit reviewed: 80a991488363bd3228aba5a35cf9f2f3c6a73ee3. `reviewed_commit`: the same.
+
 ## Dead ends
 
 - A "corner lemma" (removing a vertex u with N[u] ⊆ N[w] keeps cc ≤ 3) would shorten the generation, but the cop who

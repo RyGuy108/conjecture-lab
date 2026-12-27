@@ -105,6 +105,10 @@ search and novelty.toml.
 None by another model. PROOF.md, Sections 1 to 4, was read line by line by another agent of the same account (same model family), which wrote its own programs for the tables, the multigraph list, the instances and the
 five graphs without a colouring: no error found, four changes of wording, all made here. That does not count as a review.
 
+### Second reading by account D, 2026-12-27 (PROOF.md after a deleted remark)
+
+Model: `claude-fable-5-2`, no helper. Since the commit reviewed before, f4f14abc537b1f1513107c464b8a283f301a6dd7, PROOF.md has changed in two places only: a remark on who had read the proof was deleted (`git diff f4f14abc537b 80a991488363 -- problems/gated_transversals_cubic/PROOF.md`). No statement, formula or step of the proof changed, and no status or value. Commit reviewed: 80a991488363bd3228aba5a35cf9f2f3c6a73ee3. `reviewed_commit`: the same.
+
 ## Dead ends
 
 - Shortening further by the same comparison fails: p, t or D for the empty word, D for t, t for p, tt for t and t for D are not exchanges in the sense of Lemma 2 (`test_domination_can_fail`).

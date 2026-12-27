@@ -129,6 +129,10 @@ edd335754c2d28ab43660798a51cbb8765411c69, the commit that holds them.
 **Not checked.** arXiv:2611.08375 and every other source; the annealing search and how the words were found; the pattern of
 Section 4 for r other than those of the recorded words; any search for smaller k.
 
+### Second reading by account D, 2026-12-27 (PROOF.md after a deleted remark)
+
+Model: `claude-fable-5-2`, no helper. Since the commit reviewed before, edd335754c2d28ab43660798a51cbb8765411c69, PROOF.md has changed in one place only: a remark on who had read the proof was deleted (`git diff edd335754c2d 80a991488363 -- problems/cyclic_ramsey_nested_words/PROOF.md`). No statement, formula or step of the proof changed, and no status or value. Commit reviewed: 80a991488363bd3228aba5a35cf9f2f3c6a73ee3. `reviewed_commit`: the same.
+
 ## Dead ends
 
 - l = 5 and 6: no word with n >= kl was found. Closest kl/n: 1.012 for l = 5 and 1.009 for l = 6 (heuristic search).

@@ -157,6 +157,10 @@ critical exceptions (22 graphs with one edge more and 276 with two edges more an
 complex elimination; and tested Lemma 3.1 on 19,574 cycles in the attaining matrices. It asked for the changes of the same day: the fixed number 573 in
 verify.py (before, a record without some graphs of order 11 was accepted), the case t = 0 in Lemma 3.1, and the sources on counts.
 
+### Second reading by account D, 2026-12-27 (PROOF.md after a deleted remark)
+
+Model: `claude-fable-5-2`, no helper. Since the commit reviewed before, 7748e59fa90fc4d92293e803a933f1ed576ffe24, PROOF.md has changed in one place only: a remark on who had read the proof was deleted (`git diff 7748e59fa90f 80a991488363 -- problems/inertia_bound_order11/PROOF.md`). No statement, formula or step of the proof changed, and no status or value. Commit reviewed: 80a991488363bd3228aba5a35cf9f2f3c6a73ee3. `reviewed_commit`: the same.
+
 ## Dead ends
 
 - The proofs of sections 4 and 5 do not extend to Hermitian matrices: the graphs do attain the bound there.

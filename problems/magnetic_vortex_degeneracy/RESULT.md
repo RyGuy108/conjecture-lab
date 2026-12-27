@@ -121,6 +121,10 @@ Its repairs concerned credits and are in (PROOF.md, "What is known, and from who
 **Not run here.** `tests/test_proofs.py` and `tests/test_negative.py` (SAT proof tooling, unrelated to this problem) fail on this machine because `zstd` and
 `cake_lpr` are not installed; test_proofs.py fails the same way without these changes. No Lean build was run, since no Lean file changed.
 
+### Second reading by account D, 2026-12-27 (PROOF.md after a deleted remark)
+
+Model: `claude-fable-5-2`, no helper. Since the commit reviewed before, 7e91bd6cb892dcce67bab0b36e7db4da069b3793, PROOF.md has changed in one place only: a remark on who had read the proof was deleted (`git diff 7e91bd6cb892 80a991488363 -- problems/magnetic_vortex_degeneracy/PROOF.md`). No statement, formula or step of the proof changed, and no status or value. Commit reviewed: 80a991488363bd3228aba5a35cf9f2f3c6a73ee3. `reviewed_commit`: the same.
+
 ## Dead ends
 
 - The barrier P at lambda0 = 841 or below: the barrier inequality fails (at 841 J is still -0.302). Other coefficients might go lower; the threshold was not optimised.

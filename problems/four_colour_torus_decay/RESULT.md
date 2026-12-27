@@ -222,6 +222,10 @@ Not checked:
 No review by another model yet; the readings by agents of the same model are recorded below. A reader should look first at PROOF_POTTS.md 5.3 (half weights) and Lemma 7(b), and at PROOF.md 5.3 (cells that share lines, and the two changes of reading
 direction), 5.4 (uniformity in the boundary condition), Lemma 8, and Case 2 of Theorem B.
 
+### Second reading by account D, 2026-12-27 (PROOF.md after a deleted remark)
+
+Model: `claude-fable-5-2`, no helper. Since the commit reviewed before, e989f5a9cebc806641cef0c2512e8e2139612367, PROOF.md has changed in one place only: a remark on who had read the proof was deleted (`git diff e989f5a9cebc 80a991488363 -- problems/four_colour_torus_decay/PROOF.md`). No statement, formula or step of the proof changed, and no status or value. PROOF_POTTS.md lost the same remark in this change. Commit reviewed: 80a991488363bd3228aba5a35cf9f2f3c6a73ee3. `reviewed_commit`: the same.
+
 ## Dead ends
 
 - The recursion fails to start at N = 4 and N = 6: the defects are 0.634 and 0.365, above the fixed point 0.206

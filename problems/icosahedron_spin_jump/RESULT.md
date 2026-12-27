@@ -392,6 +392,10 @@ exact (the repair changed the last printed digit of the size of the jump); a tes
 direct evaluation of the bound at 15,120 points of 2520 boxes, 174 of the tightest boxes in 200-bit balls, true zeros of 18 patches, and 3 million random interval operations against exact integers.
 Before 2026-12-25 no other model had read this part either. It is the part that most needs it: the computation (X above all), Lemma L9 and Lemma L7. The review above reworked Lemmas L7 and L9, ran the computation again, and in its second part had the code read line by line and every box and patch proved again with separate code.
 
+### Second reading by account D, 2026-12-27 (PROOF.md after a deleted remark)
+
+Model: `claude-fable-5-2`, no helper. Since the commit reviewed before, f15de20065effe6ce36be536d9475528ef9e99a8, PROOF.md has changed in one place only: a remark on who had read the proof was deleted (`git diff f15de20065ef 80a991488363 -- problems/icosahedron_spin_jump/PROOF.md`). No statement, formula or step of the proof changed, and no status or value. PROOF_LOWFIELD.md lost the same remark in this change. Commit reviewed: 80a991488363bd3228aba5a35cf9f2f3c6a73ee3. `reviewed_commit`: the same.
+
 ## Dead ends
 
 From the notes of the pilot work (floating point, not repeated here):

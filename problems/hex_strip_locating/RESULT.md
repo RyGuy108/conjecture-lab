@@ -139,6 +139,10 @@ On 2026-12-24 a second agent of the same model family, which had not written any
 - It read Saito's repository in full from a clone (one commit, c50749a): the lower bound is left open there. Its other literature searches were few (alphaXiv, one web search, GitHub), and missed the earlier proofs of the lower bound named under Outcome, which a later search found.
 - Not read by it as proved: the details for lower_b.cpp (PROOF.md, section 3), which is only a cross-check. Not rerun by it: lower_a and lower_b for k >= 19.
 
+### Second reading by account D, 2026-12-27 (PROOF.md after a deleted remark)
+
+Model: `claude-fable-5-2`, no helper. Since the commit reviewed before, f6b3eec1d2c4ba2cfac6385a4822ce0f098adba4, PROOF.md has changed in one place only: a remark on who had read the proof was deleted (`git diff f6b3eec1d2c4 80a991488363 -- problems/hex_strip_locating/PROOF.md`). No statement, formula or step of the proof changed, and no status or value. The comma that the deletion left before the full stop is gone too. Commit reviewed: 80a991488363bd3228aba5a35cf9f2f3c6a73ee3. `reviewed_commit`: the same.
+
 ## Dead ends
 
 - Dropping the defect of a vertex with three neighbours in S (this gives a simpler inequality, 2(3|S| - |V|) >= the defects of the elements of S). That weaker count cannot give the conjecture: for k = 4 the
