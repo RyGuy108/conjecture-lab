@@ -112,11 +112,11 @@ status = "partial"
 area = "geometry"
 summary = "Every box with all sides at least 38 can be tiled. Exact conditions for thickness 2 to 6 and 8; other thicknesses are open in part."
 claim = "Partial answers to a question in arXiv:2308.15317 (section 3): which boxes h x y x z are tiled by integer cubes of side at least 2 (\"tileable\")? Reviewed for correctness by account D on another model, 2026-12-26 (RESULT.md, Review); novelty is not claimed. Written proof only (PROOF.md): exact conditions for thickness h = 2, 3, 4, 5, 6 and 8 (for 5, 6 and 8 the face y x z must be tiled by squares of sides 5 and 6, 2 and 3, 2 and 15), and if one side is odd, another is not divisible by 3 and the third is not divisible by 5, a cube of side at least 7 is needed. Written proof with a finite construction checked in CI: every box with all three sides at least 38 is tileable, and with all three sides at least 40 cubes of sides 2, 3, 5 and 7 are enough; for h = 7 and every h >= 9 all boxes with y and z at least an explicit bound N_h are tileable (N_7 = 100), and for no other h >= 2 does such a bound exist. By computer, for every length z: the exact list of tileable boxes 7 x y x z for y = 7 to 36 and for 50 other cross-sections, each proved in CI by a program separate from the search (verify_strips.py with strip_check.cpp, reviewed by account D on 2026-12-26; the reviewer's own programs confirm all 80 lists). Open: thickness 7 with both other sides at least 37 and one of them below 100, thickness h >= 9 in general, and the least bound in place of 38."
-reviewed_commit = "c82e0f6221677fc5cd3564a5c4eb159b3d77150c"
 verify = ["verify.py", "verify_strips.py"]
 source = ["arXiv:2308.15317"]
 statement = "Section 3, last open problem"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "c82e0f6221677fc5cd3564a5c4eb159b3d77150c"
 
 [problems.cage_degree6_girth9_10]
 title = "Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10"
@@ -208,6 +208,17 @@ summary = "Sets of 194 points for n = 12 and 222 points for n = 13, and bounds f
 claim = "Explicit sets with no three collinear give a(12) >= 194 and a(13) >= 222 (symmetric tabu, 2026-12-21; earlier 179 and 205; cited best a(13) >= 169 = 13^2, arXiv:2609.25133; none stated for n = 12), and a(14) >= 242, a(15) >= 266, a(16) >= 296, a(17) >= 314, a(18) >= 344 (easy to search; no earlier source found stating a bound for these n except a(17) >= 289 = 17^2, searches of 2026-12-21 and 2026-12-22; Al Zimmermann's full contest list not reached); a(8) >= 94 reproduced; a(9) >= 117 (Usta, Zenodo 25362645) not reached. Checked by verify.py (all triples, integer cross products); own tabu search (c3l_ls.c) also reproduces a(5) = 40, a(6) = 64, a(9) >= 116, a(10) >= 138, a(11) >= 164 (arXiv:2609.25133 values)."
 verify = ["verify.py"]
 
+[problems.cyclic_polygon_product]
+title = "Area of a cyclic polygon against the product of s - a_i"
+status = "partial"
+area = "geometry"
+summary = "For n ≥ 5 the regular n-gon has the largest area among cyclic n-gons with the same product of the numbers s − aᵢ. Written proof, waiting for review."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for n >= 5 and every convex n-gon inscribed in a circle, with sides a_i, semiperimeter s and area A, A <= (n/(n-2))^2/(n tan(pi/n)) * (product of (s - a_i))^(2/n), with equality only for the regular n-gon. This is the strongest case of Question 3.5, inequality (21), of Ku, Ku and Zhang (Bull. Austral. Math. Soc. 56 (1997) 409-420), stated as a conjecture of Zhang in arXiv:math/0103210. The proof leaves six inequalities in one variable, which verify.py proves in rational arithmetic (CI). Inequality (22) of the source is not treated. No earlier proof was found in the places listed in STATEMENT.md, but two papers of X.-M. Zhang (1997, 1998) that may have one were not read, and neither were Google Scholar, MathSciNet, zbMATH and Zenodo. A lemma on the way, the right-hand part of a problem of P. Levy, is announced in earlier records of H. C. Jung."
+verify = ["verify.py"]
+source = ["doi:10.1017/s0004972700031191", "arXiv:math/0103210"]
+statement = "Question 3.5, inequality (21); Conjecture 2 of math/0103210"
+lemma_check = "check_lemmas.py"
+
 [problems.cyclic_ramsey_nested_matching]
 title = "Small cyclic Ramsey numbers of nested matchings"
 status = "partial"
@@ -253,6 +264,17 @@ claim = "Written proof, read once by a second agent of the same model and review
 verify = ["verify.py", "verify_potts.py"]
 lemma_check = "check_lemmas.py"
 reviewed_commit = "80a991488363bd3228aba5a35cf9f2f3c6a73ee3"
+
+[problems.fractional_defect_two_colours]
+title = "Two-colourings with fractional defect: outerplanar graphs and rook's graphs"
+status = "partial"
+area = "graphs"
+summary = "Outerplanar graphs always have a two-colouring with fractional defect below 2, and rook's graphs with odd sides stay below the bound of Goddard and Xu. Written proof, waiting for review."
+claim = "D(G,2) is the least possible largest defect when each vertex splits its weight 1 between two colours. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: D(G,2) < 2 for every outerplanar graph G, and D(K_m [] K_n, 2) < (m+n)/2 - 1 for all odd m, n >= 3 with mn > 9. These are Conjectures 1 and 3(b) of Goddard and Xu, arXiv:1702.01442v2. Checked in CI from the definition: the first for all outerplanar graphs with at most 10 vertices, the second for all such boards up to 11 x 11, with explicit boards. Their Conjectures 3(a) and 4 are not treated, and Conjecture 2 was refuted by others in December 2026. No earlier proof was found in the places listed in STATEMENT.md; the page on Conjecture 1 at mathdb.com, Google Scholar, MathSciNet, zbMATH and Zenodo were not read."
+verify = ["verify.py"]
+source = ["arXiv:1702.01442"]
+statement = "Conjecture 1 and Conjecture 3(b)"
+lemma_check = "check_lemmas.py"
 
 [problems.fractran_bbf24]
 title = "Fractran busy beaver BBf(24): deciding holdouts"
@@ -449,11 +471,11 @@ status = "partial"
 area = "graphs"
 summary = "Conjecture 3 of Gómez and Gutiérrez is false, first at 17 vertices. Also three inequalities, two of them proved earlier in FlareZ123/sniper."
 claim = "Computer-assisted proofs (PROOF.md), reviewed by account D on another model on 2026-12-25 with no error found in the mathematics (a review of correctness, not of novelty), of three inequalities for the isolation number iota, domination number gamma and packing number rho: iota <= rho for every chordal graph without K4, so for every 2-tree and every maximal outerplanar graph (asked for the latter in arXiv:2606.18172, p. 18); gamma <= 2 rho - 1 for every maximal outerplanar graph other than the 6-vertex sun; iota <= 2 rho - 1 for every connected outerplanar graph other than C5; each with equality for every value of rho. verify.py checks the finite conditions of the proofs (lists of 9, 19 and 99 table profiles closed under the gluing operations), the gluing formulas on small graphs, and the example graphs. The written lemmas were re-derived by a second agent of the same model family and recomputed on small cases from the definitions by check_lemmas.py, and no claim of novelty is made: the first two inequalities were proved before in the public repository github.com/FlareZ123/sniper (30 Nov 2026; the first for all chordal graphs without K4), and for maximal outerplanar graphs announced in a Zenodo preprint of Z. He (30 Nov 2026, removed 18 Dec 2026, proof not read). Added 2026-12-26 (RATIO.md; sections 1 and 2 reviewed for correctness by account D on another model on 2026-12-26, the search for earlier work not reviewed): the least order of a maximal outerplanar graph other than the sun with gamma > (3/2) rho is 17, with exactly 15 graphs (exhaustive, two programs, verify_ratio.py in CI), and for every k >= 2 there is one on 7k - 4 vertices with gamma >= 2k - 1 and rho <= k. This refutes Conjecture 3 of Gomez and Gutierrez (Discrete Math. 348 (2025) 114393, p. 8), gamma <= (3/2) rho for all of them but the sun, which was tested there through 14 vertices. One of the 15 graphs, and a family with the same orders and values, are in github.com/FlareZ123/sniper (30 Nov 2026), which does not mention that conjecture. Added 2026-12-26 by account D (Lean 4, kernel-checked in CI, no sorry and no axioms beyond the three standard ones): with domination number, packing number, maximal outerplanar graph (a triangle, then vertices added on outer edges) and the sun defined in the frozen challenge, Conjecture 3 is false (theorem conjecture3_false), and for every k >= 2 the graph G_k of RATIO.md is maximal outerplanar on 7k - 4 vertices with rho = k and gamma = 2k - 1 (family_case; seventeen_vertex_case for k = 3), each proved by the hand argument and not by search. The Lean definitions were written by the account that wrote these proofs and have not yet been compared with the paper by another account, so reviewed_commit is taken out until that is done; PROOF.md and RATIO.md are unchanged since their reviews."
+verify = ["verify.py", "verify_ratio.py"]
 lean_module = "ConjectureLab.Problems.IsolationPackingTwoTrees"
 lean_theorems = ["ConjectureLab.Problems.IsolationPackingTwoTrees.conjecture3_false"]
 challenge = "ConjectureLab/Challenges/IsolationPackingTwoTrees.lean"
 challenge_sha256 = "4cb361bcb92bd86eeb5a11e1ff59f4052a67e4a9b2c2c4bde9489c2b5d675652"
-verify = ["verify.py", "verify_ratio.py"]
 lemma_check = "check_lemmas.py"
 
 [problems.k_subset_superstrings]
@@ -606,11 +628,11 @@ status = "partial"
 area = "geometry"
 summary = "For every N ≥ 5 and every p in this range the equally spaced lines are the only minimum."
 claim = "Let N >= 5 and m = floor(N/2). By a written proof (PROOF.md, reviewed for correctness by account D on another model (RESULT.md, Review), one sign in Lemma 9 corrected since) with a finite check: for every real p with 2m - 2 < p < 2m the N equally spaced lines are, up to rotation, the only minimum of the p-frame energy, the sum of |<x_i, x_j>|^p over i != j, among all N points on the circle. This is the range that D. Riley, arXiv:2612.29816 (18 December 2026), Sections 1.3 and 2.3, leaves open and expects from numerical experiments; the method, power sums and Newton's identities, is that paper's in part. N >= 80 is by hand (Lemma 6). For N = 6 to 81 and N = 5 the proof reduces the claim to finitely many inequalities, and verify.py (CI) checks them in exact integer arithmetic; for N = 5 this is a convexity argument near the pentagon and 59,246 boxes elsewhere. Also by hand: just below p = 2m - 2 the equally spaced lines are not a minimum. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and the trackers of machine-found results were not searched for this folder, and no priority is claimed."
-reviewed_commit = "c82e0f6221677fc5cd3564a5c4eb159b3d77150c"
 verify = ["verify.py"]
 source = ["arXiv:2612.29816"]
 statement = "Section 1.3 and Section 2.3, open range"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "c82e0f6221677fc5cd3564a5c4eb159b3d77150c"
 
 [problems.planar_hypohamiltonian_35]
 title = "Planar hypohamiltonian graph on 35 vertices (and planar almost hypohamiltonian on 32)"
@@ -733,6 +755,17 @@ area = "computation"
 summary = "β ≥ 9/8, checked again from the certificate of Maks23. Nothing higher found."
 claim = "Reproduction, not new: beta (C_95) >= 9/8 from Maks23's published m = 14 certificate (Oct 2026), re-checked exactly over all 2^14 choices by verify.py. No instance above 9/8 found (annealing, m <= 20, N <= 48; LP/MILP ascent from the 9/8 certificates with extra pairs, m <= 20; exact block search, m <= 22, N in {16, 32, 48}; see RESULT.md)."
 verify = ["verify.py"]
+
+[problems.rook_total_domination]
+title = "Total k-domination of the rook's graph"
+status = "partial"
+area = "graphs"
+summary = "A formula for the fewest rooks that attack every cell of an n × m board at least k times: a lower bound always, exact for m ≥ n ≥ 6k + 12. Written proof, waiting for review."
+claim = "gamma_kt(K_n [] K_m) is the least number of cells of an n x m board such that every cell has at least k of them in its row and column, itself not counted. f(n,m,k) is the minimum over a + b = k of the least integer T with T >= an, T >= bm and T + a floor((T-an)/2) + b floor((T-bm)/2) >= an + bm. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: gamma_kt >= f for all n, m, k; gamma_kt = f for all k >= 2 and m >= n >= 6k+12; gamma_kt = kn if n >= 2, m >= k and m >= (2k+1)n/3; so gamma_kt(K_n [] K_n)/n tends to (k^2+4k+1)/(2(k+2)) for odd k. This concerns Open Problems 1 and 2 of Carballosa and Wisby, arXiv:2001.07850v4. Checked in CI: with the theorems, gamma_kt = f for all m >= n >= 2k+2 and 2 <= k <= 20, and explicit sets, for k = 3 of 20 cells on 9 x 9 and 27 on 12 x 12 (the source has 21 and 28). For n < 2k+2 the formula is only a lower bound. The values for k = 2 (arXiv:1509.08208) and k = 3 (arXiv:1807.08104) and the limit for even k (the source) were known. No earlier general formula was found in the places listed in STATEMENT.md; two papers of Burchett and others (2009, 2011), Google Scholar, MathSciNet, zbMATH and Zenodo were not read."
+verify = ["verify.py"]
+source = ["arXiv:2001.07850"]
+statement = "Open Problems 1 and 2"
+lemma_check = "check_lemmas.py"
 
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"
@@ -888,6 +921,17 @@ area = "geometry"
 summary = "Seven more terms. They also follow from counts published by B. Dobbelaere."
 claim = "Not listed in OEIS A378416/A379178 (re-read 2026-12-17), but derivable from published data, so not a new enumeration: OEIS A343398 (rhombille, to n = 20, Bert Dobbelaere 2025) and A344213 (kisrhombille, to n = 16, Dobbelaere 2025) count the same node sets up to rotation and reflection, and burnside.py converts the fixed counts below into those free counts exactly for every n (Burnside over p6m, symmetric animals counted separately). Terms of A378416 (fixed site animals on the rhombille/dice node graph): a(17..20) = 6088153317, 25925200860, 110715903838, 474051035790; and of A379178 (kisrhombille node graph): a(14..16) = 40482709263, 263515632497, 1722320092124 (OEIS has 16 and 13 terms, J. Peters 2024; re-read 2026-12-17). Each of these terms counted by two independently written C programs (Redelmeier on a periodic incidence table; geometric enumeration rooted at the maximum node) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(1..9) and a(1..7) by a third method (pure Python); the Burnside match with Dobbelaere's independent free counts is a further check. Not submitted to OEIS."
 verify = ["verify.py"]
+
+[problems.token_game_mod_three]
+title = "Taking one token from one or two piles: when 3 | T decides"
+status = "partial"
+area = "numbers"
+summary = "With piles of bounded size and at least three odd piles, the player to move loses exactly when 3 divides the number of tokens, with finitely many exceptions. Written proof, waiting for review."
+claim = "Game: take one token from one pile, or one from each of two piles; who takes the last token wins. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for each n, all but finitely many positions with piles of at most n tokens and at least three odd piles are lost for the player to move exactly when 3 divides the number of tokens T; and with f(n) = 16 n^10 + 3, a_i >= f(n) piles of each size i = 1, ..., n make this rule right. The second statement answers the question of Remark 3.1 in J. McBee, https://hexagonmath.org/2612.01254v1 (December 2026), on a repair of Conjecture 3.1 of arXiv:2605.23213. The proof uses a computation for n = 3 and n = 5, done from the rules in CI: the complete lists have 15, 49 and 557 exceptions for n = 3, 4, 5, the largest with 18, 24 and 54 tokens. Not shown: whether a linear f is enough. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read."
+verify = ["verify.py"]
+source = ["https://hexagonmath.org/2612.01254v1", "arXiv:2605.23213"]
+statement = "Remark 3.1 of 2612.01254v1, repairing Conjecture 3.1 of arXiv:2605.23213"
+lemma_check = "check_lemmas.py"
 
 [problems.total_collapse_primes]
 title = "Total-collapse primes: complete lists beyond 10^6"

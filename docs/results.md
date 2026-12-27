@@ -290,6 +290,18 @@ Not new (literature recheck 2026-12-19): b(28) \>= 59 was published first by S. 
 
 Explicit sets with no three collinear give a(12) \>= 194 and a(13) \>= 222 (symmetric tabu, 2026-12-21; earlier 179 and 205; cited best a(13) \>= 169 = 13^2, arXiv:2609.25133; none stated for n = 12), and a(14) \>= 242, a(15) \>= 266, a(16) \>= 296, a(17) \>= 314, a(18) \>= 344 (easy to search; no earlier source found stating a bound for these n except a(17) \>= 289 = 17^2, searches of 2026-12-21 and 2026-12-22; Al Zimmermann's full contest list not reached); a(8) \>= 94 reproduced; a(9) \>= 117 (Usta, Zenodo 25362645) not reached. Checked by verify.py (all triples, integer cross products); own tabu search (c3l\_ls.c) also reproduces a(5) = 40, a(6) = 64, a(9) \>= 116, a(10) \>= 138, a(11) \>= 164 (arXiv:2609.25133 values).
 
+### cyclic_polygon_product
+
+**[Area of a cyclic polygon against the product of s - a\_i](../problems/cyclic_polygon_product/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for n \>= 5 and every convex n-gon inscribed in a circle, with sides a\_i, semiperimeter s and area A, A \<= (n/(n-2))^2/(n tan(pi/n)) \* (product of (s - a\_i))^(2/n), with equality only for the regular n-gon. This is the strongest case of Question 3.5, inequality (21), of Ku, Ku and Zhang (Bull. Austral. Math. Soc. 56 (1997) 409-420), stated as a conjecture of Zhang in arXiv:math/0103210. The proof leaves six inequalities in one variable, which verify.py proves in rational arithmetic (CI). Inequality (22) of the source is not treated. No earlier proof was found in the places listed in STATEMENT.md, but two papers of X.-M. Zhang (1997, 1998) that may have one were not read, and neither were Google Scholar, MathSciNet, zbMATH and Zenodo. A lemma on the way, the right-hand part of a problem of P. Levy, is announced in earlier records of H. C. Jung.
+
 ### cyclic_ramsey_nested_matching
 
 **[Small cyclic Ramsey numbers of nested matchings](../problems/cyclic_ramsey_nested_matching/)**
@@ -349,6 +361,18 @@ Reproduction, not new (literature recheck 2026-12-19): the terms a(28..35) were 
 - **Review:** at commit `80a991488363`
 
 Written proof, read once by a second agent of the same model and reviewed for correctness by account D on another model on 2026-12-25 (PROOF.md; RESULT.md, Review, says what the review recomputed and what it did not check), for uniform proper 4-colourings of the square lattice. A: for every W \>= 2 the largest eigenvalue of the row transfer matrix T\_W on colourings of the cycle C\_W is simple and all others have modulus at most 24/25 of it (47/50 for even W); verify.py recomputes the finite input in exact integers (Z(8,8) = 424518796977565508499204, Z(8,16) = 161485832045949677571622409088047299983902219364, the colourings of C\_16 x P\_5 and C\_16 x P\_7, small widths) and checks every numerical inequality, and the step to all W is the doubling recursion proved in PROOF.md. B: on every torus Z\_n x Z\_m with n, m \>= 2, any parity and aspect ratio, covariances of functions of two boxes with sides at most r at distance d are at most 2 exp(max(20, r/50)) \|A\| \|B\| exp(-d/100). C: the torus measures converge to one Gibbs measure mu, with decay 0.94^d between half planes. D: mu is the only translation-invariant Gibbs measure, the only one invariant under a finite-index group of translations, and the only translation-invariant measure of maximal entropy. B, C and D are checked by no script. The doubling criterion is that of Grover (arXiv:2611.07400) and Lu (arXiv:2611.11049), and D follows a scheme of Tasaki (arXiv:2610.34330); the manuscript of Sussman and Alpoge on SU(2) gauge theory has the same scheme. Answers only a part of the case q = 4 of Sokal's Problem 3.2 (arXiv:cond-mat/0004231): uniqueness among all Gibbs measures, and decay in boxes with arbitrary boundary colours, are not shown. Potts part (PROOF\_POTTS.md, read and reviewed in the same way): A to D hold, with constants uniform in w, for the antiferromagnetic Potts model with weight w = exp(-beta) per equal neighbouring pair for q = 4 and q = 5 at every w in \[0,1\] and for q = 3 at every w in \[61/256,1\], and the free energy is continuously differentiable in beta with Lipschitz derivative there. The other eigenvalues of T\_W are at most 24/25, 77/100, 973/1000 of the largest for q = 4, 5, 3 (47/50, 37/50, 97/100 for even W). verify\_potts.py checks the finite input for all w at once and recomputes every coefficient for q = 5 on \[0,1\], q = 4 on \[3/32,1\] and q = 3 on \[19/64,1\]; for q = 4 below 3/32 and q = 3 below 19/64 the largest polynomials were computed off CI by two programs and are compared in CI at w = 0, 1, 2 only. Strong spatial mixing, a stronger property, was published for q = 4 with w \>= 0.262, q = 5 with w \>= 0.127 and q = 3 with w \>= 0.393 (arXiv:math-ph/0507067); below these values uniqueness among all Gibbs measures is not shown.
+
+### fractional_defect_two_colours
+
+**[Two-colourings with fractional defect: outerplanar graphs and rook's graphs](../problems/fractional_defect_two_colours/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+D(G,2) is the least possible largest defect when each vertex splits its weight 1 between two colours. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: D(G,2) \< 2 for every outerplanar graph G, and D(K\_m \[\] K\_n, 2) \< (m+n)/2 - 1 for all odd m, n \>= 3 with mn \> 9. These are Conjectures 1 and 3(b) of Goddard and Xu, arXiv:1702.01442v2. Checked in CI from the definition: the first for all outerplanar graphs with at most 10 vertices, the second for all such boards up to 11 x 11, with explicit boards. Their Conjectures 3(a) and 4 are not treated, and Conjecture 2 was refuted by others in December 2026. No earlier proof was found in the places listed in STATEMENT.md; the page on Conjecture 1 at mathdb.com, Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
 ### fractran_bbf24
 
@@ -974,6 +998,18 @@ Representation number R(Q\_n) of the n-dimensional cube (least k with a k-unifor
 
 Reproduction, not new: beta (C\_95) \>= 9/8 from Maks23's published m = 14 certificate (Oct 2026), re-checked exactly over all 2^14 choices by verify.py. No instance above 9/8 found (annealing, m \<= 20, N \<= 48; LP/MILP ascent from the 9/8 certificates with extra pairs, m \<= 20; exact block search, m \<= 22, N in {16, 32, 48}; see RESULT.md).
 
+### rook_total_domination
+
+**[Total k-domination of the rook's graph](../problems/rook_total_domination/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+gamma\_kt(K\_n \[\] K\_m) is the least number of cells of an n x m board such that every cell has at least k of them in its row and column, itself not counted. f(n,m,k) is the minimum over a + b = k of the least integer T with T \>= an, T \>= bm and T + a floor((T-an)/2) + b floor((T-bm)/2) \>= an + bm. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: gamma\_kt \>= f for all n, m, k; gamma\_kt = f for all k \>= 2 and m \>= n \>= 6k+12; gamma\_kt = kn if n \>= 2, m \>= k and m \>= (2k+1)n/3; so gamma\_kt(K\_n \[\] K\_n)/n tends to (k^2+4k+1)/(2(k+2)) for odd k. This concerns Open Problems 1 and 2 of Carballosa and Wisby, arXiv:2001.07850v4. Checked in CI: with the theorems, gamma\_kt = f for all m \>= n \>= 2k+2 and 2 \<= k \<= 20, and explicit sets, for k = 3 of 20 cells on 9 x 9 and 27 on 12 x 12 (the source has 21 and 28). For n \< 2k+2 the formula is only a lower bound. The values for k = 2 (arXiv:1509.08208) and k = 3 (arXiv:1807.08104) and the limit for even k (the source) were known. No earlier general formula was found in the places listed in STATEMENT.md; two papers of Burchett and others (2009, 2011), Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
+
 ### schur_number_two
 
 **[Schur number S(2) = 4](../problems/schur_number_two/)**
@@ -1189,6 +1225,18 @@ Computer-assisted existence proofs (validated Taylor integration and a Brouwer t
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Not listed in OEIS A378416/A379178 (re-read 2026-12-17), but derivable from published data, so not a new enumeration: OEIS A343398 (rhombille, to n = 20, Bert Dobbelaere 2025) and A344213 (kisrhombille, to n = 16, Dobbelaere 2025) count the same node sets up to rotation and reflection, and burnside.py converts the fixed counts below into those free counts exactly for every n (Burnside over p6m, symmetric animals counted separately). Terms of A378416 (fixed site animals on the rhombille/dice node graph): a(17..20) = 6088153317, 25925200860, 110715903838, 474051035790; and of A379178 (kisrhombille node graph): a(14..16) = 40482709263, 263515632497, 1722320092124 (OEIS has 16 and 13 terms, J. Peters 2024; re-read 2026-12-17). Each of these terms counted by two independently written C programs (Redelmeier on a periodic incidence table; geometric enumeration rooted at the maximum node) that agree and reproduce every published term; verify.py checks agreement and the OEIS terms and recounts a(1..9) and a(1..7) by a third method (pure Python); the Burnside match with Dobbelaere's independent free counts is a further check. Not submitted to OEIS.
+
+### token_game_mod_three
+
+**[Taking one token from one or two piles: when 3 \| T decides](../problems/token_game_mod_three/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Game: take one token from one pile, or one from each of two piles; who takes the last token wins. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for each n, all but finitely many positions with piles of at most n tokens and at least three odd piles are lost for the player to move exactly when 3 divides the number of tokens T; and with f(n) = 16 n^10 + 3, a\_i \>= f(n) piles of each size i = 1, ..., n make this rule right. The second statement answers the question of Remark 3.1 in J. McBee, https://hexagonmath.org/2612.01254v1 (December 2026), on a repair of Conjecture 3.1 of arXiv:2605.23213. The proof uses a computation for n = 3 and n = 5, done from the rules in CI: the complete lists have 15, 49 and 557 exceptions for n = 3, 4, 5, the largest with 18, 24 and 54 tokens. Not shown: whether a linear f is enough. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
 ### total_collapse_primes
 

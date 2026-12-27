@@ -817,6 +817,17 @@
   A399138(16) $\ge$ 296 & $\ge$ 169 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A399138(17) $\ge$ 314 & $\ge$ 289 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A399138(18) $\ge$ 344 & $\ge$ 289 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{cyclic_polygon_product/one_variable}{}{each of the six one-variable inequalities of Lemma 9 in PROOF.md holds on its whole range}%
+  {a step of the proof in this folder}%
+  {a step of the proof in this folder}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{cyclic_polygon_product/theorem}{}{there is no convex cyclic n-gon, n $\ge$ 5, with area A $>$ (n/(n-2))\textasciicircum{}2/(n tan(pi/n)) * (product of (s - a\_i))\textasciicircum{}(2/n), and no such n-gon with equality other than the regular one}%
+  {asked in Ku, Ku and Zhang, Bull. Austral. Math. Soc. 56 (1997), Question 3.5, and stated as a conjecture of Zhang in arXiv:math/0103210v1, Conjecture 2 (both opened 2026-12-26)}%
+  {asked in Ku, Ku and Zhang, Bull. Austral. Math. Soc. 56 (1997), Question 3.5, and stated as a conjecture of Zhang in arXiv:math/0103210v1, Conjecture 2 (both opened 2026-12-26)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@cyclic_polygon_product}{%
+  each of the six one-variable inequalities of Lemma 9 in PROOF.md holds on its whole range & a step of the proof in this folder & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no convex cyclic n-gon, n $\ge$ 5, with area A $>$ (n/(n-2))\textasciicircum{}2/(n tan(pi/n)) * (product of (s - a\_i))\textasciicircum{}(2/n), and no such n-gon with equality other than the regular one & asked in Ku, Ku and Zhang, Bull. Austral. Math. Soc. 56 (1997), Question 3.5, and stated as a conjecture of Zhang in arXiv:math/0103210v1, Conjecture 2 (both opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{cyclic_ramsey_nested_matching/k_k5_l4_lower}{20}{R\_cyc(NM\_10,K\_4) $\ge$ 20}%
   {$\ge$ 20}%
   {Basic, Damnjanovic, Stevanovic, Stosic, arXiv:2604.16188, Table 28 (opened 2026-12-13, again 2026-12-24)}%
@@ -1216,6 +1227,27 @@
   for the q-state antiferromagnetic Potts model on the square lattice with weight w per equal neighbouring pair, where (q $=$ 4, 0 $\le$ w $\le$ 1), (q $=$ 5, 0 $\le$ w $\le$ 1) or (q $=$ 3, 61/256 $\le$ w $\le$ 1): the torus measures converge weakly, as min(n,m) tends to infinity in any way, to one Gibbs measure mu\_w, with error at most 2 exp(max(20, 2ar)) \textbar{}f\textbar{}\_inf exp(-a min(n,m)/2) on functions f of an r x r box, a as in potts\_torus\_decay, and \textbar{}Cov(A,B)\textbar{} $\le$ g\textasciicircum{}d (Var A Var B)\textasciicircum{}(1/2) under mu\_w for square-integrable A, B that depend on the half planes at x\_1 $\le$ 0 and x\_1 $\ge$ d, with g $=$ 0.94, 0.74, 0.97 for q $=$ 4, 5, 3 & none found for the whole interval (STATEMENT.md, searches of 2026-12-24). Strong spatial mixing, which implies uniqueness among all Gibbs measures, is published for q $=$ 4 and w $\ge$ 0.262, q $=$ 5 and w $\ge$ 0.127, q $=$ 3 and w $\ge$ 0.393: arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24). The scheme of proof is that of Grover, Lu, Tasaki, and Sussman and Alpoge (PROOF\_POTTS.md, first paragraph) & written proof, not reviewed; rests on an argument no script checks \\
   for the q-state antiferromagnetic Potts model on the square lattice with weight w per equal neighbouring pair, where (q $=$ 4, 0 $\le$ w $\le$ 1), (q $=$ 5, 0 $\le$ w $\le$ 1) or (q $=$ 3, 61/256 $\le$ w $\le$ 1): mu\_w is the only translation-invariant Gibbs measure, the only Gibbs measure invariant under some finite-index subgroup of Z\textasciicircum{}2, and the only translation-invariant equilibrium state; and for every local V and eps $>$ 0 there are c, l\_0 $>$ 0, independent of w, such that for every l $\ge$ l\_0 and every boundary condition, proper or not, the average of V over the l x l box differs from mu\_w(V) by more than eps with probability at most exp(-c l\textasciicircum{}2) & none found for the whole interval (STATEMENT.md, searches of 2026-12-24). Strong spatial mixing, which implies uniqueness among all Gibbs measures, is published for q $=$ 4 and w $\ge$ 0.262, q $=$ 5 and w $\ge$ 0.127, q $=$ 3 and w $\ge$ 0.393: arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24). The scheme of proof is that of Grover, Lu, Tasaki, and Sussman and Alpoge (PROOF\_POTTS.md, first paragraph) & written proof, not reviewed; rests on an argument no script checks \\
   for the q-state antiferromagnetic Potts model on the square lattice with weight w per equal neighbouring pair, where (q $=$ 4, 0 $\le$ w $\le$ 1), (q $=$ 5, 0 $\le$ w $\le$ 1) or (q $=$ 3, 61/256 $\le$ w $\le$ 1): the free energy per site is continuously differentiable in beta $=$ -log w on the interval of beta $\ge$ 0 that belongs to w, with derivative -2 mu\_w(two neighbours have equal colours), and the derivative is Lipschitz with one finite constant on the whole interval & none found for the whole interval (STATEMENT.md, searches of 2026-12-24). Strong spatial mixing, which implies uniqueness among all Gibbs measures, is published for q $=$ 4 and w $\ge$ 0.262, q $=$ 5 and w $\ge$ 0.127, q $=$ 3 and w $\ge$ 0.393: arXiv:math-ph/0507067, Theorem 3 (opened 2026-12-24). The scheme of proof is that of Grover, Lu, Tasaki, and Sussman and Alpoge (PROOF\_POTTS.md, first paragraph) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{fractional_defect_two_colours/small_outerplanar}{10}{D(G,2) $<$ 2 for every outerplanar graph G whose number of vertices is at most 10}%
+  {Goddard and Xu, arXiv:1702.01442v2, Conjecture 1 (opened 2026-12-26): stated for all n, proved there for fans}%
+  {Goddard and Xu, arXiv:1702.01442v2, Conjecture 1 (opened 2026-12-26): stated for all n, proved there for fans}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{fractional_defect_two_colours/small_boards}{11}{D(K\_m [] K\_n, 2) $<$ (m+n)/2 - 1 for all odd m, n with (m,n) different from (3,3) and 3 $\le$ m $\le$ n $\le$ 11}%
+  {Goddard and Xu, arXiv:1702.01442v2, Conjecture 3(b) (opened 2026-12-26)}%
+  {Goddard and Xu, arXiv:1702.01442v2, Conjecture 3(b) (opened 2026-12-26)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{fractional_defect_two_colours/theorem_1}{}{there is no outerplanar graph G with D(G,2) $\ge$ 2}%
+  {stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 1, p. 6 (opened 2026-12-26)}%
+  {stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 1, p. 6 (opened 2026-12-26)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{fractional_defect_two_colours/theorem_2}{}{there are no odd m, n $\ge$ 3 with mn $>$ 9 and D(K\_m [] K\_n, 2) $\ge$ (m+n)/2 - 1}%
+  {stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 3(b), p. 16 (opened 2026-12-26)}%
+  {stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 3(b), p. 16 (opened 2026-12-26)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@fractional_defect_two_colours}{%
+  D(G,2) $<$ 2 for every outerplanar graph G whose number of vertices is at most 10 & Goddard and Xu, arXiv:1702.01442v2, Conjecture 1 (opened 2026-12-26): stated for all n, proved there for fans & re-checked by \texttt{verify.py} in CI on every pull request \\
+  D(K\_m [] K\_n, 2) $<$ (m+n)/2 - 1 for all odd m, n with (m,n) different from (3,3) and 3 $\le$ m $\le$ n $\le$ 11 & Goddard and Xu, arXiv:1702.01442v2, Conjecture 3(b) (opened 2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no outerplanar graph G with D(G,2) $\ge$ 2 & stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 1, p. 6 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
+  there are no odd m, n $\ge$ 3 with mn $>$ 9 and D(K\_m [] K\_n, 2) $\ge$ (m+n)/2 - 1 & stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 3(b), p. 16 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{fractran_bbf24/time_vampire_steps}{628669494}{halting\_steps([14/15, 1/66, 9/2, 121/3, 5/7, 10/11]) $>$ 628669494}%
   {STATEMENT.md gives no published step count; the bbchallenge wiki (Fractran, Time Vampire; opened 2026-12-23) reports a simulation to S(328049602068474, 354891313199578), far beyond this bound, without a step count}%
   {STATEMENT.md gives no published step count; the bbchallenge wiki (Fractran, Time Vampire; opened 2026-12-23) reports a simulation to S(328049602068474, 354891313199578), far beyond this bound, without a step count}%
@@ -3323,6 +3355,27 @@
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \@namedef{claim@rows@ring_loading_beta}{%
   beta $\ge$ 9/8 & $\ge$ 9/8 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{rook_total_domination/explicit_sets}{}{total k-dominating sets of the n x m rook's graph with these numbers of cells: 5 x 10, k $=$ 3: 14; 9 x 9, k $=$ 3: 20; 12 x 12, k $=$ 3: 27; 13 x 13, k $=$ 3: 29; 12 x 15, k $=$ 5: 44; 20 x 20, k $=$ 7: 88}%
+  {k $=$ 3: 21 for 9 x 9, 28 for 12 x 12 and 29 for 13 x 13 in arXiv:2001.07850v4, (19); 15 for 5 x 10 from arXiv:1807.08104v1, Theorem 6.1 (both opened 2026-12-26)}%
+  {k $=$ 3: 21 for 9 x 9, 28 for 12 x 12 and 29 for 13 x 13 in arXiv:2001.07850v4, (19); 15 for 5 x 10 from arXiv:1807.08104v1, Theorem 6.1 (both opened 2026-12-26)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{rook_total_domination/conditions_small_k}{20}{the conditions of Lemma 1 or 2 hold on every board with 2k+2 $\le$ n $\le$ 6k+11 and n $\le$ m $<$ (2k+1)n/3, for every k from 2 to 20}%
+  {a step of the proof in this folder; values for k $=$ 2 and k $=$ 3 on all boards: arXiv:1509.08208 and arXiv:1807.08104 (opened 2026-12-26)}%
+  {a step of the proof in this folder; values for k $=$ 2 and k $=$ 3 on all boards: arXiv:1509.08208 and arXiv:1807.08104 (opened 2026-12-26)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{rook_total_domination/lower_bound}{}{no total k-dominating set of K\_n [] K\_m has fewer than f(n,m,k) cells, for all n, m, k}%
+  {weaker bounds for general k: arXiv:2001.07850v4, Lemma 2.1 (opened 2026-12-26)}%
+  {weaker bounds for general k: arXiv:2001.07850v4, Lemma 2.1 (opened 2026-12-26)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{rook_total_domination/large_boards}{}{there are no k $\ge$ 2 and m $\ge$ n $\ge$ 6k+12 with gamma\_kt(K\_n [] K\_m) different from f(n,m,k)}%
+  {asked as Open Problems 1 and 2: arXiv:2001.07850v4, p. 19; k $=$ 2 and 3 were known: arXiv:1509.08208, arXiv:1807.08104 (opened 2026-12-26)}%
+  {asked as Open Problems 1 and 2: arXiv:2001.07850v4, p. 19; k $=$ 2 and 3 were known: arXiv:1509.08208, arXiv:1807.08104 (opened 2026-12-26)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@rook_total_domination}{%
+  total k-dominating sets of the n x m rook's graph with these numbers of cells: 5 x 10, k $=$ 3: 14; 9 x 9, k $=$ 3: 20; 12 x 12, k $=$ 3: 27; 13 x 13, k $=$ 3: 29; 12 x 15, k $=$ 5: 44; 20 x 20, k $=$ 7: 88 & k $=$ 3: 21 for 9 x 9, 28 for 12 x 12 and 29 for 13 x 13 in arXiv:2001.07850v4, (19); 15 for 5 x 10 from arXiv:1807.08104v1, Theorem 6.1 (both opened 2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  the conditions of Lemma 1 or 2 hold on every board with 2k+2 $\le$ n $\le$ 6k+11 and n $\le$ m $<$ (2k+1)n/3, for every k from 2 to 20 & a step of the proof in this folder; values for k $=$ 2 and k $=$ 3 on all boards: arXiv:1509.08208 and arXiv:1807.08104 (opened 2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  no total k-dominating set of K\_n [] K\_m has fewer than f(n,m,k) cells, for all n, m, k & weaker bounds for general k: arXiv:2001.07850v4, Lemma 2.1 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
+  there are no k $\ge$ 2 and m $\ge$ n $\ge$ 6k+12 with gamma\_kt(K\_n [] K\_m) different from f(n,m,k) & asked as Open Problems 1 and 2: arXiv:2001.07850v4, p. 19; k $=$ 2 and 3 were known: arXiv:1509.08208, arXiv:1807.08104 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{sibuya_stirling_second_kind/small_n}{300}{(m-1)\textasciicircum{}2/(n-m+1) * S(n,m)/S(n,m-1) is strictly decreasing in m, 2 $\le$ m $\le$ n, for every n from 3 to 300}%
   {numerical evidence without a range: Sibuya, Ann. Inst. Statist. Math. 40 (1988), p. 699 (opened 2026-12-26)}%
   {numerical evidence without a range: Sibuya, Ann. Inst. Statist. Math. 40 (1988), p. 699 (opened 2026-12-26)}%
@@ -3859,6 +3912,32 @@
   A379178(14) $=$ 40482709263 & STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
   A379178(15) $=$ 263515632497 & STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\
   A379178(16) $=$ 1722320092124 & STATEMENT.md: OEIS A379178 lists n $=$ 1..13 only (opened 2026-12-17); derivable from the free counts in OEIS A344213 (opened 2026-12-17) & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{token_game_mod_three/exceptions_3}{}{piles at most 3, at least three odd piles: 15 exceptions, the largest with 18 tokens}%
+  {(2,2,3) is named as an exception in arXiv:2605.23213v1, Conjecture 3.1 (opened 2026-12-26)}%
+  {(2,2,3) is named as an exception in arXiv:2605.23213v1, Conjecture 3.1 (opened 2026-12-26)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{token_game_mod_three/exceptions_4}{}{piles at most 4, at least three odd piles: 49 exceptions, the largest with 24 tokens}%
+  {no list found}%
+  {no list found}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{token_game_mod_three/exceptions_5}{}{piles at most 5, at least three odd piles: 557 exceptions, the largest with 54 tokens}%
+  {no list found}%
+  {no list found}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{token_game_mod_three/finitely_many}{}{there is no n for which infinitely many positions with all piles at most n and at least three odd piles are exceptions}%
+  {not stated in the sources read (STATEMENT.md)}%
+  {not stated in the sources read (STATEMENT.md)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{token_game_mod_three/threshold}{}{a polynomial f such that every position with a\_i $\ge$ f(n) piles of size i for i $=$ 1, ..., n and no other piles is lost for the player to move exactly when 3 divides the number of tokens}%
+  {asked in Remark 3.1 of https://hexagonmath.org/2612.01254v1 (opened 2026-12-26)}%
+  {asked in Remark 3.1 of https://hexagonmath.org/2612.01254v1 (opened 2026-12-26)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@token_game_mod_three}{%
+  piles at most 3, at least three odd piles: 15 exceptions, the largest with 18 tokens & (2,2,3) is named as an exception in arXiv:2605.23213v1, Conjecture 3.1 (opened 2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  piles at most 4, at least three odd piles: 49 exceptions, the largest with 24 tokens & no list found & re-checked by \texttt{verify.py} in CI on every pull request \\
+  piles at most 5, at least three odd piles: 557 exceptions, the largest with 54 tokens & no list found & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no n for which infinitely many positions with all piles at most n and at least three odd piles are exceptions & not stated in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\
+  a polynomial f such that every position with a\_i $\ge$ f(n) piles of size i for i $=$ 1, ..., n and no other piles is lost for the player to move exactly when 3 divides the number of tokens & asked in Remark 3.1 of https://hexagonmath.org/2612.01254v1 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{total_collapse_primes/a401667_to_1e5}{}{A401667: the total-collapse primes p $\le$ 100000 are 5, 7, 13, 19, 31, 47, 59, 73, 151, 331, 401 and no others}%
   {$\ge$ 1000000}%
   {OEIS entry of the family: completeness established to 10\textasciicircum{}6 (STATEMENT.md; opened 2026-12-21, rechecked 2026-12-23)}%

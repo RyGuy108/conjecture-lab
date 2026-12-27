@@ -1,0 +1,66 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+# "Exception": a position with at least three odd piles where "lost for the player to move" and "3 divides T" differ.
+
+[[claim]]
+id = "exceptions_3"
+kind = "existence"
+statement = "piles at most 3, at least three odd piles: 15 exceptions, the largest with 18 tokens"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "(2,2,3) is named as an exception in arXiv:2605.23213v1, Conjecture 3.1 (opened 2026-12-26)"
+
+[[claim]]
+id = "exceptions_4"
+kind = "existence"
+statement = "piles at most 4, at least three odd piles: 49 exceptions, the largest with 24 tokens"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no list found"
+
+[[claim]]
+id = "exceptions_5"
+kind = "existence"
+statement = "piles at most 5, at least three odd piles: 557 exceptions, the largest with 54 tokens"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no list found"
+
+[[claim]]
+id = "finitely_many"
+kind = "nonexistence"
+statement = "there is no n for which infinitely many positions with all piles at most n and at least three odd piles are exceptions"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1 (iii); not yet reviewed by a different model, not formalised. For n = 3 and n = 5 it uses the computation in verify.py"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not stated in the sources read (STATEMENT.md)"
+
+[[claim]]
+id = "threshold"
+kind = "existence"
+statement = "a polynomial f such that every position with a_i >= f(n) piles of size i for i = 1, ..., n and no other piles is lost for the player to move exactly when 3 divides the number of tokens"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2, from Theorem 1 (iii) and Lemma 3; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked in Remark 3.1 of https://hexagonmath.org/2612.01254v1 (opened 2026-12-26)"
