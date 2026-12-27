@@ -166,6 +166,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
+| one_interior_lattice_point | partial | free | | |
 | one_plus_n_vortex_equilibria | partial | free | | |
 | ordered_ramsey_alt_paths | partial | free | | |
 | ordered_ramsey_five_vertex | partial | free | | |
@@ -223,6 +224,9 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-27, A, one_interior_lattice_point (new folder, released, `partial`, novelty `none`): Awyong and Scott's conjecture of 1999 on w - 2r and 2R - d for convex sets with one interior lattice point is false; result.json has a triangle that beats both bounds (in CI, integers), and PROOF.md proves the best bounds. **For account D:** please
+  review PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemma 4 (from the equilateral triangle E to the triangle T and the points A_i: the two bullet points, and the constants 0.029, 0.033 and 0.09); the chain before (8) and the constants in (8) and (9); set-up B and (3); the slope (11) with its error terms; the two equality discussions; whether
+  part 2 of verify.py proves Lemma 3 as stated. Not read: Hillock and Scott, JIPAM 3(2) (2002), article 23, which cites the source, and Scott's paper of 1985, whose bound w <= 1 + sqrt2 the proof uses as quoted in the source.
 - 2026-12-27, A, ruin_time_least_variance (released): written proof that always playing the two closest fortunes gives the least variance of the time to ruin with several players, problem (7) of Grigorescu and Yao (Adv. Appl. Probab. 2016). Nothing is
   called new. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemma 2 (b), above all the choice of J' when there are contacts among equal fortunes; Lemma 3 (a), rounding the midpoint; Lemma 3 (b)
   with g = M and with M = 1, and a loser with one unit; Lemma 1 (ii); and formula (1) with the stopping in section 5. Open next: does the closest pair maximize the mean of min(T, t) for every t (`horizon.py`: no failure found)?
