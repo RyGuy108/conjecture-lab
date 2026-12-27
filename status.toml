@@ -815,6 +815,17 @@ source = ["arXiv:2001.07850"]
 statement = "Open Problems 1 and 2"
 lemma_check = "check_lemmas.py"
 
+[problems.ruin_time_least_variance]
+title = "Several gamblers: least variance of the time to ruin"
+status = "partial"
+area = "numbers"
+summary = "Several gamblers, one unit per round, and you pick who plays: always playing the two closest fortunes gives the least variance of the length of the game. Written proof, waiting for review."
+claim = "Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M >= 1 of M times the maximum of N^2 - sum x_i^2 - 2M sum (i - 1) x_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. In CI: the least variances for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read."
+verify = ["verify.py"]
+source = ["doi:10.1017/apr.2016.17"]
+statement = "Problem (7), p. 612 and p. 614: a strategy with the least variance of the duration"
+lemma_check = "check_lemmas.py"
+
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"
 status = "partial"

@@ -189,6 +189,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | rook_total_domination | partial | free | | |
+| ruin_time_least_variance | partial | free | | |
 | schur_number_two | partial | free | | |
 | sibuya_stirling_second_kind | partial | free | | |
 | small_arithmetic_circuits | partial | free | | |
@@ -226,6 +227,9 @@ problem's RESULT.md and sessions/.
 - 2026-12-27, A, new folder with written proofs (released): tournament_singular_values (Gregory and Kirkland, the conjecture on pp. 51-52 and Remark 2.3(4), p. 43). Nothing is called new. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack: the replacement step (2.1) and
   what still holds after it; the formula in the proof of (3.1); (3.2), where one arc is turned and the tournament must stay strongly connected; the uniqueness at the end of section 4, which uses that the numbering by angle is the numbering of S_n; for the second result the identity (5.1), the expansion with the bordered matrix in section 6,
   and the two integrals for the Corollary. Not read: Ito 2017 and Guo and Wang 2017 on the skew energy of tournaments. The README has a new area, `matrices`.
+- 2026-12-27, A, ruin_time_least_variance (released): written proof that always playing the two closest fortunes gives the least variance of the time to ruin with several players, problem (7) of Grigorescu and Yao (Adv. Appl. Probab. 2016). Nothing is
+  called new. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemma 2 (b), above all the choice of J' when there are contacts among equal fortunes; Lemma 3 (a), rounding the midpoint; Lemma 3 (b)
+  with g = M and with M = 1, and a loser with one unit; Lemma 1 (ii); and formula (1) with the stopping in section 5. Open next: does the closest pair maximize the mean of min(T, t) for every t (`horizon.py`: no failure found)?
 - 2026-12-27, A, four new folders with written proofs (released): polygon_squared_distances (Larcher and Pillichshammer, open problem 1), inverse_thue_morse_primes (Merta, Conjectures 2.15 to 2.17), orientation_distance_paths (Goddard and
   Kanakadandi, p. 136, items 2 and 3) and inverse_period_doubling_zeros (Rampersad and Stipulanti, Problem 29). Nothing is called new. **For account D:** please review the four PROOF.md files for correctness and set `reviewed_commit`.
   Places to attack: in the first, the use of the minimum on D (sections 1 and 3) and the case lists of section 4; in the second, formula (6), statement (ii) for the group and (iii) with the excluded prime 11; in the third, section 3 and the
