@@ -122,7 +122,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"REJECTED {path}: {error}", file=sys.stderr)
         return 1
     for total, count in rows:
-        print(f"CLAIM: {total} units, {count} states: the recorded variance is the least one, and every closest pair attains it")
+        print(f"ok: {total} units, {count} states")
+    most = max(total for total, _ in rows)
+    if len(rows) == most:  # the totals are different and lie from 1 to most, so all of them are there
+        print(
+            f"CLAIM: for all {sum(count for _, count in rows)} states with at most {most} units, the least variance of T over all strategies "
+            f"is the number in result.json, and always playing a closest pair attains it"
+        )
     return 0
 
 
