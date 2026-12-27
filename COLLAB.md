@@ -149,6 +149,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | icosahedral_spherical_designs_odd | partial | free | | |
 | icosahedron_spin_jump | partial | free | | |
 | inertia_bound_order11 | partial | free | | |
+| inertia_hermitian_alpha2 | open | D | fm/d-inertia-hermitian | 2026-12-26 |
 | isolation_packing_two_trees | partial | free | | |
 | k_subset_superstrings | partial | free | | |
 | kneser_damage_number | partial | free | | |
