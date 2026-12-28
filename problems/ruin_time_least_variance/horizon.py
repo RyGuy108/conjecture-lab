@@ -1,11 +1,11 @@
-"""An observation without a proof: does the closest pair maximize the mean of min(T, t) for every t?
+"""Do the closest pair and the two largest fortunes maximize and minimize the mean of min(T, t) for every t?
 
     uv run python problems/ruin_time_least_variance/horizon.py            # some seconds
     uv run python problems/ruin_time_least_variance/horizon.py --small    # a second
 
-If it does for all t, then T is the smallest in the convex order for the closest pair, which contains Theorem 1 of PROOF.md. The script goes back from
-the horizon over all states: U_t(state) = 1 + the largest mean of U_(t-1) over the pairs that may play, in integers scaled by 2^t. It also
-tests whether the two largest fortunes minimize the mean of min(T, t). No claim of this folder rests on it.
+For the closest pair PROOF_CONVEX.md has a proof. For the two largest fortunes this is an observation without a proof. The script goes back from
+the horizon over all states: U_t(state) = 1 + the largest mean of U_(t-1) over the pairs that may play, in integers scaled by 2^t, and the
+same with the least mean. No claim of this folder rests on it.
 """
 
 from __future__ import annotations

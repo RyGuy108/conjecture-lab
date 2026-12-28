@@ -9,6 +9,10 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 - **Same standing** (Theorem 2): the closest pair also makes the mean number of rounds with a difference of at least M, plus that with a difference of at least M + 1, as small as possible, for every M at once.
 - **By program, in CI:** the least variances for all 914 states with at most 16 units, found from the formula and checked against the rules of the game alone. For (2, 2, 1) the value is 22, as in the source.
 
+- **Second written proof, added on 2026-12-28, waiting for a review by a different model** (PROOF_CONVEX.md, Theorem 1): always playing a closest pair makes T smallest in the convex order. For every start, every strategy and every t it has the largest mean of min(T, t), so it has the least mean of phi(T) for every convex phi. This contains the statement on the variance.
+- **Same standing as the second proof** (PROOF_CONVEX.md, Theorem 2 and Corollary 6): the law of T under this rule. Let the richer player of a closest pair win every round, and let g_1, g_2, ... be the differences played. Then the mean of z^T is the product of cosh(g theta)/cosh((g + 2) theta) over these g, where cosh(2 theta) = 1/z, and T has the law of a sum of independent hitting times. The number of times that each difference occurs is a second difference of the numbers C_M(a).
+- **By program, in CI:** for all 914 states with at most 16 units and all t up to 101, a closest pair attains the largest mean of min(T, t) over all strategies, and the law is the one of Theorem 2 up to round 100.
+
 Every claim is at novelty level `none` (STATEMENT.md).
 
 ## How it was checked
@@ -20,18 +24,23 @@ Python 3.13 on a cloud machine, 2026-12-27.
 | Mean and least second moment of T for all states with N <= 16, from the rules | `uv run python problems/ruin_time_least_variance/verify.py` | 1 s |
 | Every part of Lemmas 1 to 3, with the sets and sequences that the proof uses, and both theorems for all 84 stationary strategies with N <= 6 | `uv run python problems/ruin_time_least_variance/check_lemmas.py` | 2 s |
 | Six wrong variants, all noticed | `... check_lemmas.py --self-test` | 1 s |
-| Controls: 3 good, 20 bad | `uv run conjecture-lab check` | |
+| Largest mean of min(T, t) for all states with N <= 16 and t <= 101, from the rules, and the law of T | `uv run python problems/ruin_time_least_variance/verify_convex.py` | 2 s |
+| Every numbered statement of PROOF_CONVEX.md on small cases, Lemma 5 case by case on both sides of the mirror image | `uv run python problems/ruin_time_least_variance/check_convex.py` | 25 s |
+| Six wrong variants of it, all noticed | `... check_convex.py --self-test` | 15 s |
+| Controls: 3 good and 20 bad for verify.py, 3 good and 22 bad for verify_convex.py | `uv run conjecture-lab check` | |
 
-Before the folder was made, two other programs agreed with the formula: value iteration over all strategies for 823 starts with up to 6 players, and a test of Lemmas 2 and 3 on 3,125 states. The proof was written and re-derived by account A, on one model.
+Before the folder was made, two other programs agreed with the formula: value iteration over all strategies for 823 starts with up to 6 players, and a test of Lemmas 2 and 3 on 3,125 states. Both proofs were written and re-derived by account A, on one model. For PROOF_CONVEX.md a separate program, not in this folder, also compared the product formula with the law for 183 states.
 
 ## Observations without a proof
 
 - For four or more players other pairs can be as good as a closest one. From (4, 3, 1, 1), where the value is 270, playing 4 against 3 also attains it.
-- The closest pair makes the mean of min(T, t) as large as possible, and the two largest fortunes make it as small as possible, in every case computed: 3 players with N <= 30 and t <= 200, 4 with N <= 20 and t <= 120, 5 with N <= 16 and t <= 80, 6 with N <= 13 and t <= 60 (`horizon.py`, 3 s). For all t this would say that T is the smallest and the largest in the convex order.
+- The two largest fortunes make the mean of min(T, t) as small as possible in every case computed: 3 players with N <= 30 and t <= 200, 4 with N <= 20 and t <= 120, 5 with N <= 16 and t <= 80, 6 with N <= 13 and t <= 60 (`horizon.py`, 3 s). For all t this would say that T is the largest in the convex order. The same runs agree with PROOF_CONVEX.md for the closest pair.
 
 ## Review
 
-**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** section 1 gives the reason for formula (1) and says what (3) and (4) of the source are. No statement changed.
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** section 1 gives the reason for formula (1) and says what (3) and (4) of the source are. No statement changed. Section 6 now points to PROOF_CONVEX.md.
+
+**PROOF_CONVEX.md is new (2026-12-28, account A) and has not been reviewed by a different model.** The reviews below are about PROOF.md only.
 
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 
