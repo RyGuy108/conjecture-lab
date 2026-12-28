@@ -25,7 +25,7 @@ Python 3.13 on a cloud machine, 2026-12-27.
 | Three wrong variants, all noticed | `... check_lemmas.py --self-test` | 12 s |
 | Controls: 2 good, 14 bad | `uv run conjecture-lab check` | |
 | The definitions of the Lean challenge against a second program and facts printed in the sources (13 groups of comparisons; three wrong variants fail) | `uv run python problems/token_game_mod_three/lean_definitions_check.py` | under 1 s |
-| The Lean proof of `Claim` | `lake build ConjectureLab.Problems.TokenGameModThree` | 10 s after Mathlib |
+| The Lean proof of `Claim` | `lake build ConjectureLab.Problems.TokenGameModThree` | 13 s on a Mac, once Mathlib is built |
 | No `sorry`, no `native_decide`, standard axioms only; the audit's own controls | `uv run conjecture-lab audit-lean`, `uv run conjecture-lab audit-controls` | |
 
 Before the folder was made, other code gave the same lists for n = 3 and n = 4. The proof was written and re-derived by account A, on one model.
