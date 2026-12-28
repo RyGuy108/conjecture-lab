@@ -1050,6 +1050,34 @@
   R\_cyc(NM\_70,K\_9) $\ge$ 321 & $\ge$ 315 & re-checked by \texttt{verify.py} in CI on every pull request \\
   R\_cyc(NM\_80,K\_11) $\ge$ 451 & $\ge$ 440 & re-checked by \texttt{verify.py} in CI on every pull request \\
   R\_cyc(NM\_\{2(l+8)\},K\_l) $\ge$ l\textasciicircum{}2+9l-9 for every l $\ge$ 10 & no bound with an explicit k found in print (searched 2026-12-24). With k $=$ l + 8 the statement exceeds kl by l - 9. PROOF.md proves it for l $\ge$ 5, but for l $\le$ 9 it is no better than the elementary bound kl. For each fixed l, arXiv:2611.08375, Theorem 4.1, gives (l-1+sqrt(l-1)+o(1))k for arbitrarily large k that are not named & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{ducci_two_dimensional_vanishing/cylinder_identity}{}{the recorded 4-row pattern P on Z\_4 x Z satisfies D2\textasciicircum{}4(P) $=$ 4 S(P), S shifting rows by +2 and columns by -2}%
+  {no such identity in the source (Breuer, INTEGERS 7 (2007) A24, opened 2026-12-27)}%
+  {no such identity in the source (Breuer, INTEGERS 7 (2007) A24, opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{ducci_two_dimensional_vanishing/cylinder_identity}{under 1\,s}{x86\_64, Python 3.13.18}
+\claim@def{ducci_two_dimensional_vanishing/four_by_n_range}{120}{unbounded D2-sequences on 4 x n integer arrays, by explicit arrays a with D2\textasciicircum{}k(a) a shift of c a and c $\ge$ 2, for every n from 3 to 120}%
+  {Breuer, INTEGERS 7 (2007) A24, p. 11 (opened 2026-12-27): 'Computations suggest that all D2-sequences vanish if n1 or n2 equals 4'}%
+  {Breuer, INTEGERS 7 (2007) A24, p. 11 (opened 2026-12-27): 'Computations suggest that all D2-sequences vanish if n1 or n2 equals 4'}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{ducci_two_dimensional_vanishing/four_by_n_range}{under 1\,s}{x86\_64, Python 3.13.18}
+\claim@def{ducci_two_dimensional_vanishing/vanish_iff_short_side}{}{all D2-sequences on n1 x n2 integer arrays vanish if and only if min(n1, n2) $\le$ 2; for every n $\ge$ 3 some D2-sequence on 4 x n arrays is unbounded}%
+  {the 'if' direction is stated without proof in Breuer, INTEGERS 7 (2007) A24, p. 11 (opened 2026-12-27)}%
+  {the 'if' direction is stated without proof in Breuer, INTEGERS 7 (2007) A24, p. 11 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{ducci_two_dimensional_vanishing/power_of_two_dichotomy}{}{there is no bounded D2-sequence that does not vanish on n1 x n2 integer arrays when n1 or n2 is a power of 2}%
+  {not stated in the source (Breuer, INTEGERS 7 (2007) A24, opened 2026-12-27)}%
+  {not stated in the source (Breuer, INTEGERS 7 (2007) A24, opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{ducci_two_dimensional_vanishing/four_divides}{}{an unbounded D2-sequence on n1 x n2 integer arrays whenever 4 divides n1 and n2 $\ge$ 3, or 4 divides n2 and n1 $\ge$ 3}%
+  {Breuer, INTEGERS 7 (2007) A24, p. 11 (opened 2026-12-27), names diverging 8 x 8 and 16 x 16 sequences from Chamberland's work}%
+  {Breuer, INTEGERS 7 (2007) A24, p. 11 (opened 2026-12-27), names diverging 8 x 8 and 16 x 16 sequences from Chamberland's work}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@ducci_two_dimensional_vanishing}{%
+  the recorded 4-row pattern P on Z\_4 x Z satisfies D2\textasciicircum{}4(P) $=$ 4 S(P), S shifting rows by +2 and columns by -2 & no such identity in the source (Breuer, INTEGERS 7 (2007) A24, opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  unbounded D2-sequences on 4 x n integer arrays, by explicit arrays a with D2\textasciicircum{}k(a) a shift of c a and c $\ge$ 2, for every n from 3 to 120 & Breuer, INTEGERS 7 (2007) A24, p. 11 (opened 2026-12-27): 'Computations suggest that all D2-sequences vanish if n1 or n2 equals 4' & re-checked by \texttt{verify.py} in CI on every pull request \\
+  all D2-sequences on n1 x n2 integer arrays vanish if and only if min(n1, n2) $\le$ 2; for every n $\ge$ 3 some D2-sequence on 4 x n arrays is unbounded & the 'if' direction is stated without proof in Breuer, INTEGERS 7 (2007) A24, p. 11 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no bounded D2-sequence that does not vanish on n1 x n2 integer arrays when n1 or n2 is a power of 2 & not stated in the source (Breuer, INTEGERS 7 (2007) A24, opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  an unbounded D2-sequence on n1 x n2 integer arrays whenever 4 divides n1 and n2 $\ge$ 3, or 4 divides n2 and n1 $\ge$ 3 & Breuer, INTEGERS 7 (2007) A24, p. 11 (opened 2026-12-27), names diverging 8 x 8 and 16 x 16 sequences from Chamberland's work & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{election_solution_points/nine_voters_radii}{}{for majority rule with the nine voters (-96, 0, 40), (-96, 0, -40), (48, 84, 40), (48, 84, -40), (48, -84, 40), (48, -84, -40), (8, 0, 0), (-4, 7, 0), (-4, -7, 0) the finagle radius and the epsilon radius are at least 93/20 at every point of the plane x3 $=$ 0 and less than 93/20 at (0, 0, 4)}%
   {uniqueness is left open by Tovey, J. Theoretical Politics 23 (2011), author's copy p. 3, and by Nganmeni, thesis 2016, p. 112 (both opened 2026-12-27)}%
   {uniqueness is left open by Tovey, J. Theoretical Politics 23 (2011), author's copy p. 3, and by Nganmeni, thesis 2016, p. 112 (both opened 2026-12-27)}%
@@ -3591,6 +3619,28 @@
   for all 914 states with at most 16 units, the least variance of T over all strategies is the number in result.json, and always playing a closest pair attains it & doi:10.1017/apr.2016.17, p. 614, has a strategy with the variance 22 for (1, 2, 2) (read 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
   there is no start and no strategy with a smaller variance of T than always playing two players whose fortunes have the least difference & asked as problem (7) in doi:10.1017/apr.2016.17, p. 612 and p. 614 (read 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
   a formula for the least variance: the sum over M $\ge$ 1 of M times the maximum of N\textasciicircum{}2 - sum x\_i\textasciicircum{}2 - 2M sum (i - 1) x\_i over the partitions x of N that majorize the start & not stated in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{self_generating_numeration_based/conjecture_to_2_20}{20}{S\_F with F $=$ \{2x, 4x+1, 16x+3, 32x+11\} is based and greedy with base b $=$ 1, 2, 4, 7, 13, b\_n $=$ b\_(n-1) + b\_(n-2) + b\_(n-4) + b\_(n-5), checked on its 173244 elements below 2\textasciicircum{}bits for bits $=$ 20}%
+  {numerical evidence named, without a range, in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, p. 14 (opened 2026-12-27)}%
+  {numerical evidence named, without a range, in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, p. 14 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{self_generating_numeration_based/conjecture_to_2_20}{under 1\,s}{x86\_64, Python 3.13.18}
+\claim@def{self_generating_numeration_based/conjecture}{}{for F $=$ \{2x, 4x+1, 16x+3, 32x+11\}, S\_F is based with base 1, 2, 4, 7, 13, b\_n $=$ b\_(n-1) + b\_(n-2) + b\_(n-4) + b\_(n-5), and greedy; its non-zero elements are the binary words starting with 1 that avoid 111 and 11011}%
+  {conjectured in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, Section 5, p. 14 (opened 2026-12-27)}%
+  {conjectured in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, Section 5, p. 14 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{self_generating_numeration_based/criterion}{}{for every binary simple Parry word d, S\_\{F\_d\} is based if and only if every minimal forbidden word of the beta-shift of d is a palindrome, and then it is greedy with the Bertrand base of d}%
+  {the characterization of based self generating systems is named as open in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, p. 14 (opened 2026-12-27)}%
+  {the characterization of based self generating systems is named as open in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, p. 14 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{self_generating_numeration_based/theorem_2_greedy}{}{the based systems of Garth-Palmer-Ta Theorem 2, f\_0 $=$ 2x and f\_i $=$ 2\textasciicircum{}(k-1) f\_(i-1) + 1, are greedy}%
+  {Garth, Palmer, Ta, p. 14 (opened 2026-12-27): Theorem 2 does not guarantee that the numeration systems are greedy}%
+  {Garth, Palmer, Ta, p. 14 (opened 2026-12-27): Theorem 2 does not guarantee that the numeration systems are greedy}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@self_generating_numeration_based}{%
+  S\_F with F $=$ \{2x, 4x+1, 16x+3, 32x+11\} is based and greedy with base b $=$ 1, 2, 4, 7, 13, b\_n $=$ b\_(n-1) + b\_(n-2) + b\_(n-4) + b\_(n-5), checked on its 173244 elements below 2\textasciicircum{}bits for bits $=$ 20 & numerical evidence named, without a range, in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, p. 14 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for F $=$ \{2x, 4x+1, 16x+3, 32x+11\}, S\_F is based with base 1, 2, 4, 7, 13, b\_n $=$ b\_(n-1) + b\_(n-2) + b\_(n-4) + b\_(n-5), and greedy; its non-zero elements are the binary words starting with 1 that avoid 111 and 11011 & conjectured in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, Section 5, p. 14 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  for every binary simple Parry word d, S\_\{F\_d\} is based if and only if every minimal forbidden word of the beta-shift of d is a palindrome, and then it is greedy with the Bertrand base of d & the characterization of based self generating systems is named as open in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, p. 14 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  the based systems of Garth-Palmer-Ta Theorem 2, f\_0 $=$ 2x and f\_i $=$ 2\textasciicircum{}(k-1) f\_(i-1) + 1, are greedy & Garth, Palmer, Ta, p. 14 (opened 2026-12-27): Theorem 2 does not guarantee that the numeration systems are greedy & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{sibuya_stirling_second_kind/small_n}{300}{(m-1)\textasciicircum{}2/(n-m+1) * S(n,m)/S(n,m-1) is strictly decreasing in m, 2 $\le$ m $\le$ n, for every n from 3 to 300}%
   {numerical evidence without a range: Sibuya, Ann. Inst. Statist. Math. 40 (1988), p. 699 (opened 2026-12-26)}%
   {numerical evidence without a range: Sibuya, Ann. Inst. Statist. Math. 40 (1988), p. 699 (opened 2026-12-26)}%
