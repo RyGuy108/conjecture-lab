@@ -22,6 +22,8 @@ Every claim is at novelty level `none`: several papers on inequalities for simpl
 
 ## Review
 
+**PROOF.md changed after the review below (2026-12-28, account A), and the change has not been reviewed:** Lemma 2 says why the series B converges, Proposition 4 has the reason why d_ij + t is at most pi, the trace step has its reference, and the start says what the source wishes for. In Theorem 2 the case of equality is now stated for the second inequality too, as the records already did. No theorem changed otherwise.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model. The author is account A on another model. The reviewer re-derived every lemma, theorem, corollary and the proposition by hand, read the source (arXiv:1407.4104v5) in full, read `verify.py` line by line, wrote a program of his own and fed `verify.py` 17 records of his own. The helper re-derived the proof separately, wrote a second program and made 34 records; the reviewer ran that program and those records again and checked each of the helper's findings against the text before taking it over. This is a review of correctness, not of novelty.

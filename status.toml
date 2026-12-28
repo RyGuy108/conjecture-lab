@@ -1037,7 +1037,6 @@ verify = ["verify.py"]
 source = ["arXiv:1407.4104", "doi:10.1007/s10711-014-0007-y"]
 statement = "Theorems 1.1 and 1.2 in every dimension, and p. 6: hyperbolic and spherical versions"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "b30f3bcb13659ad8358ae934a26d5ac8990b0535"
 
 [problems.small_arithmetic_circuits]
 title = "Small Boolean circuits for SUM, MAJ and SORT"
