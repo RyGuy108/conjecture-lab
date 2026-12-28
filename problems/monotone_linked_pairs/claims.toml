@@ -12,7 +12,7 @@ verify = "verify.py"
 record = "result.json"
 novelty = "none"
 previous_best = ""
-previous_best_source = "proved for k <= 3 in the source, Corollary 4, p. 224 (opened 2026-12-27)"
+previous_best_source = "k = 1 is plain; k = 2: Alon, Füredi and Katchalski 1985, as quoted in the source, p. 224; k = 3: the source, Corollary 4, p. 224 (opened 2026-12-27)"
 
 [[claim]]
 id = "conjecture_1"
@@ -29,7 +29,7 @@ previous_best_source = "t(n, k) - c_k for k >= 4: Nakamigawa and Watanabe, Austr
 [[claim]]
 id = "conjecture_2"
 kind = "nonexistence"
-statement = "there are no m >= k >= 1 and no set of mk + 1 points in the plane in which every point is k-linked to at most m - k points on its right"
+statement = "there are no m >= k >= 1 and no set of mk + 1 points in the plane in which every point is k-linked to at most m - k others, and none with different x-coordinates in which every point is k-linked to at most m - k points on its right"
 value = ""
 method = "written-proof"
 check = "unchecked"
