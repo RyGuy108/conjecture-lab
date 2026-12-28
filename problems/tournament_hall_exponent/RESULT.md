@@ -25,6 +25,8 @@ Before the folder was made, 9.3 million strong tournaments with 8 to 13 vertices
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** there is a reference for the theorem of Moon, the reason for the 9 after (4), and one for the set of rows in (2). No statement changed.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, without a helper. The author is account A on another model. The reviewer re-derived every section by hand, opened the source, wrote a program that imports nothing from this folder, read `verify.py`, and fed it wrong records. This is a review of correctness, not of novelty.

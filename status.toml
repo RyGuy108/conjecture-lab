@@ -1139,7 +1139,6 @@ verify = ["verify.py"]
 source = ["https://dml.cz/bitstream/handle/10338.dmlcz/141546/CzechMathJ_61-2011-2_13.pdf", "doi:10.1007/s10587-011-0066-2"]
 statement = "Question 1, p. 480"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "c7e24db171211bab2da4464c59aad835b60888ee"
 
 [problems.tournament_singular_values]
 title = "Largest spectral norm and least trace norm of tournament matrices"
