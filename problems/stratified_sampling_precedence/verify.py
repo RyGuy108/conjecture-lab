@@ -6,12 +6,11 @@ Run from the repo root:
 
 X is the number of successes in n independent trials with the success rates t_1, ..., t_n, and Y is an independent binomial variable with n
 trials and the mean rate m = (t_1 + ... + t_n)/n. The script computes the sign of P(X > Y) - P(X < Y) from this definition and checks
-  1. for every pair [n, d] in "grids" and all rates that are multiples of 1/d: if max + m <= A, then P(X > Y) >= P(X < Y), with equality only
-     if all rates are equal; and if min + m >= 2 - A, then the same with X and Y exchanged; A is "max_plus_mean";
-  2. on the same grids: if max + 2 m <= B, then P(X > Y) >= P(X < Y); B is "max_plus_twice_mean";
-  3. for every entry [c, t, n] of "losing", in units of 1/"scale": the rates (c, t, ..., t) with n entries have max + 2 m < B + "margin" and
+  1. for every pair [n, d] in "grids" and all rates that are multiples of 1/d: if max + 2 m <= B, then P(X > Y) >= P(X < Y), with equality
+     only if all rates are equal; and if min + 2 m >= 3 - B, then the same with X and Y exchanged; B is "max_plus_twice_mean";
+  2. for every entry [c, t, n] of "losing", in units of 1/"scale": the rates (c, t, ..., t) with n entries have max + 2 m < B + "margin" and
      P(X > Y) < P(X < Y).
-Point 1 is proved for all rates in PROOF.md. Point 2 is known on these grids only. Nothing is imported from this folder.
+Point 1 is proved for all rates in PROOF.md, with B = 3/2. Nothing is imported from this folder.
 """
 
 from __future__ import annotations
@@ -83,10 +82,10 @@ def vectors(n: int, d: int) -> Iterator[tuple[int, int, int, list[int]]]:
         yield from grow(n - 1, first, first, first, one_more([1], first, d))
 
 
-def check(record: object) -> tuple[str, str, str]:
-    keys = {"grids", "max_plus_mean", "max_plus_twice_mean", "margin", "scale", "losing"}
+def check(record: object) -> tuple[str, str]:
+    keys = {"grids", "max_plus_twice_mean", "margin", "scale", "losing"}
     need(type(record) is dict and set(record) == keys, "wrong keys")
-    a, b = fraction(record["max_plus_mean"], "max_plus_mean"), fraction(record["max_plus_twice_mean"], "max_plus_twice_mean")
+    b = fraction(record["max_plus_twice_mean"], "max_plus_twice_mean")
     margin, scale = fraction(record["margin"], "margin"), record["scale"]
     need(type(scale) is int and 1 < scale <= 10**6, "scale must be an integer from 2 to 10^6")
     grids, losing = record["grids"], record["losing"]
@@ -111,17 +110,14 @@ def check(record: object) -> tuple[str, str, str]:
             if least == greatest:
                 need(better == 0, f"grid {grid}: equal rates")
                 continue
-            if high + mean <= a:
-                need(better > 0, f"grid {grid}: max + mean <= {a} is not enough")
-            if low + mean >= 2 - a:
-                need(better < 0, f"grid {grid}: min + mean >= {2 - a} is not enough")
             if high + 2 * mean <= b:
-                need(better >= 0, f"grid {grid}: max + 2 mean <= {b} is not enough")
+                need(better > 0, f"grid {grid}: max + 2 mean <= {b} is not enough")
+            if low + 2 * mean >= 3 - b:
+                need(better < 0, f"grid {grid}: min + 2 mean >= {3 - b} is not enough")
     names = ", ".join(f"({n}, {d})" for n, d in grids)
     where = f"for all n rates that are multiples of 1/d, (n, d) = {names}"
     return (
-        f"{where}: if max + mean <= {a}, then P(X > Y) >= P(X < Y), with equality only for equal rates",
-        f"{where}: if max + 2 mean <= {b}, then P(X > Y) >= P(X < Y)",
+        f"{where}: if max + 2 mean <= {b}, then P(X > Y) >= P(X < Y), and if min + 2 mean >= {3 - b}, the reverse, with equality only for equal rates",
         f"there are rates with max + 2 mean < {b} + {margin} and P(X > Y) < P(X < Y), for {len(losing)} values of max",
     )
 

@@ -1,10 +1,10 @@
-# What this problem establishes; format in README.md. X, Y, max and mean as in STATEMENT.md and PROOF.md: Y has the arithmetic mean of the rates as its rate.
+# What this problem establishes; format in README.md. X, Y, max, min and mean as in STATEMENT.md and PROOF.md: Y has the arithmetic mean of the rates as its rate.
 # Nothing is claimed as new: the literature search is incomplete, so every level is "none".
 
 [[claim]]
-id = "grid_max_plus_mean"
+id = "grid_max_plus_twice_mean"
 kind = "existence"
-statement = "for all n rates that are multiples of 1/d, (n, d) = (2, 40), (3, 24), (4, 16), (5, 12), (6, 12), (7, 8), (8, 8): if max + mean <= 1, then P(X > Y) >= P(X < Y), with equality only for equal rates"
+statement = "for all n rates that are multiples of 1/d, (n, d) = (2, 40), (3, 24), (4, 16), (5, 12), (6, 12), (7, 8), (8, 8): if max + 2 mean <= 3/2, then P(X > Y) >= P(X < Y), and if min + 2 mean >= 3/2, the reverse, with equality only for equal rates"
 value = ""
 method = "exhaustive"
 check = "ci"
@@ -13,20 +13,6 @@ record = "result.json"
 novelty = "none"
 previous_best = ""
 previous_best_source = "n = 2 for all rates: Boland, Singh and Cukic, doi:10.1239/jap/1077134668, Example 3 (opened 2026-12-27)"
-
-# For rates outside these grids the condition max + 2 mean <= 3/2 is not proved.
-[[claim]]
-id = "grid_max_plus_twice_mean"
-kind = "existence"
-statement = "for all n rates that are multiples of 1/d, (n, d) = (2, 40), (3, 24), (4, 16), (5, 12), (6, 12), (7, 8), (8, 8): if max + 2 mean <= 3/2, then P(X > Y) >= P(X < Y)"
-value = ""
-method = "exhaustive"
-check = "ci"
-verify = "verify.py"
-record = "result.json"
-novelty = "none"
-previous_best = ""
-previous_best_source = ""
 
 [[claim]]
 id = "examples_above_three_halves"
@@ -44,14 +30,14 @@ previous_best_source = ""
 [[claim]]
 id = "best_constant"
 kind = "nonexistence"
-statement = "there are no rates, not all equal, with max + mean <= 1 (in particular none that are all at most 1/2) and P(X > Y) <= P(X < Y); for every c > 1/2 there are rates in (1/2, c] with P(X > Y) < P(X < Y)"
+statement = "there are no rates, not all equal, with max + 2 mean <= 3/2 (in particular none with mean <= 1/4 and none that are all at most 1/2) and P(X > Y) <= P(X < Y); for every c > 1/2 there are rates in (1/2, c] with P(X > Y) < P(X < Y)"
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Theorem 1 and its corollary, with Newton's inequalities and Darroch's theorem of 1964 (quoted from arXiv:1908.10024); not yet reviewed by a different model, not formalised"
+rests_on = "PROOF.md, Theorem 1 and the corollary; not yet reviewed by a different model, not formalised"
 novelty = "none"
 previous_best = ""
-previous_best_source = "conjectured for small rates in the source, Remark 3, p. 80 (opened 2026-12-27); for max + mean <= 1/2 it follows from Darroch's theorem and from I. Kleiner, arXiv:2610.10664v1, Theorem 1.1, with an averaging argument (PROOF.md, section 5; opened 2026-12-27)"
+previous_best_source = "conjectured for small rates in the source, Remark 3, p. 80 (opened 2026-12-27); for max + mean <= 1/2 it follows from Darroch's theorem and from I. Kleiner, arXiv:2610.10664v1, Theorem 1.1, with an averaging argument (PROOF.md, section 6; opened 2026-12-27)"
 
 [[claim]]
 id = "weaker_condition_limit"
