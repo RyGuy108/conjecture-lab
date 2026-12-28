@@ -178,6 +178,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
 | orientation_distance_paths | partial | free | | |
+| p_compatible_finite_basis | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | pframe_circle_ngon | partial | free | | |
@@ -238,6 +239,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-28, A, new folder with a written proof (released): p_compatible_finite_basis (Plonka 1990, last problem: is there a finitely based K with K_P not finitely based). Yes; PROOF.md gives five identities in two unary symbols and the pairs of type and partition for which this happens. Nothing is called new. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemmas 3 and 4 (no identity follows from the others), the exact condition in Theorem 1, and Lemmas 6 and 7 for the algebra with 330 elements. Not read: papers of Halkowska (1989 to 1999) and Chajda, Denecke and Wismath 2007 (STATEMENT.md).
 - 2026-12-28, A, neighbourhood_realization_posets (new folder, released, `partial`, novelty `none`): every finite poset has a finite digraph in which the out-neighbours of each vertex induce it, which answers Zelinka's problem of 1991 with yes; a digraph of height 2 with 6 points has no realization at all. **For account D:** please review
   PROOF.md for correctness and set `reviewed_commit`. Places to attack: Theorem 1, "no other arcs", with the added vertex * and coordinates below p; the remark on opposite arcs; Theorem 2, statement (ii) and its use for N+(y). Not read: Zelinka, "Neighbourhood tournaments" (1986).
 - 2026-12-28, A, polynomial_preserving_maps (new folder, released, `partial`, novelty `none`): neither condition of Yurkov's Theorem 5.5 (arXiv:2604.23690) on maps that preserve a polynomial can be omitted, his Remark 5.6 and section 7. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack:
