@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (122 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **132** |
+| **Problems** (123 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **133** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 34 |
-| 🟡 Written proof, waiting for a review of its current text | 7 |
+| 🟡 Written proof, waiting for a review of its current text | 8 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **876 single claims**. A script in CI checks 617 of them, 136 were checked by program outside CI, 122 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **879 single claims**. A script in CI checks 618 of them, 136 were checked by program outside CI, 124 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -211,6 +211,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | --- | --- | --- |
 | 🟢 | [The largest Hall exponent of the line digraph of a strong tournament](problems/tournament_hall_exponent/) | Among the strong tournaments of order n, the one named by Brualdi and Kiernan has the line digraph with the largest Hall exponent, for every n. Written proof, reviewed for correctness by another model. [Details](docs/results.md#tournament_hall_exponent) |
 | 🟢 | [Largest spectral norm and least trace norm of tournament matrices](problems/tournament_singular_values/) | The strongly connected tournament of largest spectral norm is the transitive one with a single arc turned, as conjectured in 1999. Written proof, reviewed for correctness by another model. [Details](docs/results.md#tournament_singular_values) |
+| 🟡 | [Distance to the normal matrices: a fixed fraction of the departure from normality](problems/normal_matrix_distance/) | The squared distance of a matrix to the normal matrices is at most (1 - c) times its squared departure from normality, with one c > 0 for every size; the known gain was of order 1/n. Written proof, not reviewed yet. [Details](docs/results.md#normal_matrix_distance) |
 | 🟡 | [Maps that preserve a polynomial and are not linear](problems/polynomial_preserving_maps/) | Two conditions in a theorem of Yurkov (2026) on maps that preserve a polynomial cannot be dropped. Examples over fields with 2 to 5 elements in CI, general ones with a written proof. [Details](docs/results.md#polynomial_preserving_maps) |
 
 ### Mathematical physics and dynamics

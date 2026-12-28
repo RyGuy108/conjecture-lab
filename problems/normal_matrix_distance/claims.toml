@@ -1,0 +1,41 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "constant_upper"
+quantity = "the largest c for which Theorem 1 holds"
+kind = "upper"
+value = "3/8"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/bound" }
+rests_on = "PROOF.md, Proposition 2 (b) and section 7.2, which reduces the bound to the inequality that verify.py checks; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no upper bound was found in the places of STATEMENT.md; 1/2 follows from n = 2 (PROOF.md, 7.1) (searched 2026-12-28)"
+
+[[claim]]
+id = "constant_exists"
+kind = "existence"
+statement = "there is a constant c > 0 with dist(A)^2 <= (1 - c) dep(A)^2 for every n and every complex n x n matrix A"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "dist(A)^2 <= (1 - 1/n) dep(A)^2 and, for large n, a gain of about 1.27/n: Laszlo, Math. Inequal. Appl. 6 (2003) 223-228 (opened 2026-12-27); gains above 1/n for n = 3, 5, 6, 7: Barrlund, Math. Inequal. Appl. 1 (1998) 305-318 (opened 2026-12-28); the theorem behind it, Friedland 2002, was not opened"
+
+[[claim]]
+id = "order_two"
+kind = "nonexistence"
+statement = "there is no complex 2 x 2 matrix A with dist(A)^2 different from dep(A)^2/2"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Proposition 2 (a); not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "elementary and probably known; no source was looked for"

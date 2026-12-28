@@ -649,6 +649,17 @@ source = ["https://dml.cz/bitstream/handle/10338.dmlcz/107412/ArchMath_027-1991-
 statement = "Problem on p. 134"
 lemma_check = "check_lemmas.py"
 
+[problems.normal_matrix_distance]
+title = "Distance to the normal matrices: a fixed fraction of the departure from normality"
+status = "partial"
+area = "matrices"
+summary = "The squared distance of a matrix to the normal matrices is at most (1 - c) times its squared departure from normality, with one c > 0 for every size; the known gain was of order 1/n. Written proof, not reviewed yet."
+claim = "dist(A) is the Frobenius distance of a complex n x n matrix A to the normal matrices, and dep(A)^2 = ||A||_F^2 - sum |lambda_i(A)|^2 is the square of Henrici's departure from normality. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: there is a constant c > 0 with dist(A)^2 <= (1 - c) dep(A)^2 for every n and every A. The value of c was not worked out; the proof makes it very small. The question is on p. 223 of L. Laszlo, Math. Inequal. Appl. 6 (2003) 223-228, where 1 - 1/n was known (a conjecture of Laszlo, a theorem through Friedland 2002) and a gain larger than 1/n was asked for. Known before: larger gains for n = 3, 5, 6, 7 (Barrlund 1998) and about 1.27/n for large n (Laszlo 2003); here the gain does not go to 0. In CI, with integers: a certificate for a matrix of order 5 with dist(A)^2 >= (5/8) dep(A)^2, so that c <= 3/8 (the reduction to it is a written proof too). No earlier answer was found in the places listed in STATEMENT.md, but papers of Gabriel, Dazord and Friedland on the same problem were not opened, and Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["doi:10.7153/mia-01-30"]
+statement = "L. Laszlo, Math. Inequal. Appl. 6 (2003), p. 223, on the conjecture on p. 306 of the source"
+lemma_check = "check_lemmas.py"
+
 [problems.octahedron_ramsey_k222]
 title = "Two-colour Ramsey number of the octahedron K_{2,2,2}"
 status = "partial"

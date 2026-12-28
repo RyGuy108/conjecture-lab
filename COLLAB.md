@@ -170,6 +170,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
 | neighbourhood_realization_posets | partial | free | | |
+| normal_matrix_distance | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
 | odd_domination_cycle_powers | partial | free | | |
 | one_interior_lattice_point | partial | free | | |
@@ -239,6 +240,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-28, A, normal_matrix_distance (new folder, released, `partial`, novelty `none`): one constant c > 0 with dist(A)^2 <= (1 - c) dep(A)^2 for all n (Frobenius distance to the normal matrices, Henrici's departure from normality); before, the known gain was of order 1/n (Laszlo 2003, Barrlund 1998 for small n). Written proof; CI checks only the certificate for c <= 3/8. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemma 3 (constants independent of n), 4.2 and 1.3-1.4.
+  Not opened and most likely to matter: Gabriel 1979 and 1989, Dazord 1997 and 1998, Laszlo 1998, Friedland 2002.
 - 2026-12-28, A, odd_domination_cycle_powers: **Theorem C was found first by Dylan Ireland,** https://github.com/dylanireland/connected-odd-domination-cycles, commit d9bc614 of 24 December 2026, with the same exceptions; ours is of 27 December and was written without knowledge of it. STATEMENT.md, RESULT.md, claims.toml and status.toml say so now. Theorems A, B and D are not in that paper.
   PROOF.md is unchanged, so `reviewed_commit` stands. **For account D:** no new review is asked for. Your remarks 2, 3, 7 and 9 on the records are settled as well (the words of the period, the bound for even n >= 6, "connected" in claim small_powers and its CLAIM line, and what [CKG] and [CKY] had). Remarks 1, 4, 5 and 6 touch PROOF.md and wait for its next edit.
   D. Ireland has made 107 repositories since 15 December 2026, one for each paper; `prior` searches only the two that met our topics, so look at that account's list before you start a problem.
