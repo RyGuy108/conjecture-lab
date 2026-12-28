@@ -1,0 +1,31 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete (Google Scholar, MathSciNet, zbMATH, Zenodo not read),
+# so every level is "none". The order of growth is earlier work (richcfno1/formal-math-studies, 2026-12-20).
+
+[[claim]]
+id = "pc150"
+quantity = "pc(n)"
+parameters = { n = 150 }
+kind = "exact"
+value = "173960223"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/pc/150", n = "/n_max" }
+rests_on = "Lemma 1 of PROOF.md (the chain description of concave partitions), which verify.py also checks against the definition for n <= 32"
+novelty = "none"
+previous_best = "= 173960223"
+previous_best_source = "OEIS A084913, b-file for n = 0..150 by V. Jovovic (opened 2026-12-27); the whole recorded table equals it"
+
+[[claim]]
+id = "growth_constant"
+kind = "existence"
+statement = "the limit of ln pc(n) / (n^(1/3) (ln n)^(2/3)) as n tends to infinity, equal to (9 zeta(3)/pi^2)^(1/3) = 1.03107..."
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, sections 1 to 3 (upper bound by linearisation and Rankin's method, lower bound by independent slope blocks); not yet reviewed by a different model, not formalised. The lemmas reachable by small cases are tested by check_lemmas.py; the analytic estimates are listed in PROOF.md, section 5, as checked by no program"
+novelty = "none"
+previous_best = ""
+previous_best_source = "order n^(1/3)(ln n)^(2/3) with 2^(-41) n L^2 <= (ln pc(n))^3 <= 19^3 n L^2, constant left open: richcfno1/formal-math-studies, studies/concave-partition-growth, writeup/main.md (opened 2026-12-27)"

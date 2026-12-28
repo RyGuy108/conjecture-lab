@@ -254,6 +254,18 @@ gr^3\_{1,2}(K3,K3,K3; K\_i,K\_j,K\_k) for all i,j,k \>= 2 (35 cells up to symmet
 
 Let n \> d \>= 1 and n = qd + r with 1 \<= r \<= d. By a written proof (PROOF.md, reviewed for correctness by account D on another model (RESULT.md, Review)): the general position number of the circulant digraph Circ(n, {1, ..., d}) is max(r, floor(d/r) + 1) for all n and d, as conjectured in arXiv:2604.15909, Section 3.1 (there: the lower bound, the case r = 1, and a computation for n \<= 50, d \<= 15). Also by the written proof: a set of s \>= 2 vertices is in general position if and only if the residues mod d, taken in 1..d, of the gaps between cyclically consecutive elements sum to r, or sum to r + d with each at least r; the number of such sets of each size; and the sizes of the maximal ones. verify.py (CI) confirms the number, the counts and the maximal sizes for every d \< n \<= 22 by going through all sets, with distances from breadth-first search. The formula for the general position number also has a Lean 4 proof of the frozen statement Claim (theorem gp\_circulant; build, kernel replay and axiom audit in CI); the Lean definitions were written by the account that wrote the proof, and account A compared them with the source and STATEMENT.md (RESULT.md, Review). An easy target. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not searched, and no priority is claimed.
 
+### concave_partition_growth_constant
+
+**[The growth constant of concave partitions: ln pc(n) \~ (9 zeta(3)/pi^2)^(1/3) n^(1/3) (ln n)^(2/3)](../problems/concave_partition_growth_constant/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Concave partitions (Snellman and Paulsen, J. Integer Seq. 7 (2004), Article 04.1.3; OEIS A084913). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: ln pc(n)/(n^(1/3)(ln n)^(2/3)) tends to (9 zeta(3)/pi^2)^(1/3) = 1.03107... The order n^(1/3)(ln n)^(2/3), with 2^(-41) n L^2 \<= (ln pc(n))^3 \<= 19^3 n L^2 for n \>= 16, L = 1 + ln n, is earlier work: GitHub richcfno1/formal-math-studies, studies/concave-partition-growth (literature check of 2026-12-20, Lean-checked), whose note leaves open whether the constant exists. Lemma 1 (chains of primitive vectors and their colength) is the block decomposition of Crispin Quiñonez (2002, Theorem 3.8, as cited there). Checked in CI: pc(n) for n \<= 150 (equal to the OEIS b-file, pc(150) = 173960223) by counting chains, and for n \<= 32 from the definition; the lemmas of PROOF.md on small cases (check\_lemmas.py). The analytic estimates are checked by no program. No earlier statement of the constant was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
+
 ### constant_weight_codes
 
 **[Constant-weight codes: lower bounds in Brouwer's table](../problems/constant_weight_codes/)**
@@ -1358,6 +1370,18 @@ The 2ab-1 and 2ab+1 parts of Sun's Conj. 3.18 (arXiv:1309.1679; formal-conjectur
 
 Sun's Conj 3.10 (arXiv:1309.1679), by a written proof (PROOF.md) that account D reviewed step by step on 2026-12-22 and found to hold; not formalised, so the status stays partial: for every prime power q \> 7, G(q, a0) is Hamiltonian iff (q, a0) != (11, 2) (N(2) = N(9) = {3,8}, a reproduction). Not new: the same classification is claimed in an unrefereed Zenodo preprint (10.5281/zenodo.23307915, Oct 2026). PROOF.md re-derives Smaran's method (arXiv:2612.16111, a0 = +-1) for every a0 from Chvatal-Erdos and Jacobi sums; verify\_proof.py checks exactly the uniform inequalities for q \>= 8100, the per-q criterion leaving 52 exceptional q \< 8100 (max 4621), the a0 = 0 construction (n \<= 3000), and cycles for every a0 at the 45 exceptional q \<= 1100, except (11, 2); the 7 exceptional q in \[1321, 4621\] are checked by verify\_proof.py --all-cycles and by the C search outside CI. verify.py: all other (q, a0) with 8 \<= q \<= 500 have cycles; Conj 3.8 (sums p \> 19, differences p \> 13) and 3.7(ii) hold for p \<= 10^4, thresholds sharp (C search: 3.8 to 2\*10^5, 3.7(ii) to 10^5).
 
+### symmetric_determinant_preservers
+
+**[Maps on symmetric matrices that keep det(A + tB)](../problems/symmetric_determinant_preservers/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+In CI: over the field with 4 elements there is a map of the symmetric 3 x 3 matrices that keeps det(A + tB) and is not additive, and for 2 x 2 matrices over 2, 3 and 4 elements and 3 x 3 matrices over 3 elements all such maps are of the known form. Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of the complete answer for characteristic 2 with \|F\| \>= n, a case that C. Cao and X. Tang (Electron. J. Linear Algebra 11 (2004) 205-211) leave open on p. 211. Their other open case, \|F\| = 3 with n = 2 or 3, was settled by Y. Yang (J. Shenyang Univ. Technol. 27 (2005) 593-595, abstract read); a second proof is given. A book by the same authors was not read. For characteristic 2 no earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+
 ### symmetric_hitting_times
 
 **[Graphs with symmetric hitting times that are not regular](../problems/symmetric_hitting_times/)**
@@ -1501,6 +1525,18 @@ Game: take one token from one pile, or one from each of two piles; who takes the
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Complete lists of Igor Zhuk's total-collapse primes, whose OEIS entries say completeness above 10^6 is not established: A401667 (K(u) = (u^3 - 7u)/6 onto {-1, 0, 1}) to 10^8, A400024 (V\_8(x)^2 onto {1}) to 10^8, A400025 (V\_9(x)^2 onto {0}) to 10^8, and A402158 ((z + 2)P(z) + z onto {-2}) to 5\*10^7. No new terms: each list equals the OEIS data up to the bound; completeness on (10^6, bound\] is stated in no source found (OEIS entries and the author's repository, read 2026-12-23). Every excluded prime has a certificate (an orbit start reaching a cycle outside the target, or an explicit QR/root obstruction; codes\_\*.xz), every term was traversed in full by the C scan. verify.py re-checks coverage, every certificate below 10^5, every escape, 300 random certificates per family above, and terms \<= 2\*10^6 in full; --all-lemmas re-tests the lemma condition at every lemma-coded prime. In CI only the default run happens; in the record as written, 10,627,981 orbit certificates and 1,709,237 A402158 lemma codes above 10^5, and the traversals of 83584483 and 84814153, rested on the C scan alone. Run once outside CI at review (2026-12-23): verify.py --all-lemmas for all four families and --terms (exit 0), a re-run of the C scan with identical codes, and a separate C checker (docs/review-d/total\_collapse\_primes\_check.c, not yet reviewed by a second model): every recorded certificate of all four families re-checked with 0 failures (lemma codes of A400024 and A400025 by the lemma condition at every such prime, with an explicit cycle walked at every 16th). Reviewed by account D on 2026-12-23 (RESULT.md): holds with these corrections.
+
+### totally_positive_sign_factors
+
+**[Products of totally positive matrices with changed signs](../problems/totally_positive_sign_factors/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that every real n x n matrix is a product of three totally positive sign equivalent matrices and that two do not suffice for any n \>= 2 (for n = 2 due to Hershkowitz and Pinkus), which is the number asked for by D. Hershkowitz and A. Pinkus (Electron. J. Linear Algebra 16 (2007) 162-170). In CI: eight such products for matrices of the orders 2 to 4, with all minors. Pinkus's book of 2010 was not read. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
 
 ### tournament_hall_exponent
 

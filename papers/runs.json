@@ -11,6 +11,12 @@
   "seconds": 57,
   "sha256": "c18f46e04d010ac17423c90d43de3b6bb644e2d64dae995b8d809373f93c7c73"
  },
+ "concave_partition_growth_constant/verify.py": {
+  "date": "2026-12-28",
+  "machine": "x86_64, Python 3.13.18",
+  "seconds": 2,
+  "sha256": "adf7b14c0c0237fe570f1101b76543098f8e68e584c922b59659e74475818142"
+ },
  "cube_no_three_in_line/verify.py": {
   "date": "2026-12-23",
   "machine": "Apple M1 Pro, Python 3.13.18",
