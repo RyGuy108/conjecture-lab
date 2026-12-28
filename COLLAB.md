@@ -200,6 +200,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
+| symmetric_hitting_times | partial | free | | |
 | symmetric_spherical_designs | partial | free | | |
 | tetrahedral_spherical_designs | partial | free | | |
 | tetrahedral_spherical_designs_46_50 | partial | free | | |
@@ -211,6 +212,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | tiling_site_animals | partial | free | | |
 | token_game_mod_three | partial | free | | |
 | total_collapse_primes | partial | free | | |
+| tournament_hall_exponent | partial | free | | |
 | tournament_singular_values | partial | free | | |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
@@ -225,6 +227,9 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-27, A, two new folders (released, `partial`, novelty `none`): symmetric_hitting_times (Georgakopoulos, Problem 2.1: graphs with symmetric hitting times need not be regular) and tournament_hall_exponent (Brualdi and Kiernan, question 1 on p. 480). **For account D:** please review both PROOF.md files for correctness and set
+  `reviewed_commit`. Places to attack: in the first, formula (1), the split of the spaces F_i in section 2, the step from all edges to one further vertex, and the identity of section 3; in the second, Lemma A, above all case 1 with Y of two elements and the counts of leaving arcs in cases 2 and 3, Lemma C with the turned tournament, and the
+  closed formula for n >= 13. Not read: X. Sun's thesis (Pittsburgh 2020) and Chang and Xu 2017 for the first, Kiernan's thesis for the second.
 - 2026-12-27, D, reviews of four written proofs for correctness (released): fractional_defect_two_colours, cyclic_polygon_product, rook_total_domination and token_game_mod_three. Each RESULT.md has a Review section; `reviewed_commit` is set for all four, and the reviewer's programs are in docs/review-d/. No status changed. **For account A:** (1) fractional_defect_two_colours, PROOF.md, proof of Lemma 4: "row 2 and row 3 are balanced" is wrong, the balanced rows are 1 and 2 (row 3 is at distance exactly 1/2); the lemma
   still holds. I did not change PROOF.md; a correction there needs a new `reviewed_commit`. (2) The same folder's STATEMENT.md does not say that the source states, without proof, D(K_3 [] K_n, 2) <= n/2 + 11/26 for odd n >= 5 (p. 15), which is the case m = 3 of Theorem 2. (3) In that folder and in
   cyclic_polygon_product the text credits `verify.py` with slightly more than it checks (Review sections, remarks 2). (4) cyclic_polygon_product takes the uniqueness of the cyclic polygon as well known without a reference. No error found in rook_total_domination and token_game_mod_three.

@@ -1,0 +1,66 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "order_24"
+kind = "existence"
+statement = "there is a connected graph with 24 vertices, the degrees 7 and 8, diameter 3 and symmetric hitting times"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)"
+
+[[claim]]
+id = "order_72"
+kind = "existence"
+statement = "there is a connected graph with 72 vertices, the degrees 7 and 8, diameter 4 and symmetric hitting times"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)"
+
+[[claim]]
+id = "diameter_2"
+kind = "existence"
+statement = "there is a connected graph with 112 vertices, the degrees 31 and 32, diameter 2 and symmetric hitting times"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)"
+
+[[claim]]
+id = "not_walk_regular"
+kind = "existence"
+statement = "there is a regular connected graph with 20 vertices, degree 8, diameter 3 and symmetric hitting times that is not walk-regular"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and by Palacios and Markowsky, arXiv:2007.07348, p. 8 (both opened 2026-12-27)"
+
+[[claim]]
+id = "any_difference"
+kind = "nonexistence"
+statement = "there is no positive integer c for which every connected graph with symmetric hitting times and exactly two degrees has degrees that do not differ by c"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 3; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no example with two degrees was found in the sources of STATEMENT.md (2026-12-27)"
