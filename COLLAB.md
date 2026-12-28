@@ -177,6 +177,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
 | orientation_distance_paths | partial | free | | |
+| p_compatible_finite_basis | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | pframe_circle_ngon | partial | free | | |
@@ -236,6 +237,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-28, A, new folder with a written proof (released): p_compatible_finite_basis (Plonka 1990, last problem: is there a finitely based K with K_P not finitely based). Yes; PROOF.md gives five identities in two unary symbols and the pairs of type and partition for which this happens. Nothing is called new. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemmas 3 and 4 (no identity follows from the others), the exact condition in Theorem 1, and Lemmas 6 and 7 for the algebra with 330 elements. Not read: papers of Halkowska (1989 to 1999) and Chajda, Denecke and Wismath 2007 (STATEMENT.md).
 - 2026-12-28, A, simplex_edge_lengthening (new folder, released, `partial`, novelty `none`): if all edges of a simplex in R^n grow by t, the volume grows at least by the factor (1 + t/(mean edge))^n, in every dimension (Schwartz, arXiv:1407.4104, has n = 3 by computer), and in hyperbolic space it grows too. **For account D:** please review
   PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemma 2 (Kaluza's argument, and the square root of G on the whole of |b| <= 1); Lemma 3 (the trace step with weights l_i of any sign, and the equality case); Theorem 1 (b), the inversion and its equality case; Theorem 2, the sum of three Gram matrices and Corollary 2; Theorem 3 (a), the signature of M,
   and (b), the simultaneous diagonalisation, the Jacobian and the remark on the limit; Proposition 4. Not read, and it may contain Theorem 1 (c): Leng, Geom. Dedicata 68 (1997) 43-48; others in STATEMENT.md.
