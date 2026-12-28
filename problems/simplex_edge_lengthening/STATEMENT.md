@@ -1,7 +1,7 @@
 # Lengthening all edges of a simplex: the sharp volume bound in every dimension
 
 - **Field:** metric geometry (volumes of simplices)
-- **Source:** R. E. Schwartz, "Lengthening a tetrahedron", Geom. Dedicata (2014), doi:10.1007/s10711-014-0007-y, arXiv:1407.4104v5. p. 6: "It would be nice to find a conceptual proof of Theorem 1.4, because my techniques are unlikely to be feasible in higher dimensions." and "It would be very nice to prove hyperbolic or spherical versions of these results, and then
+- **Source:** R. E. Schwartz, "Lengthening a tetrahedron", Geom. Dedicata (2014), doi:10.1007/s10711-014-0007-y, arXiv:1407.4104v5 (there with the title "Unit Lengthenings of Tetrahedra"). p. 6: "It would be nice to find a conceptual proof of Theorem 1.4, because my techniques are unlikely to be feasible in higher dimensions." and "It would be very nice to prove hyperbolic or spherical versions of these results, and then
   deduce the Euclidean results as limiting cases. I have no idea how to do this."
 - **Added:** 2026-12-28
 - **Other AI projects on this source:** no match in the 27 repositories of prior-repos.toml.
@@ -10,7 +10,7 @@
 
 X is a nondegenerate simplex in R^n, n >= 2, with edges d_ij and mean edge dbar; t > 0. X_t is the simplex with the edges d_ij + t.
 
-**Target 1.** X_t exists and vol(X_t)/vol(X) >= (1 + t/dbar)^n, with equality only for the regular simplex. For n = 3 this is Theorem 1.1 of the source (computer proof); for other n the source has vol(X_t) > vol(X) (Theorem 1.2). The source does not state the general case as a question; it wishes for a conceptual proof, since its own method is unlikely to work in higher dimensions.
+**Target 1.** X_t exists and vol(X_t)/vol(X) >= (1 + t/dbar)^n, with equality only for the regular simplex. For n = 3 this is Theorem 1.1 of the source (computer proof, stated for t = 1, which gives every t by scaling); for other n the source has vol(X_t) > vol(X) (Theorem 1.2). The source does not state the general case as a question; it wishes for a conceptual proof of its Theorem 1.4, where only some of the edges grow, since its own method is unlikely to work in higher dimensions. Theorem 1.4 is not treated here.
 
 **Target 2.** The same for simplices in hyperbolic and spherical space: does the longer simplex exist, and is its volume larger?
 

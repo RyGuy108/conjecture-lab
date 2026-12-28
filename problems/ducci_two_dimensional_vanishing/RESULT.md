@@ -7,6 +7,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 - **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md, Theorem 1): all D2-sequences on n1 x n2 integer arrays vanish if and only if min(n1, n2) <= 2. For every n >= 3 an explicit 4 x n array has an unbounded D2-sequence, so the computational suggestion of Breuer (INTEGERS 7 (2007) A24, p. 11) that all D2-sequences vanish when n1 or n2 equals 4 is false.
 - **Same standing** (Theorem 2): if n1 or n2 is a power of 2, every D2-sequence vanishes or is unbounded. (Theorem 3): if 4 divides n1 and n2 >= 3, or the reverse, some D2-sequence is unbounded.
 - **By program, in CI, exact:** the cylinder identity D2^4(P) = 4 S(P) with the column windows of Lemma 4; the torus identity D2^4(P_n) = 4 S(P_n) for every n from 4 to 120, computed directly on each torus; D2^3(A) = 2A for the 4 x 3 array; D2^2 = 0 on 12 recorded arrays with a side of at most 2.
+- **Not ours:** the reduction mod 2 and the descent (Lemmas 2 and 3 and the proof of Theorem 2) are arguments of the source, in its Theorem 10 (1) and the proof of its Theorem 15. The 4 x n arrays and Theorem 3 are not in it.
 
 Every claim is at novelty level `none` (STATEMENT.md). Not claimed: Breuer's 3 x 3 divergence (attributed by him to Chamberland), and the sizes where 4 divides neither side and gcd(n1, n2) has no factor 4 (3 x 5, 3 x 7, 5 x 7, ...).
 

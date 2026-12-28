@@ -16,7 +16,7 @@ The voters are points v_1, ..., v_n of R^m, called ideal points; repetitions are
 - A strong point, or Copeland winner, is a point x for which Win(x) has the least volume.
 - The epsilon radius eps(x) is the least e >= 0 such that for every y at least half of the voters v have |v - x| <= |v - y| + e. The eps\*-core is the set of the points where eps is least.
 
-(The definition of the epsilon radius is that of Tovey's paper of 2010 below, p. 1: "a point x is in the ϵ-core if for all y ≠ x, ||v − x|| ≤ ||v − y|| + ϵ for a simple majority (at least |V|/2) of voters v ∈ V".)
+(The definition of the epsilon radius is that of Tovey's paper of 2010 below, p. 1: "a point x ∈ ℜ² is in the ϵ-core if for all y ≠ x, ||v − x|| ≤ ||v − y|| + ϵ for a simple majority (at least |V|/2) of voters v ∈ V".)
 
 **Target.** For an odd number of voters, in each dimension m >= 2: is there only one finagle point, only one strong point, only one point in the eps\*-core?
 
