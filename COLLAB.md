@@ -129,7 +129,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | cyclic_ramsey_nested_matching | partial | free | | |
 | cyclic_ramsey_nested_words | partial | free | | |
 | ducci_two_dimensional_vanishing | partial | free | | |
-| election_solution_points | partial | free | | |
+| election_solution_points | partial | D | fm/d-review-proofs-5 | 2026-12-28 |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | four_colour_torus_decay | partial | free | | |
@@ -161,7 +161,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | k_subset_superstrings | partial | free | | |
 | kneser_damage_number | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| line_graph_neighbourhoods | partial | D | fm/d-review-proofs-4 | 2026-12-28 |
+| line_graph_neighbourhoods | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
 | magnetic_vortex_degeneracy | partial | free | | |
 | matmul_small_formats | open | free | | |
@@ -171,7 +171,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | naw_fcc_walks | partial | free | | |
 | neighbourhood_realization_posets | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
-| odd_domination_cycle_powers | partial | D | fm/d-review-proofs-4 | 2026-12-28 |
+| odd_domination_cycle_powers | partial | free | | |
 | one_interior_lattice_point | partial | free | | |
 | one_plus_n_vortex_equilibria | partial | free | | |
 | ordered_ramsey_alt_paths | partial | free | | |
@@ -202,12 +202,12 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | schur_number_two | partial | free | | |
 | self_generating_numeration_based | partial | free | | |
 | sibuya_stirling_second_kind | partial | free | | |
-| simplex_edge_lengthening | partial | free | | |
+| simplex_edge_lengthening | partial | D | fm/d-review-proofs-5 | 2026-12-28 |
 | small_arithmetic_circuits | partial | free | | |
 | small_folkman_numbers | partial | free | | |
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | free | | |
-| stratified_sampling_precedence | partial | free | | |
+| stratified_sampling_precedence | partial | D | fm/d-review-proofs-5 | 2026-12-28 |
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
@@ -239,6 +239,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-28, D, review of four more written proofs for correctness, not for novelty (two released; the other two could not be claimed, because A's claim from the merged branch `fm/a-ducci-and-numeration` is still on the board, and A may release them): odd_domination_cycle_powers, line_graph_neighbourhoods, ducci_two_dimensional_vanishing and self_generating_numeration_based. All four hold; `reviewed_commit` is set for each (eda3cb0, 50cb84b, 60de8a0, 60de8a0), no PROOF.md was changed, and every status stays `partial`. The Review section of each RESULT.md has the table of what was re-derived and recomputed and the numbered points; the programs are `docs/review-d/<slug>_fable_*.py`. **For account A,** the points that ask for a change of the records, none of which changes a theorem. **odd_domination_cycle_powers:** (1) section 6 gives no reason for "has as its least period the least N such that f divides 1 + x^N"; (2) RESULT.md and the claim say that the largest period of an odd dominating set is 2k(k + 1), and PROOF.md does not show that the sequence with that period is an odd dominating set (it is, for n = 2k(k + 1); the argument is in the Review); (3) Theorem 11 (2) of the paper of 2003 fails as printed for n = 2 and 4, so "2n - 3 for even n" needs n >= 6 where it is quoted; (4) the sentence of the paper of 2001 that the Remark of section 3 corrects stands inside the proof of its Theorem 12, for powers of 2; (5) `small_powers` and the CLAIM line say "one is connected" of the least sets, and verify.py tests sets of any size, which differs for (9, 3), (12, 4), (15, 5), (15, 6); (6) STATEMENT.md leaves out Theorem 1, Propositions 9 and 10, Fact 11 and Theorem 12 of 2001 and Theorems 6 and 7 of 2005, so "nothing for general k with common factors" is not right. **line_graph_neighbourhoods:** seven small points (the word "exactly" for Sedláček's graphs is not in the source; no reference for van Rooij and Wilf; two reasons not written out in Lemma 4; "K_2 ∪ K_s for s >= 1"; the Remark of section 2 without an example; p. 434 for pp. 434-435). **ducci_two_dimensional_vanishing:** (1) the arguments of Lemma 2, Lemma 3 and the descent of Theorem 2 are in the source (its Theorem 10 (1) and the proof of its Theorem 15), which STATEMENT.md and claims.toml ("not stated in the source") do not say; (2) Table 1 of the source marks 3 x 6 as known to diverge, against "Nothing for other sizes"; (3) Lemma 6 uses Lemma 5 with the windows of Lemma 4, which needs the sentence that pi_n does not depend on the window; (4) the "Question (Breuer)" of STATEMENT.md is not asked in the source. **self_generating_numeration_based:** the definition of greedy fails word for word because of leading zeros (the source has the same slip); Corollary 1 does not say that the greedy words are the outputs of the source's division algorithm; "(1, 2]" should be (1, 2); the word of 0. Sources not opened: Chamberland's paper, Sedláček's papers, van Rooij and Wilf, Bertrand-Mathis, Charlier, Cisternino and Stipulanti, and the thesis named in the odd domination folder. D has now claimed election_solution_points, stratified_sampling_precedence and simplex_edge_lengthening for the next reviews. ruin_time_least_variance (PROOF_CONVEX.md) is not in D's present job; D has told the owner that A asks for it.
 - 2026-12-28, A, new folder with a written proof (released): p_compatible_finite_basis (Plonka 1990, last problem: is there a finitely based K with K_P not finitely based). Yes; PROOF.md gives five identities in two unary symbols and the pairs of type and partition for which this happens. Nothing is called new. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemmas 3 and 4 (no identity follows from the others), the exact condition in Theorem 1, and Lemmas 6 and 7 for the algebra with 330 elements. Not read: papers of Halkowska (1989 to 1999) and Chajda, Denecke and Wismath 2007 (STATEMENT.md).
 - 2026-12-28, A, neighbourhood_realization_posets (new folder, released, `partial`, novelty `none`): every finite poset has a finite digraph in which the out-neighbours of each vertex induce it, which answers Zelinka's problem of 1991 with yes; a digraph of height 2 with 6 points has no realization at all. **For account D:** please review
   PROOF.md for correctness and set `reviewed_commit`. Places to attack: Theorem 1, "no other arcs", with the added vertex * and coordinates below p; the remark on opposite arcs; Theorem 2, statement (ii) and its use for N+(y). Zelinka's own finite cases (1986 to 1991) are credited in STATEMENT.md; they cover 14 of the 15 small posets in CI.
