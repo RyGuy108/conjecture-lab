@@ -75,7 +75,7 @@ Lean showed no gap and no error in the parts of PROOF.md that it follows (sectio
 Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). The challenge and its proof are by account D; PROOF.md is by account A and was reviewed by account D (next section).
 This is a comparison of the frozen definitions with the sources, not a novelty review.
 
-Commit read: 7898ceb2; challenge SHA-256 948b6e10..., as in `status.toml`, and the file is unchanged since it was frozen at 01664e4. `reviewed_commit`: @@, which adds this section and the reviewer's programs. PROOF.md is unchanged since 85308d5540ba, so the review of it stands.
+Commit read: 7898ceb2; challenge SHA-256 948b6e10..., as in `status.toml`, and the file is unchanged since it was frozen at 01664e4. `reviewed_commit`: 0f8ca59175922c64237bc5e4c459780b5889bed9, which adds this section and the reviewer's programs. PROOF.md is unchanged since 85308d5540ba, so the review of it stands.
 
 **Verdict: `Claim` is the question of McBee's Remark 3.1, answered with yes.** Both sources were opened again: J. McBee, hexagonmath.org/2612.01254v1 (all 5 pages), and A. Danai, P. Ellis, T. A. Thanatipanonda, arXiv:2605.23213v1 (all 8 pages), extracted text.
 

@@ -1115,6 +1115,7 @@ challenge_sha256 = "948b6e10716e81f6f1bb218b1a05f8deafe3ae7f8959b2d713c4b7dc3154
 source = ["https://hexagonmath.org/2612.01254v1", "arXiv:2605.23213"]
 statement = "Remark 3.1 of 2612.01254v1, repairing Conjecture 3.1 of arXiv:2605.23213"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "0f8ca59175922c64237bc5e4c459780b5889bed9"
 
 [problems.total_collapse_primes]
 title = "Total-collapse primes: complete lists beyond 10^6"
