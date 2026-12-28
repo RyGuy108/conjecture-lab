@@ -29,6 +29,8 @@ Outside this folder two separate programs compared Theorem A with a direct compu
 
 ## Review
 
+**PROOF.md changed after the review below (2026-12-28, account A), and the change has not been reviewed:** section 6 has a proof that the least period is the order of the polynomial, and a new remark with an odd dominating set that has the period 2k(k + 1); section 0 has the bound of the source for n >= 6 only; the remark in section 3 says what the source says; the letters in (b2) and the list in section 7 are clearer. No theorem changed.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model. The author is account A on another model. The reviewer re-derived every section by hand, read the three sources (two whole in their text, the third in the scanned pages that hold formula (b), Theorems 11 and 12 and the problems), wrote a program of his own, read `verify.py` line by line and fed it 12 records of his own. The helper re-derived the proof separately, wrote a second program and made 50 records; the reviewer ran both again and checked each of the helper's findings against the text before taking it over. This is a review of correctness, not of novelty.

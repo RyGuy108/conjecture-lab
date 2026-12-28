@@ -703,7 +703,6 @@ verify = ["verify.py"]
 source = ["doi:10.7151/dmgt.1137", "doi:10.7151/dmgt.1276", "https://combinatorialpress.com/article/jcmcc/Volume%20044/vol-044-paper%206.pdf"]
 statement = "Conjecture 1, Problems 1 and 7; Problems 1, 2 and 4 of the paper of 2003; section 4 of the paper of 2005"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "eda3cb0d33a6cbc8a091a15b08db3ef3dc274679"
 
 [problems.one_interior_lattice_point]
 title = "Width, inradius, circumradius and diameter of convex sets with one interior lattice point"
