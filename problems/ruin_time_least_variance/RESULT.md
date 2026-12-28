@@ -31,6 +31,8 @@ Before the folder was made, two other programs agreed with the formula: value it
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** section 1 gives the reason for formula (1) and says what (3) and (4) of the source are. No statement changed.
+
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model that read the proof on its own and wrote the test program; I then re-derived every step myself, reran the program and read `verify.py` line by line. Author: account A on another model (COLLAB.md), so this is a review by a different model for
