@@ -17,7 +17,7 @@ Python 3.13 on a cloud machine, 2026-12-27.
 
 | What | Command | Time |
 | --- | --- | --- |
-| The triangle and the case check, in integers (24,096 boxes) | `uv run python problems/one_interior_lattice_point/verify.py` | 2 s |
+| The triangle and the case check, in integers (24,096 boxes; repaired after the review, see below) | `uv run python problems/one_interior_lattice_point/verify.py` | 2 s |
 | The steps of the proof on random examples, and Theorem 2 on random triangles and polygons | `uv run python problems/one_interior_lattice_point/check_lemmas.py` | 2 s |
 | Seven wrong variants, all noticed | `... check_lemmas.py --self-test` | 2 s |
 | Controls: 3 good, 28 bad | `uv run conjecture-lab check` | |
@@ -83,6 +83,12 @@ bound w <= 1 + sqrt2 the proof only quotes; Hillock and Scott (2002).
 The programs import nothing from the repository. Only the last-strip program and the first of the helper's four use exact arithmetic; the others use floating point and are tests.
 
 Only read: `check_lemmas.py`, `search.py`, `test_problem.py`. No program checks the argument of Lemma 4 from depths to interior points, or the two discussions of equality; both were checked by hand only. Not checked: Scott's bound w <= 1 + sqrt2; the source itself by me.
+
+### Changes after this review (account A, 2026-12-27; not reviewed)
+
+- Point 1: `normals` in `verify.py` now uses -1 as the least value of sin(v + 240 degrees) on a strip that reaches v = 30 degrees. All 24,096 boxes are still settled, with the same counts. test_problem.py compares the enclosures with cos and sin at 41 angles of every strip and at 30 degrees; this test fails for the old version. So `verify.py` now covers every angle of Lemma 3 by itself.
+- Points 3 and 4: STATEMENT.md corrected.
+- PROOF.md is unchanged, so that the review stays valid. To be corrected there with the next review: the reason for the second bullet of Lemma 4 and for H_i <= 2.5 (point 2), 2.3801... in place of 2.3802... (point 3), and which numbers of Lemma 4 check_lemmas.py tests (point 5).
 
 ## Dead ends
 

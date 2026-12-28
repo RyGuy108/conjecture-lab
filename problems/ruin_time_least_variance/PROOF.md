@@ -146,7 +146,7 @@ C_M = 0. Hence the mean of the sum up to T is at least C_M(a), with equality for
 ## 6. What is not shown
 
 - Which other strategies reach the minimum. For four or more players a closest pair is not always the only best choice.
-- Whether the closest pair also makes the mean of min(T, t) as large as possible for every t. This would say that T is the smallest in the convex order, and would contain Theorem 1. It held in every case that was computed (RESULT.md), but there is no proof here.
+- That the closest pair also makes the mean of min(T, t) as large as possible for every t, so that T is the smallest in the convex order. PROOF_CONVEX.md shows this, in another way.
 - The constrained problem of the source, where a chosen pair plays on until one of the two is ruined.
 
 ## 7. What the programs check

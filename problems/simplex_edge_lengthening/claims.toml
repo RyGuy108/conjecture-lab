@@ -1,0 +1,39 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "small_integer_edges"
+kind = "existence"
+statement = "the volume bound of Theorem 2 holds for every simplex with integer edges in these ranges: n = 2, edges up to 40, t = 1; n = 3, edges up to 7, t = 1; n = 3, edges up to 7, t = 5; n = 4, edges up to 3, t = 1; n = 5, edges up to 2, t = 1"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "n = 3, all real edges, by computer: R. E. Schwartz, arXiv:1407.4104v5, Theorem 1.1 (read 2026-12-27)"
+
+[[claim]]
+id = "sharp_factor"
+kind = "nonexistence"
+statement = "there is no nondegenerate simplex X in R^n, n >= 2, and no t > 0 for which the simplex with all edges longer by t fails to exist or has volume less than (1 + t/(mean edge of X))^n vol(X), and none with equality except the regular one"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2, with Schoenberg's criterion and Minkowski's determinant inequality; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "R. E. Schwartz, arXiv:1407.4104v5: the factor for n = 3 (Theorem 1.1), for other n only that the volume grows (Theorem 1.2) (read 2026-12-27)"
+
+[[claim]]
+id = "hyperbolic_growth"
+kind = "nonexistence"
+statement = "there is no nondegenerate simplex X in hyperbolic n-space, n >= 2, and no t > 0 for which the simplex with all edges longer by t fails to exist or has volume at most that of X"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 3; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "wished for by R. E. Schwartz, arXiv:1407.4104v5, p. 6; no source found in the places of STATEMENT.md (read 2026-12-27)"
