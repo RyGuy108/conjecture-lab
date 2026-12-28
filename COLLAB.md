@@ -166,7 +166,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | magnetic_vortex_degeneracy | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
-| monotone_linked_pairs | partial | free | | |
+| monotone_linked_pairs | partial | D | fm/d-review-proofs-4 | 2026-12-28 |
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
@@ -207,7 +207,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
-| symmetric_hitting_times | partial | free | | |
+| symmetric_hitting_times | partial | D | fm/d-review-proofs-4 | 2026-12-28 |
 | symmetric_spherical_designs | partial | free | | |
 | tetrahedral_spherical_designs | partial | free | | |
 | tetrahedral_spherical_designs_46_50 | partial | free | | |
@@ -219,14 +219,14 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | tiling_site_animals | partial | free | | |
 | token_game_mod_three | partial | free | | |
 | total_collapse_primes | partial | free | | |
-| tournament_hall_exponent | partial | free | | |
+| tournament_hall_exponent | partial | D | fm/d-review-proofs-4 | 2026-12-28 |
 | tournament_singular_values | partial | free | | |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
 | udg_five_chromatic_disks | partial | free | | |
 | uniform_spherical_designs | partial | free | | |
 | uniform_spherical_designs_high | partial | free | | |
-| unique_k_factor_degrees | partial | free | | |
+| unique_k_factor_degrees | partial | D | fm/d-review-proofs-4 | 2026-12-28 |
 | van_der_waerden_lower | partial | free | | |
 | weak_schur_lower | partial | free | | |
 
