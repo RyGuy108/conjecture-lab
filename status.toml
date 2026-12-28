@@ -474,23 +474,25 @@ reviewed_commit = "028fa1570d607ee14573d0d5ece4c84b693f4e24"
 title = "Zeros of the inverse period-doubling sequence"
 status = "partial"
 area = "numbers"
-summary = "The positions of 0 in the inverse period-doubling sequence are not k-regular for any k. Written proof, waiting for review."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised: the increasing sequence of all n with u_n = 0, where u is the inverse of the period-doubling sequence under composition of power series over the field with two elements (A317544), is not k-regular for any k >= 2. This answers Problem 29 of N. Rampersad and M. Stipulanti (arXiv:1807.11899) with no; they prove the same for the positions of 1. In CI: for m = 3 to 22, the first index from 2^m on at which this sequence has a gap of 2, which illustrates the proof. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not read."
+summary = "The positions of 0 in the inverse period-doubling sequence are not k-regular for any k. Written proof, reviewed for correctness by another model."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: the increasing sequence of all n with u_n = 0, where u is the inverse of the period-doubling sequence under composition of power series over the field with two elements (A317544), is not k-regular for any k >= 2. This answers Problem 29 of N. Rampersad and M. Stipulanti (arXiv:1807.11899) with no; they prove the same for the positions of 1. In CI: for m = 3 to 22, the first index from 2^m on at which this sequence has a gap of 2, which illustrates the proof. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not read."
 verify = ["verify.py"]
 source = ["arXiv:1807.11899", "OEIS:A317544"]
 statement = "Problem 29"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "85308d5540ba622a94ca2c42c44ef7dbafcd8a19"
 
 [problems.inverse_thue_morse_primes]
 title = "The inverse of the generalized Thue-Morse sequence for primes above 3"
 status = "partial"
 area = "numbers"
-summary = "Three conjectures of Merta on the inverse of the base-p digit-sum sequence mod p hold for every prime p ≥ 5. Written proof, waiting for review."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every prime p >= 5, Conjectures 2.15, 2.16 and 2.17 of L. Merta (DMTCS 22:1 (2020) #15, arXiv:1810.03533) hold. Let c be the inverse, under composition of power series over the field with p elements, of the sequence of digit sums in base p. Then c_(pm+i) = 0 for (p+1)/2 <= i <= p-2; the non-zero terms have density 0, no run of them is longer than (p+3)/2, and there are arbitrarily long runs of zeros; the automaton of c is reset by a word of length 2 and has the structure described in the source. The source had p = 3 and 5, and p = 2 from Gawron and Ulas. For p = 5 and p = 11 the proof uses explicit words that verify.py applies in CI. Also in CI: the automata for p = 3, 5 and 7, with 28, 2236 and 571306 states. No earlier proof was found in the places listed in STATEMENT.md, but two MathDB pages on Conjectures 2.15 and 2.16 were not read, and neither were Google Scholar, MathSciNet and zbMATH."
+summary = "Three conjectures of Merta on the inverse of the base-p digit-sum sequence mod p hold for every prime p ≥ 5. Written proof, reviewed for correctness by another model."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every prime p >= 5, Conjectures 2.15, 2.16 and 2.17 of L. Merta (DMTCS 22:1 (2020) #15, arXiv:1810.03533) hold. Let c be the inverse, under composition of power series over the field with p elements, of the sequence of digit sums in base p. Then c_(pm+i) = 0 for (p+1)/2 <= i <= p-2; the non-zero terms have density 0, no run of them is longer than (p+3)/2, and there are arbitrarily long runs of zeros; the automaton of c is reset by a word of length 2 and has the structure described in the source. The source had p = 3 and 5, and p = 2 from Gawron and Ulas. For p = 5 and p = 11 the proof uses explicit words that verify.py applies in CI. Also in CI: the automata for p = 3, 5 and 7, with 28, 2236 and 571306 states. No earlier proof was found in the places listed in STATEMENT.md, but two MathDB pages on Conjectures 2.15 and 2.16 were not read, and neither were Google Scholar, MathSciNet and zbMATH."
 verify = ["verify.py"]
 source = ["arXiv:1810.03533", "doi:10.23638/dmtcs-22-1-15"]
 statement = "Conjectures 2.15, 2.16 and 2.17"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "85308d5540ba622a94ca2c42c44ef7dbafcd8a19"
 
 [problems.isolation_packing_two_trees]
 title = "Isolation number, domination number and packing number in 2-trees and outerplanar graphs"
@@ -648,12 +650,13 @@ reviewed_commit = "39cdbf8e7e3c8b8e78799390426dacbdea36dbca"
 title = "Colouring the orientation distance graphs of paths"
 status = "partial"
 area = "graphs"
-summary = "The orientation distance graph of a path with an even number n ≥ 6 of vertices has chromatic number 4, not 3 as conjectured. Written proof, waiting for review."
-claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for two questions of W. Goddard and K. Kanakadandi (Discuss. Math. Graph Theory 27 (2007) 125-136, p. 136). First: the orientation distance graph of the path with 2k vertices has chromatic number 1 for k = 1, 3 for k = 2 and 4 for every k >= 3. The source conjectures 3 (it prints 'n odd', a slip for even, since for odd n the graph is bipartite). Second: if a graph G has an orientation that is isomorphic to no other orientation of G, then the orientation distance graph of G is bipartite; this proves a claim of Chartrand, Erwin, Raines and Zhang whose proof the source calls incomplete. In CI: the chromatic numbers for 2, 4, ..., 14 vertices, from the definition. No earlier answer was found in the places listed in STATEMENT.md, but a thesis of 2009 that cites the source was not read, and neither were Google Scholar, MathSciNet and zbMATH."
+summary = "The orientation distance graph of a path with an even number n ≥ 6 of vertices has chromatic number 4, not 3 as conjectured. Written proof, reviewed for correctness by another model."
+claim = "Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for two questions of W. Goddard and K. Kanakadandi (Discuss. Math. Graph Theory 27 (2007) 125-136, p. 136). First: the orientation distance graph of the path with 2k vertices has chromatic number 1 for k = 1, 3 for k = 2 and 4 for every k >= 3. The source conjectures 3 (it prints 'n odd', a slip for even, since for odd n the graph is bipartite). Second: if a graph G has an orientation that is isomorphic to no other orientation of G, then the orientation distance graph of G is bipartite; this proves a claim of Chartrand, Erwin, Raines and Zhang whose proof the source calls incomplete. In CI: the chromatic numbers for 2, 4, ..., 14 vertices, from the definition. No earlier answer was found in the places listed in STATEMENT.md, but a thesis of 2009 that cites the source was not read, and neither were Google Scholar, MathSciNet and zbMATH."
 verify = ["verify.py"]
 source = ["doi:10.7151/dmgt.1349"]
 statement = "Section 6, items 2 and 3, p. 136"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "85308d5540ba622a94ca2c42c44ef7dbafcd8a19"
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
@@ -706,12 +709,13 @@ sat_proofs = "off-ci"
 title = "Least sum of squared distances in a convex polygon of given perimeter"
 status = "partial"
 area = "geometry"
-summary = "A convex n-gon of perimeter 1 has sum of squared vertex distances at least (n² − 1)/(8n), and this is best possible for every n. Written proof, waiting for review."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for n >= 3 the sum T_n of the squared distances of all pairs of vertices of a convex n-gon with perimeter P satisfies T_n >= (n^2 - 1)/(8n) P^2, and the constant is best possible for every n. Equality holds only for the equilateral triangle; for n >= 4 the polygons that come close are near an isosceles triangle with base (n-1)P/(2n) and the other n - 3 vertices at the midpoint of the base. This answers remaining open problem 1 of Larcher and Pillichshammer (Amer. Math. Monthly 115 (2008), p. 354). Also proved there: the best constants for closed polygons that need not be convex, which sharpen Theorems 1 and 3 of arXiv:0912.3929. In CI: for n = 3 to 24, a strictly convex polygon with integer corners within the factor 1 + 10^-7 of the bound. Earlier bounds were 2n/(3 pi^2) P^2 and smaller. No earlier proof was found in the places listed in STATEMENT.md, but a paper of J. Januszewski (Geombinatorics XXI(3), 2012) whose title is close to the extremal example was not read, and neither were Google Scholar, MathSciNet and zbMATH."
+summary = "A convex n-gon of perimeter 1 has sum of squared vertex distances at least (n² − 1)/(8n), and this is best possible for every n. Written proof, reviewed for correctness by another model."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for n >= 3 the sum T_n of the squared distances of all pairs of vertices of a convex n-gon with perimeter P satisfies T_n >= (n^2 - 1)/(8n) P^2, and the constant is best possible for every n. Equality holds only for the equilateral triangle; for n >= 4 the polygons that come close are near an isosceles triangle with base (n-1)P/(2n) and the other n - 3 vertices at the midpoint of the base. This answers remaining open problem 1 of Larcher and Pillichshammer (Amer. Math. Monthly 115 (2008), p. 354). Also proved there: the best constants for closed polygons that need not be convex, which sharpen Theorems 1 and 3 of arXiv:0912.3929. In CI: for n = 3 to 24, a strictly convex polygon with integer corners within the factor 1 + 10^-7 of the bound. Earlier bounds were 2n/(3 pi^2) P^2 and smaller. No earlier proof was found in the places listed in STATEMENT.md, but a paper of J. Januszewski (Geombinatorics XXI(3), 2012) whose title is close to the extremal example was not read, and neither were Google Scholar, MathSciNet and zbMATH."
 verify = ["verify.py"]
 source = ["doi:10.1080/00029890.2008.11920535", "arXiv:0912.3929"]
 statement = "Remaining open problem 1, p. 354"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "85308d5540ba622a94ca2c42c44ef7dbafcd8a19"
 
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"

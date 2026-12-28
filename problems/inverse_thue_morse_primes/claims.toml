@@ -47,7 +47,7 @@ statement = "there is no prime p >= 5 for which Conjecture 2.15, 2.16 or 2.17 of
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md; not yet reviewed by a different model, not formalised. For p = 5 and p = 11 it uses explicit words, which verify.py applies in CI"
+rests_on = "PROOF.md; reviewed for correctness by account D on another model (RESULT.md, Review), not formalised. For p = 5 and p = 11 it uses explicit words, which verify.py applies in CI"
 novelty = "none"
 previous_best = ""
 previous_best_source = "p = 2, 3 and 5: arXiv:1810.03533v3 (opened 2026-12-26). Two MathDB pages on Conjectures 2.15 and 2.16 were not read (STATEMENT.md)"
