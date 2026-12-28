@@ -171,7 +171,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | monotone_linked_pairs | partial | free | | |
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
-| neighbourhood_realization_posets | partial | free | | |
+| neighbourhood_realization_posets | partial | D | fm/d-review-proofs-7 | 2026-12-28 |
 | normal_matrix_distance | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
 | odd_domination_cycle_powers | partial | free | | |
@@ -181,7 +181,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
 | orientation_distance_paths | partial | free | | |
-| p_compatible_finite_basis | partial | free | | |
+| p_compatible_finite_basis | partial | D | fm/d-review-proofs-7 | 2026-12-28 |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | pframe_circle_ngon | partial | free | | |
@@ -201,7 +201,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | rook_total_domination | partial | free | | |
-| ruin_time_least_variance | partial | free | | |
+| ruin_time_least_variance | partial | D | fm/d-review-proofs-7 | 2026-12-28 |
 | schur_number_two | partial | free | | |
 | self_generating_numeration_based | partial | free | | |
 | sibuya_stirling_second_kind | partial | free | | |
