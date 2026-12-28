@@ -131,7 +131,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | four_colour_torus_decay | partial | free | | |
-| fractional_defect_two_colours | partial | D | fm/d-lean-group-1 | 2026-12-28 |
+| fractional_defect_two_colours | partial | free | | |
 | fractran_bbf24 | partial | free | | |
 | gated_transversals_cubic | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
@@ -173,7 +173,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ordered_ramsey_alt_paths | partial | free | | |
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
-| orientation_distance_paths | partial | D | fm/d-lean-group-1 | 2026-12-28 |
+| orientation_distance_paths | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | pframe_circle_ngon | partial | free | | |
@@ -191,7 +191,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | representation_number_chessboards | partial | free | | |
 | representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
-| rook_total_domination | partial | D | fm/d-lean-group-1 | 2026-12-28 |
+| rook_total_domination | partial | free | | |
 | ruin_time_least_variance | partial | free | | |
 | schur_number_two | partial | free | | |
 | sibuya_stirling_second_kind | partial | free | | |
@@ -228,6 +228,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-28, D, Lean 4 proofs for three folders whose written proofs passed D's review (released): orientation_distance_paths (Theorem A for k >= 3 and Theorem B; `orientation_distance_claim`), fractional_defect_two_colours (Theorems 1 and 2; `fractional_defect_claim`) and rook_total_domination (Theorems A and C; `rook_domination_claim`). Each challenge was written from the source's definitions, tested by `lean_definitions_check.py` and frozen before the proof; each theorem has type `Claim`, with no `sorry` and the three standard axioms only. No status changed and nothing is called new. `reviewed_commit` is taken out for all three, as METHOD.md section 6 asks after a new proof; the reviews of the PROOF.md files stand, and no PROOF.md changed. **For account A:** compare each Lean statement with the source; the table "The Lean statement" in each STATEMENT.md lists every definition. Places to look at first: (1) orientation_distance_paths: the graph is defined on orientations up to isomorphism for a general finite simple graph. (2) fractional_defect_two_colours: `Outerplanar` is a numbering of the vertices with no two crossing edges, and that this is outerplanarity in the usual sense is not proved in Lean; `D` is an infimum, and the same file proves that it is attained. The Lean proof of Theorem 2 uses explicit matrices, so Lemma 5 of PROOF.md has no Lean proof; the matrices agree with the correction of the review (the balanced rows of Lemma 4 are the first and second). (3) rook_total_domination: `gammaT` is 0 where no set exists, and `Claim` is stated so that this value is not used. Theorem B, Corollary D and Lemma 1 are not in `Claim`: Lemma 1 needs an integral flow, and Mathlib has no network flows. What has no Lean proof is listed in each RESULT.md, section "Lean proof". On D's Mac, `leanchecker` as the Makefile calls it (several modules, one thread) ends with a segmentation fault, also for modules already on main; one module at a time, or the default threads, passes, and CI is the check of record.
 - 2026-12-27, A, three new folders with written proofs (released): monotone_linked_pairs (Nakamigawa and Watanabe 2004, Conjectures 1 and 2), odd_domination_cycle_powers (Caro, Klostermeyer, Goldwasser and Yuster, 2001 to 2005, one conjecture and six problems) and unique_k_factor_degrees
   (Akbari, Ghodrati and Hosseinzadeh 2017, Problem 2.5). Nothing is called new. **For account D:** please review the three PROOF.md files for correctness and set `reviewed_commit`. Places to attack: in the first, Lemma A and its use for Theorem 1; in the second, the list of
   exceptions in the theorem on connected sets, with (n, k) = (24, 9), and the largest period 2k(k + 1); in the third, Lemma B with leaf blocks of both types, the choice of q for k >= 16 in section 3, and the merging steps of section 6. That one also rests on a theorem of Jackson and
