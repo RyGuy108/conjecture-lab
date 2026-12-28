@@ -763,12 +763,12 @@ BR\_9(K\_{2,2}, K\_{5,5}) = 25 and BR\_7(K\_{3,3}, K\_{4,4}) = 74: no earlier so
 **[Positive principal minors of order 2 in a product of two M-matrices](../problems/m_matrix_product_minors/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `b4a2316f8f53`
 
-In CI: for n = 4 to 12 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive. Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that fewer than n is impossible for n \>= 3 and that n occurs for all n \>= 4. Theorem 3.5 of Grundy, Johnson, Olesky and van den Driessche (Electron. J. Linear Algebra 16 (2007) 380-388) has at least n/2. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+In CI: for n = 4 to 12 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that fewer than n is impossible for n \>= 3 and that n occurs for all n \>= 4. Theorem 3.5 of Grundy, Johnson, Olesky and van den Driessche (Electron. J. Linear Algebra 16 (2007) 380-388) has at least n/2. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
 
 ### magnetic_vortex_degeneracy
 
@@ -847,12 +847,12 @@ Terms of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non
 **[Finite neighbourhood realizations of posets](../problems/neighbourhood_realization_posets/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `a9a6459235c3`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that every finite transitive acyclic digraph has a finite neighbourhood realization, that is, a finite digraph in which the out-neighbours of every vertex induce a copy of it. Acyclic digraphs of height 1 are of this kind, so this answers the problem of B. Zelinka (Arch. Math. (Brno) 27 (1991) 133-135, p. 134) with yes. For height 2 it can fail: a digraph with 6 points and 9 arcs has no realization, finite or infinite. Zelinka himself had finite realizations of some posets, among them all with at most 3 points (1986 to 1991). In CI: realizations of all 15 connected posets with at most 4 points, and the digraph with 6 points. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
+Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that every finite transitive acyclic digraph has a finite neighbourhood realization, that is, a finite digraph in which the out-neighbours of every vertex induce a copy of it. Acyclic digraphs of height 1 are of this kind, so this answers the problem of B. Zelinka (Arch. Math. (Brno) 27 (1991) 133-135, p. 134) with yes. For height 2 it can fail: a digraph with 6 points and 9 arcs has no realization, finite or infinite. Zelinka himself had finite realizations of some posets, among them all with at most 3 points (1986 to 1991). In CI: realizations of all 15 connected posets with at most 4 points, and the digraph with 6 points. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### normal_matrix_distance
 
@@ -967,12 +967,12 @@ Written proofs (PROOF.md), reviewed for correctness by account D on another mode
 **[Finite bases for P-compatible identities](../problems/p_compatible_finite_basis/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `2462e9d28f92`
 
-Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for a question of J. Plonka (Math. Slovaca 40 (1990), p. 29): is there a finitely based variety K of finite type such that for some partition P of the operation symbols the variety K\_P, defined by the P-compatible identities of K, is not finitely based? Yes. For a finite type and a partition P, K\_P is finitely based for every finitely based K if and only if at most one block of P contains symbols of positive arity. Two unary symbols in different blocks and five identities give an example of the other case. There is also an algebra with 330 elements, with two binary operations, two constants and two operations with five arguments, whose variety V is finitely based while V\_P, again generated by a finite algebra, is not finitely based for any P that separates the last two operations. If all symbols have arity at most 1 and K is generated by a finite algebra, K\_P is always finitely based. In CI: in the example with two unary operations, nine P-compatible identities none of which follows from other P-compatible identities of K. No earlier answer was found in the places listed in STATEMENT.md, but papers of K. Halkowska (1989 to 1999), of Chajda, Denecke and Wismath (2007) and later papers of Plonka were not read, and neither were Google Scholar, MathSciNet and zbMATH.
+Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for a question of J. Plonka (Math. Slovaca 40 (1990), p. 29): is there a finitely based variety K of finite type such that for some partition P of the operation symbols the variety K\_P, defined by the P-compatible identities of K, is not finitely based? Yes. For a finite type and a partition P, K\_P is finitely based for every finitely based K if and only if at most one block of P contains symbols of positive arity. Two unary symbols in different blocks and five identities give an example of the other case. There is also an algebra with 330 elements, with two binary operations, two constants and two operations with five arguments, whose variety V is finitely based while V\_P, again generated by a finite algebra, is not finitely based for any P that separates the last two operations. If all symbols have arity at most 1 and K is generated by a finite algebra, K\_P is always finitely based. In CI: in the example with two unary operations, nine P-compatible identities none of which follows from other P-compatible identities of K. No earlier answer was found in the places listed in STATEMENT.md, but papers of K. Halkowska (1989 to 1999), of Chajda, Denecke and Wismath (2007) and later papers of Plonka were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### percolation_threshold_bounds
 
@@ -1051,12 +1051,12 @@ Written proof (PROOF.md), reviewed for correctness by account D on another model
 **[Maps that preserve a polynomial and are not linear](../problems/polynomial_preserving_maps/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `8faa2afcf70e`
 
-In CI: over the field with 4 elements a cubic form in 6 variables, and over the fields with 2 to 5 elements forms in 2 or 3 variables, are preserved by maps that are not linear, while only one of the two conditions of Theorem 5.5 of A. Yurkov (arXiv:2604.23690) fails. So neither condition can be omitted. Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of such examples in every characteristic. The version in J. Algebra was not read. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched.
+In CI: over the field with 4 elements a cubic form in 6 variables, and over the fields with 2 to 5 elements forms in 2 or 3 variables, are preserved by maps that are not linear, while only one of the two conditions of Theorem 5.5 of A. Yurkov (arXiv:2604.23690) fails. So neither condition can be omitted. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of such examples in every positive characteristic. The version in J. Algebra was not read. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### q8_c4_free_extremal
 
@@ -1207,12 +1207,12 @@ gamma\_kt(K\_n \[\] K\_m) is the least number of cells of an n x m board such th
 **[Several gamblers: least variance of the time to ruin](../problems/ruin_time_least_variance/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`, `verify_convex.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `931d76147add`
 
-Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M \>= 1 of M times the maximum of N^2 - sum x\_i^2 - 2M sum (i - 1) x\_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. Second written proof (PROOF\_CONVEX.md), not yet reviewed by a different model, not formalised: the same rule gives the largest mean of min(T, t) for every t, so T is smallest in the convex order, and its generating function is a product of cosh(g theta)/cosh((g + 2) theta) with cosh(2 theta) = 1/z. In CI: the least variances, the largest means of min(T, t) for t up to 101 and the law of T up to round 100 for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read.
+Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M \>= 1 of M times the maximum of N^2 - sum x\_i^2 - 2M sum (i - 1) x\_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. Second written proof (PROOF\_CONVEX.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: the same rule gives the largest mean of min(T, t) for every t, so T is smallest in the convex order, and its generating function is a product of cosh(g theta)/cosh((g + 2) theta) with cosh(2 theta) = 1/z. In CI: the least variances, the largest means of min(T, t) for t up to 101 and the law of T up to round 100 for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read.
 
 ### schur_number_two
 
@@ -1255,12 +1255,12 @@ S(n,m) = Stirling numbers of the second kind. Written proof (PROOF.md), read by 
 **[Eigenvalues of sign symmetric P-matrices and Q-matrices](../problems/sign_symmetric_spectra/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `b4a2316f8f53`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the eigenvalues other than 0 of sign symmetric P-matrices of order 3, and of sign symmetric Q-matrices, are exactly the complex numbers with an argument below pi/6, and that the bound (5.4) of D. Hershkowitz and N. Keller (Electron. J. Linear Algebra 13 (2005) 90-110) is never attained. It also shows that for order 4 and more every argument below phi = 0.18013955... pi occurs, where tan^2 phi is the positive root of 529 t^3 - 22 t^2 - 50 t - 11. In CI: three sign symmetric P-matrices of order 4 with an eigenvalue of argument above pi/6. Problem 5.3 stays open for order 4 and more. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that the eigenvalues other than 0 of sign symmetric P-matrices of order 3, and of sign symmetric Q-matrices, are exactly the complex numbers with an argument below pi/6, and that the bound (5.4) of D. Hershkowitz and N. Keller (Electron. J. Linear Algebra 13 (2005) 90-110) is never attained. It also shows that for order 4 and more every argument below phi = 0.18013955... pi occurs, where tan^2 phi is the positive root of 529 t^3 - 22 t^2 - 50 t - 11. In CI: three sign symmetric P-matrices of order 4 with an eigenvalue of argument above pi/6. Problem 5.3 stays open for order 4 and more. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
 
 ### simplex_edge_lengthening
 

@@ -602,11 +602,12 @@ title = "Positive principal minors of order 2 in a product of two M-matrices"
 status = "partial"
 area = "matrices"
 summary = "A product of two M-matrices of order n has at least n positive principal minors of order 2, and n is best possible for n >= 4. Written proof; examples for n = 4 to 12 in CI."
-claim = "In CI: for n = 4 to 12 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive. Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that fewer than n is impossible for n >= 3 and that n occurs for all n >= 4. Theorem 3.5 of Grundy, Johnson, Olesky and van den Driessche (Electron. J. Linear Algebra 16 (2007) 380-388) has at least n/2. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
+claim = "In CI: for n = 4 to 12 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that fewer than n is impossible for n >= 3 and that n occurs for all n >= 4. Theorem 3.5 of Grundy, Johnson, Olesky and van den Driessche (Electron. J. Linear Algebra 16 (2007) 380-388) has at least n/2. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
 verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1209"]
 statement = "Theorem 3.5 and the remark after it, p. 383"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "b4a2316f8f53f01ff14a969ee2690b74d7a7c7ad"
 
 [problems.magnetic_vortex_degeneracy]
 title = "Magnetic n-vortices of degree n >= 3 become degenerate at some coupling"
@@ -666,12 +667,13 @@ reviewed_commit = "026c4a13f6f4f78a1625e927fffd51a71855a2ce"
 title = "Finite neighbourhood realizations of posets"
 status = "partial"
 area = "graphs"
-summary = "For every finite poset there is a finite digraph in which the out-neighbours of every vertex look like the poset; this settles a problem of Zelinka (1991). Written proof, waiting for review."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that every finite transitive acyclic digraph has a finite neighbourhood realization, that is, a finite digraph in which the out-neighbours of every vertex induce a copy of it. Acyclic digraphs of height 1 are of this kind, so this answers the problem of B. Zelinka (Arch. Math. (Brno) 27 (1991) 133-135, p. 134) with yes. For height 2 it can fail: a digraph with 6 points and 9 arcs has no realization, finite or infinite. Zelinka himself had finite realizations of some posets, among them all with at most 3 points (1986 to 1991). In CI: realizations of all 15 connected posets with at most 4 points, and the digraph with 6 points. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
+summary = "For every finite poset there is a finite digraph in which the out-neighbours of every vertex look like the poset; this settles a problem of Zelinka (1991). Written proof, reviewed for correctness by another model."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that every finite transitive acyclic digraph has a finite neighbourhood realization, that is, a finite digraph in which the out-neighbours of every vertex induce a copy of it. Acyclic digraphs of height 1 are of this kind, so this answers the problem of B. Zelinka (Arch. Math. (Brno) 27 (1991) 133-135, p. 134) with yes. For height 2 it can fail: a digraph with 6 points and 9 arcs has no realization, finite or infinite. Zelinka himself had finite realizations of some posets, among them all with at most 3 points (1986 to 1991). In CI: realizations of all 15 connected posets with at most 4 points, and the digraph with 6 points. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["https://dml.cz/bitstream/handle/10338.dmlcz/107412/ArchMath_027-1991-1_16.pdf"]
 statement = "Problem on p. 134"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "a9a6459235c3e8b9cf739ffac5a6c43bc35587de"
 
 [problems.normal_matrix_distance]
 title = "Distance to the normal matrices: a fixed fraction of the departure from normality"
@@ -775,12 +777,13 @@ reviewed_commit = "c79e414b0b36176caa44553218f0edfe8b040b92"
 title = "Finite bases for P-compatible identities"
 status = "partial"
 area = "computation"
-summary = "A finitely based variety whose P-compatible identities have no finite basis (Płonka's question of 1990), and the partitions P for which this can happen. Written proof, waiting for review."
-claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for a question of J. Plonka (Math. Slovaca 40 (1990), p. 29): is there a finitely based variety K of finite type such that for some partition P of the operation symbols the variety K_P, defined by the P-compatible identities of K, is not finitely based? Yes. For a finite type and a partition P, K_P is finitely based for every finitely based K if and only if at most one block of P contains symbols of positive arity. Two unary symbols in different blocks and five identities give an example of the other case. There is also an algebra with 330 elements, with two binary operations, two constants and two operations with five arguments, whose variety V is finitely based while V_P, again generated by a finite algebra, is not finitely based for any P that separates the last two operations. If all symbols have arity at most 1 and K is generated by a finite algebra, K_P is always finitely based. In CI: in the example with two unary operations, nine P-compatible identities none of which follows from other P-compatible identities of K. No earlier answer was found in the places listed in STATEMENT.md, but papers of K. Halkowska (1989 to 1999), of Chajda, Denecke and Wismath (2007) and later papers of Plonka were not read, and neither were Google Scholar, MathSciNet and zbMATH."
+summary = "A finitely based variety whose P-compatible identities have no finite basis (Płonka's question of 1990), and the partitions P for which this can happen. Written proof, reviewed for correctness by another model."
+claim = "Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for a question of J. Plonka (Math. Slovaca 40 (1990), p. 29): is there a finitely based variety K of finite type such that for some partition P of the operation symbols the variety K_P, defined by the P-compatible identities of K, is not finitely based? Yes. For a finite type and a partition P, K_P is finitely based for every finitely based K if and only if at most one block of P contains symbols of positive arity. Two unary symbols in different blocks and five identities give an example of the other case. There is also an algebra with 330 elements, with two binary operations, two constants and two operations with five arguments, whose variety V is finitely based while V_P, again generated by a finite algebra, is not finitely based for any P that separates the last two operations. If all symbols have arity at most 1 and K is generated by a finite algebra, K_P is always finitely based. In CI: in the example with two unary operations, nine P-compatible identities none of which follows from other P-compatible identities of K. No earlier answer was found in the places listed in STATEMENT.md, but papers of K. Halkowska (1989 to 1999), of Chajda, Denecke and Wismath (2007) and later papers of Plonka were not read, and neither were Google Scholar, MathSciNet and zbMATH."
 verify = ["verify.py"]
 source = ["https://dml.cz/dmlcz/130378"]
 statement = "Problem, p. 29"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "2462e9d28f923a0d3058f1be16c071872193f6cc"
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
@@ -846,11 +849,12 @@ title = "Maps that preserve a polynomial and are not linear"
 status = "partial"
 area = "matrices"
 summary = "Two conditions in a theorem of Yurkov (2026) on maps that preserve a polynomial cannot be dropped. Examples over fields with 2 to 5 elements in CI, general ones with a written proof."
-claim = "In CI: over the field with 4 elements a cubic form in 6 variables, and over the fields with 2 to 5 elements forms in 2 or 3 variables, are preserved by maps that are not linear, while only one of the two conditions of Theorem 5.5 of A. Yurkov (arXiv:2604.23690) fails. So neither condition can be omitted. Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of such examples in every characteristic. The version in J. Algebra was not read. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched."
+claim = "In CI: over the field with 4 elements a cubic form in 6 variables, and over the fields with 2 to 5 elements forms in 2 or 3 variables, are preserved by maps that are not linear, while only one of the two conditions of Theorem 5.5 of A. Yurkov (arXiv:2604.23690) fails. So neither condition can be omitted. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of such examples in every positive characteristic. The version in J. Algebra was not read. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["arXiv:2604.23690"]
 statement = "Remark 5.6 and section 7"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "8faa2afcf70ecf138c2d68e02c844d71747f547b"
 
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"
@@ -977,12 +981,13 @@ reviewed_commit = "366a38f7f3b2423ef821d6a69c100ce6c36a3360"
 title = "Several gamblers: least variance of the time to ruin"
 status = "partial"
 area = "numbers"
-summary = "Several gamblers, one unit per round, and you pick who plays: always playing the two closest fortunes gives the least variance of the game's length (proof reviewed by another model) and the least length in convex order (review pending)."
-claim = "Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M >= 1 of M times the maximum of N^2 - sum x_i^2 - 2M sum (i - 1) x_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. Second written proof (PROOF_CONVEX.md), not yet reviewed by a different model, not formalised: the same rule gives the largest mean of min(T, t) for every t, so T is smallest in the convex order, and its generating function is a product of cosh(g theta)/cosh((g + 2) theta) with cosh(2 theta) = 1/z. In CI: the least variances, the largest means of min(T, t) for t up to 101 and the law of T up to round 100 for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read."
+summary = "Several gamblers, one unit per round, and you pick who plays: always playing the two closest fortunes gives the least variance of the game's length and the least length in convex order (both proofs reviewed by another model)."
+claim = "Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M >= 1 of M times the maximum of N^2 - sum x_i^2 - 2M sum (i - 1) x_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. Second written proof (PROOF_CONVEX.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: the same rule gives the largest mean of min(T, t) for every t, so T is smallest in the convex order, and its generating function is a product of cosh(g theta)/cosh((g + 2) theta) with cosh(2 theta) = 1/z. In CI: the least variances, the largest means of min(T, t) for t up to 101 and the law of T up to round 100 for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read."
 verify = ["verify.py", "verify_convex.py"]
 source = ["doi:10.1017/apr.2016.17"]
 statement = "Problem (7), p. 612 and p. 614: a strategy with the least variance of the duration"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "931d76147add831e171002a233a97f84ffea35d9"
 
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"
@@ -1026,11 +1031,12 @@ title = "Eigenvalues of sign symmetric P-matrices and Q-matrices"
 status = "partial"
 area = "matrices"
 summary = "For order 3 the eigenvalues are exactly the numbers with an argument below pi/6. This answers two doubts of Hershkowitz and Keller (2005). Order 4 allows at least 0.18014 pi. Written proof."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the eigenvalues other than 0 of sign symmetric P-matrices of order 3, and of sign symmetric Q-matrices, are exactly the complex numbers with an argument below pi/6, and that the bound (5.4) of D. Hershkowitz and N. Keller (Electron. J. Linear Algebra 13 (2005) 90-110) is never attained. It also shows that for order 4 and more every argument below phi = 0.18013955... pi occurs, where tan^2 phi is the positive root of 529 t^3 - 22 t^2 - 50 t - 11. In CI: three sign symmetric P-matrices of order 4 with an eigenvalue of argument above pi/6. Problem 5.3 stays open for order 4 and more. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that the eigenvalues other than 0 of sign symmetric P-matrices of order 3, and of sign symmetric Q-matrices, are exactly the complex numbers with an argument below pi/6, and that the bound (5.4) of D. Hershkowitz and N. Keller (Electron. J. Linear Algebra 13 (2005) 90-110) is never attained. It also shows that for order 4 and more every argument below phi = 0.18013955... pi occurs, where tan^2 phi is the positive root of 529 t^3 - 22 t^2 - 50 t - 11. In CI: three sign symmetric P-matrices of order 4 with an eigenvalue of argument above pi/6. Problem 5.3 stays open for order 4 and more. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
 verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1152"]
 statement = "Problem 5.3, p. 109"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "b4a2316f8f53f01ff14a969ee2690b74d7a7c7ad"
 
 [problems.simplex_edge_lengthening]
 title = "Lengthening all edges of a simplex: the sharp volume bound in every dimension"
