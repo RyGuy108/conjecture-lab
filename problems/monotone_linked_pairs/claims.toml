@@ -1,0 +1,39 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "small_sets"
+kind = "existence"
+statement = "least numbers f(n, k) of k-linked pairs: f(2, 1) = 1, f(3, 1) = 3, f(3, 2) = 0, f(4, 1) = 6, f(4, 2) = 0, f(4, 3) = 0, f(5, 1) = 10, f(5, 2) = 1, f(5, 3) = 0, f(6, 1) = 15, f(6, 2) = 2, f(6, 3) = 0, f(7, 1) = 21, f(7, 2) = 4, f(7, 3) = 0"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "proved for k <= 3 in the source, Corollary 4, p. 224 (opened 2026-12-27)"
+
+[[claim]]
+id = "conjecture_1"
+kind = "nonexistence"
+statement = "there are no positive integers n and k and no set of n points in the plane with fewer than t(n, k) k-linked pairs"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Corollary 3; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "t(n, k) - c_k for k >= 4: Nakamigawa and Watanabe, Australas. J. Combin. 30 (2004), Corollary 5 (opened 2026-12-27)"
+
+[[claim]]
+id = "conjecture_2"
+kind = "nonexistence"
+statement = "there are no m >= k >= 1 and no set of mk + 1 points in the plane in which every point is k-linked to at most m - k points on its right"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Corollaries 2 and 3; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "for m >= (k - 1)^2, without the side: Nakamigawa and Watanabe, Australas. J. Combin. 30 (2004), Theorem 3 (opened 2026-12-27)"

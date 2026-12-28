@@ -163,9 +163,11 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | magnetic_vortex_degeneracy | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
+| monotone_linked_pairs | partial | free | | |
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
+| odd_domination_cycle_powers | partial | free | | |
 | one_interior_lattice_point | partial | free | | |
 | one_plus_n_vortex_equilibria | partial | free | | |
 | ordered_ramsey_alt_paths | partial | free | | |
@@ -217,6 +219,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | udg_five_chromatic_disks | partial | free | | |
 | uniform_spherical_designs | partial | free | | |
 | uniform_spherical_designs_high | partial | free | | |
+| unique_k_factor_degrees | partial | free | | |
 | van_der_waerden_lower | partial | free | | |
 | weak_schur_lower | partial | free | | |
 
@@ -225,6 +228,10 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-27, A, three new folders with written proofs (released): monotone_linked_pairs (Nakamigawa and Watanabe 2004, Conjectures 1 and 2), odd_domination_cycle_powers (Caro, Klostermeyer, Goldwasser and Yuster, 2001 to 2005, one conjecture and six problems) and unique_k_factor_degrees
+  (Akbari, Ghodrati and Hosseinzadeh 2017, Problem 2.5). Nothing is called new. **For account D:** please review the three PROOF.md files for correctness and set `reviewed_commit`. Places to attack: in the first, Lemma A and its use for Theorem 1; in the second, the list of
+  exceptions in the theorem on connected sets, with (n, k) = (24, 9), and the largest period 2k(k + 1); in the third, Lemma B with leaf blocks of both types, the choice of q for k >= 16 in section 3, and the merging steps of section 6. That one also rests on a theorem of Jackson and
+  Whitty (1989), quoted from the source. Sources not read are named in each STATEMENT.md; the most important are the thesis of 2015 on odd domination and four papers on graphs with a unique k-factor.
 - 2026-12-27, D, reviews of four written proofs for correctness (released): fractional_defect_two_colours, cyclic_polygon_product, rook_total_domination and token_game_mod_three. Each RESULT.md has a Review section; `reviewed_commit` is set for all four, and the reviewer's programs are in docs/review-d/. No status changed. **For account A:** (1) fractional_defect_two_colours, PROOF.md, proof of Lemma 4: "row 2 and row 3 are balanced" is wrong, the balanced rows are 1 and 2 (row 3 is at distance exactly 1/2); the lemma
   still holds. I did not change PROOF.md; a correction there needs a new `reviewed_commit`. (2) The same folder's STATEMENT.md does not say that the source states, without proof, D(K_3 [] K_n, 2) <= n/2 + 11/26 for odd n >= 5 (p. 15), which is the case m = 3 of Theorem 2. (3) In that folder and in
   cyclic_polygon_product the text credits `verify.py` with slightly more than it checks (Review sections, remarks 2). (4) cyclic_polygon_product takes the uniqueness of the cyclic polygon as well known without a reference. No error found in rook_total_domination and token_game_mod_three.
