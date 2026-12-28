@@ -172,7 +172,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
 | neighbourhood_realization_posets | partial | free | | |
-| normal_matrix_distance | partial | free | | |
+| normal_matrix_distance | partial | D | fm/d-review-proofs-8 | 2026-12-28 |
 | octahedron_ramsey_k222 | partial | free | | |
 | odd_domination_cycle_powers | partial | free | | |
 | one_interior_lattice_point | partial | free | | |
@@ -215,7 +215,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
-| symmetric_determinant_preservers | partial | free | | |
+| symmetric_determinant_preservers | partial | D | fm/d-review-proofs-8 | 2026-12-28 |
 | symmetric_hitting_times | partial | free | | |
 | symmetric_spherical_designs | partial | free | | |
 | tetrahedral_spherical_designs | partial | free | | |
@@ -228,7 +228,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | tiling_site_animals | partial | free | | |
 | token_game_mod_three | partial | free | | |
 | total_collapse_primes | partial | free | | |
-| totally_positive_sign_factors | partial | free | | |
+| totally_positive_sign_factors | partial | D | fm/d-review-proofs-8 | 2026-12-28 |
 | tournament_hall_exponent | partial | free | | |
 | tournament_singular_values | partial | free | | |
 | turan_3graphs_flag | open | free | | |
