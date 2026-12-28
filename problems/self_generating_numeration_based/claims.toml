@@ -1,0 +1,53 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete (Google Scholar, MathSciNet, zbMATH, OEIS and the
+# beta-numeration surveys were not read), so every level is "none".
+
+[[claim]]
+id = "conjecture_to_2_20"
+kind = "range"
+statement = "S_F with F = {2x, 4x+1, 16x+3, 32x+11} is based and greedy with base b = 1, 2, 4, 7, 13, b_n = b_(n-1) + b_(n-2) + b_(n-4) + b_(n-5), checked on its 173244 elements below 2^bits for bits = 20"
+value = "20"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/bits" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "numerical evidence named, without a range, in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, p. 14 (opened 2026-12-27)"
+
+[[claim]]
+id = "conjecture"
+kind = "existence"
+statement = "for F = {2x, 4x+1, 16x+3, 32x+11}, S_F is based with base 1, 2, 4, 7, 13, b_n = b_(n-1) + b_(n-2) + b_(n-4) + b_(n-5), and greedy; its non-zero elements are the binary words starting with 1 that avoid 111 and 11011"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Corollary 1 of the Theorem, from Lemmas 1 to 5; written proof, not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "conjectured in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, Section 5, p. 14 (opened 2026-12-27)"
+
+[[claim]]
+id = "criterion"
+kind = "existence"
+statement = "for every binary simple Parry word d, S_{F_d} is based if and only if every minimal forbidden word of the beta-shift of d is a palindrome, and then it is greedy with the Bertrand base of d"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem, from Lemmas 1 to 5; written proof, not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "the characterization of based self generating systems is named as open in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, p. 14 (opened 2026-12-27)"
+
+[[claim]]
+id = "theorem_2_greedy"
+kind = "existence"
+statement = "the based systems of Garth-Palmer-Ta Theorem 2, f_0 = 2x and f_i = 2^(k-1) f_(i-1) + 1, are greedy"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Corollary 2; written proof, not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Garth, Palmer, Ta, p. 14 (opened 2026-12-27): Theorem 2 does not guarantee that the numeration systems are greedy"

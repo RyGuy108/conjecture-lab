@@ -241,6 +241,17 @@ verify = ["verify.py", "verify_lowgroup.py"]
 lemma_check = "check_lemmas.py"
 reviewed_commit = "80a991488363bd3228aba5a35cf9f2f3c6a73ee3"
 
+[problems.ducci_two_dimensional_vanishing]
+title = "Two-dimensional Ducci sequences: which sizes always vanish"
+status = "partial"
+area = "numbers"
+summary = "All D2-sequences on n1 x n2 arrays vanish exactly when min(n1, n2) <= 2, against the computational suggestion of Breuer (INTEGERS 7, 2007) for n1 or n2 = 4. Written proof, waiting for review."
+claim = "Map D2(a)_{i,j} = |a_{i,j} + a_{i+1,j+1} - a_{i+1,j} - a_{i,j+1}| on n1 x n2 integer arrays with cyclic indices (F. Breuer, Ducci sequences in higher dimensions, INTEGERS 7 (2007) A24, p. 11). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: all D2-sequences vanish if and only if min(n1, n2) <= 2 (the 'if' direction is stated in the source); if n1 or n2 is a power of 2, every D2-sequence vanishes or is unbounded; if 4 divides n1 and n2 >= 3 (or the reverse), some D2-sequence is unbounded. So the suggestion of the source that all D2-sequences vanish when n1 or n2 equals 4 is false. Checked exactly in CI: an explicit 4-row pattern P with D2^4(P) = 4 S(P) on the cylinder, the same identity on every 4 x n torus for n = 4..120, and a 4 x 3 array A with D2^3(A) = 2A. Not shown: the 3 x 3 divergence that the source attributes to Chamberland, and anything for sizes such as 3 x 5 where 4 divides neither side. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Clausing's Ducci matrices (Amer. Math. Monthly 2018) were not read."
+verify = ["verify.py"]
+source = ["https://math.colgate.edu/~integers/h24/h24.pdf"]
+statement = "Breuer, INTEGERS 7 (2007) A24, p. 11, the question after Example 2"
+lemma_check = "check_lemmas.py"
+
 [problems.election_solution_points]
 title = "Which solution points of a spatial election are unique?"
 status = "partial"
@@ -911,6 +922,17 @@ lean_theorems = ["ConjectureLab.Problems.SchurNumberTwo.schurNumber_two"]
 challenge = "ConjectureLab/Challenges/SchurNumberTwo.lean"
 challenge_sha256 = "4181e97d71dd60dc591b82c151dc6a8c5681822ccf6910ca3406bdc32de39472"
 claims = "pending"
+
+[problems.self_generating_numeration_based]
+title = "A self-generating numeration system of Garth, Palmer and Ta is based and greedy"
+status = "partial"
+area = "numbers"
+summary = "The set generated from 0 by 2x, 4x+1, 16x+3, 32x+11 gives a based, greedy numeration system, as Garth, Palmer and Ta conjectured (INTEGERS 9 Suppl., 2009), and a criterion for a family of such sets. Written proof, waiting for review."
+claim = "S_F = smallest set containing 0 closed under the maps of F, in binary, in radix order (D. Garth, J. Palmer, H. Ta, Self generating sets and numeration systems, INTEGERS 9 Supplement (2009) Article 4, Section 5, p. 14). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for F = {2x, 4x+1, 16x+3, 32x+11}, S_F is based with base 1, 2, 4, 7, 13, b_n = b_(n-1) + b_(n-2) + b_(n-4) + b_(n-5), and greedy, which is the conjecture of the source; its non-zero elements are the binary words starting with 1 that avoid 111 and 11011. More generally, for the maps F_d = {2^j x + c_j : t_j = 1} of a binary simple Parry word d = t_1 ... t_m, S_F_d is based if and only if every minimal forbidden word of the beta-shift of d is a palindrome, and then it is greedy; this covers Theorem 2 of the source, whose systems are therefore also greedy. The general characterization asked for in the source, for all F, is not given. Checked in CI: the conjecture on all 173244 elements below 2^20, greediness for all n < b_16 by listing all binary words of at most 16 letters, and the avoided words. The greedy-language lemma is a form of Bertrand-Mathis (1989), proved in full here. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH, OEIS and the beta-numeration surveys were not read."
+verify = ["verify.py"]
+source = ["https://math.colgate.edu/~integers/j4proc/j4proc.pdf"]
+statement = "Garth, Palmer, Ta, INTEGERS 9 Supplement (2009) Article 4, Section 5, p. 14, the conjecture on F = {2x, 4x+1, 16x+3, 32x+11}"
+lemma_check = "check_lemmas.py"
 
 [problems.sibuya_stirling_second_kind]
 title = "Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind"
