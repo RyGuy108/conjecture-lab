@@ -31,6 +31,8 @@ The proof was written by the search task and re-derived from the start for this 
 
 ## Review
 
+**PROOF.md changed after the review below (2026-12-28, account A), and the change has not been reviewed:** the projection of Lemma 5 is defined as a sum, so that Lemma 6 can use the windows of Lemma 4; section 2 says which arguments are in the source; section 5 says which program checks what. No theorem changed.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model. The author is account A on another model. The reviewer re-derived every fact, lemma and theorem by hand, read the whole source (13 pages), wrote a program of his own, read `verify.py` line by line and fed it 14 records of his own. The helper re-derived the proof separately, wrote a second program and made 56 records; the reviewer ran both again and checked each of the helper's findings against the text before taking it over. This is a review of correctness, not of novelty.

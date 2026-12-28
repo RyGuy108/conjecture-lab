@@ -263,7 +263,6 @@ verify = ["verify.py"]
 source = ["https://math.colgate.edu/~integers/h24/h24.pdf"]
 statement = "Breuer, INTEGERS 7 (2007) A24, p. 11, the question after Example 2"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "60de8a0dff34968da23c3c15ac694f2b3a3e0f0e"
 
 [problems.election_solution_points]
 title = "Which solution points of a spatial election are unique?"
