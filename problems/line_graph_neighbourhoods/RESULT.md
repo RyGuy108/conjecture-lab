@@ -28,6 +28,8 @@ The proof was written by account A and read again line by line on the same model
 
 ## Review
 
+**PROOF.md changed after the review below (2026-12-28, account A), and the change has not been reviewed:** Lemma 4 has the two reasons that were missing, the remark in section 2 has an example with its proof, and van Rooij and Wilf have a reference. No theorem changed.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model. The author is account A on another model. The reviewer re-derived every lemma, the induction and every construction by hand, read the source in its text (pp. 427 to 436), read `verify.py` line by line and fed it 11 records of his own. The helper re-derived the proof separately, wrote the program and made 34 records; the reviewer ran the program and the records again and checked each of the helper's findings against the text before taking it over. This is a review of correctness, not of novelty.

@@ -586,7 +586,6 @@ verify = ["verify.py"]
 source = ["https://dml.cz/dmlcz/136562"]
 statement = "Problems 1 and 2, pp. 434-435"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "50cb84b24ef9bd14cf91d78d7cc96035d7c3136b"
 
 [problems.m_bipartite_ramsey]
 title = "m-bipartite Ramsey numbers BR_m(K_{s,s}, K_{t,t})"
