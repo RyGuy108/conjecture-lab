@@ -85,14 +85,14 @@ def check(record: object) -> tuple[int, list[int]]:
     for place, value in enumerate(u):
         if value:
             continue
-        if after is not None and place - after == 2 and n >= 2**m:
-            # b_n = after, b_(n+1) = place
-            t = n - 2**m
-            need(t < 2**m, f"m = {m}: no gap of 2 before 2^{m + 1}")
-            need(least[m - first] == t, f"m = {m}: the least t is {t}")
-            m += 1
-            if m > last:
-                return first, least
+        if after is not None and place - after == 2:
+            # b_n = after, b_(n+1) = place; for small m one gap can be the first one for two values of m
+            while n >= 2**m:
+                t = n - 2**m
+                need(least[m - first] == t, f"m = {m}: the least t is {t}")
+                m += 1
+                if m > last:
+                    return first, least
         after = place
         n += 1
     raise Refused("the sequence was not computed far enough")

@@ -17,7 +17,7 @@ previous_best_source = "examples with T_n near n P^2/8 are credited to Novotny 2
 [[claim]]
 id = "lower_bound"
 kind = "nonexistence"
-statement = "there is no convex n-gon, n >= 3, with 8 n T_n < (n^2 - 1) P^2, and none with equality other than the equilateral triangle"
+statement = "there is no convex n-gon, n >= 3, with 8 n T_n < (n^2 - 1) P^2, and no strictly convex one with equality other than the equilateral triangle"
 value = ""
 method = "written-proof"
 check = "unchecked"
