@@ -1,0 +1,27 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "small_orders"
+kind = "existence"
+statement = "the line digraph of T*_n has the Hall exponents 1, 3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 9, 9, 9, 10 for n = 3, ..., 20, and for n <= 7 no strong tournament of order n has a larger one"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "bounds for all n: Brualdi and Kiernan, Theorems 4.6 and 4.7 (opened 2026-12-27)"
+
+[[claim]]
+id = "all_orders"
+kind = "nonexistence"
+statement = "there is no strong tournament T of any order n >= 3 for which the Hall exponent of LD(T) is larger than that of LD(T*_n)"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1, with verify.py for n <= 7; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked by Brualdi and Kiernan, Czechoslovak Math. J. 61 (2011) 461-481, p. 480, question 1 (opened 2026-12-27)"

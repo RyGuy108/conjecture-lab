@@ -3869,6 +3869,32 @@
   Sun's Conjecture 3.8 (differences): the primes p $\ge$ 7 without a cycle are exactly 7, 11, 13, checked for every prime up to 10000 & STATEMENT.md found no stated verification (searches of 2026-12-13) & re-checked by \texttt{verify.py} in CI on every pull request \\
   Conjecture 3.7(ii) of Sun and Hou (sums): the primes p $\ge$ 7 without a cycle are exactly 7, 11, 13, 19, checked for every prime up to 10000 & $\ge$ 544 & re-checked by \texttt{verify.py} in CI on every pull request \\
   Conjecture 3.7(ii) of Sun and Hou (differences): the primes p $\ge$ 7 without a cycle are exactly 7, 13, checked for every prime up to 10000 & $\ge$ 544 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{symmetric_hitting_times/order_24}{}{there is a connected graph with 24 vertices, the degrees 7 and 8, diameter 3 and symmetric hitting times}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{symmetric_hitting_times/order_72}{}{there is a connected graph with 72 vertices, the degrees 7 and 8, diameter 4 and symmetric hitting times}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{symmetric_hitting_times/diameter_2}{}{there is a connected graph with 112 vertices, the degrees 31 and 32, diameter 2 and symmetric hitting times}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{symmetric_hitting_times/not_walk_regular}{}{there is a regular connected graph with 20 vertices, degree 8, diameter 3 and symmetric hitting times that is not walk-regular}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and by Palacios and Markowsky, arXiv:2007.07348, p. 8 (both opened 2026-12-27)}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and by Palacios and Markowsky, arXiv:2007.07348, p. 8 (both opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{symmetric_hitting_times/any_difference}{}{there is no positive integer c for which every connected graph with symmetric hitting times and exactly two degrees has degrees that do not differ by c}%
+  {no example with two degrees was found in the sources of STATEMENT.md (2026-12-27)}%
+  {no example with two degrees was found in the sources of STATEMENT.md (2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@symmetric_hitting_times}{%
+  there is a connected graph with 24 vertices, the degrees 7 and 8, diameter 3 and symmetric hitting times & asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a connected graph with 72 vertices, the degrees 7 and 8, diameter 4 and symmetric hitting times & asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a connected graph with 112 vertices, the degrees 31 and 32, diameter 2 and symmetric hitting times & asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a regular connected graph with 20 vertices, degree 8, diameter 3 and symmetric hitting times that is not walk-regular & asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and by Palacios and Markowsky, arXiv:2007.07348, p. 8 (both opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no positive integer c for which every connected graph with symmetric hitting times and exactly two degrees has degrees that do not differ by c & no example with two degrees was found in the sources of STATEMENT.md (2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{symmetric_spherical_designs/t15}{}{there is a spherical 15-design on S\textasciicircum{}2 with 120 points}%
   {$\le$ 122}%
   {smallest size with a proof found: dmytrozahor/spherical-designs-certified, GitHub, December 2026, posted certificates, not peer reviewed and not re-run here (STATEMENT.md, recheck of 2026-12-22)}%
@@ -4205,6 +4231,17 @@
   A400025: the total-collapse primes are exactly 2, 11, 73, 1297, 6733, 7393, 658871, 1295447, checked for every prime up to 100000000 & $\ge$ 1000000 & checked outside CI, not re-run there; rests on an argument no script checks \\
   A402158: the total-collapse primes p $\le$ 100000 are 3, 7, 17, 233, 1373, 1531, 5861, 27427, 52937 and no others & $\ge$ 1000000 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   A402158: the total-collapse primes are exactly 3, 7, 17, 233, 1373, 1531, 5861, 27427, 52937, 125287, checked for every prime up to 50000000 & $\ge$ 1000000 & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{tournament_hall_exponent/small_orders}{}{the line digraph of T*\_n has the Hall exponents 1, 3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 9, 9, 9, 10 for n $=$ 3, ..., 20, and for n $\le$ 7 no strong tournament of order n has a larger one}%
+  {bounds for all n: Brualdi and Kiernan, Theorems 4.6 and 4.7 (opened 2026-12-27)}%
+  {bounds for all n: Brualdi and Kiernan, Theorems 4.6 and 4.7 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{tournament_hall_exponent/all_orders}{}{there is no strong tournament T of any order n $\ge$ 3 for which the Hall exponent of LD(T) is larger than that of LD(T*\_n)}%
+  {asked by Brualdi and Kiernan, Czechoslovak Math. J. 61 (2011) 461-481, p. 480, question 1 (opened 2026-12-27)}%
+  {asked by Brualdi and Kiernan, Czechoslovak Math. J. 61 (2011) 461-481, p. 480, question 1 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@tournament_hall_exponent}{%
+  the line digraph of T*\_n has the Hall exponents 1, 3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 9, 9, 9, 10 for n $=$ 3, ..., 20, and for n $\le$ 7 no strong tournament of order n has a larger one & bounds for all n: Brualdi and Kiernan, Theorems 4.6 and 4.7 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no strong tournament T of any order n $\ge$ 3 for which the Hall exponent of LD(T) is larger than that of LD(T*\_n) & asked by Brualdi and Kiernan, Czechoslovak Math. J. 61 (2011) 461-481, p. 480, question 1 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{tournament_singular_values/small_orders}{}{for n $=$ 3, ..., 7 exactly the copies of S\_n have the largest spectral norm among irreducible tournament matrices of order n, and exactly the copies of U\_n have the least det(yI + M M\textasciicircum{}T) for every y $>$ 0}%
   {the spectral norm and the trace norm for n $\le$ 8 by computer: Gregory and Kirkland, pp. 43 and 52 (opened 2026-12-27)}%
   {the spectral norm and the trace norm for n $\le$ 8 by computer: Gregory and Kirkland, pp. 43 and 52 (opened 2026-12-27)}%
