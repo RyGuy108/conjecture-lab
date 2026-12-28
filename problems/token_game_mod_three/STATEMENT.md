@@ -13,7 +13,24 @@ A position is a finite collection of piles of tokens; a_i is the number of piles
 
 **Target.** Is there a function f such that every position with largest pile n and a_i >= f(n) for i = 1, ..., n is a P-position exactly when 3 divides T?
 
-There is no Lean statement.
+The Lean statement is described below.
+
+## The Lean statement (added 2026-12-28)
+
+`ConjectureLab/Challenges/TokenGameModThree.lean` states the target in Lean 4 as `Claim`. It was written from the definitions of the two sources (Danai, Ellis and Thanatipanonda, p. 1; McBee, sections 1 and 2.1 and Remark 3.1, all opened and read on 2026-12-28) and frozen before any Lean proof. Mathlib v4.36.0 has multisets and no combinatorial games, so the file defines the game itself:
+
+| Lean | What it is | Why it is the statement above |
+| --- | --- | --- |
+| a position `p : Multiset ℕ` | a finite multiset of pile sizes; a 0 is an empty pile | McBee, section 1: "a position is a finite multiset of positive pile sizes"; his formal model (section 2.1) keeps "0 entries" for "empty piles (unavailable to pick)". Empty piles change neither the moves nor the number of tokens |
+| `Step p q` | `p = (s + 1) ::ₘ r` and `q = s ::ₘ r` for some s and r; or `p = (s + 1) ::ₘ (s' + 1) ::ₘ r` and `q = s ::ₘ s' ::ₘ r` | "(1) remove 1 token from one pile, or (2) choose two distinct piles and remove 1 token from each". Two different piles are two members of the multiset; they may have the same size |
+| `Lose p`, `Win p` | by mutual induction: `Win p` if some q with `Step p q` has `Lose q`; `Lose p` if every q with `Step p q` has `Win q` | the P-positions and N-positions; "The last player to move wins", so a position without a move is lost for the player to move. This is the definition in McBee's section 2.1. Every step lowers the number of tokens, so each position is of exactly one kind (proved in the proof module, not part of `Claim`) |
+| `∀ x ∈ p, x ≤ n` and `∀ i, 1 ≤ i → i ≤ n → f n ≤ p.count i` | all piles have at most n tokens, and for i = 1, ..., n there are at least f(n) piles with i tokens | "a_i >= f(n) for all 1 <= i <= n", where (a_1, ..., a_n) is "the position containing a_i piles of size i" |
+| `p.sum` | the sum of the pile sizes | T, "total token count T(a) = sum of i a_i" |
+| `Claim` | there is `f : ℕ → ℕ` with `StrictMono f` such that for all n and all p with the two hypotheses: `Lose p ↔ 3 ∣ p.sum` | the target: a threshold function exists. `StrictMono f` is the word "growing" of the remark |
+
+`Claim` is Theorem 2 of PROOF.md as the statement that a threshold function exists. It leaves out the polynomial bound f(n) = 16 n^10 + 3 and Lemma 3, and Theorem 1 as a statement of its own (the proof needs parts (i) and (ii) and proves them on the way; part (iii) is proved as "for each n there is a number above which every position with at least three odd piles follows the rule").
+
+The definitions were tested before the freeze: `lean_definitions_check.py` writes them out in Python and compares what they give with a second program that plays the game as the sources word it (the 241 positions with piles up to 4 and at most 14 tokens, each also with two empty piles added) and with facts printed in the sources: Lemma 1.1, Corollary 1.1, Lemma 3.1, Lemma 3.3 (the range of its Figure 3.1 and all positions with at most 24 tokens), Lemma 3.4, McBee's Remark 1.2, and that with threshold 2 and n = 3 the rule fails exactly at (2, 2, 3): 13 groups of comparisons, 0 failures, under 1 s. Three wrong variants (only one pile per move; two piles must differ in size; the last player to move loses) fail 11, 10 and 10 of the groups.
 
 ## Literature check
 
