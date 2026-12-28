@@ -298,7 +298,7 @@ Explicit sets with no three collinear give a(12) \>= 194 and a(13) \>= 222 (symm
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `85308d5540ba`
+- **Review:** at commit `a0751ae023b9`
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for n \>= 5 and every convex n-gon inscribed in a circle, with sides a\_i, semiperimeter s and area A, A \<= (n/(n-2))^2/(n tan(pi/n)) \* (product of (s - a\_i))^(2/n), with equality only for the regular n-gon. This is the strongest case of Question 3.5, inequality (21), of Ku, Ku and Zhang (Bull. Austral. Math. Soc. 56 (1997) 409-420), stated as a conjecture of Zhang in arXiv:math/0103210. The proof leaves six inequalities in one variable, which verify.py proves in rational arithmetic (CI). Inequality (22) of the source is not treated. No earlier proof was found in the places listed in STATEMENT.md, but two papers of X.-M. Zhang (1997, 1998) that may have one were not read, and neither were Google Scholar, MathSciNet, zbMATH and Zenodo. A lemma on the way, the right-hand part of a problem of P. Levy, is announced in earlier records of H. C. Jung.
 
@@ -343,12 +343,12 @@ Map D2(a)\_{i,j} = \|a\_{i,j} + a\_{i+1,j+1} - a\_{i+1,j} - a\_{i,j+1}\| on n1 x
 **[Which solution points of a spatial election are unique?](../problems/election_solution_points/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`, `verify_plane.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `1293cda93570`
 
-Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for questions left open by C. A. Tovey (J. Theoretical Politics 23 (2011) 135-139, author's copy p. 3) and Z. Nganmeni (thesis, Cergy-Pontoise 2016, p. 112). Voters are points of R^m, and y beats x if a winning set of voters (for majority rule: more than half) is strictly closer to y. Theorem 1: in the plane, for every proper simple game without a core point, there is exactly one finagle point, the eps\*-core is exactly one point, and neither the finagle radius nor the epsilon radius has another local minimum; for majority rule with an odd number of voters in the plane both are always one point. Theorem 4: in the plane, for every proper simple game, the points where one of these radii is at most c form a connected set without holes, or none. Theorem 2: in every dimension m \>= 2, for every proper simple game without a core point, the volume of the win set is a convex function and there is exactly one strong point; for majority rule with an odd number of voters there is always exactly one. For the plane and majority rule this was known (Owen and Shapley 1989, as quoted in the thesis). Theorem 3: for majority rule in every dimension m \>= 3 there are nine voters with whole-number coordinates for which there are at least two finagle points and at least two points in the eps\*-core. In CI, in whole numbers: the finite part of Theorem 3, that both radii of these nine voters are at least 93/20 at every point of the plane x3 = 0 and less than 93/20 at (0, 0, 4); and for the five voters that Tovey (Math. Social Sciences 60 (2010) 178-180, author's copy of 16 August 2010, section 5) prints as an example with three local minima of the epsilon radius, lower bounds that are larger than the three printed values, and that the function is not convex, as he says. The journal version of that paper was not read. No earlier answer was found in the places listed in STATEMENT.md, but the papers of Wuffle and others (1989), Owen and Shapley (1989), Owen (1990) and Nganmeni and Tovey (2023) were not read, and neither were Google Scholar, MathSciNet and zbMATH.
+Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for questions left open by C. A. Tovey (J. Theoretical Politics 23 (2011) 135-139, author's copy p. 3) and Z. Nganmeni (thesis, Cergy-Pontoise 2016, p. 112). Voters are points of R^m, and y beats x if a winning set of voters (for majority rule: more than half) is strictly closer to y. Theorem 1: in the plane, for every proper simple game without a core point, there is exactly one finagle point, the eps\*-core is exactly one point, and neither the finagle radius nor the epsilon radius has another local minimum; for majority rule with an odd number of voters in the plane both are always one point. Theorem 4: in the plane, for every proper simple game, the points where one of these radii is at most c form a connected set without holes, or none. Theorem 2: in every dimension m \>= 2, for every proper simple game without a core point, the volume of the win set is a convex function and there is exactly one strong point; for majority rule with an odd number of voters there is always exactly one. For the plane and majority rule this was known (Owen and Shapley 1989, as quoted in the thesis). Theorem 3: for majority rule in every dimension m \>= 3 there are nine voters with whole-number coordinates for which there are at least two finagle points and at least two points in the eps\*-core. In CI, in whole numbers: the finite part of Theorem 3, that both radii of these nine voters are at least 93/20 at every point of the plane x3 = 0 and less than 93/20 at (0, 0, 4); and for the five voters that Tovey (Math. Social Sciences 60 (2010) 178-180, author's copy of 16 August 2010, section 5) prints as an example with three local minima of the epsilon radius, lower bounds that are larger than the three printed values, and that the function is not convex, as he says. The journal version of that paper was not read. No earlier answer was found in the places listed in STATEMENT.md, but the papers of Wuffle and others (1989), Owen and Shapley (1989), Owen (1990) and Nganmeni and Tovey (2023) were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### ex_c6_small
 
@@ -394,7 +394,7 @@ Written proof, read once by a second agent of the same model and reviewed for co
 - **Strength:** ✅ Lean 4 proof of the frozen statement, replayed by the kernel
 - **Checks:** `verify.py`, Lean `fractional_defect_claim`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `c79e414b0b36`
+- **Review:** at commit `7a880ba7c768`
 
 D(G,2) is the least possible largest defect when each vertex splits its weight 1 between two colours. Written proof (PROOF.md), reviewed for correctness by account D on another model at commit 85308d5540ba (RESULT.md, Review): D(G,2) \< 2 for every outerplanar graph G, and D(K\_m \[\] K\_n, 2) \< (m+n)/2 - 1 for all odd m, n \>= 3 with mn \> 9. These are Conjectures 1 and 3(b) of Goddard and Xu, arXiv:1702.01442v2. Checked in CI from the definition: the first for all outerplanar graphs with at most 10 vertices, the second for all such boards up to 11 x 11, with explicit boards. Added 2026-12-28 by account D (Lean 4, kernel-checked in CI, no sorry and no axioms beyond the three standard ones): with colourings, the defect, D(G, k) as the infimum over colourings of the largest defect, and outerplanar (a numbering of the vertices round a circle with no two edges crossing) defined in the frozen challenge, both statements are the frozen statement Claim (theorem fractional\_defect\_claim), the second with the bound ceil(m/2) + ceil(n/2) - 2 of the source; the same file proves that the infimum is attained. The Lean proof of the second statement uses explicit matrices and not Lemma 5 of PROOF.md, which has no Lean proof. The Lean definitions were written by the account that wrote the Lean proof, and account A compared them with the source (RESULT.md, Review). Their Conjectures 3(a) and 4 are not treated, and Conjecture 2 was refuted by others in December 2026. No earlier proof was found in the places listed in STATEMENT.md; the page on Conjecture 1 at mathdb.com, Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
@@ -658,7 +658,7 @@ The least order is not decided. Nothing is claimed as new; the literature search
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `85308d5540ba`
+- **Review:** at commit `e13ed4aac9b6`
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: the increasing sequence of all n with u\_n = 0, where u is the inverse of the period-doubling sequence under composition of power series over the field with two elements (A317544), is not k-regular for any k \>= 2. This answers Problem 29 of N. Rampersad and M. Stipulanti (arXiv:1807.11899) with no; they prove the same for the positions of 1. In CI: for m = 3 to 22, the first index from 2^m on at which this sequence has a gap of 2, which illustrates the proof. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not read.
 
@@ -670,7 +670,7 @@ Written proof (PROOF.md), reviewed for correctness by account D on another model
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `85308d5540ba`
+- **Review:** at commit `d22638971408`
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every prime p \>= 5, Conjectures 2.15, 2.16 and 2.17 of L. Merta (DMTCS 22:1 (2020) \#15, arXiv:1810.03533) hold. Let c be the inverse, under composition of power series over the field with p elements, of the sequence of digit sums in base p. Then c\_(pm+i) = 0 for (p+1)/2 \<= i \<= p-2; the non-zero terms have density 0, no run of them is longer than (p+3)/2, and there are arbitrarily long runs of zeros; the automaton of c is reset by a word of length 2 and has the structure described in the source. The source had p = 3 and 5, and p = 2 from Gawron and Ulas. For p = 5 and p = 11 the proof uses explicit words that verify.py applies in CI. Also in CI: the automata for p = 3, 5 and 7, with 28, 2236 and 571306 states. No earlier proof was found in the places listed in STATEMENT.md, but two MathDB pages on Conjectures 2.15 and 2.16 were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
@@ -746,6 +746,18 @@ Written proofs (PROOF.md), reviewed for correctness by account D on another mode
 
 BR\_9(K\_{2,2}, K\_{5,5}) = 25 and BR\_7(K\_{3,3}, K\_{4,4}) = 74: no earlier source found (searches of 2026-12-22 in RESULT.md). BR\_m(K\_{2,2}, K\_{5,5}) = 21 for m = 10, 20 for m = 11 and 12, 17 for m = 13..16 (2026-12-24, reviewed for correctness by account D on another model on 2026-12-25; m = 16 follows from published Zarankiewicz tables; for m = 10..15 no earlier source found, but several could not be read): explicit colourings of K\_{10,20}, K\_{12,19}, K\_{16,16}, and CaDiCaL refutations of K\_{10,21}, K\_{11,20}, K\_{13,17} with LRAT proofs (verify\_row55.py rebuilds the CNFs). BR\_6(K\_{3,3}, K\_{4,4}) = 86 (elementary: the counting bound). BR\_8(K\_{3,3}, K\_{4,4}) = 52 (2026-12-24, reviewed for correctness by account D on another model on 2026-12-25; no earlier source found, but several sources could not be read, among them H.-M. Nitzschke's 1984 Braunschweig dissertation on bipartite Ramsey numbers): an explicit K\_{8,51} colouring, and an exhaustive search in plain Python without a SAT solver that finds no good colouring of K\_{8,52} (verify\_k8\_exact.py, run in CI; written proof in its docstring; two separately written searches agree, second\_search/). The weaker 52..57 of 2026-12-23 stays recorded in bounds.json (verify\_bounds.py). Not new, per that review: BR\_m(K\_{3,3}, K\_{3,3}) = 23 for m = 9..12 and 17 for m = 13..16 are in Harary-Harborth-Mengersen, Glasgow Math. J. 22 (1981), Theorem 6 (from Irving 1978 and Harborth-Nitzschke 1980; m \<= 10 also in Yang-Wu-Deng 2020). Other reproductions: K\_{3,3} vs K\_{3,3} (m = 5..8), K\_{2,2} vs K\_{3,3} (m = 4..8), K\_{2,2} vs K\_{4,4} (m = 5..13), K\_{2,2} vs K\_{5,5} (m = 6..8), K\_{2,2} vs K\_{6,6} (m = 7, 8). Lower bounds: explicit colourings checked exhaustively by verify.py. SAT upper bounds use double-lex symmetry-broken CNFs. Checked in CI: verify\_unsat.py rebuilds each refuted CNF and matches its hash, and cake\_lpr checks the 23 stored CNF and LRAT pairs (proofs/manifest.json; the 16 small ones on each pull request, the 7 large ones only when a pull request adds or changes a proof and in the weekly job). The original LRAT proofs (accepted by drat-trim's lrat-check on 2026-12-21, drat\_trim\_lrat\_check.log) are lost; the stored ones were regenerated. Re-checked off-CI on 2026-12-22 by account D: all 20 refutations regenerated (CaDiCaL 3.1.1) and accepted by the review's own LRAT checker (docs/review-d). Everything but the results dated 2026-12-24 reviewed on 2026-12-22 by account D (RESULT.md).
 
+### m_matrix_product_minors
+
+**[Positive principal minors of order 2 in a product of two M-matrices](../problems/m_matrix_product_minors/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+In CI: for n = 4 to 12 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive. Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that fewer than n is impossible for n \>= 3 and that n occurs for all n \>= 4. Theorem 3.5 of Grundy, Johnson, Olesky and van den Driessche (Electron. J. Linear Algebra 16 (2007) 380-388) has at least n/2. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+
 ### magnetic_vortex_degeneracy
 
 **[Magnetic n-vortices of degree n \>= 3 become degenerate at some coupling](../problems/magnetic_vortex_degeneracy/)**
@@ -790,7 +802,7 @@ Explicit strength-3 mixed OAs, all checked by exact triple counting in verify.py
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `eda3cb0d33a6`
+- **Review:** at commit `56af54f0d0ce`
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of Conjectures 1 and 2 of T. Nakamigawa and M. Watanabe (Australas. J. Combin. 30 (2004) 223-227, p. 224): every set of n points in the plane has at least t(n, k) pairs that are the ends of a monotone sequence of k + 1 of the points, and if n = mk + 1 with m \>= k \>= 1, some point is in at least m - k + 1 such pairs. The source proves this for k = 3 and for m \>= (k - 1)^2, and quotes k = 2 from Alon, Füredi and Katchalski (1985). The proof shows more: at most k points are enough so that every right end of such a pair is paired with one of them. In CI: the least numbers for up to 7 points and k \<= 3, by going through all permutations. No earlier proof was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
 
@@ -1006,7 +1018,7 @@ Not a record: nothing below 63 found; 27 \<= N \<= 63 stands (AAAI 2026 SAT sear
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `85308d5540ba`
+- **Review:** at commit `953d103cd9b6`
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for n \>= 3 the sum T\_n of the squared distances of all pairs of vertices of a convex n-gon with perimeter P satisfies T\_n \>= (n^2 - 1)/(8n) P^2, and the constant is best possible for every n. Among strictly convex polygons only the equilateral triangle has equality; for n \>= 4 the polygons that come close are near an isosceles triangle with base (n-1)P/(2n) and the other n - 3 vertices at the midpoint of the base. This answers remaining open problem 1 of Larcher and Pillichshammer (Amer. Math. Monthly 115 (2008), p. 354). Also proved there: the best constants for closed polygons that need not be convex, which sharpen Theorems 1 and 3 of arXiv:0912.3929. In CI: for n = 3 to 24, a strictly convex polygon with integer corners within the factor 1 + 10^-7 of the bound. Earlier bounds were 2n/(3 pi^2) P^2 and smaller. No earlier proof was found in the places listed in STATEMENT.md, but a paper of J. Januszewski (Geombinatorics XXI(3), 2012) whose title is close to the extremal example was not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
@@ -1066,7 +1078,7 @@ Reproduction, not new: W(x^2 + jx; 4) = 82, 81, 75, 89, 73, 53 for j = 2, 3, 4, 
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `6a91d951407c`
+- **Review:** at commit `a034afda02ed`
 
 Let r \>= 1, n \>= 2r + 1, and let P be the r-stable second hypersimplex, the convex hull of the e\_i + e\_j with i, j at circular distance at least r mod n. By a written proof (PROOF.md, reviewed for correctness by account D on another model (RESULT.md, Review)): h\*\_i(P) is the number of sets of 2i elements of Z\_n with at most i elements in each window of r + 1 consecutive elements; the h\*-polynomial of P is log-concave without internal zeros, hence unimodal, for all n and r (Conjecture 4.16 of Braun and Solus, arXiv:1408.4713); and so are the independence polynomials I(G\_{n,r,l}; x) of their Conjecture 4.17, for all n, r, l. Not new: the formula and the log-concavity of h\*, and with them Conjecture 4.16, were proved first in github.com/octopus-sios/math-killer (28 November 2026), with another proof of the formula and the same step from it to log-concavity (found only after this folder was written). The inequality behind the log-concavity is a known theorem (Klartag-Lehec; Gozlan-Roberto-Samson-Tetali), proved again in PROOF.md. verify.py (CI) confirms the formula and the log-concavity of h\* for all 2r + 1 \<= n \<= 13 from the numbers of lattice points in the dilates of P. For Conjecture 4.17 no earlier proof was found in the places listed in STATEMENT.md; Zenodo was not searched, a related preprint there (Schubr, November 2026) was read only as an abstract, and no priority is claimed.
 
@@ -1162,7 +1174,7 @@ Reproduction, not new: beta (C\_95) \>= 9/8 from Maks23's published m = 14 certi
 - **Strength:** ✅ Lean 4 proof of the frozen statement, replayed by the kernel
 - **Checks:** `verify.py`, Lean `rook_domination_claim`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `c79e414b0b36`
+- **Review:** at commit `366a38f7f3b2`
 
 gamma\_kt(K\_n \[\] K\_m) is the least number of cells of an n x m board such that every cell has at least k of them in its row and column, itself not counted. f(n,m,k) is the minimum over a + b = k of the least integer T with T \>= an, T \>= bm and T + a floor((T-an)/2) + b floor((T-bm)/2) \>= an + bm. Written proof (PROOF.md), reviewed for correctness by account D on another model at commit 85308d5540ba (RESULT.md, Review): gamma\_kt \>= f for all n, m, k; gamma\_kt = f for all k \>= 2 and m \>= n \>= 6k+12; gamma\_kt = kn if n \>= 2, m \>= k and m \>= (2k+1)n/3; so gamma\_kt(K\_n \[\] K\_n)/n tends to (k^2+4k+1)/(2(k+2)) for odd k. This concerns Open Problems 1 and 2 of Carballosa and Wisby, arXiv:2001.07850v4. Checked in CI: with the theorems, gamma\_kt = f for all m \>= n \>= 2k+2 and 2 \<= k \<= 20, and explicit sets, for k = 3 of 20 cells on 9 x 9 and 27 on 12 x 12 (the source has 21 and 28). For n \< 2k+2 the formula is only a lower bound. Added 2026-12-28 by account D (Lean 4, kernel-checked in CI, no sorry and no axioms beyond the three standard ones): with total k-dominating sets, gamma\_kt as the least size of one, the rook's graph and f defined in the frozen challenge, the first and the third of these statements are the frozen statement Claim (theorem rook\_domination\_claim): gamma\_kt \>= f on every board that has a total k-dominating set, and for n \>= 2, m \>= k and 3m \>= (2k+1)n a set of kn cells exists and gamma\_kt = f = kn. The second statement (m \>= n \>= 6k+12), the limit and Lemma 1 have no Lean proof: Lemma 1 uses an integral flow, which Mathlib does not have. The Lean definitions were written by the account that wrote the Lean proof, and account A compared them with the source (RESULT.md, Review). The values for k = 2 (arXiv:1509.08208) and k = 3 (arXiv:1807.08104) and the limit for even k (the source) were known. No earlier general formula was found in the places listed in STATEMENT.md; two papers of Burchett and others (2009, 2011), Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
@@ -1214,9 +1226,9 @@ S\_F = smallest set containing 0 closed under the maps of F, in binary, in radix
 
 S(n,m) = Stirling numbers of the second kind. Written proof (PROOF.md), read by one other agent of the same model and reviewed for correctness by account D on another model on 2026-12-26 with no error found (RESULT.md, Review), not formalised: for every n \>= 3 the sequence (m-1)^2/(n-m+1) \* S(n,m)/S(n,m-1), m = 2..n, is strictly decreasing, that is (m-1)^2 (n-m) S(n,m)^2 \> m^2 (n-m+1) S(n,m-1) S(n,m+1) for 2 \<= m \<= n-1, which Sibuya suggested on numerical evidence (Ann. Inst. Statist. Math. 40 (1988), p. 699, (3.5)). It rests on a case of Gy's inequality for products of three Stirling numbers (Integers 26 (2026) A108; proved in doi:10.5281/zenodo.22960306), for which PROOF.md has a short proof taken from a public repository, and sharpens Sibuya's own (3.2) by the factor m^2/(m^2-1) only. Checked in CI: n \<= 300 and the twelve finite cases the proof leaves over. No earlier proof was found in the places listed in STATEMENT.md; MathSciNet, Google Scholar and the trackers of machine-found results were not read.
 
-### simplex_edge_lengthening
+### sign_symmetric_spectra
 
-**[Lengthening all edges of a simplex: the sharp volume bound in every dimension](../problems/simplex_edge_lengthening/)**
+**[Eigenvalues of sign symmetric P-matrices and Q-matrices](../problems/sign_symmetric_spectra/)**
 
 - **Status:** partial
 - **Strength:** 🟡 Written proof, waiting for a review of its current text
@@ -1224,7 +1236,19 @@ S(n,m) = Stirling numbers of the second kind. Written proof (PROOF.md), read by 
 - **Novelty:** nothing new claimed
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
-X is a nondegenerate simplex with edges d\_ij, n its dimension, t \> 0. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised. In Euclidean space, for every n \>= 2: the simplex with edges d\_ij + t exists and its volume is at least (1 + t/(mean edge))^n times that of X, with equality only for the regular simplex. For n = 3 this is Theorem 1.1 of R. E. Schwartz (arXiv:1407.4104), proved there by computer; for other n the source has existence and growth of the volume without the factor, and it wishes for a conceptual proof. In hyperbolic space of any dimension the longer simplex exists and has a larger volume, which answers a wish on p. 6 there. On a sphere it can fail to exist; a condition under which it exists is given, and nothing is shown about its volume. In CI, with integers: the Euclidean bound for 64290 simplices with small integer edges, n = 2 to 5. No earlier proof was found in the places listed in STATEMENT.md, but several papers on inequalities for simplices could not be read there, Leng 1997 (Geom. Dedicata 68) first of all, so nothing is called new.
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the eigenvalues other than 0 of sign symmetric P-matrices of order 3, and of sign symmetric Q-matrices, are exactly the complex numbers with an argument below pi/6, and that the bound (5.4) of D. Hershkowitz and N. Keller (Electron. J. Linear Algebra 13 (2005) 90-110) is never attained. It also shows that for order 4 and more every argument below phi = 0.18013955... pi occurs, where tan^2 phi is the positive root of 529 t^3 - 22 t^2 - 50 t - 11. In CI: three sign symmetric P-matrices of order 4 with an eigenvalue of argument above pi/6. Problem 5.3 stays open for order 4 and more. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+
+### simplex_edge_lengthening
+
+**[Lengthening all edges of a simplex: the sharp volume bound in every dimension](../problems/simplex_edge_lengthening/)**
+
+- **Status:** partial
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** at commit `b30f3bcb1365`
+
+X is a nondegenerate simplex with edges d\_ij, n its dimension, t \> 0. Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised. In Euclidean space, for every n \>= 2: the simplex with edges d\_ij + t exists and its volume is at least (1 + t/(mean edge))^n times that of X, with equality only for the regular simplex. For n = 3 this is Theorem 1.1 of R. E. Schwartz (arXiv:1407.4104), proved there by computer; for other n the source has existence and growth of the volume without the factor, and it wishes for a conceptual proof. In hyperbolic space of any dimension the longer simplex exists and has a larger volume, which answers a wish on p. 6 there. On a sphere it can fail to exist; a condition under which it exists is given, and nothing is shown about its volume. In CI, with integers: the Euclidean bound for 64290 simplices with small integer edges, n = 2 to 5. No earlier proof was found in the places listed in STATEMENT.md, but several papers on inequalities for simplices could not be read there, Leng 1997 (Geom. Dedicata 68) first of all, so nothing is called new.
 
 ### small_arithmetic_circuits
 
@@ -1279,12 +1303,12 @@ Reproduction, not new: C\_10c \>= 5/sqrt(8) from the 8 x 8 Hamming-code matrix o
 **[Stratified against simple random sampling in the stochastic precedence order](../problems/stratified_sampling_precedence/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `1293cda93570`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised, for a conjecture of P. J. Boland, H. Singh and B. Cukic (J. Appl. Prob. 41 (2004) 73-82, Remark 3, p. 80). Let X be the number of successes in n independent trials with rates t\_1, ..., t\_n and let Y be binomial with n trials and the mean rate m, independent of X. If max t\_i + 2m \<= 3/2, then P(X \> Y) \>= P(X \< Y), with equality only if all rates are equal; if min t\_i + 2m \>= 3/2, the reverse holds. So the arithmetic mean is at most theta\_sp of the source whenever m \<= 1/4, and whenever all rates are at most 1/2; the source conjectures it for small rates and settles two single trials. The constants 3/2, 1/4 and 1/2 can't be raised (also proved there). For small rates (max t\_i + m \<= 1/2) the statement also follows from Darroch's theorem of 1964 with an identity in I. Kleiner, arXiv:2610.10664, and from Kleiner's Theorem 1.1; this is credited in PROOF.md. In CI the statement is checked with integers for all rates on seven grids with 2 to 8 rates. No earlier proof was found in the places listed in STATEMENT.md, but a chapter of 2006 by Boland and Singh was not read, and neither were Google Scholar, MathSciNet and zbMATH.
+Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for a conjecture of P. J. Boland, H. Singh and B. Cukic (J. Appl. Prob. 41 (2004) 73-82, Remark 3, p. 80). Let X be the number of successes in n independent trials with rates t\_1, ..., t\_n and let Y be binomial with n trials and the mean rate m, independent of X. If max t\_i + 2m \<= 3/2, then P(X \> Y) \>= P(X \< Y), with equality only if all rates are equal; if min t\_i + 2m \>= 3/2, the reverse holds. So the arithmetic mean is at most theta\_sp of the source whenever m \<= 1/4, and whenever all rates are at most 1/2; the source conjectures it for small rates and settles two single trials. The constants 3/2, 1/4 and 1/2 can't be raised (also proved there). For small rates (max t\_i + m \<= 1/2) the statement also follows from Darroch's theorem of 1964 with an identity in I. Kleiner, arXiv:2610.10664, and from Kleiner's Theorem 1.1; this is credited in PROOF.md. In CI the statement is checked with integers for all rates on seven grids with 2 to 8 rates. No earlier proof was found in the places listed in STATEMENT.md, but a chapter of 2006 by Boland and Singh was not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### sumfree_partition_cyclic
 
@@ -1330,7 +1354,7 @@ Sun's Conj 3.10 (arXiv:1309.1679), by a written proof (PROOF.md) that account D 
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `c7e24db17121`
+- **Review:** at commit `4cbe89483fa5`
 
 Answers with no the question of A. Georgakopoulos (arXiv:1211.5689, Problem 2.1) whether every finite connected graph with H(x,y) = H(y,x) for all vertices x, y is regular, and whether it is walk-regular; H is the expected hitting time of the simple random walk. In CI, with whole numbers and from the definition of the hitting times: graphs with 24, 72 and 112 vertices that are not regular (the last has diameter 2), and a regular graph with 20 vertices that is not walk-regular. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: an infinite family of such graphs with two degrees whose difference can be any positive integer. S. Tamura (Math. Moravica 30(2) (2026) 69-81) calls the question open. No earlier answer was found in the places listed in STATEMENT.md, but X. Sun's thesis (Pittsburgh 2020) and a paper of Chang and Xu (2017) on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched.
 
@@ -1474,7 +1498,7 @@ Complete lists of Igor Zhuk's total-collapse primes, whose OEIS entries say comp
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `c7e24db17121`
+- **Review:** at commit `3991cd491753`
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that the answer to question 1 on p. 480 of R. A. Brualdi and K. P. Kiernan (Czechoslovak Math. J. 61 (2011) 461-481) is yes: for every n \>= 3 the line digraph of the tournament T\*\_n (v\_i -\> v\_(i+1), and v\_b -\> v\_a for b \>= a + 2) has the largest Hall exponent among the line digraphs of all strongly connected tournaments of order n. For n \>= 13 this exponent is 1 plus the least j with floor((n-j)^2/4) \<= j(j-1)/2 + 2. In CI, from the definition: the statement for all tournaments with 3 to 7 vertices, and the exponents of T\*\_n for n up to 20. No earlier answer was found in the places listed in STATEMENT.md, but Kiernan's thesis was not read, and Google Scholar, MathSciNet and zbMATH were not searched.
 
@@ -1486,7 +1510,7 @@ Written proof (PROOF.md), reviewed for correctness by account D on another model
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `c60526313e60`
+- **Review:** at commit `ee05374cb88a`
 
 Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for two questions of D. A. Gregory and S. J. Kirkland (Electron. J. Linear Algebra 5 (1999) 39-52). First, their conjecture on pp. 51-52: for n \>= 3 an irreducible tournament matrix of order n with the largest spectral norm is permutation similar to S\_n, the matrix of the transitive tournament with the arc 1 -\> n turned; the norm is given by an explicit equation. Second, Remark 2.3(4), p. 43: the transitive tournament has the least trace norm among all tournament matrices of order n, and only its copies have it; the same holds for det(yI + M M^T) for every y \> 0. In CI: both statements for all tournaments with 3 to 7 vertices, with whole numbers. No earlier answer was found in the places listed in STATEMENT.md. Two papers on the skew energy of tournaments (Ito 2017, Guo and Wang 2017) were not read, and Google Scholar, MathSciNet and zbMATH were not searched.
 
@@ -1558,7 +1582,7 @@ Computer-assisted existence proofs, not record point counts: for every t from 10
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `eda3cb0d33a6`
+- **Review:** at commit `9369a3ed3946`
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that answers Problem 2.5 of S. Akbari, A. H. Ghodrati and M. A. Hosseinzadeh (Australas. J. Combin. 69 (2017) 63-73, p. 66): a graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k \>= 3. Apart from k = 1, 2, 3 and 5, a graph that is not k-regular and has exactly one k-factor has at least k - floor(log2 k) vertices of degree k, and for every k \>= 4 this number is reached. The proof uses a theorem of Jackson and Whitty (1989) as quoted in the source. In CI: the graphs for k = 3 (72 vertices) and k = 5 (4,668 vertices) and those that reach the number for k = 4, 6, 7 and 8. No earlier answer was found in the places listed in STATEMENT.md, but four papers on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched.
 

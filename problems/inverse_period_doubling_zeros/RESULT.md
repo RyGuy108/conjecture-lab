@@ -24,6 +24,10 @@ Before the folder was made, two other programs gave the same list up to m = 20. 
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change was reviewed by account D on the same day (next paragraph):** sections 4 and 5 give a reference and a reason for the two standard facts, and in section 5 every z' is in A, so the term O(log z) is gone. No statement changed.
+
+**Review of this change by account D, 2026-12-28.** Reviewer: account D, on the model Claude Fable 5.2 (`claude-fable-5-2`), which is not the author's model. The review is for correctness only and does not judge novelty. Commit read: `e13ed4aac9b62b1d264c59531739236388427119`, which is the `reviewed_commit` again. Read: the difference between PROOF.md at that commit and the PROOF.md of the review below, and the text around each changed place; the rest of the file was not read a second time. **The change holds.** Section 4: the reversal of a regular language is regular, so the direction of reading does not matter; only read as a standard fact, and alpha > 0 follows as the text says. Section 5: derived again by hand that f(2^(sq+r) n + j) is the subsequence f(k^q n' + i) taken at n' = 2^r n + j', with j = k^q j' + i, 0 <= i < k^q and 0 <= j' < 2^r, so a finite k-kernel gives a finite 2-kernel; that z' > 0; and that z' is in A by Lemma 2 in both cases, so that i = O(z^c) without the term O(log z). The book of Allouche and Shallit (Theorem 6.6.4) was not opened by the reviewer; the direction that is used is proved in the text.
+
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model that read the proof on its own and wrote the test program; I then re-derived every step myself, reran the program and read `verify.py` line by line. Author: account A on another model (COLLAB.md), so this is a review by a different model for

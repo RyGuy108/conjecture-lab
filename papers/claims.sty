@@ -2361,6 +2361,22 @@
   BR\_16(K\_\{2,2\},K\_\{5,5\}) $\ge$ 17 & $\ge$ 17 & re-checked by \texttt{verify.py} in CI on every pull request \\
   BR\_8(K\_\{3,3\},K\_\{4,4\}) $\ge$ 52 & STATEMENT.md gives no published value or bound for this case & re-checked by \texttt{verify\_bounds.py} in CI on every pull request \\
   BR\_8(K\_\{3,3\},K\_\{4,4\}) $=$ 52 & no published value or bound found (STATEMENT.md, searches of 2026-12-21 and 2026-12-24; unread sources listed there) & re-checked by \texttt{verify\_k8\_exact.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{m_matrix_product_minors/examples}{}{for every n from 4 to 12 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive and the other n(n-3)/2 are negative}%
+  {Grundy, Johnson, Olesky and van den Driessche, Electron. J. Linear Algebra 16 (2007), Theorem 3.5, p. 383 (opened 2026-12-27)}%
+  {Grundy, Johnson, Olesky and van den Driessche, Electron. J. Linear Algebra 16 (2007), Theorem 3.5, p. 383 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{m_matrix_product_minors/least_number}{}{for n $\ge$ 3 there are no nonsingular M-matrices A and B of order n for which fewer than n principal minors of order 2 of AB are positive}%
+  {Grundy, Johnson, Olesky and van den Driessche, Electron. J. Linear Algebra 16 (2007), Theorem 3.5, p. 383 (opened 2026-12-27)}%
+  {Grundy, Johnson, Olesky and van den Driessche, Electron. J. Linear Algebra 16 (2007), Theorem 3.5, p. 383 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{m_matrix_product_minors/all_orders}{}{for every n $\ge$ 4 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive}%
+  {Grundy, Johnson, Olesky and van den Driessche, Electron. J. Linear Algebra 16 (2007), Theorem 3.5, p. 383 (opened 2026-12-27)}%
+  {Grundy, Johnson, Olesky and van den Driessche, Electron. J. Linear Algebra 16 (2007), Theorem 3.5, p. 383 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@m_matrix_product_minors}{%
+  for every n from 4 to 12 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive and the other n(n-3)/2 are negative & Grundy, Johnson, Olesky and van den Driessche, Electron. J. Linear Algebra 16 (2007), Theorem 3.5, p. 383 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for n $\ge$ 3 there are no nonsingular M-matrices A and B of order n for which fewer than n principal minors of order 2 of AB are positive & Grundy, Johnson, Olesky and van den Driessche, Electron. J. Linear Algebra 16 (2007), Theorem 3.5, p. 383 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  for every n $\ge$ 4 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive & Grundy, Johnson, Olesky and van den Driessche, Electron. J. Linear Algebra 16 (2007), Theorem 3.5, p. 383 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{magnetic_vortex_degeneracy/barrier}{}{for P(s) $=$ (34600 - 2450 s + 80 s\textasciicircum{}2 - s\textasciicircum{}3)/1000000: P $>$ 0 on [0, 30], 30\textasciicircum{}3 P(30)\textasciicircum{}2 $\ge$ 1, and 4 s P'' + 16 P' + (11/10) P - s\textasciicircum{}3 P\textasciicircum{}3 $<$ 0 on [0, 30]}%
   {no earlier value to compare; part of the proof of the claims below (Lemma 9 of PROOF.md)}%
   {no earlier value to compare; part of the proof of the claims below (Lemma 9 of PROOF.md)}%
@@ -3760,6 +3776,37 @@
 \@namedef{claim@rows@sibuya_stirling_second_kind}{%
   (m-1)\textasciicircum{}2/(n-m+1) * S(n,m)/S(n,m-1) is strictly decreasing in m, 2 $\le$ m $\le$ n, for every n from 3 to 300 & numerical evidence without a range: Sibuya, Ann. Inst. Statist. Math. 40 (1988), p. 699 (opened 2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request \\
   there are no integers 2 $\le$ m $\le$ n-1 with (m-1)\textasciicircum{}2 (n-m) S(n,m)\textasciicircum{}2 $\le$ m\textasciicircum{}2 (n-m+1) S(n,m-1) S(n,m+1); so (3.5) of Sibuya (1988) holds for every n & suggested without proof: Sibuya, Ann. Inst. Statist. Math. 40 (1988), p. 699 (opened 2026-12-26); stated as open by A. Pluzhnik, andreiplk.github.io/works/sibuya (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{sign_symmetric_spectra/order_four}{}{[[7, 0, -7, 0], [-6, 10, 0, 7], [0, -10, 9, 0], [-6, 0, 9, 8]] is a sign symmetric P-matrix with an eigenvalue L for which Im L $>$ 121/200 Re L $>$ 0, so \textbar{}arg L\textbar{} $>$ pi/6}%
+  {Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)}%
+  {Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{sign_symmetric_spectra/order_four_best}{}{[[8, 0, -10, 0], [-8, 12, 0, 10], [0, -14, 12, 0], [-7, 0, 9, 9]] is a sign symmetric P-matrix with an eigenvalue L for which Im L $>$ 63/100 Re L $>$ 0, so \textbar{}arg L\textbar{} $>$ pi/6}%
+  {Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)}%
+  {Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{sign_symmetric_spectra/order_four_family}{}{[[2000, 0, -2000, 0], [-2495, 2500, 0, 1996], [0, -2500, 2500, 0], [-2495, 0, 2500, 2000]] is a sign symmetric P-matrix with an eigenvalue L for which Im L $>$ 127/200 Re L $>$ 0, so \textbar{}arg L\textbar{} $>$ pi/6}%
+  {Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)}%
+  {Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{sign_symmetric_spectra/order_four_region}{}{for n $\ge$ 4 every complex number L other than 0 with \textbar{}arg L\textbar{} $<$ phi is an eigenvalue of a sign symmetric P-matrix of order n, where 0 $<$ phi $<$ pi/2 and tan\textasciicircum{}2 phi is the positive root of 529 t\textasciicircum{}3 - 22 t\textasciicircum{}2 - 50 t - 11, so phi is about 0.18014 pi}%
+  {Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)}%
+  {Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{sign_symmetric_spectra/order_three}{}{a complex number L other than 0 is an eigenvalue of a sign symmetric P-matrix of order 3 if and only if \textbar{}arg L\textbar{} $<$ pi/6, and the same is true of sign symmetric Q-matrices}%
+  {Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)}%
+  {Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{sign_symmetric_spectra/strict}{}{for n $\ge$ 2 no sign symmetric P-matrix of order n has an eigenvalue L with \textbar{}arg L\textbar{} $=$ (n-1) pi/(2n) or larger}%
+  {Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)}%
+  {Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@sign_symmetric_spectra}{%
+  [[7, 0, -7, 0], [-6, 10, 0, 7], [0, -10, 9, 0], [-6, 0, 9, 8]] is a sign symmetric P-matrix with an eigenvalue L for which Im L $>$ 121/200 Re L $>$ 0, so \textbar{}arg L\textbar{} $>$ pi/6 & Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  [[8, 0, -10, 0], [-8, 12, 0, 10], [0, -14, 12, 0], [-7, 0, 9, 9]] is a sign symmetric P-matrix with an eigenvalue L for which Im L $>$ 63/100 Re L $>$ 0, so \textbar{}arg L\textbar{} $>$ pi/6 & Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  [[2000, 0, -2000, 0], [-2495, 2500, 0, 1996], [0, -2500, 2500, 0], [-2495, 0, 2500, 2000]] is a sign symmetric P-matrix with an eigenvalue L for which Im L $>$ 127/200 Re L $>$ 0, so \textbar{}arg L\textbar{} $>$ pi/6 & Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for n $\ge$ 4 every complex number L other than 0 with \textbar{}arg L\textbar{} $<$ phi is an eigenvalue of a sign symmetric P-matrix of order n, where 0 $<$ phi $<$ pi/2 and tan\textasciicircum{}2 phi is the positive root of 529 t\textasciicircum{}3 - 22 t\textasciicircum{}2 - 50 t - 11, so phi is about 0.18014 pi & Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  a complex number L other than 0 is an eigenvalue of a sign symmetric P-matrix of order 3 if and only if \textbar{}arg L\textbar{} $<$ pi/6, and the same is true of sign symmetric Q-matrices & Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  for n $\ge$ 2 no sign symmetric P-matrix of order n has an eigenvalue L with \textbar{}arg L\textbar{} $=$ (n-1) pi/(2n) or larger & Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{simplex_edge_lengthening/small_integer_edges}{}{the volume bound of Theorem 2 holds for every simplex with integer edges in these ranges: n $=$ 2, edges up to 40, t $=$ 1; n $=$ 3, edges up to 7, t $=$ 1; n $=$ 3, edges up to 7, t $=$ 5; n $=$ 4, edges up to 3, t $=$ 1; n $=$ 5, edges up to 2, t $=$ 1}%
   {n $=$ 3, all real edges, by computer: R. E. Schwartz, arXiv:1407.4104v5, Theorem 1.1 (read 2026-12-27)}%
   {n $=$ 3, all real edges, by computer: R. E. Schwartz, arXiv:1407.4104v5, Theorem 1.1 (read 2026-12-27)}%
