@@ -8,7 +8,8 @@ The record has one polygon with integer corners for each n = 3, 4, ..., N. With 
 perimeter, this script checks with integers:
   1. the polygon is strictly convex, with its corners in counterclockwise order;
   2. 8 n T < (1 + 10^-e) (n^2 - 1) P^2, where P is replaced by a lower bound from integer square roots;
-  3. 8 n T >= (n^2 - 1) P^2, with an upper bound for P: the theorem of PROOF.md on this example.
+  3. 8 n T >= (n^2 - 1) P^2, the theorem of PROOF.md on this example, with the same lower bound for P: a polygon is refused only if it
+     contradicts the theorem for certain, and not if it is too close to the equality case to tell.
 So the constant (n^2 - 1)/(8n) cannot be improved by more than the factor 1 + 10^-e. That it is a lower bound for all convex polygons is
 the written proof. Nothing is imported from this folder.
 """
@@ -74,10 +75,10 @@ def check(record: object) -> tuple[int, int]:
         need(strictly_convex(corners), f"n = {n}: not strictly convex, or not in counterclockwise order")
         total = sum(squared(corners[i], corners[j]) for j in range(n) for i in range(j))
         roots = [isqrt(squared(corners[i], corners[(i + 1) % n]) * FINER**2) for i in range(n)]
-        below, above = sum(roots), sum(roots) + n
+        below = sum(roots)
         scaled = 8 * n * total * FINER**2
         need(scaled * 10**exponent < (10**exponent + 1) * (n * n - 1) * below**2, f"n = {n}: T is not that close to the bound")
-        need(scaled >= (n * n - 1) * above**2, f"n = {n}: contradicts PROOF.md, Theorem 1")
+        need(scaled >= (n * n - 1) * below**2, f"n = {n}: contradicts PROOF.md, Theorem 1")
     return len(polygons) + 2, exponent
 
 

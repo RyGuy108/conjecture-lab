@@ -48,7 +48,7 @@ statement = "there are no odd m, n >= 3 with mn > 9 and D(K_m [] K_n, 2) >= (m+n
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, section 2, by hand from one explicit 3 x 5 board, which verify.py checks; reviewed for correctness by account D on another model (RESULT.md, Review); for the Lean proof see the claim both_theorems_lean"
+rests_on = "PROOF.md, section 2, by hand from one explicit 3 x 5 board; verify.py checks that its defects are below 3, and check_lemmas.py that the largest is 206/69 and that it has (b) and (c); reviewed for correctness by account D on another model (RESULT.md, Review); for the Lean proof see the claim both_theorems_lean"
 novelty = "none"
 previous_best = ""
 previous_best_source = "stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 3(b), p. 16 (opened 2026-12-26)"
