@@ -7,6 +7,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 - **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md, Theorem A): the orientation distance graph of the path with 2k vertices has chromatic number 1 for k = 1, 3 for k = 2 and 4 for every k >= 3. So the conjecture of the source, that it is always 3 for even n (printed "odd", see STATEMENT.md), is false, first for the path with 6 vertices.
 - **Same standing** (Theorem B): if some orientation of a graph G is isomorphic to no other one, then the whole graph D_o(G) is bipartite. This proves the claim of Chartrand, Erwin, Raines and Zhang whose proof the source calls incomplete.
 - **By program, in CI:** the chromatic numbers for 2, 4, ..., 14 vertices, from the definition.
+- **Lean 4, kernel-checked in CI (added 2026-12-28 by account D, section "Lean proof" below):** Theorem A for k >= 3 and Theorem B, as the frozen statement `Claim`. The cases k = 1 and k = 2 of Theorem A and the "more general form" after Theorem B have no Lean proof.
 
 Every claim is at novelty level `none`: a thesis that cites the source was not read (STATEMENT.md).
 
@@ -20,8 +21,36 @@ Python 3.13 on a cloud machine, 2026-12-27.
 | The steps of the proof for 4, 6 and 8 vertices; Theorem B on the 26 connected graphs with 2 to 5 vertices and at most 7 edges | `uv run python problems/orientation_distance_paths/check_lemmas.py` | 1 s |
 | Four wrong variants, all noticed | `... check_lemmas.py --self-test` | 1 s |
 | Controls: 3 good, 18 bad | `uv run conjecture-lab check` | |
+| The definitions of the Lean challenge against numbers printed in the source: 33 comparisons | `uv run python problems/orientation_distance_paths/lean_definitions_check.py` | 1 s |
+| Lean: `orientation_distance_claim : Claim` (2026-12-28, Lean 4.36.0, Mathlib v4.36.0) | `lake build ConjectureLab.Problems.OrientationDistancePaths` | about 15 s after Mathlib |
+| Lean: no `sorry`, no `native_decide`, standard axioms only, kernel replay | `uv run conjecture-lab audit-lean`, `uv run conjecture-lab audit-controls`, `make check` | |
 
 Before the folder was made, a SAT solver gave the same chromatic numbers for the paths with 2 to 12 vertices, and Theorem B was tested on 133 connected graphs. The proof was written by account A and read twice line by line on the same model.
+
+## Lean proof of Theorem A for k >= 3 and of Theorem B (2026-12-28, account D)
+
+**Statement.** `ConjectureLab/Challenges/OrientationDistancePaths.lean` defines, for a simple graph G on a type V, an orientation of G (`IsOrientation`, `Orientation`), the isomorphism of two orientations (`Iso`), the reversal of one arc (`Reversal`) and the orientation distance graph `Do G` on the orientations up to isomorphism, from scratch (Mathlib has none of them), and states
+
+    Claim : (∀ k : ℕ, 3 ≤ k → (Do (pathGraph (2 * k))).chromaticNumber = 4) ∧
+      (∀ (V : Type) [Finite V] (G : SimpleGraph V),
+        (∃ D : Orientation G, ∀ D' : Orientation G, Iso D D' → D' = D) → (Do G).IsBipartite)
+
+The definitions were written from p. 126 of the source, not from PROOF.md. STATEMENT.md, "The Lean statement", says for each one why it is the source's. Before the freeze, `lean_definitions_check.py` compared a Python transcription of the four definitions with numbers printed in the source (33 comparisons, 0 failures, 1 s; now also run by `test_problem.py`). The file was committed with its SHA-256 in `status.toml` at 739d626, before any proof was written.
+
+**Proof.** `ConjectureLab/Problems/OrientationDistancePaths.lean`, theorem `orientation_distance_claim : Claim`, 863 lines, no `sorry`, no `native_decide`; it depends on `propext`, `Classical.choice` and `Quot.sound` only. It follows PROOF.md with these differences:
+
+- **Theorem B** (`theoremB`). As in section 4: d(X) is the number of arcs of X that are not arcs of D (`diffSet`, a set of ordered pairs, counted with `Set.ncard`). A bijection σ that carries X onto X' keeps adjacency in G (`adj_iff_of_iso`), so it carries D onto an orientation, which is D by the hypothesis; hence d(X') = d(X) (`ncard_diffSet_iso`). PROOF.md says "every automorphism g of G maps D to itself"; in Lean the hypothesis is the one of `Claim` (every orientation isomorphic to D is D), and the step from one to the other is `fixed_arcs`. A reversal changes d by one (`ncard_diffSet_reversal`).
+- **Set-up for paths.** PROOF.md names a class by the one string with middle digit 0. Lean keeps every string: an orientation of the path with n vertices is `mkOri n x` for its digits x (`eq_mkOri`), a map of the vertices that keeps adjacency is the identity or the turn (`path_auto`, by induction along the path; PROOF.md states this without proof), and so two strings give isomorphic orientations exactly if they are equal or one is the other read from the other end with every digit exchanged (`digits_of_iso`, `iso_of_turn`). The reversal of the challenge has a direction (it reverses an arc of the first orientation), so "the strings differ in one digit" gives a reversal one way or the other (`reversal_or_of_flip`), and a reversal changes exactly one digit (`digits_of_reversal`).
+- **Four colours** (`colorable_four`). The colour of PROOF.md is defined on the string with middle digit 0. Lean uses a colour of every string that the turn does not change (`colour_turn`): the parity of the number of pairs i < j in which the edges i and 2j - i have the same digit (`cnt`; these are the i with s_i not 0, so the parity is that of s_1 + ... + s_j), and `firstOdd`, which says that in the first such pair the digit differs from the middle digit (for the string with middle digit 0: the first s_i that is not 0 is +1). When s = 0, PROOF.md takes the sign +, and Lean's `firstOdd` is false; the choice is not used, because the middle edge then joins the class to itself (`turn_of_no_pair`).
+- **Three colours are not enough** (`not_colorable_three`). The nine orientations of section 3 are given by their digits (`nine`), shown to lie in nine different classes (`pt_inj`; PROOF.md takes this from the set-up) and to be joined along the grid and to their opposites (`adj_first`, `adj_second`, `adj_opposite`). The hand argument of section 3 (the steps d_i round the square and the sums E_i) is not formalised. In its place `nine_check` states that nine elements of `Fin 3` cannot satisfy the sixteen inequalities, and the kernel checks it by `decide`. This is the only finite check; it is over colourings of nine points with three colours, with the inequalities placed so that a wrong partial colouring is dropped early.
+
+Lean showed no gap and no error in PROOF.md.
+
+**No Lean proof:** the cases k = 1 and k = 2 of Theorem A (chromatic numbers 1 and 3), the "more general form" after Theorem B, and the remark on odd m. `Claim` left them out from the start (STATEMENT.md).
+
+**Checks run by account D on `claude-fable-5-2`, 2026-12-28, on a Mac:** `lake build` of the whole library (rc 0); `#print axioms orientation_distance_claim` (`propext`, `Classical.choice`, `Quot.sound`); `uv run conjecture-lab audit-lean` (10 modules, rc 0); `uv run conjecture-lab audit-controls` (rc 0); `leanchecker` on the challenge and on the proof module, each alone with `LEAN_NUM_THREADS=1` (rc 0 twice) and both together with the default threads (rc 0). Not obtained on that machine: the replay as the Makefile runs it, several modules in one call with `LEAN_NUM_THREADS=1`, ends there with a segmentation fault, also for two modules that are on main already and without this module; CI runs that command on Linux. One account wrote the challenge, the test of the definitions and the proof.
+
+**What this does and does not add.** The kernel has checked that `Claim` follows from the definitions of the challenge file. Whether those definitions say what the source says is for a reader to judge (the table in STATEMENT.md); that comparison by another account is still to come. Because the folder has a new proof, `reviewed_commit` is taken out of `status.toml` (METHOD.md section 6). The review of PROOF.md at 85308d5540ba622a94ca2c42c44ef7dbafcd8a19 below stands for the written proof, and PROOF.md has not changed since.
 
 ## Review
 
