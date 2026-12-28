@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (124 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **134** |
+| **Problems** (126 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **136** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 37 |
-| 🟡 Written proof, waiting for a review of its current text | 6 |
+| 🟡 Written proof, waiting for a review of its current text | 8 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **885 single claims**. A script in CI checks 621 of them, 136 were checked by program outside CI, 127 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **892 single claims**. A script in CI checks 624 of them, 136 were checked by program outside CI, 131 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -214,6 +214,8 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟡 | [Positive principal minors of order 2 in a product of two M-matrices](problems/m_matrix_product_minors/) | A product of two M-matrices of order n has at least n positive principal minors of order 2, and n is best possible for n >= 4. Written proof; examples for n = 4 to 12 in CI. [Details](docs/results.md#m_matrix_product_minors) |
 | 🟡 | [Maps that preserve a polynomial and are not linear](problems/polynomial_preserving_maps/) | Two conditions in a theorem of Yurkov (2026) on maps that preserve a polynomial cannot be dropped. Examples over fields with 2 to 5 elements in CI, general ones with a written proof. [Details](docs/results.md#polynomial_preserving_maps) |
 | 🟡 | [Eigenvalues of sign symmetric P-matrices and Q-matrices](problems/sign_symmetric_spectra/) | For order 3 the eigenvalues are exactly the numbers with an argument below pi/6. This answers two doubts of Hershkowitz and Keller (2005). Order 4 allows at least 0.18014 pi. Written proof. [Details](docs/results.md#sign_symmetric_spectra) |
+| 🟡 | [Maps on symmetric matrices that keep det(A + tB)](problems/symmetric_determinant_preservers/) | A theorem of Cao and Tang (2004) does not carry over to characteristic 2: for odd orders there is a second family of maps. Counts and an example in CI, written proof. [Details](docs/results.md#symmetric_determinant_preservers) |
+| 🟡 | [Products of totally positive matrices with changed signs](problems/totally_positive_sign_factors/) | Every real square matrix is a product of three totally positive matrices with changed signs, and two do not suffice. A number asked for in 2007. Written proof; eight products in CI. [Details](docs/results.md#totally_positive_sign_factors) |
 
 ### Mathematical physics and dynamics
 

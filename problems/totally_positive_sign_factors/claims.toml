@@ -1,0 +1,39 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "examples"
+kind = "existence"
+statement = "8 recorded integer matrices of the orders 2 to 4, among them [[0, 1], [1, 0]], are products of three totally positive sign equivalent matrices"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Hershkowitz and Pinkus, Electron. J. Linear Algebra 16 (2007), p. 168 (opened 2026-12-27)"
+
+[[claim]]
+id = "three_suffice"
+kind = "existence"
+statement = "every real n x n matrix is a product of three totally positive sign equivalent matrices"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, section 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Hershkowitz and Pinkus, Electron. J. Linear Algebra 16 (2007), p. 168 (opened 2026-12-27)"
+
+[[claim]]
+id = "two_do_not"
+kind = "nonexistence"
+statement = "for every n >= 2 the direct sum of [[0, 1], [1, 0]] and the identity matrix of order n-2 is not a product of two totally positive sign equivalent matrices"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, section 3; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Hershkowitz and Pinkus, Electron. J. Linear Algebra 16 (2007), Example 3.3 (opened 2026-12-27)"

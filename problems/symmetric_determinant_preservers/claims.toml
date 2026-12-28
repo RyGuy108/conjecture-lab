@@ -1,0 +1,52 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "counts"
+kind = "existence"
+statement = "for (q, n, N) = (2, 2, 6), (3, 2, 48), (4, 2, 60), (3, 3, 5616) there are exactly N maps phi of the symmetric n x n matrices over the field with q elements into themselves with det(A + tB) = det(phi(A) + t phi(B)) for all A, B and t, and all are of the form a P A P^T"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Cao and Tang, Electron. J. Linear Algebra 11 (2004), Theorem 1.1 and p. 211 (opened 2026-12-27); for q = 3 also Y. Yang, J. Shenyang Univ. Technol. 27 (2005) 593-595 (abstract)"
+
+[[claim]]
+id = "example"
+kind = "existence"
+statement = "over the field with 4 elements there is a map phi of the symmetric 3 x 3 matrices into themselves that is not additive with det(A + tB) = det(phi(A) + t phi(B)) for all A, B and t"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Cao and Tang, Electron. J. Linear Algebra 11 (2004), Theorem 1.1 and p. 211 (opened 2026-12-27)"
+
+[[claim]]
+id = "three_elements"
+kind = "existence"
+statement = "over the field with 3 elements, for n = 2 and 3, the maps phi of the symmetric n x n matrices into themselves with det(A + tB) = det(phi(A) + t phi(B)) for all A, B and t are exactly the maps a P A P^T with a^n det(P)^2 = 1"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "settled first by Y. Yang, J. Shenyang Univ. Technol. 27 (2005) 593-595 (abstract read 2026-12-28); a second proof here"
+
+[[claim]]
+id = "characteristic_two"
+kind = "existence"
+statement = "over a field of characteristic 2 with at least n elements, n >= 2, all maps phi of the symmetric n x n matrices into themselves with det(A + tB) = det(phi(A) + t phi(B)) for all A, B and t have the form a P A P^T if and only if n is even or the field is not perfect"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Cao and Tang, Electron. J. Linear Algebra 11 (2004), Theorem 1.1 and p. 211 (opened 2026-12-27)"

@@ -4100,6 +4100,27 @@
   Sun's Conjecture 3.8 (differences): the primes p $\ge$ 7 without a cycle are exactly 7, 11, 13, checked for every prime up to 10000 & STATEMENT.md found no stated verification (searches of 2026-12-13) & re-checked by \texttt{verify.py} in CI on every pull request \\
   Conjecture 3.7(ii) of Sun and Hou (sums): the primes p $\ge$ 7 without a cycle are exactly 7, 11, 13, 19, checked for every prime up to 10000 & $\ge$ 544 & re-checked by \texttt{verify.py} in CI on every pull request \\
   Conjecture 3.7(ii) of Sun and Hou (differences): the primes p $\ge$ 7 without a cycle are exactly 7, 13, checked for every prime up to 10000 & $\ge$ 544 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{symmetric_determinant_preservers/counts}{}{for (q, n, N) $=$ (2, 2, 6), (3, 2, 48), (4, 2, 60), (3, 3, 5616) there are exactly N maps phi of the symmetric n x n matrices over the field with q elements into themselves with det(A + tB) $=$ det(phi(A) + t phi(B)) for all A, B and t, and all are of the form a P A P\textasciicircum{}T}%
+  {Cao and Tang, Electron. J. Linear Algebra 11 (2004), Theorem 1.1 and p. 211 (opened 2026-12-27); for q $=$ 3 also Y. Yang, J. Shenyang Univ. Technol. 27 (2005) 593-595 (abstract)}%
+  {Cao and Tang, Electron. J. Linear Algebra 11 (2004), Theorem 1.1 and p. 211 (opened 2026-12-27); for q $=$ 3 also Y. Yang, J. Shenyang Univ. Technol. 27 (2005) 593-595 (abstract)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{symmetric_determinant_preservers/example}{}{over the field with 4 elements there is a map phi of the symmetric 3 x 3 matrices into themselves that is not additive with det(A + tB) $=$ det(phi(A) + t phi(B)) for all A, B and t}%
+  {Cao and Tang, Electron. J. Linear Algebra 11 (2004), Theorem 1.1 and p. 211 (opened 2026-12-27)}%
+  {Cao and Tang, Electron. J. Linear Algebra 11 (2004), Theorem 1.1 and p. 211 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{symmetric_determinant_preservers/three_elements}{}{over the field with 3 elements, for n $=$ 2 and 3, the maps phi of the symmetric n x n matrices into themselves with det(A + tB) $=$ det(phi(A) + t phi(B)) for all A, B and t are exactly the maps a P A P\textasciicircum{}T with a\textasciicircum{}n det(P)\textasciicircum{}2 $=$ 1}%
+  {settled first by Y. Yang, J. Shenyang Univ. Technol. 27 (2005) 593-595 (abstract read 2026-12-28); a second proof here}%
+  {settled first by Y. Yang, J. Shenyang Univ. Technol. 27 (2005) 593-595 (abstract read 2026-12-28); a second proof here}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{symmetric_determinant_preservers/characteristic_two}{}{over a field of characteristic 2 with at least n elements, n $\ge$ 2, all maps phi of the symmetric n x n matrices into themselves with det(A + tB) $=$ det(phi(A) + t phi(B)) for all A, B and t have the form a P A P\textasciicircum{}T if and only if n is even or the field is not perfect}%
+  {Cao and Tang, Electron. J. Linear Algebra 11 (2004), Theorem 1.1 and p. 211 (opened 2026-12-27)}%
+  {Cao and Tang, Electron. J. Linear Algebra 11 (2004), Theorem 1.1 and p. 211 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@symmetric_determinant_preservers}{%
+  for (q, n, N) $=$ (2, 2, 6), (3, 2, 48), (4, 2, 60), (3, 3, 5616) there are exactly N maps phi of the symmetric n x n matrices over the field with q elements into themselves with det(A + tB) $=$ det(phi(A) + t phi(B)) for all A, B and t, and all are of the form a P A P\textasciicircum{}T & Cao and Tang, Electron. J. Linear Algebra 11 (2004), Theorem 1.1 and p. 211 (opened 2026-12-27); for q $=$ 3 also Y. Yang, J. Shenyang Univ. Technol. 27 (2005) 593-595 (abstract) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  over the field with 4 elements there is a map phi of the symmetric 3 x 3 matrices into themselves that is not additive with det(A + tB) $=$ det(phi(A) + t phi(B)) for all A, B and t & Cao and Tang, Electron. J. Linear Algebra 11 (2004), Theorem 1.1 and p. 211 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  over the field with 3 elements, for n $=$ 2 and 3, the maps phi of the symmetric n x n matrices into themselves with det(A + tB) $=$ det(phi(A) + t phi(B)) for all A, B and t are exactly the maps a P A P\textasciicircum{}T with a\textasciicircum{}n det(P)\textasciicircum{}2 $=$ 1 & settled first by Y. Yang, J. Shenyang Univ. Technol. 27 (2005) 593-595 (abstract read 2026-12-28); a second proof here & written proof, not reviewed; rests on an argument no script checks \\
+  over a field of characteristic 2 with at least n elements, n $\ge$ 2, all maps phi of the symmetric n x n matrices into themselves with det(A + tB) $=$ det(phi(A) + t phi(B)) for all A, B and t have the form a P A P\textasciicircum{}T if and only if n is even or the field is not perfect & Cao and Tang, Electron. J. Linear Algebra 11 (2004), Theorem 1.1 and p. 211 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{symmetric_hitting_times/order_24}{}{there is a connected graph with 24 vertices, the degrees 7 and 8, diameter 3 and symmetric hitting times}%
   {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)}%
   {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)}%
@@ -4467,6 +4488,22 @@
   A400025: the total-collapse primes are exactly 2, 11, 73, 1297, 6733, 7393, 658871, 1295447, checked for every prime up to 100000000 & $\ge$ 1000000 & checked outside CI, not re-run there; rests on an argument no script checks \\
   A402158: the total-collapse primes p $\le$ 100000 are 3, 7, 17, 233, 1373, 1531, 5861, 27427, 52937 and no others & $\ge$ 1000000 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   A402158: the total-collapse primes are exactly 3, 7, 17, 233, 1373, 1531, 5861, 27427, 52937, 125287, checked for every prime up to 50000000 & $\ge$ 1000000 & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{totally_positive_sign_factors/examples}{}{8 recorded integer matrices of the orders 2 to 4, among them [[0, 1], [1, 0]], are products of three totally positive sign equivalent matrices}%
+  {Hershkowitz and Pinkus, Electron. J. Linear Algebra 16 (2007), p. 168 (opened 2026-12-27)}%
+  {Hershkowitz and Pinkus, Electron. J. Linear Algebra 16 (2007), p. 168 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{totally_positive_sign_factors/three_suffice}{}{every real n x n matrix is a product of three totally positive sign equivalent matrices}%
+  {Hershkowitz and Pinkus, Electron. J. Linear Algebra 16 (2007), p. 168 (opened 2026-12-27)}%
+  {Hershkowitz and Pinkus, Electron. J. Linear Algebra 16 (2007), p. 168 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{totally_positive_sign_factors/two_do_not}{}{for every n $\ge$ 2 the direct sum of [[0, 1], [1, 0]] and the identity matrix of order n-2 is not a product of two totally positive sign equivalent matrices}%
+  {Hershkowitz and Pinkus, Electron. J. Linear Algebra 16 (2007), Example 3.3 (opened 2026-12-27)}%
+  {Hershkowitz and Pinkus, Electron. J. Linear Algebra 16 (2007), Example 3.3 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@totally_positive_sign_factors}{%
+  8 recorded integer matrices of the orders 2 to 4, among them [[0, 1], [1, 0]], are products of three totally positive sign equivalent matrices & Hershkowitz and Pinkus, Electron. J. Linear Algebra 16 (2007), p. 168 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  every real n x n matrix is a product of three totally positive sign equivalent matrices & Hershkowitz and Pinkus, Electron. J. Linear Algebra 16 (2007), p. 168 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  for every n $\ge$ 2 the direct sum of [[0, 1], [1, 0]] and the identity matrix of order n-2 is not a product of two totally positive sign equivalent matrices & Hershkowitz and Pinkus, Electron. J. Linear Algebra 16 (2007), Example 3.3 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{tournament_hall_exponent/small_orders}{}{the line digraph of T*\_n has the Hall exponents 1, 3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 9, 9, 9, 10 for n $=$ 3, ..., 20, and for n $\le$ 7 no strong tournament of order n has a larger one}%
   {bounds for all n: Brualdi and Kiernan, Theorems 4.6 and 4.7 (opened 2026-12-27)}%
   {bounds for all n: Brualdi and Kiernan, Theorems 4.6 and 4.7 (opened 2026-12-27)}%

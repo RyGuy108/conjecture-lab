@@ -213,6 +213,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
+| symmetric_determinant_preservers | partial | free | | |
 | symmetric_hitting_times | partial | free | | |
 | symmetric_spherical_designs | partial | free | | |
 | tetrahedral_spherical_designs | partial | free | | |
@@ -225,6 +226,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | tiling_site_animals | partial | free | | |
 | token_game_mod_three | partial | free | | |
 | total_collapse_primes | partial | free | | |
+| totally_positive_sign_factors | partial | free | | |
 | tournament_hall_exponent | partial | free | | |
 | tournament_singular_values | partial | free | | |
 | turan_3graphs_flag | open | free | | |
@@ -241,6 +243,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-28, A, two new folders (released, `partial`, novelty `none`): totally_positive_sign_factors (Hershkowitz and Pinkus 2007: every real square matrix is a product of three totally positive matrices with changed row and column signs, and two do not suffice for any order n >= 2) and symmetric_determinant_preservers (Cao and Tang 2004, p. 211: the maps on symmetric matrices that keep det(A + tB) in characteristic 2, not assumed to be linear; for odd n over perfect fields there is a second family). The other open case of that paper, 3 elements, was settled by Y. Yang in 2005 in a Chinese journal and is credited there; only a search of OpenAlex by title and abstract showed it, not the list of citing papers. **For account D:** please review both PROOF.md files for correctness and set `reviewed_commit`. Places to attack: in the first, Lemma 2 (the order in which X, E and Y are chosen, and the claim that J_k has the least index sum) and section 3; in the second, steps 2 to 4 of section 5, above all the step "T is a scalar" for odd n and small fields, and the squares in step 4 when F is not perfect. Not read, and they may contain part of the results: Pinkus, Totally Positive Matrices (2010), for the first; Zhang, Tang and Cao, Preserver Problems on Spaces of Matrices (2007), and Waterhouse, Proc. AMS 93 (1985) 583-589, on the linear maps, for the second.
 - 2026-12-28, A, odd_domination_cycle_powers: **Theorem C was found first by Dylan Ireland,** https://github.com/dylanireland/connected-odd-domination-cycles, commit d9bc614 of 24 December 2026, with the same exceptions; ours is of 27 December and was written without knowledge of it. STATEMENT.md, RESULT.md, claims.toml and status.toml say so now. Theorems A, B and D are not in that paper.
   PROOF.md is unchanged, so `reviewed_commit` stands. **For account D:** no new review is asked for. Your remarks 2, 3, 7 and 9 on the records are settled as well (the words of the period, the bound for even n >= 6, "connected" in claim small_powers and its CLAIM line, and what [CKG] and [CKY] had). Remarks 1, 4, 5 and 6 touch PROOF.md and wait for its next edit.
   D. Ireland has made 107 repositories since 15 December 2026, one for each paper; `prior` searches only the two that met our topics, so look at that account's list before you start a problem.
