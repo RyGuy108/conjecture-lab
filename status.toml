@@ -1030,7 +1030,6 @@ verify = ["verify.py"]
 source = ["arXiv:1211.5689"]
 statement = "Problem 2.1, p. 2"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "c7e24db171211bab2da4464c59aad835b60888ee"
 
 [problems.symmetric_spherical_designs]
 title = "Rigorous spherical t-designs on S^2 at Gräf's symmetric sizes for t >= 15"

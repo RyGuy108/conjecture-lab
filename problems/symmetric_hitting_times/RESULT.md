@@ -26,6 +26,8 @@ the same model.
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** Theorem 1 asks for at least two vertices; there are short proofs that the equations for H(.,v) have one solution and of the eigenvalues in section 3, two reasons in section 2, and section 5 says what verify.py checks. No statement changed.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper session on the same model. The author is account A on another model. The lead reviewer re-derived sections 1 to 3 by hand, opened the source, built two of the recorded graphs from the words of PROOF.md with a program of their own, read `verify.py`, and re-ran the helper's program and its records. The helper re-derived the same sections separately, wrote the larger program and the wrong records, and opened the two arXiv papers. This is a review of correctness, not of novelty.
