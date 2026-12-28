@@ -18,7 +18,7 @@ For odd m and n, (m + n)/2 - 1 = ceil(m/2) + ceil(n/2) - 2, so Theorem 2 is Conj
 ## 1. Outerplanar graphs
 
 The defect of a vertex is computed inside its component, and a component with one vertex has defect 0. So let G be connected with n >= 2 vertices. Outerplanar means that the
-vertices can be put on a circle, in the order 0, 1, ..., n-1, so that the edges are chords no two of which cross. Let d(v) be the distance from vertex 0, and call the set of
+vertices can be put on a circle, in the order 0, 1, ..., n-1, so that the edges are chords no two of which cross. (This is the usual definition, a drawing in the plane with every vertex on the outer face, in another form: for n >= 3 one can add edges until the outer face is bounded by a cycle through all vertices, and the other edges are chords of this cycle.) Let d(v) be the distance from vertex 0, and call the set of
 vertices at distance i *layer* i. A *child* of v is a neighbour in layer d(v) + 1, a *parent* a neighbour in layer d(v) - 1. All other neighbours are in the layer of v.
 
 **Lemma 1.** If ab is an edge and a < x < b, then d(x) >= min(d(a), d(b)) + 1.
@@ -73,8 +73,8 @@ sum of column j. Let m, n >= 3 be odd. M has *property P(m, n)* if
     69  1  69  11  28
     0   0   0  69  69
 
-*Proof.* A finite computation (verify.py). The row sums are 144, 178, 138 and the column sums 70, 70, 70, 84, 166, all over 69; 5/2 is 172.5/69 and 3/2 is 103.5/69. So row 2 and row 3 are balanced, and the
-first four columns are. QED
+*Proof.* A finite computation (check_lemmas.py; verify.py checks that every defect is below 3). The row sums are 144, 178, 138 and the column sums 70, 70, 70, 84, 166, all over 69; 5/2 is 172.5/69 and 3/2 is 103.5/69. So rows 1 and 2 are balanced, at the distances 28.5/69 and 5.5/69 from 5/2 (row 3 is not: its distance is 1/2), and the
+first four columns are. That is what (c) asks for. QED
 
 **Lemma 5.** If some M has P(m, n), then some matrix has P(m, n + 2).
 
@@ -103,5 +103,5 @@ remaining case n = 3, m >= 5 is the transpose of (3, m). By (a), D(K_m [] K_n, 2
 
 ## 4. What the program checks
 
-check_lemmas.py tests Lemmas 1 to 3, the overlap formulas and (3) on all connected outerplanar graphs with at most 5 vertices in a fixed cyclic order and on 400 random ones with 6 to 14 vertices, and Lemma 5 with its four defects on boards, always from the definitions. Lemma 4 and the
-two theorems in a finite range are in verify.py.
+check_lemmas.py tests Lemmas 1 to 3, the overlap formulas and (3) on all connected outerplanar graphs with at most 5 vertices in a fixed cyclic order and on 400 random ones with 6 to 14 vertices, and Lemma 5 with its four defects on boards, always from the definitions. It also checks Lemma 4: the defect 206/69, (b) and (c). verify.py checks the
+two theorems in a finite range, with a board for each size; for 3 x 5 it is the board of Lemma 4.

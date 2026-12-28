@@ -13,7 +13,7 @@ This is the conjecture on pp. 51-52 of the source.
 
 **Theorem 3.** Let n >= 2, let M be a tournament matrix of order n and let y > 0. Then det(yI + M M^T) >= det(yI + U_n U_n^T), with equality only if M is a copy of U_n.
 
-**Corollary.** Let N_p(M) be the sum of the p-th powers of the singular values. For 0 < p < 2 we have N_p(M) >= N_p(U_n), and for 2 < p <= 4 we have N_p(M) <= N_p(U_n). For p < 4 equality holds only for copies of U_n.
+**Corollary.** Let N_p(M) be the sum of the p-th powers of the singular values. For 0 < p < 2 we have N_p(M) >= N_p(U_n), and for 2 < p <= 4 we have N_p(M) <= N_p(U_n). For p < 4, p != 2, equality holds only for copies of U_n (for p = 2 it always holds).
 
 For p = 1 this answers the question in Remark 2.3(4), p. 43, of the source: the trace norm is least for the transitive tournament. By the proof of Theorem 2.2 of the source the singular values of U_n are 0 and 1/(2 sin((2k-1)pi/(4n-2))), k = 1, ..., n-1, so the trace norm of M is at least the sum of these numbers. For p = 2 the sum is n(n-1)/2 for every M.
 
@@ -149,7 +149,7 @@ Let h(f,g) = f^2 - (2/a) f g + g^2. This is a convex function, as a > 1. So h(f,
   a h_f = 2(a f_U - g_U) = (a-1)P + (a+1)Q > 0,
   a h_g = 2(a g_U - f_U) = (a-1)P - (a+1)Q = (a^2 - 1)((a+1)^(n-1) - (a-1)^(n-1)) > 0.
 
-By (5.1) this gives the inequality of Theorem 3. If equality holds for some y > 0, then f = f_U and g = g_U at this a, so all the Pfaffians are 1 or -1. For a 3-cycle i -> j -> k -> i the Pfaffian of K^ on i, j, k, 0 is K_ij - K_ik + K_jk = 3. So there is no 3-cycle, and M is a copy of U_n. QED
+By (5.1) this gives the inequality of Theorem 3. If equality holds for some y > 0, then f = f_U and g = g_U at this a, so all the Pfaffians are 1 or -1. For a 3-cycle i -> j -> k -> i the Pfaffian of K^ on the rows i, j, k, 0, in this order, is K_ij - K_ik + K_jk = 3; in any other order it is 3 or -3. So there is no 3-cycle, and M is a copy of U_n. QED
 
 *Proof of the Corollary.* The sum of the squares of the singular values is the number of ones, n(n-1)/2, for M and U_n. Dividing Theorem 3 by y^n and with v = 1/y, the sum of log(1 + v s_i^2) is for each v > 0 at least as large for M as for U_n, and larger if M is not a copy of U_n. For z >= 0,
 

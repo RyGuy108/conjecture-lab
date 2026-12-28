@@ -1,0 +1,39 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "examples"
+kind = "existence"
+statement = "for every n from 4 to 12 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive and the other n(n-3)/2 are negative"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Grundy, Johnson, Olesky and van den Driessche, Electron. J. Linear Algebra 16 (2007), Theorem 3.5, p. 383 (opened 2026-12-27)"
+
+[[claim]]
+id = "least_number"
+kind = "nonexistence"
+statement = "for n >= 3 there are no nonsingular M-matrices A and B of order n for which fewer than n principal minors of order 2 of AB are positive"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Grundy, Johnson, Olesky and van den Driessche, Electron. J. Linear Algebra 16 (2007), Theorem 3.5, p. 383 (opened 2026-12-27)"
+
+[[claim]]
+id = "all_orders"
+kind = "existence"
+statement = "for every n >= 4 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Grundy, Johnson, Olesky and van den Driessche, Electron. J. Linear Algebra 16 (2007), Theorem 3.5, p. 383 (opened 2026-12-27)"

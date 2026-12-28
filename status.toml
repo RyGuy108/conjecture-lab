@@ -219,7 +219,7 @@ verify = ["verify.py"]
 source = ["doi:10.1017/s0004972700031191", "arXiv:math/0103210"]
 statement = "Question 3.5, inequality (21); Conjecture 2 of math/0103210"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "85308d5540ba622a94ca2c42c44ef7dbafcd8a19"
+reviewed_commit = "a0751ae023b9215be27dbd7933f6c1545ba2ff1c"
 
 [problems.cyclic_ramsey_nested_matching]
 title = "Small cyclic Ramsey numbers of nested matchings"
@@ -257,12 +257,13 @@ reviewed_commit = "60de8a0dff34968da23c3c15ac694f2b3a3e0f0e"
 title = "Which solution points of a spatial election are unique?"
 status = "partial"
 area = "geometry"
-summary = "Majority voting: in the plane the finagle point and the least epsilon-core are each one point, in dimension 3 and more they need not be; the strong point is always one. Written proof, waiting for review."
-claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for questions left open by C. A. Tovey (J. Theoretical Politics 23 (2011) 135-139, author's copy p. 3) and Z. Nganmeni (thesis, Cergy-Pontoise 2016, p. 112). Voters are points of R^m, and y beats x if a winning set of voters (for majority rule: more than half) is strictly closer to y. Theorem 1: in the plane, for every proper simple game without a core point, there is exactly one finagle point, the eps*-core is exactly one point, and neither the finagle radius nor the epsilon radius has another local minimum; for majority rule with an odd number of voters in the plane both are always one point. Theorem 4: in the plane, for every proper simple game, the points where one of these radii is at most c form a connected set without holes, or none. Theorem 2: in every dimension m >= 2, for every proper simple game without a core point, the volume of the win set is a convex function and there is exactly one strong point; for majority rule with an odd number of voters there is always exactly one. For the plane and majority rule this was known (Owen and Shapley 1989, as quoted in the thesis). Theorem 3: for majority rule in every dimension m >= 3 there are nine voters with whole-number coordinates for which there are at least two finagle points and at least two points in the eps*-core. In CI, in whole numbers: the finite part of Theorem 3, that both radii of these nine voters are at least 93/20 at every point of the plane x3 = 0 and less than 93/20 at (0, 0, 4); and for the five voters that Tovey (Math. Social Sciences 60 (2010) 178-180, author's copy of 16 August 2010, section 5) prints as an example with three local minima of the epsilon radius, lower bounds that are larger than the three printed values, and that the function is not convex, as he says. The journal version of that paper was not read. No earlier answer was found in the places listed in STATEMENT.md, but the papers of Wuffle and others (1989), Owen and Shapley (1989), Owen (1990) and Nganmeni and Tovey (2023) were not read, and neither were Google Scholar, MathSciNet and zbMATH."
+summary = "Majority voting: in the plane the finagle point and the least epsilon-core are each one point, in dimension 3 and more they need not be; the strong point is always one. Written proof, reviewed for correctness by another model."
+claim = "Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for questions left open by C. A. Tovey (J. Theoretical Politics 23 (2011) 135-139, author's copy p. 3) and Z. Nganmeni (thesis, Cergy-Pontoise 2016, p. 112). Voters are points of R^m, and y beats x if a winning set of voters (for majority rule: more than half) is strictly closer to y. Theorem 1: in the plane, for every proper simple game without a core point, there is exactly one finagle point, the eps*-core is exactly one point, and neither the finagle radius nor the epsilon radius has another local minimum; for majority rule with an odd number of voters in the plane both are always one point. Theorem 4: in the plane, for every proper simple game, the points where one of these radii is at most c form a connected set without holes, or none. Theorem 2: in every dimension m >= 2, for every proper simple game without a core point, the volume of the win set is a convex function and there is exactly one strong point; for majority rule with an odd number of voters there is always exactly one. For the plane and majority rule this was known (Owen and Shapley 1989, as quoted in the thesis). Theorem 3: for majority rule in every dimension m >= 3 there are nine voters with whole-number coordinates for which there are at least two finagle points and at least two points in the eps*-core. In CI, in whole numbers: the finite part of Theorem 3, that both radii of these nine voters are at least 93/20 at every point of the plane x3 = 0 and less than 93/20 at (0, 0, 4); and for the five voters that Tovey (Math. Social Sciences 60 (2010) 178-180, author's copy of 16 August 2010, section 5) prints as an example with three local minima of the epsilon radius, lower bounds that are larger than the three printed values, and that the function is not convex, as he says. The journal version of that paper was not read. No earlier answer was found in the places listed in STATEMENT.md, but the papers of Wuffle and others (1989), Owen and Shapley (1989), Owen (1990) and Nganmeni and Tovey (2023) were not read, and neither were Google Scholar, MathSciNet and zbMATH."
 verify = ["verify.py", "verify_plane.py"]
 source = ["https://www2.isye.gatech.edu/~ctovey/publications/papers/brauningercomment.pdf", "https://theses.fr/2016CERG0810/document", "doi:10.1177/0951629810390901"]
 statement = "Uniqueness of the finagle point (Tovey, p. 3); of the strong point, the finagle point and the epsilon*-core (Nganmeni, p. 112)"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "1293cda93570d29a815048e7898540077a5f8796"
 
 [problems.ex_c6_small]
 title = "Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds"
@@ -304,7 +305,7 @@ challenge_sha256 = "be866fc2a0072a61916b3473f3a073ae93cc05a9194b552d438a73fddee4
 source = ["arXiv:1702.01442"]
 statement = "Conjecture 1 and Conjecture 3(b)"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "c79e414b0b36176caa44553218f0edfe8b040b92"
+reviewed_commit = "7a880ba7c768c476a9b206aa7e4e5e9e298f8b5b"
 
 [problems.fractran_bbf24]
 title = "Fractran busy beaver BBf(24): deciding holdouts"
@@ -507,7 +508,7 @@ verify = ["verify.py"]
 source = ["arXiv:1807.11899", "OEIS:A317544"]
 statement = "Problem 29"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "85308d5540ba622a94ca2c42c44ef7dbafcd8a19"
+reviewed_commit = "e13ed4aac9b62b1d264c59531739236388427119"
 
 [problems.inverse_thue_morse_primes]
 title = "The inverse of the generalized Thue-Morse sequence for primes above 3"
@@ -519,7 +520,7 @@ verify = ["verify.py"]
 source = ["arXiv:1810.03533", "doi:10.23638/dmtcs-22-1-15"]
 statement = "Conjectures 2.15, 2.16 and 2.17"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "85308d5540ba622a94ca2c42c44ef7dbafcd8a19"
+reviewed_commit = "d22638971408985d09a738bb62ef7efaeb0f3595"
 
 [problems.isolation_packing_two_trees]
 title = "Isolation number, domination number and packing number in 2-trees and outerplanar graphs"
@@ -584,6 +585,17 @@ claim = "BR_9(K_{2,2}, K_{5,5}) = 25 and BR_7(K_{3,3}, K_{4,4}) = 74: no earlier
 verify = ["verify.py", "verify_unsat.py", "verify_bounds.py", "verify_k8_exact.py", "verify_row55.py"]
 sat_proofs = "ci-scheduled"
 
+[problems.m_matrix_product_minors]
+title = "Positive principal minors of order 2 in a product of two M-matrices"
+status = "partial"
+area = "matrices"
+summary = "A product of two M-matrices of order n has at least n positive principal minors of order 2, and n is best possible for n >= 4. Written proof; examples for n = 4 to 12 in CI."
+claim = "In CI: for n = 4 to 12 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive. Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that fewer than n is impossible for n >= 3 and that n occurs for all n >= 4. Theorem 3.5 of Grundy, Johnson, Olesky and van den Driessche (Electron. J. Linear Algebra 16 (2007) 380-388) has at least n/2. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
+verify = ["verify.py"]
+source = ["doi:10.13001/1081-3810.1209"]
+statement = "Theorem 3.5 and the remark after it, p. 383"
+lemma_check = "check_lemmas.py"
+
 [problems.magnetic_vortex_degeneracy]
 title = "Magnetic n-vortices of degree n >= 3 become degenerate at some coupling"
 status = "partial"
@@ -618,7 +630,7 @@ verify = ["verify.py"]
 source = ["https://ajc.maths.uq.edu.au/pdf/30/ajc_v30_p223.pdf"]
 statement = "Conjectures 1 and 2, p. 224"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "eda3cb0d33a6cbc8a091a15b08db3ef3dc274679"
+reviewed_commit = "56af54f0d0ceb0ea22092b483c827ab4cb53f03b"
 
 [problems.naw_bcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"
@@ -815,7 +827,7 @@ verify = ["verify.py"]
 source = ["doi:10.1080/00029890.2008.11920535", "arXiv:0912.3929"]
 statement = "Remaining open problem 1, p. 354"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "85308d5540ba622a94ca2c42c44ef7dbafcd8a19"
+reviewed_commit = "953d103cd9b64ca0fb58a69c37eaa8e5515cb3ae"
 
 [problems.polynomial_preserving_maps]
 title = "Maps that preserve a polynomial and are not linear"
@@ -862,7 +874,7 @@ verify = ["verify.py"]
 source = ["arXiv:1408.4713"]
 statement = "Conjectures 4.16 and 4.17"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "6a91d951407c4c39b5b4b62b71b4622a7514dec5"
+reviewed_commit = "a034afda02eda3aa2f41bd29e5189158a5944464"
 
 [problems.rado_three_colour_ax_ay_bz]
 title = "Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29"
@@ -947,7 +959,7 @@ challenge_sha256 = "ffc8bfe40c07bc06eda503414b0eef8bd9637d93ca510e56033428726d04
 source = ["arXiv:2001.07850"]
 statement = "Open Problems 1 and 2"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "c79e414b0b36176caa44553218f0edfe8b040b92"
+reviewed_commit = "366a38f7f3b2423ef821d6a69c100ce6c36a3360"
 
 [problems.ruin_time_least_variance]
 title = "Several gamblers: least variance of the time to ruin"
@@ -997,16 +1009,28 @@ statement = "(3.5)"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "6a988dc56d46417996bd0d4ea9150cbd60da9eb2"
 
+[problems.sign_symmetric_spectra]
+title = "Eigenvalues of sign symmetric P-matrices and Q-matrices"
+status = "partial"
+area = "matrices"
+summary = "For order 3 the eigenvalues are exactly the numbers with an argument below pi/6. This answers two doubts of Hershkowitz and Keller (2005). Order 4 allows at least 0.18014 pi. Written proof."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the eigenvalues other than 0 of sign symmetric P-matrices of order 3, and of sign symmetric Q-matrices, are exactly the complex numbers with an argument below pi/6, and that the bound (5.4) of D. Hershkowitz and N. Keller (Electron. J. Linear Algebra 13 (2005) 90-110) is never attained. It also shows that for order 4 and more every argument below phi = 0.18013955... pi occurs, where tan^2 phi is the positive root of 529 t^3 - 22 t^2 - 50 t - 11. In CI: three sign symmetric P-matrices of order 4 with an eigenvalue of argument above pi/6. Problem 5.3 stays open for order 4 and more. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
+verify = ["verify.py"]
+source = ["doi:10.13001/1081-3810.1152"]
+statement = "Problem 5.3, p. 109"
+lemma_check = "check_lemmas.py"
+
 [problems.simplex_edge_lengthening]
 title = "Lengthening all edges of a simplex: the sharp volume bound in every dimension"
 status = "partial"
 area = "geometry"
-summary = "If every edge of a simplex grows by t, the volume grows at least by the factor (1 + t/mean edge)ⁿ, in every dimension; Schwartz had this for tetrahedra. In hyperbolic space the volume grows too. Written proofs, not reviewed yet."
-claim = "X is a nondegenerate simplex with edges d_ij, n its dimension, t > 0. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised. In Euclidean space, for every n >= 2: the simplex with edges d_ij + t exists and its volume is at least (1 + t/(mean edge))^n times that of X, with equality only for the regular simplex. For n = 3 this is Theorem 1.1 of R. E. Schwartz (arXiv:1407.4104), proved there by computer; for other n the source has existence and growth of the volume without the factor, and it wishes for a conceptual proof. In hyperbolic space of any dimension the longer simplex exists and has a larger volume, which answers a wish on p. 6 there. On a sphere it can fail to exist; a condition under which it exists is given, and nothing is shown about its volume. In CI, with integers: the Euclidean bound for 64290 simplices with small integer edges, n = 2 to 5. No earlier proof was found in the places listed in STATEMENT.md, but several papers on inequalities for simplices could not be read there, Leng 1997 (Geom. Dedicata 68) first of all, so nothing is called new."
+summary = "If every edge of a simplex grows by t, the volume grows at least by the factor (1 + t/mean edge)ⁿ, in every dimension; Schwartz had this for tetrahedra. In hyperbolic space the volume grows too. Written proofs; correctness reviewed."
+claim = "X is a nondegenerate simplex with edges d_ij, n its dimension, t > 0. Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised. In Euclidean space, for every n >= 2: the simplex with edges d_ij + t exists and its volume is at least (1 + t/(mean edge))^n times that of X, with equality only for the regular simplex. For n = 3 this is Theorem 1.1 of R. E. Schwartz (arXiv:1407.4104), proved there by computer; for other n the source has existence and growth of the volume without the factor, and it wishes for a conceptual proof. In hyperbolic space of any dimension the longer simplex exists and has a larger volume, which answers a wish on p. 6 there. On a sphere it can fail to exist; a condition under which it exists is given, and nothing is shown about its volume. In CI, with integers: the Euclidean bound for 64290 simplices with small integer edges, n = 2 to 5. No earlier proof was found in the places listed in STATEMENT.md, but several papers on inequalities for simplices could not be read there, Leng 1997 (Geom. Dedicata 68) first of all, so nothing is called new."
 verify = ["verify.py"]
 source = ["arXiv:1407.4104", "doi:10.1007/s10711-014-0007-y"]
 statement = "Theorems 1.1 and 1.2 in every dimension, and p. 6: hyperbolic and spherical versions"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "b30f3bcb13659ad8358ae934a26d5ac8990b0535"
 
 [problems.small_arithmetic_circuits]
 title = "Small Boolean circuits for SUM, MAJ and SORT"
@@ -1042,12 +1066,13 @@ verify = ["verify.py"]
 title = "Stratified against simple random sampling in the stochastic precedence order"
 status = "partial"
 area = "computation"
-summary = "If the mean rate is at most 1/4, or all rates at most 1/2, stratified sampling finds more than simple random sampling at least as often as less; both best possible. Conjectured for small rates in 2004. Written proof, waiting for review."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, for a conjecture of P. J. Boland, H. Singh and B. Cukic (J. Appl. Prob. 41 (2004) 73-82, Remark 3, p. 80). Let X be the number of successes in n independent trials with rates t_1, ..., t_n and let Y be binomial with n trials and the mean rate m, independent of X. If max t_i + 2m <= 3/2, then P(X > Y) >= P(X < Y), with equality only if all rates are equal; if min t_i + 2m >= 3/2, the reverse holds. So the arithmetic mean is at most theta_sp of the source whenever m <= 1/4, and whenever all rates are at most 1/2; the source conjectures it for small rates and settles two single trials. The constants 3/2, 1/4 and 1/2 can't be raised (also proved there). For small rates (max t_i + m <= 1/2) the statement also follows from Darroch's theorem of 1964 with an identity in I. Kleiner, arXiv:2610.10664, and from Kleiner's Theorem 1.1; this is credited in PROOF.md. In CI the statement is checked with integers for all rates on seven grids with 2 to 8 rates. No earlier proof was found in the places listed in STATEMENT.md, but a chapter of 2006 by Boland and Singh was not read, and neither were Google Scholar, MathSciNet and zbMATH."
+summary = "If the mean rate is at most 1/4, or all rates at most 1/2, stratified sampling finds more than simple random sampling at least as often as less; both best possible. Conjectured for small rates in 2004. Written proof; correctness reviewed."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for a conjecture of P. J. Boland, H. Singh and B. Cukic (J. Appl. Prob. 41 (2004) 73-82, Remark 3, p. 80). Let X be the number of successes in n independent trials with rates t_1, ..., t_n and let Y be binomial with n trials and the mean rate m, independent of X. If max t_i + 2m <= 3/2, then P(X > Y) >= P(X < Y), with equality only if all rates are equal; if min t_i + 2m >= 3/2, the reverse holds. So the arithmetic mean is at most theta_sp of the source whenever m <= 1/4, and whenever all rates are at most 1/2; the source conjectures it for small rates and settles two single trials. The constants 3/2, 1/4 and 1/2 can't be raised (also proved there). For small rates (max t_i + m <= 1/2) the statement also follows from Darroch's theorem of 1964 with an identity in I. Kleiner, arXiv:2610.10664, and from Kleiner's Theorem 1.1; this is credited in PROOF.md. In CI the statement is checked with integers for all rates on seven grids with 2 to 8 rates. No earlier proof was found in the places listed in STATEMENT.md, but a chapter of 2006 by Boland and Singh was not read, and neither were Google Scholar, MathSciNet and zbMATH."
 verify = ["verify.py"]
 source = ["doi:10.1239/jap/1077134668"]
 statement = "Remark 3, p. 80"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "1293cda93570d29a815048e7898540077a5f8796"
 
 [problems.sumfree_partition_cyclic]
 title = "Largest subsets of Z/nZ that split into two or three sum-free sets (OEIS A396815, A396816)"
@@ -1086,7 +1111,7 @@ verify = ["verify.py"]
 source = ["arXiv:1211.5689"]
 statement = "Problem 2.1, p. 2"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "c7e24db171211bab2da4464c59aad835b60888ee"
+reviewed_commit = "4cbe89483fa5e5c1cfa4c6b9cc04020ccf8c405e"
 
 [problems.symmetric_spherical_designs]
 title = "Rigorous spherical t-designs on S^2 at Gräf's symmetric sizes for t >= 15"
@@ -1196,7 +1221,7 @@ verify = ["verify.py"]
 source = ["https://dml.cz/bitstream/handle/10338.dmlcz/141546/CzechMathJ_61-2011-2_13.pdf", "doi:10.1007/s10587-011-0066-2"]
 statement = "Question 1, p. 480"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "c7e24db171211bab2da4464c59aad835b60888ee"
+reviewed_commit = "3991cd491753b5761bba1de91ef1f3baa549f1b7"
 
 [problems.tournament_singular_values]
 title = "Largest spectral norm and least trace norm of tournament matrices"
@@ -1208,7 +1233,7 @@ verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1030", "https://journals.uwyo.edu/index.php/ela/article/download/61/61"]
 statement = "Conjecture on pp. 51-52 and Remark 2.3(4), p. 43"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "c60526313e608834b9034756590a305f239705e3"
+reviewed_commit = "ee05374cb88addd957f555546ce74dd6ea56f140"
 
 [problems.turan_3graphs_flag]
 title = "Turán densities of small 3-graphs by flag-algebra certificates"
@@ -1260,7 +1285,7 @@ verify = ["verify.py"]
 source = ["https://ajc.maths.uq.edu.au/pdf/69/ajc_v69_p063.pdf"]
 statement = "Problem 2.5, p. 66"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "eda3cb0d33a6cbc8a091a15b08db3ef3dc274679"
+reviewed_commit = "9369a3ed39461e5f4522063d5655b17e15b6344d"
 
 [problems.van_der_waerden_lower]
 title = "Van der Waerden numbers: lower bounds"

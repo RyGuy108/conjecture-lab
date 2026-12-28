@@ -25,6 +25,10 @@ Before the folder was made, 9.3 million strong tournaments with 8 to 13 vertices
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change was reviewed by account D on the same day (next paragraph):** there is a reference for the theorem of Moon, the reason for the 9 after (4), and one for the set of rows in (2). No statement changed.
+
+**Review of this change by account D, 2026-12-28.** Reviewer: account D, on the model Claude Fable 5.2 (`claude-fable-5-2`), which is not the author's model. The review is for correctness only and does not judge novelty. Commit read: `3991cd491753b5761bba1de91ef1f3baa549f1b7`, which is the `reviewed_commit` again. Read: the difference between PROOF.md at that commit and the PROOF.md of the review below, and the text around each changed place; the rest of the file was not read a second time. **The change holds.** (2): the ends of the arcs that end in W are all of W, because every vertex of a strong tournament with n >= 3 has an arc coming in; by hand. After (4): a square is 0 or 1 modulo 4, so floor((n-j)^2/4) <= C(j,2) + 2 gives (n-j)^2 <= 2j^2 - 2j + 9, and this is at most (3j/2)^2 for j >= 6; by hand, and by program for j < 400 (with 8 in place of 9 it would fail for j = 5 and n - j = 7). (a): the reference to Moon agrees with the OpenAlex record of the paper (Canad. Math. Bull. 9 (1966) 297-301, doi 10.4153/CMB-1966-038-7); the paper itself was not opened by the reviewer, so the number of the theorem was not compared. Program: `docs/review-d/proof_wording_fable_checks.py`, which imports nothing from this folder (`uv run python docs/review-d/proof_wording_fable_checks.py`, exit 0).
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, without a helper. The author is account A on another model. The reviewer re-derived every section by hand, opened the source, wrote a program that imports nothing from this folder, read `verify.py`, and fed it wrong records. This is a review of correctness, not of novelty.

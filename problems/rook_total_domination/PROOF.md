@@ -67,8 +67,14 @@ If b <= R <= n, a <= C <= m and y <= RC, then there is a total k-dominating set 
 - each high row has at least a + 2 ones and each high column at least b + 2 ones.
 
 There is such a matrix with fractional entries: put a/C in the cells of low rows and high columns, b/R in those of high rows and low columns, y/(RC) in those of high rows and high columns, and 0 elsewhere. All entries are between 0 and 1. The sum of a high row is (b(m - C) + y)/R = (T - an + aR)/R = a + (T - an)/R >= a + 2, and
-the sum of a high column is in the same way b + (T - bm)/C >= b + 2. The conditions, together with the total T, are the constraints of a flow through a network with integral lower and upper bounds: from a source to the rows, along the allowed cells with capacity 1, from the columns to a sink, and back with the value T. If such a network has a
-flow, it has an integral one. So the wanted 0/1 matrix exists.
+the sum of a high column is in the same way b + (T - bm)/C >= b + 2. The conditions, together with the total T, are the constraints of a circulation in a network with integral lower and upper bounds:
+
+- from a source to each row: from a to a for a low row, from a + 2 to m for a high one;
+- from a row to a column, for each cell that is not in a low row and a low column: from 0 to 1;
+- from each column to a sink: from b to b for a low column, from b + 2 to n for a high one;
+- from the sink back to the source: from T to T.
+
+The matrix above is a feasible circulation. By the integrality theorem for circulations, a network with integral bounds that has a feasible circulation has an integral one. So the wanted 0/1 matrix exists.
 
 It satisfies (1): a cell in a low row and a low column has a + b = k. A one in a low row and a high column has at least a + (b + 2) - 2 = k, and a one in a high row and a low column has at least (a + 2) + b - 2 = k. Every other cell has at least k without the subtraction, or at least (a + 2) + (b + 2) - 2. QED
 
