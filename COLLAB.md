@@ -131,7 +131,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | four_colour_torus_decay | partial | free | | |
-| fractional_defect_two_colours | partial | free | | |
+| fractional_defect_two_colours | partial | D | fm/d-lean-group-1 | 2026-12-28 |
 | fractran_bbf24 | partial | free | | |
 | gated_transversals_cubic | partial | free | | |
 | generalized_schur_four_colour | partial | free | | |
