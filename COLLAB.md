@@ -211,7 +211,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | tetrahedral_spherical_designs_high | partial | free | | |
 | three_body_orbit_proofs | partial | free | | |
 | tiling_site_animals | partial | free | | |
-| token_game_mod_three | partial | free | | |
+| token_game_mod_three | partial | D | fm/d-lean-group-2 | 2026-12-28 |
 | total_collapse_primes | partial | free | | |
 | tournament_singular_values | partial | free | | |
 | turan_3graphs_flag | open | free | | |
