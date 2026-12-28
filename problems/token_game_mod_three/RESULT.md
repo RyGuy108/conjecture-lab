@@ -66,9 +66,43 @@ Lean showed no gap and no error in the parts of PROOF.md that it follows (sectio
 
 **Checks run by account D, 2026-12-28, on a Mac:** `lake build` of the module (rc 0, no warning); `#print axioms token_game_claim` (`propext`, `Classical.choice`, `Quot.sound`) and `#print axioms tableCheck_true` (no axioms); `uv run conjecture-lab audit-lean` (16 modules) and `audit-controls` (rc 0); `leanchecker` on the challenge and on the proof module, each alone with `LEAN_NUM_THREADS=1` (rc 0 twice) and both together with the default threads (rc 0). The replay as the Makefile runs it (several modules in one call with one thread) ends with a segmentation fault on this Mac also for modules that are on main already, so that form of the replay is left to CI, which runs it on Linux.
 
-**What this does and does not add.** The kernel has checked that `Claim` follows from the definitions of the challenge file. Whether those definitions say what the sources and STATEMENT.md say is for a reader to judge (the table in STATEMENT.md); that comparison by another account is still to come. Because the folder has a new proof, `reviewed_commit` is taken out of `status.toml` (METHOD.md section 6). The review of PROOF.md at 85308d5540ba622a94ca2c42c44ef7dbafcd8a19 below stands for the written proof as it was read then; PROOF.md has not changed since. The status stays `partial`.
+**What this does and does not add.** The kernel has checked that `Claim` follows from the definitions of the challenge file. Whether those definitions say what the sources and STATEMENT.md say is for a reader to judge (the table in STATEMENT.md); account A has done that (Review below). Because the folder has a new proof, `reviewed_commit` was taken out of `status.toml` (METHOD.md section 6) until that comparison. The review of PROOF.md at 85308d5540ba622a94ca2c42c44ef7dbafcd8a19 below stands for the written proof as it was read then; PROOF.md has not changed since. The status stays `partial`.
 
 ## Review
+
+### Review by account A, 2026-12-28 (the Lean statement)
+
+Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). The challenge and its proof are by account D; PROOF.md is by account A and was reviewed by account D (next section).
+This is a comparison of the frozen definitions with the sources, not a novelty review.
+
+Commit read: 7898ceb2; challenge SHA-256 948b6e10..., as in `status.toml`, and the file is unchanged since it was frozen at 01664e4. `reviewed_commit`: 0f8ca59175922c64237bc5e4c459780b5889bed9, which adds this section and the reviewer's programs. PROOF.md is unchanged since 85308d5540ba, so the review of it stands.
+
+**Verdict: `Claim` is the question of McBee's Remark 3.1, answered with yes.** Both sources were opened again: J. McBee, hexagonmath.org/2612.01254v1 (all 5 pages), and A. Danai, P. Ellis, T. A. Thanatipanonda, arXiv:2605.23213v1 (all 8 pages), extracted text.
+
+| Lean | Source | Same? |
+| --- | --- | --- |
+| a position is a `Multiset ℕ`, a 0 is an empty pile | McBee, section 1: "a finite multiset of positive pile sizes"; section 2.1: a list in which "0 entries correspond to empty piles (unavailable to pick)" | yes. The order of a list plays no part in the moves. Empty piles change nothing (tested below), so `Claim` for positions with a 0 says no more than without |
+| `Step`, first kind | "remove 1 token from one pile" | yes; the pile has s + 1 >= 1 tokens |
+| `Step`, second kind | "choose two distinct piles and remove 1 token from each"; section 2.1: two entries above 0 "at distinct indices" | yes. Two members of the multiset are taken out one after the other, so they are different piles, and s = s' is allowed: two piles of the same size are two piles |
+| `Win`, `Lose` | section 2.1: "Win p holds if some Step p q reaches Lose q, and Lose p holds if every Step p q reaches Win q", by mutual induction; "The last player to move wins" (Danai and others, p. 1) | yes, word for word. No move left gives `Lose`. Every move takes a token, so each position is of exactly one kind |
+| `∀ x ∈ p, x ≤ n` and `∀ i, 1 ≤ i → i ≤ n → f n ≤ p.count i` | (a_1, ..., a_n) with a_i >= f(n) for all 1 <= i <= n | yes; zeros are not counted |
+| `StrictMono f` | "a growing threshold function f(n)" | yes, in the strict sense. It costs nothing: if some f works, then so does every larger one, and a strictly increasing one can be taken |
+| all n, also n = 0 | n >= 1 | n = 0 is the position of empty piles, with 0 tokens, and it is lost; this adds nothing |
+| `Lose p ↔ 3 ∣ p.sum` | "a P-position if and only if 3 divides T(a)" | yes |
+
+**Left out, and said so in the record:** the polynomial f(n) = 16 n^10 + 3 of Theorem 2, Lemmas 2 and 3, and the lists of exceptions for n = 4 and 5. The remark's "(e.g., linear in n)" is an example and not part of the question; whether a linear f is enough stays open, as the record says.
+
+The proof module has no `sorry`, no `native_decide`, no `axiom` and no notation or macro of its own; it imports Mathlib and the challenge only, and `token_game_claim` has the type `Claim` of the challenge. Its one finite check is `decide +kernel`, which adds no axiom. In CI at the commit read (Linux) the module builds, `leanchecker` replays it, and the
+audit finds the three standard axioms only. Lean was not run on the reviewer's machine, and the steps of the Lean proof were not read one by one; the kernel checks them.
+
+**By program** (`docs/review-a/token_game_check.py`, 12 seconds, and `docs/review-a/token_game_outcomes.cpp`; with `--wrong`, four wrong variants of the definitions, all noticed). `Step` as the file has it gives the moves of McBee's section 2.1 on all 338 multisets with at most 6 piles and 9 tokens; `Win` and `Lose`, built up from nothing
+by their two rules, put each of these in exactly one class. A second program plays with empty piles kept, as the file does, and gives every outcome that McBee prints: Table 1 for b = 2 to 28, Table 2 and Theorem 1.4 (a) for n = 3, 4, 5, and with `--more` (3.5 minutes) all positions with n = 9 in Theorem 1.4 (c) and Table 2, the 25 of 220
+positions of Theorem 1.5, and the 224 of 2,097,152 positions of Theorem 1.4 (b).
+
+*A remark on arXiv:2605.23213v1, which changes nothing here:* Lemma 3.2 (six piles, two of them of size 1), in the text as extracted, does not agree with the rules for 1, 1, 1, 1, y, y with y odd, y > 1, nor for 1, 1, e, e, o, o with equal even piles and equal odd piles. The position 1, 1, 2, 2, 3, 3 is one of these, and Lemma 3.3 of the same
+paper has it right. With these two changes the lemma agrees with the rules on all 495 positions with piles up to 9.
+
+**Not checked:** novelty and the literature record.
 
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 

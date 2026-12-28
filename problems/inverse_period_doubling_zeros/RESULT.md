@@ -18,7 +18,7 @@ Python 3.13 on a cloud machine, 2026-12-27.
 | The list above from the recurrence of the sequence, and the recurrence against the definition for 1024 terms | `uv run python problems/inverse_period_doubling_zeros/verify.py` | 1 s |
 | The equations of Lemma 1 to 1500 terms; the words and the counts of the ones below 2^20; the formulas of sections 3 and 5 | `uv run python problems/inverse_period_doubling_zeros/check_lemmas.py` | 1 s |
 | Three wrong variants, all noticed | `... check_lemmas.py --self-test` | 1 s |
-| Controls: 3 good, 15 bad | `uv run conjecture-lab check` | |
+| Controls: 4 good, 16 bad | `uv run conjecture-lab check` | |
 
 Before the folder was made, two other programs gave the same list up to m = 20. The proof was written by account A and read twice line by line on the same model.
 

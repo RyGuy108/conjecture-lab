@@ -16,7 +16,7 @@ Python 3.13 on a cloud machine, 2026-12-27.
 | What | Command | Time |
 | --- | --- | --- |
 | The first 300 or 400 terms for p = 3, 5, 7, 11 from the definition against the automaton; all states for p = 3, 5, 7; the words that the proof uses for p = 5 and 11 | `uv run python problems/inverse_thue_morse_primes/verify.py` | 10 s |
-| Every formula of PROOF.md for the primes from 5 to 31 | `uv run python problems/inverse_thue_morse_primes/check_lemmas.py` | 2 s |
+| (2), part (a), the runs, (6) to (11), section 3 and section 4 (i) to (iii) of PROOF.md for the primes from 5 to 31; the operators of (5) and the formula (6) are taken from verify.py and search.py | `uv run python problems/inverse_thue_morse_primes/check_lemmas.py` | 2 s |
 | Seven wrong variants, all noticed | `... check_lemmas.py --self-test` | 2 s |
 | Controls: 3 good, 19 bad | `uv run conjecture-lab check` | |
 
