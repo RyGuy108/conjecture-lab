@@ -254,6 +254,18 @@ gr^3\_{1,2}(K3,K3,K3; K\_i,K\_j,K\_k) for all i,j,k \>= 2 (35 cells up to symmet
 
 Let n \> d \>= 1 and n = qd + r with 1 \<= r \<= d. By a written proof (PROOF.md, reviewed for correctness by account D on another model (RESULT.md, Review)): the general position number of the circulant digraph Circ(n, {1, ..., d}) is max(r, floor(d/r) + 1) for all n and d, as conjectured in arXiv:2604.15909, Section 3.1 (there: the lower bound, the case r = 1, and a computation for n \<= 50, d \<= 15). Also by the written proof: a set of s \>= 2 vertices is in general position if and only if the residues mod d, taken in 1..d, of the gaps between cyclically consecutive elements sum to r, or sum to r + d with each at least r; the number of such sets of each size; and the sizes of the maximal ones. verify.py (CI) confirms the number, the counts and the maximal sizes for every d \< n \<= 22 by going through all sets, with distances from breadth-first search. The formula for the general position number also has a Lean 4 proof of the frozen statement Claim (theorem gp\_circulant; build, kernel replay and axiom audit in CI); the Lean definitions were written by the account that wrote the proof, and account A compared them with the source and STATEMENT.md (RESULT.md, Review). An easy target. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not searched, and no priority is claimed.
 
+### concave_partition_growth_constant
+
+**[The growth constant of concave partitions: ln pc(n) \~ (9 zeta(3)/pi^2)^(1/3) n^(1/3) (ln n)^(2/3)](../problems/concave_partition_growth_constant/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Concave partitions (Snellman and Paulsen, J. Integer Seq. 7 (2004), Article 04.1.3; OEIS A084913). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: ln pc(n)/(n^(1/3)(ln n)^(2/3)) tends to (9 zeta(3)/pi^2)^(1/3) = 1.03107... The order n^(1/3)(ln n)^(2/3), with 2^(-41) n L^2 \<= (ln pc(n))^3 \<= 19^3 n L^2 for n \>= 16, L = 1 + ln n, is earlier work: GitHub richcfno1/formal-math-studies, studies/concave-partition-growth (literature check of 2026-12-20, Lean-checked), whose note leaves open whether the constant exists. Lemma 1 (chains of primitive vectors and their colength) is the block decomposition of Crispin Quiñonez (2002, Theorem 3.8, as cited there). Checked in CI: pc(n) for n \<= 150 (equal to the OEIS b-file, pc(150) = 173960223) by counting chains, and for n \<= 32 from the definition; the lemmas of PROOF.md on small cases (check\_lemmas.py). The analytic estimates are checked by no program. No earlier statement of the constant was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
+
 ### constant_weight_codes
 
 **[Constant-weight codes: lower bounds in Brouwer's table](../problems/constant_weight_codes/)**

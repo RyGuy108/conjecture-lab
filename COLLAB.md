@@ -122,6 +122,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | choice_threshold_k9n | partial | free | | |
 | chromatic_gallai_ramsey_cliques | partial | free | | |
 | circulant_general_position | partial | free | | |
+| concave_partition_growth_constant | partial | A | fm/a-concave-partitions | 2026-12-28 |
 | constant_weight_codes | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
