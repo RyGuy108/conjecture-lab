@@ -295,10 +295,10 @@ Explicit sets with no three collinear give a(12) \>= 194 and a(13) \>= 222 (symm
 **[Area of a cyclic polygon against the product of s - a\_i](../problems/cyclic_polygon_product/)**
 
 - **Status:** partial
-- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `85308d5540ba`
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for n \>= 5 and every convex n-gon inscribed in a circle, with sides a\_i, semiperimeter s and area A, A \<= (n/(n-2))^2/(n tan(pi/n)) \* (product of (s - a\_i))^(2/n), with equality only for the regular n-gon. This is the strongest case of Question 3.5, inequality (21), of Ku, Ku and Zhang (Bull. Austral. Math. Soc. 56 (1997) 409-420), stated as a conjecture of Zhang in arXiv:math/0103210. The proof leaves six inequalities in one variable, which verify.py proves in rational arithmetic (CI). Inequality (22) of the source is not treated. No earlier proof was found in the places listed in STATEMENT.md, but two papers of X.-M. Zhang (1997, 1998) that may have one were not read, and neither were Google Scholar, MathSciNet, zbMATH and Zenodo. A lemma on the way, the right-hand part of a problem of P. Levy, is announced in earlier records of H. C. Jung.
 
@@ -394,7 +394,7 @@ Written proof, read once by a second agent of the same model and reviewed for co
 - **Strength:** ✅ Lean 4 proof of the frozen statement, replayed by the kernel
 - **Checks:** `verify.py`, Lean `fractional_defect_claim`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `c79e414b0b36`
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 D(G,2) is the least possible largest defect when each vertex splits its weight 1 between two colours. Written proof (PROOF.md), reviewed for correctness by account D on another model at commit 85308d5540ba (RESULT.md, Review): D(G,2) \< 2 for every outerplanar graph G, and D(K\_m \[\] K\_n, 2) \< (m+n)/2 - 1 for all odd m, n \>= 3 with mn \> 9. These are Conjectures 1 and 3(b) of Goddard and Xu, arXiv:1702.01442v2. Checked in CI from the definition: the first for all outerplanar graphs with at most 10 vertices, the second for all such boards up to 11 x 11, with explicit boards. Added 2026-12-28 by account D (Lean 4, kernel-checked in CI, no sorry and no axioms beyond the three standard ones): with colourings, the defect, D(G, k) as the infimum over colourings of the largest defect, and outerplanar (a numbering of the vertices round a circle with no two edges crossing) defined in the frozen challenge, both statements are the frozen statement Claim (theorem fractional\_defect\_claim), the second with the bound ceil(m/2) + ceil(n/2) - 2 of the source; the same file proves that the infimum is attained. The Lean proof of the second statement uses explicit matrices and not Lemma 5 of PROOF.md, which has no Lean proof. The Lean definitions were written by the account that wrote the Lean proof, and account A compared them with the source (RESULT.md, Review). Their Conjectures 3(a) and 4 are not treated, and Conjecture 2 was refuted by others in December 2026. No earlier proof was found in the places listed in STATEMENT.md; the page on Conjecture 1 at mathdb.com, Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
@@ -655,10 +655,10 @@ The least order is not decided. Nothing is claimed as new; the literature search
 **[Zeros of the inverse period-doubling sequence](../problems/inverse_period_doubling_zeros/)**
 
 - **Status:** partial
-- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `85308d5540ba`
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: the increasing sequence of all n with u\_n = 0, where u is the inverse of the period-doubling sequence under composition of power series over the field with two elements (A317544), is not k-regular for any k \>= 2. This answers Problem 29 of N. Rampersad and M. Stipulanti (arXiv:1807.11899) with no; they prove the same for the positions of 1. In CI: for m = 3 to 22, the first index from 2^m on at which this sequence has a gap of 2, which illustrates the proof. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not read.
 
@@ -667,10 +667,10 @@ Written proof (PROOF.md), reviewed for correctness by account D on another model
 **[The inverse of the generalized Thue-Morse sequence for primes above 3](../problems/inverse_thue_morse_primes/)**
 
 - **Status:** partial
-- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `85308d5540ba`
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every prime p \>= 5, Conjectures 2.15, 2.16 and 2.17 of L. Merta (DMTCS 22:1 (2020) \#15, arXiv:1810.03533) hold. Let c be the inverse, under composition of power series over the field with p elements, of the sequence of digit sums in base p. Then c\_(pm+i) = 0 for (p+1)/2 \<= i \<= p-2; the non-zero terms have density 0, no run of them is longer than (p+3)/2, and there are arbitrarily long runs of zeros; the automaton of c is reset by a word of length 2 and has the structure described in the source. The source had p = 3 and 5, and p = 2 from Gawron and Ulas. For p = 5 and p = 11 the proof uses explicit words that verify.py applies in CI. Also in CI: the automata for p = 3, 5 and 7, with 28, 2236 and 571306 states. No earlier proof was found in the places listed in STATEMENT.md, but two MathDB pages on Conjectures 2.15 and 2.16 were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
@@ -979,10 +979,10 @@ Not a record: nothing below 63 found; 27 \<= N \<= 63 stands (AAAI 2026 SAT sear
 **[Least sum of squared distances in a convex polygon of given perimeter](../problems/polygon_squared_distances/)**
 
 - **Status:** partial
-- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `85308d5540ba`
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for n \>= 3 the sum T\_n of the squared distances of all pairs of vertices of a convex n-gon with perimeter P satisfies T\_n \>= (n^2 - 1)/(8n) P^2, and the constant is best possible for every n. Among strictly convex polygons only the equilateral triangle has equality; for n \>= 4 the polygons that come close are near an isosceles triangle with base (n-1)P/(2n) and the other n - 3 vertices at the midpoint of the base. This answers remaining open problem 1 of Larcher and Pillichshammer (Amer. Math. Monthly 115 (2008), p. 354). Also proved there: the best constants for closed polygons that need not be convex, which sharpen Theorems 1 and 3 of arXiv:0912.3929. In CI: for n = 3 to 24, a strictly convex polygon with integer corners within the factor 1 + 10^-7 of the bound. Earlier bounds were 2n/(3 pi^2) P^2 and smaller. No earlier proof was found in the places listed in STATEMENT.md, but a paper of J. Januszewski (Geombinatorics XXI(3), 2012) whose title is close to the extremal example was not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
@@ -1027,10 +1027,10 @@ Reproduction, not new: W(x^2 + jx; 4) = 82, 81, 75, 89, 73, 53 for j = 2, 3, 4, 
 **[Log-concavity of the h\*-polynomials of the r-stable second hypersimplices (Braun-Solus)](../problems/r_stable_second_hypersimplex/)**
 
 - **Status:** partial
-- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `6a91d951407c`
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Let r \>= 1, n \>= 2r + 1, and let P be the r-stable second hypersimplex, the convex hull of the e\_i + e\_j with i, j at circular distance at least r mod n. By a written proof (PROOF.md, reviewed for correctness by account D on another model (RESULT.md, Review)): h\*\_i(P) is the number of sets of 2i elements of Z\_n with at most i elements in each window of r + 1 consecutive elements; the h\*-polynomial of P is log-concave without internal zeros, hence unimodal, for all n and r (Conjecture 4.16 of Braun and Solus, arXiv:1408.4713); and so are the independence polynomials I(G\_{n,r,l}; x) of their Conjecture 4.17, for all n, r, l. Not new: the formula and the log-concavity of h\*, and with them Conjecture 4.16, were proved first in github.com/octopus-sios/math-killer (28 November 2026), with another proof of the formula and the same step from it to log-concavity (found only after this folder was written). The inequality behind the log-concavity is a known theorem (Klartag-Lehec; Gozlan-Roberto-Samson-Tetali), proved again in PROOF.md. verify.py (CI) confirms the formula and the log-concavity of h\* for all 2r + 1 \<= n \<= 13 from the numbers of lattice points in the dilates of P. For Conjecture 4.17 no earlier proof was found in the places listed in STATEMENT.md; Zenodo was not searched, a related preprint there (Schubr, November 2026) was read only as an abstract, and no priority is claimed.
 
@@ -1126,7 +1126,7 @@ Reproduction, not new: beta (C\_95) \>= 9/8 from Maks23's published m = 14 certi
 - **Strength:** ✅ Lean 4 proof of the frozen statement, replayed by the kernel
 - **Checks:** `verify.py`, Lean `rook_domination_claim`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `c79e414b0b36`
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 gamma\_kt(K\_n \[\] K\_m) is the least number of cells of an n x m board such that every cell has at least k of them in its row and column, itself not counted. f(n,m,k) is the minimum over a + b = k of the least integer T with T \>= an, T \>= bm and T + a floor((T-an)/2) + b floor((T-bm)/2) \>= an + bm. Written proof (PROOF.md), reviewed for correctness by account D on another model at commit 85308d5540ba (RESULT.md, Review): gamma\_kt \>= f for all n, m, k; gamma\_kt = f for all k \>= 2 and m \>= n \>= 6k+12; gamma\_kt = kn if n \>= 2, m \>= k and m \>= (2k+1)n/3; so gamma\_kt(K\_n \[\] K\_n)/n tends to (k^2+4k+1)/(2(k+2)) for odd k. This concerns Open Problems 1 and 2 of Carballosa and Wisby, arXiv:2001.07850v4. Checked in CI: with the theorems, gamma\_kt = f for all m \>= n \>= 2k+2 and 2 \<= k \<= 20, and explicit sets, for k = 3 of 20 cells on 9 x 9 and 27 on 12 x 12 (the source has 21 and 28). For n \< 2k+2 the formula is only a lower bound. Added 2026-12-28 by account D (Lean 4, kernel-checked in CI, no sorry and no axioms beyond the three standard ones): with total k-dominating sets, gamma\_kt as the least size of one, the rook's graph and f defined in the frozen challenge, the first and the third of these statements are the frozen statement Claim (theorem rook\_domination\_claim): gamma\_kt \>= f on every board that has a total k-dominating set, and for n \>= 2, m \>= k and 3m \>= (2k+1)n a set of kn cells exists and gamma\_kt = f = kn. The second statement (m \>= n \>= 6k+12), the limit and Lemma 1 have no Lean proof: Lemma 1 uses an integral flow, which Mathlib does not have. The Lean definitions were written by the account that wrote the Lean proof, and account A compared them with the source (RESULT.md, Review). The values for k = 2 (arXiv:1509.08208) and k = 3 (arXiv:1807.08104) and the limit for even k (the source) were known. No earlier general formula was found in the places listed in STATEMENT.md; two papers of Burchett and others (2009, 2011), Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
@@ -1135,10 +1135,10 @@ gamma\_kt(K\_n \[\] K\_m) is the least number of cells of an n x m board such th
 **[Several gamblers: least variance of the time to ruin](../problems/ruin_time_least_variance/)**
 
 - **Status:** partial
-- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `c60526313e60`
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M \>= 1 of M times the maximum of N^2 - sum x\_i^2 - 2M sum (i - 1) x\_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. In CI: the least variances for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read.
 
@@ -1435,10 +1435,10 @@ Written proof (PROOF.md), not yet reviewed by a different model, not formalised,
 **[Largest spectral norm and least trace norm of tournament matrices](../problems/tournament_singular_values/)**
 
 - **Status:** partial
-- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `c60526313e60`
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for two questions of D. A. Gregory and S. J. Kirkland (Electron. J. Linear Algebra 5 (1999) 39-52). First, their conjecture on pp. 51-52: for n \>= 3 an irreducible tournament matrix of order n with the largest spectral norm is permutation similar to S\_n, the matrix of the transitive tournament with the arc 1 -\> n turned; the norm is given by an explicit equation. Second, Remark 2.3(4), p. 43: the transitive tournament has the least trace norm among all tournament matrices of order n, and only its copies have it; the same holds for det(yI + M M^T) for every y \> 0. In CI: both statements for all tournaments with 3 to 7 vertices, with whole numbers. No earlier answer was found in the places listed in STATEMENT.md. Two papers on the skew energy of tournaments (Ito 2017, Guo and Wang 2017) were not read, and Google Scholar, MathSciNet and zbMATH were not searched.
 
