@@ -18,7 +18,7 @@
   "sha256": "4ba70be134f132744ae5bf3387437eaadb87db1c46fe6ec113029d7013bf377c"
  },
  "ducci_two_dimensional_vanishing/verify.py": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "machine": "x86_64, Python 3.13.18",
   "seconds": 0,
   "sha256": "b2ef1292225f93642abdcae2db52852debca212c0d76edcab1f56a6f84e176ee"
@@ -54,7 +54,7 @@
   "sha256": "521e1a8beebe6d17b6b9466e4cfdb2c5bf0e8b2404baf5637df4d4cdcf576d94"
  },
  "self_generating_numeration_based/verify.py": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "machine": "x86_64, Python 3.13.18",
   "seconds": 0,
   "sha256": "0ad683e556b859f7f80698d89729ce42cd19262ac78739217fd6cdbb963577d7"
