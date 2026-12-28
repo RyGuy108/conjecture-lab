@@ -19,14 +19,14 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 | Metric | Count |
 | --- | ---: |
 | **Problems** (108 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **118** |
-| ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 4 |
-| 🟢 Written proof, reviewed for correctness by a different model or a person | 27 |
+| ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 5 |
+| 🟢 Written proof, reviewed for correctness by a different model or a person | 26 |
 | 🟡 Written proof, waiting for a review of its current text | 3 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **806 single claims**. A script in CI checks 584 of them, 136 were checked by program outside CI, 85 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **807 single claims**. A script in CI checks 585 of them, 136 were checked by program outside CI, 85 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -67,10 +67,10 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | | Problem | Result |
 | --- | --- | --- |
 | ✅ | [General position sets of the circulant digraphs Circ(n, {1, ..., d})](problems/circulant_general_position/) | The general position number is max(r, ⌊d/r⌋ + 1) for n = qd + r with 1 ≤ r ≤ d, as conjectured in arXiv:2604.15909; this formula has a Lean 4 proof. [Details](docs/results.md#circulant_general_position) |
+| ✅ | [Two-colourings with fractional defect: outerplanar graphs and rook's graphs](problems/fractional_defect_two_colours/) | Outerplanar graphs always have a two-colouring with fractional defect below 2, and rook's graphs with odd sides stay below the bound of Goddard and Xu. Written proof, reviewed for correctness by another model; both have a Lean 4 proof. [Details](docs/results.md#fractional_defect_two_colours) |
 | ✅ | [Isolation number, domination number and packing number in 2-trees and outerplanar graphs](problems/isolation_packing_two_trees/) | Conjecture 3 of Gómez and Gutiérrez is false, first at 17 vertices. Also three inequalities, two of them proved earlier in FlareZ123/sniper. [Details](docs/results.md#isolation_packing_two_trees) |
 | ✅ | [Colouring the orientation distance graphs of paths](problems/orientation_distance_paths/) | The orientation distance graph of a path with an even number n ≥ 6 of vertices has chromatic number 4, not 3 as conjectured. Written proof, reviewed for correctness by another model; this part has a Lean 4 proof. [Details](docs/results.md#orientation_distance_paths) |
 | 🟢 | [Least order of a graph needing four cops against an attacking robber](problems/attacking_robber_small/) | The least order is 12, attained by one cubic graph. The least order where the attacking robber costs two extra cops is 13. [Details](docs/results.md#attacking_robber_small) |
-| 🟢 | [Two-colourings with fractional defect: outerplanar graphs and rook's graphs](problems/fractional_defect_two_colours/) | Outerplanar graphs always have a two-colouring with fractional defect below 2, and rook's graphs with odd sides stay below the bound of Goddard and Xu. Written proof, reviewed for correctness by another model. [Details](docs/results.md#fractional_defect_two_colours) |
 | 🟢 | [Smallest claw-free subcubic graphs with no (1,1,3,3,4)-packing colouring](problems/gated_transversals_cubic/) | Apart from T(K₄) on 12 vertices, the least order is 36, with exactly four graphs. [Details](docs/results.md#gated_transversals_cubic) |
 | 🟢 | [Locating-dominating density of hexagonal strips](problems/hex_strip_locating/) | The minimum density for every k not divisible by 3, by an independent proof. Y. Tsujimura's preprint (December 2026) was first. [Details](docs/results.md#hex_strip_locating) |
 | 🟢 | [Saturation number of the house graph (5-cycle plus a chord)](problems/house_saturation/) | sat(n, house) = ⌈3(n−1)/2⌉ for every n ≥ 5 except n = 5 and n = 8, and all extremal graphs for odd n ≥ 7. [Details](docs/results.md#house_saturation) |

@@ -367,12 +367,12 @@ Written proof, read once by a second agent of the same model and reviewed for co
 **[Two-colourings with fractional defect: outerplanar graphs and rook's graphs](../problems/fractional_defect_two_colours/)**
 
 - **Status:** partial
-- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
-- **Checks:** `verify.py`
+- **Strength:** ✅ Lean 4 proof of the frozen statement, replayed by the kernel
+- **Checks:** `verify.py`, Lean `fractional_defect_claim`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `85308d5540ba`
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
-D(G,2) is the least possible largest defect when each vertex splits its weight 1 between two colours. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: D(G,2) \< 2 for every outerplanar graph G, and D(K\_m \[\] K\_n, 2) \< (m+n)/2 - 1 for all odd m, n \>= 3 with mn \> 9. These are Conjectures 1 and 3(b) of Goddard and Xu, arXiv:1702.01442v2. Checked in CI from the definition: the first for all outerplanar graphs with at most 10 vertices, the second for all such boards up to 11 x 11, with explicit boards. Their Conjectures 3(a) and 4 are not treated, and Conjecture 2 was refuted by others in December 2026. No earlier proof was found in the places listed in STATEMENT.md; the page on Conjecture 1 at mathdb.com, Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
+D(G,2) is the least possible largest defect when each vertex splits its weight 1 between two colours. Written proof (PROOF.md), reviewed for correctness by account D on another model at commit 85308d5540ba (RESULT.md, Review): D(G,2) \< 2 for every outerplanar graph G, and D(K\_m \[\] K\_n, 2) \< (m+n)/2 - 1 for all odd m, n \>= 3 with mn \> 9. These are Conjectures 1 and 3(b) of Goddard and Xu, arXiv:1702.01442v2. Checked in CI from the definition: the first for all outerplanar graphs with at most 10 vertices, the second for all such boards up to 11 x 11, with explicit boards. Added 2026-12-28 by account D (Lean 4, kernel-checked in CI, no sorry and no axioms beyond the three standard ones): with colourings, the defect, D(G, k) as the infimum over colourings of the largest defect, and outerplanar (a numbering of the vertices round a circle with no two edges crossing) defined in the frozen challenge, both statements are the frozen statement Claim (theorem fractional\_defect\_claim), the second with the bound ceil(m/2) + ceil(n/2) - 2 of the source; the same file proves that the infimum is attained. The Lean proof of the second statement uses explicit matrices and not Lemma 5 of PROOF.md, which has no Lean proof. The Lean definitions were written by the account that wrote the Lean proof; the comparison of them with the source by another account is still to come (RESULT.md, Lean proof). Their Conjectures 3(a) and 4 are not treated, and Conjecture 2 was refuted by others in December 2026. No earlier proof was found in the places listed in STATEMENT.md; the page on Conjecture 1 at mathdb.com, Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
 ### fractran_bbf24
 

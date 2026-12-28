@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from problems.fractional_defect_two_colours import check_lemmas, search, verify
+from problems.fractional_defect_two_colours import check_lemmas, lean_definitions_check, search, verify
 
 HERE = Path(__file__).parent
 
@@ -42,3 +42,8 @@ def test_check_lemmas() -> None:
 
 def test_check_lemmas_notices_wrong_statements() -> None:
     assert check_lemmas.main(["--self-test"]) == 0
+
+
+def test_lean_definitions_agree_with_the_source() -> None:
+    """The definitions of the Lean challenge, written out in Python, give what the source prints."""
+    assert lean_definitions_check.main() == 0
