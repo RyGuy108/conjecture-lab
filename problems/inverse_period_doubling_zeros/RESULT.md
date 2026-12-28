@@ -24,6 +24,8 @@ Before the folder was made, two other programs gave the same list up to m = 20. 
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** sections 4 and 5 give a reference and a reason for the two standard facts, and in section 5 every z' is in A, so the term O(log z) is gone. No statement changed.
+
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model that read the proof on its own and wrote the test program; I then re-derived every step myself, reran the program and read `verify.py` line by line. Author: account A on another model (COLLAB.md), so this is a review by a different model for

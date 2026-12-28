@@ -505,7 +505,6 @@ verify = ["verify.py"]
 source = ["arXiv:1807.11899", "OEIS:A317544"]
 statement = "Problem 29"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "85308d5540ba622a94ca2c42c44ef7dbafcd8a19"
 
 [problems.inverse_thue_morse_primes]
 title = "The inverse of the generalized Thue-Morse sequence for primes above 3"

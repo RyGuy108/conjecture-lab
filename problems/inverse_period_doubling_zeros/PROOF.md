@@ -54,12 +54,13 @@ because g_n = 2 means that b_n + 1 = a_j for some j, and then n is the number of
 
 ## 4. k is not a power of 2
 
-The set of base-k words, first digit first and without leading zeros, of the elements of S is an infinite regular language. By the pumping lemma it contains x y^i w for all i >= 0, with some words x, y, w and y not empty. Let y have length s. These words stand for numbers n_i = alpha k^(si) + beta with fixed rational numbers alpha and beta. Here alpha > 0, because the words have no leading zeros and get longer, so n_i tends to infinity. By section 3 there is an element of A
+The set of base-k words, first digit first and without leading zeros, of the elements of S is an infinite regular language: S is k-automatic, and for this it does not matter whether the automaton reads the first or the last digit first, because the reversal of a regular language is regular (J.-P. Allouche, J. Shallit, Automatic Sequences, Cambridge University Press, 2003). By the pumping lemma it contains x y^i w for all i >= 0, with some words x, y, w and y not empty. Let y have length s. These words stand for numbers n_i = alpha k^(si) + beta with fixed rational numbers alpha and beta. Here alpha > 0, because the words have no leading zeros and get longer, so n_i tends to infinity. By section 3 there is an element of A
 that is n_i (1 + o(1)), so its logarithm to base 2 is log_2 alpha + i s log_2 k + o(1). As k is not a power of 2, log_2 k is irrational, and these numbers are dense mod 1. So for infinitely many i the fractional part lies between two fixed numbers inside (log_2(10/8), log_2(11/8)), and for large i of this kind the element of A starts with 1010 in base 2. This contradicts (2).
 
 ## 5. k is a power of 2
 
-Then S is 2-automatic, since for k = 2^s being k-automatic and being 2-automatic is the same. Take a finite automaton that reads base-2 words, first digit first, and accepts the elements of S. The state after the word 1 0^r is periodic in r from some r_0 on, with a period P. For m > r_0 let T_m be the set of all t with 0 <= t < 2^(m - r_0) and 2^m + t in S. The word of 2^m + t is 1 0^(m-l) followed by the word of t, of length l <= m - r_0 (l = 0 for
+Then S is 2-automatic, since for k = 2^s being k-automatic and being 2-automatic is the same (same book, Theorem 6.6.4). The direction used here: let f be the indicator of S. It has finitely many subsequences f(k^q n + i), 0 <= i < k^q. A subsequence f(2^(sq+r) n + j) with 0 <= r < s and 0 <= j < 2^(sq+r) is one of them taken at 2^r n + j', where j = k^q j' + i and 0 <= j' < 2^r.
+So there are finitely many of these too. Take a finite automaton that reads base-2 words, first digit first, and accepts the elements of S. The state after the word 1 0^r is periodic in r from some r_0 on, with a period P. For m > r_0 let T_m be the set of all t with 0 <= t < 2^(m - r_0) and 2^m + t in S. The word of 2^m + t is 1 0^(m-l) followed by the word of t, of length l <= m - r_0 (l = 0 for
 t = 0). So for a given t, whether 2^m + t is in S depends only on m mod P, as long as t < 2^(m - r_0). Hence
 
     (4)   if m < m' and m = m' mod P, then T_m consists of the elements of T_m' below 2^(m - r_0).
@@ -70,7 +71,7 @@ By (4), the least element of T_m is, for all large m in a residue class mod P, a
 
     (5)   z = q + 1 + K_m + i.
 
-By section 3, z = q + 1 + j = O(2^(cm)), so z < 2^(m-1) for large m. Let 2^m + z' be one of these i elements other than 2^m. As z' < z < 2^(m-1), its word is 1 0^e followed by the word of z' with e >= 1, and by Lemma 2 z' is in A or all digits of z' are 1. So
-i = O(z^c) + O(log z) = o(z), and by (5) z = K_m (1 + o(1)) = (phi^(m+1)/sqrt(5)) (1 + o(1)).
+By section 3, z = q + 1 + j = O(2^(cm)), so z < 2^(m-1) for large m. Let 2^m + z' be one of these i elements; z' > 0, because 2^m is even and so not in A. As z' < z < 2^(m-1), its word is 1 0^e followed by the word of z', with e >= 1. By Lemma 2, z' is in A: either another block of zeros follows, and the word of z' has the second form of the lemma too, or z' has only ones, and their number is odd. So
+i = O(z^c) = o(z), and by (5) z = K_m (1 + o(1)) = (phi^(m+1)/sqrt(5)) (1 + o(1)).
 
 So log_2 z = (m + 1)c - log_2 sqrt(5) + o(1). Along the residue class m = m_0 + hP this is dense mod 1, because Pc is irrational. As in section 4, for infinitely many m in the class z starts with 1010 in base 2. Since z = o(2^m), the word of a_j = 2^m + z is 1 0^e z with e >= 1 and with z starting with 1010. This contradicts (2). QED
