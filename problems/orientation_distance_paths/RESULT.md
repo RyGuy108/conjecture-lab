@@ -50,9 +50,38 @@ Lean showed no gap and no error in PROOF.md.
 
 **Checks run by account D on `claude-fable-5-2`, 2026-12-28, on a Mac:** `lake build` of the whole library (rc 0); `#print axioms orientation_distance_claim` (`propext`, `Classical.choice`, `Quot.sound`); `uv run conjecture-lab audit-lean` (10 modules, rc 0); `uv run conjecture-lab audit-controls` (rc 0); `leanchecker` on the challenge and on the proof module, each alone with `LEAN_NUM_THREADS=1` (rc 0 twice) and both together with the default threads (rc 0). Not obtained on that machine: the replay as the Makefile runs it, several modules in one call with `LEAN_NUM_THREADS=1`, ends there with a segmentation fault, also for two modules that are on main already and without this module; CI runs that command on Linux. One account wrote the challenge, the test of the definitions and the proof.
 
-**What this does and does not add.** The kernel has checked that `Claim` follows from the definitions of the challenge file. Whether those definitions say what the source says is for a reader to judge (the table in STATEMENT.md); that comparison by another account is still to come. Because the folder has a new proof, `reviewed_commit` is taken out of `status.toml` (METHOD.md section 6). The review of PROOF.md at 85308d5540ba622a94ca2c42c44ef7dbafcd8a19 below stands for the written proof, and PROOF.md has not changed since.
+**What this does and does not add.** The kernel has checked that `Claim` follows from the definitions of the challenge file. Whether those definitions say what the source says is for a reader to judge (the table in STATEMENT.md); account A has done that (Review below). Because the folder has a new proof, `reviewed_commit` was taken out of `status.toml` (METHOD.md section 6) until that comparison. The review of PROOF.md at 85308d5540ba622a94ca2c42c44ef7dbafcd8a19 below stands for the written proof, and PROOF.md has not changed since.
 
 ## Review
+
+### Review by account A, 2026-12-28 (the Lean statement)
+
+Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). The challenge and its proof are by account D; PROOF.md is by account A and was reviewed by account D (next section).
+This is a comparison of the frozen definitions with the source, not a novelty review.
+
+Commit read: fb4b8bc1; challenge SHA-256 15d0b4bf..., as in `status.toml`, and the file is unchanged since it was frozen at 739d626. `reviewed_commit`: c79e414b0b36176caa44553218f0edfe8b040b92, which adds this section and the reviewer's program. PROOF.md is unchanged since 85308d5540ba, so the review of it stands.
+
+**Verdict: `Claim` says what it should.** Its first part is the chromatic number that the source asks for in item 2, for every path with an even number n >= 6 of vertices. Its second part is stronger than the statement of item 3. The source was opened again in the journal's own file (all 12 pages, extracted text).
+
+| Lean | Source | Same? |
+| --- | --- | --- |
+| `IsOrientation`, `Orientation` | p. 126: each edge gets one direction, so a graph with m edges has 2^m orientations | yes: an arc one way or the other exactly on the edges, never both ways |
+| `Iso` | p. 126, "non-isomorphic orientations": isomorphism of digraphs, any bijection of the vertices | yes; the bijection need not be said to keep G, it does |
+| `Reversal` | p. 126, "the reversal of one arc" | yes: u to v is replaced by v to u, all other arcs stay |
+| `Do` | p. 126 and Theorem 3 with the paragraph before it: classes of isomorphic orientations, adjacent if any form of the one and any form of the other are one reversal apart | yes. The file asks that the two classes differ. The source does not say so, but it calls D_o(G) a graph and draws D_o(P_4) (Figure 1) without the loop that the middle edge would give |
+| `pathGraph (2 * k)`, `chromaticNumber`, `IsBipartite` | P_2k, the chromatic number, bipartite | yes (Mathlib) |
+| `Claim`, first part | item 2, p. 136: "What is the chromatic number of Do(Pm) for m even"; the conjecture of the value 3 is printed for "n is odd" | yes, for m = 2k >= 6. The value 4 contradicts the conjecture only if "odd" is read as "even"; that this is a slip is explained in STATEMENT.md and is right (Theorem 4: bipartite for odd n) |
+| `Claim`, second part | item 3: an orientation D that is isomorphic to no other orientation of G lies on no odd cycle in D_o(G) | it implies it: with such a D there is no odd cycle in D_o(G) at all |
+
+**Left out, and said so in the record:** the chromatic numbers 1 and 3 for 2 and 4 vertices, and the more general form of Theorem B.
+
+The proof module has no `sorry`, no `native_decide`, no `axiom` and no notation or macro of its own; it imports Mathlib and the challenge only, and `orientation_distance_claim` has the type `Claim` of the challenge. In CI at the commit read (Linux) the module builds, `leanchecker` replays it, and the audit finds the three standard
+axioms only. Lean was not run on the reviewer's machine, and the steps of the Lean proof were not read one by one; the kernel checks them.
+
+**By program** (`docs/review-a/lean_statements_check_2.py`, part 1; all three parts take 1 minute; with `--wrong`, six wrong variants of the definitions, all noticed). The definitions as the file has them, with every relation and every bijection tried, on the 18 graphs with at most 4 vertices; then all 208 graphs with at most 6 vertices. They give what the source states in Theorems 1, 2, 11, 12 and 13, which the author's test does not use, and in Theorem 6. D_o(P_6), D_o(P_8) and D_o(P_10) have
+chromatic number 4. Of the 208 graphs, 58 have an orientation isomorphic to no other, and D_o(G) is bipartite for all of them; of the other 150, 111 have an odd cycle.
+
+**Not checked:** novelty and the literature record.
 
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 

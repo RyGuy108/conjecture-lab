@@ -45,7 +45,7 @@ statement = "there is no k >= 3 for which the orientation distance graph of the 
 value = ""
 method = "lean"
 check = "ci"
-rests_on = "ConjectureLab/Problems/OrientationDistancePaths.lean, theorem orientation_distance_claim, whose type is Claim; the definitions of the challenge file (orientation, isomorphism of orientations, reversal of an arc, orientation distance graph) are for the reviewer to compare with the source (table in STATEMENT.md), and no account other than their author's has done so yet"
+rests_on = "ConjectureLab/Problems/OrientationDistancePaths.lean, theorem orientation_distance_claim, whose type is Claim; the definitions of the challenge file (orientation, isomorphism of orientations, reversal of an arc, orientation distance graph) were compared with the source by account A, another account than their author's (RESULT.md, Review)"
 novelty = "none"
 previous_best = ""
 previous_best_source = "at least 3 for the paths, and the second statement claimed in part with a proof that the source calls incomplete: Goddard and Kanakadandi, doi:10.7151/dmgt.1349 (opened 2026-12-26; the definitions on p. 126 opened again on 2026-12-27)"
