@@ -35,6 +35,8 @@ Before the folder was made, the largest inscribed ball was computed for the nine
 
 ## Review
 
+**PROOF.md changed after the review below (2026-12-28, account A), and the change has not been reviewed:** (7) has the case y = x, and section 5 says what a search that goes down finds and what the guess about the printed numbers does not explain. No theorem changed.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model. The author is account A on another model. The reviewer re-derived every lemma and theorem of PROOF.md by hand, read both papers of Tovey in the author's copies, read `verify.py` and `verify_plane.py` line by line, wrote two programs (the list of cubes of Part B in fractions; the table of section 5) and fed the two verify scripts 34 records of his own. The helper re-derived the proof separately, wrote a third program and made 73 records; the reviewer ran that program and those records again and checked each of the helper's findings against the text before taking it over. This is a review of correctness, not of novelty.

@@ -274,7 +274,6 @@ verify = ["verify.py", "verify_plane.py"]
 source = ["https://www2.isye.gatech.edu/~ctovey/publications/papers/brauningercomment.pdf", "https://theses.fr/2016CERG0810/document", "doi:10.1177/0951629810390901"]
 statement = "Uniqueness of the finagle point (Tovey, p. 3); of the strong point, the finagle point and the epsilon*-core (Nganmeni, p. 112)"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "1293cda93570d29a815048e7898540077a5f8796"
 
 [problems.ex_c6_small]
 title = "Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds"
