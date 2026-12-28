@@ -16,7 +16,7 @@ Python 3.13 on a cloud machine, 2026-12-27.
 
 | What | Command | Time |
 | --- | --- | --- |
-| The hitting times of the four graphs, with whole numbers | `uv run python problems/symmetric_hitting_times/verify.py` | under 1 s |
+| The hitting times of the four graphs as recorded (graph6 strings), with whole numbers | `uv run python problems/symmetric_hitting_times/verify.py` | under 1 s |
 | The steps of the proofs on small graphs; no graph with at most 7 vertices that is reversible and not regular | `uv run python problems/symmetric_hitting_times/check_lemmas.py` | 3 s |
 | Three wrong variants, all noticed | `... check_lemmas.py --self-test` | under 1 s |
 | Controls | `uv run conjecture-lab check` | |
