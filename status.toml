@@ -871,6 +871,17 @@ statement = "(3.5)"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "6a988dc56d46417996bd0d4ea9150cbd60da9eb2"
 
+[problems.simplex_edge_lengthening]
+title = "Lengthening all edges of a simplex: the sharp volume bound in every dimension"
+status = "partial"
+area = "geometry"
+summary = "If every edge of a simplex grows by t, the volume grows at least by the factor (1 + t/mean edge)ⁿ, in every dimension; Schwartz had this for tetrahedra. In hyperbolic space the volume grows too. Written proofs, not reviewed yet."
+claim = "X is a nondegenerate simplex with edges d_ij, n its dimension, t > 0. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised. In Euclidean space, for every n >= 2: the simplex with edges d_ij + t exists and its volume is at least (1 + t/(mean edge))^n times that of X, with equality only for the regular simplex. For n = 3 this is Theorem 1.1 of R. E. Schwartz (arXiv:1407.4104), proved there by computer; for other n the source has existence and growth of the volume without the factor, and it wishes for a conceptual proof. In hyperbolic space of any dimension the longer simplex exists and has a larger volume, which answers a wish on p. 6 there. On a sphere it can fail to exist; a condition under which it exists is given, and nothing is shown about its volume. In CI, with integers: the Euclidean bound for 64290 simplices with small integer edges, n = 2 to 5. No earlier proof was found in the places listed in STATEMENT.md, but several papers on inequalities for simplices could not be read there, Leng 1997 (Geom. Dedicata 68) first of all, so nothing is called new."
+verify = ["verify.py"]
+source = ["arXiv:1407.4104", "doi:10.1007/s10711-014-0007-y"]
+statement = "Theorems 1.1 and 1.2 in every dimension, and p. 6: hyperbolic and spherical versions"
+lemma_check = "check_lemmas.py"
+
 [problems.small_arithmetic_circuits]
 title = "Small Boolean circuits for SUM, MAJ and SORT"
 status = "partial"
