@@ -1090,6 +1090,18 @@
   {open in the two sources (opened 2026-12-27)}%
   {open in the two sources (opened 2026-12-27)}%
   {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{election_solution_points/epsilon_core_plane}{}{there is no proper simple game without a core point, for voters in the plane, with two points in the eps*-core or with a local minimum of the epsilon radius that is not the least value}%
+  {left open by Nganmeni, thesis 2016, p. 112; an example with three local minima is printed in Tovey, Math. Social Sciences 60 (2010), author's copy p. 4 (both opened 2026-12-28), and does not agree with this}%
+  {left open by Nganmeni, thesis 2016, p. 112; an example with three local minima is printed in Tovey, Math. Social Sciences 60 (2010), author's copy p. 4 (both opened 2026-12-28), and does not agree with this}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{election_solution_points/level_sets_plane}{}{there is no proper simple game, for voters in the plane, and no number c for which the set of the points with finagle radius at most c, or with epsilon radius at most c, is not connected or has a hole}%
+  {none found; Tovey, Math. Social Sciences 60 (2010), author's copy p. 4, prints an example with a disconnected level set (opened 2026-12-28)}%
+  {none found; Tovey, Math. Social Sciences 60 (2010), author's copy p. 4, prints an example with a disconnected level set (opened 2026-12-28)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{election_solution_points/five_voters_epsilon}{}{for majority rule with the five voters (4, 8), (6, 3), (11, 14), (1, 5), (9, 2.5) the epsilon radius is at least 0.798 at (5.504, 4.998), 0.643 at (6.065, 5.935), 1.005 at (5.469, 4.525), 4.415 at (2, 0.5), and at most 3.521 at (2, 2) and 5.221 at (2, -1), so it is not convex}%
+  {Tovey, Math. Social Sciences 60 (2010), author's copy p. 4, prints the values 0.261, 0.235 and 0.251 for the first three points, and states that the function is not convex (opened 2026-12-28)}%
+  {Tovey, Math. Social Sciences 60 (2010), author's copy p. 4, prints the values 0.261, 0.235 and 0.251 for the first three points, and states that the function is not convex (opened 2026-12-28)}%
+  {re-checked by \texttt{verify\_plane.py} in CI on every pull request; rests on an argument no script checks}
 \claim@def{election_solution_points/strong_point}{}{there is no proper simple game without a core point, for voters in R\textasciicircum{}m with m $\ge$ 2, with two strong points}%
   {m $=$ 2 and majority rule: Owen and Shapley, Int. J. Game Theory 18 (1989), as quoted by Nganmeni, thesis 2016, p. 112 (opened 2026-12-27; the paper of 1989 was not read)}%
   {m $=$ 2 and majority rule: Owen and Shapley, Int. J. Game Theory 18 (1989), as quoted by Nganmeni, thesis 2016, p. 112 (opened 2026-12-27; the paper of 1989 was not read)}%
@@ -1098,6 +1110,9 @@
   for majority rule with the nine voters (-96, 0, 40), (-96, 0, -40), (48, 84, 40), (48, 84, -40), (48, -84, 40), (48, -84, -40), (8, 0, 0), (-4, 7, 0), (-4, -7, 0) the finagle radius and the epsilon radius are at least 93/20 at every point of the plane x3 $=$ 0 and less than 93/20 at (0, 0, 4) & uniqueness is left open by Tovey, J. Theoretical Politics 23 (2011), author's copy p. 3, and by Nganmeni, thesis 2016, p. 112 (both opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   for every m $\ge$ 3 there are nine voters in R\textasciicircum{}m with at least two finagle points and with at least two points in the eps*-core & open in the two sources (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
   there is no proper simple game without a core point, for voters in the plane, with two finagle points or with a local minimum of the finagle radius that is not the least value & open in the two sources (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no proper simple game without a core point, for voters in the plane, with two points in the eps*-core or with a local minimum of the epsilon radius that is not the least value & left open by Nganmeni, thesis 2016, p. 112; an example with three local minima is printed in Tovey, Math. Social Sciences 60 (2010), author's copy p. 4 (both opened 2026-12-28), and does not agree with this & written proof, not reviewed; rests on an argument no script checks \\
+  there is no proper simple game, for voters in the plane, and no number c for which the set of the points with finagle radius at most c, or with epsilon radius at most c, is not connected or has a hole & none found; Tovey, Math. Social Sciences 60 (2010), author's copy p. 4, prints an example with a disconnected level set (opened 2026-12-28) & written proof, not reviewed; rests on an argument no script checks \\
+  for majority rule with the five voters (4, 8), (6, 3), (11, 14), (1, 5), (9, 2.5) the epsilon radius is at least 0.798 at (5.504, 4.998), 0.643 at (6.065, 5.935), 1.005 at (5.469, 4.525), 4.415 at (2, 0.5), and at most 3.521 at (2, 2) and 5.221 at (2, -1), so it is not convex & Tovey, Math. Social Sciences 60 (2010), author's copy p. 4, prints the values 0.261, 0.235 and 0.251 for the first three points, and states that the function is not convex (opened 2026-12-28) & re-checked by \texttt{verify\_plane.py} in CI on every pull request; rests on an argument no script checks \\
   there is no proper simple game without a core point, for voters in R\textasciicircum{}m with m $\ge$ 2, with two strong points & m $=$ 2 and majority rule: Owen and Shapley, Int. J. Game Theory 18 (1989), as quoted by Nganmeni, thesis 2016, p. 112 (opened 2026-12-27; the paper of 1989 was not read) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{fermat_digit_sum_prime/no_prime_to_30}{30}{A108301: the decimal digit sum a(n) of 2\textasciicircum{}(2\textasciicircum{}n)+1 is not prime for any n from 12 up to 30}%
   {$\ge$ 33}%
@@ -3701,31 +3716,26 @@
   {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
 \@namedef{claim@rows@spencer_discrepancy_lower}{%
   C\_10c * sqrt(8) $\ge$ 5 & $\ge$ 5 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
-\claim@def{stratified_sampling_precedence/grid_max_plus_mean}{}{for all n rates that are multiples of 1/d, (n, d) $=$ (2, 40), (3, 24), (4, 16), (5, 12), (6, 12), (7, 8), (8, 8): if max + mean $\le$ 1, then P(X $>$ Y) $\ge$ P(X $<$ Y), with equality only for equal rates}%
+\claim@def{stratified_sampling_precedence/grid_max_plus_twice_mean}{}{for all n rates that are multiples of 1/d, (n, d) $=$ (2, 40), (3, 24), (4, 16), (5, 12), (6, 12), (7, 8), (8, 8): if max + 2 mean $\le$ 3/2, then P(X $>$ Y) $\ge$ P(X $<$ Y), and if min + 2 mean $\ge$ 3/2, the reverse, with equality only for equal rates}%
   {n $=$ 2 for all rates: Boland, Singh and Cukic, doi:10.1239/jap/1077134668, Example 3 (opened 2026-12-27)}%
   {n $=$ 2 for all rates: Boland, Singh and Cukic, doi:10.1239/jap/1077134668, Example 3 (opened 2026-12-27)}%
-  {re-checked by \texttt{verify.py} in CI on every pull request}
-\claim@def{stratified_sampling_precedence/grid_max_plus_twice_mean}{}{for all n rates that are multiples of 1/d, (n, d) $=$ (2, 40), (3, 24), (4, 16), (5, 12), (6, 12), (7, 8), (8, 8): if max + 2 mean $\le$ 3/2, then P(X $>$ Y) $\ge$ P(X $<$ Y)}%
-  {}%
-  {}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
 \claim@def{stratified_sampling_precedence/examples_above_three_halves}{}{there are rates with max + 2 mean $<$ 3/2 + 1/100 and P(X $>$ Y) $<$ P(X $<$ Y), for 5 values of max}%
   {}%
   {}%
   {re-checked by \texttt{verify.py} in CI on every pull request}
-\claim@def{stratified_sampling_precedence/best_constant}{}{there are no rates, not all equal, with max + mean $\le$ 1 (in particular none that are all at most 1/2) and P(X $>$ Y) $\le$ P(X $<$ Y); for every c $>$ 1/2 there are rates in (1/2, c] with P(X $>$ Y) $<$ P(X $<$ Y)}%
-  {conjectured for small rates in the source, Remark 3, p. 80 (opened 2026-12-27); for max + mean $\le$ 1/2 it follows from Darroch's theorem and from I. Kleiner, arXiv:2610.10664v1, Theorem 1.1, with an averaging argument (PROOF.md, section 5; opened 2026-12-27)}%
-  {conjectured for small rates in the source, Remark 3, p. 80 (opened 2026-12-27); for max + mean $\le$ 1/2 it follows from Darroch's theorem and from I. Kleiner, arXiv:2610.10664v1, Theorem 1.1, with an averaging argument (PROOF.md, section 5; opened 2026-12-27)}%
+\claim@def{stratified_sampling_precedence/best_constant}{}{there are no rates, not all equal, with max + 2 mean $\le$ 3/2 (in particular none with mean $\le$ 1/4 and none that are all at most 1/2) and P(X $>$ Y) $\le$ P(X $<$ Y); for every c $>$ 1/2 there are rates in (1/2, c] with P(X $>$ Y) $<$ P(X $<$ Y)}%
+  {conjectured for small rates in the source, Remark 3, p. 80 (opened 2026-12-27); for max + mean $\le$ 1/2 it follows from Darroch's theorem and from I. Kleiner, arXiv:2610.10664v1, Theorem 1.1, with an averaging argument (PROOF.md, section 6; opened 2026-12-27)}%
+  {conjectured for small rates in the source, Remark 3, p. 80 (opened 2026-12-27); for max + mean $\le$ 1/2 it follows from Darroch's theorem and from I. Kleiner, arXiv:2610.10664v1, Theorem 1.1, with an averaging argument (PROOF.md, section 6; opened 2026-12-27)}%
   {written proof, not reviewed; rests on an argument no script checks}
 \claim@def{stratified_sampling_precedence/weaker_condition_limit}{}{there is no A $>$ 3/2 such that max + 2 mean $\le$ A implies P(X $>$ Y) $\ge$ P(X $<$ Y), and no B $>$ 1/4 such that mean $\le$ B implies it}%
   {}%
   {}%
   {written proof, not reviewed; rests on an argument no script checks}
 \@namedef{claim@rows@stratified_sampling_precedence}{%
-  for all n rates that are multiples of 1/d, (n, d) $=$ (2, 40), (3, 24), (4, 16), (5, 12), (6, 12), (7, 8), (8, 8): if max + mean $\le$ 1, then P(X $>$ Y) $\ge$ P(X $<$ Y), with equality only for equal rates & n $=$ 2 for all rates: Boland, Singh and Cukic, doi:10.1239/jap/1077134668, Example 3 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
-  for all n rates that are multiples of 1/d, (n, d) $=$ (2, 40), (3, 24), (4, 16), (5, 12), (6, 12), (7, 8), (8, 8): if max + 2 mean $\le$ 3/2, then P(X $>$ Y) $\ge$ P(X $<$ Y) &  & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for all n rates that are multiples of 1/d, (n, d) $=$ (2, 40), (3, 24), (4, 16), (5, 12), (6, 12), (7, 8), (8, 8): if max + 2 mean $\le$ 3/2, then P(X $>$ Y) $\ge$ P(X $<$ Y), and if min + 2 mean $\ge$ 3/2, the reverse, with equality only for equal rates & n $=$ 2 for all rates: Boland, Singh and Cukic, doi:10.1239/jap/1077134668, Example 3 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
   there are rates with max + 2 mean $<$ 3/2 + 1/100 and P(X $>$ Y) $<$ P(X $<$ Y), for 5 values of max &  & re-checked by \texttt{verify.py} in CI on every pull request \\
-  there are no rates, not all equal, with max + mean $\le$ 1 (in particular none that are all at most 1/2) and P(X $>$ Y) $\le$ P(X $<$ Y); for every c $>$ 1/2 there are rates in (1/2, c] with P(X $>$ Y) $<$ P(X $<$ Y) & conjectured for small rates in the source, Remark 3, p. 80 (opened 2026-12-27); for max + mean $\le$ 1/2 it follows from Darroch's theorem and from I. Kleiner, arXiv:2610.10664v1, Theorem 1.1, with an averaging argument (PROOF.md, section 5; opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  there are no rates, not all equal, with max + 2 mean $\le$ 3/2 (in particular none with mean $\le$ 1/4 and none that are all at most 1/2) and P(X $>$ Y) $\le$ P(X $<$ Y); for every c $>$ 1/2 there are rates in (1/2, c] with P(X $>$ Y) $<$ P(X $<$ Y) & conjectured for small rates in the source, Remark 3, p. 80 (opened 2026-12-27); for max + mean $\le$ 1/2 it follows from Darroch's theorem and from I. Kleiner, arXiv:2610.10664v1, Theorem 1.1, with an averaging argument (PROOF.md, section 6; opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
   there is no A $>$ 3/2 such that max + 2 mean $\le$ A implies P(X $>$ Y) $\ge$ P(X $<$ Y), and no B $>$ 1/4 such that mean $\le$ B implies it &  & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{sumfree_partition_cyclic/s3_41_lower}{36}{S\_3(41) $\ge$ 36}%
   {$=$ 36}%
