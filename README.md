@@ -20,8 +20,8 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 | --- | ---: |
 | **Problems** (118 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **128** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
-| 🟢 Written proof, reviewed for correctness by a different model or a person | 27 |
-| 🟡 Written proof, waiting for a review of its current text | 10 |
+| 🟢 Written proof, reviewed for correctness by a different model or a person | 31 |
+| 🟡 Written proof, waiting for a review of its current text | 6 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
@@ -81,10 +81,10 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Damage number of Kneser graphs KG(n, k)](problems/kneser_damage_number/) | dmg(KG(n, k)) = 2·C(n−2, k−1) for all k ≥ 2 and n ≥ 2k + 2. The case n = 2k + 1 is open for k ≥ 4. [Details](docs/results.md#kneser_damage_number) |
 | 🟢 | [Representation numbers of rook and knight graphs](problems/representation_number_chessboards/) | Rook graphs, 2 ≤ m ≤ n: m if m = n, otherwise m + 1. Others had proved m = 3 and 4 before. Knight graphs with m, n ≥ 4: at least 4 on all but five boards. [Details](docs/results.md#representation_number_chessboards) |
 | 🟢 | [Representation numbers of the cubes Q_4, Q_5 and Q_6](problems/representation_number_cube5/) | R(Q₅) = R(Q₆) = 4, so 5 is the least n with R(Qₙ) < n. Halldórsson and Kitaev announced the upper bounds earlier. [Details](docs/results.md#representation_number_cube5) |
+| 🟢 | [Graphs with symmetric hitting times that are not regular](problems/symmetric_hitting_times/) | A graph can have symmetric hitting times and not be regular: an example with 24 vertices of degrees 7 and 8, checked in CI, and an infinite family with a written proof. [Details](docs/results.md#symmetric_hitting_times) |
+| 🟢 | [Graphs with exactly one k-factor](problems/unique_k_factor_degrees/) | A graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k ≥ 3: a question of 2017. Written proof, reviewed for correctness by another model. [Details](docs/results.md#unique_k_factor_degrees) |
 | 🟡 | [Neighbourhoods in line graphs](problems/line_graph_neighbourhoods/) | Šoltés's two problems of 1992: line graphs with pairwise nonisomorphic neighbourhoods exist exactly for n ≥ 7 vertices, and the neighbourhoods do not decide whether a graph is a line graph. Written proof, waiting for review. [Details](docs/results.md#line_graph_neighbourhoods) |
 | 🟡 | [Odd dominating sets of complements of cycle powers](problems/odd_domination_cycle_powers/) | All odd dominating sets of complements of cycle powers, and graphs that reach 2n − 3 for the sum with the complement: one conjecture and six problems of 2001 to 2005. Written proof, waiting for review. [Details](docs/results.md#odd_domination_cycle_powers) |
-| 🟡 | [Graphs with symmetric hitting times that are not regular](problems/symmetric_hitting_times/) | A graph can have symmetric hitting times and not be regular: an example with 24 vertices of degrees 7 and 8, checked in CI, and an infinite family with a written proof. [Details](docs/results.md#symmetric_hitting_times) |
-| 🟡 | [Graphs with exactly one k-factor](problems/unique_k_factor_degrees/) | A graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k ≥ 3: a question of 2017. Written proof, waiting for review. [Details](docs/results.md#unique_k_factor_degrees) |
 | 🔵 | [Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10](problems/cage_degree6_girth9_10/) | n(6,9) ≤ 3960 and n(6,10) ≤ 6480. The House of Graphs records, 3420 and 4896, are better. [Details](docs/results.md#cage_degree6_girth9_10) |
 | 🔵 | [Choice number of K_{7,n}: the 4-choosability threshold t_3(4)](problems/choice_threshold_k7n/) | t₃(4) = 91: K(7,n) is 4-choosable exactly for n ≤ 90. No earlier source found for the value. [Details](docs/results.md#choice_threshold_k7n) |
 | 🔵 | [Choice number of K_{8,n}: the 6-choosability threshold t_2(6)](problems/choice_threshold_k8n/) | t₂(6) = 21038, an independent check. T. Correia published the value first. [Details](docs/results.md#choice_threshold_k8n) |
@@ -144,12 +144,12 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | --- | --- | --- |
 | 🟢 | [Boxes tiled by integer cubes of side at least 2](problems/boxes_by_cubes/) | Every box with all sides at least 38 can be tiled. Exact conditions for thickness 2 to 6 and 8; other thicknesses are open in part. [Details](docs/results.md#boxes_by_cubes) |
 | 🟢 | [Area of a cyclic polygon against the product of s - a_i](problems/cyclic_polygon_product/) | For n ≥ 5 the regular n-gon has the largest area among cyclic n-gons with the same product of the numbers s − aᵢ. Written proof, reviewed for correctness by another model. [Details](docs/results.md#cyclic_polygon_product) |
+| 🟢 | [Pairs of points joined by monotone sequences](problems/monotone_linked_pairs/) | Two conjectures of Nakamigawa and Watanabe (2004) on pairs of points at the ends of long monotone sequences hold for all n and k. Written proof, reviewed for correctness by another model. [Details](docs/results.md#monotone_linked_pairs) |
 | 🟢 | [Width, inradius, circumradius and diameter of convex sets with one interior lattice point](problems/one_interior_lattice_point/) | A 1999 conjecture of Awyong and Scott on convex sets with one interior lattice point is false: a slightly larger equilateral triangle beats their bounds. Written proof that it is optimal, reviewed for correctness by another model. [Details](docs/results.md#one_interior_lattice_point) |
 | 🟢 | [Equally spaced lines minimize the p-frame energy of N points on the circle for 2 floor(N/2) - 2 < p < 2 floor(N/2)](problems/pframe_circle_ngon/) | For every N ≥ 5 and every p in this range the equally spaced lines are the only minimum. [Details](docs/results.md#pframe_circle_ngon) |
 | 🟢 | [Least sum of squared distances in a convex polygon of given perimeter](problems/polygon_squared_distances/) | A convex n-gon of perimeter 1 has sum of squared vertex distances at least (n² − 1)/(8n), and this is best possible for every n. Written proof, reviewed for correctness by another model. [Details](docs/results.md#polygon_squared_distances) |
 | 🟢 | [Log-concavity of the h*-polynomials of the r-stable second hypersimplices (Braun-Solus)](problems/r_stable_second_hypersimplex/) | Conjectures 4.16 and 4.17 of Braun and Solus hold. octopus-sios/math-killer proved 4.16 first. [Details](docs/results.md#r_stable_second_hypersimplex) |
 | 🟡 | [Which solution points of a spatial election are unique?](problems/election_solution_points/) | Majority voting: the finagle point is unique in the plane, not in dimension 3 and more; the strong point always is; the least epsilon-core need not be in dimension 3 and more, the plane is open. Written proof, waiting for review. [Details](docs/results.md#election_solution_points) |
-| 🟡 | [Pairs of points joined by monotone sequences](problems/monotone_linked_pairs/) | Two conjectures of Nakamigawa and Watanabe (2004) on pairs of points at the ends of long monotone sequences hold for all n and k. Written proof, waiting for review. [Details](docs/results.md#monotone_linked_pairs) |
 | 🔵 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | A 59-point set for n = 28. S. Park published one of the same size first. [Details](docs/results.md#cube_no_four_coplanar) |
 | 🔵 | [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | Sets of 194 points for n = 12 and 222 points for n = 13, and bounds for n = 14 to 18. [Details](docs/results.md#cube_no_three_in_line) |
 | 🔵 | [Three-colour L-problem: colour the n x n grid with no monochromatic L](problems/grid_l_three_colour/) | No such colouring of the 21 × 21 grid found. The known bounds 21 ≤ R₃(L) ≤ 493 stand. [Details](docs/results.md#grid_l_three_colour) |
@@ -207,8 +207,8 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 
 | | Problem | Result |
 | --- | --- | --- |
+| 🟢 | [The largest Hall exponent of the line digraph of a strong tournament](problems/tournament_hall_exponent/) | Among the strong tournaments of order n, the one named by Brualdi and Kiernan has the line digraph with the largest Hall exponent, for every n. Written proof, reviewed for correctness by another model. [Details](docs/results.md#tournament_hall_exponent) |
 | 🟢 | [Largest spectral norm and least trace norm of tournament matrices](problems/tournament_singular_values/) | The strongly connected tournament of largest spectral norm is the transitive one with a single arc turned, as conjectured in 1999. Written proof, reviewed for correctness by another model. [Details](docs/results.md#tournament_singular_values) |
-| 🟡 | [The largest Hall exponent of the line digraph of a strong tournament](problems/tournament_hall_exponent/) | Among the strong tournaments of order n, the one named by Brualdi and Kiernan has the line digraph with the largest Hall exponent, for every n. Written proof, waiting for review. [Details](docs/results.md#tournament_hall_exponent) |
 
 ### Mathematical physics and dynamics
 
