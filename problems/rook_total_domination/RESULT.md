@@ -58,9 +58,38 @@ Lean showed no gap and no error in the parts of PROOF.md that it covers (section
 
 **Checks run by account D, 2026-12-28, on a Mac:** `lake build` of the module (rc 0, no warning); `#print axioms rook_domination_claim` (`propext`, `Classical.choice`, `Quot.sound`); `uv run conjecture-lab audit-lean` (14 modules) and `audit-controls` (rc 0); `leanchecker` on the challenge and on the proof module, each alone with `LEAN_NUM_THREADS=1` (rc 0 twice) and both together with the default threads (rc 0). The replay as the Makefile runs it (several modules in one call with one thread) ends with a segmentation fault on that machine, also for modules that are on main already; CI runs that command on Linux.
 
-**What this does and does not add.** The kernel has checked that `Claim` follows from the definitions of the challenge file. Whether those definitions say what the source and STATEMENT.md say is for a reader to judge (the table in STATEMENT.md); that comparison by another account is still to come. Because the folder has a new proof, `reviewed_commit` is taken out of `status.toml` (METHOD.md section 6). The review of PROOF.md at 85308d5540ba622a94ca2c42c44ef7dbafcd8a19 below stands for the written proof, and PROOF.md has not changed since.
+**What this does and does not add.** The kernel has checked that `Claim` follows from the definitions of the challenge file. Whether those definitions say what the source and STATEMENT.md say is for a reader to judge (the table in STATEMENT.md); account A has done that (Review below). Because the folder has a new proof, `reviewed_commit` was taken out of `status.toml` (METHOD.md section 6) until that comparison. The review of PROOF.md at 85308d5540ba622a94ca2c42c44ef7dbafcd8a19 below stands for the written proof, and PROOF.md has not changed since.
 
 ## Review
+
+### Review by account A, 2026-12-28 (the Lean statement)
+
+Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). The challenge and its proof are by account D; PROOF.md is by account A and was reviewed by account D (next section).
+This is a comparison of the frozen definitions with the source, not a novelty review.
+
+Commit read: fb4b8bc1; challenge SHA-256 ffc8bfe4..., as in `status.toml`, and the file is unchanged since it was frozen at e6e17a7. `reviewed_commit`: @@, which adds this section and the reviewer's program. PROOF.md is unchanged since 85308d5540ba, so the review of it stands.
+
+**Verdict: the definitions are the source's, and `Claim` is Theorem A and Theorem C of PROOF.md.** `Claim` does not answer the source's open problems: the equality gamma_kt = f on large boards (Theorem B) and the limit for odd k (Corollary D) are the answers, and they have a written proof only. The record says this.
+The source was opened again (arXiv:2001.07850v4, pages 1 to 11 and 15 to 19, extracted text).
+
+| Lean | Source or STATEMENT.md | Same? |
+| --- | --- | --- |
+| `IsTotalDominating` | p. 1: every vertex in V is adjacent to at least k vertices in S | yes, also for the vertices of S, which do not count for themselves |
+| `gammaT` | p. 1: the least size of such a set | yes. If there is none, the file gives 0 and the source nothing; the first part of `Claim` asks for a set, and the second part states one |
+| `rook n m` | p. 1: the Cartesian product; Problem 1, p. 2: rooks on an n x m board | yes |
+| `Admissible`, `fPart`, `f` | not in the source; PROOF.md, (2), (3), (4), and the least value over a + b = k | yes. The subtractions are cut off at 0, but the first two conditions make them ordinary. The set of T is never empty (T = an + bm), and k - a is ordinary, as a <= k |
+| `Claim`, first part | Theorem A: gamma_kt >= f whenever a set exists | yes |
+| `Claim`, second part | Theorem C: for n >= 2, m >= k and 3m >= (2k + 1)n, gamma_kt = f = kn | yes, with the set of kn cells stated as well |
+
+**Left out, and said so in the record:** Theorem B, Corollary D, Lemma 1 and the finite check of section 4.
+
+The proof module has no `sorry`, no `native_decide`, no `axiom` and no notation or macro of its own; it imports Mathlib and the challenge only, and `rook_domination_claim` has the type `Claim` of the challenge. In CI at the commit read (Linux) the module builds, `leanchecker` replays it, and the audit finds the three standard
+axioms only. Lean was not run on the reviewer's machine, and the steps of the Lean proof were not read one by one; the kernel checks them.
+
+**By program** (`docs/review-a/lean_statements_check_2.py`, part 3; all three parts take 1 minute; with `--wrong`, six wrong variants of the definitions, all noticed). gamma_kt from the definition, over all sets up to the order of the rows, on 16 boards up to 4 x 6 and 5 x 5 and for k <= 6. The values are those of Table 1 of the source for k = 2, of (19) for 4 x 4 and 5 x 5 and of Proposition 2.9 for k = 2 and 3. f <= gamma_kt in all 83 cases with a set, and gamma_kt = f = kn in the 31 cases of
+the second part. For k = 2, f is the value of Table 1 for all 2 <= n <= m <= 60.
+
+**Not checked:** novelty and the literature record.
 
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 

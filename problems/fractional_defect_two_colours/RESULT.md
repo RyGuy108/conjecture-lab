@@ -58,9 +58,38 @@ Apart from that known sentence, Lean showed no gap and no error in PROOF.md; for
 
 **Checks run by account D, 2026-12-28, on a Mac:** `lake build` of the module (rc 0); `#print axioms fractional_defect_claim` (`propext`, `Classical.choice`, `Quot.sound`); `uv run conjecture-lab audit-lean` and `audit-controls` (rc 0); `leanchecker` on the challenge and on the proof module, each alone with `LEAN_NUM_THREADS=1` (rc 0 twice) and both together with the default threads (rc 0). The replay as the Makefile runs it (several modules in one call with one thread) ends with a segmentation fault on that machine, also for modules that are on main already; CI runs that command on Linux.
 
-**What this does and does not add.** The kernel has checked that `Claim` follows from the definitions of the challenge file. Whether those definitions say what the source says is for a reader to judge (the table in STATEMENT.md); that comparison by another account is still to come. Because the folder has a new proof, `reviewed_commit` is taken out of `status.toml` (METHOD.md section 6). The review of PROOF.md at 85308d5540ba622a94ca2c42c44ef7dbafcd8a19 below stands for the written proof, and PROOF.md has not changed since.
+**What this does and does not add.** The kernel has checked that `Claim` follows from the definitions of the challenge file. Whether those definitions say what the source says is for a reader to judge (the table in STATEMENT.md); account A has done that (Review below). Because the folder has a new proof, `reviewed_commit` was taken out of `status.toml` (METHOD.md section 6) until that comparison. The review of PROOF.md at 85308d5540ba622a94ca2c42c44ef7dbafcd8a19 below stands for the written proof, and PROOF.md has not changed since.
 
 ## Review
+
+### Review by account A, 2026-12-28 (the Lean statement)
+
+Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). The challenge and its proof are by account D; PROOF.md is by account A and was reviewed by account D (next section).
+This is a comparison of the frozen definitions with the source, not a novelty review.
+
+Commit read: fb4b8bc1; challenge SHA-256 be866fc2..., as in `status.toml`, and the file is unchanged since it was frozen at 64e48c8. `reviewed_commit`: @@, which adds this section and the reviewer's program. PROOF.md is unchanged since 85308d5540ba, so the review of it stands.
+
+**Verdict: `Claim` is Conjecture 1 and Conjecture 3(b) of the source, both in full.** The source was opened again (arXiv:1702.01442v2, all 18 pages, extracted text).
+
+| Lean | Source | Same? |
+| --- | --- | --- |
+| `Colouring V k` | p. 3: f_j(v) nonnegative with sum 1 over j, for every vertex | yes |
+| `defect` | p. 3, equation (1): the sum over the neighbours w and the colours j of min(f_j(v), f_j(w)) | yes; the sum over all w with 0 for the others is the same |
+| `D` | p. 3: the least value of max_v df(v) over all colourings, called D(G, k) | yes. The file has an infimum; the source says why the least value exists, and the proof module proves it (`D_attained`). For no vertex the file gives 0, where the source says nothing; `Claim` is true there and nothing rests on it |
+| `Outerplanar` | not defined in the source | the usual meaning, in the form "vertices on a circle, no two edges cross". That this is outerplanarity is a textbook fact, and has no Lean proof |
+| `completeGraph (Fin m) [] completeGraph (Fin n)` | p. 13 and 14: the Cartesian product, the rook's graph | yes |
+| `Claim`, first part | Conjecture 1, p. 6: "D(G, 2) < 2 for any outerplanar graph G" | yes, for finite graphs, connected or not |
+| `Claim`, second part | Conjecture 3(b), p. 16: "If m >= 3, n >= 3, and mn is odd and greater than 9, then D(K_m [] K_n, 2) < ceil(m/2) + ceil(n/2) - 2" | yes, word for word. For odd m and n the bound is (m + n)/2 - 1, as STATEMENT.md has it. 3 x 3 is rightly left out: the value there is 2, not below 2 (Lemma 9) |
+
+**Left out, and said so in the record:** Conjectures 3(a) and 4 of the source, and Lemma 5 of PROOF.md, which the Lean proof does not use.
+
+The proof module has no `sorry`, no `native_decide`, no `axiom` and no notation or macro of its own; it imports Mathlib and the challenge only, and `fractional_defect_claim` has the type `Claim` of the challenge. In CI at the commit read (Linux) the module builds, `leanchecker` replays it, and the audit finds the three standard
+axioms only. Lean was not run on the reviewer's machine, and the steps of the Lean proof were not read one by one; the kernel checks them.
+
+**By program** (`docs/review-a/lean_statements_check_2.py`, part 2; all three parts take 1 minute; with `--wrong`, six wrong variants of the definitions, all noticed). D(G, 2) computed exactly, as the least of one linear program for each order of the vertices, with fractions; the best colouring goes back into the definition of the defect. The values are those of Propositions 1, 2, 3 and 7, of Lemma 9 and of the Hajos graph; the author's test tried colourings on a grid. `Outerplanar` agrees with
+"no K_4 minor and no K_2,3 minor" on all 208 graphs with at most 6 vertices (122 are outerplanar). D(G, 2) is at most 4/3 for every triangulated polygon with 3 to 7 vertices. The matrices of the source for 3 x 5, 3 x 7 and 3 x 9 have the printed defects, below the bound.
+
+**Not checked:** novelty and the literature record. Not run here: `lean_definitions_check.py` of this folder, which needs networkx (CI runs it).
 
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 
