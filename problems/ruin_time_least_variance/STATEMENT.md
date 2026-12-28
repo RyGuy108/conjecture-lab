@@ -12,7 +12,7 @@ K >= 2 players hold fortunes that are integers >= 0, with N units in all. In eac
 
 **Target.** Find a strategy with the least variance of T among all strategies, for every start.
 
-**Answer given here.** Always let two players play whose fortunes have the least difference among all pairs of players with positive fortunes (any such pair). PROOF.md also gives the least variance as a sum of maxima over partitions.
+**Answer given here.** Always let two players play whose fortunes have the least difference among all pairs of players with positive fortunes (any such pair). PROOF.md also gives the least variance as a sum of maxima over partitions. PROOF_CONVEX.md shows more: this rule makes T smallest in the convex order, and its law is that of a sum of independent hitting times.
 
 There is no Lean statement.
 
@@ -26,13 +26,18 @@ There is no Lean statement.
   - GitHub: code, repositories, issues and pull requests, for the DOI, the authors, and words of the question: no work on it. `conjecture-lab prior` in the 27 repositories of prior-repos.toml, fetched on 2026-12-27 (one, lefttosolve2/open-math-agents, could not be updated; its earlier copy was searched): no match for the DOI or "time to ruin"; "Grigorescu" gives only other papers.
   - The list of papers on I. Grigorescu's home page: no later paper on the question. Y.-C. Yao's page could not be reached.
   - Not searched: Google Scholar, MathSciNet. The listings of arXiv math.PR for the last twelve months were not read one by one.
+- **Searches for the second proof** (convex order and law of T under the closest pair, 2026-12-28):
+  - Citing works in OpenAlex: of the source (1), of Ross 2009 (7), of Bruss, Louchard and Turner 2003 (20), of Amano et al. 2001 (4), of Stirzaker 1994 (none).
+  - OpenAlex by words (19 wordings: three-player ruin, tower problem, pairing, controller, convex order, compulsive gambler, exit time from a simplex under control), alphaXiv, web, Zenodo, Mathematics Stack Exchange, MathOverflow, GitHub code, `conjecture-lab prior`: nothing on the convex order or on a product of hyperbolic cosines.
+  - The weakest part is the same question for Brownian motion in a simplex, where the wording can differ a lot.
+  - Not read: K. Amano et al. 2001, D. Stirzaker 1994 (Math. Scientist 19), S. M. Ross 2011, and most of Bruss, Louchard and Turner 2003. Not searched: Google Scholar, MathSciNet.
 - **Sources:**
   - The source, read on 2026-12-27 in the author's offprint: the part on the least variance (p. 614) in full, and the sections on the largest variance in part.
   - A. Kehagias, G. Gkyzis, A. Karakoulakis, A. Kyprianidis, "Three-Gambler Ruin Game: A Game Theoretic Analysis", Dyn. Games Appl. (2025), doi:10.1007/s13235-025-00641-7; read as arXiv:2406.07878v1 but for p. 15: each player chooses opponents to win more often; nothing on the variance.
   - P. Diaconis, S. N. Ethier, "Gambler's ruin and the ICM", arXiv:2011.07610v3, read in part: pairs are chosen at random.
   - S. M. Ross, "A simple solution to a multiple player gambler's ruin problem", Amer. Math. Monthly 116 (2009) 77-81: not opened; the source quotes it for the mean of T.
 - **What is known:** the mean of T does not depend on the strategy (Ross 2009). The largest variance is reached only by always playing the two largest fortunes (Grigorescu and Yao 2016, Theorem 1). For the least variance they show that always playing the two smallest fortunes is not best: from (1, 2, 2) it gives 24, and another strategy gives 22. The same example rules out playing the smallest against the largest.
-- **Verdict:** open in the source; no solution found in the places above. This folder adds a written proof.
+- **Verdict:** open in the source; no solution found in the places above. This folder adds two written proofs, one for the variance and one for the convex order.
 
 ## Target screen
 
@@ -44,3 +49,5 @@ There is no Lean statement.
 ## Plan
 
 Split d^2, the cost of a round, into the simple costs s_M(d) = [d >= M] + [d >= M + 1]. For each M guess the value function, a maximum over partitions, and show the two inequalities of dynamic programming.
+
+For the convex order: find the generating function of T under the closest pair as a product along one path, and show that the loss from any other pair, divided by (1 - z)^2, is a power series with coefficients >= 0.

@@ -21,7 +21,7 @@ statement = "there is no strong tournament T of any order n >= 3 for which the H
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, Theorem 1, with verify.py for n <= 7; not yet reviewed by a different model, not formalised"
+rests_on = "PROOF.md, Theorem 1, with verify.py for n <= 7; reviewed for correctness by account D on another model (RESULT.md, Review), not formalised"
 novelty = "none"
 previous_best = ""
 previous_best_source = "asked by Brualdi and Kiernan, Czechoslovak Math. J. 61 (2011) 461-481, p. 480, question 1 (opened 2026-12-27)"

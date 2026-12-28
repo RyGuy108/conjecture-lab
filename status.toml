@@ -610,12 +610,13 @@ sat_proofs = "off-ci"
 title = "Pairs of points joined by monotone sequences"
 status = "partial"
 area = "geometry"
-summary = "Two conjectures of Nakamigawa and Watanabe (2004) on pairs of points at the ends of long monotone sequences hold for all n and k. Written proof, waiting for review."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of Conjectures 1 and 2 of T. Nakamigawa and M. Watanabe (Australas. J. Combin. 30 (2004) 223-227, p. 224): every set of n points in the plane has at least t(n, k) pairs that are the ends of a monotone sequence of k + 1 of the points, and if n = mk + 1 with m >= k >= 1, some point is in at least m - k + 1 such pairs. The source proves this for k <= 3 and for m >= (k - 1)^2. The proof shows more: at most k points are enough so that every right end of such a pair is paired with one of them. In CI: the least numbers for up to 7 points and k <= 3, by going through all permutations. No earlier proof was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
+summary = "Two conjectures of Nakamigawa and Watanabe (2004) on pairs of points at the ends of long monotone sequences hold for all n and k. Written proof, reviewed for correctness by another model."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of Conjectures 1 and 2 of T. Nakamigawa and M. Watanabe (Australas. J. Combin. 30 (2004) 223-227, p. 224): every set of n points in the plane has at least t(n, k) pairs that are the ends of a monotone sequence of k + 1 of the points, and if n = mk + 1 with m >= k >= 1, some point is in at least m - k + 1 such pairs. The source proves this for k <= 3 and for m >= (k - 1)^2. The proof shows more: at most k points are enough so that every right end of such a pair is paired with one of them. In CI: the least numbers for up to 7 points and k <= 3, by going through all permutations. No earlier proof was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["https://ajc.maths.uq.edu.au/pdf/30/ajc_v30_p223.pdf"]
 statement = "Conjectures 1 and 2, p. 224"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "eda3cb0d33a6cbc8a091a15b08db3ef3dc274679"
 
 [problems.naw_bcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"
@@ -660,7 +661,7 @@ title = "Width, inradius, circumradius and diameter of convex sets with one inte
 status = "partial"
 area = "geometry"
 summary = "A 1999 conjecture of Awyong and Scott on convex sets with one interior lattice point is false: a slightly larger equilateral triangle beats their bounds. Written proof that it is optimal, reviewed for correctness by another model."
-claim = "K is a compact convex set in the plane with exactly one interior point of the lattice Z^2; w, r, R, d are its width, inradius, circumradius and diameter. In CI, with integers: a triangle of this kind with w - 2r > 0.79805 and 2R - d > 0.42767, so both inequalities of the Conjecture on p. 150 of Awyong and Scott (Bull. Austral. Math. Soc. 59 (1999) 147-152), w - 2r <= (sqrt2/12)(5 + sqrt3) = 0.7933... and 2R - d <= sqrt2 (7/6 - sqrt3/2) = 0.4251..., are false. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: w - 2r <= sqrt(4 + sqrt3)/3 and 2R - d <= (2/3)(2 - sqrt3) sqrt(4 + sqrt3), with equality, in either, only for the equilateral triangle of altitude sqrt(4 + sqrt3) with the lattice points (-1, 0), (-1, -1) and (0, 1) on its sides, and its images under the symmetries of Z^2. The proof uses w <= 1 + sqrt2 for these sets (P. R. Scott 1985, as quoted in the source) and a case check over 24096 boxes, done in CI with integers. The review found one enclosure in that program that is not rounded outward, for angles within 0.0054 degrees of 30 degrees; a program of the reviewer covers those angles (RESULT.md, Review, point 1). No earlier solution was found in the places listed in STATEMENT.md, but one of the two papers that cite the source (Hillock and Scott, JIPAM 3(2) (2002), article 23) was not read, and neither were Google Scholar, MathSciNet and zbMATH."
+claim = "K is a compact convex set in the plane with exactly one interior point of the lattice Z^2; w, r, R, d are its width, inradius, circumradius and diameter. In CI, with integers: a triangle of this kind with w - 2r > 0.79805 and 2R - d > 0.42767, so both inequalities of the Conjecture on p. 150 of Awyong and Scott (Bull. Austral. Math. Soc. 59 (1999) 147-152), w - 2r <= (sqrt2/12)(5 + sqrt3) = 0.7933... and 2R - d <= sqrt2 (7/6 - sqrt3/2) = 0.4251..., are false. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: w - 2r <= sqrt(4 + sqrt3)/3 and 2R - d <= (2/3)(2 - sqrt3) sqrt(4 + sqrt3), with equality, in either, only for the equilateral triangle of altitude sqrt(4 + sqrt3) with the lattice points (-1, 0), (-1, -1) and (0, 1) on its sides, and its images under the symmetries of Z^2. The proof uses w <= 1 + sqrt2 for these sets (P. R. Scott 1985, as quoted in the source) and a case check over 24096 boxes, done in CI with integers. The review found one enclosure in that program that was not rounded outward, for angles within 0.0054 degrees of 30 degrees; it is repaired, and a program of the reviewer covers those angles separately (RESULT.md, Review). No earlier solution was found in the places listed in STATEMENT.md, but one of the two papers that cite the source (Hillock and Scott, JIPAM 3(2) (2002), article 23) was not read, and neither were Google Scholar, MathSciNet and zbMATH."
 verify = ["verify.py"]
 source = ["doi:10.1017/s0004972700032706"]
 statement = "Conjecture, p. 150"
@@ -905,13 +906,12 @@ reviewed_commit = "c79e414b0b36176caa44553218f0edfe8b040b92"
 title = "Several gamblers: least variance of the time to ruin"
 status = "partial"
 area = "numbers"
-summary = "Several gamblers, one unit per round, and you pick who plays: always playing the two closest fortunes gives the least variance of the length of the game. Written proof, reviewed for correctness by another model."
-claim = "Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M >= 1 of M times the maximum of N^2 - sum x_i^2 - 2M sum (i - 1) x_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. In CI: the least variances for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read."
-verify = ["verify.py"]
+summary = "Several gamblers, one unit per round, and you pick who plays: always playing the two closest fortunes gives the least variance of the game's length (proof reviewed by another model) and the least length in convex order (review pending)."
+claim = "Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M >= 1 of M times the maximum of N^2 - sum x_i^2 - 2M sum (i - 1) x_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. Second written proof (PROOF_CONVEX.md), not yet reviewed by a different model, not formalised: the same rule gives the largest mean of min(T, t) for every t, so T is smallest in the convex order, and its generating function is a product of cosh(g theta)/cosh((g + 2) theta) with cosh(2 theta) = 1/z. In CI: the least variances, the largest means of min(T, t) for t up to 101 and the law of T up to round 100 for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read."
+verify = ["verify.py", "verify_convex.py"]
 source = ["doi:10.1017/apr.2016.17"]
 statement = "Problem (7), p. 612 and p. 614: a strategy with the least variance of the duration"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "c60526313e608834b9034756590a305f239705e3"
 
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"
@@ -948,6 +948,17 @@ source = ["doi:10.1007/bf00049427"]
 statement = "(3.5)"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "6a988dc56d46417996bd0d4ea9150cbd60da9eb2"
+
+[problems.simplex_edge_lengthening]
+title = "Lengthening all edges of a simplex: the sharp volume bound in every dimension"
+status = "partial"
+area = "geometry"
+summary = "If every edge of a simplex grows by t, the volume grows at least by the factor (1 + t/mean edge)ⁿ, in every dimension; Schwartz had this for tetrahedra. In hyperbolic space the volume grows too. Written proofs, not reviewed yet."
+claim = "X is a nondegenerate simplex with edges d_ij, n its dimension, t > 0. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised. In Euclidean space, for every n >= 2: the simplex with edges d_ij + t exists and its volume is at least (1 + t/(mean edge))^n times that of X, with equality only for the regular simplex. For n = 3 this is Theorem 1.1 of R. E. Schwartz (arXiv:1407.4104), proved there by computer; for other n the source has existence and growth of the volume without the factor, and it wishes for a conceptual proof. In hyperbolic space of any dimension the longer simplex exists and has a larger volume, which answers a wish on p. 6 there. On a sphere it can fail to exist; a condition under which it exists is given, and nothing is shown about its volume. In CI, with integers: the Euclidean bound for 64290 simplices with small integer edges, n = 2 to 5. No earlier proof was found in the places listed in STATEMENT.md, but several papers on inequalities for simplices could not be read there, Leng 1997 (Geom. Dedicata 68) first of all, so nothing is called new."
+verify = ["verify.py"]
+source = ["arXiv:1407.4104", "doi:10.1007/s10711-014-0007-y"]
+statement = "Theorems 1.1 and 1.2 in every dimension, and p. 6: hyperbolic and spherical versions"
+lemma_check = "check_lemmas.py"
 
 [problems.small_arithmetic_circuits]
 title = "Small Boolean circuits for SUM, MAJ and SORT"
@@ -1022,11 +1033,12 @@ title = "Graphs with symmetric hitting times that are not regular"
 status = "partial"
 area = "graphs"
 summary = "A graph can have symmetric hitting times and not be regular: an example with 24 vertices of degrees 7 and 8, checked in CI, and an infinite family with a written proof."
-claim = "Answers with no the question of A. Georgakopoulos (arXiv:1211.5689, Problem 2.1) whether every finite connected graph with H(x,y) = H(y,x) for all vertices x, y is regular, and whether it is walk-regular; H is the expected hitting time of the simple random walk. In CI, with whole numbers and from the definition of the hitting times: graphs with 24, 72 and 112 vertices that are not regular (the last has diameter 2), and a regular graph with 20 vertices that is not walk-regular. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: an infinite family of such graphs with two degrees whose difference can be any positive integer. S. Tamura (Math. Moravica 30(2) (2026) 69-81) calls the question open. No earlier answer was found in the places listed in STATEMENT.md, but X. Sun's thesis (Pittsburgh 2020) and a paper of Chang and Xu (2017) on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched."
+claim = "Answers with no the question of A. Georgakopoulos (arXiv:1211.5689, Problem 2.1) whether every finite connected graph with H(x,y) = H(y,x) for all vertices x, y is regular, and whether it is walk-regular; H is the expected hitting time of the simple random walk. In CI, with whole numbers and from the definition of the hitting times: graphs with 24, 72 and 112 vertices that are not regular (the last has diameter 2), and a regular graph with 20 vertices that is not walk-regular. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: an infinite family of such graphs with two degrees whose difference can be any positive integer. S. Tamura (Math. Moravica 30(2) (2026) 69-81) calls the question open. No earlier answer was found in the places listed in STATEMENT.md, but X. Sun's thesis (Pittsburgh 2020) and a paper of Chang and Xu (2017) on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["arXiv:1211.5689"]
 statement = "Problem 2.1, p. 2"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "c7e24db171211bab2da4464c59aad835b60888ee"
 
 [problems.symmetric_spherical_designs]
 title = "Rigorous spherical t-designs on S^2 at Gräf's symmetric sizes for t >= 15"
@@ -1130,12 +1142,13 @@ non_cnf_hash_keys = ["codes_sha256"]
 title = "The largest Hall exponent of the line digraph of a strong tournament"
 status = "partial"
 area = "matrices"
-summary = "Among the strong tournaments of order n, the one named by Brualdi and Kiernan has the line digraph with the largest Hall exponent, for every n. Written proof, waiting for review."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the answer to question 1 on p. 480 of R. A. Brualdi and K. P. Kiernan (Czechoslovak Math. J. 61 (2011) 461-481) is yes: for every n >= 3 the line digraph of the tournament T*_n (v_i -> v_(i+1), and v_b -> v_a for b >= a + 2) has the largest Hall exponent among the line digraphs of all strongly connected tournaments of order n. For n >= 13 this exponent is 1 plus the least j with floor((n-j)^2/4) <= j(j-1)/2 + 2. In CI, from the definition: the statement for all tournaments with 3 to 7 vertices, and the exponents of T*_n for n up to 20. No earlier answer was found in the places listed in STATEMENT.md, but Kiernan's thesis was not read, and Google Scholar, MathSciNet and zbMATH were not searched."
+summary = "Among the strong tournaments of order n, the one named by Brualdi and Kiernan has the line digraph with the largest Hall exponent, for every n. Written proof, reviewed for correctness by another model."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that the answer to question 1 on p. 480 of R. A. Brualdi and K. P. Kiernan (Czechoslovak Math. J. 61 (2011) 461-481) is yes: for every n >= 3 the line digraph of the tournament T*_n (v_i -> v_(i+1), and v_b -> v_a for b >= a + 2) has the largest Hall exponent among the line digraphs of all strongly connected tournaments of order n. For n >= 13 this exponent is 1 plus the least j with floor((n-j)^2/4) <= j(j-1)/2 + 2. In CI, from the definition: the statement for all tournaments with 3 to 7 vertices, and the exponents of T*_n for n up to 20. No earlier answer was found in the places listed in STATEMENT.md, but Kiernan's thesis was not read, and Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["https://dml.cz/bitstream/handle/10338.dmlcz/141546/CzechMathJ_61-2011-2_13.pdf", "doi:10.1007/s10587-011-0066-2"]
 statement = "Question 1, p. 480"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "c7e24db171211bab2da4464c59aad835b60888ee"
 
 [problems.tournament_singular_values]
 title = "Largest spectral norm and least trace norm of tournament matrices"
@@ -1193,12 +1206,13 @@ reviewed_commit = "e2d26efbc4312f271ba025efee78801a9972ab88"
 title = "Graphs with exactly one k-factor"
 status = "partial"
 area = "graphs"
-summary = "A graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k ≥ 3: a question of 2017. Written proof, waiting for review."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that answers Problem 2.5 of S. Akbari, A. H. Ghodrati and M. A. Hosseinzadeh (Australas. J. Combin. 69 (2017) 63-73, p. 66): a graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k >= 3. Apart from k = 1, 2, 3 and 5, a graph that is not k-regular and has exactly one k-factor has at least k - floor(log2 k) vertices of degree k, and for every k >= 4 this number is reached. The proof uses a theorem of Jackson and Whitty (1989) as quoted in the source. In CI: the graphs for k = 3 (72 vertices) and k = 5 (4,668 vertices) and those that reach the number for k = 4, 6, 7 and 8. No earlier answer was found in the places listed in STATEMENT.md, but four papers on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched."
+summary = "A graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k ≥ 3: a question of 2017. Written proof, reviewed for correctness by another model."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that answers Problem 2.5 of S. Akbari, A. H. Ghodrati and M. A. Hosseinzadeh (Australas. J. Combin. 69 (2017) 63-73, p. 66): a graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k >= 3. Apart from k = 1, 2, 3 and 5, a graph that is not k-regular and has exactly one k-factor has at least k - floor(log2 k) vertices of degree k, and for every k >= 4 this number is reached. The proof uses a theorem of Jackson and Whitty (1989) as quoted in the source. In CI: the graphs for k = 3 (72 vertices) and k = 5 (4,668 vertices) and those that reach the number for k = 4, 6, 7 and 8. No earlier answer was found in the places listed in STATEMENT.md, but four papers on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["https://ajc.maths.uq.edu.au/pdf/69/ajc_v69_p063.pdf"]
 statement = "Problem 2.5, p. 66"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "eda3cb0d33a6cbc8a091a15b08db3ef3dc274679"
 
 [problems.van_der_waerden_lower]
 title = "Van der Waerden numbers: lower bounds"
