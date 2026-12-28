@@ -86,7 +86,8 @@ In the closed setting there are only finitely many closed paths Q, since Q is de
 *Proof.* For m = 0 only λ counts, by Lemma 3, and L(0) = 1. Let m >= 1 and let M be a chain of size m. By Lemma 2, applied between neighbouring different points of M, there is exactly one closed path Q that contains M and has all its away corners in M. So the chains of size m correspond to the pairs of a closed path Q and a g-invariant multiset M of points of Q with m elements in every n consecutive times that contains each away corner of Q
 at least once. (Any points of Q are pairwise comparable.) For given Q there are C(m − a(Q) + n − 1, n − 1) of these, because Q has n points in n consecutive times. ∎
 
-So sum L(m) t^m = (sum_Q t^{a(Q)}) / (1 − t)^n, and h\*_i is the number of closed paths with a(Q) = i.
+So sum L(m) t^m = (sum_Q t^{a(Q)}) / (1 − t)^n, and h\*_i is the number of closed paths with a(Q) = i. This uses that P has dimension n − 1, which is seen as follows. The points e_i + e_j lie in the hyperplane where the coordinates have the sum 2, so it is enough that they span R^n. Join i and j if their circular distance is at least r. If n = 2r + 1, this graph is one cycle of odd length n. If n >= 2r + 2, both r and r + 1 occur as distances, so i and i + 1 are joined by a walk of two
+steps, through i + r + 1. In both cases any two elements i, j of Z_n are joined by a walk with an even number of steps, and the sum of its edge vectors with alternating signs is e_i − e_j up to the sign. So all e_i − e_j are in the span, and with one e_i + e_j also 2e_i, and then every e_l.
 
 **Lemma 5.** φ is a bijection from the points of the strip not on λ to the points q with r + 1 <= d(q) <= n − r − 1, and φ(g(c)) = g(φ(c)).
 

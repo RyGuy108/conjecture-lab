@@ -13,7 +13,7 @@ and the constant is best possible for every n. For n = 3 equality holds only for
   - T_n >= t(n) P^2 with t(n) = 1/4 for n even and t(n) = 1/(4 cos^2(pi/(2n))) for n odd;
   - sum_{i<j} |x_i - x_j| >= s(n) P with s(n) = n/4 for n even and s(n) = (n+1)/4 for n odd.
 
-Both are best possible in the plane and in higher dimensions. A. Dumitrescu, "Metric inequalities for polygons" (arXiv:0912.3929v4), proves s(n) >= n/4, gives the examples for s(n), and has 1/8 <= t(n) <= 1/4 + o(1).
+Both are best possible in the plane and in higher dimensions. A. Dumitrescu, "Metric inequalities for polygons" (arXiv:0912.3929v4), proves s(n) >= n/4 and t(n) >= 1/8. All examples with equality are there: for s(n) with its Theorem 1, for t(n) with n even in its Introduction, and for t(n) with n odd, the star polygon of section 5, in the Remark after the proof of its Theorem 3. What is proved here beyond that paper are the lower bounds for t(n), and for s(n) with n odd.
 
 Sections 1 to 4 prove Theorem 1, section 5 proves Theorem 2.
 
@@ -22,7 +22,8 @@ Sections 1 to 4 prove Theorem 1, section 5 proves Theorem 2.
 Let D be the set of all (K; x_1, ..., x_n), where K is a compact convex set in the plane, K is the convex hull of the x_i, every x_i lies on the boundary of K, and K has perimeter 1. The points may coincide or lie on a side, and their order does not matter. A segment has no interior; all of it is boundary, and its perimeter
 is twice its length. The vertices of a strictly convex n-gon of perimeter 1 give a member of D with the same T_n.
 
-Let g be the centroid of the x_i and S = sum |x_i - g|^2. Then T_n = nS, and S is the least value of sum |x_i - z|^2 over all z, taken only at z = g. Up to translation D is compact: the hull, its perimeter and the property of lying on the boundary behave continuously under limits. So S has a minimum on D. We show
+Let g be the centroid of the x_i and S = sum |x_i - g|^2. Then T_n = nS, and S is the least value of sum |x_i - z|^2 over all z, taken only at z = g. Up to translation D is compact, for three reasons. As the perimeter is 1, any two of the points are at most 1/2 apart; so after translations every sequence in D has a subsequence for which each x_i converges. The convex hull depends continuously on the points (in the Hausdorff distance), and the perimeter continuously on the hull, where a segment counts twice; so the limit hull has perimeter 1.
+And a line through x_i that has K on one side has, along a further subsequence, a limit, which is a line through the limit of x_i with the limit hull on one side; so the limit points lie on the boundary. S is continuous in the points, so S has a minimum on D. We show
 
     (2)   S >= (1 - 1/n^2)/8   on D.
 

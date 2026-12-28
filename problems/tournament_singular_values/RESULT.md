@@ -27,6 +27,10 @@ Before the folder was made, all labelled tournaments with 3 to 6 vertices were t
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change was reviewed by account D on the same day (next paragraph):** the equality case of the Corollary leaves out p = 2, and section 7 names the order of the rows for the Pfaffian. No statement changed.
+
+**Review of this change by account D, 2026-12-28.** Reviewer: account D, on the model Claude Fable 5.2 (`claude-fable-5-2`), which is not the author's model. The review is for correctness only and does not judge novelty. Commit read: `ee05374cb88addd957f555546ce74dd6ea56f140`, which is the `reviewed_commit` again. Read: the difference between PROOF.md at that commit and the PROOF.md of the review below, and the text around each changed place; the rest of the file was not read a second time. **The change holds.** Corollary: for p = 2 the sum of the squares of the singular values is the trace of M^T M, the number of arcs, for every tournament matrix, so equality always holds and p = 2 has to be left out of the equality case; by hand. Section 7: with the rows in the order i, j, k, 0 the Pfaffian is K_ij K^_k0 - K_ik K^_j0 + K^_i0 K_jk = K_ij - K_ik + K_jk, which is 3 for a 3-cycle i -> j -> k -> i, and another order of the rows changes only the sign; by hand.
+
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model that read the proof on its own and wrote the test program; I then re-derived every step myself, reran the program and read `verify.py` line by line. Author: account A on another model (COLLAB.md), so this is a review by a different model for

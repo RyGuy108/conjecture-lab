@@ -28,7 +28,7 @@ Let T be strong of order n and V its vertex set. For X in V let O(X) be the sum 
 For W in V let R_i = R_i(W) be the set of the ends of the walks with i steps that start in W; R_0 = W. For a set W that is not empty and for j >= 0 put f(W) = O(R_j(W)) - In(W); when needed we write f_(T,j)(W).
 
 **(2)** *The matrix A^(j+1) of LD(T) has a non-zero permanent if and only if f_(T,j)(W) >= 0 for all W.* The entry of A^(j+1) in the row a and the column b is not 0 exactly if there is a walk with j steps in T from the end of a to the start of b. By Hall's theorem the permanent is not 0 if and only if any set of rows, with W the set of the ends of its arcs, has at most as many elements as there are arcs that start in
-R_j(W), and this number is O(R_j(W)). For given W the largest set of rows consists of the In(W) arcs that end in W.
+R_j(W), and this number is O(R_j(W)). For given W the largest set of rows consists of the In(W) arcs that end in W; the set of their ends is W, because in a strong tournament with n >= 3 every vertex has an arc coming in.
 
 If R_j(W) = V, then f(W) = C(n,2) - In(W) >= 0.
 
@@ -36,7 +36,7 @@ If R_j(W) = V, then f(W) = C(n,2) - In(W) >= 0.
 
 Fix W, not empty, with m elements, and j with 3 <= j <= n - 4. Put S_i = R_0 u ... u R_i, New_i = S_i \ S_(i-1) for i >= 1, and r = |R_j|.
 
-**(a)** R_i is contained in R_(i+p) for 3 <= p <= n, because every vertex of a strong tournament lies on cycles of all the lengths 3, ..., n (Moon).
+**(a)** R_i is contained in R_(i+p) for 3 <= p <= n, because every vertex of a strong tournament lies on cycles of all the lengths 3, ..., n (J. W. Moon, "On subtournaments of a tournament", Canad. Math. Bull. 9 (1966) 297-301, Theorem 1).
 
 **(b)** R_i \ R_(i+1) has at most one element. An element has no in-neighbour in R_i, so it beats all other elements of R_i. If it exists we call it p_i.
 
@@ -114,7 +114,7 @@ It remains to prove the formula for n >= 13. The least value of phi_m(j) over al
 
 **(4)** floor((n-j)^2/4) <= C(j,2) + 2.
 
-The left side falls and the right side does not fall as j grows. For j = 5 and n >= 13 (4) is false, so j_1 >= 6. By section 5 j_0 <= n-6, and mu(j_0) >= 0 gives (4) for j_0, so j_1 <= j_0 <= n-6. We show mu(j_1) >= 0, which gives j_0 = j_1. Write j = j_1. (4) gives (n-j)^2 <= 2j^2 - 2j + 9 <= (3j/2)^2 for j >= 6, so n <= 5j/2. Then psi_1(j) >= C(j-1,2) + 5 - 5j/2 >= 0 for j >= 6, and
+The left side falls and the right side does not fall as j grows. For j = 5 and n >= 13 (4) is false, so j_1 >= 6. By section 5 j_0 <= n-6, and mu(j_0) >= 0 gives (4) for j_0, so j_1 <= j_0 <= n-6. We show mu(j_1) >= 0, which gives j_0 = j_1. Write j = j_1. A square x leaves the remainder 0 or 1 on division by 4, so x <= 4 floor(x/4) + 1. So (4) gives (n-j)^2 <= 4C(j,2) + 9 = 2j^2 - 2j + 9 <= (3j/2)^2 for j >= 6, so n <= 5j/2. Then psi_1(j) >= C(j-1,2) + 5 - 5j/2 >= 0 for j >= 6, and
 psi_2(j) >= C(j+1,2) + 7 - 5j >= 0 for j >= 7. For j = 6 (4) gives (n-6)^2 <= 69, so n <= 14 and psi_2(6) = 28 - 2n >= 0. QED
 
 ## 5. Proof of Theorem 3

@@ -13,7 +13,7 @@ arithmetic; everything else is by hand.
 
 ## 1. Notation
 
-For numbers a_1, ..., a_n >= 0, each less than s = (a_1 + ... + a_n)/2, there is, as is well known, one cyclic convex polygon with these sides, up to the order of the sides, where sides of length 0 are left out. Its radius R and the numbers t_i in [0, pi) are determined by
+For numbers a_1, ..., a_n >= 0, each less than s = (a_1 + ... + a_n)/2, there is one cyclic convex polygon with these sides, up to the order of the sides, where sides of length 0 are left out. This is well known; a proof is at the end of this section. Its radius R and the numbers t_i in [0, pi) are determined by
 
     (2)   a_i = 2R sin t_i,   t_1 + ... + t_n = pi.
 
@@ -35,6 +35,14 @@ Indeed sin t_1 + sin t_2 = 2 sin(q/2) cos d and sin t_1 - sin t_2 = 2 cos(q/2) s
 *Proof.* The second is b_1 b_2 = s^2 - s(a_1 + a_2) + p. For the first, dA/da_i = R cos t_i: by A = (R^2/2) sum sin 2t_i and (2), dA = R dR sum sin 2t_i + R^2 sum cos 2t_i dt_i, and da_i = 2 dR sin t_i + 2R cos t_i dt_i, so
 sum R cos t_i da_i = R dR sum sin 2t_i + 2R^2 sum cos^2 t_i dt_i, which is the same because sum dt_i = 0. Now let a_1 = c + z and a_2 = c - z. Then dA/dz = R(cos t_1 - cos t_2) = -2R sin(q/2) sin d, and dp/dz = -2z = -(a_1 - a_2) = -4R cos(q/2) sin d.
 Divide; for d = 0 take the limit. QED
+
+*(2) has exactly one solution.* Let a_1 be a largest side. As a_1 < s, at least two of the other a_i are positive. Put u = 1/(2R), so 0 < u <= 1/a_1, and h(u) = sum_{i>=2} arcsin(a_i u). In (2) at most one t_i is larger than pi/2, and then its side is longer than every other one, because sin t_i is the sine of the sum of the others. So t_i = arcsin(a_i u) for i >= 2, and there are two kinds of solutions:
+
+- t_1 = arcsin(a_1 u) <= pi/2 and arcsin(a_1 u) + h(u) = pi. The left side increases strictly from 0, so there is one such u if h(1/a_1) >= pi/2, and none otherwise.
+- t_1 = pi - arcsin(a_1 u) > pi/2, so u < 1/a_1 and f(u) := h(u) - arcsin(a_1 u) = 0. Here f(u) > 0 for small u, as f'(0) = 2(s - a_1) > 0. At a zero of f in (0, 1/a_1), u f'(u) = sum_{i>=2} tan t_i - tan(sum_{i>=2} t_i) < 0, since at least two of these t_i are positive and their sum is less than pi/2. So f changes from positive to negative at each zero, and there is at most one; there is one if f(1/a_1) < 0, that is h(1/a_1) < pi/2.
+  If h(1/a_1) >= pi/2, there is none: after a zero f would stay negative, so f(1/a_1) = 0. Then every a_i with i >= 2 is less than a_1, because two sides a_1 and a third positive one give h(1/a_1) > pi/2. So f'(u) tends to minus infinity as u tends to 1/a_1, and f is positive just before 1/a_1, not negative.
+
+So there is always exactly one solution. The polygon with the central angles 2t_i in a circle of radius R has the given sides, and every cyclic convex polygon with these sides gives a solution.
 
 ## 2. Merging two angles
 
@@ -156,4 +164,4 @@ in that variable is 2 cos y - cos 2y = 1 + 2 cos y - 2 cos^2 y > 0 with y = (pi-
 
 ## 7. What the program checks
 
-verify.py proves Lemma 9 and the number in Lemma 8. check_lemmas.py tests the identities (3), (4), (6), (9), (11) by computer algebra or at random points, and Lemmas 1 to 4, 7 and 8, Proposition 6, (13) to (16) and the Theorem at random polygons in floating point, from the definitions.
+verify.py proves Lemma 9 and the number in Lemma 8; for case F of Lemma 9 it proves that the right side of (16) is positive, and (16) itself is by hand. check_lemmas.py tests the identities (3), (4), (6), (9), (11) by computer algebra or at random points, and Lemmas 1 to 4, 7 and 8, Proposition 6, (13) to (16) and the Theorem at random polygons in floating point, from the definitions.
