@@ -6,7 +6,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 - **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md, Theorem 1): among the irreducible tournament matrices of order n >= 3 exactly the copies of S_n have the largest spectral norm. This is the conjecture of Gregory and Kirkland. Theorem 2 gives the value of this norm as 1/(2 sin(t/2)) with t the root of an explicit equation.
 - **Same standing** (Theorem 3 and its Corollary): the transitive tournament has the least trace norm among all tournament matrices of order n, and only its copies have it. More generally it has the least det(yI + M M^T) for every y > 0, the least sum of p-th powers of the singular values for 0 < p < 2, and the largest for 2 < p <= 4.
-- **By program, in CI:** both statements for n = 3, ..., 7, for all tournaments and with whole numbers.
+- **By program, in CI:** for n = 3, ..., 7 and all tournaments, with whole numbers: only the copies of S_n have the largest spectral norm, and every coefficient of det(yI + M M^T) is at least that of U_n, which gives Theorem 3 for these n. The program computes no trace norm; that step is the integral in the proof of the Corollary.
 
 Every claim is at novelty level `none`: the usual review databases were not searched and some neighbouring papers were not read (STATEMENT.md).
 
@@ -16,7 +16,7 @@ Python 3.13 on a cloud machine, 2026-12-27.
 
 | What | Command | Time |
 | --- | --- | --- |
-| Both statements for all tournaments with 3 to 7 vertices | `uv run python problems/tournament_singular_values/verify.py` | 1 s |
+| The largest spectral norm and the coefficients of det(yI + M M^T) for all tournaments with 3 to 7 vertices | `uv run python problems/tournament_singular_values/verify.py` | 1 s |
 | The steps of the proofs on examples | `uv run python problems/tournament_singular_values/check_lemmas.py` | 2 s |
 | Seven wrong variants, all noticed | `... check_lemmas.py --self-test` | under 1 s |
 | Controls: 2 good, 22 bad | `uv run conjecture-lab check` | |

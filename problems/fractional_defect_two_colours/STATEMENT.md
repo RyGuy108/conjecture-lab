@@ -45,7 +45,7 @@ The definitions were tested before the freeze: `lean_definitions_check.py` write
 - **Sources:**
   - arXiv:1702.01442v2, opened 2026-12-26, read in full.
   - H. Xu, "Generalized colorings of graphs", dissertation, Clemson University 2016: contains Conjecture 1 (seen in a search result only, not opened).
-- **What is known:** every outerplanar graph has an ordinary two-colouring with defect at most 2 (the source cites this), so D(G, 2) <= 2. The source proves D(G, 2) < 2 for fans and gives values for small rook's graphs.
+- **What is known:** every outerplanar graph has an ordinary two-colouring with defect at most 2 (the source cites this), so D(G, 2) <= 2. The source proves D(G, 2) < 2 for fans. For rook's graphs it has D(K_3 [] K_3, 2) = 2 and colourings of the 3 x 5, 3 x 7 and 3 x 9 boards with largest defect 38/13, 42/11 and 14/3, which are upper bounds. After its Lemma 10 (p. 15) it says without a proof that the first of these can be extended to give D(K_3 [] K_n, 2) <= n/2 + 11/26 for odd n >= 5; this would be the case m = 3 of Conjecture 3(b).
 - **Verdict:** stated as open in the source; no solution found in the places above. This folder adds a written proof of both targets. No claim that they are first.
 
 ## Target screen
