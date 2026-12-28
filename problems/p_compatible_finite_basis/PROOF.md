@@ -103,6 +103,8 @@ This holds for every n, and one identity serves only one n. So E is infinite, an
 
 K depends only on f and g and not on P.
 
+**Why this does not contradict the known sufficient condition.** Penner and Wismath (Demonstratio Math. 43 (2010), Theorem 1 and Corollary 1, p. 515) show, for a type without constants, that K_P is finitely based if K is and if for each block A of P there is a term t_A(x) with outermost symbol in A such that t_A(x) = x holds in K. In our K there is no such term for any block. A term T other than a variable has a spine w(T) with at least one letter, and no rule turns such a word into the empty word, because both sides of every rule have letters. So T = x does not hold in K, by Lemma 2.
+
 If f and g are unary and are the only symbols, the conclusion says more: E contains I_n itself, up to the name of the variable and the order of the sides. So every basis of K_P contains all I_n. This is what verify.py checks for n = 0, ..., 8 without using Lemmas 1, 3 and 4.
 
 **Corollary.** For a finite type F there is a finitely based variety whose externally compatible identities have no finite basis if and only if F has at least two symbols of positive arity. For the normal identities (one block) there is none, for any finite type.
@@ -127,6 +129,8 @@ Write bar(u) for u ∨ u. In A this is π(u). Let D(n) be the free bounded distr
 - (S6) f(x, y, z, w, 0) = g(x, y, z, w, x ∧ y) and f(x, y, z, w, 1) = g(x, y, z, w, x ∧ y ∧ (z ∨ w)).
 
 All of them hold in A, as one sees by writing down both sides.
+
+Here too no term other than x is equal to x in V(A): the value of an operation is never in L', so T = x fails if x has the value m'. So the condition of Penner and Wismath is not satisfied for any block.
 
 **Lemma 5 (normal forms).** By Σ every term in x_1, ..., x_n is equal to one of the following: a variable; an element d of D(n), written as a term other than a variable in ∨, ∧, 0, 1; g(d_1, ..., d_5) with d_i in D(n); or f(d_1, ..., d_4, e) with d_i, e in D(n) and e not 0 or 1. Here x_i as an element of D(n) is written bar(x_i).
 *Proof.* Call a term in ∨, ∧, 0, 1 and variables that is not itself a variable a lattice term. First, Σ implies bar(d) = d for every lattice term d: for constants this is (S3), for a join p ∨ q we have (p ∨ q) ∨ (p ∨ q) = bar(p) ∨ bar(q) = p ∨ q, and for a meet (p ∧ q) ∨ (p ∧ q) = p ∧ (q ∨ q) = p ∧ q.
