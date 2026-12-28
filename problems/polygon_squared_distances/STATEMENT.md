@@ -26,7 +26,7 @@ There is no Lean statement.
   - Not opened, no copy found: P. Novotny, Geombinatorics XVIII(4) (2009) and XX(3) (2011) 115-116; J. Januszewski, Geombinatorics XX(3) (2011) 110-114; and **J. Januszewski, "A convex polygon with small sum of squared distances between its vertices", Geombinatorics XXI(3) (2012) 97-100**. By its title the last one may already have the extremal
     polygon, and even the constant. It has to be read before anything here is called new.
   - arXiv:2612.35033 (21 December 2026), read through its abstract: a relative of the problem for area measure, not this one.
-- **What is known:** T_n > n/(4 pi^2) (first source), n/(2 pi^2) (Novotny 2009) and 2n/(3 pi^2) (Januszewski 2011), the last two as quoted by Dumitrescu, who calls the last the current best; examples with n/8 (Novotny 2009). The largest value of T_n is known (first source).
+- **What is known:** T_n > n/(4 pi^2) (first source) and 2n/(3 pi^2) (Januszewski 2011, as quoted by Dumitrescu, who calls it the current best); examples with n/8 (Novotny 2009, quoted there too). For closed polygons that need not be convex, Dumitrescu has the value 1/4 for even n and, for odd n, the star polygon with 1/(4 cos^2(pi/(2n))), which are the equality examples of Theorem 2; his lower bound is 1/8. The largest value of T_n is known (first source).
 - **Verdict:** open in the source, with later bounds that are not best possible; no solution found in the places above. This folder adds a written proof of the best constant.
 
 ## Target screen
