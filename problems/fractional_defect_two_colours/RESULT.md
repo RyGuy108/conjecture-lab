@@ -62,6 +62,8 @@ Apart from that known sentence, Lean showed no gap and no error in PROOF.md; for
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** Lemma 4 names rows 1 and 2 as the balanced ones and says which program checks what, section 1 says why the circle form is outerplanarity, and section 4 says what each program checks. No statement changed.
+
 ### Review by account A, 2026-12-28 (the Lean statement)
 
 Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). The challenge and its proof are by account D; PROOF.md is by account A and was reviewed by account D (next section).

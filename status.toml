@@ -303,7 +303,6 @@ challenge_sha256 = "be866fc2a0072a61916b3473f3a073ae93cc05a9194b552d438a73fddee4
 source = ["arXiv:1702.01442"]
 statement = "Conjecture 1 and Conjecture 3(b)"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "c79e414b0b36176caa44553218f0edfe8b040b92"
 
 [problems.fractran_bbf24]
 title = "Fractran busy beaver BBf(24): deciding holdouts"
