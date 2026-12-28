@@ -569,6 +569,17 @@ claim = "Explicit strength-3 mixed OAs, all checked by exact triple counting in 
 verify = ["verify.py"]
 sat_proofs = "off-ci"
 
+[problems.monotone_linked_pairs]
+title = "Pairs of points joined by monotone sequences"
+status = "partial"
+area = "geometry"
+summary = "Two conjectures of Nakamigawa and Watanabe (2004) on pairs of points at the ends of long monotone sequences hold for all n and k. Written proof, waiting for review."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of Conjectures 1 and 2 of T. Nakamigawa and M. Watanabe (Australas. J. Combin. 30 (2004) 223-227, p. 224): every set of n points in the plane has at least t(n, k) pairs that are the ends of a monotone sequence of k + 1 of the points, and if n = mk + 1 with m >= k >= 1, some point is in at least m - k + 1 such pairs. The source proves this for k <= 3 and for m >= (k - 1)^2. The proof shows more: at most k points are enough so that every right end of such a pair is paired with one of them. In CI: the least numbers for up to 7 points and k <= 3, by going through all permutations. No earlier proof was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["https://ajc.maths.uq.edu.au/pdf/30/ajc_v30_p223.pdf"]
+statement = "Conjectures 1 and 2, p. 224"
+lemma_check = "check_lemmas.py"
+
 [problems.naw_bcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"
 status = "partial"
@@ -595,6 +606,17 @@ summary = "Still 30 or 31. A colouring of K₃₀ that would show 31 has no symm
 claim = "Reproduction plus partial screens; the cell stays open (30 <= R(K222,K222) <= 31, DS1.18 item 5.13; lower bound Harborth-Krause 2006, upper bound Lidicky-Pfender arXiv:1704.03592). (1) Reproduction, not new: R(K222,K222) >= 30, from the Paley colouring of K_29 (red iff i - j is a nonzero square mod 29), checked by verify.py. (2) Screens of K_30 by SAT with LRAT proofs, reviewed by account D on another model on 2026-12-24 and found to hold (a review of correctness, not of novelty; no earlier screen found, searches of 2026-12-21 and 2026-12-23; the SIAM Review 2026 version of Lidicky-Pfender and the full Harborth-Krause paper not read, MathSciNet and Google Scholar not searched): no 2-colouring of K_30 without a monochromatic K_{2,2,2} is invariant under any permutation with k cycles of prime length p and 30 - kp fixed points, for (p,k) = (29,1), (23,1), (19,1), (17,1), (13,1), (13,2), (11,1), (11,2), (7,1), (7,2), (7,3), (7,4), (5,5), (5,4), (5,3), (5,2); so the automorphism group of any such colouring has an order with no prime factor >= 7. Also the Paley colouring of K_29 has no one-vertex extension. verify_unsat.py rebuilds the 17 CNFs and matches their SHA-256; cake_lpr checks a stored proof of each (the 12 large ones weekly and when changed, not on every pull request). (3) Computational evidence only (C code, no certificate): no K_{2,2,2}-free circulant colouring of K_n for n = 26, 27, 28, 30, 31, and exactly two (Paley and its complement) for n = 29. Not shown: cycle types 5^1 1^25 and 5^6, 3^k 1^(30-3k), 2^k 1^(30-2k) (CaDiCaL timed out or not run), and the general K_30 case; R is still 30 or 31."
 verify = ["verify.py", "verify_unsat.py"]
 sat_proofs = "ci-scheduled"
+
+[problems.odd_domination_cycle_powers]
+title = "Odd dominating sets of complements of cycle powers"
+status = "partial"
+area = "graphs"
+summary = "All odd dominating sets of complements of cycle powers, and graphs that reach 2n − 3 for the sum with the complement: one conjecture and six problems of 2001 to 2005. Written proof, waiting for review."
+claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for one conjecture and six problems of Y. Caro, W. F. Klostermeyer, J. L. Goldwasser and R. Yuster (doi:10.7151/dmgt.1137, Conjecture 1, Problems 1 and 7; J. Combin. Math. Combin. Comput. 44 (2003), Problems 1, 2 and 4; doi:10.7151/dmgt.1276, section 4). For n >= 2k + 2 let G be the complement of the k-th power of the n-cycle and K the even one of k, k + 1. The least odd dominating set of G has n/max(gcd(n, k), gcd(n, k + 1)) elements for odd n, n/gcd(n, K) for even n if 2 does not divide n more often than K, and otherwise n/2. For n >= 2k + 3 some odd dominating set induces a connected graph, except exactly if 8 | n, n >= 16, k is n/2 - 2 or n/2 - 3 and (n, k) is not (24, 9). The largest period of such a set is 2k(k + 1). For every even n >= 6 there is a graph of order n for which the least sizes for it and its complement add up to 2n - 3, and for every odd n >= 5 one with 2n; that these sums can't be larger was proved by Caro and Klostermeyer in 2003. In CI: small orders, by going through all sets. No earlier answer was found in the places listed in STATEMENT.md, but a thesis of 2015 on the subject was not read, and Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["doi:10.7151/dmgt.1137", "doi:10.7151/dmgt.1276", "https://combinatorialpress.com/article/jcmcc/Volume%20044/vol-044-paper%206.pdf"]
+statement = "Conjecture 1, Problems 1 and 7; Problems 1, 2 and 4 of the paper of 2003; section 4 of the paper of 2005"
+lemma_check = "check_lemmas.py"
 
 [problems.one_interior_lattice_point]
 title = "Width, inradius, circumradius and diameter of convex sets with one interior lattice point"
@@ -1073,6 +1095,17 @@ summary = "Such a design exists for every t from 101 to 125. One with at most (t
 claim = "Computer-assisted existence proofs, not record point counts: for every t from 101 to 125 there is a spherical t-design on S^2 (distinct points, equal weights) with at most (t+1)^2/2 + 36 points (icosahedral symmetry, checked in CI), and one with at most (t+1)^2/2 points (group T, O or I, certificates in result_half.json; CI checks all but the four tetrahedral ones, t = 101, 104, 106 and 110, which were run off CI). Method, second checker and literature as in uniform_spherical_designs. Numerical designs of about these sizes were known; no earlier proof with about t^2/2 points was found at these t (proved before: (t+1)^2 points, to t = 160 as reported by An and Chen, and for every t by a preprint of 22 Dec 2026 that we did not check). Two software archives (Wuttke, Zenodo, December 2026) could not be opened, and no novelty review has been done. Nothing about minimality. Reviewed for correctness by account D on another model on 2026-12-25 (RESULT.md, Review): no error found; every certificate of both records, the four tetrahedral ones included, was proved again by a third program with other equations (Arb balls), written by the reviewer's helper on a third model and read by the reviewer; steps 1 to 3 of the proof were compared with verify.py by the helper only."
 verify = ["verify.py"]
 reviewed_commit = "e2d26efbc4312f271ba025efee78801a9972ab88"
+
+[problems.unique_k_factor_degrees]
+title = "Graphs with exactly one k-factor"
+status = "partial"
+area = "graphs"
+summary = "A graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k ≥ 3: a question of 2017. Written proof, waiting for review."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that answers Problem 2.5 of S. Akbari, A. H. Ghodrati and M. A. Hosseinzadeh (Australas. J. Combin. 69 (2017) 63-73, p. 66): a graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k >= 3. Apart from k = 1, 2, 3 and 5, a graph that is not k-regular and has exactly one k-factor has at least k - floor(log2 k) vertices of degree k, and for every k >= 4 this number is reached. The proof uses a theorem of Jackson and Whitty (1989) as quoted in the source. In CI: the graphs for k = 3 (72 vertices) and k = 5 (4,668 vertices) and those that reach the number for k = 4, 6, 7 and 8. No earlier answer was found in the places listed in STATEMENT.md, but four papers on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["https://ajc.maths.uq.edu.au/pdf/69/ajc_v69_p063.pdf"]
+statement = "Problem 2.5, p. 66"
+lemma_check = "check_lemmas.py"
 
 [problems.van_der_waerden_lower]
 title = "Van der Waerden numbers: lower bounds"
