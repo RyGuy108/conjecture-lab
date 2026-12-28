@@ -3630,10 +3630,25 @@
   {not stated in the sources read (STATEMENT.md)}%
   {not stated in the sources read (STATEMENT.md)}%
   {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{ruin_time_least_variance/convex_table_16}{}{for all 914 states with at most 16 units and all t from 0 to 101, always playing a closest pair gives the largest mean of min(T, t) over all strategies, and P(T $\le$ t) is then, for t up to 100, that of the sum of independent hitting times whose list is in convex.json}%
+  {not found in the sources read (STATEMENT.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {re-checked by \texttt{verify\_convex.py} in CI on every pull request}
+\claim@def{ruin_time_least_variance/convex_order}{}{there is no start, no strategy and no t with a larger mean of min(T, t) than always playing a closest pair, so this rule makes T smallest in the convex order}%
+  {not found in the sources read (STATEMENT.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{ruin_time_least_variance/law}{}{the law of T when a closest pair always plays: the mean of z\textasciicircum{}T is the product of cosh(g theta)/cosh((g + 2) theta), cosh(2 theta) $=$ 1/z, over the differences g played while the richer player of a closest pair wins every round}%
+  {not found in the sources read (STATEMENT.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {written proof, not reviewed; rests on an argument no script checks}
 \@namedef{claim@rows@ruin_time_least_variance}{%
   for all 914 states with at most 16 units, the least variance of T over all strategies is the number in result.json, and always playing a closest pair attains it & doi:10.1017/apr.2016.17, p. 614, has a strategy with the variance 22 for (1, 2, 2) (read 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
   there is no start and no strategy with a smaller variance of T than always playing two players whose fortunes have the least difference & asked as problem (7) in doi:10.1017/apr.2016.17, p. 612 and p. 614 (read 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
-  a formula for the least variance: the sum over M $\ge$ 1 of M times the maximum of N\textasciicircum{}2 - sum x\_i\textasciicircum{}2 - 2M sum (i - 1) x\_i over the partitions x of N that majorize the start & not stated in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\}
+  a formula for the least variance: the sum over M $\ge$ 1 of M times the maximum of N\textasciicircum{}2 - sum x\_i\textasciicircum{}2 - 2M sum (i - 1) x\_i over the partitions x of N that majorize the start & not stated in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\
+  for all 914 states with at most 16 units and all t from 0 to 101, always playing a closest pair gives the largest mean of min(T, t) over all strategies, and P(T $\le$ t) is then, for t up to 100, that of the sum of independent hitting times whose list is in convex.json & not found in the sources read (STATEMENT.md) & re-checked by \texttt{verify\_convex.py} in CI on every pull request \\
+  there is no start, no strategy and no t with a larger mean of min(T, t) than always playing a closest pair, so this rule makes T smallest in the convex order & not found in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\
+  the law of T when a closest pair always plays: the mean of z\textasciicircum{}T is the product of cosh(g theta)/cosh((g + 2) theta), cosh(2 theta) $=$ 1/z, over the differences g played while the richer player of a closest pair wins every round & not found in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{self_generating_numeration_based/conjecture_to_2_20}{20}{S\_F with F $=$ \{2x, 4x+1, 16x+3, 32x+11\} is based and greedy with base b $=$ 1, 2, 4, 7, 13, b\_n $=$ b\_(n-1) + b\_(n-2) + b\_(n-4) + b\_(n-5), checked on its 173244 elements below 2\textasciicircum{}bits for bits $=$ 20}%
   {numerical evidence named, without a range, in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, p. 14 (opened 2026-12-27)}%
   {numerical evidence named, without a range, in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, p. 14 (opened 2026-12-27)}%
@@ -3667,6 +3682,22 @@
 \@namedef{claim@rows@sibuya_stirling_second_kind}{%
   (m-1)\textasciicircum{}2/(n-m+1) * S(n,m)/S(n,m-1) is strictly decreasing in m, 2 $\le$ m $\le$ n, for every n from 3 to 300 & numerical evidence without a range: Sibuya, Ann. Inst. Statist. Math. 40 (1988), p. 699 (opened 2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request \\
   there are no integers 2 $\le$ m $\le$ n-1 with (m-1)\textasciicircum{}2 (n-m) S(n,m)\textasciicircum{}2 $\le$ m\textasciicircum{}2 (n-m+1) S(n,m-1) S(n,m+1); so (3.5) of Sibuya (1988) holds for every n & suggested without proof: Sibuya, Ann. Inst. Statist. Math. 40 (1988), p. 699 (opened 2026-12-26); stated as open by A. Pluzhnik, andreiplk.github.io/works/sibuya (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{simplex_edge_lengthening/small_integer_edges}{}{the volume bound of Theorem 2 holds for every simplex with integer edges in these ranges: n $=$ 2, edges up to 40, t $=$ 1; n $=$ 3, edges up to 7, t $=$ 1; n $=$ 3, edges up to 7, t $=$ 5; n $=$ 4, edges up to 3, t $=$ 1; n $=$ 5, edges up to 2, t $=$ 1}%
+  {n $=$ 3, all real edges, by computer: R. E. Schwartz, arXiv:1407.4104v5, Theorem 1.1 (read 2026-12-27)}%
+  {n $=$ 3, all real edges, by computer: R. E. Schwartz, arXiv:1407.4104v5, Theorem 1.1 (read 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{simplex_edge_lengthening/sharp_factor}{}{there is no nondegenerate simplex X in R\textasciicircum{}n, n $\ge$ 2, and no t $>$ 0 for which the simplex with all edges longer by t fails to exist or has volume less than (1 + t/(mean edge of X))\textasciicircum{}n vol(X), and none with equality except the regular one}%
+  {R. E. Schwartz, arXiv:1407.4104v5: the factor for n $=$ 3 (Theorem 1.1), for other n only that the volume grows (Theorem 1.2) (read 2026-12-27)}%
+  {R. E. Schwartz, arXiv:1407.4104v5: the factor for n $=$ 3 (Theorem 1.1), for other n only that the volume grows (Theorem 1.2) (read 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{simplex_edge_lengthening/hyperbolic_growth}{}{there is no nondegenerate simplex X in hyperbolic n-space, n $\ge$ 2, and no t $>$ 0 for which the simplex with all edges longer by t fails to exist or has volume at most that of X}%
+  {wished for by R. E. Schwartz, arXiv:1407.4104v5, p. 6; no source found in the places of STATEMENT.md (read 2026-12-27)}%
+  {wished for by R. E. Schwartz, arXiv:1407.4104v5, p. 6; no source found in the places of STATEMENT.md (read 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@simplex_edge_lengthening}{%
+  the volume bound of Theorem 2 holds for every simplex with integer edges in these ranges: n $=$ 2, edges up to 40, t $=$ 1; n $=$ 3, edges up to 7, t $=$ 1; n $=$ 3, edges up to 7, t $=$ 5; n $=$ 4, edges up to 3, t $=$ 1; n $=$ 5, edges up to 2, t $=$ 1 & n $=$ 3, all real edges, by computer: R. E. Schwartz, arXiv:1407.4104v5, Theorem 1.1 (read 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no nondegenerate simplex X in R\textasciicircum{}n, n $\ge$ 2, and no t $>$ 0 for which the simplex with all edges longer by t fails to exist or has volume less than (1 + t/(mean edge of X))\textasciicircum{}n vol(X), and none with equality except the regular one & R. E. Schwartz, arXiv:1407.4104v5: the factor for n $=$ 3 (Theorem 1.1), for other n only that the volume grows (Theorem 1.2) (read 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no nondegenerate simplex X in hyperbolic n-space, n $\ge$ 2, and no t $>$ 0 for which the simplex with all edges longer by t fails to exist or has volume at most that of X & wished for by R. E. Schwartz, arXiv:1407.4104v5, p. 6; no source found in the places of STATEMENT.md (read 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{small_arithmetic_circuits/sort12}{57}{C\_B2(SORT\_12) $\le$ 57}%
   {$\le$ 56}%
   {github.com/alexanderskulikov/boolean-circuits, commit a20bca2; simulated on every input (RESULT.md, Review by account D, 2026-12-22)}%

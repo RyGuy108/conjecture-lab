@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (118 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **128** |
+| **Problems** (119 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **129** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
-| 🟢 Written proof, reviewed for correctness by a different model or a person | 31 |
-| 🟡 Written proof, waiting for a review of its current text | 6 |
+| 🟢 Written proof, reviewed for correctness by a different model or a person | 30 |
+| 🟡 Written proof, waiting for a review of its current text | 8 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **855 single claims**. A script in CI checks 607 of them, 136 were checked by program outside CI, 111 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **861 single claims**. A script in CI checks 609 of them, 136 were checked by program outside CI, 115 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -150,6 +150,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Least sum of squared distances in a convex polygon of given perimeter](problems/polygon_squared_distances/) | A convex n-gon of perimeter 1 has sum of squared vertex distances at least (n² − 1)/(8n), and this is best possible for every n. Written proof, reviewed for correctness by another model. [Details](docs/results.md#polygon_squared_distances) |
 | 🟢 | [Log-concavity of the h*-polynomials of the r-stable second hypersimplices (Braun-Solus)](problems/r_stable_second_hypersimplex/) | Conjectures 4.16 and 4.17 of Braun and Solus hold. octopus-sios/math-killer proved 4.16 first. [Details](docs/results.md#r_stable_second_hypersimplex) |
 | 🟡 | [Which solution points of a spatial election are unique?](problems/election_solution_points/) | Majority voting: in the plane the finagle point and the least epsilon-core are each one point, in dimension 3 and more they need not be; the strong point is always one. Written proof, waiting for review. [Details](docs/results.md#election_solution_points) |
+| 🟡 | [Lengthening all edges of a simplex: the sharp volume bound in every dimension](problems/simplex_edge_lengthening/) | If every edge of a simplex grows by t, the volume grows at least by the factor (1 + t/mean edge)ⁿ, in every dimension; Schwartz had this for tetrahedra. In hyperbolic space the volume grows too. Written proofs, not reviewed yet. [Details](docs/results.md#simplex_edge_lengthening) |
 | 🔵 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | A 59-point set for n = 28. S. Park published one of the same size first. [Details](docs/results.md#cube_no_four_coplanar) |
 | 🔵 | [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | Sets of 194 points for n = 12 and 222 points for n = 13, and bounds for n = 14 to 18. [Details](docs/results.md#cube_no_three_in_line) |
 | 🔵 | [Three-colour L-problem: colour the n x n grid with no monochromatic L](problems/grid_l_three_colour/) | No such colouring of the 21 × 21 grid found. The known bounds 21 ≤ R₃(L) ≤ 493 stand. [Details](docs/results.md#grid_l_three_colour) |
@@ -183,10 +184,10 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | ✅ | [Taking one token from one or two piles: when 3 \| T decides](problems/token_game_mod_three/) | With piles of bounded size and at least three odd piles, the player to move loses exactly when 3 divides the number of tokens, with finitely many exceptions. Written proof, reviewed by another model. Lean 4 proof that a threshold exists. [Details](docs/results.md#token_game_mod_three) |
 | 🟢 | [Zeros of the inverse period-doubling sequence](problems/inverse_period_doubling_zeros/) | The positions of 0 in the inverse period-doubling sequence are not k-regular for any k. Written proof, reviewed for correctness by another model. [Details](docs/results.md#inverse_period_doubling_zeros) |
 | 🟢 | [The inverse of the generalized Thue-Morse sequence for primes above 3](problems/inverse_thue_morse_primes/) | Three conjectures of Merta on the inverse of the base-p digit-sum sequence mod p hold for every prime p ≥ 5. Written proof, reviewed for correctness by another model. [Details](docs/results.md#inverse_thue_morse_primes) |
-| 🟢 | [Several gamblers: least variance of the time to ruin](problems/ruin_time_least_variance/) | Several gamblers, one unit per round, and you pick who plays: always playing the two closest fortunes gives the least variance of the length of the game. Written proof, reviewed for correctness by another model. [Details](docs/results.md#ruin_time_least_variance) |
 | 🟢 | [Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind](problems/sibuya_stirling_second_kind/) | Sibuya's sequence of ratios is strictly decreasing for every n ≥ 3, as he suggested. [Details](docs/results.md#sibuya_stirling_second_kind) |
 | 🟢 | [Sun's primitive-root cycles in finite fields, finite check](problems/sun_primitive_root_cycles/) | For every prime power q > 7 the cycle exists, except for (q, a₀) = (11, 2). An October 2026 preprint claims the same. [Details](docs/results.md#sun_primitive_root_cycles) |
 | 🟡 | [Two-dimensional Ducci sequences: which sizes always vanish](problems/ducci_two_dimensional_vanishing/) | All D2-sequences on n1 x n2 arrays vanish exactly when min(n1, n2) <= 2, against the computational suggestion of Breuer (INTEGERS 7, 2007) for n1 or n2 = 4. Written proof, waiting for review. [Details](docs/results.md#ducci_two_dimensional_vanishing) |
+| 🟡 | [Several gamblers: least variance of the time to ruin](problems/ruin_time_least_variance/) | Several gamblers, one unit per round, and you pick who plays: always playing the two closest fortunes gives the least variance of the game's length (proof reviewed by another model) and the least length in convex order (review pending). [Details](docs/results.md#ruin_time_least_variance) |
 | 🟡 | [A self-generating numeration system of Garth, Palmer and Ta is based and greedy](problems/self_generating_numeration_based/) | The set generated from 0 by 2x, 4x+1, 16x+3, 32x+11 gives a based, greedy numeration system, as Garth, Palmer and Ta conjectured (INTEGERS 9 Suppl., 2009), and a criterion for a family of such sets. Written proof, waiting for review. [Details](docs/results.md#self_generating_numeration_based) |
 | 🔵 | [A013927: sorting pairs in bins, terms at Winkler's bound](problems/a013927_sorting_pairs/) | a(29) = 551 and a(35) = 805. FlareZ123/sniper published both values earlier. [Details](docs/results.md#a013927_sorting_pairs) |
 | 🔵 | [A067599: no small fixed point of the prime-factorization encoding](problems/a067599_fixed_point/) | No fixed point for 2 ≤ n ≤ 3·10⁷. A public sweep by others reaches 10⁸. [Details](docs/results.md#a067599_fixed_point) |

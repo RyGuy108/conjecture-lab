@@ -146,12 +146,19 @@ def turned(c: Interval, s: Interval, i: int) -> tuple[Interval, Interval]:
 
 @cache
 def normals(m: int, parts: int) -> list[tuple[Interval, Interval]]:
-    """Bounds for u_0, u_1, u_2 on the strip from m to m + 1. On 0..30, 120..150 and 240..270 degrees cos and sin are monotone."""
+    """Bounds for u_0, u_1, u_2 on the strip from m to m + 1: the values at its two ends, as cos and sin are monotone there.
+
+    The one exception: the last strip goes a little beyond v = 30 degrees, and sin(v + 240 degrees) has its least value -1 at 30 degrees.
+    """
     ends = [direction(m, parts), direction(m + 1, parts)]
     out = []
     for i in range(3):
         (c1, s1), (c2, s2) = turned(*ends[0], i), turned(*ends[1], i)
         out.append(((min(c1[0], c2[0]), max(c1[1], c2[1])), (min(s1[0], s2[0]), max(s1[1], s2[1]))))
+    p, q = (m + 1) * T_END[0], parts * T_END[1]
+    if (2 * q - p) ** 2 <= 3 * q * q:  # p/q >= 2 - sqrt3 = tan 15 degrees: the strip reaches v = 30 degrees
+        cosine, sine = out[2]
+        out[2] = cosine, (-2 * W * W, sine[1])
     return out
 
 
