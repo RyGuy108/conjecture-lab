@@ -847,12 +847,12 @@ Certified reproduction: every ordered Ramsey number R\_ord(H1, H2) with H1, H2 o
 **[Colouring the orientation distance graphs of paths](../problems/orientation_distance_paths/)**
 
 - **Status:** partial
-- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
-- **Checks:** `verify.py`
+- **Strength:** ✅ Lean 4 proof of the frozen statement, replayed by the kernel
+- **Checks:** `verify.py`, Lean `orientation_distance_claim`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `85308d5540ba`
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
-Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for two questions of W. Goddard and K. Kanakadandi (Discuss. Math. Graph Theory 27 (2007) 125-136, p. 136). First: the orientation distance graph of the path with 2k vertices has chromatic number 1 for k = 1, 3 for k = 2 and 4 for every k \>= 3. The source conjectures 3 (it prints 'n odd', a slip for even, since for odd n the graph is bipartite). Second: if a graph G has an orientation that is isomorphic to no other orientation of G, then the orientation distance graph of G is bipartite; this proves a claim of Chartrand, Erwin, Raines and Zhang whose proof the source calls incomplete. In CI: the chromatic numbers for 2, 4, ..., 14 vertices, from the definition. No earlier answer was found in the places listed in STATEMENT.md, but a thesis of 2009 that cites the source was not read, and neither were Google Scholar, MathSciNet and zbMATH.
+Written proofs (PROOF.md), reviewed for correctness by account D on another model at commit 85308d5540ba (RESULT.md, Review), for two questions of W. Goddard and K. Kanakadandi (Discuss. Math. Graph Theory 27 (2007) 125-136, p. 136). First: the orientation distance graph of the path with 2k vertices has chromatic number 1 for k = 1, 3 for k = 2 and 4 for every k \>= 3. The source conjectures 3 (it prints 'n odd', a slip for even, since for odd n the graph is bipartite). Second: if a graph G has an orientation that is isomorphic to no other orientation of G, then the orientation distance graph of G is bipartite; this proves a claim of Chartrand, Erwin, Raines and Zhang whose proof the source calls incomplete. In CI: the chromatic numbers for 2, 4, ..., 14 vertices, from the definition. Added 2026-12-28 by account D (Lean 4, kernel-checked in CI, no sorry and no axioms beyond the three standard ones): with orientations, their isomorphisms, the reversal of an arc and the orientation distance graph of a simple graph defined in the frozen challenge, the chromatic number 4 for every k \>= 3 and the second result for every finite simple graph are the frozen statement Claim (theorem orientation\_distance\_claim). The cases k = 1 and k = 2 and the more general form of the second result in PROOF.md have no Lean proof. The Lean definitions were written by the account that wrote the Lean proof; the comparison of them with the source by another account is still to come (RESULT.md, Lean proof). No earlier answer was found in the places listed in STATEMENT.md, but a thesis of 2009 that cites the source was not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### percolation_threshold_bounds
 
