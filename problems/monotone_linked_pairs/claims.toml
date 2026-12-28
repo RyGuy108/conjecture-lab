@@ -29,7 +29,7 @@ previous_best_source = "t(n, k) - c_k for k >= 4: Nakamigawa and Watanabe, Austr
 [[claim]]
 id = "conjecture_2"
 kind = "nonexistence"
-statement = "there are no m >= k >= 1 and no set of mk + 1 points in the plane in which every point is k-linked to at most m - k points on its right"
+statement = "there are no m >= k >= 1 and no set of mk + 1 points in the plane in which every point is k-linked to at most m - k others, and none with different x-coordinates in which every point is k-linked to at most m - k points on its right"
 value = ""
 method = "written-proof"
 check = "unchecked"

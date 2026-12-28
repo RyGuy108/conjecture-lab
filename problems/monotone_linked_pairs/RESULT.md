@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-- **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md): both conjectures of Nakamigawa and Watanabe (2004) hold. A set of n points in the plane has at least t(n, k) pairs that are the ends of a monotone sequence of k + 1 points, and this is best possible; and for n = mk + 1 some point is in at least m - k + 1 such pairs, all with partners on the same side.
+- **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md): both conjectures of Nakamigawa and Watanabe (2004) hold. A set of n points in the plane has at least t(n, k) pairs that are the ends of a monotone sequence of k + 1 points, and this is best possible; and for n = mk + 1 some point is in at least m - k + 1 such pairs, and if the x-coordinates are different, with that many partners on its right.
 - **A stronger statement behind it** (Theorem 1): at most k points are enough so that every right end of a k-linked pair is k-linked to one of them.
 - **By program, in CI:** the least number of pairs, and the statement on k points, for all sets of at most 7 points and k <= 3.
 
