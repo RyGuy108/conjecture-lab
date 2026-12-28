@@ -9,7 +9,7 @@ trials and the mean rate m = (t_1 + ... + t_n)/n. The script computes the sign o
   1. for every pair [n, d] in "grids" and all rates that are multiples of 1/d: if max + 2 m <= B, then P(X > Y) >= P(X < Y), with equality
      only if all rates are equal; and if min + 2 m >= 3 - B, then the same with X and Y exchanged; B is "max_plus_twice_mean";
   2. for every entry [c, t, n] of "losing", in units of 1/"scale": the rates (c, t, ..., t) with n entries have max + 2 m < B + "margin" and
-     P(X > Y) < P(X < Y).
+     P(X > Y) < P(X < Y); no two entries have the same c, so their number is the number of values of max.
 Point 1 is proved for all rates in PROOF.md, with B = 3/2. Nothing is imported from this folder.
 """
 
@@ -99,6 +99,7 @@ def check(record: object) -> tuple[str, str]:
         # the law of n - 1 equal trials in closed form, then the last trial
         law = [comb(n - 1, j) * t**j * (scale - t) ** (n - 1 - j) for j in range(n)]
         need(sign(one_more(law, c, scale), total, scale) < 0, f"{entry}: simple random sampling does not win")
+    need(len({c for c, _, _ in losing}) == len(losing), "two entries of losing have the same greatest rate")
 
     for grid in grids:
         n, d = whole_list(grid, 2, "a grid")

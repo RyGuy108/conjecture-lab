@@ -38,7 +38,7 @@ verify = "verify.py"
 record = "result.json"
 novelty = "none"
 previous_best = ""
-previous_best_source = "asked in the source, Problem 1, p. 434 (opened 2026-12-27)"
+previous_best_source = "asked in the source, Problem 1, pp. 434-435 (opened 2026-12-27)"
 
 [[claim]]
 id = "pairs_for_all_orders"
@@ -50,7 +50,7 @@ check = "unchecked"
 rests_on = "PROOF.md, Theorem A; reviewed for correctness by account D on another model (RESULT.md, Review), not formalised"
 novelty = "none"
 previous_best = ""
-previous_best_source = "asked in the source, Problem 1, p. 434, and in Acta Univ. Carolin. Math. Phys. 31 (1990), p. 105 (both opened 2026-12-27)"
+previous_best_source = "asked in the source, Problem 1, pp. 434-435, and in Acta Univ. Carolin. Math. Phys. 31 (1990), p. 105 (both opened 2026-12-27)"
 
 [[claim]]
 id = "line_graphs_for_all_orders"

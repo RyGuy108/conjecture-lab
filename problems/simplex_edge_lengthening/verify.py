@@ -5,7 +5,7 @@ Run from the repo root:
     uv run python problems/simplex_edge_lengthening/verify.py PATH       # another record, e.g. a control
 
 For each entry [n, L, t, count] of the record the script goes through all symmetric arrays of n(n+1)/2 edge lengths from 1 to L, keeps those that are
-the edges of a simplex in n dimensions (all Cayley-Menger determinants of the corners 0..k have the right sign), and checks for each of them, with S the sum
+the edges of a simplex in n dimensions (all leading principal minors of the matrix of G below are positive), and checks for each of them, with S the sum
 of the edges and m = n(n+1)/2 their number, that the edges increased by t belong to a simplex and that
 
     G(edges + t) S^(2n) >= G(edges) (S + m t)^(2n),     G = det(d_0i^2 + d_0j^2 - d_ij^2) = 2^n (n! volume)^2,
