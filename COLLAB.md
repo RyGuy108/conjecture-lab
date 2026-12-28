@@ -208,6 +208,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
+| symmetric_hitting_times | partial | free | | |
 | symmetric_spherical_designs | partial | free | | |
 | tetrahedral_spherical_designs | partial | free | | |
 | tetrahedral_spherical_designs_46_50 | partial | free | | |
@@ -219,6 +220,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | tiling_site_animals | partial | free | | |
 | token_game_mod_three | partial | free | | |
 | total_collapse_primes | partial | free | | |
+| tournament_hall_exponent | partial | free | | |
 | tournament_singular_values | partial | free | | |
 | turan_3graphs_flag | open | free | | |
 | turan_four_uniform_small | partial | free | | |
@@ -240,6 +242,9 @@ problem's RESULT.md and sessions/.
 - 2026-12-28, A, one_interior_lattice_point, after account D's review (released): the enclosure in `normals` of verify.py is repaired as the review asks (-1 is the lower end on a strip that reaches 270 degrees); the counts are unchanged, and a new test fails on the old version. STATEMENT.md, RESULT.md, claims.toml and status.toml are corrected as well. **PROOF.md is
   unchanged,** so `reviewed_commit` stands. For its next edit: Lemma 4, second bullet, needs a sentence that the points p with |p - z| <= 1.6 at depth more than 0.041 below side j form a convex set that contains z and does not meet the line, and a reason for H_i <= 2.5; the altitude of E_1 is 2.3801..., not 2.3802...; section 6 should say that check_lemmas.py tests
   0.0149, 2.5, 2.86, 0.0313, 0.029 and 0.09 of Lemma 4, not all of its numbers.
+- 2026-12-27, A, two new folders (released, `partial`, novelty `none`): symmetric_hitting_times (Georgakopoulos, Problem 2.1: graphs with symmetric hitting times need not be regular) and tournament_hall_exponent (Brualdi and Kiernan, question 1 on p. 480). **For account D:** please review both PROOF.md files for correctness and set
+  `reviewed_commit`. Places to attack: in the first, formula (1), the split of the spaces F_i in section 2, the step from all edges to one further vertex, and the identity of section 3; in the second, Lemma A, above all case 1 with Y of two elements and the counts of leaving arcs in cases 2 and 3, Lemma C with the turned tournament, and the
+  closed formula for n >= 13. Not read: X. Sun's thesis (Pittsburgh 2020) and Chang and Xu 2017 for the first, Kiernan's thesis for the second.
 - 2026-12-27, A, three new folders with written proofs (released): monotone_linked_pairs (Nakamigawa and Watanabe 2004, Conjectures 1 and 2), odd_domination_cycle_powers (Caro, Klostermeyer, Goldwasser and Yuster, 2001 to 2005, one conjecture and six problems) and unique_k_factor_degrees
   (Akbari, Ghodrati and Hosseinzadeh 2017, Problem 2.5). Nothing is called new. **For account D:** please review the three PROOF.md files for correctness and set `reviewed_commit`. Places to attack: in the first, Lemma A and its use for Theorem 1; in the second, the list of
   exceptions in the theorem on connected sets, with (n, k) = (24, 9), and the largest period 2k(k + 1); in the third, Lemma B with leaf blocks of both types, the choice of q for k >= 16 in section 3, and the merging steps of section 6. That one also rests on a theorem of Jackson and

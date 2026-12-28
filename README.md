@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (117 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **127** |
+| **Problems** (119 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **129** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 3 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 31 |
-| 🟡 Written proof, waiting for a review of its current text | 9 |
+| 🟡 Written proof, waiting for a review of its current text | 11 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **845 single claims**. A script in CI checks 599 of them, 136 were checked by program outside CI, 109 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **852 single claims**. A script in CI checks 604 of them, 136 were checked by program outside CI, 111 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -83,6 +83,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Total k-domination of the rook's graph](problems/rook_total_domination/) | A formula for the fewest rooks that attack every cell of an n × m board at least k times: a lower bound always, exact for m ≥ n ≥ 6k + 12. Written proof, reviewed for correctness by another model. [Details](docs/results.md#rook_total_domination) |
 | 🟡 | [Neighbourhoods in line graphs](problems/line_graph_neighbourhoods/) | Šoltés's two problems of 1992: line graphs with pairwise nonisomorphic neighbourhoods exist exactly for n ≥ 7 vertices, and the neighbourhoods do not decide whether a graph is a line graph. Written proof, waiting for review. [Details](docs/results.md#line_graph_neighbourhoods) |
 | 🟡 | [Odd dominating sets of complements of cycle powers](problems/odd_domination_cycle_powers/) | All odd dominating sets of complements of cycle powers, and graphs that reach 2n − 3 for the sum with the complement: one conjecture and six problems of 2001 to 2005. Written proof, waiting for review. [Details](docs/results.md#odd_domination_cycle_powers) |
+| 🟡 | [Graphs with symmetric hitting times that are not regular](problems/symmetric_hitting_times/) | A graph can have symmetric hitting times and not be regular: an example with 24 vertices of degrees 7 and 8, checked in CI, and an infinite family with a written proof. [Details](docs/results.md#symmetric_hitting_times) |
 | 🟡 | [Graphs with exactly one k-factor](problems/unique_k_factor_degrees/) | A graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k ≥ 3: a question of 2017. Written proof, waiting for review. [Details](docs/results.md#unique_k_factor_degrees) |
 | 🔵 | [Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10](problems/cage_degree6_girth9_10/) | n(6,9) ≤ 3960 and n(6,10) ≤ 6480. The House of Graphs records, 3420 and 4896, are better. [Details](docs/results.md#cage_degree6_girth9_10) |
 | 🔵 | [Choice number of K_{7,n}: the 4-choosability threshold t_3(4)](problems/choice_threshold_k7n/) | t₃(4) = 91: K(7,n) is 4-choosable exactly for n ≤ 90. No earlier source found for the value. [Details](docs/results.md#choice_threshold_k7n) |
@@ -208,6 +209,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | | Problem | Result |
 | --- | --- | --- |
 | 🟢 | [Largest spectral norm and least trace norm of tournament matrices](problems/tournament_singular_values/) | The strongly connected tournament of largest spectral norm is the transitive one with a single arc turned, as conjectured in 1999. Written proof, reviewed for correctness by another model. [Details](docs/results.md#tournament_singular_values) |
+| 🟡 | [The largest Hall exponent of the line digraph of a strong tournament](problems/tournament_hall_exponent/) | Among the strong tournaments of order n, the one named by Brualdi and Kiernan has the line digraph with the largest Hall exponent, for every n. Written proof, waiting for review. [Details](docs/results.md#tournament_hall_exponent) |
 
 ### Mathematical physics and dynamics
 

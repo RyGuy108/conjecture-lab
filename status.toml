@@ -1016,6 +1016,17 @@ verify = ["verify.py", "verify_proof.py"]
 lemma_check = "test_problem.py"
 reviewed_commit = "c381e22fb4c76d81c5b2a0bfa3e6f83071fc4b9d"
 
+[problems.symmetric_hitting_times]
+title = "Graphs with symmetric hitting times that are not regular"
+status = "partial"
+area = "graphs"
+summary = "A graph can have symmetric hitting times and not be regular: an example with 24 vertices of degrees 7 and 8, checked in CI, and an infinite family with a written proof."
+claim = "Answers with no the question of A. Georgakopoulos (arXiv:1211.5689, Problem 2.1) whether every finite connected graph with H(x,y) = H(y,x) for all vertices x, y is regular, and whether it is walk-regular; H is the expected hitting time of the simple random walk. In CI, with whole numbers and from the definition of the hitting times: graphs with 24, 72 and 112 vertices that are not regular (the last has diameter 2), and a regular graph with 20 vertices that is not walk-regular. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: an infinite family of such graphs with two degrees whose difference can be any positive integer. S. Tamura (Math. Moravica 30(2) (2026) 69-81) calls the question open. No earlier answer was found in the places listed in STATEMENT.md, but X. Sun's thesis (Pittsburgh 2020) and a paper of Chang and Xu (2017) on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["arXiv:1211.5689"]
+statement = "Problem 2.1, p. 2"
+lemma_check = "check_lemmas.py"
+
 [problems.symmetric_spherical_designs]
 title = "Rigorous spherical t-designs on S^2 at Gräf's symmetric sizes for t >= 15"
 status = "partial"
@@ -1109,6 +1120,17 @@ summary = "The lists of A401667, A400024 and A400025 are complete to 10⁸, and 
 claim = "Complete lists of Igor Zhuk's total-collapse primes, whose OEIS entries say completeness above 10^6 is not established: A401667 (K(u) = (u^3 - 7u)/6 onto {-1, 0, 1}) to 10^8, A400024 (V_8(x)^2 onto {1}) to 10^8, A400025 (V_9(x)^2 onto {0}) to 10^8, and A402158 ((z + 2)P(z) + z onto {-2}) to 5*10^7. No new terms: each list equals the OEIS data up to the bound; completeness on (10^6, bound] is stated in no source found (OEIS entries and the author's repository, read 2026-12-23). Every excluded prime has a certificate (an orbit start reaching a cycle outside the target, or an explicit QR/root obstruction; codes_*.xz), every term was traversed in full by the C scan. verify.py re-checks coverage, every certificate below 10^5, every escape, 300 random certificates per family above, and terms <= 2*10^6 in full; --all-lemmas re-tests the lemma condition at every lemma-coded prime. In CI only the default run happens; in the record as written, 10,627,981 orbit certificates and 1,709,237 A402158 lemma codes above 10^5, and the traversals of 83584483 and 84814153, rested on the C scan alone. Run once outside CI at review (2026-12-23): verify.py --all-lemmas for all four families and --terms (exit 0), a re-run of the C scan with identical codes, and a separate C checker (docs/review-d/total_collapse_primes_check.c, not yet reviewed by a second model): every recorded certificate of all four families re-checked with 0 failures (lemma codes of A400024 and A400025 by the lemma condition at every such prime, with an explicit cycle walked at every 16th). Reviewed by account D on 2026-12-23 (RESULT.md): holds with these corrections."
 verify = ["verify.py"]
 non_cnf_hash_keys = ["codes_sha256"]
+
+[problems.tournament_hall_exponent]
+title = "The largest Hall exponent of the line digraph of a strong tournament"
+status = "partial"
+area = "matrices"
+summary = "Among the strong tournaments of order n, the one named by Brualdi and Kiernan has the line digraph with the largest Hall exponent, for every n. Written proof, waiting for review."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the answer to question 1 on p. 480 of R. A. Brualdi and K. P. Kiernan (Czechoslovak Math. J. 61 (2011) 461-481) is yes: for every n >= 3 the line digraph of the tournament T*_n (v_i -> v_(i+1), and v_b -> v_a for b >= a + 2) has the largest Hall exponent among the line digraphs of all strongly connected tournaments of order n. For n >= 13 this exponent is 1 plus the least j with floor((n-j)^2/4) <= j(j-1)/2 + 2. In CI, from the definition: the statement for all tournaments with 3 to 7 vertices, and the exponents of T*_n for n up to 20. No earlier answer was found in the places listed in STATEMENT.md, but Kiernan's thesis was not read, and Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["https://dml.cz/bitstream/handle/10338.dmlcz/141546/CzechMathJ_61-2011-2_13.pdf", "doi:10.1007/s10587-011-0066-2"]
+statement = "Question 1, p. 480"
+lemma_check = "check_lemmas.py"
 
 [problems.tournament_singular_values]
 title = "Largest spectral norm and least trace norm of tournament matrices"

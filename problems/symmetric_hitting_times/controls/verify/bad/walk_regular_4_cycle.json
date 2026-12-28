@@ -1,0 +1,15 @@
+[
+ {
+  "graph": "Cl",
+  "degrees": [
+   2
+  ],
+  "diameter": 2,
+  "denominator": 1,
+  "times": [
+   3,
+   4
+  ],
+  "table": "ABAABA"
+ }
+]
