@@ -17,9 +17,8 @@ Fill in every field before the first search or proof attempt (METHOD.md, "Work i
 
 ## Outcome
 
-<What happened: each result with the command that reproduces it, or why the idea failed.
-Record anything that ruled out a route in RESULT.md under Dead ends as well.>
+`Claim` is proved: `ConjectureLab/Problems/RookTotalDomination.lean`, theorem `rook_domination_claim`, 495 lines, first attempt. `lake build ConjectureLab.Problems.RookTotalDomination` succeeds, and `#print axioms` gives `propext`, `Classical.choice` and `Quot.sound`. Theorem A follows section 1 of PROOF.md step by step. Theorem C uses the full columns of Lemma 2 and one computation in integers in place of Lemma 3 and the convexity of T_a. Details in RESULT.md, "Lean proof".
 
 ## Next question
 
-<One concrete question for the next session, or "none".>
+Can Lemma 1 be proved in Lean without a flow, by an explicit 0/1 matrix whose three blocks are rounded together? That would open Theorem B.

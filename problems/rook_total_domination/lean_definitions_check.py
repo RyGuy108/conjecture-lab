@@ -141,6 +141,16 @@ def ceil_half(k: int) -> int:
 
 
 def run(mutant: str = "") -> int:
+    """All comparisons; with a mutant, one definition is replaced for this run and put back afterwards."""
+    global rook_adj, admissible
+    kept = (rook_adj, admissible)
+    try:
+        return compare(mutant)
+    finally:
+        rook_adj, admissible = kept
+
+
+def compare(mutant: str) -> int:
     global rook_adj, admissible  # the mutants replace one definition
     if mutant == "closed":  # a cell counts for itself
         original = rook_adj
