@@ -516,7 +516,6 @@ verify = ["verify.py"]
 source = ["arXiv:1810.03533", "doi:10.23638/dmtcs-22-1-15"]
 statement = "Conjectures 2.15, 2.16 and 2.17"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "85308d5540ba622a94ca2c42c44ef7dbafcd8a19"
 
 [problems.isolation_packing_two_trees]
 title = "Isolation number, domination number and packing number in 2-trees and outerplanar graphs"

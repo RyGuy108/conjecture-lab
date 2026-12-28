@@ -24,6 +24,8 @@ Before the folder was made, a C++ program and another Python program gave the sa
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** section 4 (iii) has the step from the third eigenvector to y^2, and the sentence after the Theorem says that the source found its automata by computer. No statement changed.
+
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model that read the proof on its own and wrote the three test programs; I then re-derived every step myself and reran the programs. Author: account A on another model (COLLAB.md), so this is a review by a different model for correctness. It is not a
