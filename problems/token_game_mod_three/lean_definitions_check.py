@@ -231,8 +231,13 @@ def compare(mutant: str = "") -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    global MUTANT
     args = sys.argv[1:] if argv is None else argv
-    return compare(args[0].removeprefix("--mutant=") if args else "")
+    try:
+        return compare(args[0].removeprefix("--mutant=") if args else "")
+    finally:
+        MUTANT = ""
+        lose.cache_clear()
 
 
 if __name__ == "__main__":

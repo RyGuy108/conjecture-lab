@@ -17,9 +17,15 @@ Fill in every field before the first search or proof attempt (METHOD.md, "Work i
 
 ## Outcome
 
-<What happened: each result with the command that reproduces it, or why the idea failed.
-Record anything that ruled out a route in RESULT.md under Dead ends as well.>
+`lake build ConjectureLab.Problems.TokenGameModThree` accepts `token_game_claim : Claim` (709 lines, no `sorry`, no `native_decide`; `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound`). First attempt; the plan of the contract held.
+
+- Sections 1 and 2 of PROOF.md (Theorem 1 (i) and (ii), Lemma 1 with cases (a) to (e), statement (1)) went through as written. Lean showed no gap in them.
+- Piles of at most 3 tokens: the kernel checks 358 positions with at most 20 tokens (`tableCheck_true`), and the step from level to level (`level_step`, not in PROOF.md) gives the rest.
+- Cost 3 in the layers j >= 5 for every n gives the step from n to n + 1 for every n >= 3 with no computation.
+- Not proved in Lean: Lemma 2, Lemma 3, the bound (2), the polynomial of Theorem 2, the lists for n = 4 and n = 5.
+
+Details are in RESULT.md, "Lean proof that a threshold function exists".
 
 ## Next question
 
-<One concrete question for the next session, or "none".>
+Does the recursion A_n <= 4 max(A_(n-1), 4n) + 48 of the Lean proof improve to a polynomial bound in Lean, by the bound (2) of PROOF.md for n >= 7?
