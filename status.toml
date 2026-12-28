@@ -219,7 +219,6 @@ verify = ["verify.py"]
 source = ["doi:10.1017/s0004972700031191", "arXiv:math/0103210"]
 statement = "Question 3.5, inequality (21); Conjecture 2 of math/0103210"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "85308d5540ba622a94ca2c42c44ef7dbafcd8a19"
 
 [problems.cyclic_ramsey_nested_matching]
 title = "Small cyclic Ramsey numbers of nested matchings"

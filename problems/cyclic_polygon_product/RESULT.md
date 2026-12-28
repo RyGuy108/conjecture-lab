@@ -27,6 +27,8 @@ Before the folder was made, a direct numerical minimisation for n = 5 to 12 foun
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** section 1 has a proof that (2) has exactly one solution, which was taken as well known, and section 7 says what verify.py proves in case F. No statement changed.
+
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model that read the proof on its own and wrote the test program; I then re-derived every step myself and read `verify.py` line by line. Author:
