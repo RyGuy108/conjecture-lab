@@ -75,7 +75,7 @@ def check_powers(entries: object) -> str:
         need(any(connected(near, d) for d in sets) == joined, f"G({n}, {k}): wrong on connected sets")
         seen.append((n, k, least, joined))
     need([x[:2] for x in seen] == sorted({x[:2] for x in seen}), "powers: entries must be different and in order")
-    return "least odd dominating sets of the complement of the k-th power of an n-cycle, as (n, k, size, one is connected): " + ", ".join(
+    return "least odd dominating sets of the complement of the k-th power of an n-cycle, as (n, k, size, some odd dominating set is connected): " + ", ".join(
         f"({n}, {k}, {g}, {'yes' if joined else 'no'})" for n, k, g, joined in seen
     )
 
