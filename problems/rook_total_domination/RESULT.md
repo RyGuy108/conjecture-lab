@@ -62,6 +62,8 @@ Lean showed no gap and no error in the parts of PROOF.md that it covers (section
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** the proof of Lemma 1 lists the bounds of the network and names the theorem it uses. No statement changed.
+
 ### Review by account A, 2026-12-28 (the Lean statement)
 
 Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). The challenge and its proof are by account D; PROOF.md is by account A and was reviewed by account D (next section).

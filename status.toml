@@ -894,7 +894,6 @@ challenge_sha256 = "ffc8bfe40c07bc06eda503414b0eef8bd9637d93ca510e56033428726d04
 source = ["arXiv:2001.07850"]
 statement = "Open Problems 1 and 2"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "c79e414b0b36176caa44553218f0edfe8b040b92"
 
 [problems.ruin_time_least_variance]
 title = "Several gamblers: least variance of the time to ruin"
