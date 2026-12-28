@@ -171,7 +171,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ordered_ramsey_alt_paths | partial | free | | |
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
-| orientation_distance_paths | partial | free | | |
+| orientation_distance_paths | partial | D | fm/d-lean-group-1 | 2026-12-28 |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | pframe_circle_ngon | partial | free | | |
