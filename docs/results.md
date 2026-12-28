@@ -338,6 +338,18 @@ Explicit circular words give R\_cyc(NM\_36,K\_10) \>= 181, R\_cyc(NM\_60,K\_7) \
 
 Map D2(a)\_{i,j} = \|a\_{i,j} + a\_{i+1,j+1} - a\_{i+1,j} - a\_{i,j+1}\| on n1 x n2 integer arrays with cyclic indices (F. Breuer, Ducci sequences in higher dimensions, INTEGERS 7 (2007) A24, p. 11). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: all D2-sequences vanish if and only if min(n1, n2) \<= 2 (the 'if' direction is stated in the source); if n1 or n2 is a power of 2, every D2-sequence vanishes or is unbounded; if 4 divides n1 and n2 \>= 3 (or the reverse), some D2-sequence is unbounded. So the suggestion of the source that all D2-sequences vanish when n1 or n2 equals 4 is false. Checked exactly in CI: an explicit 4-row pattern P with D2^4(P) = 4 S(P) on the cylinder, the same identity on every 4 x n torus for n = 4..120, and a 4 x 3 array A with D2^3(A) = 2A. Not shown: the 3 x 3 divergence that the source attributes to Chamberland, and anything for sizes such as 3 x 5 where 4 divides neither side. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Clausing's Ducci matrices (Amer. Math. Monthly 2018) were not read.
 
+### election_solution_points
+
+**[Which solution points of a spatial election are unique?](../problems/election_solution_points/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for questions left open by C. A. Tovey (J. Theoretical Politics 23 (2011) 135-139, author's copy p. 3) and Z. Nganmeni (thesis, Cergy-Pontoise 2016, p. 112). Voters are points of R^m, and y beats x if a winning set of voters (for majority rule: more than half) is strictly closer to y. Theorem 1: in the plane, for every proper simple game without a core point, there is exactly one finagle point, and the finagle radius has no other local minimum; for majority rule with an odd number of voters in the plane there is always exactly one. Theorem 2: in every dimension m \>= 2, for every proper simple game without a core point, the volume of the win set is a convex function and there is exactly one strong point; for majority rule with an odd number of voters there is always exactly one. For the plane and majority rule this was known (Owen and Shapley 1989, as quoted in the thesis). Theorem 3: for majority rule in every dimension m \>= 3 there are nine voters with whole-number coordinates for which there are at least two finagle points and at least two points in the eps\*-core. In CI, in whole numbers: the finite part of Theorem 3, that both radii of these nine voters are at least 93/20 at every point of the plane x3 = 0 and less than 93/20 at (0, 0, 4). Not settled: whether the eps\*-core is always one point in the plane. No earlier answer was found in the places listed in STATEMENT.md, but the papers of Wuffle and others (1989), Owen and Shapley (1989), Owen (1990) and Nganmeni and Tovey (2023) were not read, and neither were Google Scholar, MathSciNet and zbMATH.
+
 ### ex_c6_small
 
 **[Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds](../problems/ex_c6_small/)**
@@ -709,6 +721,18 @@ dmg(G) = number of vertices one robber can damage against one cop. Written proof
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Not new as examples, per the review of 2026-12-22: stable twisted states on dense circulant networks are in Townsend-Stillman-Strogatz (arXiv:1906.10627) and Yoneda-Tatsukawa-Teramae (arXiv:2104.05954), whose Theorem 1 gives these orders and ratios (theorem evaluated in docs/review-d, its proof not re-read); the exact check and the minimality within the class below are ours. Exact strictly stable witnesses (verify.py): mu \> 2/3 at N = 44 (mu = 29/43, twisted state on C\_22(+-{1..7})\[K\_2\]); mu \> 17/25 at N = 195 (mu = 66/97, 13-class Cayley state on Z\_195); mu \> 0.681 at N = 208 (mu = 47/69). These are least orders among homomorphic Cayley states (Cay(A, C), A finite abelian, phases 2 pi chi(x)): verify.py certifies none with mu \> 2/3 for N \<= 43, \> 17/25 for N \<= 194, \> 0.681 for N \<= 207. Not minimal over all graphs. No witness with mu \> 11/16 below the public record N = 80,002 found.
+
+### line_graph_neighbourhoods
+
+**[Neighbourhoods in line graphs](../problems/line_graph_neighbourhoods/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for the two problems of L. Soltes (Math. Slovaca 42 (1992) 427-436, pp. 434-435). Problem 1: for every n \>= 7 there are connected graphs G and H with n vertices and a bijection of the vertices under which corresponding vertices have isomorphic neighbourhoods, where G is a line graph and H is not; there are none with at most 6 vertices, and exactly one pair with 7. Problem 2: for n \>= 2 a line graph with n vertices and pairwise nonisomorphic neighbourhoods exists if and only if n \>= 7, and then there is a connected one. Also: condition (C2) in Theorem 5 of the source cannot be weakened, since for every member of his set f there is a pair as in Problem 1 in which it is the only member of f that occurs; both graphs can be connected except for P\_4, where G is never connected. In CI, by going through all graphs with at most 7 vertices: the statements for at most 7 vertices, and the 18 graphs that start the induction for Problem 2. No earlier answer was found in the places listed in STATEMENT.md, and a paper of 2025 repeats Problem 2 as open, but some older papers on such graphs were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### m_bipartite_ramsey
 
@@ -1202,6 +1226,18 @@ No claim yet.
 
 Reproduction, not new: C\_10c \>= 5/sqrt(8) from the 8 x 8 Hamming-code matrix over {-1,0,1} of Huang et al. (arXiv:2610.24944, page 10c of Tao's list), re-checked exactly over all 2^7 sign classes by verify.py. No matrix beating 5/sqrt(8) found by 300 s tabu searches at n = 13 (entries in (1/2)Z, (1/4)Z), 14, 15 (ternary and (1/2)Z), 18, 19, 20 (ternary); see RESULT.md.
 
+### stratified_sampling_precedence
+
+**[Stratified against simple random sampling in the stochastic precedence order](../problems/stratified_sampling_precedence/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, for a conjecture of P. J. Boland, H. Singh and B. Cukic (J. Appl. Prob. 41 (2004) 73-82, Remark 3, p. 80). Let X be the number of successes in n independent trials with rates t\_1, ..., t\_n and let Y be binomial with n trials and the mean rate m, independent of X. If t\_i \<= 1 - m for all i, then P(X \> Y) \>= P(X \< Y), with equality only if all rates are equal; if t\_i \>= 1 - m for all i, the reverse holds. So the arithmetic mean is at most theta\_sp of the source whenever all rates are at most 1/2, and 1/2 is the largest constant with this property; the source conjectures it for small rates and settles two single trials. Also proved: a condition max t\_i + 2m \<= A is not enough for any A \> 3/2, and m \<= B not for any B \> 1/4. For small rates (max t\_i + m \<= 1/2) the statement also follows from Darroch's theorem of 1964 with an identity in I. Kleiner, arXiv:2610.10664, and from Kleiner's Theorem 1.1; this is credited in PROOF.md. Only numerical, not proved: max t\_i + 2m \<= 3/2 is enough; in CI this and the first statement are checked with integers for all rates on seven grids with 2 to 8 rates. No earlier proof was found in the places listed in STATEMENT.md, but a chapter of 2006 by Boland and Singh was not read, and neither were Google Scholar, MathSciNet and zbMATH.
+
 ### sumfree_partition_cyclic
 
 **[Largest subsets of Z/nZ that split into two or three sum-free sets (OEIS A396815, A396816)](../problems/sumfree_partition_cyclic/)**
@@ -1237,6 +1273,18 @@ The 2ab-1 and 2ab+1 parts of Sun's Conj. 3.18 (arXiv:1309.1679; formal-conjectur
 - **Review:** at commit `c381e22fb4c7`
 
 Sun's Conj 3.10 (arXiv:1309.1679), by a written proof (PROOF.md) that account D reviewed step by step on 2026-12-22 and found to hold; not formalised, so the status stays partial: for every prime power q \> 7, G(q, a0) is Hamiltonian iff (q, a0) != (11, 2) (N(2) = N(9) = {3,8}, a reproduction). Not new: the same classification is claimed in an unrefereed Zenodo preprint (10.5281/zenodo.23307915, Oct 2026). PROOF.md re-derives Smaran's method (arXiv:2612.16111, a0 = +-1) for every a0 from Chvatal-Erdos and Jacobi sums; verify\_proof.py checks exactly the uniform inequalities for q \>= 8100, the per-q criterion leaving 52 exceptional q \< 8100 (max 4621), the a0 = 0 construction (n \<= 3000), and cycles for every a0 at the 45 exceptional q \<= 1100, except (11, 2); the 7 exceptional q in \[1321, 4621\] are checked by verify\_proof.py --all-cycles and by the C search outside CI. verify.py: all other (q, a0) with 8 \<= q \<= 500 have cycles; Conj 3.8 (sums p \> 19, differences p \> 13) and 3.7(ii) hold for p \<= 10^4, thresholds sharp (C search: 3.8 to 2\*10^5, 3.7(ii) to 10^5).
+
+### symmetric_hitting_times
+
+**[Graphs with symmetric hitting times that are not regular](../problems/symmetric_hitting_times/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Answers with no the question of A. Georgakopoulos (arXiv:1211.5689, Problem 2.1) whether every finite connected graph with H(x,y) = H(y,x) for all vertices x, y is regular, and whether it is walk-regular; H is the expected hitting time of the simple random walk. In CI, with whole numbers and from the definition of the hitting times: graphs with 24, 72 and 112 vertices that are not regular (the last has diameter 2), and a regular graph with 20 vertices that is not walk-regular. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: an infinite family of such graphs with two degrees whose difference can be any positive integer. S. Tamura (Math. Moravica 30(2) (2026) 69-81) calls the question open. No earlier answer was found in the places listed in STATEMENT.md, but X. Sun's thesis (Pittsburgh 2020) and a paper of Chang and Xu (2017) on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### symmetric_spherical_designs
 
@@ -1369,6 +1417,18 @@ Game: take one token from one pile, or one from each of two piles; who takes the
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Complete lists of Igor Zhuk's total-collapse primes, whose OEIS entries say completeness above 10^6 is not established: A401667 (K(u) = (u^3 - 7u)/6 onto {-1, 0, 1}) to 10^8, A400024 (V\_8(x)^2 onto {1}) to 10^8, A400025 (V\_9(x)^2 onto {0}) to 10^8, and A402158 ((z + 2)P(z) + z onto {-2}) to 5\*10^7. No new terms: each list equals the OEIS data up to the bound; completeness on (10^6, bound\] is stated in no source found (OEIS entries and the author's repository, read 2026-12-23). Every excluded prime has a certificate (an orbit start reaching a cycle outside the target, or an explicit QR/root obstruction; codes\_\*.xz), every term was traversed in full by the C scan. verify.py re-checks coverage, every certificate below 10^5, every escape, 300 random certificates per family above, and terms \<= 2\*10^6 in full; --all-lemmas re-tests the lemma condition at every lemma-coded prime. In CI only the default run happens; in the record as written, 10,627,981 orbit certificates and 1,709,237 A402158 lemma codes above 10^5, and the traversals of 83584483 and 84814153, rested on the C scan alone. Run once outside CI at review (2026-12-23): verify.py --all-lemmas for all four families and --terms (exit 0), a re-run of the C scan with identical codes, and a separate C checker (docs/review-d/total\_collapse\_primes\_check.c, not yet reviewed by a second model): every recorded certificate of all four families re-checked with 0 failures (lemma codes of A400024 and A400025 by the lemma condition at every such prime, with an explicit cycle walked at every 16th). Reviewed by account D on 2026-12-23 (RESULT.md): holds with these corrections.
+
+### tournament_hall_exponent
+
+**[The largest Hall exponent of the line digraph of a strong tournament](../problems/tournament_hall_exponent/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the answer to question 1 on p. 480 of R. A. Brualdi and K. P. Kiernan (Czechoslovak Math. J. 61 (2011) 461-481) is yes: for every n \>= 3 the line digraph of the tournament T\*\_n (v\_i -\> v\_(i+1), and v\_b -\> v\_a for b \>= a + 2) has the largest Hall exponent among the line digraphs of all strongly connected tournaments of order n. For n \>= 13 this exponent is 1 plus the least j with floor((n-j)^2/4) \<= j(j-1)/2 + 2. In CI, from the definition: the statement for all tournaments with 3 to 7 vertices, and the exponents of T\*\_n for n up to 20. No earlier answer was found in the places listed in STATEMENT.md, but Kiernan's thesis was not read, and Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### tournament_singular_values
 

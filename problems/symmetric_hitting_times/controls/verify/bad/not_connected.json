@@ -1,0 +1,15 @@
+[
+ {
+  "graph": "C@",
+  "degrees": [
+   0,
+   1
+  ],
+  "diameter": 1,
+  "denominator": 1,
+  "times": [
+   1
+  ],
+  "table": "AAAAAA"
+ }
+]
