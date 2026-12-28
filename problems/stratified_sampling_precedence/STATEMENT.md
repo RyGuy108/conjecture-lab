@@ -38,7 +38,7 @@ There is no Lean statement.
   - OpenAlex `"stochastic precedence" AND (binomial OR Bernoulli OR sampling)`: the source and three works on estimation. alphaXiv (question in words) and one web search: the source and works on other questions.
 - **Sources opened** (2026-12-27):
   - The source, read in full.
-  - I. Kleiner, "Why distance two is exceptional for Poisson-binomial point probabilities", arXiv:2610.10664v1 (7 October 2026), read in full. It does not mention sampling or the source, but its Theorem 1.1 together with a short averaging argument gives the conjecture for small rates (PROOF.md, section 5).
+  - I. Kleiner, "Why distance two is exceptional for Poisson-binomial point probabilities", arXiv:2610.10664v1 (7 October 2026), read in full. It does not mention sampling or the source, but its Theorem 1.1 together with a short averaging argument gives the conjecture for small rates (PROOF.md, section 6).
   - W. Tang, F. Tang, "The Poisson binomial distribution - Old & New", arXiv:1908.10024v1, sections 1, 2 and 4: cites the source in a list; states the theorems of Newton and Darroch used here. Nothing on the conjecture in these sections.
 - **Not opened:**
   - P. J. Boland, H. Singh, "Stochastic comparisons of Bernoulli sums and binomial random variables", in Advances in Distribution Theory, Order Statistics, and Inference (2006), 3-11, doi:10.1007/0-8176-4487-3_1 (the publisher's page did not load). Two of the three authors return to the subject there, so this is the most likely place for an earlier answer.

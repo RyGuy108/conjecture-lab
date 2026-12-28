@@ -39,7 +39,7 @@ check = "unchecked"
 rests_on = "PROOF.md, Theorem 1, from Lemmas 1, 2, 6, 7 and Theorem 3; written proof, reviewed for correctness by account D on another model (RESULT.md, Review), not formalised. Lemmas 4, 6 (n <= 120) and 7 are checked by verify.py"
 novelty = "none"
 previous_best = ""
-previous_best_source = "the 'if' direction is stated without proof in Breuer, INTEGERS 7 (2007) A24, p. 11 (opened 2026-12-27)"
+previous_best_source = "Breuer, INTEGERS 7 (2007) A24 (opened 2026-12-27): the 'if' direction is stated without proof on p. 11; that some sequence does not vanish if neither side is a power of 2 follows from Theorem 10 (1), as in the proof of Theorem 15"
 
 [[claim]]
 id = "power_of_two_dichotomy"
@@ -51,7 +51,7 @@ check = "unchecked"
 rests_on = "PROOF.md, Theorem 2, from (F1) to (F3) and Lemma 3; written proof, reviewed for correctness by account D on another model (RESULT.md, Review), not formalised"
 novelty = "none"
 previous_best = ""
-previous_best_source = "not stated in the source (Breuer, INTEGERS 7 (2007) A24, opened 2026-12-27)"
+previous_best_source = "Breuer, INTEGERS 7 (2007) A24, Theorem 15 (opened 2026-12-27): for bounded Ducci operators, of which D2 is not one; its proof, with Theorem 10 (1), has the argument used here"
 
 [[claim]]
 id = "four_divides"

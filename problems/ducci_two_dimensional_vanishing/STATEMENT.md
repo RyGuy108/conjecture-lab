@@ -14,7 +14,7 @@ For integers n1, n2 >= 1 let M = M_{n1 x n2}(Z), indices i mod n1 and j mod n2. 
 
 The D2-sequence of a is a, D2(a), D2^2(a), .... It *vanishes* if some D2^m(a) is the zero array, is *bounded* if its entries are bounded, and is *unbounded* (Breuer: diverges) otherwise. A bounded sequence of integer arrays takes finitely many values, so it is eventually periodic.
 
-**Question (Breuer).** For which (n1, n2) do all D2-sequences vanish? In particular, is it true that all D2-sequences vanish when n1 or n2 equals 4?
+**Question.** For which (n1, n2) do all D2-sequences vanish? In the source this is the question "What about other values of n1 and n2?" after the sentences quoted above. That they all vanish when n1 or n2 equals 4 is a suggestion from computations there, not a question.
 
 **What this folder states** (PROOF.md):
 
@@ -22,7 +22,7 @@ The D2-sequence of a is a, D2(a), D2^2(a), .... It *vanishes* if some D2^m(a) is
 - **Theorem 2.** If n1 or n2 is a power of 2, every D2-sequence vanishes or is unbounded; none ends in a non-zero cycle.
 - **Theorem 3.** If 4 divides n1 and n2 >= 3 (or the same with the roles exchanged), there is an unbounded D2-sequence on n1 x n2 arrays.
 
-Not claimed: the claim of Breuer (citing Chamberland) that 3 x 3 has diverging sequences was not rechecked, and nothing is shown for sizes such as 3 x 5, 3 x 7 or 5 x 7, where 4 divides neither side.
+Not claimed: the claim of Breuer (citing Chamberland) that 3 x 3 has diverging sequences was not rechecked, and for sizes such as 3 x 5, 3 x 7 or 5 x 7, where 4 divides neither side, it is shown only that some sequence does not vanish, not whether one is unbounded.
 
 There is no Lean statement.
 
@@ -38,15 +38,15 @@ There is no Lean statement.
 - **Sources:**
   - F. Breuer, INTEGERS 7 (2007) #A24, opened 2026-12-27 (PDF through a fetch tool; p. 11 and the caption of Table 1, p. 12, quoted). Table 1 marks 3 x 5 and 5 x 5 divergence as suspected only.
   - M. Chamberland, "Unbounded Ducci sequences", J. Difference Equ. Appl. 9 (2003) 887-895: not opened; cited from Breuer as [11].
-- **What is known:** Breuer states, without proof, that all D2-sequences vanish if min(n1, n2) <= 2 and, from Chamberland's work, that diverging 3 x 3, 8 x 8 and 16 x 16 D2-sequences exist. The rest is computational suggestion, including "all D2-sequences vanish if n1 or n2 equals 4".
+- **What is known:** Breuer states, without proof, that all D2-sequences vanish if min(n1, n2) <= 2 and, from Chamberland's work, that diverging 3 x 3, 8 x 8 and 16 x 16 D2-sequences exist. His Table 1 (p. 12) also marks 3 x 6 as known to diverge. **Theorems 10 and 15 of the source contain the arguments of section 2 of PROOF.md:** all arrays over F2 vanish if and only if one side is a power of 2 (Theorem 10 (1); Lemmas 2 and 3 here), and the proof of Theorem 15 has the step from there to integers and the descent by halving used for Theorem 2 here. Theorem 15 itself is for bounded operators, and D2 is not one. So for sizes where no side is a power of 2, "not all vanish" is in the source. The rest is computational suggestion, including "all D2-sequences vanish if n1 or n2 equals 4".
 - **Verdict:** open in the source, a question rather than a numbered conjecture; no later work on D2 was found in the places above. This folder adds Theorems 1 to 3, which settle which sizes always vanish and show that the suggestion for n1 or n2 = 4 is false.
 
 ## Target screen
 
 - **Why this target:** an explicit question with a computational suggestion in a 2007 paper, with no follow-up found. An obscure variant of a classical problem.
-- **Best known and the gap:** min(n1, n2) <= 2 vanish (stated, not proved, by Breuer); divergence for 3 x 3, 8 x 8, 16 x 16 (Breuer from Chamberland). Nothing for other sizes.
+- **Best known and the gap:** min(n1, n2) <= 2 vanish (stated, not proved, by Breuer); divergence for 3 x 3, 8 x 8, 16 x 16 (Breuer from Chamberland) and, by his Table 1, 3 x 6; a sequence that does not vanish if no side is a power of 2 (his Theorem 10 (1)). For a side divisible by 4 nothing but 8 x 8 and 16 x 16.
 - **What would count:** the exact list of sizes on which all sequences vanish (full); a disproof of the suggestion for n1 or n2 = 4 (partial); the sizes with unbounded sequences (beyond this folder).
-- **First attack:** reduce mod 2, where D2 is linear, to get non-vanishing; look for self-similar starts D2^k(a) = c (a shifted) on 4 x n.
+- **First attack:** reduce mod 2, where D2 is linear, to get non-vanishing (as the source does); look for self-similar starts D2^k(a) = c (a shifted) on 4 x n.
 
 ## Plan
 

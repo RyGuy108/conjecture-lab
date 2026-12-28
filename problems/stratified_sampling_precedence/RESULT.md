@@ -24,7 +24,7 @@ Python 3.13 on a cloud machine, 2026-12-28.
 | Theorem 1 on seven grids; five examples just above 3/2; all with integers | `uv run python problems/stratified_sampling_precedence/verify.py` | 1 s |
 | Every numbered formula and lemma of the proof, from the definitions | `uv run python problems/stratified_sampling_precedence/check_lemmas.py` | 3 s |
 | Fourteen wrong variants, all noticed | `... check_lemmas.py --self-test` | 2 s |
-| Controls: 3 good, 23 bad | `uv run conjecture-lab check` | |
+| Controls: 3 good, 25 bad | `uv run conjecture-lab check` | |
 
 In check_lemmas.py the integrals and the functions with arctan are computed with floating-point numbers, the rest with fractions. The proof was written by account A and read line by line again on the same model when it was put into this folder. That reading corrected two rounded constants (1.4327 in case I and 1.2049 in case II of the proof of Lemma 9); the inequalities they serve have room to spare.
 
