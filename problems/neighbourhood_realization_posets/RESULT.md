@@ -6,7 +6,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 - **Written proof, waiting for a review by a different model** (PROOF.md): every finite poset, seen as a digraph, has a finite neighbourhood realization. Digraphs of height 1 are posets, so the answer to Zelinka's problem of 1991 is yes. A poset with n points gets a realization with 4^n vertices.
 - **One step further it fails:** a digraph of height 2 with 6 points and 9 arcs has no realization at all.
-- **By program, in CI:** realizations of all 15 connected posets with at most 4 points, and the digraph with none.
+- **By program, in CI:** realizations of all 15 connected posets with at most 4 points, and the digraph with none. For 14 of the 15 a finite realization already follows from Zelinka's papers of 1986 to 1991 (STATEMENT.md).
 
 Every claim is at novelty level `none`: Google Scholar, MathSciNet and zbMATH were not searched (STATEMENT.md).
 

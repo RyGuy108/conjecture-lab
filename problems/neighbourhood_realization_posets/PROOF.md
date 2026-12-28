@@ -4,6 +4,8 @@ The question is the problem at the end of B. Zelinka, "Every connected acyclic d
 
 Digraphs have no loops and no double arcs; two opposite arcs are allowed, but the realizations below have none if the parts have none. N+(v) is the set of out-neighbours of v. A digraph G *realizes* a digraph H if for every vertex v of G the subgraph induced by N+(v) is isomorphic to H. The height of an acyclic digraph is the largest number of arcs in a directed path. Finite transitive acyclic digraphs are the same as finite posets: p -> q if and only if p < q.
 
+Zelinka had finite realizations for some posets: the digraph with p sources, q sinks and all arcs between them, acyclic tournaments, and all posets with at most 3 points. He also showed that a digraph with a finite realization keeps one when a point is added that receives arcs from all others, or sends arcs to all others. These are the cases of Theorem 1 below where P has two points and one of the parts is a single point (Arch. Math. (Brno) 23 (1987) 69-70, Theorems 2 and 3). The other sources are in STATEMENT.md.
+
 ## 1. Posets have finite realizations
 
 **Theorem 1.** Let P be a finite poset, and for every p in P let H_p be a digraph with a finite realization G_p. Let P[H_p] be the disjoint union of the H_p together with all arcs from H_p to H_q for p < q. Then P[H_p] has a finite realization.

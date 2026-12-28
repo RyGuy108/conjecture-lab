@@ -23,15 +23,22 @@ There is no Lean statement.
   - The preprint server hexagonmath.org, by its own search: "Zelinka", "neighbourhood realization" and "neighborhood realization" give no work; among its works on digraphs none on this question was seen.
   - Not searched: Google Scholar, MathSciNet, zbMATH.
 - **Sources:**
-  - The source, opened 2026-12-27, read.
-  - Not read: B. Zelinka, "Neighbourhood tournaments" (1986).
-- **What is known:** the source shows that every connected acyclic digraph of height 1 has a neighbourhood realization, but not a finite one. The undirected form of the question is the problem of Zykov (1963), which graphs are the neighbourhood of every vertex of some graph.
+  - The source, opened 2026-12-27 and again 2026-12-28, read. Its height is the largest length of a directed path, as here.
+  - Read 2026-12-28, all by B. Zelinka unless named: "Neighbourhood tournaments", Math. Slovaca 36 (1986) 241-244; "Neighbourhood digraphs", Arch. Math. (Brno) 23 (1987) 69-70; "Small directed graphs as neighbourhood graphs", Czechoslovak Math. J. 38 (1988) 269-273, with corrections by S. Y. Alsardary, Czechoslovak Math. J. 44 (1994) 577-578.
+  - No later work on the question was found among the works that cite the source, the 1988 paper or Alsardary's note.
+- **What is known:** the source shows that every connected acyclic digraph of height 1 has a neighbourhood realization; the one it builds is infinite (Theorem 1). Finite realizations were known for
+  - the digraph with p sources, q sinks and all arcs between them (1987, Theorem 1; again as Theorem 2 of the source);
+  - every acyclic tournament (1986, Corollary);
+  - every digraph with at most 3 points that does not have exactly two pairs of opposite arcs (1988);
+  - a digraph that has a finite realization, together with one more point that receives arcs from all others, or that sends arcs to all others (1987, Theorems 2 and 3).
+
+  Of the 15 connected posets with at most 4 points, these give 14; only the one with the arcs a -> c, b -> c, b -> d is left. The undirected form of the question is the problem of Zykov (1963), which graphs are the neighbourhood of every vertex of some graph.
 - **Verdict:** open in the source; no answer found in the places above. This folder adds a written proof that the answer is yes, for all finite posets, and that it is no for height 2.
 
 ## Target screen
 
 - **Why this target:** a yes or no question with small cases.
-- **Best known and the gap:** the source has realizations for height 1, not finite ones.
+- **Best known and the gap:** the source has an infinite realization for every connected digraph of height 1, and finite ones only for all arcs from p sources to q sinks.
 - **What would count:** a construction for all digraphs of height 1, or one without a finite realization.
 - **First attack:** a product of directed triangles, one for each point, in which a step in one coordinate resets those below it.
 
