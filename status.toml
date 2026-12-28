@@ -612,7 +612,6 @@ verify = ["verify.py"]
 source = ["https://ajc.maths.uq.edu.au/pdf/30/ajc_v30_p223.pdf"]
 statement = "Conjectures 1 and 2, p. 224"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "eda3cb0d33a6cbc8a091a15b08db3ef3dc274679"
 
 [problems.naw_bcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"

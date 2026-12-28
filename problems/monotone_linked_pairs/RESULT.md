@@ -25,6 +25,8 @@ Outside this folder a separate program tested all permutations of up to 8 points
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** the start has the reason why points with equal coordinates can be moved, section 1 has the induction for Conjecture 1 written out, and section 3 has the reason for (3), for the existence of rho_a and gamma_b, and for a step of case 1. No statement changed.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper session on the same model. The author is account A on another model. The lead reviewer re-derived sections 1 to 3 by hand, opened the source, read `verify.py`, fed it wrong records of their own, and re-ran the helper's program. The helper re-derived the same sections separately, wrote the program, and opened the source. This is a review of correctness, not of novelty.
