@@ -1,4 +1,4 @@
-"""Write the record for verify.py: nine voters in space, three balls, and a cover of space by cubes.
+"""Write the record for verify.py: nine voters in space, three balls, and a cover of space by cubes; and the record for verify_plane.py.
 
 Run from the repo root: uv run python problems/election_solution_points/search.py [OUT]
 
@@ -6,12 +6,15 @@ The record shows two things about majority rule with the nine voters V (PROOF.md
   1. Three balls of radius A with centres Y in the plane x3 = 0 are each contained in the balls of five voters v about v through 0.
   2. No ball of radius A fits into the set of points that beat P. A tree splits a cube that contains this set into eight halves again and
      again. A leaf is a cube without points that beat P ("d"), or a cube with a point next to it that does not beat P ("w").
-Floating point is used only to guess the points; whole-number arithmetic decides, here and again in verify.py.
+The second record, plane_example.json beside OUT, is about five voters in the plane, the example of Tovey (2010), section 5 (PROOF.md, section 5): for
+four points x a point y that three voters prefer by a large amount, and for two points x an upper bound for the epsilon radius.
+Floating point is used only to guess the points; whole-number arithmetic decides, here and again in the verify scripts.
 """
 
 from __future__ import annotations
 
 import json
+import math
 import sys
 from itertools import combinations, product
 from pathlib import Path
@@ -115,6 +118,45 @@ def cover() -> tuple[str, list[list[int]]]:
     return "".join(tree), witnesses
 
 
+FIVE = ((4, 8), (6, 3), (11, 14), (1, 5), (9, 2.5))
+LOWER = ((5.504, 4.998), (6.065, 5.935), (5.469, 4.525), (2, 0.5))  # three printed points, and the midpoint of the two in UPPER
+UPPER = ((2, 2), (2, -1))
+THOUSAND = 1000
+
+
+def plane() -> dict[str, object]:
+    """Lower bounds from a search on finer and finer grids for a point y; upper bounds from the pairs of voters. Both are rounded to 1/1000."""
+    v = np.array(FIVE, float)
+    square = np.stack(np.meshgrid(np.linspace(-1, 1, 41), np.linspace(-1, 1, 41)), -1).reshape(-1, 2)
+
+    def third(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        """The third largest of the gains |v - x| - |v - y|, for each y."""
+        return np.sort(np.linalg.norm(v - x, axis=1) - np.linalg.norm(y[:, None] - v, axis=2), axis=1)[:, 2]
+
+    lower, upper = [], []
+    for x in np.array(LOWER):
+        y, h = v.mean(0), 10.0
+        while h > 0.01:
+            trial = np.round(y + h * square, 3)
+            y, h = trial[third(x, trial).argmax()], h / 4
+        lower.append({"x": x, "y": y, "bound": math.floor(float(third(x, y[None])[0]) * THOUSAND)})
+    for x in np.array(UPPER, float):
+        r = np.linalg.norm(v - x, axis=1)
+        pairs = {(i, j): (r[i] + r[j] - np.linalg.norm(v[i] - v[j])) / 2 for i, j in combinations(range(5), 2)}
+        most = max(min(pairs[t] for t in combinations(three, 2)) for three in combinations(range(5), 3))
+        upper.append({"x": x, "bound": math.ceil(float(most) * THOUSAND)})
+
+    def units(p: np.ndarray) -> list[int]:
+        return [round(float(t) * THOUSAND) for t in p]
+
+    return {
+        "unit": THOUSAND,
+        "voters": [units(w) for w in v],
+        "lower": [{**r, "x": units(r["x"]), "y": units(r["y"])} for r in lower],
+        "upper": [{**r, "x": units(r["x"])} for r in upper],
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     out = Path(args[0]) if args else Path(__file__).with_name("result.json")
@@ -125,6 +167,7 @@ def main(argv: list[str] | None = None) -> int:
         "half_side": HALF, "unit": UNIT, "tree": tree, "witnesses": witnesses,
     }  # fmt: skip
     out.write_text(json.dumps(record) + "\n")
+    out.with_name("plane_example.json").write_text(json.dumps(plane()) + "\n")
     return 0
 
 

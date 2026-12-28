@@ -47,7 +47,6 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args[0]) if args else Path(__file__).with_name("result.json")
     record = {
         "grids": GRIDS,
-        "max_plus_mean": [1, 1],
         "max_plus_twice_mean": [3, 2],
         "margin": [MARGIN.numerator, MARGIN.denominator],
         "scale": SCALE,

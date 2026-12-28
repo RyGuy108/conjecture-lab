@@ -4,7 +4,7 @@
 - **Source:** P. J. Boland, H. Singh, B. Cukic, "The stochastic precedence ordering with applications in sampling and testing", J. Appl. Prob. 41 (2004) 73-82, doi:10.1239/jap/1077134668, free copy at https://stacks.cdc.gov/view/cdc/196809/cdc_196809_DS1.pdf, Remark 3, p. 80:
   "We have seen that θ̄_g ≤ θ_sp ≤ θ̄_cg, but that in general no universal ordering exists between θ_sp and θ̄_a. We conjecture that θ̄_a ≤ θ_sp for small values of θ_i (i = 1,…,k)."
 - **Added:** 2026-12-27
-- **Other AI projects on this source:** no match in the 27 repositories of prior-repos.toml (2026-12-27).
+- **Other AI projects on this source:** no match in the 27 repositories of prior-repos.toml (2026-12-27, repeated 2026-12-28).
 
 ## Statement
 
@@ -32,6 +32,10 @@ There is no Lean statement.
   - alphaXiv (question in words, with the keywords stochastic precedence, stratified sampling, Poisson binomial, Boland): arXiv:1908.10024 and arXiv:2610.10664, below; nothing else on this question.
   - Two web searches with the words of the question: the source and works on other questions.
   - Not searched: Google Scholar, MathSciNet, zbMATH.
+- **Searches repeated** (2026-12-28, before the stronger theorem was written in):
+  - `conjecture-lab prior` with the source and the same words, in the same 27 repositories (two of them in an older copy, because they could not be updated): no file on this question.
+  - GitHub code search `"stochastic precedence" binomial`: outside this repository nothing on this question. GitHub repository search `stochastic precedence`, `stratified random sampling conjecture`, `poisson binomial comparison`: two repositories with a similar name. long-mathematics/poisson-binomial-comparison (C. D. Long, "The exact Poisson-binomial comparison in every dimension", 13 September 2026; abstract and main theorem read) compares the tails of two sums whose rates are ordered trial by trial, for a given gap of the means; that is another question. yspennstate/poisson-binomial-centered-separation could not be opened here; its one-line description is "A lower bound for the excess in the centered Poisson binomial comparison".
+  - OpenAlex `"stochastic precedence" AND (binomial OR Bernoulli OR sampling)`: the source and three works on estimation. alphaXiv (question in words) and one web search: the source and works on other questions.
 - **Sources opened** (2026-12-27):
   - The source, read in full.
   - I. Kleiner, "Why distance two is exceptional for Poisson-binomial point probabilities", arXiv:2610.10664v1 (7 October 2026), read in full. It does not mention sampling or the source, but its Theorem 1.1 together with a short averaging argument gives the conjecture for small rates (PROOF.md, section 5).
@@ -42,15 +46,15 @@ There is no Lean statement.
   - M. Xu, N. Balakrishnan, "On the convolution of heterogeneous Bernoulli random variables", J. Appl. Prob. 48 (2011) 877-884 (abstract only).
   - J. N. Darroch's paper of 1964; its theorem is quoted from arXiv:1908.10024.
 - **What is known:** θ̄_g <= θ_sp <= θ̄_cg, and for n = 2 with n_1 = n_2 = 1: θ̄_a <= θ_sp if and only if θ̄_a <= 1/2, for different rates (source, Theorem 2 and Example 3).
-- **Verdict:** open in the source; no solution found in the places above, and a chapter of 2006 by two of its authors was not read. For small rates the conjecture has a short proof from older results. This folder adds a written proof with the best constant c = 1/2.
+- **Verdict:** open in the source; no solution found in the places above, and a chapter of 2006 by two of its authors was not read. For small rates the conjecture has a short proof from older results. This folder adds a written proof under the condition greatest rate + 2 mean rate <= 3/2, where 3/2 can't be raised. It gives the best constant c = 1/2, and it shows that a mean rate of at most 1/4 is always enough.
 
 ## Target screen
 
 - **Why this target:** a printed conjecture with a practical meaning. It says when stratified testing finds more cases than random testing more often than not, from the average rate, which is what one knows in practice.
 - **Best known and the gap:** only n = 2 is settled in the source.
 - **What would count:** the best constant c; or a proof for all rates below some explicit constant.
-- **First attack:** replace the least and the greatest rate by their mean, and find the sign of the change.
+- **First attack:** replace the least and the greatest rate by their mean, and find the sign of the change. This gave the condition greatest rate + mean rate <= 1 (the version of 27 December 2026).
 
 ## Plan
 
-The change has the sign of P(S = k+1) - P(S = k-1) for a sum S of independent trials, of which more than half share the greatest rate. Prove that this is positive when the mean of S is above k. verify.py checks the statement on grids of rates with integers.
+Write P(X > Y) - P(X < Y) as an integral of the sine of a phase. Each trial adds a phase of the right sign exactly when its rate + 2 mean rate <= 3/2. Show that the part of the integral before the phase reaches pi is larger than the rest. verify.py checks the statement on grids of rates with integers.
