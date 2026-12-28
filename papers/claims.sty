@@ -707,6 +707,18 @@
   for n $=$ qd + r $>$ d with 1 $\le$ r $\le$ d and every s $\ge$ 2, s times the number of general position sets of s vertices of Circ(n, \{1, ..., d\}) is n [C(r-1,s-1) C(q+s-1,s-1) + C(d+r-sr+s-1,s-1) C(q+s-2,s-1)], the second product being 0 if sr $>$ d + r & none found (STATEMENT.md, searches of 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
   for n $=$ qd + r $>$ d with 1 $\le$ r $\le$ d, the sizes of the maximal general position sets of Circ(n, \{1, ..., d\}) are d + 1 if r $=$ 1, and otherwise r and every integer s with (r+d)/(2r-1) $\le$ s $\le$ (r+d)/r; so the lower general position number is d + 1 if r $=$ 1 and min(r, ceil((r+d)/(2r-1))) otherwise & none found (STATEMENT.md, searches of 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
   gp(Circ(n, \{1, ..., d\})) - max(r, floor(d/r) + 1) for all n $>$ d $\ge$ 1, where n $=$ qd + r and 1 $\le$ r $\le$ d, as the Lean constant Claim of the frozen challenge $=$ 0 & $\ge$ 0 & proved in Lean, checked in CI; rests on an argument no script checks \\}
+\claim@def{concave_partition_growth_constant/pc150}{173960223}{pc(150) $=$ 173960223}%
+  {$=$ 173960223}%
+  {OEIS A084913, b-file for n $=$ 0..150 by V. Jovovic (opened 2026-12-27); the whole recorded table equals it}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@timed{concave_partition_growth_constant/pc150}{2\,s}{x86\_64, Python 3.13.18}
+\claim@def{concave_partition_growth_constant/growth_constant}{}{the limit of ln pc(n) / (n\textasciicircum{}(1/3) (ln n)\textasciicircum{}(2/3)) as n tends to infinity, equal to (9 zeta(3)/pi\textasciicircum{}2)\textasciicircum{}(1/3) $=$ 1.03107...}%
+  {order n\textasciicircum{}(1/3)(ln n)\textasciicircum{}(2/3) with 2\textasciicircum{}(-41) n L\textasciicircum{}2 $\le$ (ln pc(n))\textasciicircum{}3 $\le$ 19\textasciicircum{}3 n L\textasciicircum{}2, constant left open: richcfno1/formal-math-studies, studies/concave-partition-growth, writeup/main.md (opened 2026-12-27)}%
+  {order n\textasciicircum{}(1/3)(ln n)\textasciicircum{}(2/3) with 2\textasciicircum{}(-41) n L\textasciicircum{}2 $\le$ (ln pc(n))\textasciicircum{}3 $\le$ 19\textasciicircum{}3 n L\textasciicircum{}2, constant left open: richcfno1/formal-math-studies, studies/concave-partition-growth, writeup/main.md (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@concave_partition_growth_constant}{%
+  pc(150) $=$ 173960223 & $=$ 173960223 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  the limit of ln pc(n) / (n\textasciicircum{}(1/3) (ln n)\textasciicircum{}(2/3)) as n tends to infinity, equal to (9 zeta(3)/pi\textasciicircum{}2)\textasciicircum{}(1/3) $=$ 1.03107... & order n\textasciicircum{}(1/3)(ln n)\textasciicircum{}(2/3) with 2\textasciicircum{}(-41) n L\textasciicircum{}2 $\le$ (ln pc(n))\textasciicircum{}3 $\le$ 19\textasciicircum{}3 n L\textasciicircum{}2, constant left open: richcfno1/formal-math-studies, studies/concave-partition-growth, writeup/main.md (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{constant_weight_codes/a23_8_7_lower}{253}{A(23,8,7) $\ge$ 253}%
   {$=$ 253}%
   {Brouwer's table of constant-weight codes, fetch-tool copy retrieved 2026-12-20, as given in STATEMENT.md (opened 2026-12-21)}%
