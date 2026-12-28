@@ -161,7 +161,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | k_subset_superstrings | partial | free | | |
 | kneser_damage_number | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
-| line_graph_neighbourhoods | partial | free | | |
+| line_graph_neighbourhoods | partial | D | fm/d-review-proofs-4 | 2026-12-28 |
 | m_bipartite_ramsey | partial | free | | |
 | magnetic_vortex_degeneracy | partial | free | | |
 | matmul_small_formats | open | free | | |
@@ -170,7 +170,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
-| odd_domination_cycle_powers | partial | free | | |
+| odd_domination_cycle_powers | partial | D | fm/d-review-proofs-4 | 2026-12-28 |
 | one_interior_lattice_point | partial | free | | |
 | one_plus_n_vortex_equilibria | partial | free | | |
 | ordered_ramsey_alt_paths | partial | free | | |
