@@ -26,7 +26,7 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **853 single claims**. A script in CI checks 607 of them, 136 were checked by program outside CI, 109 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **855 single claims**. A script in CI checks 607 of them, 136 were checked by program outside CI, 111 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -149,7 +149,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Equally spaced lines minimize the p-frame energy of N points on the circle for 2 floor(N/2) - 2 < p < 2 floor(N/2)](problems/pframe_circle_ngon/) | For every N ≥ 5 and every p in this range the equally spaced lines are the only minimum. [Details](docs/results.md#pframe_circle_ngon) |
 | 🟢 | [Least sum of squared distances in a convex polygon of given perimeter](problems/polygon_squared_distances/) | A convex n-gon of perimeter 1 has sum of squared vertex distances at least (n² − 1)/(8n), and this is best possible for every n. Written proof, reviewed for correctness by another model. [Details](docs/results.md#polygon_squared_distances) |
 | 🟢 | [Log-concavity of the h*-polynomials of the r-stable second hypersimplices (Braun-Solus)](problems/r_stable_second_hypersimplex/) | Conjectures 4.16 and 4.17 of Braun and Solus hold. octopus-sios/math-killer proved 4.16 first. [Details](docs/results.md#r_stable_second_hypersimplex) |
-| 🟡 | [Which solution points of a spatial election are unique?](problems/election_solution_points/) | Majority voting: the finagle point is unique in the plane, not in dimension 3 and more; the strong point always is; the least epsilon-core need not be in dimension 3 and more, the plane is open. Written proof, waiting for review. [Details](docs/results.md#election_solution_points) |
+| 🟡 | [Which solution points of a spatial election are unique?](problems/election_solution_points/) | Majority voting: in the plane the finagle point and the least epsilon-core are each one point, in dimension 3 and more they need not be; the strong point is always one. Written proof, waiting for review. [Details](docs/results.md#election_solution_points) |
 | 🔵 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | A 59-point set for n = 28. S. Park published one of the same size first. [Details](docs/results.md#cube_no_four_coplanar) |
 | 🔵 | [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | Sets of 194 points for n = 12 and 222 points for n = 13, and bounds for n = 14 to 18. [Details](docs/results.md#cube_no_three_in_line) |
 | 🔵 | [Three-colour L-problem: colour the n x n grid with no monochromatic L](problems/grid_l_three_colour/) | No such colouring of the 21 × 21 grid found. The known bounds 21 ≤ R₃(L) ≤ 493 stand. [Details](docs/results.md#grid_l_three_colour) |
@@ -226,7 +226,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 
 | | Problem | Result |
 | --- | --- | --- |
-| 🟡 | [Stratified against simple random sampling in the stochastic precedence order](problems/stratified_sampling_precedence/) | If all rates are at most 1/2, stratified sampling finds more items than simple random sampling at least as often as fewer; 1/2 is best possible. Conjectured for small rates in 2004. Written proof, waiting for review. [Details](docs/results.md#stratified_sampling_precedence) |
+| 🟡 | [Stratified against simple random sampling in the stochastic precedence order](problems/stratified_sampling_precedence/) | If the mean rate is at most 1/4, or all rates at most 1/2, stratified sampling finds more than simple random sampling at least as often as less; both best possible. Conjectured for small rates in 2004. Written proof, waiting for review. [Details](docs/results.md#stratified_sampling_precedence) |
 | 🔵 | [Fractran busy beaver BBf(24): deciding holdouts](problems/fractran_bbf24/) | No holdout decided. The macro rules of one holdout, known from the bbchallenge wiki, are checked by program. [Details](docs/results.md#fractran_bbf24) |
 | 🔵 | [Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate](problems/ring_loading_beta/) | β ≥ 9/8, checked again from the certificate of Maks23. Nothing higher found. [Details](docs/results.md#ring_loading_beta) |
 | 🔵 | [Small Boolean circuits for SUM, MAJ and SORT](problems/small_arithmetic_circuits/) | SORT₁₂ ≤ 57, SORT₁₆ ≤ 81 and MAJ₁₃ ≤ 41 gates. A. S. Kulikov's repository has 56, 79 and 39. [Details](docs/results.md#small_arithmetic_circuits) |
