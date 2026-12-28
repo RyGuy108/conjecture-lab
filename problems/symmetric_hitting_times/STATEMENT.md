@@ -9,7 +9,7 @@
 
 G is a finite, simple, connected graph. H_xy is the expected number of steps of the simple random walk from x to the first visit of y. G is reversible if H_xy = H_yx for all vertices x and y, and walk-regular if for every length the number of closed walks of this length from a vertex is the same for all vertices.
 
-**Target.** Is every reversible graph regular? Is every reversible graph walk-regular?
+**Target.** Is every reversible graph regular? Is every reversible graph walk-regular? (The source asks the second question only for the case that the answer to the first is yes; Palacios and Markowsky, below, ask both.)
 
 There is no Lean statement.
 
