@@ -809,7 +809,6 @@ verify = ["verify.py"]
 source = ["arXiv:1408.4713"]
 statement = "Conjectures 4.16 and 4.17"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "6a91d951407c4c39b5b4b62b71b4622a7514dec5"
 
 [problems.rado_three_colour_ax_ay_bz]
 title = "Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29"

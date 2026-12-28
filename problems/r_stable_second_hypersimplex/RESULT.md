@@ -37,6 +37,8 @@ Python 3.13 on a shared cloud machine, 2026-12-26.
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** section 3 has a proof that P has dimension n - 1, which Theorem A uses. No statement changed.
+
 ### Review by account D, 2026-12-26 (PROOF.md, verify.py, result.json; correctness, not novelty)
 
 Model: `claude-fable-5-2`, no helper. Author: account A on Claude Opus, so this is a review by a different model for correctness. It is not a
