@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-- **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md): both conjectures of Nakamigawa and Watanabe (2004) hold. A set of n points in the plane has at least t(n, k) pairs that are the ends of a monotone sequence of k + 1 points, and this is best possible; and for n = mk + 1 some point is in at least m - k + 1 such pairs, all with partners on the same side.
+- **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md): both conjectures of Nakamigawa and Watanabe (2004) hold. A set of n points in the plane has at least t(n, k) pairs that are the ends of a monotone sequence of k + 1 points, and this is best possible; and for n = mk + 1 some point is in at least m - k + 1 such pairs, and if the x-coordinates are different, with that many partners on its right.
 - **A stronger statement behind it** (Theorem 1): at most k points are enough so that every right end of a k-linked pair is k-linked to one of them.
 - **By program, in CI:** the least number of pairs, and the statement on k points, for all sets of at most 7 points and k <= 3.
 
@@ -17,7 +17,7 @@ Python 3.13 on a cloud machine, 2026-12-27.
 | What | Command | Time |
 | --- | --- | --- |
 | Least numbers of linked pairs for 2 to 7 points and k <= 3, by listing all permutations | `uv run python problems/monotone_linked_pairs/verify.py` | under 1 s |
-| Lemma A on random patterns with a + b <= 3; the greedy choice, the sets R_t and the corollaries on all sets of up to 6 points and 1,500 larger ones | `uv run python problems/monotone_linked_pairs/check_lemmas.py` | 5 s |
+| Lemma A on random patterns with a + b <= 3; the greedy choice, the sets R_t and the corollaries on all sets of up to 6 points for k = 1 and 2, and on 1,500 random sets for k = 2, 3 and 4 | `uv run python problems/monotone_linked_pairs/check_lemmas.py` | 5 s |
 | Four wrong variants, all noticed | `... check_lemmas.py --self-test` | under 1 s |
 | Controls: 3 good, 18 bad | `uv run conjecture-lab check` | |
 

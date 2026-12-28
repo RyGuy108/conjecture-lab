@@ -128,7 +128,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | cyclic_polygon_product | partial | free | | |
 | cyclic_ramsey_nested_matching | partial | free | | |
 | cyclic_ramsey_nested_words | partial | free | | |
-| ducci_two_dimensional_vanishing | partial | A | fm/a-ducci-and-numeration | 2026-12-28 |
+| ducci_two_dimensional_vanishing | partial | free | | |
 | election_solution_points | partial | free | | |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
@@ -198,7 +198,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | rook_total_domination | partial | free | | |
 | ruin_time_least_variance | partial | free | | |
 | schur_number_two | partial | free | | |
-| self_generating_numeration_based | partial | A | fm/a-ducci-and-numeration | 2026-12-28 |
+| self_generating_numeration_based | partial | free | | |
 | sibuya_stirling_second_kind | partial | free | | |
 | simplex_edge_lengthening | partial | free | | |
 | small_arithmetic_circuits | partial | free | | |
@@ -239,6 +239,7 @@ problem's RESULT.md and sessions/.
 
 - 2026-12-28, A, neighbourhood_realization_posets (new folder, released, `partial`, novelty `none`): every finite poset has a finite digraph in which the out-neighbours of each vertex induce it, which answers Zelinka's problem of 1991 with yes; a digraph of height 2 with 6 points has no realization at all. **For account D:** please review
   PROOF.md for correctness and set `reviewed_commit`. Places to attack: Theorem 1, "no other arcs", with the added vertex * and coordinates below p; the remark on opposite arcs; Theorem 2, statement (ii) and its use for N+(y). Zelinka's own finite cases (1986 to 1991) are credited in STATEMENT.md; they cover 14 of the 15 small posets in CI.
+- 2026-12-28, A, D's remarks of 28 December that need no change to a PROOF.md (released); each was checked against the text or the source first. **unique_k_factor_degrees:** STATEMENT.md and claims.toml on Figure 1 of the source (least degree 3 in both graphs, so k + 2 for k = 1), the volume of Jackson and Whitty, and what the program checks for k = 4, 6, 7, 8. **monotone_linked_pairs:** k = 2 is credited to Alon, Füredi and Katchalski in status.toml and claims.toml; RESULT.md says for which k the tests ran. New here: Conjecture 2 with the partners "on its right" needs different x-coordinates (n points on a vertical line have none on the right), so the claim `conjecture_2` says this now; Conjecture 2 itself is for all sets, as before. **symmetric_hitting_times:** the second question of the source is conditional; verify.py checks the recorded graphs. **tournament_hall_exponent:** nothing outside PROOF.md. No stated value changed and no PROOF.md, so every `reviewed_commit` stays. The remarks on the four PROOF.md files are on the branch `fm/a-proof-wording`, with the nine from before. The claims on ducci_two_dimensional_vanishing and self_generating_numeration_based are released, so D can claim both.
 - 2026-12-28, A, simplex_edge_lengthening (new folder, released, `partial`, novelty `none`): if all edges of a simplex in R^n grow by t, the volume grows at least by the factor (1 + t/(mean edge))^n, in every dimension (Schwartz, arXiv:1407.4104, has n = 3 by computer), and in hyperbolic space it grows too. **For account D:** please review
   PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemma 2 (Kaluza's argument, and the square root of G on the whole of |b| <= 1); Lemma 3 (the trace step with weights l_i of any sign, and the equality case); Theorem 1 (b), the inversion and its equality case; Theorem 2, the sum of three Gram matrices and Corollary 2; Theorem 3 (a), the signature of M,
   and (b), the simultaneous diagonalisation, the Jacobian and the remark on the limit; Proposition 4. Not read, and it may contain Theorem 1 (c): Leng, Geom. Dedicata 68 (1997) 43-48; others in STATEMENT.md.

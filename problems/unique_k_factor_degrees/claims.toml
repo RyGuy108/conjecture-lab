@@ -12,7 +12,7 @@ verify = "verify.py"
 record = "result.json"
 novelty = "none"
 previous_best = ""
-previous_best_source = "examples with least degree k + 1 for k = 1 and 2 only: the source, Figure 1, p. 66 (opened 2026-12-27)"
+previous_best_source = "an example with least degree k + 1 for k = 2 only, and one with least degree 3 for k = 1: the source, Figure 1, p. 66 (opened 2026-12-27)"
 
 [[claim]]
 id = "problem_2_5"

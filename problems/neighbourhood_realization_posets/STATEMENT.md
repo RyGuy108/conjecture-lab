@@ -38,7 +38,7 @@ There is no Lean statement.
 ## Target screen
 
 - **Why this target:** a yes or no question with small cases.
-- **Best known and the gap:** the source has realizations for height 1, not finite ones.
+- **Best known and the gap:** the source has an infinite realization for every connected digraph of height 1, and finite ones only for all arcs from p sources to q sinks.
 - **What would count:** a construction for all digraphs of height 1, or one without a finite realization.
 - **First attack:** a product of directed triangles, one for each point, in which a step in one coordinate resets those below it.
 
