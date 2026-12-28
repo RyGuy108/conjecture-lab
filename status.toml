@@ -610,12 +610,13 @@ sat_proofs = "off-ci"
 title = "Pairs of points joined by monotone sequences"
 status = "partial"
 area = "geometry"
-summary = "Two conjectures of Nakamigawa and Watanabe (2004) on pairs of points at the ends of long monotone sequences hold for all n and k. Written proof, waiting for review."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of Conjectures 1 and 2 of T. Nakamigawa and M. Watanabe (Australas. J. Combin. 30 (2004) 223-227, p. 224): every set of n points in the plane has at least t(n, k) pairs that are the ends of a monotone sequence of k + 1 of the points, and if n = mk + 1 with m >= k >= 1, some point is in at least m - k + 1 such pairs. The source proves this for k <= 3 and for m >= (k - 1)^2. The proof shows more: at most k points are enough so that every right end of such a pair is paired with one of them. In CI: the least numbers for up to 7 points and k <= 3, by going through all permutations. No earlier proof was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
+summary = "Two conjectures of Nakamigawa and Watanabe (2004) on pairs of points at the ends of long monotone sequences hold for all n and k. Written proof, reviewed for correctness by another model."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of Conjectures 1 and 2 of T. Nakamigawa and M. Watanabe (Australas. J. Combin. 30 (2004) 223-227, p. 224): every set of n points in the plane has at least t(n, k) pairs that are the ends of a monotone sequence of k + 1 of the points, and if n = mk + 1 with m >= k >= 1, some point is in at least m - k + 1 such pairs. The source proves this for k <= 3 and for m >= (k - 1)^2. The proof shows more: at most k points are enough so that every right end of such a pair is paired with one of them. In CI: the least numbers for up to 7 points and k <= 3, by going through all permutations. No earlier proof was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["https://ajc.maths.uq.edu.au/pdf/30/ajc_v30_p223.pdf"]
 statement = "Conjectures 1 and 2, p. 224"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "eda3cb0d33a6cbc8a091a15b08db3ef3dc274679"
 
 [problems.naw_bcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"
@@ -1032,11 +1033,12 @@ title = "Graphs with symmetric hitting times that are not regular"
 status = "partial"
 area = "graphs"
 summary = "A graph can have symmetric hitting times and not be regular: an example with 24 vertices of degrees 7 and 8, checked in CI, and an infinite family with a written proof."
-claim = "Answers with no the question of A. Georgakopoulos (arXiv:1211.5689, Problem 2.1) whether every finite connected graph with H(x,y) = H(y,x) for all vertices x, y is regular, and whether it is walk-regular; H is the expected hitting time of the simple random walk. In CI, with whole numbers and from the definition of the hitting times: graphs with 24, 72 and 112 vertices that are not regular (the last has diameter 2), and a regular graph with 20 vertices that is not walk-regular. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: an infinite family of such graphs with two degrees whose difference can be any positive integer. S. Tamura (Math. Moravica 30(2) (2026) 69-81) calls the question open. No earlier answer was found in the places listed in STATEMENT.md, but X. Sun's thesis (Pittsburgh 2020) and a paper of Chang and Xu (2017) on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched."
+claim = "Answers with no the question of A. Georgakopoulos (arXiv:1211.5689, Problem 2.1) whether every finite connected graph with H(x,y) = H(y,x) for all vertices x, y is regular, and whether it is walk-regular; H is the expected hitting time of the simple random walk. In CI, with whole numbers and from the definition of the hitting times: graphs with 24, 72 and 112 vertices that are not regular (the last has diameter 2), and a regular graph with 20 vertices that is not walk-regular. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: an infinite family of such graphs with two degrees whose difference can be any positive integer. S. Tamura (Math. Moravica 30(2) (2026) 69-81) calls the question open. No earlier answer was found in the places listed in STATEMENT.md, but X. Sun's thesis (Pittsburgh 2020) and a paper of Chang and Xu (2017) on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["arXiv:1211.5689"]
 statement = "Problem 2.1, p. 2"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "c7e24db171211bab2da4464c59aad835b60888ee"
 
 [problems.symmetric_spherical_designs]
 title = "Rigorous spherical t-designs on S^2 at Gräf's symmetric sizes for t >= 15"
@@ -1140,12 +1142,13 @@ non_cnf_hash_keys = ["codes_sha256"]
 title = "The largest Hall exponent of the line digraph of a strong tournament"
 status = "partial"
 area = "matrices"
-summary = "Among the strong tournaments of order n, the one named by Brualdi and Kiernan has the line digraph with the largest Hall exponent, for every n. Written proof, waiting for review."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the answer to question 1 on p. 480 of R. A. Brualdi and K. P. Kiernan (Czechoslovak Math. J. 61 (2011) 461-481) is yes: for every n >= 3 the line digraph of the tournament T*_n (v_i -> v_(i+1), and v_b -> v_a for b >= a + 2) has the largest Hall exponent among the line digraphs of all strongly connected tournaments of order n. For n >= 13 this exponent is 1 plus the least j with floor((n-j)^2/4) <= j(j-1)/2 + 2. In CI, from the definition: the statement for all tournaments with 3 to 7 vertices, and the exponents of T*_n for n up to 20. No earlier answer was found in the places listed in STATEMENT.md, but Kiernan's thesis was not read, and Google Scholar, MathSciNet and zbMATH were not searched."
+summary = "Among the strong tournaments of order n, the one named by Brualdi and Kiernan has the line digraph with the largest Hall exponent, for every n. Written proof, reviewed for correctness by another model."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that the answer to question 1 on p. 480 of R. A. Brualdi and K. P. Kiernan (Czechoslovak Math. J. 61 (2011) 461-481) is yes: for every n >= 3 the line digraph of the tournament T*_n (v_i -> v_(i+1), and v_b -> v_a for b >= a + 2) has the largest Hall exponent among the line digraphs of all strongly connected tournaments of order n. For n >= 13 this exponent is 1 plus the least j with floor((n-j)^2/4) <= j(j-1)/2 + 2. In CI, from the definition: the statement for all tournaments with 3 to 7 vertices, and the exponents of T*_n for n up to 20. No earlier answer was found in the places listed in STATEMENT.md, but Kiernan's thesis was not read, and Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["https://dml.cz/bitstream/handle/10338.dmlcz/141546/CzechMathJ_61-2011-2_13.pdf", "doi:10.1007/s10587-011-0066-2"]
 statement = "Question 1, p. 480"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "c7e24db171211bab2da4464c59aad835b60888ee"
 
 [problems.tournament_singular_values]
 title = "Largest spectral norm and least trace norm of tournament matrices"
@@ -1203,12 +1206,13 @@ reviewed_commit = "e2d26efbc4312f271ba025efee78801a9972ab88"
 title = "Graphs with exactly one k-factor"
 status = "partial"
 area = "graphs"
-summary = "A graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k ≥ 3: a question of 2017. Written proof, waiting for review."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that answers Problem 2.5 of S. Akbari, A. H. Ghodrati and M. A. Hosseinzadeh (Australas. J. Combin. 69 (2017) 63-73, p. 66): a graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k >= 3. Apart from k = 1, 2, 3 and 5, a graph that is not k-regular and has exactly one k-factor has at least k - floor(log2 k) vertices of degree k, and for every k >= 4 this number is reached. The proof uses a theorem of Jackson and Whitty (1989) as quoted in the source. In CI: the graphs for k = 3 (72 vertices) and k = 5 (4,668 vertices) and those that reach the number for k = 4, 6, 7 and 8. No earlier answer was found in the places listed in STATEMENT.md, but four papers on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched."
+summary = "A graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k ≥ 3: a question of 2017. Written proof, reviewed for correctness by another model."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that answers Problem 2.5 of S. Akbari, A. H. Ghodrati and M. A. Hosseinzadeh (Australas. J. Combin. 69 (2017) 63-73, p. 66): a graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k >= 3. Apart from k = 1, 2, 3 and 5, a graph that is not k-regular and has exactly one k-factor has at least k - floor(log2 k) vertices of degree k, and for every k >= 4 this number is reached. The proof uses a theorem of Jackson and Whitty (1989) as quoted in the source. In CI: the graphs for k = 3 (72 vertices) and k = 5 (4,668 vertices) and those that reach the number for k = 4, 6, 7 and 8. No earlier answer was found in the places listed in STATEMENT.md, but four papers on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["https://ajc.maths.uq.edu.au/pdf/69/ajc_v69_p063.pdf"]
 statement = "Problem 2.5, p. 66"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "eda3cb0d33a6cbc8a091a15b08db3ef3dc274679"
 
 [problems.van_der_waerden_lower]
 title = "Van der Waerden numbers: lower bounds"
