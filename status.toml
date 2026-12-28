@@ -834,6 +834,8 @@ area = "graphs"
 summary = "A formula for the fewest rooks that attack every cell of an n × m board at least k times: a lower bound always, exact for m ≥ n ≥ 6k + 12. Written proof, reviewed for correctness by another model."
 claim = "gamma_kt(K_n [] K_m) is the least number of cells of an n x m board such that every cell has at least k of them in its row and column, itself not counted. f(n,m,k) is the minimum over a + b = k of the least integer T with T >= an, T >= bm and T + a floor((T-an)/2) + b floor((T-bm)/2) >= an + bm. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: gamma_kt >= f for all n, m, k; gamma_kt = f for all k >= 2 and m >= n >= 6k+12; gamma_kt = kn if n >= 2, m >= k and m >= (2k+1)n/3; so gamma_kt(K_n [] K_n)/n tends to (k^2+4k+1)/(2(k+2)) for odd k. This concerns Open Problems 1 and 2 of Carballosa and Wisby, arXiv:2001.07850v4. Checked in CI: with the theorems, gamma_kt = f for all m >= n >= 2k+2 and 2 <= k <= 20, and explicit sets, for k = 3 of 20 cells on 9 x 9 and 27 on 12 x 12 (the source has 21 and 28). For n < 2k+2 the formula is only a lower bound. The values for k = 2 (arXiv:1509.08208) and k = 3 (arXiv:1807.08104) and the limit for even k (the source) were known. No earlier general formula was found in the places listed in STATEMENT.md; two papers of Burchett and others (2009, 2011), Google Scholar, MathSciNet, zbMATH and Zenodo were not read."
 verify = ["verify.py"]
+challenge = "ConjectureLab/Challenges/RookTotalDomination.lean"
+challenge_sha256 = "ffc8bfe40c07bc06eda503414b0eef8bd9637d93ca510e56033428726d04dd6d"
 source = ["arXiv:2001.07850"]
 statement = "Open Problems 1 and 2"
 lemma_check = "check_lemmas.py"
