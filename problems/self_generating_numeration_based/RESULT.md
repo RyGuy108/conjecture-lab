@@ -30,6 +30,8 @@ The proof was written by the search task (its notes: work/integers-1-9/proofs.md
 
 ## Review
 
+**PROOF.md changed after the review below (2026-12-28, account A), and the change has not been reviewed:** the definition of greedy and Lemma 4 (c) say that the words have no leading zeros, Corollary 1 has the reason why its words are those of the division algorithm of the source, and the interval for beta is open at 2. No theorem changed.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, without a helper. The author is account A on another model. The reviewer re-derived every lemma, the theorem, both corollaries and the example by hand, read the whole source (15 pages), wrote a program that takes nothing from this folder, read `verify.py` line by line and fed it 18 records. This is a review of correctness, not of novelty.

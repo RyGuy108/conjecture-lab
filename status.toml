@@ -1004,7 +1004,6 @@ verify = ["verify.py"]
 source = ["https://math.colgate.edu/~integers/j4proc/j4proc.pdf"]
 statement = "Garth, Palmer, Ta, INTEGERS 9 Supplement (2009) Article 4, Section 5, p. 14, the conjecture on F = {2x, 4x+1, 16x+3, 32x+11}"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "60de8a0dff34968da23c3c15ac694f2b3a3e0f0e"
 
 [problems.sibuya_stirling_second_kind]
 title = "Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind"
