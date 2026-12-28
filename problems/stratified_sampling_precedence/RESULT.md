@@ -30,6 +30,8 @@ In check_lemmas.py the integrals and the functions with arctan are computed with
 
 ## Review
 
+**PROOF.md changed after the review below (2026-12-28, account A), and the change has not been reviewed:** the limit in the proof of Theorem 2 has a reason that proves it, and two slips of wording in section 6 are corrected. No theorem changed.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model. The author is account A on another model. The reviewer re-derived every lemma, both theorems, the corollary and section 6 by hand, with every rounded constant, read the source and two of the three papers of section 6, read `verify.py` line by line, wrote a program for the table of Lemma 9 and fed `verify.py` 12 records of his own. The helper re-derived the proof separately, wrote a second program and made 44 records; the reviewer ran that program and those records again and checked each of the helper's findings against the text before taking it over. This is a review of correctness, not of novelty.
