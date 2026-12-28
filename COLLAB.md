@@ -164,7 +164,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | kuramoto_small_witness | partial | free | | |
 | line_graph_neighbourhoods | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
-| m_matrix_product_minors | partial | free | | |
+| m_matrix_product_minors | partial | D | fm/d-review-proofs-7 | 2026-12-28 |
 | magnetic_vortex_degeneracy | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
@@ -188,7 +188,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | planar_hypohamiltonian_35 | partial | free | | |
 | planar_non4choosable_small | partial | free | | |
 | polygon_squared_distances | partial | free | | |
-| polynomial_preserving_maps | partial | free | | |
+| polynomial_preserving_maps | partial | D | fm/d-review-proofs-7 | 2026-12-28 |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | free | | |
 | quadratic_vdw_four_colour | partial | free | | |
@@ -205,7 +205,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | schur_number_two | partial | free | | |
 | self_generating_numeration_based | partial | free | | |
 | sibuya_stirling_second_kind | partial | free | | |
-| sign_symmetric_spectra | partial | free | | |
+| sign_symmetric_spectra | partial | D | fm/d-review-proofs-7 | 2026-12-28 |
 | simplex_edge_lengthening | partial | free | | |
 | small_arithmetic_circuits | partial | free | | |
 | small_folkman_numbers | partial | free | | |
