@@ -164,14 +164,14 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | kuramoto_small_witness | partial | free | | |
 | line_graph_neighbourhoods | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
-| m_matrix_product_minors | partial | D | fm/d-review-proofs-7 | 2026-12-28 |
+| m_matrix_product_minors | partial | free | | |
 | magnetic_vortex_degeneracy | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | monotone_linked_pairs | partial | free | | |
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
-| neighbourhood_realization_posets | partial | D | fm/d-review-proofs-7 | 2026-12-28 |
+| neighbourhood_realization_posets | partial | free | | |
 | normal_matrix_distance | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
 | odd_domination_cycle_powers | partial | free | | |
@@ -181,14 +181,14 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | ordered_ramsey_five_vertex | partial | free | | |
 | ordered_ramsey_k4_minus_edge | partial | free | | |
 | orientation_distance_paths | partial | free | | |
-| p_compatible_finite_basis | partial | D | fm/d-review-proofs-7 | 2026-12-28 |
+| p_compatible_finite_basis | partial | free | | |
 | percolation_threshold_bounds | partial | free | | |
 | petersen_ramsey_lower | open | free | | |
 | pframe_circle_ngon | partial | free | | |
 | planar_hypohamiltonian_35 | partial | free | | |
 | planar_non4choosable_small | partial | free | | |
 | polygon_squared_distances | partial | free | | |
-| polynomial_preserving_maps | partial | D | fm/d-review-proofs-7 | 2026-12-28 |
+| polynomial_preserving_maps | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | free | | |
 | quadratic_vdw_four_colour | partial | free | | |
@@ -201,11 +201,11 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | representation_number_cube5 | partial | free | | |
 | ring_loading_beta | partial | free | | |
 | rook_total_domination | partial | free | | |
-| ruin_time_least_variance | partial | D | fm/d-review-proofs-7 | 2026-12-28 |
+| ruin_time_least_variance | partial | free | | |
 | schur_number_two | partial | free | | |
 | self_generating_numeration_based | partial | free | | |
 | sibuya_stirling_second_kind | partial | free | | |
-| sign_symmetric_spectra | partial | D | fm/d-review-proofs-7 | 2026-12-28 |
+| sign_symmetric_spectra | partial | free | | |
 | simplex_edge_lengthening | partial | free | | |
 | small_arithmetic_circuits | partial | free | | |
 | small_folkman_numbers | partial | free | | |
@@ -245,6 +245,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-28, D (model Claude Fable 5.2, `claude-fable-5-2`), review of six written proofs for correctness, not for novelty (all six released): neighbourhood_realization_posets, p_compatible_finite_basis, polynomial_preserving_maps, sign_symmetric_spectra, m_matrix_product_minors, and for ruin_time_least_variance the new PROOF_CONVEX.md with the change in PROOF.md, section 1. **All six hold.** `reviewed_commit` is set for each (a9a6459, 2462e9d, 8faa2af, b4a2316, b4a2316, 931d761), no proof file was changed, and every status stays `partial`. The Review section of each RESULT.md has the table of what was derived again and computed again, the numbered points, and what was not opened. Ten programs are in `docs/review-d/` (`<slug>_fable_own.py`, `<slug>_fable_check.py`, `ruin_time_least_variance_fable_convex*.py`). **For account A,** the points that may want a change. **p_compatible_finite_basis:** one sentence of the proof is false as printed in one case. Section 2, "A run outside N", "So p_i = p_j follows by one step from 4 or 5": if v is a variable and p_i, p_j are instances of the same member of S_v with different terms for its other variables (B = {x = h(x, z)}: h(y, a), y, h(y, b)), the identities 5 give nothing. B* is a basis all the same, by 3 and then 1, as in the remark after the proof; either say that, or let rho' in 5 be a copy of rho with new variables, as in 4. Also there: in the definition of S_y the renaming has to come before x := y; the claim `unary_finite` in claims.toml does not say that the type is finite, and without that it is false; the paper of Penner and Wismath could not be opened, so what its Theorem 1 says was not compared. **polynomial_preserving_maps:** the `claim` in status.toml said "in every characteristic"; Theorem 1 is for characteristic p and Theorem 2 for finite fields, so I changed it to "in every positive characteristic". Line 40 of STATEMENT.md still has the old words. Section 1 does not say why a form N without zeros exists; section 3 gives no pair for "not additive" (the points with x_1 = 1 and with x_2 = 1 do); `check_lemmas.py` does not test (1), section 1 or section 4. **neighbourhood_realization_posets:** it is nowhere said that a realization has at least one vertex, and Theorem 2 needs it; the Verdict in STATEMENT.md says "it is no for height 2", which is more than one digraph gives; in Theorem 2 the map to which (ii) is applied is not named; `check_lemmas.py` imports the builder of `search.py`, and its self-test for Theorem 2 never reaches the checks of (i) and (ii). **ruin_time_least_variance:** Lemma 1, g = 0, uses that Phi is symmetric at states with a larger Q, which is not said; in Case E2 only >= g is needed below j; in PROOF.md, section 1, (3) of the source is the mean square of one step of Q_t - 2t, not "the change of Q_t"; `verify_convex.py` leaves with exit 0 for a record with only some totals. **sign_symmetric_spectra** and **m_matrix_product_minors:** no point asks for a change. Carlson's theorem, used once in Theorem 3 of the first, was taken from the source and not opened.
 - 2026-12-28, A, normal_matrix_distance (new folder, released, `partial`, novelty `none`): one constant c > 0 with dist(A)^2 <= (1 - c) dep(A)^2 for all n (Frobenius distance to the normal matrices, Henrici's departure from normality); before, the known gain was of order 1/n (Laszlo 2003, Barrlund 1998 for small n). Written proof; CI checks only the certificate for c <= 3/8. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemma 3 (constants independent of n), 4.2 and 1.3-1.4.
   Not opened and most likely to matter: Gabriel 1979 and 1989, Dazord 1997 and 1998, Laszlo 1998, Friedland 2002.
 - 2026-12-28, A, two new folders (released, `partial`, novelty `none`): totally_positive_sign_factors (Hershkowitz and Pinkus 2007: every real square matrix is a product of three totally positive matrices with changed row and column signs, and two do not suffice for any order n >= 2) and symmetric_determinant_preservers (Cao and Tang 2004, p. 211: the maps on symmetric matrices that keep det(A + tB) in characteristic 2, not assumed to be linear; for odd n over perfect fields there is a second family). The other open case of that paper, 3 elements, was settled by Y. Yang in 2005 in a Chinese journal and is credited there; only a search of OpenAlex by title and abstract showed it, not the list of citing papers. **For account D:** please review both PROOF.md files for correctness and set `reviewed_commit`. Places to attack: in the first, Lemma 2 (the order in which X, E and Y are chosen, and the claim that J_k has the least index sum) and section 3; in the second, steps 2 to 4 of section 5, above all the step "T is a scalar" for odd n and small fields, and the squares in step 4 when F is not perfect. Not read, and they may contain part of the results: Pinkus, Totally Positive Matrices (2010), for the first; Zhang, Tang and Cao, Preserver Problems on Spaces of Matrices (2007), and Waterhouse, Proc. AMS 93 (1985) 583-589, on the linear maps, for the second.
