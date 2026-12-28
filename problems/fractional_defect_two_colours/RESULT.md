@@ -7,6 +7,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 - **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md, Theorem 1): D(G, 2) < 2 for every outerplanar graph G. This is Conjecture 1 of arXiv:1702.01442.
 - **Written proof, same standing** (Theorem 2): D(K_m [] K_n, 2) < (m + n)/2 - 1 for all odd m, n >= 3 with mn > 9. This is Conjecture 3(b).
 - **By program, in CI:** Theorem 1 for all outerplanar graphs with at most 10 vertices, from the 2,055 triangulated polygons, and Theorem 2 for all boards up to 11 x 11, with explicit boards in result.json.
+- **Lean 4, kernel-checked in CI (added 2026-12-28 by account D, section "Lean proof" below):** Theorem 1 and Theorem 2, as the frozen statement `Claim`, Theorem 2 with the bound of the source, ceil(m/2) + ceil(n/2) - 2. Lemma 5 of PROOF.md has no Lean proof; Theorem 2 is proved in Lean by explicit matrices.
 
 Not treated: Conjectures 3(a) and 4 of the source. Every claim is at novelty level `none`: the page on Conjecture 1 at mathdb.com and other places were not read (STATEMENT.md).
 
@@ -20,8 +21,44 @@ Python 3.13 on a cloud machine, 2026-12-27.
 | Lemmas from the definitions: all connected outerplanar graphs with at most 5 vertices, 400 random ones with 6 to 14, boards | `uv run python problems/fractional_defect_two_colours/check_lemmas.py` | 1 s |
 | Three wrong variants of the lemmas, all noticed | `... check_lemmas.py --self-test` | 1 s |
 | Controls: 2 good, 17 bad, one of them a board whose largest defect is exactly the bound | `uv run conjecture-lab check` | |
+| The definitions of the Lean challenge against the source and against a planarity test: 25 comparisons | `uv run python problems/fractional_defect_two_colours/lean_definitions_check.py` | 5 s |
+| Lean: `fractional_defect_claim : Claim` (2026-12-28, Lean 4.36.0, Mathlib v4.36.0) | `lake build ConjectureLab.Problems.FractionalDefectTwoColours` | about 15 s after Mathlib |
+| Lean: no `sorry`, no `native_decide`, standard axioms only, kernel replay | `uv run conjecture-lab audit-lean`, `uv run conjecture-lab audit-controls`, `make check` | |
 
 The proof was written and re-derived line by line by account A, on one model. Before the folder was made, separate code tested the colouring on 1,500 random outerplanar graphs with up to 45 vertices.
+
+## Lean proof of Theorems 1 and 2 (2026-12-28, account D)
+
+**Statement.** `ConjectureLab/Challenges/FractionalDefectTwoColours.lean` defines, from section 2 of the source (p. 3), a colouring with k colours (`Colouring V k`: non-negative usages with sum 1 on each vertex), the defect of a vertex (`defect`, equation (1) of the source) and `D G k`, the infimum over all colourings of the supremum of the defects; and `Outerplanar G`: the vertices can be numbered 0, ..., n - 1 so that no two edges cross. It states
+
+    Claim : (∀ (V : Type) [Fintype V] (G : SimpleGraph V), Outerplanar G → D G 2 < 2) ∧
+      (∀ m n : ℕ, 3 ≤ m → 3 ≤ n → Odd (m * n) → 9 < m * n →
+        D (completeGraph (Fin m) □ completeGraph (Fin n)) 2 < ⌈(m : ℝ) / 2⌉₊ + ⌈(n : ℝ) / 2⌉₊ - 2)
+
+STATEMENT.md, "The Lean statement", says for each definition why it is the source's. Before the freeze, `lean_definitions_check.py` compared a Python transcription of the definitions with the source and, for `Outerplanar`, with a planarity test on all 208 graphs with at most 6 vertices (25 comparisons, 0 failures, 5 s; now also run by `test_problem.py`). The file was committed with its SHA-256 in `status.toml` at 64e48c8, before any proof was written.
+
+Two points on the statement. The source does not define "outerplanar"; `Outerplanar` is the form with the vertices on a circle that PROOF.md uses, and that it is the same as a plane drawing with every vertex on the outer face is not proved in Lean. And `D` is an infimum, where the source has a minimum; the proof module shows that the infimum is attained (`D_attained`, by compactness, as the source says) and that for a graph with a vertex `D G 2 < b` holds exactly if some colouring has all its defects below b (`D_two_lt_iff`). These two theorems are not part of `Claim`.
+
+**Proof.** `ConjectureLab/Problems/FractionalDefectTwoColours.lean`, theorem `fractional_defect_claim : Claim`, 1119 lines, no `sorry`, no `native_decide`, no `decide`; it depends on `propext`, `Classical.choice` and `Quot.sound` only.
+
+*Theorem 1* (`outerplanar_part`) follows section 1 of PROOF.md, with these differences:
+
+- PROOF.md treats a connected graph and says that a defect is computed inside a component. Lean adds the path 0, 1, ..., n - 1 through the numbering to the graph instead. This adds no crossing, makes the graph connected, and cannot lower a defect of the colouring that is built. The layers are the distances from vertex 0 in the larger graph (`layered_dist`); the lemmas use only four properties of the layers (`Layered`).
+- Lemma 1 (`lemma1`) is proved by induction on the layer of x, through a parent of x, in place of "a path from x to 0 passes through a or b".
+- Lemma 2 is `upper_unique`, `lower_unique`, `child_lt_upper`, `lower_lt_child`. Lemma 3 is `lemma3`. Lean shows that the two statements on children, and Lemma 3, need of w only that it lies in the layer of v above v, not that w is a neighbour of v, and that Lemma 3 does not need the lower neighbour u. PROOF.md states them with these hypotheses, which hold where they are used.
+- The order `<<` is not turned into a rank. `code y = key(y) n + y` is smaller for the earlier vertex (`code_lt_of_key_lt`, `code_lt_of_key_le`), and s(y) = K^code(y) / (4 n K^(n^2)) with K = 2n + 2 and n the number of vertices, in place of K = 2D + 2 and the largest degree D in (2). The estimate (3) becomes: defect of a full vertex at most 2 - s(w)(1 - 2n/K) < 2, and at most 3/2 for the others (`defect_lt_two`).
+
+*Theorem 2* (`rook_part`) does not follow section 2 of PROOF.md. Property P(m, n) and Lemma 5, whose proof ends with "they survive for small e > 0", are not formalised. Lean uses explicit matrices: the 3 x 5 matrix of Lemma 4 (`B`; its largest defect 206/69 is `rdef_B_le`), followed by b pairs of columns (1, 1 - e, 0) and (0, e, 1) with e = 1/(1000 (b + 1)) (`A`, `good_A`), and then pairs of rows y and 1 - y, where y is 1 on the first three columns of B and on the first column of each pair (`addRows`, `good_addRows`, `exists_good`). In the row step nothing is perturbed, and only conditions on the columns are carried along (`Good`). `D_lt_of_matrix` turns a matrix into a colouring of K_m [] K_n, and the transposed matrix gives the boards with three columns. The added columns put the entry near 1 in the first and second row, which are the balanced rows of the 3 x 5 matrix; this agrees with the correction in the review below (PROOF.md says "row 2 and row 3" in the proof of Lemma 4).
+
+Apart from that known sentence, Lean showed no gap and no error in PROOF.md; for section 2 it could not, since the Lean proof takes another route there.
+
+**No Lean proof:** Lemma 5 and property P(m, n) of PROOF.md; the remark after the proof of Theorem 1 that the bound (3) comes arbitrarily close to 2; that `Outerplanar` is outerplanarity in the usual sense.
+
+**Who did what.** Account D on `claude-fable-5-2` wrote the challenge, the test of the definitions, and the proof of Theorem 1 and of the two theorems on the infimum. The proof of Theorem 2 was written by one helper on the same model from D's plan (the matrices above, which D had checked with exact fractions for all boards up to 15 x 17); D read its statements and ran the checks.
+
+**Checks run by account D, 2026-12-28, on a Mac:** `lake build` of the module (rc 0); `#print axioms fractional_defect_claim` (`propext`, `Classical.choice`, `Quot.sound`); `uv run conjecture-lab audit-lean` and `audit-controls` (rc 0); `leanchecker` on the challenge and on the proof module, each alone with `LEAN_NUM_THREADS=1` (rc 0 twice) and both together with the default threads (rc 0). The replay as the Makefile runs it (several modules in one call with one thread) ends with a segmentation fault on that machine, also for modules that are on main already; CI runs that command on Linux.
+
+**What this does and does not add.** The kernel has checked that `Claim` follows from the definitions of the challenge file. Whether those definitions say what the source says is for a reader to judge (the table in STATEMENT.md); that comparison by another account is still to come. Because the folder has a new proof, `reviewed_commit` is taken out of `status.toml` (METHOD.md section 6). The review of PROOF.md at 85308d5540ba622a94ca2c42c44ef7dbafcd8a19 below stands for the written proof, and PROOF.md has not changed since.
 
 ## Review
 

@@ -1292,11 +1292,16 @@
   {stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 3(b), p. 16 (opened 2026-12-26)}%
   {stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 3(b), p. 16 (opened 2026-12-26)}%
   {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{fractional_defect_two_colours/both_theorems_lean}{}{there is no outerplanar graph G on a finite vertex set with D(G,2) $\ge$ 2, and there are no m, n $\ge$ 3 with mn odd and greater than 9 and D(K\_m [] K\_n, 2) $\ge$ ceil(m/2) + ceil(n/2) - 2; both as the Lean constant Claim of the frozen challenge}%
+  {stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 1, p. 6, and Conjecture 3(b), p. 16 (opened 2026-12-26; opened again and read in full on 2026-12-28)}%
+  {stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 1, p. 6, and Conjecture 3(b), p. 16 (opened 2026-12-26; opened again and read in full on 2026-12-28)}%
+  {proved in Lean, checked in CI; rests on an argument no script checks}
 \@namedef{claim@rows@fractional_defect_two_colours}{%
   D(G,2) $<$ 2 for every outerplanar graph G whose number of vertices is at most 10 & Goddard and Xu, arXiv:1702.01442v2, Conjecture 1 (opened 2026-12-26): stated for all n, proved there for fans & re-checked by \texttt{verify.py} in CI on every pull request \\
   D(K\_m [] K\_n, 2) $<$ (m+n)/2 - 1 for all odd m, n with (m,n) different from (3,3) and 3 $\le$ m $\le$ n $\le$ 11 & Goddard and Xu, arXiv:1702.01442v2, Conjecture 3(b) (opened 2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request \\
   there is no outerplanar graph G with D(G,2) $\ge$ 2 & stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 1, p. 6 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
-  there are no odd m, n $\ge$ 3 with mn $>$ 9 and D(K\_m [] K\_n, 2) $\ge$ (m+n)/2 - 1 & stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 3(b), p. 16 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
+  there are no odd m, n $\ge$ 3 with mn $>$ 9 and D(K\_m [] K\_n, 2) $\ge$ (m+n)/2 - 1 & stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 3(b), p. 16 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no outerplanar graph G on a finite vertex set with D(G,2) $\ge$ 2, and there are no m, n $\ge$ 3 with mn odd and greater than 9 and D(K\_m [] K\_n, 2) $\ge$ ceil(m/2) + ceil(n/2) - 2; both as the Lean constant Claim of the frozen challenge & stated as open: Goddard and Xu, arXiv:1702.01442v2, Conjecture 1, p. 6, and Conjecture 3(b), p. 16 (opened 2026-12-26; opened again and read in full on 2026-12-28) & proved in Lean, checked in CI; rests on an argument no script checks \\}
 \claim@def{fractran_bbf24/time_vampire_steps}{628669494}{halting\_steps([14/15, 1/66, 9/2, 121/3, 5/7, 10/11]) $>$ 628669494}%
   {STATEMENT.md gives no published step count; the bbchallenge wiki (Fractran, Time Vampire; opened 2026-12-23) reports a simulation to S(328049602068474, 354891313199578), far beyond this bound, without a step count}%
   {STATEMENT.md gives no published step count; the bbchallenge wiki (Fractran, Time Vampire; opened 2026-12-23) reports a simulation to S(328049602068474, 354891313199578), far beyond this bound, without a step count}%
@@ -2812,10 +2817,15 @@
   {claimed in part by Chartrand, Erwin, Raines and Zhang, J. Graph Theory 36 (2001), with a proof that the source calls incomplete (source opened 2026-12-26; the paper of 2001 was not read)}%
   {claimed in part by Chartrand, Erwin, Raines and Zhang, J. Graph Theory 36 (2001), with a proof that the source calls incomplete (source opened 2026-12-26; the paper of 2001 was not read)}%
   {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{orientation_distance_paths/paths_and_unique_lean}{}{there is no k $\ge$ 3 for which the orientation distance graph of the path on 2k vertices has chromatic number other than 4, and no finite simple graph G with an orientation that is isomorphic to no other orientation of G and with an odd cycle in D\_o(G); both as the Lean constant Claim of the frozen challenge}%
+  {at least 3 for the paths, and the second statement claimed in part with a proof that the source calls incomplete: Goddard and Kanakadandi, doi:10.7151/dmgt.1349 (opened 2026-12-26; the definitions on p. 126 opened again on 2026-12-27)}%
+  {at least 3 for the paths, and the second statement claimed in part with a proof that the source calls incomplete: Goddard and Kanakadandi, doi:10.7151/dmgt.1349 (opened 2026-12-26; the definitions on p. 126 opened again on 2026-12-27)}%
+  {proved in Lean, checked in CI; rests on an argument no script checks}
 \@namedef{claim@rows@orientation_distance_paths}{%
   the orientation distance graphs of the paths on 2, 4, 6, 8, 10, 12, 14 vertices have chromatic numbers 1, 3, 4, 4, 4, 4, 4 & conjectured to be 3 in the source, p. 136, with a slip in the parity (opened 2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request \\
   there is no k $\ge$ 3 for which the orientation distance graph of the path on 2k vertices has chromatic number other than 4 & at least 3: Goddard and Kanakadandi, doi:10.7151/dmgt.1349 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
-  there is no graph G with an orientation that is isomorphic to no other orientation of G and with an odd cycle in D\_o(G) & claimed in part by Chartrand, Erwin, Raines and Zhang, J. Graph Theory 36 (2001), with a proof that the source calls incomplete (source opened 2026-12-26; the paper of 2001 was not read) & written proof, not reviewed; rests on an argument no script checks \\}
+  there is no graph G with an orientation that is isomorphic to no other orientation of G and with an odd cycle in D\_o(G) & claimed in part by Chartrand, Erwin, Raines and Zhang, J. Graph Theory 36 (2001), with a proof that the source calls incomplete (source opened 2026-12-26; the paper of 2001 was not read) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no k $\ge$ 3 for which the orientation distance graph of the path on 2k vertices has chromatic number other than 4, and no finite simple graph G with an orientation that is isomorphic to no other orientation of G and with an odd cycle in D\_o(G); both as the Lean constant Claim of the frozen challenge & at least 3 for the paths, and the second statement claimed in part with a proof that the source calls incomplete: Goddard and Kanakadandi, doi:10.7151/dmgt.1349 (opened 2026-12-26; the definitions on p. 126 opened again on 2026-12-27) & proved in Lean, checked in CI; rests on an argument no script checks \\}
 \claim@def{percolation_threshold_bounds/pc_site_square_upper}{32307/50000}{p\_c(site, Z\textasciicircum{}2) $\le$ 32307/50000}%
   {$\le$ 6198/10000}%
   {dsnsgithub/percolation-lean (unreviewed, Lean-checked claim; read 2026-12-17 through a fetch summary, STATEMENT.md). Best peer-reviewed: $\le$ 0.666894, Wierman and Oberly 2024, abstract only (read 2026-12-13)}%
@@ -3583,11 +3593,16 @@
   {asked as Open Problems 1 and 2: arXiv:2001.07850v4, p. 19; k $=$ 2 and 3 were known: arXiv:1509.08208, arXiv:1807.08104 (opened 2026-12-26)}%
   {asked as Open Problems 1 and 2: arXiv:2001.07850v4, p. 19; k $=$ 2 and 3 were known: arXiv:1509.08208, arXiv:1807.08104 (opened 2026-12-26)}%
   {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{rook_total_domination/lower_bound_and_long_boards_lean}{}{no total k-dominating set of K\_n [] K\_m has fewer than f(n,m,k) cells, for all n, m, k; and there are no n $\ge$ 2, m $\ge$ k with 3m $\ge$ (2k+1)n for which gamma\_kt(K\_n [] K\_m) or f(n,m,k) differs from kn; both as the Lean constant Claim of the frozen challenge}%
+  {weaker bounds for general k: arXiv:2001.07850v4, Lemma 2.1 (opened 2026-12-26; pages 1 to 11 and 16 to 19 opened again on 2026-12-28)}%
+  {weaker bounds for general k: arXiv:2001.07850v4, Lemma 2.1 (opened 2026-12-26; pages 1 to 11 and 16 to 19 opened again on 2026-12-28)}%
+  {proved in Lean, checked in CI; rests on an argument no script checks}
 \@namedef{claim@rows@rook_total_domination}{%
   total k-dominating sets of the n x m rook's graph with these numbers of cells: 5 x 10, k $=$ 3: 14; 9 x 9, k $=$ 3: 20; 12 x 12, k $=$ 3: 27; 13 x 13, k $=$ 3: 29; 12 x 15, k $=$ 5: 44; 20 x 20, k $=$ 7: 88 & k $=$ 3: 21 for 9 x 9, 28 for 12 x 12 and 29 for 13 x 13 in arXiv:2001.07850v4, (19); 15 for 5 x 10 from arXiv:1807.08104v1, Theorem 6.1 (both opened 2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request \\
   the conditions of Lemma 1 or 2 hold on every board with 2k+2 $\le$ n $\le$ 6k+11 and n $\le$ m $<$ (2k+1)n/3, for every k from 2 to 20 & a step of the proof in this folder; values for k $=$ 2 and k $=$ 3 on all boards: arXiv:1509.08208 and arXiv:1807.08104 (opened 2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request \\
   no total k-dominating set of K\_n [] K\_m has fewer than f(n,m,k) cells, for all n, m, k & weaker bounds for general k: arXiv:2001.07850v4, Lemma 2.1 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
-  there are no k $\ge$ 2 and m $\ge$ n $\ge$ 6k+12 with gamma\_kt(K\_n [] K\_m) different from f(n,m,k) & asked as Open Problems 1 and 2: arXiv:2001.07850v4, p. 19; k $=$ 2 and 3 were known: arXiv:1509.08208, arXiv:1807.08104 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
+  there are no k $\ge$ 2 and m $\ge$ n $\ge$ 6k+12 with gamma\_kt(K\_n [] K\_m) different from f(n,m,k) & asked as Open Problems 1 and 2: arXiv:2001.07850v4, p. 19; k $=$ 2 and 3 were known: arXiv:1509.08208, arXiv:1807.08104 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
+  no total k-dominating set of K\_n [] K\_m has fewer than f(n,m,k) cells, for all n, m, k; and there are no n $\ge$ 2, m $\ge$ k with 3m $\ge$ (2k+1)n for which gamma\_kt(K\_n [] K\_m) or f(n,m,k) differs from kn; both as the Lean constant Claim of the frozen challenge & weaker bounds for general k: arXiv:2001.07850v4, Lemma 2.1 (opened 2026-12-26; pages 1 to 11 and 16 to 19 opened again on 2026-12-28) & proved in Lean, checked in CI; rests on an argument no script checks \\}
 \claim@def{ruin_time_least_variance/table_16}{}{for all 914 states with at most 16 units, the least variance of T over all strategies is the number in result.json, and always playing a closest pair attains it}%
   {doi:10.1017/apr.2016.17, p. 614, has a strategy with the variance 22 for (1, 2, 2) (read 2026-12-27)}%
   {doi:10.1017/apr.2016.17, p. 614, has a strategy with the variance 22 for (1, 2, 2) (read 2026-12-27)}%
@@ -4250,12 +4265,17 @@
   {asked in Remark 3.1 of https://hexagonmath.org/2612.01254v1 (opened 2026-12-26)}%
   {asked in Remark 3.1 of https://hexagonmath.org/2612.01254v1 (opened 2026-12-26)}%
   {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{token_game_mod_three/threshold_exists_lean}{}{a strictly increasing function f such that, for every n, every position with all piles at most n and at least f(n) piles of each size i $=$ 1, ..., n is lost for the player to move exactly when 3 divides the number of tokens; as the Lean constant Claim of the frozen challenge}%
+  {not stated in the sources read (STATEMENT.md); the question is Remark 3.1 of https://hexagonmath.org/2612.01254v1, opened 2026-12-28}%
+  {not stated in the sources read (STATEMENT.md); the question is Remark 3.1 of https://hexagonmath.org/2612.01254v1, opened 2026-12-28}%
+  {proved in Lean, checked in CI; rests on an argument no script checks}
 \@namedef{claim@rows@token_game_mod_three}{%
   piles at most 3, at least three odd piles: 15 exceptions, the largest with 18 tokens & (2,2,3) is named as an exception in arXiv:2605.23213v1, Conjecture 3.1 (opened 2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request \\
   piles at most 4, at least three odd piles: 49 exceptions, the largest with 24 tokens & no list found & re-checked by \texttt{verify.py} in CI on every pull request \\
   piles at most 5, at least three odd piles: 557 exceptions, the largest with 54 tokens & no list found & re-checked by \texttt{verify.py} in CI on every pull request \\
   there is no n for which infinitely many positions with all piles at most n and at least three odd piles are exceptions & not stated in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\
-  a polynomial f such that every position with a\_i $\ge$ f(n) piles of size i for i $=$ 1, ..., n and no other piles is lost for the player to move exactly when 3 divides the number of tokens & asked in Remark 3.1 of https://hexagonmath.org/2612.01254v1 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
+  a polynomial f such that every position with a\_i $\ge$ f(n) piles of size i for i $=$ 1, ..., n and no other piles is lost for the player to move exactly when 3 divides the number of tokens & asked in Remark 3.1 of https://hexagonmath.org/2612.01254v1 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\
+  a strictly increasing function f such that, for every n, every position with all piles at most n and at least f(n) piles of each size i $=$ 1, ..., n is lost for the player to move exactly when 3 divides the number of tokens; as the Lean constant Claim of the frozen challenge & not stated in the sources read (STATEMENT.md); the question is Remark 3.1 of https://hexagonmath.org/2612.01254v1, opened 2026-12-28 & proved in Lean, checked in CI; rests on an argument no script checks \\}
 \claim@def{total_collapse_primes/a401667_to_1e5}{}{A401667: the total-collapse primes p $\le$ 100000 are 5, 7, 13, 19, 31, 47, 59, 73, 151, 331, 401 and no others}%
   {$\ge$ 1000000}%
   {OEIS entry of the family: completeness established to 10\textasciicircum{}6 (STATEMENT.md; opened 2026-12-21, rechecked 2026-12-23)}%
