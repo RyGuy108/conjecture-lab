@@ -1,0 +1,39 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "examples"
+kind = "existence"
+statement = "graphs with exactly one k-factor, as (k, vertices, edges, least degree, vertices of degree k): (3, 72, 161, 4, 0), (4, 32, 87, 4, 2), (5, 4668, 15311, 6, 0), (6, 42, 157, 6, 4), (7, 48, 204, 7, 5), (8, 99, 475, 8, 5)"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "examples with least degree k + 1 for k = 1 and 2 only: the source, Figure 1, p. 66 (opened 2026-12-27)"
+
+[[claim]]
+id = "problem_2_5"
+kind = "nonexistence"
+statement = "for k = 4 and every k >= 6 there is no graph with least degree k + 1 and exactly one k-factor"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, part (i) of the Theorem, which uses the theorem of Jackson and Whitty (J. Graph Theory 13 (1989) 577-580) as quoted in the source; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Problem 2.5 of the source, p. 66 (opened 2026-12-27)"
+
+[[claim]]
+id = "fewest_vertices"
+kind = "nonexistence"
+statement = "for k = 4 and every k >= 6 there is no graph that is not k-regular and has exactly one k-factor and fewer than k - floor(log2 k) vertices of degree k"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, parts (i) and (ii) of the Theorem, which also show that the number is reached for every k >= 4; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "one vertex of degree k or two of degree k + 1: the source, Corollary 1.5 (opened 2026-12-27)"
