@@ -1,0 +1,66 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete (Google Scholar, MathSciNet, zbMATH and Clausing's
+# "Ducci matrices" were not read), so every level is "none".
+
+[[claim]]
+id = "cylinder_identity"
+kind = "existence"
+statement = "the recorded 4-row pattern P on Z_4 x Z satisfies D2^4(P) = 4 S(P), S shifting rows by +2 and columns by -2"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no such identity in the source (Breuer, INTEGERS 7 (2007) A24, opened 2026-12-27)"
+
+[[claim]]
+id = "four_by_n_range"
+kind = "range"
+statement = "unbounded D2-sequences on 4 x n integer arrays, by explicit arrays a with D2^k(a) a shift of c a and c >= 2, for every n from 3 to 120"
+value = "120"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/n_to" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "Breuer, INTEGERS 7 (2007) A24, p. 11 (opened 2026-12-27): 'Computations suggest that all D2-sequences vanish if n1 or n2 equals 4'"
+
+[[claim]]
+id = "vanish_iff_short_side"
+kind = "existence"
+statement = "all D2-sequences on n1 x n2 integer arrays vanish if and only if min(n1, n2) <= 2; for every n >= 3 some D2-sequence on 4 x n arrays is unbounded"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1, from Lemmas 1, 2, 6, 7 and Theorem 3; written proof, not yet reviewed by a different model, not formalised. Lemmas 4, 6 (n <= 120) and 7 are checked by verify.py"
+novelty = "none"
+previous_best = ""
+previous_best_source = "the 'if' direction is stated without proof in Breuer, INTEGERS 7 (2007) A24, p. 11 (opened 2026-12-27)"
+
+[[claim]]
+id = "power_of_two_dichotomy"
+kind = "nonexistence"
+statement = "there is no bounded D2-sequence that does not vanish on n1 x n2 integer arrays when n1 or n2 is a power of 2"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2, from (F1) to (F3) and Lemma 3; written proof, not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not stated in the source (Breuer, INTEGERS 7 (2007) A24, opened 2026-12-27)"
+
+[[claim]]
+id = "four_divides"
+kind = "existence"
+statement = "an unbounded D2-sequence on n1 x n2 integer arrays whenever 4 divides n1 and n2 >= 3, or 4 divides n2 and n1 >= 3"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 3, from Lemmas 6 and 7 and Lemma A; written proof, not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Breuer, INTEGERS 7 (2007) A24, p. 11 (opened 2026-12-27), names diverging 8 x 8 and 16 x 16 sequences from Chamberland's work"
