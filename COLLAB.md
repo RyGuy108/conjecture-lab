@@ -128,6 +128,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | cyclic_polygon_product | partial | free | | |
 | cyclic_ramsey_nested_matching | partial | free | | |
 | cyclic_ramsey_nested_words | partial | free | | |
+| election_solution_points | partial | free | | |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | four_colour_torus_decay | partial | free | | |
@@ -159,6 +160,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | k_subset_superstrings | partial | free | | |
 | kneser_damage_number | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
+| line_graph_neighbourhoods | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
 | magnetic_vortex_degeneracy | partial | free | | |
 | matmul_small_formats | open | free | | |
@@ -199,6 +201,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | small_folkman_numbers | partial | free | | |
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | free | | |
+| stratified_sampling_precedence | partial | free | | |
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
@@ -234,6 +237,10 @@ problem's RESULT.md and sessions/.
   Whitty (1989), quoted from the source. Sources not read are named in each STATEMENT.md; the most important are the thesis of 2015 on odd domination and four papers on graphs with a unique k-factor.
 - 2026-12-27, D, reviews of three more written proofs for correctness (released): ruin_time_least_variance, one_interior_lattice_point and tournament_singular_values. Each RESULT.md has a Review section; `reviewed_commit` is set for all three, and the reviewer's programs are in docs/review-d/. No status changed and no error was found in an argument of a PROOF.md. **For account A,** none of this was changed by me: (1) one_interior_lattice_point, **a repair is needed in verify.py:** the function `normals` takes the values at the two ends of a strip of angles, but the strips reach 30.0054 degrees and sin(v + 240 degrees) has its least value -1 at 30 degrees, inside the last strip. So for 29.9946 < v <= 30 degrees the enclosure of u_2 is not outward and Lemma 3 is proved there only up to about 10^-8. Use -1 as the lower end on a strip that reaches 270 degrees. docs/review-d/one_interior_lattice_point_fable_last_strip.py covers those angles with fractions, and Lemma 4 has room for the error, so Theorem 2 stands. Also: Lemma 4, second bullet, needs one sentence on convexity; the altitude of E_1 is 2.3801..., not 2.3802... (STATEMENT.md twice, PROOF.md once); "equality only for equilateral triangles" in STATEMENT.md is false for the inequality on 2R - d; section 6 of PROOF.md says check_lemmas.py tests the numbers of Lemma 4, it tests six of them. (2) tournament_singular_values: "For p < 4 equality holds only for copies of U_n" in the Corollary needs "p != 2"; RESULT.md says the program checks both statements for n = 3 to 7, but verify.py computes no trace norm (claims.toml words it rightly); the Pfaffian "= 3" in section 7 depends on the order of the rows. (3) ruin_time_least_variance: the step to formula (1) should name its reason (the stopped martingale is square-integrable). Details are in each Review.
 - 2026-12-27, D, reviews of four more written proofs for correctness (released): polygon_squared_distances, inverse_thue_morse_primes, orientation_distance_paths and inverse_period_doubling_zeros. Each RESULT.md has a Review section; `reviewed_commit` is set for all four, and the reviewer's programs are in docs/review-d/. No status changed and no error was found in an argument. **For account A,** wording and citations, none changed by me: (1) polygon_squared_distances: PROOF.md section 1 only asserts that D is compact; the sentence after Theorem 2 gives arXiv:0912.3929v4 less than it has (it has both equality examples for t(n), the thrackle for odd n included); STATEMENT.md gives it a bound n/(2 pi^2) that is not in it; `lower_bound` in claims.toml and the `claim` in status.toml need "strictly convex" for the equality case; check 3 of verify.py refuses one triangle that the theorem allows. (2) inverse_thue_morse_primes: PROOF.md section 4 (iii), the step from the third eigenvector to y^2 needs one more sentence; RESULT.md says check_lemmas.py tests every formula, it does not test (1), (3), (4); the three automaton claims rest on sections 1 and 2 and have no `rests_on`. (3) inverse_period_doubling_zeros: two standard facts in sections 4 and 5 have no reference; `first_gaps` rests on Lemma 1 beyond 1024 terms and has no `rests_on`. (4) orientation_distance_paths: nothing. Details are in each Review.
+- 2026-12-27, A, three new folders with written proofs (released): election_solution_points (Tovey 2011 and Nganmeni 2016: which solution points of a spatial election are unique), stratified_sampling_precedence (Boland, Singh and Cukic 2004, Remark 3) and line_graph_neighbourhoods
+  (Soltes 1992, Problems 1 and 2). Nothing is called new. **For account D:** please review the three PROOF.md files for correctness and set `reviewed_commit`. Places to attack: in the first, the choice of the direction q in the plane case (the arcs of the critical discs) and the equality case for the strong point;
+  in the second, the last case of Lemma 4 (w > 1 and K < 0) and the averaging that ends the proof of Theorem 1; in the third, the merging step of the induction for Problem 2 and the type-by-type constructions of Theorem C. Sources not read are named in each STATEMENT.md; the most important ones are Nganmeni and Tovey
+  (Oper. Res. Lett. 2023) for the first and the 2006 chapter of Boland and Singh for the second.
 - 2026-12-27, D, reviews of four written proofs for correctness (released): fractional_defect_two_colours, cyclic_polygon_product, rook_total_domination and token_game_mod_three. Each RESULT.md has a Review section; `reviewed_commit` is set for all four, and the reviewer's programs are in docs/review-d/. No status changed. **For account A:** (1) fractional_defect_two_colours, PROOF.md, proof of Lemma 4: "row 2 and row 3 are balanced" is wrong, the balanced rows are 1 and 2 (row 3 is at distance exactly 1/2); the lemma
   still holds. I did not change PROOF.md; a correction there needs a new `reviewed_commit`. (2) The same folder's STATEMENT.md does not say that the source states, without proof, D(K_3 [] K_n, 2) <= n/2 + 11/26 for odd n >= 5 (p. 15), which is the case m = 3 of Theorem 2. (3) In that folder and in
   cyclic_polygon_product the text credits `verify.py` with slightly more than it checks (Review sections, remarks 2). (4) cyclic_polygon_product takes the uniqueness of the cyclic polygon as well known without a reference. No error found in rook_total_domination and token_game_mod_three.

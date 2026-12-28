@@ -1,0 +1,52 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "nine_voters_radii"
+kind = "existence"
+statement = "for majority rule with the nine voters (-96, 0, 40), (-96, 0, -40), (48, 84, 40), (48, 84, -40), (48, -84, 40), (48, -84, -40), (8, 0, 0), (-4, 7, 0), (-4, -7, 0) the finagle radius and the epsilon radius are at least 93/20 at every point of the plane x3 = 0 and less than 93/20 at (0, 0, 4)"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "PROOF.md, section 4: Lemma 1 (the finagle radius is the radius of the largest open ball in the win set), inequality (7), and the argument of Part A that turns the three balls into the bound on the plane"
+novelty = "none"
+previous_best = ""
+previous_best_source = "uniqueness is left open by Tovey, J. Theoretical Politics 23 (2011), author's copy p. 3, and by Nganmeni, thesis 2016, p. 112 (both opened 2026-12-27)"
+
+[[claim]]
+id = "not_unique_in_space"
+kind = "existence"
+statement = "for every m >= 3 there are nine voters in R^m with at least two finagle points and with at least two points in the eps*-core"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 3, with the finite part checked by verify.py (claim nine_voters_radii); not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "open in the two sources (opened 2026-12-27)"
+
+[[claim]]
+id = "finagle_plane"
+kind = "nonexistence"
+statement = "there is no proper simple game without a core point, for voters in the plane, with two finagle points or with a local minimum of the finagle radius that is not the least value"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "open in the two sources (opened 2026-12-27)"
+
+[[claim]]
+id = "strong_point"
+kind = "nonexistence"
+statement = "there is no proper simple game without a core point, for voters in R^m with m >= 2, with two strong points"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "m = 2 and majority rule: Owen and Shapley, Int. J. Game Theory 18 (1989), as quoted by Nganmeni, thesis 2016, p. 112 (opened 2026-12-27; the paper of 1989 was not read)"
