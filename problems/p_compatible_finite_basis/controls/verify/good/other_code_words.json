@@ -1,0 +1,42 @@
+{
+ "identities": [
+  [
+   "ffgfggggggg",
+   "gffgggggggfgffgggfggggg"
+  ],
+  [
+   "ffggfgggggg",
+   "gffgggggggfgffggggfgggg"
+  ],
+  [
+   "ffgggfgggggffgggggfggg",
+   "ffgggggfgggffgggfggggg"
+  ],
+  [
+   "ffggggfggggffgggggfggg",
+   "ffgggggfgggffggggfgggg"
+  ],
+  [
+   "ffgggfgggggffggggggfgg",
+   "ffggggfggggffggggggfgg"
+  ]
+ ],
+ "consequences": [
+  [
+   "ffgfgggggggffggggggfgg",
+   "ffggfggggggffggggggfgg"
+  ],
+  [
+   "ffgfgggggggffgggggfgggffggggggfgg",
+   "ffggfggggggffgggggfgggffggggggfgg"
+  ],
+  [
+   "ffgfgggggggffgggggfgggffgggggfgggffggggggfgg",
+   "ffggfggggggffgggggfgggffgggggfgggffggggggfgg"
+  ],
+  [
+   "ffgfgggggggffgggggfgggffgggggfgggffgggggfgggffggggggfgg",
+   "ffggfggggggffgggggfgggffgggggfgggffgggggfgggffggggggfgg"
+  ]
+ ]
+}
