@@ -1,0 +1,1 @@
+{"powers": [{"n": 4, "k": 1, "least": 2, "connected": false}, {"n": 5, "k": 1, "least": 5, "connected": true}, {"n": 6, "k": 1, "least": 3, "connected": true}, {"n": 6, "k": 2, "least": 3, "connected": false}, {"n": 7, "k": 1, "least": 7, "connected": true}, {"n": 7, "k": 2, "least": 7, "connected":
