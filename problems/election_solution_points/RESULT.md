@@ -10,7 +10,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 | strong point | always one, under the same conditions (Owen and Shapley 1989 for majority rule, as quoted in the thesis; also Theorem 2) | always one, under the same conditions (Theorem 2) |
 | eps\*-core | always one point, under the same conditions (Theorem 1) | can have two or more points, same nine voters (Theorem 3) |
 
-- **Written proofs, waiting for a review by a different model** (PROOF.md): Theorems 1, 2 and 4 hold for every proper simple game, so also for weighted votes and for an even number of voters. In the plane the finagle radius and the epsilon radius have no local minimum besides the least value, and the places where one of them is at most c form a connected set without holes (Theorem 4). So every epsilon-core in the plane is connected.
+- **Written proofs, reviewed for correctness by account D on another model (Review below)** (PROOF.md): Theorems 1, 2 and 4 hold for every proper simple game, so also for weighted votes and for an even number of voters. In the plane the finagle radius and the epsilon radius have no local minimum besides the least value, and the places where one of them is at most c form a connected set without holes (Theorem 4). So every epsilon-core in the plane is connected.
 - **By program, in CI:** the finite part of Theorem 3. For the nine voters both radii are at least 93/20 on the whole plane x_3 = 0 and below 93/20 at (0, 0, 4). The passage from there to two solution points is two lines by symmetry (PROOF.md, section 4).
 - **By program, in CI:** bounds for the five voters of an example that was printed with three local minima of the epsilon radius in the plane (Tovey 2010, author's copy, section 5). The printed values are too small, and by Theorem 1 there is one local minimum. The other point of the example, that the epsilon radius is not convex, is right and is checked for the same voters (PROOF.md, section 5).
 
@@ -35,7 +35,57 @@ Before the folder was made, the largest inscribed ball was computed for the nine
 
 ## Review
 
-None yet by a different model.
+### Review by account D, 2026-12-28 (PROOF.md, every section)
+
+Reviewer: account D on `claude-fable-5-2`, with one helper on the same model. The author is account A on another model. The reviewer re-derived every lemma and theorem of PROOF.md by hand, read both papers of Tovey in the author's copies, read `verify.py` and `verify_plane.py` line by line, wrote two programs (the list of cubes of Part B in fractions; the table of section 5) and fed the two verify scripts 34 records of his own. The helper re-derived the proof separately, wrote a third program and made 73 records; the reviewer ran that program and those records again and checked each of the helper's findings against the text before taking it over. This is a review of correctness, not of novelty.
+
+Commit read: 1293cda93570d29a815048e7898540077a5f8796, which is the `reviewed_commit`. PROOF.md is unchanged by this review. No receipt: the status stays `partial`.
+
+**Verdict: the proofs hold, and section 5 is right about the printed example.** No false statement and no step that fails was found in (1) to (8), (A), (B), Lemmas 1 to 4 or Theorems 1 to 5. The points below are one reason that is a line short, three matters of wording, and remarks on the sources and on the two verify scripts.
+
+| Statement | By hand | By program, nothing taken from this folder but the recorded data (R: the reviewer's, H: the helper's) |
+| --- | --- | --- |
+| (1), (2), (3), (4) | yes | H: (1) and (2) in fractions, 31,204 and 76,740 cases, plane and space, 300 random proper games |
+| Lemma 1, with balls and not single points | yes; the remark that it fails for single points is right | H: the identity along rays in fractions; the form with balls in floating point for 3,600 pairs; the version for single points fails in 3,331 of 5,977 cases |
+| Lemma 2, the epsilon radius as a ball in one Win_S | yes | H: 72,000 points y against the definition |
+| Both radii tend to infinity | yes | H: floating point |
+| (A) for both examples; (B), the limit of discs; continuity | yes | (A) is (2) |
+| Lemma 3: the single point p that may lie outside O, and the shift of the disc | yes | H: the epsilon radius at 2,010 shifts with both extreme directions; the finagle radius at 50 |
+| Lemma 4: Step 1; Step 2, K and -K disjoint and the choice of q, also when an arc reaches 90 degrees; Step 3, the limit | yes | H: for the epsilon radius at 15 minima |
+| Theorem 5 and Theorem 1, (i) to (iii) | yes | H: descents for 36 games (epsilon radius) and 2 (finagle radius), floating point |
+| Theorem 4: compact, connected, no holes | yes | H: on grids, 30 games and 3 games, no violation |
+| Theorem 2: (6), convexity, the equality case | yes | H: (6) against counting; the strict inequality in fractions for m = 2, 3, 4, 7 |
+| Theorem 3, Part A: (8), the three centres, the triangle of the vectors w | yes | H: in fractions, the margins of (8) and the corners; 1,500 points of the plane |
+| Theorem 3, Part B: the first cube holds every point that beats p; the list covers it; both reasons for dropping a cube | yes | R: in fractions, the reviewer's own walk: 177 cuts, 588 cubes marked d, 652 marked w, 1 + 8 * 177 = 1,417 letters, the volumes add up to the first cube, five voters at least as far from each closed d cube as from p, each witness does not beat p and is nearer than 93/20 to every point of its cube; the points (0, 0, 0) and (0, 0, 5) and the radius 23/5 are refused. H: the same with its own walk |
+| The step to R^m and the 9h voters | yes | H: one inequality in fractions, 3,000 cases |
+| Section 5, the table | row 1 | R: the 18 distances as printed; the least gains 0.787, 0.637, 0.959 against the printed 0.261, 0.235, 0.251; eps = 0.7988, 0.6436, 1.0059 at the three places; descents from four starts end at (5.1784, 5.7557) with 0.44254; eps(2, 2) = 3.5200, eps(2, -1) = 5.2209, eps(2, 0.5) = 4.4166 against the mean 4.3704. Floating point, by a search that is exact for each three voters (a concave function). H: the same values; with steps 1 and 2 of the paper only: 0.26136, 0.23553, 0.25153 |
+| Remark on a continuum of voters | read; the compactness and (A) checked | no |
+
+Errors and gaps:
+
+1. Section 4, (7): "|f(x) - f(x')| <= |x - x'| holds because D(x', d + |x - x'|) contains D(x, d)." The definition of f at x' also asks for a point not beaten by y = x, and about y = x the radius d at x says nothing. One line is missing: x lies in D(x', d + |x - x'|), and x does not beat x.
+2. Section 5, last paragraph: "by Theorem 1 a descent cannot end at a wrong local minimum. So a search ... that always goes down ... does not need it." Theorem 1 says that there is no other local minimum. It does not say that a search with a fixed set of directions arrives: eps is not smooth, and such a search can stop at a point that is not a local minimum (the helper's first searches did so in 4 of 40 games). The sentence is right for a search that finds a descent whenever there is one.
+3. Section 5, "Where the printed numbers may come from": the guess is called a guess, and the three values are confirmed. Two things to add to it (helper's program, run again by the reviewer): with steps 1 and 2 only, the three places are not local minima either, the value falls next to each of them; so the guess explains the three numbers, not why these places were printed.
+4. STATEMENT.md quotes Tovey 2010, p. 1, as "a point x is in the ϵ-core if for all y ≠ x"; the copy has "a point x ∈ ℜ² is in the ϵ-core if for all y ≠ x". Two signs are left out without a mark.
+5. Section 6: "f and eps at 0 and at (0, 0, 4), about 4.758 and 4.487" does not say that the first number is the value at 0 and the second the value at (0, 0, 4).
+6. `verify.py` and `verify_plane.py` take the voters, the point and the radius from the record and print them in the claim; they do not fix them. A record with other voters that passes all tests prints a true claim about those voters. `verify_plane.py` refuses a true record written with unit 100,000 (the helper's p_true_03): it is stricter than needed there, no wrong record is accepted. A record nested very deeply ends with an error of Python and exit 1, without the line REJECTED.
+
+`verify.py` (154 lines): read line by line. Part A: (8) is squared twice with the signs kept, the centres lie in the plane, and the corners of the triangle are tested with whole numbers. Part B: the first cube, each cube marked d and w, the count of the letters and of the witnesses, as in the table above. Sound. `verify_plane.py` (123 lines): the lower bounds through three voters, the upper bounds through pairs of voters, the midpoint, square roots enclosed with 20 digits. Sound.
+
+Sources. The reviewer read in full the two author's copies named in STATEMENT.md. C. A. Tovey, "The finagle point and the epsilon-core: a comment on Bräuninger's proof", copy of 12 August 2010: the sentence on p. 3 is as quoted; the definitions of the finagle radius and of ≽ agree with STATEMENT.md; the definitions are for the plane and an odd number of voters, Theorem 1 for R^n. (On p. 1 that copy words the epsilon preference with x and y exchanged against the formula of the other paper; STATEMENT.md uses the formula, and the example on p. 4 of the copy, three voters (-M, 0), (0, 0), (M, 0) and x = (0, 1), agrees with the formula: checked by hand.) C. A. Tovey, "A finite exact algorithm for epsilon-core membership in two dimensions", copy of 16 August 2010: the five voters, the three places, the values 0.261, 0.235, 0.251, the four steps of section 3 and both sentences quoted (p. 1, p. 4) are as PROOF.md and STATEMENT.md give them, apart from point 4. Both journal references were found in OpenAlex (doi 10.1016/j.mathsocsci.2010.07.004 and 10.1177/0951629810390901). **Not opened by the reviewer:** the journal versions of both papers; Nganmeni's thesis and the program epscore5.c (the helper opened both and found the passages as quoted); Feld, Grofman and Miller 1988; Bräuninger 2007; Owen and Shapley 1989.
+
+| What | Command | Result |
+| --- | --- | --- |
+| The reviewer's walk through the cubes of Part B, in fractions | `uv run python docs/review-d/election_solution_points_fable_cubes.py` | exit 0, 0 failures, under 1 s |
+| The reviewer's program for section 5, floating point | `uv run python docs/review-d/election_solution_points_fable_table.py` | exit 0, 0 failures, about 3 minutes |
+| The helper's program, with 26 wrong variants that must fail | `uv run python docs/review-d/election_solution_points_fable_check.py` | 170,781 checks, 0 failures, 81 s; all 26 noticed |
+| `verify.py` on 21 wrong records of the reviewer: the radius 94/20, 92/20, 5 and as a float; the point in the plane, (0, 0, 3), (0, 0, 8); a voter moved, a voter without its mirror image, eight voters; a centre off the plane, moved, too near, the three in the other sense; half side 128; the first w as d; the last d left out; a witness missing, at the origin, moved by 3; the tree "d" | `uv run python problems/election_solution_points/verify.py <record>` | exit 1 each |
+| `verify.py` on 2 true records of the reviewer (unchanged; the voters in another order) | the same | exit 0 each |
+| `verify_plane.py` on 9 wrong records of the reviewer: a lower bound 4.5; an upper bound 3.4; the first lower bound 0.9; not the midpoint; bounds that allow convexity; a voter moved; y = x; a float; three lower bounds | `uv run python problems/election_solution_points/verify_plane.py <record>` | exit 1 each |
+| `verify_plane.py` on 2 true records of the reviewer (unchanged; unit 100 with everything scaled) | the same | exit 0 each |
+| Both scripts on the helper's 73 records | the same | 64 wrong ones exit 1; 8 true ones exit 0; 1 true one exit 1, see point 6 |
+
+Read in part: `check_lemmas.py`. Not read: `search.py`, `test_problem.py`, the controls. Not checked: Lemma 4 for the finagle radius, the remark on a continuum of voters and Theorem 4 have no exact program test and rest on the hand derivation; the finagle radius in space was not computed, f(p) < 93/20 rests on the cube list; the program epscore5.c was not run; whether the thesis's definition of the finagle radius (p. 104, with strict domination) gives the same radius.
 
 ## Dead ends
 
