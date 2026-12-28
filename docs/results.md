@@ -746,6 +746,18 @@ Written proofs (PROOF.md), not yet reviewed by a different model, not formalised
 
 BR\_9(K\_{2,2}, K\_{5,5}) = 25 and BR\_7(K\_{3,3}, K\_{4,4}) = 74: no earlier source found (searches of 2026-12-22 in RESULT.md). BR\_m(K\_{2,2}, K\_{5,5}) = 21 for m = 10, 20 for m = 11 and 12, 17 for m = 13..16 (2026-12-24, reviewed for correctness by account D on another model on 2026-12-25; m = 16 follows from published Zarankiewicz tables; for m = 10..15 no earlier source found, but several could not be read): explicit colourings of K\_{10,20}, K\_{12,19}, K\_{16,16}, and CaDiCaL refutations of K\_{10,21}, K\_{11,20}, K\_{13,17} with LRAT proofs (verify\_row55.py rebuilds the CNFs). BR\_6(K\_{3,3}, K\_{4,4}) = 86 (elementary: the counting bound). BR\_8(K\_{3,3}, K\_{4,4}) = 52 (2026-12-24, reviewed for correctness by account D on another model on 2026-12-25; no earlier source found, but several sources could not be read, among them H.-M. Nitzschke's 1984 Braunschweig dissertation on bipartite Ramsey numbers): an explicit K\_{8,51} colouring, and an exhaustive search in plain Python without a SAT solver that finds no good colouring of K\_{8,52} (verify\_k8\_exact.py, run in CI; written proof in its docstring; two separately written searches agree, second\_search/). The weaker 52..57 of 2026-12-23 stays recorded in bounds.json (verify\_bounds.py). Not new, per that review: BR\_m(K\_{3,3}, K\_{3,3}) = 23 for m = 9..12 and 17 for m = 13..16 are in Harary-Harborth-Mengersen, Glasgow Math. J. 22 (1981), Theorem 6 (from Irving 1978 and Harborth-Nitzschke 1980; m \<= 10 also in Yang-Wu-Deng 2020). Other reproductions: K\_{3,3} vs K\_{3,3} (m = 5..8), K\_{2,2} vs K\_{3,3} (m = 4..8), K\_{2,2} vs K\_{4,4} (m = 5..13), K\_{2,2} vs K\_{5,5} (m = 6..8), K\_{2,2} vs K\_{6,6} (m = 7, 8). Lower bounds: explicit colourings checked exhaustively by verify.py. SAT upper bounds use double-lex symmetry-broken CNFs. Checked in CI: verify\_unsat.py rebuilds each refuted CNF and matches its hash, and cake\_lpr checks the 23 stored CNF and LRAT pairs (proofs/manifest.json; the 16 small ones on each pull request, the 7 large ones only when a pull request adds or changes a proof and in the weekly job). The original LRAT proofs (accepted by drat-trim's lrat-check on 2026-12-21, drat\_trim\_lrat\_check.log) are lost; the stored ones were regenerated. Re-checked off-CI on 2026-12-22 by account D: all 20 refutations regenerated (CaDiCaL 3.1.1) and accepted by the review's own LRAT checker (docs/review-d). Everything but the results dated 2026-12-24 reviewed on 2026-12-22 by account D (RESULT.md).
 
+### m_matrix_product_minors
+
+**[Positive principal minors of order 2 in a product of two M-matrices](../problems/m_matrix_product_minors/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+In CI: for n = 4 to 12 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive. Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that fewer than n is impossible for n \>= 3 and that n occurs for all n \>= 4. Theorem 3.5 of Grundy, Johnson, Olesky and van den Driessche (Electron. J. Linear Algebra 16 (2007) 380-388) has at least n/2. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+
 ### magnetic_vortex_degeneracy
 
 **[Magnetic n-vortices of degree n \>= 3 become degenerate at some coupling](../problems/magnetic_vortex_degeneracy/)**
@@ -1213,6 +1225,18 @@ S\_F = smallest set containing 0 closed under the maps of F, in binary, in radix
 - **Review:** at commit `6a988dc56d46`
 
 S(n,m) = Stirling numbers of the second kind. Written proof (PROOF.md), read by one other agent of the same model and reviewed for correctness by account D on another model on 2026-12-26 with no error found (RESULT.md, Review), not formalised: for every n \>= 3 the sequence (m-1)^2/(n-m+1) \* S(n,m)/S(n,m-1), m = 2..n, is strictly decreasing, that is (m-1)^2 (n-m) S(n,m)^2 \> m^2 (n-m+1) S(n,m-1) S(n,m+1) for 2 \<= m \<= n-1, which Sibuya suggested on numerical evidence (Ann. Inst. Statist. Math. 40 (1988), p. 699, (3.5)). It rests on a case of Gy's inequality for products of three Stirling numbers (Integers 26 (2026) A108; proved in doi:10.5281/zenodo.22960306), for which PROOF.md has a short proof taken from a public repository, and sharpens Sibuya's own (3.2) by the factor m^2/(m^2-1) only. Checked in CI: n \<= 300 and the twelve finite cases the proof leaves over. No earlier proof was found in the places listed in STATEMENT.md; MathSciNet, Google Scholar and the trackers of machine-found results were not read.
+
+### sign_symmetric_spectra
+
+**[Eigenvalues of sign symmetric P-matrices and Q-matrices](../problems/sign_symmetric_spectra/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the eigenvalues other than 0 of sign symmetric P-matrices of order 3, and of sign symmetric Q-matrices, are exactly the complex numbers with an argument below pi/6, and that the bound (5.4) of D. Hershkowitz and N. Keller (Electron. J. Linear Algebra 13 (2005) 90-110) is never attained. It also shows that for order 4 and more every argument below phi = 0.18013955... pi occurs, where tan^2 phi is the positive root of 529 t^3 - 22 t^2 - 50 t - 11. In CI: three sign symmetric P-matrices of order 4 with an eigenvalue of argument above pi/6. Problem 5.3 stays open for order 4 and more. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
 
 ### simplex_edge_lengthening
 

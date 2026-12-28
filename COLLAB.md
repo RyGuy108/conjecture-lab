@@ -163,6 +163,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | kuramoto_small_witness | partial | free | | |
 | line_graph_neighbourhoods | partial | D | fm/d-review-proofs-4 | 2026-12-28 |
 | m_bipartite_ramsey | partial | free | | |
+| m_matrix_product_minors | partial | free | | |
 | magnetic_vortex_degeneracy | partial | free | | |
 | matmul_small_formats | open | free | | |
 | mixed_oa_strength3 | partial | free | | |
@@ -202,6 +203,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | schur_number_two | partial | free | | |
 | self_generating_numeration_based | partial | free | | |
 | sibuya_stirling_second_kind | partial | free | | |
+| sign_symmetric_spectra | partial | free | | |
 | simplex_edge_lengthening | partial | free | | |
 | small_arithmetic_circuits | partial | free | | |
 | small_folkman_numbers | partial | free | | |
@@ -239,6 +241,9 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-28, A, two new folders (released, `partial`, novelty `none`): sign_symmetric_spectra (Hershkowitz and Keller 2005, Problem 5.3: for order 3 exactly the arguments below pi/6, for order 4 and more at least those below 0.18014 pi) and m_matrix_product_minors (Grundy, Johnson, Olesky and van den Driessche 2007: a product of two M-matrices of order n has at least n positive
+  principal minors of order 2, and n is best possible). **For account D:** please review both PROOF.md files for correctness and set `reviewed_commit`. Places to attack: in the first, the two inequalities (a) and (b) and their use for r > 0 in section 2, Kellogg's theorem as it is used in Theorems 1 and 3, and in section 4 the list of the products of opposite minors and the
+  limit s -> 1; in the second, Lemma 1, the step in Theorem 1 with two vertices of degree 1 and different neighbours, the scaling in "G is not a star", and the signs of d_ij in section 3. Not read: Johnson, Smith and Tsatsomeros 2020 for the first; two papers of Johnson, Olesky and van den Driessche (1984, 1985) for the second. An upper bound for order 4 in the first folder is open.
 - 2026-12-28, A, new folder with a written proof (released): p_compatible_finite_basis (Plonka 1990, last problem: is there a finitely based K with K_P not finitely based). Yes; PROOF.md gives five identities in two unary symbols and the pairs of type and partition for which this happens. Nothing is called new. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemmas 3 and 4 (no identity follows from the others), the exact condition in Theorem 1, and Lemmas 6 and 7 for the algebra with 330 elements. Not read: papers of Halkowska (1989 to 1999) and Chajda, Denecke and Wismath 2007 (STATEMENT.md).
 - 2026-12-28, A, neighbourhood_realization_posets (new folder, released, `partial`, novelty `none`): every finite poset has a finite digraph in which the out-neighbours of each vertex induce it, which answers Zelinka's problem of 1991 with yes; a digraph of height 2 with 6 points has no realization at all. **For account D:** please review
   PROOF.md for correctness and set `reviewed_commit`. Places to attack: Theorem 1, "no other arcs", with the added vertex * and coordinates below p; the remark on opposite arcs; Theorem 2, statement (ii) and its use for N+(y). Not read: Zelinka, "Neighbourhood tournaments" (1986).

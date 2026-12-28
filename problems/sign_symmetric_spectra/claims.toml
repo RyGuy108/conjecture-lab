@@ -1,0 +1,77 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "order_four"
+kind = "existence"
+statement = "[[7, 0, -7, 0], [-6, 10, 0, 7], [0, -10, 9, 0], [-6, 0, 9, 8]] is a sign symmetric P-matrix with an eigenvalue L for which Im L > 121/200 Re L > 0, so |arg L| > pi/6"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)"
+
+[[claim]]
+id = "order_four_best"
+kind = "existence"
+statement = "[[8, 0, -10, 0], [-8, 12, 0, 10], [0, -14, 12, 0], [-7, 0, 9, 9]] is a sign symmetric P-matrix with an eigenvalue L for which Im L > 63/100 Re L > 0, so |arg L| > pi/6"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)"
+
+[[claim]]
+id = "order_four_family"
+kind = "existence"
+statement = "[[2000, 0, -2000, 0], [-2495, 2500, 0, 1996], [0, -2500, 2500, 0], [-2495, 0, 2500, 2000]] is a sign symmetric P-matrix with an eigenvalue L for which Im L > 127/200 Re L > 0, so |arg L| > pi/6"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)"
+
+[[claim]]
+id = "order_four_region"
+kind = "existence"
+statement = "for n >= 4 every complex number L other than 0 with |arg L| < phi is an eigenvalue of a sign symmetric P-matrix of order n, where 0 < phi < pi/2 and tan^2 phi is the positive root of 529 t^3 - 22 t^2 - 50 t - 11, so phi is about 0.18014 pi"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 4; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)"
+
+[[claim]]
+id = "order_three"
+kind = "existence"
+statement = "a complex number L other than 0 is an eigenvalue of a sign symmetric P-matrix of order 3 if and only if |arg L| < pi/6, and the same is true of sign symmetric Q-matrices"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)"
+
+[[claim]]
+id = "strict"
+kind = "nonexistence"
+statement = "for n >= 2 no sign symmetric P-matrix of order n has an eigenvalue L with |arg L| = (n-1) pi/(2n) or larger"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 3; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Hershkowitz and Keller, Electron. J. Linear Algebra 13 (2005), Problem 5.3 and (5.4), p. 109 (opened 2026-12-27)"

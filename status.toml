@@ -582,6 +582,17 @@ claim = "BR_9(K_{2,2}, K_{5,5}) = 25 and BR_7(K_{3,3}, K_{4,4}) = 74: no earlier
 verify = ["verify.py", "verify_unsat.py", "verify_bounds.py", "verify_k8_exact.py", "verify_row55.py"]
 sat_proofs = "ci-scheduled"
 
+[problems.m_matrix_product_minors]
+title = "Positive principal minors of order 2 in a product of two M-matrices"
+status = "partial"
+area = "matrices"
+summary = "A product of two M-matrices of order n has at least n positive principal minors of order 2, and n is best possible for n >= 4. Written proof; examples for n = 4 to 12 in CI."
+claim = "In CI: for n = 4 to 12 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive. Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that fewer than n is impossible for n >= 3 and that n occurs for all n >= 4. Theorem 3.5 of Grundy, Johnson, Olesky and van den Driessche (Electron. J. Linear Algebra 16 (2007) 380-388) has at least n/2. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
+verify = ["verify.py"]
+source = ["doi:10.13001/1081-3810.1209"]
+statement = "Theorem 3.5 and the remark after it, p. 383"
+lemma_check = "check_lemmas.py"
+
 [problems.magnetic_vortex_degeneracy]
 title = "Magnetic n-vortices of degree n >= 3 become degenerate at some coupling"
 status = "partial"
@@ -981,6 +992,17 @@ source = ["doi:10.1007/bf00049427"]
 statement = "(3.5)"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "6a988dc56d46417996bd0d4ea9150cbd60da9eb2"
+
+[problems.sign_symmetric_spectra]
+title = "Eigenvalues of sign symmetric P-matrices and Q-matrices"
+status = "partial"
+area = "matrices"
+summary = "For order 3 the eigenvalues are exactly the numbers with an argument below pi/6. This answers two doubts of Hershkowitz and Keller (2005). Order 4 allows at least 0.18014 pi. Written proof."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the eigenvalues other than 0 of sign symmetric P-matrices of order 3, and of sign symmetric Q-matrices, are exactly the complex numbers with an argument below pi/6, and that the bound (5.4) of D. Hershkowitz and N. Keller (Electron. J. Linear Algebra 13 (2005) 90-110) is never attained. It also shows that for order 4 and more every argument below phi = 0.18013955... pi occurs, where tan^2 phi is the positive root of 529 t^3 - 22 t^2 - 50 t - 11. In CI: three sign symmetric P-matrices of order 4 with an eigenvalue of argument above pi/6. Problem 5.3 stays open for order 4 and more. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
+verify = ["verify.py"]
+source = ["doi:10.13001/1081-3810.1152"]
+statement = "Problem 5.3, p. 109"
+lemma_check = "check_lemmas.py"
 
 [problems.simplex_edge_lengthening]
 title = "Lengthening all edges of a simplex: the sharp volume bound in every dimension"
