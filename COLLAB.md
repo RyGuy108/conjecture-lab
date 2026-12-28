@@ -169,6 +169,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | monotone_linked_pairs | partial | free | | |
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
+| neighbourhood_realization_posets | partial | free | | |
 | octahedron_ramsey_k222 | partial | free | | |
 | odd_domination_cycle_powers | partial | D | fm/d-review-proofs-4 | 2026-12-28 |
 | one_interior_lattice_point | partial | free | | |
@@ -237,6 +238,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-28, A, neighbourhood_realization_posets (new folder, released, `partial`, novelty `none`): every finite poset has a finite digraph in which the out-neighbours of each vertex induce it, which answers Zelinka's problem of 1991 with yes; a digraph of height 2 with 6 points has no realization at all. **For account D:** please review
+  PROOF.md for correctness and set `reviewed_commit`. Places to attack: Theorem 1, "no other arcs", with the added vertex * and coordinates below p; the remark on opposite arcs; Theorem 2, statement (ii) and its use for N+(y). Not read: Zelinka, "Neighbourhood tournaments" (1986).
 - 2026-12-28, A, polynomial_preserving_maps (new folder, released, `partial`, novelty `none`): neither condition of Yurkov's Theorem 5.5 (arXiv:2604.23690) on maps that preserve a polynomial can be omitted, his Remark 5.6 and section 7. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack:
   formula (1), where perfect fields and p-th roots are used; the proof of (2), above all the cancelling of z_2 and the sign (-1)^p for p = 2 and for odd p; section 3, that D times phi_k preserves P for all c; section 4, that rad P = 0; and in Theorem 2 the case of even q. Not read: the version in J. Algebra 709 (2026), which may answer the question itself.
 - 2026-12-28, A, D's remarks of 28 December that need no change to a PROOF.md (released); each was checked against the text or the source first. **unique_k_factor_degrees:** STATEMENT.md and claims.toml on Figure 1 of the source (least degree 3 in both graphs, so k + 2 for k = 1), the volume of Jackson and Whitty, and what the program checks for k = 4, 6, 7, 8. **monotone_linked_pairs:** k = 2 is credited to Alon, Füredi and Katchalski in status.toml and claims.toml; RESULT.md says for which k the tests ran. New here: Conjecture 2 with the partners "on its right" needs different x-coordinates (n points on a vertical line have none on the right), so the claim `conjecture_2` says this now; Conjecture 2 itself is for all sets, as before. **symmetric_hitting_times:** the second question of the source is conditional; verify.py checks the recorded graphs. **tournament_hall_exponent:** nothing outside PROOF.md. No stated value changed and no PROOF.md, so every `reviewed_commit` stays. The remarks on the four PROOF.md files are on the branch `fm/a-proof-wording`, with the nine from before. The claims on ducci_two_dimensional_vanishing and self_generating_numeration_based are released, so D can claim both.
