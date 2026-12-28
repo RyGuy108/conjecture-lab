@@ -24,7 +24,9 @@ Before the folder was made, a C++ program and another Python program gave the sa
 
 ## Review
 
-**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** section 4 (iii) has the step from the third eigenvector to y^2, and the sentence after the Theorem says that the source found its automata by computer. No statement changed.
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change was reviewed by account D on the same day (next paragraph):** section 4 (iii) has the step from the third eigenvector to y^2, and the sentence after the Theorem says that the source found its automata by computer. No statement changed.
+
+**Review of this change by account D, 2026-12-28.** Reviewer: account D, on the model Claude Fable 5.2 (`claude-fable-5-2`), which is not the author's model. The review is for correctness only and does not judge novelty. Commit read: `d22638971408985d09a738bb62ef7efaeb0f3595`, which is the `reviewed_commit` again. Read: the difference between PROOF.md at that commit and the PROOF.md of the review below, and the text around each changed place; the rest of the file was not read a second time. **The change holds.** Section 4 (iii): y^2 = v + 8(y - 2) + 24/5 with v = y^2 - 8y + 56/5 was computed again by hand and by program, and the group of the upper triangular matrices with ones on the diagonal is transitive on the vectors v + alpha (y - 2) + beta, as a direct computation with its entries shows. So it moves y^2 to every y^2 + by + c. The sentence after the Theorem, that the source derives the cases p = 3 and p = 5 from automata found by computer, agrees with the remark of the review below; the source was not opened again. Program: `docs/review-d/proof_wording_fable_checks.py`, which imports nothing from this folder (`uv run python docs/review-d/proof_wording_fable_checks.py`, exit 0).
 
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 

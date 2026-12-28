@@ -219,6 +219,7 @@ verify = ["verify.py"]
 source = ["doi:10.1017/s0004972700031191", "arXiv:math/0103210"]
 statement = "Question 3.5, inequality (21); Conjecture 2 of math/0103210"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "a0751ae023b9215be27dbd7933f6c1545ba2ff1c"
 
 [problems.cyclic_ramsey_nested_matching]
 title = "Small cyclic Ramsey numbers of nested matchings"
@@ -302,6 +303,7 @@ challenge_sha256 = "be866fc2a0072a61916b3473f3a073ae93cc05a9194b552d438a73fddee4
 source = ["arXiv:1702.01442"]
 statement = "Conjecture 1 and Conjecture 3(b)"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "7a880ba7c768c476a9b206aa7e4e5e9e298f8b5b"
 
 [problems.fractran_bbf24]
 title = "Fractran busy beaver BBf(24): deciding holdouts"
@@ -504,6 +506,7 @@ verify = ["verify.py"]
 source = ["arXiv:1807.11899", "OEIS:A317544"]
 statement = "Problem 29"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "e13ed4aac9b62b1d264c59531739236388427119"
 
 [problems.inverse_thue_morse_primes]
 title = "The inverse of the generalized Thue-Morse sequence for primes above 3"
@@ -515,6 +518,7 @@ verify = ["verify.py"]
 source = ["arXiv:1810.03533", "doi:10.23638/dmtcs-22-1-15"]
 statement = "Conjectures 2.15, 2.16 and 2.17"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "d22638971408985d09a738bb62ef7efaeb0f3595"
 
 [problems.isolation_packing_two_trees]
 title = "Isolation number, domination number and packing number in 2-trees and outerplanar graphs"
@@ -612,6 +616,7 @@ verify = ["verify.py"]
 source = ["https://ajc.maths.uq.edu.au/pdf/30/ajc_v30_p223.pdf"]
 statement = "Conjectures 1 and 2, p. 224"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "56af54f0d0ceb0ea22092b483c827ab4cb53f03b"
 
 [problems.naw_bcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"
@@ -774,6 +779,7 @@ verify = ["verify.py"]
 source = ["doi:10.1080/00029890.2008.11920535", "arXiv:0912.3929"]
 statement = "Remaining open problem 1, p. 354"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "953d103cd9b64ca0fb58a69c37eaa8e5515cb3ae"
 
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"
@@ -809,6 +815,7 @@ verify = ["verify.py"]
 source = ["arXiv:1408.4713"]
 statement = "Conjectures 4.16 and 4.17"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "a034afda02eda3aa2f41bd29e5189158a5944464"
 
 [problems.rado_three_colour_ax_ay_bz]
 title = "Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29"
@@ -893,6 +900,7 @@ challenge_sha256 = "ffc8bfe40c07bc06eda503414b0eef8bd9637d93ca510e56033428726d04
 source = ["arXiv:2001.07850"]
 statement = "Open Problems 1 and 2"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "366a38f7f3b2423ef821d6a69c100ce6c36a3360"
 
 [problems.ruin_time_least_variance]
 title = "Several gamblers: least variance of the time to ruin"
@@ -1030,6 +1038,7 @@ verify = ["verify.py"]
 source = ["arXiv:1211.5689"]
 statement = "Problem 2.1, p. 2"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "4cbe89483fa5e5c1cfa4c6b9cc04020ccf8c405e"
 
 [problems.symmetric_spherical_designs]
 title = "Rigorous spherical t-designs on S^2 at Gräf's symmetric sizes for t >= 15"
@@ -1139,6 +1148,7 @@ verify = ["verify.py"]
 source = ["https://dml.cz/bitstream/handle/10338.dmlcz/141546/CzechMathJ_61-2011-2_13.pdf", "doi:10.1007/s10587-011-0066-2"]
 statement = "Question 1, p. 480"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "3991cd491753b5761bba1de91ef1f3baa549f1b7"
 
 [problems.tournament_singular_values]
 title = "Largest spectral norm and least trace norm of tournament matrices"
@@ -1150,6 +1160,7 @@ verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1030", "https://journals.uwyo.edu/index.php/ela/article/download/61/61"]
 statement = "Conjecture on pp. 51-52 and Remark 2.3(4), p. 43"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "ee05374cb88addd957f555546ce74dd6ea56f140"
 
 [problems.turan_3graphs_flag]
 title = "Turán densities of small 3-graphs by flag-algebra certificates"
@@ -1201,6 +1212,7 @@ verify = ["verify.py"]
 source = ["https://ajc.maths.uq.edu.au/pdf/69/ajc_v69_p063.pdf"]
 statement = "Problem 2.5, p. 66"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "9369a3ed39461e5f4522063d5655b17e15b6344d"
 
 [problems.van_der_waerden_lower]
 title = "Van der Waerden numbers: lower bounds"

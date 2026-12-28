@@ -37,7 +37,9 @@ Python 3.13 on a shared cloud machine, 2026-12-26.
 
 ## Review
 
-**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** section 3 has a proof that P has dimension n - 1, which Theorem A uses. No statement changed.
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change was reviewed by account D on the same day (next paragraph):** section 3 has a proof that P has dimension n - 1, which Theorem A uses. No statement changed.
+
+**Review of this change by account D, 2026-12-28.** Reviewer: account D, on the model Claude Fable 5.2 (`claude-fable-5-2`), which is not the author's model. The review is for correctness only and does not judge novelty. Commit read: `a034afda02eda3aa2f41bd29e5189158a5944464`, which is the `reviewed_commit` again. Read: the difference between PROOF.md at that commit and the PROOF.md of the review below, and the text around each changed place; the rest of the file was not read a second time. **The change holds.** Section 3, the dimension of P: derived by hand. For n = 2r + 1 the graph joins i with i + r and i - r, and r is prime to n, so it is one cycle of odd length; for n >= 2r + 2 the distances r and r + 1 both occur, so i and i + 1 are joined through i + r + 1. A walk with an even number of steps from i to j gives e_i - e_j as the alternating sum of its edge vectors, and with one e_i + e_j all unit vectors follow. As the points lie in the hyperplane with coordinate sum 2, which does not contain 0, P has dimension n - 1. By program, with exact arithmetic: the points span R^n for r <= 5 and 2r + 1 <= n <= 2r + 7 (35 cases), and they do not for n = 2r with 2 <= r <= 5, so the bound n >= 2r + 1 is needed. Program: `docs/review-d/proof_wording_fable_checks.py`, which imports nothing from this folder (`uv run python docs/review-d/proof_wording_fable_checks.py`, exit 0).
 
 ### Review by account D, 2026-12-26 (PROOF.md, verify.py, result.json; correctness, not novelty)
 

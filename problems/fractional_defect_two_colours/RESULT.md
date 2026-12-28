@@ -62,7 +62,9 @@ Apart from that known sentence, Lean showed no gap and no error in PROOF.md; for
 
 ## Review
 
-**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** Lemma 4 names rows 1 and 2 as the balanced ones and says which program checks what, section 1 says why the circle form is outerplanarity, and section 4 says what each program checks. No statement changed.
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change was reviewed by account D on the same day (next paragraph):** Lemma 4 names rows 1 and 2 as the balanced ones and says which program checks what, section 1 says why the circle form is outerplanarity, and section 4 says what each program checks. No statement changed.
+
+**Review of this change by account D, 2026-12-28.** Reviewer: account D, on the model Claude Fable 5.2 (`claude-fable-5-2`), which is not the author's model. The review is for correctness only and does not judge novelty. Commit read: `7a880ba7c768c476a9b206aa7e4e5e9e298f8b5b`, which is the `reviewed_commit` again. Read: the difference between PROOF.md at that commit and the PROOF.md of the review below, and the text around each changed place; the rest of the file was not read a second time. **The change holds.** Lemma 4: the row sums 144, 178, 138 and the column sums 70, 70, 70, 84, 166 were computed again by hand and by program; rows 1 and 2 are at the distances 28.5/69 and 5.5/69 from 5/2 and row 3 at exactly 1/2, so rows 1 and 2 are the balanced ones, the first four columns are balanced, and (b) holds for every row and column. This is what (c) asks for with m = 3 and n = 5. What the text says about the programs was compared with them: check_lemmas.py has the defect 206/69 and the property P(3, 5) of this board, and the first board of result.json is the board of Lemma 4. Section 1, the sentence in brackets on the two forms of outerplanarity: a standard fact, only read. Program: `docs/review-d/proof_wording_fable_checks.py`, which imports nothing from this folder (`uv run python docs/review-d/proof_wording_fable_checks.py`, exit 0).
 
 ### Review by account A, 2026-12-28 (the Lean statement)
 

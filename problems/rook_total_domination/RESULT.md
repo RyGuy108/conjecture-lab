@@ -62,7 +62,9 @@ Lean showed no gap and no error in the parts of PROOF.md that it covers (section
 
 ## Review
 
-**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** the proof of Lemma 1 lists the bounds of the network and names the theorem it uses. No statement changed.
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change was reviewed by account D on the same day (next paragraph):** the proof of Lemma 1 lists the bounds of the network and names the theorem it uses. No statement changed.
+
+**Review of this change by account D, 2026-12-28.** Reviewer: account D, on the model Claude Fable 5.2 (`claude-fable-5-2`), which is not the author's model. The review is for correctness only and does not judge novelty. Commit read: `366a38f7f3b2423ef821d6a69c100ce6c36a3360`, which is the `reviewed_commit` again. Read: the difference between PROOF.md at that commit and the PROOF.md of the review below, and the text around each changed place; the rest of the file was not read a second time. **The change holds.** Lemma 1: checked by hand that the matrix with the entries a/C, b/R and y/(RC) meets every bound of the network that is now listed: each low row has the sum a, each high row a + (T - an)/R >= a + 2 and at most m, each low column b, each high column b + (T - bm)/C >= b + 2 and at most n, the total is T, and every entry is between 0 and 1 because a <= C, b <= R and 0 <= y <= RC. So it is a feasible circulation, and an integral one is a 0/1 matrix as wanted. The integrality theorem for circulations is named without a reference; it is a standard theorem (Hoffman's circulation theorem with whole bounds) and was not looked up.
 
 ### Review by account A, 2026-12-28 (the Lean statement)
 
