@@ -59,7 +59,7 @@ Lean showed no gap and no error in PROOF.md.
 Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). The challenge and its proof are by account D; PROOF.md is by account A and was reviewed by account D (next section).
 This is a comparison of the frozen definitions with the source, not a novelty review.
 
-Commit read: fb4b8bc1; challenge SHA-256 15d0b4bf..., as in `status.toml`, and the file is unchanged since it was frozen at 739d626. `reviewed_commit`: @@, which adds this section and the reviewer's program. PROOF.md is unchanged since 85308d5540ba, so the review of it stands.
+Commit read: fb4b8bc1; challenge SHA-256 15d0b4bf..., as in `status.toml`, and the file is unchanged since it was frozen at 739d626. `reviewed_commit`: c79e414b0b36176caa44553218f0edfe8b040b92, which adds this section and the reviewer's program. PROOF.md is unchanged since 85308d5540ba, so the review of it stands.
 
 **Verdict: `Claim` says what it should.** Its first part is the chromatic number that the source asks for in item 2, for every path with an even number n >= 6 of vertices. Its second part is stronger than the statement of item 3. The source was opened again in the journal's own file (all 12 pages, extracted text).
 

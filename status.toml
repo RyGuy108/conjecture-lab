@@ -281,6 +281,7 @@ challenge_sha256 = "be866fc2a0072a61916b3473f3a073ae93cc05a9194b552d438a73fddee4
 source = ["arXiv:1702.01442"]
 statement = "Conjecture 1 and Conjecture 3(b)"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "c79e414b0b36176caa44553218f0edfe8b040b92"
 
 [problems.fractran_bbf24]
 title = "Fractran busy beaver BBf(24): deciding holdouts"
@@ -685,6 +686,7 @@ challenge_sha256 = "15d0b4bfcd89727326a19433ed1b1d264dd89fd2ded954e07d41c3a3d8ba
 source = ["doi:10.7151/dmgt.1349"]
 statement = "Section 6, items 2 and 3, p. 136"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "c79e414b0b36176caa44553218f0edfe8b040b92"
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
@@ -864,6 +866,7 @@ challenge_sha256 = "ffc8bfe40c07bc06eda503414b0eef8bd9637d93ca510e56033428726d04
 source = ["arXiv:2001.07850"]
 statement = "Open Problems 1 and 2"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "c79e414b0b36176caa44553218f0edfe8b040b92"
 
 [problems.ruin_time_least_variance]
 title = "Several gamblers: least variance of the time to ruin"

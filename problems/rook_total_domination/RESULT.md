@@ -67,7 +67,7 @@ Lean showed no gap and no error in the parts of PROOF.md that it covers (section
 Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). The challenge and its proof are by account D; PROOF.md is by account A and was reviewed by account D (next section).
 This is a comparison of the frozen definitions with the source, not a novelty review.
 
-Commit read: fb4b8bc1; challenge SHA-256 ffc8bfe4..., as in `status.toml`, and the file is unchanged since it was frozen at e6e17a7. `reviewed_commit`: @@, which adds this section and the reviewer's program. PROOF.md is unchanged since 85308d5540ba, so the review of it stands.
+Commit read: fb4b8bc1; challenge SHA-256 ffc8bfe4..., as in `status.toml`, and the file is unchanged since it was frozen at e6e17a7. `reviewed_commit`: c79e414b0b36176caa44553218f0edfe8b040b92, which adds this section and the reviewer's program. PROOF.md is unchanged since 85308d5540ba, so the review of it stands.
 
 **Verdict: the definitions are the source's, and `Claim` is Theorem A and Theorem C of PROOF.md.** `Claim` does not answer the source's open problems: the equality gamma_kt = f on large boards (Theorem B) and the limit for odd k (Corollary D) are the answers, and they have a written proof only. The record says this.
 The source was opened again (arXiv:2001.07850v4, pages 1 to 11 and 15 to 19, extracted text).

@@ -67,7 +67,7 @@ Apart from that known sentence, Lean showed no gap and no error in PROOF.md; for
 Reviewer: account A, no helper (the models of the accounts are in COLLAB.md). The challenge and its proof are by account D; PROOF.md is by account A and was reviewed by account D (next section).
 This is a comparison of the frozen definitions with the source, not a novelty review.
 
-Commit read: fb4b8bc1; challenge SHA-256 be866fc2..., as in `status.toml`, and the file is unchanged since it was frozen at 64e48c8. `reviewed_commit`: @@, which adds this section and the reviewer's program. PROOF.md is unchanged since 85308d5540ba, so the review of it stands.
+Commit read: fb4b8bc1; challenge SHA-256 be866fc2..., as in `status.toml`, and the file is unchanged since it was frozen at 64e48c8. `reviewed_commit`: c79e414b0b36176caa44553218f0edfe8b040b92, which adds this section and the reviewer's program. PROOF.md is unchanged since 85308d5540ba, so the review of it stands.
 
 **Verdict: `Claim` is Conjecture 1 and Conjecture 3(b) of the source, both in full.** The source was opened again (arXiv:1702.01442v2, all 18 pages, extracted text).
 
