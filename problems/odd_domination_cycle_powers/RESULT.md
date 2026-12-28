@@ -7,9 +7,9 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 - **Written proofs, reviewed for correctness by account D on another model (Review below)** (PROOF.md):
   - Theorem A: all odd dominating sets of the complement of C_n^k, and the least size for all n and k. It proves Conjecture 1 of Caro, Klostermeyer and Goldwasser (2001) and answers their Problem 1.
   - Theorem B: graphs for which the odd domination numbers of the graph and its complement add up to 2n - 3, for every even n >= 6, and to 2n, for every odd n >= 5 (Problem 7 of 2001, Problem 4 of 2003).
-  - Theorem C: which complements of cycle powers have a connected odd dominating set (the three problems of section 4 of the paper of 2005).
-  - Theorem D: the largest period is 2k(k + 1) (Problem 2 of 2003).
-- **Not ours:** the upper bounds 2n and 2n - 3 for the sum are Theorem 11 of Caro and Klostermeyer (2003).
+  - Theorem C: which complements of cycle powers have a connected odd dominating set (the three problems of section 4 of the paper of 2005). **Dylan Ireland had this first,** on 24 December 2026 (https://github.com/dylanireland/connected-odd-domination-cycles), with the same exceptions; the proof here is from 27 December and was written without knowledge of that one (STATEMENT.md).
+  - Theorem D: the period divides 2k(k + 1), and a sequence with this period exists (Problem 2 of 2003).
+- **Not ours:** Theorem C, see above; the upper bounds 2n and, for even n >= 6, 2n - 3 for the sum are Theorem 11 of Caro and Klostermeyer (2003).
 - **By program, in CI:** the least sizes and the existence of connected sets for n <= 16, the sums for orders 5 to 13, and the periods for k <= 5, all by going through every set.
 
 Every claim is at novelty level `none`: a thesis on the subject was not read, and Google Scholar, MathSciNet and zbMATH were not searched (STATEMENT.md).

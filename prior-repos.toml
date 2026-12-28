@@ -12,6 +12,8 @@ repos = [
     "chy4pro/automath",
     "demonstrandum-research/artifacts",
     "DicksonWu654/conjecture-attempts",
+    "dylanireland/connected-odd-domination-cycles",
+    "dylanireland/consimilarity-transpose",
     "eliottcassidy2000/math",
     "FlareZ123/sniper",
     "google-deepmind/formal-conjectures",
