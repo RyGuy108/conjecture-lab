@@ -1,4 +1,4 @@
-# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md, PROOF.md and PROOF_CONVEX.md.
 # Nothing is claimed as new: the literature search is incomplete, so every level is "none".
 
 [[claim]]
@@ -37,3 +37,40 @@ rests_on = "PROOF.md, Theorem 1; reviewed for correctness by account D on anothe
 novelty = "none"
 previous_best = ""
 previous_best_source = "not stated in the sources read (STATEMENT.md)"
+
+[[claim]]
+id = "convex_table_16"
+kind = "existence"
+statement = "for all 914 states with at most 16 units and all t from 0 to 101, always playing a closest pair gives the largest mean of min(T, t) over all strategies, and P(T <= t) is then, for t up to 100, that of the sum of independent hitting times whose list is in convex.json"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify_convex.py"
+record = "convex.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the sources read (STATEMENT.md)"
+
+[[claim]]
+id = "convex_order"
+kind = "nonexistence"
+statement = "there is no start, no strategy and no t with a larger mean of min(T, t) than always playing a closest pair, so this rule makes T smallest in the convex order"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF_CONVEX.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the sources read (STATEMENT.md)"
+
+[[claim]]
+id = "law"
+kind = "existence"
+statement = "the law of T when a closest pair always plays: the mean of z^T is the product of cosh(g theta)/cosh((g + 2) theta), cosh(2 theta) = 1/z, over the differences g played while the richer player of a closest pair wins every round"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF_CONVEX.md, Theorem 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the sources read (STATEMENT.md)"
