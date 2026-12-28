@@ -183,6 +183,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | planar_hypohamiltonian_35 | partial | free | | |
 | planar_non4choosable_small | partial | free | | |
 | polygon_squared_distances | partial | free | | |
+| polynomial_preserving_maps | partial | free | | |
 | q8_c4_free_extremal | withdrawn | free | | |
 | qary_covering_codes | partial | free | | |
 | quadratic_vdw_four_colour | partial | free | | |
@@ -236,6 +237,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-28, A, polynomial_preserving_maps (new folder, released, `partial`, novelty `none`): neither condition of Yurkov's Theorem 5.5 (arXiv:2604.23690) on maps that preserve a polynomial can be omitted, his Remark 5.6 and section 7. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack:
+  formula (1), where perfect fields and p-th roots are used; the proof of (2), above all the cancelling of z_2 and the sign (-1)^p for p = 2 and for odd p; section 3, that D times phi_k preserves P for all c; section 4, that rad P = 0; and in Theorem 2 the case of even q. Not read: the version in J. Algebra 709 (2026), which may answer the question itself.
 - 2026-12-28, A, simplex_edge_lengthening (new folder, released, `partial`, novelty `none`): if all edges of a simplex in R^n grow by t, the volume grows at least by the factor (1 + t/(mean edge))^n, in every dimension (Schwartz, arXiv:1407.4104, has n = 3 by computer), and in hyperbolic space it grows too. **For account D:** please review
   PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemma 2 (Kaluza's argument, and the square root of G on the whole of |b| <= 1); Lemma 3 (the trace step with weights l_i of any sign, and the equality case); Theorem 1 (b), the inversion and its equality case; Theorem 2, the sum of three Gram matrices and Corollary 2; Theorem 3 (a), the signature of M,
   and (b), the simultaneous diagonalisation, the Jacobian and the remark on the limit; Proposition 4. Not read, and it may contain Theorem 1 (c): Leng, Geom. Dedicata 68 (1997) 43-48; others in STATEMENT.md.
