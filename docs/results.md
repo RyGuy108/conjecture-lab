@@ -746,6 +746,18 @@ No claim yet.
 
 Explicit strength-3 mixed OAs, all checked by exact triple counting in verify.py. 80 runs, superseded by known work: OA(80; 5^1 2^12; 3) (published best 10, Pang et al. Ann. Statist. 2021; open 13..15) is not a new result, because it follows in one step by doubling \[G X X; G X 1-X\] the OA(40; 5^1 2^6; 3) printed as construction X1 in Brouwer-Cohen-Nguyen (J. Statist. Plann. Inference 2006), the array Pang et al. start from (review 2026-12-22, docs/review-d/mixed\_oa\_doubling\_x1.py); the doubling was not found stated for this row. 96 runs: four rows beating Murray-Nguyen (2006) Table 4 via the same mixed doubling and column merging on OA(48; 3^1 2^9; 3): OA(96; 3^1 2^18; 3) (published best 16; open 19..31), OA(96; 4^1 3^1 2^11; 3) (best 9; open 12..16), OA(96; 6^1 4^1 2^10; 3) (best 8; open 11..12), and OA(96; 4^2 3^1 2^8; 3) (best 7; open 9..13); the upper ends 16 and 13 are the 24-run strength-2 maxima of Schoen-Eendebak-Nguyen (J. Combin. Des. 2010). Within the class where all five 16-run blocks are regular designs, 12 is the maximum at 80 runs: regular\_bound.py proves no such OA(80; 5^1 2^13; 3) exists (5\*12 \< 78; finite counts checked by enumeration), and, as a cross-check, CaDiCaL 1.7.3 refutes the symmetry-broken CNF with a 1.56 GB LRAT proof accepted by drat-trim's lrat-check (commit 2e3b2dc; drat\_trim\_lrat\_check.log, 2026-12-21) and by this repo's own checker; non-regular blocks and 72: 3^1 2^13 stay open. Also reproduces OA(80; 5^1 2^10; 3). Literature rechecked 2026-12-21 including full read of arXiv:2612.25934v1, Brouwer, Nguyen 2005/2008, Murray-Nguyen, and Eendebak-Schoen; Hedayat-Sloane-Stufken tables not read. Every array and the regular-block bound were reviewed on 2026-12-22 by account D (a second separate triple-count check and re-derivation, RESULT.md Review); the LRAT proof was not re-checked. SAT refutation: checked off-CI by drat-trim's lrat-check (2026-12-21); the LRAT proof is not stored and cake\_lpr was not run.
 
+### monotone_linked_pairs
+
+**[Pairs of points joined by monotone sequences](../problems/monotone_linked_pairs/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of Conjectures 1 and 2 of T. Nakamigawa and M. Watanabe (Australas. J. Combin. 30 (2004) 223-227, p. 224): every set of n points in the plane has at least t(n, k) pairs that are the ends of a monotone sequence of k + 1 of the points, and if n = mk + 1 with m \>= k \>= 1, some point is in at least m - k + 1 such pairs. The source proves this for k \<= 3 and for m \>= (k - 1)^2. The proof shows more: at most k points are enough so that every right end of such a pair is paired with one of them. In CI: the least numbers for up to 7 points and k \<= 3, by going through all permutations. No earlier proof was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
+
 ### naw_bcc_walks
 
 **[Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)](../problems/naw_bcc_walks/)**
@@ -782,9 +794,9 @@ Terms of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non
 
 Reproduction plus partial screens; the cell stays open (30 \<= R(K222,K222) \<= 31, DS1.18 item 5.13; lower bound Harborth-Krause 2006, upper bound Lidicky-Pfender arXiv:1704.03592). (1) Reproduction, not new: R(K222,K222) \>= 30, from the Paley colouring of K\_29 (red iff i - j is a nonzero square mod 29), checked by verify.py. (2) Screens of K\_30 by SAT with LRAT proofs, reviewed by account D on another model on 2026-12-24 and found to hold (a review of correctness, not of novelty; no earlier screen found, searches of 2026-12-21 and 2026-12-23; the SIAM Review 2026 version of Lidicky-Pfender and the full Harborth-Krause paper not read, MathSciNet and Google Scholar not searched): no 2-colouring of K\_30 without a monochromatic K\_{2,2,2} is invariant under any permutation with k cycles of prime length p and 30 - kp fixed points, for (p,k) = (29,1), (23,1), (19,1), (17,1), (13,1), (13,2), (11,1), (11,2), (7,1), (7,2), (7,3), (7,4), (5,5), (5,4), (5,3), (5,2); so the automorphism group of any such colouring has an order with no prime factor \>= 7. Also the Paley colouring of K\_29 has no one-vertex extension. verify\_unsat.py rebuilds the 17 CNFs and matches their SHA-256; cake\_lpr checks a stored proof of each (the 12 large ones weekly and when changed, not on every pull request). (3) Computational evidence only (C code, no certificate): no K\_{2,2,2}-free circulant colouring of K\_n for n = 26, 27, 28, 30, 31, and exactly two (Paley and its complement) for n = 29. Not shown: cycle types 5^1 1^25 and 5^6, 3^k 1^(30-3k), 2^k 1^(30-2k) (CaDiCaL timed out or not run), and the general K\_30 case; R is still 30 or 31.
 
-### one_interior_lattice_point
+### odd_domination_cycle_powers
 
-**[Width, inradius, circumradius and diameter of convex sets with one interior lattice point](../problems/one_interior_lattice_point/)**
+**[Odd dominating sets of complements of cycle powers](../problems/odd_domination_cycle_powers/)**
 
 - **Status:** partial
 - **Strength:** 🟡 Written proof, waiting for a review of its current text
@@ -792,7 +804,19 @@ Reproduction plus partial screens; the cell stays open (30 \<= R(K222,K222) \<= 
 - **Novelty:** nothing new claimed
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
-K is a compact convex set in the plane with exactly one interior point of the lattice Z^2; w, r, R, d are its width, inradius, circumradius and diameter. In CI, with integers: a triangle of this kind with w - 2r \> 0.79805 and 2R - d \> 0.42767, so both inequalities of the Conjecture on p. 150 of Awyong and Scott (Bull. Austral. Math. Soc. 59 (1999) 147-152), w - 2r \<= (sqrt2/12)(5 + sqrt3) = 0.7933... and 2R - d \<= sqrt2 (7/6 - sqrt3/2) = 0.4251..., are false. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: w - 2r \<= sqrt(4 + sqrt3)/3 and 2R - d \<= (2/3)(2 - sqrt3) sqrt(4 + sqrt3), with equality, in either, only for the equilateral triangle of altitude sqrt(4 + sqrt3) with the lattice points (-1, 0), (-1, -1) and (0, 1) on its sides, and its images under the symmetries of Z^2. The proof uses w \<= 1 + sqrt2 for these sets (P. R. Scott 1985, as quoted in the source) and a case check over 24096 boxes, done in CI with integers. No earlier solution was found in the places listed in STATEMENT.md, but one of the two papers that cite the source (Hillock and Scott, JIPAM 3(2) (2002), article 23) was not read, and neither were Google Scholar, MathSciNet and zbMATH.
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for one conjecture and six problems of Y. Caro, W. F. Klostermeyer, J. L. Goldwasser and R. Yuster (doi:10.7151/dmgt.1137, Conjecture 1, Problems 1 and 7; J. Combin. Math. Combin. Comput. 44 (2003), Problems 1, 2 and 4; doi:10.7151/dmgt.1276, section 4). For n \>= 2k + 2 let G be the complement of the k-th power of the n-cycle and K the even one of k, k + 1. The least odd dominating set of G has n/max(gcd(n, k), gcd(n, k + 1)) elements for odd n, n/gcd(n, K) for even n if 2 does not divide n more often than K, and otherwise n/2. For n \>= 2k + 3 some odd dominating set induces a connected graph, except exactly if 8 \| n, n \>= 16, k is n/2 - 2 or n/2 - 3 and (n, k) is not (24, 9). The largest period of such a set is 2k(k + 1). For every even n \>= 6 there is a graph of order n for which the least sizes for it and its complement add up to 2n - 3, and for every odd n \>= 5 one with 2n; that these sums can't be larger was proved by Caro and Klostermeyer in 2003. In CI: small orders, by going through all sets. No earlier answer was found in the places listed in STATEMENT.md, but a thesis of 2015 on the subject was not read, and Google Scholar, MathSciNet and zbMATH were not searched.
+
+### one_interior_lattice_point
+
+**[Width, inradius, circumradius and diameter of convex sets with one interior lattice point](../problems/one_interior_lattice_point/)**
+
+- **Status:** partial
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** at commit `c60526313e60`
+
+K is a compact convex set in the plane with exactly one interior point of the lattice Z^2; w, r, R, d are its width, inradius, circumradius and diameter. In CI, with integers: a triangle of this kind with w - 2r \> 0.79805 and 2R - d \> 0.42767, so both inequalities of the Conjecture on p. 150 of Awyong and Scott (Bull. Austral. Math. Soc. 59 (1999) 147-152), w - 2r \<= (sqrt2/12)(5 + sqrt3) = 0.7933... and 2R - d \<= sqrt2 (7/6 - sqrt3/2) = 0.4251..., are false. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: w - 2r \<= sqrt(4 + sqrt3)/3 and 2R - d \<= (2/3)(2 - sqrt3) sqrt(4 + sqrt3), with equality, in either, only for the equilateral triangle of altitude sqrt(4 + sqrt3) with the lattice points (-1, 0), (-1, -1) and (0, 1) on its sides, and its images under the symmetries of Z^2. The proof uses w \<= 1 + sqrt2 for these sets (P. R. Scott 1985, as quoted in the source) and a case check over 24096 boxes, done in CI with integers. The review found one enclosure in that program that is not rounded outward, for angles within 0.0054 degrees of 30 degrees; a program of the reviewer covers those angles (RESULT.md, Review, point 1). No earlier solution was found in the places listed in STATEMENT.md, but one of the two papers that cite the source (Hillock and Scott, JIPAM 3(2) (2002), article 23) was not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### one_plus_n_vortex_equilibria
 
@@ -1075,12 +1099,12 @@ gamma\_kt(K\_n \[\] K\_m) is the least number of cells of an n x m board such th
 **[Several gamblers: least variance of the time to ruin](../problems/ruin_time_least_variance/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `c60526313e60`
 
-Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M \>= 1 of M times the maximum of N^2 - sum x\_i^2 - 2M sum (i - 1) x\_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. In CI: the least variances for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read.
+Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M \>= 1 of M times the maximum of N^2 - sum x\_i^2 - 2M sum (i - 1) x\_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. In CI: the least variances for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read.
 
 ### schur_number_two
 
@@ -1327,12 +1351,12 @@ Complete lists of Igor Zhuk's total-collapse primes, whose OEIS entries say comp
 **[Largest spectral norm and least trace norm of tournament matrices](../problems/tournament_singular_values/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `c60526313e60`
 
-Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for two questions of D. A. Gregory and S. J. Kirkland (Electron. J. Linear Algebra 5 (1999) 39-52). First, their conjecture on pp. 51-52: for n \>= 3 an irreducible tournament matrix of order n with the largest spectral norm is permutation similar to S\_n, the matrix of the transitive tournament with the arc 1 -\> n turned; the norm is given by an explicit equation. Second, Remark 2.3(4), p. 43: the transitive tournament has the least trace norm among all tournament matrices of order n, and only its copies have it; the same holds for det(yI + M M^T) for every y \> 0. In CI: both statements for all tournaments with 3 to 7 vertices, with whole numbers. No earlier answer was found in the places listed in STATEMENT.md. Two papers on the skew energy of tournaments (Ito 2017, Guo and Wang 2017) were not read, and Google Scholar, MathSciNet and zbMATH were not searched.
+Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for two questions of D. A. Gregory and S. J. Kirkland (Electron. J. Linear Algebra 5 (1999) 39-52). First, their conjecture on pp. 51-52: for n \>= 3 an irreducible tournament matrix of order n with the largest spectral norm is permutation similar to S\_n, the matrix of the transitive tournament with the arc 1 -\> n turned; the norm is given by an explicit equation. Second, Remark 2.3(4), p. 43: the transitive tournament has the least trace norm among all tournament matrices of order n, and only its copies have it; the same holds for det(yI + M M^T) for every y \> 0. In CI: both statements for all tournaments with 3 to 7 vertices, with whole numbers. No earlier answer was found in the places listed in STATEMENT.md. Two papers on the skew energy of tournaments (Ito 2017, Guo and Wang 2017) were not read, and Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### turan_3graphs_flag
 
@@ -1393,6 +1417,18 @@ Computer-assisted existence proofs, not record point counts: for every t from 1 
 - **Review:** at commit `e2d26efbc431`
 
 Computer-assisted existence proofs, not record point counts: for every t from 101 to 125 there is a spherical t-design on S^2 (distinct points, equal weights) with at most (t+1)^2/2 + 36 points (icosahedral symmetry, checked in CI), and one with at most (t+1)^2/2 points (group T, O or I, certificates in result\_half.json; CI checks all but the four tetrahedral ones, t = 101, 104, 106 and 110, which were run off CI). Method, second checker and literature as in uniform\_spherical\_designs. Numerical designs of about these sizes were known; no earlier proof with about t^2/2 points was found at these t (proved before: (t+1)^2 points, to t = 160 as reported by An and Chen, and for every t by a preprint of 22 Dec 2026 that we did not check). Two software archives (Wuttke, Zenodo, December 2026) could not be opened, and no novelty review has been done. Nothing about minimality. Reviewed for correctness by account D on another model on 2026-12-25 (RESULT.md, Review): no error found; every certificate of both records, the four tetrahedral ones included, was proved again by a third program with other equations (Arb balls), written by the reviewer's helper on a third model and read by the reviewer; steps 1 to 3 of the proof were compared with verify.py by the helper only.
+
+### unique_k_factor_degrees
+
+**[Graphs with exactly one k-factor](../problems/unique_k_factor_degrees/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that answers Problem 2.5 of S. Akbari, A. H. Ghodrati and M. A. Hosseinzadeh (Australas. J. Combin. 69 (2017) 63-73, p. 66): a graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k \>= 3. Apart from k = 1, 2, 3 and 5, a graph that is not k-regular and has exactly one k-factor has at least k - floor(log2 k) vertices of degree k, and for every k \>= 4 this number is reached. The proof uses a theorem of Jackson and Whitty (1989) as quoted in the source. In CI: the graphs for k = 3 (72 vertices) and k = 5 (4,668 vertices) and those that reach the number for k = 4, 6, 7 and 8. No earlier answer was found in the places listed in STATEMENT.md, but four papers on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### van_der_waerden_lower
 

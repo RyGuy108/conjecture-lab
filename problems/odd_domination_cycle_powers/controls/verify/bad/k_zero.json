@@ -1,0 +1,1 @@
+{"powers": [{"n": 12, "k": 0, "least": 3, "connected": true}], "pairs": [{"n": 6, "edges": [[0, 1], [0, 4], [0, 5], [1, 2], [1, 5], [2, 3], [3, 4], [4, 5]], "least": 5, "least_complement": 4}], "periods": [4, 12]}

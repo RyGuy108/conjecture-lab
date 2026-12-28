@@ -572,6 +572,17 @@ claim = "Explicit strength-3 mixed OAs, all checked by exact triple counting in 
 verify = ["verify.py"]
 sat_proofs = "off-ci"
 
+[problems.monotone_linked_pairs]
+title = "Pairs of points joined by monotone sequences"
+status = "partial"
+area = "geometry"
+summary = "Two conjectures of Nakamigawa and Watanabe (2004) on pairs of points at the ends of long monotone sequences hold for all n and k. Written proof, waiting for review."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of Conjectures 1 and 2 of T. Nakamigawa and M. Watanabe (Australas. J. Combin. 30 (2004) 223-227, p. 224): every set of n points in the plane has at least t(n, k) pairs that are the ends of a monotone sequence of k + 1 of the points, and if n = mk + 1 with m >= k >= 1, some point is in at least m - k + 1 such pairs. The source proves this for k <= 3 and for m >= (k - 1)^2. The proof shows more: at most k points are enough so that every right end of such a pair is paired with one of them. In CI: the least numbers for up to 7 points and k <= 3, by going through all permutations. No earlier proof was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["https://ajc.maths.uq.edu.au/pdf/30/ajc_v30_p223.pdf"]
+statement = "Conjectures 1 and 2, p. 224"
+lemma_check = "check_lemmas.py"
+
 [problems.naw_bcc_walks]
 title = "Neighbour-avoiding self-avoiding walks on the bcc lattice (OEIS A336906)"
 status = "partial"
@@ -599,16 +610,28 @@ claim = "Reproduction plus partial screens; the cell stays open (30 <= R(K222,K2
 verify = ["verify.py", "verify_unsat.py"]
 sat_proofs = "ci-scheduled"
 
+[problems.odd_domination_cycle_powers]
+title = "Odd dominating sets of complements of cycle powers"
+status = "partial"
+area = "graphs"
+summary = "All odd dominating sets of complements of cycle powers, and graphs that reach 2n − 3 for the sum with the complement: one conjecture and six problems of 2001 to 2005. Written proof, waiting for review."
+claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for one conjecture and six problems of Y. Caro, W. F. Klostermeyer, J. L. Goldwasser and R. Yuster (doi:10.7151/dmgt.1137, Conjecture 1, Problems 1 and 7; J. Combin. Math. Combin. Comput. 44 (2003), Problems 1, 2 and 4; doi:10.7151/dmgt.1276, section 4). For n >= 2k + 2 let G be the complement of the k-th power of the n-cycle and K the even one of k, k + 1. The least odd dominating set of G has n/max(gcd(n, k), gcd(n, k + 1)) elements for odd n, n/gcd(n, K) for even n if 2 does not divide n more often than K, and otherwise n/2. For n >= 2k + 3 some odd dominating set induces a connected graph, except exactly if 8 | n, n >= 16, k is n/2 - 2 or n/2 - 3 and (n, k) is not (24, 9). The largest period of such a set is 2k(k + 1). For every even n >= 6 there is a graph of order n for which the least sizes for it and its complement add up to 2n - 3, and for every odd n >= 5 one with 2n; that these sums can't be larger was proved by Caro and Klostermeyer in 2003. In CI: small orders, by going through all sets. No earlier answer was found in the places listed in STATEMENT.md, but a thesis of 2015 on the subject was not read, and Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["doi:10.7151/dmgt.1137", "doi:10.7151/dmgt.1276", "https://combinatorialpress.com/article/jcmcc/Volume%20044/vol-044-paper%206.pdf"]
+statement = "Conjecture 1, Problems 1 and 7; Problems 1, 2 and 4 of the paper of 2003; section 4 of the paper of 2005"
+lemma_check = "check_lemmas.py"
+
 [problems.one_interior_lattice_point]
 title = "Width, inradius, circumradius and diameter of convex sets with one interior lattice point"
 status = "partial"
 area = "geometry"
-summary = "A 1999 conjecture of Awyong and Scott on convex sets with one interior lattice point is false: a slightly larger equilateral triangle beats their bounds. Written proof that it is optimal, waiting for review."
-claim = "K is a compact convex set in the plane with exactly one interior point of the lattice Z^2; w, r, R, d are its width, inradius, circumradius and diameter. In CI, with integers: a triangle of this kind with w - 2r > 0.79805 and 2R - d > 0.42767, so both inequalities of the Conjecture on p. 150 of Awyong and Scott (Bull. Austral. Math. Soc. 59 (1999) 147-152), w - 2r <= (sqrt2/12)(5 + sqrt3) = 0.7933... and 2R - d <= sqrt2 (7/6 - sqrt3/2) = 0.4251..., are false. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: w - 2r <= sqrt(4 + sqrt3)/3 and 2R - d <= (2/3)(2 - sqrt3) sqrt(4 + sqrt3), with equality, in either, only for the equilateral triangle of altitude sqrt(4 + sqrt3) with the lattice points (-1, 0), (-1, -1) and (0, 1) on its sides, and its images under the symmetries of Z^2. The proof uses w <= 1 + sqrt2 for these sets (P. R. Scott 1985, as quoted in the source) and a case check over 24096 boxes, done in CI with integers. No earlier solution was found in the places listed in STATEMENT.md, but one of the two papers that cite the source (Hillock and Scott, JIPAM 3(2) (2002), article 23) was not read, and neither were Google Scholar, MathSciNet and zbMATH."
+summary = "A 1999 conjecture of Awyong and Scott on convex sets with one interior lattice point is false: a slightly larger equilateral triangle beats their bounds. Written proof that it is optimal, reviewed for correctness by another model."
+claim = "K is a compact convex set in the plane with exactly one interior point of the lattice Z^2; w, r, R, d are its width, inradius, circumradius and diameter. In CI, with integers: a triangle of this kind with w - 2r > 0.79805 and 2R - d > 0.42767, so both inequalities of the Conjecture on p. 150 of Awyong and Scott (Bull. Austral. Math. Soc. 59 (1999) 147-152), w - 2r <= (sqrt2/12)(5 + sqrt3) = 0.7933... and 2R - d <= sqrt2 (7/6 - sqrt3/2) = 0.4251..., are false. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: w - 2r <= sqrt(4 + sqrt3)/3 and 2R - d <= (2/3)(2 - sqrt3) sqrt(4 + sqrt3), with equality, in either, only for the equilateral triangle of altitude sqrt(4 + sqrt3) with the lattice points (-1, 0), (-1, -1) and (0, 1) on its sides, and its images under the symmetries of Z^2. The proof uses w <= 1 + sqrt2 for these sets (P. R. Scott 1985, as quoted in the source) and a case check over 24096 boxes, done in CI with integers. The review found one enclosure in that program that is not rounded outward, for angles within 0.0054 degrees of 30 degrees; a program of the reviewer covers those angles (RESULT.md, Review, point 1). No earlier solution was found in the places listed in STATEMENT.md, but one of the two papers that cite the source (Hillock and Scott, JIPAM 3(2) (2002), article 23) was not read, and neither were Google Scholar, MathSciNet and zbMATH."
 verify = ["verify.py"]
 source = ["doi:10.1017/s0004972700032706"]
 statement = "Conjecture, p. 150"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "c60526313e608834b9034756590a305f239705e3"
 
 [problems.one_plus_n_vortex_equilibria]
 title = "The (1+N)-vortex problem with identical weak vortices has exactly three relative equilibria"
@@ -846,12 +869,13 @@ lemma_check = "check_lemmas.py"
 title = "Several gamblers: least variance of the time to ruin"
 status = "partial"
 area = "numbers"
-summary = "Several gamblers, one unit per round, and you pick who plays: always playing the two closest fortunes gives the least variance of the length of the game. Written proof, waiting for review."
-claim = "Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M >= 1 of M times the maximum of N^2 - sum x_i^2 - 2M sum (i - 1) x_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. In CI: the least variances for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read."
+summary = "Several gamblers, one unit per round, and you pick who plays: always playing the two closest fortunes gives the least variance of the length of the game. Written proof, reviewed for correctness by another model."
+claim = "Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M >= 1 of M times the maximum of N^2 - sum x_i^2 - 2M sum (i - 1) x_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. In CI: the least variances for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read."
 verify = ["verify.py"]
 source = ["doi:10.1017/apr.2016.17"]
 statement = "Problem (7), p. 612 and p. 614: a strategy with the least variance of the duration"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "c60526313e608834b9034756590a305f239705e3"
 
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"
@@ -1033,12 +1057,13 @@ non_cnf_hash_keys = ["codes_sha256"]
 title = "Largest spectral norm and least trace norm of tournament matrices"
 status = "partial"
 area = "matrices"
-summary = "The strongly connected tournament of largest spectral norm is the transitive one with a single arc turned, as conjectured in 1999. Written proof, waiting for review."
-claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for two questions of D. A. Gregory and S. J. Kirkland (Electron. J. Linear Algebra 5 (1999) 39-52). First, their conjecture on pp. 51-52: for n >= 3 an irreducible tournament matrix of order n with the largest spectral norm is permutation similar to S_n, the matrix of the transitive tournament with the arc 1 -> n turned; the norm is given by an explicit equation. Second, Remark 2.3(4), p. 43: the transitive tournament has the least trace norm among all tournament matrices of order n, and only its copies have it; the same holds for det(yI + M M^T) for every y > 0. In CI: both statements for all tournaments with 3 to 7 vertices, with whole numbers. No earlier answer was found in the places listed in STATEMENT.md. Two papers on the skew energy of tournaments (Ito 2017, Guo and Wang 2017) were not read, and Google Scholar, MathSciNet and zbMATH were not searched."
+summary = "The strongly connected tournament of largest spectral norm is the transitive one with a single arc turned, as conjectured in 1999. Written proof, reviewed for correctness by another model."
+claim = "Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for two questions of D. A. Gregory and S. J. Kirkland (Electron. J. Linear Algebra 5 (1999) 39-52). First, their conjecture on pp. 51-52: for n >= 3 an irreducible tournament matrix of order n with the largest spectral norm is permutation similar to S_n, the matrix of the transitive tournament with the arc 1 -> n turned; the norm is given by an explicit equation. Second, Remark 2.3(4), p. 43: the transitive tournament has the least trace norm among all tournament matrices of order n, and only its copies have it; the same holds for det(yI + M M^T) for every y > 0. In CI: both statements for all tournaments with 3 to 7 vertices, with whole numbers. No earlier answer was found in the places listed in STATEMENT.md. Two papers on the skew energy of tournaments (Ito 2017, Guo and Wang 2017) were not read, and Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1030", "https://journals.uwyo.edu/index.php/ela/article/download/61/61"]
 statement = "Conjecture on pp. 51-52 and Remark 2.3(4), p. 43"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "c60526313e608834b9034756590a305f239705e3"
 
 [problems.turan_3graphs_flag]
 title = "Turán densities of small 3-graphs by flag-algebra certificates"
@@ -1079,6 +1104,17 @@ summary = "Such a design exists for every t from 101 to 125. One with at most (t
 claim = "Computer-assisted existence proofs, not record point counts: for every t from 101 to 125 there is a spherical t-design on S^2 (distinct points, equal weights) with at most (t+1)^2/2 + 36 points (icosahedral symmetry, checked in CI), and one with at most (t+1)^2/2 points (group T, O or I, certificates in result_half.json; CI checks all but the four tetrahedral ones, t = 101, 104, 106 and 110, which were run off CI). Method, second checker and literature as in uniform_spherical_designs. Numerical designs of about these sizes were known; no earlier proof with about t^2/2 points was found at these t (proved before: (t+1)^2 points, to t = 160 as reported by An and Chen, and for every t by a preprint of 22 Dec 2026 that we did not check). Two software archives (Wuttke, Zenodo, December 2026) could not be opened, and no novelty review has been done. Nothing about minimality. Reviewed for correctness by account D on another model on 2026-12-25 (RESULT.md, Review): no error found; every certificate of both records, the four tetrahedral ones included, was proved again by a third program with other equations (Arb balls), written by the reviewer's helper on a third model and read by the reviewer; steps 1 to 3 of the proof were compared with verify.py by the helper only."
 verify = ["verify.py"]
 reviewed_commit = "e2d26efbc4312f271ba025efee78801a9972ab88"
+
+[problems.unique_k_factor_degrees]
+title = "Graphs with exactly one k-factor"
+status = "partial"
+area = "graphs"
+summary = "A graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k ≥ 3: a question of 2017. Written proof, waiting for review."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that answers Problem 2.5 of S. Akbari, A. H. Ghodrati and M. A. Hosseinzadeh (Australas. J. Combin. 69 (2017) 63-73, p. 66): a graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k >= 3. Apart from k = 1, 2, 3 and 5, a graph that is not k-regular and has exactly one k-factor has at least k - floor(log2 k) vertices of degree k, and for every k >= 4 this number is reached. The proof uses a theorem of Jackson and Whitty (1989) as quoted in the source. In CI: the graphs for k = 3 (72 vertices) and k = 5 (4,668 vertices) and those that reach the number for k = 4, 6, 7 and 8. No earlier answer was found in the places listed in STATEMENT.md, but four papers on such graphs were not read, and Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["https://ajc.maths.uq.edu.au/pdf/69/ajc_v69_p063.pdf"]
+statement = "Problem 2.5, p. 66"
+lemma_check = "check_lemmas.py"
 
 [problems.van_der_waerden_lower]
 title = "Van der Waerden numbers: lower bounds"
