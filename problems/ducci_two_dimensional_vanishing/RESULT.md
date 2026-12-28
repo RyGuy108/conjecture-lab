@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-- **Written proof, waiting for a review by a different model** (PROOF.md, Theorem 1): all D2-sequences on n1 x n2 integer arrays vanish if and only if min(n1, n2) <= 2. For every n >= 3 an explicit 4 x n array has an unbounded D2-sequence, so the computational suggestion of Breuer (INTEGERS 7 (2007) A24, p. 11) that all D2-sequences vanish when n1 or n2 equals 4 is false.
+- **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md, Theorem 1): all D2-sequences on n1 x n2 integer arrays vanish if and only if min(n1, n2) <= 2. For every n >= 3 an explicit 4 x n array has an unbounded D2-sequence, so the computational suggestion of Breuer (INTEGERS 7 (2007) A24, p. 11) that all D2-sequences vanish when n1 or n2 equals 4 is false.
 - **Same standing** (Theorem 2): if n1 or n2 is a power of 2, every D2-sequence vanishes or is unbounded. (Theorem 3): if 4 divides n1 and n2 >= 3, or the reverse, some D2-sequence is unbounded.
 - **By program, in CI, exact:** the cylinder identity D2^4(P) = 4 S(P) with the column windows of Lemma 4; the torus identity D2^4(P_n) = 4 S(P_n) for every n from 4 to 120, computed directly on each torus; D2^3(A) = 2A for the 4 x 3 array; D2^2 = 0 on 12 recorded arrays with a side of at most 2.
 
@@ -30,7 +30,52 @@ The proof was written by the search task and re-derived from the start for this 
 
 ## Review
 
-None yet by a different model.
+### Review by account D, 2026-12-28 (PROOF.md, every section)
+
+Reviewer: account D on `claude-fable-5-2`, with one helper on the same model. The author is account A on another model. The reviewer re-derived every fact, lemma and theorem by hand, read the whole source (13 pages), wrote a program of his own, read `verify.py` line by line and fed it 14 records of his own. The helper re-derived the proof separately, wrote a second program and made 56 records; the reviewer ran both again and checked each of the helper's findings against the text before taking it over. This is a review of correctness, not of novelty.
+
+Commit read: 60de8a0dff34968da23c3c15ac694f2b3a3e0f0e, which is the `reviewed_commit`. PROOF.md is unchanged by this review. No receipt: the status stays `partial`.
+
+**Verdict: the proof holds.** No error was found in (F1) to (F3), Lemma A, Lemmas 1 to 7 or Theorems 1 to 3. Item 3 below is a small step that Lemma 6 leaves out; items 1 and 2 concern what the records say about the source.
+
+| Statement | By hand | By the two programs, whole numbers only, nothing taken from this folder |
+| --- | --- | --- |
+| The map D2 against the source | Example 2 on p. 11 of the source has the same formula, with indices mod n_j by its Definition 7 | the five 3 x 3 arrays of Figure 5 of the source, typed in from the page, follow each other under D2; without the absolute value, and with the source's D_1, they do not |
+| (F1), (F2), (F3) | yes; in (F1) a bounded sequence of arrays with non-negative entries takes finitely many values | shifts, transposition, multiples; D2 mod 2 against multiplication by (1 + X^-1)(1 + Y^-1); the same with (1 + X)(1 + Y) fails |
+| Lemma A | yes | lifted arrays; a number of rows that is not a multiple of n1 fails |
+| Lemma 1 | yes: for n2 = 2 the two columns of D2(a) are equal, and an array with equal columns goes to 0; for n2 = 1 one step gives 0 | 505,205 arrays by listing and 3,000 random ones; a shortest side 3 fails |
+| Lemma 2 | each step: roots of unity of the odd orders d1 and d2 exist, the map is a ring homomorphism because zeta^n1 = eta^n2 = 1, and the image of L^m is not 0 | the single 1 mod 2 on all sizes up to 24 x 24: never all even exactly when neither side is a power of 2 (361 and 215 sizes) |
+| Lemma 3 | yes | all 0-1 arrays of the small sizes with a side 1, 2, 4 or 8, and L^n1 = 0 for n1 up to 64 |
+| Lemma 4 | the bound on the columns of D2(B); the identity is a finite computation | recomputed by both programs from the pattern as PROOF.md prints it, with the four windows; ten changed patterns and a shift by +2 columns fail |
+| Lemma 5, with n = w + 1 | each step: a second column with the same residue is at least n >= w + 1 away, so it lies outside the window; for a column c that is hit by none of l - 1, ..., l + w - 1 neither c nor c + 1 is the residue of a column of the window | all 0-1 cylinder arrays of the small widths at n = w + 1 and n = w + 2; at n = w the statement fails, as it should |
+| Lemma 6 | n >= 6 from Lemmas 4 and 5 (item 3); S and the projection commute; n = 4 and n = 5 are a computation | D2^4(P_n) = 4 S(P_n) on the torus for n = 4, ..., 300, and D2^(4k) for k <= 5; for n >= 6 the four projections agree with the cylinder |
+| Lemma 7 | computed by hand: D2(A), D2^2(A), D2^3(A) = 2A | D2^(3k)(A) = 2^k A for k <= 10 |
+| Theorem 2, the descent | each step: every array of the cycle is D2^n1 of an array of the cycle, so all its entries are even by Lemma 3; halving gives a cycle again by (F2); the largest entry cannot be halved for ever | followed round by round on all 0-1 arrays with n1 n2 <= 12 and on all 4 x 3 arrays with entries 0, 1, 2; on 3 x 5, where no side is a power of 2, the halving stops at odd entries; of the sequences from all 0-1 arrays of the sizes 4 x 3 and 2 x 6 and from random arrays of other sizes with a side 4 or 8, 10,573 reach 0, 19 pass 10^6 and none repeats a non-zero array |
+| Theorem 3 | yes | the lifted arrays on every size from 3 x 3 to 24 x 24 in which 4 divides a side |
+| Theorem 1 | yes: min >= 3 and a side that is a power of 2 means that 4 divides that side | the three cases on every size up to 16 x 16; on 3 x 5 all 200 random sequences end in a non-zero cycle |
+
+Errors and gaps. None of them changes a theorem.
+
+1. What is in the source. Its Theorem 10 (1) says that every array over F_2 vanishes if and only if one side is a power of two, and the proof of its Theorem 15 has both arguments of section 2 of PROOF.md: "Since we may divide out by common factors, we may assume that at least one entry of U is odd. But U mod 2 must also be in a cycle ... which vanishes by Theorem 10", and "if none of the n_i's are powers of 2, then there are D-sequences which do not vanish modulo 2, hence do not vanish". Theorem 15 is stated for bounded Ducci operators, and D2 is not one, but the second sentence uses no bound, and the first is the descent of Theorem 2 with a bounded sequence in place of a bounded operator. STATEMENT.md ("What is known") does not name Theorems 10 and 15, and claims.toml gives "not stated in the source" for Theorem 2 and "the 'if' direction is stated without proof" for Theorem 1. Lemma 2, Lemma 3 and the descent should be credited to the source. The 4 x n arrays of Lemmas 4 to 7 and Theorem 3 are not in it.
+2. STATEMENT.md, Target screen: "Nothing for other sizes." Table 1 of the source (p. 12) marks 3 x 6 with the sign for sequences "known ... to diverge", and its text says that computations suggest "that some 3 × 5 and 5 × 5 D2-sequences diverge, whereas all 3 × 7 sequences seem to be bounded".
+3. Lemma 6, "apply Lemma 5 four times". Lemma 5 defines pi_n through a window, and the window it gives for D2(B) is one column wider than that of B. Chained four times from -1..2 this gives windows of the widths 4, 5, 6, 7, and the last step would need n >= 8. The proof takes the narrower windows of Lemma 4 instead. For that one needs that pi_n(B) does not depend on the window, as long as the columns of the window have different residues: pi_n(B)_(i,c) is the sum of B_(i,j) over all j = c mod n. This is true and is not said; the sentence in brackets says it for S(P) only. Also P_4 = pi_4(P) is used although Lemma 5 defines pi_n for n >= w + 1 = 5; the definition makes sense for n = 4, where the four columns have different residues.
+4. Section 5, "Lemma 4 ... again in check_lemmas.py for n = 4..40": the function of check_lemmas.py that is named for Lemma 4 computes the identity on the tori, which is Lemma 6, and the four widths. The identity on the cylinder is computed by verify.py.
+5. STATEMENT.md: "nothing is shown for sizes such as 3 x 5, 3 x 7 or 5 x 7". Lemma 2 shows a sequence that never vanishes there. What is not shown is whether a sequence is unbounded.
+6. STATEMENT.md, "**Question (Breuer).** ... In particular, is it true that all D2-sequences vanish when n1 or n2 equals 4?" The source does not ask this. It says "Computations suggest that all D2-sequences vanish if n1 or n2 equals 4" and asks "What about other values of n1 and n2?".
+
+`verify.py`: read line by line. It computes D2 on the cylinder from the recorded pattern, compares the four windows and the identity, computes the identity on every torus from n = 4 to n_to directly, and checks the 4 x 3 array and the arrays with a short side. Sound. It accepts records that say the same thing in another way (rows moved, the row shift 6 for 2, six steps with the factor 4 for the 4 x 3 array, the pattern doubled) and a record with fewer short arrays.
+
+The source was read whole by the reviewer, in the copy at the address in STATEMENT.md: Example 2 and the quoted sentences (p. 11) are as STATEMENT.md gives them, apart from items 1, 2 and 6. Not opened: Chamberland's paper, which the source cites for the 3 x 3, 8 x 8 and 16 x 16 sequences, and the other works named in STATEMENT.md. None is used in the proof.
+
+| What | Command | Result |
+| --- | --- | --- |
+| The reviewer's program | `uv run python docs/review-d/ducci_two_dimensional_vanishing_fable_lemmas.py` | 52,455 checks, 0 failures, 4 s |
+| The helper's program, with 20 wrong variants that must fail | `uv run python docs/review-d/ducci_two_dimensional_vanishing_fable_check.py` | 9,161,115 checks, 0 failures, 49 s; all 20 noticed |
+| `verify.py` on 12 wrong records of the reviewer: a 2 of the pattern made 1; the columns shifted to the other side; no row shift; the factor 2; eight steps with four windows; a window too narrow; n_from = 5; one entry of the 4 x 3 array; the zero array; a 3 x 3 array among the short ones; the pattern without a row; the mirror image | `uv run python problems/ducci_two_dimensional_vanishing/verify.py <record>` | exit 1 each |
+| `verify.py` on an unchanged copy and on the pattern with its rows moved by one | the same | exit 0 each |
+| `verify.py` on the helper's 56 records | the same | 48 wrong ones exit 1; 8 true ones exit 0 |
+
+Read in part: `check_lemmas.py`. Not read: `search.py`, `test_problem.py`, the controls. Not checked: the statements for all sizes rest on the hand derivation; the programs cover the sizes named above. The claim of the source about 3 x 3, 8 x 8 and 16 x 16 was not checked.
 
 ## Dead ends
 

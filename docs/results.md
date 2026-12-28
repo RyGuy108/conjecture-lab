@@ -331,12 +331,12 @@ Explicit circular words give R\_cyc(NM\_36,K\_10) \>= 181, R\_cyc(NM\_60,K\_7) \
 **[Two-dimensional Ducci sequences: which sizes always vanish](../problems/ducci_two_dimensional_vanishing/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `60de8a0dff34`
 
-Map D2(a)\_{i,j} = \|a\_{i,j} + a\_{i+1,j+1} - a\_{i+1,j} - a\_{i,j+1}\| on n1 x n2 integer arrays with cyclic indices (F. Breuer, Ducci sequences in higher dimensions, INTEGERS 7 (2007) A24, p. 11). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: all D2-sequences vanish if and only if min(n1, n2) \<= 2 (the 'if' direction is stated in the source); if n1 or n2 is a power of 2, every D2-sequence vanishes or is unbounded; if 4 divides n1 and n2 \>= 3 (or the reverse), some D2-sequence is unbounded. So the suggestion of the source that all D2-sequences vanish when n1 or n2 equals 4 is false. Checked exactly in CI: an explicit 4-row pattern P with D2^4(P) = 4 S(P) on the cylinder, the same identity on every 4 x n torus for n = 4..120, and a 4 x 3 array A with D2^3(A) = 2A. Not shown: the 3 x 3 divergence that the source attributes to Chamberland, and anything for sizes such as 3 x 5 where 4 divides neither side. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Clausing's Ducci matrices (Amer. Math. Monthly 2018) were not read.
+Map D2(a)\_{i,j} = \|a\_{i,j} + a\_{i+1,j+1} - a\_{i+1,j} - a\_{i,j+1}\| on n1 x n2 integer arrays with cyclic indices (F. Breuer, Ducci sequences in higher dimensions, INTEGERS 7 (2007) A24, p. 11). Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: all D2-sequences vanish if and only if min(n1, n2) \<= 2 (the 'if' direction is stated in the source); if n1 or n2 is a power of 2, every D2-sequence vanishes or is unbounded; if 4 divides n1 and n2 \>= 3 (or the reverse), some D2-sequence is unbounded. So the suggestion of the source that all D2-sequences vanish when n1 or n2 equals 4 is false. Checked exactly in CI: an explicit 4-row pattern P with D2^4(P) = 4 S(P) on the cylinder, the same identity on every 4 x n torus for n = 4..120, and a 4 x 3 array A with D2^3(A) = 2A. Not shown: the 3 x 3 divergence that the source attributes to Chamberland, and anything for sizes such as 3 x 5 where 4 divides neither side. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Clausing's Ducci matrices (Amer. Math. Monthly 2018) were not read.
 
 ### election_solution_points
 
@@ -727,12 +727,12 @@ Not new as examples, per the review of 2026-12-22: stable twisted states on dens
 **[Neighbourhoods in line graphs](../problems/line_graph_neighbourhoods/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `50cb84b24ef9`
 
-Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for the two problems of L. Soltes (Math. Slovaca 42 (1992) 427-436, pp. 434-435). Problem 1: for every n \>= 7 there are connected graphs G and H with n vertices and a bijection of the vertices under which corresponding vertices have isomorphic neighbourhoods, where G is a line graph and H is not; there are none with at most 6 vertices, and exactly one pair with 7. Problem 2: for n \>= 2 a line graph with n vertices and pairwise nonisomorphic neighbourhoods exists if and only if n \>= 7, and then there is a connected one. Also: condition (C2) in Theorem 5 of the source cannot be weakened, since for every member of his set f there is a pair as in Problem 1 in which it is the only member of f that occurs; both graphs can be connected except for P\_4, where G is never connected. In CI, by going through all graphs with at most 7 vertices: the statements for at most 7 vertices, and the 18 graphs that start the induction for Problem 2. No earlier answer was found in the places listed in STATEMENT.md, and a paper of 2025 repeats Problem 2 as open, but some older papers on such graphs were not read, and neither were Google Scholar, MathSciNet and zbMATH.
+Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for the two problems of L. Soltes (Math. Slovaca 42 (1992) 427-436, pp. 434-435). Problem 1: for every n \>= 7 there are connected graphs G and H with n vertices and a bijection of the vertices under which corresponding vertices have isomorphic neighbourhoods, where G is a line graph and H is not; there are none with at most 6 vertices, and exactly one pair with 7. Problem 2: for n \>= 2 a line graph with n vertices and pairwise nonisomorphic neighbourhoods exists if and only if n \>= 7, and then there is a connected one. Also: condition (C2) in Theorem 5 of the source cannot be weakened, since for every member of his set f there is a pair as in Problem 1 in which it is the only member of f that occurs; both graphs can be connected except for P\_4, where G is never connected. In CI, by going through all graphs with at most 7 vertices: the statements for at most 7 vertices, and the 18 graphs that start the induction for Problem 2. No earlier answer was found in the places listed in STATEMENT.md, and a paper of 2025 repeats Problem 2 as open, but some older papers on such graphs were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### m_bipartite_ramsey
 
@@ -835,12 +835,12 @@ Reproduction plus partial screens; the cell stays open (30 \<= R(K222,K222) \<= 
 **[Odd dominating sets of complements of cycle powers](../problems/odd_domination_cycle_powers/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `eda3cb0d33a6`
 
-Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for one conjecture and six problems of Y. Caro, W. F. Klostermeyer, J. L. Goldwasser and R. Yuster (doi:10.7151/dmgt.1137, Conjecture 1, Problems 1 and 7; J. Combin. Math. Combin. Comput. 44 (2003), Problems 1, 2 and 4; doi:10.7151/dmgt.1276, section 4). For n \>= 2k + 2 let G be the complement of the k-th power of the n-cycle and K the even one of k, k + 1. The least odd dominating set of G has n/max(gcd(n, k), gcd(n, k + 1)) elements for odd n, n/gcd(n, K) for even n if 2 does not divide n more often than K, and otherwise n/2. For n \>= 2k + 3 some odd dominating set induces a connected graph, except exactly if 8 \| n, n \>= 16, k is n/2 - 2 or n/2 - 3 and (n, k) is not (24, 9). The largest period of such a set is 2k(k + 1). For every even n \>= 6 there is a graph of order n for which the least sizes for it and its complement add up to 2n - 3, and for every odd n \>= 5 one with 2n; that these sums can't be larger was proved by Caro and Klostermeyer in 2003. In CI: small orders, by going through all sets. No earlier answer was found in the places listed in STATEMENT.md, but a thesis of 2015 on the subject was not read, and Google Scholar, MathSciNet and zbMATH were not searched.
+Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for one conjecture and six problems of Y. Caro, W. F. Klostermeyer, J. L. Goldwasser and R. Yuster (doi:10.7151/dmgt.1137, Conjecture 1, Problems 1 and 7; J. Combin. Math. Combin. Comput. 44 (2003), Problems 1, 2 and 4; doi:10.7151/dmgt.1276, section 4). For n \>= 2k + 2 let G be the complement of the k-th power of the n-cycle and K the even one of k, k + 1. The least odd dominating set of G has n/max(gcd(n, k), gcd(n, k + 1)) elements for odd n, n/gcd(n, K) for even n if 2 does not divide n more often than K, and otherwise n/2. For n \>= 2k + 3 some odd dominating set induces a connected graph, except exactly if 8 \| n, n \>= 16, k is n/2 - 2 or n/2 - 3 and (n, k) is not (24, 9). The largest period of such a set is 2k(k + 1). For every even n \>= 6 there is a graph of order n for which the least sizes for it and its complement add up to 2n - 3, and for every odd n \>= 5 one with 2n; that these sums can't be larger was proved by Caro and Klostermeyer in 2003. In CI: small orders, by going through all sets. No earlier answer was found in the places listed in STATEMENT.md, but a thesis of 2015 on the subject was not read, and Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### one_interior_lattice_point
 
@@ -1159,12 +1159,12 @@ S(2) = 4, a reproduction of a classical result (Schur 1916; OEIS A045652), nothi
 **[A self-generating numeration system of Garth, Palmer and Ta is based and greedy](../problems/self_generating_numeration_based/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `60de8a0dff34`
 
-S\_F = smallest set containing 0 closed under the maps of F, in binary, in radix order (D. Garth, J. Palmer, H. Ta, Self generating sets and numeration systems, INTEGERS 9 Supplement (2009) Article 4, Section 5, p. 14). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for F = {2x, 4x+1, 16x+3, 32x+11}, S\_F is based with base 1, 2, 4, 7, 13, b\_n = b\_(n-1) + b\_(n-2) + b\_(n-4) + b\_(n-5), and greedy, which is the conjecture of the source; its non-zero elements are the binary words starting with 1 that avoid 111 and 11011. More generally, for the maps F\_d = {2^j x + c\_j : t\_j = 1} of a binary simple Parry word d = t\_1 ... t\_m, S\_F\_d is based if and only if every minimal forbidden word of the beta-shift of d is a palindrome, and then it is greedy; this covers Theorem 2 of the source, whose systems are therefore also greedy. The general characterization asked for in the source, for all F, is not given. Checked in CI: the conjecture on all 173244 elements below 2^20, greediness for all n \< b\_16 by listing all binary words of at most 16 letters, and the avoided words. The greedy-language lemma is a form of Bertrand-Mathis (1989), proved in full here. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH, OEIS and the beta-numeration surveys were not read.
+S\_F = smallest set containing 0 closed under the maps of F, in binary, in radix order (D. Garth, J. Palmer, H. Ta, Self generating sets and numeration systems, INTEGERS 9 Supplement (2009) Article 4, Section 5, p. 14). Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for F = {2x, 4x+1, 16x+3, 32x+11}, S\_F is based with base 1, 2, 4, 7, 13, b\_n = b\_(n-1) + b\_(n-2) + b\_(n-4) + b\_(n-5), and greedy, which is the conjecture of the source; its non-zero elements are the binary words starting with 1 that avoid 111 and 11011. More generally, for the maps F\_d = {2^j x + c\_j : t\_j = 1} of a binary simple Parry word d = t\_1 ... t\_m, S\_F\_d is based if and only if every minimal forbidden word of the beta-shift of d is a palindrome, and then it is greedy; this covers Theorem 2 of the source, whose systems are therefore also greedy. The general characterization asked for in the source, for all F, is not given. Checked in CI: the conjecture on all 173244 elements below 2^20, greediness for all n \< b\_16 by listing all binary words of at most 16 letters, and the avoided words. The greedy-language lemma is a form of Bertrand-Mathis (1989), proved in full here. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH, OEIS and the beta-numeration surveys were not read.
 
 ### sibuya_stirling_second_kind
 

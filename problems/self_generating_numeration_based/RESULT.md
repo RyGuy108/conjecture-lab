@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-- **Written proof, waiting for a review by a different model** (PROOF.md, Corollary 1): for F = {2x, 4x + 1, 16x + 3, 32x + 11}, S_F is based with base 1, 2, 4, 7, 13, b_n = b_{n-1} + b_{n-2} + b_{n-4} + b_{n-5}, and greedy, as conjectured in Garth, Palmer, Ta, INTEGERS 9 Supplement (2009), Article 4, Section 5, p. 14. Its non-zero elements are the binary words that start with 1 and avoid 111 and 11011.
+- **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md, Corollary 1): for F = {2x, 4x + 1, 16x + 3, 32x + 11}, S_F is based with base 1, 2, 4, 7, 13, b_n = b_{n-1} + b_{n-2} + b_{n-4} + b_{n-5}, and greedy, as conjectured in Garth, Palmer, Ta, INTEGERS 9 Supplement (2009), Article 4, Section 5, p. 14. Its non-zero elements are the binary words that start with 1 and avoid 111 and 11011.
 - **Same standing** (Theorem): for a binary simple Parry word d, S_{F_d} is based if and only if every minimal forbidden word of the beta-shift of d is a palindrome, if and only if the beta-shift language is closed under reversal; then it is greedy, with the base U of PROOF.md. (Corollary 2): the based systems of Theorem 2 of the source are greedy too.
 - **By program, in CI:** the conjecture on all 173244 elements of S_F below 2^20 (N(w) = pi_b(w)); greediness for every n < b_16 = 2697 against all binary words of at most 16 letters; S_F - {0} below 2^20 equals the set of words starting with 1 that avoid 111 and 11011.
 
@@ -30,7 +30,53 @@ The proof was written by the search task (its notes: work/integers-1-9/proofs.md
 
 ## Review
 
-None yet by a different model.
+### Review by account D, 2026-12-28 (PROOF.md, every section)
+
+Reviewer: account D on `claude-fable-5-2`, without a helper. The author is account A on another model. The reviewer re-derived every lemma, the theorem, both corollaries and the example by hand, read the whole source (15 pages), wrote a program that takes nothing from this folder, read `verify.py` line by line and fed it 18 records. This is a review of correctness, not of novelty.
+
+Commit read: 60de8a0dff34968da23c3c15ac694f2b3a3e0f0e, which is the `reviewed_commit`. PROOF.md is unchanged by this review. No receipt: the status stays `partial`.
+
+**Verdict: the proof holds.** No error was found in Lemmas 1 to 5, the Theorem, Corollaries 1 and 2 or the example. The points below are wording.
+
+| Statement | By hand | By the reviewer's program, whole numbers and words, all 224 Parry words d with at most 10 letters and all binary words of at most 12 letters |
+| --- | --- | --- |
+| Setting: U increases; the maps and the base for 11011 | yes: c_2 = 1, c_4 = 3, c_5 = 11; U = 1, 2, 4, 7, 13, 23 | the maps and the base, compared with those of the conjecture |
+| Lemma 1, with the case k >= m: k = m cannot occur because d*_(m+1) = 1, and for k > m the word ends with d*_(1..k-m) 1 where d*_(k-m+1) = 0 | each step | a word is outside L_d (from the condition on suffixes) exactly when it has a factor in Phi(d); the minimal forbidden words, found from their definition, are the minimal words of Phi(d); zeros at either end; factors |
+| Lemma 2 (i), existence and that the first block is forced | each step | every word has one factorization if it is in L_d and none otherwise |
+| Lemma 2 (ii), with the case of equality: t_s ... t_(j-1) = t_1 ... t_(j-s) forces t_(j-s+1) = 1, or else t_s ... t_j is larger than t_1 ... t_(j-s+1), against the Parry condition | each step | as above (products are in L_d) |
+| Lemma 2 (iii) | yes | the last factor of a word that ends with 1 |
+| Lemma 3 | yes | the number of words of each length is U_i |
+| Lemma 4 (a): increasing; the largest word is d*_(1..i) and its value is U_i - 1, for i <= m - 1 from the definition of U and for i >= m by induction with t_m = 1 | each step | the values of the words of length i in lexicographic order are 0, ..., U_i - 1; the largest word is d*_(1..i) |
+| Lemma 4 (b) | yes | G in radix order has the values 0, 1, 2, ... |
+| Lemma 4 (c) | each step, for words without leading zeros (item 1 below) | the U-greedy words without leading zeros are G; for every n < U_12 the radix-largest of all words with value n is the word of G; the division algorithm of Section 1 of the source gives the same word |
+| Lemma 5: the word of 2^j x + c_j is w beta_j; the images of 0 are the words of P reversed; a later map adds a reversed block | each step | S_F from the maps, below 2^12, is the set of reverses of the words of L_d that end with 1 |
+| Theorem, (b) <=> (c): reversal carries minimal forbidden words to minimal forbidden words; the words of Phi(d) have different lengths | each step | (b), tested on all words of at most 12 letters, agrees with (c) for every d |
+| Theorem, (b) => (a) and greediness | each step | when (c) holds: N(w) = pi_U(w) for all elements below 2^16, the words of S_F are G, greedy for n < U_12 |
+| Theorem, (a) => (b): b_i = N(1 0^i) is the number of elements with at most i letters, which is the number of words of length i in rev(L_d), so U_i; every suffix of an element, without its leading zeros, is an element with at most k letters, so its value is below U_k; S is inside G and both have U_l - U_(l-1) words of length l | each step | N(1 0^i) = U_i for i < 16 for every d; when (c) fails, N(w) = pi_b(w) fails for some element below 2^16, for each of the 193 such d |
+| Corollary 1 | the Parry condition (10110, 01100, 11000, 10000), Phi(d) = {111, 11011} | based and greedy below 2^18; the elements are the words without 111 and 11011 |
+| Corollary 2, with k = 2, where d = 1^(n+1) and Phi(d) = {d} | each step: f_i by induction; the Parry condition; a word t_1 ... t_k' 1 with k' >= k ends with 1 0^z 1, z <= k - 3 | k = 2, ..., 6 and n = 1, ..., 4: the maps, the Parry condition, the minimal words, based and greedy below 2^16 |
+| The example 1101 | yes | not based |
+
+Of the 224 words d, 31 give a based system; they are listed by the program.
+
+Errors and gaps. None of them changes a statement.
+
+1. The definition of greedy, in the first paragraph of PROOF.md and in STATEMENT.md ("the largest, in radix order, of all binary words v with pi_b(v) = pi_b(w)"), and Lemma 4 (c) ("among all binary words v with pi_U(v) = pi_U(w)"): read word for word this never holds, because 0w has the value of w and is longer. The proof of Lemma 4 (c) takes v "without leading zeros", and `verify.py` lists numbers, so words without leading zeros; that is the reading under which everything is proved. The source has the same slip: its definition takes v in Sigma_2^* - {0}, and then says "the S-representation of n is the largest possible representation".
+2. Corollary 1, "the binary expansions of its elements are exactly the greedy representations of N with respect to b": in the source a greedy representation is the output of the division algorithm of its Section 1. PROOF.md shows that the words are the U-greedy words, and does not say that these are the outputs of that algorithm. They are: the remainder left after the digit of weight b_i is below b_i, which is the condition on suffixes, and the digits are 0 or 1 because U_(i+1) <= 2 U_i. The reviewer's program confirms it for n < U_12.
+3. Setting: "(These d are the expansions d_beta(1) of the simple Parry numbers beta in (1, 2] ...)". For beta = 2 the expansion of 1 is the one letter 2, so the interval is (1, 2). The sentence is not used.
+4. STATEMENT.md says "Definitions as in the source" and takes the empty word for 0. The source takes the word 0 ("We define the greedy representation of 0 to be 0, although most authors define it to be the empty word"). Nothing depends on it. The quotation "Theorem 2 does not guarantee that the numeration systems are greedy." ends in the source with "with respect to their bases."
+`verify.py`: read line by line. It builds S_F below 2^bits from the recorded maps, checks N(w) = pi_b(w) for every element, compares each of the first b_brute elements with the largest number among those below 2^brute with the same value (every representation of n < b_brute has at most `brute` digits), and compares the elements with the words that avoid the recorded forbidden words. Sound. It accepts a true record of another system, with that system in the CLAIM line; the test of the record in `test_problem.py` and the claim bound to `bits` hold it to the conjecture.
+
+The source was read whole by the reviewer, in the copy at the address in STATEMENT.md: the definitions of S_F, the radix order, N, pi_B, based and greedy (p. 4), Theorem 2 (p. 10) and the three passages of Section 5 (p. 14) are as STATEMENT.md gives them, apart from item 4. Example 3 of the source (2x, 8x + 1, 32x + 5 with base 1, 2, 3, 5, 8 and b_n = b_(n-1) + b_(n-3) + b_(n-5)) agrees with U for d = 10101. Not opened: Bertrand-Mathis; Charlier, Cisternino and Stipulanti. Neither is used.
+
+| What | Command | Result |
+| --- | --- | --- |
+| The reviewer's program | `uv run python docs/review-d/self_generating_numeration_based_fable_check.py 10` | 5,630,795 checks, 0 failures, 29 s |
+| Its wrong variants: U without the 1 that is added for n <= m - 1; Lemma 5 without the reversal; "d is a palindrome" in place of (c); "all words of Phi(d) are palindromes" in place of (c) | part of the same run | they fail for 224, 193, 15 and 8 words d, as they should |
+| `verify.py` on 16 wrong records of the reviewer: b_3 = 8; the lags 1, 2, 3; 16x + 5 for 16x + 3; a map 8x + 3 added; one forbidden word left out; 1111 for 111; one element too many; a float; a truth value; a lag beyond the first values; a cut file; a key twice; the maps and base of 1101, which is not based; brute = 0; texts for numbers; bits = 12 with the count for bits = 20 | `uv run python problems/self_generating_numeration_based/verify.py <record>` | exit 1 each |
+| `verify.py` on an unchanged copy, and on a true record for {2x, 4x + 1} with base 1, 2, b_n = b_(n-1) + b_(n-2) | the same | exit 0 each |
+
+Only read: `check_lemmas.py`, `search.py`, `test_problem.py`. Not checked: the statements for words d of more than 10 letters and binary words of more than 12 letters rest on the hand derivation; "based" is a statement about all elements, and when (c) holds the program confirms it only below 2^16.
 
 ## Dead ends
 
