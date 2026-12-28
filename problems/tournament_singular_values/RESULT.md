@@ -27,6 +27,8 @@ Before the folder was made, all labelled tournaments with 3 to 6 vertices were t
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** the equality case of the Corollary leaves out p = 2, and section 7 names the order of the rows for the Pfaffian. No statement changed.
+
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model that read the proof on its own and wrote the test program; I then re-derived every step myself, reran the program and read `verify.py` line by line. Author: account A on another model (COLLAB.md), so this is a review by a different model for

@@ -1145,7 +1145,6 @@ verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1030", "https://journals.uwyo.edu/index.php/ela/article/download/61/61"]
 statement = "Conjecture on pp. 51-52 and Remark 2.3(4), p. 43"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "c60526313e608834b9034756590a305f239705e3"
 
 [problems.turan_3graphs_flag]
 title = "Turán densities of small 3-graphs by flag-algebra certificates"
