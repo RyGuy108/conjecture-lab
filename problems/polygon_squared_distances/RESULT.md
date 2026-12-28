@@ -26,6 +26,8 @@ Before the folder was made, two other programs looked for the minimum by numeric
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** section 1 gives the reasons why D is compact, and the paragraph after Theorem 2 says what arXiv:0912.3929v4 already has. No statement changed.
+
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model that read the proof on its own and wrote the test program; I then re-derived every step myself, reran the program, read `verify.py` line by line and opened arXiv:0912.3929v4 in full. Author:

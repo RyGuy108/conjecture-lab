@@ -777,7 +777,6 @@ verify = ["verify.py"]
 source = ["doi:10.1080/00029890.2008.11920535", "arXiv:0912.3929"]
 statement = "Remaining open problem 1, p. 354"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "85308d5540ba622a94ca2c42c44ef7dbafcd8a19"
 
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"
