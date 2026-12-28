@@ -2476,6 +2476,22 @@
 \@namedef{claim@rows@naw_fcc_walks}{%
   A336907: a(n) $=$ 1, 12, 84, 564, 3804, 25308, 167796, 1108452, 7305132, 48043044, 315466884, 2068604028, 13549151244, 88658702484, 579649775796, 3786953782764, 24724822825740 for every n from 0 to 16 & $\ge$ 15 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   A336907 a(17) $=$ 161334270752988 & no published a(17) found: OEIS A336907 ends at a(15) (novelty.toml, 2026-12-24) & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{neighbourhood_realization_posets/small_posets}{}{all connected transitive acyclic digraphs with n points have finite neighbourhood realizations, as (n, how many): (1, 1), (2, 1), (3, 3), (4, 10)}%
+  {a realization for height 1 that need not be finite: the source, with the problem on p. 134 (opened 2026-12-27)}%
+  {a realization for height 1 that need not be finite: the source, with the problem on p. 134 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{neighbourhood_realization_posets/height_two}{}{acyclic digraphs without any neighbourhood realization, as (points, arcs): (6, 9)}%
+  {not treated in the source (opened 2026-12-27)}%
+  {not treated in the source (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{neighbourhood_realization_posets/all_posets}{}{every finite transitive acyclic digraph, and so every finite acyclic digraph of height 1, has a finite neighbourhood realization}%
+  {a realization for height 1 that need not be finite: the source, with the problem on p. 134 (opened 2026-12-27)}%
+  {a realization for height 1 that need not be finite: the source, with the problem on p. 134 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@neighbourhood_realization_posets}{%
+  all connected transitive acyclic digraphs with n points have finite neighbourhood realizations, as (n, how many): (1, 1), (2, 1), (3, 3), (4, 10) & a realization for height 1 that need not be finite: the source, with the problem on p. 134 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  acyclic digraphs without any neighbourhood realization, as (points, arcs): (6, 9) & not treated in the source (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  every finite transitive acyclic digraph, and so every finite acyclic digraph of height 1, has a finite neighbourhood realization & a realization for height 1 that need not be finite: the source, with the problem on p. 134 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{octahedron_ramsey_k222/r_k222_lower}{30}{R(K\_\{2,2,2\},K\_\{2,2,2\}) $\ge$ 30}%
   {$\ge$ 30}%
   {H. Harborth, S. Krause, Util. Math. 70 (2006) 197-200 (abstract and zbMATH review only, opened 2026-12-23); S. P. Radziszowski, DS1.18, item 5.13 (opened 2026-12-21)}%
@@ -2932,6 +2948,42 @@
   for n $=$ 3 to 24, a strictly convex n-gon with 8 n T\_n $<$ (1 + 10\textasciicircum{}-7) (n\textasciicircum{}2 - 1) P\textasciicircum{}2 & examples with T\_n near n P\textasciicircum{}2/8 are credited to Novotny 2009 in arXiv:0912.3929v4 (opened 2026-12-26) & re-checked by \texttt{verify.py} in CI on every pull request \\
   there is no convex n-gon, n $\ge$ 3, with 8 n T\_n $<$ (n\textasciicircum{}2 - 1) P\textasciicircum{}2, and no strictly convex one with equality other than the equilateral triangle & T\_n $\ge$ 2 n P\textasciicircum{}2/(3 pi\textasciicircum{}2): Januszewski, Geombinatorics XX(3) (2011), as quoted in arXiv:0912.3929v4, p. 2 (opened 2026-12-26). A paper of the same author of 2012 was not read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\
   there is no closed polygon with n vertices, n even, with T\_n $<$ P\textasciicircum{}2/4, and none with n odd and T\_n $<$ P\textasciicircum{}2/(4 cos\textasciicircum{}2(pi/(2n))) or with the sum of all distances below (n+1)P/4 & T\_n $\ge$ P\textasciicircum{}2/8, and n P/4 for the sum of all distances: arXiv:0912.3929v4, Theorems 1 and 3 (opened 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{polynomial_preserving_maps/determinant_four_elements}{}{over the field with 4 elements there are a homogeneous polynomial P of degree 3 in 6 variables with rad P $=$ 0 and dim L\_P $=$ 3, and a map phi that is not linear, with P(x + c y) $=$ P(phi(x) + c phi(y)) for all x, y and c}%
+  {Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27)}%
+  {Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{polynomial_preserving_maps/two_elements}{}{over the field with 2 elements there are a homogeneous polynomial P of degree 3 in 3 variables with rad P $=$ 0 and dim L\_P $=$ 3, and a map phi that is not linear, with P(x + c y) $=$ P(phi(x) + c phi(y)) for all x, y and c}%
+  {Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27)}%
+  {Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{polynomial_preserving_maps/three_elements}{}{over the field with 3 elements there are a homogeneous polynomial P of degree 4 in 2 variables with rad P $=$ 0 and dim L\_P $=$ 2, and a map phi that is not linear, with P(x + c y) $=$ P(phi(x) + c phi(y)) for all x, y and c}%
+  {Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27)}%
+  {Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{polynomial_preserving_maps/four_elements}{}{over the field with 4 elements there are a homogeneous polynomial P of degree 6 in 2 variables with rad P $=$ 0 and dim L\_P $=$ 2, and a map phi that is not linear, with P(x + c y) $=$ P(phi(x) + c phi(y)) for all x, y and c}%
+  {Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27)}%
+  {Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{polynomial_preserving_maps/five_elements}{}{over the field with 5 elements there are a homogeneous polynomial P of degree 8 in 2 variables with rad P $=$ 0 and dim L\_P $=$ 2, and a map phi that is not linear, with P(x + c y) $=$ P(phi(x) + c phi(y)) for all x, y and c}%
+  {Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27)}%
+  {Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{polynomial_preserving_maps/gradient_condition}{}{over every perfect field F of characteristic p with more than 2p-1 elements there are a homogeneous polynomial P of degree 2p-1 $<$ \textbar{}F\textbar{} with rad P $=$ 0 and a map that preserves P and is not additive}%
+  {Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27)}%
+  {Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{polynomial_preserving_maps/degree_condition}{}{over every finite field there are a homogeneous polynomial P with rad P $=$ 0 and dim L\_P equal to the number of variables and a map that preserves P and is not additive}%
+  {Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27)}%
+  {Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@polynomial_preserving_maps}{%
+  over the field with 4 elements there are a homogeneous polynomial P of degree 3 in 6 variables with rad P $=$ 0 and dim L\_P $=$ 3, and a map phi that is not linear, with P(x + c y) $=$ P(phi(x) + c phi(y)) for all x, y and c & Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  over the field with 2 elements there are a homogeneous polynomial P of degree 3 in 3 variables with rad P $=$ 0 and dim L\_P $=$ 3, and a map phi that is not linear, with P(x + c y) $=$ P(phi(x) + c phi(y)) for all x, y and c & Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  over the field with 3 elements there are a homogeneous polynomial P of degree 4 in 2 variables with rad P $=$ 0 and dim L\_P $=$ 2, and a map phi that is not linear, with P(x + c y) $=$ P(phi(x) + c phi(y)) for all x, y and c & Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  over the field with 4 elements there are a homogeneous polynomial P of degree 6 in 2 variables with rad P $=$ 0 and dim L\_P $=$ 2, and a map phi that is not linear, with P(x + c y) $=$ P(phi(x) + c phi(y)) for all x, y and c & Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  over the field with 5 elements there are a homogeneous polynomial P of degree 8 in 2 variables with rad P $=$ 0 and dim L\_P $=$ 2, and a map phi that is not linear, with P(x + c y) $=$ P(phi(x) + c phi(y)) for all x, y and c & Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  over every perfect field F of characteristic p with more than 2p-1 elements there are a homogeneous polynomial P of degree 2p-1 $<$ \textbar{}F\textbar{} with rad P $=$ 0 and a map that preserves P and is not additive & Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  over every finite field there are a homogeneous polynomial P with rad P $=$ 0 and dim L\_P equal to the number of variables and a map that preserves P and is not additive & Yurkov, arXiv:2604.23690v1, Remark 5.6 and section 7 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{qary_covering_codes/k7_7_3}{343}{K\_7(7,3) $\le$ 343}%
   {$\le$ 343}%
   {Keri's 2011 table (not opened), as parsed in github.com/Mapika/coldcase at 56a8cce and unchanged in arXiv:2608.19872 (STATEMENT.md; opened 2026-12-14)}%

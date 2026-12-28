@@ -636,6 +636,17 @@ claim = "Terms of OEIS A336907 (n-step self-avoiding walks on the fcc lattice wi
 verify = ["verify.py"]
 reviewed_commit = "026c4a13f6f4f78a1625e927fffd51a71855a2ce"
 
+[problems.neighbourhood_realization_posets]
+title = "Finite neighbourhood realizations of posets"
+status = "partial"
+area = "graphs"
+summary = "For every finite poset there is a finite digraph in which the out-neighbours of every vertex look like the poset; this settles a problem of Zelinka (1991). Written proof, waiting for review."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that every finite transitive acyclic digraph has a finite neighbourhood realization, that is, a finite digraph in which the out-neighbours of every vertex induce a copy of it. Acyclic digraphs of height 1 are of this kind, so this answers the problem of B. Zelinka (Arch. Math. (Brno) 27 (1991) 133-135, p. 134) with yes. For height 2 it can fail: a digraph with 6 points and 9 arcs has no realization, finite or infinite. In CI: realizations of all 15 connected posets with at most 4 points, and the digraph with 6 points. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["https://dml.cz/bitstream/handle/10338.dmlcz/107412/ArchMath_027-1991-1_16.pdf"]
+statement = "Problem on p. 134"
+lemma_check = "check_lemmas.py"
+
 [problems.octahedron_ramsey_k222]
 title = "Two-colour Ramsey number of the octahedron K_{2,2,2}"
 status = "partial"
@@ -791,6 +802,17 @@ source = ["doi:10.1080/00029890.2008.11920535", "arXiv:0912.3929"]
 statement = "Remaining open problem 1, p. 354"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "85308d5540ba622a94ca2c42c44ef7dbafcd8a19"
+
+[problems.polynomial_preserving_maps]
+title = "Maps that preserve a polynomial and are not linear"
+status = "partial"
+area = "matrices"
+summary = "Two conditions in a theorem of Yurkov (2026) on maps that preserve a polynomial cannot be dropped. Examples over fields with 2 to 5 elements in CI, general ones with a written proof."
+claim = "In CI: over the field with 4 elements a cubic form in 6 variables, and over the fields with 2 to 5 elements forms in 2 or 3 variables, are preserved by maps that are not linear, while only one of the two conditions of Theorem 5.5 of A. Yurkov (arXiv:2604.23690) fails. So neither condition can be omitted. Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of such examples in every characteristic. The version in J. Algebra was not read. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["arXiv:2604.23690"]
+statement = "Remark 5.6 and section 7"
+lemma_check = "check_lemmas.py"
 
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"

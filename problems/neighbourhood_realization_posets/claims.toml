@@ -1,0 +1,40 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "small_posets"
+kind = "existence"
+statement = "all connected transitive acyclic digraphs with n points have finite neighbourhood realizations, as (n, how many): (1, 1), (2, 1), (3, 3), (4, 10)"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "a realization for height 1 that need not be finite: the source, with the problem on p. 134 (opened 2026-12-27)"
+
+[[claim]]
+id = "height_two"
+kind = "existence"
+statement = "acyclic digraphs without any neighbourhood realization, as (points, arcs): (6, 9)"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not treated in the source (opened 2026-12-27)"
+
+[[claim]]
+id = "all_posets"
+kind = "existence"
+statement = "every finite transitive acyclic digraph, and so every finite acyclic digraph of height 1, has a finite neighbourhood realization"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1 and its corollary; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "a realization for height 1 that need not be finite: the source, with the problem on p. 134 (opened 2026-12-27)"
