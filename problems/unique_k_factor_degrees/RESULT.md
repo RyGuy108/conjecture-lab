@@ -25,6 +25,8 @@ Outside this folder an integer program found no second k-factor in the graphs fo
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** section 6 tells the graphs it describes (88 and 6,172 vertices) from the smaller recorded ones, which the old text confused, and names the hub of a merged piece; section 5 has a proof of the fact on degree sequences, and section 1 says that (1) holds for f-factors too. No statement changed.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper session on the same model. The author is account A on another model. The lead reviewer re-derived sections 1 to 6 by hand, with all 21 steps of the list in section 6, opened the source, wrote a small program for the table of q and for (2), read how `search.py` builds the graphs of section 6, and re-ran the helper's program and its records. The helper re-derived the same sections separately, wrote the larger program and the wrong records, and opened the source. This is a review of correctness, not of novelty.

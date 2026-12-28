@@ -1204,7 +1204,6 @@ verify = ["verify.py"]
 source = ["https://ajc.maths.uq.edu.au/pdf/69/ajc_v69_p063.pdf"]
 statement = "Problem 2.5, p. 66"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "eda3cb0d33a6cbc8a091a15b08db3ef3dc274679"
 
 [problems.van_der_waerden_lower]
 title = "Van der Waerden numbers: lower bounds"
