@@ -1050,6 +1050,27 @@
   R\_cyc(NM\_70,K\_9) $\ge$ 321 & $\ge$ 315 & re-checked by \texttt{verify.py} in CI on every pull request \\
   R\_cyc(NM\_80,K\_11) $\ge$ 451 & $\ge$ 440 & re-checked by \texttt{verify.py} in CI on every pull request \\
   R\_cyc(NM\_\{2(l+8)\},K\_l) $\ge$ l\textasciicircum{}2+9l-9 for every l $\ge$ 10 & no bound with an explicit k found in print (searched 2026-12-24). With k $=$ l + 8 the statement exceeds kl by l - 9. PROOF.md proves it for l $\ge$ 5, but for l $\le$ 9 it is no better than the elementary bound kl. For each fixed l, arXiv:2611.08375, Theorem 4.1, gives (l-1+sqrt(l-1)+o(1))k for arbitrarily large k that are not named & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{election_solution_points/nine_voters_radii}{}{for majority rule with the nine voters (-96, 0, 40), (-96, 0, -40), (48, 84, 40), (48, 84, -40), (48, -84, 40), (48, -84, -40), (8, 0, 0), (-4, 7, 0), (-4, -7, 0) the finagle radius and the epsilon radius are at least 93/20 at every point of the plane x3 $=$ 0 and less than 93/20 at (0, 0, 4)}%
+  {uniqueness is left open by Tovey, J. Theoretical Politics 23 (2011), author's copy p. 3, and by Nganmeni, thesis 2016, p. 112 (both opened 2026-12-27)}%
+  {uniqueness is left open by Tovey, J. Theoretical Politics 23 (2011), author's copy p. 3, and by Nganmeni, thesis 2016, p. 112 (both opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{election_solution_points/not_unique_in_space}{}{for every m $\ge$ 3 there are nine voters in R\textasciicircum{}m with at least two finagle points and with at least two points in the eps*-core}%
+  {open in the two sources (opened 2026-12-27)}%
+  {open in the two sources (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{election_solution_points/finagle_plane}{}{there is no proper simple game without a core point, for voters in the plane, with two finagle points or with a local minimum of the finagle radius that is not the least value}%
+  {open in the two sources (opened 2026-12-27)}%
+  {open in the two sources (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{election_solution_points/strong_point}{}{there is no proper simple game without a core point, for voters in R\textasciicircum{}m with m $\ge$ 2, with two strong points}%
+  {m $=$ 2 and majority rule: Owen and Shapley, Int. J. Game Theory 18 (1989), as quoted by Nganmeni, thesis 2016, p. 112 (opened 2026-12-27; the paper of 1989 was not read)}%
+  {m $=$ 2 and majority rule: Owen and Shapley, Int. J. Game Theory 18 (1989), as quoted by Nganmeni, thesis 2016, p. 112 (opened 2026-12-27; the paper of 1989 was not read)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@election_solution_points}{%
+  for majority rule with the nine voters (-96, 0, 40), (-96, 0, -40), (48, 84, 40), (48, 84, -40), (48, -84, 40), (48, -84, -40), (8, 0, 0), (-4, 7, 0), (-4, -7, 0) the finagle radius and the epsilon radius are at least 93/20 at every point of the plane x3 $=$ 0 and less than 93/20 at (0, 0, 4) & uniqueness is left open by Tovey, J. Theoretical Politics 23 (2011), author's copy p. 3, and by Nganmeni, thesis 2016, p. 112 (both opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  for every m $\ge$ 3 there are nine voters in R\textasciicircum{}m with at least two finagle points and with at least two points in the eps*-core & open in the two sources (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no proper simple game without a core point, for voters in the plane, with two finagle points or with a local minimum of the finagle radius that is not the least value & open in the two sources (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no proper simple game without a core point, for voters in R\textasciicircum{}m with m $\ge$ 2, with two strong points & m $=$ 2 and majority rule: Owen and Shapley, Int. J. Game Theory 18 (1989), as quoted by Nganmeni, thesis 2016, p. 112 (opened 2026-12-27; the paper of 1989 was not read) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{fermat_digit_sum_prime/no_prime_to_30}{30}{A108301: the decimal digit sum a(n) of 2\textasciicircum{}(2\textasciicircum{}n)+1 is not prime for any n from 12 up to 30}%
   {$\ge$ 33}%
   {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19); its a(28..33) are the cross-checked terms}%
@@ -2145,6 +2166,37 @@
   N\_hom(17/25) $\ge$ 195 & no published lower bound for this class found; the class is defined here (STATEMENT.md) & re-checked by \texttt{verify.py} in CI on every pull request \\
   N\_hom(2/3) $\ge$ 44 & no published lower bound for this class found; the class is defined here (STATEMENT.md) & re-checked by \texttt{verify.py} in CI on every pull request \\
   N\_hom(681/1000) $\ge$ 208 & no published lower bound for this class found; the class is defined here (STATEMENT.md) & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{line_graph_neighbourhoods/eighteen_line_graphs}{}{for each n $=$ 7, ..., 20, 27, ..., 30 there is a connected line graph with n vertices and pairwise nonisomorphic neighbourhoods}%
+  {Sedlacek's graphs are not line graphs, as the source says on p. 435 (opened 2026-12-27)}%
+  {Sedlacek's graphs are not line graphs, as the source says on p. 435 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{line_graph_neighbourhoods/none_up_to_six}{}{there is no line graph with 2 to 6 vertices and pairwise nonisomorphic neighbourhoods}%
+  {no graph at all with 2 to 5 vertices: Ali, Chartrand and Zhang, doi:10.7151/dmgt.2521, abstract (seen 2026-12-27)}%
+  {no graph at all with 2 to 5 vertices: Ali, Chartrand and Zhang, doi:10.7151/dmgt.2521, abstract (seen 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{line_graph_neighbourhoods/one_pair_up_to_seven}{}{up to isomorphism, the number of pairs of a line graph and a graph that is not a line graph with at most 7 vertices and the same neighbourhoods is 1, with least number of vertices 7}%
+  {asked in the source, Problem 1, p. 434 (opened 2026-12-27)}%
+  {asked in the source, Problem 1, p. 434 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{line_graph_neighbourhoods/pairs_for_all_orders}{}{for every n $\ge$ 7 there are connected graphs G and H with n vertices and the same neighbourhoods such that G is a line graph and H is not}%
+  {asked in the source, Problem 1, p. 434, and in Acta Univ. Carolin. Math. Phys. 31 (1990), p. 105 (both opened 2026-12-27)}%
+  {asked in the source, Problem 1, p. 434, and in Acta Univ. Carolin. Math. Phys. 31 (1990), p. 105 (both opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{line_graph_neighbourhoods/line_graphs_for_all_orders}{}{for every n $\ge$ 7 there is a connected line graph with n vertices and pairwise nonisomorphic neighbourhoods}%
+  {asked in the source, Problem 2, p. 435 (opened 2026-12-27)}%
+  {asked in the source, Problem 2, p. 435 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{line_graph_neighbourhoods/each_member_of_f}{}{for every member of the set f of the source there is a pair of a line graph and a graph that is not a line graph with the same neighbourhoods in which it is the only member of f that occurs; both can be connected except for P\_4, where the line graph is never connected}%
+  {Theorem 5 (C2) of the source, p. 430: without neighbourhoods in f there is no such pair (opened 2026-12-27)}%
+  {Theorem 5 (C2) of the source, p. 430: without neighbourhoods in f there is no such pair (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@line_graph_neighbourhoods}{%
+  for each n $=$ 7, ..., 20, 27, ..., 30 there is a connected line graph with n vertices and pairwise nonisomorphic neighbourhoods & Sedlacek's graphs are not line graphs, as the source says on p. 435 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no line graph with 2 to 6 vertices and pairwise nonisomorphic neighbourhoods & no graph at all with 2 to 5 vertices: Ali, Chartrand and Zhang, doi:10.7151/dmgt.2521, abstract (seen 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  up to isomorphism, the number of pairs of a line graph and a graph that is not a line graph with at most 7 vertices and the same neighbourhoods is 1, with least number of vertices 7 & asked in the source, Problem 1, p. 434 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for every n $\ge$ 7 there are connected graphs G and H with n vertices and the same neighbourhoods such that G is a line graph and H is not & asked in the source, Problem 1, p. 434, and in Acta Univ. Carolin. Math. Phys. 31 (1990), p. 105 (both opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  for every n $\ge$ 7 there is a connected line graph with n vertices and pairwise nonisomorphic neighbourhoods & asked in the source, Problem 2, p. 435 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  for every member of the set f of the source there is a pair of a line graph and a graph that is not a line graph with the same neighbourhoods in which it is the only member of f that occurs; both can be connected except for P\_4, where the line graph is never connected & Theorem 5 (C2) of the source, p. 430: without neighbourhoods in f there is no such pair (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{m_bipartite_ramsey/br9_25_lower}{25}{BR\_9(K\_\{2,2\},K\_\{5,5\}) $\ge$ 25}%
   {$\ge$ 17}%
   {STATEMENT.md, literature check of 2026-12-21}%
@@ -3583,6 +3635,32 @@
   {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
 \@namedef{claim@rows@spencer_discrepancy_lower}{%
   C\_10c * sqrt(8) $\ge$ 5 & $\ge$ 5 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{stratified_sampling_precedence/grid_max_plus_mean}{}{for all n rates that are multiples of 1/d, (n, d) $=$ (2, 40), (3, 24), (4, 16), (5, 12), (6, 12), (7, 8), (8, 8): if max + mean $\le$ 1, then P(X $>$ Y) $\ge$ P(X $<$ Y), with equality only for equal rates}%
+  {n $=$ 2 for all rates: Boland, Singh and Cukic, doi:10.1239/jap/1077134668, Example 3 (opened 2026-12-27)}%
+  {n $=$ 2 for all rates: Boland, Singh and Cukic, doi:10.1239/jap/1077134668, Example 3 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{stratified_sampling_precedence/grid_max_plus_twice_mean}{}{for all n rates that are multiples of 1/d, (n, d) $=$ (2, 40), (3, 24), (4, 16), (5, 12), (6, 12), (7, 8), (8, 8): if max + 2 mean $\le$ 3/2, then P(X $>$ Y) $\ge$ P(X $<$ Y)}%
+  {}%
+  {}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{stratified_sampling_precedence/examples_above_three_halves}{}{there are rates with max + 2 mean $<$ 3/2 + 1/100 and P(X $>$ Y) $<$ P(X $<$ Y), for 5 values of max}%
+  {}%
+  {}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{stratified_sampling_precedence/best_constant}{}{there are no rates, not all equal, with max + mean $\le$ 1 (in particular none that are all at most 1/2) and P(X $>$ Y) $\le$ P(X $<$ Y); for every c $>$ 1/2 there are rates in (1/2, c] with P(X $>$ Y) $<$ P(X $<$ Y)}%
+  {conjectured for small rates in the source, Remark 3, p. 80 (opened 2026-12-27); for max + mean $\le$ 1/2 it follows from Darroch's theorem and from I. Kleiner, arXiv:2610.10664v1, Theorem 1.1, with an averaging argument (PROOF.md, section 5; opened 2026-12-27)}%
+  {conjectured for small rates in the source, Remark 3, p. 80 (opened 2026-12-27); for max + mean $\le$ 1/2 it follows from Darroch's theorem and from I. Kleiner, arXiv:2610.10664v1, Theorem 1.1, with an averaging argument (PROOF.md, section 5; opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{stratified_sampling_precedence/weaker_condition_limit}{}{there is no A $>$ 3/2 such that max + 2 mean $\le$ A implies P(X $>$ Y) $\ge$ P(X $<$ Y), and no B $>$ 1/4 such that mean $\le$ B implies it}%
+  {}%
+  {}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@stratified_sampling_precedence}{%
+  for all n rates that are multiples of 1/d, (n, d) $=$ (2, 40), (3, 24), (4, 16), (5, 12), (6, 12), (7, 8), (8, 8): if max + mean $\le$ 1, then P(X $>$ Y) $\ge$ P(X $<$ Y), with equality only for equal rates & n $=$ 2 for all rates: Boland, Singh and Cukic, doi:10.1239/jap/1077134668, Example 3 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for all n rates that are multiples of 1/d, (n, d) $=$ (2, 40), (3, 24), (4, 16), (5, 12), (6, 12), (7, 8), (8, 8): if max + 2 mean $\le$ 3/2, then P(X $>$ Y) $\ge$ P(X $<$ Y) &  & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there are rates with max + 2 mean $<$ 3/2 + 1/100 and P(X $>$ Y) $<$ P(X $<$ Y), for 5 values of max &  & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there are no rates, not all equal, with max + mean $\le$ 1 (in particular none that are all at most 1/2) and P(X $>$ Y) $\le$ P(X $<$ Y); for every c $>$ 1/2 there are rates in (1/2, c] with P(X $>$ Y) $<$ P(X $<$ Y) & conjectured for small rates in the source, Remark 3, p. 80 (opened 2026-12-27); for max + mean $\le$ 1/2 it follows from Darroch's theorem and from I. Kleiner, arXiv:2610.10664v1, Theorem 1.1, with an averaging argument (PROOF.md, section 5; opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no A $>$ 3/2 such that max + 2 mean $\le$ A implies P(X $>$ Y) $\ge$ P(X $<$ Y), and no B $>$ 1/4 such that mean $\le$ B implies it &  & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{sumfree_partition_cyclic/s3_41_lower}{36}{S\_3(41) $\ge$ 36}%
   {$=$ 36}%
   {H. Narasimhan, jeffdoesmath.com/research, values for n $\le$ 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)}%
@@ -3806,6 +3884,32 @@
   Sun's Conjecture 3.8 (differences): the primes p $\ge$ 7 without a cycle are exactly 7, 11, 13, checked for every prime up to 10000 & STATEMENT.md found no stated verification (searches of 2026-12-13) & re-checked by \texttt{verify.py} in CI on every pull request \\
   Conjecture 3.7(ii) of Sun and Hou (sums): the primes p $\ge$ 7 without a cycle are exactly 7, 11, 13, 19, checked for every prime up to 10000 & $\ge$ 544 & re-checked by \texttt{verify.py} in CI on every pull request \\
   Conjecture 3.7(ii) of Sun and Hou (differences): the primes p $\ge$ 7 without a cycle are exactly 7, 13, checked for every prime up to 10000 & $\ge$ 544 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{symmetric_hitting_times/order_24}{}{there is a connected graph with 24 vertices, the degrees 7 and 8, diameter 3 and symmetric hitting times}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{symmetric_hitting_times/order_72}{}{there is a connected graph with 72 vertices, the degrees 7 and 8, diameter 4 and symmetric hitting times}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{symmetric_hitting_times/diameter_2}{}{there is a connected graph with 112 vertices, the degrees 31 and 32, diameter 2 and symmetric hitting times}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{symmetric_hitting_times/not_walk_regular}{}{there is a regular connected graph with 20 vertices, degree 8, diameter 3 and symmetric hitting times that is not walk-regular}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and by Palacios and Markowsky, arXiv:2007.07348, p. 8 (both opened 2026-12-27)}%
+  {asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and by Palacios and Markowsky, arXiv:2007.07348, p. 8 (both opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{symmetric_hitting_times/any_difference}{}{there is no positive integer c for which every connected graph with symmetric hitting times and exactly two degrees has degrees that do not differ by c}%
+  {no example with two degrees was found in the sources of STATEMENT.md (2026-12-27)}%
+  {no example with two degrees was found in the sources of STATEMENT.md (2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@symmetric_hitting_times}{%
+  there is a connected graph with 24 vertices, the degrees 7 and 8, diameter 3 and symmetric hitting times & asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a connected graph with 72 vertices, the degrees 7 and 8, diameter 4 and symmetric hitting times & asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a connected graph with 112 vertices, the degrees 31 and 32, diameter 2 and symmetric hitting times & asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and called open by Tamura, Math. Moravica 30(2) (2026), p. 80 (both opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is a regular connected graph with 20 vertices, degree 8, diameter 3 and symmetric hitting times that is not walk-regular & asked by Georgakopoulos, arXiv:1211.5689, Problem 2.1, and by Palacios and Markowsky, arXiv:2007.07348, p. 8 (both opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no positive integer c for which every connected graph with symmetric hitting times and exactly two degrees has degrees that do not differ by c & no example with two degrees was found in the sources of STATEMENT.md (2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{symmetric_spherical_designs/t15}{}{there is a spherical 15-design on S\textasciicircum{}2 with 120 points}%
   {$\le$ 122}%
   {smallest size with a proof found: dmytrozahor/spherical-designs-certified, GitHub, December 2026, posted certificates, not peer reviewed and not re-run here (STATEMENT.md, recheck of 2026-12-22)}%
@@ -4147,6 +4251,17 @@
   A400025: the total-collapse primes are exactly 2, 11, 73, 1297, 6733, 7393, 658871, 1295447, checked for every prime up to 100000000 & $\ge$ 1000000 & checked outside CI, not re-run there; rests on an argument no script checks \\
   A402158: the total-collapse primes p $\le$ 100000 are 3, 7, 17, 233, 1373, 1531, 5861, 27427, 52937 and no others & $\ge$ 1000000 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   A402158: the total-collapse primes are exactly 3, 7, 17, 233, 1373, 1531, 5861, 27427, 52937, 125287, checked for every prime up to 50000000 & $\ge$ 1000000 & checked outside CI, not re-run there; rests on an argument no script checks \\}
+\claim@def{tournament_hall_exponent/small_orders}{}{the line digraph of T*\_n has the Hall exponents 1, 3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 9, 9, 9, 10 for n $=$ 3, ..., 20, and for n $\le$ 7 no strong tournament of order n has a larger one}%
+  {bounds for all n: Brualdi and Kiernan, Theorems 4.6 and 4.7 (opened 2026-12-27)}%
+  {bounds for all n: Brualdi and Kiernan, Theorems 4.6 and 4.7 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{tournament_hall_exponent/all_orders}{}{there is no strong tournament T of any order n $\ge$ 3 for which the Hall exponent of LD(T) is larger than that of LD(T*\_n)}%
+  {asked by Brualdi and Kiernan, Czechoslovak Math. J. 61 (2011) 461-481, p. 480, question 1 (opened 2026-12-27)}%
+  {asked by Brualdi and Kiernan, Czechoslovak Math. J. 61 (2011) 461-481, p. 480, question 1 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@tournament_hall_exponent}{%
+  the line digraph of T*\_n has the Hall exponents 1, 3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 9, 9, 9, 10 for n $=$ 3, ..., 20, and for n $\le$ 7 no strong tournament of order n has a larger one & bounds for all n: Brualdi and Kiernan, Theorems 4.6 and 4.7 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no strong tournament T of any order n $\ge$ 3 for which the Hall exponent of LD(T) is larger than that of LD(T*\_n) & asked by Brualdi and Kiernan, Czechoslovak Math. J. 61 (2011) 461-481, p. 480, question 1 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{tournament_singular_values/small_orders}{}{for n $=$ 3, ..., 7 exactly the copies of S\_n have the largest spectral norm among irreducible tournament matrices of order n, and exactly the copies of U\_n have the least det(yI + M M\textasciicircum{}T) for every y $>$ 0}%
   {the spectral norm and the trace norm for n $\le$ 8 by computer: Gregory and Kirkland, pp. 43 and 52 (opened 2026-12-27)}%
   {the spectral norm and the trace norm for n $\le$ 8 by computer: Gregory and Kirkland, pp. 43 and 52 (opened 2026-12-27)}%

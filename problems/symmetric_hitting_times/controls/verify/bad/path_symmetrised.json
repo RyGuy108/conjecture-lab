@@ -1,0 +1,16 @@
+[
+ {
+  "graph": "Bg",
+  "degrees": [
+   1,
+   2
+  ],
+  "diameter": 2,
+  "denominator": 1,
+  "times": [
+   2,
+   4
+  ],
+  "table": "ABA"
+ }
+]
