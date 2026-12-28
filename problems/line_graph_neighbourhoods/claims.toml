@@ -1,0 +1,77 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "eighteen_line_graphs"
+kind = "existence"
+statement = "for each n = 7, ..., 20, 27, ..., 30 there is a connected line graph with n vertices and pairwise nonisomorphic neighbourhoods"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Sedlacek's graphs are not line graphs, as the source says on p. 435 (opened 2026-12-27)"
+
+[[claim]]
+id = "none_up_to_six"
+kind = "nonexistence"
+statement = "there is no line graph with 2 to 6 vertices and pairwise nonisomorphic neighbourhoods"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no graph at all with 2 to 5 vertices: Ali, Chartrand and Zhang, doi:10.7151/dmgt.2521, abstract (seen 2026-12-27)"
+
+[[claim]]
+id = "one_pair_up_to_seven"
+kind = "existence"
+statement = "up to isomorphism, the number of pairs of a line graph and a graph that is not a line graph with at most 7 vertices and the same neighbourhoods is 1, with least number of vertices 7"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked in the source, Problem 1, p. 434 (opened 2026-12-27)"
+
+[[claim]]
+id = "pairs_for_all_orders"
+kind = "existence"
+statement = "for every n >= 7 there are connected graphs G and H with n vertices and the same neighbourhoods such that G is a line graph and H is not"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem A; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked in the source, Problem 1, p. 434, and in Acta Univ. Carolin. Math. Phys. 31 (1990), p. 105 (both opened 2026-12-27)"
+
+[[claim]]
+id = "line_graphs_for_all_orders"
+kind = "existence"
+statement = "for every n >= 7 there is a connected line graph with n vertices and pairwise nonisomorphic neighbourhoods"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem B, with the 18 graphs of result.json; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked in the source, Problem 2, p. 435 (opened 2026-12-27)"
+
+[[claim]]
+id = "each_member_of_f"
+kind = "existence"
+statement = "for every member of the set f of the source there is a pair of a line graph and a graph that is not a line graph with the same neighbourhoods in which it is the only member of f that occurs; both can be connected except for P_4, where the line graph is never connected"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem C, for P_4 with the list of pairs with at most 7 vertices; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "Theorem 5 (C2) of the source, p. 430: without neighbourhoods in f there is no such pair (opened 2026-12-27)"

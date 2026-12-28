@@ -326,6 +326,18 @@ R\_cyc(NM\_2k,K\_l) = kl for (k,l) = (5,4), (4,6), (3,8), (6,4), (5,5), (7,4). N
 
 Explicit circular words give R\_cyc(NM\_36,K\_10) \>= 181, R\_cyc(NM\_60,K\_7) \>= 211, R\_cyc(NM\_84,K\_8) \>= 337, R\_cyc(NM\_62,K\_9) \>= 281, R\_cyc(NM\_70,K\_9) \>= 321 and R\_cyc(NM\_80,K\_11) \>= 451, each above kl, the value in Conjecture 4.36 of arXiv:2604.16188; checked from the definition by verify.py. PROOF.md proves by hand R\_cyc(NM\_{2(l+8)},K\_l) \>= l^2+9l-9 for l \>= 5, which is above kl from l = 10 on. The conjecture was already refuted, for every fixed l \>= 3 and large k that are not named, by Kucheriya, Petr and Yan (arXiv:2611.08375, Theorem 4.1, Nov 2026); only the explicit cases are from here. No earlier source with an explicit k was found (searches of 2026-12-24; Google Scholar, zbMATH, MathSciNet and the OEIS search not read). Not shown: the smallest k for any l, upper bounds, anything explicit for l \<= 6. PROOF.md was reviewed by account D, on another model, on 2026-12-24 and found to hold (a review of correctness, not of novelty; Theorem 4.1 of arXiv:2611.08375, on which only Corollary 8 rests, was not opened in it).
 
+### election_solution_points
+
+**[Which solution points of a spatial election are unique?](../problems/election_solution_points/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for questions left open by C. A. Tovey (J. Theoretical Politics 23 (2011) 135-139, author's copy p. 3) and Z. Nganmeni (thesis, Cergy-Pontoise 2016, p. 112). Voters are points of R^m, and y beats x if a winning set of voters (for majority rule: more than half) is strictly closer to y. Theorem 1: in the plane, for every proper simple game without a core point, there is exactly one finagle point, and the finagle radius has no other local minimum; for majority rule with an odd number of voters in the plane there is always exactly one. Theorem 2: in every dimension m \>= 2, for every proper simple game without a core point, the volume of the win set is a convex function and there is exactly one strong point; for majority rule with an odd number of voters there is always exactly one. For the plane and majority rule this was known (Owen and Shapley 1989, as quoted in the thesis). Theorem 3: for majority rule in every dimension m \>= 3 there are nine voters with whole-number coordinates for which there are at least two finagle points and at least two points in the eps\*-core. In CI, in whole numbers: the finite part of Theorem 3, that both radii of these nine voters are at least 93/20 at every point of the plane x3 = 0 and less than 93/20 at (0, 0, 4). Not settled: whether the eps\*-core is always one point in the plane. No earlier answer was found in the places listed in STATEMENT.md, but the papers of Wuffle and others (1989), Owen and Shapley (1989), Owen (1990) and Nganmeni and Tovey (2023) were not read, and neither were Google Scholar, MathSciNet and zbMATH.
+
 ### ex_c6_small
 
 **[Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds](../problems/ex_c6_small/)**
@@ -697,6 +709,18 @@ dmg(G) = number of vertices one robber can damage against one cop. Written proof
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Not new as examples, per the review of 2026-12-22: stable twisted states on dense circulant networks are in Townsend-Stillman-Strogatz (arXiv:1906.10627) and Yoneda-Tatsukawa-Teramae (arXiv:2104.05954), whose Theorem 1 gives these orders and ratios (theorem evaluated in docs/review-d, its proof not re-read); the exact check and the minimality within the class below are ours. Exact strictly stable witnesses (verify.py): mu \> 2/3 at N = 44 (mu = 29/43, twisted state on C\_22(+-{1..7})\[K\_2\]); mu \> 17/25 at N = 195 (mu = 66/97, 13-class Cayley state on Z\_195); mu \> 0.681 at N = 208 (mu = 47/69). These are least orders among homomorphic Cayley states (Cay(A, C), A finite abelian, phases 2 pi chi(x)): verify.py certifies none with mu \> 2/3 for N \<= 43, \> 17/25 for N \<= 194, \> 0.681 for N \<= 207. Not minimal over all graphs. No witness with mu \> 11/16 below the public record N = 80,002 found.
+
+### line_graph_neighbourhoods
+
+**[Neighbourhoods in line graphs](../problems/line_graph_neighbourhoods/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for the two problems of L. Soltes (Math. Slovaca 42 (1992) 427-436, pp. 434-435). Problem 1: for every n \>= 7 there are connected graphs G and H with n vertices and a bijection of the vertices under which corresponding vertices have isomorphic neighbourhoods, where G is a line graph and H is not; there are none with at most 6 vertices, and exactly one pair with 7. Problem 2: for n \>= 2 a line graph with n vertices and pairwise nonisomorphic neighbourhoods exists if and only if n \>= 7, and then there is a connected one. Also: condition (C2) in Theorem 5 of the source cannot be weakened, since for every member of his set f there is a pair as in Problem 1 in which it is the only member of f that occurs; both graphs can be connected except for P\_4, where G is never connected. In CI, by going through all graphs with at most 7 vertices: the statements for at most 7 vertices, and the 18 graphs that start the induction for Problem 2. No earlier answer was found in the places listed in STATEMENT.md, and a paper of 2025 repeats Problem 2 as open, but some older papers on such graphs were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### m_bipartite_ramsey
 
@@ -1177,6 +1201,18 @@ No claim yet.
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Reproduction, not new: C\_10c \>= 5/sqrt(8) from the 8 x 8 Hamming-code matrix over {-1,0,1} of Huang et al. (arXiv:2610.24944, page 10c of Tao's list), re-checked exactly over all 2^7 sign classes by verify.py. No matrix beating 5/sqrt(8) found by 300 s tabu searches at n = 13 (entries in (1/2)Z, (1/4)Z), 14, 15 (ternary and (1/2)Z), 18, 19, 20 (ternary); see RESULT.md.
+
+### stratified_sampling_precedence
+
+**[Stratified against simple random sampling in the stochastic precedence order](../problems/stratified_sampling_precedence/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, for a conjecture of P. J. Boland, H. Singh and B. Cukic (J. Appl. Prob. 41 (2004) 73-82, Remark 3, p. 80). Let X be the number of successes in n independent trials with rates t\_1, ..., t\_n and let Y be binomial with n trials and the mean rate m, independent of X. If t\_i \<= 1 - m for all i, then P(X \> Y) \>= P(X \< Y), with equality only if all rates are equal; if t\_i \>= 1 - m for all i, the reverse holds. So the arithmetic mean is at most theta\_sp of the source whenever all rates are at most 1/2, and 1/2 is the largest constant with this property; the source conjectures it for small rates and settles two single trials. Also proved: a condition max t\_i + 2m \<= A is not enough for any A \> 3/2, and m \<= B not for any B \> 1/4. For small rates (max t\_i + m \<= 1/2) the statement also follows from Darroch's theorem of 1964 with an identity in I. Kleiner, arXiv:2610.10664, and from Kleiner's Theorem 1.1; this is credited in PROOF.md. Only numerical, not proved: max t\_i + 2m \<= 3/2 is enough; in CI this and the first statement are checked with integers for all rates on seven grids with 2 to 8 rates. No earlier proof was found in the places listed in STATEMENT.md, but a chapter of 2006 by Boland and Singh was not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### sumfree_partition_cyclic
 

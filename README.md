@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (113 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **123** |
+| **Problems** (116 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **126** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 3 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 31 |
-| 🟡 Written proof, waiting for a review of its current text | 5 |
+| 🟡 Written proof, waiting for a review of its current text | 8 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **825 single claims**. A script in CI checks 593 of them, 136 were checked by program outside CI, 95 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **840 single claims**. A script in CI checks 600 of them, 136 were checked by program outside CI, 103 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -81,6 +81,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Representation numbers of rook and knight graphs](problems/representation_number_chessboards/) | Rook graphs, 2 ≤ m ≤ n: m if m = n, otherwise m + 1. Others had proved m = 3 and 4 before. Knight graphs with m, n ≥ 4: at least 4 on all but five boards. [Details](docs/results.md#representation_number_chessboards) |
 | 🟢 | [Representation numbers of the cubes Q_4, Q_5 and Q_6](problems/representation_number_cube5/) | R(Q₅) = R(Q₆) = 4, so 5 is the least n with R(Qₙ) < n. Halldórsson and Kitaev announced the upper bounds earlier. [Details](docs/results.md#representation_number_cube5) |
 | 🟢 | [Total k-domination of the rook's graph](problems/rook_total_domination/) | A formula for the fewest rooks that attack every cell of an n × m board at least k times: a lower bound always, exact for m ≥ n ≥ 6k + 12. Written proof, reviewed for correctness by another model. [Details](docs/results.md#rook_total_domination) |
+| 🟡 | [Neighbourhoods in line graphs](problems/line_graph_neighbourhoods/) | Šoltés's two problems of 1992: line graphs with pairwise nonisomorphic neighbourhoods exist exactly for n ≥ 7 vertices, and the neighbourhoods do not decide whether a graph is a line graph. Written proof, waiting for review. [Details](docs/results.md#line_graph_neighbourhoods) |
 | 🟡 | [Odd dominating sets of complements of cycle powers](problems/odd_domination_cycle_powers/) | All odd dominating sets of complements of cycle powers, and graphs that reach 2n − 3 for the sum with the complement: one conjecture and six problems of 2001 to 2005. Written proof, waiting for review. [Details](docs/results.md#odd_domination_cycle_powers) |
 | 🟡 | [Graphs with symmetric hitting times that are not regular](problems/symmetric_hitting_times/) | A graph can have symmetric hitting times and not be regular: an example with 24 vertices of degrees 7 and 8, checked in CI, and an infinite family with a written proof. [Details](docs/results.md#symmetric_hitting_times) |
 | 🟡 | [Graphs with exactly one k-factor](problems/unique_k_factor_degrees/) | A graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k ≥ 3: a question of 2017. Written proof, waiting for review. [Details](docs/results.md#unique_k_factor_degrees) |
@@ -147,6 +148,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Equally spaced lines minimize the p-frame energy of N points on the circle for 2 floor(N/2) - 2 < p < 2 floor(N/2)](problems/pframe_circle_ngon/) | For every N ≥ 5 and every p in this range the equally spaced lines are the only minimum. [Details](docs/results.md#pframe_circle_ngon) |
 | 🟢 | [Least sum of squared distances in a convex polygon of given perimeter](problems/polygon_squared_distances/) | A convex n-gon of perimeter 1 has sum of squared vertex distances at least (n² − 1)/(8n), and this is best possible for every n. Written proof, reviewed for correctness by another model. [Details](docs/results.md#polygon_squared_distances) |
 | 🟢 | [Log-concavity of the h*-polynomials of the r-stable second hypersimplices (Braun-Solus)](problems/r_stable_second_hypersimplex/) | Conjectures 4.16 and 4.17 of Braun and Solus hold. octopus-sios/math-killer proved 4.16 first. [Details](docs/results.md#r_stable_second_hypersimplex) |
+| 🟡 | [Which solution points of a spatial election are unique?](problems/election_solution_points/) | Majority voting: the finagle point is unique in the plane, not in dimension 3 and more; the strong point always is; the least epsilon-core need not be in dimension 3 and more, the plane is open. Written proof, waiting for review. [Details](docs/results.md#election_solution_points) |
 | 🟡 | [Pairs of points joined by monotone sequences](problems/monotone_linked_pairs/) | Two conjectures of Nakamigawa and Watanabe (2004) on pairs of points at the ends of long monotone sequences hold for all n and k. Written proof, waiting for review. [Details](docs/results.md#monotone_linked_pairs) |
 | 🔵 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | A 59-point set for n = 28. S. Park published one of the same size first. [Details](docs/results.md#cube_no_four_coplanar) |
 | 🔵 | [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | Sets of 194 points for n = 12 and 222 points for n = 13, and bounds for n = 14 to 18. [Details](docs/results.md#cube_no_three_in_line) |
@@ -222,6 +224,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 
 | | Problem | Result |
 | --- | --- | --- |
+| 🟡 | [Stratified against simple random sampling in the stochastic precedence order](problems/stratified_sampling_precedence/) | If all rates are at most 1/2, stratified sampling finds more items than simple random sampling at least as often as fewer; 1/2 is best possible. Conjectured for small rates in 2004. Written proof, waiting for review. [Details](docs/results.md#stratified_sampling_precedence) |
 | 🔵 | [Fractran busy beaver BBf(24): deciding holdouts](problems/fractran_bbf24/) | No holdout decided. The macro rules of one holdout, known from the bbchallenge wiki, are checked by program. [Details](docs/results.md#fractran_bbf24) |
 | 🔵 | [Schrijver–Seymour–Winkler ring loading constant: lower bound by finite certificate](problems/ring_loading_beta/) | β ≥ 9/8, checked again from the certificate of Maks23. Nothing higher found. [Details](docs/results.md#ring_loading_beta) |
 | 🔵 | [Small Boolean circuits for SUM, MAJ and SORT](problems/small_arithmetic_circuits/) | SORT₁₂ ≤ 57, SORT₁₆ ≤ 81 and MAJ₁₃ ≤ 41 gates. A. S. Kulikov's repository has 56, 79 and 39. [Details](docs/results.md#small_arithmetic_circuits) |
