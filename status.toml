@@ -679,12 +679,13 @@ reviewed_commit = "a9a6459235c3e8b9cf739ffac5a6c43bc35587de"
 title = "Distance to the normal matrices: a fixed fraction of the departure from normality"
 status = "partial"
 area = "matrices"
-summary = "The squared distance of a matrix to the normal matrices is at most (1 - c) times its squared departure from normality, with one c > 0 for every size; the known gain was of order 1/n. Written proof, not reviewed yet."
-claim = "dist(A) is the Frobenius distance of a complex n x n matrix A to the normal matrices, and dep(A)^2 = ||A||_F^2 - sum |lambda_i(A)|^2 is the square of Henrici's departure from normality. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: there is a constant c > 0 with dist(A)^2 <= (1 - c) dep(A)^2 for every n and every A. The value of c was not worked out; the proof makes it very small. The question is on p. 223 of L. Laszlo, Math. Inequal. Appl. 6 (2003) 223-228, where 1 - 1/n was known (a conjecture of Laszlo, a theorem through Friedland 2002) and a gain larger than 1/n was asked for. Known before: larger gains for n = 3, 5, 6, 7 (Barrlund 1998) and about 1.27/n for large n (Laszlo 2003); here the gain does not go to 0. In CI, with integers: a certificate for a matrix of order 5 with dist(A)^2 >= (5/8) dep(A)^2, so that c <= 3/8 (the reduction to it is a written proof too). No earlier answer was found in the places listed in STATEMENT.md, but papers of Gabriel, Dazord and Friedland on the same problem were not opened, and Google Scholar, MathSciNet and zbMATH were not searched."
+summary = "The squared distance of a matrix to the normal matrices is at most (1 - c) times its squared departure from normality, with one c > 0 for every size; the known gain was of order 1/n. Written proof, reviewed for correctness by another model."
+claim = "dist(A) is the Frobenius distance of a complex n x n matrix A to the normal matrices, and dep(A)^2 = ||A||_F^2 - sum |lambda_i(A)|^2 is the square of Henrici's departure from normality. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: there is a constant c > 0 with dist(A)^2 <= (1 - c) dep(A)^2 for every n and every A. The value of c was not worked out; the proof makes it very small. The question is on p. 223 of L. Laszlo, Math. Inequal. Appl. 6 (2003) 223-228, where 1 - 1/n was known (a conjecture of Laszlo, a theorem through Friedland 2002) and a gain larger than 1/n was asked for. Known before: larger gains for n = 3, 5, 6, 7 (Barrlund 1998) and about 1.27/n for large n (Laszlo 2003); here the gain does not go to 0. In CI, with integers: a certificate for a matrix of order 5 with dist(A)^2 >= (5/8) dep(A)^2, so that c <= 3/8 (the reduction to it is a written proof too). No earlier answer was found in the places listed in STATEMENT.md, but papers of Gabriel, Dazord and Friedland on the same problem were not opened, and Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["doi:10.7153/mia-01-30"]
 statement = "L. Laszlo, Math. Inequal. Appl. 6 (2003), p. 223, on the conjecture on p. 306 of the source"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "22fec59447d02bb167b8b730801339713cb01700"
 
 [problems.octahedron_ramsey_k222]
 title = "Two-colour Ramsey number of the octahedron K_{2,2,2}"
@@ -1123,12 +1124,13 @@ reviewed_commit = "c381e22fb4c76d81c5b2a0bfa3e6f83071fc4b9d"
 title = "Maps on symmetric matrices that keep det(A + tB)"
 status = "partial"
 area = "matrices"
-summary = "A theorem of Cao and Tang (2004) does not carry over to characteristic 2: for odd orders there is a second family of maps. Counts and an example in CI, written proof."
-claim = "In CI: over the field with 4 elements there is a map of the symmetric 3 x 3 matrices that keeps det(A + tB) and is not additive, and for 2 x 2 matrices over 2, 3 and 4 elements and 3 x 3 matrices over 3 elements all such maps are of the known form. Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of the complete answer for characteristic 2 with |F| >= n, a case that C. Cao and X. Tang (Electron. J. Linear Algebra 11 (2004) 205-211) leave open on p. 211. Their other open case, |F| = 3 with n = 2 or 3, was settled by Y. Yang (J. Shenyang Univ. Technol. 27 (2005) 593-595, abstract read); a second proof is given. A book by the same authors was not read. For characteristic 2 no earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
+summary = "A theorem of Cao and Tang (2004) does not carry over to characteristic 2: for odd orders there is a second family of maps. Counts and an example in CI; written proof, reviewed for correctness by another model."
+claim = "In CI: over the field with 4 elements there is a map of the symmetric 3 x 3 matrices that keeps det(A + tB) and is not additive, and for 2 x 2 matrices over 2, 3 and 4 elements and 3 x 3 matrices over 3 elements all such maps are of the known form. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of the complete answer for characteristic 2 with |F| >= n, a case that C. Cao and X. Tang (Electron. J. Linear Algebra 11 (2004) 205-211) leave open on p. 211. Their other open case, |F| = 3 with n = 2 or 3, was settled by Y. Yang (J. Shenyang Univ. Technol. 27 (2005) 593-595, abstract read); a second proof is given. A book by the same authors was not read. For characteristic 2 no earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
 verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1133"]
 statement = "last remark, p. 211"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "405d3ccf275802e77b19b706e900c4ae0dcae794"
 
 [problems.symmetric_hitting_times]
 title = "Graphs with symmetric hitting times that are not regular"
@@ -1244,12 +1246,13 @@ non_cnf_hash_keys = ["codes_sha256"]
 title = "Products of totally positive matrices with changed signs"
 status = "partial"
 area = "matrices"
-summary = "Every real square matrix is a product of three totally positive matrices with changed signs, and two do not suffice. A number asked for in 2007. Written proof; eight products in CI."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that every real n x n matrix is a product of three totally positive sign equivalent matrices and that two do not suffice for any n >= 2 (for n = 2 due to Hershkowitz and Pinkus), which is the number asked for by D. Hershkowitz and A. Pinkus (Electron. J. Linear Algebra 16 (2007) 162-170). In CI: eight such products for matrices of the orders 2 to 4, with all minors. Pinkus's book of 2010 was not read. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
+summary = "Every real square matrix is a product of three totally positive matrices with changed signs, and two do not suffice. A number asked for in 2007. Written proof, reviewed for correctness by another model; eight products in CI."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that every real n x n matrix is a product of three totally positive sign equivalent matrices and that two do not suffice for any n >= 2 (for n = 2 due to Hershkowitz and Pinkus), which is the number asked for by D. Hershkowitz and A. Pinkus (Electron. J. Linear Algebra 16 (2007) 162-170). In CI: eight such products for matrices of the orders 2 to 4, with all minors. Pinkus's book of 2010 was not read. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
 verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1191"]
 statement = "question in the abstract and on p. 168"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "405d3ccf275802e77b19b706e900c4ae0dcae794"
 
 [problems.tournament_hall_exponent]
 title = "The largest Hall exponent of the line digraph of a strong tournament"
