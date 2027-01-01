@@ -1,13 +1,13 @@
 # Proof: lengthening the edges of a simplex
 
-The source is R. E. Schwartz, "Lengthening a tetrahedron", Geom. Dedicata (2014), doi:10.1007/s10711-014-0007-y, arXiv:1407.4104v5. He proves for tetrahedra: if every edge grows by t, the new tetrahedron exists and its volume grows at least by the factor (1 + t/(mean edge))^3 (Theorem 1.1, by a long exact computation), and in every dimension that the new simplex exists and has larger volume
-(Theorem 1.2). On p. 6 he asks for a conceptual proof and for hyperbolic and spherical versions.
+The source is R. E. Schwartz, "Lengthening a tetrahedron", Geom. Dedicata (2014), doi:10.1007/s10711-014-0007-y, arXiv:1407.4104v5 (there with the title "Unit Lengthenings of Tetrahedra"). He proves for tetrahedra (for t = 1, which gives every t by scaling): if every edge grows by t, the new tetrahedron exists and its volume grows at least by the factor (1 + t/(mean edge))^3 (Theorem 1.1, by a long exact computation), and in every dimension that the new simplex exists and has larger volume
+(Theorem 1.2). On p. 6 he wishes for a conceptual proof of his Theorem 1.4, where only some of the edges grow, and for hyperbolic and spherical versions of his results.
 
 **What is proved here.** Theorem 2: the sharp factor (1 + t/(mean edge))^n in every dimension n. Theorem 3: in hyperbolic space the lengthened simplex always exists and has larger volume. Proposition 4: a condition under which it exists on a sphere, where it can fail in general.
 
 **What is not.** His Theorem 1.4 and Corollary 1.6, on lengthening only some of the edges, are not treated. No sharp factor is claimed in hyperbolic space, and nothing on spherical volume.
 
-**Used from the literature:** Schoenberg's criterion (footnote (S)), Minkowski's determinant inequality, Schur's product theorem. The trace step in Lemma 3 is the idea of Vybiral's proof of a stronger form of Schur's theorem. Related and to be compared: I. Rivin, arXiv:math/0308239, Remark 3.6 and Corollary 4.3.
+**Used from the literature:** Schoenberg's criterion (footnote (S)), Minkowski's determinant inequality, Schur's product theorem. The inequality that the trace step in Lemma 3 proves is known: it is Corollary 2 of J. Vybíral, "A variant of Schur's product theorem and its applications", arXiv:1909.11726v2, with another proof there. Related and to be compared: I. Rivin, arXiv:math/0308239, Remark 3.6 and Corollary 4.3.
 
 ## 1. Powers of the edges, and lengthening all edges (Euclidean)
 
@@ -43,6 +43,7 @@ Put g_j = a_{j+2}/a_2, j >= 0, G(b) = sum g_j b^j. Then g_0 = 1, g_j > 0 and g_{
 Kaluza's theorem: under these conditions 1/G(b) = 1 - B(b), B(b) = sum_{j>=1} beta_j b^j with beta_j >= 0.
  [Proof for completeness. beta is defined by g_k = sum_{j=1}^{k} beta_j g_{k-j}, so beta_1 = g_1 > 0. Suppose beta_1,...,beta_k >= 0. With q = g_{k+1}/g_k,
     beta_{k+1} = g_{k+1} - sum_{j=1}^{k} beta_j g_{k+1-j} = sum_{j=1}^{k} beta_j ( q g_{k-j} - g_{k+1-j} ) >= 0, because g_{k+1-j}/g_{k-j} <= g_{k+1}/g_k.]
+As g_k >= beta_k g_0 = beta_k >= 0, the series B converges absolutely where G does, so for |b| <= 1, and G (1 - B) = 1 holds there also for the values of the series.
 G(1) = (1-s)/a_2 is finite. For 0 <= b < 1, B(b) = 1 - 1/G(b) < 1 - 1/G(1), so by monotone convergence B(1) = 1-1/G(1) < 1, and |B(b)| <= B(1) < 1 for |b| <= 1.
 So (1-B)^(-1/2) = sum_j binom(2j,j) 4^(-j) B^j converges absolutely on |b| <= 1, has nonnegative coefficients and constant term 1, and its square is G.
 Take kappa(b) = b sqrt(a_2/(1-s)) (1-B(b))^(-1/2). Then (1-s) kappa^2 = a_2 b^2 G = sum_{k>=2} a_k b^k. kappa(1)^2 = (1 - s)/(1-s) = 1 and kappa(1) > 0.
@@ -60,7 +61,7 @@ Write K_ij = w_i.w_j with vectors w_i in R^m, |w_i| = 1. Let S = sum_i l_i w_i w
 Adding, s/m + (1-s)/m = 1/m.
 Equality: S has m eigenvalues with equality in Cauchy-Schwarz, so S = I/m. So the w_i span R^m and are a basis. From S w_j = w_j/m we get
 sum_i l_i (w_i.w_j) w_i = w_j/m, so l_i (w_i.w_j) = 0 for i != j and l_j = 1/m. Hence w_i.w_j = kappa(b_ij) = 0, so b_ij = 0 for i != j. QED
-(The trace step for K = B is the idea of Vybiral's strengthening of Schur's product theorem.)
+(The trace step says that sum l_i l_j K_ij^2 >= (sum l_i)^2/m for every positive semidefinite m x m matrix K with ones on the diagonal, which is Vybíral's Corollary 2.)
 
 ### Proof of Theorem 1
 **(a)** Place the circumcentre of X at 0: x_i = R v_i, |v_i| = 1, d_ij^2 = 2R^2 (1-c_ij), C = (v_i.v_j) >= 0, c_ii = 1.
@@ -94,12 +95,12 @@ log V as a function of the logs of the edges has at the regular simplex equal pa
 ### Theorem 2 (lengthening; the sharp form in every dimension)
 For t > 0 let X_t be the simplex with edges d_ij + t. It exists and
     V(X_t)^{1/n} >= V(X)^{1/n} + t V_*^{1/n}, equality only for X regular.
-Consequently V(X_t)/V(X) >= (1 + t/dbar)^n with dbar = mean of the n(n+1)/2 edge lengths.
+Consequently V(X_t)/V(X) >= (1 + t/dbar)^n with dbar = mean of the n(n+1)/2 edge lengths, again with equality only for X regular.
 *Proof.* For a symmetric zero-diagonal array D let G(D)_{jk} = (D_0j + D_0k - D_jk)/2, 1 <= j,k <= n. If D is the array of squared edges of a simplex Y, G is its Gram matrix at y_0 and det G = (n! V(Y))^2.
 G is linear in D and (d+t)^2 = d^2 + 2t d + t^2 off the diagonal. d_ij = (d_ij^{1/2})^2 are the squared edges of X^{1/2}, and 1 those of the regular simplex. So G((d+t)^2) is a sum of three positive definite matrices; X_t exists,
 and by Minkowski's determinant inequality and Theorem 1(c) with s = 1/2, writing u = (n!V)^{1/n}, u_* = (n!V_*)^{1/n},
  (n! V(X_t))^{2/n} >= u^2 + 2t (n! V(X^{1/2}))^{2/n} + t^2 u_*^2 >= u^2 + 2t u u_* + t^2 u_*^2 = (u + t u_*)^2.
-Second statement: by Corollary 2 and AM-GM V^{1/n} <= V_*^{1/n} (geometric mean of the edges) <= V_*^{1/n} dbar, so V(X_t)^{1/n} >= V^{1/n}(1 + t/dbar). QED
+Second statement: by Corollary 2 and AM-GM V^{1/n} <= V_*^{1/n} (geometric mean of the edges) <= V_*^{1/n} dbar, so V(X_t)^{1/n} >= V^{1/n} + t V_*^{1/n} >= V^{1/n}(1 + t/dbar). Equality here forces equality in the first statement, so X is regular. QED
 
 For n = 3 the second statement is Theorem 1.1 of R. E. Schwartz, "Lengthening a tetrahedron" (Geom. Dedicata 2014), proved there by about an hour of exact integer computation. His Theorem 1.2 gives existence of X_t and V(X_t) > V(X) in all dimensions. The existence part (n = 3) is also the conjecture of Wirth and Dreiding (Elem. Math. 68 (2013), p. 64).
 
@@ -109,7 +110,7 @@ For n = 3 the second statement is Theorem 1.1 of R. E. Schwartz, "Lengthening a 
 
 Schwartz, p. 6: "It would be very nice to prove hyperbolic or spherical versions of these results, and then deduce the Euclidean results as limiting cases. I have no idea how to do this."
 
-**Notation.** <.,.> is the Lorentz form on R^{n,1}, H^n = {<x,x> = -1, x_0 > 0}, cosh d(x,y) = -<x,y>. For points x_0..x_{m-1} let C = (cosh d_ij), so -C is their Gram matrix: it has at most one negative eigenvalue. o means entrywise.
+**Notation.** <.,.> is the Lorentz form on R^{n,1}, H^n = {<x,x> = -1, first coordinate > 0}, where the first coordinate is the one with the minus sign, cosh d(x,y) = -<x,y>. For points x_0..x_{m-1} let C = (cosh d_ij), so -C is their Gram matrix: it has at most one negative eigenvalue. o means entrywise.
 
 ### Theorem 3 (hyperbolic)
 Let x_0..x_{m-1} be points of a hyperbolic space with distances d_ij, and t > 0.
@@ -118,7 +119,7 @@ Let x_0..x_{m-1} be points of a hyperbolic space with distances d_ij, and t > 0.
      More: the projective map X -> Y that takes x_i to y_i increases n-dimensional volume at every point.
 
 **Lemma 4.** C^{o(-a)} is positive semidefinite for every a > 0.
-*Proof.* Klein coordinates: x_i = x_{i0}(1,p_i), |p_i| < 1, so cosh d_ij = x_{i0} x_{j0} (1 - p_i.p_j). The series (1-u)^{-a} has positive coefficients and |p_i.p_j| < 1, so (1-p_i.p_j)^{-a} is a sum of Schur powers of a Gram matrix with coefficients > 0; the factors (x_{i0}x_{j0})^{-a} do not change definiteness. QED
+*Proof.* Klein coordinates: x_i = z_i (1,p_i) with the first coordinate z_i > 0 and |p_i| < 1, so cosh d_ij = z_i z_j (1 - p_i.p_j). The series (1-u)^{-a} has positive coefficients and |p_i.p_j| < 1, so (1-p_i.p_j)^{-a} is a sum of Schur powers of a Gram matrix with coefficients > 0; the factors (z_i z_j)^{-a} do not change definiteness. QED
 
 *Proof of (a).* Write sqrt(1-u) = 1 - sum_{k>=1} c_k u^k, all c_k > 0, sum c_k = 1. As sinh d = cosh d sqrt(1 - cosh^{-2} d) for d >= 0,
     S := (sinh d_ij) = C - P, P := sum_k c_k C^{o(1-2k)}, also on the diagonal (0 = 1 - 1). By Lemma 4, P >= 0.
@@ -142,7 +143,8 @@ False in general: three points of S^2 with perimeter close to 2 pi. But: if x_0.
 *Proof.* C = (cos d_ij) = cos^2 r J + sin^2 r W, W the Gram matrix of unit vectors, J all ones. With c_k as above, sin d = 1 - sum c_k cos^{2k} d on [0,pi], so (sin d_ij) = J - sum c_k C^{o 2k}.
 Let M have diagonal 1 and entries cos(d_ij+t) = cos t C_ij - sin t sin d_ij. Then M = cos t C - sin t J + sin t sum c_k C^{o 2k} + (1-cos t) I.
 By Schur's theorem (aJ + W')^{o j} - a^j J >= 0 for a >= 0, W' >= 0. So C >= cos^2 r J and sum c_k C^{o 2k} >= sum c_k cos^{4k} r J = (1 - sqrt(1-cos^4 r)) J. Hence
-    M >= [cos t cos^2 r - sin t sqrt(1-cos^4 r)] J + (1-cos t) I, and the bracket is cos(t + arccos(cos^2 r)) >= 0 for t <= pi/2 - arccos(cos^2 r). So M is positive definite. QED
+    M >= [cos t cos^2 r - sin t sqrt(1-cos^4 r)] J + (1-cos t) I, and the bracket is cos(t + arccos(cos^2 r)) >= 0 for t <= pi/2 - arccos(cos^2 r). So M is positive definite, and it is the Gram matrix of linearly independent unit vectors y_i with y_i.y_j = cos(d_ij + t).
+Then d(y_i,y_j) = d_ij + t, because d_ij + t <= pi. For d_ij <= 2r, since both points are at distance r from the centre of the small sphere, and arcsin(cos^2 r) <= pi - 2r: if r <= pi/4, the right side is at least pi/2; if r >= pi/4, it is at most pi/2 and the claim is cos^2 r <= sin 2r, that is tan r >= 1/2. QED
 Not settled: whether the spherical volume grows. No sharp quantitative form of Theorem 3 is claimed.
 
 ## 3. What the programs check

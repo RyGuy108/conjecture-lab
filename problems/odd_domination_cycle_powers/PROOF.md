@@ -22,11 +22,11 @@ v2(m) is the exponent of 2 in m. Let K be the even one of k and k + 1 and L the 
 
 **Theorem B.** For every odd h >= 5 there is a graph G of order h with g(G) + g(co-G) = 2h, and for every even n >= 6 one of order n with g(G) + g(co-G) = 2n - 3.
 
-These sums are the largest possible: 2n is trivial, and 2n - 3 for even n is Theorem 11 of [CK]. So the two parts of [CKG], Problem 7, which is Problem 4 of [CK], are answered.
+These sums are the largest possible: 2n is trivial, and 2n - 3 for even n >= 6 is Theorem 11 of [CK]. (It is printed there for all even n. For n = 2 and n = 4 it fails: K_2 and its complement have the sum 1 + 2 = 3, two disjoint edges and the 4-cycle have 2 + 4 = 6.) So the two parts of [CKG], Problem 7, which is Problem 4 of [CK], are answered.
 
 **Theorem C.** Let n >= 2k + 3. Then G(n, k) has an odd dominating set that induces a connected graph, except exactly when 8 divides n, n >= 16, k is n/2 - 2 or n/2 - 3, and (n, k) is not (24, 9).
 
-This answers the three problems of section 4 of [CKY]. The second one asks whether k = 3 and k = 4 always work: k = 3 is an exception only for n = 10 or 12, and k = 4 for n = 12 or 14, and none of these is a multiple of 8. The third asks whether n = 4 mod 8 always works.
+This answers the three problems of section 4 of [CKY]. The second one asks whether k = 3 and k = 4 always work: k = 3 could be an exception only for n = 10 or 12, and k = 4 only for n = 12 or 14, and none of these is a multiple of 8. The third asks whether n = 4 mod 8 always works.
 
 **Theorem D.** Let q be a sequence of zeros and ones, infinite in both directions, with q(j) + q(j + k) + q(j + k + 1) + q(j + 2k + 1) even for all j. Then its period divides 2k(k + 1), and the sequence that starts with 1 and 2k zeros has least period 2k(k + 1).
 
@@ -72,7 +72,7 @@ We have v2(e) = t < s, so 2e divides n and D_0 is well defined. An element f of 
 
 Size: 1 + x^(de) is a multiple of 1 + x^d and of 1 + x^e, whose greatest common divisor is 1 + x, so it is C B with a polynomial C. The multiplicity of 1 is 2^t in both 1 + x^(de) and B, so C(1) = 1. So D(1 + x^(de)) = J C = J: of v and v + de exactly one is in D, for each v. So D and D shifted by de are complements of each other, and |D| = n/2. QED
 
-*Remark.* [CKG] says, before its Theorem 12, that G(n, k) with n even has no odd dominating set of odd size. This is not so in general: {0, 4, 8} is one for n = 12, k = 3. It is used there for powers of 2 only, where (ii) applies.
+*Remark.* The proof of Theorem 12 in [CKG], where n is a power of 2, says that G(n, k) has no odd dominating set of odd size. That is right there, since (ii) applies. The reason given for it uses only that n is even, and for other even n the statement can fail: {0, 4, 8} is an odd dominating set for n = 12, k = 3.
 
 ## 4. Proof of Theorem C
 
@@ -90,7 +90,7 @@ Let e = 2. D is the set of the odd residues. For v odd and j even, v + j is in D
 
 (b1) D_0 consists of the blocks T_i = 2ei + {0, ..., e - 1} for i mod N. Adding K + r with 1 <= r <= 2ec - 1 to 2ei + a gives 2e(i + m) + a + e + r, and a + e + r runs from a + e + 1 <= 2e to a + e + 2ec - 1 >= 2ec + e - 1. So every vertex of T_i is joined to every vertex of T_(i+m+1), ..., T_(i+m+c). If c >= 2, then T_i and T_(i+1) are both completely joined to T_(i+m+2), so D_0 induces a connected graph. If c = 1 and N = 2, the two blocks are completely joined. So D_0 will do unless c = 1 and N >= 4, that is, n = 2K + 2e and N = 2m + 2 >= 4.
 
-(b2) *n = 2K + 2e, N >= 4, e >= 4.* Let C = {0, e + 1, 2, 3, ..., e - 1}; it has one element of each pair {a, a + e} with 0 <= a < e. Let D be the set of all v with v mod 2e in C. D and D_0 differ in an e-periodic set, so D is odd dominating. Write (c, i) for c + 2ei with c in C, i mod N. For c, c' in C the difference c' - c is not e or -e, and there is one r with 1 <= r <= 2e - 1 and c + K + r = c' mod 2e, namely r = c' - c - e + 2eu with u = 0 if c' - c > e, u = 1 if |c' - c| < e, and u = 2 if c' - c < -e. So (c, i) is joined to (c', i + m + u). With c' = c this says that (c, i) is joined to (c, i + m + 1). As 2(m + 1) = N, two steps lead from (c, i) to (c', i + u - 1). Go from 0 to e + 1, where u = 0, then to 2 and back to 0, where u = 1 both times. So (0, i) is connected with (0, i - 1), for every i, and every (c, j) is connected with some (0, i). So D induces a connected graph.
+(b2) *n = 2K + 2e, N >= 4, e >= 4.* Let C = {0, e + 1, 2, 3, ..., e - 1}; it has one element of each pair {a, a + e} with 0 <= a < e. Let D be the set of all v with v mod 2e in C. D and D_0 differ in an e-periodic set, so D is odd dominating. Write (h, i) for h + 2ei with h in C, i mod N. For h, h' in C the difference h' - h is not e or -e, and there is one r with 1 <= r <= 2e - 1 and h + K + r = h' mod 2e, namely r = h' - h - e + 2eu with u = 0 if h' - h > e, u = 1 if |h' - h| < e, and u = 2 if h' - h < -e. So (h, i) is joined to (h', i + m + u). With h' = h this says that (h, i) is joined to (h, i + m + 1). As 2(m + 1) = N, two steps lead from (h, i) to (h', i + u - 1). Go from 0 to e + 1, where u = 0, then to 2 and back to 0, where u = 1 both times. So (0, i) is connected with (0, i - 1), for every i, and every (h, j) is connected with some (0, i). So D induces a connected graph.
 
 (b3) *n = 2K + 2e, N >= 4, e = 2.* Then K = n/2 - 2, n = 4N with N even, so 8 divides n and n >= 16; and k is K or K - 1, that is, n/2 - 2 or n/2 - 3. Conversely, for these n and k we have v2(K) = 1 and are in this case.
 
@@ -145,8 +145,12 @@ For the second part take u = 0. In F_r let y be everything but {0, 1, 4}, in G_r
 
 The characteristic polynomial of the recurrence is f = 1 + x^k + x^(k+1) + x^(2k+1) = (1 + x^k)(1 + x^(k+1)) = (1 + x^K)(1 + x^L). Let K = 2^t K' with K' odd. The roots of f are the K'-th roots of unity, with multiplicity 2^t, and the L-th ones, with multiplicity 1, and only 1 is both, with multiplicity 2^t + 1. In 1 + x^(2KL) all of them have the multiplicity 2^(t+1) >= 2^t + 1. So f divides 1 + x^(2KL), and every solution has a period that divides 2KL = 2k(k + 1).
 
-The sequence that starts with 1 and 2k zeros has as its least period the least N such that f divides 1 + x^N. Let N = 2^a N' with N' odd. The root 1 needs 2^a >= 2^t + 1, so a >= t + 1. The roots of unity of the orders K' and L need K' | N' and L | N', where gcd(K', L) = 1. So N >= 2^(t+1) K' L = 2k(k + 1). QED
+Let q be the solution that starts with q(0) = 1 and 2k zeros. *Its least period is the least N >= 1 such that f divides 1 + x^N.* To see this, let V be the space of all solutions, of dimension 2k + 1, and let E be the shift, (Eq)(j) = q(j + 1), so that f(E) = 0 on V. If f divides 1 + x^N, then E^N = 1 on V, and N is a period of q. Conversely let E^N q = q. As the constant term of f is 1, solutions can be continued to the left, and E is invertible on V. For i = 0, 1, ..., 2k the solution E^(-i) q has the value 1 at the place i and 0 at the places i + 1, ..., 2k. So these 2k + 1 solutions are linearly independent, and so are q, Eq, ..., E^(2k) q. Let r be the remainder of 1 + x^N on division by f. Then r(E) q = (1 + E^N) q = 0, and r has degree at most 2k, so r = 0.
+
+Let N = 2^a N' with N' odd. The root 1 needs 2^a >= 2^t + 1, so a >= t + 1. The roots of unity of the orders K' and L need K' | N' and L | N', where gcd(K', L) = 1. So N >= 2^(t+1) K' L = 2k(k + 1). QED
+
+*Remark: an odd dominating set with this period.* Let n = 2k(k + 1) = 2KL, which is at least 2k + 2, and let D be the set of the residues j mod n with q(j) = 1, for the q above. Then D is an odd dominating set of G(n, k). For f = (1 + x) A is its own reciprocal, so the recurrence says that D A (1 + x) = 0 in R, and D A is 0 or J. Here d = L and e = K. If D A = 0, then by (2) D is P + Q with an L-periodic P and a K-periodic Q, and q has the period KL, against the least period 2KL. So D A = J. As v2(n) = v2(K) + 1, part (ii) of the proof of Theorem A says that D is odd dominating. So 2k(k + 1) is the largest period of an odd dominating set of a complement of the k-th power of a cycle.
 
 ## 7. What is checked by program
 
-check_lemmas.py recomputes from the definitions: formula (1) of the neighbourhood, (2) and Theorem A for all n <= 32; Theorem C with the sets named in its proof for n <= 80, and by all sets where they are few; Lemmas 1 to 3, the vector y and the sums for all orders up to 44; the bound 2n - 3 of [CK] on 4,000 random graphs; and Theorem D for k <= 15. The multiplicities in section 2 are only checked through (2).
+check_lemmas.py recomputes from the definitions: formula (1) of the neighbourhood, (2) and Theorem A for all n <= 32; Theorem C with the sets named in its proof for n <= 80, and by all sets where they are few; what Lemmas 1 to 3 say about the graphs F_r and G_r, the vector y and the sums, for all orders up to 44 (not the lemmas for other graphs, except Lemma 3 on three cycles); the bound 2n - 3 of [CK] on 4,000 random graphs; and Theorem D for k <= 15. The multiplicities in section 2 are only checked through (2).
