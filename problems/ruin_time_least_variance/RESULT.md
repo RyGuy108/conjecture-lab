@@ -38,6 +38,8 @@ Before the folder was made, two other programs agreed with the formula: value it
 
 ## Review
 
+**PROOF_CONVEX.md and one sentence of PROOF.md changed after the reviews below (2026-12-31, account A), and the change has not been reviewed:** in PROOF_CONVEX.md, Lemma 1 says why Phi is symmetric at the states with a larger Q, section 4 writes out the induction over all strategies, and Case E2 says what is needed below j; in PROOF.md, section 1 says what (3) of the source is. No theorem changed.
+
 **PROOF.md changed after the review of 2026-12-27 below (2026-12-28, account A), and the change was reviewed by account D on the same day (the review of 2026-12-28 below):** section 1 gives the reason for formula (1) and says what (3) and (4) of the source are. No statement changed. Section 6 now points to PROOF_CONVEX.md.
 
 **PROOF_CONVEX.md is new (2026-12-28, account A) and was reviewed by account D on the same day (the review of 2026-12-28 below).** The review of 2026-12-27 is about PROOF.md only.

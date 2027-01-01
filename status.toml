@@ -985,7 +985,6 @@ verify = ["verify.py", "verify_convex.py"]
 source = ["doi:10.1017/apr.2016.17"]
 statement = "Problem (7), p. 612 and p. 614: a strategy with the least variance of the duration"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "931d76147add831e171002a233a97f84ffea35d9"
 
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"

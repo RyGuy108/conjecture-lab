@@ -61,9 +61,9 @@ Both brackets are generating functions of hitting times. As e >= 2, the second t
 
     Phi(x) = r_g Phi(x + e_u - e_v)    for *every* closest pair (u, v) of x, where x_u - x_v = g >= 0.        (4)
 
-*Proof.* There is at most one, by going down from the largest Q. For existence we show, by induction from large Q to small Q, that r_g Phi(x + c) has the same value for all closest pairs c of x. (We always write c with the richer player first.) So let c and c' be closest pairs of x, and assume (4) at all states with a larger Q. We show Phi(x + c) = Phi(x + c').
+*Proof.* There is at most one, by going down from the largest Q. For existence we show, by induction from large Q to small Q, that r_g Phi(x + c) has the same value for all closest pairs c of x. (We always write c with the richer player first.) So let c and c' be closest pairs of x, and assume that Phi is defined at all states with a larger Q and that (4) holds there. Phi is symmetric at these states: (4) and the value at final states do not change when the players are numbered in another way, and Phi is determined by them. We show Phi(x + c) = Phi(x + c').
 
-*g = 0.* If both pairs have the same fortune, x + c and x + c' are the same multiset. If not, the four players are different, and c' has the difference 0 in x + c, c has the difference 0 in x + c'. So Phi(x + c) = r_0 Phi(x + c + c') = Phi(x + c').
+*g = 0.* If both pairs have the same fortune, x + c and x + c' are the same multiset, and Phi is symmetric there. If not, the four players are different, and c' has the difference 0 in x + c, c has the difference 0 in x + c'. So Phi(x + c) = r_0 Phi(x + c + c') = Phi(x + c').
 
 *g >= 1.* The fortunes of the alive players are different, and the players of a closest pair are neighbours in the order of the fortunes. A *run* is a sequence a_0, a_1, ..., a_n of alive players with n >= 1 and x_(a_(k-1)) - x_(a_k) = g for all k, as long as possible. Let c_k = (a_(k-1), a_k).
 
@@ -115,7 +115,7 @@ For a pair p of alive players and a function f of states let D_p f(x) = f(x + p)
 
     D_c f_t(x) >= D_p f_t(x)    for all x that are not final, c closest, p any pair of alive players, t >= 0.          (6)
 
-Indeed then f_(t+1) = 1 + (1/2) max_p D_p f_t, and E_x min(T, t) <= f_t(x) for every strategy by induction on t, when the first round is taken as a condition.
+Indeed then f_(t+1) = 1 + (1/2) max_p D_p f_t, and E_x min(T, t) <= f_t(x) for every strategy, by induction on t. The induction is over all strategies and all starts at once: given the first round, what is left of the strategy is again a strategy, with the past and extra randomness as before, from the new state, so after that round the mean of min(T, t) for the rest of the game is at most f_t of the new state. (This is for whole t. Between whole numbers both sides of Theorem 1 are linear in t, since T is a whole number.)
 
 As f_t = sum_{s < t} P(T* > s), the sum of f_t z^t over all t >= 0 is z (1 - Phi)/(1 - z)^2. Let
 
@@ -232,7 +232,7 @@ x' + p majorizes zeta by (W): with (a, b, c) = (x_i - 1, x_(l_1), x_j), the fort
 
 **Case E2: e_m = g and e_1 = ... = e_(m-1) = g + 1** (for m = 1 this says e_1 = g). For m >= 2, R2 is empty by the choice of the side.
 
-- *Phi(y) = r_g^(m+1) Phi(x').* Play (l_(m-1), l_m), (l_(m-2), l_(m-1)), ..., (l_0, l_1). The state before the step (l_(k-1), l_k) with k < m is y + e_(l_k) - e_j. There this pair has the difference e_k - 1 = g, the difference below j is >= g + 1 (R2 is empty if m >= 2), and no other difference of neighbours is smaller than in y. So all m steps are g-tight. The last state is y + e_i - e_j = x, and Phi(x) = r_g Phi(x').
+- *Phi(y) = r_g^(m+1) Phi(x').* Play (l_(m-1), l_m), (l_(m-2), l_(m-1)), ..., (l_0, l_1). The state before the step (l_(k-1), l_k) with k < m is y + e_(l_k) - e_j. There this pair has the difference e_k - 1 = g, the difference below j is >= g, and no other difference of neighbours is smaller than in y. (For the difference below j nothing more is needed here: it is >= g + 1 in y by what was said above, and j has lost one unit. As R2 is empty for m >= 2, it is even >= g + 1 after that, which is used in Case E3.) So all m steps are g-tight. The last state is y + e_i - e_j = x, and Phi(x) = r_g Phi(x').
 - *B = r_g^(m-1) r_(g-1) Phi(x').* Play the same pairs from y + c. If m = 1, then (i, j) has the difference g - 1 in y + c and all others are >= g, so one (g - 1)-tight step leads to x + c = x'. If m >= 2, then (i, l_1) has the difference g in y + c. The steps with k >= 2 are g-tight as before: until the end of the step k = 2 the player l_1 has not changed, so (i, l_1) still has g; the difference above w is >= g and the one below j is >= g + 1. Before the last step the state is y + c + e_(l_1) - e_j, where (i, l_1) has g - 1 and the others are >= g. So the last step is (g - 1)-tight, and it leads to x'.
 
 So Phi(y) - r_g B = -r_g^m (r_(g-1) - r_g) Phi(x'), and by (11)
