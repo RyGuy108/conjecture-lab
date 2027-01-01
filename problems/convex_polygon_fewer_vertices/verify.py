@@ -6,7 +6,7 @@ Run from the repo root:
 
 eps(n) = (4/n) sin^2(pi/n) and c(n) = tan(pi/n) tan(2 pi/n)/n. The record has four parts.
   1. polygons (PROOF.md, section 7): n, k, a penalty q and n integer points. The points must be the corners of a strictly convex polygon, in
-     counterclockwise order. Let A be its area. For every set of k corners that is dropped, twice the lost area is at least q k + V, where V is the
+     counterclockwise order: every other corner is strictly to the left of each side. Let A be its area. For every set of k corners that is dropped, twice the lost area is at least q k + V, where V is the
      least value of (twice the area cut off) - q (number of dropped corners) over all sets of dropped corners without a run longer than k. V is found by
      shortest paths. It is checked that q k + V > k eps(n) 2A. So every convex polygon with at most n - k corners in it has less area than (1 - k eps(n)) A.
   2. defects (section 8): G, d points and a fraction r. It is checked that G >= 1, that the chain Q is strictly convex, and that 3 (d + 1 - G) > r D, where
@@ -102,6 +102,13 @@ def turn(p: Point, q: Point, r: Point) -> int | Fraction:
     return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
 
 
+def strictly_convex(points: list[tuple[int, int]]) -> bool:
+    """Every other corner is strictly to the left of each side. Left turns at all corners are not enough: a polygon that goes round twice has them too."""
+    n = len(points)
+    sides = [(points[i], points[(i + 1) % n], {i, (i + 1) % n}) for i in range(n)]
+    return all(turn(p, q, points[j]) > 0 for p, q, ends in sides for j in range(n) if j not in ends)
+
+
 def least_value(points: list[tuple[int, int]], k: int, penalty: int) -> int:
     """The least (twice the area cut off) - penalty * (number dropped), over all ways to drop corners in runs of at most k, with k + 1 < n."""
     n = len(points)
@@ -136,8 +143,7 @@ def check_polygon(entry: object) -> tuple[int, int]:
     need(whole(penalty, 0, 10**30), f"n = {n}: the penalty must be a whole number")
     points = list_of_points(entry["vertices"], f"n = {n}")
     need(len(points) == n, f"n = {n}: the number of corners is not n")
-    need(all(turn(points[i - 2], points[i - 1], points[i]) > 0 for i in range(n)), f"n = {n}: not strictly convex")
-    need(all(turn(points[0], points[i], points[i + 1]) > 0 for i in range(1, n - 1)), f"n = {n}: goes round more than once")
+    need(strictly_convex(points), f"n = {n}: not strictly convex, or not in counterclockwise order")
     double_area = sum(turn(points[0], points[i], points[i + 1]) for i in range(1, n - 1))
     lost = penalty * k + least_value(points, k, penalty)
     need(lost > k * eps(n)[1] * double_area, f"n = {n}, k = {k}: the loss is not shown to be larger than k eps(n) A")

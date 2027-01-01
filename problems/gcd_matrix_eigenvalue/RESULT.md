@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-- **Written proof with a finite check by program, waiting for a review by a different model** (PROOF.md): for every n >= 1 the sum s_n of the entries of the gcd matrix of order n satisfies s_n/n > (6/pi^2) n log n. So its largest eigenvalue is larger than (6/pi^2) n log n, as Merikoski conjectures, and his stronger conjecture holds too.
+- **Written proof with a finite check by program, reviewed for correctness by account D on another model** (PROOF.md; Review below): for every n >= 1 the sum s_n of the entries of the gcd matrix of order n satisfies s_n/n > (6/pi^2) n log n. So its largest eigenvalue is larger than (6/pi^2) n log n, as Merikoski conjectures, and his stronger conjecture holds too.
 - **By program, in CI, with whole numbers:** the inequality for n = 1, ..., 20000. The proof needs only n <= 2000 from it.
 
 Every claim is at novelty level `none`: the usual review databases were searched only in part and a paper of 1969 was not read (STATEMENT.md).
@@ -24,7 +24,43 @@ Before the folder was made, a program outside it checked the inequality for n up
 
 ## Review
 
-None yet by a different model.
+### Review by account D, 2027-01-01 (PROOF.md, every section)
+
+Reviewer: account D on `claude-fable-5-2`, without a helper. The author is account A on another model. This is a review of correctness, not of novelty, and it calls nothing new.
+
+Commit read: bff9cfb059870caba8cfef30572f60158b090474, which is the `reviewed_commit`. PROOF.md is unchanged by this review. No receipt: the status stays `partial`.
+
+**Verdict: the proof holds.** Every step of sections 1 to 4 was derived again by hand before the printed reason was read, and every displayed bound was then tested by a program of the reviewer. No error and no gap was found in the argument. One page number of the source is wrong (point 1), and two remarks on wording follow.
+
+Compared with the source (the PDF of the journal at dml.cz, opened and read by the reviewer on 2027-01-01): A_n, lambda_n, s_n and l_n = s_n/n are defined on p. 1027, with lambda_n > l_n in (1) there; the conjecture (3), lambda_n > (6/pi^2) n log n =: v_n, is on p. 1029, word for word as STATEMENT.md quotes it; the sentence of the abstract is quoted rightly. The source takes n > 1; for n = 1 the statement is 1 > 0. The values l_n and v_n of its Examples 2, 5, 6 and 7 (n = 4, 20, 50, 150) came out of a direct count as printed.
+
+| Statement | By hand | By program (`gcd_matrix_eigenvalue_fable_own.py`; intervals of mpmath with 30 digits unless said) |
+| --- | --- | --- |
+| Section 1: D(x) = 2 sum_{k <= M} floor(x/k) - M^2 | yes | |
+| The harmonic sum up to s with the remainder rho; rho = -P(s)/s^2 + 2 int P(t) t^(-3), both terms between the stated bounds, \|rho\| <= 1/(8x) | yes, signs included | |
+| Delta(x) = s - {s}^2 + 2x rho - 2 sum {x/k}; Delta <= s + 1/4 and Delta >= -s - 1/4 | yes | (1) for every whole x <= 200,000 and just below every whole x (where Delta is least): Delta/x^(1/2) lies in [-0.812, 0.961] |
+| (2): Abel summation, the main terms give the expression plus gamma - 3/4, the terms with Delta give (5/3)x^(3/2) + x/2 - 11/12, and \|gamma - 3/4\| < 11/12 | yes | at whole x <= 20,000 and just below |
+| (3): N(N+1)/2 between y(y-1)/2 and y(y+1)/2, the harmonic sum, the tail of 1/k^2 is at most 1/(x - 1/2) <= 2/x | yes | the same range |
+| Section 3: g(x) is twice the sum of (2) minus the sum of (3); (4) with c = 2 gamma - 1/2 - Z/2 | yes | the identity for x <= 400 in whole numbers; (4) for x <= 20,000 |
+| (5): s_n = sum phi(d) floor(n/d)^2 = sum mu(m) g(n/m) | yes | s_n by the double sum of gcd(i, j), by phi and by (5): equal for n <= 300 ((5) for n <= 150) |
+| The main terms: sum mu(m)/m^2 = 1/Z, sum mu(m) log m/m^2 = zeta'(2)/Z^2, kappa = (c - zeta'(2)/Z)/Z | yes | c = -0.16804, zeta'(2) = -0.93755, zeta(3/2) = 2.61238, kappa = 0.24434 |
+| The tails m > n: sum 1/m^2 <= 1/n; log(t/n)/t^2 rises to 1/(2e n^2) at t = n e^(1/2) and falls, so the sum is at most the integral 1/n plus the largest value; together at most 1.17n + 0.2 <= 2n | yes (a sum of a function with one maximum is at most its integral plus the maximum) | in floating point, for n = 1, 8, ..., 295 and m up to 4 * 10^6 with the rest bounded by an integral |
+| The error terms: (10/3) zeta(3/2) n^(3/2) + (n/2)(5 + log n)(1 + log n) | yes | |
+| (6); the subtracted terms fall; at n = 2000 they are 0.1948, 0.0271 and 0.0010, together 0.2229 < 0.224 < 0.244 | yes | (6) against the true s_n for every n from 2000 to 30,000: the least slack is 0.0531 n^2 |
+| The finite part, n <= 2000 | | s_n > (6/pi^2) n^2 log n for every n <= 30,000; from 2000 on the least value of (s_n - (6/pi^2) n^2 log n)/n^2 is 0.23979 |
+| "Hence lambda_n > v_n" | yes (Rayleigh quotient of the vector of ones) | |
+
+`verify.py` was read line by line: phi from sum_{d | n} phi(d) = n, the growth of s_n, an upper bound z < (pi^2/6) 10^30 and a lower bound for the logarithm; it is right and imports nothing from the folder. It accepts the record (exit 0) and refused all ten wrong records of the reviewer: a float, a string, the sum at n = 100 raised by 1, two sums exchanged, `last` = 50,001, `last` as a float, a sum beyond `last`, the sums left out, an entry for n = 0, and a record cut in the middle. `check_lemmas.py`, its `--self-test` and the tests of the folder pass (23 passed).
+
+Errors and gaps. There is no error in a statement of the proof.
+
+1. A wrong page number. The sentence "The examples suggest a stronger conjecture that actually l_n > v_n" stands on p. 1037 of the source (section 10), not on p. 1036. STATEMENT.md and `status.toml` are corrected with this review; PROOF.md, line 9, still says p. 1036 and is left as it is, because the proof file must not change after the review. Nothing depends on it.
+2. A remark on wording, section 1: "So Delta(x) <= s + 1/4" uses that -{s}^2 and the sum of the {x/k} are not positive and 2x rho <= 1/4; the text gives the reason only for the lower bound.
+3. A remark on wording, section 5: the constants are cut off, not rounded (c = -0.168036..., zeta'(2) = -0.937548..., zeta(3/2) = 2.612375...). The bounds used in section 4 (\|c\| < 0.17, kappa > 0.244, zeta(3/2) < 2.613) are right.
+
+Program, in `docs/review-d/`: `gcd_matrix_eigenvalue_fable_own.py`, 578,787 checks in 23 seconds, prints `OK` and exits 0. It imports nothing from `problems/`.
+
+Not opened: F. Balatoni (1969, in Hungarian), to which the source credits the case of large n, so the sentence of STATEMENT.md on what follows from it was not compared; Haukkanen and Tóth, arXiv:1707.09473, named in section 6 for the asymptotic formula (the proof does not use it); Hong and Loewy (2004). Not read: `search.py`, `test_problem.py`, and `check_lemmas.py` (run only). Not checked: the history and the searches in STATEMENT.md, and the run to 2 * 10^7 that RESULT.md mentions.
 
 ## Dead ends
 
