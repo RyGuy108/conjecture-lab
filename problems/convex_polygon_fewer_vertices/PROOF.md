@@ -35,7 +35,7 @@ github.com/dylanireland/convex-hull-second-copy (24 December 2026), section 1.2,
   (a) Let k >= 2 and n >= 5k - 1, or k = 1 and n >= 8. Then g(n, n - k) = 1 + (k/n) tan(pi/n) tan(2 pi/n). A convex n-gon P of area A lies in a convex polygon with at most n - k sides and area less than A (1 + k c(n)) unless P is affinely regular, and then A (1 + k c(n)) is the least area.
   (b) If 2k < n <= 3k - 2 and n >= 11, then g(n, n - k) > 1 + k c(n).
 
-The case k = 1 of (a) is known, for n = 6 and 7 too (Gronchi and Longinetti 2008, as quoted by Hong and others, Theorem 2.2; not opened). For n = 6, 7 only the upper bound is proved here.
+The case k = 1 of (a) is known, for n = 6 and 7 too (Gronchi and Longinetti 2008, as quoted in Theorem 2.2 of the journal version of Hong and others, which was seen in excerpts only; neither was opened in full. In arXiv:2108.00326v1 the value is Conjecture 2.2). For n = 6, 7 only the upper bound is proved here.
 
 **What is used from the literature.** Theorems 1 and 2, and Theorem 3 (b), use only standard facts: John's theorem in the plane, linear programming duality, Hoelder's inequality. Theorem 3 (a) uses in addition the Brunn-Minkowski inequality in the plane. The value f(5, 3) is quoted. Lemma 1 below is not ours: see the remark after it.
 **What is left to programs** (verify.py, whole numbers and fractions only): the ten extra pairs (N_k, k) in section 4, the polygons of Theorem 2 (b), the value D of one defect in Theorem 2 (c), and the inequality of Lemma 10 for 9 <= n <= 40.
@@ -75,7 +75,7 @@ with strict inequality at the end for suitable weights unless P is affinely regu
 
 We show Psi <= M_n on K_n by induction on n, and then look at equality. For n = 3 all E_i are A, and tau_i = 1/3 gives phi = 3 * 9 = 27 = M_3.
 
-*Psi has a maximum.* Psi does not change under affine maps that preserve the orientation, nor when the area is scaled. By John's theorem every P in K_n has an affine image of area 1 whose convex hull contains the disc of some radius r about 0 and lies in the disc of radius 2r. Then pi r^2 <= 1 <= 4 pi r^2. The set of all such lists of area 1 is bounded and closed (a limit of limits is a limit), so it is compact. As an infimum of
+*Psi has a maximum.* Psi does not change under affine maps that preserve the orientation, nor when the area is scaled. By John's theorem every P in K_n has an affine image of area 1 whose convex hull contains the disc of some radius r about 0 and lies in the disc of radius 2r. Then pi r^2 <= 1 <= 4 pi r^2. The set of all lists of area 1 that have such a disc is bounded. It is also closed: let lists P_j in it, with the radii r_j, converge to P. Then P is a limit of vertex lists of convex n-gons (a limit of limits is a limit), and its area is 1, because the area is continuous. The r_j lie between 1/(2 sqrt(pi)) and 1/sqrt(pi), so a subsequence of them converges to a number r. The convex hulls converge too, so the hull of P contains the disc of radius r about 0 and lies in the disc of radius 2r. So the set is compact. As an infimum of
 continuous functions Psi is upper semicontinuous. So Psi has a maximum on K_n. Let n >= 4, let the statement be true for n - 1, and let P be a list where Psi is largest.
 
 *(i) Some E_i is 0.* If e_(i-1) and e_i were both nonzero and opposite, the angles at v_i of the approximating convex polygons, which lie in a bounded set, would tend to 0, and so would their areas; but A > 0. So with f = v_(i+1) - v_(i-1) either e_(i-1) = x f and e_i = (1 - x) f with 0 <= x <= 1 and f != 0, or e_(i-1) = e_i = f = 0. Leave out v_i. The list P' is a limit of convex (n-1)-gons, and its area is A > 0. So P' is in K_(n-1).
@@ -267,17 +267,17 @@ Here G >= 1 is used: Gf/2 lies between f/2 and pi - f/2, because (G + 1) f <= 2 
 
 (verify.py does not use Lemma 6; for the polygons of section 7 it gives the same margins.)
 
-**The limit.** Let a defect be given by G >= 1, g = G/2, and d points (X_i, Y_i) with X_1 < ... < X_d such that the chain
+**The limit.** Let a defect be given by G >= 1, g = G/2, and d points (X_i, Y_i) with -g < X_1 < ... < X_d < g such that the chain
 
     Q:  (-g-1, (g+1)^2/2), (-g, g^2/2), (X_1, Y_1), ..., (X_d, Y_d), (g, g^2/2), (g+1, (g+1)^2/2)
 
-is strictly convex (every turn is to the left; the four outer points are on the parabola Y = X^2/2). For a subset T of the d + 2 inner points of Q let cut(T) be the area between Q and the chain without T. Put
+is strictly convex (every turn is to the left, and the chain runs from left to right; the four outer points are on the parabola Y = X^2/2). For a subset T of the d + 2 inner points of Q let cut(T) be the area between Q and the chain without T. Put
 
     delta = d + 1 - G,      D = the largest value of |T| - 2 cut(T) over all T.
 
-**Lemma 7.** If 0 < r < 3 delta/D, then there is an n_0 such that f(n, n - k) < 1 - k eps(n) for all n >= n_0 and all k with 2k <= n <= r k.
+**Lemma 7.** Let delta > 0 and D > 0. If 0 < r < 3 delta/D, then there is an n_0 such that f(n, n - k) < 1 - k eps(n) for all n >= n_0 and all k with 2k <= n <= r k.
 
-(D > 0 for the defects used here. T empty gives D >= 0 in any case.)
+(Both hold for the defects used here. T empty gives D >= 0 in any case.)
 
 *Proof.* The defect is fixed and n grows. Let P_n be the polygon of the shape described in section 7, with f = 2 pi/(n - delta): the points on the unit circle and the points (X_i f, 1 - Y_i f^2). All constants in O(...) below depend only on the defect. In the coordinates X = x/f, Y = (1 - y)/f^2 the last two and the first two points of the arc are (sin t/f, (1 - cos t)/f^2) with t = +-g f, +-(g+1) f, so they differ from the four outer points of Q by O(f^2).
 So for large n all turns of P_n at a_m, the defect and a_1 are to the left; at the other vertices they are too, and seen from 0 the vertices come in counterclockwise order. So P_n is a convex n-gon.
@@ -356,7 +356,7 @@ By Lemma 9 sum 1/t_i >= n. So there is equality, P is affinely regular, all t_i 
 
 The left side decreases and the right side increases with k. So it is enough to prove (8) for the largest k that n >= 5k - 1 allows, or for the real number k = (n+1)/5.
 
-*9 <= n <= 40.* verify.py checks (8) for the largest integer k <= (n+1)/5, with fractions. The two sides are closest, for small n, at n = 9, k = 2: s = 0.4507... and 2k/n = 0.4444....
+*9 <= n <= 40.* verify.py checks (8) for the largest integer k <= (n+1)/5, with fractions. The two sides are closest, for small n, at n = 9, k = 2: s = 0.4508... and 2k/n = 0.4444....
 
 *n >= 40.* Put m = n - 1 >= 39, k = (m+2)/5, and u = 2 pi/x for real x >= 39. Then -(d/dx) ln c(x) = (1/x)(1 + u/sin u + 2u/sin 2u). The function (u/sin u + 2u/sin 2u - 2)/u^2 has a power series with positive coefficients, so it increases with u, and at u = 2 pi/39 it is less than 0.843; as 4 pi^2 * 0.843 < 34, the derivative is at most 3/x + 34/x^3. Integrating from m to m + 1, with ln(1 + 1/m) <= 1/m - 1/(2m^2) + 1/(3m^3) and
 1/m^2 - 1/(m+1)^2 < 2/m^3,
