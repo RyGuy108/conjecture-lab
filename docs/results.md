@@ -283,12 +283,12 @@ Reproduction, no record: explicit group-invariant codes giving A(23,8,7) \>= 253
 **[Convex polygons with fewer vertices inside and around a convex polygon](../problems/convex_polygon_fewer_vertices/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `2ecaa862c3f7`
 
-P is a convex n-gon of area A. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised. (1) If 24k \<= 7n, n \>= 4, then P contains a convex polygon with n - k vertices and area at least A (1 - (4k/n) sin^2(pi/n)); this is best possible, and there is a larger one unless P is affinely regular. The same for n \>= N\_k, with N\_1, ..., N\_12 = 4, 6, 10, 13, 17, 20, 24, 27, 30, 34, 37, 41. (2) This formula is false for 2k \< n \<= 3k - 2, and for all large n with 2k \<= n \<= 3.098 k, so at n = 3k + c for every integer c and all large k. (3) If k \>= 2 and n \>= 5k - 1, then P lies in a convex polygon with n - k sides and area at most A (1 + (k/n) tan(pi/n) tan(2 pi/n)), with equality only for affinely regular P; this formula fails for 2k \< n \<= 3k - 2, n \>= 11. In CI, with whole numbers and fractions: polygons for which the formula in (1) fails with (n, k) = (77, 26), (89, 30) and (135, 45), so at n = 3k - 1 and n = 3k; the finite steps of the proofs. The question is of Fleischer, Mehlhorn, Rote, Welzl and Yap (1992), quoted in arXiv:2104.12172, section 1; the version for polygons around P is in arXiv:2108.00326. Known before: k = 1 inside (D. Trela, arXiv:2611.33233, through an inequality of L. Fejes Toth that is also the key inequality here), k = 1 outside (Gronchi and Longinetti 2008, as quoted), n \<= 6 inside, and the failure at (n, k) = (7, 3) (D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026, from a lemma of Du and Ding 2008); the whole range 2k \< n \<= 3k - 2 in (2) is a short step from values of Du, Feng and Tan 2013. No earlier proof of the formula for k \>= 2 and general n was found in the places listed in STATEMENT.md, but Gronchi and Longinetti's paper was not read in full, and Google Scholar, MathSciNet and zbMATH were not searched.
+P is a convex n-gon of area A. Written proofs (PROOF.md), reviewed for correctness by account D on another model, not formalised. (1) If 24k \<= 7n, n \>= 4, then P contains a convex polygon with n - k vertices and area at least A (1 - (4k/n) sin^2(pi/n)); this is best possible, and there is a larger one unless P is affinely regular. The same for n \>= N\_k, with N\_1, ..., N\_12 = 4, 6, 10, 13, 17, 20, 24, 27, 30, 34, 37, 41. (2) This formula is false for 2k \< n \<= 3k - 2, and for all large n with 2k \<= n \<= 3.098 k, so at n = 3k + c for every integer c and all large k. (3) If k \>= 2 and n \>= 5k - 1, then P lies in a convex polygon with n - k sides and area at most A (1 + (k/n) tan(pi/n) tan(2 pi/n)), with equality only for affinely regular P; this formula fails for 2k \< n \<= 3k - 2, n \>= 11. In CI, with whole numbers and fractions: polygons for which the formula in (1) fails with (n, k) = (77, 26), (89, 30) and (135, 45), so at n = 3k - 1 and n = 3k; the finite steps of the proofs. The question is of Fleischer, Mehlhorn, Rote, Welzl and Yap (1992), quoted in arXiv:2104.12172, section 1; the version for polygons around P is in arXiv:2108.00326. Known before: k = 1 inside (D. Trela, arXiv:2611.33233, through an inequality of L. Fejes Toth that is also the key inequality here), k = 1 outside (Gronchi and Longinetti 2008, as quoted), n \<= 6 inside, and the failure at (n, k) = (7, 3) (D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026, from a lemma of Du and Ding 2008); the whole range 2k \< n \<= 3k - 2 in (2) is a short step from values of Du, Feng and Tan 2013. No earlier proof of the formula for k \>= 2 and general n was found in the places listed in STATEMENT.md, but Gronchi and Longinetti's paper was not read in full, and Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### cube_no_four_coplanar
 
@@ -451,12 +451,12 @@ By a written proof (PROOF.md), reviewed for correctness by account D on another 
 **[A lower bound for the largest eigenvalue of the gcd matrix](../problems/gcd_matrix_eigenvalue/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `bff9cfb05987`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the largest eigenvalue of the gcd matrix of order n, and even the sum of its entries divided by n, is larger than (6/pi^2) n log n for every n \>= 1, as conjectured by J. K. Merikoski (Czechoslovak Math. J. 66 (2016) 1027-1038, pp. 1029 and 1036). In CI: the inequality for n \<= 20000 with whole numbers, of which the proof needs n \<= 2000. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not, and a paper of Balatoni (1969) was not read.
+Written proof (PROOF.md), reviewed for correctness by account D on another model, not formalised, that the largest eigenvalue of the gcd matrix of order n, and even the sum of its entries divided by n, is larger than (6/pi^2) n log n for every n \>= 1, as conjectured by J. K. Merikoski (Czechoslovak Math. J. 66 (2016) 1027-1038, pp. 1029 and 1037). In CI: the inequality for n \<= 20000 with whole numbers, of which the proof needs n \<= 2000. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not, and a paper of Balatoni (1969) was not read.
 
 ### generalized_schur_four_colour
 
