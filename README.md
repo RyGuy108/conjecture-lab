@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (141 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **150** |
+| **Problems** (142 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **151** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 56 |
-| 🟡 Written proof, waiting for a review of its current text | 3 |
+| 🟡 Written proof, waiting for a review of its current text | 4 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 51 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 9 |
 
-The claim files record **997 single claims**. A script in CI checks 681 of them, 137 were checked by program outside CI, 178 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **1003 single claims**. A script in CI checks 682 of them, 137 were checked by program outside CI, 183 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -200,6 +200,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [A self-generating numeration system of Garth, Palmer and Ta is based and greedy](problems/self_generating_numeration_based/) | The set generated from 0 by 2x, 4x+1, 16x+3, 32x+11 gives a based, greedy numeration system, as Garth, Palmer and Ta conjectured (INTEGERS 9 Suppl., 2009), and a criterion for a family of such sets. Written proof; correctness reviewed. [Details](docs/results.md#self_generating_numeration_based) |
 | 🟢 | [Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind](problems/sibuya_stirling_second_kind/) | Sibuya's sequence of ratios is strictly decreasing for every n ≥ 3, as he suggested. [Details](docs/results.md#sibuya_stirling_second_kind) |
 | 🟢 | [Sun's primitive-root cycles in finite fields, finite check](problems/sun_primitive_root_cycles/) | For every prime power q > 7 the cycle exists, except for (q, a₀) = (11, 2). An October 2026 preprint claims the same. [Details](docs/results.md#sun_primitive_root_cycles) |
+| 🟡 | [Which consecutive-type systems preserve an increasing failure rate](problems/consecutive_k_ifr_preservation/) | Parts in a line or a circle; the system fails when k neighbours have failed (or two among k). For which n and k does it wear out like its parts? Proves a rule conjectured in 1995 and corrects another conjecture. Waiting for review. [Details](docs/results.md#consecutive_k_ifr_preservation) |
 | 🟡 | [Several gamblers: least variance of the time to ruin](problems/ruin_time_least_variance/) | Several gamblers, and you pick who plays: the two closest make the game shortest, the two richest longest, in convex order. If a chosen pair must play until one is broke, the least variance is NP-hard. Last two not yet reviewed. [Details](docs/results.md#ruin_time_least_variance) |
 | 🔵 | [A013927: sorting pairs in bins, terms at Winkler's bound](problems/a013927_sorting_pairs/) | a(29) = 551 and a(35) = 805. FlareZ123/sniper published both values earlier. [Details](docs/results.md#a013927_sorting_pairs) |
 | 🔵 | [A067599: no small fixed point of the prime-factorization encoding](problems/a067599_fixed_point/) | No fixed point for 2 ≤ n ≤ 3·10⁷. A public sweep by others reaches 10⁸. [Details](docs/results.md#a067599_fixed_point) |

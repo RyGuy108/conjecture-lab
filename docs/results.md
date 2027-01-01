@@ -266,6 +266,18 @@ Let n \> d \>= 1 and n = qd + r with 1 \<= r \<= d. By a written proof (PROOF.md
 
 Concave partitions (Snellman and Paulsen, J. Integer Seq. 7 (2004), Article 04.1.3; OEIS A084913). Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: ln pc(n)/(n^(1/3)(ln n)^(2/3)) tends to (9 zeta(3)/pi^2)^(1/3) = 1.03107... The order n^(1/3)(ln n)^(2/3), with 2^(-41) n L^2 \<= (ln pc(n))^3 \<= 19^3 n L^2 for n \>= 16, L = 1 + ln n, is earlier work: GitHub richcfno1/formal-math-studies, studies/concave-partition-growth (literature check of 2026-12-20, Lean-checked), whose note leaves open whether the constant exists. Lemma 1 (chains of primitive vectors and their colength) is the block decomposition of Crispin Quiñonez (2002, Theorem 3.8, as cited there). Checked in CI: pc(n) for n \<= 150 (equal to the OEIS b-file, pc(150) = 173960223) by counting chains, and for n \<= 32 from the definition; the lemmas of PROOF.md on small cases (check\_lemmas.py). The analytic estimates are checked by no program. No earlier statement of the constant was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
+### consecutive_k_ifr_preservation
+
+**[Which consecutive-type systems preserve an increasing failure rate](../problems/consecutive_k_ifr_preservation/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Systems of n parts in a line or in a circle with independent, identically distributed lives. IFR means that minus the logarithm of the survival function is convex; a system preserves IFR if its life is IFR whenever the life of its parts is. N\_i is the number of sets of i failed parts with which the system still works, and d is the largest i with N\_i \> 0. Written proofs (PROOF.md), waiting for a review by a different model, not formalised: (1) for all n \>= k \>= 2 the consecutive-k-out-of-n:F system (it fails when k neighbouring parts have failed) preserves IFR if and only if N\_(d-1) \<= d N\_d, which Cui, Hawkes and Jalali conjectured in 1995; the pairs (n, k) are listed, and the largest n is 8 for k = 2, 3k for 3 \<= k \<= 14 and 3.0543...k + O(1) in a line, and 11 for k = 2, 4k + 1 for 3 \<= k \<= 12 and 3.1835...k + O(1) in a circle. (2) Of the five conjectures on p. 225 of their paper, numbers 1, 3, 4, 5 and the first half of 2 are true. The second half of 2 is false as printed: for every k \>= 13 the circle with n = 3k + 1 preserves IFR (the smallest is n = 40, k = 13); with 5 in place of 4 it is true. (3) The same rule holds for the 2-within-consecutive-k-out-of-n:F system (it fails when k neighbouring parts contain two failed ones), and with exponential parts its failure rate has at most one turn, from increasing to decreasing. In CI: the answer for all 3,840 systems with k \<= 16 and n \<= 8k, from the definition. Known before: the rule as a conjecture (1995); IFR is lost if N\_(d-1) \> d N\_d (Hwang and Yao 1990); complete answers for k \<= 5 (Hwang and Yao 1990; Cui, Hawkes and Jalali 1995); a bound for the largest n (Cui 2002); conditions for a loss in the second family (Triantafyllou and Koutras 2011). The paper of 1995 was read in full. The full texts of the other three, and the book of Chang, Cui and Hwang (2000), were not read, and one of them may hold an earlier proof. Google Scholar and MathSciNet were searched for citing works only, and zbMATH not at all.
+
 ### constant_weight_codes
 
 **[Constant-weight codes: lower bounds in Brouwer's table](../problems/constant_weight_codes/)**
