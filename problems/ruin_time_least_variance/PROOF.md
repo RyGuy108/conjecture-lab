@@ -30,7 +30,7 @@ least 2^(-N^2), and T has moments of all orders.
 
     4 Var(T) = Var(Q_T - 2T) = E sum_{t <= T} 4 d_t^2.                                  (1)
 
-The second equality holds because |Q_t - 2t| <= N^2 + 2T for t <= T, and N^2 + 2T has a finite second moment: so the stopped martingale is bounded in mean square, its steps are orthogonal, and the variance is the sum of their mean squares. (The source has the change of Q_t in one round and the mean of T, as (3) and (4).) Also d^2 = sum_{M >= 1} M s_M(d) for every integer d >= 0, because the right side is d(d + 1)/2 + (d - 1)d/2. All weights M are positive, so by Theorem 2 a closest pair makes each part of Var(T) = sum_M M E sum_t s_M(d_t) as small as possible, and the sum is V(a). For M >= N both sides in Theorem 2 are 0. QED
+The second equality holds because |Q_t - 2t| <= N^2 + 2T for t <= T, and N^2 + 2T has a finite second moment: so the stopped martingale is bounded in mean square, its steps are orthogonal, and the variance is the sum of their mean squares. (The source has the mean square of Q_(t+1) - 2(t+1), given the past, as its (3): it is (Q_t - 2t)^2 plus the square of the step. The mean of T is its (4).) Also d^2 = sum_{M >= 1} M s_M(d) for every integer d >= 0, because the right side is d(d + 1)/2 + (d - 1)d/2. All weights M are positive, so by Theorem 2 a closest pair makes each part of Var(T) = sum_M M E sum_t s_M(d_t) as small as possible, and the sum is V(a). For M >= N both sides in Theorem 2 are 0. QED
 
 ## 2. Heights
 

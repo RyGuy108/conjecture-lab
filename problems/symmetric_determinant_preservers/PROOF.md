@@ -26,13 +26,13 @@ The maps (3) are not additive. So the theorem of Cao and Tang holds in character
 
 Let |F| = 3 and n = 2 or 3. In S_n(F) let E_ij be the matrix units and H_ij = E_ij + E_ji.
 
-*phi is linear and bijective.* The coefficient of t in (1) gives tr(adj(A)B) = tr(adj(phi(A)) phi(B)). The invertible symmetric matrices span S_n(F) (Cao and Tang, Lemma 2.6). Take a basis C_1, ..., C_N of such matrices and A_j = C_j^(-1), so adj(A_j) = C_j/det(C_j). In coordinates the N numbers tr(C_j B)/det(C_j) are a fixed square matrix times the coordinates of phi(B). As char F != 2, B -> (tr(C_j B)) is linear and bijective. So the square matrix is invertible, and phi is linear and bijective.
+*phi is linear and bijective.* By (4) the coefficient of t in (1) gives tr(adj(A)B) = tr(adj(phi(A)) phi(B)). The invertible symmetric matrices span S_n(F) (Cao and Tang, Lemma 2.6). Take a basis C_1, ..., C_N of such matrices and A_j = C_j^(-1), so adj(A_j) = C_j/det(C_j). In coordinates the N numbers tr(C_j B)/det(C_j) are a fixed square matrix times the coordinates of phi(B). As char F != 2, B -> (tr(C_j B)) is linear and bijective. So the square matrix is invertible, and phi is linear and bijective.
 
-*phi maps matrices of rank 1 to matrices of rank 1.* If B has rank 1, then det(A + tB) has degree at most 1 in t for all A. As phi is onto, B' = phi(B) has the same property. If B' has rank r >= 2, write B' = M diag(b_1, ..., b_r, 0, ..., 0) M^T and A = M diag(0, ..., 0, 1, ..., 1) M^T with n - r ones; the degree is r, a contradiction. And B' != 0.
+*phi maps matrices of rank 1 to matrices of rank 1.* If B has rank 1, then det(A + tB) has degree at most 1 in t for all A. As phi is onto, B' = phi(B) has the same property. If B' has rank r >= 2, write B' = M diag(b_1, ..., b_r, 0, ..., 0) M^T and A = M diag(0, ..., 0, 1, ..., 1) M^T with n - r ones; the degree is r, a contradiction. And B' != 0, as phi is linear and bijective.
 
-So phi(E_ii) = e_i u_i u_i^T with e_i = 1 or -1. The determinant of the sum of the phi(E_ii) is 1, so the u_i are independent. Let U have the columns u_i and replace phi by U^(-1) phi(.) U^(-T). As det(U)^2 = 1, (1) still holds. Now phi(E_ii) = e_i E_ii and e_1 ... e_n = 1.
+So phi(E_ii) = e_i u_i u_i^T with e_i = 1 or -1. The determinant of the sum of the phi(E_ii) is 1, so the u_i are independent. Let U have the columns u_i and replace phi by U^(-1) phi(.) U^(-T). As det(U)^2 = 1, (1) still holds. If the new map is (2), so is the old one, with UP in place of P. Now phi(E_ii) = e_i E_ii and e_1 ... e_n = 1.
 
-*n = 2.* Multiply phi by e_1, which keeps (1) since det(-A) = det A. Then e_1 = e_2 = 1. Let S = phi(H_12). For all a, b, c
+*n = 2.* Multiply phi by e_1, which keeps (1) since det(-A) = det A. Then e_1 = e_2 = 1. (If the new map is (2), so is the old one, with e_1 a in place of a.) Let S = phi(H_12). For all a, b, c
 
   ab - c^2 = det(a E_11 + b E_22 + cS) = (a + c s_11)(b + c s_22) - c^2 s_12^2.
 
@@ -52,7 +52,7 @@ From now on char F = 2. Signs do not matter. d(A) is the vector of the diagonal 
 
 **(5)** det A = Pf(Q(A)) for even n, and det A = f(Q(A), d(A)) for odd n.
 
-*Proof.* We may work over the algebraic closure. Let s have the entries a_ii^(1/2) and X = A + s s^T. X is alternate and X_kl^2 = Q(A)_kl. det A = det X + s^T adj(X) s. For even n, adj(X) is alternate, so det A = det X = Pf(X)^2, and squaring each term of Pf(X) gives Pf(Q(A)). For odd n, det X = 0 and adj(X) = p p^T with p_i = pf_i(X). So det A is the square of the sum of the s_i p_i, which is the sum of the d_i pf_i(Q(A)). QED
+*Proof.* We may work over the algebraic closure. Let s have the entries a_ii^(1/2) and X = A + s s^T. X is alternate and X_kl^2 = Q(A)_kl. det A = det X + s^T adj(X) s. For even n, adj(X) is alternate: it is symmetric, and its diagonal entries are determinants of alternate matrices of odd order, which are 0. So det A = det X = Pf(X)^2, and squaring each term of Pf(X) gives Pf(Q(A)). For odd n, det X = 0 and adj(X) = p p^T with p_i = pf_i(X): the diagonal entries of adj(X) are the p_i^2, and adj(X) is symmetric and has rank at most 1, so its entry at (i, j) has the square p_i^2 p_j^2. So det A is the square of the sum of the s_i p_i, which is the sum of the d_i pf_i(Q(A)). QED
 
 **(6)** Q(A + tB) = Q(A) + t d(A) ^ d(B) + t^2 Q(B). And f(Q + d ^ v, d) = f(Q, d) for all v, by adding a multiple of the last row and column. As d(A) ^ d(B) = (d(A) + t d(B)) ^ d(B), we get
 
@@ -82,13 +82,13 @@ Let K = F if F is finite and K the algebraic closure of F if F is infinite. For 
 
 *Even n.* For invertible Q we have Pf(Q + t u ^ v) = Pf(Q)(1 + t v^T Q^(-1) u). The constant term and the coefficient of t give Pf(Q) = c Pf(TQ) and v^T Q^(-1) u = v^T (TQ)^(-1) u for all u, v. So TQ = Q. The invertible Q span Alt_n(K): for n = 2 this is clear. For n >= 4 we have |K| >= 4. For a basis e_1, ..., e_n and an invertible alternate J on the last n - 2 coordinates, e_1 ^ e_2 + J and t e_1 ^ e_2 + J with t != 0, 1 are invertible and differ by a multiple of e_1 ^ e_2. So T = 1.
 
-*Odd n >= 3.* The coefficient of t, with d(B) arbitrary and d(A) = 0, gives pf_i(Q) = c pf_i(TQ) for all i and all Q in Alt_n(K). If Q has rank n - 1, the vector (pf_i(Q)) spans ker Q. So TQ has rank n - 1 and the same kernel. For v != 0 let K_v be the set of the Q with Qv = 0. It is isomorphic to the space of alternate forms on K^n/Kv, so it is spanned by its elements of rank n - 1, as in the even case. So T(K_v) is contained in K_v. If Q has rank 2, the R with ker Q contained in ker R are the multiples of Q. This set is the intersection of the K_v with v in ker Q, v != 0. So TQ = r(Q) Q. As e_k ^ e_l + e_k ^ e_m = e_k ^ (e_l + e_m) has rank 2, r is the same for all e_k ^ e_l. So T = r with r in F, and c r^((n-1)/2) = 1.
+*Odd n >= 3.* The coefficient of t, with d(B) arbitrary and d(A) = 0, gives pf_i(Q) = c pf_i(TQ) for all i and all Q in Alt_n(K). If Q has rank n - 1, the vector (pf_i(Q)) spans ker Q. So TQ has rank n - 1 and the same kernel. For v != 0 let K_v be the set of the Q with Qv = 0. It is isomorphic to the space of alternate forms on K^n/Kv, so it is spanned by its elements of rank n - 1, as in the even case (for n >= 5 with n - 1 >= 4 in place of n). So T(K_v) is contained in K_v. If Q has rank 2, the R with ker Q contained in ker R are the multiples of Q. This set is the intersection of the K_v with v in ker Q, v != 0. So TQ = r(Q) Q. As e_k ^ e_l + e_k ^ e_m = e_k ^ (e_l + e_m) has rank 2, r is the same for all e_k ^ e_l. So T = r. Here r is not 0, because T is bijective, and r is in F, because T maps Alt_n(F) into itself. And c r^((n-1)/2) = 1.
 
 **Step 4.** Now d(phi(A)) = L d(A) and Q(phi(A)) = r L Q(A) L^T. Let L have the entries l_ij, and M_(ij,kl) = l_ik l_jl + l_il l_jk. For i != j the entries of phi(A) satisfy
 
 **(8)** phi(A)_ij^2 = sum over k of l_ik l_jk a_kk^2 + r * (sum over k < l of M_(ij,kl) a_kl^2) + (1 + r) * (sum over k < l of M_(ij,kl) a_kk a_ll).
 
-*r != 1.* Then n is odd. For A = E_kk, (8) shows that l_ik l_jk is a square in F. For A = E_kk + u E_ll it shows that (1 + r) M_(ij,kl) u is a square for every u in F. Some M_(ij,kl) is not 0, because L is invertible and n >= 2. Taking u = 1 and dividing, every u is a square. So F is perfect. Let P have the entries l_ij^(1/2) and k = r^(1/2). The map (3) with these k and P has the same d and Q as phi: d(P g(A) P^T) has the entries (sum of p_ij^2 a_jj) = L d(A), because the terms off the diagonal occur twice, and Q(P X P^T) = L Q(X) L^T for the matrix L of the squares of the entries of P. So it is phi. And c r^((n-1)/2) = 1 says (k^((n-1)/2) det P)^2 = 1, as det L = det(P)^2.
+*r != 1.* Then n is odd. For A = E_kk, (8) shows that l_ik l_jk is a square in F. For A = E_kk + u E_ll it says that l_ik l_jk + l_il l_jl u^2 + (1 + r) M_(ij,kl) u is a square, for every u in F. The first two terms are squares, and in characteristic 2 sums of squares are squares. So (1 + r) M_(ij,kl) u is a square for every u in F. Some M_(ij,kl) is not 0, because L is invertible and n >= 2. For this one (1 + r) M_(ij,kl) is not 0. Taking u = 1 and dividing, every u is a square. So F is perfect. Let P have the entries l_ij^(1/2) and k = r^(1/2). The map (3) with these k and P has the same d and Q as phi: d(P g(A) P^T) has the entries (sum of p_ij^2 a_jj) = L d(A), because the terms off the diagonal occur twice, and Q(P X P^T) = L Q(X) L^T for the matrix L of the squares of the entries of P. So it is phi. And c r^((n-1)/2) = 1 says (k^((n-1)/2) det P)^2 = 1, as det L = det(P)^2. In characteristic 2 this gives k^((n-1)/2) det P = 1, because x^2 - 1 = (x - 1)^2. And k is not 0 or 1, because r is not.
 
 *r = 1.* For A = E_kk, (8) shows that l_ik l_jk is a square for i != j. So the column k of L is a scalar b_k times a vector of squares p_ik^2: divide by an entry that is not 0. The matrix P = (p_ik) is invertible, since det L = b_1 ... b_n det(P)^2. For A = E_kl + E_lk, (8) shows that M_(ij,kl) = b_k b_l (p_ik p_jl + p_il p_jk)^2 is a square. For k != l some minor p_ik p_jl + p_il p_jk is not 0. So b_k b_l is a square, and b_k = a g_k^2 for one a in F. Put g_k into column k of P. Then L = (a p_ij^2), and A -> a P A P^T has the same d and Q as phi, so it is phi. Comparing determinants, a^n det(P)^2 = 1. QED
 
@@ -96,4 +96,4 @@ Let K = F if F is finite and K the algebraic closure of F if F is infinite. For 
 
 ## 6. Remark
 
-For |F| < n and n even in characteristic 2 nothing is shown here. For |F| = 2 and n = 3 there are 40320 maps with (1), but only 168 maps (2).
+For |F| < n in characteristic 2 nothing is shown here, for even or odd n. For |F| = 2 and n = 3 there are 40320 maps with (1), but only 168 maps (2).

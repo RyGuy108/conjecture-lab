@@ -10,9 +10,15 @@ M[a|b] is the minor of M with the rows a and the columns b, K = {1, ..., k}, s(a
 
 - (i) A product of TP matrices is TP, by the formula of Cauchy and Binet.
 - (ii) If M is TP and invertible, then S M^(-1) S is TP. For M^(-1)[a|b] = (-1)^(s(a)+s(b)) M[b'|a'] / det M by Jacobi's formula, where ' denotes the complement.
-- (iii) There is a lower triangular matrix B with diagonal entries 1 and B[a|b] > 0 for all b <= a, for example the matrix of the binomial coefficients (Cryer 1973).
+- (iii) There is a TP lower triangular matrix B with diagonal entries 1 and B[a|b] > 0 for all b <= a, for example the matrix B_n of the binomial coefficients C(i-1, j-1).
 - (iv) Strictly TP matrices exist and form an open set. They are invertible.
-- (v) The principal minors of an invertible TP matrix are positive.
+- (v) The diagonal entries and the leading principal minors M[K|K] of an invertible TP matrix M are positive.
+
+(iii) and (v) are known. Here are short proofs.
+
+*Proof of (iii).* Let N be the matrix with ones just below the diagonal and 0 elsewhere. A minor (I + N)[c|b] is 1 if c_i is b_i or b_i + 1 for every i, and 0 otherwise: a product in the expansion that is not 0 belongs to a permutation π with c_i = b_π(i) or b_π(i) + 1 for all i, and if i < k and π(i) > π(k), then c_i >= b_π(i) >= b_π(k) + 1 >= c_k, which is impossible. By the rule C(i-1, j-1) = C(i-2, j-2) + C(i-2, j-1) we have B_n = (1 ⊕ B_(n-1))(I + N), where 1 ⊕ B_(n-1) is the direct sum with a first block of order 1. By induction B_(n-1) has the property in (iii), and all its minors are >= 0. So in the formula of Cauchy and Binet, B_n[a|b] = sum over c of (1 ⊕ B_(n-1))[a|c] (I + N)[c|b], no term is negative. Let b <= a. We give one positive term. If a_1 = 1, then b_1 = 1, and if b_1 > 1, then a_1 > 1; in both cases take c = b, and the first factor is a minor of B_(n-1) of the kind in (iii) or 1. If b_1 = 1 and a_1 > 1, let 1, ..., m be the longest beginning of b of this form, and let c come from b by putting 2, ..., m + 1 in its place. The elements of c are different, c_i is b_i or b_i + 1, and c <= a, since a_i >= i + 1 for all i. As c and a do not contain 1, the first factor is again a minor of B_(n-1) of the kind in (iii).
+
+*Proof of (v).* Let M be TP with an entry m_ii = 0. We show that M is singular. For p, q < i the minor of the rows p, i and the columns q, i is -m_pi m_iq, and for p, q > i that of the rows i, p and the columns i, q is -m_iq m_pi. Both are >= 0. So row i is 0 to the left of m_ii or column i is 0 above it, and row i is 0 to the right of m_ii or column i is 0 below it. If row i or column i is 0, M is singular. Let row i be 0 on the left and column i be 0 below, but m_ir > 0 for some r > i. For p > i and q < i the minor of the rows i, p and the columns q, r is -m_ir m_pq, so m_pq = 0. So M is 0 at all places in the rows i, ..., n and the columns 1, ..., i. These are n - i + 1 rows with at most n - i entries each that are not 0, in the same columns, so M is singular. The last case, 0 on the right and above, is the transposed one. Now let M be invertible and TP. Then m_11 > 0. The Schur complement C of m_11, with the rows and columns 2, ..., n, has the minors C[a|b] = M[{1} ∪ a | {1} ∪ b]/m_11, so it is TP, and it is invertible. By induction on n its leading principal minors are positive, and those of M are m_11 and m_11 times these.
 
 **Lemma 1.** Every lower triangular matrix L with diagonal entries 1 is L = L_1 L_2^(-1) with TP lower triangular L_1, L_2 with diagonal entries 1.
 
@@ -24,11 +30,11 @@ M[a|b] is the minor of M with the rows a and the columns b, K = {1, ..., k}, s(a
 
 (1) s(J) > s(J_k), unless J = J_k.
 
-*X.* (XA)[K|J_k] is the sum of X[K|I] A[I|J_k] over all I. This is a polynomial in the entries of X, and it is not the zero polynomial, because the minors X[K|I] have no monomials in common and some A[I|J_k] is not 0. So the open set of the strictly TP matrices contains an X for which these r minors are not 0.
+*X.* (XA)[K|J_k] is the sum of X[K|I] A[I|J_k] over all I. This is a polynomial in the entries of X, and it is not the zero polynomial, because the minors X[K|I] have no monomials in common and some A[I|J_k] is not 0. The product of these r polynomials is not the zero polynomial either, so it does not vanish on the whole of the set of the strictly TP matrices, which is open and not empty by (iv). So there is a strictly TP matrix X for which these r minors are not 0.
 
 *E = diag(e_1, ..., e_n).* Choose e_j for j = j_1, j_2, ..., one after the other, so that (XA)[K|J_k] times the product of e_j (-1)^(j+1) over j in J_k is positive for k = 1, ..., r. Let the other e_j be 1.
 
-*Y.* Let Y_0 be strictly TP, t > 0 and Y = S Y_0^(-1) S diag(t, ..., t^n). Y is TP by (ii), and Y^(-1) = S diag(t^(-1), ..., t^(-n)) Y_0 S. By the formula of Cauchy and Binet
+*Y.* Let Y_0 be strictly TP, t > 0 and Y = S Y_0^(-1) S diag(t, ..., t^n). Y is TP by (i) and (ii), and Y^(-1) = S diag(t^(-1), ..., t^(-n)) Y_0 S. By the formula of Cauchy and Binet
 
   Z[K|K] = sum over |J| = k of (XA)[K|J] * (product of e_j (-1)^(j+1) over j in J) * t^(-s(J)) * Y_0[J|K];
 
@@ -38,9 +44,9 @@ the signs that the outer two matrices S give to the rows and columns K cancel. T
 
 A = 0 is TP, so let A have rank r >= 1 and take Z from Lemma 2. Z has rank r and its leading minors of the orders 1, ..., r are positive. So elimination gives Z = L D U with L lower and U upper triangular, both with diagonal entries 1, and D = diag(d_1, ..., d_r, 0, ..., 0) with d_i > 0; after r steps the remaining block has rank 0. Lemma 1 for L and for the transpose of U gives L = L_1 L_2^(-1) and U = U_3^(-1) U_4 with four TP matrices. As E^2 = I,
 
-  A = X^(-1) S Z Y E = (X^(-1) S L_1) (L_2^(-1) D U_3^(-1)) (U_4 Y E) = (S P_1)(S P_2)(S P_3 E)
+  A = X^(-1) S Z Y E = (X^(-1) S L_1) (L_2^(-1) D U_3^(-1)) (U_4 Y E).
 
-with P_1 = (S X^(-1) S) L_1, P_2 = (S L_2^(-1) S) D (S U_3^(-1) S) and P_3 = U_4 Y, because S D S = D. All three are TP by (i) and (ii). QED
+Put P_1 = (S X^(-1) S) L_1, P_2 = (S L_2^(-1) S) D (S U_3^(-1) S) and P_3 = U_4 Y. As S^2 = I and S D S = D, the three brackets are S P_1, S P_2 S and P_3 E. So A = (S P_1)(S P_2)(S P_3 E). All three are TP by (i) and (ii). QED
 
 ## 3. Two factors do not suffice
 
@@ -56,4 +62,4 @@ By (v), c_11, c_22, b'_11 and b'_22 are positive, and all entries of C and B' ar
 
   c_11 c_22 - c_12 c_21 = b'_12 b'_21 - b'_11 b'_22 < 0,
 
-because b'_11 b'_22 - b'_12 b'_21 is a principal minor of B' and positive by (v). But the left side is a minor of the TP matrix C. This is a contradiction. QED
+because b'_11 b'_22 - b'_12 b'_21 is the leading principal minor of order 2 of B' and positive by (v). But the left side is a minor of the TP matrix C. This is a contradiction. QED

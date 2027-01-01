@@ -612,6 +612,17 @@ statement = "Problems 1 and 2, pp. 434-435"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "02c46a17dbf7d8d27f621012fe93d7d8b2cfe68d"
 
+[problems.lose_little_best_tosses]
+title = "How to lose as little as possible: the best number of tosses"
+status = "partial"
+area = "numbers"
+summary = "Two coins of different quality, n tosses each: the conjectured formulas of Addona, Wagon and Wilf (2011) for the best n of the weaker player are true for almost all pairs of coins. Written proof, waiting for review."
+claim = "Game: Alice's coin shows heads with probability q, Bob's with p > q; each tosses n times, and Alice wins if she has strictly more heads; N(q, p) is the smallest n that is best for her. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, on questions 4 and 5 of section 11 of V. Addona, S. Wagon and H. Wilf, Ars Math. Contemp. 4 (2011) 29-62. (1) With d = p - q and v = q(1 - q), for p + q < 1 and d <= v/100: N = ceil(1/(2d) - 3/2 + 1/(4v) - kappa d + mu d^2 + eps), |eps| <= 26 d^3/v^4, with explicit kappa and mu. (2) Both parts of question 5 are true in this reading: among all pairs of the rescaled domain with N <= M, the proportion for which N = N^- = ceil(1/(2d) - 3/2 + 1/(4p(1 - p))) fails is O(M^(-1/2)). (3) Both second derivative limits of question 4 are true for every n. (4) Their number n_0(j) is 2j^2 + O(j), and below 3j^2 for all j >= 3000; their guess that it is always below 3j^2 fails for j = 2, 3 and 4. In CI, from the binomial sums in exact arithmetic: the best n for 191 pairs, the limits for n <= 12, and n_0(j) >= 16, 31, 48 for j = 2, 3, 4. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar and MathSciNet were searched for citing works only, and zbMATH not at all."
+verify = ["verify.py"]
+source = ["doi:10.26493/1855-3974.178.12b", "arXiv:1002.1763"]
+statement = "Section 11, questions 4 and 5, pp. 60-61; n_0(j), pp. 59-60"
+lemma_check = "check_lemmas.py"
+
 [problems.m_bipartite_ramsey]
 title = "m-bipartite Ramsey numbers BR_m(K_{s,s}, K_{t,t})"
 status = "partial"
@@ -658,6 +669,17 @@ lemma_check = "check_lemmas.py"
 title = "Fast matrix multiplication schemes in small formats"
 status = "open"
 area = "computation"
+
+[problems.merging_peg_solitaire_edges]
+title = "Merging peg solitaire: how many edges make every connected graph solvable"
+status = "partial"
+area = "graphs"
+summary = "The least k such that every connected graph with n vertices and k edges is solvable in merging peg solitaire (asked by Engbers and Weber, 2018) is C(n − 6, 2) + 7 for every n ≥ 10. Written proof with computations, waiting for review."
+claim = "Written proof (PROOF.md), which rests in part on computations, not yet reviewed by a different model, not formalised, that answers a question of J. Engbers and R. Weber (Involve 11 (2018) 53-66, p. 66). In merging peg solitaire every vertex of a connected graph but one holds a peg, and two pegs next to an empty vertex may be merged into one peg on it; the graph is solvable if for some first empty vertex one peg can be left. For n >= 10 the least k >= n - 1 such that every connected graph with n vertices and k edges is solvable is C(n-6,2) + 7; for n = 4, ..., 9 it is 4, 5, 6, 7, 9, 11. For n >= 7 a graph with C(n-6,2) + 6 edges that is not solvable is a clique on n - 6 vertices with a tail of 6 vertices. The step from n - 2 to n for n >= 16 is a written argument. In CI: all connected graphs that are not solvable for n <= 13, and the finite lists of graphs with 14 to 20 vertices that the step uses. Not in CI: the cases n = 14 and 15 and the two statements on starts from which the induction begins, computed by two separate programs with the same lists. No earlier answer was found in the places listed in STATEMENT.md, but a survey on variants of the game (de Wiljes and Kreh 2022) was not read, Google Scholar and MathSciNet were searched for citing works only, and zbMATH not at all."
+verify = ["verify.py", "verify_programs.py"]
+source = ["doi:10.2140/involve.2018.11.53"]
+statement = "Question on p. 66: the minimum k so that every connected graph with n vertices and k edges is solvable"
+lemma_check = "check_lemmas.py"
 
 [problems.minimal_claw_free_hosts]
 title = "Claw-free graphs inside minimal claw-free graphs"
@@ -731,7 +753,7 @@ verify = ["verify.py"]
 source = ["https://dml.cz/bitstream/handle/10338.dmlcz/107412/ArchMath_027-1991-1_16.pdf"]
 statement = "Problem on p. 134"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "a9a6459235c3e8b9cf739ffac5a6c43bc35587de"
+reviewed_commit = "3b85d45f3714c25f71243502832b0ab281d99333"
 
 [problems.normal_matrix_distance]
 title = "Distance to the normal matrices: a fixed fraction of the departure from normality"
@@ -743,7 +765,7 @@ verify = ["verify.py"]
 source = ["doi:10.7153/mia-01-30"]
 statement = "L. Laszlo, Math. Inequal. Appl. 6 (2003), p. 223, on the conjecture on p. 306 of the source"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "22fec59447d02bb167b8b730801339713cb01700"
+reviewed_commit = "58dbbe103a130ca412ee44f3ffe78632e108702a"
 
 [problems.octahedron_ramsey_k222]
 title = "Two-colour Ramsey number of the octahedron K_{2,2,2}"
@@ -842,7 +864,7 @@ verify = ["verify.py"]
 source = ["https://dml.cz/dmlcz/130378"]
 statement = "Problem, p. 29"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "2462e9d28f923a0d3058f1be16c071872193f6cc"
+reviewed_commit = "12d7c656cc3ddd33d5ed6e664230117007bdb24f"
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
@@ -913,7 +935,7 @@ verify = ["verify.py"]
 source = ["arXiv:2604.23690"]
 statement = "Remark 5.6 and section 7"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "8faa2afcf70ecf138c2d68e02c844d71747f547b"
+reviewed_commit = "c96ca5a9553929d69abd11d63e302f93a5092c96"
 
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"
@@ -1046,7 +1068,7 @@ verify = ["verify.py", "verify_convex.py"]
 source = ["doi:10.1017/apr.2016.17"]
 statement = "Problem (7), p. 612 and p. 614: a strategy with the least variance of the duration"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "931d76147add831e171002a233a97f84ffea35d9"
+reviewed_commit = "69b5f5f421c6ef8e5e767d0c9c8505e7d9a7c206"
 
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"
@@ -1199,7 +1221,7 @@ verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1133"]
 statement = "last remark, p. 211"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "405d3ccf275802e77b19b706e900c4ae0dcae794"
+reviewed_commit = "7ffb6a419588fe003a1bac082c260206a201f3b3"
 
 [problems.symmetric_hitting_times]
 title = "Graphs with symmetric hitting times that are not regular"
@@ -1321,7 +1343,7 @@ verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1191"]
 statement = "question in the abstract and on p. 168"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "405d3ccf275802e77b19b706e900c4ae0dcae794"
+reviewed_commit = "a259f3ff94e418cf3a778826400aade884fdf948"
 
 [problems.tournament_hall_exponent]
 title = "The largest Hall exponent of the line digraph of a strong tournament"
