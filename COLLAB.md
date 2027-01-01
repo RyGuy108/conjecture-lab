@@ -152,7 +152,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | house_saturation_even | partial | free | | |
 | hypercube_decycling | partial | free | | |
 | hypercube_identifying_codes | partial | free | | |
-| hypergraph_ramsey_k4e_k5 | open | free | | |
+| hypergraph_ramsey_k4e_k5 | open | A | fm/a-hyper-n14 | 2027-01-01 |
 | hypergraph_ramsey_lower | partial | free | | |
 | icosahedral_spherical_designs_odd | partial | free | | |
 | icosahedron_spin_jump | partial | free | | |
