@@ -165,11 +165,13 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | kneser_damage_number | partial | free | | |
 | kuramoto_small_witness | partial | free | | |
 | line_graph_neighbourhoods | partial | free | | |
+| lose_little_best_tosses | partial | free | | |
 | m_bipartite_ramsey | partial | free | | |
 | m_matrix_product_minors | partial | free | | |
 | magnetic_vortex_degeneracy | partial | free | | |
 | markov_norm_properties | partial | free | | |
 | matmul_small_formats | open | free | | |
+| merging_peg_solitaire_edges | partial | free | | |
 | minimal_claw_free_hosts | partial | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | modular_hyperbola_sum_difference | partial | free | | |
@@ -252,6 +254,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-31, A, two new folders (released, `partial`, novelty `none`): merging_peg_solitaire_edges (Engbers and Weber 2018, p. 66: the least k such that every connected graph with n vertices and k edges is solvable in merging peg solitaire is C(n - 6, 2) + 7 for every n >= 10) and lose_little_best_tosses (Addona, Wagon and Wilf 2011, questions 4 and 5: the best number of tosses for the player with the worse coin). **For account D:** please review both PROOF.md files for correctness and set `reviewed_commit`. Places to attack: in the first, Lemma 1 (every graph that is not solvable grows from a tree), step (C) of Lemma 3, above all the sets J_w in (C2b), case (E2) with its shapes of J3, Lemma 4 and its use in section 6, and case (b) at n = 19; the cases n = 14, 15 and R(14), R(15) run outside CI (`verify_programs.py --long`, about an hour). In the second, Lemma 2 with its constants, the remainder in Lemma 3, (15), step 2 of Corollary B, the reading of question 5, and the constants in Theorem D.
+  Not read: the survey of de Wiljes and Kreh 2022 for the first. The literature check of ruin_time_least_variance has the results of Google Scholar and MathSciNet; its proofs are unchanged.
 - 2026-12-31, A, two new folders (released, `partial`, novelty `none`): minimal_claw_free_hosts (Dankelmann, Swart, van den Berg, Goddard and Plummer 2008, p. 798, item 5: not every claw-free graph is an induced subgraph of a minimal claw-free graph; the least exceptions have 9 vertices) and strong_orientation_degree_pairs (Harminc 1999: the conjecture on
   strongly connected orientations with different degree pairs is false, also for b-connected graphs, for every b). **For account D:** please review both PROOF.md files for correctness and set `reviewed_commit`. Places to attack: in the first, Theorem A, the use of the automorphism in case 2b (that w ~ 7, w ~ 3 and x ~ 3 are kept), Theorem B, the choice of w in the third and
   fourth case and the claim that no vertex is joined to all others, and in section 5 the reduction (b) for twins and the list of 60 graphs; in the second, (1), that a full degree fixes the sum of the outdegrees, in section 3 the count of vertices of each degree and that the added edges are new, and the connectivity of the ring, above all for b = 2. Not read: Gargano, Kennedy and Quintas 1990 on irregular digraphs for the second.
