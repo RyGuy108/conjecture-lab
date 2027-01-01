@@ -115,7 +115,7 @@ For a pair p of alive players and a function f of states let D_p f(x) = f(x + p)
 
     D_c f_t(x) >= D_p f_t(x)    for all x that are not final, c closest, p any pair of alive players, t >= 0.          (6)
 
-Indeed then f_(t+1) = 1 + (1/2) max_p D_p f_t, and E_x min(T, t) <= f_t(x) for every strategy, by induction on t. The induction is over all strategies and all starts at once: given the first round, what is left of the strategy is again a strategy, with the past and extra randomness as before, from the new state, so after that round the mean of min(T, t) for the rest of the game is at most f_t of the new state. (This is for whole t. Between whole numbers both sides of Theorem 1 are linear in t, since T is a whole number.)
+Indeed then f_(t+1)(x) = 1 + (1/2) max_p D_p f_t(x) at every x that is not final, and E_x min(T, t) <= f_t(x) for every strategy, by induction on t. The induction is over all strategies and all starts at once: given the first round, what is left of the strategy is again a strategy, with the past and extra randomness as before, from the new state, so after that round the mean of min(T, t) for the rest of the game is at most f_t of the new state. The coming flip is fair and does not depend on the pair that was chosen. So if the strategy lets the pair p play first, E_x min(T, t + 1) <= 1 + D_p f_t(x)/2 <= f_(t+1)(x), and if it chooses p at random, the same holds for the mean over p. (This is for whole t. Between whole numbers both sides of Theorem 1 are linear in t, since T is a whole number.)
 
 As f_t = sum_{s < t} P(T* > s), the sum of f_t z^t over all t >= 0 is z (1 - Phi)/(1 - z)^2. Let
 
