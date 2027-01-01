@@ -1,0 +1,51 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "small_matrices"
+kind = "existence"
+statement = "the numbers of unit vectors at which these matrices attain their norm from l_2 to l_p are exactly: [[1, 0], [0, 1]], p = 4: 4; [[1, 0], [0, 1]], p = 6: 4; [[1, 0], [0, 1]], p = 8: 4; [[1, 1], [1, -1]], p = 4: 4; [[1, 1], [1, -1]], p = 6: 4; [[1, 1], [1, -1]], p = 8: 4; [[2, 1], [1, 2]], p = 4: 2; [[2, 1], [1, 2]], p = 6: 2; [[2, 1], [1, 2]], p = 8: 2; [[2, 0], [0, 1]], p = 4: 2; [[2, 0], [0, 1]], p = 6: 2; [[2, 0], [0, 1]], p = 8: 2; [[1, 2], [2, -1]], p = 4: 4; [[1, 2], [2, -1]], p = 6: 4; [[1, 2], [2, -1]], p = 8: 4"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27)"
+
+[[claim]]
+id = "finite"
+kind = "nonexistence"
+statement = "for real p > 2 there is no invertible real n x n matrix that attains its norm from l_2^n to l_p^n at infinitely many unit vectors"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, part (a), with theorems of Ax and Wilkie; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27)"
+
+[[claim]]
+id = "uniform"
+kind = "existence"
+statement = "for every n there is a number N(n) such that every invertible real n x n matrix attains its norm from l_2^n to l_p^n at no more than N(n) unit vectors, for all real p > 1 other than 2"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, part (b), with theorems of Ax and Wilkie; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27)"
+
+[[claim]]
+id = "even"
+kind = "nonexistence"
+statement = "for even p > 2 there is no invertible real n x n matrix that attains its norm from l_2^n to l_p^n at (p-1)^n or more unit vectors"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, part (c); not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27)"

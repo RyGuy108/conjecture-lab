@@ -21,7 +21,7 @@ statement = "for all finite graphs G, H and every prime p, and for the Cartesian
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, the Theorem, which quotes unique factorisation and the form of the automorphisms of products; not yet reviewed by a different model, not formalised"
+rests_on = "PROOF.md, the Theorem, which quotes unique factorisation and the form of the automorphisms of products; reviewed for correctness by account D on another model (RESULT.md, Review), not formalised"
 novelty = "none"
 previous_best = ""
 previous_best_source = "for p = 2 and connected graphs: Hammack and Shive, doi:10.26493/2590-9770.1312.5b4 (statements read in Shive's thesis, opened 2026-12-27)"

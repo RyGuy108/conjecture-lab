@@ -518,6 +518,18 @@ Written proof (PROOF.md), reviewed for correctness by account D on another model
 
 Reproduction, not new: the values here except 135 were already published by Ahmed, Boza, Revuelta and Sanz, 'Valores exactos del numero de Schur S(2,a,b,c)', XIII EAMD, Cadiz, July 2023 (their S(2,2,2,5) = 137, S(2,2,2,6) = 175, S(2,2,3,3) = 101, S(2,2,3,4) = 143 in the shifted convention a = t - 1; their (2,3,3,3) row did not extract, so 135 is not matched to their table and is not claimed as new), found after this work was done. Least-n convention. Lower bounds by explicit good colourings checked by verify.py: S(4;3,3,3,6) \>= 137, S(4;3,3,3,7) \>= 175, S(4;3,3,4,4) \>= 101, S(4;3,3,4,5) \>= 143, S(4;3,4,4,4) \>= 135. Upper bounds by SAT (CaDiCaL 1.9.5, UNSAT at n) with LRAT proofs first checked only by this repo's lrat\_check.c: S(4;3,3,3,6) \<= 137, S(4;3,3,3,7) \<= 175, S(4;3,3,4,4) \<= 101, S(4;3,4,4,4) \<= 135, and Ahmed-Schaal's S(4;3,3,3,4) = 77 and S(4;3,3,3,5) = 107 (colourings of \[1,76\] and \[1,106\] checked by verify.py). verify\_upper.py rebuilds each refuted CNF and matches its hash. No checked upper bound for (3,3,4,5). Checked in CI: verify\_upper.py rebuilds each refuted CNF and matches its hash, and cake\_lpr checks the 6 stored CNF and LRAT pairs (proofs/manifest.json; all large, so only when a pull request adds or changes a proof and in the weekly job). Re-checked off-CI on 2026-12-22 by account D: all six refutations regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat\_regeneration\_2026-12-22.md).
 
+### geometric_median_uniqueness
+
+**[Is the geometric median the only anonymous, neutral and Maskin monotonic rule?](../problems/geometric_median_uniqueness/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for a question of R. L. Brady and C. P. Chambers (Social Choice and Welfare 49 (2017) 657-669; read in Brady's thesis, p. 40 and p. 55-56): is the geometric median the only rule that gives a point of R^d for n ideal points and is anonymous, neutral (commutes with isometries) and Maskin monotonic? They proved that it is for n = 3. Theorem 1: for every odd n \>= 5 and every d \>= 2 it is not; there is another rule, which is also continuous, commutes with similarities, stays in the convex hull, and chooses a point where more than half of the agents are. For even n \>= 6 and d \>= 2 there is such a set-valued rule that gives one point at every profile not on a line, and not always the geometric median. Theorem 2: for n = 4 and d \>= 2 a set-valued rule with the three axioms that gives one point at every profile not on a line gives the geometric median there. Theorem 3: on a line the median is the only rule for odd n, and for even n no rule gives one point at every profile (Yamaguchi 2025 has this, by its abstract, for the rectilinear distance). Theorem 4: the conjecture of p. 55-56 on set-valued rules fails as stated for n \>= 3 and d \>= 2, since the set of all ideal points is a rule with the axioms. In CI, in whole numbers: twelve profiles with 5 to 12 agents at which the rule of Theorem 1 does not choose the geometric median. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched, and the journal version of the source was not read.
+
 ### girth6_four_chromatic
 
 **[Smallest 4-chromatic graph of girth 6](../problems/girth6_four_chromatic/)**
@@ -613,6 +625,18 @@ For n \<= 10000 (i, j = 1..n): det\[i+j square\] = 0 exactly for n in {1,2,4,6,7
 - **Review:** at commit `80a991488363`
 
 Minimum density d\*(H\_k) of a locating-dominating set in the k-row hexagonal strip, Conjecture 9 of Gomes-Wakabayashi (arXiv:2608.01574). Reproduction, not new: the exact densities were proved earlier by Y. Tsujimura (preprint, 7 Dec 2026, doi:10.5281/zenodo.24927841; not opened, credited from the next text) and, for k \>= 13, again by T. Bakhodirkhodzhaev (13 Dec 2026, doi:10.5281/zenodo.25166098), both unrefereed. Here: an independent proof, reviewed for correctness by account D on another model on 2026-12-25 (RESULT.md, Review: no error found), that d\*(H\_k) = 1/3 + 1/(3k(k+4)) for all k = 1 (mod 3) and 1/3 + 1/(3k(k+2)) for all k = 2 (mod 3); 1/3 for 3 \| k is theirs. The lower bound is a hand proof (PROOF.md) that rests on a finite certificate of three automata checked by verify\_all\_k.py. The upper bound, a hand proof with explicit sets, also has earlier sources: Tsujimura (11 Nov 2026, doi:10.5281/zenodo.24136393) and Saito (GitHub, 9 Dec 2026), unrefereed. By a separate complete search the values are confirmed for every k \<= 14 not divisible by 3 in CI (verify.py) and for every such k \<= 23 by two programs off CI, given Lemmas 0 to 5 (by hand). A program written for the review gives the same values for k \<= 8 over all locating-dominating sets.
+
+### hexagonal_mosaic_three_crossing_tiles
+
+**[Hexagonal knot mosaics with few interior tiles: Conjecture 2 of Howards, Li and Liu holds, Conjecture 3 fails](../problems/hexagonal_mosaic_three_crossing_tiles/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Hexagonal r-mosaics as in H. Howards, J. Li, X. Liu, arXiv:2410.19570 (Kobe J. Math. 41 (2024)), Section 6, p. 23, Conjectures 2 and 3. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: (1) Conjecture 2 holds: every knot is a standard hexagonal r-mosaic, for some r, whose interior tiles are only 3-crossing tiles and the two crossing-free tiles with three arcs, with one 3-crossing tile for each letter of a braid word of the knot (Alexander's theorem, a lattice drawing of the closed braid, a merging lemma with a short proof by a second reader on the same model, and the subcurve lemma of Even-Zohar, Hass, Linial and Nowik, arXiv:1804.09860, p. 5); (2) Conjecture 3 fails: for r \>= 3 every hexagonal r-mosaic, in the standard, semi-enhanced or enhanced setting, whose interior tiles are all 3-crossing tiles has at least ceil(r/2) components, so only the unknot and the trefoils have such a mosaic. In the standard and semi-enhanced settings (2) is already the source's own Lemma 4.3 (p. 11: r - 1 and at least ceil(r/2) components); only the enhanced setting without a saturated boundary is argued here. Checked in CI: mosaics of 3\_1, 4\_1, 5\_1, 5\_2, 6\_3 and 7\_7 (r = 45 to 93) rebuilt from their braid words, each a one-component standard mosaic of the allowed tiles with the Alexander polynomial and determinant of the knot (computed from the mosaic's crossings and, independently, from the reduced Burau representation); the least number of components with an all-3-crossing interior over every boundary, 2, 2, 3 for r = 3, 4, 5; the lemmas of PROOF.md on small cases (check\_lemmas.py). The knot types are checked only through these invariants. No earlier answer was found in the places listed in STATEMENT.md; the published Kobe J. Math. version, A. Paulec's 2026 thesis, Bush et al. (JKTR 2020), Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
 ### house_saturation
 
@@ -811,12 +835,12 @@ Not new as examples, per the review of 2026-12-22: stable twisted states on dens
 **[Kwong's constants for definite solutions of A^2 X + X A^2 + t A X A = B](../problems/kwong_definite_solutions/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`, `verify_chain.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `ef32c36d5602`
 
-Written proof (PROOF.md), not yet reviewed, not formalised, with two certificates that CI checks with whole numbers. (1) Kwong's constant t\_n is 2 + s\_n for every n \>= 3, where s\_n is the first positive zero of the polynomial A\_n(-s) that counts alternating sign matrices by their entries -1, and s\_n decreases strictly; so t\_5 = 3.02048506... and t\_6 = 2.62120329.... (2) n^2 (t\_n - 2) tends to pi^2. (3) For -2 \< t \<= t\_n, X is positive definite if and only if no eigenvector of A is in the null space of B. (4) For c \>= 1 and n \>= 3 the kernel 1/(x^2 + 2c xy + y^2) is totally positive of order n if and only if 2c \<= 2 + s\_n. In CI: the certificate for 3 \<= n \<= 14 from the matrices themselves, the bounds for 15 \<= n \<= 99 and, in one computation, for all n \>= 100, and matrices that show t\_n \< t for t just above, n \<= 8. Earlier work: t\_3 = 8, t\_4 = 4 and the upper bounds for n = 5 to 8 are due to Kwong and Dever (J. Symbolic Comput. 9 (1990) 87-112), who also conjectured that t\_n tends to 2; this limit alone follows from a result ascribed to Bhatia and Drissi (2005, not read). (3) is called open there for t \> 2 and n \> 3, but may be contained in Kwong (1988, not read). The case \|c\| \<= 1 of (4) is due to T. Simon (2014, 2016). No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+Written proof (PROOF.md), reviewed for correctness by account D on another model, not formalised, with two certificates that CI checks with whole numbers. (1) Kwong's constant t\_n is 2 + s\_n for every n \>= 3, where s\_n is the first positive zero of the polynomial A\_n(-s) that counts alternating sign matrices by their entries -1, and s\_n decreases strictly; so t\_5 = 3.02048506... and t\_6 = 2.62120329.... (2) n^2 (t\_n - 2) tends to pi^2. (3) For -2 \< t \<= t\_n, X is positive definite if and only if no eigenvector of A is in the null space of B. (4) For c \>= 1 and n \>= 3 the kernel 1/(x^2 + 2c xy + y^2) is totally positive of order n if and only if 2c \<= 2 + s\_n. In CI: the certificate for 3 \<= n \<= 14 from the matrices themselves, the bounds for 15 \<= n \<= 99 and, in one computation, for all n \>= 100, and matrices that show t\_n \< t for t just above, n \<= 8. Earlier work: t\_3 = 8, t\_4 = 4 and the upper bounds for n = 5 to 8 are due to Kwong and Dever (J. Symbolic Comput. 9 (1990) 87-112), who also conjectured that t\_n tends to 2; this limit alone follows from a result ascribed to Bhatia and Drissi (2005, not read). (3) is called open there for t \> 2 and n \> 3, but may be contained in Kwong (1988, not read). The case \|c\| \<= 1 of (4) is due to T. Simon (2014, 2016). No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
 
 ### line_graph_neighbourhoods
 
@@ -938,6 +962,18 @@ A claw-free graph with 9 vertices and 20 edges is not an induced subgraph of any
 
 Explicit strength-3 mixed OAs, all checked by exact triple counting in verify.py. 80 runs, superseded by known work: OA(80; 5^1 2^12; 3) (published best 10, Pang et al. Ann. Statist. 2021; open 13..15) is not a new result, because it follows in one step by doubling \[G X X; G X 1-X\] the OA(40; 5^1 2^6; 3) printed as construction X1 in Brouwer-Cohen-Nguyen (J. Statist. Plann. Inference 2006), the array Pang et al. start from (review 2026-12-22, docs/review-d/mixed\_oa\_doubling\_x1.py); the doubling was not found stated for this row. 96 runs: four rows beating Murray-Nguyen (2006) Table 4 via the same mixed doubling and column merging on OA(48; 3^1 2^9; 3): OA(96; 3^1 2^18; 3) (published best 16; open 19..31), OA(96; 4^1 3^1 2^11; 3) (best 9; open 12..16), OA(96; 6^1 4^1 2^10; 3) (best 8; open 11..12), and OA(96; 4^2 3^1 2^8; 3) (best 7; open 9..13); the upper ends 16 and 13 are the 24-run strength-2 maxima of Schoen-Eendebak-Nguyen (J. Combin. Des. 2010). Within the class where all five 16-run blocks are regular designs, 12 is the maximum at 80 runs: regular\_bound.py proves no such OA(80; 5^1 2^13; 3) exists (5\*12 \< 78; finite counts checked by enumeration), and, as a cross-check, CaDiCaL 1.7.3 refutes the symmetry-broken CNF with a 1.56 GB LRAT proof accepted by drat-trim's lrat-check (commit 2e3b2dc; drat\_trim\_lrat\_check.log, 2026-12-21) and by this repo's own checker; non-regular blocks and 72: 3^1 2^13 stay open. Also reproduces OA(80; 5^1 2^10; 3). Literature rechecked 2026-12-21 including full read of arXiv:2612.25934v1, Brouwer, Nguyen 2005/2008, Murray-Nguyen, and Eendebak-Schoen; Hedayat-Sloane-Stufken tables not read. Every array and the regular-block bound were reviewed on 2026-12-22 by account D (a second separate triple-count check and re-derivation, RESULT.md Review); the LRAT proof was not re-checked. SAT refutation: checked off-CI by drat-trim's lrat-check (2026-12-21); the LRAT proof is not stored and cake\_lpr was not run.
 
+### mixer_best_loading
+
+**[The best way to load a one-dimensional mixer](../problems/mixer_best_loading/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, for the case left open by K. Uchimura, T. Yoshizawa and K. Shimura (J. Oper. Res. Soc. Japan 26 (1983) 85-104, p. 100). Particles on a row of n cells move to each neighbour cell with probability q (0 \< q \<= 1/2), stay otherwise, and stay at the ends instead of leaving the row; a half load fills n/2 cells with the first kind of particles. For every even n the optimal half loads in the order defined in the source (as many as possible of the slowest modes absent) are exactly 1001 1001 ..., cut after n cells, and its complement; the source proves this for n = 2^m. For the distance from the uniform mixture after N steps: these two are the only best half loads for all N \>= 1 if q \> 1/3, for all N \>= 2 if q = 1/3, and for all N \>= 1 + (3n)^(1/3) (1-2q)/q if q \< 1/3; after one step, if q \< 1/3 and n \>= 4, the alternating loads are the only best ones. Also proved: the best load if one third of the cells hold the first kind, and the best half loads on a closed loop for q \<= 1/3, and for q \>= 1/3 if 4 divides n. In CI: the first statement for all even n \<= 16, exactly, and the first step at which the two loads win for 30 pairs (n, q). No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched.
+
 ### modular_hyperbola_sum_difference
 
 **[Sums against differences on the modular hyperbola xy = 1 mod n: densities and normal order of c(n)](../problems/modular_hyperbola_sum_difference/)**
@@ -997,6 +1033,18 @@ Terms of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non
 - **Review:** at commit `3b85d45f3714`
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that every finite transitive acyclic digraph has a finite neighbourhood realization, that is, a finite digraph in which the out-neighbours of every vertex induce a copy of it. Acyclic digraphs of height 1 are of this kind, so this answers the problem of B. Zelinka (Arch. Math. (Brno) 27 (1991) 133-135, p. 134) with yes. For height 2 it can fail: a digraph with 6 points and 9 arcs has no realization, finite or infinite. Zelinka himself had finite realizations of some posets, among them all with at most 3 points (1986 to 1991). In CI: realizations of all 15 connected posets with at most 4 points, and the digraph with 6 points. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
+
+### norm_attaining_points
+
+**[At how many points does a matrix from l\_2^n to l\_p^n attain its norm?](../problems/norm_attaining_points/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that for every real p \> 2 every invertible real n x n matrix attains its norm from l\_2^n to l\_p^n at finitely many unit vectors, with a bound that depends on n only. This is the case that W. Linde (Note di Matematica 12 (1992) 145-155) calls open in the abstract; the paper itself was not read. In CI: the exact numbers for five 2 x 2 matrices and p = 4, 6, 8. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
 
 ### normal_matrix_distance
 
@@ -1207,12 +1255,12 @@ In CI: over the field with 4 elements a cubic form in 6 variables, and over the 
 **[Automorphisms of prime order without fixed vertices in products of graphs](../problems/product_prime_automorphisms/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `2b18b939fae5`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised, for all finite graphs G and H, connected or not, every prime p, and the Cartesian and the strong product: the product has an automorphism of order p without fixed vertices if and only if G or H has one, and an automorphism f with f^2 = 1 and exactly one fixed vertex if and only if both have one. So a product is palindromic if and only if both graphs are, or one is and has an even number of vertices. For p = 2 and connected graphs this was proved by R. H. Hammack and J. L. Shive (doi:10.26493/2590-9770.1312.5b4); Shive's thesis (2021, section 1.1) leaves the disconnected case open. The proof quotes known theorems on products. In CI: p = 2 and 3 for all 467 pairs with at most 12 vertices in the product. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
+Written proof (PROOF.md), reviewed for correctness by account D on another model, not formalised, for all finite graphs G and H, connected or not, every prime p, and the Cartesian and the strong product: the product has an automorphism of order p without fixed vertices if and only if G or H has one, and an automorphism f with f^2 = 1 and exactly one fixed vertex if and only if both have one. So a product is palindromic if and only if both graphs are, or one is and has an even number of vertices. For p = 2 and connected graphs this was proved by R. H. Hammack and J. L. Shive (doi:10.26493/2590-9770.1312.5b4); Shive's thesis (2021, section 1.1) leaves the disconnected case open. The proof quotes known theorems on products. In CI: p = 2 and 3 for all 467 pairs with at most 12 vertices in the product. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### q8_c4_free_extremal
 
@@ -1777,6 +1825,18 @@ No claim yet.
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 The k = 7 bounds are not a new construction, per the review of 2026-12-22: T(n,7,4) \<= 107, 140, 180, 228, 285 for n = 16..20 all follow by deleting points from the evenly doubled SQS(10), which has no independent 7-set by Lemma 4.2 of V. Linek, J. Combin. Des. 15 (2007) 369-392 (rebuilt and checked in docs/review-d/turan\_linek\_doubled\_sqs.py); no source was found that states them as Turan bounds. T(16,7,4) \<= 107, one below the 108 of Sidorenko's tables (Graphs Combin. 11 (1995), Construction 9, p. 195; arXiv:2009.12955, Section 6), by an explicit family of 107 4-subsets of \[16\] meeting every 7-subset (equivalently C(16,12,9) \<= 107; t = 9 is outside the La Jolla covering tables). Lower bound: 99 in Sidorenko's table; 103 by averaging from Z. L. Perkinson's T(14,7,4) = 56 (Zenodo doi:10.5281/zenodo.24758323, 2 Dec 2026, unrefereed; found in the literature recheck of 2026-12-19). Also explicit families giving T(17,7,4) \<= 140, T(18,7,4) \<= 180, T(19,7,4) \<= 228, T(20,7,4) \<= 285, where searches on 2026-12-18 and 2026-12-19 found no published values (not improvements on a published value; they are below the 150, 200, 260, 328 that Sidorenko's Construction 9 of 1995 gives and the 146, 192, 247, 312 from restricting his Example 4.3 graph of 2021, docs/review-d; the KNS inequality gives lower bounds 130, 168, 213, 267 from 99, or 135, 174, 221, 277 from Perkinson's 103). All checked by verify.py over every 7-subset. The table's upper bounds for n = 8..15 are only reproduced; 106 at n = 16 not found. Also bounds beyond Sidorenko's k = 6 table (which stops at n = 16, 190..220): T(17,6,4) \<= 298, T(18,6,4) \<= 388, T(19,6,4) \<= 493, T(20,6,4) \<= 634, checked by verify.py (below the 320, 414, 526, 660 that expanding his Examples 3.3/3.4 gives, docs/review-d, and the 325, 420, 540, 685 from inequality (37) of the 1995 survey; KNS lower bounds 249, 321, 407, 509; no published value found on 2026-12-21). By vertex deletion, T(n-1,7,4) \<= floor((n-4) T(n,7,4)/n), so the n = 17..20 values for k = 7 cannot drop without T(16,7,4) \<= 106. Group-invariant searches matched but did not beat the table at T(16,7,4) (108), T(15,6,4) (161), T(16,6,4) (220) and T(17,5,4) (644). Reviewed on 2026-12-22 by account D (a separate check of every family, RESULT.md).
+
+### two_periodic_distance_sets
+
+**[Sets of distances that come back after two steps](../problems/two_periodic_distance_sets/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of the conjecture on p. 29 of I. Havel and B. Zelinka (doi:10.7151/dmgt.1130): an R(n)-fixed point contains no even number. Here a set S of numbers from 1 to n, neither empty nor the whole set, is an R(n)-fixed point if it comes back when one takes twice the set of the distances in the n-cube of pairs that are more than two steps apart, a step being a move by a distance in the set. In CI: all fixed points for n \<= 16. No earlier proof was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### udg_five_chromatic_disks
 
