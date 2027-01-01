@@ -1523,12 +1523,13 @@ verify = ["verify.py"]
 title = "Sets of distances that come back after two steps"
 status = "partial"
 area = "graphs"
-summary = "Sets of distances in the n-cube that come back after two steps of a graph operator contain no even number: a conjecture of Havel and Zelinka (2001). Written proof, waiting for review."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of the conjecture on p. 29 of I. Havel and B. Zelinka (doi:10.7151/dmgt.1130): an R(n)-fixed point contains no even number. Here a set S of numbers from 1 to n, neither empty nor the whole set, is an R(n)-fixed point if it comes back when one takes twice the set of the distances in the n-cube of pairs that are more than two steps apart, a step being a move by a distance in the set. In CI: all fixed points for n <= 16. No earlier proof was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
+summary = "Sets of distances in the n-cube that come back after two steps of a graph operator contain no even number: a conjecture of Havel and Zelinka (2001). Written proof, reviewed."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of the conjecture on p. 29 of I. Havel and B. Zelinka (doi:10.7151/dmgt.1130): an R(n)-fixed point contains no even number. Here a set S of numbers from 1 to n, neither empty nor the whole set, is an R(n)-fixed point if it comes back when one takes twice the set of the distances in the n-cube of pairs that are more than two steps apart, a step being a move by a distance in the set. In CI: all fixed points for n <= 16. No earlier proof was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["doi:10.7151/dmgt.1130"]
 statement = "Conjecture, p. 29"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "0bf9b7896587b22c1cf96723c9891640b69461eb"
 
 [problems.udg_five_chromatic_disks]
 title = "5-chromatic unit-distance graphs in small disks"

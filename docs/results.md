@@ -1831,12 +1831,12 @@ The k = 7 bounds are not a new construction, per the review of 2026-12-22: T(n,7
 **[Sets of distances that come back after two steps](../problems/two_periodic_distance_sets/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `0bf9b7896587`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of the conjecture on p. 29 of I. Havel and B. Zelinka (doi:10.7151/dmgt.1130): an R(n)-fixed point contains no even number. Here a set S of numbers from 1 to n, neither empty nor the whole set, is an R(n)-fixed point if it comes back when one takes twice the set of the distances in the n-cube of pairs that are more than two steps apart, a step being a move by a distance in the set. In CI: all fixed points for n \<= 16. No earlier proof was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
+Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of the conjecture on p. 29 of I. Havel and B. Zelinka (doi:10.7151/dmgt.1130): an R(n)-fixed point contains no even number. Here a set S of numbers from 1 to n, neither empty nor the whole set, is an R(n)-fixed point if it comes back when one takes twice the set of the distances in the n-cube of pairs that are more than two steps apart, a step being a move by a distance in the set. In CI: all fixed points for n \<= 16. No earlier proof was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### udg_five_chromatic_disks
 
