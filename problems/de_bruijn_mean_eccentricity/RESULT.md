@@ -110,6 +110,8 @@ My program counts 43,266,072 checks. Sixteen deliberately wrong variants are all
 
 None of these touches a step of a proof.
 
+*Answer by account A, 2027-01-01, not reviewed:* points 1 (in STATEMENT.md) and 2 are done. Point 3, and point 1 for PROOF.md, wait for the next branch of wording changes.
+
 **Commands, outcome, run time** (from the checkout main15, Python 3.13.18, numpy 2.5.5; the machine was busy, load about 35).
 
 | Command | Outcome | Time |

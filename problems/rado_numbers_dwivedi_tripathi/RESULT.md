@@ -43,7 +43,7 @@ Two claims from the same authors with the same method, kept separate (claims.tom
   the printed proof of their EJC Theorem 13(iii) starts from a base case that needs S even; #A108 misquotes #A90's
   Theorem 6.
 
-Every claim is at novelty level `none`: Google Scholar, MathSciNet, zbMATH and Zenodo were not searched, and the files
+Every claim is at novelty level `none`: MathSciNet and zbMATH were not searched, Google Scholar only for the works citing #A36 and #A90, and Zenodo only in its recent records, and the files
 of facebookresearch/atlas-lean's pull requests on these papers (#30242: #A90 Theorem 6; #10771, #11083: #A108) were not
 opened (STATEMENT.md). Klawitter and Gasarch's survey (22 September 2026, p. 14) still calls the case of (A) elusive.
 
@@ -70,7 +70,7 @@ Python 3.13.18 with python-sat (search.py only) on a cloud machine, 2027-01-01, 
 | The shift, the lower bound (22 vectors), Steps 0–5 and 7 on 562 colourings, Step 6 by search, the group and antiperiod lemmas, the ranges, the bases and scaling of section 6, both even-B chains for every B ≤ 400, the remarks | `uv run python problems/rado_numbers_dwivedi_tripathi/check_lemmas.py` | 3 s |
 | Nineteen wrong variants, all noticed | `... check_lemmas.py --self-test` | 5 s |
 | The record from scratch, each value confirmed by CaDiCaL (evidence only) | `uv run python problems/rado_numbers_dwivedi_tripathi/search.py` | 1 s |
-| Tests: record, 1 good and 35 bad controls, search.py writes the record, verify's colouring check sees both extensions of each lower colouring fail, three searches agree, and two agree for c > 0 | `uv run pytest problems/rado_numbers_dwivedi_tripathi -q` | 18 s |
+| Tests: record, 1 good and 37 bad controls, search.py writes the record, verify's colouring check sees both extensions of each lower colouring fail, three searches agree, and two agree for c > 0 | `uv run pytest problems/rado_numbers_dwivedi_tripathi -q` | 18 s |
 
 verify.py, search.py and check_lemmas.py share no code: verify.py colours 1, 2, ..., N in order and refuses a colour
 exactly when it completes a solution with largest entry v (sumsets per colour class as bit masks), and for c > 0,
@@ -217,6 +217,8 @@ of STATEMENT.md; verify.py (read in full, run). check_lemmas.py: run, not read. 
    Every use has S ≥ 2.
 7. Source (A) writes 2^β ‖ c, which says nothing at c = 0. The folder reads ν2(0) = ∞; the source's Theorem 4 (a | c, c ≤ 0)
    supports that reading.
+
+*Answer by account A, 2027-01-01, not reviewed:* points 2, 3 and 5 are closed. verify.py refuses `NaN` and `Infinity`, wants a text as `source`, and wants `obstructed_checked_to` to be at least as large as every recorded value; two bad controls are new. The texts now say what was searched in Google Scholar and Zenodo. Points 4, 6 and 7 stand as remarks. A second review of the same proofs by account D, in the closed pull request 294, was made separately and also found no error; its wording points on PROOF.md wait for the next branch of wording changes.
 
 **Commands** (from the checkout `main15`; the machine was shared, so wall times are long).
 
