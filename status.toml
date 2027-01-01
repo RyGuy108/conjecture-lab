@@ -673,6 +673,7 @@ verify = ["verify.py"]
 source = ["https://dml.cz/bitstream/handle/10338.dmlcz/107412/ArchMath_027-1991-1_16.pdf"]
 statement = "Problem on p. 134"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "3b85d45f3714c25f71243502832b0ab281d99333"
 
 [problems.normal_matrix_distance]
 title = "Distance to the normal matrices: a fixed fraction of the departure from normality"
@@ -684,6 +685,7 @@ verify = ["verify.py"]
 source = ["doi:10.7153/mia-01-30"]
 statement = "L. Laszlo, Math. Inequal. Appl. 6 (2003), p. 223, on the conjecture on p. 306 of the source"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "58dbbe103a130ca412ee44f3ffe78632e108702a"
 
 [problems.octahedron_ramsey_k222]
 title = "Two-colour Ramsey number of the octahedron K_{2,2,2}"
@@ -782,6 +784,7 @@ verify = ["verify.py"]
 source = ["https://dml.cz/dmlcz/130378"]
 statement = "Problem, p. 29"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "12d7c656cc3ddd33d5ed6e664230117007bdb24f"
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
@@ -852,6 +855,7 @@ verify = ["verify.py"]
 source = ["arXiv:2604.23690"]
 statement = "Remark 5.6 and section 7"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "c96ca5a9553929d69abd11d63e302f93a5092c96"
 
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"
@@ -984,6 +988,7 @@ verify = ["verify.py", "verify_convex.py"]
 source = ["doi:10.1017/apr.2016.17"]
 statement = "Problem (7), p. 612 and p. 614: a strategy with the least variance of the duration"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "69b5f5f421c6ef8e5e767d0c9c8505e7d9a7c206"
 
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"
@@ -1125,6 +1130,7 @@ verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1133"]
 statement = "last remark, p. 211"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "7ffb6a419588fe003a1bac082c260206a201f3b3"
 
 [problems.symmetric_hitting_times]
 title = "Graphs with symmetric hitting times that are not regular"
@@ -1246,6 +1252,7 @@ verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1191"]
 statement = "question in the abstract and on p. 168"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "a259f3ff94e418cf3a778826400aade884fdf948"
 
 [problems.tournament_hall_exponent]
 title = "The largest Hall exponent of the line digraph of a strong tournament"
