@@ -9,7 +9,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 - **The best constant is at most 3/8** (Proposition 2): by a matrix of order 5, the cyclic one with the entries 1, 1, 1, 1, 4. The reduction is a written proof. **By program, in CI, with whole numbers:** the inequality that it leads to.
 - **For n = 2** dist(A)^2 = dep(A)^2/2 for every A (Proposition 2, written proof).
 
-Every claim is at novelty level `none`: papers of Gabriel, Dazord and Friedland on the same problem were not opened, and the usual review databases were not searched (STATEMENT.md).
+Every claim is at novelty level `none`: papers of Gabriel and Friedland on the same problem were not opened (two of Dazord were, on 2027-01-01, and do not answer it), and the usual review databases were not searched (STATEMENT.md).
 
 ## How it was checked
 
