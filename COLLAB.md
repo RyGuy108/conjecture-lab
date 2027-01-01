@@ -175,7 +175,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | merging_peg_solitaire_edges | partial | free | | |
 | minimal_claw_free_hosts | partial | D | fm/d-review-proofs-11 | 2027-01-01 |
 | mixed_oa_strength3 | partial | free | | |
-| modular_hyperbola_sum_difference | partial | D | fm/d-review-proofs-11 | 2027-01-01 |
+| modular_hyperbola_sum_difference | partial | free | | |
 | monotone_linked_pairs | partial | free | | |
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
