@@ -374,6 +374,18 @@ Map D2(a)\_{i,j} = \|a\_{i,j} + a\_{i+1,j+1} - a\_{i+1,j} - a\_{i,j+1}\| on n1 x
 
 Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for questions left open by C. A. Tovey (J. Theoretical Politics 23 (2011) 135-139, author's copy p. 3) and Z. Nganmeni (thesis, Cergy-Pontoise 2016, p. 112). Voters are points of R^m, and y beats x if a winning set of voters (for majority rule: more than half) is strictly closer to y. Theorem 1: in the plane, for every proper simple game without a core point, there is exactly one finagle point, the eps\*-core is exactly one point, and neither the finagle radius nor the epsilon radius has another local minimum; for majority rule with an odd number of voters in the plane both are always one point. Theorem 4: in the plane, for every proper simple game, the points where one of these radii is at most c form a connected set without holes, or none. Theorem 2: in every dimension m \>= 2, for every proper simple game without a core point, the volume of the win set is a convex function and there is exactly one strong point; for majority rule with an odd number of voters there is always exactly one. For the plane and majority rule this was known (Owen and Shapley 1989, as quoted in the thesis). Theorem 3: for majority rule in every dimension m \>= 3 there are nine voters with whole-number coordinates for which there are at least two finagle points and at least two points in the eps\*-core. In CI, in whole numbers: the finite part of Theorem 3, that both radii of these nine voters are at least 93/20 at every point of the plane x3 = 0 and less than 93/20 at (0, 0, 4); and for the five voters that Tovey (Math. Social Sciences 60 (2010) 178-180, author's copy of 16 August 2010, section 5) prints as an example with three local minima of the epsilon radius, lower bounds that are larger than the three printed values, and that the function is not convex, as he says. The journal version of that paper was not read. No earlier answer was found in the places listed in STATEMENT.md, but the papers of Wuffle and others (1989), Owen and Shapley (1989), Owen (1990) and Nganmeni and Tovey (2023) were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
+### even_shift_rado_numbers
+
+**[Even-shift Rado numbers: R^e\_0(a,b) = a(a+b)(a+b-1) + b for every 2 \<= a \<= b with a + b even](../problems/even_shift_rado_numbers/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Even-shift Rado numbers (B. Hopkins, Introducing shift-constrained Rado numbers, INTEGERS 21A (2021) A16, p. 12: 'we have not determined R^e\_0(a,b) for a+b even with a\>1'). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every 2 \<= a \<= b with a + b even, R^e\_0(a,b) = a(a+b)(a+b-1) + b; more strongly, no 2-colouring of \[1, a(a+b)(a+b-1) + b\] with chi(1) = 0 whose first 1 is at an odd position avoids monochromatic solutions. Fact D0 and the chain of case II.1 are Claim 2.1 and Section 2 of Guo and Sun (JCTA 115 (2008) 345-353, arXiv:math/0601409), proved again with ranges for the smaller N; a = 1 is Hopkins's Theorem 4 (which lists R^e\_0(1,1) = 1; it is 2). Checked in CI: R^e\_0(a,b) = a(a+b)(a+b-1) + b for all 78 pairs with a + b \<= 26 (the colouring of \[1, N-1\] and a complete search of \[1, N\], from the definitions), the colouring for a + b \<= 40, and the case tree, the Coverage Lemma and the stronger form on small cases (check\_lemmas.py). The statement for all pairs is checked by no program. The only work citing the source, P. Graham (Hexagon 2611.00866), treats the golden shift, and GitHub blakestone-x/math treats Conjecture 2 (golden shift), not this question. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet, zbMATH and Zenodo were not searched.
+
 ### ex_c6_small
 
 **[Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds](../problems/ex_c6_small/)**
@@ -616,15 +628,15 @@ Four nonlinear codes beat the 2010 table of Charon, Cohen, Hudry, Lobstein (Eur.
 
 ### hypergraph_ramsey_k4e_k5
 
-**[3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14, 15 or 16](../problems/hypergraph_ramsey_k4e_k5/)**
+**[3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14 or 15](../problems/hypergraph_ramsey_k4e_k5/)**
 
-- **Status:** open
-- **Strength:** ⬜ Open or withdrawn
-- **Checks:** `verify.py`, SAT proofs: unchecked
-- **Novelty:** none
+- **Status:** partial
+- **Strength:** 🔵 Computation or explicit construction, every recorded claim checked by a script in CI
+- **Checks:** `verify.py`, `verify_upper.py`, SAT proofs: unchecked
+- **Novelty:** nothing new claimed
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
-Reproduction, not new: R(K4^(3)-e, K5^(3); 3) \>= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give \<= 16) from a 13-point colouring invariant under x -\> x+1, x -\> 3x on Z\_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S\_14 (8 timed out), and annealing never below 6 violations at n = 14. Partial cube-and-conquer of the full symmetry-broken n = 14 instance (cube\_manifest.json, max depth 10): 157,701 cubes refuted, each with an LRAT proof checked by the repo's own lrat\_check.c only (computational evidence, not proof), 696,254 cubes refuted by unit propagation, 5,429 cubes still open (5,107 untried, 322 undecided at the maximum depth), none SAT; n = 14 is not decided and the run is paused. The range 14 \<= R \<= 16 stays open. The cube refutations are unchecked by any established checker (drat-trim's lrat-check, cake\_lpr), and their proofs are not stored.
+14 \<= R(K4^(3)-e, K5^(3); 3) \<= 15. Upper bound: there is no 2-colouring of the triples of 15 points with at most 2 red triples on every 4 points and a red triple on every 5, by a flag-algebra type certificate with exact counts and integrality inequalities (upper15\_certificate.json), checked in integers by verify\_upper.py over all 5,353 good colourings of 7 points; the bound in the literature is 16 (Lidický and Pfender, arXiv:1704.03592). No earlier source for 15 was found, but Zenodo, Google Scholar, MathSciNet and the papers citing Lidický and Pfender were not searched, and no novelty review has been made. Lower bound: a reproduction, not new (Exoo 1987, as cited there), from a 13-point colouring invariant under x -\> x+1, x -\> 3x on Z\_13, checked by verify.py. n = 14 is not decided. Computational evidence only, with LRAT proofs accepted by the repo's own lrat\_check.c, unchecked by any established checker and not stored: of the 18 cases by largest codegree, 11 are refuted (codegree 1, 2, 6, 7 and one of two with 3), so a 14-point colouring would have largest codegree 3, 4 or 5 (codegree\_manifest.json); an older cube-and-conquer (cube\_manifest.json) has 5,429 cubes open. Solver output without a certificate: no 14-point colouring is invariant under a permutation of 126 of the 134 non-identity cycle types of S\_14 (8 timed out).
 
 ### hypergraph_ramsey_lower
 

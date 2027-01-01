@@ -1,4 +1,4 @@
-# 3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14, 15 or 16
+# 3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14 or 15
 
 - **Field:** math (Ramsey theory, 3-uniform hypergraphs)
 - **Source:** S. Radziszowski, "Small Ramsey Numbers", Electronic Journal of Combinatorics,
@@ -26,8 +26,8 @@ A good colouring of T(n) shows R >= n + 1. Equivalently: R - 1 is the largest or
 3-graph (the red triples) in which every 4 vertices span at most 2 edges and every 5 vertices
 span at least one edge.
 
-**Target:** decide whether a good colouring of T(14) exists (it would give R >= 15), and then
-T(15) (R >= 16, which with the upper bound settles R = 16). No Lean challenge.
+**Target:** decide whether a good colouring of T(14) exists. Since RESULT.md shows that T(15) has
+none, this decides between R = 14 and R = 15. No Lean challenge.
 
 ## Literature check
 
@@ -61,6 +61,26 @@ T(15) (R >= 16, which with the upper bound settles R = 16). No Lean challenge.
     '"R(K4-,K5;3)" OR "R(K_4^-,K_5;3)" hypergraph Ramsey 2026' and '"K_4^-" "K_5" 3-uniform
     Ramsey number 14 SAT cube-and-conquer': result titles only (not opened); none named
     this number or a SAT computation of it beyond the sources below.
+  - Re-check 2027-01-01, for an upper bound below 16 or a decision at n = 14. Nothing found.
+    - alphaXiv search over arXiv, two questions (hypergraph Ramsey numbers with K4^-, upper bounds
+      by flag algebras, semidefinite programming or SAT): asymptotic papers, the lower bounds of
+      arXiv:2611.25143, and Lidický and Volec, "Solving Large SDPs from Flag Algebra Problems",
+      arXiv:2610.33850 (October 2026), whose 17 pages were read: Turán densities, inducibility and
+      crossing numbers, no Ramsey number. Also read: Brosch, Lidický, Miyasaki and Puges,
+      arXiv:2511.04364 (November 2025), on ordered and canonical Ramsey numbers of graphs only.
+    - Web searches, several wordings, two of them aimed at Zenodo and GitHub: no page that gives a
+      bound for this number other than 14 and 16.
+    - GitHub code search for "K4-t,K5", and `conjecture-lab prior hypergraph_ramsey_k4e_k5` with the
+      terms "K4-t", "R(K4" and "1704.03592": 28 of the 29 repositories were searched
+      (aadrianvv/kiwi-math-slopdrop could not be). The only hits on this number are the two above.
+      Foundation-0/math0 has flag algebra work on 3-graphs (read: Turán densities and K4
+      multiplicity, not this number).
+    - Leaps in Bounds: its Ramsey multiplicity page only, no hypergraph Ramsey number.
+    - **Not read:** Zenodo and DataCite (no access from this machine), Section 7.1 of DS1.18 (the
+      reader stops before it), Google Scholar, MathSciNet, OpenAlex and the papers that cite
+      arXiv:1704.03592 (the day's quota was spent), zerothesis.com. So the
+      bound R <= 15 has novelty `none` here: no earlier source is known, and several places
+      where one could be were not read.
 - **Sources:**
   - B. Lidický, F. Pfender, "Semidefinite programming and Ramsey numbers", arXiv:1704.03592
     (2017), opened 2026-12-17. Theorem 9: R(K4^-, K5; 3) <= 16 ("we are not aware of a
@@ -74,15 +94,16 @@ T(15) (R >= 16, which with the upper bound settles R = 16). No Lean challenge.
 - **What is known:** 14 <= R(K4^-, K5; 3) <= 16 (lower: Exoo 1987, a good colouring of
   T(13); upper: Lidický-Pfender flag algebras, 16.41 rounded down). Related: R(K4^-, K5^-; 3)
   = 12 (Lidický-Pfender Theorem 10).
-- **Verdict:** open. Any good colouring of T(14) would be new (R >= 15). A certified UNSAT for
-  n = 14 would settle R = 14.
+- **Verdict:** n = 14 is open. A good colouring of T(14) would give R = 15, and a certified UNSAT
+  for n = 14 would give R = 14, both by way of R <= 15 (RESULT.md).
 
 ## Target screen
 
 - **Why this target:** one bit of a small table entry that has been open since 1987/2017, with
   a CNF of only 364 variables at n = 14; listed in the V3R1T4S target bank without attempts.
-- **Best known and the gap:** 14 <= R <= 16; three possible values.
-- **What would count:** a verified good colouring of T(14) (R >= 15, new) or of T(15) (R = 16).
+- **Best known and the gap:** 14 <= R <= 16 in the literature; three possible values.
+- **What would count:** a verified good colouring of T(14) (R >= 15) or of T(15) (R = 16), or an
+  exact proof that there is none.
   Partial and still worth recording: a reproduction of R >= 14 with an exact checker, and
   computational evidence (UNSAT within stated symmetric families, or of the full n = 14
   instance with an LRAT proof checked by this repo's checker).
