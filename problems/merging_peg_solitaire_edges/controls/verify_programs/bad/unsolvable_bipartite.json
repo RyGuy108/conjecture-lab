@@ -1,0 +1,1 @@
+{"growth": [], "finite": [{"run": ["lemma4", 6, 11, 62, 9], "graphs": 16}, {"run": ["solve", 2, 6, 7], "graphs": 3}, {"run": ["onecut", 9], "graphs": 10}]}

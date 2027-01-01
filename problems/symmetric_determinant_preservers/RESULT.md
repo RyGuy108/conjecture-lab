@@ -8,6 +8,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 - **By program, in CI, without assuming linear maps:** for 2 x 2 matrices over 2, 3 and 4 elements and 3 x 3 matrices over 3 elements all these maps are counted, and all are of the known form.
 - **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md): in characteristic 2 with n >= 2 and |F| >= n the theorem holds exactly if n is even or F is not perfect; for odd n and perfect F there is one more family, written out in Theorem 2.
 - **Not first:** for |F| = 3 and n = 2 or 3 the maps were found by Y. Yang in 2005 (J. Shenyang Univ. Technol. 27, 593-595; seen 2026-12-28, abstract only). Theorem 1 is a second proof of that case.
+- **Not first for linear maps:** W. C. Waterhouse (Proc. Amer. Math. Soc. 93 (1985) 583-589, read 2026-12-31) found all linear maps in characteristic 2, over every commutative ring; over a field they are the known maps (2). Theorem 2 agrees with this. What it adds are maps that are not assumed to be linear. This answers point 8 of the Review.
 
 Every claim is at novelty level `none`: the usual review databases were searched only in part, and the book by the authors of the source was not read (STATEMENT.md).
 
