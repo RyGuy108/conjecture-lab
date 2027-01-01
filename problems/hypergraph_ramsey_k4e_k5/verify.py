@@ -93,6 +93,7 @@ def main(argv: list[str] | None = None) -> int:
     for e in data["colourings"]:
         print(f"verify.py: OK: n = {e['n']}, {len(e['red'])} red triples, "
               f"so R(K4-e,K5;3) >= {e['n'] + 1}")
+        print(f"CLAIM: R(K4-e,K5;3) >= {e['n'] + 1}")
     return 0
 
 
