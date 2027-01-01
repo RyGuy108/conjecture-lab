@@ -340,6 +340,12 @@ def check_bounds(data: dict, term_ns: set[int]) -> list[str]:
             assert x * x == v and is_pal(v), f"b-file value {v}"
             assert sq_tau(x) not in ns["bfile_squares"], f"b-file square {v} has a bounded tau"
         log.append(f"{len(rows)} b-file squares (39..45 digits) checked; 39-40 digits equal palsq2.c's {len(mine)}")
+    if "c_sixth_powers_below" in data:
+        # the count lines say which lengths palpow.c went through
+        lengths = [int(line.split()[1]) for f in sorted(HERE.joinpath("data").glob("palpow_k6_*.txt"))
+                   for line in f.read_text().split("\n") if line.startswith("count ")]
+        assert lengths == list(range(1, len(lengths) + 1)), "recorded 6th-power scans have a gap"
+        assert data["c_sixth_powers_below"] <= 10 ** len(lengths), "c_sixth_powers_below beyond the recorded scans"
     if ns["c_sixth_powers"]:
         hits = 0
         for f in sorted(HERE.joinpath("data").glob("palpow_k6_*.txt")):

@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (144 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **153** |
+| **Problems** (146 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **155** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 58 |
-| 🟡 Written proof, waiting for a review of its current text | 4 |
+| 🟡 Written proof, waiting for a review of its current text | 6 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 51 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 9 |
 
-The claim files record **1009 single claims**. A script in CI checks 687 of them, 137 were checked by program outside CI, 184 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **1020 single claims**. A script in CI checks 689 of them, 137 were checked by program outside CI, 193 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -129,8 +129,8 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | ⚪ | [Small B_h-Ramsey numbers BR_3(k) and BR_4(k)](problems/bh_ramsey_small/) | BR₃(k) = 3, 7, 10, 17, 21 and BR₄(k) = 3, 5, 10, 13, 18 for k = 1 to 5. [Details](docs/results.md#bh_ramsey_small) |
 | ⚪ | [Small cyclic Ramsey numbers of nested matchings](problems/cyclic_ramsey_nested_matching/) | The number is kl for (k, l) = (5,4), (4,6), (3,8), (6,4), (5,5) and (7,4). No earlier source found for these upper bounds. [Details](docs/results.md#cyclic_ramsey_nested_matching) |
 | ⚪ | [Ordered Ramsey numbers of the orderings of K4 minus an edge](problems/ordered_ramsey_k4_minus_edge/) | All values, now with certificates. They agree with the table of Overman and others (2024). [Details](docs/results.md#ordered_ramsey_k4_minus_edge) |
-| ⚪ | [Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29](problems/rado_three_colour_ax_ay_bz/) | The number is 15³·b for these b, as conjectured. The upper bounds are computational evidence. [Details](docs/results.md#rado_three_colour_ax_ay_bz) |
-| ⚪ | [Three-colour Rado number of ax + 11y = 11z](problems/rado_three_colour_b11/) | a³ + a² + 23a + 1 for 17 ≤ a ≤ 32, a ≠ 22, with evidence for the same formula up to a = 52. [Details](docs/results.md#rado_three_colour_b11) |
+| ⚪ | [Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29](problems/rado_three_colour_ax_ay_bz/) | The number is 15³·b for these b, as conjectured. [Details](docs/results.md#rado_three_colour_ax_ay_bz) |
+| ⚪ | [Three-colour Rado number of ax + 11y = 11z](problems/rado_three_colour_b11/) | a³ + a² + 23a + 1 for 17 ≤ a ≤ 52, a not a multiple of 11; the lower bound for a ≥ 20 is a cited theorem. [Details](docs/results.md#rado_three_colour_b11) |
 | ⬜ | [Unordered canonical Ramsey number CR(4,4): lower bound](problems/canonical_ramsey_cr44/) | *Open.* CR(4,4) ≥ 37, which follows from a theorem of Araujo and Peng. Nothing better found. [Details](docs/results.md#canonical_ramsey_cr44) |
 | ⬜ | [Ramsey number of the Petersen graph: lower bound R(P,P) >= 23?](problems/petersen_ramsey_lower/) | *Open.* R(P, P) ≥ 22 is reproduced (McCarthy, arXiv:2612.06228). Whether R(P, P) ≥ 23 is open. [Details](docs/results.md#petersen_ramsey_lower) |
 
@@ -161,6 +161,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Log-concavity of the h*-polynomials of the r-stable second hypersimplices (Braun-Solus)](problems/r_stable_second_hypersimplex/) | Conjectures 4.16 and 4.17 of Braun and Solus hold. octopus-sios/math-killer proved 4.16 first. [Details](docs/results.md#r_stable_second_hypersimplex) |
 | 🟢 | [Lengthening all edges of a simplex: the sharp volume bound in every dimension](problems/simplex_edge_lengthening/) | If every edge of a simplex grows by t, the volume grows at least by the factor (1 + t/mean edge)ⁿ, in every dimension; Schwartz had this for tetrahedra. In hyperbolic space the volume grows too. Written proofs; correctness reviewed. [Details](docs/results.md#simplex_edge_lengthening) |
 | 🟢 | [How large can the yolk of a spatial election be?](problems/yolk_largest_radius/) | For an odd number of voters in a ball of radius R, the yolk radius is at most R/2 in dimension 3 and 4 (in the plane: known since 1988) and for up to 5 voters, and less than R/sqrt(3) in every dimension. Written proof, reviewed. [Details](docs/results.md#yolk_largest_radius) |
+| 🟡 | [Turning a closed curve into an ellipse by the steps 1 + D^2/(2 pi k)^2](problems/curve_to_ellipse_steps/) | Schuster's conjecture of 1998, that his steps turn every smooth closed curve into an ellipse, is false, even for most ellipses in arc length. In another order the steps work for all real-analytic curves. Written proof, waiting for review. [Details](docs/results.md#curve_to_ellipse_steps) |
 | 🔵 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | A 59-point set for n = 28. S. Park published one of the same size first. [Details](docs/results.md#cube_no_four_coplanar) |
 | 🔵 | [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | Sets of 194 points for n = 12 and 222 points for n = 13, and bounds for n = 14 to 18. [Details](docs/results.md#cube_no_three_in_line) |
 | 🔵 | [Three-colour L-problem: colour the n x n grid with no monochromatic L](problems/grid_l_three_colour/) | No such colouring of the 21 × 21 grid found. The known bounds 21 ≤ R₃(L) ≤ 493 stand. [Details](docs/results.md#grid_l_three_colour) |
@@ -202,6 +203,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [A self-generating numeration system of Garth, Palmer and Ta is based and greedy](problems/self_generating_numeration_based/) | The set generated from 0 by 2x, 4x+1, 16x+3, 32x+11 gives a based, greedy numeration system, as Garth, Palmer and Ta conjectured (INTEGERS 9 Suppl., 2009), and a criterion for a family of such sets. Written proof; correctness reviewed. [Details](docs/results.md#self_generating_numeration_based) |
 | 🟢 | [Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind](problems/sibuya_stirling_second_kind/) | Sibuya's sequence of ratios is strictly decreasing for every n ≥ 3, as he suggested. [Details](docs/results.md#sibuya_stirling_second_kind) |
 | 🟢 | [Sun's primitive-root cycles in finite fields, finite check](problems/sun_primitive_root_cycles/) | For every prime power q > 7 the cycle exists, except for (q, a₀) = (11, 2). An October 2026 preprint claims the same. [Details](docs/results.md#sun_primitive_root_cycles) |
+| 🟡 | [Which consecutive-type systems preserve an increasing failure rate](problems/consecutive_k_ifr_preservation/) | Parts in a line or a circle; the system fails when k neighbours have failed (or two among k). For which n and k does it wear out like its parts? Proves a rule conjectured in 1995 and corrects another conjecture. Waiting for review. [Details](docs/results.md#consecutive_k_ifr_preservation) |
 | 🟡 | [Several gamblers: least variance of the time to ruin](problems/ruin_time_least_variance/) | Several gamblers, and you pick who plays: the two closest make the game shortest, the two richest longest, in convex order. If a chosen pair must play until one is broke, the least variance is NP-hard. Last two not yet reviewed. [Details](docs/results.md#ruin_time_least_variance) |
 | 🔵 | [A013927: sorting pairs in bins, terms at Winkler's bound](problems/a013927_sorting_pairs/) | a(29) = 551 and a(35) = 805. FlareZ123/sniper published both values earlier. [Details](docs/results.md#a013927_sorting_pairs) |
 | 🔵 | [A067599: no small fixed point of the prime-factorization encoding](problems/a067599_fixed_point/) | No fixed point for 2 ≤ n ≤ 3·10⁷. A public sweep by others reaches 10⁸. [Details](docs/results.md#a067599_fixed_point) |
