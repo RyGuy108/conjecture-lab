@@ -34,6 +34,8 @@ so b = D2(a) has two equal columns, and D2(b)_{i,0} = |b_{i,0} + b_{i+1,1} - b_{
 
 ## 2. Reduction mod 2
 
+The arguments of this section are in the source: Lemmas 2 and 3 are the two halves of its Theorem 10 (1) for arrays over F2, and the step to integers and the descent in the proof of Theorem 2 are the proof of its Theorem 15. That theorem is stated for bounded operators, and D2 is not one; here a bounded sequence takes the place of a bounded operator.
+
 **Lemma 2.** If neither n1 nor n2 is a power of 2, the D2-sequence of the array with a single 1 (at (0, 0)) and zeros elsewhere never vanishes.
 
 *Proof.* Let d1 > 1 be an odd divisor of n1 and d2 > 1 an odd divisor of n2. Since x^d - 1 has no repeated roots over F2 for odd d, the algebraic closure of F2 holds a root of unity zeta of order d1 and a root of unity eta of order d2. As zeta^{n1} = eta^{n2} = 1, X -> zeta, Y -> eta defines a ring homomorphism phi: R -> (algebraic closure of F2). By (F3) the reduction mod 2 of D2^m(a) is L^m, and phi(L^m) = ((1 + zeta^{-1})(1 + eta^{-1}))^m, which is not 0, because zeta != 1, eta != 1 and a field has no zero divisors. So L^m != 0: D2^m(a) has an odd entry for every m. QED
@@ -61,11 +63,13 @@ and 0 elsewhere. Let (S B)_{i,j} = B_{i-2,j+2}: S moves an array down two rows a
 
 and the non-zero entries of P, D2(P), D2^2(P), D2^3(P) lie in the columns -1..2, -2..2, -2..1, -3..1 (widths 4, 5, 4, 5).
 
-*Proof.* A finite exact computation, done by verify.py (from the recorded pattern) and by check_lemmas.py (from its own copy). On the cylinder D2(B) is zero outside the columns l - 1, ..., h when B is zero outside l..h, so the computation is finite. QED
+*Proof.* A finite exact computation, done by verify.py (from the recorded pattern); check_lemmas.py computes the four widths again from its own copy of P. On the cylinder D2(B) is zero outside the columns l - 1, ..., h when B is zero outside l..h, so the computation is finite. QED
 
-**Lemma 5 (projection).** Let B be a cylinder array (with any number r >= 1 of rows) that is zero outside the columns l, ..., l + w - 1, and let n >= w + 1. Let pi_n(B) be the r x n array with pi_n(B)_{i,c} = B_{i,j} if some j in l..l+w-1 has j = c mod n (there is at most one), and 0 otherwise. Then D2(pi_n(B)) = pi_n(D2(B)).
+For a cylinder array B (with any number r >= 1 of rows) and n >= 1 let pi_n(B) be the r x n array in which pi_n(B)_{i,c} is the sum of B_{i,j} over all j with j = c mod n. If B is zero outside the columns l, ..., l + w - 1 and n >= w, then these columns have different residues mod n, so at most one term of each sum is not 0: pi_n(B)_{i,c} = B_{i,j} if some j in l..l+w-1 has j = c mod n, and 0 otherwise. This holds for every such window, and pi_n(B) does not depend on the window.
 
-*Proof.* D2(B) is zero outside the columns l - 1, ..., l + w - 1. These are w + 1 <= n columns with distinct residues mod n, so pi_n(D2(B)) is defined in the same way. Fix a column c of the torus.
+**Lemma 5 (projection).** Let B be a cylinder array that is zero outside the columns l, ..., l + w - 1, and let n >= w + 1. Then D2(pi_n(B)) = pi_n(D2(B)).
+
+*Proof.* D2(B) is zero outside the columns l - 1, ..., l + w - 1. These are w + 1 <= n columns with distinct residues mod n, so the entries of pi_n(D2(B)) are single entries of D2(B), too. Fix a column c of the torus.
 
 If c = j mod n for some j in l - 1..l + w - 1, the entries of pi_n(B) in the columns c and c + 1 are those of B in the columns j and j + 1. For a column of B in l..l + w - 1 this is the definition. The other two cases are j = l - 1 and j + 1 = l + w, where B is 0; there pi_n(B) is 0 too, because another column with the same residue differs by at least n >= w + 1 and so lies outside l..l + w - 1. Hence D2(pi_n(B))_{i,c} = D2(B)_{i,j} = pi_n(D2(B))_{i,c}.
 
@@ -73,7 +77,7 @@ Otherwise neither c nor c + 1 is the residue of a column in l..l + w - 1 (if c +
 
 **Lemma 6.** For n >= 4 let P_n = pi_n(P), a 4 x n array with non-negative entries, not all 0. Then D2^4(P_n) = 4 S(P_n), with S acting on the torus by the same formula. Hence D2^{4k}(P_n) = 4^k S^k(P_n), and the D2-sequence of P_n is unbounded.
 
-*Proof.* For n >= 6 apply Lemma 5 four times, to P, D2(P), D2^2(P), D2^3(P), whose widths are at most 5 by Lemma 4: D2^4(P_n) = pi_n(D2^4(P)) = pi_n(4 S(P)) = 4 S(pi_n(P)). (pi_n commutes with S, because the window of S(P) is that of P moved by -2 and 4 S(P) is zero outside it.) For n = 4 and n = 5 the identity is a direct computation on the torus; verify.py checks it directly for every n from 4 to 120, without Lemma 5. The rest follows from (F2): D2 commutes with S and with multiplication by 4, so D2^{4k}(P_n) = 4^k S^k(P_n), whose largest entry is 4^k times that of P_n. QED
+*Proof.* For n >= 6 apply Lemma 5 four times, to P, D2(P), D2^2(P), D2^3(P), each time with the window of Lemma 4, whose width is at most 5: D2^4(P_n) = pi_n(D2^4(P)) = pi_n(4 S(P)) = 4 S(pi_n(P)). (The windows need not be those that Lemma 5 gives one after the other, since pi_n does not depend on them. By its definition as a sum pi_n commutes with S and with multiplication by 4.) For n = 4 and n = 5 the identity is a direct computation on the torus; verify.py checks it directly for every n from 4 to 120, without Lemma 5. The rest follows from (F2): D2 commutes with S and with multiplication by 4, so D2^{4k}(P_n) = 4^k S^k(P_n), whose largest entry is 4^k times that of P_n. QED
 
 **Lemma 7.** The 4 x 3 array A with rows (1, 2, 3), (1, 6, 5), (3, 2, 1), (5, 6, 1) satisfies D2^3(A) = 2 A. Hence D2^{3k}(A) = 2^k A, and its D2-sequence is unbounded.
 
@@ -87,7 +91,7 @@ Otherwise neither c nor c + 1 is the residue of a column in l..l + w - 1 (if c +
 
 ## 5. What is checked by program
 
-- Lemma 4, Lemma 6 for n = 4..120 and Lemma 7: exactly, in verify.py (CI), and again in check_lemmas.py for n = 4..40.
+- Lemma 4, Lemma 6 for n = 4..120 and Lemma 7: exactly, in verify.py (CI). In check_lemmas.py again: the four widths of Lemma 4, Lemma 6 for n = 4..40, and Lemma 7.
 - Lemma 1: on recorded arrays (verify.py) and on 2000 random arrays (check_lemmas.py), including the equal columns of D2(a).
 - Lemma 5: on 3000 random cylinder arrays with r <= 5 rows and widths w <= 6, for n from w + 1 to w + 3 (check_lemmas.py; the variant n = w is caught).
 - Lemma A: on 500 random arrays and extensions.

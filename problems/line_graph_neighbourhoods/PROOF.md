@@ -8,7 +8,7 @@ For integers 0 <= t <= r <= s let K_r ∪_t K_s be the graph that consists of a 
 
   f = {K_r ∪_t K_s : r = 2 or s = 2} without K_2, P_3 and C_4.
 
-So f consists of K_2 ∪ K_s for s >= 1, K_2 ∪_1 K_s for s >= 2 (this is the path P_4 for s = 2) and K_2 ∪_2 K_s for s >= 3. Theorem 5 of the source says, in its case (C2): if G has no isolated vertices and no neighbourhood in f, then G is a line graph if and only if every neighbourhood in G is some K_r ∪_t K_s. So among graphs without neighbourhoods in f the neighbourhoods decide whether a graph is a line graph.
+So f consists of K_2 ∪ K_s for s >= 1 (this is K_1 ∪ K_2 for s = 1), K_2 ∪_1 K_s for s >= 2 (this is the path P_4 for s = 2) and K_2 ∪_2 K_s for s >= 3. Theorem 5 of the source says, in its case (C2): if G has no isolated vertices and no neighbourhood in f, then G is a line graph if and only if every neighbourhood in G is some K_r ∪_t K_s. So among graphs without neighbourhoods in f the neighbourhoods decide whether a graph is a line graph.
 
 ## Results
 
@@ -26,11 +26,11 @@ The statements for at most 7 vertices, and 18 small graphs used for Theorem B, a
 
 *Proof.* The first part is Lemma 1 of the source: the neighbours of uv are the d(u) - 1 other edges at u and the d(v) - 1 other edges at v. The edges at u are pairwise adjacent, and so are those at v. An edge uw and an edge vw' are adjacent exactly if w = w', that is, if uvw is a triangle. For the second part let s >= 2 first. Every vertex has at most one neighbour in the other part, so a complete subgraph with vertices in both parts has only two vertices, and the largest complete subgraph has s vertices. So the graph gives s, then r from the number of vertices, then t from the number of edges. For s = 1 we have the three graphs K_1, two isolated vertices, and K_2. The only graph in both lists is K_2. QED
 
-If d(u) = d(v) = 1, the neighbourhood is empty. We call ({d(u), d(v)}, t) the **type** of the edge uv of R. We say that **the types in R are different** if no two edges of R have the same type. By Lemma 1 this holds if L(R) has pairwise nonisomorphic neighbourhoods. The converse is also true: by Lemma 1 it could fail only if R had an edge uv of type ({2, 2}, 1) and one of type ({1, 3}, 0). But then u, v and a third vertex w form a triangle, u and v have no other neighbours, and the edges uw and vw have the same type ({2, d(w)}, 1). So the exception in Lemma 1 plays no part here.
+If d(u) = d(v) = 1, the neighbourhood is empty, and only then. We call ({d(u), d(v)}, t) the **type** of the edge uv of R. We say that **the types in R are different** if no two edges of R have the same type. By Lemma 1 this holds if L(R) has pairwise nonisomorphic neighbourhoods. The converse is also true: by Lemma 1 it could fail only if R had an edge uv of type ({2, 2}, 1) and one of type ({1, 3}, 0). But then u, v and a third vertex w form a triangle, u and v have no other neighbours, and the edges uw and vw have the same type ({2, d(w)}, 1). So the exception in Lemma 1 plays no part here.
 
 **Lemma 2.** Let a graph have triangles abc and abd, where c and d are different and not adjacent. Suppose that some vertex outside abc is adjacent to exactly one or exactly three of a, b, c, and that some vertex outside abd is adjacent to exactly one or exactly three of a, b, d. Then the graph is not a line graph.
 
-(This is the observation about odd triangles behind the theorem of van Rooij and Wilf.)
+(This is the observation about odd triangles behind the theorem of A. C. M. van Rooij and H. S. Wilf, "The interchange graph of a finite graph", Acta Math. Acad. Sci. Hungar. 16 (1965) 263-269, which the source cites as [11]. That paper was not opened, and nothing here rests on it.)
 
 *Proof.* Suppose that it is L(R). Three pairwise adjacent vertices are three edges of R that either have a common end or form a triangle of R. If a, b, c form a triangle of R, then any other edge of R has 0 or 1 end in this triangle, since R has no multiple edges. So it is adjacent to 0 or 2 of a, b, c, against the assumption. So a, b, c have a common end, and in the same way a, b, d have a common end. The edges a and b have only one common end. So c and d both contain it and are adjacent. Contradiction. QED
 
@@ -49,7 +49,7 @@ Let R be a connected graph with a leaf y that is joined to a vertex x with d(x) 
 
 Both graphs are connected. They have |E(R)| + 5 vertices, and R can be a path with 2, 3, 4, ... edges. This gives all n >= 7. For n <= 7 verify.py lists all graphs with at most 7 vertices and all pairs. There is none for n <= 6 and one for n = 7, the one above for the path with two edges. QED
 
-Remark. R can be any connected graph with n - 5 >= 2 edges and a leaf. So there are many pairs for larger n. It is needed that u comes from an edge at a leaf of the root: it would not be enough that N_U(u) is complete.
+Remark. R can be any connected graph with n - 5 >= 2 edges and a leaf. So there are many pairs for larger n. It is needed that u comes from an edge at a leaf of the root: it would not be enough that N_U(u) is complete. For example, let R be a triangle xyz with two leaves at z, let u be the edge xy, and add the five new vertices to U = L(R) as above. Then N_U(u) = K_2, but G is not a line graph. For let p = xz and p' = yz, and let q, q' be the two leaf edges at z. Lemma 2 applies to the triangles p p' u and p p' q: u and q are not adjacent, the new vertex g is adjacent to u and not to p, p', and q' is adjacent to p, p' and q.
 
 ## 3. Proof of Theorem B
 
@@ -100,9 +100,9 @@ All letters stand for new vertices. The types of the new edges other than T h_0 
 - m = 5: ({1,3}, 0), ({2,3}, 0), ({2,2}, 0), ({1,2}, 0);
 - m = 6: ({1,4}, 0), ({3,4}, 1), ({2,4}, 1), ({2,3}, 1), ({1,3}, 0).
 
-They are different from each other. The degrees in them are at most 3 for m <= 5 and at most 4 for m = 6, so at most k. So these types are different from those of all edges of B_k, which have an end of degree at least k + 1. The degree of T is now 2k + 3, still larger than all others. This changes the types of the edges of B_k at T, but they stay different from each other and from those of the other edges. The edge T h_0 has type ({d(h_0), 2k+3}, 0) with 2 <= d(h_0) <= k. The other edges at T are T l_1 with the degrees 1 and 2k + 3, the edges T l_j with j >= 2, which lie in a triangle, and edges whose other end has degree at least k + 1. So the type of T h_0 is different from all others. The leaf is l_1.
+They are different from each other. The degrees in them are at most 3 for m <= 5 and at most 4 for m = 6, so at most k. So these types are different from those of all edges of B_k, which have an end of degree at least k + 1. The degree of T is now 2k + 3, still larger than all others. This changes the types of the edges of B_k at T, but they stay different from each other and from those of the other edges. For two edges of B_k at T differ in B_k in the degree of the other end or in the number of triangles, and both stay as they are: the only new edge at a vertex of B_k is T h_0, and it lies in no triangle, because h_0 has no neighbour in B_k but T. And an edge that is not at T has no end of degree 2k + 3. The edge T h_0 has type ({d(h_0), 2k+3}, 0) with 2 <= d(h_0) <= k. The other edges at T are T l_1 with the degrees 1 and 2k + 3, the edges T l_j with j >= 2, which lie in a triangle, and edges whose other end has degree at least k + 1. So the type of T h_0 is different from all others. The leaf is l_1.
 
-*Proof of (ii).* Let z be a leaf of F and h_0 its neighbour. Since F is connected and has at least 2 edges, d(h_0) >= 2. Take disjoint copies of B_k and of F without z, and add the edge T h_0. The number of edges is b_k + (m - 1) + 1. In the new graph h_0 has the same degree as in F, and z lies in no triangle, so the edges of F without z keep their types. All their ends have degree at most k. So these types are different from those of the edges of B_k. The edge T h_0 is treated as in (i). The graph is connected and has the leaf l_1. QED
+*Proof of (ii).* Let z be a leaf of F and h_0 its neighbour. Since F is connected and has at least 2 edges, d(h_0) >= 2. Take disjoint copies of B_k and of F without z, and add the edge T h_0. The number of edges is b_k + (m - 1) + 1. In the new graph h_0 has the same degree as in F. The leaf z lies in no triangle of F, and T h_0 lies in no triangle, because T has no other neighbour in F. So the edges of F without z keep their types. All their ends have degree at most k. So these types are different from those of the edges of B_k. The edge T h_0 is treated as in (i). The graph is connected and has the leaf l_1. QED
 
 **The induction.** We show that for every n >= 7 there is a connected graph F(n) with n edges and a leaf in which the types are different.
 
@@ -123,7 +123,7 @@ So Lemma 4 (ii) gives F(n). By Lemma 1 the line graph of F(n) has n vertices and
 
 In each construction H contains triangles as in Lemma 2, and G is given by a root.
 
-**(a) τ = K_2 ∪ K_s with s >= 1. Connected graphs with 3s + 7 vertices.** Let R_0 have a vertex O with three neighbours m_1, m_2, m_3, and let each m_i have s leaves. In L(R_0) the vertices O m_i have the neighbourhood K_2 ∪ K_s = τ. The leaf edges have the neighbourhood K_s, which is not in f. Let p_i be one of the leaf edges at m_i. The vertices p_1, p_2, p_3 of L(R_0) are pairwise not adjacent.
+**(a) τ = K_2 ∪ K_s with s >= 1 (K_1 ∪ K_2 for s = 1). Connected graphs with 3s + 7 vertices.** Let R_0 have a vertex O with three neighbours m_1, m_2, m_3, and let each m_i have s leaves. In L(R_0) the vertices O m_i have the neighbourhood K_2 ∪ K_s = τ. The leaf edges have the neighbourhood K_s, which is not in f. Let p_i be one of the leaf edges at m_i. The vertices p_1, p_2, p_3 of L(R_0) are pairwise not adjacent.
 
 - H is L(R_0) with new vertices a, b, e, g and the edges ab, a p_1, b p_1, a p_2, b p_2, eg, e p_3, g p_3.
 - G is L(R_0) with new vertices a, b, e, g and the edges ab, a p_1, b p_1, ae, be, g p_2, g p_3, p_2 p_3.
