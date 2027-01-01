@@ -1676,6 +1676,33 @@
   S(4;3,4,4,4) $\ge$ 135 & STATEMENT.md: the Ahmed-Boza-Revuelta-Sanz row did not extract, so no published value is matched (2026-12-17) & re-checked by \texttt{verify.py} in CI on every pull request \\
   S(4;3,4,4,4) $\le$ 135 & STATEMENT.md: the Ahmed-Boza-Revuelta-Sanz row did not extract, so no published value is matched (2026-12-17) & SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\
   S(4;3,4,4,4) $=$ 135 & STATEMENT.md: the Ahmed-Boza-Revuelta-Sanz row did not extract, so no published value is matched (2026-12-17) & lower bound re-checked by \texttt{verify.py} in CI on every pull request; upper bound SAT proof checked by cake\_lpr in CI weekly and whenever it changes; rests on an argument no script checks \\}
+\claim@def{geometric_median_uniqueness/examples}{}{for every eps $>$ 0 the rule of PROOF.md does not choose the geometric median 0 for examples with 5 agents in a plane; 6 agents in a plane; 7 agents in a plane; 8 agents in a plane; 9 agents in a plane; 10 agents in a plane; 11 agents in a plane; 12 agents in a plane; 5 agents in dimension 3; 6 agents in dimension 3; 5 agents in dimension 4; 6 agents in dimension 4}%
+  {none found (searches of 2027-01-01)}%
+  {none found (searches of 2027-01-01)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@timed{geometric_median_uniqueness/examples}{under 1\,s}{x86\_64, Python 3.13.18}
+\claim@def{geometric_median_uniqueness/other_rule}{}{for every odd n $\ge$ 5 and every d $\ge$ 2 there is a rule that gives one point of R\textasciicircum{}d for each profile of n ideal points, is anonymous, neutral and Maskin monotonic, and is not the geometric median}%
+  {asked in Brady and Chambers, Soc. Choice Welf. 49 (2017), thesis version p. 40 (opened 2027-01-01); no earlier answer found}%
+  {asked in Brady and Chambers, Soc. Choice Welf. 49 (2017), thesis version p. 40 (opened 2027-01-01); no earlier answer found}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{geometric_median_uniqueness/other_rule_even}{}{for every even n $\ge$ 6 and every d $\ge$ 2 there is a set-valued rule that is anonymous, neutral and Maskin monotonic, gives one point for every profile of n ideal points not on a line, and for some such profile this point is not the geometric median}%
+  {conjecture for set-valued rules in Brady and Chambers, thesis version p. 55-56 (opened 2027-01-01); no earlier answer found}%
+  {conjecture for set-valued rules in Brady and Chambers, thesis version p. 55-56 (opened 2027-01-01); no earlier answer found}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{geometric_median_uniqueness/four_agents}{}{for n $=$ 4 and d $\ge$ 2 there is no set-valued rule that is anonymous, neutral and Maskin monotonic, gives one point for every profile not on a line, and differs from the geometric median at such a profile}%
+  {n $=$ 3: Brady and Chambers, Soc. Choice Welf. 49 (2017) (thesis version opened 2027-01-01)}%
+  {n $=$ 3: Brady and Chambers, Soc. Choice Welf. 49 (2017) (thesis version opened 2027-01-01)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{geometric_median_uniqueness/line_and_even_number}{}{on a line there is no anonymous, neutral and Maskin monotonic rule for an odd number of agents other than the median, and for an even number of agents and every d $\ge$ 1 there is no such rule that gives one point for every profile}%
+  {the corresponding statements for the rectilinear distance: Yamaguchi, Soc. Choice Welf. 65 (2025) 701-719 (abstract only)}%
+  {the corresponding statements for the rectilinear distance: Yamaguchi, Soc. Choice Welf. 65 (2025) 701-719 (abstract only)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@geometric_median_uniqueness}{%
+  for every eps $>$ 0 the rule of PROOF.md does not choose the geometric median 0 for examples with 5 agents in a plane; 6 agents in a plane; 7 agents in a plane; 8 agents in a plane; 9 agents in a plane; 10 agents in a plane; 11 agents in a plane; 12 agents in a plane; 5 agents in dimension 3; 6 agents in dimension 3; 5 agents in dimension 4; 6 agents in dimension 4 & none found (searches of 2027-01-01) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  for every odd n $\ge$ 5 and every d $\ge$ 2 there is a rule that gives one point of R\textasciicircum{}d for each profile of n ideal points, is anonymous, neutral and Maskin monotonic, and is not the geometric median & asked in Brady and Chambers, Soc. Choice Welf. 49 (2017), thesis version p. 40 (opened 2027-01-01); no earlier answer found & written proof, not reviewed; rests on an argument no script checks \\
+  for every even n $\ge$ 6 and every d $\ge$ 2 there is a set-valued rule that is anonymous, neutral and Maskin monotonic, gives one point for every profile of n ideal points not on a line, and for some such profile this point is not the geometric median & conjecture for set-valued rules in Brady and Chambers, thesis version p. 55-56 (opened 2027-01-01); no earlier answer found & written proof, not reviewed; rests on an argument no script checks \\
+  for n $=$ 4 and d $\ge$ 2 there is no set-valued rule that is anonymous, neutral and Maskin monotonic, gives one point for every profile not on a line, and differs from the geometric median at such a profile & n $=$ 3: Brady and Chambers, Soc. Choice Welf. 49 (2017) (thesis version opened 2027-01-01) & written proof, not reviewed; rests on an argument no script checks \\
+  on a line there is no anonymous, neutral and Maskin monotonic rule for an odd number of agents other than the median, and for an even number of agents and every d $\ge$ 1 there is no such rule that gives one point for every profile & the corresponding statements for the rectilinear distance: Yamaguchi, Soc. Choice Welf. 65 (2025) 701-719 (abstract only) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{girth_five_chromatic/n6_5_upper}{721392}{n\_6(5) $\le$ 721392}%
   {$\le$ 3929017111659049987792968750}%
   {9 g k\textasciicircum{}(6g+1) at k $=$ 5, evaluated from Romero-Tuncel, arXiv:2212.05365v1, eq. (1.3), crediting Marshall 2008, not opened (opened 2026-12-23); Exoo-Goedgebeur, arXiv:1805.06713, Table 1 lists no upper bound}%

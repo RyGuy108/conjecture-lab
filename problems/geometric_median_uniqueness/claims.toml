@@ -1,0 +1,64 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "examples"
+kind = "existence"
+statement = "for every eps > 0 the rule of PROOF.md does not choose the geometric median 0 for examples with 5 agents in a plane; 6 agents in a plane; 7 agents in a plane; 8 agents in a plane; 9 agents in a plane; 10 agents in a plane; 11 agents in a plane; 12 agents in a plane; 5 agents in dimension 3; 6 agents in dimension 3; 5 agents in dimension 4; 6 agents in dimension 4"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "the definition of the rule in PROOF.md, section 1; that it has the axioms and one outcome is the claim other_rule"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found (searches of 2027-01-01)"
+
+[[claim]]
+id = "other_rule"
+kind = "existence"
+statement = "for every odd n >= 5 and every d >= 2 there is a rule that gives one point of R^d for each profile of n ideal points, is anonymous, neutral and Maskin monotonic, and is not the geometric median"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; Brouwer degree, implicit function theorem, and standard facts on the geometric median; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked in Brady and Chambers, Soc. Choice Welf. 49 (2017), thesis version p. 40 (opened 2027-01-01); no earlier answer found"
+
+[[claim]]
+id = "other_rule_even"
+kind = "existence"
+statement = "for every even n >= 6 and every d >= 2 there is a set-valued rule that is anonymous, neutral and Maskin monotonic, gives one point for every profile of n ideal points not on a line, and for some such profile this point is not the geometric median"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "conjecture for set-valued rules in Brady and Chambers, thesis version p. 55-56 (opened 2027-01-01); no earlier answer found"
+
+[[claim]]
+id = "four_agents"
+kind = "nonexistence"
+statement = "for n = 4 and d >= 2 there is no set-valued rule that is anonymous, neutral and Maskin monotonic, gives one point for every profile not on a line, and differs from the geometric median at such a profile"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "n = 3: Brady and Chambers, Soc. Choice Welf. 49 (2017) (thesis version opened 2027-01-01)"
+
+[[claim]]
+id = "line_and_even_number"
+kind = "nonexistence"
+statement = "on a line there is no anonymous, neutral and Maskin monotonic rule for an odd number of agents other than the median, and for an even number of agents and every d >= 1 there is no such rule that gives one point for every profile"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 3; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "the corresponding statements for the rectilinear distance: Yamaguchi, Soc. Choice Welf. 65 (2025) 701-719 (abstract only)"

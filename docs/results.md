@@ -518,6 +518,18 @@ Written proof (PROOF.md), reviewed for correctness by account D on another model
 
 Reproduction, not new: the values here except 135 were already published by Ahmed, Boza, Revuelta and Sanz, 'Valores exactos del numero de Schur S(2,a,b,c)', XIII EAMD, Cadiz, July 2023 (their S(2,2,2,5) = 137, S(2,2,2,6) = 175, S(2,2,3,3) = 101, S(2,2,3,4) = 143 in the shifted convention a = t - 1; their (2,3,3,3) row did not extract, so 135 is not matched to their table and is not claimed as new), found after this work was done. Least-n convention. Lower bounds by explicit good colourings checked by verify.py: S(4;3,3,3,6) \>= 137, S(4;3,3,3,7) \>= 175, S(4;3,3,4,4) \>= 101, S(4;3,3,4,5) \>= 143, S(4;3,4,4,4) \>= 135. Upper bounds by SAT (CaDiCaL 1.9.5, UNSAT at n) with LRAT proofs first checked only by this repo's lrat\_check.c: S(4;3,3,3,6) \<= 137, S(4;3,3,3,7) \<= 175, S(4;3,3,4,4) \<= 101, S(4;3,4,4,4) \<= 135, and Ahmed-Schaal's S(4;3,3,3,4) = 77 and S(4;3,3,3,5) = 107 (colourings of \[1,76\] and \[1,106\] checked by verify.py). verify\_upper.py rebuilds each refuted CNF and matches its hash. No checked upper bound for (3,3,4,5). Checked in CI: verify\_upper.py rebuilds each refuted CNF and matches its hash, and cake\_lpr checks the 6 stored CNF and LRAT pairs (proofs/manifest.json; all large, so only when a pull request adds or changes a proof and in the weekly job). Re-checked off-CI on 2026-12-22 by account D: all six refutations regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat\_regeneration\_2026-12-22.md).
 
+### geometric_median_uniqueness
+
+**[Is the geometric median the only anonymous, neutral and Maskin monotonic rule?](../problems/geometric_median_uniqueness/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for a question of R. L. Brady and C. P. Chambers (Social Choice and Welfare 49 (2017) 657-669; read in Brady's thesis, p. 40 and p. 55-56): is the geometric median the only rule that gives a point of R^d for n ideal points and is anonymous, neutral (commutes with isometries) and Maskin monotonic? They proved that it is for n = 3. Theorem 1: for every odd n \>= 5 and every d \>= 2 it is not; there is another rule, which is also continuous, commutes with similarities, stays in the convex hull, and chooses a point where more than half of the agents are. For even n \>= 6 and d \>= 2 there is such a set-valued rule that gives one point at every profile not on a line, and not always the geometric median. Theorem 2: for n = 4 and d \>= 2 a set-valued rule with the three axioms that gives one point at every profile not on a line gives the geometric median there. Theorem 3: on a line the median is the only rule for odd n, and for even n no rule gives one point at every profile (Yamaguchi 2025 has this, by its abstract, for the rectilinear distance). Theorem 4: the conjecture of p. 55-56 on set-valued rules fails as stated for n \>= 3 and d \>= 2, since the set of all ideal points is a rule with the axioms. In CI, in whole numbers: twelve profiles with 5 to 12 agents at which the rule of Theorem 1 does not choose the geometric median. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched, and the journal version of the source was not read.
+
 ### girth6_four_chromatic
 
 **[Smallest 4-chromatic graph of girth 6](../problems/girth6_four_chromatic/)**

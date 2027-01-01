@@ -416,6 +416,17 @@ claim = "Reproduction, not new: the values here except 135 were already publishe
 verify = ["verify.py", "verify_upper.py"]
 sat_proofs = "ci-scheduled"
 
+[problems.geometric_median_uniqueness]
+title = "Is the geometric median the only anonymous, neutral and Maskin monotonic rule?"
+status = "partial"
+area = "geometry"
+summary = "For odd n >= 5 voters in the plane or higher, the geometric median is not the only anonymous, neutral, Maskin monotonic rule. For n = 3 it is (Brady and Chambers, who asked). Written proof, waiting for review."
+claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for a question of R. L. Brady and C. P. Chambers (Social Choice and Welfare 49 (2017) 657-669; read in Brady's thesis, p. 40 and p. 55-56): is the geometric median the only rule that gives a point of R^d for n ideal points and is anonymous, neutral (commutes with isometries) and Maskin monotonic? They proved that it is for n = 3. Theorem 1: for every odd n >= 5 and every d >= 2 it is not; there is another rule, which is also continuous, commutes with similarities, stays in the convex hull, and chooses a point where more than half of the agents are. For even n >= 6 and d >= 2 there is such a set-valued rule that gives one point at every profile not on a line, and not always the geometric median. Theorem 2: for n = 4 and d >= 2 a set-valued rule with the three axioms that gives one point at every profile not on a line gives the geometric median there. Theorem 3: on a line the median is the only rule for odd n, and for even n no rule gives one point at every profile (Yamaguchi 2025 has this, by its abstract, for the rectilinear distance). Theorem 4: the conjecture of p. 55-56 on set-valued rules fails as stated for n >= 3 and d >= 2, since the set of all ideal points is a rule with the axioms. In CI, in whole numbers: twelve profiles with 5 to 12 agents at which the rule of Theorem 1 does not choose the geometric median. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched, and the journal version of the source was not read."
+verify = ["verify.py"]
+source = ["doi:10.1007/s00355-017-1065-5", "doi:10.1007/s00355-016-0949-0", "https://escholarship.org/uc/item/8fj6j7mr"]
+statement = "question after the theorem for three agents (thesis version p. 40), and the conjecture on set-valued rules (p. 55-56)"
+lemma_check = "check_lemmas.py"
+
 [problems.girth6_four_chromatic]
 title = "Smallest 4-chromatic graph of girth 6"
 status = "open"
@@ -1055,7 +1066,6 @@ verify = ["verify.py"]
 source = ["https://web.iitd.ac.in/~atripath/publications/Rado_3var.pdf", "https://web.iitd.ac.in/~atripath/publications/Rado_mvar.pdf"]
 statement = "Conjecture 1, p. 10, of INTEGERS 20 (2020) #A36, and Conjecture 1, p. 11, and the question on p. 8, of INTEGERS 22 (2022) #A90"
 lemma_check = "check_lemmas.py"
-
 
 [problems.rado_three_colour_ax_ay_bz]
 title = "Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29"
