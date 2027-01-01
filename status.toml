@@ -1351,7 +1351,6 @@ verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1191"]
 statement = "question in the abstract and on p. 168"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "a259f3ff94e418cf3a778826400aade884fdf948"
 
 [problems.tournament_hall_exponent]
 title = "The largest Hall exponent of the line digraph of a strong tournament"
