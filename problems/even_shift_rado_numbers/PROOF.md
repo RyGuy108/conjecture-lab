@@ -1,6 +1,6 @@
 # Proof: R^e_0(a,b) = a(a+b)(a+b-1) + b for every 2 <= a <= b with a + b even
 
-Written proof, not yet reviewed by a different model, not formalised. The lemmas and the case tree are tested on
+Written proof, not formalised; its reviews are in RESULT.md. The lemmas and the case tree are tested on
 small cases by check_lemmas.py (section 8); the value itself is checked for a + b <= 26 by verify.py.
 
 **Who found what.** The lower-bound colouring (section 2) and cases A, B and C (sections 4
@@ -8,14 +8,14 @@ and 5) were found in this repository on 31 Dec 2026, and case D (section 6, the 
 Claim 2.1 of Guo and Sun, and the chain of case II.1 is the case delta = 1, a | b(b-1) of their Section 2 (S. Guo,
 Z.-W. Sun, "Determination of the two-color Rado number for a_1x_1 + ... + a_mx_m = x_0", J. Combin. Theory Ser. A
 115 (2008) 345-353, arXiv:math/0601409); both are proved again below, with the ranges rechecked for the smaller N
-here. The case a = 1 is Hopkins's Theorem 4. A second reader on the same model checked the whole argument
+here. Several steps of case II.2 and II.3 are steps of their Section 4 (listed in section 7). The case a = 1 is Hopkins's Theorem 4. A second reader on the same model checked the whole argument
 (1 Jan 2027, no gap); that is not a review in the sense of METHOD.md section 7. The three slips the second reader found in the
 working notes are corrected here (section 4: ">=" in place of ">"; section 3: the case split needs no
 "a' <= b'"; section 1: Hopkins's value for a = b = 1).
 
 ## 1. Definitions and statement
 
-(B. Hopkins, "Introducing shift-constrained Rado numbers", INTEGERS 21A (2021) A16, pp. 2-3.) A colouring of
+(B. Hopkins, "Introducing shift-constrained Rado numbers", INTEGERS 21A (2021) A16, pp. 2-4.) A colouring of
 [1, n] is a map chi: [1, n] -> {0, 1}. It lies in the *even shift* if every maximal run of 0s that is followed by a 1
 inside [1, n] has even length. A *triple* (x, y, z) is a solution of a x + b y = z with x, y, z in [1, n]; entries may
 repeat. For 1 <= a <= b, R^e_0(a, b) is the least n such that every even-shift colouring of [1, n] with chi(1) = 0
@@ -67,8 +67,8 @@ a s p + b <= a s (s-1) + b = N.
   a (c - b') + b (v + a') = z.]
 
 Here c > b' >= a' (the latter as a <= b), so both apply. Since c >= b' + 1 and a - 1 >= a' - 1,
-(a-1) c >= (a'-1)(b'+1) >= (a'-1)(b'-1), the conductor of the numerical semigroup <a', b'> (equality throughout when
-a' = 1). So (a-1) c and (a-1) c + 1 lie in <a', b'>, and walking from c by steps a' (L2) and b' (L1) reaches a c and
+(a-1) c >= (a'-1)(b'+1) >= (a'-1)(b'-1), the conductor of the numerical semigroup <a', b'>.
+So (a-1) c and (a-1) c + 1 lie in <a', b'>, and walking from c by steps a' (L2) and b' (L1) reaches a c and
 a c + 1, both in O. Every element walked is at most a c + 1, and a (a c + 1) + b c <= a s c + b,
 a c + b (a c + 1) <= a s c + b, so L1 and L2 apply at every step. The F-step with p = c (c <= s-1) gives the
 contradiction.
@@ -81,10 +81,14 @@ Here a < c, so a is in Z.
   a·a + b (w + a) = a s + b w with a in Z.] The range holds for w <= a(s-1) + 1, as s <= a(s-1).
 - **T.** If x, y in [1, c-1], then a x + b y is in O.
 
-All elements used below are at most a(s-1) + 1, so GS, L1 and L2' below apply to them.
+All elements used below are at most a(s-1) + 1, so GS, L1 and L2' below apply to them. For GS this is shown above. For L1,
+with u <= a(s-1) + 1 and c <= b': a u + b c <= a^2 (s-1) + a + b b' <= N, because N = a^2 (s-1) + a b (s-1) + b, a <= b and
+b' <= b <= a(s-1). For L2' (case C, where u <= b' + c - 1 <= 2b' - 1 <= b - 1) with v <= a(s-1) + 1:
+a u + b v <= a(b-1) + a b (s-1) + b <= N, because b - 1 <= a(s-1).
 
 **Case B (g = 1).** a <= c-1, so L1 (with b' = b) gives: u in O => u + b in O. From s in O by steps a (GS) and b (L1),
-O contains every integer a X + b Y with X, Y >= 1 up to a(s-1) + 1, hence every integer in (a b, a(s-1) + 1]. If c is
+O contains every integer a X + b Y with X, Y >= 1 up to a(s-1) + 1, hence every integer in (a b, a(s-1) + 1], since for
+gcd(a, b) = 1 every n > a b is a X + b Y with X, Y >= 1. If c is
 not congruent to b mod a, the a-1 consecutive integers [b+1, b+a-1] (which miss only the class of b) contain
 p = c + k a with k >= 1; p is in O by GS, p <= s-1, and a p, a p + 1 > a b are in O: F-step. If c = b mod a, then
 b = c + k a (k >= 0) is in O by GS, a b = b + (a-1) b is in O by L1, and a b + 1 > a b is in O: F-step with p = b.
@@ -126,7 +130,8 @@ GS holds as in section 5 (a in Z).
 - **(A3)** s(a+1) in O by (a+1, a+1, s(a+1)). Also a s is in Z by (a, a, a s), b (a+c) by (b, c, b(a+c)) and
   a (b+c) by (c, a, a(b+c)).
 
-Two transition rules (Guo and Sun, Lemma 2.1, in the form needed here), each proved from two triples with one z:
+Two transition rules (Guo and Sun, Lemma 2.1, in the form needed here), each proved from two triples with one z.
+They need w - b >= 1 and w - a >= 1, which holds at every use: the values reached are at least a^2 + a, a c and a s + a.
 - **(ZB-down)** If u in O, u + a in Z, w in O and a w + b u <= N, then w - b in O. [z = a w + b u is in Z by
   (w, u, z); a (w - b) + b (u + a) = z; if w - b were in Z, (w - b, u + a, z) would put z in O.]
 - **(ZA-down)** If u in O, u + b in Z, w in O and a u + b w <= N, then w - a in O. [z = a u + b w is in Z, and
@@ -180,8 +185,12 @@ has a monochromatic triple; with section 2, R^e_0(a, b) = a (a+b)(a+b-1) + b for
 What is used where: the even shift only through "the first 1 is at an odd c" (which rules out c = s; at c = s the
 classical colouring of [1, a s^2 + b - 1] exists, and a s^2 + b - 1 >= N); the parity of a + b only through s being
 even; Guo and Sun's Claim 2.1 and Section 2 chain, proved again above with ranges rechecked for N = a s(s-1) + b
-(their Section 4 is not used: it needs n >= a s^2 + b); the classical two-colour Rado number R(a, b) = a(a+b)^2 + b is
-not used. Everything else is from the working notes of this round (section 0 of this file).
+; the classical two-colour Rado number R(a, b) = a(a+b)^2 + b is not used. The result of their Section 4 is not used either,
+since it needs n >= a s^2 + b, but these steps of cases II.2 and II.3 are steps of that section, proved again here for the
+smaller N: that a s and b s are in Z ((4.1)), s(a+1) in O ((4.2)), and a + 1 in Z just before it (here with another proof, (A2)); the
+elements u1 and u2, a multiple of b and a multiple of a in O whose successors are in Z; the descent from a^2 + a through
+multiples of a in II.2 (Claim 4.1); and the step at the end of II.3b from s(a+1) to a s + a by Lemma 2.1 (the end of their
+Section 4). The rest is from the working notes of this round.
 
 ## 8. What check_lemmas.py checks (small cases, from the definitions)
 

@@ -298,7 +298,6 @@ verify = ["verify.py"]
 source = ["https://math.colgate.edu/~integers/graham16/graham16.pdf"]
 statement = "Section 5, p. 12"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "af4002ab87341be39b3a9d9302666baf7dbb6c02"
 
 
 [problems.ex_c6_small]
