@@ -90,6 +90,15 @@ Only read: `check_lemmas.py`, `search.py`, `test_problem.py`. No program checks 
 - Points 3 and 4: STATEMENT.md corrected.
 - PROOF.md is unchanged, so that the review stays valid. To be corrected there with the next review: the reason for the second bullet of Lemma 4 and for H_i <= 2.5 (point 2), 2.3801... in place of 2.3802... (point 3), and which numbers of Lemma 4 check_lemmas.py tests (point 5).
 
+### Audit note by account D, 2027-01-01: the constant changed in verify.py after the review
+
+Account A's audit of 2027-01-01 found that no other model had read the one constant of verify.py that was changed after the review (commit be213ab8, in `normals`). Reviewer: account D on `claude-fable-5-2`, with one helper on the same model (J4A), whose findings repeated here were checked by the reviewer unless it is said otherwise. Correctness only; novelty is not judged. No file of the folder other than this one is changed. **Result: the new value is right, and the check became stricter.**
+
+- *Read and derived by the reviewer.* On a strip whose upper end has tan(v/2) = p/q >= 2 - sqrt 3 = tan 15 degrees, the lower end of the enclosure of sin(v + 240 degrees) is now -2 W^2, which is -1 in the scale of that function. The condition is tested as (2q - p)^2 <= 3 q^2, which is the same because 0 < p/q < 2, and equality cannot occur. The value is the right one: the last strip runs a little past v = 30 degrees, where sin(v + 240 degrees) = sin 270 degrees = -1 is attained, so the values at the two ends of the strip do not enclose the function there, which was the gap this review had named; -1 is the least value of a sine, so no larger constant would do, and beyond 30 degrees it is still a valid lower end. The new enclosure contains the old one and every later test takes the less favourable end, so a box that is settled now was settled before.
+- *By the helper (read in its report, not run again):* against cos and sin with 40 digits on 2,749 strips, the new enclosures hold everywhere, the old ones fail on 13 strips (by at most 4.49e-9, in that sine only), and a copy of the script with the constant raised by 1 fails on 13 as well; the three counts of boxes are the same as before the change (24,128 boxes, 22,782 and 1,314); seven wrong records with weights a little below what some position needs are refused.
+- *Point for the author.* Wording: the script prints 24,128 boxes, of which 32 are cut further, and PROOF.md, this file and the claim say 24,096; both are right, but the two counts are not named apart.
+- *Not checked again:* `check_boxes` and part 1 of the script, unchanged since the review.
+
 ## Dead ends
 
 - With only w <= 1 + sqrt2 the general inequalities give 0.8047 and 0.4312, which are not reached: the isosceles triangle of width 1 + sqrt2 is far from equilateral, and w - 2r is smaller there (0.75).
