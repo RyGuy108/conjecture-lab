@@ -196,7 +196,6 @@ source = ["https://cs.uwaterloo.ca/journals/JIS/VOL7/Snellman/snellman2.pdf"]
 statement = "conjecture on p. 9 (after (30)), and the constant left open by richcfno1/formal-math-studies"
 lemma_check = "check_lemmas.py"
 
-
 [problems.constant_weight_codes]
 title = "Constant-weight codes: lower bounds in Brouwer's table"
 status = "partial"
@@ -337,6 +336,17 @@ claim = "By a written proof (PROOF.md), reviewed for correctness by account D on
 verify = ["verify.py"]
 lemma_check = "check_lemmas.py"
 reviewed_commit = "80a991488363bd3228aba5a35cf9f2f3c6a73ee3"
+
+[problems.gcd_matrix_eigenvalue]
+title = "A lower bound for the largest eigenvalue of the gcd matrix"
+status = "partial"
+area = "numbers"
+summary = "The largest eigenvalue of the matrix of the numbers gcd(i,j), i, j <= n, is larger than (6/pi^2) n log n for every n, as Merikoski conjectured in 2016. Written proof, with a finite check in CI."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the largest eigenvalue of the gcd matrix of order n, and even the sum of its entries divided by n, is larger than (6/pi^2) n log n for every n >= 1, as conjectured by J. K. Merikoski (Czechoslovak Math. J. 66 (2016) 1027-1038, pp. 1029 and 1036). In CI: the inequality for n <= 20000 with whole numbers, of which the proof needs n <= 2000. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not, and a paper of Balatoni (1969) was not read."
+verify = ["verify.py"]
+source = ["https://dml.cz/handle/10338.dmlcz/145886"]
+statement = "(3), p. 1029, and the stronger conjecture on p. 1036"
+lemma_check = "check_lemmas.py"
 
 [problems.generalized_schur_four_colour]
 title = "Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)"

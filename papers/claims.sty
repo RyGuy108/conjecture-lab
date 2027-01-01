@@ -1366,6 +1366,17 @@
   number of connected claw-free subcubic graphs of order 36 with no (1,1,3,3,4)-packing colouring $=$ 4 & $\ge$ 1 & written proof, not reviewed; rests on an argument no script checks \\
   least order of a connected claw-free subcubic graph other than T(K\_4) with no (1,1,3,3,4)-packing colouring $\le$ 36 & $\le$ 36 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   number of connected claw-free subcubic graphs of order 36 with no (1,1,3,3,4)-packing colouring $\ge$ 4 & $\ge$ 1 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{gcd_matrix_eigenvalue/small_orders}{}{for n $=$ 1, ..., 20000 the sum of the entries of the gcd matrix of order n is larger than (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n, so its largest eigenvalue is larger than (6/pi\textasciicircum{}2) n log n}%
+  {conjectured for all n by Merikoski, Czechoslovak Math. J. 66 (2016) 1027-1038 (opened 2026-12-27)}%
+  {conjectured for all n by Merikoski, Czechoslovak Math. J. 66 (2016) 1027-1038 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{gcd_matrix_eigenvalue/all_orders}{}{there is no n $\ge$ 1 for which the sum of the entries of the gcd matrix of order n is at most (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n}%
+  {true for all large n by Balatoni (1969), as cited by Merikoski, who conjectures it for all n (opened 2026-12-27; Balatoni was not read)}%
+  {true for all large n by Balatoni (1969), as cited by Merikoski, who conjectures it for all n (opened 2026-12-27; Balatoni was not read)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@gcd_matrix_eigenvalue}{%
+  for n $=$ 1, ..., 20000 the sum of the entries of the gcd matrix of order n is larger than (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n, so its largest eigenvalue is larger than (6/pi\textasciicircum{}2) n log n & conjectured for all n by Merikoski, Czechoslovak Math. J. 66 (2016) 1027-1038 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no n $\ge$ 1 for which the sum of the entries of the gcd matrix of order n is at most (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n & true for all large n by Balatoni (1969), as cited by Merikoski, who conjectures it for all n (opened 2026-12-27; Balatoni was not read) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{generalized_schur_four_colour/s4_3334_lower}{77}{S(4;3,3,3,4) $\ge$ 77}%
   {$=$ 77}%
   {Ahmed-Schaal, On generalized Schur numbers, preprint (opened 2026-12-17)}%

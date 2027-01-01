@@ -434,6 +434,18 @@ No holdout decided. For \[14/15, 1/66, 9/2, 121/3, 5/7, 10/11\] (the bbchallenge
 
 By a written proof (PROOF.md), reviewed for correctness by account D on another model on 2026-12-25 (RESULT.md, Review: no error found), with a finite check: every connected claw-free subcubic graph (maximum degree at most 3) on at most 36 vertices with no (1,1,3,3,4)-packing colouring is T(K\_4) (12 vertices) or one of four graphs on 36 vertices, three of them cubic. So the least order of such a graph other than T(K\_4), asked for in Romaniello, arXiv:2610.33803v1, Section 6, is 36; the upper bound 36, by T(R\_3), is that paper's, and before it R. Zhang's (Zenodo 10.5281/zenodo.23384102, 15 Oct 2026), who claims no smallest counterexample. verify.py (CI) recomputes the finite parts: the tables for shortening strings of path vertices, triangles and diamonds, the completeness of the list of 3075 connected cubic multigraphs on 2 to 12 vertices, 38462 forest colourings for the 38467 instances (the other five are T(K\_4) and the four graphs), and by exhaustive search that T(K\_4) and the four graphs have no colouring. By hand only: that shortening a string keeps a graph without a colouring, and the reduction to those cases. Off CI, a separate program that uses only the splitting into triangles, diamonds and path vertices found no other graph of minimum degree at least 2 up to 32 vertices; a vertex of degree at most 1 is removed by the first step of Lemma 6 (by hand). The reviewer's own program, with no lemma used, finds only T(K\_4) among all 332204 connected claw-free subcubic graphs on at most 21 vertices. The least order and the count of four were not found elsewhere in the places listed; OEIS was not searched, and House of Graphs, Zenodo, Google Scholar, MathSciNet and zbMATH only by Ryan's browser agent.
 
+### gcd_matrix_eigenvalue
+
+**[A lower bound for the largest eigenvalue of the gcd matrix](../problems/gcd_matrix_eigenvalue/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the largest eigenvalue of the gcd matrix of order n, and even the sum of its entries divided by n, is larger than (6/pi^2) n log n for every n \>= 1, as conjectured by J. K. Merikoski (Czechoslovak Math. J. 66 (2016) 1027-1038, pp. 1029 and 1036). In CI: the inequality for n \<= 20000 with whole numbers, of which the proof needs n \<= 2000. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not, and a paper of Balatoni (1969) was not read.
+
 ### generalized_schur_four_colour
 
 **[Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)](../problems/generalized_schur_four_colour/)**
