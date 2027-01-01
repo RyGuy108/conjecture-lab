@@ -1,0 +1,63 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "weights_to_512"
+kind = "existence"
+statement = "there is a norm on the polynomials of degree at most 512 with ||P'|| <= n (1 + floor(log_4 n)) ||P|| for deg P <= n <= 512 and, for n = 2 * 4^j with j = 1 to 4, with ||z^n|| = 1 <= ||P|| for every monic P of degree n and ||(z^n)^(n/2)|| >= (n/2)! binom(n, n/2) (1 + j)^(n/2)"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "a norm with A. Markov's property, without V. Markov's and with Chebyshev constant 0: Dolomites Res. Notes Approx. 8 (2015) 102-110, Theorem 2.6 (read through extracts 2026-12-27)"
+
+[[claim]]
+id = "norm_without_v_markov"
+kind = "existence"
+statement = "for every nondecreasing unbounded w >= 1 there is a norm q on C[z] with ||P'|| <= n w(n) ||P|| for deg P <= n and with t(q) = 1 that does not have V. Markov's property; for w(n) = 1 + log n it has m(q) = m*(q) = 1 and is not in KL, and C_inf(q) = 0"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked as Problems 5.1 and 5.2 in Dolomites Res. Notes Approx. 10 (2017), p. 165, and the opposite conjectured in arXiv:1808.01604v1, Remark 6.9, and Dolomites Res. Notes Approx. 17 (2024), Conjecture 1 (opened 2026-12-27)"
+
+[[claim]]
+id = "norm_of_the_source"
+kind = "nonexistence"
+statement = "there is no m > 1 for which the norm sum (k!)^(-m) ||P^(k)||_E with E = D u {2} has V. Markov's property; for m > 1 and any nonempty compact E this norm has the property exactly if E has the Hoelder continuity property"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2, with Proposition 2.1 of Dolomites Res. Notes Approx. 17 (2024) 114-126; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27)"
+
+[[claim]]
+id = "orthogonality"
+kind = "existence"
+statement = "there is a norm on C[z] whose Chebyshev polynomials of degrees 0, 1, 2, ... are orthogonal for no compactly supported probability measure, and those of the set of all z with z^3 in [0, 1] are orthogonal for no probability measure on that set"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 3; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked as Problem 5.3 in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27)"
+
+[[claim]]
+id = "sets_in_c2"
+kind = "existence"
+statement = "the set |z_1 + z_2| <= 1, |z_1 - z_2| <= 1 in C^2 has C_inf = 1/2, t* = 1 and t >= exp(-2G/pi) > 0.558 (G Catalan's constant), and the unit ball of C^2 has C_inf = t = 1/sqrt(2) and t* = 1"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 4, with formula (4) (Siciak) and Proposition 2.4 of Dolomites Res. Notes Approx. 17 (2024) 114-126; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "C_inf = t and t* = C_inf conjectured for every compact set in Dolomites Res. Notes Approx. 17 (2024), pp. 118-119 (opened 2026-12-27)"
