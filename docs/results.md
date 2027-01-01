@@ -278,6 +278,18 @@ Concave partitions (Snellman and Paulsen, J. Integer Seq. 7 (2004), Article 04.1
 
 Reproduction, no record: explicit group-invariant codes giving A(23,8,7) \>= 253, A(24,8,8) \>= 759, A(26,8,6) \>= 130 (all three exact, known values) and A(27,8,6) \>= 130 (the lower bound in Brouwer's table, read 2026-12-20), plus A(28,8,7) \>= 273, below the table's 321. Checked pairwise by verify.py. Prescribed-automorphism searches (d = 8, n = 27, 28, w = 6, 7, 13, 14; groups listed in RESULT.md) found no code above the table on 2026-12-20. Not reviewed.
 
+### convex_polygon_fewer_vertices
+
+**[Convex polygons with fewer vertices inside and around a convex polygon](../problems/convex_polygon_fewer_vertices/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+P is a convex n-gon of area A. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised. (1) If 24k \<= 7n, n \>= 4, then P contains a convex polygon with n - k vertices and area at least A (1 - (4k/n) sin^2(pi/n)); this is best possible, and there is a larger one unless P is affinely regular. The same for n \>= N\_k, with N\_1, ..., N\_12 = 4, 6, 10, 13, 17, 20, 24, 27, 30, 34, 37, 41. (2) This formula is false for 2k \< n \<= 3k - 2, and for all large n with 2k \<= n \<= 3.098 k, so at n = 3k + c for every integer c and all large k. (3) If k \>= 2 and n \>= 5k - 1, then P lies in a convex polygon with n - k sides and area at most A (1 + (k/n) tan(pi/n) tan(2 pi/n)), with equality only for affinely regular P; this formula fails for 2k \< n \<= 3k - 2, n \>= 11. In CI, with whole numbers and fractions: polygons for which the formula in (1) fails with (n, k) = (77, 26), (89, 30) and (135, 45), so at n = 3k - 1 and n = 3k; the finite steps of the proofs. The question is of Fleischer, Mehlhorn, Rote, Welzl and Yap (1992), quoted in arXiv:2104.12172, section 1; the version for polygons around P is in arXiv:2108.00326. Known before: k = 1 inside (D. Trela, arXiv:2611.33233, through an inequality of L. Fejes Toth that is also the key inequality here), k = 1 outside (Gronchi and Longinetti 2008, as quoted), n \<= 6 inside, and the failure at (n, k) = (7, 3) (D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026, from a lemma of Du and Ding 2008); the whole range 2k \< n \<= 3k - 2 in (2) is a short step from values of Du, Feng and Tan 2013. No earlier proof of the formula for k \>= 2 and general n was found in the places listed in STATEMENT.md, but Gronchi and Longinetti's paper was not read in full, and Google Scholar, MathSciNet and zbMATH were not searched.
+
 ### cube_no_four_coplanar
 
 **[Cube no-four-coplanar: large point sets in the n×n×n grid](../problems/cube_no_four_coplanar/)**

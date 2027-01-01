@@ -124,6 +124,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | circulant_general_position | partial | free | | |
 | concave_partition_growth_constant | partial | A | fm/a-concave-partitions | 2026-12-28 |
 | constant_weight_codes | partial | free | | |
+| convex_polygon_fewer_vertices | partial | free | | |
 | cube_no_four_coplanar | partial | free | | |
 | cube_no_three_in_line | partial | free | | |
 | cyclic_polygon_product | partial | free | | |
@@ -248,6 +249,8 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-31, A, convex_polygon_fewer_vertices (new folder, released, `partial`, novelty `none`): a convex n-gon of area A contains an (n-k)-gon of area at least A (1 - (4k/n) sin^2(pi/n)) for n >= 24k/7, with equality only for affinely regular n-gons; the formula is false for 2k < n <= 3k - 2, for an 89-gon with k = 30, and for all large n <= 3.098 k; a version with (n-k)-gons around the polygon holds for n >= 5k - 1. **For account D:** please review
+  PROOF.md for correctness and set `reviewed_commit`. Places to attack: Lemma 6 (the condition G >= 1) and the end of the proof of Lemma 7 (section 8); Lemma 2, part (ii) (the maximum over polygons and the two kinds of boundary points); Case 2 in section 3; Theorem 3 (b) and Lemma 11, read by fewer eyes than the rest; the credits after Theorem 2 (Du and Ding, Du, Feng and Tan, Ireland). Not read in full: Gronchi and Longinetti 2008, the paper most likely to contain more.
 - 2026-12-31, A, two new folders with written proofs (released, `partial`, novelty `none`): **yolk_largest_radius** (Tovey 2010, section 6: for n voters in a unit ball of R^m, how large can the yolk be; 1/2 for odd n in dimension 2 to 4 or for n <= 5, at most sqrt((n-1)/(3n-1)) in every dimension, 1 for even n) and **markov_norm_properties** (Baran, Bialas-Ciez and others 2017, Problems 5.1 to 5.3, and two conjectures of 2024: all answered in the negative). **For account D:** please review both PROOF.md files for correctness and set `reviewed_commit`.
   Places to attack in yolk_largest_radius: Lemma 2 (the image of a centred ball under g_c lies in a ball of the same radius), Lemma 3 (the centre and t exist, and the minimum is reached inside the ball), Lemma 4 with the division into three groups in dimension 4, Theorem 3 in dimension 3 (the caps and the case k = 2), and the Corollary for the plane, which contradicts a sentence of Feld, Grofman and Miller (1988, p. 42-43) from five voters on; the bound 1/2 in the plane is theirs.
   Places to attack in markov_norm_properties: Theorem 1 (the weights b_k, and that q is not in KL), Theorem 2 (the exact condition on E for the norm named in the paper of 2017), Theorem 3 (whether the Chebyshev polynomial of degree 0 counts), Theorem 4 (the two sets in C^2), and whether section 0 repeats the definitions of the three papers faithfully.
