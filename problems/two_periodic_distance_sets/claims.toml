@@ -1,0 +1,27 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "small_n"
+kind = "nonexistence"
+statement = "for n = 1, ..., 16 the numbers of R(n)-fixed points are 0, 0, 0, 0, 2, 2, 4, 0, 14, 12, 32, 16, 78, 68, 170, 96, and none of them contains an even number"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "the conjecture on p. 29 of the source, doi:10.7151/dmgt.1130 (opened 2026-12-27)"
+
+[[claim]]
+id = "all_n"
+kind = "nonexistence"
+statement = "there is no n >= 1 and no R(n)-fixed point that contains an even number"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, the Theorem; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "the conjecture on p. 29 of the source, doi:10.7151/dmgt.1130 (opened 2026-12-27)"

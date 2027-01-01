@@ -1826,6 +1826,18 @@ No claim yet.
 
 The k = 7 bounds are not a new construction, per the review of 2026-12-22: T(n,7,4) \<= 107, 140, 180, 228, 285 for n = 16..20 all follow by deleting points from the evenly doubled SQS(10), which has no independent 7-set by Lemma 4.2 of V. Linek, J. Combin. Des. 15 (2007) 369-392 (rebuilt and checked in docs/review-d/turan\_linek\_doubled\_sqs.py); no source was found that states them as Turan bounds. T(16,7,4) \<= 107, one below the 108 of Sidorenko's tables (Graphs Combin. 11 (1995), Construction 9, p. 195; arXiv:2009.12955, Section 6), by an explicit family of 107 4-subsets of \[16\] meeting every 7-subset (equivalently C(16,12,9) \<= 107; t = 9 is outside the La Jolla covering tables). Lower bound: 99 in Sidorenko's table; 103 by averaging from Z. L. Perkinson's T(14,7,4) = 56 (Zenodo doi:10.5281/zenodo.24758323, 2 Dec 2026, unrefereed; found in the literature recheck of 2026-12-19). Also explicit families giving T(17,7,4) \<= 140, T(18,7,4) \<= 180, T(19,7,4) \<= 228, T(20,7,4) \<= 285, where searches on 2026-12-18 and 2026-12-19 found no published values (not improvements on a published value; they are below the 150, 200, 260, 328 that Sidorenko's Construction 9 of 1995 gives and the 146, 192, 247, 312 from restricting his Example 4.3 graph of 2021, docs/review-d; the KNS inequality gives lower bounds 130, 168, 213, 267 from 99, or 135, 174, 221, 277 from Perkinson's 103). All checked by verify.py over every 7-subset. The table's upper bounds for n = 8..15 are only reproduced; 106 at n = 16 not found. Also bounds beyond Sidorenko's k = 6 table (which stops at n = 16, 190..220): T(17,6,4) \<= 298, T(18,6,4) \<= 388, T(19,6,4) \<= 493, T(20,6,4) \<= 634, checked by verify.py (below the 320, 414, 526, 660 that expanding his Examples 3.3/3.4 gives, docs/review-d, and the 325, 420, 540, 685 from inequality (37) of the 1995 survey; KNS lower bounds 249, 321, 407, 509; no published value found on 2026-12-21). By vertex deletion, T(n-1,7,4) \<= floor((n-4) T(n,7,4)/n), so the n = 17..20 values for k = 7 cannot drop without T(16,7,4) \<= 106. Group-invariant searches matched but did not beat the table at T(16,7,4) (108), T(15,6,4) (161), T(16,6,4) (220) and T(17,5,4) (644). Reviewed on 2026-12-22 by account D (a separate check of every family, RESULT.md).
 
+### two_periodic_distance_sets
+
+**[Sets of distances that come back after two steps](../problems/two_periodic_distance_sets/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of the conjecture on p. 29 of I. Havel and B. Zelinka (doi:10.7151/dmgt.1130): an R(n)-fixed point contains no even number. Here a set S of numbers from 1 to n, neither empty nor the whole set, is an R(n)-fixed point if it comes back when one takes twice the set of the distances in the n-cube of pairs that are more than two steps apart, a step being a move by a distance in the set. In CI: all fixed points for n \<= 16. No earlier proof was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
+
 ### udg_five_chromatic_disks
 
 **[5-chromatic unit-distance graphs in small disks](../problems/udg_five_chromatic_disks/)**
