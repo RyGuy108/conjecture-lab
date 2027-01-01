@@ -25,15 +25,16 @@ There is no Lean statement.
   - alphaXiv (arXiv) on strategies, variance and duration for several players, best matches and newest first: nothing. Web search with the title of the source and with the question in words: nothing. DataCite, "gambler's ruin" and "variance" (11 titles): nothing.
   - GitHub: code, repositories, issues and pull requests, for the DOI, the authors, and words of the question: no work on it. `conjecture-lab prior` in the 27 repositories of prior-repos.toml, fetched on 2026-12-27 (one, lefttosolve2/open-math-agents, could not be updated; its earlier copy was searched): no match for the DOI or "time to ruin"; "Grigorescu" gives only other papers.
   - The list of papers on I. Grigorescu's home page: no later paper on the question. Y.-C. Yao's page could not be reached.
-  - Not searched: Google Scholar, MathSciNet. The listings of arXiv math.PR for the last twelve months were not read one by one.
+  - Not searched then: Google Scholar, MathSciNet (citing works: see below). The listings of arXiv math.PR for the last twelve months were not read one by one.
 - **Searches for the second proof** (convex order and law of T under the closest pair, 2026-12-28):
   - Citing works in OpenAlex: of the source (1), of Ross 2009 (7), of Bruss, Louchard and Turner 2003 (20), of Amano et al. 2001 (4), of Stirzaker 1994 (none).
   - OpenAlex by words (19 wordings: three-player ruin, tower problem, pairing, controller, convex order, compulsive gambler, exit time from a simplex under control), alphaXiv, web, Zenodo, Mathematics Stack Exchange, MathOverflow, GitHub code, `conjecture-lab prior`: nothing on the convex order or on a product of hyperbolic cosines.
   - The weakest part is the same question for Brownian motion in a simplex, where the wording can differ a lot.
-  - Not read: K. Amano et al. 2001, D. Stirzaker 1994 (Math. Scientist 19), S. M. Ross 2011, and most of Bruss, Louchard and Turner 2003. Not searched: Google Scholar, MathSciNet.
+  - Google Scholar (2 works that cite the source) and MathSciNet (1, MR5093021), 2026-12-28: all on the game with three players, nothing on the least variance or the convex order.
+  - Not read: K. Amano et al. 2001 (by its indexed description it has a pot for the players who are left, and nobody who chooses a pair), D. Stirzaker 1994 (Math. Scientist 19), S. M. Ross 2011, and most of Bruss, Louchard and Turner 2003. Not searched: Google Scholar and MathSciNet by words.
 - **Sources:**
   - The source, read on 2026-12-27 in the author's offprint: the part on the least variance (p. 614) in full, and the sections on the largest variance in part.
-  - A. Kehagias, G. Gkyzis, A. Karakoulakis, A. Kyprianidis, "Three-Gambler Ruin Game: A Game Theoretic Analysis", Dyn. Games Appl. (2025), doi:10.1007/s13235-025-00641-7; read as arXiv:2406.07878v1 but for p. 15: each player chooses opponents to win more often; nothing on the variance.
+  - A. Kehagias, G. Gkyzis, A. Karakoulakis, A. Kyprianidis, "Three-Gambler Ruin Game: A Game Theoretic Analysis", Dyn. Games Appl. 16 (2026) 866-883, doi:10.1007/s13235-025-00641-7; read as arXiv:2406.07878v1 but for p. 15: each player chooses opponents to win more often; nothing on the variance.
   - P. Diaconis, S. N. Ethier, "Gambler's ruin and the ICM", arXiv:2011.07610v3, read in part: pairs are chosen at random.
   - S. M. Ross, "A simple solution to a multiple player gambler's ruin problem", Amer. Math. Monthly 116 (2009) 77-81: not opened; the source quotes it for the mean of T.
 - **What is known:** the mean of T does not depend on the strategy (Ross 2009). The largest variance is reached only by always playing the two largest fortunes (Grigorescu and Yao 2016, Theorem 1). For the least variance they show that always playing the two smallest fortunes is not best: from (1, 2, 2) it gives 24, and another strategy gives 22. The same example rules out playing the smallest against the largest.

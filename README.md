@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (136 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **146** |
+| **Problems** (138 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **148** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 47 |
-| 🟡 Written proof, waiting for a review of its current text | 8 |
+| 🟡 Written proof, waiting for a review of its current text | 10 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **941 single claims**. A script in CI checks 649 of them, 136 were checked by program outside CI, 155 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **955 single claims**. A script in CI checks 656 of them, 137 were checked by program outside CI, 161 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -86,6 +86,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Representation numbers of the cubes Q_4, Q_5 and Q_6](problems/representation_number_cube5/) | R(Q₅) = R(Q₆) = 4, so 5 is the least n with R(Qₙ) < n. Halldórsson and Kitaev announced the upper bounds earlier. [Details](docs/results.md#representation_number_cube5) |
 | 🟢 | [Graphs with symmetric hitting times that are not regular](problems/symmetric_hitting_times/) | A graph can have symmetric hitting times and not be regular: an example with 24 vertices of degrees 7 and 8, checked in CI, and an infinite family with a written proof. [Details](docs/results.md#symmetric_hitting_times) |
 | 🟢 | [Graphs with exactly one k-factor](problems/unique_k_factor_degrees/) | A graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k ≥ 3: a question of 2017. Written proof, reviewed for correctness by another model. [Details](docs/results.md#unique_k_factor_degrees) |
+| 🟡 | [Merging peg solitaire: how many edges make every connected graph solvable](problems/merging_peg_solitaire_edges/) | The least k such that every connected graph with n vertices and k edges is solvable in merging peg solitaire (asked by Engbers and Weber, 2018) is C(n − 6, 2) + 7 for every n ≥ 10. Written proof with computations, waiting for review. [Details](docs/results.md#merging_peg_solitaire_edges) |
 | 🟡 | [Claw-free graphs inside minimal claw-free graphs](problems/minimal_claw_free_hosts/) | A claw-free graph with 9 vertices lies in no minimal claw-free graph, and every one with up to 8 vertices does: a question of 2008. Checked by program; the written proofs wait for review. [Details](docs/results.md#minimal_claw_free_hosts) |
 | 🟡 | [Strong orientations with different degree pairs](problems/strong_orientation_degree_pairs/) | A graph with 14 vertices refutes a conjecture of Harminc (1999) on strong orientations in which all vertices have different pairs of outdegree and indegree. Checked by program; the general proof waits for review. [Details](docs/results.md#strong_orientation_degree_pairs) |
 | 🔵 | [Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10](problems/cage_degree6_girth9_10/) | n(6,9) ≤ 3960 and n(6,10) ≤ 6480. The House of Graphs records, 3420 and 4896, are better. [Details](docs/results.md#cage_degree6_girth9_10) |
@@ -197,6 +198,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind](problems/sibuya_stirling_second_kind/) | Sibuya's sequence of ratios is strictly decreasing for every n ≥ 3, as he suggested. [Details](docs/results.md#sibuya_stirling_second_kind) |
 | 🟢 | [Sun's primitive-root cycles in finite fields, finite check](problems/sun_primitive_root_cycles/) | For every prime power q > 7 the cycle exists, except for (q, a₀) = (11, 2). An October 2026 preprint claims the same. [Details](docs/results.md#sun_primitive_root_cycles) |
 | 🟡 | [A lower bound for the largest eigenvalue of the gcd matrix](problems/gcd_matrix_eigenvalue/) | The largest eigenvalue of the matrix of the numbers gcd(i,j), i, j <= n, is larger than (6/pi^2) n log n for every n, as Merikoski conjectured in 2016. Written proof, with a finite check in CI. [Details](docs/results.md#gcd_matrix_eigenvalue) |
+| 🟡 | [How to lose as little as possible: the best number of tosses](problems/lose_little_best_tosses/) | Two coins of different quality, n tosses each: the conjectured formulas of Addona, Wagon and Wilf (2011) for the best n of the weaker player are true for almost all pairs of coins. Written proof, waiting for review. [Details](docs/results.md#lose_little_best_tosses) |
 | 🟡 | [Sums against differences on the modular hyperbola xy = 1 mod n: densities and normal order of c(n)](problems/modular_hyperbola_sum_difference/) | c(n) = #(sums)/#(differences) on xy ≡ 1 mod n has a continuous limit law: c = 1 has density 0, c < 1 a positive density, no monotone normal order. Answers Eichhorn–Khan–Stein–Yankov (2009) Sec. 4.1. Written proof, waiting for review. [Details](docs/results.md#modular_hyperbola_sum_difference) |
 | 🔵 | [A013927: sorting pairs in bins, terms at Winkler's bound](problems/a013927_sorting_pairs/) | a(29) = 551 and a(35) = 805. FlareZ123/sniper published both values earlier. [Details](docs/results.md#a013927_sorting_pairs) |
 | 🔵 | [A067599: no small fixed point of the prime-factorization encoding](problems/a067599_fixed_point/) | No fixed point for 2 ≤ n ≤ 3·10⁷. A public sweep by others reaches 10⁸. [Details](docs/results.md#a067599_fixed_point) |

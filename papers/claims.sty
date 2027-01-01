@@ -2375,6 +2375,42 @@
   for every n $\ge$ 7 there are connected graphs G and H with n vertices and the same neighbourhoods such that G is a line graph and H is not & asked in the source, Problem 1, pp. 434-435, and in Acta Univ. Carolin. Math. Phys. 31 (1990), p. 105 (both opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
   for every n $\ge$ 7 there is a connected line graph with n vertices and pairwise nonisomorphic neighbourhoods & asked in the source, Problem 2, p. 435 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
   for every member of the set f of the source there is a pair of a line graph and a graph that is not a line graph with the same neighbourhoods in which it is the only member of f that occurs; both can be connected except for P\_4, where the line graph is never connected & Theorem 5 (C2) of the source, p. 430: without neighbourhoods in f there is no such pair (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{lose_little_best_tosses/best_numbers}{}{for the 171 pairs q $<$ p of result.json listed under grid, and for the 20 pairs listed under close, the first n with f(n + 1) $\le$ f(n) is the number given there; for each of the 20 pairs p - q $\le$ q(1 - q)/100 holds and the number is that of the formula in PROOF.md, Theorem A, without its error term}%
+  {not compared with values in the source}%
+  {not compared with values in the source}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{lose_little_best_tosses/limits_12}{}{for n $=$ 1 to 12, the curve f(n + 1) $=$ f(n) has p'' $=$ (2n\textasciicircum{}2 + 5n + 2)/(6(n + 1)) at q $=$ 0 and p'' $=$ 4(2n + 1)/(n(2n\textasciicircum{}2 + n - 1)) at q $=$ n/(2n + 1)}%
+  {conjectured for all n: question 4 of the source, pp. 60-61 (read December 2026)}%
+  {conjectured for all n: question 4 of the source, pp. 60-61 (read December 2026)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{lose_little_best_tosses/line_8}{}{on the line p $=$ q + 1/(2(n + j) - 1) with q $=$ (1 - sqrt(j/(j + 1)))/2 and k $=$ n + 2j - 1, the last n for which f(k + 1) $\ge$ f(k), as (j, last n, all n up to): (1, 0, 13), (2, 15, 22), (3, 30, 37), (4, 47, 58), (5, 68, 85), (6, 92, 118), (7, 120, 157), (8, 152, 202)}%
+  {the guess n\_0(j) $<$ 3j\textasciicircum{}2: the source, pp. 59-60 (read December 2026)}%
+  {the guess n\_0(j) $<$ 3j\textasciicircum{}2: the source, pp. 59-60 (read December 2026)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{lose_little_best_tosses/formula}{}{for 0 $<$ q $<$ p, p + q $<$ 1, d $=$ p - q $\le$ v/100, v $=$ q(1 - q): the best number of tosses is ceil(1/(2d) - 3/2 + 1/(4v) - kappa d + mu d\textasciicircum{}2 + eps) with \textbar{}eps\textbar{} $\le$ 26 d\textasciicircum{}3/v\textasciicircum{}4, where kappa $=$ (1 - 2q)/(4q(1 - q)\textasciicircum{}2) and mu $=$ (1 - 6q + 14q\textasciicircum{}2 - 16q\textasciicircum{}3 + 12q\textasciicircum{}4)/(16 v\textasciicircum{}3)}%
+  {without the terms in d, as a conjecture for most pairs: question 5(b) of the source, pp. 60-61 (read December 2026)}%
+  {without the terms in d, as a conjecture for most pairs: question 5(b) of the source, pp. 60-61 (read December 2026)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{lose_little_best_tosses/question_5}{}{questions 5(a) and 5(b) of the source are true in this reading: among the points of the rescaled domain with N(q, p) $\le$ M, the proportion for which N $=$ N\textasciicircum{}- $=$ ceil(1/(2(p - q)) - 3/2 + 1/(4p(1 - p))) fails is O(M\textasciicircum{}(-1/2))}%
+  {conjectured: question 5 of the source, pp. 60-61 (read December 2026)}%
+  {conjectured: question 5 of the source, pp. 60-61 (read December 2026)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{lose_little_best_tosses/question_4}{}{questions 4(a) and 4(b) of the source are true: for every n $\ge$ 1, p\_n'' tends to (2n\textasciicircum{}2 + 5n + 2)/(6(n + 1)) for q -\textgreater{} 0+ and to 4(2n + 1)/(n(2n\textasciicircum{}2 + n - 1)) for q -\textgreater{} (n/(2n + 1))-}%
+  {conjectured: question 4 of the source, pp. 60-61 (read December 2026)}%
+  {conjectured: question 4 of the source, pp. 60-61 (read December 2026)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{lose_little_best_tosses/n_0}{}{\textbar{}n\_0(j) - 2j\textasciicircum{}2\textbar{} $\le$ 1600j for all j $\ge$ 3000, so n\_0(j) $=$ 2j\textasciicircum{}2 + O(j), and n\_0(j) $<$ 3j\textasciicircum{}2 for all j $\ge$ 3000}%
+  {no proved bound: the source, pp. 59-60 (read December 2026)}%
+  {no proved bound: the source, pp. 59-60 (read December 2026)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@lose_little_best_tosses}{%
+  for the 171 pairs q $<$ p of result.json listed under grid, and for the 20 pairs listed under close, the first n with f(n + 1) $\le$ f(n) is the number given there; for each of the 20 pairs p - q $\le$ q(1 - q)/100 holds and the number is that of the formula in PROOF.md, Theorem A, without its error term & not compared with values in the source & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  for n $=$ 1 to 12, the curve f(n + 1) $=$ f(n) has p'' $=$ (2n\textasciicircum{}2 + 5n + 2)/(6(n + 1)) at q $=$ 0 and p'' $=$ 4(2n + 1)/(n(2n\textasciicircum{}2 + n - 1)) at q $=$ n/(2n + 1) & conjectured for all n: question 4 of the source, pp. 60-61 (read December 2026) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  on the line p $=$ q + 1/(2(n + j) - 1) with q $=$ (1 - sqrt(j/(j + 1)))/2 and k $=$ n + 2j - 1, the last n for which f(k + 1) $\ge$ f(k), as (j, last n, all n up to): (1, 0, 13), (2, 15, 22), (3, 30, 37), (4, 47, 58), (5, 68, 85), (6, 92, 118), (7, 120, 157), (8, 152, 202) & the guess n\_0(j) $<$ 3j\textasciicircum{}2: the source, pp. 59-60 (read December 2026) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  for 0 $<$ q $<$ p, p + q $<$ 1, d $=$ p - q $\le$ v/100, v $=$ q(1 - q): the best number of tosses is ceil(1/(2d) - 3/2 + 1/(4v) - kappa d + mu d\textasciicircum{}2 + eps) with \textbar{}eps\textbar{} $\le$ 26 d\textasciicircum{}3/v\textasciicircum{}4, where kappa $=$ (1 - 2q)/(4q(1 - q)\textasciicircum{}2) and mu $=$ (1 - 6q + 14q\textasciicircum{}2 - 16q\textasciicircum{}3 + 12q\textasciicircum{}4)/(16 v\textasciicircum{}3) & without the terms in d, as a conjecture for most pairs: question 5(b) of the source, pp. 60-61 (read December 2026) & written proof, not reviewed; rests on an argument no script checks \\
+  questions 5(a) and 5(b) of the source are true in this reading: among the points of the rescaled domain with N(q, p) $\le$ M, the proportion for which N $=$ N\textasciicircum{}- $=$ ceil(1/(2(p - q)) - 3/2 + 1/(4p(1 - p))) fails is O(M\textasciicircum{}(-1/2)) & conjectured: question 5 of the source, pp. 60-61 (read December 2026) & written proof, not reviewed; rests on an argument no script checks \\
+  questions 4(a) and 4(b) of the source are true: for every n $\ge$ 1, p\_n'' tends to (2n\textasciicircum{}2 + 5n + 2)/(6(n + 1)) for q -\textgreater{} 0+ and to 4(2n + 1)/(n(2n\textasciicircum{}2 + n - 1)) for q -\textgreater{} (n/(2n + 1))- & conjectured: question 4 of the source, pp. 60-61 (read December 2026) & written proof, not reviewed; rests on an argument no script checks \\
+  \textbar{}n\_0(j) - 2j\textasciicircum{}2\textbar{} $\le$ 1600j for all j $\ge$ 3000, so n\_0(j) $=$ 2j\textasciicircum{}2 + O(j), and n\_0(j) $<$ 3j\textasciicircum{}2 for all j $\ge$ 3000 & no proved bound: the source, pp. 59-60 (read December 2026) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{m_bipartite_ramsey/br9_25_lower}{25}{BR\_9(K\_\{2,2\},K\_\{5,5\}) $\ge$ 25}%
   {$\ge$ 17}%
   {STATEMENT.md, literature check of 2026-12-21}%
@@ -2574,6 +2610,42 @@
   there is no m $>$ 1 for which the norm sum (k!)\textasciicircum{}(-m) \textbar{}\textbar{}P\textasciicircum{}(k)\textbar{}\textbar{}\_E with E $=$ D u \{2\} has V. Markov's property; for m $>$ 1 and any nonempty compact E this norm has the property exactly if E has the Hoelder continuity property & asked in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
   there is a norm on C[z] whose Chebyshev polynomials of degrees 0, 1, 2, ... are orthogonal for no compactly supported probability measure, and those of the set of all z with z\textasciicircum{}3 in [0, 1] are orthogonal for no probability measure on that set & asked as Problem 5.3 in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
   the set \textbar{}z\_1 + z\_2\textbar{} $\le$ 1, \textbar{}z\_1 - z\_2\textbar{} $\le$ 1 in C\textasciicircum{}2 has C\_inf $=$ 1/2, t* $=$ 1 and t $\ge$ exp(-2G/pi) $>$ 0.558 (G Catalan's constant), and the unit ball of C\textasciicircum{}2 has C\_inf $=$ t $=$ 1/sqrt(2) and t* $=$ 1 & C\_inf $=$ t and t* $=$ C\_inf conjectured for every compact set in Dolomites Res. Notes Approx. 17 (2024), pp. 118-119 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{merging_peg_solitaire_edges/tails_7_to_13}{}{for n $=$ 7, ..., 13 the graph X\_n (a clique on n - 6 vertices, a path v0 w1 w2 w3 w4 with v0 in the clique, two leaves at w4) is connected, has C(n-6,2) + 6 edges and is not solvable}%
+  {not found in the sources read (STATEMENT.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{merging_peg_solitaire_edges/least_4_to_11}{}{the least k $\ge$ n - 1 such that every connected graph with n vertices and k edges is solvable is 4, 5, 6, 7, 9, 11, 13, 17 for n $=$ 4, ..., 11}%
+  {asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27)}%
+  {asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{merging_peg_solitaire_edges/least_12_13}{}{for n $=$ 12 and 13 every connected graph with n vertices and C(n-6,2) + 7 edges is solvable, and exactly one with C(n-6,2) + 6 edges is not}%
+  {asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27)}%
+  {asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27)}%
+  {re-checked by \texttt{verify\_programs.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{merging_peg_solitaire_edges/finite_lists}{}{the finite checks that PROOF.md uses for n $\ge$ 16 have no exception: Lemma 4 for 10 triples of class sizes and least degree, all 38144 connected bipartite graphs with n $\ge$ 16 vertices and C(n-6,2) + 7 edges, and the 645 graphs of case (a)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {re-checked by \texttt{verify\_programs.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{merging_peg_solitaire_edges/start_14_15}{}{for n $=$ 14 and 15 there is no connected graph with n vertices and at least C(n-6,2) + 7 edges that is not solvable, and none with a bad start of degree at least n - 8 that the count modulo 3 does not exclude (R(14) and R(15) in PROOF.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{merging_peg_solitaire_edges/lower_all_n}{}{for every n $\ge$ 7 and every k with n - 1 $\le$ k $\le$ C(n-6,2) + 6 there is a connected graph with n vertices and k edges that is not solvable, for k $=$ C(n-6,2) + 6 the graph X\_n}%
+  {stars, k $=$ n - 1: doi:10.2140/involve.2018.11.53, p. 66 (read 2026-12-27)}%
+  {stars, k $=$ n - 1: doi:10.2140/involve.2018.11.53, p. 66 (read 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{merging_peg_solitaire_edges/theorem}{}{for every n $\ge$ 10 there is no connected graph with n vertices and at least C(n-6,2) + 7 edges that is not solvable, so with lower\_all\_n the least k is C(n-6,2) + 7}%
+  {asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27)}%
+  {asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@merging_peg_solitaire_edges}{%
+  for n $=$ 7, ..., 13 the graph X\_n (a clique on n - 6 vertices, a path v0 w1 w2 w3 w4 with v0 in the clique, two leaves at w4) is connected, has C(n-6,2) + 6 edges and is not solvable & not found in the sources read (STATEMENT.md) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  the least k $\ge$ n - 1 such that every connected graph with n vertices and k edges is solvable is 4, 5, 6, 7, 9, 11, 13, 17 for n $=$ 4, ..., 11 & asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  for n $=$ 12 and 13 every connected graph with n vertices and C(n-6,2) + 7 edges is solvable, and exactly one with C(n-6,2) + 6 edges is not & asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27) & re-checked by \texttt{verify\_programs.py} in CI on every pull request; rests on an argument no script checks \\
+  the finite checks that PROOF.md uses for n $\ge$ 16 have no exception: Lemma 4 for 10 triples of class sizes and least degree, all 38144 connected bipartite graphs with n $\ge$ 16 vertices and C(n-6,2) + 7 edges, and the 645 graphs of case (a) & not found in the sources read (STATEMENT.md) & re-checked by \texttt{verify\_programs.py} in CI on every pull request; rests on an argument no script checks \\
+  for n $=$ 14 and 15 there is no connected graph with n vertices and at least C(n-6,2) + 7 edges that is not solvable, and none with a bad start of degree at least n - 8 that the count modulo 3 does not exclude (R(14) and R(15) in PROOF.md) & not found in the sources read (STATEMENT.md) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  for every n $\ge$ 7 and every k with n - 1 $\le$ k $\le$ C(n-6,2) + 6 there is a connected graph with n vertices and k edges that is not solvable, for k $=$ C(n-6,2) + 6 the graph X\_n & stars, k $=$ n - 1: doi:10.2140/involve.2018.11.53, p. 66 (read 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  for every n $\ge$ 10 there is no connected graph with n vertices and at least C(n-6,2) + 7 edges that is not solvable, so with lower\_all\_n the least k is C(n-6,2) + 7 & asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{minimal_claw_free_hosts/nine_vertices}{}{claw-free, but not an induced subgraph of any minimal claw-free graph: the graph on 9 vertices with the edges 03 06 07 08 14 15 16 17 18 24 25 36 37 45 46 48 57 58 68 78}%
   {item 5 on p. 798 of the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)}%
   {item 5 on p. 798 of the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)}%
