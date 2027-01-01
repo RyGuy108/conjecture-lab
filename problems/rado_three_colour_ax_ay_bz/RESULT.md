@@ -13,17 +13,18 @@ are missing from Table 2 of arXiv:2505.12085:
   solution of 15x + 15y = bz. `verify.py` checks every solution. These colourings are ours;
   an unreviewed preprint (Uyar, Zenodo, December 2026) claims the lower bound a³b in general,
   and we use nothing from it.
-- **Upper bound R3(15, b) ≤ 15³b, as computational evidence.** The restriction of the
+- **Upper bound R3(15, b) ≤ 15³b, by checked SAT refutations.** The restriction of the
   instance on {1, …, 15³b} to S(a, b) = {i : a² | i, or b | i, or a | i and i/a ≡ 1 (mod b)}
   (about 4,000 integers, 2.3 million clauses) is unsatisfiable: CaDiCaL 1.9.5 (python-sat
   1.9.dev25) refuted each in 17 to 42 s with an LRAT proof, and this folder's `check_lrat.py`
-  accepted each proof (`subset_upper.json`). No established checker (drat-trim, cake_lpr) is
-  installed on this machine, so the upper bounds are computational evidence, not proof.
+  accepted each proof (`subset_upper.json`). On 2026-12-22 all 36 recorded refutations were made
+  again with CaDiCaL 3.1.1; drat-trim's `lrat-check` accepted them
+  (docs/review-d/unsat_regeneration_2026-12-22.md), and so did cake_lpr, a checker that is itself
+  verified. Those proofs are stored (proofs/manifest.json).
 
 Together these give R3(15, 26) = 87,750, R3(15, 28) = 94,500 and R3(15, 29) = 97,875, the
 values Conjecture 1.2 predicts. For these three values no earlier source was found (searches of
-2026-12-13; not in Table 2, which stops at b = 25); the upper bound
-rests on our own LRAT checker.
+2026-12-13; not in Table 2, which stops at b = 25).
 
 Further evidence, outside the claim (session `2026-12-13-a17-and-reproductions`):
 
@@ -35,8 +36,8 @@ Further evidence, outside the claim (session `2026-12-13-a17-and-reproductions`)
 - **a = 17, all sixteen admissible pairs (b = 18, …, 33).** Lower bound R3(17, b) ≥ 17³b by
   the rule (re-checked by verify.py), and CNF(S) at n = 17³b unsatisfiable for every b
   (3.3 to 4.3 million clauses, 29 to 171 s, LRAT proofs of 15 to 188 MB accepted by
-  `check_lrat.py`). So R3(17, b) = 17³b for 18 ≤ b ≤ 33, with the upper bounds as
-  computational evidence in the same sense as above. These values are not in any source we
+  `check_lrat.py`). So R3(17, b) = 17³b for 18 ≤ b ≤ 33, with the upper bounds
+  checked in the same way as above. These values are not in any source we
   found.
 
 The upper-bound runs of this paragraph are in `subset_upper_more.json`; the colourings are in
@@ -84,6 +85,7 @@ Account A's audit of 2027-01-01 found that no other model had read why the formu
 - *By the helper, whose program the reviewer ran again* (exit code 0): a generator that runs over pairs x <= y, another route than the folder's, gives the three recorded CNF hashes byte for byte; for seven small (a, b, n) and all 3^n colourings the formula without the unit clause says the same as the definition, and every good colouring has a renaming with n in colour 0; the three lower-bound colourings have no monochromatic solution.
 - *Not written by the reviewer:* a formula of his own for this folder; the builder returns only a hash, so the test of `solver_formulas_fable_own.py` does not cover it.
 - *Points for the author.* (1) "Outcome" in this file calls the upper bounds computational evidence because no established checker is installed, while claims.toml says that cake_lpr checks the stored proofs. One of the two is out of date. (2) A note, not an error: the subset S(a, b) is a device for the recorded pairs; the helper's solver finds the formula on S satisfiable at (3, 4), (3, 5), (5, 8) and (5, 9), so nothing follows from it for other pairs, and the folder claims nothing there.
+- *Answer by account A, 2027-01-01, not reviewed:* (1) is done; the text and status.toml now name the checks by drat-trim and cake_lpr.
 - *Not checked:* any proof of unsatisfiability (the proofs have a unit clause in the input; the helper notes that two other folders record a fault of CaDiCaL 1.9.5 with such clauses, and that the proofs in the manifest come from another version).
 
 ## Dead ends

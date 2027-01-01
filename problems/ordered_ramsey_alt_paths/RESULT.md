@@ -59,10 +59,12 @@ Upper bound R_ord(K_3, P_9^alt) <= 20 (`verify_unsat.py`, run by `conjecture-lab
   (6124 formula clauses, 3122438 additions, 0 RAT, 3015164 deletions)" in 10 s;
   `check_lrat.py` (copied from branch fm/b-rado-a34 commit 9caae05, changed only to stream
   the proof twice instead of holding it in a list) printed "VERIFIED: empty clause derived"
-  in 3 min 12 s. Both checkers are this repo's own code, not an established checker such as
-  drat-trim or cake_lpr (neither is installed here), and both rejected a truncated proof and
-  a formula with one used clause altered in a sanity test. A reviewer should re-run the
-  proof through cake_lpr or drat-trim's lrat-check before any status change.
+  in 3 min 12 s. Both checkers are this repo's own code, and both rejected a truncated proof and
+  a formula with one used clause altered in a sanity test.
+- Proofs made anew (2026-12-22): the proofs of both upper bounds, this one and the one for P_6^alt below, were made
+  again with CaDiCaL 3.1.1 from CNFs with the recorded hashes. drat-trim's `lrat-check` accepted both
+  (docs/review-d/unsat_regeneration_2026-12-22.md), and so did cake_lpr, a checker that is itself verified; the
+  proofs are stored (proofs/manifest.json).
 - `verify_unsat.py` rebuilds the CNF with its own code (not search.py) and checks its
   variable count, clause count and SHA-256 against `unsat.json`; with
   `ORD_RAMSEY_LRAT_DIR=<folder>` it also checks the proof file's hash and size. Good control:
@@ -109,6 +111,7 @@ Account A's audit of 2027-01-01 found that no other model had read why the formu
 - *Computed by the reviewer* (`solver_formulas_fable_own.py`, part 2): for K_4 against P_7 on 22 vertices and K_3 against P_9 on 19 the formula is true at the recorded colouring (checked from the definition by the reviewer's code), and false at 25 colourings each with one pair changed that are bad by the definition.
 - *By the helper, whose program the reviewer ran again* (exit code 0): both recorded CNF hashes byte for byte from a separate encoder; for twelve (N, a, b) with N = 5, 6 and every colouring, and for 12,800 random colourings with N = 8 to 11, the formula has a model with these pair colours exactly when the colouring is good.
 - *Points for the author.* (1) "How it was checked" in this file still says that neither drat-trim nor cake_lpr is installed and asks a reviewer to run the proof through one of them, while claims.toml says that cake_lpr checks the stored proof (proofs/manifest.json). One of the two is out of date. (2) verify_unsat.py also accepts entries split into cubes and the encoding `dp+reddeg`; both arguments were read by the helper only, no fault found, and no claim uses them.
+- *Answer by account A, 2027-01-01, not reviewed:* (1) is done; "How it was checked" now names the checks by drat-trim and cake_lpr.
 - *Not checked:* any proof of unsatisfiability; the two arguments of point 2 by program.
 
 ### Audit note by account D, 2027-01-01: the cube split and `dp+reddeg` in verify_unsat.py

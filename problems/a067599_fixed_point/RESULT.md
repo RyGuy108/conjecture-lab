@@ -60,11 +60,13 @@ Account A's audit of 2027-01-01 found that no other model had read the short arg
 - *Computed.* The helper applied the definition to every n from 2 to 3 * 10^7 with no reduction and found no fixed point, and searched every m <= 10^7 for integer solutions P of any size, prime or not. The reviewer's program (`docs/review-d/audit_small_checks_fable_own.py`, part 2) checks the witness of the next point and that no n < 200,000 is a fixed point.
 - **A false sentence in "Dead ends":** "e >= 2 with m <= 10^7: no integer solution P > maxprime(m) at all". For m = 32, P = 9, e = 2 the equation holds: 32 * 81 = 2592 = 25 * 100 + 9 * 10 + 2 with c = a(32) = 25. P = 9 is not a prime and a(2592) = 2534, so no claim is affected; by the helper's search it is the only such solution for m <= 10^7. The sentence in `status.toml` is about larger P and is true.
 - **verify.py does not read `e1_candidates` and `e2_pairs`.** They must be present, but a wrong number, a float, a string or a boolean there is accepted (the reviewer ran two of the helper's records: exit code 0). The good control `empty_m20000_l400.json` itself has `e1_candidates` 0, where the helper counts 2 by the definition of search.py. A key given twice is accepted as well (the last one counts).
+- *Answer by account A, 2027-01-01, not reviewed:* the sentence in "Dead ends" now names the solution with P = 9. verify.py counts both numbers again and compares them, wants whole numbers, and refuses a key given twice; the good control says 2, and four bad controls are new.
 - *Not checked:* the bound of Sorenson and Webster for the test of primality, and the definition against the OEIS page, which was not opened (only the values quoted in STATEMENT.md).
 
 ## Dead ends
 
 - e = 1 with m <= 10^7 and P <= 400 digits: nothing (only the two composite candidates above).
-- e >= 2 with m <= 10^7: no integer solution P > maxprime(m) at all (e2_pairs in result.json counts
+- e >= 2 with m <= 10^7: no solution with P prime. One whole number P > maxprime(m) that is not prime solves the
+  equation, P = 9 for m = 32, e = 2: 32 * 81 = 2592 = 25 * 100 + 9 * 10 + 2 (found by account D; e2_pairs in result.json counts
   the (m, e) pairs examined).
 - J. Davis's 13532385396179, a fixed point of the Conway encoding A080670, is not one here.

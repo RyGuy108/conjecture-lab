@@ -322,6 +322,7 @@ def check_case(k: int, a: int, d: int, n_rec: int, runs: object, formula: int, l
 def check(record: object) -> list[str]:
     need(isinstance(record, dict) and set(record) == KEYS, "the record does not have the expected keys")
     need(record["problem"] == "rado_numbers_dwivedi_tripathi", "the record is for another problem")
+    need(isinstance(record["source"], str), "source is not a text")
     top = record["obstructed_checked_to"]
     need(whole(top) and 1 <= top <= M_MOST, "obstructed_checked_to is not an integer in [1, 2000]")
     lines: list[str] = []
@@ -398,6 +399,8 @@ def check(record: object) -> list[str]:
         f"a <= {a_max}, -c <= {mv['d_max']} and m <= {m_max}"
     )
     lines += check_positive(record["positive_c"], top)
+    values = [case["N"] for case in three["cases"] + mv["cases"] + mv["extra"] + record["positive_c"]["cases"]]
+    need(top >= max(values), "obstructed_checked_to is below a recorded value, so the colourings say too little")
     return lines
 
 
@@ -405,7 +408,7 @@ def main(argv: list[str]) -> int:
     path = Path(argv[0]) if argv else RECORDED
     try:
         try:
-            record = json.loads(path.read_text(), object_pairs_hook=no_repeats, parse_float=no_float)
+            record = json.loads(path.read_text(), object_pairs_hook=no_repeats, parse_float=no_float, parse_constant=no_float)
         except (ValueError, UnicodeDecodeError) as exc:
             raise Refused(f"not JSON: {exc}") from exc
         lines = check(record)

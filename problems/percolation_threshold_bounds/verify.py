@@ -28,7 +28,13 @@ and offset z, this script
 
 A coupling supported on pairs (x, y) with x finer than y, tile by tile and independently
 over tiles, carries an infinite open cluster of G at p to one of G' at p' (ghosts are joined
-across crossing edges; singleton ghosts are dead ends). Hence G_m = S percolates at p_m and
+across crossing edges; singleton ghosts are dead ends). In detail: all tiles have even side and
+the lattices have period 2, so all tiles are alike; draw the pairs (x, y) for the tiles
+independently, and then the states that give them. An open infinite path of G that visits no vertex
+twice enters and leaves each tile after the first by two different ghosts. They lie in one block of
+x, so in one block of y, and a block of y with two ghosts has open vertices joined by an open path
+of G' in the tile; so an open infinite path of G' runs through the same tiles and crossing edges.
+Hence G_m = S percolates at p_m and
 p_c(site, Z^2) <= p_m. Exit 0 only if every stage passes and the chain is well formed.
 """
 
@@ -204,11 +210,41 @@ def check_stage(st: dict) -> tuple[bool, str]:
     return True, f"{G}({p}) <= {Gp}({pp}) on {L}x{L} tiles at {z}: {len(st['flow'])} arcs"
 
 
+def no_duplicates(pairs: list[tuple[str, object]]) -> dict:
+    """a JSON object with no key given twice"""
+    out = dict(pairs)
+    if len(out) != len(pairs):
+        raise ValueError("a key is given twice")
+    return out
+
+
+BASE = "p_c(site, LG) = 1/2 (LG = line graph of Z^2; Kesten 1980)"
+
+
+def well_formed(rec: object) -> bool:
+    """the keys of the record, whole numbers where whole numbers are meant, and the base fact as it is used"""
+    def whole(x: object, n: int) -> bool:
+        return isinstance(x, list) and len(x) == n and all(type(v) is int for v in x)
+    return (
+        isinstance(rec, dict) and set(rec) == {"base", "bound", "claim", "stages"}
+        and rec["base"] == BASE and whole(rec["bound"], 2) and isinstance(rec["stages"], list)
+        and all(
+            isinstance(st, dict) and set(st) == {"G", "Gp", "L", "flow", "p", "pp", "unit", "z"}
+            and type(st["L"]) is int and whole(st["z"], 2) and whole(st["p"], 2) and whole(st["pp"], 2)
+            and isinstance(st["unit"], str) and st["unit"].isascii() and st["unit"].isdigit()
+            for st in rec["stages"]
+        )
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     path = Path(args[0]) if args else RECORDED
     try:
-        rec = json.loads(path.read_text(encoding="utf-8"))
+        rec = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=no_duplicates)
+        if not well_formed(rec):
+            print("malformed input: keys, types or the base fact", file=sys.stderr)
+            return 1
         stages = rec["stages"]
         if not stages or stages[0]["G"] != "LG" or stages[-1]["Gp"] != "S":
             print("chain must start at LG and end at S", file=sys.stderr)

@@ -42,7 +42,8 @@ a step of size at most 6j + 2r + 5: three walks with steps of order n, so |a(n)|
 The sign of a(3j+r) is (-1)^j sgn b_r(j), and sgn b_r is constant except where |a| <= 2n + 5. So
 D(m) is a sum, over the maximal runs of constant sgn b_r, of 0 or ±1 per run (alternating sums), and
 |D(m)| <= 3 + #{k <= m : |a(k)| <= 2k + 5}. That count S(m) grows roughly like m^(1/2) in bursts
-(S(2^20) = 1621, S(2^30) = 11855; a `/tmp`-only C check to 2^30, not part of the record), and D behaves like a walk with about
+(S(2^20) = 1623, of which k = 0 and k = 1 are two; a `/tmp`-only C check to 2^30, not part of the record, gave 1621 for 2^20, so it
+counted from k = 2, and 11855 for 2^30), and D behaves like a walk with about
 S(m) steps: |D| up to about m^(1/4) (observed |D| <= 1467 at 5*10^11; m^(1/4) is about 840) and
 returns to D <= 0 repeatedly (four separate episodes between 7*10^9 and 4.6*10^11). Heuristically
 D(m) <= 0 infinitely often, which would make `conjecture2` false; nothing here proves it.
@@ -100,6 +101,7 @@ Account A's audit of 2027-01-01 found that no other model had read the Lemmas 1 
 
 - *Derived by the reviewer:* Lemma 1 is the identity x + n = (x XOR n) + 2 (x AND n), so a(n) = a(n-1) - a(n-2) + e(n) with e(n) = n - 2 (a(n-1) AND n); Lemma 3 is the recurrence modulo 2. *By the helper (read in its report):* Lemma 2 (a(n+3) = -a(n) + e(n+2) + e(n+3), |a(n)| <= n^2, and the change of sign when |a(n)| > 2n + 5) and the bound |D(m)| <= 3 + S(m), each derived and tested for n <= 2 * 10^6; its own prefix state at n = 10^7 equals the record.
 - *Point for the author.* This file gives S(2^20) = 1621 for S(m) = #{k <= m : |a(k)| <= 2k + 5}. Counted as written, from k = 0, it is 1623; it is 1621 from k = 2 (the reviewer's program, `docs/review-d/audit_small_checks_fable_own.py`, part 3).
+- *Answer by account A, 2027-01-01, not reviewed:* the text now gives 1623, and says from where the C program counted.
 - *Not checked:* S(2^30), the C program and the range to 5 * 10^11.
 
 ## Dead ends

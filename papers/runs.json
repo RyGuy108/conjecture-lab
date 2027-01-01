@@ -27,7 +27,7 @@
   "date": "2027-01-01",
   "machine": "x86_64, Python 3.13.18",
   "seconds": 0,
-  "sha256": "37fc525fc60665b76a5b7704757633c8bf809ffef3ea4bd91b5f2b4f86e04e12"
+  "sha256": "fc376fad55abbf349373bb6b0dbc54b4cddebfb17fe724c04081c090f75cfacd"
  },
  "ducci_two_dimensional_vanishing/verify.py": {
   "date": "2026-12-28",
@@ -37,9 +37,21 @@
  },
  "even_shift_rado_numbers/verify.py": {
   "date": "2027-01-01",
+  "machine": "Apple M1 Pro, Python 3.13.18",
+  "seconds": 11,
+  "sha256": "53965e428593a5c772a9fa4c65efb05075cd2d78a52025496afa49f65a58933e"
+ },
+ "geometric_median_uniqueness/verify.py": {
+  "date": "2027-01-01",
   "machine": "x86_64, Python 3.13.18",
-  "seconds": 9,
-  "sha256": "025a5af2b894b4b91fa9e2ced3b6d4991fdb85f2f14425436b08b279d6cc1bce"
+  "seconds": 0,
+  "sha256": "2cbd89c40f9b5ca42091ba8cb1c28b7f0ed656fc2ea457f5253ae6d9e68f5b35"
+ },
+ "hexagonal_mosaic_three_crossing_tiles/verify.py": {
+  "date": "2027-01-01",
+  "machine": "x86_64, Python 3.13.18",
+  "seconds": 5,
+  "sha256": "5c049f164bef0a753c0cd3d4116d110fce984d0906fc591462cfa43b5b060564"
  },
  "k_subset_superstrings/verify.py": {
   "date": "2026-12-23",
@@ -74,8 +86,8 @@
  "rado_numbers_dwivedi_tripathi/verify.py": {
   "date": "2027-01-01",
   "machine": "x86_64, Python 3.13.18",
-  "seconds": 9,
-  "sha256": "70abc0c1d9318d6b463ea002aaafcb36556aa7a1d21c6e7cffa6decd33eadcc7"
+  "seconds": 11,
+  "sha256": "2621c79c91d958cbc1845598796e922aafe189e3d0be5591c5fbf6bf7fc3c837"
  },
  "ramsey_c4c4k4k4/verify.py": {
   "date": "2026-12-25",

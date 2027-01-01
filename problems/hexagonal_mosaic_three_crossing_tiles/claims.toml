@@ -1,0 +1,160 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete (Google Scholar, MathSciNet, zbMATH, Zenodo, the
+# published Kobe J. Math. version, Paulec's 2026 thesis and Bush et al. 2020 not read), so every level is "none".
+# The standard and semi-enhanced cases of the refutation of Conjecture 3 are the source's own Lemma 4.3.
+
+[[claim]]
+id = "m3"
+quantity = "m(r), the least number of components of a suitably connected hexagonal r-mosaic whose interior tiles are all 3-crossing tiles (boundary tiles unrestricted)"
+parameters = { r = 3 }
+kind = "exact"
+value = "2"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/theorem_a/0/any_boundary", r = "/theorem_a/0/r" }
+rests_on = "only the definitions: verify.py finds every set of used ring edges that gives each boundary tile an even number of used points (two, as Lemma A1 of PROOF.md says) and tries every matching on every boundary tile"
+novelty = "none"
+previous_best = "<= 2"
+previous_best_source = "Howards, Li, Liu, arXiv:2410.19570v1, Lemma 4.3, p. 11: the saturated semi-enhanced mosaic has ceil(r/2) components (opened 2026-12-31); no lower bound over enhanced boundaries without the saturation of the boundary was found"
+
+[[claim]]
+id = "m4"
+quantity = "m(r), the least number of components of a suitably connected hexagonal r-mosaic whose interior tiles are all 3-crossing tiles (boundary tiles unrestricted)"
+parameters = { r = 4 }
+kind = "exact"
+value = "2"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/theorem_a/1/any_boundary", r = "/theorem_a/1/r" }
+rests_on = "only the definitions: verify.py finds every set of used ring edges that gives each boundary tile an even number of used points (two, as Lemma A1 of PROOF.md says) and tries every matching on every boundary tile"
+novelty = "none"
+previous_best = "<= 2"
+previous_best_source = "Howards, Li, Liu, arXiv:2410.19570v1, Lemma 4.3, p. 11: the saturated semi-enhanced mosaic has ceil(r/2) components (opened 2026-12-31); no lower bound over enhanced boundaries without the saturation of the boundary was found"
+
+[[claim]]
+id = "m5"
+quantity = "m(r), the least number of components of a suitably connected hexagonal r-mosaic whose interior tiles are all 3-crossing tiles (boundary tiles unrestricted)"
+parameters = { r = 5 }
+kind = "exact"
+value = "3"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/theorem_a/2/any_boundary", r = "/theorem_a/2/r" }
+rests_on = "only the definitions: verify.py finds every set of used ring edges that gives each boundary tile an even number of used points (two, as Lemma A1 of PROOF.md says) and tries every matching on every boundary tile"
+novelty = "none"
+previous_best = "<= 3"
+previous_best_source = "Howards, Li, Liu, arXiv:2410.19570v1, Lemma 4.3, p. 11: the saturated semi-enhanced mosaic has ceil(r/2) components (opened 2026-12-31); no lower bound over enhanced boundaries without the saturation of the boundary was found"
+
+[[claim]]
+id = "mosaic_3_1"
+kind = "existence"
+statement = "the knot 3_1 (closure of the 2-strand braid s1 s1 s1) is a standard hexagonal 45-mosaic with interior tiles only 3-crossing tiles and crossing-free three-arc tiles, one component, Alexander polynomial 1 - t + t^2 and determinant 3"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "the knot type is checked only through the Alexander polynomial and the determinant (both up to mirror image); that the mosaic carries the knot itself is PROOF.md, Theorem B"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-31)"
+
+[[claim]]
+id = "mosaic_4_1"
+kind = "existence"
+statement = "the knot 4_1 (closure of the 3-strand braid s1 s2^-1 s1 s2^-1) is a standard hexagonal 60-mosaic with interior tiles only 3-crossing tiles and crossing-free three-arc tiles, one component, Alexander polynomial 1 - 3 t + t^2 and determinant 5"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "the knot type is checked only through the Alexander polynomial and the determinant (both up to mirror image); that the mosaic carries the knot itself is PROOF.md, Theorem B"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-31)"
+
+[[claim]]
+id = "mosaic_5_1"
+kind = "existence"
+statement = "the knot 5_1 (closure of the 2-strand braid s1 s1 s1 s1 s1) is a standard hexagonal 63-mosaic with interior tiles only 3-crossing tiles and crossing-free three-arc tiles, one component, Alexander polynomial 1 - t + t^2 - t^3 + t^4 and determinant 5"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "the knot type is checked only through the Alexander polynomial and the determinant (both up to mirror image); that the mosaic carries the knot itself is PROOF.md, Theorem B"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-31)"
+
+[[claim]]
+id = "mosaic_5_2"
+kind = "existence"
+statement = "the knot 5_2 (closure of the 3-strand braid s1 s1 s1 s2 s1^-1 s2) is a standard hexagonal 78-mosaic with interior tiles only 3-crossing tiles and crossing-free three-arc tiles, one component, Alexander polynomial 2 - 3 t + 2 t^2 and determinant 7"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "the knot type is checked only through the Alexander polynomial and the determinant (both up to mirror image); that the mosaic carries the knot itself is PROOF.md, Theorem B"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-31)"
+
+[[claim]]
+id = "mosaic_6_3"
+kind = "existence"
+statement = "the knot 6_3 (closure of the 3-strand braid s1^-1 s2 s2 s1^-1 s1^-1 s2) is a standard hexagonal 78-mosaic with interior tiles only 3-crossing tiles and crossing-free three-arc tiles, one component, Alexander polynomial 1 - 3 t + 5 t^2 - 3 t^3 + t^4 and determinant 13"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "the knot type is checked only through the Alexander polynomial and the determinant (both up to mirror image); that the mosaic carries the knot itself is PROOF.md, Theorem B"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-31)"
+
+[[claim]]
+id = "mosaic_7_7"
+kind = "existence"
+statement = "the knot 7_7 (closure of the 4-strand braid s1 s2^-1 s1 s2^-1 s3 s2^-1 s3) is a standard hexagonal 93-mosaic with interior tiles only 3-crossing tiles and crossing-free three-arc tiles, one component, Alexander polynomial 1 - 5 t + 9 t^2 - 5 t^3 + t^4 and determinant 21"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "the knot type is checked only through the Alexander polynomial and the determinant (both up to mirror image); that the mosaic carries the knot itself is PROOF.md, Theorem B"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the places listed in STATEMENT.md (2026-12-31)"
+
+[[claim]]
+id = "conjecture_2"
+kind = "existence"
+statement = "for every knot K, a standard hexagonal r-mosaic of K for some r whose interior tiles are only the four 3-crossing tiles and the two crossing-free tiles with three arcs (Conjecture 2 of Howards, Li, Liu, in all three settings)"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, section 3: Alexander's theorem (PNAS 9 (1923), cited), the drawing of Lemma B1, the merging Lemma B2 (proof by a second reader on the same model), the subcurve lemma of Even-Zohar, Hass, Linial, Nowik (arXiv:1804.09860, p. 5, cited); lemmas tested on small cases by check_lemmas.py. Not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "conjectured in Howards, Li, Liu, arXiv:2410.19570v1, Section 6, p. 23 (opened 2026-12-31); a weaker statement is sketched without proof in arXiv:1912.03697v2 (August 2026), Section 7, as reported by earlier work in this repository and a second reader on the same model"
+
+[[claim]]
+id = "conjecture_3"
+kind = "nonexistence"
+statement = "for r >= 3, a hexagonal r-mosaic (standard, semi-enhanced or enhanced) whose interior tiles are all 3-crossing tiles and whose link has fewer than ceil(r/2) components, in particular one that is a knot; so Conjecture 3 of Howards, Li, Liu fails for every knot except the unknot and the trefoils"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, section 2 (Lemmas A1 and A2); the standard and semi-enhanced cases are already Lemma 4.3 of the source (p. 11), which gives r - 1 and at least ceil(r/2) components; only the enhanced case without a saturated boundary is argued here. Not yet reviewed by a different model"
+novelty = "none"
+previous_best = ""
+previous_best_source = "conjectured in Howards, Li, Liu, arXiv:2410.19570v1, Section 6, p. 23 (opened 2026-12-31)"

@@ -102,6 +102,8 @@ My floating point part finds the equilibrium measure in another way than check_l
 8. verify.py ends with a traceback, not with "REJECTED", for a missing file and for very deep nesting (RecursionError). The exit code is 1 in both cases.
 9. RESULT.md gives 22 s for check_lemmas.py; here it took 3.6 s.
 
+*Answer by account A, 2027-01-01, not reviewed:* points 3 (a comment in verify.py) and 8 are done. The points on PROOF.md, above all point 1 (the inverse images are taken in C), wait for the next branch of wording changes.
+
 **Account A's hand-off note (COLLAB.md), its six places:** (1) first step of Theorem 1: holds, also at infinity, and needs no condition but that f_1 is a non-constant polynomial; the degree is used in the second step. (2) Lemma 2 existence: holds (point 5). (3) Lemma 4 for complex f: holds; U is bounded near an isolated critical value, so harmonic there; (F2) gives regularity. (4) Lemma 1 (b): holds. (5) Lemma 5: holds, also at the multiples of pi, where w_0 lies in W and psi is real. (6) Theorem 2 for a gap whose position is a multiple of 1/N_n only for large n: holds in both directions; for smaller m the gap lies inside an interval of F_m and (R_m) applies to it.
 
 **Commands** (from the checkout, with PYTHONDONTWRITEBYTECODE=1; `git status` empty afterwards).
