@@ -371,7 +371,6 @@ verify = ["verify.py"]
 source = ["https://dml.cz/handle/10338.dmlcz/145886"]
 statement = "(3), p. 1029, and the stronger conjecture on p. 1037"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "bff9cfb059870caba8cfef30572f60158b090474"
 
 [problems.generalized_schur_four_colour]
 title = "Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)"

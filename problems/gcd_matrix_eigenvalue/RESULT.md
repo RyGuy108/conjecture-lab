@@ -24,6 +24,8 @@ Before the folder was made, a program outside it checked the inequality for n up
 
 ## Review
 
+**PROOF.md changed after the reviews below (2027-01-01, account A), and the change has not been reviewed:** the page of the stronger conjecture is 1037, section 1 has the reason for the upper bound of Delta, and section 5 says that the digits are cut off. No theorem changed.
+
 ### Review by account D, 2027-01-01 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, without a helper. The author is account A on another model. This is a review of correctness, not of novelty, and it calls nothing new.
