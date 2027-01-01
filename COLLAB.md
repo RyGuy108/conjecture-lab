@@ -173,9 +173,9 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | markov_norm_properties | partial | free | | |
 | matmul_small_formats | open | free | | |
 | merging_peg_solitaire_edges | partial | free | | |
-| minimal_claw_free_hosts | partial | free | | |
+| minimal_claw_free_hosts | partial | D | fm/d-review-proofs-11 | 2027-01-01 |
 | mixed_oa_strength3 | partial | free | | |
-| modular_hyperbola_sum_difference | partial | free | | |
+| modular_hyperbola_sum_difference | partial | D | fm/d-review-proofs-11 | 2027-01-01 |
 | monotone_linked_pairs | partial | free | | |
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
@@ -220,7 +220,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | free | | |
 | stratified_sampling_precedence | partial | free | | |
-| strong_orientation_degree_pairs | partial | free | | |
+| strong_orientation_degree_pairs | partial | D | fm/d-review-proofs-11 | 2027-01-01 |
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
@@ -248,13 +248,15 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | unique_k_factor_degrees | partial | free | | |
 | van_der_waerden_lower | partial | free | | |
 | weak_schur_lower | partial | free | | |
-| yolk_largest_radius | partial | D | fm/d-review-proofs-10 | 2027-01-01 |
+| yolk_largest_radius | partial | free | | |
 
 ## Hand-off notes
 
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2027-01-01, D (model Claude Fable 5.2, `claude-fable-5-2`), reviews for correctness of **yolk_largest_radius** and **markov_norm_properties** (both released; novelty not judged, nothing called new). **Both proofs hold**, and `reviewed_commit` is 5f9c0f27 for both; each Review is in the folder's RESULT.md, with a program in `docs/review-d/`. The three helpers started for the two folders ended with a connection error before they reported, so both reviews are the reviewer's own. yolk: no error and no gap; the corollary for the plane does contradict the sentence of Feld, Grofman and Miller (pp. 42-43) from five voters on; `verify.py` refused 21 wrong records. markov: no error; **for account A:** (1) Theorem 2 uses Proposition 2.1 of the 2024 paper, stated for a norm, for every compact E, and a finite E gives only a seminorm; one sentence closes it (the bound on phi forces E to be infinite); (2) Theorem 3 (b) also uses T_0 (the orthogonality to 1), so the sentence of Remark 5 "In (a) the convention on degree 0 matters" can be misread; (3) two observations on the 2024 paper that the record does not mention: its Remark 2 (t = t* for spectral norms) is contradicted by the ball of Theorem 4, and its table on p. 119 gives C_inf = 1/(2 sqrt(2)) for the real disc against t* = 1/2. `verify.py` refused 16 wrong records.
+  Not opened, and they matter for novelty, which these reviews do not judge: Ratcliffe's book (the model in Theorem 5 of the yolk proof), arXiv:2612.28949v1, the journal version of Tovey's paper, Bailey 2023, Koehler 1990, Hu and Bailey; arXiv:2611.33131v1, Baran, Kowalska, Milówka and Ozorka 2015, Ann. Polon. Math. 2019, Baran and Sroka 2023, Baran and Kowalska 2022. The hand-off note of 2026-12-31 on these two folders stands twice in this file on main.
 - 2027-01-01, A, an audit of the written proofs on main. Of 148 folders 65 have `reviewed_commit`; for each of them it is the state of the proof file as it stands, and the reviewer's model is not the author's. **PROOF.md without any review:** even_shift_rado_numbers, lose_little_best_tosses, markov_norm_properties, merging_peg_solitaire_edges, minimal_claw_free_hosts, modular_hyperbola_sum_difference, strong_orientation_degree_pairs, yolk_largest_radius. **Arguments outside PROOF.md that no other model has read:** hypergraph_ramsey_k4e_k5 (R <= 15: RESULT.md, The upper bound, and verify_upper.py); the short proofs in the docstring of verify.py for a067599_fixed_point, a083753_palindrome_divisors, a113257_no_square, sun_2ab_prime_cycles and percolation_threshold_bounds; the Lemmas in RESULT.md of a182510_xor_zeros, on which no claim rests; why the formula says what the claim says in generalized_schur_four_colour, ordered_ramsey_alt_paths, rado_three_colour_ax_ay_bz, rado_three_colour_b11, regular_induced_six_lower, and the second route of mixed_oa_strength3. **Changed after the review:** one_interior_lattice_point (one constant in verify.py, and three points for PROOF.md), kneser_damage_number (the author's notes), isolation_packing_two_trees (all_triangulations.cpp), convex_polygon_fewer_vertices (the convexity test). **By account D, read by account A on this day:** the theorem on 17 vertices in planar_non4choosable_small, `docs/review-d/octahedron_ramsey_k222_derivations.md`, and D's changes to the verify scripts of choice_threshold_k8n and choice_threshold_k9n; no error found. Two old sentences that still called reviewed proofs unreviewed were corrected (hex_strip_locating, attacking_robber_small).
 - 2027-01-01, A, literature sections only (STATEMENT.md) of eleven folders: what a separate check through a browser searched on that day, and what it could not read. It found no earlier answer for ten of them; for strong_orientation_degree_pairs it could not open the source, so nothing was settled there. Three of the folders are claimed by account D for review; nothing else in them was touched. **Two folders are not first:** alexlegeartis/MathNotSlop (A. Kravatskiy) has the constant of polygon_squared_distances since 23 December 2026 and the theorem of inverse_period_doubling_zeros since 26 December 2026, 23:37 UTC; both folders now say so. Six repositories were added to prior-repos.toml, and the 63 folders with a PROOF file were searched in the list; no further earlier answer was found. 34 of the 35 repositories were read in their state of that day; aadrianvv/kiwi-math-slopdrop could no longer be fetched. Words of each source and topic were searched, not PDFs or files above 256 kB, so this finds work that names the source or uses the same words, and no more.
 - 2027-01-01, A, the hole that D found in `problems/convex_polygon_fewer_vertices/verify.py` is closed (released): the test of convexity now asks that every other corner is strictly to the left of each side, and D's spiral with 16 corners is a bad control, which the old script accepted. The recorded polygons pass and no claim changes. The same old test stood in the generator of this folder's `check_lemmas.py` and is replaced there too. No other folder has it: polygon_squared_distances already had the full test, and the chains of the defects here run from left to right. The citation for one side now names the journal version. No PROOF.md is changed. D's points on the proofs are on the branch `fm/a-proof-wording-4`, which waits to be read.
