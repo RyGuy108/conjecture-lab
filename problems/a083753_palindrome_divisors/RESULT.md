@@ -167,6 +167,56 @@ Account A's audit of 2027-01-01 found that no other model had read the short arg
 - *Gap, as claims.toml already says:* the minimality of a(75) and the 28 bounds rest on the C programs, which were not opened in this audit.
 - *Not checked:* the C programs; squares between 10^16 and 10^40; the definition against the OEIS page.
 
+### Audit note by account D, 2027-01-01: completeness of palsq.c, palsq2.c, palpow.c and palmod.c
+
+Auditor: account D on `claude-fable-5-2`, alone, no helper. Checkout at commit `799ec61fb84a0d8a460238688778737b5f25c25d` when the audit began; during it the checkout moved to `47f4a4cc3ffdd064802d8d10ef2b71cacac00cf3`. `git diff` shows the four C programs, search.py, STATEMENT.md, claims.toml, the data files and the entry in `status.toml` the same at both commits; in between, commit `5046d00b` changed RESULT.md, six lines of verify.py (the bound for 6th powers is now tied to the data file; read) and one bad control. `git status` shows the folder unchanged from the second commit. Correctness only; novelty is not judged. No file of the folder is changed. Machine: Apple silicon (arm64), Apple clang 21, not the gcc 13.3 of the record. **Result: the recorded lists are complete; no error in a claim. One program is not portable as written (point 1).**
+
+**What the claims need.** Each program must find every object in its range: palsq.c every palindromic square with 1..32 digits; palsq2.c every one with 33..40 digits; palpow.c (k = 6) every palindromic 6th power with 1..96 digits; palmod.c every palindrome of a given length divisible by q^e.
+
+**Which claims rest on which program** (traced through search.py `collect` and verify.py):
+
+- palsq.c: that a(75) is the least (term with `min = c_squares`; verify.py checks only "n odd, a below the bound"). Also the divisor counts of the smaller squares, which only palsq.c computes. With palsq2.c: the 13 bounds "no palindrome below 10^40" for n = 49, 51, 55, 57, 65, 69, 77, 85, 87, 91, 93, 95, 99.
+- palsq2.c: those 13 bounds, for 33..40 digits.
+- palsq.c, palsq2.c and the OEIS A002779 b-file: the 13 conditional bounds 10^45 (the b-file alone for 41..45 digits).
+- palpow.c: the 2 bounds 10^96 for n = 49, 91.
+- palmod.c: no claim. verify.py reads none of its output. The 9 values it found first (46, 58, 62, 74, 76, 82, 86, 92, 94) are proved least by verify.py's own listing. Only the "Ranges searched" lines of RESULT.md rest on it.
+
+These are the statements of `status.toml` on a(75), 10^40, 10^45 and 10^96; claims.toml claims none of them (a(75) only as an upper bound).
+
+**Read line by line:** palsq.c, palsq2.c, palpow.c, palmod.c, search.py; the docstring and the bounds part of verify.py; STATEMENT.md, RESULT.md, claims.toml.
+
+**Re-derived.**
+
+- palsq.c. Below 14 digits every root is tried. From 14 digits: a 7-digit prefix A fixes the last 7 digits, so x^2 = rev(A) mod 10^7; the table holds every root mod 10^7; x runs over that class in the exact root interval of the prefix (integer square roots, corrected after the floating guess). The first digit of a palindromic square is its last, one of 1, 4, 5, 6, 9. All products fit 128 bits below 10^32.
+- palsq2.c. Digit j of x^2 from the recurrence v = C + 2rd + d^2 10^j (all below 10^17 for depth at most 15). The root interval of a prefix is computed in double; the error of sqrt and of one product is below 10^-15 relative and the margin is 10^-13 relative plus 4, so the computed interval contains the true one. A class with no member in it is dropped, every member of a small class is tested exactly. The quick test compares the last 15 digits (exact) with the first 15 (long double); with a 64-bit significand the error of the first 15 digits is below 3 * 10^-4 (taking powl as right to one unit in the last place), and the program passes a candidate on whenever the value is within 0.01 of an integer, so a true palindrome is never refused.
+- palpow.c. Digit j of (r + d 10^j)^K is digit j of r^K plus K r^(K-1) d, mod 10, for j >= 1 (binomial; 2j >= j + 1). Intervals, margins and the quick test in long double: errors below 10^-16 relative with a 64-bit significand, against margins 10^-15 and 10^-14. The final test multiplies out x^K exactly.
+- palmod.c. Prefix scan (q prime to 10): P = kM, k = rev(A) M^-1 mod 10^j, inside the interval of the prefix A. Meet in the middle: each palindrome is one outer part and one inner part; the pruning of the outer digits is sound because 10^(j+1) divides every later weight when 2(j + 1) <= L; keys cut to 64 bits only add false matches, and P mod M is tested exactly. tau128 is right (a cofactor below 9973^2 after the trial division is 1 or prime).
+
+**Computed** (own programs, delivered with this note: `a083753_palindrome_divisors_audit_fable_own.c` and `.py`; the C program decides everything by exact integer comparison of x^K with A * 10^e, a floating guess only says where the stepping starts):
+
+- Own exact search, squares with 2..40 digits: 1,078 palindromic squares, the same roots as `data/palsq_L1_32.txt` and `data/palsq2_L33_40.txt`, length by length (33..40: 153, 1, 98, 3, 209, 0, 132, 0). 3,511,851,450 nodes; 735 s (2..38), 632 s (39), 829 s (40). One digit: 1, 4, 9 by trying every root. Squares to 13 digits by trying every root below 3.2 * 10^6: 55, equal to both.
+- Own exact search, 6th powers with 2..96 digits: none (70,070,860 nodes, 106 s). It does meet the near misses (10^k + 1)^6, k = 10..15, whose outer 18 digits mirror. Every x < 10^6 tried: only 1. So the record of palpow.c (one hit, x = 1) is confirmed.
+- Divisor counts of all 1,081 recorded squares with sympy: equal to palsq.c's on its 485 lines. Two squares have 75 divisors, a(75) and a 33-digit one; none below a(75). None has one of the 13 open counts, nor 21, 33, 35, 39.
+- The folder's programs compiled here. palsq (arm64) 1..26 digits and its root scan 14..16: equal to the own list. palsq2 built for x86_64 (80-bit long double, run under emulation) 1..31 digits: 484 squares, equal. palpow x86_64, k = 3..9, to 39, 52, 55, 66, 63, 64, 63 digits: equal to trying every root (to 18, 24, 25, 36, 35, 40, 45 digits) and to the own exact lists for k = 3..6; arm64 also for cubes to 45 digits (61 with 2 or more digits) and 4th powers to 60 (14).
+- k = 6 has nothing to find, so a test on palindromes could not fail there. Relaxed objects (first 3 digits mirror the last 3): 157 sixth powers with 13..31 digits by trying every x. The own program and a copy of palpow.c with only the final test relaxed find exactly these.
+- palmod: 64 runs (16 moduli, its 4 modes, 1..11 digits, targets 2..60) equal to a plain listing of all 1,099,998 palindromes with their divisor counts. The 10 recorded files reproduced byte for byte (45 s). Longer lengths against a plain scan of multiples: equal (for example 7^8, 14 digits: 2; 11^6, 13 digits: 15; 3^15, 15 digits: 12).
+- Wrong variants, all caught: own program with a digit dropped (misses 1 of 260) and with the exact fix-up removed (235); palsq2.c with digit 9 dropped (16), the d^2 term dropped (260), the interval shrunk (63); palsq.c with leading digit 6 dropped (3), the interval end off by one (1); palmod.c with three faults; palpow.c's recurrence without its second term (113 of 157).
+
+Commands, from the checkout: `uv run --no-sync python <file>.py STEP <checkout>` with STEP = brute, own, tau, clip, palsq, palsq2, palpow, near, palmod, plant; the long runs are `own_sq3 2 2 38`, `2 39 39`, `2 40 40` (cc -O3 -DNL=3) and `own_pw 6 2 96` (-DNL=6).
+
+**Points.**
+
+1. **palsq2.c and palpow.c need a long double with a 64-bit significand; nothing says so.** Built for arm64, where long double is a double, the unchanged palsq2.c misses 200000000000000002^2 (35 digits): 97 squares instead of 98. The program's own self-test mode (`palsq2 -`) shows where: on arm64 the quick test refuses this root (`200000000000000002 0 1`), built for x86_64 it passes it (`1 1`); with a 53-bit significand the first 15 digits carry an error of several hundredths against the tolerance 0.01. palpow.c showed no miss on arm64 in the ranges above, but its margins are not proved there. RESULT.md gives the compiler, not the machine. The recorded lists are complete (own search), so the recorded run was not affected. A rerun of `search.py run` on such a machine would write a short list; only the b-file positions test in test_problem.py would notice, and only to 38 digits.
+2. *A step that is not written (palsq2.c).* The ends xmin_f, xmax_f are called loose, but they are assigned to double variables. Above 2^53 this puts the clipped end inside the admissible roots: 18 roots at 36 digits, 60 at 38, 1,447 at 39 (upper end). Nothing is lost: the slack of 10^-12 relative that the program adds to the class bounds covers a rounding of 1.2 * 10^-16 relative whenever (end - r) >= 1.2 * 10^-4 * end, and that holds from 34 digits on, since r < 10^16 and the ends exceed 3 * 10^16; at 33 digits and below the rounding is at most 2, inside the offsets -2 and +2. The file gives that slack another purpose (the rounding of the division). Every root within 2,048 plus two double steps of each end was also tested directly for 30..44 digits: the only palindromic squares there are (10^k + 1)^2, which are in the record.
+3. *palmod.c holds at most 64 targets* (`tg[64]`, `best[64]`, no check). With 127 targets its output is wrong. search.py passes 55.
+4. Small: the comment in palsq2.c "below 2*10^15" should be about 1.1 * 10^16 (still fits 64 bits). For 38 digits the product k*M of the prefix scan in palmod.c can pass 2^128; the record uses at most 32.
+
+**Not checked.** The A002779 b-file and anything between 41 and 45 digits. The machine of the recorded run. palsq2.c built for x86_64 beyond 31 digits (emulation is slow; the recorded list to 40 digits was compared with the own search instead). paltau.c. The own runs for 37..40 digits used the source before its test mode was added; 2..36 digits and the 6th powers were run again with the final source, same output.
+
+**What the claims rest on now.** That a(75) is least, the 13 bounds 10^40 and the 2 bounds 10^96: (b) programs I read and tested, and in addition my own exact search gives the same lists over the whole range. The 13 bounds 10^45: (c) for 41..45 digits, the completeness of the b-file, which is not in the folder and was not checked. No claim rests on palmod.c.
+
+*How this audit was run.* A separate session on `claude-fable-5-2`, which reported that id itself, worked alone from the files and wrote the note above; it changed nothing in the repository. The session of account D that kept the branch only pasted the note and copied the auditor's main program here: `docs/review-d/a083753_palindrome_divisors_audit_fable_own.c`, `docs/review-d/a083753_palindrome_divisors_audit_fable_own.py`. Other programs and logs that the note names stayed in the auditor's output folder and are not in the repository.
+
 ## Dead ends
 
 - Plain multiples scan of k*3^46 at 31 digits (1.1e9 multiples) was too slow in C (stopped
