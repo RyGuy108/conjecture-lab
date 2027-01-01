@@ -196,7 +196,6 @@ source = ["https://cs.uwaterloo.ca/journals/JIS/VOL7/Snellman/snellman2.pdf"]
 statement = "conjecture on p. 9 (after (30)), and the constant left open by richcfno1/formal-math-studies"
 lemma_check = "check_lemmas.py"
 
-
 [problems.constant_weight_codes]
 title = "Constant-weight codes: lower bounds in Brouwer's table"
 status = "partial"
@@ -632,6 +631,18 @@ summary = "Four 96-run arrays with more two-level factors than the 2006 table, s
 claim = "Explicit strength-3 mixed OAs, all checked by exact triple counting in verify.py. 80 runs, superseded by known work: OA(80; 5^1 2^12; 3) (published best 10, Pang et al. Ann. Statist. 2021; open 13..15) is not a new result, because it follows in one step by doubling [G X X; G X 1-X] the OA(40; 5^1 2^6; 3) printed as construction X1 in Brouwer-Cohen-Nguyen (J. Statist. Plann. Inference 2006), the array Pang et al. start from (review 2026-12-22, docs/review-d/mixed_oa_doubling_x1.py); the doubling was not found stated for this row. 96 runs: four rows beating Murray-Nguyen (2006) Table 4 via the same mixed doubling and column merging on OA(48; 3^1 2^9; 3): OA(96; 3^1 2^18; 3) (published best 16; open 19..31), OA(96; 4^1 3^1 2^11; 3) (best 9; open 12..16), OA(96; 6^1 4^1 2^10; 3) (best 8; open 11..12), and OA(96; 4^2 3^1 2^8; 3) (best 7; open 9..13); the upper ends 16 and 13 are the 24-run strength-2 maxima of Schoen-Eendebak-Nguyen (J. Combin. Des. 2010). Within the class where all five 16-run blocks are regular designs, 12 is the maximum at 80 runs: regular_bound.py proves no such OA(80; 5^1 2^13; 3) exists (5*12 < 78; finite counts checked by enumeration), and, as a cross-check, CaDiCaL 1.7.3 refutes the symmetry-broken CNF with a 1.56 GB LRAT proof accepted by drat-trim's lrat-check (commit 2e3b2dc; drat_trim_lrat_check.log, 2026-12-21) and by this repo's own checker; non-regular blocks and 72: 3^1 2^13 stay open. Also reproduces OA(80; 5^1 2^10; 3). Literature rechecked 2026-12-21 including full read of arXiv:2612.25934v1, Brouwer, Nguyen 2005/2008, Murray-Nguyen, and Eendebak-Schoen; Hedayat-Sloane-Stufken tables not read. Every array and the regular-block bound were reviewed on 2026-12-22 by account D (a second separate triple-count check and re-derivation, RESULT.md Review); the LRAT proof was not re-checked. SAT refutation: checked off-CI by drat-trim's lrat-check (2026-12-21); the LRAT proof is not stored and cake_lpr was not run."
 verify = ["verify.py"]
 sat_proofs = "off-ci"
+
+[problems.modular_hyperbola_sum_difference]
+title = "Sums against differences on the modular hyperbola xy = 1 mod n: densities and normal order of c(n)"
+status = "partial"
+area = "numbers"
+summary = "c(n) = #(sums)/#(differences) on xy ≡ 1 mod n has a continuous limit law: c = 1 has density 0, c < 1 a positive density, no monotone normal order. Answers Eichhorn–Khan–Stein–Yankov (2009) Sec. 4.1. Written proof, waiting for review."
+claim = "For n >= 2 let S(n) and D(n) be the sets of (x + y) mod n and (x - y) mod n over x y = 1 mod n, 1 <= x, y <= n - 1, and c(n) = #S(n)/#D(n) (D. Eichhorn, M. R. Khan, A. H. Stein, C. L. Yankov, INTEGERS 9 Supplement (2009), Article 3). Written proof (PROOF.md), not yet reviewed by a different model, not formalised, using the Erdős–Wintner theorem and Lévy's continuity theorem (cited): ln c(n) has a continuous limiting distribution G; so {n : c(n) = 1} has density 0 (their question 1); {n : c(n) < 1} has density G(0) (about 0.138 numerically, value not determined) and lower density more than 0.012 by an explicit construction n = 9m (their question 2, and Khan's question in INTEGERS 11A (2011), Article 13, on {n : #S(n) <= #D(n)}); and c has no non-decreasing normal order (their question 3, in that sense). Checked in CI: #S(n) and #D(n) for 2 <= n <= 3000 from the definition, the facts used (multiplicativity, the values at primes and at 9) in that range, the counts 412, 664 and 1923 of n <= 3000 with c(n) < 1, = 1, > 1, and the constants of the construction as exact rationals. The limit theorems are checked by no program. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read."
+verify = ["verify.py"]
+source = ["https://math.colgate.edu/~integers/j3proc/j3proc.pdf", "https://math.colgate.edu/~integers/a11int2009/a11int2009.pdf"]
+statement = "Section 4.1 (three questions) of EKSY, and the question on p. 2 of Khan (2011)"
+lemma_check = "check_lemmas.py"
+
 
 [problems.monotone_linked_pairs]
 title = "Pairs of points joined by monotone sequences"
