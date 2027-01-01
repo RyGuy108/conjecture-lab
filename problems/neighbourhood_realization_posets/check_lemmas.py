@@ -51,9 +51,15 @@ def same(n: int, first: frozenset[tuple[int, int]], second: frozenset[tuple[int,
     return any({(p[a], p[b]) for a, b in first} == second for p in permutations(range(n)))
 
 
+def starred(graph: Out) -> dict[Hashable, Sequence[Hashable]]:
+    """The digraph with one more vertex that no arc enters, with the out-neighbours of some old one."""
+    return {STAR: graph[max(graph)], **graph}
+
+
 def changed_product(less: set[tuple[int, int]], parts: Sequence[Out], change: str) -> dict[Hashable, list[Hashable]]:
+    """The digraph G in the proof of Theorem 1, or a wrong one; written here apart from search.py."""
     n = len(parts)
-    big = [search.with_star(g) if change != "old vertex for the star" else dict(g) for g in parts]
+    big = [starred(g) if change != "old vertex for the star" else dict(g) for g in parts]
     mark = [STAR if change != "old vertex for the star" else next(iter(g)) for g in parts]
     out: dict[Hashable, list[Hashable]] = {}
     for y in product(*big):
@@ -79,9 +85,9 @@ def section_product(change: str = "") -> None:
     cases += [(3, less, choice) for less in search.posets(3) for choice in product(("point", "arc", "both arcs"), repeat=3)]
     for n, less, choice in cases:
         parts = [PARTS[c] for c in choice]
-        graph = changed_product(less, parts, change) if change else search.product_graph(less, parts)
+        graph = changed_product(less, parts, change)
         sets = {y: set(x) for y, x in graph.items()}
-        big = [search.with_star(g) for g in parts]
+        big = [starred(g) for g in parts]
         for y, x in graph.items():
             need(y not in sets[y] and len(sets[y]) == len(x), f"Theorem 1, loop or double arc, {choice}")
             labels = [(p, u) for p in range(n) for u in big[p][y[p]]]
@@ -105,21 +111,25 @@ def section_height_one(change: str = "") -> None:
 
 
 def section_none(change: str = "") -> None:
-    """Facts (i) and (ii) for Theorem 2."""
+    """Facts (i) and (ii) for Theorem 2. The two variants on (i) and (ii) leave out the comparison with the list of pairs, which would stop them first."""
     arcs = set(search.WITHOUT)
     if change == "arc k -> c left out":
         arcs.remove((1, 5))
     if change == "arc j -> b left out":
         arcs.remove((0, 4))
+    if change == "(i) without the arc k' -> b":
+        arcs.remove((2, 4))
+    if change == "(ii) with all arcs turned":
+        arcs = {(b, a) for a, b in arcs}
     apart = [set(p) for p in combinations(range(6), 2) if p not in arcs and p[::-1] not in arcs]
-    need(sorted(map(sorted, apart)) == [[0, 5], [1, 2], [2, 3], [3, 4], [3, 5], [4, 5]], "Theorem 2, list of pairs without arc")
+    need(change.startswith("(i") or sorted(map(sorted, apart)) == [[0, 5], [1, 2], [2, 3], [3, 4], [3, 5], [4, 5]], "Theorem 2, list of pairs without arc")
     triples = [t for t in combinations(range(6), 3) if all(set(p) in apart for p in combinations(t, 2))]
     need(triples == [(3, 4, 5)], "Theorem 2, (i)")
     points = (1, 2, 3, 4)
     count = 0
     for images in permutations(range(6), 4):
         f = dict(zip(points, images, strict=True))
-        if all(((f[a], f[b]) in arcs) == ((a, b) in arcs) for a, b in permutations(points, 2)):
+        if all(((f[a], f[b]) in arcs) == ((a, b) in search.WITHOUT) for a, b in permutations(points, 2)):
             count += 1
             need(f[1] == 1, "Theorem 2, (ii)")
     need(count >= 1 and (0, 5) not in arcs, "Theorem 2, copies")
@@ -128,7 +138,7 @@ def section_none(change: str = "") -> None:
 SECTIONS = {
     "Theorem 1": (section_product, ["old vertex for the star", "star above", "nothing starred"]),
     "corollary": (section_height_one, ["one path of two arcs"]),
-    "Theorem 2": (section_none, ["arc k -> c left out", "arc j -> b left out"]),
+    "Theorem 2": (section_none, ["arc k -> c left out", "arc j -> b left out", "(i) without the arc k' -> b", "(ii) with all arcs turned"]),
 }
 
 
