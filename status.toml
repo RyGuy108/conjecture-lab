@@ -874,7 +874,6 @@ verify = ["verify.py"]
 source = ["https://dml.cz/dmlcz/130378"]
 statement = "Problem, p. 29"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "12d7c656cc3ddd33d5ed6e664230117007bdb24f"
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
