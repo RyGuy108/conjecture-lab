@@ -1,6 +1,6 @@
 # Proof: the Garth-Palmer-Ta numeration system is based and greedy, and when S_{F_d} is based
 
-The conjecture is in Section 5, p. 14, of D. Garth, J. Palmer, H. Ta, "Self generating sets and numeration systems", INTEGERS 9 Supplement (2009), Article 4 (GPT below). Notation and definitions are those of STATEMENT.md. In short: S_F is the smallest set of non-negative integers that contains 0 and is closed under the maps in F; elements are identified with their binary words (most significant letter first; 0 is the empty word); the radix order is shorter first, then lexicographic; N(w) is the index of w in S_F in this order, from 0; pi_b(w) = sum_i b_i w_i, where w_i is the letter of weight 2^i (the last letter is w_0). S_F is *based* if pi_b = N on S_F for some strictly increasing b with b_0 = 1, and a based system is *greedy* if each w in S_F - {0} is the largest, in radix order, of all binary words v with pi_b(v) = pi_b(w).
+The conjecture is in Section 5, p. 14, of D. Garth, J. Palmer, H. Ta, "Self generating sets and numeration systems", INTEGERS 9 Supplement (2009), Article 4 (GPT below). Notation and definitions are those of STATEMENT.md. In short: S_F is the smallest set of non-negative integers that contains 0 and is closed under the maps in F; elements are identified with their binary words (most significant letter first; 0 is the empty word here, while GPT take the word 0, and nothing depends on this); the radix order is shorter first, then lexicographic; N(w) is the index of w in S_F in this order, from 0; pi_b(w) = sum_i b_i w_i, where w_i is the letter of weight 2^i (the last letter is w_0). S_F is *based* if pi_b = N on S_F for some strictly increasing b with b_0 = 1, and a based system is *greedy* if each w in S_F - {0} is the largest, in radix order, of all binary words v that start with 1 and have pi_b(v) = pi_b(w). (GPT do not say "start with 1", but 0v has the value of v and is longer, so words without leading zeros are meant.)
 
 ## Setting
 
@@ -8,7 +8,7 @@ Let d = t_1 ... t_m be a binary word with m >= 2 and t_1 = t_m = 1 that satisfie
 
     t_{s+1} ... t_m 0^s  <  t_1 ... t_m   (lexicographically)   for 1 <= s <= m - 1.
 
-(These d are the expansions d_beta(1) of the simple Parry numbers beta in (1, 2]; nothing below uses beta.) Comparisons of words are lexicographic between words of the same length. Put
+(These d are the expansions d_beta(1) of the simple Parry numbers beta in (1, 2); nothing below uses beta.) Comparisons of words are lexicographic between words of the same length. Put
 
 - d* = (t_1 ... t_{m-1} 0)(t_1 ... t_{m-1} 0)..., an infinite word, and d*_{1..n} its first n letters;
 - L_d = the set of finite binary words w such that every suffix u of w satisfies u <= d*_{1..|u|};
@@ -50,7 +50,7 @@ Factors: a factor of w is a prefix of a suffix of w, and a prefix of a word that
 
 (b) Let G be the set of words of L_d that start with 1, together with the empty word. Then pi_U: G -> N is a bijection that preserves the radix order.
 
-(c) Call a binary word *U-greedy* if each of its suffixes u satisfies pi_U(u) < U_{|u|}. A U-greedy word w is the largest word in radix order among all binary words v with pi_U(v) = pi_U(w). The U-greedy words without leading zeros are exactly the words of G.
+(c) Call a binary word *U-greedy* if each of its suffixes u satisfies pi_U(u) < U_{|u|}. A U-greedy word w without leading zeros is the largest word in radix order among all binary words v without leading zeros with pi_U(v) = pi_U(w). The U-greedy words without leading zeros are exactly the words of G.
 
 *Proof.* (a) By induction on i. Let v < w be words of length i in L_d that first differ at the letter of weight U_k: v has 0 and w has 1 there. The last k letters of v form a suffix in L_d, so by induction their value is at most U_k - 1, while w gets U_k from that letter alone; the letters before agree. So pi_U(v) < pi_U(w). Every word of length i in L_d is <= d*_{1..i} (it is a suffix of itself), and d*_{1..i} is in L_d, because it is a product of blocks t_1 ... t_{m-1} 0 followed by a word of Pref (Lemma 2). Its value is U_i - 1: for i <= m - 1 it is sum_{j=1}^{i} t_j U_{i-j} = U_i - 1 by definition; for i >= m, d*_{1..i} = t_1 ... t_{m-1} 0 d*_{1..i-m}, so its value is sum_{j=1}^{m-1} t_j U_{i-j} + (U_{i-m} - 1) = sum_{j=1}^{m} t_j U_{i-j} - 1 = U_i - 1 (t_m = 1). So pi_U maps the U_i words (Lemma 3) injectively into {0, ..., U_i - 1}, hence onto.
 
@@ -82,7 +82,7 @@ When they hold, the base is U and S_{F_d} is greedy; in fact the words of S_{F_d
 
 **Corollary 1 (the conjecture of GPT, Section 5).** For F = {2x, 4x + 1, 16x + 3, 32x + 11}, S_F is based with base b_0 = 1, b_1 = 2, b_2 = 4, b_3 = 7, b_4 = 13 and b_n = b_{n-1} + b_{n-2} + b_{n-4} + b_{n-5} for n >= 5, and it is greedy: the binary expansions of its elements are exactly the greedy representations of N with respect to b. Moreover S_F - {0} is the set of binary words that start with 1 and contain neither 111 nor 11011.
 
-*Proof.* d = 11011 satisfies the Parry condition: 10110, 01100, 11000 and 10000 are all below 11011. F = F_d and b = U (Setting). Phi(d) = {111, 11011}; neither is a factor of the other, and both are palindromes. The theorem applies. The last sentence is Lemma 1 with Lemma 5, as L_d is closed under reversal. QED
+*Proof.* d = 11011 satisfies the Parry condition: 10110, 01100, 11000 and 10000 are all below 11011. F = F_d and b = U (Setting). Phi(d) = {111, 11011}; neither is a factor of the other, and both are palindromes. The theorem applies. In Section 1 of GPT the greedy representation of n >= 1 is the word that the division algorithm gives: n = q_k b_k + r_k with b_k <= n < b_{k+1} and 0 <= r_k < b_k, then r_k is divided by b_{k-1}, and so on. This is the same word: if every suffix u of w_k ... w_0 has pi_b(u) < b_{|u|}, then for each i the suffix w_i ... w_0 has the value w_i b_i + pi_b(w_{i-1} ... w_0) with pi_b(w_{i-1} ... w_0) < b_i, so w_i and pi_b(w_{i-1} ... w_0) are its quotient and remainder on division by b_i. The last sentence is Lemma 1 with Lemma 5, as L_d is closed under reversal. QED
 
 **Corollary 2 (GPT Theorem 2 is greedy too).** For k >= 2 and n >= 1, the maps f_0(x) = 2x and f_i(x) = 2^{k-1} f_{i-1}(x) + 1 (1 <= i <= n) of GPT Theorem 2 are F_d for d = (1 0^{k-2})^n 1, and this S_F is based (GPT Theorem 2) and also greedy, with base U.
 
