@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-- **Written proof, waiting for a review by a different model** (PROOF.md): for every 2 <= a <= b with a + b even,
+- **Written proof, reviewed for correctness by account D on another model; Review below** (PROOF.md): for every 2 <= a <= b with a + b even,
   R^e_0(a, b) = a(a+b)(a+b-1) + b, the case Hopkins (INTEGERS 21A (2021) A16, p. 12) left open. In the stronger form
   proved there: no colouring of [1, N], N = a(a+b)(a+b-1) + b, with chi(1) = 0 and its first 1 at an odd position
   avoids monochromatic solutions of a x + b y = z; the even shift is used only through the parity of the first run.
@@ -68,7 +68,58 @@ status.toml, on 2027-01-01:
 
 ## Review
 
-None yet by a different model.
+### Review by account D, 2027-01-01 (PROOF.md, every section)
+
+Reviewer: account D on `claude-fable-5-2`, with one helper on `claude-fable-5-2` (RADO), who read the whole proof independently, opened both sources, and wrote six programs of his own. The reviewer derived every step of sections 2 to 6 again himself, wrote his own program, and checked each finding of the helper that is repeated below. The author is account A on another model.
+
+Commit read: af4002ab87341be39b3a9d9302666baf7dbb6c02, which is the `reviewed_commit`. PROOF.md is unchanged by this review. No receipt: the status stays `partial`. The folder could not be claimed (`conjecture-lab claim` refuses while the branch fm/a-literature-notes changes its STATEMENT.md); the review touches RESULT.md and claims.toml only.
+
+**Verdict: the proof holds.** No error and no gap that affects the theorem was found. Two range remarks and one arithmetic fact are used without a reason (points 2 and 3; all three are true and are derived below). One remark in "Dead ends" of this file is false (point 1). Point 9 is about the credit to Guo and Sun, for the author and the owner to word; the review judges no novelty and calls nothing new.
+
+Compared with the sources (copies downloaded by the helper; the reviewer read the passages named here in the extracted text): Hopkins, INTEGERS 21A (2021) A16: the even shift (p. 3, "runs of zeros have even length with the possible exception of a terminal run of zeros"), Definition 2 (p. 4), and the sentence on p. 12, which STATEMENT.md quotes word for word. Guo and Sun, arXiv:math/0601409: Section 4 from (4.1) to its last paragraph (point 9). The helper compared the rest (Theorems 3 and 4 of Hopkins, Table 2, that repeats are allowed, Claim 2.1, Lemma 2.1 and Section 2 of Guo and Sun).
+
+| Place in PROOF.md | By hand (reviewer) | By program (`even_shift_rado_numbers_fable_own.py`) | Helper RADO |
+| --- | --- | --- | --- |
+| Section 1: restriction keeps both properties; R^e_0(1,1) = 2 | derived again | part 1: R^e_0(1,1) = 2, and 15, 35, 63 for a = 1, b = 3, 5, 7 | own search and plain enumeration |
+| Section 2: the colouring, its three steps, the even shift | derived again: s <= a x + b y <= s(s-2); z >= s(s-1); min(a s(s-1) + b, a + b s(s-1)) = N as b >= a | part 3: the colouring literally, every triple, 190 pairs with a + b <= 40 | the same range; fails for a > b in 36 of 36 swapped pairs |
+| Section 3: s in O, c odd, 3 <= c <= s-1; the cases A, B/C, D cover every c | derived again (A and D overlap for b' < c <= a; harmless) | part 5: 14,440 cases | derived again |
+| F-step | derived again: a(a p) + b(a p + 1) = a s p + b <= N | part 4 | computed |
+| Section 4: L1, L2, the conductor, both ranges | derived again: a(a c + 1) + b c <= a s c + b as a - b <= b c (a-1) | part 4 | computed, b <= 120 |
+| Section 5: GS and its range | derived again: the range is s <= a(s-1) | part 4 | computed |
+| Section 5: ranges of L1 and L2' | derived (point 2) | part 4 | derived, computed |
+| Case B: both sub-cases | derived again (point 3) | part 4 | replayed, b <= 56 |
+| Case C: u, L2', p = c + b' <= 2b' <= b, a p - c >= (a'-1)(b'-1) | derived again | part 4 | replayed |
+| Fact D0, E <= N | derived again | part 4 | computed; compared with Claim 2.1 of Guo and Sun |
+| Case I: (Ia) largest z = a s(s-1); (Ib) domain and GS range | derived again | part 4 | replayed |
+| Case II: (A1), (A2), (A3), ZB-down, ZA-down | derived again | part 4 | replayed |
+| II.1: a X_i + b = E_(i-1), a X_i + b s = E_i, E_a = a b s + b | derived again | part 4, every pair with a dividing b(b-1) | computed |
+| II.2: a^2 + a, both ranges, k <= a + c - 1 | derived again: b^2 - b - 2a >= 0 and (a-b)^2 + a b - a - b >= 0 | part 4 | replayed |
+| II.3: (D1), T2, II.3c (b(c-1) <= a(b-1) <= T2), II.3b (T2 >= a s + 1) | derived again | part 4 | replayed |
+| Coverage Lemma: r in [2, a-1], c = a-1, c = a-2, c <= a-3 | derived again, each sub-case | part 5: by residues, 88,581 cases with the hypothesis true, a <= 70, b <= 400 (no condition on parity) | a <= 90, b <= 500 |
+| The theorem on small cases | | part 1: R^e_0(a, b) from the definition, all even-shift colourings, 28 pairs with a + b <= 16; part 2: the stronger form for every c, a + b <= 14 | 78 pairs with a + b <= 26 (45 with no formula used) |
+| The whole upper-bound argument as a procedure that must end in a monochromatic triple | | | every odd c, all 2 <= a <= b <= 56, 54.0 million forced steps (his program p3; read by the reviewer in the report only) |
+| The statement for all (a, b) | by hand only | no program can check it | by hand only |
+
+**How the reviewer's program reads the definitions.** `even_shift_rado_numbers_fable_own.py` imports nothing from `problems/` and uses whole numbers only. Its search colours 1, 2, 3, ... with both colours at every position; when x and y get one colour, that colour is closed at a x + b y, and a branch is left only when a position with both colours closed shows that it cannot pass the longest colouring found so far. It prints R^e_0(a, b) = 26, 64, 93, 118, 173, 228, 188, 277, 366, 455, 274, 405, 536, 667, 798, 376, 557, 738, 919, 1100, 1281, 494, 733, 972, 1211, 1450, 1689, 1928 for the pairs with a + b <= 16, all equal to a(a+b)(a+b-1) + b. For a + b <= 14 and every c in [2, s] it finds the longest colouring with first 1 at c: shorter than N for every c <= s - 1, N - 1 at c = s - 1, and N only at c = s. Run: `uv run python docs/review-d/even_shift_rado_numbers_fable_own.py` (38,743,957 checks, exit code 0, about 7 minutes).
+
+**verify.py against wrong records.** The reviewer wrote 30 wrong records of his own from result.json: N one more and one less, the classical value a s^2 + b, the first run made odd, the middle run one longer and one shorter, a colouring up to N, all zero, chi(1) = 1, a gap, an overlap, a pair dropped (in the middle and at the end), a and b swapped, b changed, N as a float and as `true`, a run bound as a float, s_max and lower_s_max changed, lower_s_max as a float, an extra key, a missing colouring, no pairs, a truncated file, a key twice, a colour 2, a run reversed, another equation, a pair with a = 1 added. verify.py refused all 30 with exit code 1 and a reason, and accepted the unchanged record. Two more records were accepted with exit code 0: `"source": 1.5` and another name in `problem` (point 10). The helper's 26 wrong records were refused as well.
+
+**Points for the author (nothing in PROOF.md was changed).**
+
+1. **False remark in this file, "Dead ends", third point.** "(as it is for c > a)" is not so. For (a, b) = (3, 11) and c = 5 the longest colouring with first 1 at 5 has length 274, not a s c + b - 1 = 220; for (3, 13) and c = 5 it is 279, not 252 (the reviewer's search; the helper found the same and also (3, 13), c = 7: 402, not 348). This fits the proof: in cases B and C the clash is at a s p + b with p > c. "As it is in case A (c > b')" would be right. No claim rests on it.
+2. **Section 5, "All elements used below are at most a(s-1) + 1, so GS, L1 and L2' below apply to them."** Only the range of GS is shown. For L1: a u + b c <= a(a(s-1) + 1) + b b' <= N, because a + b b' <= a b (s-1) + b (as b' <= b <= a(s-1) and a <= b). For L2', where u <= b' + c - 1 <= b - 1: a u + b v <= a(b-1) + a b(s-1) + b <= N, because b - 1 <= a(s-1). Both hold; a sentence is missing.
+3. **Case B, "hence every integer in (a b, a(s-1) + 1]".** This uses that for gcd(a, b) = 1 every n > a b is a X + b Y with X, Y >= 1 (n - a - b is above a b - a - b). True and standard; not said.
+4. **ZB-down and ZA-down** need w - b >= 1 and w - a >= 1 for the second triple. It holds at every use (the values are at least a^2 + a + b, a c + a, and s(a+1)); not said.
+5. **Section 4, "(equality throughout when a' = 1)".** With a' = 1 the two right-hand terms are 0 and (a-1) c > 0. Nothing depends on it.
+6. **Section 7, last sentence,** names "section 0 of this file"; there is none.
+7. **verify.py** (its header, the function for the colouring, and the printed CLAIM line) and `lower_range` in claims.toml say "PROOF.md, section 1" for the colouring; it is in section 2.
+8. **"pp. 2-3" for the definitions** (PROOF.md section 1, STATEMENT.md, verify.py): the even shift is on p. 3 and Definition 2 on p. 4.
+9. **Credit wording, section 7: "their Section 4 is not used: it needs n >= a s^2 + b".** Its result and its ranges are not used. But several steps of case II are steps of that Section 4, as the reviewer read it: "a s and b s in Z" is (4.1); u1 and u2 (a multiple of b, and of a, in O whose successor is in Z) are introduced after (4.1); "a + 1 in Z" and "s(a+1) in O" are the line before (4.2) and (4.2), here (A2) with another proof and (A3); the descent from a^2 + a through multiples of a in II.2 is Claim 4.1; and the last step of II.3b, from s(a+1) to a s + a by Lemma 2.1, is the last paragraph of Section 4. PROOF.md credits Claim 2.1, Lemma 2.1 and the Section 2 chain only. The first point of "Dead ends" in this file is nearer the truth ("an earlier session replaced it by the dichotomy D1 and the Coverage Lemma"). The reviewer did not find D1 or the Coverage Lemma in Section 4, and does not judge what that means.
+10. **verify.py checks the keys `problem` and `source` but not their values** (two probes above, and a third by the helper). No claim is affected; a float there passes this script.
+11. Small things: the statement **T** of section 5 is not used afterwards; case II.2 does not use "a does not divide b(b-1)"; line 3 of PROOF.md and the Verdict in STATEMENT.md still say "not yet reviewed by a different model" (PROOF.md is not changed by a review, and STATEMENT.md is being changed on another branch).
+12. Remark, not an error: the oddness of c is used only to exclude c = s. The reviewer's search finds no colouring of [1, N] for any c in [2, s-1], even or odd, for a + b <= 14, so the argument shows a little more than the theorem says.
+
+**Not checked.** The code of check_lemmas.py and search.py (the helper ran check_lemmas.py and its self-test, both as the folder says; the reviewer ran neither). The journal version of Guo and Sun (JCTA 115). The literature record and the other works it names. The helper's programs were read in his report only, apart from his findings 1 and 10, which the reviewer reproduced with his own code.
 
 ## Dead ends
 

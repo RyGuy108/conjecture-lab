@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-- **Written proof that rests on computations, waiting for a review by a different model** (PROOF.md): for every n >= 10 the least k such that every connected graph with n vertices and k edges is solvable in merging peg solitaire is C(n-6,2) + 7. For n = 4, ..., 9 it is 4, 5, 6, 7, 9, 11. This answers the question of Engbers and Weber (2018), p. 66.
+- **Written proof that rests on computations, reviewed for correctness by account D on another model; Review below** (PROOF.md): for every n >= 10 the least k such that every connected graph with n vertices and k edges is solvable in merging peg solitaire is C(n-6,2) + 7. For n = 4, ..., 9 it is 4, 5, 6, 7, 9, 11. This answers the question of Engbers and Weber (2018), p. 66.
 - **Lower bound for every n >= 7:** the graph X_n (a clique on n - 6 vertices, a path v0 w1 w2 w3 w4 with v0 in the clique, two leaves at w4) has C(n-6,2) + 6 edges and is not solvable.
 - **By program, in CI:** the least k for n = 4, ..., 13; X_n for n = 7, ..., 13 by a search of all positions; the finite lists that the proof uses for 16 <= n <= 20.
 - **By two programs, not in CI:** the least k for n = 14 and 15, and the statements R(14) and R(15) from which the induction starts.
@@ -73,7 +73,62 @@ The proof, in the version with n >= 16 and Computations 1 and 2, was written by 
 
 ## Review
 
-None yet by a different model.
+### Review by account D, 2027-01-01 (PROOF.md, every section)
+
+Reviewer: account D on `claude-fable-5-2`, with one helper on `claude-fable-5-2` (PEG), who read the whole proof independently, opened the source, wrote his own solver, generator and lists, and ran the author's long check. The reviewer derived every written step again himself, wrote his own program, and checked the helper's findings that are repeated below. The author is account A on another model. This is a review of correctness, not of novelty, and it calls nothing new.
+
+Commit read: 7189ece73de2d8b59ca8e76aa35b60e5eeaf23af, which is the `reviewed_commit`. PROOF.md is unchanged by this review. No receipt: the status stays `partial`.
+
+**Verdict: the proof holds, given its computations.** No error and no gap was found in PROOF.md. One sentence of STATEMENT.md is false for n = 8 and 9 (point 1). The theorem rests on the computations of section 7; they were repeated by the helper with code of his own, and the two that are outside CI were also run with the author's programs (point 6).
+
+**The cases n = 14 and 15, and R(14), R(15), which run outside CI: both ways were done.** The helper ran the author's `verify_programs.py --long` (2027-01-01, 11:11:51 to 11:56:07, 44 minutes, exit code 0; its last lines are "R(14) holds", "every connected graph with 14 vertices and 35 edges is solvable", "R(15) holds", "every connected graph with 15 vertices and 43 edges is solvable"; the reviewer read the output file). And the helper wrote a third implementation of the lists of Lemma 1 (own canonical form, own forward solver, no code from `problems/`): every level for n = 12, 13, 14, 15 and for R(14) and R(15) has the number of graphs that programs.json records. The reviewer did not run either again.
+
+Compared with the source (J. Engbers, R. Weber, Involve 11 (2018) 53-66; the copy downloaded by the helper, read by the reviewer in the extracted text for Theorem 2.10; the helper compared the move, "solvable" and the question on p. 66 and found them as in STATEMENT.md).
+
+| Place in PROOF.md | By hand (reviewer) | By program (`merging_peg_solitaire_edges_fable_own.py`) | Helper PEG |
+| --- | --- | --- | --- |
+| Section 1: subgraphs, count modulo 3, Return rule | derived again | part 2: 400 random connected graphs with 6 to 9 vertices, real game (154 excluded starts, none good; 30,794 uses of the Return rule) | all connected graphs, n <= 10 (Return rule n <= 7) |
+| Cut vertices, "at most 5 for n >= 14" | derived again | part 4, n < 400 | all connected graphs, n <= 10 |
+| R(n): exactly f(n) edges is enough | derived again | | derived again |
+| Section 2, X_n | derived again: the four kinds of move, that K never becomes full again, and the case n = 7 with K = {v0} | part 3: X_n is not solvable for n = 7 to 13 (real game); X_n with any one more edge is solvable for n = 10, 11, 12 (117 graphs) | the search of the records, and X_n for n = 7 to 18 |
+| Lemma 1 (a), (b), (c) | derived again: every graph G_e is a connected spanning subgraph of G; in (b) the added edge closes an odd cycle and is not at y; in (c) the classes stay | | derived again; for n <= 10 Computation 1 was also done through ALL connected graphs, without Lemma 1, with the same table |
+| Computation 1 | | part 1: all graphs on 4, 5, 6 named vertices: 3, 4, 5 edges and 1, 1, 2 graphs | n = 4 to 10 through all graphs; n = 11 to 15 with his own lists |
+| Computation 2 | | | own lists, and the author's long run |
+| Section 4: the edge formula, (L1) to (L3), Lemma 2 | derived again | part 4: Lemma 2 in 25,256 cases | computed |
+| Lemma 3 (A), (1), g | derived again | part 4 | computed |
+| (B): thin components, K_c, U, N* | derived again | | on all connected graphs with n <= 9 |
+| (C1) | derived again; the pair (v, w) has (L1) because v is not poor | part 4: 103 cases, least margin 4 | the same numbers |
+| (C2), first part | derived again (see point 3) | | derived again |
+| (C2a) | derived again | part 4: every r <= 60, 1,644 cases | the same |
+| (C2b), the sets J_w | derived again: J_w holds no vertex of N; its neighbours outside are w and perhaps p; if it were not joined to p it would be a thin component whose only neighbour w is in U; the sets are disjoint; every w of N* is a neighbour of J; so mu >= (r - u) + 2 nu >= r | part 4: 24 cases, least margin 4 | as a statement on all connected graphs with n <= 9 |
+| (D), (E), (3), (4), the table | derived again, every entry of the table | part 4 | computed |
+| (E1) | derived again | | derived again |
+| (E2): u = 2, e(W) = 4, r = 8, n = 16, three trees | derived again | | derived again |
+| (E2), \|J3\| = 2 | derived again, both orders of p and q | | exhaustive: every graph of this shape has a legal pair |
+| (E2), \|J3\| = 3, tau3 >= 2, tau3 = 0, tau3 = 1 with both shapes of J3 | derived again; for p - q - t and m = 4 the count of at most 3 + 3 pairs against 8 | | tau3 = 1 and 2 exhaustive (1,043,731,262 graphs with the case before); tau3 = 0 by hand and a random search only |
+| Lemma 4: the three reasons, Q, the reduction to H, the class sizes | derived again; the ten pairs of sizes were found again from the three conditions | part 4: the two lists of sizes | Computation 3 with own code: 86,105 graphs, no exception |
+| Lemma 5 | derived again | | derived again |
+| Section 6: the sum of miss, E, the number of edges, the end | derived again | part 4 | computed for n < 2000 |
+| Section 6, first case | derived again: the least values 6 r0 - 26, 5 r0 - 11, 4 r0 - 4, 7 r0 - 37 | part 4: the same least values for 7 <= r0 < 40 | the same |
+| Section 6, second case | derived again | | on all connected graphs with n <= 9 |
+| Case (a), Computation 5 | read | | own code: 546, 89, 10 graphs, all solvable |
+| Case (b) | derived again; and the case holds no graph (point 2) | part 4 | the same finding |
+| Starts that are excluded | derived again: m >= 14 with deg = m - 8, m >= 17 with deg = m - 9, and no third case | | derived again |
+| Lemma 3 and the theorem as a whole | | parts 5 and 6 (random, evidence only): a legal pair for each of 42,317 vertices y with miss(y) <= 7 in random graphs with 16 to 19 vertices and f(n) edges; 240 random graphs with 10 to 13 vertices and f(n) edges are solvable | random searches, which the helper calls weak evidence |
+
+`verify.py` and `verify_programs.py` were read. Of the reviewer's 11 changed records for `verify.py`, ten were refused with exit code 1 (k one more; a graph left out; an edge moved in a graph that is not solvable; a leaf of X_7 moved; X_8 with one more edge; a float; a vertex out of range; a loop; the file cut; an edge twice). The eleventh, the list without its last n, is accepted, and rightly: the line CLAIM for the least k is then not printed, so a shorter record does not pass for the full one. All 8 of the reviewer's changed records for `verify_programs.py` were refused (a count changed in two ways; a number of graphs; the edges of a run; the last level left out; `first` changed; a float; the file cut). The helper's 19 were all refused.
+
+1. **Error in STATEMENT.md, not in the proof; no theorem is affected.** "Answer given here": "For n >= 7 a graph with one edge less that is not solvable is X_n". For n = 8 and n = 9 this is false: the answers are 9 and 11, and X_8 and X_9 have 7 and 9 edges. It is true for n = 7 and for n >= 10. The claim in `status.toml` has the right sentence ("a graph with C(n-6,2) + 6 edges that is not solvable"). (Found by the helper; checked by the reviewer.)
+2. **Case (b) of section 6 holds no graph.** Its argument is right, but nothing satisfies its assumptions: six vertices of T of degree 9 make T a clique and are joined to x, p and c, so G has 9 + 21 + 18 + e' edges outside N(y) - x and its links to x, p, c, where e' is 2 or 3; the degrees of x, p, c leave at most 8 - e' - 2g further edge ends, with g the number of edges inside {x, p, c}; so the 8 vertices of N(y) - x would have at least 29 + g > 28 edges among them. The case could be closed by this count. (Helper; derived again by the reviewer with his own count, and in part 4.)
+3. **Wording, (C2).** "Let v be another vertex of N*": v must differ from w and from w', since the pair (w, w') fails (L1). There are at least 3 such v, and the sentence "The same holds for w' in place of w" covers w and w' themselves. (Helper; checked.)
+4. **Wording, section 1 and STATEMENT.md.** "This is Theorem 2.10 of Engbers and Weber": their Theorem 2.10 is about K_{m,n} only; the count is the first step of its proof and uses only the two classes. (Helper; the reviewer read the theorem and the beginning of its proof.)
+5. **Wording, section 6.** "we get n >= 16, 19, 28, 56": for mu0 = 8 the inequality gives n >= 14, and 16 is the standing assumption. (Helper; checked.)
+6. **What the theorem rests on.** For n >= 16 the written induction (derived again by two readers) and the finite lists; for n <= 15 and for R(14), R(15), programs. Three implementations of the lists follow the same plan, Lemma 1; the plan itself was tested against a run through all graphs only for n <= 10 (helper). The two programs that CI compiles share `canon.h`; the helper's code has another canonical form and gives the same lists. Lemma 3 as a whole, and the last sub-case tau3 = 0 of (E2), are checked by hand and by random search, not by an exhaustive program.
+7. **Not checked:** `growth.cpp` was not run (nauty is not installed here); "An older way to R(13), R(14) and R(15)" in section 7, which the proof does not use. **Not opened:** every source of STATEMENT.md other than Engbers and Weber.
+
+Programs: `docs/review-d/merging_peg_solitaire_edges_fable_own.py` (reviewer; 108,480 checks, exit code 0, a few seconds; it imports nothing from `problems/`; parts 5 and 6 are random tests, evidence only). The helper's programs are not in the repository.
+
+**The folder could not be claimed:** `conjecture-lab claim` refuses it while the branch `fm/a-literature-notes` changes its STATEMENT.md without a claim. The review touches RESULT.md, claims.toml and `status.toml` only.
 
 ## Dead ends
 

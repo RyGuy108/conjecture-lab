@@ -3,7 +3,7 @@
     uv run python problems/ruin_time_least_variance/horizon.py            # some seconds
     uv run python problems/ruin_time_least_variance/horizon.py --small    # a second
 
-For the closest pair PROOF_CONVEX.md has a proof. For the two largest fortunes this is an observation without a proof. The script goes back from
+For the closest pair PROOF_CONVEX.md has a proof, and for the two largest fortunes PROOF_TOP_PAIR.md. The script goes back from
 the horizon over all states: U_t(state) = 1 + the largest mean of U_(t-1) over the pairs that may play, in integers scaled by 2^t, and the
 same with the least mean. No claim of this folder rests on it.
 """
