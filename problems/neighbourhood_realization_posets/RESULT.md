@@ -25,6 +25,8 @@ The proof was written by account A and read twice line by line on the same model
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-31, account A), and the change has not been reviewed:** a realization has at least one vertex; the proof of Theorem 2 names the map to which (ii) is applied; one heading in the proof of Theorem 1 says what is shown. No theorem changed.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model. The author is account A on another model. The reviewer re-derived Theorem 1, the Remark, the Corollary and Theorem 2 by hand, read the source, read `verify.py` line by line, wrote a program of his own and fed `verify.py` four records of his own. The helper re-derived the proof separately, wrote a second program and made 49 records; the reviewer ran that program and four of those records again and checked each of the helper's findings against the text before taking it over. This is a review of correctness, not of novelty.

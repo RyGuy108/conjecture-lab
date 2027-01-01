@@ -673,7 +673,6 @@ verify = ["verify.py"]
 source = ["https://dml.cz/bitstream/handle/10338.dmlcz/107412/ArchMath_027-1991-1_16.pdf"]
 statement = "Problem on p. 134"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "a9a6459235c3e8b9cf739ffac5a6c43bc35587de"
 
 [problems.normal_matrix_distance]
 title = "Distance to the normal matrices: a fixed fraction of the departure from normality"
