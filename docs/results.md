@@ -1771,9 +1771,9 @@ Not a record: WS(7) \>= 2154, WS(8) \>= 7002, WS(9) \>= 22620 (explicit colourin
 **[How large can the yolk of a spatial election be?](../problems/yolk_largest_radius/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `5f9c0f27ce53`
 
 Written proofs (PROOF.md), reviewed for correctness by account D on another model, not formalised, for an extremal problem of C. A. Tovey (Math. Social Sciences 59 (2010) 74-87, section 6; author's version p. 17): for which n points in a unit ball of R^m is the yolk radius largest? The yolk is a smallest ball that meets every median hyperplane. For even n the largest radius is 1, only for n/2 voters at each of two opposite points. For odd n the radius is at most 1/2 if m \<= 4 or n \<= 5; this is best possible for m \>= 2 and n \>= 3. For m = 2 this bound is Theorem 1 of Feld, Grofman and Miller (Public Choice 59 (1988) 37-50). For odd n and every m the radius is at most sqrt((n-1)/(3n-1)), which is less than 1/sqrt(3). Theorem 3 describes all configurations with radius 1/2 for m = 2 and m = 3; by it the remark in the paper of 1988 that in the plane the voters must then be at three places holds for n = 3 and not for odd n \>= 5. Theorem 5 is the same bound in hyperbolic space: for an odd number of points in dimension at most 4 some ball of radius (1/2) ln 3 meets all median hyperplanes. In CI, in exact arithmetic: eight configurations with 3 to 9 voters whose yolk radius is exactly half the radius of a ball that contains them, among them 5 voters at 4 places in a plane. Not settled: the largest radius for m \>= 5 and odd n \>= 7, which lies between 1/2 and sqrt((n-1)/(3n-1)). Nothing beyond the paper of 1988 was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched.

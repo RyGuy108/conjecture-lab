@@ -20,8 +20,8 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 | --- | ---: |
 | **Problems** (139 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **148** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
-| 🟢 Written proof, reviewed for correctness by a different model or a person | 50 |
-| 🟡 Written proof, waiting for a review of its current text | 7 |
+| 🟢 Written proof, reviewed for correctness by a different model or a person | 51 |
+| 🟡 Written proof, waiting for a review of its current text | 6 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 51 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 9 |
@@ -157,7 +157,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Least sum of squared distances in a convex polygon of given perimeter](problems/polygon_squared_distances/) | A convex n-gon of perimeter 1 has sum of squared vertex distances at least (n² − 1)/(8n), and this is best possible for every n. Written proof, reviewed for correctness by another model. [Details](docs/results.md#polygon_squared_distances) |
 | 🟢 | [Log-concavity of the h*-polynomials of the r-stable second hypersimplices (Braun-Solus)](problems/r_stable_second_hypersimplex/) | Conjectures 4.16 and 4.17 of Braun and Solus hold. octopus-sios/math-killer proved 4.16 first. [Details](docs/results.md#r_stable_second_hypersimplex) |
 | 🟢 | [Lengthening all edges of a simplex: the sharp volume bound in every dimension](problems/simplex_edge_lengthening/) | If every edge of a simplex grows by t, the volume grows at least by the factor (1 + t/mean edge)ⁿ, in every dimension; Schwartz had this for tetrahedra. In hyperbolic space the volume grows too. Written proofs; correctness reviewed. [Details](docs/results.md#simplex_edge_lengthening) |
-| 🟡 | [How large can the yolk of a spatial election be?](problems/yolk_largest_radius/) | For an odd number of voters in a ball of radius R, the yolk radius is at most R/2 in dimension 3 and 4 (in the plane: known since 1988) and for up to 5 voters, and less than R/sqrt(3) in every dimension. Written proof, reviewed for correctness by another model. [Details](docs/results.md#yolk_largest_radius) |
+| 🟢 | [How large can the yolk of a spatial election be?](problems/yolk_largest_radius/) | For an odd number of voters in a ball of radius R, the yolk radius is at most R/2 in dimension 3 and 4 (in the plane: known since 1988) and for up to 5 voters, and less than R/sqrt(3) in every dimension. Written proof, reviewed. [Details](docs/results.md#yolk_largest_radius) |
 | 🔵 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | A 59-point set for n = 28. S. Park published one of the same size first. [Details](docs/results.md#cube_no_four_coplanar) |
 | 🔵 | [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | Sets of 194 points for n = 12 and 222 points for n = 13, and bounds for n = 14 to 18. [Details](docs/results.md#cube_no_three_in_line) |
 | 🔵 | [Three-colour L-problem: colour the n x n grid with no monochromatic L](problems/grid_l_three_colour/) | No such colouring of the 21 × 21 grid found. The known bounds 21 ≤ R₃(L) ≤ 493 stand. [Details](docs/results.md#grid_l_three_colour) |
