@@ -782,6 +782,18 @@ In CI: for n = 4 to 12 there are nonsingular M-matrices A and B of order n for w
 
 Written proof (PROOF.md), read once by a second agent of the same model and reviewed by account D on another model on 2026-12-25 with no error found (a review of correctness, not of novelty): for every n \>= 3 the gauge-fixed linearised operator L of the magnetic Ginzburg-Landau energy at the standard n-vortex (1) has at least 2n negative eigenvalues (real multiplicity) for every lambda \>= 900; (2) at some lambda in (1, 900) has two kernel dimensions in angular mode n + 1 besides the translation modes, so the vortex is degenerate there; (3) for 1 \< lambda \< 1 + delta\_n has exactly 2(n - 1) negative eigenvalues and only the translation modes in its kernel. Also, for every delta in (0, 1/2) there are M and n\_0 such that for n \>= n\_0 the index is at least (1/2 - delta) n^2 for lambda \>= M n^2, and every mode m with n \< m \<= (2 - delta) n has a kernel at some lambda in (1, M n^2). This answers with no the two questions in arXiv:2612.07059, Further questions (1). Cited: existence of the vortex at lambda = 1; no unrefereed preprint is used. Checked in CI by verify.py, exactly: the polynomial inequalities of the barrier lemma, the integral J = -111599628004169621/343266597273600000 of the test function, and the algebraic identities (I1) to (I8). Not shown: uniqueness or value of the critical coupling, the exact index for any n \>= 3 (n = 3 included) at a given lambda away from 1. No earlier answer found in the searches of 2026-12-24 to 2026-12-26; Guo 1996, Almeida-Bethuel-Guo 1997 and Hagan 1982 were read by Ryan's browser agent only and show no mode above n; several indexes were not searched.
 
+### markov_norm_properties
+
+**[Markov inequalities for general norms on polynomials](../problems/markov_norm_properties/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, that answer in the negative questions of M. Baran, L. Bialas-Ciez and others. (1) For every nondecreasing unbounded w \>= 1 there is a weighted coefficient norm q on C\[z\] with \|\|P'\|\| \<= n w(n) \|\|P\|\| for deg P \<= n and Chebyshev constant t(q) = 1 that does not have V. Markov's property (Problem 5.1, Dolomites Res. Notes Approx. 10 (2017), p. 165); with w(n) = 1 + log n it has m(q) = m\*(q) = 1 (Problem 5.2), is not in the class KL (conjectured for all norms in arXiv:1808.01604v1, Remark 6.9) and has C\_inf(q) = 0 \< t(q) (against Conjecture 1 of Dolomites Res. Notes Approx. 17 (2024), p. 118). (2) The norm sum (k!)^(-m) \|\|P^(k)\|\|\_E with E = D u {2}, named in the 2017 list, does not have V. Markov's property for any m \> 1; for any nonempty compact E it has the property exactly if E has the Hoelder continuity property. (3) Problem 5.3, with the Chebyshev polynomial of degree 0 counted: there is a norm whose Chebyshev polynomials are orthogonal for no compactly supported probability measure, and those of the star z^3 in \[0, 1\] are orthogonal for no probability measure on the star. (4) Conjectures 1 and 2 of the 2024 paper fail for the compact set \|z\_1 + z\_2\| \<= 1, \|z\_1 - z\_2\| \<= 1 in C^2, and Conjecture 2 fails for the unit ball of C^2. In CI: the weights of (1) for w(n) = 1 + floor(log\_4 n) up to degree 512. That A. Markov's property alone is not enough was known (Dolomites Res. Notes Approx. 8 (2015), Theorem 2.6, a norm with t(q) = 0). For maximum norms on sets the implication holds by the preprint arXiv:2611.33131. No earlier answer was found in the places listed in STATEMENT.md, but two later papers of the same authors were not read, and neither were Google Scholar, MathSciNet and zbMATH.
+
 ### matmul_small_formats
 
 **[Fast matrix multiplication schemes in small formats](../problems/matmul_small_formats/)**
@@ -1657,3 +1669,15 @@ Reproduction only, no new bound: W(4,4) \> 1048 (Rabung's power-residue colourin
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Not a record: WS(7) \>= 2154, WS(8) \>= 7002, WS(9) \>= 22620 (explicit colourings checked by verify.py; corollaries of Rowley's and Ageron et al.'s constructions applied to S(6) \>= 538) were already on Leaps in Bounds (certificates dated 2026-11-08, before this problem was added) and have since been beaten there: WS(7) \>= 2182 (Eser, 2026-12-12), WS(8) \>= 7114 (Amaru, Zenodo 10.5281/zenodo.24538011, 2026-11-25), WS(9) \>= 23382 (Shelk-dev, 2026-11-28). Read 2026-12-18; those certificates were not re-checked here.
+
+### yolk_largest_radius
+
+**[How large can the yolk of a spatial election be?](../problems/yolk_largest_radius/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for an extremal problem of C. A. Tovey (Math. Social Sciences 59 (2010) 74-87, section 6; author's version p. 17): for which n points in a unit ball of R^m is the yolk radius largest? The yolk is a smallest ball that meets every median hyperplane. For even n the largest radius is 1, only for n/2 voters at each of two opposite points. For odd n the radius is at most 1/2 if m \<= 4 or n \<= 5; this is best possible for m \>= 2 and n \>= 3. For m = 2 this bound is Theorem 1 of Feld, Grofman and Miller (Public Choice 59 (1988) 37-50). For odd n and every m the radius is at most sqrt((n-1)/(3n-1)), which is less than 1/sqrt(3). Theorem 3 describes all configurations with radius 1/2 for m = 2 and m = 3; by it the remark in the paper of 1988 that in the plane the voters must then be at three places holds for n = 3 and not for odd n \>= 5. Theorem 5 is the same bound in hyperbolic space: for an odd number of points in dimension at most 4 some ball of radius (1/2) ln 3 meets all median hyperplanes. In CI, in exact arithmetic: eight configurations with 3 to 9 voters whose yolk radius is exactly half the radius of a ball that contains them, among them 5 voters at 4 places in a plane. Not settled: the largest radius for m \>= 5 and odd n \>= 7, which lies between 1/2 and sqrt((n-1)/(3n-1)). Nothing beyond the paper of 1988 was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched.

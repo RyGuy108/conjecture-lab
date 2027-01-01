@@ -1,0 +1,76 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md: r is the yolk radius of n voters in R^m.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "extremal_examples"
+kind = "existence"
+statement = "the yolk radius is exactly half the radius of a ball that contains all voters for examples with 3 voters at 3 places in a plane; 5 voters at 4 places in a plane; 7 voters at 4 places in a plane; 7 voters at 5 places in a plane; 7 voters at 5 places in space; 9 voters at 6 places in space; 5 voters at 4 places in space"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "PROOF.md, Lemma 0 (the yolk radius is the least largest distance from the hulls of the majorities)"
+novelty = "none"
+previous_best = ""
+previous_best_source = "three places in a plane: Feld, Grofman and Miller, Public Choice 59 (1988), p. 42-43 (opened 2026-12-27)"
+
+[[claim]]
+id = "bound_low_dimension"
+kind = "nonexistence"
+statement = "there are no n voters in a ball of radius R in R^m with n odd and yolk radius more than R/2, if m <= 4 or n <= 5"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "m = 2: Theorem 1 of Feld, Grofman and Miller, Public Choice 59 (1988), p. 40 and 42 (opened 2026-12-27); stated there without a dimension on p. 40, proved for the plane"
+
+[[claim]]
+id = "bound_any_dimension"
+kind = "nonexistence"
+statement = "there are no n voters in a ball of radius R in R^m with n odd and yolk radius r with (3 n - 1) r^2 > (n - 1) R^2"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 4; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found for m >= 3 with a proof (searches of 2026-12-27 and 2026-12-28)"
+
+[[claim]]
+id = "hyperbolic_form"
+kind = "nonexistence"
+statement = "there are no n points of the hyperbolic space of dimension m and curvature -1, with n odd and m <= 4 or n <= 5, such that no ball of radius (1/2) ln 3 meets every hyperplane with at least n/2 of the points on each closed side; and there are none in any dimension if the radius is artanh(1/sqrt(3))"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 5; the description of Klein's model of hyperbolic space (Ratcliffe, Foundations of Hyperbolic Manifolds, section 6.1, cited through arXiv:2612.28949v1); not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found (searches of 2026-12-28)"
+
+[[claim]]
+id = "extremal_configurations"
+kind = "nonexistence"
+statement = "there are no n voters in the unit ball of R^m, m = 2 or 3 and n >= 3 odd, with yolk radius 1/2 other than those described in Theorem 3 of PROOF.md, and each of those has yolk radius 1/2"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 3; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "for m = 2 a shorter list, which is complete for n = 3 only: Feld, Grofman and Miller, Public Choice 59 (1988), p. 42-43 (opened 2026-12-27)"
+
+[[claim]]
+id = "even_number"
+kind = "nonexistence"
+statement = "there are no n voters in the unit ball, n even, with yolk radius more than 1, and none with yolk radius 1 except n/2 voters at each of two opposite points of the unit sphere"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found (searches of 2026-12-27)"

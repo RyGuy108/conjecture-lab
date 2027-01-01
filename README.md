@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (128 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **138** |
+| **Problems** (130 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **140** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 46 |
-| 🟡 Written proof, waiting for a review of its current text | 1 |
+| 🟡 Written proof, waiting for a review of its current text | 3 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **897 single claims**. A script in CI checks 626 of them, 136 were checked by program outside CI, 134 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **908 single claims**. A script in CI checks 628 of them, 136 were checked by program outside CI, 143 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -152,6 +152,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Least sum of squared distances in a convex polygon of given perimeter](problems/polygon_squared_distances/) | A convex n-gon of perimeter 1 has sum of squared vertex distances at least (n² − 1)/(8n), and this is best possible for every n. Written proof, reviewed for correctness by another model. [Details](docs/results.md#polygon_squared_distances) |
 | 🟢 | [Log-concavity of the h*-polynomials of the r-stable second hypersimplices (Braun-Solus)](problems/r_stable_second_hypersimplex/) | Conjectures 4.16 and 4.17 of Braun and Solus hold. octopus-sios/math-killer proved 4.16 first. [Details](docs/results.md#r_stable_second_hypersimplex) |
 | 🟢 | [Lengthening all edges of a simplex: the sharp volume bound in every dimension](problems/simplex_edge_lengthening/) | If every edge of a simplex grows by t, the volume grows at least by the factor (1 + t/mean edge)ⁿ, in every dimension; Schwartz had this for tetrahedra. In hyperbolic space the volume grows too. Written proofs; correctness reviewed. [Details](docs/results.md#simplex_edge_lengthening) |
+| 🟡 | [How large can the yolk of a spatial election be?](problems/yolk_largest_radius/) | For an odd number of voters in a ball of radius R, the yolk radius is at most R/2 in dimension 3 and 4 (in the plane: known since 1988) and for up to 5 voters, and less than R/sqrt(3) in every dimension. Written proof, waiting for review. [Details](docs/results.md#yolk_largest_radius) |
 | 🔵 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | A 59-point set for n = 28. S. Park published one of the same size first. [Details](docs/results.md#cube_no_four_coplanar) |
 | 🔵 | [Cube no-three-in-line: large point sets in the n×n×n grid](problems/cube_no_three_in_line/) | Sets of 194 points for n = 12 and 222 points for n = 13, and bounds for n = 14 to 18. [Details](docs/results.md#cube_no_three_in_line) |
 | 🔵 | [Three-colour L-problem: colour the n x n grid with no monochromatic L](problems/grid_l_three_colour/) | No such colouring of the 21 × 21 grid found. The known bounds 21 ≤ R₃(L) ≤ 493 stand. [Details](docs/results.md#grid_l_three_colour) |
@@ -227,6 +228,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Magnetization jump of the classical Heisenberg antiferromagnet on the icosahedron](problems/icosahedron_spin_jump/) | The magnetization jumps at exactly one field, 2.938068 < h* < 2.938070, by more than 0.385. Schroeder and others found this jump numerically in 2005. [Details](docs/results.md#icosahedron_spin_jump) |
 | 🟢 | [Magnetic n-vortices of degree n >= 3 become degenerate at some coupling](problems/magnetic_vortex_degeneracy/) | For every n ≥ 3 the n-vortex is degenerate at some coupling λ between 1 and 900, and has at least 2n negative eigenvalues for λ ≥ 900. [Details](docs/results.md#magnetic_vortex_degeneracy) |
 | 🟢 | [The (1+N)-vortex problem with identical weak vortices has exactly three relative equilibria](problems/one_plus_n_vortex_equilibria/) | The limit potential has exactly three critical points up to symmetry, for every N ≥ 3. [Details](docs/results.md#one_plus_n_vortex_equilibria) |
+| 🟡 | [Markov inequalities for general norms on polynomials](problems/markov_norm_properties/) | A. Markov's inequality and a positive Chebyshev constant do not give V. Markov's inequality for a general norm on polynomials. Written proof, waiting for review. [Details](docs/results.md#markov_norm_properties) |
 | 🔵 | [Small dense Kuramoto networks with a stable unsynchronized state](problems/kuramoto_small_witness/) | Exact examples, such as density 29/43 on 44 oscillators. They follow from a published theorem. [Details](docs/results.md#kuramoto_small_witness) |
 | 🔵 | [Rigorous bounds on the square-lattice site percolation threshold](problems/percolation_threshold_bounds/) | p_c ≤ 0.64614, a reproduction. Later claims by others, not reviewed, are lower. [Details](docs/results.md#percolation_threshold_bounds) |
 | ⚪ | [Existence proofs for numerically found three-body periodic orbits](problems/three_body_orbit_proofs/) | Sixteen periodic free-fall orbits, found numerically by Hristov and others, exist. [Details](docs/results.md#three_body_orbit_proofs) |
