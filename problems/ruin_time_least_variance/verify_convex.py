@@ -15,6 +15,8 @@ a list of whole numbers g_1, g_2, ... The script checks, for every t from 0 to 1
   2. P(T > t) = F_(t+1) - F_t under that rule. It is the chance that a sum of independent times is larger than t, one time for each g in the
      list: the first time at which a walk with steps +2 and -2, started at g, is at g + 2 or at -(g + 2).
 
+A record may hold some totals only; then there is no line CLAIM. convex.json itself is refused unless it has every total from 1 to 16.
+
 All numbers are integers; means and chances for t rounds are multiplied by 2^t. Nothing is imported from this folder.
 """
 
@@ -151,6 +153,7 @@ def main(argv: list[str] | None = None) -> int:
     path = Path(args[0]) if args else RECORDED
     try:
         rows = check(json.loads(path.read_text(), object_pairs_hook=no_repeats))
+        need(path.resolve() != RECORDED.resolve() or len(rows) == MOST, f"not every total from 1 to {MOST} is there")
     except (Refused, ValueError) as error:
         print(f"REJECTED {path}: {error}", file=sys.stderr)
         return 1
@@ -161,7 +164,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"CLAIM: for all {sum(count for _, count in rows)} states with at most {most} units and all t from 0 to {ROUNDS + 1}, always playing a closest "
             f"pair gives the largest mean of min(T, t) over all strategies, and P(T <= t) is then, for t up to {ROUNDS}, that of the sum of "
-            f"independent hitting times whose list is in convex.json"
+            f"independent hitting times whose list is in {path.name}"
         )
     return 0
 

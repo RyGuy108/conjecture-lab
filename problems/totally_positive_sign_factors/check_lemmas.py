@@ -1,4 +1,4 @@
-"""Test the statements of PROOF.md with fractions.
+"""Test the statements of PROOF.md with fractions. The construction itself is taken from search.py.
 
 Run from the repo root: uv run python problems/totally_positive_sign_factors/check_lemmas.py [--self-test]
 
@@ -11,6 +11,7 @@ import random
 import sys
 from fractions import Fraction
 from itertools import combinations, product
+from math import comb
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[2]))
@@ -22,6 +23,7 @@ from problems.totally_positive_sign_factors.search import (
     inverse,
     is_tp,
     minors,
+    split,
     times,
 )
 
@@ -50,6 +52,30 @@ def random_tp(n: int, rng: random.Random) -> Matrix:
             step[i][i + 1] = Fraction(rng.randint(0, 5))
         out = times(out, step)
     return out
+
+
+def below(b: tuple[int, ...], a: tuple[int, ...]) -> bool:
+    return all(x <= y for x, y in zip(b, a, strict=True))
+
+
+def section_lemma_one(change: str = "") -> None:
+    """Fact (iii) for the binomial matrices up to order 6, and Lemma 1 with the minors of both factors for random L up to order 4."""
+    for n in range(1, 7):
+        minor = minors([[Fraction(comb(i, j) if change != "ones below the diagonal" else int(j <= i)) for j in range(n)] for i in range(n)])
+        for k in range(1, n + 1):
+            for a, b in product(combinations(range(n), k), repeat=2):
+                need((minor(a, b) > 0) == below(b, a) and minor(a, b) >= 0, "(iii)")
+    rng = random.Random(8)
+    for _ in range(60):
+        n = rng.randint(2, 4)
+        low = [[Fraction(rng.randint(-5, 5) if j < i else int(i == j)) for j in range(n)] for i in range(n)]
+        first, second = split(low)
+        if change == "L_2 = I":
+            first, second = low, diagonal([1] * n)
+        need(times(low, second) == first, "Lemma 1, L L_2 = L_1")
+        for m in (first, second):
+            need(all(m[i][i] == 1 and not any(m[i][i + 1 :]) for i in range(n)), "Lemma 1, triangular with diagonal entries 1")
+            need(is_tp(m), "Lemma 1, the factors are TP")
 
 
 def section_three(change: str = "") -> None:
@@ -117,7 +143,12 @@ def section_two(change: str = "") -> None:
             need(not (one_sign and is_tp([[abs(x) for x in row] for row in signed])), "two factors")
 
 
-SECTIONS = {"three": (section_three, ["without the last S"]), "facts": (section_facts, ["inverse without signs"]), "two": (section_two, ["identity"])}
+SECTIONS = {
+    "lemma one": (section_lemma_one, ["ones below the diagonal", "L_2 = I"]),
+    "three": (section_three, ["without the last S"]),
+    "facts": (section_facts, ["inverse without signs"]),
+    "two": (section_two, ["identity"]),
+}
 
 
 def main(argv: list[str] | None = None) -> int:

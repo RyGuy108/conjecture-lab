@@ -4,8 +4,8 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-- **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md, Theorem 1): there is a constant c > 0 with dist(A)^2 <= (1 - c) dep(A)^2 for every n and every complex n x n matrix A. The known gain was 1/n, somewhat more for n = 3, 5, 6, 7 (Barrlund 1998), and about 1.27/n for large n. The proof is self-contained up to textbook facts.
-- **The size of c:** it was not worked out. The proof gives a very small number, at most 1/81000, so for small and medium n the known 1/n is better.
+- **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md, Theorem 1): there is a constant c > 0 with dist(A)^2 <= (1 - c) dep(A)^2 for every n and every complex n x n matrix A. The known gain was of the order 1/n: n/(n(n - 1) + 2), which is more than 1/n, for every n >= 3, and about 1.27/n for large n (both Laszlo 2003). The proof is self-contained up to textbook facts.
+- **The size of c:** it was not worked out. The proof gives a very small number, at most 1/81000, so for small and medium n the known bounds are better.
 - **The best constant is at most 3/8** (Proposition 2): by a matrix of order 5, the cyclic one with the entries 1, 1, 1, 1, 4. The reduction is a written proof. **By program, in CI, with whole numbers:** the inequality that it leads to.
 - **For n = 2** dist(A)^2 = dep(A)^2/2 for every A (Proposition 2, written proof).
 
