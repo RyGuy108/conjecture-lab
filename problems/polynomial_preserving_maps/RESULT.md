@@ -29,6 +29,8 @@ The proof was written by account A and read twice line by line on the same model
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-31, account A), and the change has not been reviewed:** section 1 has the reason why the form N exists, and section 3 a pair of points at which the map is not additive. No theorem changed.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model. The author is account A on another model. The reviewer re-derived every section by hand, read the source, read `verify.py` line by line, wrote a program of his own and fed `verify.py` thirteen records of his own. The helper wrote a second program and made 49 records; the reviewer ran that program again and checked each of the helper's findings against the text before taking it over. This is a review of correctness, not of novelty.
