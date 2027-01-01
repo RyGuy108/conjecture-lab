@@ -6,7 +6,7 @@ Let G_n be the n x n matrix with the entries gcd(i,j), lambda_n its largest eige
 
 **Theorem.** For every n >= 1, s_n/n > v_n. Hence lambda_n > v_n.
 
-The source conjectures lambda_n > v_n for all n (p. 1029) and mentions the stronger inequality s_n/n > v_n as suggested by examples (p. 1036). The second follows from the first because lambda_n is at least the Rayleigh quotient s_n/n of the vector of ones.
+The source conjectures lambda_n > v_n for all n (p. 1029) and mentions the stronger inequality s_n/n > v_n as suggested by examples (p. 1037). The second follows from the first because lambda_n is at least the Rayleigh quotient s_n/n of the vector of ones.
 
 For n <= 2000 the inequality is checked by verify.py with whole numbers. The proof below is for n >= 2000. log is the natural logarithm, {t} the fractional part of t, gamma Euler's constant, tau(m) the number and sigma(m) the sum of the divisors of m, mu and phi are the functions of Moebius and Euler, and Z = zeta(2) = pi^2/6. All sums over m, k and e run over positive integers.
 
@@ -24,7 +24,7 @@ The function P(t) = ({t}^2 - {t})/2 is continuous, has the derivative {t} - 1/2 
 
   D(x) = 2x(log s + gamma - ({s} - 1/2)/s + rho) - 2 sum_{k <= M} {x/k} - (s - {s})^2 = x log x + (2 gamma - 1)x + s - {s}^2 + 2x rho - 2 sum_{k <= M} {x/k}.
 
-So Delta(x) <= s + 1/4, and since the last sum is at most M, Delta(x) >= s - {s}^2 - 1/4 - 2(s - {s}) >= -s - 1/4. QED
+So Delta(x) = s - {s}^2 + 2x rho - 2 sum_{k <= M} {x/k}. Here 2x rho is at most 1/4 in absolute value, and the terms with {s}^2 and {x/k} are not positive. So Delta(x) <= s + 1/4, and since the last sum is at most M, Delta(x) >= s - {s}^2 - 1/4 - 2(s - {s}) >= -s - 1/4. QED
 
 ## 2. Two more sums
 
@@ -65,7 +65,7 @@ The terms that are subtracted fall as n grows: the derivative of (5 + L)(1 + L)/
 
 ## 5. The constants
 
-c = -0.16803..., zeta'(2) = -0.93754..., zeta(3/2) = 2.61237..., kappa = 0.24434.... `check_lemmas.py` computes them with bounds for the rest of each series.
+c = -0.16803..., zeta'(2) = -0.93754..., zeta(3/2) = 2.61237..., kappa = 0.24434... (digits cut off, not rounded). `check_lemmas.py` computes them with bounds for the rest of each series.
 
 ## 6. Remark
 

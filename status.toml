@@ -215,7 +215,7 @@ verify = ["verify.py"]
 source = ["arXiv:2104.12172", "doi:10.4171/em/442", "doi:10.1007/s10998-023-00527-4"]
 statement = "question of Fleischer, Mehlhorn, Rote, Welzl and Yap (1992) quoted in section 1, for polygons with n - k vertices; and its version for polygons around P"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "2ecaa862c3f7dd8489834e91097d9ed20437eafd"
+reviewed_commit = "8481a09ab4946a1f0b24263c446830ff6f638e9c"
 
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
@@ -372,7 +372,7 @@ verify = ["verify.py"]
 source = ["https://dml.cz/handle/10338.dmlcz/145886"]
 statement = "(3), p. 1029, and the stronger conjecture on p. 1037"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "bff9cfb059870caba8cfef30572f60158b090474"
+reviewed_commit = "6b3b5878031793d24d7f1b6284e947828549516f"
 
 [problems.generalized_schur_four_colour]
 title = "Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)"
@@ -777,7 +777,7 @@ verify = ["verify.py"]
 source = ["doi:10.7153/mia-01-30"]
 statement = "L. Laszlo, Math. Inequal. Appl. 6 (2003), p. 223, on the conjecture on p. 306 of the source"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "58dbbe103a130ca412ee44f3ffe78632e108702a"
+reviewed_commit = "cdc7c246d4a3258862146c3862dd983fba371e82"
 
 [problems.octahedron_ramsey_k222]
 title = "Two-colour Ramsey number of the octahedron K_{2,2,2}"
@@ -876,7 +876,7 @@ verify = ["verify.py"]
 source = ["https://dml.cz/dmlcz/130378"]
 statement = "Problem, p. 29"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "12d7c656cc3ddd33d5ed6e664230117007bdb24f"
+reviewed_commit = "0812421e0f06f343e3d4aef2040a1f5c437b391c"
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
@@ -1232,7 +1232,7 @@ verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1133"]
 statement = "last remark, p. 211"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "7ffb6a419588fe003a1bac082c260206a201f3b3"
+reviewed_commit = "9dcd10a9ae8c65568e0c19603d4bdc0246d45f08"
 
 [problems.symmetric_hitting_times]
 title = "Graphs with symmetric hitting times that are not regular"
@@ -1354,7 +1354,7 @@ verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1191"]
 statement = "question in the abstract and on p. 168"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "a259f3ff94e418cf3a778826400aade884fdf948"
+reviewed_commit = "dcc44d275b58b2cb0f9090dc2dee6eac3e18f24b"
 
 [problems.tournament_hall_exponent]
 title = "The largest Hall exponent of the line digraph of a strong tournament"
