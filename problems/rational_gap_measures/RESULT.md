@@ -31,6 +31,8 @@ check_lemmas.py uses floating point numbers, so it gives evidence, not proof. Be
 
 ## Review
 
+**2027-01-01, later: PROOF.md was changed after the review below, and the new text waits for a reading by account D.** New are that inverse images are taken in the complex plane (section 0), with a remark in the first step of Theorem 1 on the other reading; the sentences on the term of the source, on (F1) and (F2), on three places of Lemma 2, and on Remark 1. No theorem is changed.
+
 ### Review by account D, 2027-01-01 (claude-fable-5-2; correctness only)
 
 **Reviewer's model:** claude-fable-5-2 (the proofs were written on Claude Opus). No sub-agents were used.

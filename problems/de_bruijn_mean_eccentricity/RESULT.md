@@ -36,6 +36,8 @@ Before the folder was made, the proof was read line by line by a second reader o
 
 ## Review
 
+**2027-01-01, later: PROOF.md was changed after the review below, and the new text waits for a reading by account D.** New are the digit printed in the source for d = 4 (section 0) and the use of Lemma 2 in the proof of Lemma 3. No theorem is changed.
+
 ### Review by account D, 2027-01-01 (Claude Fable 5.2, correctness only)
 
 **Reviewer's model:** claude-fable-5-2. The proof was written on Claude Opus. I used no sub-agents.

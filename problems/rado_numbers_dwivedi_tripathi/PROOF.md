@@ -3,7 +3,7 @@
 Definitions as in STATEMENT.md. Colours are R (red) and B (blue). Throughout, d = −c ≥ 0. Every step below was
 worked out in this repository on 2027-01-01 unless a source is named; a second reader on the same model checked
 sections 1 to 6 line by line the same day, and a further reader on the same model checked Lemma 6.1, Remark 6.4 and
-the existence question again and found Lemmas 6.5 and 6.6 (so none of this is a review by a different model). Steps 0 to 6 of
+the existence question again and found Lemmas 6.5 and 6.6. The reviews by a different model are in RESULT.md. Steps 0 to 6 of
 section 3 reuse one chain from source (A); it is proved again here with its ranges.
 
 A remark used everywhere: in a colouring with no monochromatic solution, if two entries of a solution have one
@@ -12,7 +12,7 @@ situation cannot occur in such a colouring at all, so the conclusion still holds
 
 ## 1. The lower bound (source (A) Theorem 2, source (B) Theorem 5, Arora–Dwivedi–Tripathi EJC Theorem 13(ii))
 
-**Lemma 1.1.** Let a_1, ..., a_k ≥ 1 (k ≥ 1) with sum S, let d ≥ 0 and T = S − 1 + d ≥ 1, N = (S + 2)T. Colour
+**Lemma 1.1.** Let a_1, ..., a_k ≥ 1 (k ≥ 1) with sum S, let d ≥ 0 and suppose that T = S − 1 + d ≥ 1, and let N = (S + 2)T. Colour
 [1, T] and [(S + 1)T + 1, N] with 0 and [T + 1, (S + 1)T] with 1. No solution of a_1 x_1 + ... + a_k x_k + d = z in
 [1, N] is monochromatic. So the Rado number of that equation is at least (S + 2)(S − 1 + d) + 1.
 
@@ -72,7 +72,7 @@ So for each residue class C mod b, the elements of C in [0, H] are red up to som
 
 **Step 4 (dichotomy).** Put H3 := H − bn − T = (b + 1)T − 2bn + b. Every class C is of one of the types
  (R) every element of C in [0, H3] is red; (B) every element of C in [0, H] is blue
-(exactly one once H3 ≥ b − 1, since then C meets [0, H3]). *Proof.* Suppose (R) fails, and let x' be the least blue
+(exactly one if H3 ≥ b − 1, since then C meets [0, H3]; Step 5 shows that this holds). *Proof.* Suppose (R) fails, and let x' be the least blue
 element of C; it lies in [0, H3]. If x' < b, x' is the least element of C and (B) follows from Step 3(b). Otherwise
 x := x' − b ≥ 0 is red (minimality of x'). (x, 0, x + T) makes x + T blue; (x', n, x' + bn + T) makes x' + bn + T red.
 Both lie in the class C + T, and x + T < x' + bn + T ≤ H3 + bn + T = H: a blue element below a red one of one class in
@@ -91,7 +91,7 @@ element of C.
 C_(b') = C_0; with b' odd, C_0 is (B): a contradiction. ∎
 
 Only Step 6 uses that b' is odd. When b' is even the types do alternate, and a colouring of the kind used in
-source (A)'s Theorem 1 has no monochromatic solution at all: chi(x) = ⌊(x − 1)/2^β⌋ mod 2 on [1, ∞), 2^β ‖ c (in the shifted form,
+source (A)'s Theorem 1 has no monochromatic solution at all: chi(x) = ⌊(x − 1)/2^β⌋ mod 2 on [1, ∞), 2^β ‖ c, where c ≠ 0 because b' is even (in the shifted form,
 Z ≡ X + 2^β (mod 2^(β + 1)) for every triple, because 2^(β + 1) | b and T ≡ 2^β). So Theorem 1 with source (A)'s
 Theorem 1 gives Rad_2(1, a, −1; c) for every a ≥ 1, c ≤ 0.
 
@@ -117,7 +117,7 @@ there, condition (G), the types (R) and (B) of Step 4 and the alternation of Ste
 **Step 7a (periodic form).** For v ∈ [0, H3], chi(v) = f(v mod b), where f(r) is R when the class of r is (R) and B
 when it is (B) (the class meets [0, H3] by (G); type (B) is blue on [0, H] ⊇ [0, H3]). By Step 5, f(r + T) ≠ f(r)
 for every r ∈ Z_b, hence also f(r − T) ≠ f(r). Write g = uT + vb with integers u, v (Bezout); dividing by g,
-1 = u t' + v b', and b' is even, so u t' and u are odd. So f(r + g) = f(r + uT) = f(r) flipped u times, i.e.
+1 = u t' + v b', and b' is even, so u t' and u are odd. So f(r + g) = f(r + uT) is f(r) flipped |u| times, i.e.
 f(r + g) ≠ f(r), and f(r + 2g) = f(r). As 2g | b (b' even), chi(v) = h(v mod 2g) on [0, H3] for a map
 h: Z_(2g) → {R, B} with h(r + g) ≠ h(r) and h(0) = chi(0) = R.
 
@@ -166,8 +166,8 @@ where (i) does not apply, gave the value 43 of the formula too (not in this fold
 
 ## 6. Positive c: the existence question of source (B), p. 8
 
-**Lemma 6.1** (scaling; the statement is Arora–Dwivedi–Tripathi, arXiv v1, Theorem 10, whose printed proof argues
-differently; the proof here is a direct substitution). Let a_1, ..., a_k ≥ 1 with sum S, σ = S − 1, c_0 an integer,
+**Lemma 6.1** (scaling; the statement is the case of two colours and positive coefficients of Arora–Dwivedi–Tripathi, arXiv v1, Theorem 10,
+whose printed proof argues differently; the proof here is a direct substitution). Let a_1, ..., a_k ≥ 1 with sum S, σ = S − 1, c_0 an integer,
 λ ≥ 1. If every 2-colouring of [1, M] has a monochromatic solution of Σ a_i x_i − x_0 = c_0 + σ, then every 2-colouring
 of [1, λ(M − 1) + 1] has one of Σ a_i x_i − x_0 = λ c_0 + σ.
 *Proof.* Map u ∈ [1, M] to φ(u) = λ(u − 1) + 1 ∈ [1, λ(M − 1) + 1] and colour u with the colour of φ(u). Then
@@ -188,8 +188,8 @@ R(a, c; m) ≤ (c − a − m + 3)(a + m − 2)/2 + 1. Together with the parity 
 c_0 = 2, M = S + 1 of Lemma 6.1; c − (a + m − 3) = c − σ is even and positive, so c = 2λ + σ with λ ≥ 1, and
 R(a, c; m) ≤ λS + 1. ∎
 
-At c = a + m − 3 = σ, x_i = 1 for all i is a solution, so R(a, c; m) = 1 (source (B), Theorem 7, is the case
-c = k(a + m − 3) for 4 ≤ m ≤ a).
+At c = a + m − 3 = σ, x_i = 1 for all i is a solution, so R(a, c; m) = 1 (source (B), Theorem 7, treats
+c = k(a + m − 3) for 4 ≤ m ≤ a and 1 < k ≤ a + m − 2, so not this value).
 
 **Remark 6.4** (base c = S − 3; found by the second reader on the same model on 2027-01-01, checked here line by
 line and by program, and checked again line by line by a further reader on the same model the same day). Let
@@ -229,7 +229,8 @@ B + 3 blue. For k = 1, 2, ..., B/2 + 1: if 2k − 1 is red, then (2k − 1, 1, 1
 
 Both chains step through the odd numbers 1, 3, 5, ... and end on B + 1 or B + 3, so they need B even; for odd B they
 never reach a contradiction (check_lemmas.py replays both for every B ≤ 400: each even B ends in the contradiction at
-the last step, each odd B breaks off).
+the last step, each odd B breaks off). There is a reason: for odd B, a + m is odd and the bases c = a + m − 2 and c = a + m − 4 are odd,
+so the parity colouring has no monochromatic solution.
 
 **Corollary 6.7** (a + m even, every c). Let m ≥ 4 and a ≥ 1 with a + m even, B = a + m − 4 (even, ≥ 2) and
 σ = a + m − 3. Then R(a, c; m) exists for every integer c: R(a, σ; m) = 1, and for λ ≥ 1
@@ -251,8 +252,8 @@ R(a, c; m) exists iff c(a + m) is even.
 a + m is even: Corollary 6.7. If a + m is odd and c is even: c = σ gives R = 1, c > σ is Corollary 6.3, and c < σ
 means c ≤ σ − 2 = a + m − 5, which is Remark 6.4 with Lemma 6.1. ∎
 
-So the "desirable result" of source (B), p. 8, holds, for every m ≥ 4 and a ≥ 1, with no citation: the only results
-of source (B) used are its colourings (Theorems 1 and 5), each proved again here. For c ≤ 0 this gives a second
+So the "desirable result" of source (B), p. 8, holds, for every m ≥ 4 and a ≥ 1, with no citation: the only result
+of source (B) used in this section is its parity colouring (Theorem 1), and section 5 uses the colouring of its Theorem 5; both are proved again here. For c ≤ 0 this gives a second
 existence proof beside Corollary 5.1. All four bases use only x_1 and x_2 with coefficient 1 and one more variable,
 so the same argument gives, for any positive coefficients a_1, ..., a_k (k ≥ 3, at least two equal to 1) with sum S,
 that the Rado number of Σ a_i x_i − x_0 = c exists iff S and c are not both odd (a remark of the further reader; not

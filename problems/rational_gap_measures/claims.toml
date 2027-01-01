@@ -44,7 +44,7 @@ previous_best_source = "asked as Problem 9 in arXiv:1612.00862v1, p. 7 (opened 2
 [[claim]]
 id = "description"
 kind = "nonexistence"
-statement = "there is no regular non-polar compact K in R for which exactly one of these holds: K is the intersection of a decreasing sequence F_n^(-1)[-1, 1] with admissible f_n; or there are integers d_n >= 2 such that, with N_n = d_1 ... d_n, every gap position is a multiple of some 1/N_n and the height function satisfies h(2j/N_n - x) = h(x) for all n, 1 <= j < N_n and (j-1)/N_n < x < j/N_n"
+statement = "there is no regular non-polar compact K in R for which exactly one of these holds: K is the intersection of a decreasing sequence F_n^(-1)[-1, 1] with admissible f_n, inverse images taken in the complex plane; or there are integers d_n >= 2 such that, with N_n = d_1 ... d_n, every gap position is a multiple of some 1/N_n and the height function satisfies h(2j/N_n - x) = h(x) for all n, 1 <= j < N_n and (j-1)/N_n < x < j/N_n"
 value = ""
 method = "written-proof"
 check = "unchecked"

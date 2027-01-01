@@ -83,7 +83,7 @@ We write D_p f(x) = f(x + p) + f(x - p). Then (3) says D_c Phi(x) = 2 C(2) Phi(x
 
 *Proof.* **Step 1: y = x + e_i - e_j with x_i >= x_j >= 1, and no player has a fortune strictly between x_j and x_i.** Induction from large Q(x) to small Q(x). Sort x, let c = (1, 2) and g = x_1 - x_2.
 
-1. *x_i and x_j are the two largest values.* Then Phi(y) - Phi(x) = (1 - r_g) Phi(y) by Lemma 1, and this is in P_1.
+1. *x_i and x_j are the two largest values.* Then Phi(y) - Phi(x) = (1 - r_g) Phi(y) by Lemma 1 with the difference x_i - x_j = g, and this is in P_1.
 2. *x_i < x_2.* Then i and j are neither 1 nor 2. In y the player i has x_i + 1 <= x_2. So c holds the two largest values of x and of y, with the same difference g, and Phi(y) - Phi(x) = r_g (Phi(y + c) - Phi(x + c)). Here y + c = (x + c) + e_i - e_j, and in x + c there is still no fortune strictly between x_j and x_i, because player 2 has x_2 - 1 >= x_i. The induction applies.
 3. *x_i = x_2, and we are not in case 1.* We number the players so that i = 2, and then j >= 3. In y the players 1 and 2 have x_1 and x_2 + 1 and hold the two largest values, with the difference g - 1 >= -1 for (1, 2). So Phi(y) = r_(g-1) Phi(y + c) by Lemma 1, and
 
@@ -130,7 +130,7 @@ Sort x, and let p = (i, j) with x_i >= x_j >= 1, c = (1, 2) and g = x_1 - x_2 >=
 
 ### Case 1: x_i < x_2
 
-The pair c holds the two largest values of x, of x + p and of x - p, always with the difference g, because in these states i and j have at most x_i + 1 <= x_2. So by Lemma 1, G_p(x) = r_g G_p(x + c). In x + c the players i and j have the same fortunes as in x, and its Q is larger. So G_p(x + c) is in P_2, or 0.
+The pair c holds the two largest values of x, of x + p and of x - p, always with the difference g, because in these states i and j have at most x_i + 1 <= x_2. So by Lemma 1, G_p(x) = r_g G_p(x + c). In x + c the players i and j have the same fortunes as in x, and its Q is larger. So G_p(x + c) is in P_2: p does not hold the two largest values of x + c, because there player 1 alone is the richest and is not in p.
 
 ### Case 2: x_i = x_1 > x_2, i = 1, j >= 3, x_j < x_2
 

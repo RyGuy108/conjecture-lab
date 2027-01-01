@@ -102,6 +102,8 @@ status.toml, on 2027-01-01:
 
 ## Review
 
+**2027-01-01, later: PROOF.md was changed after the review below, and the new text waits for a reading by account D.** New are the wording points of the two reviews: the head of the file, Lemma 1.1, Steps 4, 6 and 7a, the sources named at Lemma 6.1 and after Corollary 6.3 and Theorem 6.8, and the reason why the chains break off for odd B. No theorem is changed.
+
 ### Review by account D, 2027-01-01 (correctness of PROOF.md; a different model from the author's)
 
 **Reviewer's model:** claude-fable-5-2 (the proofs were written on Claude Opus). No sub-agents. No Lean.

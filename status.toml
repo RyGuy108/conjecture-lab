@@ -297,7 +297,6 @@ verify = ["verify.py"]
 source = ["doi:10.1002/(sici)1097-0037(199710)30:3", "https://www-sop.inria.fr/members/Jean-Claude.Bermond/PUBLIS/BLS97.pdf"]
 statement = "Conjecture, p. 17 of the authors' copy; also in the abstract"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "ba0535a6f41d2ec11d98b8d894ef770e2d5be554"
 
 [problems.ducci_two_dimensional_vanishing]
 title = "Two-dimensional Ducci sequences: which sizes always vanish"
@@ -1056,7 +1055,6 @@ verify = ["verify.py"]
 source = ["https://web.iitd.ac.in/~atripath/publications/Rado_3var.pdf", "https://web.iitd.ac.in/~atripath/publications/Rado_mvar.pdf"]
 statement = "Conjecture 1, p. 10, of INTEGERS 20 (2020) #A36, and Conjecture 1, p. 11, and the question on p. 8, of INTEGERS 22 (2022) #A90"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "bfee31a9cffe1b45419ae768e1244c61ae16197d"
 
 [problems.rado_three_colour_ax_ay_bz]
 title = "Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29"
@@ -1098,7 +1096,6 @@ verify = ["verify.py"]
 source = ["arXiv:1612.00862"]
 statement = "Problem 9"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "64d493461264806e8f938d90dec8ea4050bd1d94"
 
 [problems.regular_induced_six_lower]
 title = "Graphs with no regular induced subgraph on six vertices: lower bounds for N_6 and N_{>=6}"
@@ -1165,7 +1162,6 @@ verify = ["verify.py", "verify_convex.py", "verify_top_pair.py", "verify_constra
 source = ["doi:10.1017/apr.2016.17"]
 statement = "Problem (7), p. 612 and p. 614: a strategy with the least variance of the duration"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "2165a3c8935995b00dd7aa7fc78f8a8abac43a31"
 
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"

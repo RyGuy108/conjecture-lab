@@ -53,6 +53,8 @@ Before the folder was made, two other programs agreed with the formula: value it
 
 ## Review
 
+**2027-01-01, later: PROOF_TOP_PAIR.md and PROOF_BROWNIAN.md were changed after the review below, and the new text waits for a reading by account D.** New are six sentences that the last review asked for (TOP_PAIR: Lemma 4, Step 1, and Case 1 of section 5; BROWNIAN: section 2 on q, Lemma 5 on almost sure convergence, Proposition 7 on the fourth moment between the rounds and on the weights). No theorem is changed.
+
 **PROOF_TOP_PAIR.md, PROOF_BROWNIAN.md and PROOF_CONSTRAINED.md (2027-01-01) are reviewed in the last subsection of this section.** `reviewed_commit` in status.toml is 2165a3c8935995b00dd7aa7fc78f8a8abac43a31 and covers all five proof files. The places that the author asked to have looked at first:
 
 - PROOF_TOP_PAIR.md, section 5: the order of the three cases (Case 2, then 3, then 1); in Case 2 the bracket in (6) when a third player has the fortune x_2; in Case 3b the two ends of the walk; in Case 3d the three equations (11) for g = 0 and the sign argument of Lemma 6.
