@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (138 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **148** |
+| **Problems** (139 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **148** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 47 |
 | 🟡 Written proof, waiting for a review of its current text | 10 |
-| 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
+| 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 51 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
-| ⬜ Open or withdrawn | 10 |
+| ⬜ Open or withdrawn | 9 |
 
-The claim files record **955 single claims**. A script in CI checks 656 of them, 137 were checked by program outside CI, 161 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **957 single claims**. A script in CI checks 658 of them, 137 were checked by program outside CI, 161 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -111,6 +111,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟡 | [Even-shift Rado numbers: R^e_0(a,b) = a(a+b)(a+b-1) + b for every 2 <= a <= b with a + b even](problems/even_shift_rado_numbers/) | For a x + b y = z with a + b even and 2 <= a <= b, the even-shift Rado number with chi(1) = 0 is a(a+b)(a+b-1) + b, the case left open by Hopkins (2021). Written proof, waiting for review; checked by computer for a + b <= 26. [Details](docs/results.md#even_shift_rado_numbers) |
 | 🔵 | [Chromatic Gallai-Ramsey numbers for cliques (Budden-Poudel)](problems/chromatic_gallai_ramsey_cliques/) | Exact values for 35 three-colour and 332 four-colour cells. Some were known before. [Details](docs/results.md#chromatic_gallai_ramsey_cliques) |
 | 🔵 | [Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)](problems/generalized_schur_four_colour/) | S(4; 3,3,3,6) = 137, S(4; 3,3,3,7) = 175, S(4; 3,3,4,4) = 101 and S(4; 3,4,4,4) = 135. All but the last were published before. [Details](docs/results.md#generalized_schur_four_colour) |
+| 🔵 | [3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14 or 15](problems/hypergraph_ramsey_k4e_k5/) | The number is 14 or 15: an exact certificate excludes 15 points, where the bound of Lidický and Pfender was 16. Whether 14 points are possible is not decided. [Details](docs/results.md#hypergraph_ramsey_k4e_k5) |
 | 🔵 | [Small hypergraph Ramsey numbers: lower bounds](problems/hypergraph_ramsey_lower/) | R(6,6;4) ≥ 633. K. Hashimoto's bound 685 is better. [Details](docs/results.md#hypergraph_ramsey_lower) |
 | 🔵 | [m-bipartite Ramsey numbers BR_m(K_{s,s}, K_{t,t})](problems/m_bipartite_ramsey/) | BR₉(K₂,₂, K₅,₅) = 25, BR₇(K₃,₃, K₄,₄) = 74, BR₈(K₃,₃, K₄,₄) = 52 and further values. Some were known since 1981. [Details](docs/results.md#m_bipartite_ramsey) |
 | 🔵 | [Two-colour Ramsey number of the octahedron K_{2,2,2}](problems/octahedron_ramsey_k222/) | Still 30 or 31. A colouring of K₃₀ that would show 31 has no symmetry of prime order 7 or more. [Details](docs/results.md#octahedron_ramsey_k222) |
@@ -128,7 +129,6 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | ⚪ | [Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29](problems/rado_three_colour_ax_ay_bz/) | The number is 15³·b for these b, as conjectured. The upper bounds are computational evidence. [Details](docs/results.md#rado_three_colour_ax_ay_bz) |
 | ⚪ | [Three-colour Rado number of ax + 11y = 11z](problems/rado_three_colour_b11/) | a³ + a² + 23a + 1 for 17 ≤ a ≤ 32, a ≠ 22, with evidence for the same formula up to a = 52. [Details](docs/results.md#rado_three_colour_b11) |
 | ⬜ | [Unordered canonical Ramsey number CR(4,4): lower bound](problems/canonical_ramsey_cr44/) | *Open.* CR(4,4) ≥ 37, which follows from a theorem of Araujo and Peng. Nothing better found. [Details](docs/results.md#canonical_ramsey_cr44) |
-| ⬜ | [3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14, 15 or 16](problems/hypergraph_ramsey_k4e_k5/) | *Open.* The known lower bound 14 is reproduced. Whether 14 is the value is not decided. [Details](docs/results.md#hypergraph_ramsey_k4e_k5) |
 | ⬜ | [Ramsey number of the Petersen graph: lower bound R(P,P) >= 23?](problems/petersen_ramsey_lower/) | *Open.* R(P, P) ≥ 22 is reproduced (McCarthy, arXiv:2612.06228). Whether R(P, P) ≥ 23 is open. [Details](docs/results.md#petersen_ramsey_lower) |
 
 ### Codes, designs and set systems

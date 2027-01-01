@@ -1,0 +1,32 @@
+# What this problem establishes; format in README.md. Nothing is claimed as new. Not claimed: R = 14
+# (codegree_manifest.json and cube_manifest.json are partial runs).
+
+[[claim]]
+id = "r_ge_14"
+quantity = "R(K4-e,K5;3)"
+kind = "lower"
+value = "14"
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = { at = "/colourings/0/n", plus = 1 } }
+rests_on = "no theorem: verify.py searches every 4-set and 5-set with no symmetry"
+novelty = "none"
+previous_best = ">= 14"
+previous_best_source = "G. Exoo, J. Combin. Math. Combin. Comput. 2 (1987) 5-11, as cited in arXiv:1704.03592 (opened 2026-12-17)"
+
+[[claim]]
+id = "r_le_15"
+quantity = "R(K4-e,K5;3)"
+kind = "upper"
+value = "15"
+method = "exhaustive"
+check = "ci"
+verify = "verify_upper.py"
+record = "upper15_certificate.json"
+bind = { value = "/n" }
+rests_on = "the double counting argument in the docstring of verify_upper.py, proved in RESULT.md (The upper bound): a good colouring of T(n) would make a sum over its 7-sets non-negative; the script computes the summand exactly for every good colouring of 7 points up to isomorphism, which it lists itself"
+novelty = "none"
+previous_best = "<= 16"
+previous_best_source = "Lidický and Pfender, arXiv:1704.03592, Theorem 9 (opened 2026-12-17)"

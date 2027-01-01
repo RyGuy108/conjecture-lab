@@ -628,15 +628,15 @@ Four nonlinear codes beat the 2010 table of Charon, Cohen, Hudry, Lobstein (Eur.
 
 ### hypergraph_ramsey_k4e_k5
 
-**[3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14, 15 or 16](../problems/hypergraph_ramsey_k4e_k5/)**
+**[3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14 or 15](../problems/hypergraph_ramsey_k4e_k5/)**
 
-- **Status:** open
-- **Strength:** ⬜ Open or withdrawn
-- **Checks:** `verify.py`, SAT proofs: unchecked
-- **Novelty:** none
+- **Status:** partial
+- **Strength:** 🔵 Computation or explicit construction, every recorded claim checked by a script in CI
+- **Checks:** `verify.py`, `verify_upper.py`, SAT proofs: unchecked
+- **Novelty:** nothing new claimed
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
-Reproduction, not new: R(K4^(3)-e, K5^(3); 3) \>= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give \<= 16) from a 13-point colouring invariant under x -\> x+1, x -\> 3x on Z\_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S\_14 (8 timed out), and annealing never below 6 violations at n = 14. Partial cube-and-conquer of the full symmetry-broken n = 14 instance (cube\_manifest.json, max depth 10): 157,701 cubes refuted, each with an LRAT proof checked by the repo's own lrat\_check.c only (computational evidence, not proof), 696,254 cubes refuted by unit propagation, 5,429 cubes still open (5,107 untried, 322 undecided at the maximum depth), none SAT; n = 14 is not decided and the run is paused. The range 14 \<= R \<= 16 stays open. The cube refutations are unchecked by any established checker (drat-trim's lrat-check, cake\_lpr), and their proofs are not stored.
+14 \<= R(K4^(3)-e, K5^(3); 3) \<= 15. Upper bound: there is no 2-colouring of the triples of 15 points with at most 2 red triples on every 4 points and a red triple on every 5, by a flag-algebra type certificate with exact counts and integrality inequalities (upper15\_certificate.json), checked in integers by verify\_upper.py over all 5,353 good colourings of 7 points; the bound in the literature is 16 (Lidický and Pfender, arXiv:1704.03592). No earlier source for 15 was found, but Zenodo, Google Scholar, MathSciNet and the papers citing Lidický and Pfender were not searched, and no novelty review has been made. Lower bound: a reproduction, not new (Exoo 1987, as cited there), from a 13-point colouring invariant under x -\> x+1, x -\> 3x on Z\_13, checked by verify.py. n = 14 is not decided. Computational evidence only, with LRAT proofs accepted by the repo's own lrat\_check.c, unchecked by any established checker and not stored: of the 18 cases by largest codegree, 11 are refuted (codegree 1, 2, 6, 7 and one of two with 3), so a 14-point colouring would have largest codegree 3, 4 or 5 (codegree\_manifest.json); an older cube-and-conquer (cube\_manifest.json) has 5,429 cubes open. Solver output without a certificate: no 14-point colouring is invariant under a permutation of 126 of the 134 non-identity cycle types of S\_14 (8 timed out).
 
 ### hypergraph_ramsey_lower
 
