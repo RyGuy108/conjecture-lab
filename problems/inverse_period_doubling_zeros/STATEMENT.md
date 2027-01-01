@@ -4,7 +4,7 @@
 - **Source:** N. Rampersad, M. Stipulanti, "The Formal Inverse of the Period-Doubling Sequence", J. Integer Sequences 21 (2018), arXiv:1807.11899v1, Problem 29, p. 19 (another number in the journal version):
   "Let us define an increasing sequence b = (b_n) satisfying {b_n | n in N} = {m in N | u_m = 0} (sequence A317544 in [15]). We have b = 0, 2, 3, 4, 6, 8, 9, 10, 11, ... Is the sequence b k-regular for some k >= 2?"
 - **Added:** 2026-12-27
-- **Other AI projects on this source:** lefttosolve2/open-math-agents has Lemma 9 of the paper in Lean and says that the question on the positions of 0 is open; no work on that question. Three public lists of open problems name the paper (oneski/left-to-solve-dossiers, dsj1984/whatssettled-data, AccelerateHumanity/open-math-swarm); they were seen in a
+- **Other AI projects on this source:** **one answered the question first:** A. Kravatskiy, alexlegeartis/MathNotSlop, `results/number-theory/rampersad-stipulanti-ipd-zero-positions-nonregular` (https://github.com/alexlegeartis/MathNotSlop, commit 0756e84), a few hours before this folder (Literature check). lefttosolve2/open-math-agents has Lemma 9 of the paper in Lean and says that the question on the positions of 0 is open; no work on that question. Three public lists of open problems name the paper (oneski/left-to-solve-dossiers, dsj1984/whatssettled-data, AccelerateHumanity/open-math-swarm); they were seen in a
   code search and not read.
 
 ## Statement
@@ -21,11 +21,13 @@ There is no Lean statement.
   - `conjecture-lab prior` in the 27 repositories of prior-repos.toml, fetched on 2026-12-27: the source, A317544, "inverse of the period-doubling": the repository above.
   - OpenAlex: the 4 papers listed as citing the source, by title and abstract: none is on this question. alphaXiv, two web search engines: nothing. GitHub code search for the number of the source: the repositories above and one that uses the paper for another purpose.
   - Not searched: Google Scholar, MathSciNet, zbMATH.
+  - 2027-01-01, six more repositories of other AI projects (now in prior-repos.toml): **an earlier answer was found.** A. Kravatskiy, "Nonregular zero positions of the inverse period-doubling sequence (2018)", alexlegeartis/MathNotSlop, `results/number-theory/rampersad-stipulanti-ipd-zero-positions-nonregular`, commit 0756e84 of 26 December 2026, 23:37 UTC. This folder was first committed on 27 December 2026, 04:39 UTC, five hours later. The README and the proof were read there; the proof was compared, not checked line by line.
+    It proves the same theorem, no k >= 2. In the journal version of the source (J. Integer Sequences 21 (2018)) the question is Problem 27, as that note says. Like ours it passes to the gaps and to the positions a_j - j - 1. Then it uses the theorem of Cobham and Durand to reduce to powers of 2, and the largest words of a regular language; ours uses the leading digits 1010 and the least elements above 2^m.
 - **Sources:**
   - The source, opened 2026-12-26, read.
   - J.-P. Allouche, J. Shallit, "The ring of k-regular sequences", Theoret. Comput. Sci. 98 (1992) 163-197: a k-regular sequence with finitely many values is k-automatic. Used as a standard fact, not opened.
 - **What is known:** the source shows that u is 2-automatic, describes the positions of 1 by their binary words, and proves that the sequence of these positions is not k-regular for any k.
-- **Verdict:** open in the source; no solution found in the places above. This folder adds a written proof that the answer is no.
+- **Verdict:** answered first by Kravatskiy (26 December 2026): no. The proof here was written without knowledge of that note and is a second one, by another route in its last two steps. Apart from that only the list of first gaps (verify.py) is not in his note.
 
 ## Target screen
 
