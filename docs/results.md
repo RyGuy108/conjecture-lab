@@ -350,6 +350,18 @@ R\_cyc(NM\_2k,K\_l) = kl for (k,l) = (5,4), (4,6), (3,8), (6,4), (5,5), (7,4). N
 
 Explicit circular words give R\_cyc(NM\_36,K\_10) \>= 181, R\_cyc(NM\_60,K\_7) \>= 211, R\_cyc(NM\_84,K\_8) \>= 337, R\_cyc(NM\_62,K\_9) \>= 281, R\_cyc(NM\_70,K\_9) \>= 321 and R\_cyc(NM\_80,K\_11) \>= 451, each above kl, the value in Conjecture 4.36 of arXiv:2604.16188; checked from the definition by verify.py. PROOF.md proves by hand R\_cyc(NM\_{2(l+8)},K\_l) \>= l^2+9l-9 for l \>= 5, which is above kl from l = 10 on. The conjecture was already refuted, for every fixed l \>= 3 and large k that are not named, by Kucheriya, Petr and Yan (arXiv:2611.08375, Theorem 4.1, Nov 2026); only the explicit cases are from here. No earlier source with an explicit k was found (searches of 2026-12-24; Google Scholar, zbMATH, MathSciNet and the OEIS search not read). Not shown: the smallest k for any l, upper bounds, anything explicit for l \<= 6. PROOF.md was reviewed by account D, on another model, on 2026-12-24 and found to hold (a review of correctness, not of novelty; Theorem 4.1 of arXiv:2611.08375, on which only Corollary 8 rests, was not opened in it).
 
+### de_bruijn_mean_eccentricity
+
+**[Constant words are the worst placed vertices of a de Bruijn network](../problems/de_bruijn_mean_eccentricity/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for the conjecture of J.-C. Bermond, Z. Liu and M. Syska, Mean eccentricities of de Bruijn networks, Networks 30 (1997) 187-203 (p. 17 of the authors' copy). (1) For every d \>= 2 and D \>= 2, in the undirected de Bruijn network of the words of length D over d letters, the mean distance to the other vertices is largest exactly for the d words a...a. (2) In every network of words whose arcs move letters by injective partial maps of the places and write free letters, no ball of radius k has fewer elements than the ball of radius k around a...a; the comparison lemma is a standard compression argument. (3) For fixed d and D -\> infinity the largest mean distance is D - c\_d + o(1), with c\_d given by a recursion; c\_2 = 2.199706..., c\_3 = 1.096052... That D - e(a...a) tends to this c\_d, with a recursion and the values for d = 2 to 7, is in the article; added is that it is the largest value. In CI, in exact arithmetic: (1) and the comparison of all balls for 19 networks (d = 2, D \<= 10; d = 3, D \<= 6; d = 4, D \<= 4; d = 5, D \<= 3), and c\_d for d = 2, 3, 4, 5, 10 to six decimals. The article reports a check for d = 2, D \<= 18. The article was read in the authors' copy of 1993, not in print; no earlier answer was found in the places listed in STATEMENT.md, and Google Scholar, MathSciNet and zbMATH were not searched.
+
 ### ducci_two_dimensional_vanishing
 
 **[Two-dimensional Ducci sequences: which sizes always vanish](../problems/ducci_two_dimensional_vanishing/)**

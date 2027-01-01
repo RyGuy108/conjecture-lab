@@ -1,0 +1,85 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md: UB(d, D) is the undirected de Bruijn network,
+# S(d,D) the largest sum of the distances from one vertex to all others, so (d^D - 1) times the largest mean eccentricity.
+# Nothing is claimed as new: the source was read in the authors' copy, but the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "conjecture"
+kind = "nonexistence"
+statement = "there are no d >= 2 and D >= 2 and no word x in UB(d, D) with two different letters such that the mean distance from x to the other vertices is at least the mean distance from a...a to the other vertices"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "conjectured by Bermond, Liu and Syska, Networks 30 (1997) 187-203, p. 17 of the authors' copy, with a numerical check for d = 2, D <= 18 (read 2027-01-01)"
+
+[[claim]]
+id = "word_networks"
+kind = "nonexistence"
+statement = "there are no word network (arcs move letters by injective partial maps of the places and write free letters), word x, letter a and k >= 0 such that fewer words are within distance k of x than of a...a"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "none found (searches of 2027-01-01); the comparison lemma behind it is a standard compression argument"
+
+[[claim]]
+id = "limit"
+kind = "existence"
+statement = "the limit, for fixed d and D to infinity, of D minus the largest mean eccentricity in UB(d, D); it is c(d) = sum over r >= 1 of (1 - q_r^2), where q_r = sum over 0 <= j < r of (1 - 1/d) d^(-j) q_(r+j+1) and q_r tends to 1"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 3; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "the limit of D minus the mean eccentricity of a...a, with a recursion and values for d = 2 to 7: Bermond, Liu and Syska (1997), Propositions 3.4 and 3.6 (authors' copy, read 2027-01-01); added here is that a...a has the largest value"
+
+[[claim]]
+id = "ub_2_10"
+quantity = "S(d,D)"
+parameters = { d = 2, D = 10 }
+kind = "exact"
+value = "8142"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/networks/8/largest_total", d = "/networks/8/d", D = "/networks/8/D" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "the source reports a check of the conjecture for d = 2, D <= 18 (p. 17 and Table 1)"
+
+[[claim]]
+id = "ub_3_6"
+quantity = "S(d,D)"
+parameters = { d = 3, D = 6 }
+kind = "exact"
+value = "3640"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/networks/13/largest_total", d = "/networks/13/d", D = "/networks/13/D" }
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
+
+[[claim]]
+id = "c_2"
+quantity = "c(d)"
+parameters = { d = 2 }
+kind = "lower"
+value = "1099853/500000"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/limits/0/lower", d = "/limits/0/d" }
+rests_on = "the sum and the recursion in claim limit define c(d); the script also shows that c(2) is less than 1/1000000 larger"
+novelty = "none"
+previous_best = ""
+previous_best_source = "known: 2.199706532 in Table 4, p. 26, of the source (authors' copy)"

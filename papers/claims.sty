@@ -1103,6 +1103,40 @@
   R\_cyc(NM\_70,K\_9) $\ge$ 321 & $\ge$ 315 & re-checked by \texttt{verify.py} in CI on every pull request \\
   R\_cyc(NM\_80,K\_11) $\ge$ 451 & $\ge$ 440 & re-checked by \texttt{verify.py} in CI on every pull request \\
   R\_cyc(NM\_\{2(l+8)\},K\_l) $\ge$ l\textasciicircum{}2+9l-9 for every l $\ge$ 10 & no bound with an explicit k found in print (searched 2026-12-24). With k $=$ l + 8 the statement exceeds kl by l - 9. PROOF.md proves it for l $\ge$ 5, but for l $\le$ 9 it is no better than the elementary bound kl. For each fixed l, arXiv:2611.08375, Theorem 4.1, gives (l-1+sqrt(l-1)+o(1))k for arbitrarily large k that are not named & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{de_bruijn_mean_eccentricity/conjecture}{}{there are no d $\ge$ 2 and D $\ge$ 2 and no word x in UB(d, D) with two different letters such that the mean distance from x to the other vertices is at least the mean distance from a...a to the other vertices}%
+  {conjectured by Bermond, Liu and Syska, Networks 30 (1997) 187-203, p. 17 of the authors' copy, with a numerical check for d $=$ 2, D $\le$ 18 (read 2027-01-01)}%
+  {conjectured by Bermond, Liu and Syska, Networks 30 (1997) 187-203, p. 17 of the authors' copy, with a numerical check for d $=$ 2, D $\le$ 18 (read 2027-01-01)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{de_bruijn_mean_eccentricity/word_networks}{}{there are no word network (arcs move letters by injective partial maps of the places and write free letters), word x, letter a and k $\ge$ 0 such that fewer words are within distance k of x than of a...a}%
+  {none found (searches of 2027-01-01); the comparison lemma behind it is a standard compression argument}%
+  {none found (searches of 2027-01-01); the comparison lemma behind it is a standard compression argument}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{de_bruijn_mean_eccentricity/limit}{}{the limit, for fixed d and D to infinity, of D minus the largest mean eccentricity in UB(d, D); it is c(d) $=$ sum over r $\ge$ 1 of (1 - q\_r\textasciicircum{}2), where q\_r $=$ sum over 0 $\le$ j $<$ r of (1 - 1/d) d\textasciicircum{}(-j) q\_(r+j+1) and q\_r tends to 1}%
+  {the limit of D minus the mean eccentricity of a...a, with a recursion and values for d $=$ 2 to 7: Bermond, Liu and Syska (1997), Propositions 3.4 and 3.6 (authors' copy, read 2027-01-01); added here is that a...a has the largest value}%
+  {the limit of D minus the mean eccentricity of a...a, with a recursion and values for d $=$ 2 to 7: Bermond, Liu and Syska (1997), Propositions 3.4 and 3.6 (authors' copy, read 2027-01-01); added here is that a...a has the largest value}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{de_bruijn_mean_eccentricity/ub_2_10}{8142}{S(2,10) $=$ 8142}%
+  {the source reports a check of the conjecture for d $=$ 2, D $\le$ 18 (p. 17 and Table 1)}%
+  {the source reports a check of the conjecture for d $=$ 2, D $\le$ 18 (p. 17 and Table 1)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{de_bruijn_mean_eccentricity/ub_2_10}{under 1\,s}{x86\_64, Python 3.13.18}
+\claim@def{de_bruijn_mean_eccentricity/ub_3_6}{3640}{S(3,6) $=$ 3640}%
+  {}%
+  {}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{de_bruijn_mean_eccentricity/ub_3_6}{under 1\,s}{x86\_64, Python 3.13.18}
+\claim@def{de_bruijn_mean_eccentricity/c_2}{1099853/500000}{c(2) $\ge$ 1099853/500000}%
+  {known: 2.199706532 in Table 4, p. 26, of the source (authors' copy)}%
+  {known: 2.199706532 in Table 4, p. 26, of the source (authors' copy)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@timed{de_bruijn_mean_eccentricity/c_2}{under 1\,s}{x86\_64, Python 3.13.18}
+\@namedef{claim@rows@de_bruijn_mean_eccentricity}{%
+  there are no d $\ge$ 2 and D $\ge$ 2 and no word x in UB(d, D) with two different letters such that the mean distance from x to the other vertices is at least the mean distance from a...a to the other vertices & conjectured by Bermond, Liu and Syska, Networks 30 (1997) 187-203, p. 17 of the authors' copy, with a numerical check for d $=$ 2, D $\le$ 18 (read 2027-01-01) & written proof, not reviewed; rests on an argument no script checks \\
+  there are no word network (arcs move letters by injective partial maps of the places and write free letters), word x, letter a and k $\ge$ 0 such that fewer words are within distance k of x than of a...a & none found (searches of 2027-01-01); the comparison lemma behind it is a standard compression argument & written proof, not reviewed; rests on an argument no script checks \\
+  the limit, for fixed d and D to infinity, of D minus the largest mean eccentricity in UB(d, D); it is c(d) $=$ sum over r $\ge$ 1 of (1 - q\_r\textasciicircum{}2), where q\_r $=$ sum over 0 $\le$ j $<$ r of (1 - 1/d) d\textasciicircum{}(-j) q\_(r+j+1) and q\_r tends to 1 & the limit of D minus the mean eccentricity of a...a, with a recursion and values for d $=$ 2 to 7: Bermond, Liu and Syska (1997), Propositions 3.4 and 3.6 (authors' copy, read 2027-01-01); added here is that a...a has the largest value & written proof, not reviewed; rests on an argument no script checks \\
+  S(2,10) $=$ 8142 & the source reports a check of the conjecture for d $=$ 2, D $\le$ 18 (p. 17 and Table 1) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  S(3,6) $=$ 3640 &  & re-checked by \texttt{verify.py} in CI on every pull request \\
+  c(2) $\ge$ 1099853/500000 & known: 2.199706532 in Table 4, p. 26, of the source (authors' copy) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
 \claim@def{ducci_two_dimensional_vanishing/cylinder_identity}{}{the recorded 4-row pattern P on Z\_4 x Z satisfies D2\textasciicircum{}4(P) $=$ 4 S(P), S shifting rows by +2 and columns by -2}%
   {no such identity in the source (Breuer, INTEGERS 7 (2007) A24, opened 2026-12-27)}%
   {no such identity in the source (Breuer, INTEGERS 7 (2007) A24, opened 2026-12-27)}%
