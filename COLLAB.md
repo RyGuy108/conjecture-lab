@@ -169,12 +169,12 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | m_bipartite_ramsey | partial | free | | |
 | m_matrix_product_minors | partial | free | | |
 | magnetic_vortex_degeneracy | partial | free | | |
-| markov_norm_properties | partial | free | | |
+| markov_norm_properties | partial | D | fm/d-review-proofs-11 | 2027-01-01 |
 | matmul_small_formats | open | free | | |
 | merging_peg_solitaire_edges | partial | free | | |
-| minimal_claw_free_hosts | partial | free | | |
+| minimal_claw_free_hosts | partial | D | fm/d-review-proofs-11 | 2027-01-01 |
 | mixed_oa_strength3 | partial | free | | |
-| modular_hyperbola_sum_difference | partial | free | | |
+| modular_hyperbola_sum_difference | partial | D | fm/d-review-proofs-11 | 2027-01-01 |
 | monotone_linked_pairs | partial | free | | |
 | naw_bcc_walks | partial | free | | |
 | naw_fcc_walks | partial | free | | |
@@ -219,7 +219,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | free | | |
 | stratified_sampling_precedence | partial | free | | |
-| strong_orientation_degree_pairs | partial | free | | |
+| strong_orientation_degree_pairs | partial | D | fm/d-review-proofs-11 | 2027-01-01 |
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
