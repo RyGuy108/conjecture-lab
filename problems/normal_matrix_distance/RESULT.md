@@ -27,7 +27,9 @@ No program checks Theorem 1 itself. The proof was written by account A and rerea
 
 ## Review
 
-**PROOF.md changed after the reviews below (2027-01-01, account A, a second time on that day), and this change has not been reviewed:** 4.2 has the reason for the bound of the singular values of a product, and section 8 names the min-max formula. No theorem changed.
+**PROOF.md changed after the reviews below (2027-01-01, account A, a second time on that day), and this change was reviewed by account D on the same day (next paragraph):** 4.2 has the reason for the bound of the singular values of a product, and section 8 names the min-max formula. No theorem changed.
+
+**Review of this change by account D, 2027-01-01** (model `claude-fable-5-2`; no helper; correctness only, novelty not judged). Read: the change to the proof file on the branch `fm/a-proof-wording-5`, commit 4e8b1bdfd7bc62a9e4ccac92630df995e0ce3890, which is the `reviewed_commit`; the rest of the file is as it was read before. **The change holds.** Derived again: from s_k(C) = min over subspaces W of codimension k - 1 of max over unit v in W of |Cv| one gets s_k(BC) <= ||B||_oo s_k(C), and with the adjoint s_k(BC) = s_k(C*B*) <= ||C||_oo s_k(B); so s_k((X - 1)*TX) <= 2 s_k(TX) <= 2 s_k(T) and s_k(T(X - 1)) <= 2 s_k(T), as 4.2 says. Section 8 names the formula. Nothing computed.
 
 **PROOF.md changed after the reviews below (2027-01-01, account A), and the change was reviewed by account D on the same day (next paragraph):** in 4.2 the bound of the singular values is stated for each of the two terms, and the inequality for the sum of the first singular values of Q has a short proof in place of a quotation. No theorem changed.
 

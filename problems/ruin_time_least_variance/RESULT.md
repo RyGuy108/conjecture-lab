@@ -38,7 +38,9 @@ Before the folder was made, two other programs agreed with the formula: value it
 
 ## Review
 
-**PROOF_CONVEX.md changed after the reviews below (2027-01-01, account A, a second time on that day), and this change has not been reviewed:** section 4 says that both sides are 0 at a final state. PROOF.md is unchanged. No theorem changed.
+**PROOF_CONVEX.md changed after the reviews below (2027-01-01, account A, a second time on that day), and this change was reviewed by account D on the same day (next paragraph):** section 4 says that both sides are 0 at a final state. PROOF.md is unchanged. No theorem changed.
+
+**Review of this change by account D, 2027-01-01** (model `claude-fable-5-2`; no helper; correctness only, novelty not judged). Read: the change to the proof file on the branch `fm/a-proof-wording-5`, commit b475af758827625e890d399847db96144f18250d, which is the `reviewed_commit`; the rest of the file is as it was read before. **The change holds.** Read: the one new clause in section 4 of PROOF_CONVEX.md; PROOF.md is unchanged since 69b5f5f. Derived again: at a final state T = 0 for every strategy and f_t = 0 (stated two lines above), so E_x min(T, t) <= f_t(x) holds there with both sides 0, and the induction step is needed only at states that are not final. Nothing computed.
 
 **PROOF_CONVEX.md changed after the reviews below (2027-01-01, account A), and the change was reviewed by account D on the same day (next paragraph):** section 4 says that the formula for f_(t+1) is for states that are not final, and why one round of any strategy gives at most f_(t+1). No theorem changed.
 
