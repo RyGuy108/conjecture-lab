@@ -20,8 +20,8 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 | --- | ---: |
 | **Problems** (129 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **139** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
-| 🟢 Written proof, reviewed for correctness by a different model or a person | 46 |
-| 🟡 Written proof, waiting for a review of its current text | 2 |
+| 🟢 Written proof, reviewed for correctness by a different model or a person | 47 |
+| 🟡 Written proof, waiting for a review of its current text | 1 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
@@ -183,6 +183,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | | Problem | Result |
 | --- | --- | --- |
 | ✅ | [Taking one token from one or two piles: when 3 \| T decides](problems/token_game_mod_three/) | With piles of bounded size and at least three odd piles, the player to move loses exactly when 3 divides the number of tokens, with finitely many exceptions. Written proof, reviewed by another model. Lean 4 proof that a threshold exists. [Details](docs/results.md#token_game_mod_three) |
+| 🟢 | [The growth constant of concave partitions: ln pc(n) ~ (9 zeta(3)/pi^2)^(1/3) n^(1/3) (ln n)^(2/3)](problems/concave_partition_growth_constant/) | ln pc(n) ~ (9ζ(3)/π²)^(1/3) n^(1/3)(ln n)^(2/3) for concave partitions. The order is richcfno1/formal-math-studies (Dec 2026), which leaves the constant open. Written proof, reviewed for correctness by another model. [Details](docs/results.md#concave_partition_growth_constant) |
 | 🟢 | [Two-dimensional Ducci sequences: which sizes always vanish](problems/ducci_two_dimensional_vanishing/) | All D2-sequences on n1 x n2 arrays vanish exactly when min(n1, n2) <= 2, against the computational suggestion of Breuer (INTEGERS 7, 2007) for n1 or n2 = 4. Written proof, reviewed for correctness by another model. [Details](docs/results.md#ducci_two_dimensional_vanishing) |
 | 🟢 | [Zeros of the inverse period-doubling sequence](problems/inverse_period_doubling_zeros/) | The positions of 0 in the inverse period-doubling sequence are not k-regular for any k. Written proof, reviewed for correctness by another model. [Details](docs/results.md#inverse_period_doubling_zeros) |
 | 🟢 | [The inverse of the generalized Thue-Morse sequence for primes above 3](problems/inverse_thue_morse_primes/) | Three conjectures of Merta on the inverse of the base-p digit-sum sequence mod p hold for every prime p ≥ 5. Written proof, reviewed for correctness by another model. [Details](docs/results.md#inverse_thue_morse_primes) |
@@ -190,7 +191,6 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [A self-generating numeration system of Garth, Palmer and Ta is based and greedy](problems/self_generating_numeration_based/) | The set generated from 0 by 2x, 4x+1, 16x+3, 32x+11 gives a based, greedy numeration system, as Garth, Palmer and Ta conjectured (INTEGERS 9 Suppl., 2009), and a criterion for a family of such sets. Written proof; correctness reviewed. [Details](docs/results.md#self_generating_numeration_based) |
 | 🟢 | [Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind](problems/sibuya_stirling_second_kind/) | Sibuya's sequence of ratios is strictly decreasing for every n ≥ 3, as he suggested. [Details](docs/results.md#sibuya_stirling_second_kind) |
 | 🟢 | [Sun's primitive-root cycles in finite fields, finite check](problems/sun_primitive_root_cycles/) | For every prime power q > 7 the cycle exists, except for (q, a₀) = (11, 2). An October 2026 preprint claims the same. [Details](docs/results.md#sun_primitive_root_cycles) |
-| 🟡 | [The growth constant of concave partitions: ln pc(n) ~ (9 zeta(3)/pi^2)^(1/3) n^(1/3) (ln n)^(2/3)](problems/concave_partition_growth_constant/) | ln pc(n) ~ (9ζ(3)/π²)^(1/3) n^(1/3)(ln n)^(2/3) for concave partitions. The order is richcfno1/formal-math-studies (Dec 2026), which leaves the constant open. Written proof, waiting for review. [Details](docs/results.md#concave_partition_growth_constant) |
 | 🟡 | [Sums against differences on the modular hyperbola xy = 1 mod n: densities and normal order of c(n)](problems/modular_hyperbola_sum_difference/) | c(n) = #(sums)/#(differences) on xy ≡ 1 mod n has a continuous limit law: c = 1 has density 0, c < 1 a positive density, no monotone normal order. Answers Eichhorn–Khan–Stein–Yankov (2009) Sec. 4.1. Written proof, waiting for review. [Details](docs/results.md#modular_hyperbola_sum_difference) |
 | 🔵 | [A013927: sorting pairs in bins, terms at Winkler's bound](problems/a013927_sorting_pairs/) | a(29) = 551 and a(35) = 805. FlareZ123/sniper published both values earlier. [Details](docs/results.md#a013927_sorting_pairs) |
 | 🔵 | [A067599: no small fixed point of the prime-factorization encoding](problems/a067599_fixed_point/) | No fixed point for 2 ≤ n ≤ 3·10⁷. A public sweep by others reaches 10⁸. [Details](docs/results.md#a067599_fixed_point) |
