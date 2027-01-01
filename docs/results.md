@@ -787,12 +787,12 @@ Written proofs (PROOF.md), reviewed for correctness by account D on another mode
 **[How to lose as little as possible: the best number of tosses](../problems/lose_little_best_tosses/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `7189ece73de2`
 
-Game: Alice's coin shows heads with probability q, Bob's with p \> q; each tosses n times, and Alice wins if she has strictly more heads; N(q, p) is the smallest n that is best for her. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, on questions 4 and 5 of section 11 of V. Addona, S. Wagon and H. Wilf, Ars Math. Contemp. 4 (2011) 29-62. (1) With d = p - q and v = q(1 - q), for p + q \< 1 and d \<= v/100: N = ceil(1/(2d) - 3/2 + 1/(4v) - kappa d + mu d^2 + eps), \|eps\| \<= 26 d^3/v^4, with explicit kappa and mu. (2) Both parts of question 5 are true in this reading: among all pairs of the rescaled domain with N \<= M, the proportion for which N = N^- = ceil(1/(2d) - 3/2 + 1/(4p(1 - p))) fails is O(M^(-1/2)). (3) Both second derivative limits of question 4 are true for every n. (4) Their number n\_0(j) is 2j^2 + O(j), and below 3j^2 for all j \>= 3000; their guess that it is always below 3j^2 fails for j = 2, 3 and 4. In CI, from the binomial sums in exact arithmetic: the best n for 191 pairs, the limits for n \<= 12, and n\_0(j) \>= 16, 31, 48 for j = 2, 3, 4. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar and MathSciNet were searched for citing works only, and zbMATH not at all.
+Game: Alice's coin shows heads with probability q, Bob's with p \> q; each tosses n times, and Alice wins if she has strictly more heads; N(q, p) is the smallest n that is best for her. Written proofs (PROOF.md), reviewed for correctness by account D on another model, not formalised, on questions 4 and 5 of section 11 of V. Addona, S. Wagon and H. Wilf, Ars Math. Contemp. 4 (2011) 29-62. (1) With d = p - q and v = q(1 - q), for p + q \< 1 and d \<= v/100: N = ceil(1/(2d) - 3/2 + 1/(4v) - kappa d + mu d^2 + eps), \|eps\| \<= 26 d^3/v^4, with explicit kappa and mu. (2) Both parts of question 5 are true in this reading: among all pairs of the rescaled domain with N \<= M, the proportion for which N = N^- = ceil(1/(2d) - 3/2 + 1/(4p(1 - p))) fails is O(M^(-1/2)). (3) Both second derivative limits of question 4 are true for every n. (4) Their number n\_0(j) is 2j^2 + O(j), and below 3j^2 for all j \>= 3000; their guess that it is always below 3j^2 fails for j = 2, 3 and 4. In CI, from the binomial sums in exact arithmetic: the best n for 191 pairs, the limits for n \<= 12, and n\_0(j) \>= 16, 31, 48 for j = 2, 3, 4. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar and MathSciNet were searched for citing works only, and zbMATH not at all.
 
 ### m_bipartite_ramsey
 
