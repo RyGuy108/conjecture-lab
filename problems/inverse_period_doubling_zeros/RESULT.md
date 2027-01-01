@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-- **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md): the increasing sequence b of all n with u_n = 0, where u is the inverse period-doubling sequence, is not k-regular for any k >= 2. This answers Problem 29 of arXiv:1807.11899 with no.
+- **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md): the increasing sequence b of all n with u_n = 0, where u is the inverse period-doubling sequence, is not k-regular for any k >= 2. This answers Problem 29 of arXiv:1807.11899 with no. **Not the first answer:** A. Kravatskiy (alexlegeartis/MathNotSlop, `results/number-theory/rampersad-stipulanti-ipd-zero-positions-nonregular`, 26 December 2026) proved the same a few hours earlier (STATEMENT.md).
 - **By program, in CI:** for m = 3 to 22, the least t >= 0 for which b has a gap of 2 at the index 2^m + t: 1, 1, 7, 15, 4, 10, 5, 30, 100, 0, 1, 125, 4, 395, 1424, 3866, 226, 1110, 432, 3733. If b were 2-regular, this list would become periodic. It illustrates the proof and is not a part of it.
 
 Every claim is at novelty level `none` (STATEMENT.md).

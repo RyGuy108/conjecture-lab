@@ -5,7 +5,7 @@
   "We also conjecture that log pc(n) grows as n1/3, i.e. approximately as fast as super-concave partitions."
   (arXiv math/0309065 is the preprint.) The order of growth was settled first by GitHub richcfno1/formal-math-studies, `studies/concave-partition-growth` (2026-12-20), which leaves the constant open; that is the target here.
 - **Added:** 2026-12-27
-- **Other AI projects on this source:** richcfno1/formal-math-studies (above): the order n^(1/3)(ln n)^(2/3) with explicit constants, Lean-checked; its note says "The estimates leave open whether G^3/(nL^2) tends to a constant." No project in prior-repos.toml names the source.
+- **Other AI projects on this source:** richcfno1/formal-math-studies (above): the order n^(1/3)(ln n)^(2/3) with explicit constants, Lean-checked; its note says "The estimates leave open whether G^3/(nL^2) tends to a constant." Since then (read 2027-01-01) alexlegeartis/MathNotSlop, `results/number-theory/snellman-paulsen-concave-partition-growth` (29 December 2026, A. Kravatskiy), gives another proof of the order; it credits the order to richcfno1 and names this folder for the constant, which it does not prove.
 
 ## Statement
 
