@@ -24,7 +24,7 @@ check = "unchecked"
 rests_on = "PROOF.md, Theorem 1; reviewed for correctness by account D on another model (RESULT.md, Review), not formalised"
 novelty = "none"
 previous_best = ""
-previous_best_source = "T_n >= 2 n P^2/(3 pi^2): Januszewski, Geombinatorics XX(3) (2011), as quoted in arXiv:0912.3929v4, p. 2 (opened 2026-12-26). A paper of the same author of 2012 was not read (STATEMENT.md)"
+previous_best_source = "the same bound, proved first by A. Kravatskiy, github.com/alexlegeartis/MathNotSlop, results/geometry/sharp-minimum-squared-vertex-distances, commit 11982ad, 23 December 2026 (opened 2027-01-01), who credits the value to Januszewski. Before that T_n >= 2 n P^2/(3 pi^2): Januszewski, Geombinatorics XX(3) (2011), as quoted in arXiv:0912.3929v4, p. 2 (opened 2026-12-26). A paper of the same author of 2012 was not read (STATEMENT.md)"
 
 [[claim]]
 id = "closed_polygons"

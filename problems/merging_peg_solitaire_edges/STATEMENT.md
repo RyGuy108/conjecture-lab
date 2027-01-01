@@ -25,6 +25,7 @@ There is no Lean statement.
   - Google Scholar (13 citing works, all titles) and MathSciNet (3: MR4522856, MR4190438, MR3619677; also the summary MR4560581 of the survey below), 2026-12-28: jumps and merges together, three colours, caterpillars; no number of edges.
   - Repeated on 2026-12-31: the citing works in OpenAlex (the same 5), a web search for papers since June 2026, alphaXiv and `conjecture-lab prior` (29 repositories; two could not be updated and were searched as older copies): nothing new on this question. A paper of P. Graham (Clank Lab, 10 December 2026) settles products of graphs for the game with jumps.
   - Not searched: Google Scholar and MathSciNet by words, zbMATH.
+  - A separate check through a browser, 2027-01-01: the question was read in the source (p. 66). Searches for merging peg solitaire and for extremal peg solitaire: no formula for the number of edges found. Not read: the survey of de Wiljes and Kreh and the two papers of Beeler. Limits of the whole check: the lists of citing works are incomplete, MathSciNet gave no usable list, zbMATH asked for a human check, and there was no full sweep of Zenodo or of arXiv for October to December 2026. Its report was used here; the pages were not opened again.
 - **Sources:**
   - The source, read in full. The authors give no bound on k. Theorem 2.10 there is the count modulo 3 for bipartite graphs.
   - R. A. Beeler, A. D. Gray, "Peg duotaire on graphs: jump versus merge", Bull. ICA 101 (2024) 83-113: introduction and open problems read. No number of edges for merging.

@@ -52,7 +52,7 @@ From now on char F = 2. Signs do not matter. d(A) is the vector of the diagonal 
 
 **(5)** det A = Pf(Q(A)) for even n, and det A = f(Q(A), d(A)) for odd n.
 
-*Proof.* We may work over the algebraic closure. Let s have the entries a_ii^(1/2) and X = A + s s^T. X is alternate and X_kl^2 = Q(A)_kl. det A = det X + s^T adj(X) s. For even n, adj(X) is alternate: it is symmetric, and its diagonal entries are determinants of alternate matrices of odd order, which are 0. So det A = det X = Pf(X)^2, and squaring each term of Pf(X) gives Pf(Q(A)). For odd n, det X = 0 and adj(X) = p p^T with p_i = pf_i(X): the diagonal entries of adj(X) are the p_i^2, and adj(X) is symmetric and has rank at most 1, so its entry at (i, j) has the square p_i^2 p_j^2. So det A is the square of the sum of the s_i p_i, which is the sum of the d_i pf_i(Q(A)). QED
+*Proof.* We may work over the algebraic closure. Let s have the entries a_ii^(1/2) and X = A + s s^T. X is alternate and X_kl^2 = Q(A)_kl. det A = det X + s^T adj(X) s. For even n, adj(X) is alternate: it is symmetric, and its diagonal entries are determinants of alternate matrices of odd order, which are 0. So det A = det X = Pf(X)^2, and squaring each term of Pf(X) gives Pf(Q(A)). For odd n, det X = 0 and adj(X) = p p^T with p_i = pf_i(X): the diagonal entries of adj(X) are the p_i^2, and adj(X) is symmetric and has rank at most 1 (X adj(X) = 0, so if X has rank n - 1, the columns of adj(X) lie in the kernel of X, which has dimension 1, and if X has smaller rank, adj(X) = 0). So its entry at (i, j) has the square p_i^2 p_j^2, and it is p_i p_j, because in characteristic 2 an element is determined by its square. So det A is the square of the sum of the s_i p_i, which is the sum of the d_i pf_i(Q(A)). QED
 
 **(6)** Q(A + tB) = Q(A) + t d(A) ^ d(B) + t^2 Q(B). And f(Q + d ^ v, d) = f(Q, d) for all v, by adding a multiple of the last row and column. As d(A) ^ d(B) = (d(A) + t d(B)) ^ d(B), we get
 
@@ -96,4 +96,4 @@ Let K = F if F is finite and K the algebraic closure of F if F is infinite. For 
 
 ## 6. Remark
 
-For |F| < n in characteristic 2 nothing is shown here, for even or odd n. For |F| = 2 and n = 3 there are 40320 maps with (1), but only 168 maps (2).
+For |F| < n in characteristic 2 there is no proof here, for even or odd n, only a count: for |F| = 2 and n = 3 there are 40320 maps with (1), but only 168 maps (2).
