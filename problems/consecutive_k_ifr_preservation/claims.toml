@@ -1,0 +1,76 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "table_16"
+kind = "existence"
+statement = "for 2 <= k <= 16 and k <= n <= 8k, in a line and in a circle, result.json says for each consecutive-k-out-of-n:F and 2-within-consecutive-k-out-of-n:F system whether it preserves IFR (3840 systems, 1099 of them do)"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "the reduction of IFR to one function of one variable, a known criterion, which is proved in PROOF.md, section 2, and in short in the header of verify.py"
+novelty = "none"
+previous_best = ""
+previous_best_source = "complete answers for the consecutive-k-out-of-n:F system with k = 4 and 5: Theorems 4 and 5 of doi:10.1017/S0269964800003818 (read 2026-12-31), and for k = 2 and 3, by later papers, in doi:10.1017/S0269964800001455"
+
+[[claim]]
+id = "rule"
+kind = "nonexistence"
+statement = "for n >= k >= 2, in a line or in a circle, there is no consecutive-k-out-of-n:F system that preserves IFR with N_(d-1) > d N_d or loses it with N_(d-1) <= d N_d"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; waiting for a review by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "the rule is Conjecture 5 in Cui, Hawkes and Jalali, doi:10.1017/S0269964800003818, p. 225; that IFR is lost if N_(d-1) > d N_d is Theorem 2 there, from Hwang and Yao 1990 (read 2026-12-31)"
+
+[[claim]]
+id = "conjectures_1995"
+kind = "nonexistence"
+statement = "of the five conjectures in doi:10.1017/S0269964800003818, p. 225, numbers 1, 3, 4, 5 and the first half of 2 have no counterexample; the second half of 2 (q(k,r) <= 4 for all k >= 13) is false for every k >= 13, because the consecutive-k-out-of-(3k+1):F system in a circle preserves IFR, and it is true with 5 in place of 4"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Corollary 3, which rests on Theorems 1 and 2 and Lemma 5; waiting for a review by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "stated as conjectures in the paper itself, on the basis of calculations (read 2026-12-31); no proof or counterexample found in the places listed in STATEMENT.md"
+
+[[claim]]
+id = "list"
+kind = "existence"
+statement = "the list of all pairs (n, k) for which the consecutive-k-out-of-n:F system preserves IFR, in a line and in a circle, and the largest n for each k (PROOF.md, Theorem 2 and Corollary 1)"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2 and Corollary 1; waiting for a review by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "a bound for the largest n: abstract of doi:10.1016/S0167-7152(02)00240-7 (read 2026-12-28); the lists for k = 4 and 5: Theorems 4 and 5 of doi:10.1017/S0269964800003818 (read 2026-12-31)"
+
+[[claim]]
+id = "within_rule"
+kind = "nonexistence"
+statement = "for n >= k >= 2, in a line or in a circle, there is no 2-within-consecutive-k-out-of-n:F system that preserves IFR with N_(d-1) > d N_d or loses it with N_(d-1) <= d N_d; the inequality in numbers and the largest n for each k are in PROOF.md, Theorem 3 and Corollary 2"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 3 and Corollary 2; waiting for a review by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "conditions under which IFR is lost: abstract of doi:10.1109/TR.2011.2105000 (read 2026-12-28; the text was not read)"
+
+[[claim]]
+id = "within_turn"
+kind = "nonexistence"
+statement = "there is no 2-within-consecutive-k-out-of-n:F system with independent exponential parts of the same rate whose failure rate decreases at some time and increases at a later one"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 3; waiting for a review by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the sources read (STATEMENT.md)"
