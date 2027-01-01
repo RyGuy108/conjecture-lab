@@ -692,7 +692,6 @@ verify = ["verify.py", "verify_programs.py"]
 source = ["doi:10.2140/involve.2018.11.53"]
 statement = "Question on p. 66: the minimum k so that every connected graph with n vertices and k edges is solvable"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "7189ece73de2d8b59ca8e76aa35b60e5eeaf23af"
 
 [problems.minimal_claw_free_hosts]
 title = "Claw-free graphs inside minimal claw-free graphs"

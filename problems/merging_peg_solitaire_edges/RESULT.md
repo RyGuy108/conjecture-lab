@@ -73,6 +73,8 @@ The proof, in the version with n >= 16 and Computations 1 and 2, was written by 
 
 ## Review
 
+**PROOF.md changed after the review below (2027-01-01, account A), and the change has not been reviewed:** (C2) says that v differs from w and w', the count modulo 3 is named as the first step of the proof of Theorem 2.10 of the source, section 6 separates n >= 14 from the assumption n >= 16, and case (b) says that no graph is left there. STATEMENT.md no longer says that X_8 and X_9 have one edge less than the answer. No theorem changed.
+
 ### Review by account D, 2027-01-01 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on `claude-fable-5-2` (PEG), who read the whole proof independently, opened the source, wrote his own solver, generator and lists, and ran the author's long check. The reviewer derived every written step again himself, wrote his own program, and checked the helper's findings that are repeated below. The author is account A on another model. This is a review of correctness, not of novelty, and it calls nothing new.
