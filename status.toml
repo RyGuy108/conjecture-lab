@@ -215,7 +215,6 @@ verify = ["verify.py"]
 source = ["arXiv:2104.12172", "doi:10.4171/em/442", "doi:10.1007/s10998-023-00527-4"]
 statement = "question of Fleischer, Mehlhorn, Rote, Welzl and Yap (1992) quoted in section 1, for polygons with n - k vertices; and its version for polygons around P"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "8481a09ab4946a1f0b24263c446830ff6f638e9c"
 
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
