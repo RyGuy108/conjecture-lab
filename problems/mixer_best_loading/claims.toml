@@ -1,0 +1,65 @@
+# What this problem establishes; format in README.md. Cells, half loads, q and u_k as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "order_small"
+kind = "existence"
+statement = "for every even n from 2 to 16 the only half loads orthogonal to u_1, ..., u_(n/2-1) are 1001 1001 ... and its complement"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "K. Uchimura, T. Yoshizawa and K. Shimura, doi:10.15807/jorsj.26.85, section 4: the same for n a power of 2, n >= 4 (opened 2026-12-27)"
+
+[[claim]]
+id = "first_steps"
+kind = "existence"
+statement = "the first step at which 1001 1001 ... and its complement are the only best half loads is, for (n, q): (4, 1/4): 2, (6, 1/4): 3, (8, 1/4): 3, (10, 1/4): 3, (12, 1/4): 3, (14, 1/4): 3, (4, 1/8): 5, (6, 1/8): 6, (8, 1/8): 6, (10, 1/8): 7, (4, 1/16): 10, (6, 1/16): 12, (8, 1/16): 13, (10, 1/16): 14, (4, 3/10): 2, (6, 3/10): 2, (8, 3/10): 2, (10, 3/10): 2, (4, 1/3): 2, (6, 1/3): 2, (8, 1/3): 2, (10, 1/3): 2, (4, 2/5): 1, (6, 2/5): 1, (8, 2/5): 1, (10, 2/5): 1, (4, 1/2): 1, (6, 1/2): 1, (8, 1/2): 1, (10, 1/2): 1"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+rests_on = "PROOF.md, Theorem 2 (d), only for the fact that they stay the only best ones after more steps"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
+
+[[claim]]
+id = "order_all"
+kind = "nonexistence"
+statement = "there is no even n >= 2 with a half load other than 1001 1001 ... (cut after n cells) and its complement that is orthogonal to u_1, ..., u_(n/2-1); these two are orthogonal to them"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "K. Uchimura, T. Yoshizawa and K. Shimura, doi:10.15807/jorsj.26.85, section 4: the same for n a power of 2, n >= 4 (opened 2026-12-27)"
+
+[[claim]]
+id = "number_of_steps"
+kind = "nonexistence"
+statement = "there is no even n >= 2, no 0 < q <= 1/2 and no N >= 2 with N >= 1 + (3n)^(1/3) (1-2q)/q or q >= 1/3 for which a half load other than 1001 1001 ... and its complement is best after N steps"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
+
+[[claim]]
+id = "third_and_loop"
+kind = "nonexistence"
+statement = "there is no load with n/3 ones that is closer to the uniform mixture than 010 010 ... 010 after some number of steps; and on a closed loop no half load is closer than 0101 ... for q <= 1/3, or than 0011 0011 ... for q >= 1/3 and n divisible by 4"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorems 3 and 4; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
