@@ -745,6 +745,47 @@
   A(26,8,6) $\ge$ 130 & $=$ 130 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A(27,8,6) $\ge$ 130 & $\ge$ 130 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A(28,8,7) $\ge$ 273 & $\ge$ 321 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{convex_polygon_fewer_vertices/three_polygons}{}{for (n, k) $=$ (77, 26), (89, 30), (135, 45) there is a convex n-gon such that every convex polygon with at most n - k vertices in it has less than 1 - (4k/n) sin\textasciicircum{}2(pi/n) times its area}%
+  {no value for these n and k found; the question is quoted by Ismailescu, Kim and Wang, arXiv:2104.12172, section 1 (opened 2026-12-28)}%
+  {no value for these n and k found; the question is quoted by Ismailescu, Kim and Wang, arXiv:2104.12172, section 1 (opened 2026-12-28)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{convex_polygon_fewer_vertices/defect}{}{there is a defect as in PROOF.md, section 8, with 3 delta/D $>$ 1549/500}%
+  {a step of the proof, nothing to compare with}%
+  {a step of the proof, nothing to compare with}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{convex_polygon_fewer_vertices/first_orders}{}{for k $=$ 1, ..., 12 and all n with N\_k $\le$ n $<$ 24k/7, where N\_k $=$ 4, 6, 10, 13, 17, 20, 24, 27, 30, 34, 37, 41, the conditions of PROOF.md, section 4, hold}%
+  {a step of the proof, nothing to compare with}%
+  {a step of the proof, nothing to compare with}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{convex_polygon_fewer_vertices/outside_small_orders}{}{for all n from 9 to 40 and all k $\ge$ 2 with n $\ge$ 5k - 1 inequality (8) of PROOF.md, section 10, holds}%
+  {a step of the proof, nothing to compare with}%
+  {a step of the proof, nothing to compare with}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{convex_polygon_fewer_vertices/inside}{}{there are no integers n $\ge$ 4, k $\ge$ 1 with 24k $\le$ 7n, or with k $\le$ 12 and n $\ge$ N\_k, and no convex n-gon P that is not affinely regular, such that every convex polygon with at most n - k vertices in P has at most 1 - (4k/n) sin\textasciicircum{}2(pi/n) times the area of P}%
+  {k $=$ 1: D. Trela, arXiv:2611.33233, Proposition 4.1, through an inequality of L. Fejes Toth (opened 2026-12-28)}%
+  {k $=$ 1: D. Trela, arXiv:2611.33233, Proposition 4.1, through an inequality of L. Fejes Toth (opened 2026-12-28)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{convex_polygon_fewer_vertices/inside_fails}{}{there is an n\_0 such that for all n $\ge$ n\_0 and all k with 2k $\le$ n $\le$ 3.098 k some convex n-gon P has no convex polygon with at most n - k vertices in it of area at least 1 - (4k/n) sin\textasciicircum{}2(pi/n) times that of P; the same holds for all n and k with 2k $<$ n $\le$ 3k - 2}%
+  {(n, k) $=$ (7, 3): D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026 (opened 2026-12-28), from a lemma of Du and Ding 2008; the range 2k $<$ n $\le$ 3k - 2 is a short step from the values for regular polygons of Du, Feng and Tan 2013 (opened 2026-12-28); nothing found beyond it}%
+  {(n, k) $=$ (7, 3): D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026 (opened 2026-12-28), from a lemma of Du and Ding 2008; the range 2k $<$ n $\le$ 3k - 2 is a short step from the values for regular polygons of Du, Feng and Tan 2013 (opened 2026-12-28); nothing found beyond it}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{convex_polygon_fewer_vertices/outside}{}{there are no integers k $\ge$ 2, n $\ge$ 5k - 1 and no convex n-gon P that is not affinely regular such that every convex polygon with at most n - k sides around P has at least 1 + (k/n) tan(pi/n) tan(2 pi/n) times the area of P; for affinely regular P this is the least area}%
+  {k $=$ 1: P. Gronchi and M. Longinetti, Discrete Comput. Geom. 39 (2008) 273-297 (not opened), as quoted by Hong, Ismailescu, Kwak and Park, arXiv:2108.00326 (opened 2026-12-28)}%
+  {k $=$ 1: P. Gronchi and M. Longinetti, Discrete Comput. Geom. 39 (2008) 273-297 (not opened), as quoted by Hong, Ismailescu, Kwak and Park, arXiv:2108.00326 (opened 2026-12-28)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{convex_polygon_fewer_vertices/outside_fails}{}{for all integers n $\ge$ 11 and k with 2k $<$ n $\le$ 3k - 2 there is a convex n-gon P such that every convex polygon with at most n - k sides around P has more than 1 + (k/n) tan(pi/n) tan(2 pi/n) times the area of P}%
+  {no statement of this kind found (searches of 2026-12-27 and 2026-12-28, STATEMENT.md)}%
+  {no statement of this kind found (searches of 2026-12-27 and 2026-12-28, STATEMENT.md)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@convex_polygon_fewer_vertices}{%
+  for (n, k) $=$ (77, 26), (89, 30), (135, 45) there is a convex n-gon such that every convex polygon with at most n - k vertices in it has less than 1 - (4k/n) sin\textasciicircum{}2(pi/n) times its area & no value for these n and k found; the question is quoted by Ismailescu, Kim and Wang, arXiv:2104.12172, section 1 (opened 2026-12-28) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a defect as in PROOF.md, section 8, with 3 delta/D $>$ 1549/500 & a step of the proof, nothing to compare with & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for k $=$ 1, ..., 12 and all n with N\_k $\le$ n $<$ 24k/7, where N\_k $=$ 4, 6, 10, 13, 17, 20, 24, 27, 30, 34, 37, 41, the conditions of PROOF.md, section 4, hold & a step of the proof, nothing to compare with & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for all n from 9 to 40 and all k $\ge$ 2 with n $\ge$ 5k - 1 inequality (8) of PROOF.md, section 10, holds & a step of the proof, nothing to compare with & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there are no integers n $\ge$ 4, k $\ge$ 1 with 24k $\le$ 7n, or with k $\le$ 12 and n $\ge$ N\_k, and no convex n-gon P that is not affinely regular, such that every convex polygon with at most n - k vertices in P has at most 1 - (4k/n) sin\textasciicircum{}2(pi/n) times the area of P & k $=$ 1: D. Trela, arXiv:2611.33233, Proposition 4.1, through an inequality of L. Fejes Toth (opened 2026-12-28) & written proof, not reviewed; rests on an argument no script checks \\
+  there is an n\_0 such that for all n $\ge$ n\_0 and all k with 2k $\le$ n $\le$ 3.098 k some convex n-gon P has no convex polygon with at most n - k vertices in it of area at least 1 - (4k/n) sin\textasciicircum{}2(pi/n) times that of P; the same holds for all n and k with 2k $<$ n $\le$ 3k - 2 & (n, k) $=$ (7, 3): D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026 (opened 2026-12-28), from a lemma of Du and Ding 2008; the range 2k $<$ n $\le$ 3k - 2 is a short step from the values for regular polygons of Du, Feng and Tan 2013 (opened 2026-12-28); nothing found beyond it & written proof, not reviewed; rests on an argument no script checks \\
+  there are no integers k $\ge$ 2, n $\ge$ 5k - 1 and no convex n-gon P that is not affinely regular such that every convex polygon with at most n - k sides around P has at least 1 + (k/n) tan(pi/n) tan(2 pi/n) times the area of P; for affinely regular P this is the least area & k $=$ 1: P. Gronchi and M. Longinetti, Discrete Comput. Geom. 39 (2008) 273-297 (not opened), as quoted by Hong, Ismailescu, Kwak and Park, arXiv:2108.00326 (opened 2026-12-28) & written proof, not reviewed; rests on an argument no script checks \\
+  for all integers n $\ge$ 11 and k with 2k $<$ n $\le$ 3k - 2 there is a convex n-gon P such that every convex polygon with at most n - k sides around P has more than 1 + (k/n) tan(pi/n) tan(2 pi/n) times the area of P & no statement of this kind found (searches of 2026-12-27 and 2026-12-28, STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{cube_no_four_coplanar/b28_lower}{59}{b(28) $\ge$ 59}%
   {$\ge$ 59}%
   {S. Park, Zenodo record 23868353 (v2, 1 Nov 2026), as recorded in the STATEMENT.md literature recheck of 2026-12-19}%
@@ -1366,6 +1407,17 @@
   number of connected claw-free subcubic graphs of order 36 with no (1,1,3,3,4)-packing colouring $=$ 4 & $\ge$ 1 & written proof, not reviewed; rests on an argument no script checks \\
   least order of a connected claw-free subcubic graph other than T(K\_4) with no (1,1,3,3,4)-packing colouring $\le$ 36 & $\le$ 36 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   number of connected claw-free subcubic graphs of order 36 with no (1,1,3,3,4)-packing colouring $\ge$ 4 & $\ge$ 1 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{gcd_matrix_eigenvalue/small_orders}{}{for n $=$ 1, ..., 20000 the sum of the entries of the gcd matrix of order n is larger than (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n, so its largest eigenvalue is larger than (6/pi\textasciicircum{}2) n log n}%
+  {conjectured for all n by Merikoski, Czechoslovak Math. J. 66 (2016) 1027-1038 (opened 2026-12-27)}%
+  {conjectured for all n by Merikoski, Czechoslovak Math. J. 66 (2016) 1027-1038 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{gcd_matrix_eigenvalue/all_orders}{}{there is no n $\ge$ 1 for which the sum of the entries of the gcd matrix of order n is at most (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n}%
+  {true for all large n by Balatoni (1969), as cited by Merikoski, who conjectures it for all n (opened 2026-12-27; Balatoni was not read)}%
+  {true for all large n by Balatoni (1969), as cited by Merikoski, who conjectures it for all n (opened 2026-12-27; Balatoni was not read)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@gcd_matrix_eigenvalue}{%
+  for n $=$ 1, ..., 20000 the sum of the entries of the gcd matrix of order n is larger than (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n, so its largest eigenvalue is larger than (6/pi\textasciicircum{}2) n log n & conjectured for all n by Merikoski, Czechoslovak Math. J. 66 (2016) 1027-1038 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no n $\ge$ 1 for which the sum of the entries of the gcd matrix of order n is at most (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n & true for all large n by Balatoni (1969), as cited by Merikoski, who conjectures it for all n (opened 2026-12-27; Balatoni was not read) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{generalized_schur_four_colour/s4_3334_lower}{77}{S(4;3,3,3,4) $\ge$ 77}%
   {$=$ 77}%
   {Ahmed-Schaal, On generalized Schur numbers, preprint (opened 2026-12-17)}%
@@ -2425,6 +2477,32 @@
   for every integer n $\ge$ 3 there is a lambda in (1, 900) at which the kernel of L at the standard n-vortex contains two real dimensions in angular mode n + 1, besides the two translation modes, so the n-vortex is degenerate at that lambda & asked as open in Wang, Wei, Ye, arXiv:2612.07059, Further questions (1) (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
   for every integer n $\ge$ 3 there is a delta $>$ 0 such that for 1 $<$ lambda $<$ 1 + delta the operator L at the standard n-vortex has exactly 2(n - 1) negative eigenvalues, counted with real multiplicity, and its kernel is spanned by the two translation modes & ind L $\ge$ 2(n - 1) for lambda $>$ 1: Gustafson and Sigal, arXiv:math/9904158, Section 7 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
   for every delta in (0, 1/2) there are M $\ge$ 1 and n\_0 such that for all n $\ge$ n\_0: L at the standard n-vortex has at least (1/2 - delta) n\textasciicircum{}2 negative eigenvalues, counted with real multiplicity, for every lambda $\ge$ M n\textasciicircum{}2, and for every integer m with n $<$ m $\le$ (2 - delta) n there is a lambda in (1, M n\textasciicircum{}2) at which the kernel of L contains two real dimensions in angular mode m & no earlier statement found (searches of 2026-12-24, STATEMENT.md; the papers of Guo 1996, Almeida, Bethuel and Guo 1997 and Hagan 1982 on instability at large lambda show no mode above n, as read by Ryan's browser agent on 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{markov_norm_properties/weights_to_512}{}{there is a norm on the polynomials of degree at most 512 with \textbar{}\textbar{}P'\textbar{}\textbar{} $\le$ n (1 + floor(log\_4 n)) \textbar{}\textbar{}P\textbar{}\textbar{} for deg P $\le$ n $\le$ 512 and, for n $=$ 2 * 4\textasciicircum{}j with j $=$ 1 to 4, with \textbar{}\textbar{}z\textasciicircum{}n\textbar{}\textbar{} $=$ 1 $\le$ \textbar{}\textbar{}P\textbar{}\textbar{} for every monic P of degree n and \textbar{}\textbar{}(z\textasciicircum{}n)\textasciicircum{}(n/2)\textbar{}\textbar{} $\ge$ (n/2)! binom(n, n/2) (1 + j)\textasciicircum{}(n/2)}%
+  {a norm with A. Markov's property, without V. Markov's and with Chebyshev constant 0: Dolomites Res. Notes Approx. 8 (2015) 102-110, Theorem 2.6 (read through extracts 2026-12-27)}%
+  {a norm with A. Markov's property, without V. Markov's and with Chebyshev constant 0: Dolomites Res. Notes Approx. 8 (2015) 102-110, Theorem 2.6 (read through extracts 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{markov_norm_properties/norm_without_v_markov}{}{for every nondecreasing unbounded w $\ge$ 1 there is a norm q on C[z] with \textbar{}\textbar{}P'\textbar{}\textbar{} $\le$ n w(n) \textbar{}\textbar{}P\textbar{}\textbar{} for deg P $\le$ n and with t(q) $=$ 1 that does not have V. Markov's property; for w(n) $=$ 1 + log n it has m(q) $=$ m*(q) $=$ 1 and is not in KL, and C\_inf(q) $=$ 0}%
+  {asked as Problems 5.1 and 5.2 in Dolomites Res. Notes Approx. 10 (2017), p. 165, and the opposite conjectured in arXiv:1808.01604v1, Remark 6.9, and Dolomites Res. Notes Approx. 17 (2024), Conjecture 1 (opened 2026-12-27)}%
+  {asked as Problems 5.1 and 5.2 in Dolomites Res. Notes Approx. 10 (2017), p. 165, and the opposite conjectured in arXiv:1808.01604v1, Remark 6.9, and Dolomites Res. Notes Approx. 17 (2024), Conjecture 1 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{markov_norm_properties/norm_of_the_source}{}{there is no m $>$ 1 for which the norm sum (k!)\textasciicircum{}(-m) \textbar{}\textbar{}P\textasciicircum{}(k)\textbar{}\textbar{}\_E with E $=$ D u \{2\} has V. Markov's property; for m $>$ 1 and any nonempty compact E this norm has the property exactly if E has the Hoelder continuity property}%
+  {asked in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27)}%
+  {asked in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{markov_norm_properties/orthogonality}{}{there is a norm on C[z] whose Chebyshev polynomials of degrees 0, 1, 2, ... are orthogonal for no compactly supported probability measure, and those of the set of all z with z\textasciicircum{}3 in [0, 1] are orthogonal for no probability measure on that set}%
+  {asked as Problem 5.3 in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27)}%
+  {asked as Problem 5.3 in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{markov_norm_properties/sets_in_c2}{}{the set \textbar{}z\_1 + z\_2\textbar{} $\le$ 1, \textbar{}z\_1 - z\_2\textbar{} $\le$ 1 in C\textasciicircum{}2 has C\_inf $=$ 1/2, t* $=$ 1 and t $\ge$ exp(-2G/pi) $>$ 0.558 (G Catalan's constant), and the unit ball of C\textasciicircum{}2 has C\_inf $=$ t $=$ 1/sqrt(2) and t* $=$ 1}%
+  {C\_inf $=$ t and t* $=$ C\_inf conjectured for every compact set in Dolomites Res. Notes Approx. 17 (2024), pp. 118-119 (opened 2026-12-27)}%
+  {C\_inf $=$ t and t* $=$ C\_inf conjectured for every compact set in Dolomites Res. Notes Approx. 17 (2024), pp. 118-119 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@markov_norm_properties}{%
+  there is a norm on the polynomials of degree at most 512 with \textbar{}\textbar{}P'\textbar{}\textbar{} $\le$ n (1 + floor(log\_4 n)) \textbar{}\textbar{}P\textbar{}\textbar{} for deg P $\le$ n $\le$ 512 and, for n $=$ 2 * 4\textasciicircum{}j with j $=$ 1 to 4, with \textbar{}\textbar{}z\textasciicircum{}n\textbar{}\textbar{} $=$ 1 $\le$ \textbar{}\textbar{}P\textbar{}\textbar{} for every monic P of degree n and \textbar{}\textbar{}(z\textasciicircum{}n)\textasciicircum{}(n/2)\textbar{}\textbar{} $\ge$ (n/2)! binom(n, n/2) (1 + j)\textasciicircum{}(n/2) & a norm with A. Markov's property, without V. Markov's and with Chebyshev constant 0: Dolomites Res. Notes Approx. 8 (2015) 102-110, Theorem 2.6 (read through extracts 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for every nondecreasing unbounded w $\ge$ 1 there is a norm q on C[z] with \textbar{}\textbar{}P'\textbar{}\textbar{} $\le$ n w(n) \textbar{}\textbar{}P\textbar{}\textbar{} for deg P $\le$ n and with t(q) $=$ 1 that does not have V. Markov's property; for w(n) $=$ 1 + log n it has m(q) $=$ m*(q) $=$ 1 and is not in KL, and C\_inf(q) $=$ 0 & asked as Problems 5.1 and 5.2 in Dolomites Res. Notes Approx. 10 (2017), p. 165, and the opposite conjectured in arXiv:1808.01604v1, Remark 6.9, and Dolomites Res. Notes Approx. 17 (2024), Conjecture 1 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no m $>$ 1 for which the norm sum (k!)\textasciicircum{}(-m) \textbar{}\textbar{}P\textasciicircum{}(k)\textbar{}\textbar{}\_E with E $=$ D u \{2\} has V. Markov's property; for m $>$ 1 and any nonempty compact E this norm has the property exactly if E has the Hoelder continuity property & asked in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  there is a norm on C[z] whose Chebyshev polynomials of degrees 0, 1, 2, ... are orthogonal for no compactly supported probability measure, and those of the set of all z with z\textasciicircum{}3 in [0, 1] are orthogonal for no probability measure on that set & asked as Problem 5.3 in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  the set \textbar{}z\_1 + z\_2\textbar{} $\le$ 1, \textbar{}z\_1 - z\_2\textbar{} $\le$ 1 in C\textasciicircum{}2 has C\_inf $=$ 1/2, t* $=$ 1 and t $\ge$ exp(-2G/pi) $>$ 0.558 (G Catalan's constant), and the unit ball of C\textasciicircum{}2 has C\_inf $=$ t $=$ 1/sqrt(2) and t* $=$ 1 & C\_inf $=$ t and t* $=$ C\_inf conjectured for every compact set in Dolomites Res. Notes Approx. 17 (2024), pp. 118-119 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{mixed_oa_strength3/oa80_5_2x12}{}{an OA(80; 5\textasciicircum{}1 2\textasciicircum{}12; 3) exists}%
   {$\ge$ 12}%
   {already a one-step consequence of known work: doubling the OA(40; 5\textasciicircum{}1 2\textasciicircum{}6; 3) printed as construction X1 in Brouwer, Cohen, Nguyen, JSPI 136 (2006) (RESULT.md Review, docs/review-d/mixed\_oa\_doubling\_x1.py, 2026-12-22); the largest value found stated was 10, Pang, Wang, Lin, Liu, Ann. Statist. 49(5) (2021) (opened 2026-12-17)}%
@@ -4714,3 +4792,34 @@
   WS(7) $\ge$ 2154 & $\ge$ 2182 & re-checked by \texttt{verify.py} in CI on every pull request \\
   WS(8) $\ge$ 7002 & $\ge$ 7114 & re-checked by \texttt{verify.py} in CI on every pull request \\
   WS(9) $\ge$ 22620 & $\ge$ 23382 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{yolk_largest_radius/extremal_examples}{}{the yolk radius is exactly half the radius of a ball that contains all voters for examples with 3 voters at 3 places in a plane; 5 voters at 4 places in a plane; 7 voters at 4 places in a plane; 7 voters at 5 places in a plane; 7 voters at 5 places in space; 9 voters at 6 places in space; 5 voters at 4 places in space}%
+  {three places in a plane: Feld, Grofman and Miller, Public Choice 59 (1988), p. 42-43 (opened 2026-12-27)}%
+  {three places in a plane: Feld, Grofman and Miller, Public Choice 59 (1988), p. 42-43 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{yolk_largest_radius/bound_low_dimension}{}{there are no n voters in a ball of radius R in R\textasciicircum{}m with n odd and yolk radius more than R/2, if m $\le$ 4 or n $\le$ 5}%
+  {m $=$ 2: Theorem 1 of Feld, Grofman and Miller, Public Choice 59 (1988), p. 40 and 42 (opened 2026-12-27); stated there without a dimension on p. 40, proved for the plane}%
+  {m $=$ 2: Theorem 1 of Feld, Grofman and Miller, Public Choice 59 (1988), p. 40 and 42 (opened 2026-12-27); stated there without a dimension on p. 40, proved for the plane}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{yolk_largest_radius/bound_any_dimension}{}{there are no n voters in a ball of radius R in R\textasciicircum{}m with n odd and yolk radius r with (3 n - 1) r\textasciicircum{}2 $>$ (n - 1) R\textasciicircum{}2}%
+  {none found for m $\ge$ 3 with a proof (searches of 2026-12-27 and 2026-12-28)}%
+  {none found for m $\ge$ 3 with a proof (searches of 2026-12-27 and 2026-12-28)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{yolk_largest_radius/hyperbolic_form}{}{there are no n points of the hyperbolic space of dimension m and curvature -1, with n odd and m $\le$ 4 or n $\le$ 5, such that no ball of radius (1/2) ln 3 meets every hyperplane with at least n/2 of the points on each closed side; and there are none in any dimension if the radius is artanh(1/sqrt(3))}%
+  {none found (searches of 2026-12-28)}%
+  {none found (searches of 2026-12-28)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{yolk_largest_radius/extremal_configurations}{}{there are no n voters in the unit ball of R\textasciicircum{}m, m $=$ 2 or 3 and n $\ge$ 3 odd, with yolk radius 1/2 other than those described in Theorem 3 of PROOF.md, and each of those has yolk radius 1/2}%
+  {for m $=$ 2 a shorter list, which is complete for n $=$ 3 only: Feld, Grofman and Miller, Public Choice 59 (1988), p. 42-43 (opened 2026-12-27)}%
+  {for m $=$ 2 a shorter list, which is complete for n $=$ 3 only: Feld, Grofman and Miller, Public Choice 59 (1988), p. 42-43 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{yolk_largest_radius/even_number}{}{there are no n voters in the unit ball, n even, with yolk radius more than 1, and none with yolk radius 1 except n/2 voters at each of two opposite points of the unit sphere}%
+  {none found (searches of 2026-12-27)}%
+  {none found (searches of 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@yolk_largest_radius}{%
+  the yolk radius is exactly half the radius of a ball that contains all voters for examples with 3 voters at 3 places in a plane; 5 voters at 4 places in a plane; 7 voters at 4 places in a plane; 7 voters at 5 places in a plane; 7 voters at 5 places in space; 9 voters at 6 places in space; 5 voters at 4 places in space & three places in a plane: Feld, Grofman and Miller, Public Choice 59 (1988), p. 42-43 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there are no n voters in a ball of radius R in R\textasciicircum{}m with n odd and yolk radius more than R/2, if m $\le$ 4 or n $\le$ 5 & m $=$ 2: Theorem 1 of Feld, Grofman and Miller, Public Choice 59 (1988), p. 40 and 42 (opened 2026-12-27); stated there without a dimension on p. 40, proved for the plane & written proof, not reviewed; rests on an argument no script checks \\
+  there are no n voters in a ball of radius R in R\textasciicircum{}m with n odd and yolk radius r with (3 n - 1) r\textasciicircum{}2 $>$ (n - 1) R\textasciicircum{}2 & none found for m $\ge$ 3 with a proof (searches of 2026-12-27 and 2026-12-28) & written proof, not reviewed; rests on an argument no script checks \\
+  there are no n points of the hyperbolic space of dimension m and curvature -1, with n odd and m $\le$ 4 or n $\le$ 5, such that no ball of radius (1/2) ln 3 meets every hyperplane with at least n/2 of the points on each closed side; and there are none in any dimension if the radius is artanh(1/sqrt(3)) & none found (searches of 2026-12-28) & written proof, not reviewed; rests on an argument no script checks \\
+  there are no n voters in the unit ball of R\textasciicircum{}m, m $=$ 2 or 3 and n $\ge$ 3 odd, with yolk radius 1/2 other than those described in Theorem 3 of PROOF.md, and each of those has yolk radius 1/2 & for m $=$ 2 a shorter list, which is complete for n $=$ 3 only: Feld, Grofman and Miller, Public Choice 59 (1988), p. 42-43 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  there are no n voters in the unit ball, n even, with yolk radius more than 1, and none with yolk radius 1 except n/2 voters at each of two opposite points of the unit sphere & none found (searches of 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
