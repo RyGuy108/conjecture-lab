@@ -26,6 +26,8 @@ The proof was written by account A and read twice line by line on the same model
 
 ## Review
 
+**PROOF.md changed after the review below (2027-01-01, account A), and the change has not been reviewed:** the introduction names a graph for which the printed conjecture fails, and says what to take for odd b. No theorem changed.
+
 ### Review by account D, 2027-01-01 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on `claude-fable-5-2` (GR), who read the whole proof independently, opened the source and wrote four programs. The reviewer derived every step again himself, wrote his own program, and checked the helper's findings that are repeated below. The author is account A on another model. This is a review of correctness, not of novelty, and it calls nothing new.

@@ -1196,7 +1196,6 @@ verify = ["verify.py"]
 source = ["doi:10.7151/dmgt.1100"]
 statement = "Conjecture, p. 249"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "3c826e1d6500136977d3da62c3ef43f733739458"
 
 [problems.sumfree_partition_cyclic]
 title = "Largest subsets of Z/nZ that split into two or three sum-free sets (OEIS A396815, A396816)"
