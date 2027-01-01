@@ -81,6 +81,7 @@ none, this decides between R = 14 and R = 15. No Lean challenge.
       arXiv:1704.03592 (the day's quota was spent), zerothesis.com. So the
       bound R <= 15 has novelty `none` here: no earlier source is known, and several places
       where one could be were not read.
+  - A separate check through a browser, 2027-01-01: Section 7.1(b) of DS1.18 (24 April 2026), p. 73, still prints 14 <= R(K4-t, K5; 3) <= 16, with [Ex1] and [LidP]; Theorem 9 of arXiv:1704.03592, p. 4, gives the lower bound to Exoo. Web searches aimed at arXiv, Zenodo and zerothesis.com: no upper bound of 15 or 14 found. Not read: Exoo's paper. Limits of the whole check: the lists of citing works are incomplete, MathSciNet gave no usable list, zbMATH asked for a human check, and there was no full sweep of Zenodo or of arXiv for October to December 2026. Its report was used here; the pages were not opened again.
 - **Sources:**
   - B. Lidický, F. Pfender, "Semidefinite programming and Ramsey numbers", arXiv:1704.03592
     (2017), opened 2026-12-17. Theorem 9: R(K4^-, K5; 3) <= 16 ("we are not aware of a
@@ -89,8 +90,8 @@ none, this decides between R = 14 and R = 15. No Lean challenge.
   - G. Exoo, "Ramsey numbers of hypergraphs", J. Combin. Math. Combin. Comput. 2 (1987) 5-11:
     not opened; cited from Lidický-Pfender for the lower bound 14.
   - S. Radziszowski, DS1.18 (April 24, 2026), doi:10.37236/21: front matter opened 2026-12-17;
-    the entry 14 <= R <= 16 in Section 7.1(b) is repeated from the V3R1T4S file and the txmy
-    log, which both cite it.
+    the entry 14 <= R <= 16 in Section 7.1(b), p. 73, was read in the browser check of 2027-01-01
+    (above); before that it was repeated from the V3R1T4S file and the txmy log, which both cite it.
 - **What is known:** 14 <= R(K4^-, K5; 3) <= 16 (lower: Exoo 1987, a good colouring of
   T(13); upper: Lidický-Pfender flag algebras, 16.41 rounded down). Related: R(K4^-, K5^-; 3)
   = 12 (Lidický-Pfender Theorem 10).
