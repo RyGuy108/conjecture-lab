@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (149 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **158** |
+| **Problems** (150 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **159** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 60 |
-| 🟡 Written proof, waiting for a review of its current text | 7 |
+| 🟡 Written proof, waiting for a review of its current text | 8 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 51 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 9 |
 
-The claim files record **1040 single claims**. A script in CI checks 701 of them, 137 were checked by program outside CI, 201 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **1045 single claims**. A script in CI checks 702 of them, 137 were checked by program outside CI, 205 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -162,6 +162,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Lengthening all edges of a simplex: the sharp volume bound in every dimension](problems/simplex_edge_lengthening/) | If every edge of a simplex grows by t, the volume grows at least by the factor (1 + t/mean edge)ⁿ, in every dimension; Schwartz had this for tetrahedra. In hyperbolic space the volume grows too. Written proofs; correctness reviewed. [Details](docs/results.md#simplex_edge_lengthening) |
 | 🟢 | [How large can the yolk of a spatial election be?](problems/yolk_largest_radius/) | For an odd number of voters in a ball of radius R, the yolk radius is at most R/2 in dimension 3 and 4 (in the plane: known since 1988) and for up to 5 voters, and less than R/sqrt(3) in every dimension. Written proof, reviewed. [Details](docs/results.md#yolk_largest_radius) |
 | 🟡 | [Turning a closed curve into an ellipse by the steps 1 + D^2/(2 pi k)^2](problems/curve_to_ellipse_steps/) | Schuster's conjecture of 1998, that his steps turn every smooth closed curve into an ellipse, is false, even for most ellipses in arc length. In another order the steps work for all real-analytic curves. Written proof, waiting for review. [Details](docs/results.md#curve_to_ellipse_steps) |
+| 🟡 | [Is the geometric median the only anonymous, neutral and Maskin monotonic rule?](problems/geometric_median_uniqueness/) | For odd n >= 5 voters in the plane or higher, the geometric median is not the only anonymous, neutral, Maskin monotonic rule. For n = 3 it is (Brady and Chambers, who asked). Written proof, waiting for review. [Details](docs/results.md#geometric_median_uniqueness) |
 | 🟡 | [Hexagonal knot mosaics with few interior tiles: Conjecture 2 of Howards, Li and Liu holds, Conjecture 3 fails](problems/hexagonal_mosaic_three_crossing_tiles/) | Every knot is a standard hexagonal mosaic with interior tiles only the 3-crossing and the two crossing-free three-arc tiles; 3-crossing tiles alone give ≥ ⌈r/2⌉ components (partly the source's Lemma 4.3). Written proof, waiting for review. [Details](docs/results.md#hexagonal_mosaic_three_crossing_tiles) |
 | 🟡 | [At how many points does a matrix from l_2^n to l_p^n attain its norm?](problems/norm_attaining_points/) | For every p > 2 an invertible matrix attains its norm from l_2^n to l_p^n at finitely many unit vectors, a question left open by Linde in 1992. Written proof, waiting for review. [Details](docs/results.md#norm_attaining_points) |
 | 🔵 | [Cube no-four-coplanar: large point sets in the n×n×n grid](problems/cube_no_four_coplanar/) | A 59-point set for n = 28. S. Park published one of the same size first. [Details](docs/results.md#cube_no_four_coplanar) |

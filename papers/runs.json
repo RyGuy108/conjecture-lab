@@ -47,6 +47,12 @@
   "seconds": 5,
   "sha256": "5c049f164bef0a753c0cd3d4116d110fce984d0906fc591462cfa43b5b060564"
  },
+ "geometric_median_uniqueness/verify.py": {
+  "date": "2027-01-01",
+  "machine": "x86_64, Python 3.13.18",
+  "seconds": 0,
+  "sha256": "2cbd89c40f9b5ca42091ba8cb1c28b7f0ed656fc2ea457f5253ae6d9e68f5b35"
+ },
  "k_subset_superstrings/verify.py": {
   "date": "2026-12-23",
   "machine": "Apple M1 Pro, Python 3.13.18",
