@@ -634,7 +634,7 @@ Four nonlinear codes beat the 2010 table of Charon, Cohen, Hudry, Lobstein (Eur.
 - **Strength:** 🔵 Computation or explicit construction, every recorded claim checked by a script in CI
 - **Checks:** `verify.py`, `verify_upper.py`, SAT proofs: unchecked
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `8b29b687ea7b`
 
 14 \<= R(K4^(3)-e, K5^(3); 3) \<= 15. Upper bound: there is no 2-colouring of the triples of 15 points with at most 2 red triples on every 4 points and a red triple on every 5, by a flag-algebra type certificate with exact counts and integrality inequalities (upper15\_certificate.json), checked in integers by verify\_upper.py over all 5,353 good colourings of 7 points; the bound in the literature is 16 (Lidický and Pfender, arXiv:1704.03592). No earlier source for 15 was found, but Zenodo, Google Scholar, MathSciNet and the papers citing Lidický and Pfender were not searched, and no novelty review has been made. Lower bound: a reproduction, not new (Exoo 1987, as cited there), from a 13-point colouring invariant under x -\> x+1, x -\> 3x on Z\_13, checked by verify.py. n = 14 is not decided. Computational evidence only, with LRAT proofs accepted by the repo's own lrat\_check.c, unchecked by any established checker and not stored: of the 18 cases by largest codegree, 11 are refuted (codegree 1, 2, 6, 7 and one of two with 3), so a 14-point colouring would have largest codegree 3, 4 or 5 (codegree\_manifest.json); an older cube-and-conquer (cube\_manifest.json) has 5,429 cubes open. Solver output without a certificate: no 14-point colouring is invariant under a permutation of 126 of the 134 non-identity cycle types of S\_14 (8 timed out).
 
@@ -871,12 +871,12 @@ Written proof (PROOF.md), which rests in part on computations, not yet reviewed 
 **[Claw-free graphs inside minimal claw-free graphs](../problems/minimal_claw_free_hosts/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `3c826e1d6500`
 
-A claw-free graph with 9 vertices and 20 edges is not an induced subgraph of any minimal claw-free graph, finite or infinite; so the answer to item 5 on p. 798 of P. Dankelmann, H. C. Swart, P. van den Berg, W. Goddard and M. D. Plummer (Czech. Math. J. 58 (2008) 787-798) is no. In CI: this, by trying all neighbourhoods of the two vertices that would be needed, and hosts for the 60 connected claw-free graphs with at most 8 vertices that have three independent vertices, no two adjacent vertices with the same closed neighbourhood and are no line graphs. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised: a proof by hand for the graph with 9 vertices; every line graph and every graph without three independent vertices is an induced subgraph of a minimal claw-free graph; so 9 is the least order. No earlier answer was found in the places listed in STATEMENT.md, and Google Scholar, MathSciNet and zbMATH were not searched.
+A claw-free graph with 9 vertices and 20 edges is not an induced subgraph of any minimal claw-free graph, finite or infinite; so the answer to item 5 on p. 798 of P. Dankelmann, H. C. Swart, P. van den Berg, W. Goddard and M. D. Plummer (Czech. Math. J. 58 (2008) 787-798) is no. In CI: this, by trying all neighbourhoods of the two vertices that would be needed, and hosts for the 60 connected claw-free graphs with at most 8 vertices that have three independent vertices, no two adjacent vertices with the same closed neighbourhood and are no line graphs. Written proofs (PROOF.md), reviewed for correctness by account D on another model, not formalised: a proof by hand for the graph with 9 vertices; every line graph and every graph without three independent vertices is an induced subgraph of a minimal claw-free graph; so 9 is the least order. No earlier answer was found in the places listed in STATEMENT.md, and Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### mixed_oa_strength3
 
@@ -895,12 +895,12 @@ Explicit strength-3 mixed OAs, all checked by exact triple counting in verify.py
 **[Sums against differences on the modular hyperbola xy = 1 mod n: densities and normal order of c(n)](../problems/modular_hyperbola_sum_difference/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `63f755242066`
 
-For n \>= 2 let S(n) and D(n) be the sets of (x + y) mod n and (x - y) mod n over x y = 1 mod n, 1 \<= x, y \<= n - 1, and c(n) = \#S(n)/\#D(n) (D. Eichhorn, M. R. Khan, A. H. Stein, C. L. Yankov, INTEGERS 9 Supplement (2009), Article 3). Written proof (PROOF.md), not yet reviewed by a different model, not formalised, using the Erdős–Wintner theorem and Lévy's continuity theorem (cited): ln c(n) has a continuous limiting distribution G; so {n : c(n) = 1} has density 0 (their question 1); {n : c(n) \< 1} has density G(0) (about 0.138 numerically, value not determined) and lower density more than 0.012 by an explicit construction n = 9m (their question 2, and Khan's question in INTEGERS 11A (2011), Article 13, on {n : \#S(n) \<= \#D(n)}); and c has no non-decreasing normal order (their question 3, in that sense). Checked in CI: \#S(n) and \#D(n) for 2 \<= n \<= 3000 from the definition, the facts used (multiplicativity, the values at primes and at 9) in that range, the counts 412, 664 and 1923 of n \<= 3000 with c(n) \< 1, = 1, \> 1, and the constants of the construction as exact rationals. The limit theorems are checked by no program. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
+For n \>= 2 let S(n) and D(n) be the sets of (x + y) mod n and (x - y) mod n over x y = 1 mod n, 1 \<= x, y \<= n - 1, and c(n) = \#S(n)/\#D(n) (D. Eichhorn, M. R. Khan, A. H. Stein, C. L. Yankov, INTEGERS 9 Supplement (2009), Article 3). Written proof (PROOF.md), reviewed for correctness by account D on another model, not formalised, using the Erdős–Wintner theorem and Lévy's continuity theorem (cited): ln c(n) has a continuous limiting distribution G; so {n : c(n) = 1} has density 0 (their question 1); {n : c(n) \< 1} has density G(0) (about 0.138 numerically, value not determined) and lower density more than 0.012 by an explicit construction n = 9m (their question 2, and Khan's question in INTEGERS 11A (2011), Article 13, on {n : \#S(n) \<= \#D(n)}); and c has no non-decreasing normal order (their question 3, in that sense). Checked in CI: \#S(n) and \#D(n) for 2 \<= n \<= 3000 from the definition, the facts used (multiplicativity, the values at primes and at 9) in that range, the counts 412, 664 and 1923 of n \<= 3000 with c(n) \< 1, = 1, \> 1, and the constants of the construction as exact rationals. The limit theorems are checked by no program. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
 ### monotone_linked_pairs
 
@@ -1447,12 +1447,12 @@ Written proof (PROOF.md), reviewed for correctness by account D on another model
 **[Strong orientations with different degree pairs](../problems/strong_orientation_degree_pairs/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `3c826e1d6500`
 
-The conjecture of M. Harminc (doi:10.7151/dmgt.1100) that every graph with fewer than d vertices of degree d for every d has a strongly connected orientation in which all pairs (outdegree, indegree) are different is false, also for graphs without a bridge. In CI: three counterexamples, with 14 vertices and 33 edges (2-connected), 28 vertices (2-connected) and 104 vertices (4-connected), by a counting argument. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every even b there is a b-connected counterexample. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
+The conjecture of M. Harminc (doi:10.7151/dmgt.1100) that every graph with fewer than d vertices of degree d for every d has a strongly connected orientation in which all pairs (outdegree, indegree) are different is false, also for graphs without a bridge. In CI: three counterexamples, with 14 vertices and 33 edges (2-connected), 28 vertices (2-connected) and 104 vertices (4-connected), by a counting argument. Written proof (PROOF.md), reviewed for correctness by account D on another model, not formalised: for every even b there is a b-connected counterexample. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### sumfree_partition_cyclic
 

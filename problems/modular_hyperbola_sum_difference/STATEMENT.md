@@ -40,7 +40,7 @@ There is no Lean statement.
   - I. E. Shparlinski, "Modular hyperbolas", arXiv:1103.2879, pp. 29-30 read in an earlier session of this round: reports the EKSY results and asks Question 24 on the unreduced sets; nothing on these densities.
   - P. Erdős, A. Wintner, Amer. J. Math. 61 (1939) 713-721; P. Lévy, Studia Math. 3 (1931) 119-155; P. Erdős, J. London Math. Soc. 13 (1938) 119-127: cited for standard theorems, not opened.
 - **What is known:** EKSY prove the multiplicativity of #S and #D, the values at prime powers, that {c(n) > 1} has lower density at least (63/64) prod over p = 3 mod 4 of (1 - 1/p^2) = 0.84..., that {c(n) >= L} has positive lower density for every L > 0, and, as the review MR2521951 reports, that c has opposite log-log orders on two subsequences: products of the first k primes congruent to 3 mod 4, and their fixed higher powers (review seen in a screening report of 2026-12-28; this part of EKSY was not compared line by line). Bower, Evans, Luo and Miller extend the lower densities to c_2(a; n) on E_a (densities relative to E_a and to their parameters, not densities on all integers) and bound c_2 between 1/log log n and log log n. No source found answers the three questions or Khan's.
-- **Verdict:** open in the places searched. This folder adds a written proof of answers to all three questions (the third in the form "no non-decreasing normal order") and to Khan's, not yet reviewed by a different model.
+- **Verdict:** open in the places searched. This folder adds a written proof of answers to all three questions (the third in the form "no non-decreasing normal order") and to Khan's, reviewed for correctness by account D on another model (RESULT.md, Review).
 
 ## Target screen
 
