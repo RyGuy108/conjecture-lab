@@ -25,7 +25,7 @@ statement = "the limit of ln pc(n) / (n^(1/3) (ln n)^(2/3)) as n tends to infini
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, sections 1 to 3 (upper bound by linearisation and Rankin's method, lower bound by independent slope blocks); not yet reviewed by a different model, not formalised. The lemmas reachable by small cases are tested by check_lemmas.py; the analytic estimates are listed in PROOF.md, section 5, as checked by no program"
+rests_on = "PROOF.md, sections 1 to 3 (upper bound by linearisation and Rankin's method, lower bound by independent slope blocks); reviewed for correctness by account D on another model (RESULT.md, Review), not formalised. The lemmas reachable by small cases are tested by check_lemmas.py; the analytic estimates are listed in PROOF.md, section 5, as checked by no program"
 novelty = "none"
 previous_best = ""
 previous_best_source = "order n^(1/3)(ln n)^(2/3) with 2^(-41) n L^2 <= (ln pc(n))^3 <= 19^3 n L^2, constant left open: richcfno1/formal-math-studies, studies/concave-partition-growth, writeup/main.md (opened 2026-12-27)"
