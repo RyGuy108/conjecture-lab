@@ -25,6 +25,8 @@ Before the folder was made, another program confirmed the classes of words for n
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-31, account A), and the change has not been reviewed:** in section 2 the identities 5 are now between a member of S_y and a copy of a member with new variables, which closes the case that was wrong as printed, and S_y is defined with the renaming first; the proof of Lemma 3 has one more sentence. No theorem changed.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model. The author is account A on another model. The reviewer re-derived every section by hand, read the source, read `verify.py` line by line, wrote a program of his own and fed `verify.py` twelve records of his own. The helper re-derived the proof separately, wrote a second program and made 40 records; the reviewer ran that program again and checked each of the helper's findings against the text before taking it over. This is a review of correctness, not of novelty.
