@@ -2934,6 +2934,27 @@
   all connected transitive acyclic digraphs with n points have finite neighbourhood realizations, as (n, how many): (1, 1), (2, 1), (3, 3), (4, 10) & finite realizations of 14 of these 15 follow from Zelinka 1986, 1987, 1988 and the source, Theorem 2 (all opened 2026-12-28) & re-checked by \texttt{verify.py} in CI on every pull request \\
   acyclic digraphs without any neighbourhood realization, as (points, arcs): (6, 9) & not treated in the source (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
   every finite transitive acyclic digraph, and so every finite acyclic digraph of height 1, has a finite neighbourhood realization & an infinite realization for connected digraphs of height 1, and finite ones for all arcs from p sources to q sinks: the source, Theorems 1 and 2, with the problem on p. 134 (opened 2026-12-28); more finite cases in Zelinka 1986, 1987 and 1988, see STATEMENT.md & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{norm_attaining_points/small_matrices}{}{the numbers of unit vectors at which these matrices attain their norm from l\_2 to l\_p are exactly: [[1, 0], [0, 1]], p $=$ 4: 4; [[1, 0], [0, 1]], p $=$ 6: 4; [[1, 0], [0, 1]], p $=$ 8: 4; [[1, 1], [1, -1]], p $=$ 4: 4; [[1, 1], [1, -1]], p $=$ 6: 4; [[1, 1], [1, -1]], p $=$ 8: 4; [[2, 1], [1, 2]], p $=$ 4: 2; [[2, 1], [1, 2]], p $=$ 6: 2; [[2, 1], [1, 2]], p $=$ 8: 2; [[2, 0], [0, 1]], p $=$ 4: 2; [[2, 0], [0, 1]], p $=$ 6: 2; [[2, 0], [0, 1]], p $=$ 8: 2; [[1, 2], [2, -1]], p $=$ 4: 4; [[1, 2], [2, -1]], p $=$ 6: 4; [[1, 2], [2, -1]], p $=$ 8: 4}%
+  {abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27)}%
+  {abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{norm_attaining_points/finite}{}{for real p $>$ 2 there is no invertible real n x n matrix that attains its norm from l\_2\textasciicircum{}n to l\_p\textasciicircum{}n at infinitely many unit vectors}%
+  {abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27)}%
+  {abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{norm_attaining_points/uniform}{}{for every n there is a number N(n) such that every invertible real n x n matrix attains its norm from l\_2\textasciicircum{}n to l\_p\textasciicircum{}n at no more than N(n) unit vectors, for all real p $>$ 1 other than 2}%
+  {abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27)}%
+  {abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{norm_attaining_points/even}{}{for even p $>$ 2 there is no invertible real n x n matrix that attains its norm from l\_2\textasciicircum{}n to l\_p\textasciicircum{}n at (p-1)\textasciicircum{}n or more unit vectors}%
+  {abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27)}%
+  {abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@norm_attaining_points}{%
+  the numbers of unit vectors at which these matrices attain their norm from l\_2 to l\_p are exactly: [[1, 0], [0, 1]], p $=$ 4: 4; [[1, 0], [0, 1]], p $=$ 6: 4; [[1, 0], [0, 1]], p $=$ 8: 4; [[1, 1], [1, -1]], p $=$ 4: 4; [[1, 1], [1, -1]], p $=$ 6: 4; [[1, 1], [1, -1]], p $=$ 8: 4; [[2, 1], [1, 2]], p $=$ 4: 2; [[2, 1], [1, 2]], p $=$ 6: 2; [[2, 1], [1, 2]], p $=$ 8: 2; [[2, 0], [0, 1]], p $=$ 4: 2; [[2, 0], [0, 1]], p $=$ 6: 2; [[2, 0], [0, 1]], p $=$ 8: 2; [[1, 2], [2, -1]], p $=$ 4: 4; [[1, 2], [2, -1]], p $=$ 6: 4; [[1, 2], [2, -1]], p $=$ 8: 4 & abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for real p $>$ 2 there is no invertible real n x n matrix that attains its norm from l\_2\textasciicircum{}n to l\_p\textasciicircum{}n at infinitely many unit vectors & abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  for every n there is a number N(n) such that every invertible real n x n matrix attains its norm from l\_2\textasciicircum{}n to l\_p\textasciicircum{}n at no more than N(n) unit vectors, for all real p $>$ 1 other than 2 & abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  for even p $>$ 2 there is no invertible real n x n matrix that attains its norm from l\_2\textasciicircum{}n to l\_p\textasciicircum{}n at (p-1)\textasciicircum{}n or more unit vectors & abstract of Linde, Note di Matematica 12 (1992) 145-155 (read 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{normal_matrix_distance/constant_upper}{3/8}{the largest c for which Theorem 1 holds $\le$ 3/8}%
   {no upper bound was found in the places of STATEMENT.md; 1/2 follows from n $=$ 2 (PROOF.md, 7.1) (searched 2026-12-28)}%
   {no upper bound was found in the places of STATEMENT.md; 1/2 follows from n $=$ 2 (PROOF.md, 7.1) (searched 2026-12-28)}%

@@ -998,6 +998,18 @@ Terms of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that every finite transitive acyclic digraph has a finite neighbourhood realization, that is, a finite digraph in which the out-neighbours of every vertex induce a copy of it. Acyclic digraphs of height 1 are of this kind, so this answers the problem of B. Zelinka (Arch. Math. (Brno) 27 (1991) 133-135, p. 134) with yes. For height 2 it can fail: a digraph with 6 points and 9 arcs has no realization, finite or infinite. Zelinka himself had finite realizations of some posets, among them all with at most 3 points (1986 to 1991). In CI: realizations of all 15 connected posets with at most 4 points, and the digraph with 6 points. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
 
+### norm_attaining_points
+
+**[At how many points does a matrix from l\_2^n to l\_p^n attain its norm?](../problems/norm_attaining_points/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that for every real p \> 2 every invertible real n x n matrix attains its norm from l\_2^n to l\_p^n at finitely many unit vectors, with a bound that depends on n only. This is the case that W. Linde (Note di Matematica 12 (1992) 145-155) calls open in the abstract; the paper itself was not read. In CI: the exact numbers for five 2 x 2 matrices and p = 4, 6, 8. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+
 ### normal_matrix_distance
 
 **[Distance to the normal matrices: a fixed fraction of the departure from normality](../problems/normal_matrix_distance/)**

@@ -817,6 +817,17 @@ statement = "Problem on p. 134"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "3b85d45f3714c25f71243502832b0ab281d99333"
 
+[problems.norm_attaining_points]
+title = "At how many points does a matrix from l_2^n to l_p^n attain its norm?"
+status = "partial"
+area = "geometry"
+summary = "For every p > 2 an invertible matrix attains its norm from l_2^n to l_p^n at finitely many unit vectors, a question left open by Linde in 1992. Written proof, waiting for review."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that for every real p > 2 every invertible real n x n matrix attains its norm from l_2^n to l_p^n at finitely many unit vectors, with a bound that depends on n only. This is the case that W. Linde (Note di Matematica 12 (1992) 145-155) calls open in the abstract; the paper itself was not read. In CI: the exact numbers for five 2 x 2 matrices and p = 4, 6, 8. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
+verify = ["verify.py"]
+source = ["doi:10.1285/i15900932v12p145"]
+statement = "the case 2 < p < infinity in the abstract"
+lemma_check = "check_lemmas.py"
+
 [problems.normal_matrix_distance]
 title = "Distance to the normal matrices: a fixed fraction of the departure from normality"
 status = "partial"
