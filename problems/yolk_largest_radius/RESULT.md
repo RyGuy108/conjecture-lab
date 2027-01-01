@@ -71,7 +71,7 @@ Compared with the sources. Tovey, author's version of July 2009: the two questio
 5. **Not tested by a program of anyone:** the "only if" part of Theorem 3 in space and the equality case of Theorem 1. Both were derived again by hand only.
 6. **Not opened:** J. G. Ratcliffe, Foundations of Hyperbolic Manifolds (section 6.1), on which Theorem 5 rests for the model; arXiv:2612.28949v1, through which it is cited; the journal version of Tovey's paper; Bailey (2023); Koehler (1990); Hu and Bailey (arXiv:2410.10788). Sections 1 to 7 use none of them.
 
-Programs of the reviewer: `docs/review-d/yolk_largest_radius_fable_own.py` (76,618 checks, exit code 0, about 20 minutes; it imports nothing from `problems/`).
+Programs of the reviewer: `docs/review-d/yolk_largest_radius_fable_own.py` (76,618 checks, exit code 0, about 2 minutes; it imports nothing from `problems/`).
 
 ## Dead ends
 
