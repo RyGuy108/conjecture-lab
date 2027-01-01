@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (132 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **142** |
+| **Problems** (133 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **143** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 47 |
-| 🟡 Written proof, waiting for a review of its current text | 4 |
+| 🟡 Written proof, waiting for a review of its current text | 5 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **918 single claims**. A script in CI checks 633 of them, 136 were checked by program outside CI, 148 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **924 single claims**. A script in CI checks 636 of them, 136 were checked by program outside CI, 151 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -194,6 +194,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind](problems/sibuya_stirling_second_kind/) | Sibuya's sequence of ratios is strictly decreasing for every n ≥ 3, as he suggested. [Details](docs/results.md#sibuya_stirling_second_kind) |
 | 🟢 | [Sun's primitive-root cycles in finite fields, finite check](problems/sun_primitive_root_cycles/) | For every prime power q > 7 the cycle exists, except for (q, a₀) = (11, 2). An October 2026 preprint claims the same. [Details](docs/results.md#sun_primitive_root_cycles) |
 | 🟡 | [A lower bound for the largest eigenvalue of the gcd matrix](problems/gcd_matrix_eigenvalue/) | The largest eigenvalue of the matrix of the numbers gcd(i,j), i, j <= n, is larger than (6/pi^2) n log n for every n, as Merikoski conjectured in 2016. Written proof, with a finite check in CI. [Details](docs/results.md#gcd_matrix_eigenvalue) |
+| 🟡 | [Sums against differences on the modular hyperbola xy = 1 mod n: densities and normal order of c(n)](problems/modular_hyperbola_sum_difference/) | c(n) = #(sums)/#(differences) on xy ≡ 1 mod n has a continuous limit law: c = 1 has density 0, c < 1 a positive density, no monotone normal order. Answers Eichhorn–Khan–Stein–Yankov (2009) Sec. 4.1. Written proof, waiting for review. [Details](docs/results.md#modular_hyperbola_sum_difference) |
 | 🔵 | [A013927: sorting pairs in bins, terms at Winkler's bound](problems/a013927_sorting_pairs/) | a(29) = 551 and a(35) = 805. FlareZ123/sniper published both values earlier. [Details](docs/results.md#a013927_sorting_pairs) |
 | 🔵 | [A067599: no small fixed point of the prime-factorization encoding](problems/a067599_fixed_point/) | No fixed point for 2 ≤ n ≤ 3·10⁷. A public sweep by others reaches 10⁸. [Details](docs/results.md#a067599_fixed_point) |
 | 🔵 | [OEIS A083753: smallest palindrome with exactly n divisors](problems/a083753_palindrome_divisors/) | 31 terms for n between 46 and 100, with no earlier source found. In that range 13 odd n stay open. [Details](docs/results.md#a083753_palindrome_divisors) |

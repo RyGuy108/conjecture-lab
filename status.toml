@@ -666,6 +666,18 @@ claim = "Explicit strength-3 mixed OAs, all checked by exact triple counting in 
 verify = ["verify.py"]
 sat_proofs = "off-ci"
 
+[problems.modular_hyperbola_sum_difference]
+title = "Sums against differences on the modular hyperbola xy = 1 mod n: densities and normal order of c(n)"
+status = "partial"
+area = "numbers"
+summary = "c(n) = #(sums)/#(differences) on xy ≡ 1 mod n has a continuous limit law: c = 1 has density 0, c < 1 a positive density, no monotone normal order. Answers Eichhorn–Khan–Stein–Yankov (2009) Sec. 4.1. Written proof, waiting for review."
+claim = "For n >= 2 let S(n) and D(n) be the sets of (x + y) mod n and (x - y) mod n over x y = 1 mod n, 1 <= x, y <= n - 1, and c(n) = #S(n)/#D(n) (D. Eichhorn, M. R. Khan, A. H. Stein, C. L. Yankov, INTEGERS 9 Supplement (2009), Article 3). Written proof (PROOF.md), not yet reviewed by a different model, not formalised, using the Erdős–Wintner theorem and Lévy's continuity theorem (cited): ln c(n) has a continuous limiting distribution G; so {n : c(n) = 1} has density 0 (their question 1); {n : c(n) < 1} has density G(0) (about 0.138 numerically, value not determined) and lower density more than 0.012 by an explicit construction n = 9m (their question 2, and Khan's question in INTEGERS 11A (2011), Article 13, on {n : #S(n) <= #D(n)}); and c has no non-decreasing normal order (their question 3, in that sense). Checked in CI: #S(n) and #D(n) for 2 <= n <= 3000 from the definition, the facts used (multiplicativity, the values at primes and at 9) in that range, the counts 412, 664 and 1923 of n <= 3000 with c(n) < 1, = 1, > 1, and the constants of the construction as exact rationals. The limit theorems are checked by no program. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read."
+verify = ["verify.py"]
+source = ["https://math.colgate.edu/~integers/j3proc/j3proc.pdf", "https://math.colgate.edu/~integers/a11int2009/a11int2009.pdf"]
+statement = "Section 4.1 (three questions) of EKSY, and the question on p. 2 of Khan (2011)"
+lemma_check = "check_lemmas.py"
+
+
 [problems.monotone_linked_pairs]
 title = "Pairs of points joined by monotone sequences"
 status = "partial"
