@@ -13,7 +13,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 - **Same standing as the second proof** (PROOF_CONVEX.md, Theorem 2 and Corollary 6): the law of T under this rule. Let the richer player of a closest pair win every round, and let g_1, g_2, ... be the differences played. Then the mean of z^T is the product of cosh(g theta)/cosh((g + 2) theta) over these g, where cosh(2 theta) = 1/z, and T has the law of a sum of independent hitting times. The number of times that each difference occurs is a second difference of the numbers C_M(a).
 - **By program, in CI:** for all 914 states with at most 16 units and all t up to 101, a closest pair attains the largest mean of min(T, t) over all strategies, and the law is the one of Theorem 2 up to round 100.
 
-**Added on 2027-01-01.** Three written proofs that wait for a review by a different model. None of them changes PROOF.md or PROOF_CONVEX.md.
+**Added on 2027-01-01.** Three written proofs, reviewed for correctness by account D on another model (Review below). None of them changes PROOF.md or PROOF_CONVEX.md.
 
 - **The largest T** (PROOF_TOP_PAIR.md, Theorems 1 and 2): for every start and every strategy, always playing the two largest fortunes makes the mean of min(T, t) as small as possible for every t, with any treatment of ties. So T is then largest in the convex order. This extends the optimality part of Theorem 1 of the source from the variance to all convex functions; that no other rule is optimal is their result for the variance and is not shown here for anything else. The mean of z^T is the product of cosh(g theta)/cosh((g + 2) theta) over the differences g that are played while the richest player always wins.
 - **Brownian motion** (PROOF_BROWNIAN.md): the two rules give the two ends of the convex order for all strategies that divide the time among the pairs, and both ends are attained. For K equal fortunes N/K and u = sqrt(lambda/2) the two Laplace transforms are the product over k = 2, ..., K of cosh(uN/C(k, 2))^(-C(k, 2)), and cosh(uN)^(-(2 - 2/K)). This proof uses PROOF_CONVEX.md, Theorem 1 and Corollary 6, and PROOF_TOP_PAIR.md.
@@ -53,9 +53,7 @@ Before the folder was made, two other programs agreed with the formula: value it
 
 ## Review
 
-**PROOF_TOP_PAIR.md, PROOF_BROWNIAN.md and PROOF_CONSTRAINED.md are new (2027-01-01) and wait for a review by a different model.** The reviews below are about PROOF.md and PROOF_CONVEX.md only. `reviewed_commit` is out of status.toml until the three new files are read; the commit named in the newest review below is the one to compare those two files with.
-
-Places to look at first:
+**PROOF_TOP_PAIR.md, PROOF_BROWNIAN.md and PROOF_CONSTRAINED.md (2027-01-01) are reviewed in the last subsection of this section.** `reviewed_commit` in status.toml is 2165a3c8935995b00dd7aa7fc78f8a8abac43a31 and covers all five proof files. The places that the author asked to have looked at first:
 
 - PROOF_TOP_PAIR.md, section 5: the order of the three cases (Case 2, then 3, then 1); in Case 2 the bracket in (6) when a third player has the fortune x_2; in Case 3b the two ends of the walk; in Case 3d the three equations (11) for g = 0 and the sign argument of Lemma 6.
 - PROOF_BROWNIAN.md: section 2, whether the errors in (4) are small enough; section 4, Step 1, the averaging of (6), and Step 2, the passage to the limit at a death; section 5, that the limit L is the time T of the limit process.
@@ -164,6 +162,124 @@ Sources. The reviewer read, in the copy of the authors' offprint that the helper
 | `verify_convex.py` on the helper's 43 records | the same | 38 wrong ones exit 1; 5 true ones exit 0 (the helper's run; the reviewer ran seven of them again) |
 
 Not read: `check_convex.py`, `search_convex.py`, `horizon.py`, `test_problem.py`, the controls. Not checked: the identities between power series by program beyond degree 96, and the statements by program beyond the sizes named in the table; there they rest on the hand derivation.
+
+### Review by account D, 2027-01-01 (PROOF_TOP_PAIR.md, PROOF_BROWNIAN.md and PROOF_CONSTRAINED.md, every section)
+
+Reviewer: account D on the model Claude Fable 5.2 (`claude-fable-5-2`), which is not the author's model. No helper. The review is for correctness only. It does not judge novelty, and nothing here is called new.
+
+Commit read: the checkout was at 134a467c4d76506431042016bcc1b78da4793209. The folder `problems/ruin_time_least_variance` there is the same as at 2165a3c8935995b00dd7aa7fc78f8a8abac43a31 (`git diff` between the two is empty for the folder). The three new proof files were last changed in 6e3059600704d8b54ed94857a33e1e1b5b20dd12. Nothing was changed in the checkout.
+
+**Verdict, file by file.**
+
+- **PROOF_TOP_PAIR.md: holds.** Theorems 1 and 2, Lemmas 1 to 6 and Proposition 2. No error found.
+- **PROOF_BROWNIAN.md: holds.** Theorems 1 and 2, Propositions 3, 6 and 7, Lemmas 4 and 5. No error found. It rests on Theorem 1, Theorem 2 and Corollary 6 of PROOF_CONVEX.md and on PROOF_TOP_PAIR.md. The analytic steps were checked by hand only; no program reaches them.
+- **PROOF_CONSTRAINED.md: holds**, given the strong NP-completeness of 3-PARTITION, which is quoted from Garey and Johnson and was not opened by me. Lemma 1, Proposition 2, Proposition 4 and the reduction were re-derived. No error found.
+
+All points below are wording points. None of them is a false or an unproved step.
+
+**What was re-derived, place by place.** "By hand" means that I worked through the step myself. "By program" means my own programs, which import nothing from `problems/`.
+
+PROOF_TOP_PAIR.md
+
+| Place in the proof | By hand | By program |
+| --- | --- | --- |
+| Theorem 1, second sentence: moments of T, the mean, the formula for convex phi | yes | no |
+| Section 1: (1), (2), r_(-1), r_0, r_(-2), hitting times, (a), (b) | yes | (1), (2), (a), (b) for h up to 13, with r_h taken from the walk |
+| Section 2: Phi, Lemma 1 (also h = -1), Proposition 2, (3), Theorem 2, the example | yes | law of T from the chain against the product: 183 states with N <= 11 and 485 with N = 12 to 15, up to z^44; Lemma 1 in 1,020 cases; the example for K <= 11 |
+| Lemma 3 | yes | 727 cases, N <= 8, up to 4 units moved |
+| Lemma 4, Steps 1 (all four cases), 2, 3 | yes | all 3,144 pairs y maj x with N <= 11 |
+| Section 4: f_t, (4), (5), the induction over all strategies | yes | dynamic programming over all strategies: all states with N <= 18, t <= 140, every top pair attains the smallest mean of min(T, t) (220,920 comparisons) |
+| Section 5, the case distinction and **the order Case 2, then 3, then 1** | yes: Case 2 uses Lemma 4 and Case 2 at a larger Q; Case 3 uses Case 2 and Lemmas 3, 4, 6; Case 1 uses all three at a larger Q. No circle. | every pair of every state with N <= 11 is in exactly one case; Lemma 5 for 1,693 pairs |
+| Case 1 | yes | 228 pairs |
+| Case 2, (6), **the bracket when a third player has x_2** (h = g, h' = g + 1 or g + 2) | yes, also when j itself has x_2 in y - p | 118 pairs with N <= 11 and 338 with N = 12 to 15: (6), h, h', both forms of the bracket, the majorizations |
+| Case 3a, (7) | yes | 372 pairs |
+| Case 3b, (8), **the two ends of the walk** | yes: end 1 is in Case 3c or 3d with player 2 still second; end 2 has the difference -1 or -2 and is in Case 2 with player 2 the only richest | 93 + 226 pairs: (8), the case of each end, and G_p(x) = u G_p(end 1) + v G_p(end 2) with u, v from the walk |
+| Case 3c, (9), (10) | yes, also g = 0 | 267 pairs, with P built from the heights |
+| Case 3d, **(11) at g = 0**, (12) | yes: for g = 0 the three products are r_0...r_n Phi(v), r_1...r_(n+1) Phi(v + p') and r_0...r_(n-1) Phi(v - p') | 11 + 48 pairs, g = 0 among them |
+| **Lemma 6, the sign argument**, (13), J, both cases g >= 1 and g = 0 | yes | 63 pairs (g, e) with g <= 8, e <= 11: X in P_2, (13), J in P_1, each term of the sum in P_2 |
+| Section 6, third remark (G_p often not in P_1) | no | 152 cases with N <= 8, the first at (2, 1, 1) |
+
+PROOF_BROWNIAN.md
+
+| Place in the proof | By hand | By program |
+| --- | --- | --- |
+| Section 1: dead players, (1), tails of T, the remark "it is enough to compare E min(T, t)" | yes | no |
+| K = 2 (remark 1) | yes, both exponents | yes |
+| Proposition 3, two largest: Taylor error, q, inverse functions, Riemann sum | yes | error constant 2.000 for a_h; limit for 9 starts, 2 values of lambda, scales 8 to 512 |
+| Proposition 3, closest pair: C_M >= 0 and C_M = 0 for M >= N, **(4) and its errors** | yes: coefficients of C_0, C_1, C_h; third difference is 2 theta^3 L''' + O(theta^4) (in fact O(theta^5)); errors add up to O(delta) | (4) exact at 259 states with N <= 12 with arbitrary a_h; the same limit test |
+| Integer against real maximum, homogeneity | yes | exact, 636 cases, by a quadratic program of my own |
+| Lemma 4 | yes | no |
+| End of the proof of Proposition 3, F and G, (5), players at 0 | yes | starts with a zero fortune and starts that are not multiples |
+| Lemma 5: the strategy, R, Donsker, the levels, the use of (5) | yes | no |
+| **Proposition 6, Step 1**: averaging (6), Ito on F_eps, division by E rho | yes: for a point with t > eta/2 and x_i > eta/2, any r, a below min(t, x_i, x_j) - eps give one rho for all shifted points; the averaged inequality and Ito's formula give (7) | no |
+| **Step 2, the limit at a death**; Step 3 | yes: eps -> 0 with eta fixed, then eta -> 0; sigma_eta rises to sigma'; F is continuous on the closed set D by Proposition 3, which is what the limit needs | no |
+| Proposition 7: tightness, X is a control, **L = T**, dead players | yes: X_L is a vertex, so T <= L; X is constant from T on, so the trace 2 min(s, L) of V is constant from T on, so L <= T | no |
+| Proof of Theorem 1 | yes | consequences only: for exp(-lambda T), 462 comparisons with explicit controls (all merging trees of duels for 3 and 4 players; one pair alone until \|B\| = r, also r = min(x_i, x_j)) |
+| Theorem 2, (9), C_M'', the two integrations by parts | yes | (9) exact; Theorem 2 against (2) and (3) for K = 2, 3, 4 |
+| Remarks: mean and variances for equal fortunes, K to infinity | yes | mean and variances for K = 2, 3, 4 |
+
+PROOF_CONSTRAINED.md
+
+| Place in the proof | By hand | By program |
+| --- | --- | --- |
+| (1) | yes | from the first-step equations, all duels with at most 30 units |
+| Lemma 1 | yes | the game round by round as a chain, 60 strategies that look at the winner and at the parity of the length of a duel: mean and variance of T against the mixture of tree sums |
+| Proposition 2, (2), (3), (4) | yes | every merging tree of every start with at most 11 units |
+| Theorem 3: in NP; equal split from 3-PARTITION; the reduction is one for strong NP-hardness | yes | no |
+| Proposition 4, "if there is an equal split" | yes | least D over all merging trees against equal split, 420 lists: m = 2 (B <= 7), m = 4 (B <= 3), m = 8 (B = 1) |
+| (5), case (a) | yes | random trees (548) and the inequality for S = 2 to 399 |
+| **Case (b), small numbers that join several parts** | yes: each part b costs at least hHb(hH - S)^2, the parts add up to S, one unit at least is of the second kind | 1,003 random trees, each duel and the sum |
+| Case (c): (6), (7), **(8)**, (9), Theta written with R_0 | yes | 4,449 random trees; (9) for q = 1 to 8 |
+| R > R_0 | yes | 2,211 trees |
+| **R = R_0, also q = 1**, (10), the end | yes: for q = 1 the sums over i are empty, R = 7 sigma - S^2, and R = R_0 exactly if each big fortune gets at most one part | 2,238 trees, m = 2 among them; (10) as an identity |
+
+**What I only read.** RESULT.md (the parts on the three new proofs), claims.toml, STATEMENT.md, `verify_top_pair.py` and `verify_constrained.py` (both in full). Of PROOF.md and PROOF_CONVEX.md only the statements that the new files quote.
+
+**Quotes from the two reviewed files.** PROOF_BROWNIAN.md quotes Theorem 1 of PROOF_CONVEX.md in the form E min(T, n) <= E min(T_cl, n), Theorem 2 there (the product), and Corollary 6 with C_M as the maximum over integer vectors and C_0 = N^2 - sum x_i^2. These are the statements of that file. My program confirms them from the rules: closest pair against all strategies for N <= 18 and t <= 140 (314,020 comparisons), Theorem 2 and Corollary 6 at 183 states with N <= 11, Corollary 6 again at 259 states with N <= 12. PROOF_TOP_PAIR.md uses nothing from the other files.
+
+**What I did not check.**
+
+- The strong NP-completeness of 3-PARTITION. The book was not opened.
+- The standard theorems that PROOF_BROWNIAN.md uses were not proved again: Donsker, Skorokhod's representation, the continuity theorem for Laplace transforms, Burkholder-Davis-Gundy, Ito's formula, the tightness criterion, the continuity of hitting times at a Brownian path. I checked that each is used within its hypotheses.
+- Lemma 5 and Propositions 6 and 7 of PROOF_BROWNIAN.md by program. The program tests consequences for exp(-lambda T) only, in floating point.
+- Memberships in P_1 and P_2 beyond z^44. The limits of Proposition 3 beyond 9 starts.
+- `check_top_pair.py`, `check_brownian.py` and `check_constrained.py` were run, not read line by line. `make check` was not run.
+- The printed version of the source. No Lean.
+
+**Sources opened.** The authors' copy of Grigorescu and Yao, math.miami.edu/~igrigore/pp/vo.pdf (2027-01-01): the abstract, (1.7), (1.8), (1.9), Theorem 1, the start of section 8 and section 9. The three sentences quoted in STATEMENT.md and PROOF_CONSTRAINED.md are there word for word, on pages 32 and 33 of that copy. (1.7) is the variance in (1) of PROOF_CONSTRAINED.md. Theorem 1 there says what PROOF_TOP_PAIR.md says it does. My program also confirms four statements of section 9 of the source on the constrained game (870 cases): the two formulas for four players, the two smallest first for three players, and S_2 in the case named there. No other source was opened.
+
+**Wrong records of my own** (`docs/review-d/ruin_time_least_variance_fable_wrong_records.py`, which writes them to a temporary folder).
+
+- `verify_top_pair.py`: 13 wrong records, all refused. Among them: the path richest against poorest; the same number of differences with the same sum; the two largest differences of sixteen equal fortunes changed; the list of another state; a state in another order; a state with a zero; NaN; strings; `true` as a total. Two sound partial records were accepted, without a CLAIM line.
+- `verify_constrained.py`: 14 wrong records, all refused. Among them: the value of the rule "closest duel first" at (2, 2, 1), 28 against 24; the value of "two smallest first" at (2, 2, 1, 1), 56 against 52; the value of the game round by round at (5, 4, 1), 410 against 420; one less at (3, 3, 3); (4, 2) added to the lists for two sets of sum 3; (2, 2, 1, 1) taken out; (3, 3, 1, 1) added for four sets of sum 2; the lists of (2, 4) offered as (4, 2). One sound partial record was accepted.
+- No wrong record was accepted. One record of mine was, by my mistake, equal to the recorded one; the script accepted it rightly, and I replaced it.
+
+**Errors, gaps and wording points.** No error and no gap. Wording points:
+
+1. PROOF_TOP_PAIR.md, Case 1: "G_p(x + c) is in P_2, or 0". The pair p is never a top pair of x + c, because player 1 is the only richest there and is not in p. So "or 0" is not needed.
+2. PROOF_TOP_PAIR.md, Lemma 4, Step 1, case 1: the factor is 1 - r_g because x_i - x_j = g there. The text does not say so.
+3. PROOF_BROWNIAN.md, section 2: "q(-1) means infinity" is never needed, since m_s >= 1. For s = 0 the number m with q(m) = s is not unique; the least one is meant.
+4. PROOF_BROWNIAN.md, section 2: the error of the third difference is O(theta^5). O(theta^4) is true and enough.
+5. PROOF_BROWNIAN.md, Lemma 5: (5) is used at random states and times. This needs the convergence "along every sequence", which the file has, together with almost sure convergence (Skorokhod) and the bound. The proof names the bound only.
+6. PROOF_BROWNIAN.md, Proposition 7, dead players: "we change the weights" does not say how. Before T the weights must still add up to 1, so the weight goes to a pair of alive players. V does not change.
+7. PROOF_BROWNIAN.md, Proposition 7: the bound for the fourth moment is stated at the times that are multiples of delta^2. Between them the path is linear, and the same bound holds.
+8. PROOF_CONSTRAINED.md, Theorem 3: the strong NP-completeness of 3-PARTITION was opened neither by the author nor by me. The file and claims.toml say that it is quoted.
+9. claims.toml and RESULT.md said "not yet reviewed by a different model" for the three files; changed with this review.
+
+**Commands, outcome and run time.** My programs ran with Python 3.14.7 from a folder outside the repository; they are now in `docs/review-d/`, the folder's programs with `uv run --no-sync python` (Python 3.13.18) from the checkout. The machine was shared, so wall times are long.
+
+| Command | Outcome | Time |
+| --- | --- | --- |
+| `python3 docs/review-d/ruin_time_least_variance_fable_top_pair_own.py` | ALL PASS, 24,715 checks, 12 wrong variants caught | 9 s (3 s of processor time) |
+| `python3 docs/review-d/ruin_time_least_variance_fable_brownian_own.py` | ALL PASS, 3,612 checks; caught: the two laws exchanged, four wrong formulas, (4) with another a_(-2) | 216 s (35 s of processor time) |
+| `python3 docs/review-d/ruin_time_least_variance_fable_constrained_own.py` | ALL PASS, 235,426 checks, 5 wrong variants caught | 5 s |
+| `uv run python docs/review-d/ruin_time_least_variance_fable_wrong_records.py problems/ruin_time_least_variance` | 30 records, all as expected | 14 s |
+| `verify_top_pair.py` | exit 0, CLAIM line, 914 states | 6 s |
+| `verify_constrained.py` | exit 0, both CLAIM lines, 2,713 states and 882 lists | 22 s |
+| `check_top_pair.py`, `check_brownian.py`, `check_constrained.py` | exit 0 each | 6 s, 10 s, 7 s |
+| the same three with `--self-test` | exit 0 each, every wrong variant noticed | 1 s, 0 s, 1 s |
+
+**How this review was run.** The session of account D that kept the branch ran on Claude Opus 5.6 (`claude-opus-5-6`), the author's model family, when this review was ordered, so it did not review. It gave the folder to a separate session on `claude-fable-5-2`, which reported that id itself before it began, worked alone from the files, and wrote everything above. The coordinating session ran the top-pair and the constrained program and the wrong records again (same counts, no failure), changed the paths in the text above to `docs/review-d/`, and set `reviewed_commit` to 2165a3c8935995b00dd7aa7fc78f8a8abac43a31, the last commit that changed a proof file of this folder. In the Brownian program the least slack of the 462 floating-point comparisons is -1.4e-10, which is rounding at an equality case; that part is evidence only.
 
 ## Dead ends
 
