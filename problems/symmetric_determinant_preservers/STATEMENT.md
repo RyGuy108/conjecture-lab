@@ -2,7 +2,7 @@
 
 - **Field:** linear preserver problems, symmetric matrices
 - **Source:** C. Cao, X. Tang, "Determinant preserving transformations on symmetric matrix spaces", Electron. J. Linear Algebra 11 (2004) 205-211, https://doi.org/10.13001/1081-3810.1133.
-  - Theorem 1.1, p. 206: "Let F be a field with |F| ≥ n, |F| > 3 and chF ≠ 2, or F = F_2 and n = 2. Then φ : S_n(F) → S_n(F) is a transformation which satisfies the condition det(A + λB) = det(φ(A) + λφ(B)), for all A,B ∈ S_n(F) and all λ ∈ F (1.2) if and only if φ has the form φ(A) = αPAP^t, for all A ∈ S_n(F) (1.3) where α ∈ F*, P ∈ GL_n(F) and det(αP²) = 1."
+  - Theorem 1.1, p. 206: "Let F be a field with |F| ≥ n, |F| > 3 and chF ≠ 2, or F = F_2 and n = 2. Then φ : S_n(F) → S_n(F) is a transformation which satisfies the condition det(A + λB) = det(φ(A) + λφ(B)), for all A,B ∈ S_n(F) and all λ ∈ F (1.2) if and only if φ has the form φ(A) = αPAP^t, for all A ∈ S_n(F) (1.3) where α ∈ F*, P ∈ GL_n(F) [...] and det(αP²) = 1."
   - p. 211: "We do not know whether Theorem 1.1 can be extended to include the cases chF = 2 (but not F = F2 and n = 2, which is already covered), and |F| = 3 with n = 2 or 3."
 - **Added:** 2026-12-28
 - **Other AI projects on this source:** no match in the repositories of prior-repos.toml.
@@ -28,9 +28,9 @@ There is no Lean statement.
 - **Sources:**
   - The source, opened and read 2026-12-27.
   - Y. Yang (杨雅琴), "Determinant preserving maps on 2×2 and 3×3 symmetric matrix spaces" (Chinese), Journal of Shenyang University of Technology 27 (2005), no. 5, 593-595. Abstract read 2026-12-28, in both languages: the form of all maps with the condition above is found for |F| = 3 and n = 2, 3, and "this has solved a problem which is open". The paper itself was not read.
-  - W. C. Waterhouse, "Symmetric determinants and Jordan norm similarities in characteristic 2", Proc. Amer. Math. Soc. 93 (1985) 583-589, https://doi.org/10.1090/S0002-9939-1985-0776183-2. Abstract read 2026-12-28, the paper not: "We first determine all linear changes of variable formally preserving symmetric determinants in characteristic 2; there are just slightly more of them than in other characteristics." That is about linear maps; the maps here are not assumed to be linear, and the second family is not additive. Its section on linear maps should be compared with Theorem 2.
+  - W. C. Waterhouse, "Symmetric determinants and Jordan norm similarities in characteristic 2", Proc. Amer. Math. Soc. 93 (1985) 583-589, https://doi.org/10.1090/S0002-9939-1985-0776183-2. Read in full 2026-12-31. **It settles the linear maps, and comes first for them:** Theorem 2 (p. 584) gives all invertible linear changes of the variables that multiply the determinant, as a polynomial, by a constant, over every commutative ring of characteristic 2; by Theorem 9 (p. 588), for the symmetric matrices over a field these are only the maps A -> a PAP^T. The "slightly more" of its abstract are over rings with nilpotent elements (Corollary 7, p. 588). This agrees with Theorem 2 here, where the linear maps over a field with |F| >= n are the maps (2). His conditions (3) and (4) on p. 584 are the case r = 1 of step 4 of PROOF.md for linear maps. Maps that are not assumed to be linear, and so the family (3), do not occur in the paper.
   - Not read: X. Zhang, X. Tang, C. Cao, "Preserver Problems on Spaces of Matrices" (Science Press, 2007), the likeliest place for the case of characteristic 2.
-- **What is known:** the theorem quoted above (source); the case |F| = 3 (Yang 2005).
+- **What is known:** the theorem quoted above (source); the case |F| = 3 (Yang 2005); the linear maps in characteristic 2 (Waterhouse 1985).
 - **Verdict:** the case |F| = 3 was settled by Yang in 2005, before this folder; the proof here is a second one, found without that paper. For characteristic 2 no answer was found in the places above, but the book by the authors of the source was not read. For that case this folder adds a complete answer for |F| >= n: a second family of maps, not additive, for odd n over perfect fields, and no others.
 
 ## Target screen
