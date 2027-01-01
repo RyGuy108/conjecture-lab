@@ -265,6 +265,17 @@ verify = ["verify.py", "verify_lowgroup.py"]
 lemma_check = "check_lemmas.py"
 reviewed_commit = "80a991488363bd3228aba5a35cf9f2f3c6a73ee3"
 
+[problems.de_bruijn_mean_eccentricity]
+title = "Constant words are the worst placed vertices of a de Bruijn network"
+status = "partial"
+area = "graphs"
+summary = "In the undirected de Bruijn network the words a...a have the largest mean distance to the other vertices, and only they (conjecture of Bermond, Liu and Syska, 1997). Written proof, waiting for review."
+claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for the conjecture of J.-C. Bermond, Z. Liu and M. Syska, Mean eccentricities of de Bruijn networks, Networks 30 (1997) 187-203 (p. 17 of the authors' copy). (1) For every d >= 2 and D >= 2, in the undirected de Bruijn network of the words of length D over d letters, the mean distance to the other vertices is largest exactly for the d words a...a. (2) In every network of words whose arcs move letters by injective partial maps of the places and write free letters, no ball of radius k has fewer elements than the ball of radius k around a...a; the comparison lemma is a standard compression argument. (3) For fixed d and D -> infinity the largest mean distance is D - c_d + o(1), with c_d given by a recursion; c_2 = 2.199706..., c_3 = 1.096052... That D - e(a...a) tends to this c_d, with a recursion and the values for d = 2 to 7, is in the article; added is that it is the largest value. In CI, in exact arithmetic: (1) and the comparison of all balls for 19 networks (d = 2, D <= 10; d = 3, D <= 6; d = 4, D <= 4; d = 5, D <= 3), and c_d for d = 2, 3, 4, 5, 10 to six decimals. The article reports a check for d = 2, D <= 18. The article was read in the authors' copy of 1993, not in print; no earlier answer was found in the places listed in STATEMENT.md, and Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["doi:10.1002/(sici)1097-0037(199710)30:3", "https://www-sop.inria.fr/members/Jean-Claude.Bermond/PUBLIS/BLS97.pdf"]
+statement = "Conjecture, p. 17 of the authors' copy; also in the abstract"
+lemma_check = "check_lemmas.py"
+
 [problems.ducci_two_dimensional_vanishing]
 title = "Two-dimensional Ducci sequences: which sizes always vanish"
 status = "partial"
@@ -299,7 +310,6 @@ verify = ["verify.py"]
 source = ["https://math.colgate.edu/~integers/graham16/graham16.pdf"]
 statement = "Section 5, p. 12"
 lemma_check = "check_lemmas.py"
-
 
 [problems.ex_c6_small]
 title = "Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds"

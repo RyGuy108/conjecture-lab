@@ -23,6 +23,12 @@
   "seconds": 16,
   "sha256": "4ba70be134f132744ae5bf3387437eaadb87db1c46fe6ec113029d7013bf377c"
  },
+ "de_bruijn_mean_eccentricity/verify.py": {
+  "date": "2027-01-01",
+  "machine": "x86_64, Python 3.13.18",
+  "seconds": 0,
+  "sha256": "37fc525fc60665b76a5b7704757633c8bf809ffef3ea4bd91b5f2b4f86e04e12"
+ },
  "ducci_two_dimensional_vanishing/verify.py": {
   "date": "2026-12-28",
   "machine": "x86_64, Python 3.13.18",
