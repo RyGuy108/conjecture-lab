@@ -274,7 +274,7 @@ verify = ["verify.py"]
 source = ["https://math.colgate.edu/~integers/h24/h24.pdf"]
 statement = "Breuer, INTEGERS 7 (2007) A24, p. 11, the question after Example 2"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "60de8a0dff34968da23c3c15ac694f2b3a3e0f0e"
+reviewed_commit = "d8430e16cf665434d4f5c8dbd0ac33ed9859593f"
 
 [problems.election_solution_points]
 title = "Which solution points of a spatial election are unique?"
@@ -286,7 +286,7 @@ verify = ["verify.py", "verify_plane.py"]
 source = ["https://www2.isye.gatech.edu/~ctovey/publications/papers/brauningercomment.pdf", "https://theses.fr/2016CERG0810/document", "doi:10.1177/0951629810390901"]
 statement = "Uniqueness of the finagle point (Tovey, p. 3); of the strong point, the finagle point and the epsilon*-core (Nganmeni, p. 112)"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "1293cda93570d29a815048e7898540077a5f8796"
+reviewed_commit = "47ac44c8bf6f0cc2d0c98cb014fec4e504c68244"
 
 [problems.ex_c6_small]
 title = "Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds"
@@ -597,7 +597,7 @@ verify = ["verify.py"]
 source = ["https://dml.cz/dmlcz/136562"]
 statement = "Problems 1 and 2, pp. 434-435"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "50cb84b24ef9bd14cf91d78d7cc96035d7c3136b"
+reviewed_commit = "02c46a17dbf7d8d27f621012fe93d7d8b2cfe68d"
 
 [problems.m_bipartite_ramsey]
 title = "m-bipartite Ramsey numbers BR_m(K_{s,s}, K_{t,t})"
@@ -717,7 +717,7 @@ verify = ["verify.py"]
 source = ["doi:10.7151/dmgt.1137", "doi:10.7151/dmgt.1276", "https://combinatorialpress.com/article/jcmcc/Volume%20044/vol-044-paper%206.pdf"]
 statement = "Conjecture 1, Problems 1 and 7; Problems 1, 2 and 4 of the paper of 2003; section 4 of the paper of 2005"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "eda3cb0d33a6cbc8a091a15b08db3ef3dc274679"
+reviewed_commit = "726741fbafe5b415001b453836290c4b114289ec"
 
 [problems.one_interior_lattice_point]
 title = "Width, inradius, circumradius and diameter of convex sets with one interior lattice point"
@@ -1024,7 +1024,7 @@ verify = ["verify.py"]
 source = ["https://math.colgate.edu/~integers/j4proc/j4proc.pdf"]
 statement = "Garth, Palmer, Ta, INTEGERS 9 Supplement (2009) Article 4, Section 5, p. 14, the conjecture on F = {2x, 4x+1, 16x+3, 32x+11}"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "60de8a0dff34968da23c3c15ac694f2b3a3e0f0e"
+reviewed_commit = "1fe30d664d5f62760ab57d9c0b2d7a98fa334da7"
 
 [problems.sibuya_stirling_second_kind]
 title = "Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind"
@@ -1060,7 +1060,7 @@ verify = ["verify.py"]
 source = ["arXiv:1407.4104", "doi:10.1007/s10711-014-0007-y"]
 statement = "Theorems 1.1 and 1.2 in every dimension, and p. 6: hyperbolic and spherical versions"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "b30f3bcb13659ad8358ae934a26d5ac8990b0535"
+reviewed_commit = "8fc771deeac23bc6d89c6fbd20de094474c8da8a"
 
 [problems.small_arithmetic_circuits]
 title = "Small Boolean circuits for SUM, MAJ and SORT"
@@ -1102,7 +1102,7 @@ verify = ["verify.py"]
 source = ["doi:10.1239/jap/1077134668"]
 statement = "Remark 3, p. 80"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "1293cda93570d29a815048e7898540077a5f8796"
+reviewed_commit = "25b9a66c4f3967861a87992efc809dcf0934c0d7"
 
 [problems.sumfree_partition_cyclic]
 title = "Largest subsets of Z/nZ that split into two or three sum-free sets (OEIS A396815, A396816)"
