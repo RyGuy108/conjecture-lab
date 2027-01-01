@@ -770,6 +770,18 @@ dmg(G) = number of vertices one robber can damage against one cop. Written proof
 
 Not new as examples, per the review of 2026-12-22: stable twisted states on dense circulant networks are in Townsend-Stillman-Strogatz (arXiv:1906.10627) and Yoneda-Tatsukawa-Teramae (arXiv:2104.05954), whose Theorem 1 gives these orders and ratios (theorem evaluated in docs/review-d, its proof not re-read); the exact check and the minimality within the class below are ours. Exact strictly stable witnesses (verify.py): mu \> 2/3 at N = 44 (mu = 29/43, twisted state on C\_22(+-{1..7})\[K\_2\]); mu \> 17/25 at N = 195 (mu = 66/97, 13-class Cayley state on Z\_195); mu \> 0.681 at N = 208 (mu = 47/69). These are least orders among homomorphic Cayley states (Cay(A, C), A finite abelian, phases 2 pi chi(x)): verify.py certifies none with mu \> 2/3 for N \<= 43, \> 17/25 for N \<= 194, \> 0.681 for N \<= 207. Not minimal over all graphs. No witness with mu \> 11/16 below the public record N = 80,002 found.
 
+### kwong_definite_solutions
+
+**[Kwong's constants for definite solutions of A^2 X + X A^2 + t A X A = B](../problems/kwong_definite_solutions/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`, `verify_chain.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed, not formalised, with two certificates that CI checks with whole numbers. (1) Kwong's constant t\_n is 2 + s\_n for every n \>= 3, where s\_n is the first positive zero of the polynomial A\_n(-s) that counts alternating sign matrices by their entries -1, and s\_n decreases strictly; so t\_5 = 3.02048506... and t\_6 = 2.62120329.... (2) n^2 (t\_n - 2) tends to pi^2. (3) For -2 \< t \<= t\_n, X is positive definite if and only if no eigenvector of A is in the null space of B. (4) For c \>= 1 and n \>= 3 the kernel 1/(x^2 + 2c xy + y^2) is totally positive of order n if and only if 2c \<= 2 + s\_n. In CI: the certificate for 3 \<= n \<= 14 from the matrices themselves, the bounds for 15 \<= n \<= 99 and, in one computation, for all n \>= 100, and matrices that show t\_n \< t for t just above, n \<= 8. Earlier work: t\_3 = 8, t\_4 = 4 and the upper bounds for n = 5 to 8 are due to Kwong and Dever (J. Symbolic Comput. 9 (1990) 87-112), who also conjectured that t\_n tends to 2; this limit alone follows from a result ascribed to Bhatia and Drissi (2005, not read). (3) is called open there for t \> 2 and n \> 3, but may be contained in Kwong (1988, not read). The case \|c\| \<= 1 of (4) is due to T. Simon (2014, 2016). No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+
 ### line_graph_neighbourhoods
 
 **[Neighbourhoods in line graphs](../problems/line_graph_neighbourhoods/)**
