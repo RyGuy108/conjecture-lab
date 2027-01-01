@@ -343,10 +343,10 @@ Explicit circular words give R\_cyc(NM\_36,K\_10) \>= 181, R\_cyc(NM\_60,K\_7) \
 **[Two-dimensional Ducci sequences: which sizes always vanish](../problems/ducci_two_dimensional_vanishing/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `d8430e16cf66`
 
 Map D2(a)\_{i,j} = \|a\_{i,j} + a\_{i+1,j+1} - a\_{i+1,j} - a\_{i,j+1}\| on n1 x n2 integer arrays with cyclic indices (F. Breuer, Ducci sequences in higher dimensions, INTEGERS 7 (2007) A24, p. 11). Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: all D2-sequences vanish if and only if min(n1, n2) \<= 2 (the 'if' direction is stated in the source, and that not all vanish if neither side is a power of 2 follows from its Theorem 10); if n1 or n2 is a power of 2, every D2-sequence vanishes or is unbounded; if 4 divides n1 and n2 \>= 3 (or the reverse), some D2-sequence is unbounded. So the suggestion of the source that all D2-sequences vanish when n1 or n2 equals 4 is false. Checked exactly in CI: an explicit 4-row pattern P with D2^4(P) = 4 S(P) on the cylinder, the same identity on every 4 x n torus for n = 4..120, and a 4 x 3 array A with D2^3(A) = 2A. Not shown: the 3 x 3 divergence that the source attributes to Chamberland, and whether some sequence is unbounded for sizes such as 3 x 5 where 4 divides neither side. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Clausing's Ducci matrices (Amer. Math. Monthly 2018) were not read.
 
@@ -355,10 +355,10 @@ Map D2(a)\_{i,j} = \|a\_{i,j} + a\_{i+1,j+1} - a\_{i+1,j} - a\_{i,j+1}\| on n1 x
 **[Which solution points of a spatial election are unique?](../problems/election_solution_points/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`, `verify_plane.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `47ac44c8bf6f`
 
 Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for questions left open by C. A. Tovey (J. Theoretical Politics 23 (2011) 135-139, author's copy p. 3) and Z. Nganmeni (thesis, Cergy-Pontoise 2016, p. 112). Voters are points of R^m, and y beats x if a winning set of voters (for majority rule: more than half) is strictly closer to y. Theorem 1: in the plane, for every proper simple game without a core point, there is exactly one finagle point, the eps\*-core is exactly one point, and neither the finagle radius nor the epsilon radius has another local minimum; for majority rule with an odd number of voters in the plane both are always one point. Theorem 4: in the plane, for every proper simple game, the points where one of these radii is at most c form a connected set without holes, or none. Theorem 2: in every dimension m \>= 2, for every proper simple game without a core point, the volume of the win set is a convex function and there is exactly one strong point; for majority rule with an odd number of voters there is always exactly one. For the plane and majority rule this was known (Owen and Shapley 1989, as quoted in the thesis). Theorem 3: for majority rule in every dimension m \>= 3 there are nine voters with whole-number coordinates for which there are at least two finagle points and at least two points in the eps\*-core. In CI, in whole numbers: the finite part of Theorem 3, that both radii of these nine voters are at least 93/20 at every point of the plane x3 = 0 and less than 93/20 at (0, 0, 4); and for the five voters that Tovey (Math. Social Sciences 60 (2010) 178-180, author's copy of 16 August 2010, section 5) prints as an example with three local minima of the epsilon radius, lower bounds that are larger than the three printed values, and that the function is not convex, as he says. The journal version of that paper was not read. No earlier answer was found in the places listed in STATEMENT.md, but the papers of Wuffle and others (1989), Owen and Shapley (1989), Owen (1990) and Nganmeni and Tovey (2023) were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
@@ -739,10 +739,10 @@ Not new as examples, per the review of 2026-12-22: stable twisted states on dens
 **[Neighbourhoods in line graphs](../problems/line_graph_neighbourhoods/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `02c46a17dbf7`
 
 Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for the two problems of L. Soltes (Math. Slovaca 42 (1992) 427-436, pp. 434-435). Problem 1: for every n \>= 7 there are connected graphs G and H with n vertices and a bijection of the vertices under which corresponding vertices have isomorphic neighbourhoods, where G is a line graph and H is not; there are none with at most 6 vertices, and exactly one pair with 7. Problem 2: for n \>= 2 a line graph with n vertices and pairwise nonisomorphic neighbourhoods exists if and only if n \>= 7, and then there is a connected one. Also: condition (C2) in Theorem 5 of the source cannot be weakened, since for every member of his set f there is a pair as in Problem 1 in which it is the only member of f that occurs; both graphs can be connected except for P\_4, where G is never connected. In CI, by going through all graphs with at most 7 vertices: the statements for at most 7 vertices, and the 18 graphs that start the induction for Problem 2. No earlier answer was found in the places listed in STATEMENT.md, and a paper of 2025 repeats Problem 2 as open, but some older papers on such graphs were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
@@ -763,12 +763,12 @@ BR\_9(K\_{2,2}, K\_{5,5}) = 25 and BR\_7(K\_{3,3}, K\_{4,4}) = 74: no earlier so
 **[Positive principal minors of order 2 in a product of two M-matrices](../problems/m_matrix_product_minors/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `b4a2316f8f53`
 
-In CI: for n = 4 to 12 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive. Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that fewer than n is impossible for n \>= 3 and that n occurs for all n \>= 4. Theorem 3.5 of Grundy, Johnson, Olesky and van den Driessche (Electron. J. Linear Algebra 16 (2007) 380-388) has at least n/2. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+In CI: for n = 4 to 12 there are nonsingular M-matrices A and B of order n for which exactly n principal minors of order 2 of AB are positive. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that fewer than n is impossible for n \>= 3 and that n occurs for all n \>= 4. Theorem 3.5 of Grundy, Johnson, Olesky and van den Driessche (Electron. J. Linear Algebra 16 (2007) 380-388) has at least n/2. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
 
 ### magnetic_vortex_degeneracy
 
@@ -847,24 +847,24 @@ Terms of OEIS A336907 (n-step self-avoiding walks on the fcc lattice with no non
 **[Finite neighbourhood realizations of posets](../problems/neighbourhood_realization_posets/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `a9a6459235c3`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that every finite transitive acyclic digraph has a finite neighbourhood realization, that is, a finite digraph in which the out-neighbours of every vertex induce a copy of it. Acyclic digraphs of height 1 are of this kind, so this answers the problem of B. Zelinka (Arch. Math. (Brno) 27 (1991) 133-135, p. 134) with yes. For height 2 it can fail: a digraph with 6 points and 9 arcs has no realization, finite or infinite. Zelinka himself had finite realizations of some posets, among them all with at most 3 points (1986 to 1991). In CI: realizations of all 15 connected posets with at most 4 points, and the digraph with 6 points. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
+Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that every finite transitive acyclic digraph has a finite neighbourhood realization, that is, a finite digraph in which the out-neighbours of every vertex induce a copy of it. Acyclic digraphs of height 1 are of this kind, so this answers the problem of B. Zelinka (Arch. Math. (Brno) 27 (1991) 133-135, p. 134) with yes. For height 2 it can fail: a digraph with 6 points and 9 arcs has no realization, finite or infinite. Zelinka himself had finite realizations of some posets, among them all with at most 3 points (1986 to 1991). In CI: realizations of all 15 connected posets with at most 4 points, and the digraph with 6 points. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### normal_matrix_distance
 
 **[Distance to the normal matrices: a fixed fraction of the departure from normality](../problems/normal_matrix_distance/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `22fec59447d0`
 
-dist(A) is the Frobenius distance of a complex n x n matrix A to the normal matrices, and dep(A)^2 = \|\|A\|\|\_F^2 - sum \|lambda\_i(A)\|^2 is the square of Henrici's departure from normality. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: there is a constant c \> 0 with dist(A)^2 \<= (1 - c) dep(A)^2 for every n and every A. The value of c was not worked out; the proof makes it very small. The question is on p. 223 of L. Laszlo, Math. Inequal. Appl. 6 (2003) 223-228, where 1 - 1/n was known (a conjecture of Laszlo, a theorem through Friedland 2002) and a gain larger than 1/n was asked for. Known before: larger gains for n = 3, 5, 6, 7 (Barrlund 1998) and about 1.27/n for large n (Laszlo 2003); here the gain does not go to 0. In CI, with integers: a certificate for a matrix of order 5 with dist(A)^2 \>= (5/8) dep(A)^2, so that c \<= 3/8 (the reduction to it is a written proof too). No earlier answer was found in the places listed in STATEMENT.md, but papers of Gabriel, Dazord and Friedland on the same problem were not opened, and Google Scholar, MathSciNet and zbMATH were not searched.
+dist(A) is the Frobenius distance of a complex n x n matrix A to the normal matrices, and dep(A)^2 = \|\|A\|\|\_F^2 - sum \|lambda\_i(A)\|^2 is the square of Henrici's departure from normality. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: there is a constant c \> 0 with dist(A)^2 \<= (1 - c) dep(A)^2 for every n and every A. The value of c was not worked out; the proof makes it very small. The question is on p. 223 of L. Laszlo, Math. Inequal. Appl. 6 (2003) 223-228, where 1 - 1/n was known (a conjecture of Laszlo, a theorem through Friedland 2002) and a gain larger than 1/n was asked for. Known before: larger gains for n = 3, 5, 6, 7 (Barrlund 1998) and about 1.27/n for large n (Laszlo 2003); here the gain does not go to 0. In CI, with integers: a certificate for a matrix of order 5 with dist(A)^2 \>= (5/8) dep(A)^2, so that c \<= 3/8 (the reduction to it is a written proof too). No earlier answer was found in the places listed in STATEMENT.md, but papers of Gabriel, Dazord and Friedland on the same problem were not opened, and Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### octahedron_ramsey_k222
 
@@ -883,10 +883,10 @@ Reproduction plus partial screens; the cell stays open (30 \<= R(K222,K222) \<= 
 **[Odd dominating sets of complements of cycle powers](../problems/odd_domination_cycle_powers/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `726741fbafe5`
 
 Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for one conjecture and six problems of Y. Caro, W. F. Klostermeyer, J. L. Goldwasser and R. Yuster (doi:10.7151/dmgt.1137, Conjecture 1, Problems 1 and 7; J. Combin. Math. Combin. Comput. 44 (2003), Problems 1, 2 and 4; doi:10.7151/dmgt.1276, section 4). For n \>= 2k + 2 let G be the complement of the k-th power of the n-cycle and K the even one of k, k + 1. The least odd dominating set of G has n/max(gcd(n, k), gcd(n, k + 1)) elements for odd n, n/gcd(n, K) for even n if 2 does not divide n more often than K, and otherwise n/2. For n \>= 2k + 3 some odd dominating set induces a connected graph, except exactly if 8 \| n, n \>= 16, k is n/2 - 2 or n/2 - 3 and (n, k) is not (24, 9); this part, the three problems of section 4, was answered first by D. Ireland on 24 December 2026 (https://github.com/dylanireland/connected-odd-domination-cycles, not refereed), and the proof here was found separately three days later. The period of an odd dominating set of G divides 2k(k + 1). For every even n \>= 6 there is a graph of order n for which the least sizes for it and its complement add up to 2n - 3, and for every odd n \>= 5 one with 2n; that these sums can't be larger for these n was proved by Caro and Klostermeyer in 2003. In CI: small orders, by going through all sets. For the other questions no earlier answer was found in the places listed in STATEMENT.md, but a thesis of 2015 on the subject was not read, and Google Scholar, MathSciNet and zbMATH were not searched.
 
@@ -967,12 +967,12 @@ Written proofs (PROOF.md), reviewed for correctness by account D on another mode
 **[Finite bases for P-compatible identities](../problems/p_compatible_finite_basis/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `2462e9d28f92`
 
-Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for a question of J. Plonka (Math. Slovaca 40 (1990), p. 29): is there a finitely based variety K of finite type such that for some partition P of the operation symbols the variety K\_P, defined by the P-compatible identities of K, is not finitely based? Yes. For a finite type and a partition P, K\_P is finitely based for every finitely based K if and only if at most one block of P contains symbols of positive arity. Two unary symbols in different blocks and five identities give an example of the other case. There is also an algebra with 330 elements, with two binary operations, two constants and two operations with five arguments, whose variety V is finitely based while V\_P, again generated by a finite algebra, is not finitely based for any P that separates the last two operations. If all symbols have arity at most 1 and K is generated by a finite algebra, K\_P is always finitely based. In CI: in the example with two unary operations, nine P-compatible identities none of which follows from other P-compatible identities of K. No earlier answer was found in the places listed in STATEMENT.md, but papers of K. Halkowska (1989 to 1999), of Chajda, Denecke and Wismath (2007) and later papers of Plonka were not read, and neither were Google Scholar, MathSciNet and zbMATH.
+Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for a question of J. Plonka (Math. Slovaca 40 (1990), p. 29): is there a finitely based variety K of finite type such that for some partition P of the operation symbols the variety K\_P, defined by the P-compatible identities of K, is not finitely based? Yes. For a finite type and a partition P, K\_P is finitely based for every finitely based K if and only if at most one block of P contains symbols of positive arity. Two unary symbols in different blocks and five identities give an example of the other case. There is also an algebra with 330 elements, with two binary operations, two constants and two operations with five arguments, whose variety V is finitely based while V\_P, again generated by a finite algebra, is not finitely based for any P that separates the last two operations. If all symbols have arity at most 1 and K is generated by a finite algebra, K\_P is always finitely based. In CI: in the example with two unary operations, nine P-compatible identities none of which follows from other P-compatible identities of K. No earlier answer was found in the places listed in STATEMENT.md, but papers of K. Halkowska (1989 to 1999), of Chajda, Denecke and Wismath (2007) and later papers of Plonka were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
 ### percolation_threshold_bounds
 
@@ -1051,12 +1051,12 @@ Written proof (PROOF.md), reviewed for correctness by account D on another model
 **[Maps that preserve a polynomial and are not linear](../problems/polynomial_preserving_maps/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `8faa2afcf70e`
 
-In CI: over the field with 4 elements a cubic form in 6 variables, and over the fields with 2 to 5 elements forms in 2 or 3 variables, are preserved by maps that are not linear, while only one of the two conditions of Theorem 5.5 of A. Yurkov (arXiv:2604.23690) fails. So neither condition can be omitted. Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of such examples in every characteristic. The version in J. Algebra was not read. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched.
+In CI: over the field with 4 elements a cubic form in 6 variables, and over the fields with 2 to 5 elements forms in 2 or 3 variables, are preserved by maps that are not linear, while only one of the two conditions of Theorem 5.5 of A. Yurkov (arXiv:2604.23690) fails. So neither condition can be omitted. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of such examples in every positive characteristic. The version in J. Algebra was not read. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### q8_c4_free_extremal
 
@@ -1207,12 +1207,12 @@ gamma\_kt(K\_n \[\] K\_m) is the least number of cells of an n x m board such th
 **[Several gamblers: least variance of the time to ruin](../problems/ruin_time_least_variance/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`, `verify_convex.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `931d76147add`
 
-Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M \>= 1 of M times the maximum of N^2 - sum x\_i^2 - 2M sum (i - 1) x\_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. Second written proof (PROOF\_CONVEX.md), not yet reviewed by a different model, not formalised: the same rule gives the largest mean of min(T, t) for every t, so T is smallest in the convex order, and its generating function is a product of cosh(g theta)/cosh((g + 2) theta) with cosh(2 theta) = 1/z. In CI: the least variances, the largest means of min(T, t) for t up to 101 and the law of T up to round 100 for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read.
+Game: several players hold whole-number fortunes; in each round a strategy picks two players with positive fortunes, and a fair coin moves one unit from one to the other; T is the number of rounds until one player has everything. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for every number of players and every start, always playing two players whose fortunes have the least difference gives the least variance of T among all strategies, and this least variance is the sum over M \>= 1 of M times the maximum of N^2 - sum x\_i^2 - 2M sum (i - 1) x\_i over the partitions x of N (the number of units) that majorize the start. This answers problem (7) of I. Grigorescu and Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630, which they leave open; they solve the problem of the largest variance. Second written proof (PROOF\_CONVEX.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: the same rule gives the largest mean of min(T, t) for every t, so T is smallest in the convex order, and its generating function is a product of cosh(g theta)/cosh((g + 2) theta) with cosh(2 theta) = 1/z. In CI: the least variances, the largest means of min(T, t) for t up to 101 and the law of T up to round 100 for all 914 states with at most 16 units, checked from the rules of the game. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not read.
 
 ### schur_number_two
 
@@ -1231,10 +1231,10 @@ S(2) = 4, a reproduction of a classical result (Schur 1916; OEIS A045652), nothi
 **[A self-generating numeration system of Garth, Palmer and Ta is based and greedy](../problems/self_generating_numeration_based/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `1fe30d664d5f`
 
 S\_F = smallest set containing 0 closed under the maps of F, in binary, in radix order (D. Garth, J. Palmer, H. Ta, Self generating sets and numeration systems, INTEGERS 9 Supplement (2009) Article 4, Section 5, p. 14). Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: for F = {2x, 4x+1, 16x+3, 32x+11}, S\_F is based with base 1, 2, 4, 7, 13, b\_n = b\_(n-1) + b\_(n-2) + b\_(n-4) + b\_(n-5), and greedy, which is the conjecture of the source; its non-zero elements are the binary words starting with 1 that avoid 111 and 11011. More generally, for the maps F\_d = {2^j x + c\_j : t\_j = 1} of a binary simple Parry word d = t\_1 ... t\_m, S\_F\_d is based if and only if every minimal forbidden word of the beta-shift of d is a palindrome, and then it is greedy; this covers Theorem 2 of the source, whose systems are therefore also greedy. The general characterization asked for in the source, for all F, is not given. Checked in CI: the conjecture on all 173244 elements below 2^20, greediness for all n \< b\_16 by listing all binary words of at most 16 letters, and the avoided words. The greedy-language lemma is a form of Bertrand-Mathis (1989), proved in full here. No earlier proof was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH, OEIS and the beta-numeration surveys were not read.
 
@@ -1255,22 +1255,22 @@ S(n,m) = Stirling numbers of the second kind. Written proof (PROOF.md), read by 
 **[Eigenvalues of sign symmetric P-matrices and Q-matrices](../problems/sign_symmetric_spectra/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `b4a2316f8f53`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the eigenvalues other than 0 of sign symmetric P-matrices of order 3, and of sign symmetric Q-matrices, are exactly the complex numbers with an argument below pi/6, and that the bound (5.4) of D. Hershkowitz and N. Keller (Electron. J. Linear Algebra 13 (2005) 90-110) is never attained. It also shows that for order 4 and more every argument below phi = 0.18013955... pi occurs, where tan^2 phi is the positive root of 529 t^3 - 22 t^2 - 50 t - 11. In CI: three sign symmetric P-matrices of order 4 with an eigenvalue of argument above pi/6. Problem 5.3 stays open for order 4 and more. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that the eigenvalues other than 0 of sign symmetric P-matrices of order 3, and of sign symmetric Q-matrices, are exactly the complex numbers with an argument below pi/6, and that the bound (5.4) of D. Hershkowitz and N. Keller (Electron. J. Linear Algebra 13 (2005) 90-110) is never attained. It also shows that for order 4 and more every argument below phi = 0.18013955... pi occurs, where tan^2 phi is the positive root of 529 t^3 - 22 t^2 - 50 t - 11. In CI: three sign symmetric P-matrices of order 4 with an eigenvalue of argument above pi/6. Problem 5.3 stays open for order 4 and more. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
 
 ### simplex_edge_lengthening
 
 **[Lengthening all edges of a simplex: the sharp volume bound in every dimension](../problems/simplex_edge_lengthening/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `8fc771deeac2`
 
 X is a nondegenerate simplex with edges d\_ij, n its dimension, t \> 0. Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised. In Euclidean space, for every n \>= 2: the simplex with edges d\_ij + t exists and its volume is at least (1 + t/(mean edge))^n times that of X, with equality only for the regular simplex. For n = 3 this is Theorem 1.1 of R. E. Schwartz (arXiv:1407.4104), proved there by computer; for other n the source has existence and growth of the volume without the factor, and it wishes for a conceptual proof of its Theorem 1.4, where only some edges grow, which is not treated here. In hyperbolic space of any dimension the longer simplex exists and has a larger volume, which answers a wish on p. 6 there. On a sphere it can fail to exist; a condition under which it exists is given, and nothing is shown about its volume. In CI, with integers: the Euclidean bound for 64290 simplices with small integer edges, n = 2 to 5. No earlier proof was found in the places listed in STATEMENT.md, but several papers on inequalities for simplices could not be read there, Leng 1997 (Geom. Dedicata 68) first of all, so nothing is called new.
 
@@ -1327,10 +1327,10 @@ Reproduction, not new: C\_10c \>= 5/sqrt(8) from the 8 x 8 Hamming-code matrix o
 **[Stratified against simple random sampling in the stochastic precedence order](../problems/stratified_sampling_precedence/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `25b9a66c4f39`
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for a conjecture of P. J. Boland, H. Singh and B. Cukic (J. Appl. Prob. 41 (2004) 73-82, Remark 3, p. 80). Let X be the number of successes in n independent trials with rates t\_1, ..., t\_n and let Y be binomial with n trials and the mean rate m, independent of X. If max t\_i + 2m \<= 3/2, then P(X \> Y) \>= P(X \< Y), with equality only if all rates are equal; if min t\_i + 2m \>= 3/2, the reverse holds. So the arithmetic mean is at most theta\_sp of the source whenever m \<= 1/4, and whenever all rates are at most 1/2; the source conjectures it for small rates and settles two single trials. The constants 3/2, 1/4 and 1/2 can't be raised (also proved there). For small rates (max t\_i + m \<= 1/2) the statement also follows from Darroch's theorem of 1964 with an identity in I. Kleiner, arXiv:2610.10664, and from Kleiner's Theorem 1.1; this is credited in PROOF.md. In CI the statement is checked with integers for all rates on seven grids with 2 to 8 rates. No earlier proof was found in the places listed in STATEMENT.md, but a chapter of 2006 by Boland and Singh was not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
@@ -1375,12 +1375,12 @@ Sun's Conj 3.10 (arXiv:1309.1679), by a written proof (PROOF.md) that account D 
 **[Maps on symmetric matrices that keep det(A + tB)](../problems/symmetric_determinant_preservers/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `405d3ccf2758`
 
-In CI: over the field with 4 elements there is a map of the symmetric 3 x 3 matrices that keeps det(A + tB) and is not additive, and for 2 x 2 matrices over 2, 3 and 4 elements and 3 x 3 matrices over 3 elements all such maps are of the known form. Written proof (PROOF.md), not yet reviewed by a different model, not formalised, of the complete answer for characteristic 2 with \|F\| \>= n, a case that C. Cao and X. Tang (Electron. J. Linear Algebra 11 (2004) 205-211) leave open on p. 211. Their other open case, \|F\| = 3 with n = 2 or 3, was settled by Y. Yang (J. Shenyang Univ. Technol. 27 (2005) 593-595, abstract read); a second proof is given. A book by the same authors was not read. For characteristic 2 no earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+In CI: over the field with 4 elements there is a map of the symmetric 3 x 3 matrices that keeps det(A + tB) and is not additive, and for 2 x 2 matrices over 2, 3 and 4 elements and 3 x 3 matrices over 3 elements all such maps are of the known form. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of the complete answer for characteristic 2 with \|F\| \>= n, a case that C. Cao and X. Tang (Electron. J. Linear Algebra 11 (2004) 205-211) leave open on p. 211. Their other open case, \|F\| = 3 with n = 2 or 3, was settled by Y. Yang (J. Shenyang Univ. Technol. 27 (2005) 593-595, abstract read); a second proof is given. A book by the same authors was not read. For characteristic 2 no earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
 
 ### symmetric_hitting_times
 
@@ -1531,12 +1531,12 @@ Complete lists of Igor Zhuk's total-collapse primes, whose OEIS entries say comp
 **[Products of totally positive matrices with changed signs](../problems/totally_positive_sign_factors/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `405d3ccf2758`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that every real n x n matrix is a product of three totally positive sign equivalent matrices and that two do not suffice for any n \>= 2 (for n = 2 due to Hershkowitz and Pinkus), which is the number asked for by D. Hershkowitz and A. Pinkus (Electron. J. Linear Algebra 16 (2007) 162-170). In CI: eight such products for matrices of the orders 2 to 4, with all minors. Pinkus's book of 2010 was not read. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that every real n x n matrix is a product of three totally positive sign equivalent matrices and that two do not suffice for any n \>= 2 (for n = 2 due to Hershkowitz and Pinkus), which is the number asked for by D. Hershkowitz and A. Pinkus (Electron. J. Linear Algebra 16 (2007) 162-170). In CI: eight such products for matrices of the orders 2 to 4, with all minors. Pinkus's book of 2010 was not read. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
 
 ### tournament_hall_exponent
 

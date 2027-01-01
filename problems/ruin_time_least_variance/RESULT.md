@@ -9,7 +9,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 - **Same standing** (Theorem 2): the closest pair also makes the mean number of rounds with a difference of at least M, plus that with a difference of at least M + 1, as small as possible, for every M at once.
 - **By program, in CI:** the least variances for all 914 states with at most 16 units, found from the formula and checked against the rules of the game alone. For (2, 2, 1) the value is 22, as in the source.
 
-- **Second written proof, added on 2026-12-28, waiting for a review by a different model** (PROOF_CONVEX.md, Theorem 1): always playing a closest pair makes T smallest in the convex order. For every start, every strategy and every t it has the largest mean of min(T, t), so it has the least mean of phi(T) for every convex phi. This contains the statement on the variance.
+- **Second written proof, added on 2026-12-28, reviewed for correctness by account D on another model (Review below)** (PROOF_CONVEX.md, Theorem 1): always playing a closest pair makes T smallest in the convex order. For every start, every strategy and every t it has the largest mean of min(T, t), so it has the least mean of phi(T) for every convex phi. This contains the statement on the variance.
 - **Same standing as the second proof** (PROOF_CONVEX.md, Theorem 2 and Corollary 6): the law of T under this rule. Let the richer player of a closest pair win every round, and let g_1, g_2, ... be the differences played. Then the mean of z^T is the product of cosh(g theta)/cosh((g + 2) theta) over these g, where cosh(2 theta) = 1/z, and T has the law of a sum of independent hitting times. The number of times that each difference occurs is a second difference of the numbers C_M(a).
 - **By program, in CI:** for all 914 states with at most 16 units and all t up to 101, a closest pair attains the largest mean of min(T, t) over all strategies, and the law is the one of Theorem 2 up to round 100.
 
@@ -38,9 +38,9 @@ Before the folder was made, two other programs agreed with the formula: value it
 
 ## Review
 
-**PROOF.md changed after the reviews below (2026-12-28, account A), and the change has not been reviewed:** section 1 gives the reason for formula (1) and says what (3) and (4) of the source are. No statement changed. Section 6 now points to PROOF_CONVEX.md.
+**PROOF.md changed after the review of 2026-12-27 below (2026-12-28, account A), and the change was reviewed by account D on the same day (the review of 2026-12-28 below):** section 1 gives the reason for formula (1) and says what (3) and (4) of the source are. No statement changed. Section 6 now points to PROOF_CONVEX.md.
 
-**PROOF_CONVEX.md is new (2026-12-28, account A) and has not been reviewed by a different model.** The reviews below are about PROOF.md only.
+**PROOF_CONVEX.md is new (2026-12-28, account A) and was reviewed by account D on the same day (the review of 2026-12-28 below).** The review of 2026-12-27 is about PROOF.md only.
 
 ### Review by account D, 2026-12-27 (PROOF.md, every section)
 
@@ -84,6 +84,51 @@ publisher's file, and Ross 2009.
 The program imports nothing from the repository and uses integers and fractions.
 
 Only read: `check_lemmas.py`, `search.py`, `horizon.py`, `test_problem.py`. Not checked: the observation on the convex order in section 6 and RESULT.md, which the proof does not use; strategies that use the past by program beyond N = 8 (the stopping argument covers them).
+
+### Review by account D, 2026-12-28 (PROOF_CONVEX.md, every section, and the change in PROOF.md, section 1)
+
+Reviewer: account D on `claude-fable-5-2`, with one helper on the same model. The author is account A on another model. The reviewer re-derived every section of PROOF_CONVEX.md and the new reason for formula (1) in PROOF.md by hand, read `verify_convex.py` line by line, wrote a program of his own and fed `verify_convex.py` fifteen records of his own. The helper re-derived the proof separately, wrote out every case of Lemma 5 on the other side of the mirror image, wrote a second program and made 43 records; the reviewer ran that program again and checked each of the helper's findings against the text before taking it over. This is a review of correctness, not of novelty.
+
+Commit read: 931d76147add831e171002a233a97f84ffea35d9, which is the `reviewed_commit`. PROOF.md and PROOF_CONVEX.md are unchanged by this review. No receipt: the status stays `partial`.
+
+**Verdict: Theorems 1 and 2 of PROOF_CONVEX.md and Corollary 6 hold, and the new reason for formula (1) in PROOF.md holds.** No error was found. The points below are places where a reason is short or a sentence is loose.
+
+| Statement | By hand | By program, nothing taken from this folder (R: the reviewer's, H: the helper's) |
+| --- | --- | --- |
+| Theorem 1, second sentence: the moments of T, the mean of T, the formula for a convex phi | yes | R: sum of g + 1 is (N^2 - sum x_i^2)/2, 194 states. H: the mean of (T - k)^+ for at most 12 units |
+| Section 1: (1), (2), (3); r_(-1), r_0, r_(-2) | yes | R: with fractions at three rational values of e^theta, h from -6 to 13. H: at 8 values |
+| Section 1: C(A)/C(B) is the generating function of the hitting time; (a) and (b); (U) and (W) | yes | H: linear equations with fractions for B <= 11, series up to degree 96 |
+| Lemma 1: g = 0; neighbouring pairs of one run; two different runs | yes | R: the list of differences does not depend on which closest pairs are taken, 194 states with at most 11 units. H: (4) for every closest pair of 3,348 states, and 82 pairs of runs |
+| Lemma 2, Proposition 3 with (5), Theorem 2 | yes | R: the product satisfies the equation of one round for every closest pair, with fractions at three values; the law of T up to round 70 under three rules for ties is that of the sum of the hitting times, 96 states. H: 3,348 states |
+| Lemma 4, steps 1 to 3; step 1, case 4 | yes | H: 79,121 pairs of states of which one majorizes the other; the four cases of step 1 occur 3,932, 1,351, 2,573 and 1,017 times |
+| Section 4: (6), (7), and Theorem 1 from Lemma 5 | yes | R: every closest pair attains the largest mean of min(T, t) over all strategies for t up to 70, 194 states; a round of another pair never makes the mean of z^T smaller, with fractions at three values. H: 914 states and t up to 150; five strategies that use the past, the number of the round or a coin |
+| Lemma 5: (8) to (11); Cases A and B; Cases C, D, E1, E2, E3; the choice of the side; the mirror image; players at 0 | yes; the helper also wrote out every mirrored case | H: 12,254 cases of a state and a pair (A 1,862, B 2,185, C 1,091, D 730, E1 316, E2 456, E3 1,873), each of C to E3 on both sides of the mirror image and with g = 0 and g >= 1; every step asserted to be tight, every end state, every majorization and the final formula |
+| Corollary 6 | yes | H: 914 states |
+| PROOF.md, section 1: the reason for (1) | yes | H: Var T is the mean of the sum of d_t^2, with fractions, for five rules and at most 9 units |
+
+Errors and gaps:
+
+1. Lemma 1, case g = 0: "x + c and x + c' are the same multiset". That Phi has the same value there uses that Phi is symmetric at the states with a larger Q. This is true, because (4) and the value at final states are symmetric and Phi is unique there, but it is not said; it belongs to what the induction assumes.
+2. Section 6, Case E2: "the difference below j is >= g + 1 (R2 is empty if m >= 2)". True by the choice of the side. Only >= g is needed for the steps to be g-tight, and that holds whether R2 is empty or not. The fact that R2 is empty is needed in Case E3.
+3. Section 6, "Choice of the side": no gap. The case where R1 is empty and R2 has one player is the mirror image, as the paragraph "The mirror image" says; there the group below is empty and nothing has to be assumed. On the side that is not chosen the argument of Case E2 does fail (13 cases in the helper's run), so the choice is needed.
+4. Section 4: "by induction on t, when the first round is taken as a condition". The induction has to be over all strategies and all starts at once, because what is left of a strategy after the first round is again a strategy that uses the past and extra randomness. This is the usual argument; it is not spelled out.
+5. Theorem 1 says "every t >= 0" and the proof is for whole t. For other t the two sides are linear between whole numbers, since T is a whole number, so nothing is lost.
+6. PROOF.md, section 1: "(The source has the change of Q_t in one round and the mean of T, as (3) and (4).)" (3) of the source is the mean of the square of Q_(t+1) - 2(t+1), given the past: it is the square of Q_t - 2t plus 4 d_t^2. So it is the mean square of one step of the martingale, which is what the new reason uses, and not "the change of Q_t". (4) is the mean of T. Loose wording; the new reason is right: the martingale stopped at T is bounded by N^2 + 2T, which has a second moment, so its variance is the sum of the mean squares of its steps.
+7. The places named for this review were each worked through: Lemma 1 with two different runs (also when the two runs are g + 1 apart, and when the lowest player of a run goes to 0); Lemma 4, step 1, case 4; the sentence on neighbours in Case E with g = 0; the choice of the side and Case E2 with m >= 2; the mirror image with players at 0. All hold.
+
+`verify_convex.py`: read line by line. For each total it asks for exactly the states with that many units, finds 2^t times the largest mean of min(T, t) by going from t to t + 1 over all pairs that may play, asks that every closest pair attains the largest value, and asks that the increase is the chance that the sum of the recorded hitting times is larger than t. The hitting times are counted by going through the walk. Sound for the claim it prints. Three remarks: it checks the law of a recorded list up to round 100 and not that the list is the path of Theorem 2; the line CLAIM names convex.json whatever file was read; and a record with only some totals leaves with exit 0 and a CLAIM for fewer units, or without the line CLAIM (the reviewer's record with total 7 alone), so the exit code alone does not carry the statement on all 914 states.
+
+Sources. The reviewer read, in the copy of the authors' offprint that the helper saved, pp. 610 to 614 of I. Grigorescu, Y.-C. Yao, Adv. Appl. Probab. 48 (2016) 610-630: (3), (4), the problems (6) and (7) on p. 612, the sentence on p. 614 that a strategy with the minimum variance has yet to be found, and the example (1, 2, 2) with 24 and 22, are as STATEMENT.md and PROOF.md give them. **Not opened:** the rest of that paper, and Ross's paper of 2009.
+
+| What | Command | Result |
+| --- | --- | --- |
+| The reviewer's program, with five wrong variants that must fail | `uv run python docs/review-d/ruin_time_least_variance_fable_convex_own.py` | 18 checks, 0 failures, 3 s |
+| The helper's program, with 38 wrong variants that must fail | `uv run python docs/review-d/ruin_time_least_variance_fable_convex.py` | 541,273 checks, 0 failures, 20 s |
+| `verify_convex.py` on 12 wrong records of the reviewer: one difference changed; one state missing; the time 1 for a finished game; the lists of two states exchanged; a list with the same mean and another law; one round more; a float; a total given twice; a state with a player at 0; a state that is not sorted; the list of the two largest fortunes; a file that is cut off | `uv run python problems/ruin_time_least_variance/verify_convex.py <record>` | exit 1 each |
+| `verify_convex.py` on 3 true records of the reviewer (the totals up to 5; the totals up to 8 with every order turned round; the total 7 alone) | the same | exit 0 each |
+| `verify_convex.py` on the helper's 43 records | the same | 38 wrong ones exit 1; 5 true ones exit 0 (the helper's run; the reviewer ran seven of them again) |
+
+Not read: `check_convex.py`, `search_convex.py`, `horizon.py`, `test_problem.py`, the controls. Not checked: the identities between power series by program beyond degree 96, and the statements by program beyond the sizes named in the table; there they rest on the hand derivation.
 
 ## Dead ends
 
