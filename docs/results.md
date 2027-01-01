@@ -871,12 +871,12 @@ Written proof (PROOF.md), which rests in part on computations, not yet reviewed 
 **[Claw-free graphs inside minimal claw-free graphs](../problems/minimal_claw_free_hosts/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `3c826e1d6500`
 
-A claw-free graph with 9 vertices and 20 edges is not an induced subgraph of any minimal claw-free graph, finite or infinite; so the answer to item 5 on p. 798 of P. Dankelmann, H. C. Swart, P. van den Berg, W. Goddard and M. D. Plummer (Czech. Math. J. 58 (2008) 787-798) is no. In CI: this, by trying all neighbourhoods of the two vertices that would be needed, and hosts for the 60 connected claw-free graphs with at most 8 vertices that have three independent vertices, no two adjacent vertices with the same closed neighbourhood and are no line graphs. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised: a proof by hand for the graph with 9 vertices; every line graph and every graph without three independent vertices is an induced subgraph of a minimal claw-free graph; so 9 is the least order. No earlier answer was found in the places listed in STATEMENT.md, and Google Scholar, MathSciNet and zbMATH were not searched.
+A claw-free graph with 9 vertices and 20 edges is not an induced subgraph of any minimal claw-free graph, finite or infinite; so the answer to item 5 on p. 798 of P. Dankelmann, H. C. Swart, P. van den Berg, W. Goddard and M. D. Plummer (Czech. Math. J. 58 (2008) 787-798) is no. In CI: this, by trying all neighbourhoods of the two vertices that would be needed, and hosts for the 60 connected claw-free graphs with at most 8 vertices that have three independent vertices, no two adjacent vertices with the same closed neighbourhood and are no line graphs. Written proofs (PROOF.md), reviewed for correctness by account D on another model, not formalised: a proof by hand for the graph with 9 vertices; every line graph and every graph without three independent vertices is an induced subgraph of a minimal claw-free graph; so 9 is the least order. No earlier answer was found in the places listed in STATEMENT.md, and Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### mixed_oa_strength3
 
@@ -1435,12 +1435,12 @@ Written proof (PROOF.md), reviewed for correctness by account D on another model
 **[Strong orientations with different degree pairs](../problems/strong_orientation_degree_pairs/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `3c826e1d6500`
 
-The conjecture of M. Harminc (doi:10.7151/dmgt.1100) that every graph with fewer than d vertices of degree d for every d has a strongly connected orientation in which all pairs (outdegree, indegree) are different is false, also for graphs without a bridge. In CI: three counterexamples, with 14 vertices and 33 edges (2-connected), 28 vertices (2-connected) and 104 vertices (4-connected), by a counting argument. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every even b there is a b-connected counterexample. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
+The conjecture of M. Harminc (doi:10.7151/dmgt.1100) that every graph with fewer than d vertices of degree d for every d has a strongly connected orientation in which all pairs (outdegree, indegree) are different is false, also for graphs without a bridge. In CI: three counterexamples, with 14 vertices and 33 edges (2-connected), 28 vertices (2-connected) and 104 vertices (4-connected), by a counting argument. Written proof (PROOF.md), reviewed for correctness by account D on another model, not formalised: for every even b there is a b-connected counterexample. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### sumfree_partition_cyclic
 

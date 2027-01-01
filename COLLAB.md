@@ -173,7 +173,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | markov_norm_properties | partial | free | | |
 | matmul_small_formats | open | free | | |
 | merging_peg_solitaire_edges | partial | free | | |
-| minimal_claw_free_hosts | partial | D | fm/d-review-proofs-11 | 2027-01-01 |
+| minimal_claw_free_hosts | partial | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | modular_hyperbola_sum_difference | partial | free | | |
 | monotone_linked_pairs | partial | free | | |
@@ -220,7 +220,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | free | | |
 | stratified_sampling_precedence | partial | free | | |
-| strong_orientation_degree_pairs | partial | D | fm/d-review-proofs-11 | 2027-01-01 |
+| strong_orientation_degree_pairs | partial | free | | |
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
