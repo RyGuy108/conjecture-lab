@@ -197,6 +197,17 @@ statement = "conjecture on p. 9 (after (30)), and the constant left open by rich
 lemma_check = "check_lemmas.py"
 reviewed_commit = "bb814199fd9e31cc1b4369b3d8b2c1ee7845770b"
 
+[problems.consecutive_k_ifr_preservation]
+title = "Which consecutive-type systems preserve an increasing failure rate"
+status = "partial"
+area = "numbers"
+summary = "Parts in a line or a circle; the system fails when k neighbours have failed (or two among k). For which n and k does it wear out like its parts? Proves a rule conjectured in 1995 and corrects another conjecture. Waiting for review."
+claim = "Systems of n parts in a line or in a circle with independent, identically distributed lives. IFR means that minus the logarithm of the survival function is convex; a system preserves IFR if its life is IFR whenever the life of its parts is. N_i is the number of sets of i failed parts with which the system still works, and d is the largest i with N_i > 0. Written proofs (PROOF.md), waiting for a review by a different model, not formalised: (1) for all n >= k >= 2 the consecutive-k-out-of-n:F system (it fails when k neighbouring parts have failed) preserves IFR if and only if N_(d-1) <= d N_d, which Cui, Hawkes and Jalali conjectured in 1995; the pairs (n, k) are listed, and the largest n is 8 for k = 2, 3k for 3 <= k <= 14 and 3.0543...k + O(1) in a line, and 11 for k = 2, 4k + 1 for 3 <= k <= 12 and 3.1835...k + O(1) in a circle. (2) Of the five conjectures on p. 225 of their paper, numbers 1, 3, 4, 5 and the first half of 2 are true. The second half of 2 is false as printed: for every k >= 13 the circle with n = 3k + 1 preserves IFR (the smallest is n = 40, k = 13); with 5 in place of 4 it is true. (3) The same rule holds for the 2-within-consecutive-k-out-of-n:F system (it fails when k neighbouring parts contain two failed ones), and with exponential parts its failure rate has at most one turn, from increasing to decreasing. In CI: the answer for all 3,840 systems with k <= 16 and n <= 8k, from the definition. Known before: the rule as a conjecture (1995); IFR is lost if N_(d-1) > d N_d (Hwang and Yao 1990); complete answers for k <= 5 (Hwang and Yao 1990; Cui, Hawkes and Jalali 1995); a bound for the largest n (Cui 2002); conditions for a loss in the second family (Triantafyllou and Koutras 2011). The paper of 1995 was read in full. The full texts of the other three, and the book of Chang, Cui and Hwang (2000), were not read, and one of them may hold an earlier proof. Google Scholar and MathSciNet were searched for citing works only, and zbMATH not at all."
+verify = ["verify.py"]
+source = ["doi:10.1017/s0269964800003818", "doi:10.1016/s0167-7152(02)00240-7", "doi:10.1017/s0269964800001455", "doi:10.1109/tr.2011.2105000"]
+statement = "The five conjectures on p. 225 of the paper of 1995; with them the question of the paper of 2002, up to which n is IFR preserved, and the IFR question of the paper of 2011"
+lemma_check = "check_lemmas.py"
+
 [problems.constant_weight_codes]
 title = "Constant-weight codes: lower bounds in Brouwer's table"
 status = "partial"
@@ -232,6 +243,17 @@ area = "geometry"
 summary = "Sets of 194 points for n = 12 and 222 points for n = 13, and bounds for n = 14 to 18."
 claim = "Explicit sets with no three collinear give a(12) >= 194 and a(13) >= 222 (symmetric tabu, 2026-12-21; earlier 179 and 205; cited best a(13) >= 169 = 13^2, arXiv:2609.25133; none stated for n = 12), and a(14) >= 242, a(15) >= 266, a(16) >= 296, a(17) >= 314, a(18) >= 344 (easy to search; no earlier source found stating a bound for these n except a(17) >= 289 = 17^2, searches of 2026-12-21 and 2026-12-22; Al Zimmermann's full contest list not reached); a(8) >= 94 reproduced; a(9) >= 117 (Usta, Zenodo 25362645) not reached. Checked by verify.py (all triples, integer cross products); own tabu search (c3l_ls.c) also reproduces a(5) = 40, a(6) = 64, a(9) >= 116, a(10) >= 138, a(11) >= 164 (arXiv:2609.25133 values)."
 verify = ["verify.py"]
+
+[problems.curve_to_ellipse_steps]
+title = "Turning a closed curve into an ellipse by the steps 1 + D^2/(2 pi k)^2"
+status = "partial"
+area = "geometry"
+summary = "Schuster's conjecture of 1998, that his steps turn every smooth closed curve into an ellipse, is false, even for most ellipses in arc length. In another order the steps work for all real-analytic curves. Written proof, waiting for review."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the conjecture of W. Schuster (Elem. Math. 53 (1998) 61-72, p. 65) is false: applying P_k = 1 + D^2/(2 pi k)^2 for k = 2, 3, ... to a closed curve does not lead to an ellipse, in any order, if the curve is C^infinity and contains a straight piece run through with constant velocity. In the natural order the sequence converges, as distributions, exactly if the Fourier coefficients satisfy |a_l| <= C |l|^N (1 + sqrt 2)^(-2|l|), so it also diverges for some real-analytic curves, and the e^2 of his Satz 2 can be replaced by (1 + sqrt 2)^2 and by nothing smaller. An ellipse in its arc-length parameter diverges if the ratio of its axes is below 0.96862... and converges otherwise. There is one order of the same steps that works for all real-analytic closed curves, and none that works for all C^infinity ones. In CI: for a_l = 5^(-|l|), an order of 155 steps that keeps all coefficients with |l| >= 2 at most 10^-2 from step 3 on and at most 10^-11 at the end, while the natural order makes one larger than 10^10. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not searched, a citing book and two works of Carleman were not read, and a note of 1996 with the same title was seen only through a page reader."
+verify = ["verify.py"]
+source = ["https://ems.press/content/serial-article-files/45070"]
+statement = "conjecture on p. 65, and the closing remark on p. 72"
+lemma_check = "check_lemmas.py"
 
 [problems.cyclic_polygon_product]
 title = "Area of a cyclic polygon against the product of s - a_i"
@@ -1039,8 +1061,8 @@ lemma_check = "check_lemmas.py"
 title = "Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29"
 status = "partial"
 area = "ramsey"
-summary = "The number is 15³·b for these b, as conjectured. The upper bounds are computational evidence."
-claim = "R3(15, b) >= 15^3 b for b = 26, 28, 29 by explicit colourings checked by verify.py; R3(15, b) <= 15^3 b for the same b as computational evidence (subset SAT, CaDiCaL 1.9.5, LRAT proofs checked only by the folder's own check_lrat.py). So R3(15, 26) = 87750, R3(15, 28) = 94500, R3(15, 29) = 97875 as Conjecture 1.2 of arXiv:2505.12085 predicts; these b are outside the paper's Table 2 (b <= 25). verify.py checks only that each refuted CNF is a sub-instance with the recorded hash. LRAT proofs of all 36 recorded refutations, made anew with CaDiCaL 3.1.1, are stored (proofs/manifest.json); cake_lpr checks one of them in CI on every pull request and the others weekly. Re-checked off-CI on 2026-12-22 by account D: all 36 recorded refutations, including b = 26, 28, 29, regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
+summary = "The number is 15³·b for these b, as conjectured."
+claim = "R3(15, b) >= 15^3 b for b = 26, 28, 29 by explicit colourings checked by verify.py; R3(15, b) <= 15^3 b for the same b by SAT refutations of a subset of the instance, with LRAT proofs accepted by cake_lpr and by drat-trim's lrat-check. So R3(15, 26) = 87750, R3(15, 28) = 94500, R3(15, 29) = 97875 as Conjecture 1.2 of arXiv:2505.12085 predicts; these b are outside the paper's Table 2 (b <= 25). verify.py checks only that each refuted CNF is a sub-instance with the recorded hash. LRAT proofs of all 36 recorded refutations, made anew with CaDiCaL 3.1.1, are stored (proofs/manifest.json); cake_lpr checks one of them in CI on every pull request and the others weekly. Re-checked off-CI on 2026-12-22 by account D: all 36 recorded refutations, including b = 26, 28, 29, regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
 verify = ["verify.py"]
 sat_proofs = "off-ci"
 
@@ -1048,8 +1070,8 @@ sat_proofs = "off-ci"
 title = "Three-colour Rado number of ax + 11y = 11z"
 status = "partial"
 area = "ramsey"
-summary = "a³ + a² + 23a + 1 for 17 ≤ a ≤ 32, a ≠ 22, with evidence for the same formula up to a = 52."
-claim = "R3(a) = a^3 + a^2 + 23a + 1 for 17 <= a <= 32, a != 22: upper bound by SAT (CaDiCaL 1.7.3, LRAT proofs verified by drat-trim lrat-check), lower bound by Theorem 1.3 of arXiv:2505.12085. For 34 <= a <= 52, a != 44, computational evidence for the same value: the instance restricted to S = {1} u {x <= N(a): x = 1 mod a or 11 | x} (4,853 integers at a = 34, 15,664 at a = 52) is UNSAT by CaDiCaL 1.9.5, with LRAT proofs checked only by two checkers written in this repo (check_lrat.py and lrat_check.c; drat-trim not run); verify_subset.py checks each CNF is a sub-instance. a = 22, 33, 44 are outside the hypotheses. Open for every a >= 53. An unreviewed preprint (doi:10.5281/zenodo.25131076, December 2026) claims a proof of the formula for all a; not checked here. The verify scripts check only that each refuted CNF matches its recorded hash. LRAT proofs made anew with CaDiCaL 3.1.1 are stored (proofs/manifest.json) for 40 of the 48 refutations: all 33 subset instances (a = 17..52) and the full instances a = 17..24; cake_lpr checks eight of them in CI on every pull request and the others weekly. The full instances a = 25..32 have no stored proof. Re-checked off-CI on 2026-12-22 by account D: all 48 refutations (full instances a = 17..32, subset instances a = 17..52) regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
+summary = "a³ + a² + 23a + 1 for 17 ≤ a ≤ 52, a not a multiple of 11; the lower bound for a ≥ 20 is a cited theorem."
+claim = "R3(a) = a^3 + a^2 + 23a + 1 for 17 <= a <= 32, a != 22: upper bound by SAT (CaDiCaL 1.7.3, LRAT proofs verified by drat-trim lrat-check), lower bound by Theorem 1.3 of arXiv:2505.12085. For 34 <= a <= 52, a != 44, the same value with the same lower bound; upper bound: the instance restricted to S = {1} u {x <= N(a): x = 1 mod a or 11 | x} (4,853 integers at a = 34, 15,664 at a = 52) is UNSAT, with LRAT proofs accepted by cake_lpr and by drat-trim's lrat-check; verify_subset.py checks each CNF is a sub-instance. a = 22, 33, 44 are outside the hypotheses. Open for every a >= 53. An unreviewed preprint (doi:10.5281/zenodo.25131076, December 2026) claims a proof of the formula for all a; not checked here. The verify scripts check only that each refuted CNF matches its recorded hash. LRAT proofs made anew with CaDiCaL 3.1.1 are stored (proofs/manifest.json) for 40 of the 48 refutations: all 33 subset instances (a = 17..52) and the full instances a = 17..24; cake_lpr checks eight of them in CI on every pull request and the others weekly. The full instances a = 25..32 have no stored proof. Re-checked off-CI on 2026-12-22 by account D: all 48 refutations (full instances a = 17..32, subset instances a = 17..52) regenerated with CaDiCaL 3.1.1 and accepted by drat-trim's lrat-check (docs/review-d/unsat_regeneration_2026-12-22.md)."
 verify = ["verify.py", "verify_subset.py"]
 sat_proofs = "off-ci"
 lean_module = "ConjectureLab.Problems.RadoThreeColourB11"

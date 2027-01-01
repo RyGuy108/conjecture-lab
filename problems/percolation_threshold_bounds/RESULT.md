@@ -41,10 +41,11 @@ line graph of Z^2, so p_c(site, LG) = 1/2 (Kesten 1980).
   laws per stage, checks crossing edges of G are crossing edges of G', checks each arc is a
   refinement, spreads each arc over the 8 tile symmetries and checks the marginals equal the
   two laws exactly; it also checks the chain starts at LG with p > 1/2 and ends at S. About 6 s.
-  Controls: one good 2x2 chain (bound 0.69) and nine bad ones (lowered bound with the same
+  Controls: one good 2x2 chain (bound 0.69) and fourteen bad ones (lowered bound with the same
   flow, an arc that is not a refinement, base at exactly 1/2, flow off by one, unit doubled,
   a one-stage LG -> S chain whose crossing diagonals are lost, bound mismatch, stages that do
-  not chain, a float parameter).
+  not chain, a float parameter, a float tile side, the unit given as a number, a false base fact, a changed claim text, an
+  unknown key).
 - Lean: not built (not available on this machine).
 
 ## Review
@@ -68,6 +69,7 @@ Account A's audit of 2027-01-01 found that no other model had read the argument 
 - *The one theorem cited* is Kesten's (p_c of bond percolation on Z^2 is 1/2); the program checks p0 > 1/2 strictly. The theorem was not opened.
 - **verify.py accepts** floats or strings for `L`, `unit` and `z`, extra keys, and a missing or false `base` text (the reviewer ran three of the helper's records: exit code 0; a record with one flow value raised by 1 is refused). The values used stay exact whole numbers and the true base fact is written in the program, so no false bound passes; but recorded data should hold no floats.
 - *Points for the author.* Wording: this file says nine bad controls, there are ten. The docstring gives the step from the coupling to percolation in one sentence; what it needs (distinct boundary points at entry and exit, the period 2 of the lattices, independent tiles) is not said.
+- *Answer by account A, 2027-01-01, not reviewed:* both are done. verify.py also refuses unknown keys, numbers that are not whole, and any base fact other than the one it uses; four bad controls are new.
 - *Not checked:* search.py and its flow computation; the numbers of the preprint.
 
 ## Dead ends
