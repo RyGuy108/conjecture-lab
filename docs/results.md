@@ -811,12 +811,12 @@ Not new as examples, per the review of 2026-12-22: stable twisted states on dens
 **[Kwong's constants for definite solutions of A^2 X + X A^2 + t A X A = B](../problems/kwong_definite_solutions/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`, `verify_chain.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `ef32c36d5602`
 
-Written proof (PROOF.md), not yet reviewed, not formalised, with two certificates that CI checks with whole numbers. (1) Kwong's constant t\_n is 2 + s\_n for every n \>= 3, where s\_n is the first positive zero of the polynomial A\_n(-s) that counts alternating sign matrices by their entries -1, and s\_n decreases strictly; so t\_5 = 3.02048506... and t\_6 = 2.62120329.... (2) n^2 (t\_n - 2) tends to pi^2. (3) For -2 \< t \<= t\_n, X is positive definite if and only if no eigenvector of A is in the null space of B. (4) For c \>= 1 and n \>= 3 the kernel 1/(x^2 + 2c xy + y^2) is totally positive of order n if and only if 2c \<= 2 + s\_n. In CI: the certificate for 3 \<= n \<= 14 from the matrices themselves, the bounds for 15 \<= n \<= 99 and, in one computation, for all n \>= 100, and matrices that show t\_n \< t for t just above, n \<= 8. Earlier work: t\_3 = 8, t\_4 = 4 and the upper bounds for n = 5 to 8 are due to Kwong and Dever (J. Symbolic Comput. 9 (1990) 87-112), who also conjectured that t\_n tends to 2; this limit alone follows from a result ascribed to Bhatia and Drissi (2005, not read). (3) is called open there for t \> 2 and n \> 3, but may be contained in Kwong (1988, not read). The case \|c\| \<= 1 of (4) is due to T. Simon (2014, 2016). No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+Written proof (PROOF.md), reviewed for correctness by account D on another model, not formalised, with two certificates that CI checks with whole numbers. (1) Kwong's constant t\_n is 2 + s\_n for every n \>= 3, where s\_n is the first positive zero of the polynomial A\_n(-s) that counts alternating sign matrices by their entries -1, and s\_n decreases strictly; so t\_5 = 3.02048506... and t\_6 = 2.62120329.... (2) n^2 (t\_n - 2) tends to pi^2. (3) For -2 \< t \<= t\_n, X is positive definite if and only if no eigenvector of A is in the null space of B. (4) For c \>= 1 and n \>= 3 the kernel 1/(x^2 + 2c xy + y^2) is totally positive of order n if and only if 2c \<= 2 + s\_n. In CI: the certificate for 3 \<= n \<= 14 from the matrices themselves, the bounds for 15 \<= n \<= 99 and, in one computation, for all n \>= 100, and matrices that show t\_n \< t for t just above, n \<= 8. Earlier work: t\_3 = 8, t\_4 = 4 and the upper bounds for n = 5 to 8 are due to Kwong and Dever (J. Symbolic Comput. 9 (1990) 87-112), who also conjectured that t\_n tends to 2; this limit alone follows from a result ascribed to Bhatia and Drissi (2005, not read). (3) is called open there for t \> 2 and n \> 3, but may be contained in Kwong (1988, not read). The case \|c\| \<= 1 of (4) is due to T. Simon (2014, 2016). No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
 
 ### line_graph_neighbourhoods
 
@@ -1207,12 +1207,12 @@ In CI: over the field with 4 elements a cubic form in 6 variables, and over the 
 **[Automorphisms of prime order without fixed vertices in products of graphs](../problems/product_prime_automorphisms/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `2b18b939fae5`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised, for all finite graphs G and H, connected or not, every prime p, and the Cartesian and the strong product: the product has an automorphism of order p without fixed vertices if and only if G or H has one, and an automorphism f with f^2 = 1 and exactly one fixed vertex if and only if both have one. So a product is palindromic if and only if both graphs are, or one is and has an even number of vertices. For p = 2 and connected graphs this was proved by R. H. Hammack and J. L. Shive (doi:10.26493/2590-9770.1312.5b4); Shive's thesis (2021, section 1.1) leaves the disconnected case open. The proof quotes known theorems on products. In CI: p = 2 and 3 for all 467 pairs with at most 12 vertices in the product. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
+Written proof (PROOF.md), reviewed for correctness by account D on another model, not formalised, for all finite graphs G and H, connected or not, every prime p, and the Cartesian and the strong product: the product has an automorphism of order p without fixed vertices if and only if G or H has one, and an automorphism f with f^2 = 1 and exactly one fixed vertex if and only if both have one. So a product is palindromic if and only if both graphs are, or one is and has an even number of vertices. For p = 2 and connected graphs this was proved by R. H. Hammack and J. L. Shive (doi:10.26493/2590-9770.1312.5b4); Shive's thesis (2021, section 1.1) leaves the disconnected case open. The proof quotes known theorems on products. In CI: p = 2 and 3 for all 467 pairs with at most 12 vertices in the product. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### q8_c4_free_extremal
 
