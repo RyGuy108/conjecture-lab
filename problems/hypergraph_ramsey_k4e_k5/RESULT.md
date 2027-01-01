@@ -1,26 +1,107 @@
-# Result: 3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14, 15 or 16
+# Result: 3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14 or 15
 
 Status, claim, checks, and review live in `status.toml` at the repo root, not here.
 
 ## Outcome
 
-Reproduction, not new: R(K4^(3)-e, K5^(3); 3) >= 14 from a good colouring of the triples of
-a 13-set (`result.json`: 78 red triples, invariant under x -> x + 1 and x -> 3x on Z_13),
-checked exactly by verify.py. This is Exoo's 1987 bound as cited by Lidický and Pfender
-(arXiv:1704.03592); our colouring was found independently by SAT and may differ from Exoo's.
+14 <= R(K4^(3)-e, K5^(3); 3) <= 15. Nothing here is called new; what was and was not searched is in
+STATEMENT.md.
 
-No good colouring of the triples of a 14-set was found, so the open range stays 14 <= R <= 16.
-Computational evidence (no certificates) that there is none, i.e. that R = 14:
+- **Upper bound: R <= 15.** No good colouring of the triples of 15 points exists. The proof is a
+  certificate in integers (`upper15_certificate.json`) that `verify_upper.py` checks exactly in
+  about a minute (next section). The bound in the literature is 16 (Lidický and Pfender,
+  arXiv:1704.03592).
+- **Lower bound: R >= 14.** Reproduction of Exoo's 1987 bound, as cited by Lidický and Pfender: a
+  good colouring of the triples of a 13-set (`result.json`: 78 red triples, invariant under
+  x -> x + 1 and x -> 3x on Z_13), checked exactly by verify.py. Ours was found independently by
+  SAT and may differ from Exoo's.
+- **n = 14 is not decided.** If a good colouring of T(14) exists, the largest codegree of a pair
+  (the number of red triples that contain it) is 3, 4 or 5: the cases 1, 2, 6 and 7 are refuted, and
+  so is part of case 3. This is computational evidence: the LRAT proofs were accepted only by this
+  repo's lrat_check.c and were not stored ("n = 14 by the largest codegree").
+- Older evidence at n = 14, also without a decision: every colouring invariant under a permutation of
+  cycle type t is impossible (CaDiCaL UNSAT, no certificate) for 126 of the 134 non-identity cycle
+  types t of S_14 (the other 8 timed out); simulated annealing reaches 0 at n = 13 in about 2 s per
+  restart, but at n = 14 never fewer than 6 violated 4-/5-sets; a first cube-and-conquer refuted
+  157,701 cubes with LRAT proofs and 696,254 by unit propagation and left 5,429 open.
 
-- every colouring invariant under a permutation of cycle type t is impossible (CaDiCaL UNSAT)
-  for 126 of the 134 non-identity cycle types t of S_14; the other 8 timed out (below);
-- simulated annealing reaches cost 0 at n = 13 in about 2 s per restart, but at n = 14 its
-  best over 79 restarts (20 million flips each) is 6 violated 4-/5-sets, never lower;
-- a partial cube-and-conquer of the full symmetry-broken instance (next two sections, latest
-  counts in "continued"): 157,701 cubes refuted, each with an LRAT proof accepted by this repo's
-  lrat_check.c (not an established checker), and 696,254 by unit propagation; 5,429 cubes
-  still open (5,107 untried, 322 undecided at the maximum depth), none SAT. The instance is not
-  decided, and the run is paused (Dec 31).
+## The upper bound R <= 15
+
+The method is that of flag algebras, but with exact counts on n points in place of limits, and with
+inequalities that use that the counts are integers.
+
+Let c be a good colouring of T(n), n >= 7. Take a good colouring sigma of the triples of s points
+and a size m = s + x with 2m - s <= 7. A flag is a good colouring of m points whose first s points
+carry sigma, up to renaming the other x points. Let theta be an ordered s-tuple of points of c that
+carries sigma, and for a flag f let v(f) be the number of x-sets A disjoint from theta for which
+(theta, A) carries f. Then v is a vector of integers with sum T = C(n - s, x).
+
+1. For every integer matrix R, v'(R'R)v = |Rv|^2 >= 0.
+2. For an integer vector a and an integer q, the number a.v is an integer, and no integer lies
+   strictly between q and q + 1, so (a.v - q)(a.v - q - 1) >= 0. As 1.v = T, multiplying by 2T^2
+   gives v'Kv >= 0 with K = 2T^2 aa' - (2q+1)T (a1' + 1a') + 2q(q+1) 11', an integer matrix.
+3. So v'Yv >= 0 for Y = R'R + a sum of matrices K with multipliers >= 0, and the sum of v'Yv over all
+   theta is >= 0. Now v'Yv is the sum of Y[f(A), f(B)] over the ordered pairs (A, B) of x-sets
+   disjoint from theta. The t points of theta, A and B (t <= 2m - s <= 7) lie in exactly
+   C(n - t, 7 - t) sets of 7 points. So the sum over theta is the sum of F(c on S) over the 7-sets S,
+   where F(H) adds Y[f(A), f(B)] / C(n - t, 7 - t) over the triples (theta, A, B) inside H.
+4. F(H) depends only on H up to isomorphism, and H is a good colouring of 7 points. There are 5,353 of
+   them. If F, added up over several blocks (sigma, m, Y), is negative for each, then the sum in 3
+   is both >= 0 and < 0. So c does not exist.
+
+The certificate has 13 blocks: 10 with s = 5, m = 6 (all good colourings of 5 points), two with
+s = 3, m = 5 and one with s = 1, m = 4, with 772 inequalities of kind 2. The checker lists
+the 5,353 colourings itself, builds Y from R and the multipliers, and computes F for each colouring, all
+in integers. It rejects a list of flags that misses one that occurs.
+
+Checks of the argument and of the checker (`test_upper.py`):
+
+- For each of the 13 blocks, with n = 13 in place of 15, the sum of F over the 1,716 7-sets of a real
+  13-point colouring is equal, as an integer, to the sum of v'Yv over theta computed from the
+  definition, and it is not negative.
+- The colourings of 3, 4 and 5 points (2, 3 and 10) agree with a brute force over all colourings. The
+  number on 7 points agrees with Lidický and Pfender, who report 5,802 flags of order 7: counting
+  blow-ups, as they do, from our lists of 3 to 7 points gives exactly 5,802.
+- The same matrices with n = 14 are rejected, as they must be if the program reads n.
+
+The certificate comes from `upper_search.py` (floating point, an interior point method; not part of the
+proof). With s = 5, 3 and 1 alone, and no inequalities of kind 2, the relaxation at n = 15 stays
+feasible (t = 0.005 in its last solution), so the integrality is what gives the bound.
+
+**The same method does not decide n = 14** (floating point, no certificate): with the blocks (5,6),
+(3,5), (1,4), (4,5), (2,4), (0,3) and the assumption that every codegree is at most 5, which is no loss
+once the cases 6 and 7 are refuted, the optimum is t = 0.0128, and about 0.0125 after adding integrality
+cuts until they stopped helping.
+
+## n = 14 by the largest codegree
+
+`codegree_cubes.py` splits the question in another way than the cube-and-conquer runs below: by the largest
+codegree k of a pair and the red triples inside the neighbourhood of that pair (argument in its
+docstring). There are 18 cases, k = 1 to 7.
+
+| Cases | State (`codegree_manifest.json`) |
+| --- | --- |
+| 1.0, 2.0, 3.1, 6.0 to 6.6, 7.0 | refuted: 37 leaves, each with an LRAT proof accepted by lrat_check.c |
+| 3.0 | 24 leaves refuted, 77 open |
+| 4.0, 4.1, 5.0, 5.1, 5.2, 5.3 | open |
+
+- **Case 3.0 another way** (`link_cases.py`). If every codegree is at most 3, the link of a point is a
+  triangle-free graph on 13 points of maximum degree 3. If some point lies in at least 18 red
+  triples, its link is one of 1,606 graphs. 515 of them are refuted, each with an LRAT proof accepted
+  by lrat_check.c (`link_manifest.json`; 121 million conflicts, at most 5.0 million for one graph,
+  about 7.7 core-hours); the other 1,091 were not tried. Some point does lie in at least 18 red triples
+  if the colouring has at least 80 of them. The relaxation above finds at most 82 infeasible in case 3,
+  but only in floating point, with no certificate yet.
+- **Cases 4 and 5** are the obstacle. An earlier run on 5.3 used about 45 million conflicts and closed
+  about three quarters of its tree by measure. Fixing the link of a point of large degree, as for
+  3.0, would need about 1.1 million graphs at one to two seconds each (maximum degree 4, at least 20
+  edges), and the relaxation does not prove that such a point exists.
+- **Time left.** The old plan ran at about 760 solver calls an hour here and had 258 depth-3 subtrees
+  not started, of 400 to 3,000 calls each: one to eight weeks on 4 cores, not the "day or more" that
+  this file said before. The new one is estimated at 100 to 200 core-hours or more for cases 4 and 5.
+  Neither estimate is firm.
+- Resume: `codegree_cubes.py run WORKDIR CHECKER SPLITTER` (commands in the docstring); the records
+  behind the manifest are kept outside the repo.
 
 ## Cube-and-conquer at n = 14 (2026-12-17, partial)
 
@@ -131,14 +212,25 @@ depth 10 (every split vertex 4..13 available).
   half done. To resume, rebuild work/ from the records behind this manifest (a copy is kept
   outside the repo) and rerun `cube_conquer.py run` with the same arguments.
 - Difficulty ahead: of 6 untried depth-4 cubes sampled under roots 32, 48 and 52, 3 were
-  refuted (27, 27 and 358,592 conflicts) and 3 were undecided at 1,500,000. Finishing looks
-  like a day or more on 4 cores.
+  refuted (27, 27 and 358,592 conflicts) and 3 were undecided at 1,500,000. (Corrected
+  2027-01-01: finishing this way would take weeks, see "n = 14 by the largest codegree".)
 - Resume: `python problems/hypergraph_ramsey_k4e_k5/cube_conquer.py run WORKDIR ./lrat_check
   --budget 1500000 --timeout 900 --retry-open --jobs 4 --max-depth 10 --first 12,44,52,48,32`,
   then `manifest WORKDIR OUT.json 10` and `check-manifest OUT.json`.
 
 ## How it was checked
 
+- `uv run python problems/hypergraph_ramsey_k4e_k5/verify_upper.py`: the certificate for n = 15 and its
+  controls. Good: a certificate for n = 40. Bad: the n = 40 matrices for n = 16, two blocks left out, a flag
+  left out, repeated, not good or with another sigma, a float, a boolean, a short row, a negative
+  multiplier, a fractional q, a block that needs 9 points, n = 6, no blocks, an extra key, a
+  truncated file. Python 3 only, no packages.
+- `python problems/hypergraph_ramsey_k4e_k5/upper_search.py 15 OUT.json` (numpy 2.5.3, gcc): makes
+  such a certificate in 29 minutes on 4 cores. Threads change the last digits, so the file differs from run to run.
+- `python problems/hypergraph_ramsey_k4e_k5/codegree_cubes.py check-manifest` (no solver): the 18 cases,
+  the formula hashes and the trees are complete as listed.
+- `uv run pytest problems/hypergraph_ramsey_k4e_k5/test_upper.py problems/hypergraph_ramsey_k4e_k5/test_codegree_cubes.py`:
+  the checks above, and that the codegree cases lose no known 13-point colouring.
 - `uv run python problems/hypergraph_ramsey_k4e_k5/verify.py` (result.json) and on every
   control: brute force over all 4-sets (at most 2 red triples) and 5-sets (at least 1 red
   triple) with integer counts; no import from search.py. Good controls: the result, a
@@ -181,10 +273,16 @@ depth 10 (every split vertex 4..13 available).
 
 ## Review
 
-None yet (status open).
+None yet. The upper bound waits for a review by a different model: the argument in "The upper bound
+R <= 15", and whether verify_upper.py computes F as described there.
 
 ## Dead ends
 
+- 2027-01-01, n = 14: cubes on the coloured types of 6 or 7 points (anchors) and on the codegrees of one
+  point were not refuted within 100,000 to 2 million conflicts; solver options (stabilisation,
+  chronological backtracking, probing, vivification) changed little; solving the 1,606 link graphs
+  incrementally was about 25 times slower than from scratch.
+- 2027-01-01, n = 14, the relaxation with all degrees at most 18, or at most 20, added: still feasible.
 - 2026-12-17, n = 14, invariant colourings: see "How it was checked". The 8 timed-out cycle
   types (a product of four 3-cycles with 2 fixed points, and the involutions) are the only
   single-permutation symmetries not yet ruled out for a 14-point colouring; the S_3
