@@ -1,0 +1,175 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md: R^e_0(a,b) is Hopkins's
+# even-shift Rado number with chi(1) = 0 for a x + b y = z. Nothing is claimed as new: Google Scholar, MathSciNet,
+# zbMATH and Zenodo were not searched, so every level is "none".
+
+[[claim]]
+id = "r_2_2"
+quantity = "R^e_0(a,b)"
+parameters = { a = 2, b = 2 }
+kind = "exact"
+value = "26"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/pairs/0/N", a = "/pairs/0/a", b = "/pairs/0/b" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R^e_0(a,b) = a(a+b)^2+b only for a+b odd"
+
+[[claim]]
+id = "r_3_3"
+quantity = "R^e_0(a,b)"
+parameters = { a = 3, b = 3 }
+kind = "exact"
+value = "93"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/pairs/2/N", a = "/pairs/2/a", b = "/pairs/2/b" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R^e_0(a,b) = a(a+b)^2+b only for a+b odd"
+
+[[claim]]
+id = "r_3_5"
+quantity = "R^e_0(a,b)"
+parameters = { a = 3, b = 5 }
+kind = "exact"
+value = "173"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/pairs/4/N", a = "/pairs/4/a", b = "/pairs/4/b" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R^e_0(a,b) = a(a+b)^2+b only for a+b odd"
+
+[[claim]]
+id = "r_4_4"
+quantity = "R^e_0(a,b)"
+parameters = { a = 4, b = 4 }
+kind = "exact"
+value = "228"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/pairs/5/N", a = "/pairs/5/a", b = "/pairs/5/b" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R^e_0(a,b) = a(a+b)^2+b only for a+b odd"
+
+[[claim]]
+id = "r_5_7"
+quantity = "R^e_0(a,b)"
+parameters = { a = 5, b = 7 }
+kind = "exact"
+value = "667"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/pairs/13/N", a = "/pairs/13/a", b = "/pairs/13/b" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R^e_0(a,b) = a(a+b)^2+b only for a+b odd"
+
+[[claim]]
+id = "r_8_8"
+quantity = "R^e_0(a,b)"
+parameters = { a = 8, b = 8 }
+kind = "exact"
+value = "1928"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/pairs/27/N", a = "/pairs/27/a", b = "/pairs/27/b" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R^e_0(a,b) = a(a+b)^2+b only for a+b odd"
+
+[[claim]]
+id = "r_11_15"
+quantity = "R^e_0(a,b)"
+parameters = { a = 11, b = 15 }
+kind = "exact"
+value = "7165"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/pairs/75/N", a = "/pairs/75/a", b = "/pairs/75/b" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R^e_0(a,b) = a(a+b)^2+b only for a+b odd"
+
+[[claim]]
+id = "r_13_13"
+quantity = "R^e_0(a,b)"
+parameters = { a = 13, b = 13 }
+kind = "exact"
+value = "8463"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/pairs/77/N", a = "/pairs/77/a", b = "/pairs/77/b" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R^e_0(a,b) = a(a+b)^2+b only for a+b odd"
+
+[[claim]]
+id = "exact_range"
+kind = "range"
+statement = "R^e_0(a,b) = a(a+b)(a+b-1)+b for every 2 <= a <= b with a+b even, a+b <= 26"
+value = "26"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/s_max" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined for a+b even, a > 1: Hopkins (2021), p. 12 (read 2026-12-31)"
+
+[[claim]]
+id = "lower_range"
+kind = "range"
+statement = "the colouring of PROOF.md, section 1, shows R^e_0(a,b) >= a(a+b)(a+b-1)+b for every 2 <= a <= b with a+b even, a+b <= 40"
+value = "40"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/lower_s_max" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined for a+b even, a > 1: Hopkins (2021), p. 12 (read 2026-12-31)"
+
+[[claim]]
+id = "lower_all"
+kind = "existence"
+statement = "for every 2 <= a <= b with a+b even, an even-shift colouring of [1, a(a+b)(a+b-1)+b-1] with chi(1) = 0 and no monochromatic solution of a x + b y = z"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, section 2 (this repository's colouring); not yet reviewed by a different model, not formalised. Checked for a+b <= 40 by verify.py and for a+b <= 24 by check_lemmas.py"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined for a+b even, a > 1: Hopkins (2021), p. 12 (read 2026-12-31)"
+
+[[claim]]
+id = "upper_all"
+kind = "nonexistence"
+statement = "for some 2 <= a <= b with a+b even, a colouring of [1, a(a+b)(a+b-1)+b] with chi(1) = 0, its first 1 at an odd position, and no monochromatic solution of a x + b y = z"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, sections 3 to 6 (cases A to C of an earlier session, case D of an earlier session; Claim 2.1 and the Section 2 chain of Guo and Sun, JCTA 115 (2008) 345-353, arXiv:math/0601409, proved again there); not yet reviewed by a different model, not formalised. The case tree is replayed for a, b <= 30 by check_lemmas.py, and the statement checked for a+b <= 26 by verify.py"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined for a+b even, a > 1: Hopkins (2021), p. 12 (read 2026-12-31); for a = 1 Hopkins's Theorem 4"
