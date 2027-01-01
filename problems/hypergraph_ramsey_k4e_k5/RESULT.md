@@ -17,9 +17,10 @@ Computational evidence (no certificates) that there is none, i.e. that R = 14:
 - simulated annealing reaches cost 0 at n = 13 in about 2 s per restart, but at n = 14 its
   best over 79 restarts (20 million flips each) is 6 violated 4-/5-sets, never lower;
 - a partial cube-and-conquer of the full symmetry-broken instance (next two sections, latest
-  counts in "continued"): 102,620 cubes refuted, each with an LRAT proof accepted by this repo's
-  lrat_check.c (not an established checker), and 429,501 by unit propagation; 5,270 cubes
-  still open (5,246 untried, 24 undecided at the maximum depth), none SAT. The instance is not decided.
+  counts in "continued"): 157,701 cubes refuted, each with an LRAT proof accepted by this repo's
+  lrat_check.c (not an established checker), and 696,254 by unit propagation; 5,429 cubes
+  still open (5,107 untried, 322 undecided at the maximum depth), none SAT. The instance is not
+  decided, and the run is paused (Dec 31).
 
 ## Cube-and-conquer at n = 14 (2026-12-17, partial)
 
@@ -121,6 +122,14 @@ depth 10 (every split vertex 4..13 available).
   2,316 under 32, and 24 depth-10 cubes under 52 undecided within 1,500,000 conflicts. None
   SAT. Every other cube under root 52 is refuted, so root 52 is closed apart from those 24,
   which will be retried with a larger budget. Roots 30, 12 and 44 are fully closed.
+- Counts at the sixth checkpoint (Dec 31, `check-manifest`; the run stopped on Dec 25 at 16:58
+  UTC and is paused here): 157,701 cubes refuted with LRAT proofs accepted by lrat_check.c
+  (19,324 at budget 300,000, 138,377 at 1,500,000; 5,897 GB of proofs in all, checked and
+  deleted; 22,105 million conflicts), 696,254 refuted by unit propagation, 13,641 split nodes,
+  5,429 cubes open: 2,791 untried under root 48, 2,316 under 32, and 322 depth-10 cubes
+  undecided within 1,500,000 conflicts (298 under 48, 24 under 52). None SAT. Root 48 is about
+  half done. To resume, rebuild work/ from the records behind this manifest (a copy is kept
+  outside the repo) and rerun `cube_conquer.py run` with the same arguments.
 - Difficulty ahead: of 6 untried depth-4 cubes sampled under roots 32, 48 and 52, 3 were
   refuted (27, 27 and 358,592 conflicts) and 3 were undecided at 1,500,000. Finishing looks
   like a day or more on 4 cores.
