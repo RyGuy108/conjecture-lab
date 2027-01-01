@@ -288,6 +288,18 @@ statement = "Uniqueness of the finagle point (Tovey, p. 3); of the strong point,
 lemma_check = "check_lemmas.py"
 reviewed_commit = "47ac44c8bf6f0cc2d0c98cb014fec4e504c68244"
 
+[problems.even_shift_rado_numbers]
+title = "Even-shift Rado numbers: R^e_0(a,b) = a(a+b)(a+b-1) + b for every 2 <= a <= b with a + b even"
+status = "partial"
+area = "ramsey"
+summary = "For a x + b y = z with a + b even and 2 <= a <= b, the even-shift Rado number with chi(1) = 0 is a(a+b)(a+b-1) + b, the case left open by Hopkins (2021). Written proof, waiting for review; checked by computer for a + b <= 26."
+claim = "Even-shift Rado numbers (B. Hopkins, Introducing shift-constrained Rado numbers, INTEGERS 21A (2021) A16, p. 12: 'we have not determined R^e_0(a,b) for a+b even with a>1'). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every 2 <= a <= b with a + b even, R^e_0(a,b) = a(a+b)(a+b-1) + b; more strongly, no 2-colouring of [1, a(a+b)(a+b-1) + b] with chi(1) = 0 whose first 1 is at an odd position avoids monochromatic solutions. Fact D0 and the chain of case II.1 are Claim 2.1 and Section 2 of Guo and Sun (JCTA 115 (2008) 345-353, arXiv:math/0601409), proved again with ranges for the smaller N; a = 1 is Hopkins's Theorem 4 (which lists R^e_0(1,1) = 1; it is 2). Checked in CI: R^e_0(a,b) = a(a+b)(a+b-1) + b for all 78 pairs with a + b <= 26 (the colouring of [1, N-1] and a complete search of [1, N], from the definitions), the colouring for a + b <= 40, and the case tree, the Coverage Lemma and the stronger form on small cases (check_lemmas.py). The statement for all pairs is checked by no program. The only work citing the source, P. Graham (Hexagon 2611.00866), treats the golden shift, and GitHub blakestone-x/math treats Conjecture 2 (golden shift), not this question. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet, zbMATH and Zenodo were not searched."
+verify = ["verify.py"]
+source = ["https://math.colgate.edu/~integers/graham16/graham16.pdf"]
+statement = "Section 5, p. 12"
+lemma_check = "check_lemmas.py"
+
+
 [problems.ex_c6_small]
 title = "Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds"
 status = "open"
@@ -610,6 +622,17 @@ statement = "Problems 1 and 2, pp. 434-435"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "02c46a17dbf7d8d27f621012fe93d7d8b2cfe68d"
 
+[problems.lose_little_best_tosses]
+title = "How to lose as little as possible: the best number of tosses"
+status = "partial"
+area = "numbers"
+summary = "Two coins of different quality, n tosses each: the conjectured formulas of Addona, Wagon and Wilf (2011) for the best n of the weaker player are true for almost all pairs of coins. Written proof, waiting for review."
+claim = "Game: Alice's coin shows heads with probability q, Bob's with p > q; each tosses n times, and Alice wins if she has strictly more heads; N(q, p) is the smallest n that is best for her. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, on questions 4 and 5 of section 11 of V. Addona, S. Wagon and H. Wilf, Ars Math. Contemp. 4 (2011) 29-62. (1) With d = p - q and v = q(1 - q), for p + q < 1 and d <= v/100: N = ceil(1/(2d) - 3/2 + 1/(4v) - kappa d + mu d^2 + eps), |eps| <= 26 d^3/v^4, with explicit kappa and mu. (2) Both parts of question 5 are true in this reading: among all pairs of the rescaled domain with N <= M, the proportion for which N = N^- = ceil(1/(2d) - 3/2 + 1/(4p(1 - p))) fails is O(M^(-1/2)). (3) Both second derivative limits of question 4 are true for every n. (4) Their number n_0(j) is 2j^2 + O(j), and below 3j^2 for all j >= 3000; their guess that it is always below 3j^2 fails for j = 2, 3 and 4. In CI, from the binomial sums in exact arithmetic: the best n for 191 pairs, the limits for n <= 12, and n_0(j) >= 16, 31, 48 for j = 2, 3, 4. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar and MathSciNet were searched for citing works only, and zbMATH not at all."
+verify = ["verify.py"]
+source = ["doi:10.26493/1855-3974.178.12b", "arXiv:1002.1763"]
+statement = "Section 11, questions 4 and 5, pp. 60-61; n_0(j), pp. 59-60"
+lemma_check = "check_lemmas.py"
+
 [problems.m_bipartite_ramsey]
 title = "m-bipartite Ramsey numbers BR_m(K_{s,s}, K_{t,t})"
 status = "partial"
@@ -657,6 +680,28 @@ title = "Fast matrix multiplication schemes in small formats"
 status = "open"
 area = "computation"
 
+[problems.merging_peg_solitaire_edges]
+title = "Merging peg solitaire: how many edges make every connected graph solvable"
+status = "partial"
+area = "graphs"
+summary = "The least k such that every connected graph with n vertices and k edges is solvable in merging peg solitaire (asked by Engbers and Weber, 2018) is C(n − 6, 2) + 7 for every n ≥ 10. Written proof with computations, waiting for review."
+claim = "Written proof (PROOF.md), which rests in part on computations, not yet reviewed by a different model, not formalised, that answers a question of J. Engbers and R. Weber (Involve 11 (2018) 53-66, p. 66). In merging peg solitaire every vertex of a connected graph but one holds a peg, and two pegs next to an empty vertex may be merged into one peg on it; the graph is solvable if for some first empty vertex one peg can be left. For n >= 10 the least k >= n - 1 such that every connected graph with n vertices and k edges is solvable is C(n-6,2) + 7; for n = 4, ..., 9 it is 4, 5, 6, 7, 9, 11. For n >= 7 a graph with C(n-6,2) + 6 edges that is not solvable is a clique on n - 6 vertices with a tail of 6 vertices. The step from n - 2 to n for n >= 16 is a written argument. In CI: all connected graphs that are not solvable for n <= 13, and the finite lists of graphs with 14 to 20 vertices that the step uses. Not in CI: the cases n = 14 and 15 and the two statements on starts from which the induction begins, computed by two separate programs with the same lists. No earlier answer was found in the places listed in STATEMENT.md, but a survey on variants of the game (de Wiljes and Kreh 2022) was not read, Google Scholar and MathSciNet were searched for citing works only, and zbMATH not at all."
+verify = ["verify.py", "verify_programs.py"]
+source = ["doi:10.2140/involve.2018.11.53"]
+statement = "Question on p. 66: the minimum k so that every connected graph with n vertices and k edges is solvable"
+lemma_check = "check_lemmas.py"
+
+[problems.minimal_claw_free_hosts]
+title = "Claw-free graphs inside minimal claw-free graphs"
+status = "partial"
+area = "graphs"
+summary = "A claw-free graph with 9 vertices lies in no minimal claw-free graph, and every one with up to 8 vertices does: a question of 2008. Checked by program; the written proofs wait for review."
+claim = "A claw-free graph with 9 vertices and 20 edges is not an induced subgraph of any minimal claw-free graph, finite or infinite; so the answer to item 5 on p. 798 of P. Dankelmann, H. C. Swart, P. van den Berg, W. Goddard and M. D. Plummer (Czech. Math. J. 58 (2008) 787-798) is no. In CI: this, by trying all neighbourhoods of the two vertices that would be needed, and hosts for the 60 connected claw-free graphs with at most 8 vertices that have three independent vertices, no two adjacent vertices with the same closed neighbourhood and are no line graphs. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised: a proof by hand for the graph with 9 vertices; every line graph and every graph without three independent vertices is an induced subgraph of a minimal claw-free graph; so 9 is the least order. No earlier answer was found in the places listed in STATEMENT.md, and Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["doi:10.1007/s10587-008-0051-6"]
+statement = "Item 5, p. 798"
+lemma_check = "check_lemmas.py"
+
 [problems.mixed_oa_strength3]
 title = "Strength-3 mixed orthogonal arrays at 72, 80 and 96 runs: more two-level factors"
 status = "partial"
@@ -676,7 +721,6 @@ verify = ["verify.py"]
 source = ["https://math.colgate.edu/~integers/j3proc/j3proc.pdf", "https://math.colgate.edu/~integers/a11int2009/a11int2009.pdf"]
 statement = "Section 4.1 (three questions) of EKSY, and the question on p. 2 of Khan (2011)"
 lemma_check = "check_lemmas.py"
-
 
 [problems.monotone_linked_pairs]
 title = "Pairs of points joined by monotone sequences"
@@ -1137,6 +1181,17 @@ source = ["doi:10.1239/jap/1077134668"]
 statement = "Remark 3, p. 80"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "25b9a66c4f3967861a87992efc809dcf0934c0d7"
+
+[problems.strong_orientation_degree_pairs]
+title = "Strong orientations with different degree pairs"
+status = "partial"
+area = "graphs"
+summary = "A graph with 14 vertices refutes a conjecture of Harminc (1999) on strong orientations in which all vertices have different pairs of outdegree and indegree. Checked by program; the general proof waits for review."
+claim = "The conjecture of M. Harminc (doi:10.7151/dmgt.1100) that every graph with fewer than d vertices of degree d for every d has a strongly connected orientation in which all pairs (outdegree, indegree) are different is false, also for graphs without a bridge. In CI: three counterexamples, with 14 vertices and 33 edges (2-connected), 28 vertices (2-connected) and 104 vertices (4-connected), by a counting argument. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every even b there is a b-connected counterexample. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["doi:10.7151/dmgt.1100"]
+statement = "Conjecture, p. 249"
+lemma_check = "check_lemmas.py"
 
 [problems.sumfree_partition_cyclic]
 title = "Largest subsets of Z/nZ that split into two or three sum-free sets (OEIS A396815, A396816)"

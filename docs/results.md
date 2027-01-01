@@ -374,6 +374,18 @@ Map D2(a)\_{i,j} = \|a\_{i,j} + a\_{i+1,j+1} - a\_{i+1,j} - a\_{i,j+1}\| on n1 x
 
 Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for questions left open by C. A. Tovey (J. Theoretical Politics 23 (2011) 135-139, author's copy p. 3) and Z. Nganmeni (thesis, Cergy-Pontoise 2016, p. 112). Voters are points of R^m, and y beats x if a winning set of voters (for majority rule: more than half) is strictly closer to y. Theorem 1: in the plane, for every proper simple game without a core point, there is exactly one finagle point, the eps\*-core is exactly one point, and neither the finagle radius nor the epsilon radius has another local minimum; for majority rule with an odd number of voters in the plane both are always one point. Theorem 4: in the plane, for every proper simple game, the points where one of these radii is at most c form a connected set without holes, or none. Theorem 2: in every dimension m \>= 2, for every proper simple game without a core point, the volume of the win set is a convex function and there is exactly one strong point; for majority rule with an odd number of voters there is always exactly one. For the plane and majority rule this was known (Owen and Shapley 1989, as quoted in the thesis). Theorem 3: for majority rule in every dimension m \>= 3 there are nine voters with whole-number coordinates for which there are at least two finagle points and at least two points in the eps\*-core. In CI, in whole numbers: the finite part of Theorem 3, that both radii of these nine voters are at least 93/20 at every point of the plane x3 = 0 and less than 93/20 at (0, 0, 4); and for the five voters that Tovey (Math. Social Sciences 60 (2010) 178-180, author's copy of 16 August 2010, section 5) prints as an example with three local minima of the epsilon radius, lower bounds that are larger than the three printed values, and that the function is not convex, as he says. The journal version of that paper was not read. No earlier answer was found in the places listed in STATEMENT.md, but the papers of Wuffle and others (1989), Owen and Shapley (1989), Owen (1990) and Nganmeni and Tovey (2023) were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
+### even_shift_rado_numbers
+
+**[Even-shift Rado numbers: R^e\_0(a,b) = a(a+b)(a+b-1) + b for every 2 \<= a \<= b with a + b even](../problems/even_shift_rado_numbers/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Even-shift Rado numbers (B. Hopkins, Introducing shift-constrained Rado numbers, INTEGERS 21A (2021) A16, p. 12: 'we have not determined R^e\_0(a,b) for a+b even with a\>1'). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every 2 \<= a \<= b with a + b even, R^e\_0(a,b) = a(a+b)(a+b-1) + b; more strongly, no 2-colouring of \[1, a(a+b)(a+b-1) + b\] with chi(1) = 0 whose first 1 is at an odd position avoids monochromatic solutions. Fact D0 and the chain of case II.1 are Claim 2.1 and Section 2 of Guo and Sun (JCTA 115 (2008) 345-353, arXiv:math/0601409), proved again with ranges for the smaller N; a = 1 is Hopkins's Theorem 4 (which lists R^e\_0(1,1) = 1; it is 2). Checked in CI: R^e\_0(a,b) = a(a+b)(a+b-1) + b for all 78 pairs with a + b \<= 26 (the colouring of \[1, N-1\] and a complete search of \[1, N\], from the definitions), the colouring for a + b \<= 40, and the case tree, the Coverage Lemma and the stronger form on small cases (check\_lemmas.py). The statement for all pairs is checked by no program. The only work citing the source, P. Graham (Hexagon 2611.00866), treats the golden shift, and GitHub blakestone-x/math treats Conjecture 2 (golden shift), not this question. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet, zbMATH and Zenodo were not searched.
+
 ### ex_c6_small
 
 **[Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds](../problems/ex_c6_small/)**
@@ -770,6 +782,18 @@ Not new as examples, per the review of 2026-12-22: stable twisted states on dens
 
 Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for the two problems of L. Soltes (Math. Slovaca 42 (1992) 427-436, pp. 434-435). Problem 1: for every n \>= 7 there are connected graphs G and H with n vertices and a bijection of the vertices under which corresponding vertices have isomorphic neighbourhoods, where G is a line graph and H is not; there are none with at most 6 vertices, and exactly one pair with 7. Problem 2: for n \>= 2 a line graph with n vertices and pairwise nonisomorphic neighbourhoods exists if and only if n \>= 7, and then there is a connected one. Also: condition (C2) in Theorem 5 of the source cannot be weakened, since for every member of his set f there is a pair as in Problem 1 in which it is the only member of f that occurs; both graphs can be connected except for P\_4, where G is never connected. In CI, by going through all graphs with at most 7 vertices: the statements for at most 7 vertices, and the 18 graphs that start the induction for Problem 2. No earlier answer was found in the places listed in STATEMENT.md, and a paper of 2025 repeats Problem 2 as open, but some older papers on such graphs were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
+### lose_little_best_tosses
+
+**[How to lose as little as possible: the best number of tosses](../problems/lose_little_best_tosses/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Game: Alice's coin shows heads with probability q, Bob's with p \> q; each tosses n times, and Alice wins if she has strictly more heads; N(q, p) is the smallest n that is best for her. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, on questions 4 and 5 of section 11 of V. Addona, S. Wagon and H. Wilf, Ars Math. Contemp. 4 (2011) 29-62. (1) With d = p - q and v = q(1 - q), for p + q \< 1 and d \<= v/100: N = ceil(1/(2d) - 3/2 + 1/(4v) - kappa d + mu d^2 + eps), \|eps\| \<= 26 d^3/v^4, with explicit kappa and mu. (2) Both parts of question 5 are true in this reading: among all pairs of the rescaled domain with N \<= M, the proportion for which N = N^- = ceil(1/(2d) - 3/2 + 1/(4p(1 - p))) fails is O(M^(-1/2)). (3) Both second derivative limits of question 4 are true for every n. (4) Their number n\_0(j) is 2j^2 + O(j), and below 3j^2 for all j \>= 3000; their guess that it is always below 3j^2 fails for j = 2, 3 and 4. In CI, from the binomial sums in exact arithmetic: the best n for 191 pairs, the limits for n \<= 12, and n\_0(j) \>= 16, 31, 48 for j = 2, 3, 4. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar and MathSciNet were searched for citing works only, and zbMATH not at all.
+
 ### m_bipartite_ramsey
 
 **[m-bipartite Ramsey numbers BR\_m(K\_{s,s}, K\_{t,t})](../problems/m_bipartite_ramsey/)**
@@ -829,6 +853,30 @@ Written proofs (PROOF.md), not yet reviewed by a different model, not formalised
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 No claim yet.
+
+### merging_peg_solitaire_edges
+
+**[Merging peg solitaire: how many edges make every connected graph solvable](../problems/merging_peg_solitaire_edges/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`, `verify_programs.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), which rests in part on computations, not yet reviewed by a different model, not formalised, that answers a question of J. Engbers and R. Weber (Involve 11 (2018) 53-66, p. 66). In merging peg solitaire every vertex of a connected graph but one holds a peg, and two pegs next to an empty vertex may be merged into one peg on it; the graph is solvable if for some first empty vertex one peg can be left. For n \>= 10 the least k \>= n - 1 such that every connected graph with n vertices and k edges is solvable is C(n-6,2) + 7; for n = 4, ..., 9 it is 4, 5, 6, 7, 9, 11. For n \>= 7 a graph with C(n-6,2) + 6 edges that is not solvable is a clique on n - 6 vertices with a tail of 6 vertices. The step from n - 2 to n for n \>= 16 is a written argument. In CI: all connected graphs that are not solvable for n \<= 13, and the finite lists of graphs with 14 to 20 vertices that the step uses. Not in CI: the cases n = 14 and 15 and the two statements on starts from which the induction begins, computed by two separate programs with the same lists. No earlier answer was found in the places listed in STATEMENT.md, but a survey on variants of the game (de Wiljes and Kreh 2022) was not read, Google Scholar and MathSciNet were searched for citing works only, and zbMATH not at all.
+
+### minimal_claw_free_hosts
+
+**[Claw-free graphs inside minimal claw-free graphs](../problems/minimal_claw_free_hosts/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+A claw-free graph with 9 vertices and 20 edges is not an induced subgraph of any minimal claw-free graph, finite or infinite; so the answer to item 5 on p. 798 of P. Dankelmann, H. C. Swart, P. van den Berg, W. Goddard and M. D. Plummer (Czech. Math. J. 58 (2008) 787-798) is no. In CI: this, by trying all neighbourhoods of the two vertices that would be needed, and hosts for the 60 connected claw-free graphs with at most 8 vertices that have three independent vertices, no two adjacent vertices with the same closed neighbourhood and are no line graphs. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised: a proof by hand for the graph with 9 vertices; every line graph and every graph without three independent vertices is an induced subgraph of a minimal claw-free graph; so 9 is the least order. No earlier answer was found in the places listed in STATEMENT.md, and Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### mixed_oa_strength3
 
@@ -1381,6 +1429,18 @@ Reproduction, not new: C\_10c \>= 5/sqrt(8) from the 8 x 8 Hamming-code matrix o
 - **Review:** at commit `25b9a66c4f39`
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for a conjecture of P. J. Boland, H. Singh and B. Cukic (J. Appl. Prob. 41 (2004) 73-82, Remark 3, p. 80). Let X be the number of successes in n independent trials with rates t\_1, ..., t\_n and let Y be binomial with n trials and the mean rate m, independent of X. If max t\_i + 2m \<= 3/2, then P(X \> Y) \>= P(X \< Y), with equality only if all rates are equal; if min t\_i + 2m \>= 3/2, the reverse holds. So the arithmetic mean is at most theta\_sp of the source whenever m \<= 1/4, and whenever all rates are at most 1/2; the source conjectures it for small rates and settles two single trials. The constants 3/2, 1/4 and 1/2 can't be raised (also proved there). For small rates (max t\_i + m \<= 1/2) the statement also follows from Darroch's theorem of 1964 with an identity in I. Kleiner, arXiv:2610.10664, and from Kleiner's Theorem 1.1; this is credited in PROOF.md. In CI the statement is checked with integers for all rates on seven grids with 2 to 8 rates. No earlier proof was found in the places listed in STATEMENT.md, but a chapter of 2006 by Boland and Singh was not read, and neither were Google Scholar, MathSciNet and zbMATH.
+
+### strong_orientation_degree_pairs
+
+**[Strong orientations with different degree pairs](../problems/strong_orientation_degree_pairs/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+The conjecture of M. Harminc (doi:10.7151/dmgt.1100) that every graph with fewer than d vertices of degree d for every d has a strongly connected orientation in which all pairs (outdegree, indegree) are different is false, also for graphs without a bridge. In CI: three counterexamples, with 14 vertices and 33 edges (2-connected), 28 vertices (2-connected) and 104 vertices (4-connected), by a counting argument. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every even b there is a b-connected counterexample. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### sumfree_partition_cyclic
 

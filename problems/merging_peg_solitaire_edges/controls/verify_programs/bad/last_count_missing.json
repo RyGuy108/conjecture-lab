@@ -1,0 +1,1 @@
+{"growth": [{"n": 10, "mode": 2, "dmin": 0, "first": 9, "counts": [31, 31, 14], "long": false}, {"n": 11, "mode": 0, "dmin": 4, "first": 11, "counts": [129, 269, 260, 123, 38, 8, 1], "long": false}, {"n": 11, "mode": 1, "dmin": 4, "first": 10, "counts": [45, 65, 70, 34, 12, 5, 2], "long": false}], "finite": []}
