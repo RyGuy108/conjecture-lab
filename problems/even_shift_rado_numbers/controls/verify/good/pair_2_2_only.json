@@ -1,0 +1,31 @@
+{
+ "problem": "even_shift_rado_numbers",
+ "equation": "a x + b y = z",
+ "source": "B. Hopkins, Introducing shift-constrained Rado numbers, INTEGERS 21A (2021) A16, p. 12",
+ "s_max": 4,
+ "lower_s_max": 4,
+ "pairs": [
+  {
+   "a": 2,
+   "b": 2,
+   "N": 26,
+   "colouring": [
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     3,
+     11,
+     1
+    ],
+    [
+     12,
+     25,
+     0
+    ]
+   ]
+  }
+ ]
+}
