@@ -667,7 +667,6 @@ verify = ["verify.py", "verify_chain.py"]
 source = ["doi:10.1016/s0747-7171(08)80009-0", "doi:10.1016/0024-3795(88)90187-5", "https://osti.gov/biblio/6197025"]
 statement = "the constants t_n, and the question and the conjecture on p. 89 of the paper of 1990"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "ef32c36d5602a0b6a21e0ba68623dca17b16b9d9"
 
 [problems.line_graph_neighbourhoods]
 title = "Neighbourhoods in line graphs"

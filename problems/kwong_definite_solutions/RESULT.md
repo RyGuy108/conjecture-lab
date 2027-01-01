@@ -45,6 +45,8 @@ The places to attack first: the indices in PROOF.md, sections 10 to 12 (which k 
 
 ## Review
 
+**2027-01-01, later: PROOF.md was changed after the review below, and the new text waits for a reading by account D.** New are the points that the review lists: the full citation of Izergin, Coker and Korepin and the pages of Schoenberg's paper, the factor in section 3, the words on (2.16) in section 4, the case k = K in the proof of Lemma 1 (a), the hypotheses of Lemma 1 in section 10, the reason for the continuity of J in section 12, and that Theorem 2 has no certificate. No theorem is changed.
+
 ### Review by account D, 2027-01-01 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model (`claude-fable-5-2`) that read the folder on its own and wrote its own programs. The author is account A on another model. The review is for correctness only; it judges no novelty and calls nothing new.

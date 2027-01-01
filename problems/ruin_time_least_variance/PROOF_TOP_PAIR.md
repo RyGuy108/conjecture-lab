@@ -14,6 +14,8 @@ A *top pair* is a pair of alive players who hold the two largest fortunes (with 
 
 So T^ has the law of a sum of independent times tau_(g_1) + ... + tau_(g_L), where tau_h is the first time at which a walk with steps +2 and -2, each with probability 1/2, started at h, is at h + 2 or at -(h + 2).
 
+*It is enough to show the first sentence of Theorem 1 for whole t,* since T and T^ are whole numbers and so both sides are linear in t between two neighbouring whole numbers.
+
 *The second sentence of Theorem 1 follows from the first.* This is as in PROOF_CONVEX.md. A round in which fortunes p and q play changes the sum of the squares by 2(p - q) + 2 or by -2(p - q) + 2, so by 2 in the mean. From every state and for every strategy the game ends within N^2 rounds with probability at least 2^(-N^2), because the sum of the squares grows by at least 2 as long as the richer of the two wins (either one, if they are equal). So T has moments of all orders, and E T = (N^2 - sum x_i^2)/2 for every strategy. With (T - t)^+ = T - min(T, t) the first sentence says that E (T - t)^+ is largest for T^, for every t. For a convex phi on {0, 1, 2, ...}
 
     phi(T) = phi(0) + (phi(1) - phi(0)) T + sum_{t >= 1} (phi(t+1) - 2 phi(t) + phi(t-1)) (T - t)^+ ,
@@ -38,7 +40,7 @@ As C(h - 1) C(h + 2) - C(h) C(h + 1) = (C(3) - C(1))/2 = S(1) S(2), we have delt
 
 **Hitting times.** Let 0 <= A <= B with A = B mod 2, B >= 1, and let W be the walk with steps +2 and -2 from A. z^n C(W_n) is a martingale, because the mean of C(w + 2) and C(w - 2) is C(2) C(w) = C(w)/z. It is bounded up to the first time at which |W| = B. So C(A)/C(B) is the generating function (the mean of z^time) of that time. With A = h and B = h + 2: r_h is the generating function of tau_h, for h >= 0.
 
-**Orders.** For k = 0, 1, 2 let P_k be the set of the power series F in z, convergent on (0, 1), such that F/(1 - z)^k has only coefficients >= 0. Sums of members of P_k are in P_k. P_k is a part of P_(k+1), because dividing by 1 - z means taking partial sums. The product of a member of P_j and a member of P_k is in P_(j+k). If F and G are the generating functions of times U and V, then F - G is in P_1 exactly if P(U <= t) >= P(V <= t) for all t. We need:
+**Orders.** For every whole number k >= 0 let P_k be the set of the power series F in z, convergent on (0, 1), such that F/(1 - z)^k has only coefficients >= 0. Sums of members of P_k are in P_k. P_k is a part of P_(k+1), because dividing by 1 - z means taking partial sums. The product of a member of P_j and a member of P_k is in P_(j+k). If F and G are the generating functions of times U and V, then F - G is in P_1 exactly if P(U <= t) >= P(V <= t) for all t. We need:
 
 - (a) r_h is in P_0 and 1 - r_h is in P_1, for h >= -1. For h >= 0, r_h is the generating function of a time that is at least 1, so r_h is divisible by z, and r_h/z is in P_0.
 - (b) delta_h is in P_1, for h >= 0. Hence r_h - r_l = delta_(h+1) + ... + delta_l is in P_1 for -1 <= h <= l.

@@ -20,8 +20,8 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 | --- | ---: |
 | **Problems** (151 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **160** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
-| 🟢 Written proof, reviewed for correctness by a different model or a person | 58 |
-| 🟡 Written proof, waiting for a review of its current text | 11 |
+| 🟢 Written proof, reviewed for correctness by a different model or a person | 57 |
+| 🟡 Written proof, waiting for a review of its current text | 12 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 51 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 9 |
@@ -228,7 +228,6 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 
 | | Problem | Result |
 | --- | --- | --- |
-| 🟢 | [Kwong's constants for definite solutions of A^2 X + X A^2 + t A X A = B](problems/kwong_definite_solutions/) | The largest t for which X is always positive semidefinite is 2 plus the first zero of a polynomial counting alternating sign matrices, for every n ≥ 3. Reviewed proof, certificates in CI; the upper bounds for n ≤ 8 are Kwong and Dever's. [Details](docs/results.md#kwong_definite_solutions) |
 | 🟢 | [Positive principal minors of order 2 in a product of two M-matrices](problems/m_matrix_product_minors/) | A product of two M-matrices of order n has at least n positive principal minors of order 2, and n is best possible for n >= 4. Written proof; examples for n = 4 to 12 in CI. [Details](docs/results.md#m_matrix_product_minors) |
 | 🟢 | [Distance to the normal matrices: a fixed fraction of the departure from normality](problems/normal_matrix_distance/) | The squared distance of a matrix to the normal matrices is at most (1 - c) times its squared departure from normality, with one c > 0 for every size; the known gain was of order 1/n. Written proof, reviewed for correctness by another model. [Details](docs/results.md#normal_matrix_distance) |
 | 🟢 | [Maps that preserve a polynomial and are not linear](problems/polynomial_preserving_maps/) | Two conditions in a theorem of Yurkov (2026) on maps that preserve a polynomial cannot be dropped. Examples over fields with 2 to 5 elements in CI, general ones with a written proof. [Details](docs/results.md#polynomial_preserving_maps) |
@@ -237,6 +236,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Products of totally positive matrices with changed signs](problems/totally_positive_sign_factors/) | Every real square matrix is a product of three totally positive matrices with changed signs, and two do not suffice. A number asked for in 2007. Written proof, reviewed for correctness by another model; eight products in CI. [Details](docs/results.md#totally_positive_sign_factors) |
 | 🟢 | [The largest Hall exponent of the line digraph of a strong tournament](problems/tournament_hall_exponent/) | Among the strong tournaments of order n, the one named by Brualdi and Kiernan has the line digraph with the largest Hall exponent, for every n. Written proof, reviewed for correctness by another model. [Details](docs/results.md#tournament_hall_exponent) |
 | 🟢 | [Largest spectral norm and least trace norm of tournament matrices](problems/tournament_singular_values/) | The strongly connected tournament of largest spectral norm is the transitive one with a single arc turned, as conjectured in 1999. Written proof, reviewed for correctness by another model. [Details](docs/results.md#tournament_singular_values) |
+| 🟡 | [Kwong's constants for definite solutions of A^2 X + X A^2 + t A X A = B](problems/kwong_definite_solutions/) | The largest t for which X is always positive semidefinite is 2 plus the first zero of a polynomial counting alternating sign matrices, for every n ≥ 3. Reviewed proof, certificates in CI; the upper bounds for n ≤ 8 are Kwong and Dever's. [Details](docs/results.md#kwong_definite_solutions) |
 
 ### Mathematical physics and dynamics
 

@@ -53,7 +53,7 @@ Before the folder was made, two other programs agreed with the formula: value it
 
 ## Review
 
-**2027-01-01, later: PROOF_TOP_PAIR.md and PROOF_BROWNIAN.md were changed after the review below, and the new text waits for a reading by account D.** New are six sentences that the last review asked for (TOP_PAIR: Lemma 4, Step 1, and Case 1 of section 5; BROWNIAN: section 2 on q, Lemma 5 on almost sure convergence, Proposition 7 on the fourth moment between the rounds and on the weights). No theorem is changed.
+**2027-01-01, later: PROOF_TOP_PAIR.md and PROOF_BROWNIAN.md were changed after the review below, and the new text waits for a reading by account D.** New are six sentences that the last review asked for (TOP_PAIR: Lemma 4, Step 1, and Case 1 of section 5; BROWNIAN: section 2 on q, Lemma 5 on almost sure convergence, Proposition 7 on the fourth moment between the rounds and on the weights); and, from a second reading by account D, that whole t are enough in Theorem 1 of TOP_PAIR, that P_k is defined for all k, and the martingale property for the filtration made continuous from the right (BROWNIAN, Proposition 7). No theorem is changed.
 
 **PROOF_TOP_PAIR.md, PROOF_BROWNIAN.md and PROOF_CONSTRAINED.md (2027-01-01) are reviewed in the last subsection of this section.** `reviewed_commit` in status.toml is 2165a3c8935995b00dd7aa7fc78f8a8abac43a31 and covers all five proof files. The places that the author asked to have looked at first:
 

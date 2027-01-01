@@ -38,7 +38,7 @@ Let -2 < t' < t and δ = (t - t')/2. Then f_t' = f_t/(1 - δ f_t) and δ f_t <= 
 
 ## 3. Nodes that merge: t_n <= 2 + s_n
 
-Let M_n(t) be the matrix [(-1)^j f^(i+j)(0)] for 0 <= i, j < n. It is symmetric because f is even. It is a limit of matrices S K_t(x) S^T for x_i -> 0, where S takes divided differences. So if t is good, M_n(t) >= 0.
+Let M_n(t) be the matrix [(-1)^j f^(i+j)(0)] for 0 <= i, j < n. It is symmetric because f is even. It is a limit of matrices S K_t(x) S^T for x_i -> 0, where S takes divided differences, the i-th one multiplied by i!. So if t is good, M_n(t) >= 0.
 
 **(1)** If M_n(t) >= 0 and -2 < t' < t, then M_n(t') is positive definite.
 
@@ -60,7 +60,7 @@ Turning M upside down changes the sign of d(M) and keeps mu(M), so E_n is a poly
 
   W_n(x) = (0! 1! ... (n-1)!)^2 2^(-n(n-1)/2) (cosh x + c)^(-n(n+1)/2) E_n with cosh y = (c cosh x + 1)/(cosh x + c).
 
-*Proof.* This is the formula of Izergin and Korepin for the six-vertex model with domain wall boundary, in the homogeneous case (Izergin, Coker and Korepin 1992). Let the weights of the vertices be a = sinh(u - g), b = sinh(u + g) and w = sinh 2g, and let Z_n be the sum over all states. The states of the model correspond to the ASMs of order n; entries 1 and -1 are the vertices of the third kind, zeros with h = v and with h != v are those of the first and second kind (or the other way round, which changes nothing, since E_n is even in y). The formula is
+*Proof.* This is the formula of Izergin and Korepin for the six-vertex model with domain wall boundary, in the homogeneous case (A. G. Izergin, D. A. Coker, V. E. Korepin, "Determinant formula for the six-vertex model", J. Phys. A: Math. Gen. 25 (1992) 4315-4334, https://doi.org/10.1088/0305-4470/25/16/010; quoted, the paper was not read here). Let the weights of the vertices be a = sinh(u - g), b = sinh(u + g) and w = sinh 2g, and let Z_n be the sum over all states. The states of the model correspond to the ASMs of order n; entries 1 and -1 are the vertices of the third kind, zeros with h = v and with h != v are those of the first and second kind (or the other way round, which changes nothing, since E_n is even in y). The formula is
 
   Z_n = (ab)^(n^2) / (0! 1! ... (n-1)!)^2 * det[ (d/du)^(i+j) phi(u) ],  phi = w/(ab).
 
@@ -74,7 +74,7 @@ At x = 0 we have cosh y = 1 and E_n = A_n(2 - t), and det M_n(t) = (-1)^(0 + 1 +
 
 **(4.1)** W_n(x) > 0 for all x and n, if t = 2; it is a positive constant times (1 + cosh x)^(-n(n+1)/2).
 
-*Remark (common factors).* As f is even, f^(i+j)(0) = 0 for odd i + j, and det M_n(t) is the product of the determinants of its rows and columns with even numbers and of those with odd numbers, of the orders ceil(n/2) and floor(n/2). From n to n + 1 only one of the two changes. So A_n and A_(n+1) have the other one as a common factor, and the determinant that is replaced in the step from n to n + 1 stays for n + 2. Kwong and Dever saw this for small n and conjectured the next cases (1990, p. 95 for n = 7, which they then confirmed, and p. 104 for n = 9). For n = 9 their polynomial (2.16), t^6 - 24 t^5 + 243 t^4 - 1320 t^3 + 4002 t^2 - 6352 t + 4096, is up to a constant the odd determinant of order 4, and it divides A_8(2 - t) and A_9(2 - t). That counts of alternating sign matrices split like this is known in the literature on them; we did not look up where it was first shown.
+*Remark (common factors).* As f is even, f^(i+j)(0) = 0 for odd i + j, and det M_n(t) is the product of the determinants of its rows and columns with even numbers and of those with odd numbers, of the orders ceil(n/2) and floor(n/2). From n to n + 1 only one of the two changes. So A_n and A_(n+1) have the other one as a common factor, and the determinant that is replaced in the step from n to n + 1 stays for n + 2. Kwong and Dever saw this for small n and conjectured the next cases (1990, p. 95 for n = 7, which they then confirmed, and p. 104 for n = 9). In the step to n = 9 their polynomial (2.16), t^6 - 24 t^5 + 243 t^4 - 1320 t^3 + 4002 t^2 - 6352 t + 4096, is up to a constant the odd determinant of order 4, and it divides A_8(2 - t) and A_9(2 - t). That counts of alternating sign matrices split like this is known in the literature on them; we did not look up where it was first shown.
 
 ## 5. The certificate for n <= 14
 
@@ -172,7 +172,7 @@ If R_0, ..., R_K > 0, then, with G_k = e_k(τ_(k-1) + τ_k) and G_0 = 0,
 
 Take λ = ρ, μ = -ρ. As p_k(-ρ) is (-1)^k times the conjugate of p_k(ρ), the right side is W_k (-1)^k Re(p_(k+1)(ρ) conj p_k(ρ))/ρ. Dividing by (-ρ^2)^k we get W_k^new = ρ^(-2k-1) W_k Re(p_(k+1)(ρ) conj p_k(ρ)), and p_(k+1)(ρ) conj p_k(ρ) = r_k |p_k(ρ)|^2.
 
-*(a).* By (7.3) the derivative of p_(k+1)(ρ) conj p_k(ρ) has the real part -b_k Im(p_(k+1) conj p_(k-1)), because the other term is purely imaginary. Divided by R_k |p_k|^2 it is -b_k Im(r_k r_(k-1))/(R_k |r_(k-1)|^2) = b_k (τ_k + τ_(k-1))/(R_(k-1)(1 + τ_(k-1)^2)) = G_k. *(b).* α_k + G_k = R_k τ_k + e_k τ_k = ρ τ_k by (8.0). Subtract G_(k+1) and use ρ - e_(k+1) = R_(k+1). *(c).* Put the formula for W^new into b_k^new = W_(k+1)^new W_(k-1)^new/(W_k^new)^2 and use |p_(k+1)|^2 |p_(k-1)|^2/|p_k|^4 = |r_k|^2/|r_(k-1)|^2. QED
+*(a).* By (7.3) the derivative of p_(k+1)(ρ) conj p_k(ρ) has the real part -b_k Im(p_(k+1) conj p_(k-1)), because the other term is purely imaginary. Divided by R_k |p_k|^2 it is -b_k Im(r_k r_(k-1))/(R_k |r_(k-1)|^2) = b_k (τ_k + τ_(k-1))/(R_(k-1)(1 + τ_(k-1)^2)) = G_k. (The other term has the factor b_(k+1). For k = K this contains W_(K+2), which need not be different from 0 for it: (7.3) for dp_(K+1)/dx needs only W_1, ..., W_(K+1) different from 0. The same holds for k = n in (8.1) below.) *(b).* α_k + G_k = R_k τ_k + e_k τ_k = ρ τ_k by (8.0). Subtract G_(k+1) and use ρ - e_(k+1) = R_(k+1). *(c).* Put the formula for W^new into b_k^new = W_(k+1)^new W_(k-1)^new/(W_k^new)^2 and use |p_(k+1)|^2 |p_(k-1)|^2/|p_k|^4 = |r_k|^2/|r_(k-1)|^2. QED
 
 **(H)** is the following property of r and n: at the stage 1, W_k > 0 for all x and k <= n + 1, and α_k > 0 for all x > 0 and k <= n.
 
@@ -193,7 +193,7 @@ Without the last factor of the product, 1 - w^2/r^2, the next zeros are at 2r, w
 - W_k > 0 for all x, and b_k <= k(k+1)/4; also b_k > 0 if k <= 2l + 1;
 - for x >= 0, S_k <= (1 + a/2) k(k+1)T/2, and S_k >= 0 if k <= 2l + 1. So |α_k| <= (1 + a/2)(k+1)(k+2)T/2 for 0 <= k <= 2l.
 
-*Proof.* We use a theorem of Schoenberg (Ann. of Math. 62 (1955) 447-460, Theorems 4 and 5; we read it as Theorem 1.5 of Khare, arXiv:2008.05121): for α > 0 the kernel V(x - y), V = cos^α on (-pi/2, pi/2) and 0 elsewhere, is totally nonnegative of order p if and only if α >= p - 2.
+*Proof.* We use a theorem of Schoenberg (Ann. of Math. 62 (1955) 447-471, Theorems 4 and 5; we read it as Theorem 1.5 of Khare, arXiv:2008.05121): for α > 0 the kernel V(x - y), V = cos^α on (-pi/2, pi/2) and 0 elsewhere, is totally nonnegative of order p if and only if α >= p - 2.
 
 Let χ(u) = r g_l(r u) for |u| < a and 0 elsewhere. By the theorem the kernel χ(z - y) is totally nonnegative of order 2l + 2, and by (7.1) f_l(x - y) is the integral of f_*(x - z) χ(z - y) over z. Let y_1 < ... < y_k. By the formula of Cauchy and Binet for integrals
 
@@ -219,7 +219,7 @@ Fix x >= 0 and let M be a whole number. In this section i runs over the stages i
 
 **(10.1)** At each stage i >= M, with ρ = i r, we have 0 <= e_k/ρ <= (M/i)^2 ε_k and R_k >= ρ(1 - ε_k) > 0 for k <= 2M.
 
-This follows by induction from e_k <= b_k/R_(k-1) and b_k <= k(k+1)/4 (Lemma 3, k <= 2M <= 2i). So Lemma 1 can be used for the step from the stage i to i - 1. For i -> infinity all numbers tend to those of (7.4). So, adding up (a) over all stages i > l,
+This follows by induction from e_k <= b_k/R_(k-1) and b_k <= k(k+1)/4 (Lemma 3, k <= 2M <= 2i). So Lemma 1 can be used, with K = 2M, for the step from the stage i to i - 1: W_k > 0 for k <= 2M + 1 and b_k > 0 for k <= 2M are also in Lemma 3, as 2M + 1 <= 2i + 1. For i -> infinity all numbers tend to those of (7.4). So, adding up (a) over all stages i > l,
 
 **(10.2)** α_k^(l) = (k+1)T - sum over i > l of (G_(k+1)^(i) - G_k^(i)),  l >= M, k < 2M.
 
@@ -311,7 +311,7 @@ At the start β+ = β from above and β- = 1 - C'/(M + 1/2), because R_(k+1)/R_(
 
 **(12.4)** for r >= ηn the largest eigenvalue of J is larger than ηn.
 
-This is checked with cos^2(pi/10) = (5 + 5^(1/2))/8; the number is above 0.866 n. Suppose now that r_n <= ηn. Let r > ηn. Then t < 2 + s_n, and W_k^(0)(0) > 0 for k <= n by section 4, because s_n <= s_k. By Lemma 1 (as in the proof of Lemma 2) R_k(0) > 0 for k <= n. So p_k(r) > 0 for k <= n + 1, all leading principal minors of r - J are positive, and the largest eigenvalue of J is less than r. J depends continuously on r. For r -> ηn we see that for r = ηn the largest eigenvalue is at most ηn. This contradicts (12.4). So r_n > ηn, which proves (12.1).
+This is checked with cos^2(pi/10) = (5 + 5^(1/2))/8; the number is above 0.866 n. Suppose now that r_n <= ηn. Let r > ηn. Then t < 2 + s_n, and W_k^(0)(0) > 0 for k <= n by section 4, because s_n <= s_k. By Lemma 1 (as in the proof of Lemma 2) R_k(0) > 0 for k <= n. So p_k(r) > 0 for k <= n + 1, all leading principal minors of r - J are positive, and the largest eigenvalue of J is less than r. J depends continuously on r, because f_1 and its derivatives do by (7.1) and the W_k are positive at the stage 1. For r -> ηn we see that for r = ηn the largest eigenvalue is at most ηn. This contradicts (12.4). So r_n > ηn, which proves (12.1).
 
 ## 13. End of the proofs
 
@@ -323,7 +323,7 @@ Let t = 2 + s_n, so r = r_n. By continuity W_k^(0)(0) >= 0 for k <= n, and W_n^(
 
 **Theorem 1.** By (3.1) t_n <= 2 + s_n. By the Proposition and (6.1), t = 2 + s_n is good. So t_n = 2 + s_n. QED
 
-**Theorem 2.** As 2 + s_n = 2 cosh(pi/r_n), it is enough to show that r_n/n tends to 1. We use the recursion for x = 0 of section 12 for r >= ηn. At the start β+ and β- are 1 + O(1/n). In one step β+ - β- grows at most by C(β+ - β-)q_l + C q_l^(1/2)/ρ with a constant C, because ε and g stay below fixed numbers smaller than 1 (for n >= 100 they are bounded by the numbers for N = 100). The sum of the q_l over all l is bounded, and the sum of the q_l^(1/2)/ρ is O(1/n). So at the stage 1
+**Theorem 2.** (This argument is written out by hand only; no program checks it and it has no certificate.) As 2 + s_n = 2 cosh(pi/r_n), it is enough to show that r_n/n tends to 1. We use the recursion for x = 0 of section 12 for r >= ηn. At the start β+ and β- are 1 + O(1/n). In one step β+ - β- grows at most by C(β+ - β-)q_l + C q_l^(1/2)/ρ with a constant C, because ε and g stay below fixed numbers smaller than 1 (for n >= 100 they are bounded by the numbers for N = 100). The sum of the q_l over all l is bounded, and the sum of the q_l^(1/2)/ρ is O(1/n). So at the stage 1
 
   4 b_k/(k(k+1)) = 1 + O(1/n), uniformly for 1 <= k <= n and r >= ηn.
 
