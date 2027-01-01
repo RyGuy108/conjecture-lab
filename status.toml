@@ -952,6 +952,17 @@ statement = "Remark 5.6 and section 7"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "c96ca5a9553929d69abd11d63e302f93a5092c96"
 
+[problems.product_prime_automorphisms]
+title = "Automorphisms of prime order without fixed vertices in products of graphs"
+status = "partial"
+area = "graphs"
+summary = "A Cartesian or strong product has a symmetry of prime order without fixed vertices only if one factor has one, also for disconnected graphs, which a thesis of 2021 left open. Written proof, waiting for review."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, for all finite graphs G and H, connected or not, every prime p, and the Cartesian and the strong product: the product has an automorphism of order p without fixed vertices if and only if G or H has one, and an automorphism f with f^2 = 1 and exactly one fixed vertex if and only if both have one. So a product is palindromic if and only if both graphs are, or one is and has an even number of vertices. For p = 2 and connected graphs this was proved by R. H. Hammack and J. L. Shive (doi:10.26493/2590-9770.1312.5b4); Shive's thesis (2021, section 1.1) leaves the disconnected case open. The proof quotes known theorems on products. In CI: p = 2 and 3 for all 467 pairs with at most 12 vertices in the product. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["https://scholarscompass.vcu.edu/cgi/viewcontent.cgi?article=7883&context=etd", "doi:10.26493/2590-9770.1312.5b4"]
+statement = "Section 1.1 of the thesis"
+lemma_check = "check_lemmas.py"
+
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"
 status = "withdrawn"
