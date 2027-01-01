@@ -32,7 +32,7 @@ Before this folder, separate programs of the earlier work in this repository and
 
 ## Scratch-copy run
 
-In /home/claude/scratch6-K, a detached copy of main at 4e51985, with this folder in problems/ and its entry appended to status.toml, on 2026-12-31:
+In a scratch worktree, a detached copy of main at 4e51985, with this folder in problems/ and its entry appended to status.toml, on 2026-12-31:
 
 - `uv run conjecture-lab status --write`: README tables, docs/results.md and the COLLAB.md board updated.
 - `uv run pytest problems/hexagonal_mosaic_three_crossing_tiles -q`: 47 passed in 31 s.
