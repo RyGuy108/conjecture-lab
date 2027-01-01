@@ -2503,6 +2503,22 @@
   there is no m $>$ 1 for which the norm sum (k!)\textasciicircum{}(-m) \textbar{}\textbar{}P\textasciicircum{}(k)\textbar{}\textbar{}\_E with E $=$ D u \{2\} has V. Markov's property; for m $>$ 1 and any nonempty compact E this norm has the property exactly if E has the Hoelder continuity property & asked in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
   there is a norm on C[z] whose Chebyshev polynomials of degrees 0, 1, 2, ... are orthogonal for no compactly supported probability measure, and those of the set of all z with z\textasciicircum{}3 in [0, 1] are orthogonal for no probability measure on that set & asked as Problem 5.3 in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
   the set \textbar{}z\_1 + z\_2\textbar{} $\le$ 1, \textbar{}z\_1 - z\_2\textbar{} $\le$ 1 in C\textasciicircum{}2 has C\_inf $=$ 1/2, t* $=$ 1 and t $\ge$ exp(-2G/pi) $>$ 0.558 (G Catalan's constant), and the unit ball of C\textasciicircum{}2 has C\_inf $=$ t $=$ 1/sqrt(2) and t* $=$ 1 & C\_inf $=$ t and t* $=$ C\_inf conjectured for every compact set in Dolomites Res. Notes Approx. 17 (2024), pp. 118-119 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{minimal_claw_free_hosts/nine_vertices}{}{claw-free, but not an induced subgraph of any minimal claw-free graph: the graph on 9 vertices with the edges 03 06 07 08 14 15 16 17 18 24 25 36 37 45 46 48 57 58 68 78}%
+  {item 5 on p. 798 of the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)}%
+  {item 5 on p. 798 of the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{minimal_claw_free_hosts/eight_vertices}{}{every connected claw-free graph with at most 8 vertices that has three independent vertices, no two adjacent vertices with the same closed neighbourhood, and is no line graph, is an induced subgraph of a minimal claw-free graph; there are, as (vertices, graphs): (7, 6), (8, 54)}%
+  {nothing in the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)}%
+  {nothing in the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{minimal_claw_free_hosts/classes_with_hosts}{}{every line graph and every graph without three independent vertices is an induced subgraph of a minimal claw-free graph, and so is every claw-free graph with at most 8 vertices}%
+  {nothing in the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)}%
+  {nothing in the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@minimal_claw_free_hosts}{%
+  claw-free, but not an induced subgraph of any minimal claw-free graph: the graph on 9 vertices with the edges 03 06 07 08 14 15 16 17 18 24 25 36 37 45 46 48 57 58 68 78 & item 5 on p. 798 of the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  every connected claw-free graph with at most 8 vertices that has three independent vertices, no two adjacent vertices with the same closed neighbourhood, and is no line graph, is an induced subgraph of a minimal claw-free graph; there are, as (vertices, graphs): (7, 6), (8, 54) & nothing in the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  every line graph and every graph without three independent vertices is an induced subgraph of a minimal claw-free graph, and so is every claw-free graph with at most 8 vertices & nothing in the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{mixed_oa_strength3/oa80_5_2x12}{}{an OA(80; 5\textasciicircum{}1 2\textasciicircum{}12; 3) exists}%
   {$\ge$ 12}%
   {already a one-step consequence of known work: doubling the OA(40; 5\textasciicircum{}1 2\textasciicircum{}6; 3) printed as construction X1 in Brouwer, Cohen, Nguyen, JSPI 136 (2006) (RESULT.md Review, docs/review-d/mixed\_oa\_doubling\_x1.py, 2026-12-22); the largest value found stated was 10, Pang, Wang, Lin, Liu, Ann. Statist. 49(5) (2021) (opened 2026-12-17)}%
@@ -4017,6 +4033,17 @@
   there are rates with max + 2 mean $<$ 3/2 + 1/100 and P(X $>$ Y) $<$ P(X $<$ Y), for 5 values of max &  & re-checked by \texttt{verify.py} in CI on every pull request \\
   there are no rates, not all equal, with max + 2 mean $\le$ 3/2 (in particular none with mean $\le$ 1/4 and none that are all at most 1/2) and P(X $>$ Y) $\le$ P(X $<$ Y); for every c $>$ 1/2 there are rates in (1/2, c] with P(X $>$ Y) $<$ P(X $<$ Y) & conjectured for small rates in the source, Remark 3, p. 80 (opened 2026-12-27); for max + mean $\le$ 1/2 it follows from Darroch's theorem and from I. Kleiner, arXiv:2610.10664v1, Theorem 1.1, with an averaging argument (PROOF.md, section 6; opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
   there is no A $>$ 3/2 such that max + 2 mean $\le$ A implies P(X $>$ Y) $\ge$ P(X $<$ Y), and no B $>$ 1/4 such that mean $\le$ B implies it &  & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{strong_orientation_degree_pairs/examples}{}{b-connected graphs with fewer than d vertices of degree d for every d, and without a strongly connected orientation in which all degree pairs are different, as (vertices, edges, b): (14, 33, 2), (28, 104, 2), (104, 708, 4)}%
+  {the conjecture that there are none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27)}%
+  {the conjecture that there are none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{strong_orientation_degree_pairs/every_connectivity}{}{for every even b $\ge$ 2 there is a b-connected graph with fewer than d vertices of degree d for every d that has no strongly connected orientation with pairwise different degree pairs}%
+  {the conjecture that there is none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27)}%
+  {the conjecture that there is none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@strong_orientation_degree_pairs}{%
+  b-connected graphs with fewer than d vertices of degree d for every d, and without a strongly connected orientation in which all degree pairs are different, as (vertices, edges, b): (14, 33, 2), (28, 104, 2), (104, 708, 4) & the conjecture that there are none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for every even b $\ge$ 2 there is a b-connected graph with fewer than d vertices of degree d for every d that has no strongly connected orientation with pairwise different degree pairs & the conjecture that there is none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{sumfree_partition_cyclic/s3_41_lower}{36}{S\_3(41) $\ge$ 36}%
   {$=$ 36}%
   {H. Narasimhan, jeffdoesmath.com/research, values for n $\le$ 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)}%

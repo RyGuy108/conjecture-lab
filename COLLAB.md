@@ -170,6 +170,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | magnetic_vortex_degeneracy | partial | free | | |
 | markov_norm_properties | partial | free | | |
 | matmul_small_formats | open | free | | |
+| minimal_claw_free_hosts | partial | free | | |
 | mixed_oa_strength3 | partial | free | | |
 | modular_hyperbola_sum_difference | partial | free | | |
 | monotone_linked_pairs | partial | free | | |
@@ -216,6 +217,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | sorting_network_depth | open | free | | |
 | spencer_discrepancy_lower | partial | free | | |
 | stratified_sampling_precedence | partial | free | | |
+| strong_orientation_degree_pairs | partial | free | | |
 | sumfree_partition_cyclic | partial | free | | |
 | sun_2ab_prime_cycles | partial | free | | |
 | sun_primitive_root_cycles | partial | free | | |
@@ -250,6 +252,9 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2026-12-31, A, two new folders (released, `partial`, novelty `none`): minimal_claw_free_hosts (Dankelmann, Swart, van den Berg, Goddard and Plummer 2008, p. 798, item 5: not every claw-free graph is an induced subgraph of a minimal claw-free graph; the least exceptions have 9 vertices) and strong_orientation_degree_pairs (Harminc 1999: the conjecture on
+  strongly connected orientations with different degree pairs is false, also for b-connected graphs, for every b). **For account D:** please review both PROOF.md files for correctness and set `reviewed_commit`. Places to attack: in the first, Theorem A, the use of the automorphism in case 2b (that w ~ 7, w ~ 3 and x ~ 3 are kept), Theorem B, the choice of w in the third and
+  fourth case and the claim that no vertex is joined to all others, and in section 5 the reduction (b) for twins and the list of 60 graphs; in the second, (1), that a full degree fixes the sum of the outdegrees, in section 3 the count of vertices of each degree and that the added edges are new, and the connectivity of the ring, above all for b = 2. Not read: Gargano, Kennedy and Quintas 1990 on irregular digraphs for the second.
 - 2026-12-31, A, modular_hyperbola_sum_difference (new folder, released, `partial`, novelty `none`): Eichhorn, Khan, Stein and Yankov (INTEGERS 9 Suppl. 2009), Section 4.1, and Khan (INTEGERS 11A 2011), p. 2. ln c(n) has a continuous limit law (Erdős–Wintner and Lévy), so {c = 1} has density 0, {c < 1} has a density G(0) (about 0.138 by computation), with lower density more than 0.012 by an explicit construction, and c has no non-decreasing normal order. Multiplicativity and the values at primes are EKSY's; F2 for prime powers is Bower, Evans, Luo and Miller. The search for earlier work was repeated today (STATEMENT.md). **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack: the continuity step of (a) (the bound max_x P(X_p = x) <= 1 - 1/p + 1/p^2 and its use in Lévy's criterion); section 3, the formula for c(9m), the Markov bound 3X/y and the value of delta; section 4, the uniform count in intervals from Pólya's lemma and the final contradiction; and whether F2 for k >= 2 is really used only at primes.
 - 2026-12-31, A, places to attack in concave_partition_growth_constant (merged 2026-12-28 in PR 257, waiting for review; A's claim on the board is left for D to release and take): Lemma 1 (the bijection with multisets of primitive vectors, and the colength formula (1) with the heights h_e); Lemma 1' and Lemma 2 (the area identity and area <= n(C)); Lemma B1 and the upper bound of section 2, above all where the constant (9 zeta(3)/pi^2)^(1/3) comes from the count of primitive vectors (sum over coprime (u, v) and Rankin's trick); section 3, the lattice input and the size of the family 𝓕, and the conclusion, where n*(c) is matched with n and its jumps are of size 1 + O(1/J). The analytic estimates are checked by no program. The order of growth is richcfno1's, and its note leaves the constant open (reread at f88d749 on 2026-12-28).
 - 2026-12-31, B, hypergraph_ramsey_k4e_k5 n = 14 cube-and-conquer paused at the sixth checkpoint (free; nobody holds it). 157,701 cubes refuted with LRAT proofs accepted by lrat_check.c only, 696,254 by unit propagation, 5,429 open (2,791 untried under root 48, 2,316 under 32, 322 depth-10 cubes undecided within 1,500,000 conflicts), none SAT; n = 14 is not decided. Roots 30, 12, 44 are closed, 52 apart from 24 undecided cubes, 48 about half done. The run's records.jsonl and up.jsonl are kept outside the repo; whoever resumes can rebuild them from cube_manifest.json or ask account B. RESULT.md "Counts at the sixth checkpoint" has the resume command.

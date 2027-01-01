@@ -1,0 +1,40 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "nine_vertices"
+kind = "nonexistence"
+statement = "claw-free, but not an induced subgraph of any minimal claw-free graph: the graph on 9 vertices with the edges 03 06 07 08 14 15 16 17 18 24 25 36 37 45 46 48 57 58 68 78"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "item 5 on p. 798 of the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)"
+
+[[claim]]
+id = "eight_vertices"
+kind = "existence"
+statement = "every connected claw-free graph with at most 8 vertices that has three independent vertices, no two adjacent vertices with the same closed neighbourhood, and is no line graph, is an induced subgraph of a minimal claw-free graph; there are, as (vertices, graphs): (7, 6), (8, 54)"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "nothing in the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)"
+
+[[claim]]
+id = "classes_with_hosts"
+kind = "existence"
+statement = "every line graph and every graph without three independent vertices is an induced subgraph of a minimal claw-free graph, and so is every claw-free graph with at most 8 vertices"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorems B, C and D, the last one with the list in verify.py; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "nothing in the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)"
