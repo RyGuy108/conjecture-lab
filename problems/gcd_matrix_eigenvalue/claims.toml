@@ -1,0 +1,27 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "small_orders"
+kind = "existence"
+statement = "for n = 1, ..., 20000 the sum of the entries of the gcd matrix of order n is larger than (6/pi^2) n^2 log n, so its largest eigenvalue is larger than (6/pi^2) n log n"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "conjectured for all n by Merikoski, Czechoslovak Math. J. 66 (2016) 1027-1038 (opened 2026-12-27)"
+
+[[claim]]
+id = "all_orders"
+kind = "nonexistence"
+statement = "there is no n >= 1 for which the sum of the entries of the gcd matrix of order n is at most (6/pi^2) n^2 log n"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, with verify.py for n <= 2000; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "true for all large n by Balatoni (1969), as cited by Merikoski, who conjectures it for all n (opened 2026-12-27; Balatoni was not read)"

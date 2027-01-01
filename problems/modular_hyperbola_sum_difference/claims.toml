@@ -1,0 +1,85 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete (Google Scholar, MathSciNet, zbMATH, Zenodo not read),
+# so every level is "none".
+
+[[claim]]
+id = "below_one_3000"
+quantity = "#{n in [2, N] : c(n) < 1}"
+parameters = { N = 3000 }
+kind = "exact"
+value = "412"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/below_one", N = "/n_max" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "no count found; EKSY (INTEGERS 9 Suppl. (2009) Art. 3) give lower densities only (opened 2026-12-27)"
+
+[[claim]]
+id = "equal_one_3000"
+quantity = "#{n in [2, N] : c(n) = 1}"
+parameters = { N = 3000 }
+kind = "exact"
+value = "664"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/equal_one", N = "/n_max" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "no count found (STATEMENT.md)"
+
+[[claim]]
+id = "above_one_3000"
+quantity = "#{n in [2, N] : c(n) > 1}"
+parameters = { N = 3000 }
+kind = "exact"
+value = "1923"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/above_one", N = "/n_max" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "no count found (STATEMENT.md)"
+
+[[claim]]
+id = "limit_law"
+kind = "existence"
+statement = "a continuous distribution function G with #{n <= x : c(n) <= e^t}/x -> G(t) for every real t; hence {n : c(n) = 1} has density 0, and {n : c(n) < 1} and {n : c(n) <= 1} both have density G(0)"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, sections 1 and 2 (a), (b) and section 3, first paragraph; the Erdős–Wintner theorem (Amer. J. Math. 61 (1939)) and Lévy's continuity theorem (Studia Math. 3 (1931)), cited, not opened; F1 to F5 from EKSY and BELM, checked by verify.py up to 3000. Not yet reviewed by a different model"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked in EKSY, INTEGERS 9 Suppl. (2009) Art. 3, Section 4.1, questions 1 and 2 (opened 2026-12-27)"
+
+[[claim]]
+id = "below_one_lower_density"
+quantity = "lower density of {n : c(n) < 1}"
+kind = "lower"
+strict = true
+value = "3/250"
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, section 3 (n = 9m with m squarefree and free of the primes in E, and Markov's inequality); its explicit constants are checked as exact rationals by check_lemmas.py. Not yet reviewed by a different model"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked in EKSY, Section 4.1, question 2, and in Khan, INTEGERS 11A (2011) Art. 13, p. 2 (opened 2026-12-27)"
+
+[[claim]]
+id = "no_normal_order"
+kind = "nonexistence"
+statement = "a positive non-decreasing F with c(n) = (1 + o(1)) F(n) for all n outside a set of density 0"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, section 4, from the claim limit_law and Pólya's lemma. Not yet reviewed by a different model"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked in EKSY, Section 4.1, question 3 (opened 2026-12-27)"

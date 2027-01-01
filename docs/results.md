@@ -446,6 +446,18 @@ No holdout decided. For \[14/15, 1/66, 9/2, 121/3, 5/7, 10/11\] (the bbchallenge
 
 By a written proof (PROOF.md), reviewed for correctness by account D on another model on 2026-12-25 (RESULT.md, Review: no error found), with a finite check: every connected claw-free subcubic graph (maximum degree at most 3) on at most 36 vertices with no (1,1,3,3,4)-packing colouring is T(K\_4) (12 vertices) or one of four graphs on 36 vertices, three of them cubic. So the least order of such a graph other than T(K\_4), asked for in Romaniello, arXiv:2610.33803v1, Section 6, is 36; the upper bound 36, by T(R\_3), is that paper's, and before it R. Zhang's (Zenodo 10.5281/zenodo.23384102, 15 Oct 2026), who claims no smallest counterexample. verify.py (CI) recomputes the finite parts: the tables for shortening strings of path vertices, triangles and diamonds, the completeness of the list of 3075 connected cubic multigraphs on 2 to 12 vertices, 38462 forest colourings for the 38467 instances (the other five are T(K\_4) and the four graphs), and by exhaustive search that T(K\_4) and the four graphs have no colouring. By hand only: that shortening a string keeps a graph without a colouring, and the reduction to those cases. Off CI, a separate program that uses only the splitting into triangles, diamonds and path vertices found no other graph of minimum degree at least 2 up to 32 vertices; a vertex of degree at most 1 is removed by the first step of Lemma 6 (by hand). The reviewer's own program, with no lemma used, finds only T(K\_4) among all 332204 connected claw-free subcubic graphs on at most 21 vertices. The least order and the count of four were not found elsewhere in the places listed; OEIS was not searched, and House of Graphs, Zenodo, Google Scholar, MathSciNet and zbMATH only by Ryan's browser agent.
 
+### gcd_matrix_eigenvalue
+
+**[A lower bound for the largest eigenvalue of the gcd matrix](../problems/gcd_matrix_eigenvalue/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the largest eigenvalue of the gcd matrix of order n, and even the sum of its entries divided by n, is larger than (6/pi^2) n log n for every n \>= 1, as conjectured by J. K. Merikoski (Czechoslovak Math. J. 66 (2016) 1027-1038, pp. 1029 and 1036). In CI: the inequality for n \<= 20000 with whole numbers, of which the proof needs n \<= 2000. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not, and a paper of Balatoni (1969) was not read.
+
 ### generalized_schur_four_colour
 
 **[Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)](../problems/generalized_schur_four_colour/)**
@@ -612,7 +624,7 @@ Four nonlinear codes beat the 2010 table of Charon, Cohen, Hudry, Lobstein (Eur.
 - **Novelty:** none
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
-Reproduction, not new: R(K4^(3)-e, K5^(3); 3) \>= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give \<= 16) from a 13-point colouring invariant under x -\> x+1, x -\> 3x on Z\_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S\_14 (8 timed out), and annealing never below 6 violations at n = 14. Partial cube-and-conquer of the full symmetry-broken n = 14 instance (cube\_manifest.json, max depth 10): 102,620 cubes refuted, each with an LRAT proof checked by the repo's own lrat\_check.c only (computational evidence, not proof), 429,501 cubes refuted by unit propagation, 5,270 cubes still open (5,246 untried, 24 undecided at the maximum depth), none SAT; n = 14 is not decided. The range 14 \<= R \<= 16 stays open. The cube refutations are unchecked by any established checker (drat-trim's lrat-check, cake\_lpr), and their proofs are not stored.
+Reproduction, not new: R(K4^(3)-e, K5^(3); 3) \>= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give \<= 16) from a 13-point colouring invariant under x -\> x+1, x -\> 3x on Z\_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S\_14 (8 timed out), and annealing never below 6 violations at n = 14. Partial cube-and-conquer of the full symmetry-broken n = 14 instance (cube\_manifest.json, max depth 10): 157,701 cubes refuted, each with an LRAT proof checked by the repo's own lrat\_check.c only (computational evidence, not proof), 696,254 cubes refuted by unit propagation, 5,429 cubes still open (5,107 untried, 322 undecided at the maximum depth), none SAT; n = 14 is not decided and the run is paused. The range 14 \<= R \<= 16 stays open. The cube refutations are unchecked by any established checker (drat-trim's lrat-check, cake\_lpr), and their proofs are not stored.
 
 ### hypergraph_ramsey_lower
 
@@ -758,6 +770,18 @@ Not new as examples, per the review of 2026-12-22: stable twisted states on dens
 
 Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for the two problems of L. Soltes (Math. Slovaca 42 (1992) 427-436, pp. 434-435). Problem 1: for every n \>= 7 there are connected graphs G and H with n vertices and a bijection of the vertices under which corresponding vertices have isomorphic neighbourhoods, where G is a line graph and H is not; there are none with at most 6 vertices, and exactly one pair with 7. Problem 2: for n \>= 2 a line graph with n vertices and pairwise nonisomorphic neighbourhoods exists if and only if n \>= 7, and then there is a connected one. Also: condition (C2) in Theorem 5 of the source cannot be weakened, since for every member of his set f there is a pair as in Problem 1 in which it is the only member of f that occurs; both graphs can be connected except for P\_4, where G is never connected. In CI, by going through all graphs with at most 7 vertices: the statements for at most 7 vertices, and the 18 graphs that start the induction for Problem 2. No earlier answer was found in the places listed in STATEMENT.md, and a paper of 2025 repeats Problem 2 as open, but some older papers on such graphs were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
+### lose_little_best_tosses
+
+**[How to lose as little as possible: the best number of tosses](../problems/lose_little_best_tosses/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Game: Alice's coin shows heads with probability q, Bob's with p \> q; each tosses n times, and Alice wins if she has strictly more heads; N(q, p) is the smallest n that is best for her. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, on questions 4 and 5 of section 11 of V. Addona, S. Wagon and H. Wilf, Ars Math. Contemp. 4 (2011) 29-62. (1) With d = p - q and v = q(1 - q), for p + q \< 1 and d \<= v/100: N = ceil(1/(2d) - 3/2 + 1/(4v) - kappa d + mu d^2 + eps), \|eps\| \<= 26 d^3/v^4, with explicit kappa and mu. (2) Both parts of question 5 are true in this reading: among all pairs of the rescaled domain with N \<= M, the proportion for which N = N^- = ceil(1/(2d) - 3/2 + 1/(4p(1 - p))) fails is O(M^(-1/2)). (3) Both second derivative limits of question 4 are true for every n. (4) Their number n\_0(j) is 2j^2 + O(j), and below 3j^2 for all j \>= 3000; their guess that it is always below 3j^2 fails for j = 2, 3 and 4. In CI, from the binomial sums in exact arithmetic: the best n for 191 pairs, the limits for n \<= 12, and n\_0(j) \>= 16, 31, 48 for j = 2, 3, 4. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar and MathSciNet were searched for citing works only, and zbMATH not at all.
+
 ### m_bipartite_ramsey
 
 **[m-bipartite Ramsey numbers BR\_m(K\_{s,s}, K\_{t,t})](../problems/m_bipartite_ramsey/)**
@@ -794,6 +818,18 @@ In CI: for n = 4 to 12 there are nonsingular M-matrices A and B of order n for w
 
 Written proof (PROOF.md), read once by a second agent of the same model and reviewed by account D on another model on 2026-12-25 with no error found (a review of correctness, not of novelty): for every n \>= 3 the gauge-fixed linearised operator L of the magnetic Ginzburg-Landau energy at the standard n-vortex (1) has at least 2n negative eigenvalues (real multiplicity) for every lambda \>= 900; (2) at some lambda in (1, 900) has two kernel dimensions in angular mode n + 1 besides the translation modes, so the vortex is degenerate there; (3) for 1 \< lambda \< 1 + delta\_n has exactly 2(n - 1) negative eigenvalues and only the translation modes in its kernel. Also, for every delta in (0, 1/2) there are M and n\_0 such that for n \>= n\_0 the index is at least (1/2 - delta) n^2 for lambda \>= M n^2, and every mode m with n \< m \<= (2 - delta) n has a kernel at some lambda in (1, M n^2). This answers with no the two questions in arXiv:2612.07059, Further questions (1). Cited: existence of the vortex at lambda = 1; no unrefereed preprint is used. Checked in CI by verify.py, exactly: the polynomial inequalities of the barrier lemma, the integral J = -111599628004169621/343266597273600000 of the test function, and the algebraic identities (I1) to (I8). Not shown: uniqueness or value of the critical coupling, the exact index for any n \>= 3 (n = 3 included) at a given lambda away from 1. No earlier answer found in the searches of 2026-12-24 to 2026-12-26; Guo 1996, Almeida-Bethuel-Guo 1997 and Hagan 1982 were read by Ryan's browser agent only and show no mode above n; several indexes were not searched.
 
+### markov_norm_properties
+
+**[Markov inequalities for general norms on polynomials](../problems/markov_norm_properties/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, that answer in the negative questions of M. Baran, L. Bialas-Ciez and others. (1) For every nondecreasing unbounded w \>= 1 there is a weighted coefficient norm q on C\[z\] with \|\|P'\|\| \<= n w(n) \|\|P\|\| for deg P \<= n and Chebyshev constant t(q) = 1 that does not have V. Markov's property (Problem 5.1, Dolomites Res. Notes Approx. 10 (2017), p. 165); with w(n) = 1 + log n it has m(q) = m\*(q) = 1 (Problem 5.2), is not in the class KL (conjectured for all norms in arXiv:1808.01604v1, Remark 6.9) and has C\_inf(q) = 0 \< t(q) (against Conjecture 1 of Dolomites Res. Notes Approx. 17 (2024), p. 118). (2) The norm sum (k!)^(-m) \|\|P^(k)\|\|\_E with E = D u {2}, named in the 2017 list, does not have V. Markov's property for any m \> 1; for any nonempty compact E it has the property exactly if E has the Hoelder continuity property. (3) Problem 5.3, with the Chebyshev polynomial of degree 0 counted: there is a norm whose Chebyshev polynomials are orthogonal for no compactly supported probability measure, and those of the star z^3 in \[0, 1\] are orthogonal for no probability measure on the star. (4) Conjectures 1 and 2 of the 2024 paper fail for the compact set \|z\_1 + z\_2\| \<= 1, \|z\_1 - z\_2\| \<= 1 in C^2, and Conjecture 2 fails for the unit ball of C^2. In CI: the weights of (1) for w(n) = 1 + floor(log\_4 n) up to degree 512. That A. Markov's property alone is not enough was known (Dolomites Res. Notes Approx. 8 (2015), Theorem 2.6, a norm with t(q) = 0). For maximum norms on sets the implication holds by the preprint arXiv:2611.33131. No earlier answer was found in the places listed in STATEMENT.md, but two later papers of the same authors were not read, and neither were Google Scholar, MathSciNet and zbMATH.
+
 ### matmul_small_formats
 
 **[Fast matrix multiplication schemes in small formats](../problems/matmul_small_formats/)**
@@ -806,6 +842,30 @@ Written proof (PROOF.md), read once by a second agent of the same model and revi
 
 No claim yet.
 
+### merging_peg_solitaire_edges
+
+**[Merging peg solitaire: how many edges make every connected graph solvable](../problems/merging_peg_solitaire_edges/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`, `verify_programs.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), which rests in part on computations, not yet reviewed by a different model, not formalised, that answers a question of J. Engbers and R. Weber (Involve 11 (2018) 53-66, p. 66). In merging peg solitaire every vertex of a connected graph but one holds a peg, and two pegs next to an empty vertex may be merged into one peg on it; the graph is solvable if for some first empty vertex one peg can be left. For n \>= 10 the least k \>= n - 1 such that every connected graph with n vertices and k edges is solvable is C(n-6,2) + 7; for n = 4, ..., 9 it is 4, 5, 6, 7, 9, 11. For n \>= 7 a graph with C(n-6,2) + 6 edges that is not solvable is a clique on n - 6 vertices with a tail of 6 vertices. The step from n - 2 to n for n \>= 16 is a written argument. In CI: all connected graphs that are not solvable for n \<= 13, and the finite lists of graphs with 14 to 20 vertices that the step uses. Not in CI: the cases n = 14 and 15 and the two statements on starts from which the induction begins, computed by two separate programs with the same lists. No earlier answer was found in the places listed in STATEMENT.md, but a survey on variants of the game (de Wiljes and Kreh 2022) was not read, Google Scholar and MathSciNet were searched for citing works only, and zbMATH not at all.
+
+### minimal_claw_free_hosts
+
+**[Claw-free graphs inside minimal claw-free graphs](../problems/minimal_claw_free_hosts/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+A claw-free graph with 9 vertices and 20 edges is not an induced subgraph of any minimal claw-free graph, finite or infinite; so the answer to item 5 on p. 798 of P. Dankelmann, H. C. Swart, P. van den Berg, W. Goddard and M. D. Plummer (Czech. Math. J. 58 (2008) 787-798) is no. In CI: this, by trying all neighbourhoods of the two vertices that would be needed, and hosts for the 60 connected claw-free graphs with at most 8 vertices that have three independent vertices, no two adjacent vertices with the same closed neighbourhood and are no line graphs. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised: a proof by hand for the graph with 9 vertices; every line graph and every graph without three independent vertices is an induced subgraph of a minimal claw-free graph; so 9 is the least order. No earlier answer was found in the places listed in STATEMENT.md, and Google Scholar, MathSciNet and zbMATH were not searched.
+
 ### mixed_oa_strength3
 
 **[Strength-3 mixed orthogonal arrays at 72, 80 and 96 runs: more two-level factors](../problems/mixed_oa_strength3/)**
@@ -817,6 +877,18 @@ No claim yet.
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Explicit strength-3 mixed OAs, all checked by exact triple counting in verify.py. 80 runs, superseded by known work: OA(80; 5^1 2^12; 3) (published best 10, Pang et al. Ann. Statist. 2021; open 13..15) is not a new result, because it follows in one step by doubling \[G X X; G X 1-X\] the OA(40; 5^1 2^6; 3) printed as construction X1 in Brouwer-Cohen-Nguyen (J. Statist. Plann. Inference 2006), the array Pang et al. start from (review 2026-12-22, docs/review-d/mixed\_oa\_doubling\_x1.py); the doubling was not found stated for this row. 96 runs: four rows beating Murray-Nguyen (2006) Table 4 via the same mixed doubling and column merging on OA(48; 3^1 2^9; 3): OA(96; 3^1 2^18; 3) (published best 16; open 19..31), OA(96; 4^1 3^1 2^11; 3) (best 9; open 12..16), OA(96; 6^1 4^1 2^10; 3) (best 8; open 11..12), and OA(96; 4^2 3^1 2^8; 3) (best 7; open 9..13); the upper ends 16 and 13 are the 24-run strength-2 maxima of Schoen-Eendebak-Nguyen (J. Combin. Des. 2010). Within the class where all five 16-run blocks are regular designs, 12 is the maximum at 80 runs: regular\_bound.py proves no such OA(80; 5^1 2^13; 3) exists (5\*12 \< 78; finite counts checked by enumeration), and, as a cross-check, CaDiCaL 1.7.3 refutes the symmetry-broken CNF with a 1.56 GB LRAT proof accepted by drat-trim's lrat-check (commit 2e3b2dc; drat\_trim\_lrat\_check.log, 2026-12-21) and by this repo's own checker; non-regular blocks and 72: 3^1 2^13 stay open. Also reproduces OA(80; 5^1 2^10; 3). Literature rechecked 2026-12-21 including full read of arXiv:2612.25934v1, Brouwer, Nguyen 2005/2008, Murray-Nguyen, and Eendebak-Schoen; Hedayat-Sloane-Stufken tables not read. Every array and the regular-block bound were reviewed on 2026-12-22 by account D (a second separate triple-count check and re-derivation, RESULT.md Review); the LRAT proof was not re-checked. SAT refutation: checked off-CI by drat-trim's lrat-check (2026-12-21); the LRAT proof is not stored and cake\_lpr was not run.
+
+### modular_hyperbola_sum_difference
+
+**[Sums against differences on the modular hyperbola xy = 1 mod n: densities and normal order of c(n)](../problems/modular_hyperbola_sum_difference/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+For n \>= 2 let S(n) and D(n) be the sets of (x + y) mod n and (x - y) mod n over x y = 1 mod n, 1 \<= x, y \<= n - 1, and c(n) = \#S(n)/\#D(n) (D. Eichhorn, M. R. Khan, A. H. Stein, C. L. Yankov, INTEGERS 9 Supplement (2009), Article 3). Written proof (PROOF.md), not yet reviewed by a different model, not formalised, using the Erdős–Wintner theorem and Lévy's continuity theorem (cited): ln c(n) has a continuous limiting distribution G; so {n : c(n) = 1} has density 0 (their question 1); {n : c(n) \< 1} has density G(0) (about 0.138 numerically, value not determined) and lower density more than 0.012 by an explicit construction n = 9m (their question 2, and Khan's question in INTEGERS 11A (2011), Article 13, on {n : \#S(n) \<= \#D(n)}); and c has no non-decreasing normal order (their question 3, in that sense). Checked in CI: \#S(n) and \#D(n) for 2 \<= n \<= 3000 from the definition, the facts used (multiplicativity, the values at primes and at 9) in that range, the counts 412, 664 and 1923 of n \<= 3000 with c(n) \< 1, = 1, \> 1, and the constants of the construction as exact rationals. The limit theorems are checked by no program. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
 ### monotone_linked_pairs
 
@@ -1346,6 +1418,18 @@ Reproduction, not new: C\_10c \>= 5/sqrt(8) from the 8 x 8 Hamming-code matrix o
 
 Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for a conjecture of P. J. Boland, H. Singh and B. Cukic (J. Appl. Prob. 41 (2004) 73-82, Remark 3, p. 80). Let X be the number of successes in n independent trials with rates t\_1, ..., t\_n and let Y be binomial with n trials and the mean rate m, independent of X. If max t\_i + 2m \<= 3/2, then P(X \> Y) \>= P(X \< Y), with equality only if all rates are equal; if min t\_i + 2m \>= 3/2, the reverse holds. So the arithmetic mean is at most theta\_sp of the source whenever m \<= 1/4, and whenever all rates are at most 1/2; the source conjectures it for small rates and settles two single trials. The constants 3/2, 1/4 and 1/2 can't be raised (also proved there). For small rates (max t\_i + m \<= 1/2) the statement also follows from Darroch's theorem of 1964 with an identity in I. Kleiner, arXiv:2610.10664, and from Kleiner's Theorem 1.1; this is credited in PROOF.md. In CI the statement is checked with integers for all rates on seven grids with 2 to 8 rates. No earlier proof was found in the places listed in STATEMENT.md, but a chapter of 2006 by Boland and Singh was not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
+### strong_orientation_degree_pairs
+
+**[Strong orientations with different degree pairs](../problems/strong_orientation_degree_pairs/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+The conjecture of M. Harminc (doi:10.7151/dmgt.1100) that every graph with fewer than d vertices of degree d for every d has a strongly connected orientation in which all pairs (outdegree, indegree) are different is false, also for graphs without a bridge. In CI: three counterexamples, with 14 vertices and 33 edges (2-connected), 28 vertices (2-connected) and 104 vertices (4-connected), by a counting argument. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every even b there is a b-connected counterexample. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
+
 ### sumfree_partition_cyclic
 
 **[Largest subsets of Z/nZ that split into two or three sum-free sets (OEIS A396815, A396816)](../problems/sumfree_partition_cyclic/)**
@@ -1392,7 +1476,7 @@ Sun's Conj 3.10 (arXiv:1309.1679), by a written proof (PROOF.md) that account D 
 - **Novelty:** nothing new claimed
 - **Review:** at commit `405d3ccf2758`
 
-In CI: over the field with 4 elements there is a map of the symmetric 3 x 3 matrices that keeps det(A + tB) and is not additive, and for 2 x 2 matrices over 2, 3 and 4 elements and 3 x 3 matrices over 3 elements all such maps are of the known form. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of the complete answer for characteristic 2 with \|F\| \>= n, a case that C. Cao and X. Tang (Electron. J. Linear Algebra 11 (2004) 205-211) leave open on p. 211. Their other open case, \|F\| = 3 with n = 2 or 3, was settled by Y. Yang (J. Shenyang Univ. Technol. 27 (2005) 593-595, abstract read); a second proof is given. A book by the same authors was not read. For characteristic 2 no earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+In CI: over the field with 4 elements there is a map of the symmetric 3 x 3 matrices that keeps det(A + tB) and is not additive, and for 2 x 2 matrices over 2, 3 and 4 elements and 3 x 3 matrices over 3 elements all such maps are of the known form. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of the complete answer for characteristic 2 with \|F\| \>= n, a case that C. Cao and X. Tang (Electron. J. Linear Algebra 11 (2004) 205-211) leave open on p. 211. Their other open case, \|F\| = 3 with n = 2 or 3, was settled by Y. Yang (J. Shenyang Univ. Technol. 27 (2005) 593-595, abstract read); a second proof is given. The linear maps in characteristic 2 were found by W. C. Waterhouse (Proc. Amer. Math. Soc. 93 (1985) 583-589). A book by the same authors as the source was not read. For characteristic 2 no earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
 
 ### symmetric_hitting_times
 
@@ -1669,3 +1753,15 @@ Reproduction only, no new bound: W(4,4) \> 1048 (Rabung's power-residue colourin
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Not a record: WS(7) \>= 2154, WS(8) \>= 7002, WS(9) \>= 22620 (explicit colourings checked by verify.py; corollaries of Rowley's and Ageron et al.'s constructions applied to S(6) \>= 538) were already on Leaps in Bounds (certificates dated 2026-11-08, before this problem was added) and have since been beaten there: WS(7) \>= 2182 (Eser, 2026-12-12), WS(8) \>= 7114 (Amaru, Zenodo 10.5281/zenodo.24538011, 2026-11-25), WS(9) \>= 23382 (Shelk-dev, 2026-11-28). Read 2026-12-18; those certificates were not re-checked here.
+
+### yolk_largest_radius
+
+**[How large can the yolk of a spatial election be?](../problems/yolk_largest_radius/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for an extremal problem of C. A. Tovey (Math. Social Sciences 59 (2010) 74-87, section 6; author's version p. 17): for which n points in a unit ball of R^m is the yolk radius largest? The yolk is a smallest ball that meets every median hyperplane. For even n the largest radius is 1, only for n/2 voters at each of two opposite points. For odd n the radius is at most 1/2 if m \<= 4 or n \<= 5; this is best possible for m \>= 2 and n \>= 3. For m = 2 this bound is Theorem 1 of Feld, Grofman and Miller (Public Choice 59 (1988) 37-50). For odd n and every m the radius is at most sqrt((n-1)/(3n-1)), which is less than 1/sqrt(3). Theorem 3 describes all configurations with radius 1/2 for m = 2 and m = 3; by it the remark in the paper of 1988 that in the plane the voters must then be at three places holds for n = 3 and not for odd n \>= 5. Theorem 5 is the same bound in hyperbolic space: for an odd number of points in dimension at most 4 some ball of radius (1/2) ln 3 meets all median hyperplanes. In CI, in exact arithmetic: eight configurations with 3 to 9 voters whose yolk radius is exactly half the radius of a ball that contains them, among them 5 voters at 4 places in a plane. Not settled: the largest radius for m \>= 5 and odd n \>= 7, which lies between 1/2 and sqrt((n-1)/(3n-1)). Nothing beyond the paper of 1988 was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched.
