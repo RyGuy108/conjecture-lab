@@ -31,12 +31,16 @@ def relabel(red: set, p) -> set:
 
 
 def normal_form(n: int, red: set, rng: random.Random) -> tuple[str, set]:
-    """Follow the docstring: a pair of largest codegree goes to {0,1}, its points to N, the
+    """Follow the docstring: a pair of largest codegree, with the fewest red triples inside its
+    neighbourhood, goes to {0,1}, its points to N, the
     inner 3-graph to its representative; then apply symmetries while one lowers the vector."""
     deg = {ab: [x for x in range(n) if x not in ab and tuple(sorted((*ab, x))) in red]
            for ab in itertools.combinations(range(n), 2)}
     k = max(map(len, deg.values()))
-    ab = rng.choice([p for p in deg if len(deg[p]) == k])
+    def inside(p):
+        return sum(t in red for t in itertools.combinations(deg[p], 3))
+    top = [p for p in deg if len(deg[p]) == k]
+    ab = rng.choice([p for p in top if inside(p) == min(map(inside, top))])
     pts = deg[ab]
     inner = {t for t in itertools.combinations(range(k), 3)
              if tuple(sorted(pts[x] for x in t)) in red}
@@ -153,6 +157,28 @@ def test_models_are_good_with_the_stated_codegree():
         assert deg[0] == max(deg) == k
         found += 1
     assert found
+
+
+def test_neighbourhood_clauses_exact():
+    """On 6 points, k = 3 and 4: satisfied exactly when every pair with k points x, {a,b,x}
+    red, has at least r red triples among them (random colourings, good or not)."""
+    rng = random.Random(6)
+    triples = list(itertools.combinations(range(6), 3))
+    var = {t: i + 1 for i, t in enumerate(triples)}
+    outcomes = set()
+    for k, r in ((3, 1), (4, 2), (4, 3)):
+        clauses = cd.neighbourhoods(6, var, k, r)
+        for _ in range(300):
+            red = {t for t in triples if rng.random() < 0.6}
+            want = all(sum(t in red for t in itertools.combinations(pts, 3)) >= r
+                       for a, b in itertools.combinations(range(6), 2)
+                       for pts in itertools.combinations([x for x in range(6) if x not in (a, b)], k)
+                       if all(tuple(sorted((a, b, x))) in red for x in pts))
+            true = {var[t] for t in red}
+            assert want == all(any((x in true) if x > 0 else (-x not in true) for x in c)
+                               for c in clauses)
+            outcomes.add(want)
+    assert outcomes == {True, False}
 
 
 def test_symmetries_keep_the_case():

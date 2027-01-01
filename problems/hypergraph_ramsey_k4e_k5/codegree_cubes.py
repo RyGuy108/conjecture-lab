@@ -35,10 +35,13 @@ with codegree k, and N the set of its k points x.
      does not contain a. Q has at most 2 red triples. `inner_classes(k)` lists all such 3-graphs
      on k points up to isomorphism, by extending those on k - 1 points in all ways; there are
      none on 8 points, so k <= 7. For k <= 3 there is no 4-subset and all 3-graphs are listed.
+     Among the pairs of codegree k take {a,b} with the fewest red triples inside N, say r.
   3. k >= 1, since a colouring with no red triple has a blue 5-set.
   4. Relabel: {a,b} = {0,1}, N = {2,...,k+1}, with the inner 3-graph equal to its listed
      representative. This is the case (k, representative). It fixes the colours of {0,1,x} for
-     all x and of the triples inside N, and says that every pair has codegree at most k.
+     all x and of the triples inside N, and says that every pair has codegree at most k. For
+     k <= 4 it also says that the k points of every pair of codegree k span at least r red
+     triples (`neighbourhoods`; left out for k >= 5, where this takes too many clauses).
   5. Let G be the group of all relabellings that fix {0,1}, N and the inner 3-graph, each as a
      set. G maps the colourings of the case to colourings of the case. The least 0/1 vector x
      (in the order `triple_order`, blue = 0) of an orbit satisfies x <=_lex x o s for every s in
@@ -48,8 +51,8 @@ So if a good colouring of T(n) exists, the formula of one of the cases is satisf
 
 The formula of a case: search.base_clauses(n); for each pair except {0,1} a sequential counter
 saying that its codegree is at most k (true counter variables are implied by true triples, so
-any colouring with these codegrees extends to them); the lex-leader clauses; the fixed colours
-as unit literals. As in cube_conquer.py no CNF has a unit clause: a literal l that is fixed, by
+any colouring with these codegrees extends to them); the clauses of `neighbourhoods`; the
+lex-leader clauses; the fixed colours as unit literals. As in cube_conquer.py no CNF has a unit clause: a literal l that is fixed, by
 the case or by the cube, is given by the clauses (l, z) and (l, -z) with a fresh variable z.
 
 Certificates: the proofs are checked by lrat_check.c, this repo's own checker, unless
@@ -79,7 +82,7 @@ else:
     from . import search  # noqa: E402
 
 N = 14
-BUDGET = 50_000
+BUDGET = 1_000_000
 MANIFEST = HERE / "codegree_manifest.json"
 
 
@@ -192,6 +195,21 @@ def at_most(xs: list[int], k: int, nextvar: int) -> tuple[list[list[int]], int]:
     return cls, nextvar
 
 
+def neighbourhoods(n: int, var, k: int, r: int) -> list[list[int]]:
+    """For every pair {a,b} and k points N with all {a,b,x}, x in N, red: at least r triples
+    inside N are red, i.e. every C(k,3) - r + 1 of them contain a red one. No clauses when this
+    holds anyway: r = 0, and r = 1 for k >= 4 (step 2 of the docstring)."""
+    cls: list[list[int]] = []
+    if r == 0 or (r == 1 and k >= 4):
+        return cls
+    for a, b in itertools.combinations(range(n), 2):
+        for pts in itertools.combinations([x for x in range(n) if x not in (a, b)], k):
+            off = [-var[tuple(sorted((a, b, x)))] for x in pts]
+            inside = [var[t] for t in itertools.combinations(pts, 3)]
+            cls += [off + list(h) for h in itertools.combinations(inside, len(inside) - r + 1)]
+    return cls
+
+
 def lexleader(order, var, perms, nextvar: int) -> tuple[list[list[int]], int]:
     """Clauses forcing x <=_lex x o s for each involution s: as in cube_conquer.py."""
     rank = {t: i for i, t in enumerate(order)}
@@ -221,6 +239,8 @@ def formula(n: int, k: int, inner):
     triples = list(itertools.combinations(range(n), 3))
     var = {t: i + 1 for i, t in enumerate(triples)}
     clauses = search.base_clauses(n, var)
+    if k <= 4:
+        clauses += neighbourhoods(n, var, k, len(inner))
     nextvar = len(triples) + 1
     for a, b in itertools.combinations(range(n), 2):
         if (a, b) != (0, 1) and k < n - 2:
@@ -264,20 +284,25 @@ def sha256(path: Path) -> str:
 
 
 class Splitter:
-    def __init__(self, lib: str, ntriples: int, nvars: int, clauses):
+    def __init__(self, lib: str, ntriples: int, nbase: int, nvars: int, clauses):
         self.lib = ctypes.CDLL(str(Path(lib).resolve()))
         self.lib.split_new.restype = ctypes.c_void_p
-        self.lib.split_choose.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int]
+        self.lib.split_choose.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int,
+                                          ctypes.c_void_p]
         starts, flat = [0], []
         for c in clauses:
             flat += c
             starts.append(len(flat))
         self.state = ctypes.c_void_p(self.lib.split_new(
-            nvars, len(clauses), ntriples, (ctypes.c_int * len(starts))(*starts),
+            nvars, len(clauses), ntriples, nbase, (ctypes.c_int * len(starts))(*starts),
             (ctypes.c_int * len(flat))(*flat)))
 
-    def choose(self, lits) -> int:
-        return self.lib.split_choose(self.state, (ctypes.c_int * len(lits))(*lits), len(lits))
+    def choose(self, lits) -> tuple[int, int]:
+        """(triple to split on, or 0 or -1 when there is none; number of triples fixed)"""
+        nfixed = ctypes.c_int()
+        v = self.lib.split_choose(self.state, (ctypes.c_int * len(lits))(*lits), len(lits),
+                                  ctypes.byref(nfixed))
+        return v, nfixed.value
 
 
 _case: dict = {}  # per worker process: the formulas already built
@@ -313,10 +338,29 @@ def solve(clauses, proof: Path, budget: int):
     return result, conflicts, model
 
 
-def solve_node(n: int, name: str, path: list[int], budget: int, checker: str, splitter: str,
-               tmp: str) -> dict:
-    """One node of the tree: refuted with a checked proof, or split, or SAT."""
-    triples, _, clauses, fixed, z, text = load_case(n, name)
+def node_budget(fixed_here: int, fixed_at_root: int, top: int) -> int:
+    """Conflict budget: 30,000 at the root, doubled for every 4 further triples that unit
+    propagation fixes, at most `top`. Nodes near the root are hardly ever refuted, so a full
+    budget there is wasted. Any budget is sound."""
+    return min(top, int(30_000 * 2 ** (max(0, fixed_here - fixed_at_root) / 4)))
+
+
+def solve_node(n: int, name: str, path: list[int], top: int, checker: str, splitter: str,
+               tmp: str, budget: int = 0) -> dict:
+    """One node of the tree: refuted with a checked proof, or split, or SAT. The budget is
+    node_budget(...) unless given (redo)."""
+    triples, var, clauses, fixed, z, text = load_case(n, name)
+    v = 0
+    if not budget:
+        key = (n, name, "split")
+        if key not in _case:
+            nbase = len(search.base_clauses(n, var))
+            sp = Splitter(splitter, len(triples), nbase, z - 1, clauses)
+            _case[key] = (sp, sp.choose(fixed)[1])
+        sp, root = _case[key]
+        v, here = sp.choose(fixed + path)
+        # v <= 0: the lookahead alone refutes or completes the node, so solve it out
+        budget = node_budget(here, root, top) if v > 0 else 20 * top
     extra = unit_clauses(fixed + path, z)
     tag = name + "_" + hashlib.sha256(repr(path).encode()).hexdigest()[:20]
     cnf, proof = Path(tmp) / f"{tag}.cnf", Path(tmp) / f"{tag}.lrat"
@@ -335,13 +379,9 @@ def solve_node(n: int, name: str, path: list[int], budget: int, checker: str, sp
             if chk.returncode != 0 or "s VERIFIED" not in chk.stdout:
                 raise RuntimeError(f"proof rejected at {name} {path}: {chk.stdout[-200:]}")
             rec["proof_sha256"], rec["proof_bytes"] = sha256(proof), proof.stat().st_size
+        elif v <= 0:
+            raise RuntimeError(f"undecided and nothing to split on at {name} {path}")
         else:
-            key = (n, name, "split")
-            if key not in _case:
-                _case[key] = Splitter(splitter, len(triples), z - 1, clauses)
-            v = _case[key].choose(fixed + path)
-            if v <= 0:  # the lookahead alone refutes or completes the node: solve it out
-                return solve_node(n, name, path, 20 * budget, checker, splitter, tmp)
             rec["split"] = v
     finally:
         for p in (cnf, proof):
@@ -371,8 +411,7 @@ def run(a) -> int:
     tmp = Path(tempfile.mkdtemp(dir=tmp))  # two runs never share a file
     nodes = read_nodes(wd)
     (wd / "nodes.jsonl").write_text("".join(json.dumps(r) + "\n" for r in nodes.values()))
-    names = [c for c in cases(a.n) if not a.only or c in a.only.split(",")]
-    names.sort(key=lambda c: [-int(x) for x in c.split(".")])
+    names = a.only.split(",") if a.only else list(reversed(cases(a.n)))  # solved in this order
     todo: list = []
 
     def grow(i: int, path: tuple):
@@ -516,7 +555,7 @@ def redo(manifest: str, name: str, number: int, checker: str, workdir: str) -> i
     ntriples = len(list(itertools.combinations(range(data["n"]), 3)))
     path, leaf = list(leaves(data["cases"][name]["tree"], ntriples))[number]
     Path(workdir).mkdir(parents=True, exist_ok=True)
-    r = solve_node(data["n"], name, list(path), leaf[0], checker, "", workdir)
+    r = solve_node(data["n"], name, list(path), 0, checker, "", workdir, leaf[0])
     same = [r["conflicts"], r["proof_bytes"], r["proof_sha256"]] == leaf[1:]
     print(r, "same proof" if same else "PROOF DIFFERS")
     return 0 if same else 1

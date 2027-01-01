@@ -1,13 +1,16 @@
 /* Picks the triple to split on for codegree_cubes.py (any choice is sound; this one only sets
  * the size of the tree). Unit propagation with clause counters, then for every free triple v
  * propagate v and -v; a triple with one failing side is fixed to the other side, and the
- * product of the two sides' weights of shortened clauses decides. Deterministic.
+ * product of the two sides' weights decides: shortened clauses among the first nbase (the
+ * 4-set and 5-set clauses) plus half the number of triples fixed. Counting the counter and
+ * lex-leader clauses too gave much deeper trees. Deterministic.
  * Build: gcc -O2 -shared -fPIC -o split_literal.so split_literal.c */
 #include <stdlib.h>
 #include <string.h>
 
 typedef struct {
     int nv, nc, nt;       /* variables, clauses, triples (the variables 1..nt) */
+    int nbase;            /* the clauses that count for the weight are 0..nbase-1 */
     int *cs, *cl;         /* clause starts, literals */
     int *os, *occ;        /* occurrence lists by literal index */
     signed char *val;
@@ -20,10 +23,10 @@ typedef struct {
 static const double W[8] = {0, 0, 1.0, 0.2, 0.05, 0.01, 0.003, 0.001};
 static double weight;
 
-State *split_new(int nv, int nc, int nt, const int *start, const int *lits) {
+State *split_new(int nv, int nc, int nt, int nbase, const int *start, const int *lits) {
     State *s = calloc(1, sizeof(State));
     int m = start[nc];
-    s->nv = nv; s->nc = nc; s->nt = nt;
+    s->nv = nv; s->nc = nc; s->nt = nt; s->nbase = nbase;
     s->cs = malloc((nc + 1) * sizeof(int)); memcpy(s->cs, start, (nc + 1) * sizeof(int));
     s->cl = malloc(m * sizeof(int)); memcpy(s->cl, lits, m * sizeof(int));
     s->os = calloc(2 * nv + 4, sizeof(int)); s->occ = malloc(m * sizeof(int));
@@ -57,7 +60,7 @@ static int propagate(State *s, int *done) {
             s->nfalse[c]++;
             if (s->ntrue[c] || bad) continue;
             int nfree = s->cs[c + 1] - s->cs[c] - s->nfalse[c];
-            if (nfree > 1) { if (nfree < 8) weight += W[nfree]; continue; }
+            if (nfree > 1) { if (nfree < 8 && c < s->nbase) weight += W[nfree]; continue; }
             int ok = 0;
             for (int j = s->cs[c]; j < s->cs[c + 1]; j++) {
                 int y = s->cl[j], x = s->val[abs(y)];
@@ -83,12 +86,15 @@ static void undo(State *s, int to, int done) {
     }
 }
 
-/* -1: refuted by this propagation; 0: no free triple; otherwise the triple to split on. */
-int split_choose(State *s, const int *cube, int ncube) {
+/* -1: refuted by this propagation; 0: no free triple; otherwise the triple to split on.
+ * *nfixed: the number of triples that unit propagation from the cube fixes (0 if refuted). */
+int split_choose(State *s, const int *cube, int ncube, int *nfixed) {
     int q = 0, ok = 1, best = 0, changed = 1;
     double best_score = -1;
     for (int i = 0; i < ncube && ok; i++) ok = assign(s, cube[i]);
     if (ok) ok = propagate(s, &q);
+    *nfixed = 0;
+    for (int i = 0; i < s->n && ok; i++) *nfixed += abs(s->trail[i]) <= s->nt;
     while (changed && ok) {
         changed = 0; best = 0; best_score = -1;
         for (int v = 1; v <= s->nt && ok; v++) {
@@ -100,7 +106,8 @@ int split_choose(State *s, const int *cube, int ncube) {
                 weight = 0;
                 assign(s, k ? -v : v);
                 side[k] = propagate(s, &qq);
-                a[k] = weight + 0.5 * (s->n - t0);
+                a[k] = weight;
+                for (int i = t0; i < s->n; i++) a[k] += abs(s->trail[i]) <= s->nt ? 0.5 : 0;
                 undo(s, t0, qq);
             }
             if (!side[0] && !side[1]) { ok = 0; break; }
