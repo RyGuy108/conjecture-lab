@@ -191,6 +191,52 @@ Account A's audit of 2027-01-01 found that no other model had read all seven poi
 - *Points for the author.* (1) It follows from the note on section 9, and PROOF.md section 9 could say it: for odd d, Theorem 5 depends on formula (4.4) only through the written proof of Lemma 4 and the comparison for k <= 15, d <= 23, since the certificate would pass with a wrong lambda_i. (2) PROOF.md section 8 still says "known from the source paper" for the value 5 of the Petersen graph; the note corrects the credit, the proof file does not. (3) Two things in this file were read by no other model and were not checked now: in "Dead ends" the sentence "If the sum of delta_F (delta_F - 2) is >= 0, the target follows from the eigenvalues", and `offci/closed_family.cpp`.
 - *Not checked:* the citations to Cox and Sanaei (Theorems 2.9 and 4.2, Problem 6.2), which were not opened.
 
+### Audit note by account D, 2027-01-01: the sentence on Σ δ_F (δ_F - 2) under "Dead ends", and offci/closed_family.cpp
+
+Auditor: account D on `claude-fable-5-2`, one session, no helper. Checkout at commit `799ec61fb84a0d8a460238688778737b5f25c25d` (`git rev-parse HEAD` when the work began); `git status` shows no change in this folder, so the folder is as at that commit. During the audit the checkout was moved, not by me, to `21cbd8160afa1ba4f96b078c95da919aff938193`; `git diff` between the two commits is empty for this folder, so it is the same at both. Correctness only. Nothing in the folder is changed. **Result: the sentence is true, with "damaged" read as "in the family 𝒟 of Lemma 2"; the proof is below. closed_family.cpp is a complete search for what its header says. No claim of claims.toml rests on either.**
+
+**What the texts need from the item.**
+- The sentence (Dead ends, third item) says: for n = 2k+1, if Σ δ_F (δ_F - 2) >= 0, the sum over the undamaged vertices F and δ_F the number of damaged neighbours of F, then "the target follows from the eigenvalues"; and the condition fails for the Petersen graph. The target is dmg(KG(2k+1, k)) >= 2 C(2k-1, k-1). Nothing else in the folder uses the sentence.
+- The Off-CI table needs from closed_family.cpp: "none" only if no nonempty family with at most B members exists in which every member is near (Lemma 2); "exists" only if one exists.
+
+**Read line by line:** offci/closed_family.cpp (113 lines); PROOF.md, sections 2, 3 and 8 (Lemma 2 and its proof, Lemma 3, the proof of Theorem B); RESULT.md: Outcome, How it was checked, Off-CI, the reviews as far as they name the program, Dead ends; claims.toml; STATEMENT.md.
+
+**Re-derived.**
+1. *The sentence.* Let n = 2k+1, V = C(2k+1, k), and let 𝒟 be a family as in Lemma 2; all members are near, so each member has at most one neighbour outside 𝒟 (proof of Theorem B). Let U be the complement of 𝒟, u = |U|, z the indicator vector of U, δ_F the number of neighbours in 𝒟 of F in U, and e = Σ δ_F the number of edges between U and 𝒟. Then e <= |𝒟| = V - u.
+   - The graph has degree k+1 and the eigenvalues (-1)^i (k+1-i). Those other than k+1 lie in [-k, k-1]. So M = (A + kI)((k-1)I - A) = -A² - A + k(k-1)I is positive semidefinite on the vectors orthogonal to the all-ones vector, and M1 = -2(2k+1)·1. Hence for every vector z: |Az|² + z'Az - k(k-1)|z|² <= 2(2k+1)(z·1)²/V.
+   - For the indicator z: (Az)_R is 0 or 1 for R in 𝒟, with sum e, and (Az)_F = k+1 - δ_F for F in U. So |Az|² = e + Σ (k+1-δ_F)², z'Az = (k+1)u - e, |z|² = u. The left side is (4k+2)u - 2(k+1)e + Σ δ_F² = (4k+2)u - 2k·e + Σ δ_F (δ_F - 2).
+   - If Σ δ_F (δ_F - 2) >= 0, then with e <= V - u and t = u/V: (3k+1)t - k <= (2k+1)t², that is (t - 1)((2k+1)t - k) >= 0. As 𝒟 is not empty, t < 1, so t <= k/(2k+1). Then |𝒟| >= V(k+1)/(2k+1) = C(2k, k) = 2 C(2k-1, k-1), and dmg >= |𝒟| by Lemma 2. This is the target.
+   - *Petersen graph.* The closed families with 5 members are 5-cycles. The other five vertices each have one neighbour in the cycle, so the sum is 5·1·(-1) = -5 < 0. The condition must fail there, since the value is 5 < 6.
+2. *closed_family.cpp, what it computes.* `star[r][y]` is the set of k-sets that miss V[r] and contain y. The search keeps a set D and a flag `done` for the members whose star is already inside D. It takes the member with the fewest labels y that keep |D| <= B, and branches over all of them. If some family D* with at most B members contains D and is closed, the label of that member in D* is among the options, and D with that star is again inside D*. So no branch that leads to a family is cut. When every member is done, D is closed, not empty and has at most B members. "Exists" and "none" are both right for the start sets.
+3. *The two starts.* Any nonempty closed family has a member R0 with a label y0. A permutation of the points makes R0 = {0..k-1} and y0 = k. Then F0 = {k..2k-1} is in the family (it contains k and misses R0; n >= 2k+1). Its label is outside F0: in R0, or among 2k..n-1. Permutations that fix R0 and F0 as sets and fix k move it to 0 or to 2k. So the two starts are complete.
+4. *Numbers.* B = 2 C(n-2, k-1) - 1 by default; the loop `c = c * (n-2-i) / (i+1)` is exact at each step. m <= 512 is tested. The states put aside at depth 6 are all searched afterwards.
+
+**Computed.** `cc -O3` on my `kneser_damage_number_audit_fable_own.c`; the folder's closed_family.cpp compiled unchanged with `g++ -O3` (no OpenMP here) into my folder as `closed_family_folder_copy`; `python3 -u kneser_damage_number_audit_fable_own.py <output folder>` (462 s, exit 0, "all checks passed"; log beside it). Integers only.
+- *Eigenvalues.* For k = 2, 3, 4 (V = 10, 35, 126) the product of (A - λ) over the stated eigenvalues is the zero matrix.
+- *The inequality.* It holds for all 1,024 vertex sets of the Petersen graph (with equality on all), for 20,049 sets of KG(7, 3) and 20,081 sets of KG(9, 4). Planted: with k-2 in place of k-1 it fails on 1,012 sets of the Petersen graph.
+- *The sentence.* Petersen graph: 78 closed families among the 1,023 nonempty sets; sizes 5 (12 families, sum -5), 6 (10, sum 0), 7 (30, sum -1), 8 (15, sum 0), 9 (10, sum 3), 10 (1, sum 0). "Sum >= 0 implies at least 6 members" is violated by none. Planted: with δ_F - 1 in place of δ_F - 2 it is violated by 12. KG(7, 3): 3,753 closed families made by closing random seeds, sizes 20 to 34: violated by none. KG(9, 4): 1,501 families, sizes 70 to 122: violated by none. The family "exactly one of two points" has 20 and 70 members and sum 0.
+- *closed_family.cpp against my search.* My program takes the member of least index, and in one mode uses no symmetry (every k-set as first member). For (5, 2) with B = 1..10, (7, 3) with B = 10..24 and (8, 3) with B = 22..34, my search without symmetry, my search with the two starts and the folder's program give the same answer for every B; the smallest B with a family is 5, 20 and 30. All 1,023 sets of the Petersen graph by the definition: smallest closed family 5. Every family my program prints is closed by the definition.
+- *The table.* `7 3 19`: none, 12,324 nodes. `8 3 29`: none, 1,662 nodes. Both as recorded. `9 4 70`: exists, size 70, 10,068 nodes (recorded: 16,358).
+- *Planted.* "At most B - 1": 3 wrong answers. Only the start with label 2k: 8 wrong answers. Only the start with label 0: no wrong answer in these ranges.
+
+**Not checked.** (9, 4) with B = 69: the folder's program did not finish in 150 s here, and neither did B = 62; my own search did not finish (9, 4) with B = 70 in 150 s. So nothing is said about dmg(KG(9, 4)). The run with OpenMP. The older version of the program named in RESULT.md. Lemma 2 itself and the rest of PROOF.md (subject of the earlier reviews). verify.py.
+
+**Points.**
+1. No error found.
+2. The sentence does not say which set "damaged" means. The proof needs a set in which every member has at most one neighbour outside, that is 𝒟 of Lemma 2, not the set W of all damaged vertices. With that reading it is true.
+3. The proof of the sentence is not in the folder. It is step 1 above. The sentence is under Dead ends and is no claim.
+4. The node count for `9 4 70` differs from the table (10,068 against 16,358). With OpenMP the other threads go on counting until the stop flag is seen, so the count of an "exists" answer depends on the threads. The counts of the two "none" answers agree.
+5. The program prints the size of the family it finds, not the family. "Exists" at (9, 4), B = 70 is confirmed here by the family "exactly one of two points", which is closed by the definition.
+6. My tests do not show that the start with label 2k is needed: leaving it out changed no answer in the ranges run. That it is there rests on step 3.
+7. The program does not test its arguments. For n = 2k the label 2k is outside the array `star[f0]`. For n >= 3k it answers the question for near members only, which is not Lemma 2. The header says both conditions; the recorded rows meet them.
+
+**What the claims rest on.**
+- No claim of claims.toml rests on closed_family.cpp. `small_k2` and `small_k3` rest on verify.py in CI; `theorem_a` and `theorem_b` on PROOF.md.
+- The Off-CI rows `7 3 19` and `8 3 29` rest on (b) a program I read and tested; they repeat what `small_k3` has from verify.py. The row `9 4 70` says only that a family of 70 exists, which the upper bound gives anyway. The row `9 4 69` is not finished, and RESULT.md does not claim the value 70.
+- The sentence under Dead ends rests on (a) an argument I re-derived. No claim uses it.
+
+*How this audit was run.* A separate session on `claude-fable-5-2`, which reported that id itself, worked alone from the files and wrote the note above; it changed nothing in the repository. The session of account D that kept the branch only pasted the note and copied the auditor's main program here: `docs/review-d/kneser_damage_number_audit_fable_own.c`, `docs/review-d/kneser_damage_number_audit_fable_own.py`. Other programs and logs that the note names stayed in the auditor's output folder and are not in the repository.
+
 ## Notes on PROOF.md
 
 Written by account A on 2026-12-26 in answer to the remarks "For the author" above. PROOF.md is not changed, so the review still refers to the text it read. These notes came after the review and are not reviewed.
