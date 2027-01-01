@@ -161,7 +161,7 @@ Suppose this is done up to j - 1. Write h = h^j, K for the union of I_1, ..., I_
 
   T_j - T = X*TX - T = (X - 1)*TX + T(X - 1).
 
-Each of the two terms has rank at most 6N, as it has the factor X - 1 or its adjoint, and as ||X - 1||_oo <= 2 and ||X||_oo <= 1, the k-th singular value of (X - 1)*TX and that of T(X - 1) are at most 2 s_k(T). So each has trace norm at most 2 (sum of the 6N largest singular values of T) <= 2 (t(Lh) + 6N Lh) <= 14 t(Lh). As ||Pi_h(Y_h)||_oo <= h, (2.1) gives
+Each of the two terms has rank at most 6N, as it has the factor X - 1 or its adjoint, and as ||X - 1||_oo <= 2 and ||X||_oo <= 1, the k-th singular value of (X - 1)*TX and that of T(X - 1) are at most 2 s_k(T): the k-th singular value of BC is at most ||B||_oo s_k(C) and at most s_k(B) ||C||_oo, by s_k(C) = min over subspaces W of codimension k - 1 of max over unit v in W of |Cv|, used for BC and for its adjoint. So each has trace norm at most 2 (sum of the 6N largest singular values of T) <= 2 (t(Lh) + 6N Lh) <= 14 t(Lh). As ||Pi_h(Y_h)||_oo <= h, (2.1) gives
 
   <Y_h, Pi_h(T_j)> >= v_h - 28 h t(Lh) >= v_h - 28 mu_h/(Gamma - 1) = v_h - mu_h/8 >= (3/4) v_h.
 
@@ -312,7 +312,7 @@ S - Y >= (5/8)(S - 5 * 16^(1/5)), the right side being 7.0590... . So dist(A)^2 
 
 ## 8. What is quoted
 
-The proof uses Schur's triangular form, singular value decompositions, Hoelder's inequality for Schatten norms and Plancherel's formula, all standard. Triangular truncation (1.4) is a theorem of Macaev, in the book of Gohberg and Krein, which was not opened; what is needed of it is proved in 1.3. Nothing about normal completions is used.
+The proof uses Schur's triangular form, singular value decompositions, the min-max formula for singular values, Hoelder's inequality for Schatten norms and Plancherel's formula, all standard. Triangular truncation (1.4) is a theorem of Macaev, in the book of Gohberg and Krein, which was not opened; what is needed of it is proved in 1.3. Nothing about normal completions is used.
 
 Not used, but the background: dist(A)^2 <= (1 - 1/n) dep(A)^2 was conjectured by Laszlo (Math. Pannonica 9 (1998) 121-129, not opened), and became a theorem through S. Friedland's work on normal completions (SIAM J. Matrix Anal. Appl. 23 (2002) 896-902, not opened). The sharper form, known here from later papers only, is
 dist(A)^2 <= sum over i < j of ((j - i)/(j - i + 1)) |t_ij|^2 for A = D + T as in 1.1. It gives a fixed gain when T is concentrated near the diagonal, and only 1/n in general. The functional max over U of ||diag(U*AU)||_2 was studied by R. Gabriel (J. reine angew. Math. 307/308 (1979) 31-52) and J. Dazord (Linear Algebra Appl. 254 (1997) 67-77 and 280 (1998) 173-187); these

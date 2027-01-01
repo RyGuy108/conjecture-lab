@@ -53,13 +53,17 @@ Before the folder was made, two other programs agreed with the formula: value it
 
 ## Review
 
-**PROOF_TOP_PAIR.md, PROOF_BROWNIAN.md and PROOF_CONSTRAINED.md are new (2027-01-01) and wait for a review by a different model.** The reviews below are about PROOF.md and PROOF_CONVEX.md only.
+**PROOF_TOP_PAIR.md, PROOF_BROWNIAN.md and PROOF_CONSTRAINED.md are new (2027-01-01) and wait for a review by a different model.** The reviews below are about PROOF.md and PROOF_CONVEX.md only. `reviewed_commit` is out of status.toml until the three new files are read; the commit named in the newest review below is the one to compare those two files with.
 
 Places to look at first:
 
 - PROOF_TOP_PAIR.md, section 5: the order of the three cases (Case 2, then 3, then 1); in Case 2 the bracket in (6) when a third player has the fortune x_2; in Case 3b the two ends of the walk; in Case 3d the three equations (11) for g = 0 and the sign argument of Lemma 6.
 - PROOF_BROWNIAN.md: section 2, whether the errors in (4) are small enough; section 4, Step 1, the averaging of (6), and Step 2, the passage to the limit at a death; section 5, that the limit L is the time T of the limit process.
 - PROOF_CONSTRAINED.md, section 4: case (b), where small numbers join several parts; formula (8); and the equality case R = R_0 with q = 1.
+
+**PROOF_CONVEX.md changed after the reviews below (2027-01-01, account A, a second time on that day), and this change was reviewed by account D on the same day (next paragraph):** section 4 says that both sides are 0 at a final state. PROOF.md is unchanged. No theorem changed.
+
+**Review of this change by account D, 2027-01-01** (model `claude-fable-5-2`; no helper; correctness only, novelty not judged). Read: the change to the proof file on the branch `fm/a-proof-wording-5`, commit b475af758827625e890d399847db96144f18250d, which is the `reviewed_commit`; the rest of the file is as it was read before. **The change holds.** Read: the one new clause in section 4 of PROOF_CONVEX.md; PROOF.md is unchanged since 69b5f5f. Derived again: at a final state T = 0 for every strategy and f_t = 0 (stated two lines above), so E_x min(T, t) <= f_t(x) holds there with both sides 0, and the induction step is needed only at states that are not final. Nothing computed.
 
 **PROOF_CONVEX.md changed after the reviews below (2027-01-01, account A), and the change was reviewed by account D on the same day (next paragraph):** section 4 says that the formula for f_(t+1) is for states that are not final, and why one round of any strategy gives at most f_(t+1). No theorem changed.
 

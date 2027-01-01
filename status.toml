@@ -215,7 +215,7 @@ verify = ["verify.py"]
 source = ["arXiv:2104.12172", "doi:10.4171/em/442", "doi:10.1007/s10998-023-00527-4"]
 statement = "question of Fleischer, Mehlhorn, Rote, Welzl and Yap (1992) quoted in section 1, for polygons with n - k vertices; and its version for polygons around P"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "8481a09ab4946a1f0b24263c446830ff6f638e9c"
+reviewed_commit = "50fe1665c768aa8e5cfc493e509622cb7a8f5ae8"
 
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
@@ -689,7 +689,7 @@ verify = ["verify.py"]
 source = ["doi:10.14658/pupj-drna-2017-special_issue-15", "arXiv:1808.01604"]
 statement = "Problems 5.1, 5.2 and 5.3 of the 2017 list (p. 165)"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "5f9c0f27ce535e3badcd46cfecbe902d61c85a17"
+reviewed_commit = "459ee252124ebbcbb79b4f3a348747ddc902cb7b"
 
 [problems.matmul_small_formats]
 title = "Fast matrix multiplication schemes in small formats"
@@ -718,7 +718,7 @@ verify = ["verify.py"]
 source = ["doi:10.1007/s10587-008-0051-6"]
 statement = "Item 5, p. 798"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "3c826e1d6500136977d3da62c3ef43f733739458"
+reviewed_commit = "c4d97be9bf2c3587605c3f504bff916126a303f2"
 
 [problems.mixed_oa_strength3]
 title = "Strength-3 mixed orthogonal arrays at 72, 80 and 96 runs: more two-level factors"
@@ -739,7 +739,7 @@ verify = ["verify.py"]
 source = ["https://math.colgate.edu/~integers/j3proc/j3proc.pdf", "https://math.colgate.edu/~integers/a11int2009/a11int2009.pdf"]
 statement = "Section 4.1 (three questions) of EKSY, and the question on p. 2 of Khan (2011)"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "63f755242066528eed68911064efe824e7ad3fd2"
+reviewed_commit = "3a0b61f74f5689803baa69bca4d0590a43f2a9db"
 
 [problems.monotone_linked_pairs]
 title = "Pairs of points joined by monotone sequences"
@@ -793,7 +793,7 @@ verify = ["verify.py"]
 source = ["doi:10.7153/mia-01-30"]
 statement = "L. Laszlo, Math. Inequal. Appl. 6 (2003), p. 223, on the conjecture on p. 306 of the source"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "cdc7c246d4a3258862146c3862dd983fba371e82"
+reviewed_commit = "4e8b1bdfd7bc62a9e4ccac92630df995e0ce3890"
 
 [problems.octahedron_ramsey_k222]
 title = "Two-colour Ramsey number of the octahedron K_{2,2,2}"
@@ -1222,7 +1222,7 @@ verify = ["verify.py"]
 source = ["doi:10.7151/dmgt.1100"]
 statement = "Conjecture, p. 249"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "3c826e1d6500136977d3da62c3ef43f733739458"
+reviewed_commit = "9a24f89ab92d04525cff72161c49cbcdc8ad2930"
 
 [problems.sumfree_partition_cyclic]
 title = "Largest subsets of Z/nZ that split into two or three sum-free sets (OEIS A396815, A396816)"

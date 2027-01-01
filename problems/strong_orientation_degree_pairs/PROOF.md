@@ -2,7 +2,7 @@
 
 The conjecture is from M. Harminc, "On strongly connected orientations of graphs", Discuss. Math. Graph Theory 19 (1999) 249: "Let G be an undirected graph and let n_d < d for every positive integer d. Then there exists a strongly connected orientation D of G with pairwise different degree pairs of vertices."
 
-Graphs are finite and simple, and n_d is the number of vertices of degree d. The degree pair of a vertex of D is [outdegree, indegree]. As printed, the conjecture fails for graphs that are not connected or have a bridge, since they have no strongly connected orientation. The graphs below are b-connected, for any b.
+Graphs are finite and simple, and n_d is the number of vertices of degree d. The degree pair of a vertex of D is [outdegree, indegree]. As printed, the conjecture fails for two isolated vertices: there n_d = 0 for every positive d, and there is no strongly connected orientation. Graphs that are not connected or have a bridge never have one, so they have to be left out. The graphs below show that this is not enough, and that more connectivity does not help: for every b there are b-connected ones (for odd b take those of the Theorem for b + 1).
 
 **Theorem.** For every even b >= 2 there is a b-connected graph with n_d < d for all d that has no strongly connected orientation with pairwise different degree pairs.
 

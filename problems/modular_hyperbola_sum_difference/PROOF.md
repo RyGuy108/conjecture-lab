@@ -31,9 +31,9 @@ Let g(n) = ln c(n). By F1, g is additive: g(m n) = g(m) + g(n) for coprime m, n.
 
 The value of G(0) is not determined; numerically it is about 0.138 (RESULT.md).
 
-**Cited results.**
+**Cited results.** The original papers were not opened (STATEMENT.md).
 
-- *Erdős–Wintner theorem* (P. Erdős, A. Wintner, "Additive arithmetical functions and statistical independence", Amer. J. Math. 61 (1939) 713-721): a real additive function f has a limiting distribution if and only if the three series sum over |f(p)| > 1 of 1/p, sum over |f(p)| <= 1 of f(p)/p and sum over |f(p)| <= 1 of f(p)^2/p converge; the limit law is then the law of the almost surely convergent sum over primes p of independent random variables X_p with P(X_p = f(p^k)) = (1 - 1/p) p^(-k), k = 0, 1, 2, ... (with f(1) = 0).
+- *Erdős–Wintner theorem* (P. Erdős, A. Wintner, "Additive arithmetical functions and statistical independence", Amer. J. Math. 61 (1939) 713-721): a real additive function f has a limiting distribution if and only if the three series sum over |f(p)| > 1 of 1/p, sum over |f(p)| <= 1 of f(p)/p and sum over |f(p)| <= 1 of f(p)^2/p converge; the limit law is then the law of the almost surely convergent sum over primes p of independent random variables X_p that take the value f(p^k) with probability (1 - 1/p) p^(-k), k = 0, 1, 2, ... (with f(1) = 0; where several f(p^k) are equal, their probabilities are added).
 - *Lévy's theorem* (P. Lévy, "Sur les séries dont les termes sont des variables éventuelles indépendantes", Studia Math. 3 (1931) 119-155; see also the continuity criterion for additive functions of P. Erdős, J. London Math. Soc. 13 (1938) 119-127): the law of an almost surely convergent series of independent discrete random variables X_p is continuous if and only if the product over p of max_x P(X_p = x) is 0.
 - *Pólya's lemma*: if distribution functions converge pointwise to a continuous distribution function, the convergence is uniform.
 
@@ -65,13 +65,13 @@ and the lower density of {c < 1} is at least (delta - 0.074)/9. With pi < 355/11
 
 ## 4. No normal order
 
-*Proof of (d).* Suppose F is positive, non-decreasing and a normal order of c, and fix epsilon in (0, 1/4). Put tau_x = ln F(3x/4) and eta = -ln(1 - epsilon) (so ln(1 + epsilon) <= eta). Outside a set of density 0, |g(n) - ln F(n)| <= eta. Every n in (x/2, 3x/4] has F(n) <= F(3x/4), so all but o(x) of them have g(n) <= tau_x + eta; every n in (3x/4, x] has F(n) >= F(3x/4), so all but o(x) of them have g(n) >= tau_x - eta. By (a) and Pólya's lemma, #{n <= z : g(n) <= t} = G(t) z + o(z) uniformly in t, so the count in an interval (a x, b x] is G(t)(b - a) x + o(x) uniformly in t. Hence G(tau_x + eta) >= 1 - o(1) and G((tau_x - eta)^-) = G(tau_x - eta) <= o(1), and
+*Proof of (d).* Suppose F is positive, non-decreasing and a normal order of c. G is a continuous distribution function, hence uniformly continuous on the real line, so the supremum over t of G(t + eta) - G(t - eta) tends to 0 as eta -> 0. Fix epsilon in (0, 1/4) so small that this supremum is below 1/2 for eta = -ln(1 - epsilon); a normal order satisfies its condition for every epsilon, so also for this one. Note that ln(1 + epsilon) <= eta. Put tau_x = ln F(3x/4), where F(3x/4) is F at the integer part of 3x/4. Outside a set of density 0, |g(n) - ln F(n)| <= eta. Every n in (x/2, 3x/4] has F(n) <= F(3x/4), so all but o(x) of them have g(n) <= tau_x + eta; every n in (3x/4, x] has F(n) >= F(3x/4), so all but o(x) of them have g(n) >= tau_x - eta. By (a) and Pólya's lemma, #{n <= z : g(n) <= t} = G(t) z + o(z) uniformly in t, so the count in an interval (a x, b x] is G(t)(b - a) x + o(x) uniformly in t. The first window gives G(tau_x + eta) >= 1 - o(1). In the second window only o(x) numbers have g(n) < tau_x - eta, so for every t < tau_x - eta the count gives G(t) <= o(1), with a bound that does not depend on t; as G is continuous, G(tau_x - eta) <= o(1). Hence
 
-    sup over t of [G(t + eta) - G(t - eta)] >= 1 - o(1), so it is 1.
+    G(tau_x + eta) - G(tau_x - eta) >= 1 - o(1),
 
-But G is a continuous distribution function, hence uniformly continuous on the real line, so this supremum tends to 0 as eta -> 0; for small epsilon it is below 1/2. This is a contradiction. QED
+which is more than 1/2 for large x. This contradicts the choice of epsilon. QED
 
-*Remarks.* The same argument applies to the ratio c_2(a; n) of A. Bower, R. Evans, V. Luo, S. J. Miller (INTEGERS 13 (2013), A31) for every fixed a, because its logarithm is additive with g_a(p) != 0 for all p = 3 mod 4 not dividing a. EKSY show that {c(n) >= L} has positive lower density for every L > 0; (a) explains this, since G(t) < 1 for every t (the X_p for p = 3 mod 4 are unbounded in sum).
+*Remarks.* The ratio c_2(a; n) of A. Bower, R. Evans, V. Luo, S. J. Miller (INTEGERS 13 (2013), A31) is defined only for n prime to a, so for it the argument would have to be carried out inside the set of these n; this is not done here. EKSY show that {c(n) >= L} has positive lower density for every L > 0; (a) explains this, since G(t) < 1 for every t (the X_p for p = 3 mod 4 are unbounded in sum).
 
 ## 5. What is checked by program, and what only here
 
@@ -81,7 +81,7 @@ But G is a continuous distribution function, hence uniformly continuous on the r
 
 - F1 for coprime m k <= 1200; F2 for prime powers up to 1200; F3 for primes up to 1200 and the six primes 1009 to 1033; F4; F5; the identity c(p) = 1 + 2/(p - 1) and the rational part 2/(p - 1) <= 3/p of (1) for p = 3 mod 4 up to 1200.
 - The constants of section 3 as exact rationals: an upper bound for pi from Machin's formula with alternating series (between 3.14159 and 3.141593), delta > 0.19 from it, ln(3/2) > 2(1/5 + 1/375 + 1/15625) by a series with positive terms, 3/(y ln(3/2)) <= 0.074, the tail sum_{k = y+1}^{K} 1/k^2 <= 1/y - 1/K for K < 3000, and (delta - 0.074)/9 > 0.012.
-- For m <= 60000: membership in M, c(9 m) from F1 to F4 equal to c(9 m) from the definition for 9 m <= 3600, that the rational bound h~(m) = sum 3/p < 2(1/5 + 1/375 + 1/15625) forces c(9 m) < 1, sum of h~ over M at most 3X/y, and, as finite-X sanity checks only, #M within X/100 of delta X and #{m in M : c(9 m) < 1} >= (delta - 0.074) X.
+- For m <= 60000: membership in M, c(9 m) from F1 to F4 equal to c(9 m) from the definition for 9 m <= 3600, that the rational bound h~(m) = sum 3/p < 2(1/5 + 1/375 + 1/15625) forces c(9 m) < 1, sum of h~ over M at most 3X/y, and, as finite-X sanity checks only, #M within X/100 of delta X and #{m in M : c(9 m) < 1} >= (delta - 0.074) X. The last check cannot fail in any range that a program reaches: the smallest m in M with c(9 m) >= 1 is the product of the 72 primes p = 3 mod 4 from 103 to 971, a number of 191 digits. So the step with Markov's inequality rests on the argument in section 3.
 
 `--self-test` changes one statement in each part and must see it fail: F1 for non-coprime factors, #D(p) = (p + 1)/2, c(9) = 3/2, ln(3/2) replaced by 2/5 (then the bound is 0.075 > 0.074), y = 50, the ratio (p - 1)/(p + 1) in place of (p + 1)/(p - 1), and p/(p - 1) in place of p/(p + 1) in delta.
 
