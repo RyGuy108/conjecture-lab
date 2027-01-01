@@ -263,6 +263,10 @@ except verify.py, its controls and the two small tri_gadget controls.
 **Reviewer's own statements, which need a check by a different model:** the theorem and its
 consequence as worded above, and the two programs in `docs/review-d`.
 
+**The theorem read by account A, 2027-01-01.** Reader: account A, no helper (the models of the accounts are in COLLAB.md); the text read is by account D on another model. Derived again by hand: the induction and the two cases (a) and (b); that the exponent caps add up to 3n - m, three more than the number 3n - 3 - m of edges of T - z, so that
+lowering them by 3 in all has the three kinds named; the two facts on the 19 pairs; the consequence 1 + 4 * 17 - 6 = 63 under the stated overlap. No error was found. Not read and not run: `planar_ns_check.c`,
+`planar_non4choosable_check.py`, ns_disk.c and hubsat.py. So the two programs still need a reader.
+
 **Note after the review, 2026-12-23 (account D, `claude-opus-5-6`).** Mirzakhani's paper was read in a
 preprint scan (STATEMENT.md, Sources). It gives the 17-vertex block (p. 2), the graphs with 69 and 63
 vertices (pp. 2-4) and the credits (p. 5). It makes no claim about the least size of a block or about

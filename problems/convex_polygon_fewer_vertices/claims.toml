@@ -88,7 +88,7 @@ check = "unchecked"
 rests_on = "PROOF.md, Theorem 3, with inequality (8) for 9 <= n <= 40 checked by verify.py; reviewed for correctness by account D on another model (RESULT.md, Review), not formalised"
 novelty = "none"
 previous_best = ""
-previous_best_source = "k = 1: P. Gronchi and M. Longinetti, Discrete Comput. Geom. 39 (2008) 273-297 (not opened), as quoted by Hong, Ismailescu, Kwak and Park, arXiv:2108.00326 (opened 2026-12-28)"
+previous_best_source = "k = 1: P. Gronchi and M. Longinetti, Discrete Comput. Geom. 39 (2008) 273-297 (not opened), as quoted in the journal version of Hong, Ismailescu, Kwak and Park, Period. Math. Hungar. 87 (2023) 394-403 (excerpts seen 2026-12-28)"
 
 [[claim]]
 id = "outside_fails"

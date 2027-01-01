@@ -13,7 +13,7 @@ check = "ci"
 verify = "verify.py"
 record = "result.json"
 bind = { value = "/needs_four/order", k = "/needs_four/k" }
-rests_on = "PROOF.md, Lemmas 2, 3 and 4 and the completeness of the generation (Section 4): hand proofs, unreviewed. verify.py repeats the generation and solves the game exactly"
+rests_on = "PROOF.md, Lemmas 2, 3 and 4 and the completeness of the generation (Section 4): hand proofs, reviewed for correctness by account D on another model (RESULT.md, Review). verify.py repeats the generation and solves the game exactly"
 novelty = "none"
 previous_best = "<= 14"
 previous_best_source = "Brendle, Lacaze-Masmonteil, Ueckerdt, arXiv:2612.35905v1, Construction 3.2 and Proposition 3.3 (opened 2026-12-24)"
