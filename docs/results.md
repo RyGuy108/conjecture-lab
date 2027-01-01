@@ -634,7 +634,7 @@ Four nonlinear codes beat the 2010 table of Charon, Cohen, Hudry, Lobstein (Eur.
 - **Strength:** 🔵 Computation or explicit construction, every recorded claim checked by a script in CI
 - **Checks:** `verify.py`, `verify_upper.py`, SAT proofs: unchecked
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `8b29b687ea7b`
 
 14 \<= R(K4^(3)-e, K5^(3); 3) \<= 15. Upper bound: there is no 2-colouring of the triples of 15 points with at most 2 red triples on every 4 points and a red triple on every 5, by a flag-algebra type certificate with exact counts and integrality inequalities (upper15\_certificate.json), checked in integers by verify\_upper.py over all 5,353 good colourings of 7 points; the bound in the literature is 16 (Lidický and Pfender, arXiv:1704.03592). No earlier source for 15 was found, but Zenodo, Google Scholar, MathSciNet and the papers citing Lidický and Pfender were not searched, and no novelty review has been made. Lower bound: a reproduction, not new (Exoo 1987, as cited there), from a 13-point colouring invariant under x -\> x+1, x -\> 3x on Z\_13, checked by verify.py. n = 14 is not decided. Computational evidence only, with LRAT proofs accepted by the repo's own lrat\_check.c, unchecked by any established checker and not stored: of the 18 cases by largest codegree, 11 are refuted (codegree 1, 2, 6, 7 and one of two with 3), so a 14-point colouring would have largest codegree 3, 4 or 5 (codegree\_manifest.json); an older cube-and-conquer (cube\_manifest.json) has 5,429 cubes open. Solver output without a certificate: no 14-point colouring is invariant under a permutation of 126 of the 134 non-identity cycle types of S\_14 (8 timed out).
 
