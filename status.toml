@@ -288,6 +288,18 @@ statement = "Uniqueness of the finagle point (Tovey, p. 3); of the strong point,
 lemma_check = "check_lemmas.py"
 reviewed_commit = "47ac44c8bf6f0cc2d0c98cb014fec4e504c68244"
 
+[problems.even_shift_rado_numbers]
+title = "Even-shift Rado numbers: R^e_0(a,b) = a(a+b)(a+b-1) + b for every 2 <= a <= b with a + b even"
+status = "partial"
+area = "ramsey"
+summary = "For a x + b y = z with a + b even and 2 <= a <= b, the even-shift Rado number with chi(1) = 0 is a(a+b)(a+b-1) + b, the case left open by Hopkins (2021). Written proof, waiting for review; checked by computer for a + b <= 26."
+claim = "Even-shift Rado numbers (B. Hopkins, Introducing shift-constrained Rado numbers, INTEGERS 21A (2021) A16, p. 12: 'we have not determined R^e_0(a,b) for a+b even with a>1'). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every 2 <= a <= b with a + b even, R^e_0(a,b) = a(a+b)(a+b-1) + b; more strongly, no 2-colouring of [1, a(a+b)(a+b-1) + b] with chi(1) = 0 whose first 1 is at an odd position avoids monochromatic solutions. Fact D0 and the chain of case II.1 are Claim 2.1 and Section 2 of Guo and Sun (JCTA 115 (2008) 345-353, arXiv:math/0601409), proved again with ranges for the smaller N; a = 1 is Hopkins's Theorem 4 (which lists R^e_0(1,1) = 1; it is 2). Checked in CI: R^e_0(a,b) = a(a+b)(a+b-1) + b for all 78 pairs with a + b <= 26 (the colouring of [1, N-1] and a complete search of [1, N], from the definitions), the colouring for a + b <= 40, and the case tree, the Coverage Lemma and the stronger form on small cases (check_lemmas.py). The statement for all pairs is checked by no program. The only work citing the source, P. Graham (Hexagon 2611.00866), treats the golden shift, and GitHub blakestone-x/math treats Conjecture 2 (golden shift), not this question. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet, zbMATH and Zenodo were not searched."
+verify = ["verify.py"]
+source = ["https://math.colgate.edu/~integers/graham16/graham16.pdf"]
+statement = "Section 5, p. 12"
+lemma_check = "check_lemmas.py"
+
+
 [problems.ex_c6_small]
 title = "Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds"
 status = "open"
@@ -687,7 +699,6 @@ verify = ["verify.py"]
 source = ["https://math.colgate.edu/~integers/j3proc/j3proc.pdf", "https://math.colgate.edu/~integers/a11int2009/a11int2009.pdf"]
 statement = "Section 4.1 (three questions) of EKSY, and the question on p. 2 of Khan (2011)"
 lemma_check = "check_lemmas.py"
-
 
 [problems.monotone_linked_pairs]
 title = "Pairs of points joined by monotone sequences"

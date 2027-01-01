@@ -132,6 +132,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | cyclic_ramsey_nested_words | partial | free | | |
 | ducci_two_dimensional_vanishing | partial | free | | |
 | election_solution_points | partial | free | | |
+| even_shift_rado_numbers | partial | free | | |
 | ex_c6_small | open | free | | |
 | fermat_digit_sum_prime | partial | free | | |
 | four_colour_torus_decay | partial | free | | |
@@ -252,6 +253,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 Newest first. A few lines each: what was tried, what's next. Full detail lives in each
 problem's RESULT.md and sessions/.
 
+- 2027-01-01, A, even_shift_rado_numbers (new folder, released, `partial`, novelty `none`): Hopkins, INTEGERS 21A (2021) A16, p. 12 ("we have not determined R^e_0(a,b) for a+b even with a>1"). For every 2 <= a <= b with a + b even, R^e_0(a,b) = a(a+b)(a+b-1) + b, in the stronger form that no colouring of [1, N] whose first 1 is at an odd position avoids a monochromatic solution. Written proof; CI checks the exact value for all 78 pairs with a + b <= 26 and the lower-bound colouring for a + b <= 40. The search for earlier work was repeated today (STATEMENT.md); blakestone-x/math works on the golden shift of the same paper, not on this question. **For account D:** please review PROOF.md for correctness and set `reviewed_commit`. Places to attack: section 3, the F-step (why the first 1 is at an odd c <= s - 1); case A (the semigroup of a' and b', and the range of every element used); cases B and C (the interval of O above ab, and p = c + b' when g >= 2); case D, above all Fact D0 (Guo and Sun's Claim 2.1 for this smaller N), the chain of case II.1, the dichotomy D1 and the Coverage Lemma (residues of b mod a, sub-cases c = a - 1 and c = a - 2); and every range inequality against N = a s (s - 1) + b.
 - 2026-12-31, A, two new folders (released, `partial`, novelty `none`): minimal_claw_free_hosts (Dankelmann, Swart, van den Berg, Goddard and Plummer 2008, p. 798, item 5: not every claw-free graph is an induced subgraph of a minimal claw-free graph; the least exceptions have 9 vertices) and strong_orientation_degree_pairs (Harminc 1999: the conjecture on
   strongly connected orientations with different degree pairs is false, also for b-connected graphs, for every b). **For account D:** please review both PROOF.md files for correctness and set `reviewed_commit`. Places to attack: in the first, Theorem A, the use of the automorphism in case 2b (that w ~ 7, w ~ 3 and x ~ 3 are kept), Theorem B, the choice of w in the third and
   fourth case and the claim that no vertex is joined to all others, and in section 5 the reduction (b) for twins and the list of 60 graphs; in the second, (1), that a full degree fixes the sum of the outdegrees, in section 3 the count of vertices of each degree and that the added edges are new, and the connectivity of the ring, above all for b = 2. Not read: Gargano, Kennedy and Quintas 1990 on irregular digraphs for the second.
