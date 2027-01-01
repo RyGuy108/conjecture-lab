@@ -629,6 +629,17 @@ verify = ["verify.py"]
 lemma_check = "check_lemmas.py"
 reviewed_commit = "80a991488363bd3228aba5a35cf9f2f3c6a73ee3"
 
+[problems.markov_norm_properties]
+title = "Markov inequalities for general norms on polynomials"
+status = "partial"
+area = "physics"
+summary = "A. Markov's inequality and a positive Chebyshev constant do not give V. Markov's inequality for a general norm on polynomials. Written proof, waiting for review."
+claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, that answer in the negative questions of M. Baran, L. Bialas-Ciez and others. (1) For every nondecreasing unbounded w >= 1 there is a weighted coefficient norm q on C[z] with ||P'|| <= n w(n) ||P|| for deg P <= n and Chebyshev constant t(q) = 1 that does not have V. Markov's property (Problem 5.1, Dolomites Res. Notes Approx. 10 (2017), p. 165); with w(n) = 1 + log n it has m(q) = m*(q) = 1 (Problem 5.2), is not in the class KL (conjectured for all norms in arXiv:1808.01604v1, Remark 6.9) and has C_inf(q) = 0 < t(q) (against Conjecture 1 of Dolomites Res. Notes Approx. 17 (2024), p. 118). (2) The norm sum (k!)^(-m) ||P^(k)||_E with E = D u {2}, named in the 2017 list, does not have V. Markov's property for any m > 1; for any nonempty compact E it has the property exactly if E has the Hoelder continuity property. (3) Problem 5.3, with the Chebyshev polynomial of degree 0 counted: there is a norm whose Chebyshev polynomials are orthogonal for no compactly supported probability measure, and those of the star z^3 in [0, 1] are orthogonal for no probability measure on the star. (4) Conjectures 1 and 2 of the 2024 paper fail for the compact set |z_1 + z_2| <= 1, |z_1 - z_2| <= 1 in C^2, and Conjecture 2 fails for the unit ball of C^2. In CI: the weights of (1) for w(n) = 1 + floor(log_4 n) up to degree 512. That A. Markov's property alone is not enough was known (Dolomites Res. Notes Approx. 8 (2015), Theorem 2.6, a norm with t(q) = 0). For maximum norms on sets the implication holds by the preprint arXiv:2611.33131. No earlier answer was found in the places listed in STATEMENT.md, but two later papers of the same authors were not read, and neither were Google Scholar, MathSciNet and zbMATH."
+verify = ["verify.py"]
+source = ["doi:10.14658/pupj-drna-2017-special_issue-15", "arXiv:1808.01604"]
+statement = "Problems 5.1, 5.2 and 5.3 of the 2017 list (p. 165)"
+lemma_check = "check_lemmas.py"
+
 [problems.matmul_small_formats]
 title = "Fast matrix multiplication schemes in small formats"
 status = "open"
@@ -1356,3 +1367,14 @@ area = "ramsey"
 summary = "WS(7) ≥ 2154, WS(8) ≥ 7002 and WS(9) ≥ 22620. The entries on Leaps in Bounds are better."
 claim = "Not a record: WS(7) >= 2154, WS(8) >= 7002, WS(9) >= 22620 (explicit colourings checked by verify.py; corollaries of Rowley's and Ageron et al.'s constructions applied to S(6) >= 538) were already on Leaps in Bounds (certificates dated 2026-11-08, before this problem was added) and have since been beaten there: WS(7) >= 2182 (Eser, 2026-12-12), WS(8) >= 7114 (Amaru, Zenodo 10.5281/zenodo.24538011, 2026-11-25), WS(9) >= 23382 (Shelk-dev, 2026-11-28). Read 2026-12-18; those certificates were not re-checked here."
 verify = ["verify.py"]
+
+[problems.yolk_largest_radius]
+title = "How large can the yolk of a spatial election be?"
+status = "partial"
+area = "geometry"
+summary = "For an odd number of voters in a ball of radius R, the yolk radius is at most R/2 in dimension 3 and 4 (in the plane: known since 1988) and for up to 5 voters, and less than R/sqrt(3) in every dimension. Written proof, waiting for review."
+claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for an extremal problem of C. A. Tovey (Math. Social Sciences 59 (2010) 74-87, section 6; author's version p. 17): for which n points in a unit ball of R^m is the yolk radius largest? The yolk is a smallest ball that meets every median hyperplane. For even n the largest radius is 1, only for n/2 voters at each of two opposite points. For odd n the radius is at most 1/2 if m <= 4 or n <= 5; this is best possible for m >= 2 and n >= 3. For m = 2 this bound is Theorem 1 of Feld, Grofman and Miller (Public Choice 59 (1988) 37-50). For odd n and every m the radius is at most sqrt((n-1)/(3n-1)), which is less than 1/sqrt(3). Theorem 3 describes all configurations with radius 1/2 for m = 2 and m = 3; by it the remark in the paper of 1988 that in the plane the voters must then be at three places holds for n = 3 and not for odd n >= 5. Theorem 5 is the same bound in hyperbolic space: for an odd number of points in dimension at most 4 some ball of radius (1/2) ln 3 meets all median hyperplanes. In CI, in exact arithmetic: eight configurations with 3 to 9 voters whose yolk radius is exactly half the radius of a ball that contains them, among them 5 voters at 4 places in a plane. Not settled: the largest radius for m >= 5 and odd n >= 7, which lies between 1/2 and sqrt((n-1)/(3n-1)). Nothing beyond the paper of 1988 was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["https://isye.gatech.edu/~ctovey/publications/papers/yolkshrink.pdf", "doi:10.1016/j.mathsocsci.2009.09.006"]
+statement = "Section 6, extremal problems (author's version p. 17)"
+lemma_check = "check_lemmas.py"
