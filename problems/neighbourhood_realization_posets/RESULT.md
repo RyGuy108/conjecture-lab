@@ -18,7 +18,7 @@ Python 3.13 on a cloud machine, 2026-12-27.
 | --- | --- | --- |
 | 15 posets with their realizations, and the digraph without one | `uv run python problems/neighbourhood_realization_posets/verify.py` | under 1 s |
 | The steps of both proofs on small cases | `uv run python problems/neighbourhood_realization_posets/check_lemmas.py` | 2 s |
-| Six wrong variants, all noticed | `... check_lemmas.py --self-test` | under 1 s |
+| Eight wrong variants, all noticed | `... check_lemmas.py --self-test` | under 1 s |
 | Controls: 3 good, 26 bad | `uv run conjecture-lab check` | |
 
 The proof was written by account A and read twice line by line on the same model.

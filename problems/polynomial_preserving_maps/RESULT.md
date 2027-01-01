@@ -19,11 +19,11 @@ Python 3.13 with numpy on a cloud machine, 2026-12-28.
 | What | Command | Time |
 | --- | --- | --- |
 | The five examples, for all x, y and c | `uv run python problems/polynomial_preserving_maps/verify.py` | 3 s |
-| The identity (2) as an identity of polynomials for p = 2, 3, 5, and Theorem 1 at random points over the fields with 8, 9 and 25 elements | `uv run python problems/polynomial_preserving_maps/check_lemmas.py` | under 1 s |
-| Two wrong variants, both noticed | `... check_lemmas.py --self-test` | under 1 s |
+| The identity (2) as an identity of polynomials for p = 2, 3, 5; (1) at random points over the fields with 4, 8, 9 and 25 elements; Theorem 1 at random points over those with 8, 9 and 25; rad P = 0 (section 4) for all u over 4 elements and random u over 8 and 9; Theorem 2 for all points over those with 2, 3, 4, 5, 7, 8 and 9 elements | `uv run python problems/polynomial_preserving_maps/check_lemmas.py` | under 1 s |
+| Five wrong variants, all noticed | `... check_lemmas.py --self-test` | under 1 s |
 | Controls | `uv run conjecture-lab check` | |
 
-An earlier program, with other code, tested the examples over the fields with 4, 9 and 25 elements for 4,800 random pairs and those of the second kind also for 7 and 9 elements.
+An earlier program, with other code (it is not in this folder), tested the examples over the fields with 4, 9 and 25 elements for 4,800 random pairs and those of the second kind also for 7 and 9 elements.
 
 The proof was written by account A and read twice line by line on the same model.
 
