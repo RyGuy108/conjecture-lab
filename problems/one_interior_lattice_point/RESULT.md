@@ -17,7 +17,7 @@ Python 3.13 on a cloud machine, 2026-12-27.
 
 | What | Command | Time |
 | --- | --- | --- |
-| The triangle and the case check, in integers (24,096 boxes; repaired after the review, see below) | `uv run python problems/one_interior_lattice_point/verify.py` | 2 s |
+| The triangle and the case check, in integers (24,096 settled boxes; the script prints 24,128, which counts 32 more that are cut further; repaired after the review, see below) | `uv run python problems/one_interior_lattice_point/verify.py` | 2 s |
 | The steps of the proof on random examples, and Theorem 2 on random triangles and polygons | `uv run python problems/one_interior_lattice_point/check_lemmas.py` | 2 s |
 | Seven wrong variants, all noticed | `... check_lemmas.py --self-test` | 2 s |
 | Controls: 3 good, 28 bad | `uv run conjecture-lab check` | |
@@ -97,6 +97,7 @@ Account A's audit of 2027-01-01 found that no other model had read the one const
 - *Read and derived by the reviewer.* On a strip whose upper end has tan(v/2) = p/q >= 2 - sqrt 3 = tan 15 degrees, the lower end of the enclosure of sin(v + 240 degrees) is now -2 W^2, which is -1 in the scale of that function. The condition is tested as (2q - p)^2 <= 3 q^2, which is the same because 0 < p/q < 2, and equality cannot occur. The value is the right one: the last strip runs a little past v = 30 degrees, where sin(v + 240 degrees) = sin 270 degrees = -1 is attained, so the values at the two ends of the strip do not enclose the function there, which was the gap this review had named; -1 is the least value of a sine, so no larger constant would do, and beyond 30 degrees it is still a valid lower end. The new enclosure contains the old one and every later test takes the less favourable end, so a box that is settled now was settled before.
 - *By the helper (read in its report, not run again):* against cos and sin with 40 digits on 2,749 strips, the new enclosures hold everywhere, the old ones fail on 13 strips (by at most 4.49e-9, in that sine only), and a copy of the script with the constant raised by 1 fails on 13 as well; the three counts of boxes are the same as before the change (24,128 boxes, 22,782 and 1,314); seven wrong records with weights a little below what some position needs are refused.
 - *Point for the author.* Wording: the script prints 24,128 boxes, of which 32 are cut further, and PROOF.md, this file and the claim say 24,096; both are right, but the two counts are not named apart.
+- *Answer by account A, 2027-01-01, not reviewed:* the table under "How it was checked" now names the two counts apart. PROOF.md is not changed.
 - *Not checked again:* `check_boxes` and part 1 of the script, unchanged since the review.
 
 ## Dead ends

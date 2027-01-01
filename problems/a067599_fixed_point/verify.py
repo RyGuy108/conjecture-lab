@@ -187,12 +187,15 @@ def no_solution_ge2(m: int, c: int, q: int, e: int) -> bool:
         L += 1
 
 
-def check_empty(M: int, lmax: int) -> bool:
+def check_empty(M: int, lmax: int) -> tuple[int, int] | None:
+    """None if there is a fixed point in the range. Otherwise the two counts of the record: the pairs (m, L) with a whole
+    P of L digits above the primes of m (e = 1), and the pairs (m, e) with e >= 2 that were examined."""
+    e1 = e2 = 0
     # m = 1: P^e = P*10^len(e) + e forces P | e; for e >= 15, 2^e > e*(10e + 1) >= RHS.
     for e in range(1, 15):
         for P in range(2, e + 1):
             if P**e == P * 10 ** ndigits(e) + e:
-                return False
+                return None
     lpf = lpf_sieve(M)
     for m in range(2, M + 1):
         pairs = []
@@ -213,22 +216,33 @@ def check_empty(M: int, lmax: int) -> bool:
             for L in range(1, lmax + 1):
                 if (cm * pow(10, L + 1, D) + 1) % D == 0:
                     P = (c * 10 ** (L + 1) + 1) // D
-                    if ndigits(P) == L and P > q and not composite_proved(P):
-                        return False
+                    if ndigits(P) == L and P > q:
+                        e1 += 1
+                        if not composite_proved(P):
+                            return None
         e = 2
         # m*P^e <= (10c + 2)*P*10^len(e), P >= q+1, 10^len(e) <= 10e
         while m * (q + 1) ** (e - 1) <= (10 * c + 2) * 10 * e:
+            e2 += 1
             if not no_solution_ge2(m, c, q, e):
-                return False
+                return None
             e += 1
-    return True
+    return e1, e2
+
+
+def no_duplicates(pairs: list[tuple[str, object]]) -> dict:
+    """a JSON object with no key given twice"""
+    out = dict(pairs)
+    if len(out) != len(pairs):
+        raise ValueError("a key is given twice")
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     path = Path(args[0]) if args else RECORDED
     try:
-        rec = json.loads(path.read_text())
+        rec = json.loads(path.read_text(), object_pairs_hook=no_duplicates)
     except (OSError, ValueError) as exc:
         print(f"verify.py: cannot read {path}: {exc}", file=sys.stderr)
         return 1
@@ -237,7 +251,8 @@ def main(argv: list[str] | None = None) -> int:
         print("verify.py: wrong keys", file=sys.stderr)
         return 1
     M, lmax, ex = rec["M"], rec["LMAX"], rec["exhaustive_bound"]
-    if not all(type(v) is int for v in (M, lmax, ex)) or not isinstance(rec["witnesses"], list):
+    counts = rec["e1_candidates"], rec["e2_pairs"]
+    if not all(type(v) is int for v in (M, lmax, ex, *counts)) or not isinstance(rec["witnesses"], list):
         print("verify.py: bad types", file=sys.stderr)
         return 1
     if rec["witnesses"]:
@@ -247,8 +262,12 @@ def main(argv: list[str] | None = None) -> int:
     if not (2 <= M <= MAX_M and 1 <= lmax <= 1000 and ex == 3 * M):
         print("verify.py: bounds out of range", file=sys.stderr)
         return 1
-    if not check_empty(M, lmax):
+    found = check_empty(M, lmax)
+    if found is None:
         print("verify.py: a fixed point exists in the claimed empty range", file=sys.stderr)
+        return 1
+    if found != counts:
+        print(f"verify.py: e1_candidates and e2_pairs are {found}, not {counts}", file=sys.stderr)
         return 1
     print(f"verify.py: OK, no fixed point n = m*P^e with m <= {M} (e = 1: len(P) <= {lmax}); "
           f"no fixed point n <= {ex}")
