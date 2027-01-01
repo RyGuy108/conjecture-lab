@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (140 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **149** |
+| **Problems** (141 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **150** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 56 |
-| 🟡 Written proof, waiting for a review of its current text | 2 |
+| 🟡 Written proof, waiting for a review of its current text | 3 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 51 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 9 |
 
-The claim files record **989 single claims**. A script in CI checks 677 of them, 137 were checked by program outside CI, 174 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **997 single claims**. A script in CI checks 681 of them, 137 were checked by program outside CI, 178 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -228,6 +228,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Products of totally positive matrices with changed signs](problems/totally_positive_sign_factors/) | Every real square matrix is a product of three totally positive matrices with changed signs, and two do not suffice. A number asked for in 2007. Written proof, reviewed for correctness by another model; eight products in CI. [Details](docs/results.md#totally_positive_sign_factors) |
 | 🟢 | [The largest Hall exponent of the line digraph of a strong tournament](problems/tournament_hall_exponent/) | Among the strong tournaments of order n, the one named by Brualdi and Kiernan has the line digraph with the largest Hall exponent, for every n. Written proof, reviewed for correctness by another model. [Details](docs/results.md#tournament_hall_exponent) |
 | 🟢 | [Largest spectral norm and least trace norm of tournament matrices](problems/tournament_singular_values/) | The strongly connected tournament of largest spectral norm is the transitive one with a single arc turned, as conjectured in 1999. Written proof, reviewed for correctness by another model. [Details](docs/results.md#tournament_singular_values) |
+| 🟡 | [Kwong's constants for definite solutions of A^2 X + X A^2 + t A X A = B](problems/kwong_definite_solutions/) | The largest t for which X is always positive semidefinite is 2 plus the first zero of a polynomial counting alternating sign matrices, for every n ≥ 3. Written proof, certificates in CI; the upper bounds for n ≤ 8 are Kwong and Dever's. [Details](docs/results.md#kwong_definite_solutions) |
 
 ### Mathematical physics and dynamics
 
