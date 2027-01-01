@@ -763,6 +763,17 @@ claim = "Explicit strength-3 mixed OAs, all checked by exact triple counting in 
 verify = ["verify.py"]
 sat_proofs = "off-ci"
 
+[problems.mixer_best_loading]
+title = "The best way to load a one-dimensional mixer"
+status = "partial"
+area = "physics"
+summary = "The best half loads of a mixer with n cells in a row are 1001 1001 … and its complement, for every even n; proved for powers of 2 in 1983. Also from which step on. Written proof, waiting for review."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, for the case left open by K. Uchimura, T. Yoshizawa and K. Shimura (J. Oper. Res. Soc. Japan 26 (1983) 85-104, p. 100). Particles on a row of n cells move to each neighbour cell with probability q (0 < q <= 1/2), stay otherwise, and stay at the ends instead of leaving the row; a half load fills n/2 cells with the first kind of particles. For every even n the optimal half loads in the order defined in the source (as many as possible of the slowest modes absent) are exactly 1001 1001 ..., cut after n cells, and its complement; the source proves this for n = 2^m. For the distance from the uniform mixture after N steps: these two are the only best half loads for all N >= 1 if q > 1/3, for all N >= 2 if q = 1/3, and for all N >= 1 + (3n)^(1/3) (1-2q)/q if q < 1/3; after one step, if q < 1/3 and n >= 4, the alternating loads are the only best ones. Also proved: the best load if one third of the cells hold the first kind, and the best half loads on a closed loop for q <= 1/3, and for q >= 1/3 if 4 divides n. In CI: the first statement for all even n <= 16, exactly, and the first step at which the two loads win for 30 pairs (n, q). No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["doi:10.15807/jorsj.26.85"]
+statement = "Section 5 (b), p. 100"
+lemma_check = "check_lemmas.py"
+
 [problems.modular_hyperbola_sum_difference]
 title = "Sums against differences on the modular hyperbola xy = 1 mod n: densities and normal order of c(n)"
 status = "partial"

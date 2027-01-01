@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (148 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **157** |
+| **Problems** (149 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **158** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 60 |
-| 🟡 Written proof, waiting for a review of its current text | 6 |
+| 🟡 Written proof, waiting for a review of its current text | 7 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 51 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 9 |
 
-The claim files record **1035 single claims**. A script in CI checks 699 of them, 137 were checked by program outside CI, 198 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **1040 single claims**. A script in CI checks 701 of them, 137 were checked by program outside CI, 201 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -246,6 +246,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Markov inequalities for general norms on polynomials](problems/markov_norm_properties/) | A. Markov's inequality and a positive Chebyshev constant do not give V. Markov's inequality for a general norm on polynomials. Written proof, reviewed for correctness by another model. [Details](docs/results.md#markov_norm_properties) |
 | 🟢 | [The (1+N)-vortex problem with identical weak vortices has exactly three relative equilibria](problems/one_plus_n_vortex_equilibria/) | The limit potential has exactly three critical points up to symmetry, for every N ≥ 3. [Details](docs/results.md#one_plus_n_vortex_equilibria) |
 | 🟢 | [Compact sets on the line whose gaps all have rational equilibrium measure](problems/rational_gap_measures/) | Such a set need not be a polynomial generalized Julia set, nor a decreasing intersection of polynomial inverse images of [-1, 1]; the latter are described. Written proof, reviewed. [Details](docs/results.md#rational_gap_measures) |
+| 🟡 | [The best way to load a one-dimensional mixer](problems/mixer_best_loading/) | The best half loads of a mixer with n cells in a row are 1001 1001 … and its complement, for every even n; proved for powers of 2 in 1983. Also from which step on. Written proof, waiting for review. [Details](docs/results.md#mixer_best_loading) |
 | 🔵 | [Small dense Kuramoto networks with a stable unsynchronized state](problems/kuramoto_small_witness/) | Exact examples, such as density 29/43 on 44 oscillators. They follow from a published theorem. [Details](docs/results.md#kuramoto_small_witness) |
 | 🔵 | [Rigorous bounds on the square-lattice site percolation threshold](problems/percolation_threshold_bounds/) | p_c ≤ 0.64614, a reproduction. Later claims by others, not reviewed, are lower. [Details](docs/results.md#percolation_threshold_bounds) |
 | ⚪ | [Existence proofs for numerically found three-body periodic orbits](problems/three_body_orbit_proofs/) | Sixteen periodic free-fall orbits, found numerically by Hristov and others, exist. [Details](docs/results.md#three_body_orbit_proofs) |
