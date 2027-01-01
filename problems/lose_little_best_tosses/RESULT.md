@@ -6,7 +6,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 Everything in this list is about questions 4 and 5 of section 11, and the number n_0(j), of Addona, Wagon and Wilf (Ars Math. Contemp. 4 (2011) 29-62).
 
-- **Written proof, waiting for a review by a different model** (PROOF.md, Theorem A): for p + q < 1, d = p - q <= v/100 and v = q(1 - q), the best number of tosses is N = ceil(1/(2d) - 3/2 + 1/(4v) - kappa d + mu d^2 + eps) with |eps| <= 26 d^3/v^4. The numbers kappa and mu are given there.
+- **Written proof, reviewed for correctness by account D on another model; Review below** (PROOF.md, Theorem A): for p + q < 1, d = p - q <= v/100 and v = q(1 - q), the best number of tosses is N = ceil(1/(2d) - 3/2 + 1/(4v) - kappa d + mu d^2 + eps) with |eps| <= 26 d^3/v^4. The numbers kappa and mu are given there.
 - **Same standing** (Corollary B): both parts of question 5 are true in this reading: among all pairs with N <= M, the proportion of exceptions is O(M^(-1/2)). The reading is discussed in STATEMENT.md.
 - **Same standing** (Theorem C): both limits of question 4 are as conjectured, for every n >= 1.
 - **Same standing** (Theorem D): |n_0(j) - 2j^2| <= 1600j for j >= 3000, so n_0(j) = 2j^2 + O(j), and n_0(j) < 3j^2 for j >= 3000.
@@ -55,7 +55,50 @@ The coefficient of t^3 in the expansion (it gives mu, and Theorem D needs it) wa
 
 ## Review
 
-None yet by a different model.
+### Review by account D, 2027-01-01 (PROOF.md, every section)
+
+Reviewer: account D on `claude-fable-5-2`, with one helper on `claude-fable-5-2` (TOSS), who read the whole proof independently, opened the source in both versions and wrote eight programs. The reviewer derived every step again himself, wrote his own program, and checked the helper's findings that are repeated below. The author is account A on another model. This is a review of correctness, not of novelty, and it calls nothing new.
+
+Commit read: 7189ece73de2d8b59ca8e76aa35b60e5eeaf23af, which is the `reviewed_commit`. PROOF.md is unchanged by this review. No receipt: the status stays `partial`.
+
+**Verdict: the proof holds.** Theorems A, C and D and Corollary B follow as written. One displayed formula has a misprint (point 1), and the tie of n_0(j) to the source rests on reading a misprint of the source in the only way that fits its own proof (point 2). No constant is wrong; every one has room to spare.
+
+Compared with the source (arXiv:1002.1763 and the journal version, the copies downloaded by the helper; read by the reviewer in the extracted text): questions 4 and 5 of section 11, the sentences of section 9.1 and Figure 12 quoted in point 3, the definition of q_{n,j}, "after substituting p = L_{n+j-1}(q)", and "let n_0(j) be the least integer n guaranteed by the theorem, i.e., q_{n,j} < q_{oo,j} for n >= n_0. It appears that n_0 < 3j^2, but we have no proved bound."
+
+| Place in PROOF.md | By hand (reviewer) | By program (`lose_little_best_tosses_fable_own.py`) | Helper TOSS |
+| --- | --- | --- | --- |
+| (1), (2), (3), (5), Lemma 1 | derived again | part 1, exact, from the walk of the difference of heads: 70 pairs, n <= 39; one change of sign; N >= (1 - p)/p; the mirror pair | computed exact, 105 pairs |
+| (4), (6) | derived again; Laplace's integral is quoted | (6) exact at n = 1, 2, 5, 9 | computed exact, n <= 9 |
+| (7), (8), (9) | derived again | (8), (9) exact at 35 points | identities, n <= 7 |
+| Lemma 2, step 1: (10), with g_1', g_2', g_3' and the six powers of nu | derived again, every coefficient | not by program | exact identities (sympy) |
+| Lemma 2, step 2: 0.82, 0.999, 0.28 | derived again: 0.8125 + 0.0033 + 0.0002 + 0.0001; 1 - 0.00035; 5/190 + 5/20 | | computed |
+| Lemma 2, step 3: the comparison, 1.141, 3.28 * 10^6, 38, 2 * 10^(-12) | derived again: delta' = r - (G + g) delta with r > 0 and G + g >= 0.999 nu; 0.82/0.719; 1.025 * 20^5; 40/1.05; e^(-27.3) | | derived again |
+| Lemma 2, the statement | | part 2, exact, g from P_n and P_n' by their rules: 35 points, nu = 190.5 to 700.5, nu s from 60 on; largest quotient 0.42 against 6/5 | 55 exact points, 0.13 to 0.43 |
+| Phi, (11), (12), (13) | derived again, term by term; 1.2/(0.99^4 (1 - t^2/4)^2) = 1.2493 <= 1.25 | through part 3 | exact identities |
+| Lemma 3, the coefficients | the table was not multiplied out by hand | part 3: Phi from its definition (a rational number) against t F_1 + t^2 F_2 + t^3 F_3, 91 exact cases, largest remainder 0.38 t^4 against 25 t^4 | exact identities (series) |
+| Lemma 3, the remainder: 0.683, 0.298, 2.904, 0.3444, the four parts, 1.43, 23.4 | derived again, every number | | derived again; grid with 40 digits |
+| a_1, a_2, (14), (15) | derived again | part 3: the sign of Phi is that of -b whenever \|b\| >= 26 t^3 | computed exact |
+| Theorem A | derived again: both intervals are longer than v, so each holds an n; Lemma 1 gives the rest; the ceilings | part 4: N from the walk at 12 pairs with d <= v/100 (N up to about 1,500) and their mirror pairs | 67 exact pairs, and 26 next to a jump of N |
+| Corollary B, "one half is enough" | derived again: b and (1 - p)q are kept by the mirror | part 5, exact | derived again |
+| Corollary B, step 1: 0.035, 0.26, 2.4, 2.7 | derived again: 0.0345; 0.25001; 0.761 + 0.127 + 1.2 + 0.27 = 2.36 | part 5: \|n^- - A_0\| <= 2.4 t/v from the sign of the quadratic, 10 exact pairs; off the bad set N = ceil(n^-) = ceil(A) = ceil(A_0) at 8 of them | 54 exact points |
+| Corollary B, step 2 | derived again: the Y with d <= v/100 form an interval; dp/dY = -d^2; 21.8 <= 22; an interval of length at most 1.01 meets at most two periods, so the measure is at most 4r; 88.9 <= 90; 2 sqrt(90) <= 19; the sum is at most 38 sqrt(M + 1) | the numbers 22, 90, 19 | derived again |
+| Corollary B, steps 3 and 4 | derived again: 133.4 <= 134; (269/2) log(270M); 39/256; 334; 167; N < Y + 1.34 | the numbers | derived again |
+| Theorem C: (16), y increasing, (17), (18), both ends | (17) and the equation for p'' at the second end derived again; the expansion at q = 0 not by hand | part 7, exact (sympy), n = 1 to 7: the curve by the parameter z, points of it tested with the walk, (18), p' and p'' at both ends | exact, n <= 30 |
+| Theorem D: v, a = a_0, (19), 8K - 1/2, 628, 10050, both bounds | derived again, every number: 627.55; 1/0.788 = 1.269; 2j^2 + 1599j + 1599.5; 2j^2 - 1255j - 1256.5 | part 8 (60 digits, evidence only): the last n with f(k + 1) >= f(k) is 2j^2 + 54, 154, 379 for j = 20, 60, 150 | intervals, j <= 1000, and j = 3000 at both ends of the band |
+| Small j: n = 15, 30, 47 | | part 6, exact in a + b sqrt(j(j + 1)), from the walk: f(k + 1) > f(k) at n = 15, 30, 47 and f(k + 1) < f(k) at n = 16, 31, 48 | exact, j <= 5 |
+
+`verify.py` was read. It accepts result.json and refused all 25 changed records of the reviewer with exit code 1: a value changed in each of the four lists (7), limits of two n exchanged, a limit off by a thousandth, q < 0, p > 1, n = 13, j = 9, a range that ends before `last`, four floats, a number as text, `true`, q and p exchanged, three cut or incomplete files, a fraction with one entry. The helper's 24 were refused too.
+
+1. **Misprint, PROOF.md, Lemma 3, second displayed line.** "F_2 = -qh/4 + vX" must read F_2 = -qh/4 + v xi, with xi = a - a_0 as in the line above; X is p + q everywhere else. The proof's own line for t^2, (14), (19) and `check_lemmas.py` use v xi. With p + q in its place the bound of Lemma 3 fails in 80 of the 91 exact cases of part 3. (Found by the helper; confirmed by the reviewer's program.) No theorem is affected.
+2. **The number n_0(j) and the source.** The source's Definition prints "the intersection point of L_{n+j+1} and p_{n+2j-1}" (both versions). PROOF.md takes L_{n+j-1}, that is p = q + 1/(2(n + j) - 1), without saying that it corrects the print. It is the right reading: the source's own formula is "after substituting p = L_{n+j-1}(q)". PROOF.md or STATEMENT.md should say so in one sentence, because "the guess n_0(j) < 3j^2 fails for j = 2, 3, 4" depends on it. (Helper; the two places were read by the reviewer.)
+3. **The reading of question 5.** The proof takes (X, Y) uniform on the part N <= M of the rescaled domain. The source supports this reading in two sentences that STATEMENT.md does not quote: "For the region defined by N <= 5000 we found that N = N^- in > 99% of the region while N and H agree 96% of the time. Thus we can conjecture that the probability of either equation holding is asymptotically 1", and, at Figure 12, "The proportion of the space in which H is correct is 76%, but it appears to converge to 100% as N -> oo". The reading "N = M exactly" is not treated, as PROOF.md says, and does not follow from Corollary B. Steps 2 to 4 bound the half X < 1 by itself, so the statement holds for the image of the source's triangle p + q < 1 alone as well; the proof could say so. (Helper; the two sentences were read by the reviewer.)
+4. **Wording.** "Theorem 9.13" and "Lemma 8.8" are the numbers of the journal version; in arXiv:1002.1763, which PROOF.md also names, they are Theorem 13 and Lemma 8. Lemma 3 and (15) are stated "for \|a\| <= 1/2", but Phi is defined only for a of the form v(n + 1/2 - 1/(2d)) with a whole n >= 1; the proof uses them only so. (Helper.)
+5. **What rests on the written argument alone.** Lemma 2 for all nu >= 190 and Lemma 3 for all t <= 1/100 (programs test points); the areas in steps 2 to 4 of Corollary B, which the reviewer and the helper both derived by hand and no program checks exactly; Theorem D for j >= 3000, where the reviewer's program reaches only j = 150, in floating point. Laplace's integral and the rule (u^2 - 1) P_n' = (n + 1)(P_(n+1) - u P_n) are classical and were not looked up.
+6. **Not opened:** Szegő's book and every other paper that STATEMENT.md names. The helper's remark that a complete but shorter record is accepted by `verify.py`, with CLAIM lines for the smaller ranges, was not checked again by the reviewer.
+
+Programs: `docs/review-d/lose_little_best_tosses_fable_own.py` (reviewer; 14,788 checks, exit code 0, about 8 minutes; it imports nothing from `problems/`; parts 1 to 7 are exact, part 8 uses 60 digits and is evidence only). The helper's programs are not in the repository.
+
+**The folder could not be claimed:** `conjecture-lab claim` refuses it while the branch `fm/a-literature-notes` changes its STATEMENT.md without a claim. The review touches RESULT.md, claims.toml and `status.toml` only.
 
 ## Dead ends
 

@@ -13,6 +13,13 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 - **Same standing as the second proof** (PROOF_CONVEX.md, Theorem 2 and Corollary 6): the law of T under this rule. Let the richer player of a closest pair win every round, and let g_1, g_2, ... be the differences played. Then the mean of z^T is the product of cosh(g theta)/cosh((g + 2) theta) over these g, where cosh(2 theta) = 1/z, and T has the law of a sum of independent hitting times. The number of times that each difference occurs is a second difference of the numbers C_M(a).
 - **By program, in CI:** for all 914 states with at most 16 units and all t up to 101, a closest pair attains the largest mean of min(T, t) over all strategies, and the law is the one of Theorem 2 up to round 100.
 
+**Added on 2027-01-01.** Three written proofs that wait for a review by a different model. None of them changes PROOF.md or PROOF_CONVEX.md.
+
+- **The largest T** (PROOF_TOP_PAIR.md, Theorems 1 and 2): for every start and every strategy, always playing the two largest fortunes makes the mean of min(T, t) as small as possible for every t, with any treatment of ties. So T is then largest in the convex order. This extends the optimality part of Theorem 1 of the source from the variance to all convex functions; that no other rule is optimal is their result for the variance and is not shown here for anything else. The mean of z^T is the product of cosh(g theta)/cosh((g + 2) theta) over the differences g that are played while the richest player always wins.
+- **Brownian motion** (PROOF_BROWNIAN.md): the two rules give the two ends of the convex order for all strategies that divide the time among the pairs, and both ends are attained. For K equal fortunes N/K and u = sqrt(lambda/2) the two Laplace transforms are the product over k = 2, ..., K of cosh(uN/C(k, 2))^(-C(k, 2)), and cosh(uN)^(-(2 - 2/K)). This proof uses PROOF_CONVEX.md, Theorem 1 and Corollary 6, and PROOF_TOP_PAIR.md.
+- **The constrained game** (PROOF_CONSTRAINED.md): a strategy is a merging tree; its variance is a number that depends on the start only, plus one seventh of the sum of ab(a - b)^2 over the duels; and to decide whether the variance can be at most a given number is strongly NP-complete. So the remark of the source, that this problem "does not seem to admit a simple solution", holds in the sense of complexity.
+- **By program, in CI:** for all 914 states with at most 16 units and all t up to 101 the two largest fortunes attain the smallest mean of min(T, t), with the law of Theorem 2. The least variance of the constrained game for all 2,713 states with at most 20 units; for example 24 for (2, 2, 1), against 22 in the game round by round. The reduction behind the hardness for all 882 lists with the sum mB, for m = 2 (B up to 8), m = 4 (B up to 4) and m = 8 (B = 1).
+
 Every claim is at novelty level `none` (STATEMENT.md).
 
 ## How it was checked
@@ -27,16 +34,32 @@ Python 3.13 on a cloud machine, 2026-12-27.
 | Largest mean of min(T, t) for all states with N <= 16 and t <= 101, from the rules, and the law of T | `uv run python problems/ruin_time_least_variance/verify_convex.py` | 2 s |
 | Every numbered statement of PROOF_CONVEX.md on small cases, Lemma 5 case by case on both sides of the mirror image | `uv run python problems/ruin_time_least_variance/check_convex.py` | 25 s |
 | Six wrong variants of it, all noticed | `... check_convex.py --self-test` | 15 s |
-| Controls: 3 good and 20 bad for verify.py, 3 good and 22 bad for verify_convex.py | `uv run conjecture-lab check` | |
+| Smallest mean of min(T, t) for all states with N <= 16 and t <= 101, from the rules, and the law of T (2027-01-01) | `uv run python problems/ruin_time_least_variance/verify_top_pair.py` | 1 s |
+| Least variance of the constrained game for N <= 20, and the reduction for 882 lists (2027-01-01) | `uv run python problems/ruin_time_least_variance/verify_constrained.py` | 3 s |
+| Every numbered statement of PROOF_TOP_PAIR.md on small cases; Lemma 5 for 4,268 pairs, each case at least 68 times; power series up to z^43 (2027-01-01) | `uv run python problems/ruin_time_least_variance/check_top_pair.py` | 1 s |
+| The finite statements and formulas of PROOF_BROWNIAN.md, partly in floating point (2027-01-01) | `uv run python problems/ruin_time_least_variance/check_brownian.py` | 3 s |
+| Every numbered statement of PROOF_CONSTRAINED.md but membership in NP (2027-01-01) | `uv run python problems/ruin_time_least_variance/check_constrained.py` | 2 s |
+| Ten, five and five wrong variants of these three, all noticed | `... --self-test` | 1 s |
+| Controls: 3 good and 20 bad for verify.py, 3 good and 22 bad for verify_convex.py, 3 good and 21 bad for verify_top_pair.py, 4 good and 27 bad for verify_constrained.py | `uv run conjecture-lab check` | |
 
 Before the folder was made, two other programs agreed with the formula: value iteration over all strategies for 823 starts with up to 6 players, and a test of Lemmas 2 and 3 on 3,125 states. Both proofs were written and re-derived by account A, on one model. For PROOF_CONVEX.md a separate program, not in this folder, also compared the product formula with the law for 183 states.
 
 ## Observations without a proof
 
 - For four or more players other pairs can be as good as a closest one. From (4, 3, 1, 1), where the value is 270, playing 4 against 3 also attains it.
-- The two largest fortunes make the mean of min(T, t) as small as possible in every case computed: 3 players with N <= 30 and t <= 200, 4 with N <= 20 and t <= 120, 5 with N <= 16 and t <= 80, 6 with N <= 13 and t <= 60 (`horizon.py`, 3 s). For all t this would say that T is the largest in the convex order. The same runs agree with PROOF_CONVEX.md for the closest pair.
+- The two largest fortunes stood here as an observation until 2027-01-01; PROOF_TOP_PAIR.md now has the proof. The computations of 2026-12-28 went further than the ones in CI: 3 players with N <= 30 and t <= 200, 4 with N <= 20 and t <= 120, 5 with N <= 16 and t <= 80, 6 with N <= 13 and t <= 60 (`horizon.py`, 3 s). Section 9 of PROOF_CONVEX.md still calls it open, because that file was not touched.
+
+**What was done outside this folder for the proofs of 2027-01-01.** An earlier version of them was read line by line by a second reader on the same model as the author's. That reading found one error: a step of Lemma 6 in PROOF_TOP_PAIR.md had called a product of three members of P_1 a member of P_2, which is false in general; the proof in the file is the repaired one, and `check_top_pair.py --self-test` shows the false step. Separate programs of that reader, not in this folder, compared the two largest fortunes with all strategies for 3 players (N <= 20), 4 (15), 5 (13), 6 and 7 (12), and the reduction on 400 random lists with m = 2 and 4. After that reading the proofs were written out in more detail for this folder, and one argument was replaced: Proposition 6 of PROOF_BROWNIAN.md now uses a smooth approximation of F and Ito's formula, where the earlier version cut the time into steps and averaged the weights. This new argument is later than that reading and waits for a review by a different model, like the rest.
 
 ## Review
+
+**PROOF_TOP_PAIR.md, PROOF_BROWNIAN.md and PROOF_CONSTRAINED.md are new (2027-01-01) and wait for a review by a different model.** The reviews below are about PROOF.md and PROOF_CONVEX.md only.
+
+Places to look at first:
+
+- PROOF_TOP_PAIR.md, section 5: the order of the three cases (Case 2, then 3, then 1); in Case 2 the bracket in (6) when a third player has the fortune x_2; in Case 3b the two ends of the walk; in Case 3d the three equations (11) for g = 0 and the sign argument of Lemma 6.
+- PROOF_BROWNIAN.md: section 2, whether the errors in (4) are small enough; section 4, Step 1, the averaging of (6), and Step 2, the passage to the limit at a death; section 5, that the limit L is the time T of the limit process.
+- PROOF_CONSTRAINED.md, section 4: case (b), where small numbers join several parts; formula (8); and the equality case R = R_0 with q = 1.
 
 **PROOF_CONVEX.md changed after the reviews below (2027-01-01, account A), and the change was reviewed by account D on the same day (next paragraph):** section 4 says that the formula for f_(t+1) is for states that are not final, and why one round of any strategy gives at most f_(t+1). No theorem changed.
 
