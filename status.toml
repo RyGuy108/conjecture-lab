@@ -614,7 +614,6 @@ verify = ["verify.py"]
 source = ["arXiv:2608.15226"]
 statement = "Section 5, p. 24, unnumbered: determine dmg(KG(n, k))"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "80a991488363bd3228aba5a35cf9f2f3c6a73ee3"
 
 [problems.kuramoto_small_witness]
 title = "Small dense Kuramoto networks with a stable unsynchronized state"

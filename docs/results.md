@@ -763,10 +763,10 @@ Explicit universal cycles give P\_k^n-covers of length C(n,k)+k-1, equal to the 
 **[Damage number of Kneser graphs KG(n, k)](../problems/kneser_damage_number/)**
 
 - **Status:** partial
-- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `80a991488363`
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 dmg(G) = number of vertices one robber can damage against one cop. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: dmg(KG(n,k)) = 2 C(n-2,k-1) for all k \>= 2 and n \>= 2k+2, and C(2k+1,k)/2 \<= dmg(KG(2k+1,k)) \<= 2 C(2k-1,k-1). The lower bound uses a positive semidefinite matrix whose blocks are checked for all n and k by computer algebra (certificate.py). Checked in CI (KG(5,2) from the rules of the game, the others by the cop's strategy and a complete search over closed families): k = 2 for n = 5..14 (5 for the Petersen graph, 2(n-2) for the others) and k = 3 for n = 7..10 (20, 30, 42, 56). The value for n = 2k+1 is open here for k \>= 4. The question is posed in arXiv:2608.15226 (August 2026), which has the upper bound and half of it as a lower bound for n = 2k+1; the value 5 for the Petersen graph and the upper bound for k = 2 are due to Cox and Sanaei (2019). No earlier solution was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH, Zenodo and the trackers of machine-found results were not read.
 

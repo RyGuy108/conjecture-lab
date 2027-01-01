@@ -34,6 +34,8 @@ Y' ⊂ Y and X' ⊂ X, both nonempty.
 So at every time the two differences are a pair of disjoint sets, one inside each of the two differences at any earlier time. The sizes do not increase, hence the pair of sets is constant from some time on (up to its order). Take p in one of the final sets and
 q in the other. At every time one of p, q is in R \ C and the other in C \ R. So each damaged vertex contains exactly one of p, q, and there are 2 C(n-2, k-1) such vertices. ∎
 
+For k = 2 this bound is older: |V| - Δ - 1 = C(n, 2) - C(n-2, 2) - 1 = 2(n-2), which is Theorem 2.9 of D. Cox and A. Sanaei, "The damage number of a graph", Australas. J. Combin. 75(1) (2019), 1-16. So Theorem A for k = 2 says that KG(n, 2) attains their bound for every n >= 6.
+
 ## 3. Reduction of the lower bound to closed families
 
 For a k-set R and y not in R, the *star* of (R, y) is the set of all k-sets F with y in F and F ∩ R empty.
@@ -297,7 +299,13 @@ This proves the lower bound in Theorem A for n >= 3k, and with Section 4 for all
 *Proof of Theorem B.* The upper bound is Lemma 1. Let 𝒟 be as in Lemma 2. Since 2k+1 < 3k for k >= 2 (for k = 2: 5 < 6), all members are near. R has k+1 neighbours, the k-subsets of its complement, and k of them contain y(R). So each R in 𝒟 has at most one neighbour outside 𝒟, and
 at most |𝒟| edges leave 𝒟. The graph is regular of degree k+1 on V = C(2k+1, k) vertices, with the eigenvalues (-1)^i (k+1-i), 0 <= i <= k; the second largest is k-1. So at least (k+1 - (k-1)) |𝒟| (V - |𝒟|)/V edges leave 𝒟. Hence V - |𝒟| <= V/2. ∎
 
-For k = 2 the lower bound is 5, and the cop can keep the damage at 5 (known from the source paper, and found again by `verify.py`). For k = 3 the value is 20 = 2 C(5, 2), by `verify.py`. RESULT.md says what is known for k = 4. We have no proof of the value for any k >= 4.
+The eigenvalues: by Young's rule the functions on the k-sets are the sum of the modules (n-i, i), 0 <= i <= k, each once. Take u as in section 5. By (5.2) with Q = R, N = n and K = k, the sum of u(F) over the k-sets F disjoint from R is (-1)^i C(n-k-i, k-i) u(R). As u is not zero on the
+k-sets and generates the module (n-i, i), this number is the eigenvalue on it. For n = 2k+1 it is (-1)^i (k+1-i).
+
+The edge bound: let a graph with adjacency matrix A be regular of degree r on V vertices, let all eigenvalues of A on the vectors orthogonal to 1 be at most λ, and let x be the indicator vector of 𝒟 minus (|𝒟|/V) 1. Then x is orthogonal to 1, |x|² = |𝒟|(V - |𝒟|)/V, and since (rI - A) 1 = 0,
+the number of edges that leave 𝒟 is x'(rI - A)x >= (r - λ) |𝒟|(V - |𝒟|)/V.
+
+For k = 2 the lower bound is 5, and the cop can keep the damage at 5 (Theorem 4.2 of Cox and Sanaei, cited in section 2, and found again by `verify.py`). For k = 3 the value is 20 = 2 C(5, 2), by `verify.py`. RESULT.md says what is known for k = 4. We have no proof of the value for any k >= 4.
 No positive semidefinite matrix of the form (4.1) can settle this case for all k at once, since it would give the false bound 6 for the Petersen graph.
 
 ## 9. What was checked by program, and what was not
@@ -307,3 +315,4 @@ No positive semidefinite matrix of the form (4.1) can settle this case for all k
 - `certificate.py`: the signs in section 6, for all k and n, the identities (5.9) and (5.13), the values of D and X for d = 2, and the signs for the matrix of section 7 with k = 2.
 - The formulas (5.1) to (5.8), (5.11) and (5.12) are derived by hand for general n and k; `certificate.py` starts from them, and `check_lemmas.py` compares them with the definitions in the cases listed.
 - Not checked by program: the uses of Young's rule and of the Pfaff-Saalschütz sum beyond these cases, and the convexity argument for (6.3) and (6.4) beyond these cases.
+- For odd d the statements of `certificate.py` also hold with λ_i = 1 for all i. So for odd d Theorem 5 depends on formula (4.4) only through the proof of Lemma 4 and the comparison of Lemma 4 with the definitions for k <= 15, d <= 23 in `check_lemmas.py`. The formulas (6.1) and (6.2) are inputs of the certificate.

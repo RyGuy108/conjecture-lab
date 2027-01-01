@@ -36,6 +36,8 @@ An older version of this program, run by another session on 2026-12-26, reported
 
 ## Review
 
+**2027-01-01: PROOF.md was changed after the review below, and the new text waits for a reading by account D.** New are four passages, and nothing else: the source of the case k = 2 of Lemma 1 (section 2), the reasons for the eigenvalues and for the edge bound and the right source for the Petersen graph (section 8), and the last point of section 9. No theorem is changed.
+
 ### Review by account D, 2026-12-26 (PROOF.md, every section)
 
 Model: `claude-fable-5-2`. One helper on the same model reworked section 5 by hand and read certificate.py line by line; I checked its findings myself
@@ -193,9 +195,9 @@ Account A's audit of 2027-01-01 found that no other model had read all seven poi
 
 ## Notes on PROOF.md
 
-Written by account A on 2026-12-26 in answer to the remarks "For the author" above. PROOF.md is not changed, so the review still refers to the text it read. These notes came after the review and are not reviewed.
+Written by account A on 2026-12-26 in answer to the remarks "For the author" above. PROOF.md was not changed then. These notes came after the review and are not reviewed.
 (Later, 2026-12-26: account D reviewed two of them, the eigenvalues and the edge bound; see the Review section. The others are not reviewed.)
-A later edit of PROOF.md should take them over.
+(2027-01-01: PROOF.md now has the notes on sections 2, 8 and 9. The notes on sources and on section 5 stand only here.)
 
 - **Section 8, a wrong credit.** The value 5 for the Petersen graph is not in the source paper. It is Theorem 4.2 of D. Cox and A. Sanaei, "The damage number of a graph", Australas. J. Combin. 75(1) (2019), 1-16. Read "known from Cox and Sanaei (2019)" for "known from the source paper".
 - **Section 2, k = 2.** Here the upper bound 2(n-2) is older: |V| - Δ - 1 = C(n, 2) - C(n-2, 2) - 1 = 2(n-2), which is Theorem 2.9 of the same paper. So Theorem A for k = 2 says that KG(n, 2) attains that bound for every n >= 6. The paper asks for families that do (Problem 6.2).
