@@ -12,7 +12,7 @@ with the eigenvalues lambda_i(A) counted with multiplicity. dep(A) is Henrici's 
 
 **Proposition 2.** (a) For n = 2, dist(A)^2 = dep(A)^2/2 for every A. (b) There is a matrix of order 5 with dist(A)^2 >= (5/8) dep(A)^2 and dep(A) > 0. So the largest c in Theorem 1 is at most 3/8.
 
-The question is on p. 223 of L. Laszlo, Math. Inequal. Appl. 6 (2003) 223-228. There x_n is a number with dist(A)^2 <= (1 - x_n) dep(A)^2 for all A in M_n; x_n = 1/n was known, and a formula with x_n > 1/n was asked for. By Theorem 1 one constant serves for all n, so 1/n is not the right order. The proof gives no useful size for c.
+The question is on p. 223 of L. Laszlo, Math. Inequal. Appl. 6 (2003) 223-228. There x_n is a number with dist(A)^2 <= (1 - x_n) dep(A)^2 for all A in M_n; x_n = 1/n was known, and a formula with x_n > 1/n was asked for. The paper itself gives one, x_n = n/(n(n - 1) + 2) for n >= 3, and about 1.27/n for large n. All of these are of the order 1/n. By Theorem 1 one constant serves for all n, so 1/n is not the right order. The proof gives no useful size for c.
 
 Theorem 1 is proved in sections 1 to 6. Section 1 collects tools, section 2 sorts the singular values of the triangular part into scales, section 3 splits into two cases, sections 4 and 5 treat them. Proposition 2 is proved in section 7.
 
@@ -24,6 +24,8 @@ part of X. Scalar products of vectors are linear in the first place. [X,Y] = XY 
 A normal matrix is N = U M U* with U unitary and M diagonal, and ||A - N||_2^2 = ||U*AU - M||_2^2 is least for M = diag(U*AU). So
 
   (1.1)  dist(A)^2 = ||A||_2^2 - max over unitary U of ||diag(U*AU)||_2^2.
+
+The maximum is attained, because the unitary group is compact, and so is the minimum in the definition of dist(A).
 
 By Schur's theorem we may take A upper triangular, since dist and dep do not change under A -> V*AV with V unitary. Then A = D + T with D = diag(d_1, ..., d_n), the eigenvalues, and T strictly upper triangular; <D,T> = 0 and dep(A) = ||T||_2. If T = 0, both sides of the theorem are 0. Otherwise we scale A so that ||T||_2 = 1, and then ||A||_2^2 = ||D||_2^2 + 1.
 We have to find a normal matrix N with ||A - N||_2^2 <= 1 - c. We use two kinds: for unitary U, by (1.1), dist(A)^2 <= ||A||_2^2 - ||diag(U*AU)||_2^2; and U*DU is normal.
@@ -159,11 +161,11 @@ Suppose this is done up to j - 1. Write h = h^j, K for the union of I_1, ..., I_
 
   T_j - T = X*TX - T = (X - 1)*TX + T(X - 1).
 
-Each of the two terms has trace norm at most 2 (sum of the 6N largest singular values of T) <= 2 (t(Lh) + 6N Lh) <= 14 t(Lh). As ||Pi_h(Y_h)||_oo <= h, (2.1) gives
+Each of the two terms has rank at most 6N, as it has the factor X - 1 or its adjoint, and its k-th singular value is at most ||X - 1||_oo ||X||_oo s_k(T) <= 2 s_k(T). So each has trace norm at most 2 (sum of the 6N largest singular values of T) <= 2 (t(Lh) + 6N Lh) <= 14 t(Lh). As ||Pi_h(Y_h)||_oo <= h, (2.1) gives
 
   <Y_h, Pi_h(T_j)> >= v_h - 28 h t(Lh) >= v_h - 28 mu_h/(Gamma - 1) = v_h - mu_h/8 >= (3/4) v_h.
 
-*A large part of few singular values.* Let Q = Pi_h(T_j), with singular values s_1(Q) >= s_2(Q) >= ... . The matrix Y_h/h is a partial isometry of rank n_h, so h (s_1(Q) + ... + s_{n_h}(Q)) >= <Y_h,Q> >= (3/4) v_h. By Cauchy-Schwarz and h^2 n_h <= mu_h <= 2 v_h
+*A large part of few singular values.* Let Q = Pi_h(T_j), with singular values s_1(Q) >= s_2(Q) >= ... . The matrix Y_h/h is a partial isometry of rank n_h, so its singular values are 1, n_h times, and 0. By von Neumann's trace inequality, |tr(X*Y)| <= sum s_i(X) s_i(Y), we get h (s_1(Q) + ... + s_{n_h}(Q)) >= <Y_h,Q> >= (3/4) v_h. By Cauchy-Schwarz and h^2 n_h <= mu_h <= 2 v_h
 
   sum over i <= n_h of s_i(Q)^2 >= (9/16) v_h^2/(h^2 n_h) >= (9/32) v_h.
 
@@ -310,7 +312,7 @@ S - Y >= (5/8)(S - 5 * 16^(1/5)), the right side being 7.0590... . So dist(A)^2 
 
 ## 8. What is quoted
 
-The proof uses Schur's triangular form, singular value decompositions, Hoelder's inequality for Schatten norms and Plancherel's formula, all standard. Triangular truncation (1.4) is a theorem of Macaev, in the book of Gohberg and Krein, which was not opened; what is needed of it is proved in 1.3. Nothing about normal completions is used.
+The proof uses Schur's triangular form, singular value decompositions, Hoelder's inequality for Schatten norms, von Neumann's trace inequality and Plancherel's formula, all standard. Triangular truncation (1.4) is a theorem of Macaev, in the book of Gohberg and Krein, which was not opened; what is needed of it is proved in 1.3. Nothing about normal completions is used.
 
 Not used, but the background: dist(A)^2 <= (1 - 1/n) dep(A)^2 was conjectured by Laszlo (Math. Pannonica 9 (1998) 121-129, not opened), and became a theorem through S. Friedland's work on normal completions (SIAM J. Matrix Anal. Appl. 23 (2002) 896-902, not opened). The sharper form, known here from later papers only, is
 dist(A)^2 <= sum over i < j of ((j - i)/(j - i + 1)) |t_ij|^2 for A = D + T as in 1.1. It gives a fixed gain when T is concentrated near the diagonal, and only 1/n in general. The functional max over U of ||diag(U*AU)||_2 was studied by R. Gabriel (J. reine angew. Math. 307/308 (1979) 31-52) and J. Dazord (Linear Algebra Appl. 254 (1997) 67-77 and 280 (1998) 173-187); these

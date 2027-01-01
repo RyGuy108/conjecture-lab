@@ -3,7 +3,7 @@
 - **Field:** matrices and number theory
 - **Source:** J. K. Merikoski, "Lower bounds for the largest eigenvalue of the gcd matrix on {1, 2, ..., n}", Czechoslovak Math. J. 66 (2016) 1027-1038, https://dml.cz/handle/10338.dmlcz/145886.
   - Page 1029: "Experiments make us conjecture that (3) λ_n > (6/π²) n log n =: v_n."
-  - Page 1036: "The examples suggest a stronger conjecture that actually l_n > v_n."
+  - Page 1037: "The examples suggest a stronger conjecture that actually l_n > v_n."
   - Abstract: "We also conjecture that λ_n > 6π^{-2} n log n for all n. If n is large enough, this follows from F. Balatoni (1969)."
 - **Added:** 2026-12-27
 - **Other AI projects on this source:** no match in the repositories of prior-repos.toml.
@@ -30,7 +30,7 @@ There is no Lean statement.
   - P. Haukkanen, L. Toth, arXiv:1707.09473, formula (6.1): the asymptotic formula for s_n with an error term and no explicit constant.
   - Not read: F. Balatoni, "On the eigenvalues of the matrix of the Smith determinant" (1969, in Hungarian), cited by the source for large n.
 - **What is known:** the inequality for all n from some number on that is not given; the asymptotic formula for s_n.
-- **Verdict:** open in the source for all n; no answer found in the places above. This folder adds a proof for all n, with a computer check for small n.
+- **Verdict:** open in the source for all n; no answer found in the places above. This folder adds a proof for all n, with a computer check for small n, reviewed for correctness by account D on another model (RESULT.md, Review).
 
 ## Target screen
 

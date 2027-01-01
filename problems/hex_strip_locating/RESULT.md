@@ -13,7 +13,7 @@ Notation of STATEMENT.md; s = k + 4 for k = 1 (mod 3), s = k + 2 for k = 2 (mod 
 1. **Lower bound for all k.** For every k not divisible by 3, every locating-dominating set of H_k has density at least 1/3 + 1/(3ks) (PROOF.md, Theorem C). The proof is by hand up to one finite statement about rows
    of any length (Lemma 12), which `verify_all_k.py` checks from a certificate of three automata with 53, 53 and 39 states.
 2. **Upper bound for all k.** For every k not divisible by 3 there is an explicit periodic locating-dominating set of that density (Theorem B, by hand).
-3. Together, and with the known value 1/3 for multiples of 3 (short proof at the end of PROOF.md, section 5), this is Conjecture 9 of Gomes and Wakabayashi. **The proof has not been reviewed**, so the status stays `partial`.
+3. Together, and with the known value 1/3 for multiples of 3 (short proof at the end of PROOF.md, section 5), this is Conjecture 9 of Gomes and Wakabayashi. The proof was reviewed for correctness by account D on another model (Review below); the status stays `partial`, because there is no frozen statement.
 4. **Single k, by another route.** For every k with 7 <= k <= 23 not divisible by 3 the lower bound was also found by a complete search over strips (Theorem A), which does not use the certificate. It is repeated in
    CI for k = 7, 8, 10, 11, 13, 14 (densities 26/77, 27/80, 47/140, 48/143, 74/221, 75/224) and for the known cases k = 1, 2, 4, 5. For k = 16, 17, 19, 20, 22, 23 it rests on two separately written programs run off CI.
 

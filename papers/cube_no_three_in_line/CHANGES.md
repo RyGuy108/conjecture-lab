@@ -22,6 +22,7 @@ Entry ids are those of the fix list of 22 December 2026.
 - The statement on tools is now "Use of AI and computational resources". It says that AI agents wrote and ran the code,
   searched the literature, and drafted and corrected the text, under the author's direction. "Arranged independent novelty
   checks" is removed.
+- The same statement now says that the author reviewed the paper.
 
 ## Corrections
 

@@ -209,12 +209,13 @@ verify = ["verify.py"]
 title = "Convex polygons with fewer vertices inside and around a convex polygon"
 status = "partial"
 area = "geometry"
-summary = "A convex n-gon contains an (n-k)-gon with at least 1 - (4k/n) sin²(π/n) of its area if n ≥ 24k/7. An 89-gon with k = 30 shows that n ≥ 3k - 1 is not enough. Trela had k = 1. Written proofs, not reviewed yet."
-claim = "P is a convex n-gon of area A. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised. (1) If 24k <= 7n, n >= 4, then P contains a convex polygon with n - k vertices and area at least A (1 - (4k/n) sin^2(pi/n)); this is best possible, and there is a larger one unless P is affinely regular. The same for n >= N_k, with N_1, ..., N_12 = 4, 6, 10, 13, 17, 20, 24, 27, 30, 34, 37, 41. (2) This formula is false for 2k < n <= 3k - 2, and for all large n with 2k <= n <= 3.098 k, so at n = 3k + c for every integer c and all large k. (3) If k >= 2 and n >= 5k - 1, then P lies in a convex polygon with n - k sides and area at most A (1 + (k/n) tan(pi/n) tan(2 pi/n)), with equality only for affinely regular P; this formula fails for 2k < n <= 3k - 2, n >= 11. In CI, with whole numbers and fractions: polygons for which the formula in (1) fails with (n, k) = (77, 26), (89, 30) and (135, 45), so at n = 3k - 1 and n = 3k; the finite steps of the proofs. The question is of Fleischer, Mehlhorn, Rote, Welzl and Yap (1992), quoted in arXiv:2104.12172, section 1; the version for polygons around P is in arXiv:2108.00326. Known before: k = 1 inside (D. Trela, arXiv:2611.33233, through an inequality of L. Fejes Toth that is also the key inequality here), k = 1 outside (Gronchi and Longinetti 2008, as quoted), n <= 6 inside, and the failure at (n, k) = (7, 3) (D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026, from a lemma of Du and Ding 2008); the whole range 2k < n <= 3k - 2 in (2) is a short step from values of Du, Feng and Tan 2013. No earlier proof of the formula for k >= 2 and general n was found in the places listed in STATEMENT.md, but Gronchi and Longinetti's paper was not read in full, and Google Scholar, MathSciNet and zbMATH were not searched."
+summary = "A convex n-gon contains an (n-k)-gon with at least 1 - (4k/n) sin²(π/n) of its area if n ≥ 24k/7. An 89-gon with k = 30 shows that n ≥ 3k - 1 is not enough. Trela had k = 1. Written proofs, reviewed for correctness by another model."
+claim = "P is a convex n-gon of area A. Written proofs (PROOF.md), reviewed for correctness by account D on another model, not formalised. (1) If 24k <= 7n, n >= 4, then P contains a convex polygon with n - k vertices and area at least A (1 - (4k/n) sin^2(pi/n)); this is best possible, and there is a larger one unless P is affinely regular. The same for n >= N_k, with N_1, ..., N_12 = 4, 6, 10, 13, 17, 20, 24, 27, 30, 34, 37, 41. (2) This formula is false for 2k < n <= 3k - 2, and for all large n with 2k <= n <= 3.098 k, so at n = 3k + c for every integer c and all large k. (3) If k >= 2 and n >= 5k - 1, then P lies in a convex polygon with n - k sides and area at most A (1 + (k/n) tan(pi/n) tan(2 pi/n)), with equality only for affinely regular P; this formula fails for 2k < n <= 3k - 2, n >= 11. In CI, with whole numbers and fractions: polygons for which the formula in (1) fails with (n, k) = (77, 26), (89, 30) and (135, 45), so at n = 3k - 1 and n = 3k; the finite steps of the proofs. The question is of Fleischer, Mehlhorn, Rote, Welzl and Yap (1992), quoted in arXiv:2104.12172, section 1; the version for polygons around P is in arXiv:2108.00326. Known before: k = 1 inside (D. Trela, arXiv:2611.33233, through an inequality of L. Fejes Toth that is also the key inequality here), k = 1 outside (Gronchi and Longinetti 2008, as quoted), n <= 6 inside, and the failure at (n, k) = (7, 3) (D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026, from a lemma of Du and Ding 2008); the whole range 2k < n <= 3k - 2 in (2) is a short step from values of Du, Feng and Tan 2013. No earlier proof of the formula for k >= 2 and general n was found in the places listed in STATEMENT.md, but Gronchi and Longinetti's paper was not read in full, and Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["arXiv:2104.12172", "doi:10.4171/em/442", "doi:10.1007/s10998-023-00527-4"]
 statement = "question of Fleischer, Mehlhorn, Rote, Welzl and Yap (1992) quoted in section 1, for polygons with n - k vertices; and its version for polygons around P"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "2ecaa862c3f7dd8489834e91097d9ed20437eafd"
 
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
@@ -364,12 +365,13 @@ reviewed_commit = "80a991488363bd3228aba5a35cf9f2f3c6a73ee3"
 title = "A lower bound for the largest eigenvalue of the gcd matrix"
 status = "partial"
 area = "numbers"
-summary = "The largest eigenvalue of the matrix of the numbers gcd(i,j), i, j <= n, is larger than (6/pi^2) n log n for every n, as Merikoski conjectured in 2016. Written proof, with a finite check in CI."
-claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the largest eigenvalue of the gcd matrix of order n, and even the sum of its entries divided by n, is larger than (6/pi^2) n log n for every n >= 1, as conjectured by J. K. Merikoski (Czechoslovak Math. J. 66 (2016) 1027-1038, pp. 1029 and 1036). In CI: the inequality for n <= 20000 with whole numbers, of which the proof needs n <= 2000. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not, and a paper of Balatoni (1969) was not read."
+summary = "The largest eigenvalue of the matrix of the numbers gcd(i,j), i, j <= n, is larger than (6/pi^2) n log n for every n, as Merikoski conjectured in 2016. Written proof, with a finite check in CI, reviewed for correctness by another model."
+claim = "Written proof (PROOF.md), reviewed for correctness by account D on another model, not formalised, that the largest eigenvalue of the gcd matrix of order n, and even the sum of its entries divided by n, is larger than (6/pi^2) n log n for every n >= 1, as conjectured by J. K. Merikoski (Czechoslovak Math. J. 66 (2016) 1027-1038, pp. 1029 and 1037). In CI: the inequality for n <= 20000 with whole numbers, of which the proof needs n <= 2000. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not, and a paper of Balatoni (1969) was not read."
 verify = ["verify.py"]
 source = ["https://dml.cz/handle/10338.dmlcz/145886"]
-statement = "(3), p. 1029, and the stronger conjecture on p. 1036"
+statement = "(3), p. 1029, and the stronger conjecture on p. 1037"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "bff9cfb059870caba8cfef30572f60158b090474"
 
 [problems.generalized_schur_four_colour]
 title = "Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)"
@@ -761,7 +763,7 @@ verify = ["verify.py"]
 source = ["https://dml.cz/bitstream/handle/10338.dmlcz/107412/ArchMath_027-1991-1_16.pdf"]
 statement = "Problem on p. 134"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "a9a6459235c3e8b9cf739ffac5a6c43bc35587de"
+reviewed_commit = "3b85d45f3714c25f71243502832b0ab281d99333"
 
 [problems.normal_matrix_distance]
 title = "Distance to the normal matrices: a fixed fraction of the departure from normality"
@@ -773,7 +775,7 @@ verify = ["verify.py"]
 source = ["doi:10.7153/mia-01-30"]
 statement = "L. Laszlo, Math. Inequal. Appl. 6 (2003), p. 223, on the conjecture on p. 306 of the source"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "22fec59447d02bb167b8b730801339713cb01700"
+reviewed_commit = "58dbbe103a130ca412ee44f3ffe78632e108702a"
 
 [problems.octahedron_ramsey_k222]
 title = "Two-colour Ramsey number of the octahedron K_{2,2,2}"
@@ -872,7 +874,7 @@ verify = ["verify.py"]
 source = ["https://dml.cz/dmlcz/130378"]
 statement = "Problem, p. 29"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "2462e9d28f923a0d3058f1be16c071872193f6cc"
+reviewed_commit = "12d7c656cc3ddd33d5ed6e664230117007bdb24f"
 
 [problems.percolation_threshold_bounds]
 title = "Rigorous bounds on the square-lattice site percolation threshold"
@@ -943,7 +945,7 @@ verify = ["verify.py"]
 source = ["arXiv:2604.23690"]
 statement = "Remark 5.6 and section 7"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "8faa2afcf70ecf138c2d68e02c844d71747f547b"
+reviewed_commit = "c96ca5a9553929d69abd11d63e302f93a5092c96"
 
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"
@@ -1088,7 +1090,7 @@ verify = ["verify.py", "verify_convex.py"]
 source = ["doi:10.1017/apr.2016.17"]
 statement = "Problem (7), p. 612 and p. 614: a strategy with the least variance of the duration"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "931d76147add831e171002a233a97f84ffea35d9"
+reviewed_commit = "69b5f5f421c6ef8e5e767d0c9c8505e7d9a7c206"
 
 [problems.schur_number_two]
 title = "Schur number S(2) = 4"
@@ -1241,7 +1243,7 @@ verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1133"]
 statement = "last remark, p. 211"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "405d3ccf275802e77b19b706e900c4ae0dcae794"
+reviewed_commit = "7ffb6a419588fe003a1bac082c260206a201f3b3"
 
 [problems.symmetric_hitting_times]
 title = "Graphs with symmetric hitting times that are not regular"
@@ -1363,7 +1365,7 @@ verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1191"]
 statement = "question in the abstract and on p. 168"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "405d3ccf275802e77b19b706e900c4ae0dcae794"
+reviewed_commit = "a259f3ff94e418cf3a778826400aade884fdf948"
 
 [problems.tournament_hall_exponent]
 title = "The largest Hall exponent of the line digraph of a strong tournament"
