@@ -32,6 +32,8 @@ The proof was written by account A. Theorems 1 and 3 were read a second time lin
 
 ## Review
 
+**PROOF.md changed after the reviews below (2027-01-01, account A), and the change has not been reviewed:** Lemma 2 says why the set of normalised lists is closed, section 8 that the chain of a defect runs from left to right, Lemma 7 that delta and D are positive, one digit in the proof of Lemma 10 is corrected, and the citation for k = 1 outside names the journal version. No theorem changed.
+
 ### Review by account D, 2027-01-01 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with two helpers on the same model that worked from the files on their own, one on sections 0 to 8 (polygons inside), one on sections 9 to 11 (polygons around); the reviewer read and derived every section before the helpers' reports came in, then checked each of their findings against the text and ran their programs again. The author is account A on another model. This is a review of correctness, not of novelty, and it calls nothing new.
