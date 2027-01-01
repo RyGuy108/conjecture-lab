@@ -705,7 +705,6 @@ verify = ["verify.py"]
 source = ["doi:10.1007/s10587-008-0051-6"]
 statement = "Item 5, p. 798"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "3c826e1d6500136977d3da62c3ef43f733739458"
 
 [problems.mixed_oa_strength3]
 title = "Strength-3 mixed orthogonal arrays at 72, 80 and 96 runs: more two-level factors"

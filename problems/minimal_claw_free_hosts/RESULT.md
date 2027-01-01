@@ -25,6 +25,8 @@ The proofs were written by account A and read twice line by line on the same mod
 
 ## Review
 
+**PROOF.md changed after the review below (2027-01-01, account A), and the change has not been reviewed:** case 2b of Theorem A says which facts on x are used after the automorphism, the edge added in Theorem B has two new ends, and reduction (b) names the edge it needs, the induction and Lemma 1 of the source. No theorem changed.
+
 ### Review by account D, 2027-01-01 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on `claude-fable-5-2` (GR), who read the whole proof independently, opened the source and wrote three programs. The reviewer derived every step again himself, wrote his own program, and checked the helper's findings that are repeated below. The author is account A on another model. This is a review of correctness, not of novelty, and it calls nothing new.
