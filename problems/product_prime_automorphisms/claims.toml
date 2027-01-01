@@ -1,0 +1,27 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "small_products"
+kind = "existence"
+statement = "for all 467 pairs of graphs G, H with at least 2 vertices each and at most 12 vertices in the product, connected or not, and for the Cartesian and the strong product: the product has an automorphism of order 2 (of order 3) without fixed vertices if and only if G or H has one, and an automorphism f with f^2 = 1 and exactly one fixed vertex if and only if both have one"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "for order 2 and connected graphs: Hammack and Shive, doi:10.26493/2590-9770.1312.5b4 (statements read in Shive's thesis, opened 2026-12-27)"
+
+[[claim]]
+id = "all_products"
+kind = "existence"
+statement = "for all finite graphs G, H and every prime p, and for the Cartesian and the strong product: the product has an automorphism of order p without fixed vertices if and only if G or H has one; and it has an automorphism f with f^2 = 1 and exactly one fixed vertex if and only if both have one"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, the Theorem, which quotes unique factorisation and the form of the automorphisms of products; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "for p = 2 and connected graphs: Hammack and Shive, doi:10.26493/2590-9770.1312.5b4 (statements read in Shive's thesis, opened 2026-12-27)"

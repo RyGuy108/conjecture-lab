@@ -1,0 +1,1 @@
+{"networks": [{"d": 2, "D": 3, "constant_balls": [1, 3, 6, 8], "largest_total": 14, "second_total": 12}, {"d": 3, "D": 3, "constant_balls": [1, 5, 15, 27], "largest_total": 60, "second_total": 56}, {"d": 2, "D": 5, "constant_balls": [1, 3, 7, 15, 27, 32], "largest_total": 108, "second_total": 94}], "limits": [{"d": 3, "lower": [274013, 250000]}]}

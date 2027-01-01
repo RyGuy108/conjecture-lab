@@ -86,6 +86,16 @@ adding each colour class to itself t - 1 times. It also refuses a damaged copy o
 bounds rest on SAT proofs, which it does not touch. This is not a review of the statement or of the
 literature check.
 
+### Audit note by account D, 2027-01-01: why the formula says what the claim says
+
+Account A's audit of 2027-01-01 found that no other model had read why the formula behind this folder's solver claims says the same as the claims. Reviewer: account D on `claude-fable-5-2`, with one helper on the same model (J4B). Correctness only; novelty is not judged, and this is not a review of the statement or of the literature check. No file of the folder other than this one is changed. **Result: the formula is sound, and it is the recorded one.**
+
+- *Read and derived by the reviewer* (`build_cnf` in verify_upper.py, line by line). Every clause is true for every good colouring, after a renaming of colours: each integer has exactly one colour; for a colour c and each non-decreasing (t_c - 1)-tuple with sum y <= n, not all of its distinct values and y have colour c, which is the definition in STATEMENT.md; for a colour with t_c >= `aux` the new variables mean "j is a sum of k members of colour c" and occur only as heads of implications, so a good colouring with these variables set to their meaning satisfies every clause, and the last level forbids exactly a sum of t_c - 1 members that has colour c. The symmetry clauses ("colour q at i only if the colour before it in its group is used at some j <= i") hold after the colours with equal t are renamed in the order of first appearance, unused colours last; the renaming keeps good colourings good because the forbidden equation depends only on t_c. The literal j = i in that clause is harmless.
+- *Computed by the reviewer* (`docs/review-d/solver_formulas_fable_own.py`, part 1; the builder is loaded as the object under test): for each of the six recorded (t, aux) the formula for n one less than the refuted length is true at the recorded good colouring after that renaming, and false at 12 or more colourings each that differ from it in one position, keep the order of the colours and are not good by the definition.
+- *By the helper, whose programs the reviewer ran again* (exit code 0): an encoder written from the definition gives all six recorded CNF hashes byte for byte; for ten small (t, n, aux) and all 4^n colourings, good by the definition is the same as satisfying the formula, and every good colouring has a renaming that meets the symmetry clauses.
+- *Points for the author.* (1) The `lrat_sha256` in upper_bounds.json is the proof from CaDiCaL 1.9.5 that `lrat_check.c` accepted; the proofs that cake_lpr checks (proofs/manifest.json, same six CNF hashes) were made again with another solver version and have other hashes. No claim is affected; the record does not say it. (2) verify_upper.py rebuilds the formula and trusts the recorded `checker_out`; the link to a checked proof is the manifest only.
+- *Not checked:* any proof of unsatisfiability; the literature.
+
 ## Dead ends
 
 - First LRAT runs at n = 77 failed the checker ("step id not above earlier id"): with a unit

@@ -215,7 +215,7 @@ verify = ["verify.py"]
 source = ["arXiv:2104.12172", "doi:10.4171/em/442", "doi:10.1007/s10998-023-00527-4"]
 statement = "question of Fleischer, Mehlhorn, Rote, Welzl and Yap (1992) quoted in section 1, for polygons with n - k vertices; and its version for polygons around P"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "8481a09ab4946a1f0b24263c446830ff6f638e9c"
+reviewed_commit = "50fe1665c768aa8e5cfc493e509622cb7a8f5ae8"
 
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
@@ -264,6 +264,17 @@ claim = "Explicit circular words give R_cyc(NM_36,K_10) >= 181, R_cyc(NM_60,K_7)
 verify = ["verify.py", "verify_lowgroup.py"]
 lemma_check = "check_lemmas.py"
 reviewed_commit = "80a991488363bd3228aba5a35cf9f2f3c6a73ee3"
+
+[problems.de_bruijn_mean_eccentricity]
+title = "Constant words are the worst placed vertices of a de Bruijn network"
+status = "partial"
+area = "graphs"
+summary = "In the undirected de Bruijn network the words a...a have the largest mean distance to the other vertices, and only they (conjecture of Bermond, Liu and Syska, 1997). Written proof, waiting for review."
+claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for the conjecture of J.-C. Bermond, Z. Liu and M. Syska, Mean eccentricities of de Bruijn networks, Networks 30 (1997) 187-203 (p. 17 of the authors' copy). (1) For every d >= 2 and D >= 2, in the undirected de Bruijn network of the words of length D over d letters, the mean distance to the other vertices is largest exactly for the d words a...a. (2) In every network of words whose arcs move letters by injective partial maps of the places and write free letters, no ball of radius k has fewer elements than the ball of radius k around a...a; the comparison lemma is a standard compression argument. (3) For fixed d and D -> infinity the largest mean distance is D - c_d + o(1), with c_d given by a recursion; c_2 = 2.199706..., c_3 = 1.096052... That D - e(a...a) tends to this c_d, with a recursion and the values for d = 2 to 7, is in the article; added is that it is the largest value. In CI, in exact arithmetic: (1) and the comparison of all balls for 19 networks (d = 2, D <= 10; d = 3, D <= 6; d = 4, D <= 4; d = 5, D <= 3), and c_d for d = 2, 3, 4, 5, 10 to six decimals. The article reports a check for d = 2, D <= 18. The article was read in the authors' copy of 1993, not in print; no earlier answer was found in the places listed in STATEMENT.md, and Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["doi:10.1002/(sici)1097-0037(199710)30:3", "https://www-sop.inria.fr/members/Jean-Claude.Bermond/PUBLIS/BLS97.pdf"]
+statement = "Conjecture, p. 17 of the authors' copy; also in the abstract"
+lemma_check = "check_lemmas.py"
 
 [problems.ducci_two_dimensional_vanishing]
 title = "Two-dimensional Ducci sequences: which sizes always vanish"
@@ -689,7 +700,7 @@ verify = ["verify.py"]
 source = ["doi:10.14658/pupj-drna-2017-special_issue-15", "arXiv:1808.01604"]
 statement = "Problems 5.1, 5.2 and 5.3 of the 2017 list (p. 165)"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "5f9c0f27ce535e3badcd46cfecbe902d61c85a17"
+reviewed_commit = "459ee252124ebbcbb79b4f3a348747ddc902cb7b"
 
 [problems.matmul_small_formats]
 title = "Fast matrix multiplication schemes in small formats"
@@ -718,7 +729,7 @@ verify = ["verify.py"]
 source = ["doi:10.1007/s10587-008-0051-6"]
 statement = "Item 5, p. 798"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "3c826e1d6500136977d3da62c3ef43f733739458"
+reviewed_commit = "c4d97be9bf2c3587605c3f504bff916126a303f2"
 
 [problems.mixed_oa_strength3]
 title = "Strength-3 mixed orthogonal arrays at 72, 80 and 96 runs: more two-level factors"
@@ -739,7 +750,7 @@ verify = ["verify.py"]
 source = ["https://math.colgate.edu/~integers/j3proc/j3proc.pdf", "https://math.colgate.edu/~integers/a11int2009/a11int2009.pdf"]
 statement = "Section 4.1 (three questions) of EKSY, and the question on p. 2 of Khan (2011)"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "63f755242066528eed68911064efe824e7ad3fd2"
+reviewed_commit = "3a0b61f74f5689803baa69bca4d0590a43f2a9db"
 
 [problems.monotone_linked_pairs]
 title = "Pairs of points joined by monotone sequences"
@@ -793,7 +804,7 @@ verify = ["verify.py"]
 source = ["doi:10.7153/mia-01-30"]
 statement = "L. Laszlo, Math. Inequal. Appl. 6 (2003), p. 223, on the conjecture on p. 306 of the source"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "cdc7c246d4a3258862146c3862dd983fba371e82"
+reviewed_commit = "4e8b1bdfd7bc62a9e4ccac92630df995e0ce3890"
 
 [problems.octahedron_ramsey_k222]
 title = "Two-colour Ramsey number of the octahedron K_{2,2,2}"
@@ -965,6 +976,17 @@ statement = "Remark 5.6 and section 7"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "c96ca5a9553929d69abd11d63e302f93a5092c96"
 
+[problems.product_prime_automorphisms]
+title = "Automorphisms of prime order without fixed vertices in products of graphs"
+status = "partial"
+area = "graphs"
+summary = "A Cartesian or strong product has a symmetry of prime order without fixed vertices only if one factor has one, also for disconnected graphs, which a thesis of 2021 left open. Written proof, waiting for review."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, for all finite graphs G and H, connected or not, every prime p, and the Cartesian and the strong product: the product has an automorphism of order p without fixed vertices if and only if G or H has one, and an automorphism f with f^2 = 1 and exactly one fixed vertex if and only if both have one. So a product is palindromic if and only if both graphs are, or one is and has an even number of vertices. For p = 2 and connected graphs this was proved by R. H. Hammack and J. L. Shive (doi:10.26493/2590-9770.1312.5b4); Shive's thesis (2021, section 1.1) leaves the disconnected case open. The proof quotes known theorems on products. In CI: p = 2 and 3 for all 467 pairs with at most 12 vertices in the product. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["https://scholarscompass.vcu.edu/cgi/viewcontent.cgi?article=7883&context=etd", "doi:10.26493/2590-9770.1312.5b4"]
+statement = "Section 1.1 of the thesis"
+lemma_check = "check_lemmas.py"
+
 [problems.q8_c4_free_extremal]
 title = "Largest C4-free subgraph of the 8-cube: ex(Q_8, C_4) in {682, 683}"
 status = "withdrawn"
@@ -1042,6 +1064,17 @@ summary = "R(C₄, C₄, K₄, K₄) ≥ 97. The best earlier bound found is 88 
 claim = "R(C4, C4, K4, K4) >= 97: explicit 4-colouring of K_96 (result.json) with no monochromatic C4 in colours 0, 1 and no monochromatic K4 in colours 2, 3, checked exactly by verify.py. Best earlier lower bound found: 88 (L. Boza, unrefereed Zenodo preprint doi:10.5281/zenodo.23961944, 4 Nov 2026, which also gives the upper bound 173); before that 87 (Xu, Shao, Radziszowski, Ars Combin. 90 (2009); Radziszowski survey DS1 rev. 18, April 2026, lists 87 <= R <= 177). No earlier source for a bound above 88 was found (searches of 2026-12-17 to 2026-12-24; Google Scholar, zbMATH and MathSciNet not read), but bounds up to 92 come quickly from the template of Boza and a SAT solver. The colouring splits 11 blocks of the 85-vertex Paley(17) product, found by a computer search (LEMMA.md). The 89-vertex colouring recorded earlier (>= 90) was re-checked by account D on 2026-12-22, and the 96-vertex one was reviewed by account D, on another model, on 2026-12-24 and found to hold (a review of correctness, not of novelty)."
 verify = ["verify.py"]
 reviewed_commit = "15338140f6c4ad66b87aa6d20d6d37139d30932d"
+
+[problems.rational_gap_measures]
+title = "Compact sets on the line whose gaps all have rational equilibrium measure"
+status = "partial"
+area = "physics"
+summary = "Such a set need not be a polynomial generalized Julia set, nor a decreasing intersection of polynomial inverse images of [-1, 1]; the latter are described. Written proof, waiting for review."
+claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for Problem 9 of G. Alpan and A. Goncharov (Dolomites Res. Notes Approx. 10 (2017), arXiv:1612.00862v1, p. 7). K is a regular non-polar compact subset of R, the position of a gap is mu_K([alpha, c]) for c in the gap, and F_n = f_n o ... o f_1. (1) Both questions have the answer no: there is a K whose gaps have exactly the positions 1/3, 1/9, 1/27, ..., and a Cantor set K whose gaps have exactly the rational numbers in (0, 1) as positions, neither of which is the Julia set of (F_n) for any polynomials f_n of degree at least 2 or the intersection of a decreasing sequence F_n^(-1)[-1, 1] for any admissible f_n. (2) K is such an intersection if and only if there are integers d_n >= 2 such that, with N_n = d_1 ... d_n, every gap position is a multiple of some 1/N_n, and the function h that is the maximum of the Green function on a gap at its position, and 0 elsewhere, satisfies h(2j/N_n - x) = h(x) for all n, 1 <= j < N_n and (j-1)/N_n < x < j/N_n. Not described: which sets are polynomial generalized Julia sets. In CI: the last step of the proof of (1) for degrees 2 to 2000, and an explicit set of four intervals with gap positions 1/4, 1/2, 3/4 that has no centre of symmetry. For finitely many gaps the answer was known (Theorem 1 of the source, after Totik). No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["arXiv:1612.00862"]
+statement = "Problem 9"
+lemma_check = "check_lemmas.py"
 
 [problems.regular_induced_six_lower]
 title = "Graphs with no regular induced subgraph on six vertices: lower bounds for N_6 and N_{>=6}"
@@ -1222,7 +1255,7 @@ verify = ["verify.py"]
 source = ["doi:10.7151/dmgt.1100"]
 statement = "Conjecture, p. 249"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "3c826e1d6500136977d3da62c3ef43f733739458"
+reviewed_commit = "9a24f89ab92d04525cff72161c49cbcdc8ad2930"
 
 [problems.sumfree_partition_cyclic]
 title = "Largest subsets of Z/nZ that split into two or three sum-free sets (OEIS A396815, A396816)"

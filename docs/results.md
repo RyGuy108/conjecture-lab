@@ -286,7 +286,7 @@ Reproduction, no record: explicit group-invariant codes giving A(23,8,7) \>= 253
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `8481a09ab494`
+- **Review:** at commit `50fe1665c768`
 
 P is a convex n-gon of area A. Written proofs (PROOF.md), reviewed for correctness by account D on another model, not formalised. (1) If 24k \<= 7n, n \>= 4, then P contains a convex polygon with n - k vertices and area at least A (1 - (4k/n) sin^2(pi/n)); this is best possible, and there is a larger one unless P is affinely regular. The same for n \>= N\_k, with N\_1, ..., N\_12 = 4, 6, 10, 13, 17, 20, 24, 27, 30, 34, 37, 41. (2) This formula is false for 2k \< n \<= 3k - 2, and for all large n with 2k \<= n \<= 3.098 k, so at n = 3k + c for every integer c and all large k. (3) If k \>= 2 and n \>= 5k - 1, then P lies in a convex polygon with n - k sides and area at most A (1 + (k/n) tan(pi/n) tan(2 pi/n)), with equality only for affinely regular P; this formula fails for 2k \< n \<= 3k - 2, n \>= 11. In CI, with whole numbers and fractions: polygons for which the formula in (1) fails with (n, k) = (77, 26), (89, 30) and (135, 45), so at n = 3k - 1 and n = 3k; the finite steps of the proofs. The question is of Fleischer, Mehlhorn, Rote, Welzl and Yap (1992), quoted in arXiv:2104.12172, section 1; the version for polygons around P is in arXiv:2108.00326. Known before: k = 1 inside (D. Trela, arXiv:2611.33233, through an inequality of L. Fejes Toth that is also the key inequality here), k = 1 outside (Gronchi and Longinetti 2008, as quoted), n \<= 6 inside, and the failure at (n, k) = (7, 3) (D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026, from a lemma of Du and Ding 2008); the whole range 2k \< n \<= 3k - 2 in (2) is a short step from values of Du, Feng and Tan 2013. No earlier proof of the formula for k \>= 2 and general n was found in the places listed in STATEMENT.md, but Gronchi and Longinetti's paper was not read in full, and Google Scholar, MathSciNet and zbMATH were not searched.
 
@@ -349,6 +349,18 @@ R\_cyc(NM\_2k,K\_l) = kl for (k,l) = (5,4), (4,6), (3,8), (6,4), (5,5), (7,4). N
 - **Review:** at commit `80a991488363`
 
 Explicit circular words give R\_cyc(NM\_36,K\_10) \>= 181, R\_cyc(NM\_60,K\_7) \>= 211, R\_cyc(NM\_84,K\_8) \>= 337, R\_cyc(NM\_62,K\_9) \>= 281, R\_cyc(NM\_70,K\_9) \>= 321 and R\_cyc(NM\_80,K\_11) \>= 451, each above kl, the value in Conjecture 4.36 of arXiv:2604.16188; checked from the definition by verify.py. PROOF.md proves by hand R\_cyc(NM\_{2(l+8)},K\_l) \>= l^2+9l-9 for l \>= 5, which is above kl from l = 10 on. The conjecture was already refuted, for every fixed l \>= 3 and large k that are not named, by Kucheriya, Petr and Yan (arXiv:2611.08375, Theorem 4.1, Nov 2026); only the explicit cases are from here. No earlier source with an explicit k was found (searches of 2026-12-24; Google Scholar, zbMATH, MathSciNet and the OEIS search not read). Not shown: the smallest k for any l, upper bounds, anything explicit for l \<= 6. PROOF.md was reviewed by account D, on another model, on 2026-12-24 and found to hold (a review of correctness, not of novelty; Theorem 4.1 of arXiv:2611.08375, on which only Corollary 8 rests, was not opened in it).
+
+### de_bruijn_mean_eccentricity
+
+**[Constant words are the worst placed vertices of a de Bruijn network](../problems/de_bruijn_mean_eccentricity/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for the conjecture of J.-C. Bermond, Z. Liu and M. Syska, Mean eccentricities of de Bruijn networks, Networks 30 (1997) 187-203 (p. 17 of the authors' copy). (1) For every d \>= 2 and D \>= 2, in the undirected de Bruijn network of the words of length D over d letters, the mean distance to the other vertices is largest exactly for the d words a...a. (2) In every network of words whose arcs move letters by injective partial maps of the places and write free letters, no ball of radius k has fewer elements than the ball of radius k around a...a; the comparison lemma is a standard compression argument. (3) For fixed d and D -\> infinity the largest mean distance is D - c\_d + o(1), with c\_d given by a recursion; c\_2 = 2.199706..., c\_3 = 1.096052... That D - e(a...a) tends to this c\_d, with a recursion and the values for d = 2 to 7, is in the article; added is that it is the largest value. In CI, in exact arithmetic: (1) and the comparison of all balls for 19 networks (d = 2, D \<= 10; d = 3, D \<= 6; d = 4, D \<= 4; d = 5, D \<= 3), and c\_d for d = 2, 3, 4, 5, 10 to six decimals. The article reports a check for d = 2, D \<= 18. The article was read in the authors' copy of 1993, not in print; no earlier answer was found in the places listed in STATEMENT.md, and Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### ducci_two_dimensional_vanishing
 
@@ -850,7 +862,7 @@ Written proof (PROOF.md), read once by a second agent of the same model and revi
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `5f9c0f27ce53`
+- **Review:** at commit `459ee252124e`
 
 Written proofs (PROOF.md), reviewed for correctness by account D on another model, not formalised, that answer in the negative questions of M. Baran, L. Bialas-Ciez and others. (1) For every nondecreasing unbounded w \>= 1 there is a weighted coefficient norm q on C\[z\] with \|\|P'\|\| \<= n w(n) \|\|P\|\| for deg P \<= n and Chebyshev constant t(q) = 1 that does not have V. Markov's property (Problem 5.1, Dolomites Res. Notes Approx. 10 (2017), p. 165); with w(n) = 1 + log n it has m(q) = m\*(q) = 1 (Problem 5.2), is not in the class KL (conjectured for all norms in arXiv:1808.01604v1, Remark 6.9) and has C\_inf(q) = 0 \< t(q) (against Conjecture 1 of Dolomites Res. Notes Approx. 17 (2024), p. 118). (2) The norm sum (k!)^(-m) \|\|P^(k)\|\|\_E with E = D u {2}, named in the 2017 list, does not have V. Markov's property for any m \> 1; for any nonempty compact E it has the property exactly if E has the Hoelder continuity property. (3) Problem 5.3, with the Chebyshev polynomial of degree 0 counted: there is a norm whose Chebyshev polynomials are orthogonal for no compactly supported probability measure, and those of the star z^3 in \[0, 1\] are orthogonal for no probability measure on the star. (4) Conjectures 1 and 2 of the 2024 paper fail for the compact set \|z\_1 + z\_2\| \<= 1, \|z\_1 - z\_2\| \<= 1 in C^2, and Conjecture 2 fails for the unit ball of C^2. In CI: the weights of (1) for w(n) = 1 + floor(log\_4 n) up to degree 512. That A. Markov's property alone is not enough was known (Dolomites Res. Notes Approx. 8 (2015), Theorem 2.6, a norm with t(q) = 0). For maximum norms on sets the implication holds by the preprint arXiv:2611.33131. No earlier answer was found in the places listed in STATEMENT.md, but two later papers of the same authors were not read, and neither were Google Scholar, MathSciNet and zbMATH.
 
@@ -886,7 +898,7 @@ Written proof (PROOF.md), which rests in part on computations, reviewed for corr
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `3c826e1d6500`
+- **Review:** at commit `c4d97be9bf2c`
 
 A claw-free graph with 9 vertices and 20 edges is not an induced subgraph of any minimal claw-free graph, finite or infinite; so the answer to item 5 on p. 798 of P. Dankelmann, H. C. Swart, P. van den Berg, W. Goddard and M. D. Plummer (Czech. Math. J. 58 (2008) 787-798) is no. In CI: this, by trying all neighbourhoods of the two vertices that would be needed, and hosts for the 60 connected claw-free graphs with at most 8 vertices that have three independent vertices, no two adjacent vertices with the same closed neighbourhood and are no line graphs. Written proofs (PROOF.md), reviewed for correctness by account D on another model, not formalised: a proof by hand for the graph with 9 vertices; every line graph and every graph without three independent vertices is an induced subgraph of a minimal claw-free graph; so 9 is the least order. No earlier answer was found in the places listed in STATEMENT.md, and Google Scholar, MathSciNet and zbMATH were not searched.
 
@@ -910,7 +922,7 @@ Explicit strength-3 mixed OAs, all checked by exact triple counting in verify.py
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `63f755242066`
+- **Review:** at commit `3a0b61f74f56`
 
 For n \>= 2 let S(n) and D(n) be the sets of (x + y) mod n and (x - y) mod n over x y = 1 mod n, 1 \<= x, y \<= n - 1, and c(n) = \#S(n)/\#D(n) (D. Eichhorn, M. R. Khan, A. H. Stein, C. L. Yankov, INTEGERS 9 Supplement (2009), Article 3). Written proof (PROOF.md), reviewed for correctness by account D on another model, not formalised, using the Erdős–Wintner theorem and Lévy's continuity theorem (cited): ln c(n) has a continuous limiting distribution G; so {n : c(n) = 1} has density 0 (their question 1); {n : c(n) \< 1} has density G(0) (about 0.138 numerically, value not determined) and lower density more than 0.012 by an explicit construction n = 9m (their question 2, and Khan's question in INTEGERS 11A (2011), Article 13, on {n : \#S(n) \<= \#D(n)}); and c has no non-decreasing normal order (their question 3, in that sense). Checked in CI: \#S(n) and \#D(n) for 2 \<= n \<= 3000 from the definition, the facts used (multiplicativity, the values at primes and at 9) in that range, the counts 412, 664 and 1923 of n \<= 3000 with c(n) \< 1, = 1, \> 1, and the constants of the construction as exact rationals. The limit theorems are checked by no program. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
@@ -970,7 +982,7 @@ Written proof (PROOF.md), reviewed for correctness by account D on another model
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `cdc7c246d4a3`
+- **Review:** at commit `4e8b1bdfd7bc`
 
 dist(A) is the Frobenius distance of a complex n x n matrix A to the normal matrices, and dep(A)^2 = \|\|A\|\|\_F^2 - sum \|lambda\_i(A)\|^2 is the square of Henrici's departure from normality. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: there is a constant c \> 0 with dist(A)^2 \<= (1 - c) dep(A)^2 for every n and every A. The value of c was not worked out; the proof makes it very small. It goes on from a question on p. 223 of L. Laszlo, Math. Inequal. Appl. 6 (2003) 223-228, where 1 - 1/n was known (a conjecture of Laszlo, a theorem through Friedland 2002) and a gain larger than 1/n was asked for. The same paper gives one, n/(n(n - 1) + 2) for every n \>= 3 and about 1.27/n for large n; here the gain does not go to 0. In CI, with integers: a certificate for a matrix of order 5 with dist(A)^2 \>= (5/8) dep(A)^2, so that c \<= 3/8 (the reduction to it is a written proof too). No earlier answer was found in the places listed in STATEMENT.md, but papers of Gabriel, Dazord and Friedland on the same problem were not opened, and Google Scholar, MathSciNet and zbMATH were not searched.
 
@@ -1166,6 +1178,18 @@ Written proof (PROOF.md), reviewed for correctness by account D on another model
 
 In CI: over the field with 4 elements a cubic form in 6 variables, and over the fields with 2 to 5 elements forms in 2 or 3 variables, are preserved by maps that are not linear, while only one of the two conditions of Theorem 5.5 of A. Yurkov (arXiv:2604.23690) fails. So neither condition can be omitted. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of such examples in every positive characteristic. The version in J. Algebra was not read. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched.
 
+### product_prime_automorphisms
+
+**[Automorphisms of prime order without fixed vertices in products of graphs](../problems/product_prime_automorphisms/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, for all finite graphs G and H, connected or not, every prime p, and the Cartesian and the strong product: the product has an automorphism of order p without fixed vertices if and only if G or H has one, and an automorphism f with f^2 = 1 and exactly one fixed vertex if and only if both have one. So a product is palindromic if and only if both graphs are, or one is and has an even number of vertices. For p = 2 and connected graphs this was proved by R. H. Hammack and J. L. Shive (doi:10.26493/2590-9770.1312.5b4); Shive's thesis (2021, section 1.1) leaves the disconnected case open. The proof quotes known theorems on products. In CI: p = 2 and 3 for all 467 pairs with at most 12 vertices in the product. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
+
 ### q8_c4_free_extremal
 
 **[Largest C4-free subgraph of the 8-cube: ex(Q\_8, C\_4) in {682, 683}](../problems/q8_c4_free_extremal/)**
@@ -1261,6 +1285,18 @@ R3(a) = a^3 + a^2 + 23a + 1 for 17 \<= a \<= 32, a != 22: upper bound by SAT (Ca
 - **Review:** at commit `15338140f6c4`
 
 R(C4, C4, K4, K4) \>= 97: explicit 4-colouring of K\_96 (result.json) with no monochromatic C4 in colours 0, 1 and no monochromatic K4 in colours 2, 3, checked exactly by verify.py. Best earlier lower bound found: 88 (L. Boza, unrefereed Zenodo preprint doi:10.5281/zenodo.23961944, 4 Nov 2026, which also gives the upper bound 173); before that 87 (Xu, Shao, Radziszowski, Ars Combin. 90 (2009); Radziszowski survey DS1 rev. 18, April 2026, lists 87 \<= R \<= 177). No earlier source for a bound above 88 was found (searches of 2026-12-17 to 2026-12-24; Google Scholar, zbMATH and MathSciNet not read), but bounds up to 92 come quickly from the template of Boza and a SAT solver. The colouring splits 11 blocks of the 85-vertex Paley(17) product, found by a computer search (LEMMA.md). The 89-vertex colouring recorded earlier (\>= 90) was re-checked by account D on 2026-12-22, and the 96-vertex one was reviewed by account D, on another model, on 2026-12-24 and found to hold (a review of correctness, not of novelty).
+
+### rational_gap_measures
+
+**[Compact sets on the line whose gaps all have rational equilibrium measure](../problems/rational_gap_measures/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for Problem 9 of G. Alpan and A. Goncharov (Dolomites Res. Notes Approx. 10 (2017), arXiv:1612.00862v1, p. 7). K is a regular non-polar compact subset of R, the position of a gap is mu\_K(\[alpha, c\]) for c in the gap, and F\_n = f\_n o ... o f\_1. (1) Both questions have the answer no: there is a K whose gaps have exactly the positions 1/3, 1/9, 1/27, ..., and a Cantor set K whose gaps have exactly the rational numbers in (0, 1) as positions, neither of which is the Julia set of (F\_n) for any polynomials f\_n of degree at least 2 or the intersection of a decreasing sequence F\_n^(-1)\[-1, 1\] for any admissible f\_n. (2) K is such an intersection if and only if there are integers d\_n \>= 2 such that, with N\_n = d\_1 ... d\_n, every gap position is a multiple of some 1/N\_n, and the function h that is the maximum of the Green function on a gap at its position, and 0 elsewhere, satisfies h(2j/N\_n - x) = h(x) for all n, 1 \<= j \< N\_n and (j-1)/N\_n \< x \< j/N\_n. Not described: which sets are polynomial generalized Julia sets. In CI: the last step of the proof of (1) for degrees 2 to 2000, and an explicit set of four intervals with gap positions 1/4, 1/2, 3/4 that has no centre of symmetry. For finitely many gaps the answer was known (Theorem 1 of the source, after Totik). No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched.
 
 ### regular_induced_six_lower
 
@@ -1462,7 +1498,7 @@ Written proof (PROOF.md), reviewed for correctness by account D on another model
 - **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** at commit `3c826e1d6500`
+- **Review:** at commit `9a24f89ab92d`
 
 The conjecture of M. Harminc (doi:10.7151/dmgt.1100) that every graph with fewer than d vertices of degree d for every d has a strongly connected orientation in which all pairs (outdegree, indegree) are different is false, also for graphs without a bridge. In CI: three counterexamples, with 14 vertices and 33 edges (2-connected), 28 vertices (2-connected) and 104 vertices (4-connected), by a counting argument. Written proof (PROOF.md), reviewed for correctness by account D on another model, not formalised: for every even b there is a b-connected counterexample. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched.
 

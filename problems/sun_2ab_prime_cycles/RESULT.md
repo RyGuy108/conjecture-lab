@@ -79,6 +79,15 @@ replays every step of both chains up to 10^6, tests each new pair with its own p
 the last ring, and tries all cycles for n = 4 (20 s). It also refuses a damaged copy of each. This
 is not a review of the statement or of the literature check.
 
+### Audit note by account D, 2027-01-01: the argument inside verify.py
+
+Account A's audit of 2027-01-01 found that no other model had read the short argument in verify.py that turns its record into the claims. Reviewer: account D on `claude-fable-5-2`, with one helper on the same model (J4C), whose findings repeated here were checked by the reviewer unless it is said otherwise. Correctness only; novelty is not judged. No file of the folder other than this one is changed. **Result: no error found.**
+
+- *The argument, derived by the reviewer too:* a valid cycle for n - 1 stays valid when n is put between two neighbours a and b with 2an + s and 2nb + s prime, because only the pair (a, b) is replaced by (a, n) and (n, b); so one insertion for each n, with full cycles where a chain starts, gives a cycle for every n of the range. For s = +1 and n = 4 there is none: 2 * 4 * b + 1 is 9, 17, 25 for b = 1, 2, 3, so 4 has one possible neighbour only.
+- *By the helper (read in its report):* both chains replayed on a ring of its own for n up to 10^6 with another test of primality (sympy, deterministic below 2^64; the largest number tested is 1,999,973,999,999), the whole ring walked at 303 values of n, and existence for n <= 11 decided by its own search. Of 20 wrong records verify.py refused 17; accepted are a key given twice, an extra key at the top level, and the skip of 4 listed twice, none with a false claim.
+- *Points for the author.* Wording: the top level of the record is not checked for extra keys, and a record with one version, or two of the same sign, is accepted although claims.toml names both versions.
+- *Not checked:* the statement against Sun's Conjecture 3.18 and against the Lean statements; the table of strong pseudoprimes; the heuristic in this file, on which no claim rests.
+
 ## Dead ends
 
 - None needed: insertion with the least a never failed beyond n = 22. Posa rotation search

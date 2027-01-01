@@ -76,6 +76,16 @@ The upper-bound runs of this paragraph are in `subset_upper_more.json`; the colo
 
 None yet.
 
+### Audit note by account D, 2027-01-01: why the formula says what the claim says
+
+Account A's audit of 2027-01-01 found that no other model had read why the formula behind this folder's solver claims says the same as the claims. Reviewer: account D on `claude-fable-5-2`, with one helper on the same model (J4B). Correctness only; novelty is not judged, and this is not a review of the statement or of the literature check. No file of the folder other than this one is changed. **Result: the formula is sound, and it is the recorded one.**
+
+- *Read and derived by the reviewer* (`rebuild` in verify.py). The formula has a variable "i has colour c" for i in the subset S and three colours; every i in S has some colour; for each solution of a x + a y = b z inside S and each colour, not all of its distinct members have that colour; and one unit clause, "n has colour 0". Every colouring of [1, n] without a monochromatic solution, restricted to S, satisfies the first two families (leaving out integers only leaves out clauses, and "at most one colour" is not needed for unsatisfiability), and after a renaming of the three colours also the unit clause, because the condition "all of one colour" does not depend on the names and n = a^3 b is in S. The loop makes every solution with x <= y: for coprime a and b, a divides z, so z = a t and x + y = b t; and each clause is tested against the equation as it is made.
+- *By the helper, whose program the reviewer ran again* (exit code 0): a generator that runs over pairs x <= y, another route than the folder's, gives the three recorded CNF hashes byte for byte; for seven small (a, b, n) and all 3^n colourings the formula without the unit clause says the same as the definition, and every good colouring has a renaming with n in colour 0; the three lower-bound colourings have no monochromatic solution.
+- *Not written by the reviewer:* a formula of his own for this folder; the builder returns only a hash, so the test of `solver_formulas_fable_own.py` does not cover it.
+- *Points for the author.* (1) "Outcome" in this file calls the upper bounds computational evidence because no established checker is installed, while claims.toml says that cake_lpr checks the stored proofs. One of the two is out of date. (2) A note, not an error: the subset S(a, b) is a device for the recorded pairs; the helper's solver finds the formula on S satisfiable at (3, 4), (3, 5), (5, 8) and (5, 9), so nothing follows from it for other pairs, and the folder claims nothing there.
+- *Not checked:* any proof of unsatisfiability (the proofs have a unit clause in the input; the helper notes that two other folders record a fault of CaDiCaL 1.9.5 with such clauses, and that the proofs in the manifest come from another version).
+
 ## Dead ends
 
 - **Subset of multiples of a or b (2026-12-13).** S = {a | i or b | i} refutes every known

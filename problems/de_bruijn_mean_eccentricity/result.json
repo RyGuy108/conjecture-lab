@@ -1,0 +1,22 @@
+{"networks": [
+  {"d": 2, "D": 2, "constant_balls": [1, 3, 4], "largest_total": 4, "second_total": 3},
+  {"d": 2, "D": 3, "constant_balls": [1, 3, 6, 8], "largest_total": 14, "second_total": 12},
+  {"d": 2, "D": 4, "constant_balls": [1, 3, 7, 13, 16], "largest_total": 40, "second_total": 33},
+  {"d": 2, "D": 5, "constant_balls": [1, 3, 7, 15, 27, 32], "largest_total": 107, "second_total": 94},
+  {"d": 2, "D": 6, "constant_balls": [1, 3, 7, 16, 33, 55, 64], "largest_total": 269, "second_total": 238},
+  {"d": 2, "D": 7, "constant_balls": [1, 3, 7, 16, 35, 67, 111, 128], "largest_total": 656, "second_total": 593},
+  {"d": 2, "D": 8, "constant_balls": [1, 3, 7, 16, 36, 73, 139, 225, 256], "largest_total": 1548, "second_total": 1412},
+  {"d": 2, "D": 9, "constant_balls": [1, 3, 7, 16, 36, 75, 151, 286, 451, 512], "largest_total": 3582, "second_total": 3310},
+  {"d": 2, "D": 10, "constant_balls": [1, 3, 7, 16, 36, 76, 157, 315, 580, 907, 1024], "largest_total": 8142, "second_total": 7587},
+  {"d": 3, "D": 2, "constant_balls": [1, 5, 9], "largest_total": 12, "second_total": 11},
+  {"d": 3, "D": 3, "constant_balls": [1, 5, 15, 27], "largest_total": 60, "second_total": 56},
+  {"d": 3, "D": 4, "constant_balls": [1, 5, 17, 49, 81], "largest_total": 252, "second_total": 235},
+  {"d": 3, "D": 5, "constant_balls": [1, 5, 17, 55, 155, 243], "largest_total": 982, "second_total": 931},
+  {"d": 3, "D": 6, "constant_balls": [1, 5, 17, 57, 181, 473, 729], "largest_total": 3640, "second_total": 3471},
+  {"d": 4, "D": 2, "constant_balls": [1, 7, 16], "largest_total": 24, "second_total": 23},
+  {"d": 4, "D": 3, "constant_balls": [1, 7, 28, 64], "largest_total": 156, "second_total": 150},
+  {"d": 4, "D": 4, "constant_balls": [1, 7, 31, 121, 256], "largest_total": 864, "second_total": 833},
+  {"d": 5, "D": 2, "constant_balls": [1, 9, 25], "largest_total": 40, "second_total": 39},
+  {"d": 5, "D": 3, "constant_balls": [1, 9, 45, 125], "largest_total": 320, "second_total": 312}
+ ],
+ "limits": [{"d": 2, "lower": [1099853, 500000]}, {"d": 3, "lower": [274013, 250000]}, {"d": 4, "lower": [1809, 2500]}, {"d": 5, "lower": [21501, 40000]}, {"d": 10, "lower": [232043, 1000000]}]}

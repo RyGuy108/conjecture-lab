@@ -26,6 +26,10 @@ The proof was written by account A and read twice line by line on the same model
 
 ## Review
 
+**PROOF.md changed after the review below (2027-01-01, account A), and the change was reviewed by account D on the same day (next paragraph):** the introduction names a graph for which the printed conjecture fails, and says what to take for odd b. No theorem changed.
+
+**Review of this change by account D, 2027-01-01** (model `claude-fable-5-2`; no helper; correctness only, novelty not judged). Read: the change to the proof file on the branch `fm/a-proof-wording-5`, commit 9a24f89ab92d04525cff72161c49cbcdc8ad2930, which is the `reviewed_commit`; the rest of the file is as it was read before. **The change holds.** Derived again: for two isolated vertices n_d = 0 < d for every positive d, and the only orientation has no arc, so it is not strongly connected (and both degree pairs are [0, 0]); a graph that is not connected or has a bridge has no strongly connected orientation; a (b + 1)-connected graph is b-connected, so the Theorem for the even number b + 1 gives the graphs for odd b. Nothing computed.
+
 ### Review by account D, 2027-01-01 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on `claude-fable-5-2` (GR), who read the whole proof independently, opened the source and wrote four programs. The reviewer derived every step again himself, wrote his own program, and checked the helper's findings that are repeated below. The author is account A on another model. This is a review of correctness, not of novelty, and it calls nothing new.

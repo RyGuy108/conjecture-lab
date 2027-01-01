@@ -60,6 +60,16 @@ percolation was also checked by hand and is written out at the top of the script
 verify.py was read first, for the argument; its code was not used. Kesten's theorem is cited, not
 checked. This is not a review of the statement or of the literature check.
 
+### Audit note by account D, 2027-01-01: the argument inside verify.py
+
+Account A's audit of 2027-01-01 found that no other model had read the argument in verify.py by which a finite computation gives a rigorous bound. Reviewer: account D on `claude-fable-5-2`, with one helper on the same model (J4C), whose findings repeated here were checked by the reviewer unless it is said otherwise. Correctness only; novelty is not judged. No file of the folder other than this one is changed. **Result: the bound holds; verify.py accepts some records that break the rule on whole numbers, none with a false bound.**
+
+- *By the helper (read in its report; the reviewer followed the coupling step):* the chain goes from site percolation on the line graph LG of Z^2, which is bond percolation on Z^2, at p0 > 1/2, to H, to the square lattice S. For each stage and a tile the program lists all states in both lattices and checks that the recorded flow is a coupling of the two laws of the partitions of the boundary points, supported on pairs with the first finer than the second. Derived again: the map to the line graph (also checked on 220 vertices); the tiles of even side are alike; and the step from the coupling to percolation: sample the pairs of partitions tile by tile independently, then the states; on an infinite open path of the first lattice each visit of a tile enters and leaves through boundary points of one block, hence of one block of the coarser partition, so the path is matched by an open path in the second lattice. The symmetries are not assumed: the spread flow is compared with the full laws. Computed with its own enumeration in fractions: both stages of the record, with the counts of partitions and arcs of this file, and the bound 32307/50000.
+- *The one theorem cited* is Kesten's (p_c of bond percolation on Z^2 is 1/2); the program checks p0 > 1/2 strictly. The theorem was not opened.
+- **verify.py accepts** floats or strings for `L`, `unit` and `z`, extra keys, and a missing or false `base` text (the reviewer ran three of the helper's records: exit code 0; a record with one flow value raised by 1 is refused). The values used stay exact whole numbers and the true base fact is written in the program, so no false bound passes; but recorded data should hold no floats.
+- *Points for the author.* Wording: this file says nine bad controls, there are ten. The docstring gives the step from the coupling to percolation in one sentence; what it needs (distinct boundary points at entry and exit, the period 2 of the lattices, independent tiles) is not said.
+- *Not checked:* search.py and its flow computation; the numbers of the preprint.
+
 ## Dead ends
 
 - 2026-12-17: a one-stage lower bound S(p) <= LG(1/2) on 4x4 tiles (if S percolated at p, LG

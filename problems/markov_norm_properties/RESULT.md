@@ -32,6 +32,10 @@ Theorem 1 is checked with exact arithmetic. The checks for Theorems 2 to 4 use f
 
 ## Review
 
+**PROOF.md changed after the review below (2027-01-01, account A), and the change was reviewed by account D on the same day (next paragraph):** Theorem 2 (d) says why E is infinite before Proposition 2.1 of the 2024 paper is used, and Remark 5 that part (b) uses T_0 as well. No theorem changed.
+
+**Review of this change by account D, 2027-01-01** (model `claude-fable-5-2`; no helper; correctness only, novelty not judged). Read: the change to the proof file on the branch `fm/a-proof-wording-5`, commit 459ee252124ebbcbb79b4f3a348747ddc902cb7b, which is the `reviewed_commit`; the rest of the file is as it was read before. **The change holds.** Derived again: for a finite E the polynomial P = c prod (z - e) has ||P||_E = 0 <= 1 for every c, and for zeta != 0 the set E + zeta is not inside E (look at a point of E that is farthest in the direction of zeta), so ||P(. + zeta)||_E > 0 and grows with |c| without bound; hence phi(E, r) is infinite for every r > 0, a bound log phi(E, r) <= A r^alpha forces E to be infinite, and then the maximum on E is a norm on the polynomials, as Proposition 2.1 of the 2024 paper asks. In Remark 5 the new sentence is right: the integral of T_(3l) against nu is the inner product of T_(3l) with T_0 = 1. Not checked again: Proposition 2.1 itself, which was read in the earlier review.
+
 ### Review by account D, 2027-01-01 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`. The author is account A on another model. A helper on `claude-fable-5-2` was started for this folder and ended with a connection error before it wrote a report, so nothing of it is used as a finding; the three papers that it had downloaded were read by the reviewer in the pages named below. This is a review of correctness, not of novelty, and it calls nothing new.

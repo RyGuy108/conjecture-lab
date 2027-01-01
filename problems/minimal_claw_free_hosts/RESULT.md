@@ -25,6 +25,10 @@ The proofs were written by account A and read twice line by line on the same mod
 
 ## Review
 
+**PROOF.md changed after the review below (2027-01-01, account A), and the change was reviewed by account D on the same day (next paragraph):** case 2b of Theorem A says which facts on x are used after the automorphism, the edge added in Theorem B has two new ends, and reduction (b) names the edge it needs, the induction and Lemma 1 of the source. No theorem changed.
+
+**Review of this change by account D, 2027-01-01** (model `claude-fable-5-2`; no helper; correctness only, novelty not judged). Read: the change to the proof file on the branch `fm/a-proof-wording-5`, commit c4d97be9bf2c3587605c3f504bff916126a303f2, which is the `reviewed_commit`; the rest of the file is as it was read before. **The change holds.** Derived again from the list of neighbourhoods of F: the exchange of 4 with 5 and of 6 with 7 fixes 0, 1, 2, 3 and 8, so it keeps x ~ 3, that x is not in F and that x is adjacent to neither 0 nor 8; the rest of case 2b uses [6; 0, 1, x], [6; 0, 4, x] and [4; 2, 8, x] and the claw of x with 1, 2, 3, which need only these facts on x and x ~ 6. In Theorem B an edge on two new vertices keeps H inside H' as an induced subgraph. In reduction (b) the edge ub exists because an m.c.f. graph has no isolated vertex by the definition at the head of the file, and the induction on the number of vertices is sound because an induced subgraph of a claw-free graph is claw-free. Not checked: that the duplication of a vertex is Lemma 1 of the source in this form (the source was read by the helper of the earlier review, not again now).
+
 ### Review by account D, 2027-01-01 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on `claude-fable-5-2` (GR), who read the whole proof independently, opened the source and wrote three programs. The reviewer derived every step again himself, wrote his own program, and checked the helper's findings that are repeated below. The author is account A on another model. This is a review of correctness, not of novelty, and it calls nothing new.
