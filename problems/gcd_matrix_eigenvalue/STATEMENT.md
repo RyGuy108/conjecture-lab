@@ -25,6 +25,7 @@ There is no Lean statement.
   - Again on 2026-12-31, before this folder was added: `conjecture-lab prior` (27 repositories), OpenAlex by title and abstract from 2016 on (56 titles read, English and Chinese), alphaXiv, one web search engine: nothing on this inequality.
   - Google Scholar (by title: 2 citing works) and MathSciNet (review of the source, if any): a first look through a browser, 2026-12-28, no earlier answer to the target seen. It was not a complete search.
   - Not searched: zbMATH.
+  - A separate check through a browser, 2027-01-01: the source (pp. 1027, 1029, 1037) credits Balatoni (1969) with the inequality for all large n and leaves (3) as a conjecture for all n. Web searches and the Czech Digital Mathematics Library: no proof for all n found. Not read: Balatoni's paper, in Hungarian. Limits of the whole check: the lists of citing works are incomplete, MathSciNet gave no usable list, zbMATH asked for a human check, and there was no full sweep of Zenodo or of arXiv for October to December 2026. Its report was used here; the pages were not opened again.
 - **Sources:**
   - The source, opened and read 2026-12-27.
   - P. Haukkanen, L. Toth, arXiv:1707.09473, formula (6.1): the asymptotic formula for s_n with an error term and no explicit constant.

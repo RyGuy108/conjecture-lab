@@ -38,6 +38,7 @@ There is no Lean statement.
   - Google Scholar (5 citing works, all titles) and MathSciNet (3: MR5041046, MR3646698, MR3012096), 2026-12-28: nothing on the open questions.
   - Repeated on 2026-12-31: the citing works in OpenAlex (the same 5), web, alphaXiv and `conjecture-lab prior` (29 repositories; two could not be updated and were searched as older copies): nothing new on the open questions.
   - Not searched: Google Scholar and MathSciNet by words, zbMATH.
+  - A separate check through a browser, 2027-01-01: questions 4 and 5 (b) were read in the arXiv version of the source (section 11, p. 40). Searches on arXiv and by title: no answer found. The paper of Li and Vysotsky below has equal coins and extra tosses, so other assumptions. Limits of the whole check: the lists of citing works are incomplete, MathSciNet gave no usable list, zbMATH asked for a human check, and there was no full sweep of Zenodo or of arXiv for October to December 2026. Its report was used here; the pages were not opened again.
 - **Sources:**
   - The source: read for this folder, December 2026.
   - Li and Vysotsky, arXiv:1010.4063v2, checked through a page reader: equal coins; it says that its Fourier method could simplify arguments of the source; nothing on N(q, p).
