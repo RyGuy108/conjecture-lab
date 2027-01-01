@@ -66,8 +66,9 @@ none, this decides between R = 14 and R = 15. No Lean challenge.
       by flag algebras, semidefinite programming or SAT): asymptotic papers, the lower bounds of
       arXiv:2611.25143, and Lidický and Volec, "Solving Large SDPs from Flag Algebra Problems",
       arXiv:2610.33850 (October 2026), whose 17 pages were read: Turán densities, inducibility and
-      crossing numbers, no Ramsey number.
-    - Web searches, five wordings, two of them aimed at Zenodo and GitHub: no page that gives a
+      crossing numbers, no Ramsey number. Also read: Brosch, Lidický, Miyasaki and Puges,
+      arXiv:2511.04364 (November 2025), on ordered and canonical Ramsey numbers of graphs only.
+    - Web searches, several wordings, two of them aimed at Zenodo and GitHub: no page that gives a
       bound for this number other than 14 and 16.
     - GitHub code search for "K4-t,K5", and `conjecture-lab prior hypergraph_ramsey_k4e_k5` with the
       terms "K4-t", "R(K4" and "1704.03592": 28 of the 29 repositories were searched
@@ -77,7 +78,7 @@ none, this decides between R = 14 and R = 15. No Lean challenge.
     - Leaps in Bounds: its Ramsey multiplicity page only, no hypergraph Ramsey number.
     - **Not read:** Zenodo and DataCite (no access from this machine), Section 7.1 of DS1.18 (the
       reader stops before it), Google Scholar, MathSciNet, OpenAlex and the papers that cite
-      arXiv:1704.03592 (the day's quota was spent), zerothesis.com, arXiv:2511.04364. So the
+      arXiv:1704.03592 (the day's quota was spent), zerothesis.com. So the
       bound R <= 15 has novelty `none` here: no earlier source is known, and several places
       where one could be were not read.
 - **Sources:**

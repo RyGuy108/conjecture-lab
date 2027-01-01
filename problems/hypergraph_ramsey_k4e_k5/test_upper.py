@@ -186,3 +186,11 @@ def test_link_formula_means_a_good_colouring_with_that_link():
     assert len(lits) == 78 and len({abs(x) for x in lits}) == 78
     red = {t for t, v in var.items() if v in set(lits)}
     assert red == {(0, i + 1, j + 1) for i in range(13) for j in range(i + 1, 13) if g[i] >> j & 1}
+
+
+def test_link_manifest():
+    """The record lists distinct graphs of the list, and says how many there are."""
+    record = json.loads((HERE / "link_manifest.json").read_text())
+    indices = [row[0] for row in record["refuted"]]
+    assert record["graphs"] == 1606 and len(set(indices)) == len(indices) == 515
+    assert all(0 <= i < 1606 and len(row[3]) == 64 for i, row in zip(indices, record["refuted"]))

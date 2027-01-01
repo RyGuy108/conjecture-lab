@@ -50,7 +50,7 @@ carries sigma, and for a flag f let v(f) be the number of x-sets A disjoint from
    is both >= 0 and < 0. So c does not exist.
 
 The certificate has 13 blocks: 10 with s = 5, m = 6 (all good colourings of 5 points), two with
-s = 3, m = 5 and one with s = 1, m = 4, with 1,247 inequalities of kind 2. The checker lists
+s = 3, m = 5 and one with s = 1, m = 4, with 772 inequalities of kind 2. The checker lists
 the 5,353 colourings itself, builds Y from R and the multipliers, and computes F for each colouring, all
 in integers. It rejects a list of flags that misses one that occurs.
 
@@ -66,7 +66,7 @@ Checks of the argument and of the checker (`test_upper.py`):
 
 The certificate comes from `upper_search.py` (floating point, an interior point method; not part of the
 proof). With s = 5, 3 and 1 alone, and no inequalities of kind 2, the relaxation at n = 15 stays
-feasible (t = 0.0047 in its last solution), so the integrality is what gives the bound.
+feasible (t = 0.005 in its last solution), so the integrality is what gives the bound.
 
 **The same method does not decide n = 14** (floating point, no certificate): with the blocks (5,6),
 (3,5), (1,4), (4,5), (2,4), (0,3) and the assumption that every codegree is at most 5, which is no loss
@@ -87,9 +87,11 @@ docstring). There are 18 cases, k = 1 to 7.
 
 - **Case 3.0 another way** (`link_cases.py`). If every codegree is at most 3, the link of a point is a
   triangle-free graph on 13 points of maximum degree 3. If some point lies in at least 18 red
-  triples, its link is one of 1,606 graphs. XLINKS That some point
-  lies in at least 18 red triples follows if such a colouring has at least 80 red triples; the
-  relaxation above finds at most 82 infeasible, but only in floating point, with no certificate yet.
+  triples, its link is one of 1,606 graphs. 515 of them are refuted, each with an LRAT proof accepted
+  by lrat_check.c (`link_manifest.json`; 121 million conflicts, at most 5.0 million for one graph,
+  about 7.7 core-hours); the other 1,091 were not tried. Some point does lie in at least 18 red triples
+  if the colouring has at least 80 of them. The relaxation above finds at most 82 infeasible in case 3,
+  but only in floating point, with no certificate yet.
 - **Cases 4 and 5** are the obstacle. An earlier run on 5.3 used about 45 million conflicts and closed
   about three quarters of its tree by measure. Fixing the link of a point of large degree, as for
   3.0, would need about 1.1 million graphs at one to two seconds each (maximum degree 4, at least 20
@@ -224,7 +226,7 @@ depth 10 (every split vertex 4..13 available).
   multiplier, a fractional q, a block that needs 9 points, n = 6, no blocks, an extra key, a
   truncated file. Python 3 only, no packages.
 - `python problems/hypergraph_ramsey_k4e_k5/upper_search.py 15 OUT.json` (numpy 2.5.3, gcc): makes
-  such a certificate in about 50 minutes on 4 cores. Threads change the last digits, so the file differs from run to run.
+  such a certificate in 29 minutes on 4 cores. Threads change the last digits, so the file differs from run to run.
 - `python problems/hypergraph_ramsey_k4e_k5/codegree_cubes.py check-manifest` (no solver): the 18 cases,
   the formula hashes and the trees are complete as listed.
 - `uv run pytest problems/hypergraph_ramsey_k4e_k5/test_upper.py problems/hypergraph_ramsey_k4e_k5/test_codegree_cubes.py`:
