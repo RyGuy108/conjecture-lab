@@ -710,6 +710,7 @@ source = ["https://math.colgate.edu/~integers/j3proc/j3proc.pdf", "https://math.
 statement = "Section 4.1 (three questions) of EKSY, and the question on p. 2 of Khan (2011)"
 lemma_check = "check_lemmas.py"
 
+
 [problems.monotone_linked_pairs]
 title = "Pairs of points joined by monotone sequences"
 status = "partial"
