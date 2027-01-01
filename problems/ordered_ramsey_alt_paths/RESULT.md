@@ -101,6 +101,16 @@ in Table 15. K_5 vs P_4^alt at N = 15 did not finish in 300 s.
 
 No review yet.
 
+### Audit note by account D, 2027-01-01: why the formula says what the claim says
+
+Account A's audit of 2027-01-01 found that no other model had read why the formula behind this folder's solver claims says the same as the claims. Reviewer: account D on `claude-fable-5-2`, with one helper on the same model (J4B). Correctness only; novelty is not judged, and this is not a review of the statement or of the literature check. No file of the folder other than this one is changed. **Result: the formula is sound, and it is the recorded one.**
+
+- *Read and derived by the reviewer* (`dimacs` in verify_unsat.py). One variable for each pair, true for blue. Each a-subset has a blue pair (no red K_a). A_m(i, j), 3 <= m < b, stands for "there is a blue path on m vertices inside [i, j] that uses both ends, starts at i if b - m is even and at j otherwise, and goes on alternately inward"; the clauses are "the pair {i, j} is blue and A_(m-1) holds on the interval without the first vertex, so A_m(i, j)", and at m = b the head is dropped. These variables occur only as heads, so a colouring with no blue P_b^alt, with each A_m set to its meaning, satisfies every clause: the pair {i, j} followed by a path of level m - 1 on the shorter interval, which starts at the other end, is a path of level m, and a path of level b is a copy of P_b^alt with its first vertex on the left, as in STATEMENT.md. No symmetry is used in the two recorded entries; reversing the order is not a symmetry of P_b^alt, as the folder says.
+- *Computed by the reviewer* (`solver_formulas_fable_own.py`, part 2): for K_4 against P_7 on 22 vertices and K_3 against P_9 on 19 the formula is true at the recorded colouring (checked from the definition by the reviewer's code), and false at 25 colourings each with one pair changed that are bad by the definition.
+- *By the helper, whose program the reviewer ran again* (exit code 0): both recorded CNF hashes byte for byte from a separate encoder; for twelve (N, a, b) with N = 5, 6 and every colouring, and for 12,800 random colourings with N = 8 to 11, the formula has a model with these pair colours exactly when the colouring is good.
+- *Points for the author.* (1) "How it was checked" in this file still says that neither drat-trim nor cake_lpr is installed and asks a reviewer to run the proof through one of them, while claims.toml says that cake_lpr checks the stored proof (proofs/manifest.json). One of the two is out of date. (2) verify_unsat.py also accepts entries split into cubes and the encoding `dp+reddeg`; both arguments were read by the helper only, no fault found, and no claim uses them.
+- *Not checked:* any proof of unsatisfiability; the two arguments of point 2 by program.
+
 ## Dead ends
 
 All on one shared core, 2026-12-13, solver output only (no certificate) unless stated.

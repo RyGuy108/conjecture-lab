@@ -297,6 +297,15 @@ On 2026-12-24 a second agent of the same model family, which had not written any
 The points most worth a reviewer's time: the statement of the states in PROOF.md, section 2 (what P and U promise when a root has a neighbour in S); Lemma 1 for a root in state A when the edge ab
 is present; Lemma 6, case r = 1; and in section 6 the claim that the two parts of a part are parts, and that one of them is linked.
 
+### Audit note by account D, 2027-01-01: all_triangulations.cpp
+
+Account A's audit of 2027-01-01 found that no other model had read the program all_triangulations.cpp, which this file says was not reviewed. Reviewer: account D on `claude-fable-5-2`, with one helper on the same model (J4A), whose findings repeated here were checked by the reviewer unless it is said otherwise. Correctness only; novelty is not judged. No file of the folder other than this one is changed. **Result: the program does what it says.**
+
+- *Read by the reviewer, the whole file.* `go` keeps a stack of intervals [a, b] whose ends are already joined; for an interval with b > a + 1 it tries every c strictly between, adds the triangle a c b and pushes [a, c] and [c, b]; the neighbourhoods and the stack are put back after each branch. The triangle on a given side is unique, so every triangulation of the polygon with n labelled corners is made exactly once; there is no reduction by symmetry and nothing is left out. `packk` looks for k vertices with pairwise disjoint closed neighbourhoods and rho is raised while one more vertex still fits, which is right because a part of a packing is a packing; `domk` looks for k vertices whose closed neighbourhoods cover all, from k = rho upward, which is right because gamma >= rho. A graph with 2 gamma > 3 rho is written as its list of diagonals.
+- *By the helper (read in its report, not run again):* built with `c++ -O2 -std=c++17`; for every n from 3 to 13 the table of (rho, gamma), the total and the listed graphs equal a count by the helper's own Python (other generator, gamma by covering, rho by distances); at n = 17 the total is 9,694,845, the Catalan number, and the 510 listed graphs all have 2 gamma > 3 rho by the helper's functions and fall into 15 classes under the rotations and reflections, as this file says.
+- *Gap.* For n = 14 to 17 the full tables are confirmed only against verify_ratio.py of this folder; that no graph is missed there rests on the reading of the code and on the total being the Catalan number.
+- *Points for the author.* Wording: the program does not check its arguments, and n >= 32 would overflow its 32-bit masks; the run for 17 vertices took 38 s on this machine, not about 20 s.
+
 ## Dead ends
 
 - Lean, 2026-12-26: `deriving Fintype` for the two small vertex types failed inside the challenge file (the derive handler under `module`); the challenge has no instances, and the proof module gives them by hand. A first

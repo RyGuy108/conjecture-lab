@@ -94,6 +94,14 @@ sieve beyond the direct scan.
 
 None yet.
 
+### Audit note by account D, 2027-01-01: the Lemmas of this file
+
+Account A's audit of 2027-01-01 found that no other model had read the Lemmas 1 to 3 of this file, on which no claim rests. Reviewer: account D on `claude-fable-5-2`, with one helper on the same model (J4C), whose findings repeated here were checked by the reviewer unless it is said otherwise. Correctness only; novelty is not judged. No file of the folder other than this one is changed. **Result: the Lemmas are right; one number after them depends on where the count starts.**
+
+- *Derived by the reviewer:* Lemma 1 is the identity x + n = (x XOR n) + 2 (x AND n), so a(n) = a(n-1) - a(n-2) + e(n) with e(n) = n - 2 (a(n-1) AND n); Lemma 3 is the recurrence modulo 2. *By the helper (read in its report):* Lemma 2 (a(n+3) = -a(n) + e(n+2) + e(n+3), |a(n)| <= n^2, and the change of sign when |a(n)| > 2n + 5) and the bound |D(m)| <= 3 + S(m), each derived and tested for n <= 2 * 10^6; its own prefix state at n = 10^7 equals the record.
+- *Point for the author.* This file gives S(2^20) = 1621 for S(m) = #{k <= m : |a(k)| <= 2k + 5}. Counted as written, from k = 0, it is 1623; it is 1621 from k = 2 (the reviewer's program, `docs/review-d/audit_small_checks_fable_own.py`, part 3).
+- *Not checked:* S(2^30), the C program and the range to 5 * 10^11.
+
 ## Dead ends
 
 - Speeding up the scan: `-O3 -march=native` (7.8 s vs 4.8 s per 2*10^9) and a branchless count

@@ -84,6 +84,16 @@ six-sets of each of the eight graphs. It also refuses a damaged copy of each. Th
 that rest on LRAT proofs were not checked again. This is not a review of the statement or of the
 literature check.
 
+### Audit note by account D, 2027-01-01: why the formula says what the claim says
+
+Account A's audit of 2027-01-01 found that no other model had read why the formula behind this folder's solver claims says the same as the claims. Reviewer: account D on `claude-fable-5-2`, with one helper on the same model (J4B). Correctness only; novelty is not judged, and this is not a review of the statement or of the literature check. No file of the folder other than this one is changed. **Result: the formula is sound, and it is the one in the log of the proof check.**
+
+- *Read and derived by the reviewer* (`build_cnf` in verify.py). The base graph is on the vertices 0 to m - 1 and one variable stands for each pair with an end among the free vertices m to n - 1. For every 6-set with a free vertex and every assignment of its free pairs under which the 6-set induces a regular graph, one clause forbids that assignment. So every graph on n vertices with the base induced on 0 to m - 1 and no regular induced subgraph on 6 vertices satisfies every clause; the 6-sets inside the base give no clause, which only leaves clauses out. The table of patterns is reused for 6-sets with the same number of free vertices and the same base pairs; this is right because the free vertices are the largest ones, so the places of the free pairs are the same. No symmetry clause and no auxiliary variable. "One deleted vertex of C_5[C_5] covers all" uses that C_5[C_5] is vertex-transitive (translations in both coordinates).
+- *Computed by the reviewer* (`solver_formulas_fable_own.py`, part 3, own graph6 reader): each of the eight recorded graphs of order 27 has no regular 6-set; with its first 23 vertices as the base the formula is true at the graph, and false at every tested graph with one pair changed that has a regular 6-set (five or more for each graph).
+- *By the helper, whose program the reviewer ran again* (exit code 0): a separate builder gives for all ten refutations the CNF hashes of drat_trim_lrat_check.log; on 43 small bases and every assignment the formula holds exactly when no 6-set with a free vertex is regular; the 25 translations are automorphisms and the stored base on 24 vertices is C_5[C_5] without one vertex.
+- *Points for the author.* (1) These ten proofs are not in proofs/manifest.json, so cake_lpr does not cover them; verify.py replays them itself by unit propagation, and the established checker is the drat-trim log, made outside CI. (2) Three arguments in this file were read by the helper only and no claim uses them: the orbits of pairs and triples under D_5 wr D_5, "only 6-sets through vertex 0" in the screen of Cayley graphs, and "every witness contains C_5[C_5]" quoted from Dyson and McKay.
+- *Not checked:* the drat-trim run; `check_lrat` in verify.py was read by the helper, not by the reviewer.
+
 ## Dead ends
 
 - Simulated annealing from random graphs (`regsa.c`, cost = regular 6-sets, random edge

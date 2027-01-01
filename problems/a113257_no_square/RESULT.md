@@ -70,6 +70,14 @@ separately written code, `docs/review-d/a113257_no_square_check.c`. It proves ev
 and reads no record. Its tables agree with term-by-term sums for n <= 400, and a planted square is
 reported (22 s). This is not a review of the statement or of the literature check.
 
+### Audit note by account D, 2027-01-01: the argument inside verify.py
+
+Account A's audit of 2027-01-01 found that no other model had read the short argument in verify.py that turns its finite computation into the claim. Reviewer: account D on `claude-fable-5-2`, with one helper on the same model (J4C), whose findings repeated here were checked by the reviewer unless it is said otherwise. Correctness only; novelty is not judged. No file of the folder other than this one is changed. **Result: no error found.**
+
+- *By the helper (read in its report):* derived again: the term (n + 1 - k)^(2k^2) modulo an odd prime q depends on (n + 1 - k) mod q and k mod q(q - 1); Euler's criterion; the period lemma (for large k the summand has period P in k, so a(n + P) - a(n) depends only on n mod m, and T = P m/gcd(m, C) is a period), also tested term by term over four periods for 64, 729, 25 and 49; the classes of non-squares modulo a prime power. Computed by another route: the 99,999 certificates for 2 <= n <= 100,000 agree with its own tables, and a sieve of its own over [2, 10^10] leaves no n with all 32 moduli, 7,281 with the moduli up to 67, the least of them 1,391,135, and needs 131 as the largest modulus, all as this file says. Of 22 wrong records verify.py refused 21; the one accepted has a key twice and prints the true claim.
+- *Point for the author.* The comparison of a table with the plain sum covers only n <= 60, much less than one period for most moduli, so the tables rest on the period lemma, which is right.
+- *Not checked by the reviewer himself:* anything in this folder beyond reading the helper's report; the C helpers and the run to 10^11; the definition against the OEIS page.
+
 ## Dead ends
 
 - Per-n search (first session) covered n = 2..100000 only; it is O(N^2) (81 s at 10^5); 10^6 would need the grouped

@@ -52,6 +52,16 @@ points need m > 10^7 or a prime P of more than 400 digits.
 
 None yet.
 
+### Audit note by account D, 2027-01-01: the argument inside verify.py
+
+Account A's audit of 2027-01-01 found that no other model had read the short argument in verify.py that turns its finite computation into the claim. Reviewer: account D on `claude-fable-5-2`, with one helper on the same model (J4C), whose findings repeated here were checked by the reviewer unless it is said otherwise. Correctness only; novelty is not judged. No file of the folder other than this one is changed. **Result: the claims hold; one sentence of this file is false, and two recorded numbers are not checked.**
+
+- *By the helper, step by step (its report gives each derivation; the reviewer read them and repeated the first and the last):* with n = m P^e, P the largest prime, c = a(m), and L, l the numbers of digits of P and e, a(n) = n says m P^e = c 10^(L+l) + P 10^l + e; every n <= 3 * 10^7 has m <= 10^7 because P >= 3 when m >= 2; the case e = 1; for e >= 2 the loop over e may stop, since the left side grows by a factor of at least 3 for each step and the right side by at most 3/2; the function of P is convex with one positive root; the case m = 1. One step is used by `no_solution_ge2` and written nowhere in the folder: the iteration stops at the root or one below it, so testing P and P + 1 is enough; the helper derived it (it needs m P^(e-1) > 22 * 10^l, which holds because c >= 21).
+- *Computed.* The helper applied the definition to every n from 2 to 3 * 10^7 with no reduction and found no fixed point, and searched every m <= 10^7 for integer solutions P of any size, prime or not. The reviewer's program (`docs/review-d/audit_small_checks_fable_own.py`, part 2) checks the witness of the next point and that no n < 200,000 is a fixed point.
+- **A false sentence in "Dead ends":** "e >= 2 with m <= 10^7: no integer solution P > maxprime(m) at all". For m = 32, P = 9, e = 2 the equation holds: 32 * 81 = 2592 = 25 * 100 + 9 * 10 + 2 with c = a(32) = 25. P = 9 is not a prime and a(2592) = 2534, so no claim is affected; by the helper's search it is the only such solution for m <= 10^7. The sentence in `status.toml` is about larger P and is true.
+- **verify.py does not read `e1_candidates` and `e2_pairs`.** They must be present, but a wrong number, a float, a string or a boolean there is accepted (the reviewer ran two of the helper's records: exit code 0). The good control `empty_m20000_l400.json` itself has `e1_candidates` 0, where the helper counts 2 by the definition of search.py. A key given twice is accepted as well (the last one counts).
+- *Not checked:* the bound of Sorenson and Webster for the test of primality, and the definition against the OEIS page, which was not opened (only the values quoted in STATEMENT.md).
+
 ## Dead ends
 
 - e = 1 with m <= 10^7 and P <= 400 digits: nothing (only the two composite candidates above).

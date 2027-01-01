@@ -157,6 +157,15 @@ in claims.toml. The other 19 values, and the statements about the 13 odd n left,
 again; a(75) was checked as an upper bound only. This is not a review of the statement or of the
 literature check.
 
+### Audit note by account D, 2027-01-01: the argument inside verify.py
+
+Account A's audit of 2027-01-01 found that no other model had read the short argument in verify.py that turns its finite computation into the claims. Reviewer: account D on `claude-fable-5-2`, with one helper on the same model (J4C), whose findings repeated here were checked by the reviewer unless it is said otherwise. Correctness only; novelty is not judged. No file of the folder other than this one is changed. **Result: the claimed terms hold; one recorded bound is not tied to the data.**
+
+- *By the helper (read in its report):* derived again: the lemma on shapes (for an exponent pattern and a threshold t the least prime with exponent >= t satisfies p^t | P with p bounded by a root of P, and any threshold is sound), the listing of the palindromes divisible by a prime power, "tau odd exactly for squares", and that every pattern for n = 49 and 91 is a sixth power. Computed with its own program: all 1,099,998 palindromes below 10^11 factored, and the first palindrome for each number of divisors equals the record for all 21 terms below 10^11; for the 9 terms above 10^11 no smaller palindrome with tau = n, by a lemma of its own; all 31 recorded terms are palindromes with tau = n.
+- **`c_sixth_powers_below` is not tied to the data file.** A record with this bound raised to 10^500 is accepted (exit code 0, run again by the reviewer), unlike `c_squares_below`. The recorded value 10^96 is supported by the 96 count lines of the data file (checked by the helper), and these bounds are not in claims.toml, so no claim is affected.
+- *Gap, as claims.toml already says:* the minimality of a(75) and the 28 bounds rest on the C programs, which were not opened in this audit.
+- *Not checked:* the C programs; squares between 10^16 and 10^40; the definition against the OEIS page.
+
 ## Dead ends
 
 - Plain multiples scan of k*3^46 at 31 digits (1.1e9 multiples) was too slow in C (stopped
