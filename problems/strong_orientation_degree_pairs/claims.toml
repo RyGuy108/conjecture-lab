@@ -21,7 +21,7 @@ statement = "for every even b >= 2 there is a b-connected graph with fewer than 
 value = ""
 method = "written-proof"
 check = "unchecked"
-rests_on = "PROOF.md, the Theorem; not yet reviewed by a different model, not formalised"
+rests_on = "PROOF.md, the Theorem; reviewed for correctness by account D on another model (RESULT.md, Review), not formalised"
 novelty = "none"
 previous_best = ""
 previous_best_source = "the conjecture that there is none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27)"

@@ -273,8 +273,41 @@ depth 10 (every split vertex 4..13 available).
 
 ## Review
 
-None yet. The upper bound waits for a review by a different model: the argument in "The upper bound
-R <= 15", and whether verify_upper.py computes F as described there.
+### Review by account D, 2027-01-01 (the upper bound R <= 15: the argument above, upper15_certificate.json and verify_upper.py)
+
+Reviewer: account D on `claude-fable-5-2`, with no helper. The author is account A on another model. This is a review of correctness, not of novelty, and it calls nothing new. It covers the claim `r_le_15` only: not the lower bound, and nothing about 14 points, which is not decided.
+
+Commit read: 8b29b687ea7bb4c68b476cf6b65779839137d606, which is the `reviewed_commit`. The folder has no PROOF.md; what was read is the section "The upper bound R <= 15" of this file, `upper15_certificate.json`, `verify_upper.py` and `test_upper.py` at that commit. None of them is changed by this review. No receipt: the status stays `partial`.
+
+**Verdict: the argument holds, and a second checker written by the reviewer accepts the certificate.** No error and no gap was found.
+
+*The argument, derived again by hand.*
+
+| Step | What was derived |
+| --- | --- |
+| The vector v | For a good colouring c of n points and an ordered s-tuple theta that carries sigma, every x-set A away from theta gives a good colouring of m points that starts with sigma, so it is one of the flags: the entries of v are whole numbers with sum T = C(n - s, x). This is why a flag that occurs and is not listed must be refused. |
+| Step 1 | v'(R'R)v = (Rv)'(Rv) >= 0. |
+| Step 2 (integrality) | With u = a.v, v'Kv = 2T^2 u^2 - 2(2q + 1)T u (1.v) + 2q(q + 1)(1.v)^2 = 2T^2 (u - q)(u - q - 1), using 1.v = T. For whole numbers a and q, u is a whole number, and (u - q)(u - q - 1) is a product of two neighbouring whole numbers, so it is >= 0. The step needs a and q to be whole numbers and the multiplier to be >= 0; both checkers refuse a certificate without this. K depends on n through T. |
+| Step 3 (the weight) | v'Yv is the sum of Y[f(A), f(B)] over the ordered pairs (A, B), with A = B and overlapping pairs included. Theta, A and B together have t points, s + x <= t <= s + 2x = 2m - s <= 7, and a set of t points lies in exactly C(n - t, 7 - t) sets of 7 points. So the sum of v'Yv over all theta is the sum over the 7-sets S of the sum, over the triples (theta, A, B) inside S, of Y[f(A), f(B)]/C(n - t, 7 - t). Theta that do not carry sigma add nothing on either side. |
+| Step 4 | F(H) is defined by H alone and is the same for isomorphic H, and c restricted to a 7-set is good. So if the sum of F over the blocks is negative at every good colouring of 7 points, the sum of step 3 is < 0 and >= 0 at once. Multiplying F by the least common multiple of the numbers C(n - t, 7 - t) does not change its sign. |
+| From 15 points to the statement | A good colouring of more than 15 points restricts to one of 15 points, so none exists for n >= 15, which is R <= 15 for the definition in STATEMENT.md (at most 2 red triples on every 4 points, a red triple on every 5). The certificate itself is for n = 15 only: with n = 16 in its place it is refused (692 values >= 0 in the reviewer's checker), and this is no objection. |
+
+*verify_upper.py, read line by line.* `canonical` can only give two names to one class, never one name to two classes, because each name is the bit mask of a renaming of the colouring; and a class split in two would only be tested twice. `good_colourings` extends every class by one point in all ways and tests each result, and every good colouring of k + 1 points restricts to a good one of k points, so no class is missed. In `Block`, the sum over the symmetries of sigma is the sum over all ordered s-tuples that carry sigma, grouped by the set of their points: it is the same sum as in step 3. `value` adds the entries of Y with the weights of step 3, as whole numbers. The reviewer found no place where it computes something else than F.
+
+*The second checker* (`docs/review-d/hypergraph_ramsey_k4e_k5_fable_second_checker.py`; it shares no code with verify_upper.py, imports nothing from `problems/`, and reads the certificate as data). It differs from verify_upper.py in these ways: the name of a class is the least bit mask over all k! renamings, so two colourings have one name exactly if they are isomorphic; the list of classes is controlled by a count (for k <= 6 the number of good colourings with named points, counted over all 2^C(k,3) colourings, equals the sum of k!/|Aut| over the classes, and for k = 7 the sum of 7!/|Aut| equals the sum over the classes C of 6 points of (6!/|Aut C|) times the number of good extensions of C); and F is computed from the definition, over every ordered s-tuple theta, with no use of the symmetries of sigma. Numpy is used for bit masks, indices and counts only; every product with an entry of Y is made with Python integers.
+
+| What | Result |
+| --- | --- |
+| Classes of good colourings on 3, 4, 5, 6, 7 points | 2, 3, 10, 92, 5,353, the numbers of verify_upper.py; 23,882,728 good colourings of 7 named points, and the count above agrees |
+| The certificate | 13 blocks with 5, 94, 47, 231, 173, 132, 94, 127, 94, 95, 72, 124, 164 flags and 772 inequalities of step 2 |
+| F at n = 15 | negative at all 5,353 classes; the greatest value, times 45,045, is -72,809,296,560, the same number that verify_upper.py prints |
+| The identity of step 3 on a real colouring | for the 13-point colouring of result.json, n = 13 and the blocks 0, 1, 2, 3: the sum over theta of v'Yv, from the vectors v, equals the sum of F over the 1,716 sets of 7 points (20,730,112; 326,388,808,824; 26,911,012,752; 647,809,909,656), and v'Kv = 2T^2 (a.v - q)(a.v - q - 1) for every inequality of these blocks. The blocks 4 to 12 were not run in this part. |
+| n = 14 and n = 16 in place of 15 | refused: 2,276 and 692 values >= 0 |
+| Run time | about 3 minutes |
+
+*Wrong certificates of the reviewer.* verify_upper.py refused all 15: n = 14; n = 16; the inequalities of block 9 removed; all inequalities removed; a negative multiplier; a flag removed; a float in R; only the blocks with s = 5; block 12 left out; sigma of one block changed; R of block 5 halved; q + 1/2 as a string; a vector a that is too short; a flag that is not good; the file cut off. The second checker was given four of them and refused each: all inequalities removed (2,318 values >= 0), those of block 9 removed (1,437), block 12 left out (664), a flag removed in block 1 ("a flag that occurs is not listed"). So the inequalities of step 2 are needed, as this file says.
+
+*Not checked.* The sentence that the count 5,802 of Lidický and Pfender is reproduced "counting blow-ups"; their paper was not opened by the reviewer, so "the bound in the literature is 16" was not compared with it either. `upper_search.py`, which found the certificate, was not read: the proof does not depend on it. The lower bound, `verify.py` and everything about 14 points are outside this review. `test_upper.py` was read and not run by itself (it runs in CI).
 
 ## Dead ends
 
