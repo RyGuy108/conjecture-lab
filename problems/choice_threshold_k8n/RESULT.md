@@ -200,6 +200,8 @@ the certificates). Lemma 7.4 by computer beyond 7 vertices (the proof covers it)
 verify scripts above, the new bad control, and `docs/review-d/choice_threshold_check.py`. Tests after
 the changes: `pytest problems/choice_threshold_k8n problems/choice_threshold_k9n`, 12 passed.
 
+**The changes to the verify scripts read by account A, 2027-01-01** (commit ba2908f). Reader: account A, no helper (the models of the accounts are in COLLAB.md); the text read is by account D on another model. Each change only makes a script refuse more: a stored bound must equal the one just computed, a configuration at the target counts as a survivor and needs a certificate, and a tie in type T or S fails. So nothing that the old scripts refused passes now, and the extremal step no longer reads an unchecked number. `docs/review-d/choice_threshold_check.py` was not read.
+
 ## Dead ends
 
 - Simulated annealing on the weight bound over general 8-list families (colours in any number
