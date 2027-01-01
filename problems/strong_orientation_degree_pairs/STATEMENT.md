@@ -21,6 +21,7 @@ There is no Lean statement.
   - OpenAlex: no work cites the source.
   - alphaXiv, GitHub code search, two web search engines: nothing on the conjecture.
   - Not searched: Google Scholar, MathSciNet, zbMATH.
+  - A separate check through a browser, 2027-01-01: **nothing was settled for this folder.** The source could not be opened there through its DOI, searches for irregular digraphs and orientations did not lead to the conjecture, and the paper of Gargano, Kennedy and Quintas could not be opened. So whether the conjecture was answered earlier is still unchecked beyond the searches above. Limits of the whole check: the lists of citing works are incomplete, MathSciNet gave no usable list, zbMATH asked for a human check, and there was no full sweep of Zenodo or of arXiv for October to December 2026. Its report was used here; the pages were not opened again.
 - **Sources:**
   - The source, one page, opened 2026-12-27, read.
   - Digraphs in which all degree pairs are different are called irregular (M. Gargano, J. W. Kennedy, L. V. Quintas, Congr. Numer. 72 (1990) 223-231, not read) or fully irregular. Z. Skupien, Discuss. Math. Graph Theory 19 (1999) 253-255, and J. Gorska, Z. Skupien, Z. Dziechcinska-Halamoda, Z. Majcher, J. Michael, same journal 38 (2018) 791-800, both read 2026-12-31: on sizes and on digraphs that contain a given one, nothing on orientations of a given graph.

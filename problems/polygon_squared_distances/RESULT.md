@@ -6,7 +6,8 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 - **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md, Theorem 1): every convex n-gon of perimeter P has T_n >= (n^2-1)/(8n) P^2, and the constant is best possible for every n >= 3. For n = 3 only the equilateral triangle has equality. For n >= 4 no strictly convex polygon has equality; the polygons
   that come close are near the isosceles triangle with base (n-1)P/(2n), with the other n - 3 vertices near the midpoint of the base. This answers open problem 1 of the source.
-- **Same standing** (Theorem 2, a short addition): for closed polygons that need not be convex, T_n >= P^2/4 for even n and T_n >= P^2/(4 cos^2(pi/(2n))) for odd n; and the sum of the distances is at least (n+1)P/4 for odd n. All are best possible. The lower bounds sharpen Theorems 1 and 3 of arXiv:0912.3929, which already has the examples with equality.
+  **Not the first proof:** A. Kravatskiy (alexlegeartis/MathNotSlop, `results/geometry/sharp-minimum-squared-vertex-distances`, 23 December 2026) has the same constant and the same limiting triangle, four days earlier, and credits the value to Januszewski (STATEMENT.md).
+- **Same standing** (Theorem 2, a short addition): for closed polygons that need not be convex, T_n >= P^2/4 for even n and T_n >= P^2/(4 cos^2(pi/(2n))) for odd n; and the sum of the distances is at least (n+1)P/4 for odd n. All are best possible. Kravatskiy's note does not treat these polygons. The lower bounds sharpen Theorems 1 and 3 of arXiv:0912.3929, which already has the examples with equality.
 - **By program, in CI:** for each n from 3 to 24 a strictly convex n-gon with integer corners whose T_n is within the factor 1 + 10^-7 of the bound.
 
 Every claim is at novelty level `none`: a paper of 2012 whose title is close to the extremal example could not be read (STATEMENT.md).

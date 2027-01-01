@@ -21,6 +21,7 @@ There is no Lean statement.
   - OpenAlex: one work cites the source, the thesis named below.
   - alphaXiv, GitHub code search, two web search engines: nothing on the question.
   - Not searched: Google Scholar, MathSciNet, zbMATH.
+  - A separate check through a browser, 2027-01-01: the question was read in the source (item 5, p. 798). Searches for its exact words and on arXiv: no answer found. One paper on extending induced subgraphs was seen; it uses another kind of minimality. Limits of the whole check: the lists of citing works are incomplete, MathSciNet gave no usable list, zbMATH asked for a human check, and there was no full sweep of Zenodo or of arXiv for October to December 2026. Its report was used here; the pages were not opened again.
 - **Sources:**
   - The source, opened 2026-12-27, read.
   - P. van den Berg, thesis, University of KwaZulu-Natal (2007), opened 2026-12-28; chapter 4, on minimal claw-free graphs: its introduction and the statements of its results were read as extracted text. It says that not every claw-free graph contains an m.c.f. graph (line graph of K4), which is a different question; nothing on m.c.f. graphs that contain a given one was found.
