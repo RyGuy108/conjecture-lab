@@ -1,0 +1,27 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "examples"
+kind = "nonexistence"
+statement = "b-connected graphs with fewer than d vertices of degree d for every d, and without a strongly connected orientation in which all degree pairs are different, as (vertices, edges, b): (14, 33, 2), (28, 104, 2), (104, 708, 4)"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "the conjecture that there are none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27)"
+
+[[claim]]
+id = "every_connectivity"
+kind = "existence"
+statement = "for every even b >= 2 there is a b-connected graph with fewer than d vertices of degree d for every d that has no strongly connected orientation with pairwise different degree pairs"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, the Theorem; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "the conjecture that there is none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27)"

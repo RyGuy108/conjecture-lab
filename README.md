@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (128 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **138** |
+| **Problems** (130 partial · 9 open · 1 withdrawn · 0 proved · 0 disproved) | **140** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 47 |
-| 🟡 Written proof, waiting for a review of its current text | 0 |
+| 🟡 Written proof, waiting for a review of its current text | 2 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 50 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 10 |
 
-The claim files record **897 single claims**. A script in CI checks 626 of them, 136 were checked by program outside CI, 134 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **902 single claims**. A script in CI checks 629 of them, 136 were checked by program outside CI, 136 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -86,6 +86,8 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | 🟢 | [Representation numbers of the cubes Q_4, Q_5 and Q_6](problems/representation_number_cube5/) | R(Q₅) = R(Q₆) = 4, so 5 is the least n with R(Qₙ) < n. Halldórsson and Kitaev announced the upper bounds earlier. [Details](docs/results.md#representation_number_cube5) |
 | 🟢 | [Graphs with symmetric hitting times that are not regular](problems/symmetric_hitting_times/) | A graph can have symmetric hitting times and not be regular: an example with 24 vertices of degrees 7 and 8, checked in CI, and an infinite family with a written proof. [Details](docs/results.md#symmetric_hitting_times) |
 | 🟢 | [Graphs with exactly one k-factor](problems/unique_k_factor_degrees/) | A graph with least degree k + 1 and exactly one k-factor exists for k = 3 and k = 5, and for no other k ≥ 3: a question of 2017. Written proof, reviewed for correctness by another model. [Details](docs/results.md#unique_k_factor_degrees) |
+| 🟡 | [Claw-free graphs inside minimal claw-free graphs](problems/minimal_claw_free_hosts/) | A claw-free graph with 9 vertices lies in no minimal claw-free graph, and every one with up to 8 vertices does: a question of 2008. Checked by program; the written proofs wait for review. [Details](docs/results.md#minimal_claw_free_hosts) |
+| 🟡 | [Strong orientations with different degree pairs](problems/strong_orientation_degree_pairs/) | A graph with 14 vertices refutes a conjecture of Harminc (1999) on strong orientations in which all vertices have different pairs of outdegree and indegree. Checked by program; the general proof waits for review. [Details](docs/results.md#strong_orientation_degree_pairs) |
 | 🔵 | [Cages n(6,9) and n(6,10): small 6-regular graphs of girth 9 and 10](problems/cage_degree6_girth9_10/) | n(6,9) ≤ 3960 and n(6,10) ≤ 6480. The House of Graphs records, 3420 and 4896, are better. [Details](docs/results.md#cage_degree6_girth9_10) |
 | 🔵 | [Choice number of K_{7,n}: the 4-choosability threshold t_3(4)](problems/choice_threshold_k7n/) | t₃(4) = 91: K(7,n) is 4-choosable exactly for n ≤ 90. No earlier source found for the value. [Details](docs/results.md#choice_threshold_k7n) |
 | 🔵 | [Choice number of K_{8,n}: the 6-choosability threshold t_2(6)](problems/choice_threshold_k8n/) | t₂(6) = 21038, an independent check. T. Correia published the value first. [Details](docs/results.md#choice_threshold_k8n) |
