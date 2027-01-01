@@ -18,15 +18,15 @@ The layout is field-agnostic, so other sciences can use it too. Agents follow th
 
 | Metric | Count |
 | --- | ---: |
-| **Problems** (139 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **148** |
+| **Problems** (140 partial · 8 open · 1 withdrawn · 0 proved · 0 disproved) | **149** |
 | ✅ Lean 4 proof of the frozen statement, replayed by the kernel | 7 |
 | 🟢 Written proof, reviewed for correctness by a different model or a person | 47 |
-| 🟡 Written proof, waiting for a review of its current text | 10 |
+| 🟡 Written proof, waiting for a review of its current text | 11 |
 | 🔵 Computation or explicit construction, every recorded claim checked by a script in CI | 51 |
 | ⚪ Computation or explicit construction, some claims not checked in CI | 24 |
 | ⬜ Open or withdrawn | 9 |
 
-The claim files record **957 single claims**. A script in CI checks 658 of them, 137 were checked by program outside CI, 161 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
+The claim files record **980 single claims**. A script in CI checks 674 of them, 137 were checked by program outside CI, 168 rest on a written proof, and for 1 there is computational evidence only. CI also verifies 675 stored SAT proofs with cake_lpr, the large ones weekly and when they change.
 
 No problem is marked `proved` or `disproved`: that takes a signed [review receipt](#review-receipts). No claim is called new: that takes a separate [novelty review](#claim-files-and-novelty).
 
@@ -109,6 +109,7 @@ bound and every earlier source, are in [docs/results.md](docs/results.md). Both 
 | ✅ | [Schur number S(2) = 4](problems/schur_number_two/) | The worked example: a classical result (Schur 1916) with a Lean 4 proof. [Details](docs/results.md#schur_number_two) |
 | 🟢 | [Explicit cases of R_cyc(NM_2k, K_l) > kl from circular words](problems/cyclic_ramsey_nested_words/) | Six explicit cases, such as R_cyc(NM₃₆, K₁₀) ≥ 181. Kucheriya, Petr and Yan had refuted the general formula kl before, for large k. [Details](docs/results.md#cyclic_ramsey_nested_words) |
 | 🟡 | [Even-shift Rado numbers: R^e_0(a,b) = a(a+b)(a+b-1) + b for every 2 <= a <= b with a + b even](problems/even_shift_rado_numbers/) | For a x + b y = z with a + b even and 2 <= a <= b, the even-shift Rado number with chi(1) = 0 is a(a+b)(a+b-1) + b, the case left open by Hopkins (2021). Written proof, waiting for review; checked by computer for a + b <= 26. [Details](docs/results.md#even_shift_rado_numbers) |
+| 🟡 | [Two-colour Rado numbers of x1 + a x2 - x3 = c and x1 + ... + x(m-2) + a x(m-1) - xm = c for c <= 0 (Dwivedi-Tripathi conjectures)](problems/rado_numbers_dwivedi_tripathi/) | Rad_2(1,a,-1;c) = (a+3)(a-c)+1 when ν2(a) ≤ ν2(c), R(a,c;m) = (a+m)(a+m-c-3)+1 when c(a+m) is even (c ≤ 0, m ≥ 4), and R(a,c;m) exists iff c(a+m) is even for every c: Dwivedi–Tripathi's questions. Written proofs, waiting for review. [Details](docs/results.md#rado_numbers_dwivedi_tripathi) |
 | 🔵 | [Chromatic Gallai-Ramsey numbers for cliques (Budden-Poudel)](problems/chromatic_gallai_ramsey_cliques/) | Exact values for 35 three-colour and 332 four-colour cells. Some were known before. [Details](docs/results.md#chromatic_gallai_ramsey_cliques) |
 | 🔵 | [Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)](problems/generalized_schur_four_colour/) | S(4; 3,3,3,6) = 137, S(4; 3,3,3,7) = 175, S(4; 3,3,4,4) = 101 and S(4; 3,4,4,4) = 135. All but the last were published before. [Details](docs/results.md#generalized_schur_four_colour) |
 | 🔵 | [3-uniform Ramsey number R(K4^(3)-e, K5^(3); 3): 14 or 15](problems/hypergraph_ramsey_k4e_k5/) | The number is 14 or 15: an exact certificate excludes 15 points, where the bound of Lidický and Pfender was 16. Whether 14 points are possible is not decided. [Details](docs/results.md#hypergraph_ramsey_k4e_k5) |
