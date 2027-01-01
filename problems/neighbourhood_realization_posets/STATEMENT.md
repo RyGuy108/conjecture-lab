@@ -8,7 +8,7 @@
 
 ## Statement
 
-A digraph G is a neighbourhood realization of a digraph H if for every vertex v of G the out-neighbours of v induce a copy of H. The height of an acyclic digraph is the largest number of arcs in a directed path.
+A digraph G with at least one vertex is a neighbourhood realization of a digraph H if for every vertex v of G the out-neighbours of v induce a copy of H. The height of an acyclic digraph is the largest number of arcs in a directed path.
 
 **Target.** Decide whether every finite connected acyclic digraph of height 1 has a finite neighbourhood realization. If so, which acyclic digraphs of larger height do?
 
@@ -33,7 +33,7 @@ There is no Lean statement.
   - a digraph that has a finite realization, together with one more point that receives arcs from all others, or that sends arcs to all others (1987, Theorems 2 and 3).
 
   Of the 15 connected posets with at most 4 points, these give 14; only the one with the arcs a -> c, b -> c, b -> d is left. The undirected form of the question is the problem of Zykov (1963), which graphs are the neighbourhood of every vertex of some graph.
-- **Verdict:** open in the source; no answer found in the places above. This folder adds a written proof that the answer is yes, for all finite posets, and that it is no for height 2.
+- **Verdict:** open in the source; no answer found in the places above. This folder adds a written proof that the answer is yes, for all finite posets, and that in height 2, where a digraph need not be a poset, one with 6 points has no realization.
 
 ## Target screen
 
