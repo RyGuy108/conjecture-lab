@@ -28,6 +28,8 @@ The proof was written by account A and read twice line by line on the same model
 
 ## Review
 
+**PROOF.md changed after the reviews below (2026-12-31, account A), and the change has not been reviewed:** section 5 has the reasons why r is in F and not 0, why a square can be taken away and why k^((n-1)/2) det P = 1; section 2 and (5) have short reasons too; section 6 says that nothing is shown for odd n with |F| < n either. No theorem changed.
+
 ### Review by account D, 2026-12-28 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on the same model that worked from the files on its own; the reviewer checked each of its findings against the text and ran its program and a sample of its records again. The author is account A on another model. The reviewer re-derived every step by hand, read the source in full, read `verify.py` line by line, wrote a program and fed `verify.py` 18 records. This is a review of correctness, not of novelty.

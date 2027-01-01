@@ -1126,7 +1126,6 @@ verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1133"]
 statement = "last remark, p. 211"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "405d3ccf275802e77b19b706e900c4ae0dcae794"
 
 [problems.symmetric_hitting_times]
 title = "Graphs with symmetric hitting times that are not regular"
