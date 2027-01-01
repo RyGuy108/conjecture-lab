@@ -1,0 +1,325 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md: Rad_2(1,a,-1;c) is
+# the two-colour Rado number of x1 + a x2 - x3 = c, R(a,c;m) that of x1 + ... + x(m-2) + a x(m-1) - xm = c.
+# Nothing is claimed as new: Google Scholar, MathSciNet, zbMATH and Zenodo were not searched, and the files of the
+# atlas-lean pull requests were not opened, so every level is "none".
+
+[[claim]]
+id = "rad_2_2"
+quantity = "Rad_2(1,a,-1;c)"
+parameters = { a = 2, c = -2 }
+kind = "exact"
+value = "21"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/three_variable/cases/10/N", a = "/three_variable/cases/10/a", c = "/three_variable/cases/10/c" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) #A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c <= -a(a-3)/2 and for a | c"
+
+[[claim]]
+id = "rad_3_1"
+quantity = "Rad_2(1,a,-1;c)"
+parameters = { a = 3, c = -1 }
+kind = "exact"
+value = "25"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/three_variable/cases/15/N", a = "/three_variable/cases/15/a", c = "/three_variable/cases/15/c" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) #A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c <= -a(a-3)/2 and for a | c"
+
+[[claim]]
+id = "rad_4_4"
+quantity = "Rad_2(1,a,-1;c)"
+parameters = { a = 4, c = -4 }
+kind = "exact"
+value = "57"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/three_variable/cases/24/N", a = "/three_variable/cases/24/a", c = "/three_variable/cases/24/c" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) #A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c <= -a(a-3)/2 and for a | c"
+
+[[claim]]
+id = "rad_5_8"
+quantity = "Rad_2(1,a,-1;c)"
+parameters = { a = 5, c = -8 }
+kind = "exact"
+value = "105"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/three_variable/cases/34/N", a = "/three_variable/cases/34/a", c = "/three_variable/cases/34/c" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) #A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c <= -a(a-3)/2 and for a | c"
+
+[[claim]]
+id = "rad_6_6"
+quantity = "Rad_2(1,a,-1;c)"
+parameters = { a = 6, c = -6 }
+kind = "exact"
+value = "109"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/three_variable/cases/38/N", a = "/three_variable/cases/38/a", c = "/three_variable/cases/38/c" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) #A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c <= -a(a-3)/2 and for a | c"
+
+[[claim]]
+id = "r_3_2_4"
+quantity = "R(a,c;m)"
+parameters = { a = 3, c = -2, m = 4 }
+kind = "exact"
+value = "43"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/m_variable/cases/9/N", a = "/m_variable/cases/9/a", c = "/m_variable/cases/9/c", m = "/m_variable/cases/9/m" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "outside the range of the conjecture (m > a); not determined in #A90, which says its results do not seem to extend to m > a (p. 3, read 2027-01-01)"
+
+[[claim]]
+id = "r_5_4_5"
+quantity = "R(a,c;m)"
+parameters = { a = 5, c = -4, m = 5 }
+kind = "exact"
+value = "111"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/m_variable/cases/39/N", a = "/m_variable/cases/39/a", c = "/m_variable/cases/39/c", m = "/m_variable/cases/39/m" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) #A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a = m (mod 2), c < -(a-2)(a+m-3), 4 <= m <= a"
+
+[[claim]]
+id = "r_7_2_4"
+quantity = "R(a,c;m)"
+parameters = { a = 7, c = -2, m = 4 }
+kind = "exact"
+value = "111"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/m_variable/extra/0/N", a = "/m_variable/extra/0/a", c = "/m_variable/extra/0/c", m = "/m_variable/extra/0/m" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) #A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a = m (mod 2), c < -(a-2)(a+m-3), 4 <= m <= a"
+
+[[claim]]
+id = "r_7_6_4"
+quantity = "R(a,c;m)"
+parameters = { a = 7, c = -6, m = 4 }
+kind = "exact"
+value = "155"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/m_variable/extra/2/N", a = "/m_variable/extra/2/a", c = "/m_variable/extra/2/c", m = "/m_variable/extra/2/m" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) #A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a = m (mod 2), c < -(a-2)(a+m-3), 4 <= m <= a"
+
+[[claim]]
+id = "r_6_2_5"
+quantity = "R(a,c;m)"
+parameters = { a = 6, c = -2, m = 5 }
+kind = "exact"
+value = "111"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/m_variable/extra/3/N", a = "/m_variable/extra/3/a", c = "/m_variable/extra/3/c", m = "/m_variable/extra/3/m" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) #A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a = m (mod 2), c < -(a-2)(a+m-3), 4 <= m <= a"
+
+[[claim]]
+id = "r_4_2_7"
+quantity = "R(a,c;m)"
+parameters = { a = 4, c = -2, m = 7 }
+kind = "exact"
+value = "111"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/m_variable/extra/4/N", a = "/m_variable/extra/4/a", c = "/m_variable/extra/4/c", m = "/m_variable/extra/4/m" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "outside the range of the conjecture (m > a); not determined in #A90, which says its results do not seem to extend to m > a (p. 3, read 2027-01-01)"
+
+[[claim]]
+id = "three_variable_box"
+kind = "range"
+statement = "Rad_2(1,a,-1;c) = (a+3)(a-c)+1 for every a >= 1 and c <= 0 with nu2(a) <= nu2(c), -c <= 8 and a <= 6"
+value = "6"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/three_variable/a_max" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) #A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c <= -a(a-3)/2 and for a | c"
+
+[[claim]]
+id = "m_variable_box"
+kind = "range"
+statement = "R(a,c;m) = (a+m)(a+m-c-3)+1 for every a >= 1, m >= 4 and c <= 0 with c(a+m) even, a <= 5, -c <= 4 and m <= 6"
+value = "6"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/m_variable/m_max" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) #A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a = m (mod 2), c < -(a-2)(a+m-3), 4 <= m <= a"
+
+[[claim]]
+id = "conjecture_a_all"
+kind = "nonexistence"
+statement = "for some a >= 1 and c <= 0 with nu2(a) <= nu2(c), a 2-colouring of [1, (a+3)(a-c)+1] with no monochromatic solution of x1 + a x2 - x3 = c"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, section 3 (Theorem 1, Steps 0-6; Step 1 is the chain of the proof of Theorem 3 of Dwivedi and Tripathi 2020, proved again with ranges); with the lower bound of their Theorem 2 (PROOF.md, Lemma 1.1) this is their Conjecture 1. Not yet reviewed by a different model, not formalised. Checked for a <= 6, -c <= 8 by verify.py; the steps on small cases by check_lemmas.py"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) #A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c <= -a(a-3)/2 and for a | c"
+
+[[claim]]
+id = "four_variable_all"
+kind = "nonexistence"
+statement = "for some B >= 1 and d >= 0, not both odd, a 2-colouring of [1, (B+4)(B+1+d)+1] with no monochromatic solution of x + y + B w + d = z"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, section 4 (Theorem 2: Steps 0-5 of section 3 and Steps 7a, 7b). Not yet reviewed by a different model, not formalised. Checked for B = a + m - 4 on the boxes of verify.py; Steps 7a and 7b on small cases by check_lemmas.py"
+novelty = "none"
+previous_best = ""
+previous_best_source = "no value found for this equation in the sources read (STATEMENT.md)"
+
+[[claim]]
+id = "conjecture_b_all"
+kind = "nonexistence"
+statement = "for some m >= 4, a >= 1 and c <= 0 with c(a+m) even, a 2-colouring of [1, (a+m)(a+m-c-3)+1] with no monochromatic solution of x1 + ... + x(m-2) + a x(m-1) - xm = c"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Corollary 5.1, from the claim four_variable_all; with Lemma 1.1 (the lower bound of #A90 Theorem 5, re-proved for every m >= 4, a >= 1) and the parity colouring (#A90 Theorem 1) it gives: R(a,c;m) exists iff c(a+m) is even, and then equals (a+m)(a+m-c-3)+1, for every m >= 4, a >= 1, c <= 0, which is #A90 Conjecture 1 in every case. Not yet reviewed by a different model"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) #A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a = m (mod 2), c < -(a-2)(a+m-3), 4 <= m <= a"
+
+[[claim]]
+id = "existence_above"
+kind = "nonexistence"
+statement = "for some m >= 4, a >= 1 with a+m odd and some even c > a+m-3, a 2-colouring of [1, (c-a-m+3)(a+m-2)/2+1] with no monochromatic solution of x1 + ... + x(m-2) + a x(m-1) - xm = c"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Corollary 6.3 (Lemma 6.1, the scaling of Arora-Dwivedi-Tripathi arXiv:2410.16051v1 Theorem 10, proved again by substitution; Lemma 6.2). With the parity colouring and Corollary 6.7 (a+m even, the claim existence_even_sum) it answers the existence question of #A90 p. 8 for c > a+m-3, for every m >= 4, a >= 1; #A90 Theorem 2 (summarised in its Theorem 4(ii)) gives the a+m even half only for 4 <= m <= a and is not used. Base chains and the scaled bound checked on small cases by check_lemmas.py, the values for c > 0, a < m on a box by verify.py. Not yet reviewed by a different model"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked in #A90, p. 8 (read 2027-01-01); their Theorem 3 covers a+m odd, c even only for a even, m odd under 2-adic conditions"
+
+[[claim]]
+id = "existence_even_sum"
+kind = "nonexistence"
+statement = "for some m >= 4, a >= 1 with a+m even and some lam >= 1, a 2-colouring of [1, 2(a+m-4) lam + 1] with no monochromatic solution of x1 + ... + x(m-2) + a x(m-1) - xm = a+m-3+lam, or of [1, (2(a+m-4)+4) lam + 1] with none of the same equation with constant a+m-3-lam"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Corollary 6.7: Lemmas 6.5 and 6.6 (the bases c = B+2 and c = B for B = a+m-4 even, found by a further reader on the same model on 2027-01-01 and checked here; not yet read by anyone else) with Lemma 6.1. No citation and no condition m <= a (#A90 Theorem 2, which gives existence for a+m even, assumes 4 <= m <= a). Both chains replayed for every even B <= 400 by check_lemmas.py (and seen to break off for odd B), the bases and scaled bounds by complete search on small cases, and the values for a+m even, a < m, 1 <= c <= 6, m <= 6 by verify.py. Not yet reviewed by a different model"
+novelty = "none"
+previous_best = ""
+previous_best_source = "for 4 <= m <= a: #A90 Theorem 2 (p. 4) and Theorem 4(ii) (p. 8), read 2027-01-01; for a < m nothing found"
+
+[[claim]]
+id = "existence_all_c"
+kind = "nonexistence"
+statement = "for some m >= 4, a >= 1 and some integer c with c(a+m) even (that is, a+m odd and c even, or a+m even and any c), 2-colourings of [1, N] with no monochromatic solution of x1 + ... + x(m-2) + a x(m-1) - xm = c for every N"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 6.8. a+m odd, c even: Corollary 5.1 (c <= 0), Remark 6.4 with Lemma 6.1 (c <= a+m-5; the base c = a+m-5 found by a second reader on the same model and checked here and by a further reader on the same model), c = a+m-3 (R = 1), Corollary 6.3 (c > a+m-3). a+m even, every c: Corollary 6.7 (Lemmas 6.5, 6.6, not yet read by anyone else). With the parity colouring (#A90 Theorem 1, proved again in Corollary 5.1) this gives: R(a,c;m) exists iff c(a+m) is even, for every m >= 4, a >= 1 and every integer c, with no cited result. Checked on small cases by check_lemmas.py, and for c > 0, a < m on the box of the claim positive_box by verify.py. Not yet reviewed by a different model"
+novelty = "none"
+previous_best = ""
+previous_best_source = "asked in #A90, p. 8 (read 2027-01-01)"
+
+[[claim]]
+id = "positive_box"
+kind = "range"
+statement = "R(a,c;m) exists iff c(a+m) is even, with the recorded values, for every 4 <= m <= 6, 1 <= a <= m-1 and 1 <= c <= 6"
+value = "6"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/positive_c/c_max" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "outside #A90, which assumes 4 <= m <= a (p. 3, read 2027-01-01); no values for a < m found"
+
+[[claim]]
+id = "r_2_1_4"
+quantity = "R(a,c;m)"
+parameters = { a = 2, c = 1, m = 4 }
+kind = "exact"
+value = "13"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/positive_c/cases/3/N", a = "/positive_c/cases/3/a", c = "/positive_c/cases/3/c", m = "/positive_c/cases/3/m" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "outside #A90, which assumes 4 <= m <= a (p. 3, read 2027-01-01); no value found"
+
+[[claim]]
+id = "r_5_2_6"
+quantity = "R(a,c;m)"
+parameters = { a = 5, c = 2, m = 6 }
+kind = "exact"
+value = "67"
+method = "exhaustive"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+bind = { value = "/positive_c/cases/48/N", a = "/positive_c/cases/48/a", c = "/positive_c/cases/48/c", m = "/positive_c/cases/48/m" }
+novelty = "none"
+previous_best = ""
+previous_best_source = "outside #A90, which assumes 4 <= m <= a (p. 3, read 2027-01-01); no value found"
+
+[[claim]]
+id = "sets_with_ones"
+kind = "nonexistence"
+statement = "for some positive a_1..a_k with sum S and some d >= 0, either with some a_i = 1 and nu2(S-1) <= nu2(d), or with k >= 3, two a_i equal to 1 and S or d even, a 2-colouring of [1, (S+2)(S-1+d)+1] with no monochromatic solution of a_1 x_1 + ... + a_k x_k + d = x_0"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Corollary 5.2, from the claims conjecture_a_all and four_variable_all; with Lemma 1.1 (the lower bound of Arora-Dwivedi-Tripathi, EJC 32(4) (2025) #P4.63, Theorem 13(ii)) the Rado number is (S+2)(S-1+d)+1 in both cases. Not yet reviewed by a different model"
+novelty = "none"
+previous_best = ""
+previous_best_source = "lower bound only for sets that are not 2-distributable: Arora, Dwivedi, Tripathi, arXiv:2410.16051v1 Table 1, p. 3 (read 2027-01-01)"

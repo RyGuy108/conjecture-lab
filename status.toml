@@ -300,7 +300,6 @@ source = ["https://math.colgate.edu/~integers/graham16/graham16.pdf"]
 statement = "Section 5, p. 12"
 lemma_check = "check_lemmas.py"
 
-
 [problems.ex_c6_small]
 title = "Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds"
 status = "open"
@@ -984,6 +983,18 @@ source = ["arXiv:1408.4713"]
 statement = "Conjectures 4.16 and 4.17"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "a034afda02eda3aa2f41bd29e5189158a5944464"
+
+[problems.rado_numbers_dwivedi_tripathi]
+title = "Two-colour Rado numbers of x1 + a x2 - x3 = c and x1 + ... + x(m-2) + a x(m-1) - xm = c for c <= 0 (Dwivedi-Tripathi conjectures)"
+status = "partial"
+area = "ramsey"
+summary = "Rad_2(1,a,-1;c) = (a+3)(a-c)+1 when ν2(a) ≤ ν2(c), R(a,c;m) = (a+m)(a+m-c-3)+1 when c(a+m) is even (c ≤ 0, m ≥ 4), and R(a,c;m) exists iff c(a+m) is even for every c: Dwivedi–Tripathi's questions. Written proofs, waiting for review."
+claim = "Two-colour Rado numbers (repeats allowed) of x1 + a x2 - x3 = c and of x1 + ... + x(m-2) + a x(m-1) - xm = c for c <= 0 (Dwivedi and Tripathi, INTEGERS 20 (2020) #A36, p. 10, Conjecture 1, still Open Problem 1 in their INTEGERS 25 (2025) #A108, p. 10; INTEGERS 22 (2022) #A90, p. 11, Conjecture 1, and the existence question on p. 8). Written proofs (PROOF.md), not yet reviewed by a different model, not formalised: (A) for every a >= 1 and c <= 0 with nu2(a) <= nu2(c), Rad_2(1,a,-1;c) = (a+3)(a-c)+1, which with the authors' Theorem 1 (no Rado number when nu2(a) > nu2(c)) settles their Conjecture 1; (B) for every m >= 4, a >= 1 and c <= 0, R(a,c;m) exists iff c(a+m) is even and then equals (a+m)(a+m-c-3)+1 (their Conjecture 1, stated for 4 <= m <= a), through the Rado number (B+4)(B+1+d)+1 of x + y + Bw + d = z (B >= 1, d >= 0, not both odd); and, answering the question on p. 8 of #A90, for every m >= 4, a >= 1 and every integer c, R(a,c;m) exists iff c(a+m) is even (PROOF.md, Theorem 6.8, with no cited result; the bases c = a+m-5 and, for a+m even, c = a+m-2 and c = a+m-4 were found by second readers on the same model and checked here; #A90's existence result for a+m even, Theorem 2, assumes m <= a). Corollary: (S+2)(S-1+d)+1 for sum a_i x_i + d = x_0 when some a_i = 1 and nu2(S-1) <= nu2(d), or when two a_i = 1 and S or d is even. The lower bounds are the authors' colourings (#A36 Theorem 2, #A90 Theorem 5, re-proved for all m); Step 1 is their chain from the proof of #A36 Theorem 3; the scaling lemma is Arora-Dwivedi-Tripathi's (arXiv:2410.16051v1 Theorem 10), proved again. Checked in CI from the definitions (complete search, no solver): (A) for all 40 pairs with 1 <= a <= 6, -8 <= c <= 0, nu2(a) <= nu2(c); (B) for all 59 cases with 4 <= m <= 6, 1 <= a <= 5, -4 <= c <= 0, c(a+m) even, and five more, among them (a,m,c) = (7,4,-2), (7,4,-6), (6,5,-2) and (4,7,-2) (a < m); for c > 0 and a < m, the exact value in all 51 cases with 4 <= m <= 6, 1 <= c <= 6, c(a+m) even (e.g. R(2,1;4) = 13, R(5,2;6) = 67), and no Rado number in the 21 with c(a+m) odd; the steps of the proofs on small cases (check_lemmas.py). The statements for all parameters are checked by no program. Side findings: the odd-a bound of #A36 Theorem 1 is false at a = 1, and Arora-Dwivedi-Tripathi's existence criterion fails for x + 4y + 2 = z. facebookresearch/atlas-lean formalises #A90 Theorem 6 and results of #A108, not the conjectures; Klawitter and Gasarch's survey (September 2026, p. 14) calls the case elusive. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet, zbMATH and Zenodo were not searched."
+verify = ["verify.py"]
+source = ["https://web.iitd.ac.in/~atripath/publications/Rado_3var.pdf", "https://web.iitd.ac.in/~atripath/publications/Rado_mvar.pdf"]
+statement = "Conjecture 1, p. 10, of INTEGERS 20 (2020) #A36, and Conjecture 1, p. 11, and the question on p. 8, of INTEGERS 22 (2022) #A90"
+lemma_check = "check_lemmas.py"
+
 
 [problems.rado_three_colour_ax_ay_bz]
 title = "Three-colour Rado numbers of ax + ay = bz at a = 15, b = 26, 28, 29"
