@@ -138,7 +138,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | fractional_defect_two_colours | partial | free | | |
 | fractran_bbf24 | partial | free | | |
 | gated_transversals_cubic | partial | free | | |
-| gcd_matrix_eigenvalue | partial | free | | |
+| gcd_matrix_eigenvalue | partial | D | fm/d-review-proofs-10 | 2027-01-01 |
 | generalized_schur_four_colour | partial | free | | |
 | girth6_four_chromatic | open | free | | |
 | girth_five_chromatic | partial | free | | |
@@ -245,7 +245,7 @@ model, has redone its novelty search blind (METHOD.md section 10). Checklist for
 | unique_k_factor_degrees | partial | free | | |
 | van_der_waerden_lower | partial | free | | |
 | weak_schur_lower | partial | free | | |
-| yolk_largest_radius | partial | free | | |
+| yolk_largest_radius | partial | D | fm/d-review-proofs-10 | 2027-01-01 |
 
 ## Hand-off notes
 
