@@ -1,4 +1,4 @@
-# What this problem establishes; format in README.md. Notation as in STATEMENT.md, PROOF.md and PROOF_CONVEX.md.
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and the proof files that the claims name.
 # Nothing is claimed as new: the literature search is incomplete, so every level is "none".
 
 [[claim]]
@@ -74,3 +74,114 @@ rests_on = "PROOF_CONVEX.md, Theorem 2; reviewed for correctness by account D on
 novelty = "none"
 previous_best = ""
 previous_best_source = "not found in the sources read (STATEMENT.md)"
+
+[[claim]]
+id = "top_pair_table_16"
+kind = "existence"
+statement = "for all 914 states with at most 16 units and all t from 0 to 101, always playing the two largest fortunes gives the smallest mean of min(T, t) over all strategies, and P(T <= t) is then, for t up to 100, that of the sum of independent hitting times whose list is in top_pair.json"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify_top_pair.py"
+record = "top_pair.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "the variance only: doi:10.1017/apr.2016.17, Theorem 1, the two largest fortunes give the largest variance (read in the authors' copy, 2026-12-31)"
+
+[[claim]]
+id = "top_pair_convex_order"
+kind = "nonexistence"
+statement = "there is no start, no strategy and no t with a smaller mean of min(T, t) than always playing the two largest fortunes, so this rule makes T largest in the convex order"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF_TOP_PAIR.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "the variance only: doi:10.1017/apr.2016.17, Theorem 1 (read in the authors' copy, 2026-12-31)"
+
+[[claim]]
+id = "top_pair_law"
+kind = "existence"
+statement = "the law of T when the two largest fortunes always play: the mean of z^T is the product of cosh(g theta)/cosh((g + 2) theta), cosh(2 theta) = 1/z, over the differences g played while the richest player wins every round against the second richest"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF_TOP_PAIR.md, Theorem 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the sources read (STATEMENT.md)"
+
+[[claim]]
+id = "brownian_bounds"
+kind = "existence"
+statement = "for the game with Brownian motions, where several pairs may share the time, and every start: two laws, given by formulas for their Laplace transforms, such that the time T of every strategy lies between them in the convex order, and each of them is the law of T for some strategy"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF_BROWNIAN.md, Theorem 1; it uses PROOF_CONVEX.md, Theorem 1 and Corollary 6 (reviewed), and PROOF_TOP_PAIR.md, Theorems 1 and 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the sources read (STATEMENT.md)"
+
+[[claim]]
+id = "brownian_equal_start"
+kind = "existence"
+statement = "for K equal fortunes N/K in the game with Brownian motions and u = sqrt(lambda/2), the two laws have the Laplace transforms product over k = 2, ..., K of cosh(uN/C(k, 2))^(-C(k, 2)) and cosh(uN)^(-(2 - 2/K))"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF_BROWNIAN.md, Theorem 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the sources read (STATEMENT.md)"
+
+[[claim]]
+id = "constrained_table_20"
+kind = "existence"
+statement = "in the constrained game, where a chosen pair plays on until one of the two is ruined, the least variance of T over all strategies is the number in constrained.json, for all 2713 states with at most 20 units"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify_constrained.py"
+record = "constrained.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not stated in the sources read (STATEMENT.md)"
+
+[[claim]]
+id = "constrained_reduction_small"
+kind = "existence"
+statement = "for (m, B) = (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8), (4, 1), (4, 2), (4, 3), (4, 4), (8, 1) and each of the 882 lists of positive integers with the sum mB: the least sum of ab(a - b)^2 over the duels of a constrained game that starts from the list and m fortunes H = 10 (mB)^4 is at most mHB(H - B)^2 + mB^4/4 exactly if the list can be split into m sets of sum B"
+value = ""
+method = "exhaustive"
+check = "ci"
+verify = "verify_constrained.py"
+record = "constrained.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not stated in the sources read (STATEMENT.md)"
+
+[[claim]]
+id = "constrained_identity"
+kind = "existence"
+statement = "in the constrained game the variance of T for a fixed merging tree is a number that depends on the start only, plus one seventh of the sum of ab(a - b)^2 over its duels (a, b)"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF_CONSTRAINED.md, Proposition 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "not found in the sources read (STATEMENT.md)"
+
+[[claim]]
+id = "constrained_hard"
+kind = "nonexistence"
+statement = "unless P = NP there is no algorithm that finds the least variance of T in the constrained game in a time polynomial in the number of units: it is strongly NP-complete to decide, for given fortunes and a given number V, whether some strategy has a variance of at most V"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF_CONSTRAINED.md, Theorem 3, and the strong NP-completeness of 3-PARTITION (Garey and Johnson 1979); not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "doi:10.1017/apr.2016.17, section 9: the problem does not seem to admit a simple solution (read in the authors' copy, 2026-12-31)"

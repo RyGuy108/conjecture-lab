@@ -5,6 +5,7 @@
 repos = [
     "10m-u/open-problems-catalog",
     "1337isnot1337/solved-conjectures",
+    "73is37backwards/loose-ends",
     "aadrianvv/kiwi-math-slopdrop",
     "aliromman/math",
     "blakestone-x/math",
@@ -29,6 +30,7 @@ repos = [
     "PrincipiaMathOrg/math-solutions",
     "ProgramComputer/open-math-research",
     "the-omega-institute/trureturing",
+    "Theo7c/open-maths-results",
     "Toolbloxindex/solved-problems",
     "umaia1234/agentic-conjectures",
     "vexpaer/justsomepaper",
