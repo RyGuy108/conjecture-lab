@@ -1043,6 +1043,17 @@ claim = "R(C4, C4, K4, K4) >= 97: explicit 4-colouring of K_96 (result.json) wit
 verify = ["verify.py"]
 reviewed_commit = "15338140f6c4ad66b87aa6d20d6d37139d30932d"
 
+[problems.rational_gap_measures]
+title = "Compact sets on the line whose gaps all have rational equilibrium measure"
+status = "partial"
+area = "physics"
+summary = "Such a set need not be a polynomial generalized Julia set, nor a decreasing intersection of polynomial inverse images of [-1, 1]; the latter are described. Written proof, waiting for review."
+claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for Problem 9 of G. Alpan and A. Goncharov (Dolomites Res. Notes Approx. 10 (2017), arXiv:1612.00862v1, p. 7). K is a regular non-polar compact subset of R, the position of a gap is mu_K([alpha, c]) for c in the gap, and F_n = f_n o ... o f_1. (1) Both questions have the answer no: there is a K whose gaps have exactly the positions 1/3, 1/9, 1/27, ..., and a Cantor set K whose gaps have exactly the rational numbers in (0, 1) as positions, neither of which is the Julia set of (F_n) for any polynomials f_n of degree at least 2 or the intersection of a decreasing sequence F_n^(-1)[-1, 1] for any admissible f_n. (2) K is such an intersection if and only if there are integers d_n >= 2 such that, with N_n = d_1 ... d_n, every gap position is a multiple of some 1/N_n, and the function h that is the maximum of the Green function on a gap at its position, and 0 elsewhere, satisfies h(2j/N_n - x) = h(x) for all n, 1 <= j < N_n and (j-1)/N_n < x < j/N_n. Not described: which sets are polynomial generalized Julia sets. In CI: the last step of the proof of (1) for degrees 2 to 2000, and an explicit set of four intervals with gap positions 1/4, 1/2, 3/4 that has no centre of symmetry. For finitely many gaps the answer was known (Theorem 1 of the source, after Totik). No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["arXiv:1612.00862"]
+statement = "Problem 9"
+lemma_check = "check_lemmas.py"
+
 [problems.regular_induced_six_lower]
 title = "Graphs with no regular induced subgraph on six vertices: lower bounds for N_6 and N_{>=6}"
 status = "partial"

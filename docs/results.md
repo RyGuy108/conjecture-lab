@@ -1262,6 +1262,18 @@ R3(a) = a^3 + a^2 + 23a + 1 for 17 \<= a \<= 32, a != 22: upper bound by SAT (Ca
 
 R(C4, C4, K4, K4) \>= 97: explicit 4-colouring of K\_96 (result.json) with no monochromatic C4 in colours 0, 1 and no monochromatic K4 in colours 2, 3, checked exactly by verify.py. Best earlier lower bound found: 88 (L. Boza, unrefereed Zenodo preprint doi:10.5281/zenodo.23961944, 4 Nov 2026, which also gives the upper bound 173); before that 87 (Xu, Shao, Radziszowski, Ars Combin. 90 (2009); Radziszowski survey DS1 rev. 18, April 2026, lists 87 \<= R \<= 177). No earlier source for a bound above 88 was found (searches of 2026-12-17 to 2026-12-24; Google Scholar, zbMATH and MathSciNet not read), but bounds up to 92 come quickly from the template of Boza and a SAT solver. The colouring splits 11 blocks of the 85-vertex Paley(17) product, found by a computer search (LEMMA.md). The 89-vertex colouring recorded earlier (\>= 90) was re-checked by account D on 2026-12-22, and the 96-vertex one was reviewed by account D, on another model, on 2026-12-24 and found to hold (a review of correctness, not of novelty).
 
+### rational_gap_measures
+
+**[Compact sets on the line whose gaps all have rational equilibrium measure](../problems/rational_gap_measures/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for Problem 9 of G. Alpan and A. Goncharov (Dolomites Res. Notes Approx. 10 (2017), arXiv:1612.00862v1, p. 7). K is a regular non-polar compact subset of R, the position of a gap is mu\_K(\[alpha, c\]) for c in the gap, and F\_n = f\_n o ... o f\_1. (1) Both questions have the answer no: there is a K whose gaps have exactly the positions 1/3, 1/9, 1/27, ..., and a Cantor set K whose gaps have exactly the rational numbers in (0, 1) as positions, neither of which is the Julia set of (F\_n) for any polynomials f\_n of degree at least 2 or the intersection of a decreasing sequence F\_n^(-1)\[-1, 1\] for any admissible f\_n. (2) K is such an intersection if and only if there are integers d\_n \>= 2 such that, with N\_n = d\_1 ... d\_n, every gap position is a multiple of some 1/N\_n, and the function h that is the maximum of the Green function on a gap at its position, and 0 elsewhere, satisfies h(2j/N\_n - x) = h(x) for all n, 1 \<= j \< N\_n and (j-1)/N\_n \< x \< j/N\_n. Not described: which sets are polynomial generalized Julia sets. In CI: the last step of the proof of (1) for degrees 2 to 2000, and an explicit set of four intervals with gap positions 1/4, 1/2, 3/4 that has no centre of symmetry. For finitely many gaps the answer was known (Theorem 1 of the source, after Totik). No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched.
+
 ### regular_induced_six_lower
 
 **[Graphs with no regular induced subgraph on six vertices: lower bounds for N\_6 and N\_{\>=6}](../problems/regular_induced_six_lower/)**
