@@ -41,6 +41,12 @@
   "seconds": 9,
   "sha256": "025a5af2b894b4b91fa9e2ced3b6d4991fdb85f2f14425436b08b279d6cc1bce"
  },
+ "hexagonal_mosaic_three_crossing_tiles/verify.py": {
+  "date": "2027-01-01",
+  "machine": "x86_64, Python 3.13.18",
+  "seconds": 5,
+  "sha256": "5c049f164bef0a753c0cd3d4116d110fce984d0906fc591462cfa43b5b060564"
+ },
  "k_subset_superstrings/verify.py": {
   "date": "2026-12-23",
   "machine": "Apple M1 Pro, Python 3.13.18",

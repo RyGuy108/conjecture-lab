@@ -1544,3 +1544,13 @@ source = ["https://isye.gatech.edu/~ctovey/publications/papers/yolkshrink.pdf", 
 statement = "Section 6, extremal problems (author's version p. 17)"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "5f9c0f27ce535e3badcd46cfecbe902d61c85a17"
+[problems.hexagonal_mosaic_three_crossing_tiles]
+title = "Hexagonal knot mosaics with few interior tiles: Conjecture 2 of Howards, Li and Liu holds, Conjecture 3 fails"
+status = "partial"
+area = "geometry"
+summary = "Every knot is a standard hexagonal mosaic with interior tiles only the 3-crossing and the two crossing-free three-arc tiles; 3-crossing tiles alone give ≥ ⌈r/2⌉ components (partly the source's Lemma 4.3). Written proof, waiting for review."
+claim = "Hexagonal r-mosaics as in H. Howards, J. Li, X. Liu, arXiv:2410.19570 (Kobe J. Math. 41 (2024)), Section 6, p. 23, Conjectures 2 and 3. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: (1) Conjecture 2 holds: every knot is a standard hexagonal r-mosaic, for some r, whose interior tiles are only 3-crossing tiles and the two crossing-free tiles with three arcs, with one 3-crossing tile for each letter of a braid word of the knot (Alexander's theorem, a lattice drawing of the closed braid, a merging lemma with a short proof by a second reader on the same model, and the subcurve lemma of Even-Zohar, Hass, Linial and Nowik, arXiv:1804.09860, p. 5); (2) Conjecture 3 fails: for r >= 3 every hexagonal r-mosaic, in the standard, semi-enhanced or enhanced setting, whose interior tiles are all 3-crossing tiles has at least ceil(r/2) components, so only the unknot and the trefoils have such a mosaic. In the standard and semi-enhanced settings (2) is already the source's own Lemma 4.3 (p. 11: r - 1 and at least ceil(r/2) components); only the enhanced setting without a saturated boundary is argued here. Checked in CI: mosaics of 3_1, 4_1, 5_1, 5_2, 6_3 and 7_7 (r = 45 to 93) rebuilt from their braid words, each a one-component standard mosaic of the allowed tiles with the Alexander polynomial and determinant of the knot (computed from the mosaic's crossings and, independently, from the reduced Burau representation); the least number of components with an all-3-crossing interior over every boundary, 2, 2, 3 for r = 3, 4, 5; the lemmas of PROOF.md on small cases (check_lemmas.py). The knot types are checked only through these invariants. No earlier answer was found in the places listed in STATEMENT.md; the published Kobe J. Math. version, A. Paulec's 2026 thesis, Bush et al. (JKTR 2020), Google Scholar, MathSciNet, zbMATH and Zenodo were not read."
+verify = ["verify.py"]
+source = ["arXiv:2410.19570"]
+statement = "Conjectures 2 and 3, Section 6, p. 23"
+lemma_check = "check_lemmas.py"
