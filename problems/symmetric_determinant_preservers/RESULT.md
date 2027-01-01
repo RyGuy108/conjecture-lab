@@ -6,7 +6,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 - **By program, in CI, for all pairs of matrices:** over the field with 4 elements there is such a map on the symmetric 3 x 3 matrices that is not additive. So the theorem of Cao and Tang does not extend to characteristic 2 as it stands.
 - **By program, in CI, without assuming linear maps:** for 2 x 2 matrices over 2, 3 and 4 elements and 3 x 3 matrices over 3 elements all these maps are counted, and all are of the known form.
-- **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md): in characteristic 2 with |F| >= n the theorem holds exactly if n is even or F is not perfect; for odd n and perfect F there is one more family, written out in Theorem 2.
+- **Written proof, reviewed for correctness by account D on another model (Review below)** (PROOF.md): in characteristic 2 with n >= 2 and |F| >= n the theorem holds exactly if n is even or F is not perfect; for odd n and perfect F there is one more family, written out in Theorem 2.
 - **Not first:** for |F| = 3 and n = 2 or 3 the maps were found by Y. Yang in 2005 (J. Shenyang Univ. Technol. 27, 593-595; seen 2026-12-28, abstract only). Theorem 1 is a second proof of that case.
 
 Every claim is at novelty level `none`: the usual review databases were searched only in part, and the book by the authors of the source was not read (STATEMENT.md).
@@ -85,4 +85,4 @@ Read in part: STATEMENT.md, RESULT.md, `claims.toml`. Not read: `check_lemmas.py
 
 ## Dead ends
 
-- For |F| < n and even n in characteristic 2 nothing is shown. For 2 elements and n = 3 there are 40,320 maps, far more than those of the two families; for 2 elements and n = 4 the program found only the 20,160 known ones.
+- For |F| < n in characteristic 2 nothing is shown by a proof, for even or odd n. For 2 elements and n = 3 there are 40,320 maps, far more than those of the two families; for 2 elements and n = 4 the program found only the 20,160 known ones.

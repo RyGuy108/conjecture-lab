@@ -16,7 +16,7 @@ Python 3.13 on a cloud machine, 2026-12-28.
 | What | Command | Time |
 | --- | --- | --- |
 | The eight products | `uv run python problems/totally_positive_sign_factors/verify.py` | under 1 s |
-| The construction on 280 matrices of the orders 2 to 5 and of every rank, the facts used, and the case of two factors on random examples, with fractions | `uv run python problems/totally_positive_sign_factors/check_lemmas.py` | 11 s |
+| The construction on 279 matrices of the orders 2 to 5 (every rank from 1 on for the orders 2 to 4, only the ranks 1 and 5 for order 5), the facts (ii), (iii) and (v), Lemma 1, and the case of two factors on random examples, with fractions | `uv run python problems/totally_positive_sign_factors/check_lemmas.py` | 11 s |
 | Three wrong variants, all noticed | `... check_lemmas.py --self-test` | 1 s |
 | Controls | `uv run conjecture-lab check` | |
 

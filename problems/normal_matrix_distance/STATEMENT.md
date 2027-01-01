@@ -13,7 +13,7 @@ Henrici's departure from normality. It is 0 exactly for normal A.
 
 **Target.** There is a constant c > 0 with dist(A)^2 <= (1 - c) dep(A)^2 for every n and every A in M_n.
 
-So x_n can be taken as the same positive number for all n. The question asked for a formula with x_n > 1/n; it is a remark in the source, not a numbered conjecture. The target does not answer it for small n: the proof gives a c far below 1/n there.
+So x_n can be taken as the same positive number for all n. The quoted sentence asks for a formula with x_n > 1/n, and the source answers it with x_n = n/(n(n - 1) + 2) and, for large n, about 1.27/n. Whether a constant works is not asked there; it is the next question after that one. For small n the formula of the source is better: the proof here gives a c far below 1/n.
 
 There is no Lean statement.
 
@@ -26,8 +26,8 @@ There is no Lean statement.
   - alphaXiv, GitHub code search and web search engines, repeated on 2026-12-28 just before this folder was added, with OpenAlex since 2019 (22 titles): nothing. Zenodo was searched only the first time: nothing. The titles of the 148 public repositories of D. Ireland, one for each paper, read on 2026-12-28: nothing on this question.
   - Not searched: Google Scholar, MathSciNet, zbMATH.
 - **Sources opened:**
-  - Laszlo 2003, at the page quoted; the abstract gives liminf n x_n >= 1.2707 for the bounds there.
-  - Barrlund 1998, at the pages quoted: the conjecture for all even n and for n = 3, 5, 7, by linear programs, and sharper bounds for n = 3, 5, 6, 7 (Theorems 1, 4, 5, 6): x_n = 3/8, 71/342, 217/1184, 9393/64921.
+  - Laszlo 2003, read in full. Its Theorem (p. 226) gives for k <= (1 - 1/sqrt(e)) n the bound x_n = 1/(n + k - 2(n - k)(1/n + 1/(n - 1) + ... + 1/(n - k + 1))); k = 1 is x_n = n/(n(n - 1) + 2), which is larger than 1/n for every n >= 3. The table on p. 227 has the best values 3/8, 2/7, 10/43, 15/76, 21/124, 84/559, 42/313 for n = 3 to 9, above those of Barrlund for n = 5, 6, 7. The Corollary on p. 228 gives liminf n x_n >= 1.2707 for the largest k allowed. On p. 225 it uses dist(A)^2 = dep(A)^2/2 for triangular A of order 2, without a proof.
+  - Barrlund 1998, at the pages quoted: the conjecture for all even n and for n = 3, 5, 7, by linear programs, and sharper bounds for n = 3, 5, 6, 7 (Theorems 1, 4, 5, 6): x_n = 3/8, 71/342, 217/1184, 9393/64921. On p. 306 it calls the case n = 2 of the conjecture well known and writes down a normal matrix at the squared distance dep(A)^2/2.
   - L. Laszlo, Annales Univ. Sci. Budapest. Sect. Comp. 21 (2004) 209-217: repeats dist(A)^2 <= (1 - 1/n) dep(A)^2 as a theorem and says only that this is not attained.
   - Text searches in arXiv:2405.06190 (Needham, Shonkwiler), arXiv:2608.19513 (Bierly), arXiv:2608.28545 (Noferini, Zhukov), arXiv:2610.40313 (Noferini, Poloni, a survey) and arXiv:2610.10158 (Long): no bound of this kind.
   - By abstract or review only: L. Laszlo, Linear Multilinear Algebra 30 (1991) 283-301 (upper bounds for the diagonal, the other direction); the two papers of Dazord below.
@@ -36,8 +36,8 @@ There is no Lean statement.
     the same problem (PROOF.md, (1.1)). By its review, Dazord's bound compares this maximum with the trace norm and names no eigenvalues.
   - S. Friedland, "Normal matrices and the completion problem", SIAM J. Matrix Anal. Appl. 23 (2002) 896-902, doi:10.1137/s0895479801386444; L. Laszlo, Math. Pannonica 9 (1998) 121-129 (the conjecture itself); L. Elsner, M. H. C. Paardekooper 1987; E. B. Davies, "Approximate diagonalization", 2007.
   - I. C. Gohberg, M. G. Krein, Theory and Applications of Volterra Operators in Hilbert Space (triangular truncation).
-- **What is known:** x_n = 1/n (conjectured by Laszlo 1998, partly proved by Barrlund 1998, a theorem through Friedland 2002); in the sharper form dist(A)^2 <= sum over i < j of ((j-i)/(j-i+1)) |t_ij|^2 for an upper triangular A with strictly upper part T (known here from later papers); the larger x_n of Barrlund 1998 for n = 3, 5, 6, 7; for large n about 1.27/n (Laszlo 2003).
-- **Verdict:** the bounds above already have x_n > 1/n for n = 3, 5, 6, 7 and for large n. Whether one constant serves for all n: no answer found in the places above. Several papers on the same functional and the usual review databases were not read. This folder adds a written proof that a constant works for all n, and a check that the best constant is at most 3/8.
+- **What is known:** x_n = 1/n (conjectured by Laszlo 1998, partly proved by Barrlund 1998, a theorem through Friedland 2002); in the sharper form dist(A)^2 <= sum over i < j of ((j-i)/(j-i+1)) |t_ij|^2 for an upper triangular A with strictly upper part T (known here from later papers); the larger x_n of Barrlund 1998 for n = 3, 5, 6, 7; x_n = n/(n(n - 1) + 2) > 1/n for every n >= 3, and for large n about 1.27/n (Laszlo 2003).
+- **Verdict:** the formula with x_n > 1/n that the quoted sentence asks for is given in the same paper (Laszlo 2003), for every n >= 3. All the x_n found here are of the order 1/n. Whether one constant serves for all n: no answer found in the places above. Several papers on the same functional and the usual review databases were not read. This folder adds a written proof that a constant works for all n, and a check that the best constant is at most 3/8.
 
 ## Target screen
 

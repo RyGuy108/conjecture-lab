@@ -25,13 +25,13 @@ There is no Lean statement.
 - **Sources:**
   - The source, opened and read 2026-12-27.
   - Not read: A. Pinkus, "Totally Positive Matrices" (Cambridge 2010), which is the likeliest place for a later remark; S. M. Fallat, C. R. Johnson, "Totally Nonnegative Matrices" (2011); C. W. Cryer's papers of 1973 and 1976.
-- **What is known** (source): some number of factors suffices, by a factorisation into bidiagonal matrices, where the number grows with n; for n = 2 at least three are needed (Example 3.3).
-- **Verdict:** open in the source; no answer found in the places above, but the book by one of its authors was not read. The lower bound three is due to Hershkowitz and Pinkus. This folder adds that three factors suffice for every n, and carries their example for n = 2 over to every n >= 2, so the number is 3.
+- **What is known** (source): some number of factors suffices, by a factorisation into bidiagonal matrices (Proposition 3.2, which names no number; for the least number the source points to its reference [7], which was not read); for n = 2 at least three are needed (Example 3.3).
+- **Verdict:** open in the source; no answer found in the places above, but the book by one of its authors was not read. The lower bound three is due to Hershkowitz and Pinkus. This folder adds that three factors suffice for every n, and carries their example for n = 2 over to every n >= 2, so the number is 3 for every n >= 2. (For n = 1 it is 1.)
 
 ## Target screen
 
 - **Why this target:** a question named in the abstract of a paper with no listed citations; examples can be checked with whole numbers.
-- **Best known and the gap:** from 3 to a number that grows with n.
+- **Best known and the gap:** at least 3, and finite for each n; the source names no upper bound.
 - **What would count:** the exact number.
 - **First attack:** write A as a product of a lower triangular, a diagonal and an upper triangular matrix, and make the triangular ones quotients of totally positive matrices.
 
