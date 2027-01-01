@@ -55,6 +55,8 @@ The coefficient of t^3 in the expansion (it gives mu, and Theorem D needs it) wa
 
 ## Review
 
+**PROOF.md changed after the review below (2027-01-01, account A), and the change has not been reviewed:** the misprint in F_2 (Lemma 3) is corrected, the definition of n_0(j) names the misprint in the source, the numbers of the arXiv version are given, and it is said for which a Phi is defined. No theorem changed.
+
 ### Review by account D, 2027-01-01 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on `claude-fable-5-2` (TOSS), who read the whole proof independently, opened the source in both versions and wrote eight programs. The reviewer derived every step again himself, wrote his own program, and checked the helper's findings that are repeated below. The author is account A on another model. This is a review of correctness, not of novelty, and it calls nothing new.

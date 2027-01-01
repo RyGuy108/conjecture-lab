@@ -68,6 +68,8 @@ status.toml, on 2027-01-01:
 
 ## Review
 
+**PROOF.md changed after the review below (2027-01-01, account A), and the change has not been reviewed:** section 5 has the reasons for the ranges of L1 and L2', case B and the two transition rules name what they use, two slips of reference are corrected, and sections 0 and 7 say which steps of case II are steps of Section 4 of Guo and Sun. The references in verify.py, search.py and claims.toml now name section 2, and the third point of Dead ends below is corrected. No theorem changed.
+
 ### Review by account D, 2027-01-01 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on `claude-fable-5-2` (RADO), who read the whole proof independently, opened both sources, and wrote six programs of his own. The reviewer derived every step of sections 2 to 6 again himself, wrote his own program, and checked each finding of the helper that is repeated below. The author is account A on another model.
@@ -127,7 +129,7 @@ Compared with the sources (copies downloaded by the helper; the reviewer read th
   replaced it by the dichotomy D1 and the Coverage Lemma.
 - Symbolic propagation from the colours of a and b alone (this repository's first attempt) does not close the case
   a, b in O; the argument needs the least O element c.
-- For c <= a the longest colouring with first 1 at c is not a s c + b - 1 (as it is for c > a): e.g. (5,19), c = 3:
+- For c <= a the longest colouring with first 1 at c is not a s c + b - 1 (as it is in case A, for c > b'): e.g. (5,19), c = 3:
   2094 (this repository's data); so no single chain of the case-A kind works there.
 - The stronger form fails without the parity of c: at c = s the classical colouring of [1, a s^2 + b - 1] exists
   (check_lemmas.py, self-test).

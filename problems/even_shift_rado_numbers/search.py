@@ -6,7 +6,7 @@ Method (not the one verify.py uses): a SAT solver (python-sat, CaDiCaL 1.5.3) on
 triples a x + b y = z in [1, n] (variable i true when chi(i) = 1), one call for each possible first 1:
   * at n = N = a s (s-1) + b and every odd c with 3 <= c <= s-1, the colouring 0 on [1, c-1], 1 at c is fixed
     and the solver must answer unsatisfiable; a first 1 at c >= s+1, or none, is refuted by (1, 1, s) directly;
-  * at n = N - 1 the colouring of PROOF.md, section 1, is built, checked against every triple with numpy, and
+  * at n = N - 1 the colouring of PROOF.md, section 2, is built, checked against every triple with numpy, and
     checked to lie in the even shift; it is recorded as runs [first, last, colour].
 The solver's answers are evidence only: verify.py re-derives both halves by its own exhaustive search. With --lower L
 the colouring is checked (numpy) for every pair with a + b <= L as well; those are not recorded one by one.
@@ -30,7 +30,7 @@ def formula_n(a: int, b: int) -> int:
 
 
 def colouring(a: int, b: int) -> np.ndarray:
-    """index 0 unused; the colouring of [1, N-1] of PROOF.md, section 1"""
+    """index 0 unused; the colouring of [1, N-1] of PROOF.md, section 2"""
     s = a + b
     n = formula_n(a, b) - 1
     chi = np.zeros(n + 1, dtype=np.int8)
