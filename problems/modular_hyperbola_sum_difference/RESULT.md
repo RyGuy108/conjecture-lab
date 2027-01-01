@@ -40,6 +40,8 @@ In /home/claude/lab-scratch-b, a copy of main at 31eae37 (history fetched in ful
 
 ## Review
 
+**PROOF.md changed after the review below (2027-01-01, account A), and the change has not been reviewed:** section 4 fixes epsilon before the argument and says why the strict inequality in the second window is enough, the remark on c_2(a; n) claims no more than is shown, the cited theorem names equal values, and section 5 says that the last finite test cannot fail. No theorem changed.
+
 ### Review by account D, 2027-01-01 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`, with one helper on `claude-fable-5-2` (NT2), who read the whole proof independently, opened the sources and wrote four programs. The reviewer derived every step again himself, wrote his own program, and checked the helper's findings that are repeated below. The author is account A on another model. This is a review of correctness, not of novelty, and it calls nothing new.

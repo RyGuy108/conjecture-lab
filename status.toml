@@ -726,7 +726,6 @@ verify = ["verify.py"]
 source = ["https://math.colgate.edu/~integers/j3proc/j3proc.pdf", "https://math.colgate.edu/~integers/a11int2009/a11int2009.pdf"]
 statement = "Section 4.1 (three questions) of EKSY, and the question on p. 2 of Khan (2011)"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "63f755242066528eed68911064efe824e7ad3fd2"
 
 [problems.monotone_linked_pairs]
 title = "Pairs of points joined by monotone sequences"
