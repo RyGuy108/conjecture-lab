@@ -1,0 +1,63 @@
+# What this problem establishes; format in README.md. Notation as in STATEMENT.md and PROOF.md.
+# Nothing is claimed as new: the literature search is incomplete, so every level is "none".
+
+[[claim]]
+id = "order_for_base_5"
+kind = "existence"
+statement = "for the closed curve with the Fourier coefficients 5^-|l| there is an order of 155 different steps k >= 2 in which all coefficients with |l| >= 2 are at most 10^-2 from step 3 on, 10^-5 from step 13 on, 10^-8 from step 44 on, 10^-11 from step 155 on; in the natural order the coefficient at 273 after the steps 2 to 193 is larger than 10^10"
+value = ""
+method = "witness"
+check = "ci"
+verify = "verify.py"
+record = "result.json"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
+
+[[claim]]
+id = "straight_piece"
+kind = "existence"
+statement = "there are regular C^infinity closed curves z, among them strictly convex ones, for which the products of finitely many steps P_k = 1 + D^2/(2 pi k)^2, k >= 2, do not converge as distributions when the finite sets of steps grow to {2, 3, ...}, in no order; every regular C^infinity closed curve that contains a straight piece is one, in its arc-length parameter"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 1; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "convergence conjectured for sufficiently smooth curves in Elem. Math. 53 (1998) 61-72, pp. 65 and 72 (read 2026-12-31)"
+
+[[claim]]
+id = "natural_order"
+kind = "existence"
+statement = "P_m ... P_3 P_2 z converges as distributions if and only if |a_l| <= C |l|^N (1 + sqrt 2)^(-2|l|) for some C, N; so there are real-analytic closed curves for which it diverges, and it converges with all derivatives if z is holomorphic on |Im t| < sigma for some sigma > log(1 + sqrt 2)/pi"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 2; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = "convergence for curves analytic on a region that contains e^(-2) <= |w| <= e^2, w = exp(2 pi i t): Elem. Math. 53 (1998) 61-72, Satz 2, p. 70 (read 2026-12-31)"
+
+[[claim]]
+id = "ellipses"
+kind = "existence"
+statement = "in the arc-length parameter the sequence diverges for an ellipse whose ratio b < 1 of axes is smaller than b*, and converges uniformly if b >= b*, where b* = 0.96862... is the only solution of (K(b) - E(b))/(4 E(sqrt(1 - b^2))) = log(1 + sqrt 2)/pi"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 3, with Legendre's relation; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""
+
+[[claim]]
+id = "other_order"
+kind = "existence"
+statement = "there is one enumeration of the steps k = 2, 3, 4, ... in which the products applied to z converge with all derivatives to a_0 + (a_1 e_1 + a_(-1) e_(-1))/2 for every real-analytic closed curve z; for a class C(omega) as in PROOF.md, section 4, such an enumeration exists if and only if the integral of omega(t)/t^2 is infinite"
+value = ""
+method = "written-proof"
+check = "unchecked"
+rests_on = "PROOF.md, Theorem 4 and Corollary 5; not yet reviewed by a different model, not formalised"
+novelty = "none"
+previous_best = ""
+previous_best_source = ""

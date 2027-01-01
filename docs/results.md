@@ -314,6 +314,18 @@ Not new (literature recheck 2026-12-19): b(28) \>= 59 was published first by S. 
 
 Explicit sets with no three collinear give a(12) \>= 194 and a(13) \>= 222 (symmetric tabu, 2026-12-21; earlier 179 and 205; cited best a(13) \>= 169 = 13^2, arXiv:2609.25133; none stated for n = 12), and a(14) \>= 242, a(15) \>= 266, a(16) \>= 296, a(17) \>= 314, a(18) \>= 344 (easy to search; no earlier source found stating a bound for these n except a(17) \>= 289 = 17^2, searches of 2026-12-21 and 2026-12-22; Al Zimmermann's full contest list not reached); a(8) \>= 94 reproduced; a(9) \>= 117 (Usta, Zenodo 25362645) not reached. Checked by verify.py (all triples, integer cross products); own tabu search (c3l\_ls.c) also reproduces a(5) = 40, a(6) = 64, a(9) \>= 116, a(10) \>= 138, a(11) \>= 164 (arXiv:2609.25133 values).
 
+### curve_to_ellipse_steps
+
+**[Turning a closed curve into an ellipse by the steps 1 + D^2/(2 pi k)^2](../problems/curve_to_ellipse_steps/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the conjecture of W. Schuster (Elem. Math. 53 (1998) 61-72, p. 65) is false: applying P\_k = 1 + D^2/(2 pi k)^2 for k = 2, 3, ... to a closed curve does not lead to an ellipse, in any order, if the curve is C^infinity and contains a straight piece run through with constant velocity. In the natural order the sequence converges, as distributions, exactly if the Fourier coefficients satisfy \|a\_l\| \<= C \|l\|^N (1 + sqrt 2)^(-2\|l\|), so it also diverges for some real-analytic curves, and the e^2 of his Satz 2 can be replaced by (1 + sqrt 2)^2 and by nothing smaller. An ellipse in its arc-length parameter diverges if the ratio of its axes is below 0.96862... and converges otherwise. There is one order of the same steps that works for all real-analytic closed curves, and none that works for all C^infinity ones. In CI: for a\_l = 5^(-\|l\|), an order of 155 steps that keeps all coefficients with \|l\| \>= 2 at most 10^-2 from step 3 on and at most 10^-11 at the end, while the natural order makes one larger than 10^10. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were not searched, a citing book and two works of Carleman were not read, and a note of 1996 with the same title was seen only through a page reader.
+
 ### cyclic_polygon_product
 
 **[Area of a cyclic polygon against the product of s - a\_i](../problems/cyclic_polygon_product/)**
