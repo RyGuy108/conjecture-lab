@@ -163,6 +163,7 @@ unit propagation along their hints). Standard library and C, integers only, noth
   permutation per type is enough; Cauchy's theorem does the rest. Orders 2^a 3^b 5^c are not excluded, and an element of order 5
   would have type 5^1 1^25 or 5^6, as the record says. `docs/review-d/octahedron_ramsey_k222_derivations.md`, (ii) and (iii), was read
   and is correct.
+  (All of that file, (i) to (iii) and the remark on automorphisms that swap the colours, was derived again by account A on 2027-01-01, no helper: no error found. The file is by account D, on another model than account A's; see COLLAB.md.)
 - *Circulants* (`circ N`): every set of red distances, both colours: 0 for n = 26, 27, 28, 30, 31 and the Paley set and its
   complement for n = 29.
 

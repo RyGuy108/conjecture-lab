@@ -106,7 +106,7 @@ def convex_polygon(rng: random.Random, n: int) -> list[Point]:
             continue
         points = [(x / sqrt(whole), y / sqrt(whole)) for x, y in points]
         turns = [area([points[i - 2], points[i - 1], points[i]]) for i in range(n)]
-        if min(turns) > 1e-6 and all(area([points[0], points[i], points[i + 1]]) > 0 for i in range(1, n - 1)):
+        if min(turns) > 1e-6 and all(area([points[i - 1], points[i], points[j]]) > 0 for i in range(n) for j in range(n) if j not in (i, (i - 1) % n)):
             return points
 
 
