@@ -37,4 +37,4 @@ There is no Lean statement.
 
 ## Plan
 
-verify.py checks examples over the fields with 2 to 5 elements. PROOF.md has examples in every characteristic.
+verify.py checks examples over the fields with 2 to 5 elements. PROOF.md has examples in every positive characteristic.
