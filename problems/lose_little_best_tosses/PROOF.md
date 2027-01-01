@@ -23,7 +23,7 @@ rounded up. Let A(q, p) = 1/(2d) - 3/2 + 1/(4p(1 - p)), the number inside the ce
 **Corollary B.** For M > 0 let R_M be the set of all points (X, Y) of the rescaled domain with N(q, p) <= M. The part of R_M in which N = N^- = ceil(A) fails has an area that is at most O(M^(-1/2)) times the area of R_M.
 
 So if (q, p) is chosen uniformly from the points of the rescaled domain with N <= M, then the probability that N = N^-, and the probability that N = ceil(A), tend to 1 as M -> infinity. This is the reading of question 5 that is proved here. The rescaled domain has infinite area, so "uniformly" needs such a reading.
-The reading "among the points with N = M exactly" is not treated.
+By steps 2 to 4 of section 5 the same holds on the half X < 1, that is p + q < 1, alone. The reading "among the points with N = M exactly" is not treated.
 
 **Question 4.** For n >= 1, the equation f(n + 1) = f(n) defines p as a function p_n(q) for 0 < q < n/(2n + 1), with p_n(q) > q and p_n(q) + q < 1.
 
@@ -32,7 +32,7 @@ The reading "among the points with N = M exactly" is not treated.
     lim_{q -> 0+} p_n''(q) = (2n^2 + 5n + 2)/(6(n + 1)),   lim_{q -> (n/(2n + 1))-} p_n''(q) = 4(2n + 1)/(n(2n^2 + n - 1)).
 
 **The number n_0(j).** For j >= 1 let q_j = (1 - sqrt(j/(j + 1)))/2. For n >= 1 let d_{n,j} = 1/(2(n + j) - 1) and k = n + 2j - 1. Let n_0(j) be the least n_0 >= 1 such that f(k + 1) < f(k) at the point (q, p) = (q_j, q_j + d_{n,j}) for all n >= n_0.
-In the source, n_0(j) is defined by the condition q_{n,j} < q_{oo,j} for all n >= n_0, where q_{n,j} is the q at which the line p = q + d_{n,j} meets the curve f(k + 1) = f(k), and q_{oo,j} = q_j. By the proof of Theorem 9.13 there, this condition is f(k + 1) < f(k) at q = q_j.
+In the source, n_0(j) is defined by the condition q_{n,j} < q_{oo,j} for all n >= n_0, where q_{n,j} is the q at which the line p = q + d_{n,j} meets the curve f(k + 1) = f(k), and q_{oo,j} = q_j. (The source calls this line L_{n+j-1} when it substitutes it, "p = L_{n+j-1}(q)"; its definition prints L_{n+j+1}, which we take for a misprint.) By the proof of Theorem 9.13 there (Theorem 13 in the arXiv version), this condition is f(k + 1) < f(k) at q = q_j.
 
 **Theorem D.** n_0(j) = 2j^2 + O(j). More precisely |n_0(j) - 2j^2| <= 1600 j for all j >= 3000.
 
@@ -163,7 +163,7 @@ Put the terms c/(8 nu^2 s^3) and (16c^2 + 9)/(128 nu^3 s^4) of Lemma 2 into (11)
 
     Phi_0(a, t) = (1 - vt)/2 - (1/2 + at)(1 - tB) + w^2 t/(8(1 + 2at)R) + m w^2 t^2/(8(1 + 2at)^2 R^2) + (16m^2 + 9w^2) w^2 t^3/(128(1 + 2at)^3 R^3).   (12)
 
-**The error 2T(G - g).** Let 0 < t <= 1/100 and |a| <= 1/2. Then nu >= 0.99 * 200 = 198. By the formula for R^2, 1 - t^2/4 <= R^2, so nu s = (1 + 2at)R/(tw) >= 98. So Lemma 2 applies, and since 0 < m <= 1 and 0 < w <= 1,
+**The error 2T(G - g).** Phi is defined only for those a that belong to a whole number n >= 1, and (13), (15) and the last sentence of Lemma 3 are about these a; Phi_0 is defined for all a. Let 0 < t <= 1/100 and |a| <= 1/2. Then nu >= 0.99 * 200 = 198. By the formula for R^2, 1 - t^2/4 <= R^2, so nu s = (1 + 2at)R/(tw) >= 98. So Lemma 2 applies, and since 0 < m <= 1 and 0 < w <= 1,
 
     |2T(G - g)| <= (6/5) 2T c^3/(nu^4 s^5) = (6/5) m^3 w^2 t^4/((1 + 2at)^4 R^4) <= 1.25 t^4.   (13)
 
@@ -172,7 +172,7 @@ Put the terms c/(8 nu^2 s^3) and (16c^2 + 9)/(128 nu^3 s^4) of Lemma 2 into (11)
 **Lemma 3.** Let a_0 = 1/4 - v, xi = a - a_0, and
 
     F_1 = -xi,
-    F_2 = -qh/4 + vX,
+    F_2 = -qh/4 + v xi,
     F_3 = K + (h^2/4)(2xi^2 - xi),   K = (1/8)(3/2 - 8v + 10v^2 - h(1 - 3v)).
 
 Then |Phi_0 - (t F_1 + t^2 F_2 + t^3 F_3)| <= 23.4 t^4 for 0 < t <= 1/100 and |a| <= 1/2. With (13), |Phi - (t F_1 + t^2 F_2 + t^3 F_3)| <= 25 t^4.
@@ -283,7 +283,7 @@ Fix n >= 1 and write U = U_n, V = V_n (section 1). By (2), f(n + 1) = f(n) exact
 and p + q < 1 means z < 1. The coefficients of zV(z) divided by those of U(z) are C(n, r - 1)/C(n, r) = r/(n - r + 1), which increase with r. So y has a positive derivative on [0, 1]: its numerator is the sum over r < r' of (r' - r) times the positive numbers u_r w_(r') - u_(r') w_r times z^(r + r' - 1), where u and w are the coefficients of U and zV, and the term with r = 0, r' = 1 is not 0 at z = 0.
 As y(0) = 0 and y(1) = C(2n, n + 1)/C(2n, n) = n/(n + 1), q runs through [0, n/(2n + 1)] once. So p is a function p_n(q) of q, and it is smooth on the closed interval. By the Cauchy-Schwarz inequality sqrt(z) V(z) < U(z), so x > y and p > q. The end z = 0 is q = 0, p = 1/(n + 1), and the end z = 1 is q = n/(2n + 1), p = (n + 1)/(2n + 1).
 
-**A differential equation.** (This is Lemma 8.8 of the source; here is a proof from (16).) We have
+**A differential equation.** (This is Lemma 8.8 of the source, Lemma 8 in the arXiv version; here is a proof from (16).) We have
 
     (1 - z) U' = (n + 1) V - n U,   z(1 - z) V' = n U - (1 + nz) V.                              (17)
 

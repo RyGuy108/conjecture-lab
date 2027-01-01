@@ -4,7 +4,7 @@ Run from the repo root:
     uv run python problems/even_shift_rado_numbers/verify.py          # result.json
     uv run python problems/even_shift_rado_numbers/verify.py PATH     # another record, e.g. a control
 
-Definitions (B. Hopkins, "Introducing shift-constrained Rado numbers", INTEGERS 21A (2021) A16, pp. 2-3). A colouring
+Definitions (B. Hopkins, "Introducing shift-constrained Rado numbers", INTEGERS 21A (2021) A16, pp. 2-4). A colouring
 of [1, n] is a map chi: [1, n] -> {0, 1}. It lies in the even shift when every maximal run of 0s that is followed by a
 1 inside [1, n] has even length (a terminal run of 0s may be odd). A solution of a x + b y = z is a triple of integers
 x, y, z in [1, n], repeats allowed; it is monochromatic when chi(x) = chi(y) = chi(z). For 1 <= a <= b, R^e_0(a, b) is
@@ -20,9 +20,9 @@ For every recorded pair (a, b) this script checks, from these definitions only:
      triple). Every even-shift colouring with chi(1) = 0 is of this kind: its first 1, at c, ends the non-terminal run
      [1, c-1] of 0s, so c - 1 is even. So R^e_0(a, b) <= N, and the stronger statement of the folder (any colouring
      whose first 1 is at an odd position) holds too.
-Then it checks the recorded N against a s (s-1) + b, s = a + b, the colouring against the one of PROOF.md, section 1
+Then it checks the recorded N against a s (s-1) + b, s = a + b, the colouring against the one of PROOF.md, section 2
 (0 on [1, s-2], 1 on [s-1, s(s-1)-1], 0 on [s(s-1), N-1]), that the pairs are exactly all 2 <= a <= b with a + b
-even and a + b <= s_max, and (item 1 only, no search) the colouring of PROOF.md, section 1, for every such pair with
+even and a + b <= s_max, and (item 1 only, no search) the colouring of PROOF.md, section 2, for every such pair with
 a + b <= lower_s_max. Integers only. Nothing is imported from this folder.
 """
 
@@ -118,7 +118,7 @@ def check_colouring(a: int, b: int, chi: list[int]) -> None:
 
 
 def explicit(a: int, b: int) -> list[int]:
-    """the colouring of PROOF.md, section 1, on [1, N-1]"""
+    """the colouring of PROOF.md, section 2, on [1, N-1]"""
     s = a + b
     n = a * s * (s - 1) + b - 1
     return [-1] + [0 if i <= s - 2 or i >= s * (s - 1) else 1 for i in range(1, n + 1)]
@@ -266,7 +266,7 @@ def check(record: object, search: bool = True) -> list[str]:
         need(n == a * s * (s - 1) + b, f"({a},{b}): N = {n} is not a s (s-1) + b")
         need(
             chi == explicit(a, b),
-            f"({a},{b}): not the colouring of PROOF.md, section 1",
+            f"({a},{b}): not the colouring of PROOF.md, section 2",
         )
         seen.append((a, b))
         lines.append(f"CLAIM: R^e_0({a},{b}) = {n}")
@@ -280,7 +280,7 @@ def check(record: object, search: bool = True) -> list[str]:
         f"CLAIM: R^e_0(a,b) = a(a+b)(a+b-1)+b for every 2 <= a <= b with a+b even, a+b <= {smax}"
     )
     lines.append(
-        "CLAIM: the colouring of PROOF.md, section 1, shows R^e_0(a,b) >= a(a+b)(a+b-1)+b for every 2 <= a <= b "
+        "CLAIM: the colouring of PROOF.md, section 2, shows R^e_0(a,b) >= a(a+b)(a+b-1)+b for every 2 <= a <= b "
         f"with a+b even, a+b <= {lmax}"
     )
     return lines

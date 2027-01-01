@@ -139,7 +139,7 @@ previous_best_source = "not determined for a+b even, a > 1: Hopkins (2021), p. 1
 [[claim]]
 id = "lower_range"
 kind = "range"
-statement = "the colouring of PROOF.md, section 1, shows R^e_0(a,b) >= a(a+b)(a+b-1)+b for every 2 <= a <= b with a+b even, a+b <= 40"
+statement = "the colouring of PROOF.md, section 2, shows R^e_0(a,b) >= a(a+b)(a+b-1)+b for every 2 <= a <= b with a+b even, a+b <= 40"
 value = "40"
 method = "exhaustive"
 check = "ci"
