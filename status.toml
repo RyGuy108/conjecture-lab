@@ -677,7 +677,6 @@ verify = ["verify.py"]
 source = ["doi:10.14658/pupj-drna-2017-special_issue-15", "arXiv:1808.01604"]
 statement = "Problems 5.1, 5.2 and 5.3 of the 2017 list (p. 165)"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "5f9c0f27ce535e3badcd46cfecbe902d61c85a17"
 
 [problems.matmul_small_formats]
 title = "Fast matrix multiplication schemes in small formats"

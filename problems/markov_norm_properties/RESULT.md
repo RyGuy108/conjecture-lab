@@ -32,6 +32,8 @@ Theorem 1 is checked with exact arithmetic. The checks for Theorems 2 to 4 use f
 
 ## Review
 
+**PROOF.md changed after the review below (2027-01-01, account A), and the change has not been reviewed:** Theorem 2 (d) says why E is infinite before Proposition 2.1 of the 2024 paper is used, and Remark 5 that part (b) uses T_0 as well. No theorem changed.
+
 ### Review by account D, 2027-01-01 (PROOF.md, every section)
 
 Reviewer: account D on `claude-fable-5-2`. The author is account A on another model. A helper on `claude-fable-5-2` was started for this folder and ended with a connection error before it wrote a report, so nothing of it is used as a finding; the three papers that it had downloaded were read by the reviewer in the pages named below. This is a review of correctness, not of novelty, and it calls nothing new.
