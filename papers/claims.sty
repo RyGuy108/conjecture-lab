@@ -2355,6 +2355,47 @@
   N\_hom(17/25) $\ge$ 195 & no published lower bound for this class found; the class is defined here (STATEMENT.md) & re-checked by \texttt{verify.py} in CI on every pull request \\
   N\_hom(2/3) $\ge$ 44 & no published lower bound for this class found; the class is defined here (STATEMENT.md) & re-checked by \texttt{verify.py} in CI on every pull request \\
   N\_hom(681/1000) $\ge$ 208 & no published lower bound for this class found; the class is defined here (STATEMENT.md) & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{kwong_definite_solutions/certificate}{}{for 3 $\le$ n $\le$ 14 the first positive zero of A\_n(-s) is known to 8 decimals and all other coefficients e\_(n,k)(s) of E\_n are positive from 0 to this zero}%
+  {Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112 (read 2026-12-31): t\_3 $=$ 8, t\_4 $=$ 4 proved, and upper bounds for n $=$ 5 to 8, which are the values here rounded up to eight decimals}%
+  {Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112 (read 2026-12-31): t\_3 $=$ 8, t\_4 $=$ 4 proved, and upper bounds for n $=$ 5 to 8, which are the values here rounded up to eight decimals}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{kwong_definite_solutions/upper_bounds}{}{t\_n $<$ t for (n, t) $=$ (3, 8.001), (4, 4.001), (5, 3.0206), (6, 2.6213), (7, 2.4178), (8, 2.2998)}%
+  {Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112 (read 2026-12-31): t\_3 $=$ 8, t\_4 $=$ 4 proved, and upper bounds for n $=$ 5 to 8, which are the values here rounded up to eight decimals}%
+  {Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112 (read 2026-12-31): t\_3 $=$ 8, t\_4 $=$ 4 proved, and upper bounds for n $=$ 5 to 8, which are the values here rounded up to eight decimals}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{kwong_definite_solutions/chain_single_orders}{}{for 15 $\le$ n $\le$ 99 the recursion of PROOF.md, section 11, started at a number that is shown to be below r\_n, ends with positive lower bounds, as the hypothesis (H) needs}%
+  {none found: a step of this proof}%
+  {none found: a step of this proof}%
+  {re-checked by \texttt{verify\_chain.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{kwong_definite_solutions/chain_all_large_orders}{}{for all n $\ge$ 100 the recursion of PROOF.md, section 12, started at r $=$ 21 n / 25, ends with positive lower bounds, as the hypothesis (H) needs, and shows r\_n $>$ 21 n / 25}%
+  {none found: a step of this proof}%
+  {none found: a step of this proof}%
+  {re-checked by \texttt{verify\_chain.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{kwong_definite_solutions/all_orders}{}{for every n $\ge$ 3 the constant t\_n is exactly 2 + s\_n, where s\_n is the first positive zero of the polynomial A\_n(-s) that counts alternating sign matrices of order n by their entries -1, and s\_n decreases strictly}%
+  {Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112 (read 2026-12-31): t\_3 $=$ 8, t\_4 $=$ 4 proved, and upper bounds for n $=$ 5 to 8, which are the values here rounded up to eight decimals}%
+  {Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112 (read 2026-12-31): t\_3 $=$ 8, t\_4 $=$ 4 proved, and upper bounds for n $=$ 5 to 8, which are the values here rounded up to eight decimals}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{kwong_definite_solutions/rate}{}{n\textasciicircum{}2 (t\_n - 2) tends to pi\textasciicircum{}2}%
+  {Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112, p. 89, conjecture that t\_n tends to 2 (read 2026-12-31). The limit alone follows from Bhatia and Drissi, SIAM J. Matrix Anal. Appl. 27 (2005) 103-114, as described elsewhere (not read)}%
+  {Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112, p. 89, conjecture that t\_n tends to 2 (read 2026-12-31). The limit alone follows from Bhatia and Drissi, SIAM J. Matrix Anal. Appl. 27 (2005) 103-114, as described elsewhere (not read)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{kwong_definite_solutions/definite_solutions}{}{for n $\ge$ 2 and -2 $<$ t $\le$ t\_n the solution X is positive definite if and only if no eigenvector of A is in the null space of B}%
+  {Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112, p. 89: known for t $\le$ 2, called open for 2 $<$ t $\le$ t\_n and n $>$ 3 (read 2026-12-31); their Theorem 2, cited from Kwong, Linear Algebra Appl. 108 (1988) 177-197 (not read), implies it as printed}%
+  {Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112, p. 89: known for t $\le$ 2, called open for 2 $<$ t $\le$ t\_n and n $>$ 3 (read 2026-12-31); their Theorem 2, cited from Kwong, Linear Algebra Appl. 108 (1988) 177-197 (not read), implies it as printed}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{kwong_definite_solutions/total_positivity}{}{for c $\ge$ 1 and n $\ge$ 3 the kernel 1/(x\textasciicircum{}2 + 2c xy + y\textasciicircum{}2) on the positive numbers is totally positive of order n if and only if 2c $\le$ 2 + s\_n}%
+  {the case of c between -1 and 1: T. Simon, J. Approx. Theory 184 (2014) 238-258 and Constr. Approx. 44 (2016) 103-120; strict form L. Eriksson, airr.science ARR-2026-0HMB6NHSDJ8GKB8B (2026); for c $>$ 1 a remark without an answer in Bondesson and Simon, Trans. AMS 370 (2018), Remark 7(d) (2026-12-31)}%
+  {the case of c between -1 and 1: T. Simon, J. Approx. Theory 184 (2014) 238-258 and Constr. Approx. 44 (2016) 103-120; strict form L. Eriksson, airr.science ARR-2026-0HMB6NHSDJ8GKB8B (2026); for c $>$ 1 a remark without an answer in Bondesson and Simon, Trans. AMS 370 (2018), Remark 7(d) (2026-12-31)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@kwong_definite_solutions}{%
+  for 3 $\le$ n $\le$ 14 the first positive zero of A\_n(-s) is known to 8 decimals and all other coefficients e\_(n,k)(s) of E\_n are positive from 0 to this zero & Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112 (read 2026-12-31): t\_3 $=$ 8, t\_4 $=$ 4 proved, and upper bounds for n $=$ 5 to 8, which are the values here rounded up to eight decimals & re-checked by \texttt{verify.py} in CI on every pull request \\
+  t\_n $<$ t for (n, t) $=$ (3, 8.001), (4, 4.001), (5, 3.0206), (6, 2.6213), (7, 2.4178), (8, 2.2998) & Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112 (read 2026-12-31): t\_3 $=$ 8, t\_4 $=$ 4 proved, and upper bounds for n $=$ 5 to 8, which are the values here rounded up to eight decimals & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for 15 $\le$ n $\le$ 99 the recursion of PROOF.md, section 11, started at a number that is shown to be below r\_n, ends with positive lower bounds, as the hypothesis (H) needs & none found: a step of this proof & re-checked by \texttt{verify\_chain.py} in CI on every pull request; rests on an argument no script checks \\
+  for all n $\ge$ 100 the recursion of PROOF.md, section 12, started at r $=$ 21 n / 25, ends with positive lower bounds, as the hypothesis (H) needs, and shows r\_n $>$ 21 n / 25 & none found: a step of this proof & re-checked by \texttt{verify\_chain.py} in CI on every pull request; rests on an argument no script checks \\
+  for every n $\ge$ 3 the constant t\_n is exactly 2 + s\_n, where s\_n is the first positive zero of the polynomial A\_n(-s) that counts alternating sign matrices of order n by their entries -1, and s\_n decreases strictly & Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112 (read 2026-12-31): t\_3 $=$ 8, t\_4 $=$ 4 proved, and upper bounds for n $=$ 5 to 8, which are the values here rounded up to eight decimals & written proof, not reviewed; rests on an argument no script checks \\
+  n\textasciicircum{}2 (t\_n - 2) tends to pi\textasciicircum{}2 & Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112, p. 89, conjecture that t\_n tends to 2 (read 2026-12-31). The limit alone follows from Bhatia and Drissi, SIAM J. Matrix Anal. Appl. 27 (2005) 103-114, as described elsewhere (not read) & written proof, not reviewed; rests on an argument no script checks \\
+  for n $\ge$ 2 and -2 $<$ t $\le$ t\_n the solution X is positive definite if and only if no eigenvector of A is in the null space of B & Kwong and Dever, J. Symbolic Comput. 9 (1990) 87-112, p. 89: known for t $\le$ 2, called open for 2 $<$ t $\le$ t\_n and n $>$ 3 (read 2026-12-31); their Theorem 2, cited from Kwong, Linear Algebra Appl. 108 (1988) 177-197 (not read), implies it as printed & written proof, not reviewed; rests on an argument no script checks \\
+  for c $\ge$ 1 and n $\ge$ 3 the kernel 1/(x\textasciicircum{}2 + 2c xy + y\textasciicircum{}2) on the positive numbers is totally positive of order n if and only if 2c $\le$ 2 + s\_n & the case of c between -1 and 1: T. Simon, J. Approx. Theory 184 (2014) 238-258 and Constr. Approx. 44 (2016) 103-120; strict form L. Eriksson, airr.science ARR-2026-0HMB6NHSDJ8GKB8B (2026); for c $>$ 1 a remark without an answer in Bondesson and Simon, Trans. AMS 370 (2018), Remark 7(d) (2026-12-31) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{line_graph_neighbourhoods/eighteen_line_graphs}{}{for each n $=$ 7, ..., 20, 27, ..., 30 there is a connected line graph with n vertices and pairwise nonisomorphic neighbourhoods}%
   {Sedlacek's graphs are not line graphs, as the source says on p. 435 (opened 2026-12-27)}%
   {Sedlacek's graphs are not line graphs, as the source says on p. 435 (opened 2026-12-27)}%
@@ -3568,6 +3609,138 @@
   for all r $\ge$ 1 and n $\ge$ 2r + 1 the coefficient h*\_i of the r-stable second hypersimplex, the convex hull of the e\_a + e\_b with a, b at circular distance at least r mod n, is the number of sets of 2i elements of Z\_n with at most i elements in each window of r + 1 consecutive elements & Braun, Solus, arXiv:1408.4713v3, Proposition 4.6 (opened 2026-12-26): h* as a sum of independence polynomials. The formula itself is proved in github.com/octopus-sios/math-killer (28 Nov 2026), before this folder & written proof, not reviewed; rests on an argument no script checks \\
   for all r $\ge$ 1 and n $\ge$ 2r + 1 the h*-polynomial of the r-stable second hypersimplex is log-concave without internal zeros, hence unimodal & Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): unimodality for r $=$ 1, for n $=$ 2r + 2 and 2r + 3, and for r $=$ 2, 3 with n odd; the general statement is their Conjecture 4.16, proved for all n and r in github.com/octopus-sios/math-killer (28 Nov 2026), before this folder & written proof, not reviewed; rests on an argument no script checks \\
   for all r $\ge$ 1, n $\ge$ 2r + 2 and 1 $\le$ l $\le$ n for which Braun and Solus define the graph G\_\{n,r,l\}, its independence polynomial is log-concave without internal zeros, hence unimodal & Braun, Solus, arXiv:1408.4713v3 (opened 2026-12-26): stated as Conjecture 4.17; no earlier proof found, github.com/octopus-sios/math-killer included & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{rado_numbers_dwivedi_tripathi/rad_2_2}{21}{Rad\_2(1,2,-1;-2) $=$ 21}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/rad_2_2}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/rad_3_1}{25}{Rad\_2(1,3,-1;-1) $=$ 25}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/rad_3_1}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/rad_4_4}{57}{Rad\_2(1,4,-1;-4) $=$ 57}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/rad_4_4}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/rad_5_8}{105}{Rad\_2(1,5,-1;-8) $=$ 105}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/rad_5_8}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/rad_6_6}{109}{Rad\_2(1,6,-1;-6) $=$ 109}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/rad_6_6}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/r_3_2_4}{43}{R(3,-2;4) $=$ 43}%
+  {outside the range of the conjecture (m $>$ a); not determined in \#A90, which says its results do not seem to extend to m $>$ a (p. 3, read 2027-01-01)}%
+  {outside the range of the conjecture (m $>$ a); not determined in \#A90, which says its results do not seem to extend to m $>$ a (p. 3, read 2027-01-01)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/r_3_2_4}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/r_5_4_5}{111}{R(5,-4;5) $=$ 111}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/r_5_4_5}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/r_7_2_4}{111}{R(7,-2;4) $=$ 111}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/r_7_2_4}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/r_7_6_4}{155}{R(7,-6;4) $=$ 155}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/r_7_6_4}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/r_6_2_5}{111}{R(6,-2;5) $=$ 111}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/r_6_2_5}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/r_4_2_7}{111}{R(4,-2;7) $=$ 111}%
+  {outside the range of the conjecture (m $>$ a); not determined in \#A90, which says its results do not seem to extend to m $>$ a (p. 3, read 2027-01-01)}%
+  {outside the range of the conjecture (m $>$ a); not determined in \#A90, which says its results do not seem to extend to m $>$ a (p. 3, read 2027-01-01)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/r_4_2_7}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/three_variable_box}{6}{Rad\_2(1,a,-1;c) $=$ (a+3)(a-c)+1 for every a $\ge$ 1 and c $\le$ 0 with nu2(a) $\le$ nu2(c), -c $\le$ 8 and a $\le$ 6}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/three_variable_box}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/m_variable_box}{6}{R(a,c;m) $=$ (a+m)(a+m-c-3)+1 for every a $\ge$ 1, m $\ge$ 4 and c $\le$ 0 with c(a+m) even, a $\le$ 5, -c $\le$ 4 and m $\le$ 6}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/m_variable_box}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/conjecture_a_all}{}{for some a $\ge$ 1 and c $\le$ 0 with nu2(a) $\le$ nu2(c), a 2-colouring of [1, (a+3)(a-c)+1] with no monochromatic solution of x1 + a x2 - x3 $=$ c}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{rado_numbers_dwivedi_tripathi/four_variable_all}{}{for some B $\ge$ 1 and d $\ge$ 0, not both odd, a 2-colouring of [1, (B+4)(B+1+d)+1] with no monochromatic solution of x + y + B w + d $=$ z}%
+  {no value found for this equation in the sources read (STATEMENT.md)}%
+  {no value found for this equation in the sources read (STATEMENT.md)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{rado_numbers_dwivedi_tripathi/conjecture_b_all}{}{for some m $\ge$ 4, a $\ge$ 1 and c $\le$ 0 with c(a+m) even, a 2-colouring of [1, (a+m)(a+m-c-3)+1] with no monochromatic solution of x1 + ... + x(m-2) + a x(m-1) - xm $=$ c}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a}%
+  {not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{rado_numbers_dwivedi_tripathi/existence_above}{}{for some m $\ge$ 4, a $\ge$ 1 with a+m odd and some even c $>$ a+m-3, a 2-colouring of [1, (c-a-m+3)(a+m-2)/2+1] with no monochromatic solution of x1 + ... + x(m-2) + a x(m-1) - xm $=$ c}%
+  {asked in \#A90, p. 8 (read 2027-01-01); their Theorem 3 covers a+m odd, c even only for a even, m odd under 2-adic conditions}%
+  {asked in \#A90, p. 8 (read 2027-01-01); their Theorem 3 covers a+m odd, c even only for a even, m odd under 2-adic conditions}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{rado_numbers_dwivedi_tripathi/existence_even_sum}{}{for some m $\ge$ 4, a $\ge$ 1 with a+m even and some lam $\ge$ 1, a 2-colouring of [1, 2(a+m-4) lam + 1] with no monochromatic solution of x1 + ... + x(m-2) + a x(m-1) - xm $=$ a+m-3+lam, or of [1, (2(a+m-4)+4) lam + 1] with none of the same equation with constant a+m-3-lam}%
+  {for 4 $\le$ m $\le$ a: \#A90 Theorem 2 (p. 4) and Theorem 4(ii) (p. 8), read 2027-01-01; for a $<$ m nothing found}%
+  {for 4 $\le$ m $\le$ a: \#A90 Theorem 2 (p. 4) and Theorem 4(ii) (p. 8), read 2027-01-01; for a $<$ m nothing found}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{rado_numbers_dwivedi_tripathi/existence_all_c}{}{for some m $\ge$ 4, a $\ge$ 1 and some integer c with c(a+m) even (that is, a+m odd and c even, or a+m even and any c), 2-colourings of [1, N] with no monochromatic solution of x1 + ... + x(m-2) + a x(m-1) - xm $=$ c for every N}%
+  {asked in \#A90, p. 8 (read 2027-01-01)}%
+  {asked in \#A90, p. 8 (read 2027-01-01)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{rado_numbers_dwivedi_tripathi/positive_box}{6}{R(a,c;m) exists iff c(a+m) is even, with the recorded values, for every 4 $\le$ m $\le$ 6, 1 $\le$ a $\le$ m-1 and 1 $\le$ c $\le$ 6}%
+  {outside \#A90, which assumes 4 $\le$ m $\le$ a (p. 3, read 2027-01-01); no values for a $<$ m found}%
+  {outside \#A90, which assumes 4 $\le$ m $\le$ a (p. 3, read 2027-01-01); no values for a $<$ m found}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/positive_box}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/r_2_1_4}{13}{R(2,1;4) $=$ 13}%
+  {outside \#A90, which assumes 4 $\le$ m $\le$ a (p. 3, read 2027-01-01); no value found}%
+  {outside \#A90, which assumes 4 $\le$ m $\le$ a (p. 3, read 2027-01-01); no value found}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/r_2_1_4}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/r_5_2_6}{67}{R(5,2;6) $=$ 67}%
+  {outside \#A90, which assumes 4 $\le$ m $\le$ a (p. 3, read 2027-01-01); no value found}%
+  {outside \#A90, which assumes 4 $\le$ m $\le$ a (p. 3, read 2027-01-01); no value found}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{rado_numbers_dwivedi_tripathi/r_5_2_6}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{rado_numbers_dwivedi_tripathi/sets_with_ones}{}{for some positive a\_1..a\_k with sum S and some d $\ge$ 0, either with some a\_i $=$ 1 and nu2(S-1) $\le$ nu2(d), or with k $\ge$ 3, two a\_i equal to 1 and S or d even, a 2-colouring of [1, (S+2)(S-1+d)+1] with no monochromatic solution of a\_1 x\_1 + ... + a\_k x\_k + d $=$ x\_0}%
+  {lower bound only for sets that are not 2-distributable: Arora, Dwivedi, Tripathi, arXiv:2410.16051v1 Table 1, p. 3 (read 2027-01-01)}%
+  {lower bound only for sets that are not 2-distributable: Arora, Dwivedi, Tripathi, arXiv:2410.16051v1 Table 1, p. 3 (read 2027-01-01)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@rado_numbers_dwivedi_tripathi}{%
+  Rad\_2(1,2,-1;-2) $=$ 21 & not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c & re-checked by \texttt{verify.py} in CI on every pull request \\
+  Rad\_2(1,3,-1;-1) $=$ 25 & not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c & re-checked by \texttt{verify.py} in CI on every pull request \\
+  Rad\_2(1,4,-1;-4) $=$ 57 & not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c & re-checked by \texttt{verify.py} in CI on every pull request \\
+  Rad\_2(1,5,-1;-8) $=$ 105 & not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c & re-checked by \texttt{verify.py} in CI on every pull request \\
+  Rad\_2(1,6,-1;-6) $=$ 109 & not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(3,-2;4) $=$ 43 & outside the range of the conjecture (m $>$ a); not determined in \#A90, which says its results do not seem to extend to m $>$ a (p. 3, read 2027-01-01) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(5,-4;5) $=$ 111 & not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(7,-2;4) $=$ 111 & not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(7,-6;4) $=$ 155 & not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(6,-2;5) $=$ 111 & not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(4,-2;7) $=$ 111 & outside the range of the conjecture (m $>$ a); not determined in \#A90, which says its results do not seem to extend to m $>$ a (p. 3, read 2027-01-01) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  Rad\_2(1,a,-1;c) $=$ (a+3)(a-c)+1 for every a $\ge$ 1 and c $\le$ 0 with nu2(a) $\le$ nu2(c), -c $\le$ 8 and a $\le$ 6 & not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(a,c;m) $=$ (a+m)(a+m-c-3)+1 for every a $\ge$ 1, m $\ge$ 4 and c $\le$ 0 with c(a+m) even, a $\le$ 5, -c $\le$ 4 and m $\le$ 6 & not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for some a $\ge$ 1 and c $\le$ 0 with nu2(a) $\le$ nu2(c), a 2-colouring of [1, (a+3)(a-c)+1] with no monochromatic solution of x1 + a x2 - x3 $=$ c & not determined: Dwivedi and Tripathi, INTEGERS 20 (2020) \#A36, p. 10, Conjecture 1 (read 2027-01-01); their Theorems 3 and 4 give the value only for a odd with c $\le$ -a(a-3)/2 and for a \textbar{} c & written proof, not reviewed; rests on an argument no script checks \\
+  for some B $\ge$ 1 and d $\ge$ 0, not both odd, a 2-colouring of [1, (B+4)(B+1+d)+1] with no monochromatic solution of x + y + B w + d $=$ z & no value found for this equation in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\
+  for some m $\ge$ 4, a $\ge$ 1 and c $\le$ 0 with c(a+m) even, a 2-colouring of [1, (a+m)(a+m-c-3)+1] with no monochromatic solution of x1 + ... + x(m-2) + a x(m-1) - xm $=$ c & not determined: Dwivedi and Tripathi, INTEGERS 22 (2022) \#A90, p. 11, Conjecture 1 (read 2027-01-01); their Theorem 6 gives the value only for a $=$ m (mod 2), c $<$ -(a-2)(a+m-3), 4 $\le$ m $\le$ a & written proof, not reviewed; rests on an argument no script checks \\
+  for some m $\ge$ 4, a $\ge$ 1 with a+m odd and some even c $>$ a+m-3, a 2-colouring of [1, (c-a-m+3)(a+m-2)/2+1] with no monochromatic solution of x1 + ... + x(m-2) + a x(m-1) - xm $=$ c & asked in \#A90, p. 8 (read 2027-01-01); their Theorem 3 covers a+m odd, c even only for a even, m odd under 2-adic conditions & written proof, not reviewed; rests on an argument no script checks \\
+  for some m $\ge$ 4, a $\ge$ 1 with a+m even and some lam $\ge$ 1, a 2-colouring of [1, 2(a+m-4) lam + 1] with no monochromatic solution of x1 + ... + x(m-2) + a x(m-1) - xm $=$ a+m-3+lam, or of [1, (2(a+m-4)+4) lam + 1] with none of the same equation with constant a+m-3-lam & for 4 $\le$ m $\le$ a: \#A90 Theorem 2 (p. 4) and Theorem 4(ii) (p. 8), read 2027-01-01; for a $<$ m nothing found & written proof, not reviewed; rests on an argument no script checks \\
+  for some m $\ge$ 4, a $\ge$ 1 and some integer c with c(a+m) even (that is, a+m odd and c even, or a+m even and any c), 2-colourings of [1, N] with no monochromatic solution of x1 + ... + x(m-2) + a x(m-1) - xm $=$ c for every N & asked in \#A90, p. 8 (read 2027-01-01) & written proof, not reviewed; rests on an argument no script checks \\
+  R(a,c;m) exists iff c(a+m) is even, with the recorded values, for every 4 $\le$ m $\le$ 6, 1 $\le$ a $\le$ m-1 and 1 $\le$ c $\le$ 6 & outside \#A90, which assumes 4 $\le$ m $\le$ a (p. 3, read 2027-01-01); no values for a $<$ m found & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(2,1;4) $=$ 13 & outside \#A90, which assumes 4 $\le$ m $\le$ a (p. 3, read 2027-01-01); no value found & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R(5,2;6) $=$ 67 & outside \#A90, which assumes 4 $\le$ m $\le$ a (p. 3, read 2027-01-01); no value found & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for some positive a\_1..a\_k with sum S and some d $\ge$ 0, either with some a\_i $=$ 1 and nu2(S-1) $\le$ nu2(d), or with k $\ge$ 3, two a\_i equal to 1 and S or d even, a 2-colouring of [1, (S+2)(S-1+d)+1] with no monochromatic solution of a\_1 x\_1 + ... + a\_k x\_k + d $=$ x\_0 & lower bound only for sets that are not 2-distributable: Arora, Dwivedi, Tripathi, arXiv:2410.16051v1 Table 1, p. 3 (read 2027-01-01) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{rado_three_colour_ax_ay_bz/b26_lower}{87750}{R3(15,26) $\ge$ 87750}%
   {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
   {STATEMENT.md, literature check of 2026-12-13: not in Table 2 of arXiv:2505.12085 (b $\le$ 25) or any other source found; an unreviewed preprint (Uyar, doi:10.5281/zenodo.24765096) claims the lower bound a\textasciicircum{}3 b}%
@@ -4046,13 +4219,58 @@
   {not found in the sources read (STATEMENT.md)}%
   {not found in the sources read (STATEMENT.md)}%
   {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{ruin_time_least_variance/top_pair_table_16}{}{for all 914 states with at most 16 units and all t from 0 to 101, always playing the two largest fortunes gives the smallest mean of min(T, t) over all strategies, and P(T $\le$ t) is then, for t up to 100, that of the sum of independent hitting times whose list is in top\_pair.json}%
+  {the variance only: doi:10.1017/apr.2016.17, Theorem 1, the two largest fortunes give the largest variance (read in the authors' copy, 2026-12-31)}%
+  {the variance only: doi:10.1017/apr.2016.17, Theorem 1, the two largest fortunes give the largest variance (read in the authors' copy, 2026-12-31)}%
+  {re-checked by \texttt{verify\_top\_pair.py} in CI on every pull request}
+\claim@def{ruin_time_least_variance/top_pair_convex_order}{}{there is no start, no strategy and no t with a smaller mean of min(T, t) than always playing the two largest fortunes, so this rule makes T largest in the convex order}%
+  {the variance only: doi:10.1017/apr.2016.17, Theorem 1 (read in the authors' copy, 2026-12-31)}%
+  {the variance only: doi:10.1017/apr.2016.17, Theorem 1 (read in the authors' copy, 2026-12-31)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{ruin_time_least_variance/top_pair_law}{}{the law of T when the two largest fortunes always play: the mean of z\textasciicircum{}T is the product of cosh(g theta)/cosh((g + 2) theta), cosh(2 theta) $=$ 1/z, over the differences g played while the richest player wins every round against the second richest}%
+  {not found in the sources read (STATEMENT.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{ruin_time_least_variance/brownian_bounds}{}{for the game with Brownian motions, where several pairs may share the time, and every start: two laws, given by formulas for their Laplace transforms, such that the time T of every strategy lies between them in the convex order, and each of them is the law of T for some strategy}%
+  {not found in the sources read (STATEMENT.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{ruin_time_least_variance/brownian_equal_start}{}{for K equal fortunes N/K in the game with Brownian motions and u $=$ sqrt(lambda/2), the two laws have the Laplace transforms product over k $=$ 2, ..., K of cosh(uN/C(k, 2))\textasciicircum{}(-C(k, 2)) and cosh(uN)\textasciicircum{}(-(2 - 2/K))}%
+  {not found in the sources read (STATEMENT.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{ruin_time_least_variance/constrained_table_20}{}{in the constrained game, where a chosen pair plays on until one of the two is ruined, the least variance of T over all strategies is the number in constrained.json, for all 2713 states with at most 20 units}%
+  {not stated in the sources read (STATEMENT.md)}%
+  {not stated in the sources read (STATEMENT.md)}%
+  {re-checked by \texttt{verify\_constrained.py} in CI on every pull request}
+\claim@def{ruin_time_least_variance/constrained_reduction_small}{}{for (m, B) $=$ (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8), (4, 1), (4, 2), (4, 3), (4, 4), (8, 1) and each of the 882 lists of positive integers with the sum mB: the least sum of ab(a - b)\textasciicircum{}2 over the duels of a constrained game that starts from the list and m fortunes H $=$ 10 (mB)\textasciicircum{}4 is at most mHB(H - B)\textasciicircum{}2 + mB\textasciicircum{}4/4 exactly if the list can be split into m sets of sum B}%
+  {not stated in the sources read (STATEMENT.md)}%
+  {not stated in the sources read (STATEMENT.md)}%
+  {re-checked by \texttt{verify\_constrained.py} in CI on every pull request}
+\claim@def{ruin_time_least_variance/constrained_identity}{}{in the constrained game the variance of T for a fixed merging tree is a number that depends on the start only, plus one seventh of the sum of ab(a - b)\textasciicircum{}2 over its duels (a, b)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{ruin_time_least_variance/constrained_hard}{}{unless P $=$ NP there is no algorithm that finds the least variance of T in the constrained game in a time polynomial in the number of units: it is strongly NP-complete to decide, for given fortunes and a given number V, whether some strategy has a variance of at most V}%
+  {doi:10.1017/apr.2016.17, section 9: the problem does not seem to admit a simple solution (read in the authors' copy, 2026-12-31)}%
+  {doi:10.1017/apr.2016.17, section 9: the problem does not seem to admit a simple solution (read in the authors' copy, 2026-12-31)}%
+  {written proof, not reviewed; rests on an argument no script checks}
 \@namedef{claim@rows@ruin_time_least_variance}{%
   for all 914 states with at most 16 units, the least variance of T over all strategies is the number in result.json, and always playing a closest pair attains it & doi:10.1017/apr.2016.17, p. 614, has a strategy with the variance 22 for (1, 2, 2) (read 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
   there is no start and no strategy with a smaller variance of T than always playing two players whose fortunes have the least difference & asked as problem (7) in doi:10.1017/apr.2016.17, p. 612 and p. 614 (read 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
   a formula for the least variance: the sum over M $\ge$ 1 of M times the maximum of N\textasciicircum{}2 - sum x\_i\textasciicircum{}2 - 2M sum (i - 1) x\_i over the partitions x of N that majorize the start & not stated in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\
   for all 914 states with at most 16 units and all t from 0 to 101, always playing a closest pair gives the largest mean of min(T, t) over all strategies, and P(T $\le$ t) is then, for t up to 100, that of the sum of independent hitting times whose list is in convex.json & not found in the sources read (STATEMENT.md) & re-checked by \texttt{verify\_convex.py} in CI on every pull request \\
   there is no start, no strategy and no t with a larger mean of min(T, t) than always playing a closest pair, so this rule makes T smallest in the convex order & not found in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\
-  the law of T when a closest pair always plays: the mean of z\textasciicircum{}T is the product of cosh(g theta)/cosh((g + 2) theta), cosh(2 theta) $=$ 1/z, over the differences g played while the richer player of a closest pair wins every round & not found in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\}
+  the law of T when a closest pair always plays: the mean of z\textasciicircum{}T is the product of cosh(g theta)/cosh((g + 2) theta), cosh(2 theta) $=$ 1/z, over the differences g played while the richer player of a closest pair wins every round & not found in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\
+  for all 914 states with at most 16 units and all t from 0 to 101, always playing the two largest fortunes gives the smallest mean of min(T, t) over all strategies, and P(T $\le$ t) is then, for t up to 100, that of the sum of independent hitting times whose list is in top\_pair.json & the variance only: doi:10.1017/apr.2016.17, Theorem 1, the two largest fortunes give the largest variance (read in the authors' copy, 2026-12-31) & re-checked by \texttt{verify\_top\_pair.py} in CI on every pull request \\
+  there is no start, no strategy and no t with a smaller mean of min(T, t) than always playing the two largest fortunes, so this rule makes T largest in the convex order & the variance only: doi:10.1017/apr.2016.17, Theorem 1 (read in the authors' copy, 2026-12-31) & written proof, not reviewed; rests on an argument no script checks \\
+  the law of T when the two largest fortunes always play: the mean of z\textasciicircum{}T is the product of cosh(g theta)/cosh((g + 2) theta), cosh(2 theta) $=$ 1/z, over the differences g played while the richest player wins every round against the second richest & not found in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\
+  for the game with Brownian motions, where several pairs may share the time, and every start: two laws, given by formulas for their Laplace transforms, such that the time T of every strategy lies between them in the convex order, and each of them is the law of T for some strategy & not found in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\
+  for K equal fortunes N/K in the game with Brownian motions and u $=$ sqrt(lambda/2), the two laws have the Laplace transforms product over k $=$ 2, ..., K of cosh(uN/C(k, 2))\textasciicircum{}(-C(k, 2)) and cosh(uN)\textasciicircum{}(-(2 - 2/K)) & not found in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\
+  in the constrained game, where a chosen pair plays on until one of the two is ruined, the least variance of T over all strategies is the number in constrained.json, for all 2713 states with at most 20 units & not stated in the sources read (STATEMENT.md) & re-checked by \texttt{verify\_constrained.py} in CI on every pull request \\
+  for (m, B) $=$ (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8), (4, 1), (4, 2), (4, 3), (4, 4), (8, 1) and each of the 882 lists of positive integers with the sum mB: the least sum of ab(a - b)\textasciicircum{}2 over the duels of a constrained game that starts from the list and m fortunes H $=$ 10 (mB)\textasciicircum{}4 is at most mHB(H - B)\textasciicircum{}2 + mB\textasciicircum{}4/4 exactly if the list can be split into m sets of sum B & not stated in the sources read (STATEMENT.md) & re-checked by \texttt{verify\_constrained.py} in CI on every pull request \\
+  in the constrained game the variance of T for a fixed merging tree is a number that depends on the start only, plus one seventh of the sum of ab(a - b)\textasciicircum{}2 over its duels (a, b) & not found in the sources read (STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\
+  unless P $=$ NP there is no algorithm that finds the least variance of T in the constrained game in a time polynomial in the number of units: it is strongly NP-complete to decide, for given fortunes and a given number V, whether some strategy has a variance of at most V & doi:10.1017/apr.2016.17, section 9: the problem does not seem to admit a simple solution (read in the authors' copy, 2026-12-31) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{self_generating_numeration_based/conjecture_to_2_20}{20}{S\_F with F $=$ \{2x, 4x+1, 16x+3, 32x+11\} is based and greedy with base b $=$ 1, 2, 4, 7, 13, b\_n $=$ b\_(n-1) + b\_(n-2) + b\_(n-4) + b\_(n-5), checked on its 173244 elements below 2\textasciicircum{}bits for bits $=$ 20}%
   {numerical evidence named, without a range, in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, p. 14 (opened 2026-12-27)}%
   {numerical evidence named, without a range, in Garth, Palmer, Ta, INTEGERS 9 Suppl. (2009) Article 4, p. 14 (opened 2026-12-27)}%
