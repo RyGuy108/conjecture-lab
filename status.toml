@@ -189,12 +189,13 @@ reviewed_commit = "9ac5d6454ea6ba3f82399bbbb3da49f96bfb856f"
 title = "The growth constant of concave partitions: ln pc(n) ~ (9 zeta(3)/pi^2)^(1/3) n^(1/3) (ln n)^(2/3)"
 status = "partial"
 area = "numbers"
-summary = "ln pc(n) ~ (9ζ(3)/π²)^(1/3) n^(1/3)(ln n)^(2/3) for concave partitions. The order is richcfno1/formal-math-studies (Dec 2026), which leaves the constant open. Written proof, waiting for review."
-claim = "Concave partitions (Snellman and Paulsen, J. Integer Seq. 7 (2004), Article 04.1.3; OEIS A084913). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: ln pc(n)/(n^(1/3)(ln n)^(2/3)) tends to (9 zeta(3)/pi^2)^(1/3) = 1.03107... The order n^(1/3)(ln n)^(2/3), with 2^(-41) n L^2 <= (ln pc(n))^3 <= 19^3 n L^2 for n >= 16, L = 1 + ln n, is earlier work: GitHub richcfno1/formal-math-studies, studies/concave-partition-growth (literature check of 2026-12-20, Lean-checked), whose note leaves open whether the constant exists. Lemma 1 (chains of primitive vectors and their colength) is the block decomposition of Crispin Quiñonez (2002, Theorem 3.8, as cited there). Checked in CI: pc(n) for n <= 150 (equal to the OEIS b-file, pc(150) = 173960223) by counting chains, and for n <= 32 from the definition; the lemmas of PROOF.md on small cases (check_lemmas.py). The analytic estimates are checked by no program. No earlier statement of the constant was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read."
+summary = "ln pc(n) ~ (9ζ(3)/π²)^(1/3) n^(1/3)(ln n)^(2/3) for concave partitions. The order is richcfno1/formal-math-studies (Dec 2026), which leaves the constant open. Written proof, reviewed for correctness by another model."
+claim = "Concave partitions (Snellman and Paulsen, J. Integer Seq. 7 (2004), Article 04.1.3; OEIS A084913). Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: ln pc(n)/(n^(1/3)(ln n)^(2/3)) tends to (9 zeta(3)/pi^2)^(1/3) = 1.03107... The order n^(1/3)(ln n)^(2/3), with 2^(-41) n L^2 <= (ln pc(n))^3 <= 19^3 n L^2 for n >= 16, L = 1 + ln n, is earlier work: GitHub richcfno1/formal-math-studies, studies/concave-partition-growth (literature check of 2026-12-20, Lean-checked), whose note leaves open whether the constant exists. Lemma 1 (chains of primitive vectors and their colength) is the block decomposition of Crispin Quiñonez (2002, Theorem 3.8, as cited there). Checked in CI: pc(n) for n <= 150 (equal to the OEIS b-file, pc(150) = 173960223) by counting chains, and for n <= 32 from the definition; the lemmas of PROOF.md on small cases (check_lemmas.py). The analytic estimates are checked by no program. No earlier statement of the constant was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read."
 verify = ["verify.py"]
 source = ["https://cs.uwaterloo.ca/journals/JIS/VOL7/Snellman/snellman2.pdf"]
 statement = "conjecture on p. 9 (after (30)), and the constant left open by richcfno1/formal-math-studies"
 lemma_check = "check_lemmas.py"
+reviewed_commit = "bb814199fd9e31cc1b4369b3d8b2c1ee7845770b"
 
 
 [problems.constant_weight_codes]
@@ -263,7 +264,7 @@ verify = ["verify.py"]
 source = ["https://math.colgate.edu/~integers/h24/h24.pdf"]
 statement = "Breuer, INTEGERS 7 (2007) A24, p. 11, the question after Example 2"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "60de8a0dff34968da23c3c15ac694f2b3a3e0f0e"
+reviewed_commit = "d8430e16cf665434d4f5c8dbd0ac33ed9859593f"
 
 [problems.election_solution_points]
 title = "Which solution points of a spatial election are unique?"
@@ -275,7 +276,7 @@ verify = ["verify.py", "verify_plane.py"]
 source = ["https://www2.isye.gatech.edu/~ctovey/publications/papers/brauningercomment.pdf", "https://theses.fr/2016CERG0810/document", "doi:10.1177/0951629810390901"]
 statement = "Uniqueness of the finagle point (Tovey, p. 3); of the strong point, the finagle point and the epsilon*-core (Nganmeni, p. 112)"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "1293cda93570d29a815048e7898540077a5f8796"
+reviewed_commit = "47ac44c8bf6f0cc2d0c98cb014fec4e504c68244"
 
 [problems.ex_c6_small]
 title = "Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds"
@@ -586,7 +587,7 @@ verify = ["verify.py"]
 source = ["https://dml.cz/dmlcz/136562"]
 statement = "Problems 1 and 2, pp. 434-435"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "50cb84b24ef9bd14cf91d78d7cc96035d7c3136b"
+reviewed_commit = "02c46a17dbf7d8d27f621012fe93d7d8b2cfe68d"
 
 [problems.m_bipartite_ramsey]
 title = "m-bipartite Ramsey numbers BR_m(K_{s,s}, K_{t,t})"
@@ -691,7 +692,7 @@ title = "Distance to the normal matrices: a fixed fraction of the departure from
 status = "partial"
 area = "matrices"
 summary = "The squared distance of a matrix to the normal matrices is at most (1 - c) times its squared departure from normality, with one c > 0 for every size; the known gain was of order 1/n. Written proof, reviewed for correctness by another model."
-claim = "dist(A) is the Frobenius distance of a complex n x n matrix A to the normal matrices, and dep(A)^2 = ||A||_F^2 - sum |lambda_i(A)|^2 is the square of Henrici's departure from normality. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: there is a constant c > 0 with dist(A)^2 <= (1 - c) dep(A)^2 for every n and every A. The value of c was not worked out; the proof makes it very small. The question is on p. 223 of L. Laszlo, Math. Inequal. Appl. 6 (2003) 223-228, where 1 - 1/n was known (a conjecture of Laszlo, a theorem through Friedland 2002) and a gain larger than 1/n was asked for. Known before: larger gains for n = 3, 5, 6, 7 (Barrlund 1998) and about 1.27/n for large n (Laszlo 2003); here the gain does not go to 0. In CI, with integers: a certificate for a matrix of order 5 with dist(A)^2 >= (5/8) dep(A)^2, so that c <= 3/8 (the reduction to it is a written proof too). No earlier answer was found in the places listed in STATEMENT.md, but papers of Gabriel, Dazord and Friedland on the same problem were not opened, and Google Scholar, MathSciNet and zbMATH were not searched."
+claim = "dist(A) is the Frobenius distance of a complex n x n matrix A to the normal matrices, and dep(A)^2 = ||A||_F^2 - sum |lambda_i(A)|^2 is the square of Henrici's departure from normality. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised: there is a constant c > 0 with dist(A)^2 <= (1 - c) dep(A)^2 for every n and every A. The value of c was not worked out; the proof makes it very small. It goes on from a question on p. 223 of L. Laszlo, Math. Inequal. Appl. 6 (2003) 223-228, where 1 - 1/n was known (a conjecture of Laszlo, a theorem through Friedland 2002) and a gain larger than 1/n was asked for. The same paper gives one, n/(n(n - 1) + 2) for every n >= 3 and about 1.27/n for large n; here the gain does not go to 0. In CI, with integers: a certificate for a matrix of order 5 with dist(A)^2 >= (5/8) dep(A)^2, so that c <= 3/8 (the reduction to it is a written proof too). No earlier answer was found in the places listed in STATEMENT.md, but papers of Gabriel, Dazord and Friedland on the same problem were not opened, and Google Scholar, MathSciNet and zbMATH were not searched."
 verify = ["verify.py"]
 source = ["doi:10.7153/mia-01-30"]
 statement = "L. Laszlo, Math. Inequal. Appl. 6 (2003), p. 223, on the conjecture on p. 306 of the source"
@@ -717,7 +718,7 @@ verify = ["verify.py"]
 source = ["doi:10.7151/dmgt.1137", "doi:10.7151/dmgt.1276", "https://combinatorialpress.com/article/jcmcc/Volume%20044/vol-044-paper%206.pdf"]
 statement = "Conjecture 1, Problems 1 and 7; Problems 1, 2 and 4 of the paper of 2003; section 4 of the paper of 2005"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "eda3cb0d33a6cbc8a091a15b08db3ef3dc274679"
+reviewed_commit = "726741fbafe5b415001b453836290c4b114289ec"
 
 [problems.one_interior_lattice_point]
 title = "Width, inradius, circumradius and diameter of convex sets with one interior lattice point"
@@ -790,7 +791,7 @@ title = "Finite bases for P-compatible identities"
 status = "partial"
 area = "computation"
 summary = "A finitely based variety whose P-compatible identities have no finite basis (Płonka's question of 1990), and the partitions P for which this can happen. Written proof, reviewed for correctness by another model."
-claim = "Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for a question of J. Plonka (Math. Slovaca 40 (1990), p. 29): is there a finitely based variety K of finite type such that for some partition P of the operation symbols the variety K_P, defined by the P-compatible identities of K, is not finitely based? Yes. For a finite type and a partition P, K_P is finitely based for every finitely based K if and only if at most one block of P contains symbols of positive arity. Two unary symbols in different blocks and five identities give an example of the other case. There is also an algebra with 330 elements, with two binary operations, two constants and two operations with five arguments, whose variety V is finitely based while V_P, again generated by a finite algebra, is not finitely based for any P that separates the last two operations. If all symbols have arity at most 1 and K is generated by a finite algebra, K_P is always finitely based. In CI: in the example with two unary operations, nine P-compatible identities none of which follows from other P-compatible identities of K. No earlier answer was found in the places listed in STATEMENT.md, but papers of K. Halkowska (1989 to 1999), of Chajda, Denecke and Wismath (2007) and later papers of Plonka were not read, and neither were Google Scholar, MathSciNet and zbMATH."
+claim = "Written proofs (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, for a question of J. Plonka (Math. Slovaca 40 (1990), p. 29): is there a finitely based variety K of finite type such that for some partition P of the operation symbols the variety K_P, defined by the P-compatible identities of K, is not finitely based? Yes. For a finite type and a partition P, K_P is finitely based for every finitely based K if and only if at most one block of P contains symbols of positive arity. Two unary symbols in different blocks and five identities give an example of the other case. There is also an algebra with 330 elements, with two binary operations, two constants and two operations with five arguments, whose variety V is finitely based while V_P, again generated by a finite algebra, is not finitely based for any P that separates the last two operations. If the type is finite, all symbols have arity at most 1 and K is generated by a finite algebra, K_P is always finitely based. In CI: in the example with two unary operations, nine P-compatible identities none of which follows from other P-compatible identities of K. No earlier answer was found in the places listed in STATEMENT.md, but papers of K. Halkowska (1989 to 1999), of Chajda, Denecke and Wismath (2007) and later papers of Plonka were not read, and neither were Google Scholar, MathSciNet and zbMATH."
 verify = ["verify.py"]
 source = ["https://dml.cz/dmlcz/130378"]
 statement = "Problem, p. 29"
@@ -1024,7 +1025,7 @@ verify = ["verify.py"]
 source = ["https://math.colgate.edu/~integers/j4proc/j4proc.pdf"]
 statement = "Garth, Palmer, Ta, INTEGERS 9 Supplement (2009) Article 4, Section 5, p. 14, the conjecture on F = {2x, 4x+1, 16x+3, 32x+11}"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "60de8a0dff34968da23c3c15ac694f2b3a3e0f0e"
+reviewed_commit = "1fe30d664d5f62760ab57d9c0b2d7a98fa334da7"
 
 [problems.sibuya_stirling_second_kind]
 title = "Sibuya's 1988 ratio conjecture for Stirling numbers of the second kind"
@@ -1060,7 +1061,7 @@ verify = ["verify.py"]
 source = ["arXiv:1407.4104", "doi:10.1007/s10711-014-0007-y"]
 statement = "Theorems 1.1 and 1.2 in every dimension, and p. 6: hyperbolic and spherical versions"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "b30f3bcb13659ad8358ae934a26d5ac8990b0535"
+reviewed_commit = "8fc771deeac23bc6d89c6fbd20de094474c8da8a"
 
 [problems.small_arithmetic_circuits]
 title = "Small Boolean circuits for SUM, MAJ and SORT"
@@ -1102,7 +1103,7 @@ verify = ["verify.py"]
 source = ["doi:10.1239/jap/1077134668"]
 statement = "Remark 3, p. 80"
 lemma_check = "check_lemmas.py"
-reviewed_commit = "1293cda93570d29a815048e7898540077a5f8796"
+reviewed_commit = "25b9a66c4f3967861a87992efc809dcf0934c0d7"
 
 [problems.sumfree_partition_cyclic]
 title = "Largest subsets of Z/nZ that split into two or three sum-free sets (OEIS A396815, A396816)"

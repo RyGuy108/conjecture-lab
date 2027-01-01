@@ -36,7 +36,7 @@ There is no Lean statement.
   - V. Crispin Quiñonez, "Integrally Closed Monomial Ideals and Powers of Ideals", Research Reports in Mathematics 7 (2002), Stockholm University, Theorem 3.8: not opened; cited by richcfno1 for the block decomposition and the colength formula.
   - I. Bárány, J. Pach, "On the number of convex lattice polygons", Combin. Probab. Comput. 1 (1992) 295-302, read in an earlier session of this round: polygons up to lattice equivalence, exp(O(A^(1/3))); V. I. Arnold (1980) as cited there.
 - **What is known:** Snellman and Paulsen conjecture that ln pc(n) grows as n^(1/3). richcfno1/formal-math-studies (December 2026, unrefereed, Lean-checked) proves 2^(-41) n L^2 <= (ln pc(n))^3 <= 19^3 n L^2 for n >= 16, L = 1 + ln n, so the conjecture fails in its "grows as n^(1/3)" reading and holds for the exponent only; it leaves the constant open. The colength formula of a chain is older (Crispin Quiñonez 2002, as cited there).
-- **Verdict:** the order is settled (richcfno1); the constant was open in every place searched. This folder adds a written proof that the constant is (9 zeta(3)/pi^2)^(1/3), not yet reviewed by a different model.
+- **Verdict:** the order is settled (richcfno1); the constant was open in every place searched. This folder adds a written proof that the constant is (9 zeta(3)/pi^2)^(1/3), reviewed for correctness by account D on another model (RESULT.md, Review).
 
 ## Target screen
 
