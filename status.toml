@@ -197,7 +197,6 @@ statement = "conjecture on p. 9 (after (30)), and the constant left open by rich
 lemma_check = "check_lemmas.py"
 reviewed_commit = "bb814199fd9e31cc1b4369b3d8b2c1ee7845770b"
 
-
 [problems.constant_weight_codes]
 title = "Constant-weight codes: lower bounds in Brouwer's table"
 status = "partial"
@@ -205,6 +204,17 @@ area = "designs"
 summary = "Codes that match known values, such as A(24,8,8) ≥ 759. No record."
 claim = "Reproduction, no record: explicit group-invariant codes giving A(23,8,7) >= 253, A(24,8,8) >= 759, A(26,8,6) >= 130 (all three exact, known values) and A(27,8,6) >= 130 (the lower bound in Brouwer's table, read 2026-12-20), plus A(28,8,7) >= 273, below the table's 321. Checked pairwise by verify.py. Prescribed-automorphism searches (d = 8, n = 27, 28, w = 6, 7, 13, 14; groups listed in RESULT.md) found no code above the table on 2026-12-20. Not reviewed."
 verify = ["verify.py"]
+
+[problems.convex_polygon_fewer_vertices]
+title = "Convex polygons with fewer vertices inside and around a convex polygon"
+status = "partial"
+area = "geometry"
+summary = "A convex n-gon contains an (n-k)-gon with at least 1 - (4k/n) sin²(π/n) of its area if n ≥ 24k/7. An 89-gon with k = 30 shows that n ≥ 3k - 1 is not enough. Trela had k = 1. Written proofs, not reviewed yet."
+claim = "P is a convex n-gon of area A. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised. (1) If 24k <= 7n, n >= 4, then P contains a convex polygon with n - k vertices and area at least A (1 - (4k/n) sin^2(pi/n)); this is best possible, and there is a larger one unless P is affinely regular. The same for n >= N_k, with N_1, ..., N_12 = 4, 6, 10, 13, 17, 20, 24, 27, 30, 34, 37, 41. (2) This formula is false for 2k < n <= 3k - 2, and for all large n with 2k <= n <= 3.098 k, so at n = 3k + c for every integer c and all large k. (3) If k >= 2 and n >= 5k - 1, then P lies in a convex polygon with n - k sides and area at most A (1 + (k/n) tan(pi/n) tan(2 pi/n)), with equality only for affinely regular P; this formula fails for 2k < n <= 3k - 2, n >= 11. In CI, with whole numbers and fractions: polygons for which the formula in (1) fails with (n, k) = (77, 26), (89, 30) and (135, 45), so at n = 3k - 1 and n = 3k; the finite steps of the proofs. The question is of Fleischer, Mehlhorn, Rote, Welzl and Yap (1992), quoted in arXiv:2104.12172, section 1; the version for polygons around P is in arXiv:2108.00326. Known before: k = 1 inside (D. Trela, arXiv:2611.33233, through an inequality of L. Fejes Toth that is also the key inequality here), k = 1 outside (Gronchi and Longinetti 2008, as quoted), n <= 6 inside, and the failure at (n, k) = (7, 3) (D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026, from a lemma of Du and Ding 2008); the whole range 2k < n <= 3k - 2 in (2) is a short step from values of Du, Feng and Tan 2013. No earlier proof of the formula for k >= 2 and general n was found in the places listed in STATEMENT.md, but Gronchi and Longinetti's paper was not read in full, and Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["arXiv:2104.12172", "doi:10.4171/em/442", "doi:10.1007/s10998-023-00527-4"]
+statement = "question of Fleischer, Mehlhorn, Rote, Welzl and Yap (1992) quoted in section 1, for polygons with n - k vertices; and its version for polygons around P"
+lemma_check = "check_lemmas.py"
 
 [problems.cube_no_four_coplanar]
 title = "Cube no-four-coplanar: large point sets in the n×n×n grid"
@@ -278,6 +288,18 @@ statement = "Uniqueness of the finagle point (Tovey, p. 3); of the strong point,
 lemma_check = "check_lemmas.py"
 reviewed_commit = "47ac44c8bf6f0cc2d0c98cb014fec4e504c68244"
 
+[problems.even_shift_rado_numbers]
+title = "Even-shift Rado numbers: R^e_0(a,b) = a(a+b)(a+b-1) + b for every 2 <= a <= b with a + b even"
+status = "partial"
+area = "ramsey"
+summary = "For a x + b y = z with a + b even and 2 <= a <= b, the even-shift Rado number with chi(1) = 0 is a(a+b)(a+b-1) + b, the case left open by Hopkins (2021). Written proof, waiting for review; checked by computer for a + b <= 26."
+claim = "Even-shift Rado numbers (B. Hopkins, Introducing shift-constrained Rado numbers, INTEGERS 21A (2021) A16, p. 12: 'we have not determined R^e_0(a,b) for a+b even with a>1'). Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every 2 <= a <= b with a + b even, R^e_0(a,b) = a(a+b)(a+b-1) + b; more strongly, no 2-colouring of [1, a(a+b)(a+b-1) + b] with chi(1) = 0 whose first 1 is at an odd position avoids monochromatic solutions. Fact D0 and the chain of case II.1 are Claim 2.1 and Section 2 of Guo and Sun (JCTA 115 (2008) 345-353, arXiv:math/0601409), proved again with ranges for the smaller N; a = 1 is Hopkins's Theorem 4 (which lists R^e_0(1,1) = 1; it is 2). Checked in CI: R^e_0(a,b) = a(a+b)(a+b-1) + b for all 78 pairs with a + b <= 26 (the colouring of [1, N-1] and a complete search of [1, N], from the definitions), the colouring for a + b <= 40, and the case tree, the Coverage Lemma and the stronger form on small cases (check_lemmas.py). The statement for all pairs is checked by no program. The only work citing the source, P. Graham (Hexagon 2611.00866), treats the golden shift, and GitHub blakestone-x/math treats Conjecture 2 (golden shift), not this question. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet, zbMATH and Zenodo were not searched."
+verify = ["verify.py"]
+source = ["https://math.colgate.edu/~integers/graham16/graham16.pdf"]
+statement = "Section 5, p. 12"
+lemma_check = "check_lemmas.py"
+
+
 [problems.ex_c6_small]
 title = "Turán numbers ex(n, C6) for n = 38..41: beat the known lower bounds"
 status = "open"
@@ -338,6 +360,17 @@ claim = "By a written proof (PROOF.md), reviewed for correctness by account D on
 verify = ["verify.py"]
 lemma_check = "check_lemmas.py"
 reviewed_commit = "80a991488363bd3228aba5a35cf9f2f3c6a73ee3"
+
+[problems.gcd_matrix_eigenvalue]
+title = "A lower bound for the largest eigenvalue of the gcd matrix"
+status = "partial"
+area = "numbers"
+summary = "The largest eigenvalue of the matrix of the numbers gcd(i,j), i, j <= n, is larger than (6/pi^2) n log n for every n, as Merikoski conjectured in 2016. Written proof, with a finite check in CI."
+claim = "Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the largest eigenvalue of the gcd matrix of order n, and even the sum of its entries divided by n, is larger than (6/pi^2) n log n for every n >= 1, as conjectured by J. K. Merikoski (Czechoslovak Math. J. 66 (2016) 1027-1038, pp. 1029 and 1036). In CI: the inequality for n <= 20000 with whole numbers, of which the proof needs n <= 2000. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not, and a paper of Balatoni (1969) was not read."
+verify = ["verify.py"]
+source = ["https://dml.cz/handle/10338.dmlcz/145886"]
+statement = "(3), p. 1029, and the stronger conjecture on p. 1036"
+lemma_check = "check_lemmas.py"
 
 [problems.generalized_schur_four_colour]
 title = "Four-colour off-diagonal generalized Schur numbers S(4; t0, t1, t2, t3)"
@@ -589,6 +622,17 @@ statement = "Problems 1 and 2, pp. 434-435"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "02c46a17dbf7d8d27f621012fe93d7d8b2cfe68d"
 
+[problems.lose_little_best_tosses]
+title = "How to lose as little as possible: the best number of tosses"
+status = "partial"
+area = "numbers"
+summary = "Two coins of different quality, n tosses each: the conjectured formulas of Addona, Wagon and Wilf (2011) for the best n of the weaker player are true for almost all pairs of coins. Written proof, waiting for review."
+claim = "Game: Alice's coin shows heads with probability q, Bob's with p > q; each tosses n times, and Alice wins if she has strictly more heads; N(q, p) is the smallest n that is best for her. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, on questions 4 and 5 of section 11 of V. Addona, S. Wagon and H. Wilf, Ars Math. Contemp. 4 (2011) 29-62. (1) With d = p - q and v = q(1 - q), for p + q < 1 and d <= v/100: N = ceil(1/(2d) - 3/2 + 1/(4v) - kappa d + mu d^2 + eps), |eps| <= 26 d^3/v^4, with explicit kappa and mu. (2) Both parts of question 5 are true in this reading: among all pairs of the rescaled domain with N <= M, the proportion for which N = N^- = ceil(1/(2d) - 3/2 + 1/(4p(1 - p))) fails is O(M^(-1/2)). (3) Both second derivative limits of question 4 are true for every n. (4) Their number n_0(j) is 2j^2 + O(j), and below 3j^2 for all j >= 3000; their guess that it is always below 3j^2 fails for j = 2, 3 and 4. In CI, from the binomial sums in exact arithmetic: the best n for 191 pairs, the limits for n <= 12, and n_0(j) >= 16, 31, 48 for j = 2, 3, 4. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar and MathSciNet were searched for citing works only, and zbMATH not at all."
+verify = ["verify.py"]
+source = ["doi:10.26493/1855-3974.178.12b", "arXiv:1002.1763"]
+statement = "Section 11, questions 4 and 5, pp. 60-61; n_0(j), pp. 59-60"
+lemma_check = "check_lemmas.py"
+
 [problems.m_bipartite_ramsey]
 title = "m-bipartite Ramsey numbers BR_m(K_{s,s}, K_{t,t})"
 status = "partial"
@@ -620,10 +664,43 @@ verify = ["verify.py"]
 lemma_check = "check_lemmas.py"
 reviewed_commit = "80a991488363bd3228aba5a35cf9f2f3c6a73ee3"
 
+[problems.markov_norm_properties]
+title = "Markov inequalities for general norms on polynomials"
+status = "partial"
+area = "physics"
+summary = "A. Markov's inequality and a positive Chebyshev constant do not give V. Markov's inequality for a general norm on polynomials. Written proof, waiting for review."
+claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, that answer in the negative questions of M. Baran, L. Bialas-Ciez and others. (1) For every nondecreasing unbounded w >= 1 there is a weighted coefficient norm q on C[z] with ||P'|| <= n w(n) ||P|| for deg P <= n and Chebyshev constant t(q) = 1 that does not have V. Markov's property (Problem 5.1, Dolomites Res. Notes Approx. 10 (2017), p. 165); with w(n) = 1 + log n it has m(q) = m*(q) = 1 (Problem 5.2), is not in the class KL (conjectured for all norms in arXiv:1808.01604v1, Remark 6.9) and has C_inf(q) = 0 < t(q) (against Conjecture 1 of Dolomites Res. Notes Approx. 17 (2024), p. 118). (2) The norm sum (k!)^(-m) ||P^(k)||_E with E = D u {2}, named in the 2017 list, does not have V. Markov's property for any m > 1; for any nonempty compact E it has the property exactly if E has the Hoelder continuity property. (3) Problem 5.3, with the Chebyshev polynomial of degree 0 counted: there is a norm whose Chebyshev polynomials are orthogonal for no compactly supported probability measure, and those of the star z^3 in [0, 1] are orthogonal for no probability measure on the star. (4) Conjectures 1 and 2 of the 2024 paper fail for the compact set |z_1 + z_2| <= 1, |z_1 - z_2| <= 1 in C^2, and Conjecture 2 fails for the unit ball of C^2. In CI: the weights of (1) for w(n) = 1 + floor(log_4 n) up to degree 512. That A. Markov's property alone is not enough was known (Dolomites Res. Notes Approx. 8 (2015), Theorem 2.6, a norm with t(q) = 0). For maximum norms on sets the implication holds by the preprint arXiv:2611.33131. No earlier answer was found in the places listed in STATEMENT.md, but two later papers of the same authors were not read, and neither were Google Scholar, MathSciNet and zbMATH."
+verify = ["verify.py"]
+source = ["doi:10.14658/pupj-drna-2017-special_issue-15", "arXiv:1808.01604"]
+statement = "Problems 5.1, 5.2 and 5.3 of the 2017 list (p. 165)"
+lemma_check = "check_lemmas.py"
+
 [problems.matmul_small_formats]
 title = "Fast matrix multiplication schemes in small formats"
 status = "open"
 area = "computation"
+
+[problems.merging_peg_solitaire_edges]
+title = "Merging peg solitaire: how many edges make every connected graph solvable"
+status = "partial"
+area = "graphs"
+summary = "The least k such that every connected graph with n vertices and k edges is solvable in merging peg solitaire (asked by Engbers and Weber, 2018) is C(n − 6, 2) + 7 for every n ≥ 10. Written proof with computations, waiting for review."
+claim = "Written proof (PROOF.md), which rests in part on computations, not yet reviewed by a different model, not formalised, that answers a question of J. Engbers and R. Weber (Involve 11 (2018) 53-66, p. 66). In merging peg solitaire every vertex of a connected graph but one holds a peg, and two pegs next to an empty vertex may be merged into one peg on it; the graph is solvable if for some first empty vertex one peg can be left. For n >= 10 the least k >= n - 1 such that every connected graph with n vertices and k edges is solvable is C(n-6,2) + 7; for n = 4, ..., 9 it is 4, 5, 6, 7, 9, 11. For n >= 7 a graph with C(n-6,2) + 6 edges that is not solvable is a clique on n - 6 vertices with a tail of 6 vertices. The step from n - 2 to n for n >= 16 is a written argument. In CI: all connected graphs that are not solvable for n <= 13, and the finite lists of graphs with 14 to 20 vertices that the step uses. Not in CI: the cases n = 14 and 15 and the two statements on starts from which the induction begins, computed by two separate programs with the same lists. No earlier answer was found in the places listed in STATEMENT.md, but a survey on variants of the game (de Wiljes and Kreh 2022) was not read, Google Scholar and MathSciNet were searched for citing works only, and zbMATH not at all."
+verify = ["verify.py", "verify_programs.py"]
+source = ["doi:10.2140/involve.2018.11.53"]
+statement = "Question on p. 66: the minimum k so that every connected graph with n vertices and k edges is solvable"
+lemma_check = "check_lemmas.py"
+
+[problems.minimal_claw_free_hosts]
+title = "Claw-free graphs inside minimal claw-free graphs"
+status = "partial"
+area = "graphs"
+summary = "A claw-free graph with 9 vertices lies in no minimal claw-free graph, and every one with up to 8 vertices does: a question of 2008. Checked by program; the written proofs wait for review."
+claim = "A claw-free graph with 9 vertices and 20 edges is not an induced subgraph of any minimal claw-free graph, finite or infinite; so the answer to item 5 on p. 798 of P. Dankelmann, H. C. Swart, P. van den Berg, W. Goddard and M. D. Plummer (Czech. Math. J. 58 (2008) 787-798) is no. In CI: this, by trying all neighbourhoods of the two vertices that would be needed, and hosts for the 60 connected claw-free graphs with at most 8 vertices that have three independent vertices, no two adjacent vertices with the same closed neighbourhood and are no line graphs. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised: a proof by hand for the graph with 9 vertices; every line graph and every graph without three independent vertices is an induced subgraph of a minimal claw-free graph; so 9 is the least order. No earlier answer was found in the places listed in STATEMENT.md, and Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["doi:10.1007/s10587-008-0051-6"]
+statement = "Item 5, p. 798"
+lemma_check = "check_lemmas.py"
 
 [problems.mixed_oa_strength3]
 title = "Strength-3 mixed orthogonal arrays at 72, 80 and 96 runs: more two-level factors"
@@ -633,6 +710,17 @@ summary = "Four 96-run arrays with more two-level factors than the 2006 table, s
 claim = "Explicit strength-3 mixed OAs, all checked by exact triple counting in verify.py. 80 runs, superseded by known work: OA(80; 5^1 2^12; 3) (published best 10, Pang et al. Ann. Statist. 2021; open 13..15) is not a new result, because it follows in one step by doubling [G X X; G X 1-X] the OA(40; 5^1 2^6; 3) printed as construction X1 in Brouwer-Cohen-Nguyen (J. Statist. Plann. Inference 2006), the array Pang et al. start from (review 2026-12-22, docs/review-d/mixed_oa_doubling_x1.py); the doubling was not found stated for this row. 96 runs: four rows beating Murray-Nguyen (2006) Table 4 via the same mixed doubling and column merging on OA(48; 3^1 2^9; 3): OA(96; 3^1 2^18; 3) (published best 16; open 19..31), OA(96; 4^1 3^1 2^11; 3) (best 9; open 12..16), OA(96; 6^1 4^1 2^10; 3) (best 8; open 11..12), and OA(96; 4^2 3^1 2^8; 3) (best 7; open 9..13); the upper ends 16 and 13 are the 24-run strength-2 maxima of Schoen-Eendebak-Nguyen (J. Combin. Des. 2010). Within the class where all five 16-run blocks are regular designs, 12 is the maximum at 80 runs: regular_bound.py proves no such OA(80; 5^1 2^13; 3) exists (5*12 < 78; finite counts checked by enumeration), and, as a cross-check, CaDiCaL 1.7.3 refutes the symmetry-broken CNF with a 1.56 GB LRAT proof accepted by drat-trim's lrat-check (commit 2e3b2dc; drat_trim_lrat_check.log, 2026-12-21) and by this repo's own checker; non-regular blocks and 72: 3^1 2^13 stay open. Also reproduces OA(80; 5^1 2^10; 3). Literature rechecked 2026-12-21 including full read of arXiv:2612.25934v1, Brouwer, Nguyen 2005/2008, Murray-Nguyen, and Eendebak-Schoen; Hedayat-Sloane-Stufken tables not read. Every array and the regular-block bound were reviewed on 2026-12-22 by account D (a second separate triple-count check and re-derivation, RESULT.md Review); the LRAT proof was not re-checked. SAT refutation: checked off-CI by drat-trim's lrat-check (2026-12-21); the LRAT proof is not stored and cake_lpr was not run."
 verify = ["verify.py"]
 sat_proofs = "off-ci"
+
+[problems.modular_hyperbola_sum_difference]
+title = "Sums against differences on the modular hyperbola xy = 1 mod n: densities and normal order of c(n)"
+status = "partial"
+area = "numbers"
+summary = "c(n) = #(sums)/#(differences) on xy ≡ 1 mod n has a continuous limit law: c = 1 has density 0, c < 1 a positive density, no monotone normal order. Answers Eichhorn–Khan–Stein–Yankov (2009) Sec. 4.1. Written proof, waiting for review."
+claim = "For n >= 2 let S(n) and D(n) be the sets of (x + y) mod n and (x - y) mod n over x y = 1 mod n, 1 <= x, y <= n - 1, and c(n) = #S(n)/#D(n) (D. Eichhorn, M. R. Khan, A. H. Stein, C. L. Yankov, INTEGERS 9 Supplement (2009), Article 3). Written proof (PROOF.md), not yet reviewed by a different model, not formalised, using the Erdős–Wintner theorem and Lévy's continuity theorem (cited): ln c(n) has a continuous limiting distribution G; so {n : c(n) = 1} has density 0 (their question 1); {n : c(n) < 1} has density G(0) (about 0.138 numerically, value not determined) and lower density more than 0.012 by an explicit construction n = 9m (their question 2, and Khan's question in INTEGERS 11A (2011), Article 13, on {n : #S(n) <= #D(n)}); and c has no non-decreasing normal order (their question 3, in that sense). Checked in CI: #S(n) and #D(n) for 2 <= n <= 3000 from the definition, the facts used (multiplicativity, the values at primes and at 9) in that range, the counts 412, 664 and 1923 of n <= 3000 with c(n) < 1, = 1, > 1, and the constants of the construction as exact rationals. The limit theorems are checked by no program. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read."
+verify = ["verify.py"]
+source = ["https://math.colgate.edu/~integers/j3proc/j3proc.pdf", "https://math.colgate.edu/~integers/a11int2009/a11int2009.pdf"]
+statement = "Section 4.1 (three questions) of EKSY, and the question on p. 2 of Khan (2011)"
+lemma_check = "check_lemmas.py"
 
 [problems.monotone_linked_pairs]
 title = "Pairs of points joined by monotone sequences"
@@ -1094,6 +1182,17 @@ statement = "Remark 3, p. 80"
 lemma_check = "check_lemmas.py"
 reviewed_commit = "25b9a66c4f3967861a87992efc809dcf0934c0d7"
 
+[problems.strong_orientation_degree_pairs]
+title = "Strong orientations with different degree pairs"
+status = "partial"
+area = "graphs"
+summary = "A graph with 14 vertices refutes a conjecture of Harminc (1999) on strong orientations in which all vertices have different pairs of outdegree and indegree. Checked by program; the general proof waits for review."
+claim = "The conjecture of M. Harminc (doi:10.7151/dmgt.1100) that every graph with fewer than d vertices of degree d for every d has a strongly connected orientation in which all pairs (outdegree, indegree) are different is false, also for graphs without a bridge. In CI: three counterexamples, with 14 vertices and 33 edges (2-connected), 28 vertices (2-connected) and 104 vertices (4-connected), by a counting argument. Written proof (PROOF.md), not yet reviewed by a different model, not formalised: for every even b there is a b-connected counterexample. No earlier answer was found in the places listed in STATEMENT.md, but Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["doi:10.7151/dmgt.1100"]
+statement = "Conjecture, p. 249"
+lemma_check = "check_lemmas.py"
+
 [problems.sumfree_partition_cyclic]
 title = "Largest subsets of Z/nZ that split into two or three sum-free sets (OEIS A396815, A396816)"
 status = "partial"
@@ -1126,7 +1225,7 @@ title = "Maps on symmetric matrices that keep det(A + tB)"
 status = "partial"
 area = "matrices"
 summary = "A theorem of Cao and Tang (2004) does not carry over to characteristic 2: for odd orders there is a second family of maps. Counts and an example in CI; written proof, reviewed for correctness by another model."
-claim = "In CI: over the field with 4 elements there is a map of the symmetric 3 x 3 matrices that keeps det(A + tB) and is not additive, and for 2 x 2 matrices over 2, 3 and 4 elements and 3 x 3 matrices over 3 elements all such maps are of the known form. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of the complete answer for characteristic 2 with |F| >= n, a case that C. Cao and X. Tang (Electron. J. Linear Algebra 11 (2004) 205-211) leave open on p. 211. Their other open case, |F| = 3 with n = 2 or 3, was settled by Y. Yang (J. Shenyang Univ. Technol. 27 (2005) 593-595, abstract read); a second proof is given. A book by the same authors was not read. For characteristic 2 no earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
+claim = "In CI: over the field with 4 elements there is a map of the symmetric 3 x 3 matrices that keeps det(A + tB) and is not additive, and for 2 x 2 matrices over 2, 3 and 4 elements and 3 x 3 matrices over 3 elements all such maps are of the known form. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of the complete answer for characteristic 2 with |F| >= n, a case that C. Cao and X. Tang (Electron. J. Linear Algebra 11 (2004) 205-211) leave open on p. 211. Their other open case, |F| = 3 with n = 2 or 3, was settled by Y. Yang (J. Shenyang Univ. Technol. 27 (2005) 593-595, abstract read); a second proof is given. The linear maps in characteristic 2 were found by W. C. Waterhouse (Proc. Amer. Math. Soc. 93 (1985) 583-589). A book by the same authors as the source was not read. For characteristic 2 no earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not."
 verify = ["verify.py"]
 source = ["doi:10.13001/1081-3810.1133"]
 statement = "last remark, p. 211"
@@ -1347,3 +1446,14 @@ area = "ramsey"
 summary = "WS(7) ≥ 2154, WS(8) ≥ 7002 and WS(9) ≥ 22620. The entries on Leaps in Bounds are better."
 claim = "Not a record: WS(7) >= 2154, WS(8) >= 7002, WS(9) >= 22620 (explicit colourings checked by verify.py; corollaries of Rowley's and Ageron et al.'s constructions applied to S(6) >= 538) were already on Leaps in Bounds (certificates dated 2026-11-08, before this problem was added) and have since been beaten there: WS(7) >= 2182 (Eser, 2026-12-12), WS(8) >= 7114 (Amaru, Zenodo 10.5281/zenodo.24538011, 2026-11-25), WS(9) >= 23382 (Shelk-dev, 2026-11-28). Read 2026-12-18; those certificates were not re-checked here."
 verify = ["verify.py"]
+
+[problems.yolk_largest_radius]
+title = "How large can the yolk of a spatial election be?"
+status = "partial"
+area = "geometry"
+summary = "For an odd number of voters in a ball of radius R, the yolk radius is at most R/2 in dimension 3 and 4 (in the plane: known since 1988) and for up to 5 voters, and less than R/sqrt(3) in every dimension. Written proof, waiting for review."
+claim = "Written proofs (PROOF.md), not yet reviewed by a different model, not formalised, for an extremal problem of C. A. Tovey (Math. Social Sciences 59 (2010) 74-87, section 6; author's version p. 17): for which n points in a unit ball of R^m is the yolk radius largest? The yolk is a smallest ball that meets every median hyperplane. For even n the largest radius is 1, only for n/2 voters at each of two opposite points. For odd n the radius is at most 1/2 if m <= 4 or n <= 5; this is best possible for m >= 2 and n >= 3. For m = 2 this bound is Theorem 1 of Feld, Grofman and Miller (Public Choice 59 (1988) 37-50). For odd n and every m the radius is at most sqrt((n-1)/(3n-1)), which is less than 1/sqrt(3). Theorem 3 describes all configurations with radius 1/2 for m = 2 and m = 3; by it the remark in the paper of 1988 that in the plane the voters must then be at three places holds for n = 3 and not for odd n >= 5. Theorem 5 is the same bound in hyperbolic space: for an odd number of points in dimension at most 4 some ball of radius (1/2) ln 3 meets all median hyperplanes. In CI, in exact arithmetic: eight configurations with 3 to 9 voters whose yolk radius is exactly half the radius of a ball that contains them, among them 5 voters at 4 places in a plane. Not settled: the largest radius for m >= 5 and odd n >= 7, which lies between 1/2 and sqrt((n-1)/(3n-1)). Nothing beyond the paper of 1988 was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet and zbMATH were not searched."
+verify = ["verify.py"]
+source = ["https://isye.gatech.edu/~ctovey/publications/papers/yolkshrink.pdf", "doi:10.1016/j.mathsocsci.2009.09.006"]
+statement = "Section 6, extremal problems (author's version p. 17)"
+lemma_check = "check_lemmas.py"

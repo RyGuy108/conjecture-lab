@@ -745,6 +745,47 @@
   A(26,8,6) $\ge$ 130 & $=$ 130 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A(27,8,6) $\ge$ 130 & $\ge$ 130 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A(28,8,7) $\ge$ 273 & $\ge$ 321 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{convex_polygon_fewer_vertices/three_polygons}{}{for (n, k) $=$ (77, 26), (89, 30), (135, 45) there is a convex n-gon such that every convex polygon with at most n - k vertices in it has less than 1 - (4k/n) sin\textasciicircum{}2(pi/n) times its area}%
+  {no value for these n and k found; the question is quoted by Ismailescu, Kim and Wang, arXiv:2104.12172, section 1 (opened 2026-12-28)}%
+  {no value for these n and k found; the question is quoted by Ismailescu, Kim and Wang, arXiv:2104.12172, section 1 (opened 2026-12-28)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{convex_polygon_fewer_vertices/defect}{}{there is a defect as in PROOF.md, section 8, with 3 delta/D $>$ 1549/500}%
+  {a step of the proof, nothing to compare with}%
+  {a step of the proof, nothing to compare with}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{convex_polygon_fewer_vertices/first_orders}{}{for k $=$ 1, ..., 12 and all n with N\_k $\le$ n $<$ 24k/7, where N\_k $=$ 4, 6, 10, 13, 17, 20, 24, 27, 30, 34, 37, 41, the conditions of PROOF.md, section 4, hold}%
+  {a step of the proof, nothing to compare with}%
+  {a step of the proof, nothing to compare with}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{convex_polygon_fewer_vertices/outside_small_orders}{}{for all n from 9 to 40 and all k $\ge$ 2 with n $\ge$ 5k - 1 inequality (8) of PROOF.md, section 10, holds}%
+  {a step of the proof, nothing to compare with}%
+  {a step of the proof, nothing to compare with}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{convex_polygon_fewer_vertices/inside}{}{there are no integers n $\ge$ 4, k $\ge$ 1 with 24k $\le$ 7n, or with k $\le$ 12 and n $\ge$ N\_k, and no convex n-gon P that is not affinely regular, such that every convex polygon with at most n - k vertices in P has at most 1 - (4k/n) sin\textasciicircum{}2(pi/n) times the area of P}%
+  {k $=$ 1: D. Trela, arXiv:2611.33233, Proposition 4.1, through an inequality of L. Fejes Toth (opened 2026-12-28)}%
+  {k $=$ 1: D. Trela, arXiv:2611.33233, Proposition 4.1, through an inequality of L. Fejes Toth (opened 2026-12-28)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{convex_polygon_fewer_vertices/inside_fails}{}{there is an n\_0 such that for all n $\ge$ n\_0 and all k with 2k $\le$ n $\le$ 3.098 k some convex n-gon P has no convex polygon with at most n - k vertices in it of area at least 1 - (4k/n) sin\textasciicircum{}2(pi/n) times that of P; the same holds for all n and k with 2k $<$ n $\le$ 3k - 2}%
+  {(n, k) $=$ (7, 3): D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026 (opened 2026-12-28), from a lemma of Du and Ding 2008; the range 2k $<$ n $\le$ 3k - 2 is a short step from the values for regular polygons of Du, Feng and Tan 2013 (opened 2026-12-28); nothing found beyond it}%
+  {(n, k) $=$ (7, 3): D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026 (opened 2026-12-28), from a lemma of Du and Ding 2008; the range 2k $<$ n $\le$ 3k - 2 is a short step from the values for regular polygons of Du, Feng and Tan 2013 (opened 2026-12-28); nothing found beyond it}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{convex_polygon_fewer_vertices/outside}{}{there are no integers k $\ge$ 2, n $\ge$ 5k - 1 and no convex n-gon P that is not affinely regular such that every convex polygon with at most n - k sides around P has at least 1 + (k/n) tan(pi/n) tan(2 pi/n) times the area of P; for affinely regular P this is the least area}%
+  {k $=$ 1: P. Gronchi and M. Longinetti, Discrete Comput. Geom. 39 (2008) 273-297 (not opened), as quoted by Hong, Ismailescu, Kwak and Park, arXiv:2108.00326 (opened 2026-12-28)}%
+  {k $=$ 1: P. Gronchi and M. Longinetti, Discrete Comput. Geom. 39 (2008) 273-297 (not opened), as quoted by Hong, Ismailescu, Kwak and Park, arXiv:2108.00326 (opened 2026-12-28)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{convex_polygon_fewer_vertices/outside_fails}{}{for all integers n $\ge$ 11 and k with 2k $<$ n $\le$ 3k - 2 there is a convex n-gon P such that every convex polygon with at most n - k sides around P has more than 1 + (k/n) tan(pi/n) tan(2 pi/n) times the area of P}%
+  {no statement of this kind found (searches of 2026-12-27 and 2026-12-28, STATEMENT.md)}%
+  {no statement of this kind found (searches of 2026-12-27 and 2026-12-28, STATEMENT.md)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@convex_polygon_fewer_vertices}{%
+  for (n, k) $=$ (77, 26), (89, 30), (135, 45) there is a convex n-gon such that every convex polygon with at most n - k vertices in it has less than 1 - (4k/n) sin\textasciicircum{}2(pi/n) times its area & no value for these n and k found; the question is quoted by Ismailescu, Kim and Wang, arXiv:2104.12172, section 1 (opened 2026-12-28) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a defect as in PROOF.md, section 8, with 3 delta/D $>$ 1549/500 & a step of the proof, nothing to compare with & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for k $=$ 1, ..., 12 and all n with N\_k $\le$ n $<$ 24k/7, where N\_k $=$ 4, 6, 10, 13, 17, 20, 24, 27, 30, 34, 37, 41, the conditions of PROOF.md, section 4, hold & a step of the proof, nothing to compare with & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for all n from 9 to 40 and all k $\ge$ 2 with n $\ge$ 5k - 1 inequality (8) of PROOF.md, section 10, holds & a step of the proof, nothing to compare with & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there are no integers n $\ge$ 4, k $\ge$ 1 with 24k $\le$ 7n, or with k $\le$ 12 and n $\ge$ N\_k, and no convex n-gon P that is not affinely regular, such that every convex polygon with at most n - k vertices in P has at most 1 - (4k/n) sin\textasciicircum{}2(pi/n) times the area of P & k $=$ 1: D. Trela, arXiv:2611.33233, Proposition 4.1, through an inequality of L. Fejes Toth (opened 2026-12-28) & written proof, not reviewed; rests on an argument no script checks \\
+  there is an n\_0 such that for all n $\ge$ n\_0 and all k with 2k $\le$ n $\le$ 3.098 k some convex n-gon P has no convex polygon with at most n - k vertices in it of area at least 1 - (4k/n) sin\textasciicircum{}2(pi/n) times that of P; the same holds for all n and k with 2k $<$ n $\le$ 3k - 2 & (n, k) $=$ (7, 3): D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026 (opened 2026-12-28), from a lemma of Du and Ding 2008; the range 2k $<$ n $\le$ 3k - 2 is a short step from the values for regular polygons of Du, Feng and Tan 2013 (opened 2026-12-28); nothing found beyond it & written proof, not reviewed; rests on an argument no script checks \\
+  there are no integers k $\ge$ 2, n $\ge$ 5k - 1 and no convex n-gon P that is not affinely regular such that every convex polygon with at most n - k sides around P has at least 1 + (k/n) tan(pi/n) tan(2 pi/n) times the area of P; for affinely regular P this is the least area & k $=$ 1: P. Gronchi and M. Longinetti, Discrete Comput. Geom. 39 (2008) 273-297 (not opened), as quoted by Hong, Ismailescu, Kwak and Park, arXiv:2108.00326 (opened 2026-12-28) & written proof, not reviewed; rests on an argument no script checks \\
+  for all integers n $\ge$ 11 and k with 2k $<$ n $\le$ 3k - 2 there is a convex n-gon P such that every convex polygon with at most n - k sides around P has more than 1 + (k/n) tan(pi/n) tan(2 pi/n) times the area of P & no statement of this kind found (searches of 2026-12-27 and 2026-12-28, STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{cube_no_four_coplanar/b28_lower}{59}{b(28) $\ge$ 59}%
   {$\ge$ 59}%
   {S. Park, Zenodo record 23868353 (v2, 1 Nov 2026), as recorded in the STATEMENT.md literature recheck of 2026-12-19}%
@@ -1126,6 +1167,77 @@
   there is no proper simple game, for voters in the plane, and no number c for which the set of the points with finagle radius at most c, or with epsilon radius at most c, is not connected or has a hole & none found; Tovey, Math. Social Sciences 60 (2010), author's copy p. 4, prints an example with a disconnected level set (opened 2026-12-28) & written proof, not reviewed; rests on an argument no script checks \\
   for majority rule with the five voters (4, 8), (6, 3), (11, 14), (1, 5), (9, 2.5) the epsilon radius is at least 0.798 at (5.504, 4.998), 0.643 at (6.065, 5.935), 1.005 at (5.469, 4.525), 4.415 at (2, 0.5), and at most 3.521 at (2, 2) and 5.221 at (2, -1), so it is not convex & Tovey, Math. Social Sciences 60 (2010), author's copy p. 4, prints the values 0.261, 0.235 and 0.251 for the first three points, and states that the function is not convex (opened 2026-12-28) & re-checked by \texttt{verify\_plane.py} in CI on every pull request; rests on an argument no script checks \\
   there is no proper simple game without a core point, for voters in R\textasciicircum{}m with m $\ge$ 2, with two strong points & m $=$ 2 and majority rule: Owen and Shapley, Int. J. Game Theory 18 (1989), as quoted by Nganmeni, thesis 2016, p. 112 (opened 2026-12-27; the paper of 1989 was not read) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{even_shift_rado_numbers/r_2_2}{26}{R\textasciicircum{}e\_0(2,2) $=$ 26}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{even_shift_rado_numbers/r_2_2}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{even_shift_rado_numbers/r_3_3}{93}{R\textasciicircum{}e\_0(3,3) $=$ 93}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{even_shift_rado_numbers/r_3_3}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{even_shift_rado_numbers/r_3_5}{173}{R\textasciicircum{}e\_0(3,5) $=$ 173}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{even_shift_rado_numbers/r_3_5}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{even_shift_rado_numbers/r_4_4}{228}{R\textasciicircum{}e\_0(4,4) $=$ 228}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{even_shift_rado_numbers/r_4_4}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{even_shift_rado_numbers/r_5_7}{667}{R\textasciicircum{}e\_0(5,7) $=$ 667}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{even_shift_rado_numbers/r_5_7}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{even_shift_rado_numbers/r_8_8}{1928}{R\textasciicircum{}e\_0(8,8) $=$ 1928}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{even_shift_rado_numbers/r_8_8}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{even_shift_rado_numbers/r_11_15}{7165}{R\textasciicircum{}e\_0(11,15) $=$ 7165}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{even_shift_rado_numbers/r_11_15}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{even_shift_rado_numbers/r_13_13}{8463}{R\textasciicircum{}e\_0(13,13) $=$ 8463}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{even_shift_rado_numbers/r_13_13}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{even_shift_rado_numbers/exact_range}{26}{R\textasciicircum{}e\_0(a,b) $=$ a(a+b)(a+b-1)+b for every 2 $\le$ a $\le$ b with a+b even, a+b $\le$ 26}%
+  {not determined for a+b even, a $>$ 1: Hopkins (2021), p. 12 (read 2026-12-31)}%
+  {not determined for a+b even, a $>$ 1: Hopkins (2021), p. 12 (read 2026-12-31)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{even_shift_rado_numbers/exact_range}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{even_shift_rado_numbers/lower_range}{40}{the colouring of PROOF.md, section 1, shows R\textasciicircum{}e\_0(a,b) $\ge$ a(a+b)(a+b-1)+b for every 2 $\le$ a $\le$ b with a+b even, a+b $\le$ 40}%
+  {not determined for a+b even, a $>$ 1: Hopkins (2021), p. 12 (read 2026-12-31)}%
+  {not determined for a+b even, a $>$ 1: Hopkins (2021), p. 12 (read 2026-12-31)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{even_shift_rado_numbers/lower_range}{9\,s}{x86\_64, Python 3.13.18}
+\claim@def{even_shift_rado_numbers/lower_all}{}{for every 2 $\le$ a $\le$ b with a+b even, an even-shift colouring of [1, a(a+b)(a+b-1)+b-1] with chi(1) $=$ 0 and no monochromatic solution of a x + b y $=$ z}%
+  {not determined for a+b even, a $>$ 1: Hopkins (2021), p. 12 (read 2026-12-31)}%
+  {not determined for a+b even, a $>$ 1: Hopkins (2021), p. 12 (read 2026-12-31)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{even_shift_rado_numbers/upper_all}{}{for some 2 $\le$ a $\le$ b with a+b even, a colouring of [1, a(a+b)(a+b-1)+b] with chi(1) $=$ 0, its first 1 at an odd position, and no monochromatic solution of a x + b y $=$ z}%
+  {not determined for a+b even, a $>$ 1: Hopkins (2021), p. 12 (read 2026-12-31); for a $=$ 1 Hopkins's Theorem 4}%
+  {not determined for a+b even, a $>$ 1: Hopkins (2021), p. 12 (read 2026-12-31); for a $=$ 1 Hopkins's Theorem 4}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@even_shift_rado_numbers}{%
+  R\textasciicircum{}e\_0(2,2) $=$ 26 & not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\textasciicircum{}e\_0(3,3) $=$ 93 & not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\textasciicircum{}e\_0(3,5) $=$ 173 & not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\textasciicircum{}e\_0(4,4) $=$ 228 & not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\textasciicircum{}e\_0(5,7) $=$ 667 & not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\textasciicircum{}e\_0(8,8) $=$ 1928 & not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\textasciicircum{}e\_0(11,15) $=$ 7165 & not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\textasciicircum{}e\_0(13,13) $=$ 8463 & not determined: Hopkins, INTEGERS 21A (2021) A16, p. 12 (read 2026-12-31); Theorem 3 there gives R\textasciicircum{}e\_0(a,b) $=$ a(a+b)\textasciicircum{}2+b only for a+b odd & re-checked by \texttt{verify.py} in CI on every pull request \\
+  R\textasciicircum{}e\_0(a,b) $=$ a(a+b)(a+b-1)+b for every 2 $\le$ a $\le$ b with a+b even, a+b $\le$ 26 & not determined for a+b even, a $>$ 1: Hopkins (2021), p. 12 (read 2026-12-31) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  the colouring of PROOF.md, section 1, shows R\textasciicircum{}e\_0(a,b) $\ge$ a(a+b)(a+b-1)+b for every 2 $\le$ a $\le$ b with a+b even, a+b $\le$ 40 & not determined for a+b even, a $>$ 1: Hopkins (2021), p. 12 (read 2026-12-31) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for every 2 $\le$ a $\le$ b with a+b even, an even-shift colouring of [1, a(a+b)(a+b-1)+b-1] with chi(1) $=$ 0 and no monochromatic solution of a x + b y $=$ z & not determined for a+b even, a $>$ 1: Hopkins (2021), p. 12 (read 2026-12-31) & written proof, not reviewed; rests on an argument no script checks \\
+  for some 2 $\le$ a $\le$ b with a+b even, a colouring of [1, a(a+b)(a+b-1)+b] with chi(1) $=$ 0, its first 1 at an odd position, and no monochromatic solution of a x + b y $=$ z & not determined for a+b even, a $>$ 1: Hopkins (2021), p. 12 (read 2026-12-31); for a $=$ 1 Hopkins's Theorem 4 & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{fermat_digit_sum_prime/no_prime_to_30}{30}{A108301: the decimal digit sum a(n) of 2\textasciicircum{}(2\textasciicircum{}n)+1 is not prime for any n from 12 up to 30}%
   {$\ge$ 33}%
   {anonymous (Pilcraft), 'Nine Further Terms of OEIS A108301 and Their Compositeness', Zenodo doi:10.5281/zenodo.24083898, 10 Nov 2026 (STATEMENT.md, literature recheck 2026-12-19); its a(28..33) are the cross-checked terms}%
@@ -1366,6 +1478,17 @@
   number of connected claw-free subcubic graphs of order 36 with no (1,1,3,3,4)-packing colouring $=$ 4 & $\ge$ 1 & written proof, not reviewed; rests on an argument no script checks \\
   least order of a connected claw-free subcubic graph other than T(K\_4) with no (1,1,3,3,4)-packing colouring $\le$ 36 & $\le$ 36 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   number of connected claw-free subcubic graphs of order 36 with no (1,1,3,3,4)-packing colouring $\ge$ 4 & $\ge$ 1 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{gcd_matrix_eigenvalue/small_orders}{}{for n $=$ 1, ..., 20000 the sum of the entries of the gcd matrix of order n is larger than (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n, so its largest eigenvalue is larger than (6/pi\textasciicircum{}2) n log n}%
+  {conjectured for all n by Merikoski, Czechoslovak Math. J. 66 (2016) 1027-1038 (opened 2026-12-27)}%
+  {conjectured for all n by Merikoski, Czechoslovak Math. J. 66 (2016) 1027-1038 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{gcd_matrix_eigenvalue/all_orders}{}{there is no n $\ge$ 1 for which the sum of the entries of the gcd matrix of order n is at most (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n}%
+  {true for all large n by Balatoni (1969), as cited by Merikoski, who conjectures it for all n (opened 2026-12-27; Balatoni was not read)}%
+  {true for all large n by Balatoni (1969), as cited by Merikoski, who conjectures it for all n (opened 2026-12-27; Balatoni was not read)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@gcd_matrix_eigenvalue}{%
+  for n $=$ 1, ..., 20000 the sum of the entries of the gcd matrix of order n is larger than (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n, so its largest eigenvalue is larger than (6/pi\textasciicircum{}2) n log n & conjectured for all n by Merikoski, Czechoslovak Math. J. 66 (2016) 1027-1038 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no n $\ge$ 1 for which the sum of the entries of the gcd matrix of order n is at most (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n & true for all large n by Balatoni (1969), as cited by Merikoski, who conjectures it for all n (opened 2026-12-27; Balatoni was not read) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{generalized_schur_four_colour/s4_3334_lower}{77}{S(4;3,3,3,4) $\ge$ 77}%
   {$=$ 77}%
   {Ahmed-Schaal, On generalized Schur numbers, preprint (opened 2026-12-17)}%
@@ -2252,6 +2375,42 @@
   for every n $\ge$ 7 there are connected graphs G and H with n vertices and the same neighbourhoods such that G is a line graph and H is not & asked in the source, Problem 1, pp. 434-435, and in Acta Univ. Carolin. Math. Phys. 31 (1990), p. 105 (both opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
   for every n $\ge$ 7 there is a connected line graph with n vertices and pairwise nonisomorphic neighbourhoods & asked in the source, Problem 2, p. 435 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
   for every member of the set f of the source there is a pair of a line graph and a graph that is not a line graph with the same neighbourhoods in which it is the only member of f that occurs; both can be connected except for P\_4, where the line graph is never connected & Theorem 5 (C2) of the source, p. 430: without neighbourhoods in f there is no such pair (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{lose_little_best_tosses/best_numbers}{}{for the 171 pairs q $<$ p of result.json listed under grid, and for the 20 pairs listed under close, the first n with f(n + 1) $\le$ f(n) is the number given there; for each of the 20 pairs p - q $\le$ q(1 - q)/100 holds and the number is that of the formula in PROOF.md, Theorem A, without its error term}%
+  {not compared with values in the source}%
+  {not compared with values in the source}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{lose_little_best_tosses/limits_12}{}{for n $=$ 1 to 12, the curve f(n + 1) $=$ f(n) has p'' $=$ (2n\textasciicircum{}2 + 5n + 2)/(6(n + 1)) at q $=$ 0 and p'' $=$ 4(2n + 1)/(n(2n\textasciicircum{}2 + n - 1)) at q $=$ n/(2n + 1)}%
+  {conjectured for all n: question 4 of the source, pp. 60-61 (read December 2026)}%
+  {conjectured for all n: question 4 of the source, pp. 60-61 (read December 2026)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{lose_little_best_tosses/line_8}{}{on the line p $=$ q + 1/(2(n + j) - 1) with q $=$ (1 - sqrt(j/(j + 1)))/2 and k $=$ n + 2j - 1, the last n for which f(k + 1) $\ge$ f(k), as (j, last n, all n up to): (1, 0, 13), (2, 15, 22), (3, 30, 37), (4, 47, 58), (5, 68, 85), (6, 92, 118), (7, 120, 157), (8, 152, 202)}%
+  {the guess n\_0(j) $<$ 3j\textasciicircum{}2: the source, pp. 59-60 (read December 2026)}%
+  {the guess n\_0(j) $<$ 3j\textasciicircum{}2: the source, pp. 59-60 (read December 2026)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{lose_little_best_tosses/formula}{}{for 0 $<$ q $<$ p, p + q $<$ 1, d $=$ p - q $\le$ v/100, v $=$ q(1 - q): the best number of tosses is ceil(1/(2d) - 3/2 + 1/(4v) - kappa d + mu d\textasciicircum{}2 + eps) with \textbar{}eps\textbar{} $\le$ 26 d\textasciicircum{}3/v\textasciicircum{}4, where kappa $=$ (1 - 2q)/(4q(1 - q)\textasciicircum{}2) and mu $=$ (1 - 6q + 14q\textasciicircum{}2 - 16q\textasciicircum{}3 + 12q\textasciicircum{}4)/(16 v\textasciicircum{}3)}%
+  {without the terms in d, as a conjecture for most pairs: question 5(b) of the source, pp. 60-61 (read December 2026)}%
+  {without the terms in d, as a conjecture for most pairs: question 5(b) of the source, pp. 60-61 (read December 2026)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{lose_little_best_tosses/question_5}{}{questions 5(a) and 5(b) of the source are true in this reading: among the points of the rescaled domain with N(q, p) $\le$ M, the proportion for which N $=$ N\textasciicircum{}- $=$ ceil(1/(2(p - q)) - 3/2 + 1/(4p(1 - p))) fails is O(M\textasciicircum{}(-1/2))}%
+  {conjectured: question 5 of the source, pp. 60-61 (read December 2026)}%
+  {conjectured: question 5 of the source, pp. 60-61 (read December 2026)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{lose_little_best_tosses/question_4}{}{questions 4(a) and 4(b) of the source are true: for every n $\ge$ 1, p\_n'' tends to (2n\textasciicircum{}2 + 5n + 2)/(6(n + 1)) for q -\textgreater{} 0+ and to 4(2n + 1)/(n(2n\textasciicircum{}2 + n - 1)) for q -\textgreater{} (n/(2n + 1))-}%
+  {conjectured: question 4 of the source, pp. 60-61 (read December 2026)}%
+  {conjectured: question 4 of the source, pp. 60-61 (read December 2026)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{lose_little_best_tosses/n_0}{}{\textbar{}n\_0(j) - 2j\textasciicircum{}2\textbar{} $\le$ 1600j for all j $\ge$ 3000, so n\_0(j) $=$ 2j\textasciicircum{}2 + O(j), and n\_0(j) $<$ 3j\textasciicircum{}2 for all j $\ge$ 3000}%
+  {no proved bound: the source, pp. 59-60 (read December 2026)}%
+  {no proved bound: the source, pp. 59-60 (read December 2026)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@lose_little_best_tosses}{%
+  for the 171 pairs q $<$ p of result.json listed under grid, and for the 20 pairs listed under close, the first n with f(n + 1) $\le$ f(n) is the number given there; for each of the 20 pairs p - q $\le$ q(1 - q)/100 holds and the number is that of the formula in PROOF.md, Theorem A, without its error term & not compared with values in the source & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  for n $=$ 1 to 12, the curve f(n + 1) $=$ f(n) has p'' $=$ (2n\textasciicircum{}2 + 5n + 2)/(6(n + 1)) at q $=$ 0 and p'' $=$ 4(2n + 1)/(n(2n\textasciicircum{}2 + n - 1)) at q $=$ n/(2n + 1) & conjectured for all n: question 4 of the source, pp. 60-61 (read December 2026) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  on the line p $=$ q + 1/(2(n + j) - 1) with q $=$ (1 - sqrt(j/(j + 1)))/2 and k $=$ n + 2j - 1, the last n for which f(k + 1) $\ge$ f(k), as (j, last n, all n up to): (1, 0, 13), (2, 15, 22), (3, 30, 37), (4, 47, 58), (5, 68, 85), (6, 92, 118), (7, 120, 157), (8, 152, 202) & the guess n\_0(j) $<$ 3j\textasciicircum{}2: the source, pp. 59-60 (read December 2026) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  for 0 $<$ q $<$ p, p + q $<$ 1, d $=$ p - q $\le$ v/100, v $=$ q(1 - q): the best number of tosses is ceil(1/(2d) - 3/2 + 1/(4v) - kappa d + mu d\textasciicircum{}2 + eps) with \textbar{}eps\textbar{} $\le$ 26 d\textasciicircum{}3/v\textasciicircum{}4, where kappa $=$ (1 - 2q)/(4q(1 - q)\textasciicircum{}2) and mu $=$ (1 - 6q + 14q\textasciicircum{}2 - 16q\textasciicircum{}3 + 12q\textasciicircum{}4)/(16 v\textasciicircum{}3) & without the terms in d, as a conjecture for most pairs: question 5(b) of the source, pp. 60-61 (read December 2026) & written proof, not reviewed; rests on an argument no script checks \\
+  questions 5(a) and 5(b) of the source are true in this reading: among the points of the rescaled domain with N(q, p) $\le$ M, the proportion for which N $=$ N\textasciicircum{}- $=$ ceil(1/(2(p - q)) - 3/2 + 1/(4p(1 - p))) fails is O(M\textasciicircum{}(-1/2)) & conjectured: question 5 of the source, pp. 60-61 (read December 2026) & written proof, not reviewed; rests on an argument no script checks \\
+  questions 4(a) and 4(b) of the source are true: for every n $\ge$ 1, p\_n'' tends to (2n\textasciicircum{}2 + 5n + 2)/(6(n + 1)) for q -\textgreater{} 0+ and to 4(2n + 1)/(n(2n\textasciicircum{}2 + n - 1)) for q -\textgreater{} (n/(2n + 1))- & conjectured: question 4 of the source, pp. 60-61 (read December 2026) & written proof, not reviewed; rests on an argument no script checks \\
+  \textbar{}n\_0(j) - 2j\textasciicircum{}2\textbar{} $\le$ 1600j for all j $\ge$ 3000, so n\_0(j) $=$ 2j\textasciicircum{}2 + O(j), and n\_0(j) $<$ 3j\textasciicircum{}2 for all j $\ge$ 3000 & no proved bound: the source, pp. 59-60 (read December 2026) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{m_bipartite_ramsey/br9_25_lower}{25}{BR\_9(K\_\{2,2\},K\_\{5,5\}) $\ge$ 25}%
   {$\ge$ 17}%
   {STATEMENT.md, literature check of 2026-12-21}%
@@ -2425,6 +2584,84 @@
   for every integer n $\ge$ 3 there is a lambda in (1, 900) at which the kernel of L at the standard n-vortex contains two real dimensions in angular mode n + 1, besides the two translation modes, so the n-vortex is degenerate at that lambda & asked as open in Wang, Wei, Ye, arXiv:2612.07059, Further questions (1) (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
   for every integer n $\ge$ 3 there is a delta $>$ 0 such that for 1 $<$ lambda $<$ 1 + delta the operator L at the standard n-vortex has exactly 2(n - 1) negative eigenvalues, counted with real multiplicity, and its kernel is spanned by the two translation modes & ind L $\ge$ 2(n - 1) for lambda $>$ 1: Gustafson and Sigal, arXiv:math/9904158, Section 7 (opened 2026-12-24) & written proof, not reviewed; rests on an argument no script checks \\
   for every delta in (0, 1/2) there are M $\ge$ 1 and n\_0 such that for all n $\ge$ n\_0: L at the standard n-vortex has at least (1/2 - delta) n\textasciicircum{}2 negative eigenvalues, counted with real multiplicity, for every lambda $\ge$ M n\textasciicircum{}2, and for every integer m with n $<$ m $\le$ (2 - delta) n there is a lambda in (1, M n\textasciicircum{}2) at which the kernel of L contains two real dimensions in angular mode m & no earlier statement found (searches of 2026-12-24, STATEMENT.md; the papers of Guo 1996, Almeida, Bethuel and Guo 1997 and Hagan 1982 on instability at large lambda show no mode above n, as read by Ryan's browser agent on 2026-12-26) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{markov_norm_properties/weights_to_512}{}{there is a norm on the polynomials of degree at most 512 with \textbar{}\textbar{}P'\textbar{}\textbar{} $\le$ n (1 + floor(log\_4 n)) \textbar{}\textbar{}P\textbar{}\textbar{} for deg P $\le$ n $\le$ 512 and, for n $=$ 2 * 4\textasciicircum{}j with j $=$ 1 to 4, with \textbar{}\textbar{}z\textasciicircum{}n\textbar{}\textbar{} $=$ 1 $\le$ \textbar{}\textbar{}P\textbar{}\textbar{} for every monic P of degree n and \textbar{}\textbar{}(z\textasciicircum{}n)\textasciicircum{}(n/2)\textbar{}\textbar{} $\ge$ (n/2)! binom(n, n/2) (1 + j)\textasciicircum{}(n/2)}%
+  {a norm with A. Markov's property, without V. Markov's and with Chebyshev constant 0: Dolomites Res. Notes Approx. 8 (2015) 102-110, Theorem 2.6 (read through extracts 2026-12-27)}%
+  {a norm with A. Markov's property, without V. Markov's and with Chebyshev constant 0: Dolomites Res. Notes Approx. 8 (2015) 102-110, Theorem 2.6 (read through extracts 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{markov_norm_properties/norm_without_v_markov}{}{for every nondecreasing unbounded w $\ge$ 1 there is a norm q on C[z] with \textbar{}\textbar{}P'\textbar{}\textbar{} $\le$ n w(n) \textbar{}\textbar{}P\textbar{}\textbar{} for deg P $\le$ n and with t(q) $=$ 1 that does not have V. Markov's property; for w(n) $=$ 1 + log n it has m(q) $=$ m*(q) $=$ 1 and is not in KL, and C\_inf(q) $=$ 0}%
+  {asked as Problems 5.1 and 5.2 in Dolomites Res. Notes Approx. 10 (2017), p. 165, and the opposite conjectured in arXiv:1808.01604v1, Remark 6.9, and Dolomites Res. Notes Approx. 17 (2024), Conjecture 1 (opened 2026-12-27)}%
+  {asked as Problems 5.1 and 5.2 in Dolomites Res. Notes Approx. 10 (2017), p. 165, and the opposite conjectured in arXiv:1808.01604v1, Remark 6.9, and Dolomites Res. Notes Approx. 17 (2024), Conjecture 1 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{markov_norm_properties/norm_of_the_source}{}{there is no m $>$ 1 for which the norm sum (k!)\textasciicircum{}(-m) \textbar{}\textbar{}P\textasciicircum{}(k)\textbar{}\textbar{}\_E with E $=$ D u \{2\} has V. Markov's property; for m $>$ 1 and any nonempty compact E this norm has the property exactly if E has the Hoelder continuity property}%
+  {asked in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27)}%
+  {asked in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{markov_norm_properties/orthogonality}{}{there is a norm on C[z] whose Chebyshev polynomials of degrees 0, 1, 2, ... are orthogonal for no compactly supported probability measure, and those of the set of all z with z\textasciicircum{}3 in [0, 1] are orthogonal for no probability measure on that set}%
+  {asked as Problem 5.3 in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27)}%
+  {asked as Problem 5.3 in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{markov_norm_properties/sets_in_c2}{}{the set \textbar{}z\_1 + z\_2\textbar{} $\le$ 1, \textbar{}z\_1 - z\_2\textbar{} $\le$ 1 in C\textasciicircum{}2 has C\_inf $=$ 1/2, t* $=$ 1 and t $\ge$ exp(-2G/pi) $>$ 0.558 (G Catalan's constant), and the unit ball of C\textasciicircum{}2 has C\_inf $=$ t $=$ 1/sqrt(2) and t* $=$ 1}%
+  {C\_inf $=$ t and t* $=$ C\_inf conjectured for every compact set in Dolomites Res. Notes Approx. 17 (2024), pp. 118-119 (opened 2026-12-27)}%
+  {C\_inf $=$ t and t* $=$ C\_inf conjectured for every compact set in Dolomites Res. Notes Approx. 17 (2024), pp. 118-119 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@markov_norm_properties}{%
+  there is a norm on the polynomials of degree at most 512 with \textbar{}\textbar{}P'\textbar{}\textbar{} $\le$ n (1 + floor(log\_4 n)) \textbar{}\textbar{}P\textbar{}\textbar{} for deg P $\le$ n $\le$ 512 and, for n $=$ 2 * 4\textasciicircum{}j with j $=$ 1 to 4, with \textbar{}\textbar{}z\textasciicircum{}n\textbar{}\textbar{} $=$ 1 $\le$ \textbar{}\textbar{}P\textbar{}\textbar{} for every monic P of degree n and \textbar{}\textbar{}(z\textasciicircum{}n)\textasciicircum{}(n/2)\textbar{}\textbar{} $\ge$ (n/2)! binom(n, n/2) (1 + j)\textasciicircum{}(n/2) & a norm with A. Markov's property, without V. Markov's and with Chebyshev constant 0: Dolomites Res. Notes Approx. 8 (2015) 102-110, Theorem 2.6 (read through extracts 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for every nondecreasing unbounded w $\ge$ 1 there is a norm q on C[z] with \textbar{}\textbar{}P'\textbar{}\textbar{} $\le$ n w(n) \textbar{}\textbar{}P\textbar{}\textbar{} for deg P $\le$ n and with t(q) $=$ 1 that does not have V. Markov's property; for w(n) $=$ 1 + log n it has m(q) $=$ m*(q) $=$ 1 and is not in KL, and C\_inf(q) $=$ 0 & asked as Problems 5.1 and 5.2 in Dolomites Res. Notes Approx. 10 (2017), p. 165, and the opposite conjectured in arXiv:1808.01604v1, Remark 6.9, and Dolomites Res. Notes Approx. 17 (2024), Conjecture 1 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  there is no m $>$ 1 for which the norm sum (k!)\textasciicircum{}(-m) \textbar{}\textbar{}P\textasciicircum{}(k)\textbar{}\textbar{}\_E with E $=$ D u \{2\} has V. Markov's property; for m $>$ 1 and any nonempty compact E this norm has the property exactly if E has the Hoelder continuity property & asked in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  there is a norm on C[z] whose Chebyshev polynomials of degrees 0, 1, 2, ... are orthogonal for no compactly supported probability measure, and those of the set of all z with z\textasciicircum{}3 in [0, 1] are orthogonal for no probability measure on that set & asked as Problem 5.3 in Dolomites Res. Notes Approx. 10 (2017), p. 165 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  the set \textbar{}z\_1 + z\_2\textbar{} $\le$ 1, \textbar{}z\_1 - z\_2\textbar{} $\le$ 1 in C\textasciicircum{}2 has C\_inf $=$ 1/2, t* $=$ 1 and t $\ge$ exp(-2G/pi) $>$ 0.558 (G Catalan's constant), and the unit ball of C\textasciicircum{}2 has C\_inf $=$ t $=$ 1/sqrt(2) and t* $=$ 1 & C\_inf $=$ t and t* $=$ C\_inf conjectured for every compact set in Dolomites Res. Notes Approx. 17 (2024), pp. 118-119 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{merging_peg_solitaire_edges/tails_7_to_13}{}{for n $=$ 7, ..., 13 the graph X\_n (a clique on n - 6 vertices, a path v0 w1 w2 w3 w4 with v0 in the clique, two leaves at w4) is connected, has C(n-6,2) + 6 edges and is not solvable}%
+  {not found in the sources read (STATEMENT.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{merging_peg_solitaire_edges/least_4_to_11}{}{the least k $\ge$ n - 1 such that every connected graph with n vertices and k edges is solvable is 4, 5, 6, 7, 9, 11, 13, 17 for n $=$ 4, ..., 11}%
+  {asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27)}%
+  {asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{merging_peg_solitaire_edges/least_12_13}{}{for n $=$ 12 and 13 every connected graph with n vertices and C(n-6,2) + 7 edges is solvable, and exactly one with C(n-6,2) + 6 edges is not}%
+  {asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27)}%
+  {asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27)}%
+  {re-checked by \texttt{verify\_programs.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{merging_peg_solitaire_edges/finite_lists}{}{the finite checks that PROOF.md uses for n $\ge$ 16 have no exception: Lemma 4 for 10 triples of class sizes and least degree, all 38144 connected bipartite graphs with n $\ge$ 16 vertices and C(n-6,2) + 7 edges, and the 645 graphs of case (a)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {re-checked by \texttt{verify\_programs.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{merging_peg_solitaire_edges/start_14_15}{}{for n $=$ 14 and 15 there is no connected graph with n vertices and at least C(n-6,2) + 7 edges that is not solvable, and none with a bad start of degree at least n - 8 that the count modulo 3 does not exclude (R(14) and R(15) in PROOF.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {not found in the sources read (STATEMENT.md)}%
+  {checked outside CI, not re-run there; rests on an argument no script checks}
+\claim@def{merging_peg_solitaire_edges/lower_all_n}{}{for every n $\ge$ 7 and every k with n - 1 $\le$ k $\le$ C(n-6,2) + 6 there is a connected graph with n vertices and k edges that is not solvable, for k $=$ C(n-6,2) + 6 the graph X\_n}%
+  {stars, k $=$ n - 1: doi:10.2140/involve.2018.11.53, p. 66 (read 2026-12-27)}%
+  {stars, k $=$ n - 1: doi:10.2140/involve.2018.11.53, p. 66 (read 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{merging_peg_solitaire_edges/theorem}{}{for every n $\ge$ 10 there is no connected graph with n vertices and at least C(n-6,2) + 7 edges that is not solvable, so with lower\_all\_n the least k is C(n-6,2) + 7}%
+  {asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27)}%
+  {asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@merging_peg_solitaire_edges}{%
+  for n $=$ 7, ..., 13 the graph X\_n (a clique on n - 6 vertices, a path v0 w1 w2 w3 w4 with v0 in the clique, two leaves at w4) is connected, has C(n-6,2) + 6 edges and is not solvable & not found in the sources read (STATEMENT.md) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  the least k $\ge$ n - 1 such that every connected graph with n vertices and k edges is solvable is 4, 5, 6, 7, 9, 11, 13, 17 for n $=$ 4, ..., 11 & asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  for n $=$ 12 and 13 every connected graph with n vertices and C(n-6,2) + 7 edges is solvable, and exactly one with C(n-6,2) + 6 edges is not & asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27) & re-checked by \texttt{verify\_programs.py} in CI on every pull request; rests on an argument no script checks \\
+  the finite checks that PROOF.md uses for n $\ge$ 16 have no exception: Lemma 4 for 10 triples of class sizes and least degree, all 38144 connected bipartite graphs with n $\ge$ 16 vertices and C(n-6,2) + 7 edges, and the 645 graphs of case (a) & not found in the sources read (STATEMENT.md) & re-checked by \texttt{verify\_programs.py} in CI on every pull request; rests on an argument no script checks \\
+  for n $=$ 14 and 15 there is no connected graph with n vertices and at least C(n-6,2) + 7 edges that is not solvable, and none with a bad start of degree at least n - 8 that the count modulo 3 does not exclude (R(14) and R(15) in PROOF.md) & not found in the sources read (STATEMENT.md) & checked outside CI, not re-run there; rests on an argument no script checks \\
+  for every n $\ge$ 7 and every k with n - 1 $\le$ k $\le$ C(n-6,2) + 6 there is a connected graph with n vertices and k edges that is not solvable, for k $=$ C(n-6,2) + 6 the graph X\_n & stars, k $=$ n - 1: doi:10.2140/involve.2018.11.53, p. 66 (read 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  for every n $\ge$ 10 there is no connected graph with n vertices and at least C(n-6,2) + 7 edges that is not solvable, so with lower\_all\_n the least k is C(n-6,2) + 7 & asked in doi:10.2140/involve.2018.11.53, p. 66, without a value (read 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{minimal_claw_free_hosts/nine_vertices}{}{claw-free, but not an induced subgraph of any minimal claw-free graph: the graph on 9 vertices with the edges 03 06 07 08 14 15 16 17 18 24 25 36 37 45 46 48 57 58 68 78}%
+  {item 5 on p. 798 of the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)}%
+  {item 5 on p. 798 of the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{minimal_claw_free_hosts/eight_vertices}{}{every connected claw-free graph with at most 8 vertices that has three independent vertices, no two adjacent vertices with the same closed neighbourhood, and is no line graph, is an induced subgraph of a minimal claw-free graph; there are, as (vertices, graphs): (7, 6), (8, 54)}%
+  {nothing in the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)}%
+  {nothing in the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{minimal_claw_free_hosts/classes_with_hosts}{}{every line graph and every graph without three independent vertices is an induced subgraph of a minimal claw-free graph, and so is every claw-free graph with at most 8 vertices}%
+  {nothing in the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)}%
+  {nothing in the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@minimal_claw_free_hosts}{%
+  claw-free, but not an induced subgraph of any minimal claw-free graph: the graph on 9 vertices with the edges 03 06 07 08 14 15 16 17 18 24 25 36 37 45 46 48 57 58 68 78 & item 5 on p. 798 of the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  every connected claw-free graph with at most 8 vertices that has three independent vertices, no two adjacent vertices with the same closed neighbourhood, and is no line graph, is an induced subgraph of a minimal claw-free graph; there are, as (vertices, graphs): (7, 6), (8, 54) & nothing in the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  every line graph and every graph without three independent vertices is an induced subgraph of a minimal claw-free graph, and so is every claw-free graph with at most 8 vertices & nothing in the source, doi:10.1007/s10587-008-0051-6 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{mixed_oa_strength3/oa80_5_2x12}{}{an OA(80; 5\textasciicircum{}1 2\textasciicircum{}12; 3) exists}%
   {$\ge$ 12}%
   {already a one-step consequence of known work: doubling the OA(40; 5\textasciicircum{}1 2\textasciicircum{}6; 3) printed as construction X1 in Brouwer, Cohen, Nguyen, JSPI 136 (2006) (RESULT.md Review, docs/review-d/mixed\_oa\_doubling\_x1.py, 2026-12-22); the largest value found stated was 10, Pang, Wang, Lin, Liu, Ann. Statist. 49(5) (2021) (opened 2026-12-17)}%
@@ -2461,6 +2698,40 @@
   an OA(96; 6\textasciicircum{}1 4\textasciicircum{}1 2\textasciicircum{}10; 3) exists & $\ge$ 8 & re-checked by \texttt{verify.py} in CI on every pull request \\
   an OA(96; 4\textasciicircum{}2 3\textasciicircum{}1 2\textasciicircum{}8; 3) exists & $\ge$ 7 & re-checked by \texttt{verify.py} in CI on every pull request \\
   no OA(80; 5\textasciicircum{}1 2\textasciicircum{}13; 3) has all five of its 16-run blocks regular & STATEMENT.md records no earlier bound below 15 for this class (searches of 2026-12-21) & written proof, read by a reviewer; rests on an argument no script checks \\}
+\claim@def{modular_hyperbola_sum_difference/below_one_3000}{412}{\#\{n in [2, 3000] : c(n) $<$ 1\} $=$ 412}%
+  {no count found; EKSY (INTEGERS 9 Suppl. (2009) Art. 3) give lower densities only (opened 2026-12-27)}%
+  {no count found; EKSY (INTEGERS 9 Suppl. (2009) Art. 3) give lower densities only (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{modular_hyperbola_sum_difference/below_one_3000}{3\,s}{x86\_64, Python 3.13.18}
+\claim@def{modular_hyperbola_sum_difference/equal_one_3000}{664}{\#\{n in [2, 3000] : c(n) $=$ 1\} $=$ 664}%
+  {no count found (STATEMENT.md)}%
+  {no count found (STATEMENT.md)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{modular_hyperbola_sum_difference/equal_one_3000}{3\,s}{x86\_64, Python 3.13.18}
+\claim@def{modular_hyperbola_sum_difference/above_one_3000}{1923}{\#\{n in [2, 3000] : c(n) $>$ 1\} $=$ 1923}%
+  {no count found (STATEMENT.md)}%
+  {no count found (STATEMENT.md)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{modular_hyperbola_sum_difference/above_one_3000}{3\,s}{x86\_64, Python 3.13.18}
+\claim@def{modular_hyperbola_sum_difference/limit_law}{}{a continuous distribution function G with \#\{n $\le$ x : c(n) $\le$ e\textasciicircum{}t\}/x -\textgreater{} G(t) for every real t; hence \{n : c(n) $=$ 1\} has density 0, and \{n : c(n) $<$ 1\} and \{n : c(n) $\le$ 1\} both have density G(0)}%
+  {asked in EKSY, INTEGERS 9 Suppl. (2009) Art. 3, Section 4.1, questions 1 and 2 (opened 2026-12-27)}%
+  {asked in EKSY, INTEGERS 9 Suppl. (2009) Art. 3, Section 4.1, questions 1 and 2 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{modular_hyperbola_sum_difference/below_one_lower_density}{3/250}{lower density of \{n : c(n) $<$ 1\} $>$ 3/250}%
+  {asked in EKSY, Section 4.1, question 2, and in Khan, INTEGERS 11A (2011) Art. 13, p. 2 (opened 2026-12-27)}%
+  {asked in EKSY, Section 4.1, question 2, and in Khan, INTEGERS 11A (2011) Art. 13, p. 2 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{modular_hyperbola_sum_difference/no_normal_order}{}{a positive non-decreasing F with c(n) $=$ (1 + o(1)) F(n) for all n outside a set of density 0}%
+  {asked in EKSY, Section 4.1, question 3 (opened 2026-12-27)}%
+  {asked in EKSY, Section 4.1, question 3 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@modular_hyperbola_sum_difference}{%
+  \#\{n in [2, 3000] : c(n) $<$ 1\} $=$ 412 & no count found; EKSY (INTEGERS 9 Suppl. (2009) Art. 3) give lower densities only (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  \#\{n in [2, 3000] : c(n) $=$ 1\} $=$ 664 & no count found (STATEMENT.md) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  \#\{n in [2, 3000] : c(n) $>$ 1\} $=$ 1923 & no count found (STATEMENT.md) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  a continuous distribution function G with \#\{n $\le$ x : c(n) $\le$ e\textasciicircum{}t\}/x -\textgreater{} G(t) for every real t; hence \{n : c(n) $=$ 1\} has density 0, and \{n : c(n) $<$ 1\} and \{n : c(n) $\le$ 1\} both have density G(0) & asked in EKSY, INTEGERS 9 Suppl. (2009) Art. 3, Section 4.1, questions 1 and 2 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  lower density of \{n : c(n) $<$ 1\} $>$ 3/250 & asked in EKSY, Section 4.1, question 2, and in Khan, INTEGERS 11A (2011) Art. 13, p. 2 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  a positive non-decreasing F with c(n) $=$ (1 + o(1)) F(n) for all n outside a set of density 0 & asked in EKSY, Section 4.1, question 3 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{monotone_linked_pairs/small_sets}{}{least numbers f(n, k) of k-linked pairs: f(2, 1) $=$ 1, f(3, 1) $=$ 3, f(3, 2) $=$ 0, f(4, 1) $=$ 6, f(4, 2) $=$ 0, f(4, 3) $=$ 0, f(5, 1) $=$ 10, f(5, 2) $=$ 1, f(5, 3) $=$ 0, f(6, 1) $=$ 15, f(6, 2) $=$ 2, f(6, 3) $=$ 0, f(7, 1) $=$ 21, f(7, 2) $=$ 4, f(7, 3) $=$ 0}%
   {k $=$ 1 is plain; k $=$ 2: Alon, Füredi and Katchalski 1985, as quoted in the source, p. 224; k $=$ 3: the source, Corollary 4, p. 224 (opened 2026-12-27)}%
   {k $=$ 1 is plain; k $=$ 2: Alon, Füredi and Katchalski 1985, as quoted in the source, p. 224; k $=$ 3: the source, Corollary 4, p. 224 (opened 2026-12-27)}%
@@ -3905,6 +4176,17 @@
   there are rates with max + 2 mean $<$ 3/2 + 1/100 and P(X $>$ Y) $<$ P(X $<$ Y), for 5 values of max &  & re-checked by \texttt{verify.py} in CI on every pull request \\
   there are no rates, not all equal, with max + 2 mean $\le$ 3/2 (in particular none with mean $\le$ 1/4 and none that are all at most 1/2) and P(X $>$ Y) $\le$ P(X $<$ Y); for every c $>$ 1/2 there are rates in (1/2, c] with P(X $>$ Y) $<$ P(X $<$ Y) & conjectured for small rates in the source, Remark 3, p. 80 (opened 2026-12-27); for max + mean $\le$ 1/2 it follows from Darroch's theorem and from I. Kleiner, arXiv:2610.10664v1, Theorem 1.1, with an averaging argument (PROOF.md, section 6; opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
   there is no A $>$ 3/2 such that max + 2 mean $\le$ A implies P(X $>$ Y) $\ge$ P(X $<$ Y), and no B $>$ 1/4 such that mean $\le$ B implies it &  & written proof, not reviewed; rests on an argument no script checks \\}
+\claim@def{strong_orientation_degree_pairs/examples}{}{b-connected graphs with fewer than d vertices of degree d for every d, and without a strongly connected orientation in which all degree pairs are different, as (vertices, edges, b): (14, 33, 2), (28, 104, 2), (104, 708, 4)}%
+  {the conjecture that there are none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27)}%
+  {the conjecture that there are none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{strong_orientation_degree_pairs/every_connectivity}{}{for every even b $\ge$ 2 there is a b-connected graph with fewer than d vertices of degree d for every d that has no strongly connected orientation with pairwise different degree pairs}%
+  {the conjecture that there is none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27)}%
+  {the conjecture that there is none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@strong_orientation_degree_pairs}{%
+  b-connected graphs with fewer than d vertices of degree d for every d, and without a strongly connected orientation in which all degree pairs are different, as (vertices, edges, b): (14, 33, 2), (28, 104, 2), (104, 708, 4) & the conjecture that there are none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for every even b $\ge$ 2 there is a b-connected graph with fewer than d vertices of degree d for every d that has no strongly connected orientation with pairwise different degree pairs & the conjecture that there is none: the source, doi:10.7151/dmgt.1100 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{sumfree_partition_cyclic/s3_41_lower}{36}{S\_3(41) $\ge$ 36}%
   {$=$ 36}%
   {H. Narasimhan, jeffdoesmath.com/research, values for n $\le$ 100 without published proofs (dated 2026-12-17; found in the review of 2026-12-22, RESULT.md)}%
@@ -4680,3 +4962,34 @@
   WS(7) $\ge$ 2154 & $\ge$ 2182 & re-checked by \texttt{verify.py} in CI on every pull request \\
   WS(8) $\ge$ 7002 & $\ge$ 7114 & re-checked by \texttt{verify.py} in CI on every pull request \\
   WS(9) $\ge$ 22620 & $\ge$ 23382 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{yolk_largest_radius/extremal_examples}{}{the yolk radius is exactly half the radius of a ball that contains all voters for examples with 3 voters at 3 places in a plane; 5 voters at 4 places in a plane; 7 voters at 4 places in a plane; 7 voters at 5 places in a plane; 7 voters at 5 places in space; 9 voters at 6 places in space; 5 voters at 4 places in space}%
+  {three places in a plane: Feld, Grofman and Miller, Public Choice 59 (1988), p. 42-43 (opened 2026-12-27)}%
+  {three places in a plane: Feld, Grofman and Miller, Public Choice 59 (1988), p. 42-43 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{yolk_largest_radius/bound_low_dimension}{}{there are no n voters in a ball of radius R in R\textasciicircum{}m with n odd and yolk radius more than R/2, if m $\le$ 4 or n $\le$ 5}%
+  {m $=$ 2: Theorem 1 of Feld, Grofman and Miller, Public Choice 59 (1988), p. 40 and 42 (opened 2026-12-27); stated there without a dimension on p. 40, proved for the plane}%
+  {m $=$ 2: Theorem 1 of Feld, Grofman and Miller, Public Choice 59 (1988), p. 40 and 42 (opened 2026-12-27); stated there without a dimension on p. 40, proved for the plane}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{yolk_largest_radius/bound_any_dimension}{}{there are no n voters in a ball of radius R in R\textasciicircum{}m with n odd and yolk radius r with (3 n - 1) r\textasciicircum{}2 $>$ (n - 1) R\textasciicircum{}2}%
+  {none found for m $\ge$ 3 with a proof (searches of 2026-12-27 and 2026-12-28)}%
+  {none found for m $\ge$ 3 with a proof (searches of 2026-12-27 and 2026-12-28)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{yolk_largest_radius/hyperbolic_form}{}{there are no n points of the hyperbolic space of dimension m and curvature -1, with n odd and m $\le$ 4 or n $\le$ 5, such that no ball of radius (1/2) ln 3 meets every hyperplane with at least n/2 of the points on each closed side; and there are none in any dimension if the radius is artanh(1/sqrt(3))}%
+  {none found (searches of 2026-12-28)}%
+  {none found (searches of 2026-12-28)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{yolk_largest_radius/extremal_configurations}{}{there are no n voters in the unit ball of R\textasciicircum{}m, m $=$ 2 or 3 and n $\ge$ 3 odd, with yolk radius 1/2 other than those described in Theorem 3 of PROOF.md, and each of those has yolk radius 1/2}%
+  {for m $=$ 2 a shorter list, which is complete for n $=$ 3 only: Feld, Grofman and Miller, Public Choice 59 (1988), p. 42-43 (opened 2026-12-27)}%
+  {for m $=$ 2 a shorter list, which is complete for n $=$ 3 only: Feld, Grofman and Miller, Public Choice 59 (1988), p. 42-43 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{yolk_largest_radius/even_number}{}{there are no n voters in the unit ball, n even, with yolk radius more than 1, and none with yolk radius 1 except n/2 voters at each of two opposite points of the unit sphere}%
+  {none found (searches of 2026-12-27)}%
+  {none found (searches of 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@yolk_largest_radius}{%
+  the yolk radius is exactly half the radius of a ball that contains all voters for examples with 3 voters at 3 places in a plane; 5 voters at 4 places in a plane; 7 voters at 4 places in a plane; 7 voters at 5 places in a plane; 7 voters at 5 places in space; 9 voters at 6 places in space; 5 voters at 4 places in space & three places in a plane: Feld, Grofman and Miller, Public Choice 59 (1988), p. 42-43 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there are no n voters in a ball of radius R in R\textasciicircum{}m with n odd and yolk radius more than R/2, if m $\le$ 4 or n $\le$ 5 & m $=$ 2: Theorem 1 of Feld, Grofman and Miller, Public Choice 59 (1988), p. 40 and 42 (opened 2026-12-27); stated there without a dimension on p. 40, proved for the plane & written proof, not reviewed; rests on an argument no script checks \\
+  there are no n voters in a ball of radius R in R\textasciicircum{}m with n odd and yolk radius r with (3 n - 1) r\textasciicircum{}2 $>$ (n - 1) R\textasciicircum{}2 & none found for m $\ge$ 3 with a proof (searches of 2026-12-27 and 2026-12-28) & written proof, not reviewed; rests on an argument no script checks \\
+  there are no n points of the hyperbolic space of dimension m and curvature -1, with n odd and m $\le$ 4 or n $\le$ 5, such that no ball of radius (1/2) ln 3 meets every hyperplane with at least n/2 of the points on each closed side; and there are none in any dimension if the radius is artanh(1/sqrt(3)) & none found (searches of 2026-12-28) & written proof, not reviewed; rests on an argument no script checks \\
+  there are no n voters in the unit ball of R\textasciicircum{}m, m $=$ 2 or 3 and n $\ge$ 3 odd, with yolk radius 1/2 other than those described in Theorem 3 of PROOF.md, and each of those has yolk radius 1/2 & for m $=$ 2 a shorter list, which is complete for n $=$ 3 only: Feld, Grofman and Miller, Public Choice 59 (1988), p. 42-43 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  there are no n voters in the unit ball, n even, with yolk radius more than 1, and none with yolk radius 1 except n/2 voters at each of two opposite points of the unit sphere & none found (searches of 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}

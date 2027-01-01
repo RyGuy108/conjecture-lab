@@ -29,6 +29,12 @@
   "seconds": 0,
   "sha256": "b2ef1292225f93642abdcae2db52852debca212c0d76edcab1f56a6f84e176ee"
  },
+ "even_shift_rado_numbers/verify.py": {
+  "date": "2027-01-01",
+  "machine": "x86_64, Python 3.13.18",
+  "seconds": 9,
+  "sha256": "025a5af2b894b4b91fa9e2ced3b6d4991fdb85f2f14425436b08b279d6cc1bce"
+ },
  "k_subset_superstrings/verify.py": {
   "date": "2026-12-23",
   "machine": "Apple M1 Pro, Python 3.13.18",
@@ -40,6 +46,12 @@
   "machine": "Apple M1 Pro, Python 3.13.18",
   "seconds": 0,
   "sha256": "f03f3abb35bc02b3306fd60acfdc7f68218921e311646a6dd97c12473c522a22"
+ },
+ "modular_hyperbola_sum_difference/verify.py": {
+  "date": "2027-01-01",
+  "machine": "x86_64, Python 3.13.18",
+  "seconds": 3,
+  "sha256": "0d12460d8c5556ce2d30f339897ff957a16e155a403b848332056829f4d17782"
  },
  "ordered_ramsey_five_vertex/verify.py": {
   "date": "2026-12-23",
