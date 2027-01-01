@@ -745,6 +745,47 @@
   A(26,8,6) $\ge$ 130 & $=$ 130 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A(27,8,6) $\ge$ 130 & $\ge$ 130 & re-checked by \texttt{verify.py} in CI on every pull request \\
   A(28,8,7) $\ge$ 273 & $\ge$ 321 & re-checked by \texttt{verify.py} in CI on every pull request \\}
+\claim@def{convex_polygon_fewer_vertices/three_polygons}{}{for (n, k) $=$ (77, 26), (89, 30), (135, 45) there is a convex n-gon such that every convex polygon with at most n - k vertices in it has less than 1 - (4k/n) sin\textasciicircum{}2(pi/n) times its area}%
+  {no value for these n and k found; the question is quoted by Ismailescu, Kim and Wang, arXiv:2104.12172, section 1 (opened 2026-12-28)}%
+  {no value for these n and k found; the question is quoted by Ismailescu, Kim and Wang, arXiv:2104.12172, section 1 (opened 2026-12-28)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks}
+\claim@def{convex_polygon_fewer_vertices/defect}{}{there is a defect as in PROOF.md, section 8, with 3 delta/D $>$ 1549/500}%
+  {a step of the proof, nothing to compare with}%
+  {a step of the proof, nothing to compare with}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{convex_polygon_fewer_vertices/first_orders}{}{for k $=$ 1, ..., 12 and all n with N\_k $\le$ n $<$ 24k/7, where N\_k $=$ 4, 6, 10, 13, 17, 20, 24, 27, 30, 34, 37, 41, the conditions of PROOF.md, section 4, hold}%
+  {a step of the proof, nothing to compare with}%
+  {a step of the proof, nothing to compare with}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{convex_polygon_fewer_vertices/outside_small_orders}{}{for all n from 9 to 40 and all k $\ge$ 2 with n $\ge$ 5k - 1 inequality (8) of PROOF.md, section 10, holds}%
+  {a step of the proof, nothing to compare with}%
+  {a step of the proof, nothing to compare with}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{convex_polygon_fewer_vertices/inside}{}{there are no integers n $\ge$ 4, k $\ge$ 1 with 24k $\le$ 7n, or with k $\le$ 12 and n $\ge$ N\_k, and no convex n-gon P that is not affinely regular, such that every convex polygon with at most n - k vertices in P has at most 1 - (4k/n) sin\textasciicircum{}2(pi/n) times the area of P}%
+  {k $=$ 1: D. Trela, arXiv:2611.33233, Proposition 4.1, through an inequality of L. Fejes Toth (opened 2026-12-28)}%
+  {k $=$ 1: D. Trela, arXiv:2611.33233, Proposition 4.1, through an inequality of L. Fejes Toth (opened 2026-12-28)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{convex_polygon_fewer_vertices/inside_fails}{}{there is an n\_0 such that for all n $\ge$ n\_0 and all k with 2k $\le$ n $\le$ 3.098 k some convex n-gon P has no convex polygon with at most n - k vertices in it of area at least 1 - (4k/n) sin\textasciicircum{}2(pi/n) times that of P; the same holds for all n and k with 2k $<$ n $\le$ 3k - 2}%
+  {(n, k) $=$ (7, 3): D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026 (opened 2026-12-28), from a lemma of Du and Ding 2008; the range 2k $<$ n $\le$ 3k - 2 is a short step from the values for regular polygons of Du, Feng and Tan 2013 (opened 2026-12-28); nothing found beyond it}%
+  {(n, k) $=$ (7, 3): D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026 (opened 2026-12-28), from a lemma of Du and Ding 2008; the range 2k $<$ n $\le$ 3k - 2 is a short step from the values for regular polygons of Du, Feng and Tan 2013 (opened 2026-12-28); nothing found beyond it}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{convex_polygon_fewer_vertices/outside}{}{there are no integers k $\ge$ 2, n $\ge$ 5k - 1 and no convex n-gon P that is not affinely regular such that every convex polygon with at most n - k sides around P has at least 1 + (k/n) tan(pi/n) tan(2 pi/n) times the area of P; for affinely regular P this is the least area}%
+  {k $=$ 1: P. Gronchi and M. Longinetti, Discrete Comput. Geom. 39 (2008) 273-297 (not opened), as quoted by Hong, Ismailescu, Kwak and Park, arXiv:2108.00326 (opened 2026-12-28)}%
+  {k $=$ 1: P. Gronchi and M. Longinetti, Discrete Comput. Geom. 39 (2008) 273-297 (not opened), as quoted by Hong, Ismailescu, Kwak and Park, arXiv:2108.00326 (opened 2026-12-28)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{convex_polygon_fewer_vertices/outside_fails}{}{for all integers n $\ge$ 11 and k with 2k $<$ n $\le$ 3k - 2 there is a convex n-gon P such that every convex polygon with at most n - k sides around P has more than 1 + (k/n) tan(pi/n) tan(2 pi/n) times the area of P}%
+  {no statement of this kind found (searches of 2026-12-27 and 2026-12-28, STATEMENT.md)}%
+  {no statement of this kind found (searches of 2026-12-27 and 2026-12-28, STATEMENT.md)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@convex_polygon_fewer_vertices}{%
+  for (n, k) $=$ (77, 26), (89, 30), (135, 45) there is a convex n-gon such that every convex polygon with at most n - k vertices in it has less than 1 - (4k/n) sin\textasciicircum{}2(pi/n) times its area & no value for these n and k found; the question is quoted by Ismailescu, Kim and Wang, arXiv:2104.12172, section 1 (opened 2026-12-28) & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
+  there is a defect as in PROOF.md, section 8, with 3 delta/D $>$ 1549/500 & a step of the proof, nothing to compare with & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for k $=$ 1, ..., 12 and all n with N\_k $\le$ n $<$ 24k/7, where N\_k $=$ 4, 6, 10, 13, 17, 20, 24, 27, 30, 34, 37, 41, the conditions of PROOF.md, section 4, hold & a step of the proof, nothing to compare with & re-checked by \texttt{verify.py} in CI on every pull request \\
+  for all n from 9 to 40 and all k $\ge$ 2 with n $\ge$ 5k - 1 inequality (8) of PROOF.md, section 10, holds & a step of the proof, nothing to compare with & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there are no integers n $\ge$ 4, k $\ge$ 1 with 24k $\le$ 7n, or with k $\le$ 12 and n $\ge$ N\_k, and no convex n-gon P that is not affinely regular, such that every convex polygon with at most n - k vertices in P has at most 1 - (4k/n) sin\textasciicircum{}2(pi/n) times the area of P & k $=$ 1: D. Trela, arXiv:2611.33233, Proposition 4.1, through an inequality of L. Fejes Toth (opened 2026-12-28) & written proof, not reviewed; rests on an argument no script checks \\
+  there is an n\_0 such that for all n $\ge$ n\_0 and all k with 2k $\le$ n $\le$ 3.098 k some convex n-gon P has no convex polygon with at most n - k vertices in it of area at least 1 - (4k/n) sin\textasciicircum{}2(pi/n) times that of P; the same holds for all n and k with 2k $<$ n $\le$ 3k - 2 & (n, k) $=$ (7, 3): D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026 (opened 2026-12-28), from a lemma of Du and Ding 2008; the range 2k $<$ n $\le$ 3k - 2 is a short step from the values for regular polygons of Du, Feng and Tan 2013 (opened 2026-12-28); nothing found beyond it & written proof, not reviewed; rests on an argument no script checks \\
+  there are no integers k $\ge$ 2, n $\ge$ 5k - 1 and no convex n-gon P that is not affinely regular such that every convex polygon with at most n - k sides around P has at least 1 + (k/n) tan(pi/n) tan(2 pi/n) times the area of P; for affinely regular P this is the least area & k $=$ 1: P. Gronchi and M. Longinetti, Discrete Comput. Geom. 39 (2008) 273-297 (not opened), as quoted by Hong, Ismailescu, Kwak and Park, arXiv:2108.00326 (opened 2026-12-28) & written proof, not reviewed; rests on an argument no script checks \\
+  for all integers n $\ge$ 11 and k with 2k $<$ n $\le$ 3k - 2 there is a convex n-gon P such that every convex polygon with at most n - k sides around P has more than 1 + (k/n) tan(pi/n) tan(2 pi/n) times the area of P & no statement of this kind found (searches of 2026-12-27 and 2026-12-28, STATEMENT.md) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{cube_no_four_coplanar/b28_lower}{59}{b(28) $\ge$ 59}%
   {$\ge$ 59}%
   {S. Park, Zenodo record 23868353 (v2, 1 Nov 2026), as recorded in the STATEMENT.md literature recheck of 2026-12-19}%
@@ -1366,6 +1407,17 @@
   number of connected claw-free subcubic graphs of order 36 with no (1,1,3,3,4)-packing colouring $=$ 4 & $\ge$ 1 & written proof, not reviewed; rests on an argument no script checks \\
   least order of a connected claw-free subcubic graph other than T(K\_4) with no (1,1,3,3,4)-packing colouring $\le$ 36 & $\le$ 36 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\
   number of connected claw-free subcubic graphs of order 36 with no (1,1,3,3,4)-packing colouring $\ge$ 4 & $\ge$ 1 & re-checked by \texttt{verify.py} in CI on every pull request; rests on an argument no script checks \\}
+\claim@def{gcd_matrix_eigenvalue/small_orders}{}{for n $=$ 1, ..., 20000 the sum of the entries of the gcd matrix of order n is larger than (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n, so its largest eigenvalue is larger than (6/pi\textasciicircum{}2) n log n}%
+  {conjectured for all n by Merikoski, Czechoslovak Math. J. 66 (2016) 1027-1038 (opened 2026-12-27)}%
+  {conjectured for all n by Merikoski, Czechoslovak Math. J. 66 (2016) 1027-1038 (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@def{gcd_matrix_eigenvalue/all_orders}{}{there is no n $\ge$ 1 for which the sum of the entries of the gcd matrix of order n is at most (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n}%
+  {true for all large n by Balatoni (1969), as cited by Merikoski, who conjectures it for all n (opened 2026-12-27; Balatoni was not read)}%
+  {true for all large n by Balatoni (1969), as cited by Merikoski, who conjectures it for all n (opened 2026-12-27; Balatoni was not read)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@gcd_matrix_eigenvalue}{%
+  for n $=$ 1, ..., 20000 the sum of the entries of the gcd matrix of order n is larger than (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n, so its largest eigenvalue is larger than (6/pi\textasciicircum{}2) n log n & conjectured for all n by Merikoski, Czechoslovak Math. J. 66 (2016) 1027-1038 (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  there is no n $\ge$ 1 for which the sum of the entries of the gcd matrix of order n is at most (6/pi\textasciicircum{}2) n\textasciicircum{}2 log n & true for all large n by Balatoni (1969), as cited by Merikoski, who conjectures it for all n (opened 2026-12-27; Balatoni was not read) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{generalized_schur_four_colour/s4_3334_lower}{77}{S(4;3,3,3,4) $\ge$ 77}%
   {$=$ 77}%
   {Ahmed-Schaal, On generalized Schur numbers, preprint (opened 2026-12-17)}%
@@ -2487,6 +2539,40 @@
   an OA(96; 6\textasciicircum{}1 4\textasciicircum{}1 2\textasciicircum{}10; 3) exists & $\ge$ 8 & re-checked by \texttt{verify.py} in CI on every pull request \\
   an OA(96; 4\textasciicircum{}2 3\textasciicircum{}1 2\textasciicircum{}8; 3) exists & $\ge$ 7 & re-checked by \texttt{verify.py} in CI on every pull request \\
   no OA(80; 5\textasciicircum{}1 2\textasciicircum{}13; 3) has all five of its 16-run blocks regular & STATEMENT.md records no earlier bound below 15 for this class (searches of 2026-12-21) & written proof, read by a reviewer; rests on an argument no script checks \\}
+\claim@def{modular_hyperbola_sum_difference/below_one_3000}{412}{\#\{n in [2, 3000] : c(n) $<$ 1\} $=$ 412}%
+  {no count found; EKSY (INTEGERS 9 Suppl. (2009) Art. 3) give lower densities only (opened 2026-12-27)}%
+  {no count found; EKSY (INTEGERS 9 Suppl. (2009) Art. 3) give lower densities only (opened 2026-12-27)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{modular_hyperbola_sum_difference/below_one_3000}{3\,s}{x86\_64, Python 3.13.18}
+\claim@def{modular_hyperbola_sum_difference/equal_one_3000}{664}{\#\{n in [2, 3000] : c(n) $=$ 1\} $=$ 664}%
+  {no count found (STATEMENT.md)}%
+  {no count found (STATEMENT.md)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{modular_hyperbola_sum_difference/equal_one_3000}{3\,s}{x86\_64, Python 3.13.18}
+\claim@def{modular_hyperbola_sum_difference/above_one_3000}{1923}{\#\{n in [2, 3000] : c(n) $>$ 1\} $=$ 1923}%
+  {no count found (STATEMENT.md)}%
+  {no count found (STATEMENT.md)}%
+  {re-checked by \texttt{verify.py} in CI on every pull request}
+\claim@timed{modular_hyperbola_sum_difference/above_one_3000}{3\,s}{x86\_64, Python 3.13.18}
+\claim@def{modular_hyperbola_sum_difference/limit_law}{}{a continuous distribution function G with \#\{n $\le$ x : c(n) $\le$ e\textasciicircum{}t\}/x -\textgreater{} G(t) for every real t; hence \{n : c(n) $=$ 1\} has density 0, and \{n : c(n) $<$ 1\} and \{n : c(n) $\le$ 1\} both have density G(0)}%
+  {asked in EKSY, INTEGERS 9 Suppl. (2009) Art. 3, Section 4.1, questions 1 and 2 (opened 2026-12-27)}%
+  {asked in EKSY, INTEGERS 9 Suppl. (2009) Art. 3, Section 4.1, questions 1 and 2 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{modular_hyperbola_sum_difference/below_one_lower_density}{3/250}{lower density of \{n : c(n) $<$ 1\} $>$ 3/250}%
+  {asked in EKSY, Section 4.1, question 2, and in Khan, INTEGERS 11A (2011) Art. 13, p. 2 (opened 2026-12-27)}%
+  {asked in EKSY, Section 4.1, question 2, and in Khan, INTEGERS 11A (2011) Art. 13, p. 2 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\claim@def{modular_hyperbola_sum_difference/no_normal_order}{}{a positive non-decreasing F with c(n) $=$ (1 + o(1)) F(n) for all n outside a set of density 0}%
+  {asked in EKSY, Section 4.1, question 3 (opened 2026-12-27)}%
+  {asked in EKSY, Section 4.1, question 3 (opened 2026-12-27)}%
+  {written proof, not reviewed; rests on an argument no script checks}
+\@namedef{claim@rows@modular_hyperbola_sum_difference}{%
+  \#\{n in [2, 3000] : c(n) $<$ 1\} $=$ 412 & no count found; EKSY (INTEGERS 9 Suppl. (2009) Art. 3) give lower densities only (opened 2026-12-27) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  \#\{n in [2, 3000] : c(n) $=$ 1\} $=$ 664 & no count found (STATEMENT.md) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  \#\{n in [2, 3000] : c(n) $>$ 1\} $=$ 1923 & no count found (STATEMENT.md) & re-checked by \texttt{verify.py} in CI on every pull request \\
+  a continuous distribution function G with \#\{n $\le$ x : c(n) $\le$ e\textasciicircum{}t\}/x -\textgreater{} G(t) for every real t; hence \{n : c(n) $=$ 1\} has density 0, and \{n : c(n) $<$ 1\} and \{n : c(n) $\le$ 1\} both have density G(0) & asked in EKSY, INTEGERS 9 Suppl. (2009) Art. 3, Section 4.1, questions 1 and 2 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  lower density of \{n : c(n) $<$ 1\} $>$ 3/250 & asked in EKSY, Section 4.1, question 2, and in Khan, INTEGERS 11A (2011) Art. 13, p. 2 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\
+  a positive non-decreasing F with c(n) $=$ (1 + o(1)) F(n) for all n outside a set of density 0 & asked in EKSY, Section 4.1, question 3 (opened 2026-12-27) & written proof, not reviewed; rests on an argument no script checks \\}
 \claim@def{monotone_linked_pairs/small_sets}{}{least numbers f(n, k) of k-linked pairs: f(2, 1) $=$ 1, f(3, 1) $=$ 3, f(3, 2) $=$ 0, f(4, 1) $=$ 6, f(4, 2) $=$ 0, f(4, 3) $=$ 0, f(5, 1) $=$ 10, f(5, 2) $=$ 1, f(5, 3) $=$ 0, f(6, 1) $=$ 15, f(6, 2) $=$ 2, f(6, 3) $=$ 0, f(7, 1) $=$ 21, f(7, 2) $=$ 4, f(7, 3) $=$ 0}%
   {k $=$ 1 is plain; k $=$ 2: Alon, Füredi and Katchalski 1985, as quoted in the source, p. 224; k $=$ 3: the source, Corollary 4, p. 224 (opened 2026-12-27)}%
   {k $=$ 1 is plain; k $=$ 2: Alon, Füredi and Katchalski 1985, as quoted in the source, p. 224; k $=$ 3: the source, Corollary 4, p. 224 (opened 2026-12-27)}%

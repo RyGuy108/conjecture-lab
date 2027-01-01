@@ -278,6 +278,18 @@ Concave partitions (Snellman and Paulsen, J. Integer Seq. 7 (2004), Article 04.1
 
 Reproduction, no record: explicit group-invariant codes giving A(23,8,7) \>= 253, A(24,8,8) \>= 759, A(26,8,6) \>= 130 (all three exact, known values) and A(27,8,6) \>= 130 (the lower bound in Brouwer's table, read 2026-12-20), plus A(28,8,7) \>= 273, below the table's 321. Checked pairwise by verify.py. Prescribed-automorphism searches (d = 8, n = 27, 28, w = 6, 7, 13, 14; groups listed in RESULT.md) found no code above the table on 2026-12-20. Not reviewed.
 
+### convex_polygon_fewer_vertices
+
+**[Convex polygons with fewer vertices inside and around a convex polygon](../problems/convex_polygon_fewer_vertices/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+P is a convex n-gon of area A. Written proofs (PROOF.md), not yet reviewed by a different model, not formalised. (1) If 24k \<= 7n, n \>= 4, then P contains a convex polygon with n - k vertices and area at least A (1 - (4k/n) sin^2(pi/n)); this is best possible, and there is a larger one unless P is affinely regular. The same for n \>= N\_k, with N\_1, ..., N\_12 = 4, 6, 10, 13, 17, 20, 24, 27, 30, 34, 37, 41. (2) This formula is false for 2k \< n \<= 3k - 2, and for all large n with 2k \<= n \<= 3.098 k, so at n = 3k + c for every integer c and all large k. (3) If k \>= 2 and n \>= 5k - 1, then P lies in a convex polygon with n - k sides and area at most A (1 + (k/n) tan(pi/n) tan(2 pi/n)), with equality only for affinely regular P; this formula fails for 2k \< n \<= 3k - 2, n \>= 11. In CI, with whole numbers and fractions: polygons for which the formula in (1) fails with (n, k) = (77, 26), (89, 30) and (135, 45), so at n = 3k - 1 and n = 3k; the finite steps of the proofs. The question is of Fleischer, Mehlhorn, Rote, Welzl and Yap (1992), quoted in arXiv:2104.12172, section 1; the version for polygons around P is in arXiv:2108.00326. Known before: k = 1 inside (D. Trela, arXiv:2611.33233, through an inequality of L. Fejes Toth that is also the key inequality here), k = 1 outside (Gronchi and Longinetti 2008, as quoted), n \<= 6 inside, and the failure at (n, k) = (7, 3) (D. Ireland, github.com/dylanireland/convex-hull-second-copy, 24 December 2026, from a lemma of Du and Ding 2008); the whole range 2k \< n \<= 3k - 2 in (2) is a short step from values of Du, Feng and Tan 2013. No earlier proof of the formula for k \>= 2 and general n was found in the places listed in STATEMENT.md, but Gronchi and Longinetti's paper was not read in full, and Google Scholar, MathSciNet and zbMATH were not searched.
+
 ### cube_no_four_coplanar
 
 **[Cube no-four-coplanar: large point sets in the n×n×n grid](../problems/cube_no_four_coplanar/)**
@@ -433,6 +445,18 @@ No holdout decided. For \[14/15, 1/66, 9/2, 121/3, 5/7, 10/11\] (the bbchallenge
 - **Review:** at commit `80a991488363`
 
 By a written proof (PROOF.md), reviewed for correctness by account D on another model on 2026-12-25 (RESULT.md, Review: no error found), with a finite check: every connected claw-free subcubic graph (maximum degree at most 3) on at most 36 vertices with no (1,1,3,3,4)-packing colouring is T(K\_4) (12 vertices) or one of four graphs on 36 vertices, three of them cubic. So the least order of such a graph other than T(K\_4), asked for in Romaniello, arXiv:2610.33803v1, Section 6, is 36; the upper bound 36, by T(R\_3), is that paper's, and before it R. Zhang's (Zenodo 10.5281/zenodo.23384102, 15 Oct 2026), who claims no smallest counterexample. verify.py (CI) recomputes the finite parts: the tables for shortening strings of path vertices, triangles and diamonds, the completeness of the list of 3075 connected cubic multigraphs on 2 to 12 vertices, 38462 forest colourings for the 38467 instances (the other five are T(K\_4) and the four graphs), and by exhaustive search that T(K\_4) and the four graphs have no colouring. By hand only: that shortening a string keeps a graph without a colouring, and the reduction to those cases. Off CI, a separate program that uses only the splitting into triangles, diamonds and path vertices found no other graph of minimum degree at least 2 up to 32 vertices; a vertex of degree at most 1 is removed by the first step of Lemma 6 (by hand). The reviewer's own program, with no lemma used, finds only T(K\_4) among all 332204 connected claw-free subcubic graphs on at most 21 vertices. The least order and the count of four were not found elsewhere in the places listed; OEIS was not searched, and House of Graphs, Zenodo, Google Scholar, MathSciNet and zbMATH only by Ryan's browser agent.
+
+### gcd_matrix_eigenvalue
+
+**[A lower bound for the largest eigenvalue of the gcd matrix](../problems/gcd_matrix_eigenvalue/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that the largest eigenvalue of the gcd matrix of order n, and even the sum of its entries divided by n, is larger than (6/pi^2) n log n for every n \>= 1, as conjectured by J. K. Merikoski (Czechoslovak Math. J. 66 (2016) 1027-1038, pp. 1029 and 1036). In CI: the inequality for n \<= 20000 with whole numbers, of which the proof needs n \<= 2000. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not, and a paper of Balatoni (1969) was not read.
 
 ### generalized_schur_four_colour
 
@@ -600,7 +624,7 @@ Four nonlinear codes beat the 2010 table of Charon, Cohen, Hudry, Lobstein (Eur.
 - **Novelty:** none
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
-Reproduction, not new: R(K4^(3)-e, K5^(3); 3) \>= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give \<= 16) from a 13-point colouring invariant under x -\> x+1, x -\> 3x on Z\_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S\_14 (8 timed out), and annealing never below 6 violations at n = 14. Partial cube-and-conquer of the full symmetry-broken n = 14 instance (cube\_manifest.json, max depth 10): 102,620 cubes refuted, each with an LRAT proof checked by the repo's own lrat\_check.c only (computational evidence, not proof), 429,501 cubes refuted by unit propagation, 5,270 cubes still open (5,246 untried, 24 undecided at the maximum depth), none SAT; n = 14 is not decided. The range 14 \<= R \<= 16 stays open. The cube refutations are unchecked by any established checker (drat-trim's lrat-check, cake\_lpr), and their proofs are not stored.
+Reproduction, not new: R(K4^(3)-e, K5^(3); 3) \>= 14 (Exoo 1987, as cited by Lidicky-Pfender arXiv:1704.03592, who give \<= 16) from a 13-point colouring invariant under x -\> x+1, x -\> 3x on Z\_13, checked by verify.py. No 14-point colouring found: UNSAT (solver output, no certificate) for colourings invariant under a permutation of 126 of the 134 non-identity cycle types of S\_14 (8 timed out), and annealing never below 6 violations at n = 14. Partial cube-and-conquer of the full symmetry-broken n = 14 instance (cube\_manifest.json, max depth 10): 157,701 cubes refuted, each with an LRAT proof checked by the repo's own lrat\_check.c only (computational evidence, not proof), 696,254 cubes refuted by unit propagation, 5,429 cubes still open (5,107 untried, 322 undecided at the maximum depth), none SAT; n = 14 is not decided and the run is paused. The range 14 \<= R \<= 16 stays open. The cube refutations are unchecked by any established checker (drat-trim's lrat-check, cake\_lpr), and their proofs are not stored.
 
 ### hypergraph_ramsey_lower
 
@@ -817,6 +841,18 @@ No claim yet.
 - **Review:** no reviewed commit on record; RESULT.md has any earlier notes
 
 Explicit strength-3 mixed OAs, all checked by exact triple counting in verify.py. 80 runs, superseded by known work: OA(80; 5^1 2^12; 3) (published best 10, Pang et al. Ann. Statist. 2021; open 13..15) is not a new result, because it follows in one step by doubling \[G X X; G X 1-X\] the OA(40; 5^1 2^6; 3) printed as construction X1 in Brouwer-Cohen-Nguyen (J. Statist. Plann. Inference 2006), the array Pang et al. start from (review 2026-12-22, docs/review-d/mixed\_oa\_doubling\_x1.py); the doubling was not found stated for this row. 96 runs: four rows beating Murray-Nguyen (2006) Table 4 via the same mixed doubling and column merging on OA(48; 3^1 2^9; 3): OA(96; 3^1 2^18; 3) (published best 16; open 19..31), OA(96; 4^1 3^1 2^11; 3) (best 9; open 12..16), OA(96; 6^1 4^1 2^10; 3) (best 8; open 11..12), and OA(96; 4^2 3^1 2^8; 3) (best 7; open 9..13); the upper ends 16 and 13 are the 24-run strength-2 maxima of Schoen-Eendebak-Nguyen (J. Combin. Des. 2010). Within the class where all five 16-run blocks are regular designs, 12 is the maximum at 80 runs: regular\_bound.py proves no such OA(80; 5^1 2^13; 3) exists (5\*12 \< 78; finite counts checked by enumeration), and, as a cross-check, CaDiCaL 1.7.3 refutes the symmetry-broken CNF with a 1.56 GB LRAT proof accepted by drat-trim's lrat-check (commit 2e3b2dc; drat\_trim\_lrat\_check.log, 2026-12-21) and by this repo's own checker; non-regular blocks and 72: 3^1 2^13 stay open. Also reproduces OA(80; 5^1 2^10; 3). Literature rechecked 2026-12-21 including full read of arXiv:2612.25934v1, Brouwer, Nguyen 2005/2008, Murray-Nguyen, and Eendebak-Schoen; Hedayat-Sloane-Stufken tables not read. Every array and the regular-block bound were reviewed on 2026-12-22 by account D (a second separate triple-count check and re-derivation, RESULT.md Review); the LRAT proof was not re-checked. SAT refutation: checked off-CI by drat-trim's lrat-check (2026-12-21); the LRAT proof is not stored and cake\_lpr was not run.
+
+### modular_hyperbola_sum_difference
+
+**[Sums against differences on the modular hyperbola xy = 1 mod n: densities and normal order of c(n)](../problems/modular_hyperbola_sum_difference/)**
+
+- **Status:** partial
+- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Checks:** `verify.py`
+- **Novelty:** nothing new claimed
+- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+
+For n \>= 2 let S(n) and D(n) be the sets of (x + y) mod n and (x - y) mod n over x y = 1 mod n, 1 \<= x, y \<= n - 1, and c(n) = \#S(n)/\#D(n) (D. Eichhorn, M. R. Khan, A. H. Stein, C. L. Yankov, INTEGERS 9 Supplement (2009), Article 3). Written proof (PROOF.md), not yet reviewed by a different model, not formalised, using the Erdős–Wintner theorem and Lévy's continuity theorem (cited): ln c(n) has a continuous limiting distribution G; so {n : c(n) = 1} has density 0 (their question 1); {n : c(n) \< 1} has density G(0) (about 0.138 numerically, value not determined) and lower density more than 0.012 by an explicit construction n = 9m (their question 2, and Khan's question in INTEGERS 11A (2011), Article 13, on {n : \#S(n) \<= \#D(n)}); and c has no non-decreasing normal order (their question 3, in that sense). Checked in CI: \#S(n) and \#D(n) for 2 \<= n \<= 3000 from the definition, the facts used (multiplicativity, the values at primes and at 9) in that range, the counts 412, 664 and 1923 of n \<= 3000 with c(n) \< 1, = 1, \> 1, and the constants of the construction as exact rationals. The limit theorems are checked by no program. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar, MathSciNet, zbMATH and Zenodo were not read.
 
 ### monotone_linked_pairs
 
@@ -1392,7 +1428,7 @@ Sun's Conj 3.10 (arXiv:1309.1679), by a written proof (PROOF.md) that account D 
 - **Novelty:** nothing new claimed
 - **Review:** at commit `405d3ccf2758`
 
-In CI: over the field with 4 elements there is a map of the symmetric 3 x 3 matrices that keeps det(A + tB) and is not additive, and for 2 x 2 matrices over 2, 3 and 4 elements and 3 x 3 matrices over 3 elements all such maps are of the known form. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of the complete answer for characteristic 2 with \|F\| \>= n, a case that C. Cao and X. Tang (Electron. J. Linear Algebra 11 (2004) 205-211) leave open on p. 211. Their other open case, \|F\| = 3 with n = 2 or 3, was settled by Y. Yang (J. Shenyang Univ. Technol. 27 (2005) 593-595, abstract read); a second proof is given. A book by the same authors was not read. For characteristic 2 no earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+In CI: over the field with 4 elements there is a map of the symmetric 3 x 3 matrices that keeps det(A + tB) and is not additive, and for 2 x 2 matrices over 2, 3 and 4 elements and 3 x 3 matrices over 3 elements all such maps are of the known form. Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, of the complete answer for characteristic 2 with \|F\| \>= n, a case that C. Cao and X. Tang (Electron. J. Linear Algebra 11 (2004) 205-211) leave open on p. 211. Their other open case, \|F\| = 3 with n = 2 or 3, was settled by Y. Yang (J. Shenyang Univ. Technol. 27 (2005) 593-595, abstract read); a second proof is given. The linear maps in characteristic 2 were found by W. C. Waterhouse (Proc. Amer. Math. Soc. 93 (1985) 583-589). A book by the same authors as the source was not read. For characteristic 2 no earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
 
 ### symmetric_hitting_times
 
