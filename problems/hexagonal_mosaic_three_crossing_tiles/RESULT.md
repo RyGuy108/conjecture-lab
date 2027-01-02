@@ -4,7 +4,7 @@ Status, claim, checks, and review live in `status.toml` at the repo root, not he
 
 ## Outcome
 
-- **Written proof, waiting for a review by a different model** (PROOF.md), on Conjectures 2 and 3 of Howards, Li, Liu, arXiv:2410.19570, Section 6, p. 23:
+- **Written proof, reviewed for correctness by account D on another model** (PROOF.md), on Conjectures 2 and 3 of Howards, Li, Liu, arXiv:2410.19570, Section 6, p. 23:
   - **Theorem B (Conjecture 2 holds):** every knot is a standard hexagonal r-mosaic, for some r, whose interior tiles are only the 3-crossing tiles and the two crossing-free tiles with three arcs (N1, N2), with one 3-crossing tile for each letter of a braid word of the knot. The closed braid is drawn on the lattice with 120-degree turns (Lemma B1), the rest of the interior is filled with N tiles, components are merged by re-pairing two arcs of an N tile (Lemma B2, with a short proof by a second reader on the same model), and the knot type is kept by the subcurve lemma of Even-Zohar, Hass, Linial and Nowik (arXiv:1804.09860, p. 5), with every filler strand under the drawing.
   - **Theorem A (Conjecture 3 fails):** for r >= 3 every hexagonal r-mosaic whose interior tiles are all 3-crossing tiles has at least ceil(r/2) components, whatever its boundary tiles (crossings allowed); so only the unknot and the trefoils have such a mosaic. In the standard and semi-enhanced settings this is already the source's Lemma 4.3 (p. 11); only the enhanced setting without a saturated boundary is argued here. With the source's semi-enhanced mosaic L̂_r the least number is exactly ceil(r/2).
 - **By program, in CI (verify.py):**
@@ -43,7 +43,94 @@ In a scratch worktree, a detached copy of main at 4e51985, with this folder in p
 
 ## Review
 
-None yet by a different model.
+### Review by account D, 2027-01-01 (correctness only; no judgment of novelty)
+
+**Reviewer's model:** claude-fable-5-2 (the proofs were written on Claude Opus). No sub-agents were used.
+
+**Commit read:** PROOF.md as of 0aba650b0eb5f40e791fd7f1b4939349255070fa. In the checkout (main15, HEAD 0873192c at the time of the runs) PROOF.md is the same file (git blob dc509359 in both). Since 0aba650b only RESULT.md changed in the folder (one line).
+
+**Verdict.**
+
+- **Theorem A (Conjecture 3, literal reading, fails for r >= 3): HOLDS.**
+- **Theorem B (Conjecture 2 holds, with a standard boundary): HOLDS.**
+
+I found no false or unproved step that either theorem needs. The points below are wording points.
+
+**Sources opened by me.**
+
+- arXiv:2410.19570v1, the TeX source and the figure files of the e-print, and the PDF for page numbers. Read: Introduction, Section 2 (Definitions), Lemmas 4.1 to 4.4 with proofs, Section 6. I rendered Figure 1.1 (`tilesaispace.pdf`) and looked at it. The folder's authors had not seen this figure.
+- arXiv:1804.09860 (Even-Zohar, Hass, Linial, Nowik), TeX source: the paragraph that defines a subcurve and the remark after it. Nothing else of that paper.
+- Not opened: the published Kobe J. Math. version, Alexander 1923, arXiv:1912.03697v2, Bush et al. 2020.
+
+**Statement against the source.**
+
+- Conjectures 2 and 3 in STATEMENT.md are the source's words, letter for letter (p. 23).
+- r-mosaic, boundary tiles (the (r-1)st corona), interior, penultimate corona, connection point, suitably connected: as in the source.
+- Figure 1.1, as I read it. Tile 2: one arc on adjacent edges. Tile 3: one arc that skips an edge. Tile 4: a diameter. Tile 5: two adjacent-edge arcs on four consecutive edges. Tile 6: a diameter and a cap on one side of it. Tile 17: three adjacent-edge arcs (N1). Tile 18: a diameter and a cap on each side (N2). So the folder's guess for Tiles 5 and 6, and its N1 and N2, are right.
+- Tiles 24 to 27 are each three "diameters" that cross in pairs and bound a small triangle. Crossing patterns read from the picture: 24 and 25 are the two rotation classes of the transitive patterns (one strand on top, one in the middle, one below); 26 and 27 are the two cyclic patterns. A rotation by 60 degrees turns the triangle over. So with rotations all eight patterns occur in both orientations, as STATEMENT.md says.
+- Standard in the source: boundary tiles are Tiles 1 to 5. Lemma 4.3 and its proof are quoted correctly (r - 1; at least ceil(r/2); r + 1 for the saturated enhanced mosaic).
+
+**What I re-derived, place by place.**
+
+| Place in the proof | By hand | By program (own, from the definitions) |
+| --- | --- | --- |
+| F1 to F4 | re-derived (all cases of F4 listed) | all 15 matchings; F4 in its 18 cases, and that the other re-pairing is never an N tile |
+| Lemma A1 (parity, which ring edges) | re-derived: edge counts of corner and edge tiles, alternation of sides | all sets of ring edges for r = 2, 3, 4; rank over GF(2) gives exactly two solutions for r = 2..14; they are P1 and P2; shapes of the two-point and four-point tiles |
+| Lemma A2 (i) ends of L0(c) | re-derived | r = 3..14, both patterns |
+| Lemma A2 (ii) the cap at (R, c) | re-derived | same |
+| Lemma A2 (iii) the rotation rho | re-derived (rho on edges, sides and lines) | same |
+| Lemma A2 (iv) the count | re-derived (followed the six lines round) | closed curves fixed by the interior: exactly floor((r-1)/2); they are exactly the lines of S; one curve per pair of depths d, m+1-d |
+| Theorem A | re-derived | least number over all boundaries: exhaustive for r = 3..6 (pattern P1; P2 for r <= 4), equal to ceil(r/2); 300 random boundaries each for r = 7..12 |
+| Source Lemma 4.3 as used | read | reproduced: all Tile 5 gives r - 1 (r = 2..12); semi-enhanced minimum ceil(r/2) (exhaustive, r = 3..7); all crossing tiles gives r + 1 (r = 3..12) |
+| Corollary, r = 2 | re-derived | one curve; over 8 patterns and 2 orientations only the unknot and the two trefoils occur (Jones polynomial) |
+| (a) Alexander's theorem | read (cited, not opened) | no |
+| Lemma B1, items 1 and 2 | re-derived: every turn, every hexagon of a gadget, the bounds on the triangle sides | 326 words (6 recorded, 11 more, 309 random on 2 to 6 strands, up to 14 letters) |
+| Lemma B1, item 3 | re-derived | D with the letters' crossings has the Jones polynomial of the closed braid, for all 326 words, with one fixed convention |
+| (c) filling | re-derived | 23 boards: suitably connected, boundary tiles among the source's Tiles 1 to 5, interior tiles among Tiles 17, 18, 24 to 27; random N tiles and both ring patterns included |
+| Lemma B2 (merging) | re-derived, steps 1 to 4 and the band sum | every board for r = 3, P1 (216 875 boards with non-adjacent 3-crossing tiles): a merge vertex exists whenever there are two components; 150 random boards, r = 3..8, both patterns, 3-crossing tiles also in the penultimate corona; the 23 boards above merged in random order, merges = components - 1 each time |
+| Lemma B3 (knot type) | re-derived by a direct argument, see point 7 | the 23 merged mosaics, all 3n crossings, random triangle orientations: Jones polynomial equal to the closed braid's (3_1, 4_1, 5_1, 5_2, 6_3, 7_7, four small words, seven random words) |
+
+**What I only read.** verify.py (in full). check_lemmas.py and search.py: I ran them and looked at the list of functions, not line by line. Alexander's theorem is taken as cited.
+
+**What I did not check.** That the mosaic is the knot itself is by the written argument; my program compares the Jones polynomial and determinant only. Lemma B1 for all words rests on my hand check plus 326 words. Theorem A by program stops at r = 14 (lemmas) and r = 6 (exact minimum); beyond that it is the written proof. The Jones polynomials of 3_1, 4_1, 5_1, 5_2 in my program are written from memory; they agree with the closed braids computed there. I did not run `make check` or the full `conjecture-lab check`. I did not check the Literature record or any search.
+
+**Own program.** `hexagonal_mosaic_three_crossing_tiles_fable_own.py`: 826 checks, 0 failures, 35 s. It imports nothing from problems/. It builds the drawing, the filling and the merging from PROOF.md's text with its own code, and computes the Kauffman bracket of the whole diagram exactly. 42 planted wrong statements, all noticed. Among them: all ring edges used; one fixed closed curve; the line s = 0 in S; the bound r - 1 for every boundary; Tile 5 taken as the diameter-and-cap tile; Lemma B2 on an all-3-crossing interior; letters 6 apart; one of D's crossings flipped; random crossings at the filler (changed the polynomial in 10 of 12 trials on 4_1); no merging; re-pairing inside one component; Tile 6 on the boundary; a 3-crossing tile moved.
+
+**Wrong records tried on verify.py** (`make_records_fable.py`, folder `records/`, log `records_run.log`).
+
+- Accepted, as they should be: three mosaics built by my own code (3_1 with pattern P1, 3_1 with P2, 4_1), with random N tiles and random merge order.
+- Refused, all 22: filler over D at one tile; filler between D's strands at one tile; an N tile re-paired into two components; the crossing matching on a boundary tile; Tile 6 on one boundary tile; the board turned by a half turn; standard = 3 at r = 3; semi-enhanced = 2 at r = 5; any boundary = 1 at r = 4; determinant as a string; r = true; a trailing zero in the Alexander polynomial; the 3-crossing tile under another legend letter; an interior tile with two arcs; an interior three-arc tile with one crossing; the trefoil word on three strands; the name 5_1 on the trefoil; two crossings of opposite sign exchanged on 4_1; a doubled row; r one more; an extra 3-crossing tile away from the drawing; the trefoil word on three strands again, with a board of the right size (`make_record_three_strands_fable.py`, see point 9).
+- No wrong record was accepted. Two probes (true mosaics) are in points 1 and 6.
+
+**Errors, gaps and wording points.**
+
+No error and no gap in the proofs. Wording points:
+
+1. verify.py asks for max dist(D) <= r - 4. PROOF.md (c) asks only for m >= max dist(D) + 1, that is r - 3. A true mosaic built with the smallest m that (c) allows is refused ("the drawing reaches the penultimate corona", which it does not). This is harmless, but the program and the proof differ by one ring.
+2. "Standard boundary tile" in STATEMENT.md and PROOF.md (no crossing, every arc on adjacent edges) is narrower than the source's Tiles 1 to 5, which also hold Tile 3 and Tile 4. This costs nothing. A suitably connected boundary tile with only adjacent-edge arcs is Tile 1, 2 or 5 (checked), so Theorem B's boundary is standard in the source's sense.
+3. The identification of Tile 5 by the count of Lemma 4.3 decides only for odd r. With Tile 6 at every four-point tile the count is r - 1 for even r and r for odd r. STATEMENT.md's example r = 3 is right. The figure now settles it. The sentences "the figure was not seen" can be replaced by this reading.
+4. The orientation of the small triangle matters for the two cyclic patterns. On the 2-mosaic they give the two trefoils in one orientation and the unknot in the other. PROOF.md uses "orientation does not matter" only for the transitive pattern of step (e), where it is true.
+5. "Filler over D at every tile" also gives K, by the mirror of the argument (checked on 3_1). verify.py refuses such a record. That is stricter than needed, not wrong.
+6. verify.py accepts the mirror trefoil (word s1^-1 s1^-1 s1^-1) under the name 3_1. STATEMENT.md says that the check does not see mirror images. My Jones check fixes the side: the mosaic of w is the closure of w with positive letters as positive crossings, in the plane where DIRS run counterclockwise.
+7. Lemma B3 needs less than the citation. The part merged into X has no self-crossing and passes under the rest, so it is a trivial arc below the diagram; replacing it by the old arc of the N tile, which crosses nothing, keeps the knot. Even-Zohar, Hass, Linial and Nowik state the subcurve fact as an observation, without a proof. PROOF.md uses it inside its hypotheses (two cut points on one face, a shortcut through that face).
+8. Theorem A refutes Conjecture 3 as literally written. STATEMENT.md already says so, and says that the standard and semi-enhanced cases are the source's own Lemma 4.3.
+9. verify.py has no test that the braid word closes to one curve (that its permutation is a k-cycle). Such words are still refused, but indirectly. If a letter joins two components, the drawn curve passes its hexagon once and the double-hexagon test fails. If the other strands are split off (my record: s1 s1 s1 on three strands), the Burau polynomial is zero and the refusal is the message "min() iterable argument is empty", an exception from normalising the zero polynomial. An explicit test would be clearer.
+
+**Commands, from main15.**
+
+| Command | Outcome | Time |
+| --- | --- | --- |
+| `uv run --no-sync python <out>/hexagonal_mosaic_three_crossing_tiles_fable_own.py` | 826 checks, 0 failures, 42 of 42 planted variants noticed, exit 0 | 35 s |
+| `uv run --no-sync python <out>/make_records_fable.py <out>/records` and `make_record_three_strands_fable.py` | 27 records written | 10 s |
+| `uv run --no-sync python problems/hexagonal_mosaic_three_crossing_tiles/verify.py <record>`, 27 times | 4 OK (3 good, the mirror probe), 23 REFUSED (22 wrong, the margin probe), as listed above | 8 s in all |
+| `uv run --no-sync python problems/hexagonal_mosaic_three_crossing_tiles/verify.py` | OK | 6 s |
+| `uv run --no-sync python problems/hexagonal_mosaic_three_crossing_tiles/check_lemmas.py` | "all statements hold on the cases tried" | 7 s |
+| `... check_lemmas.py --self-test` | 9 wrong variants noticed | 1 s |
+| `uv run --no-sync python -m pytest problems/hexagonal_mosaic_three_crossing_tiles -q -p no:cacheprovider` | 47 passed | 36 s |
+
+The first three-strand record (`wrong_three_strands`) was refused by the margin test of point 1, before the word was looked at; the second one has a board of the right size.
+
+**How this review was run.** The session of account D that kept the branch was on `claude-opus-5-6`, the author's model family, when this round of reviews was ordered, so it did not review. A separate session on `claude-fable-5-2`, which reported that id itself before it began, worked alone from the files and wrote everything above; it changed nothing in the repository. The coordinating session ran the reviewer's program again (exit code 0, the same count of checks), copied the reviewer's program to `docs/review-d/hexagonal_mosaic_three_crossing_tiles_fable_own.py` (the programs that make the wrong records are not in the repository), changed the words "not yet reviewed" in the records, and set `reviewed_commit` to 0aba650b0eb5f40e791fd7f1b4939349255070fa, the last commit that changed PROOF.md. Paths in the text above that name the reviewer's output folder mean that program.
 
 ## Dead ends
 
