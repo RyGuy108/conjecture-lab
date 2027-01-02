@@ -1039,12 +1039,12 @@ Written proof (PROOF.md), reviewed for correctness by account D on another model
 **[At how many points does a matrix from l\_2^n to l\_p^n attain its norm?](../problems/norm_attaining_points/)**
 
 - **Status:** partial
-- **Strength:** 🟡 Written proof, waiting for a review of its current text
+- **Strength:** 🟢 Written proof, reviewed for correctness by a different model or a person
 - **Checks:** `verify.py`
 - **Novelty:** nothing new claimed
-- **Review:** no reviewed commit on record; RESULT.md has any earlier notes
+- **Review:** at commit `c49a134d697d`
 
-Written proof (PROOF.md), not yet reviewed by a different model, not formalised, that for every real p \> 2 every invertible real n x n matrix attains its norm from l\_2^n to l\_p^n at finitely many unit vectors, with a bound that depends on n only. This is the case that W. Linde (Note di Matematica 12 (1992) 145-155) calls open in the abstract; the paper itself was not read. In CI: the exact numbers for five 2 x 2 matrices and p = 4, 6, 8. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
+Written proof (PROOF.md), reviewed for correctness by account D on another model (RESULT.md, Review), not formalised, that for every real p \> 2 every invertible real n x n matrix attains its norm from l\_2^n to l\_p^n at finitely many unit vectors, with a bound that depends on n only. This is the case that W. Linde (Note di Matematica 12 (1992) 145-155) calls open in the abstract; the paper itself was not read. In CI: the exact numbers for five 2 x 2 matrices and p = 4, 6, 8. No earlier answer was found in the places listed in STATEMENT.md; Google Scholar and MathSciNet were searched only in part, zbMATH not.
 
 ### normal_matrix_distance
 
