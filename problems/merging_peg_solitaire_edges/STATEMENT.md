@@ -12,7 +12,7 @@ G is a finite simple connected graph. At the start every vertex but one holds a 
 
 **Target.** For each n find the least k >= n - 1 such that every connected graph with n vertices and k edges is solvable.
 
-**Answer given here.** C(n-6,2) + 7 for every n >= 10, and 4, 5, 6, 7, 9, 11 for n = 4, ..., 9. For n >= 7 a graph with one edge less that is not solvable is X_n: a clique on n - 6 vertices, a path v0 w1 w2 w3 w4 with v0 in the clique, and two leaves at w4.
+**Answer given here.** C(n-6,2) + 7 for every n >= 10, and 4, 5, 6, 7, 9, 11 for n = 4, ..., 9. For n = 7 and for n >= 10 a graph with one edge less that is not solvable is X_n (X_8 and X_9 have fewer edges): a clique on n - 6 vertices, a path v0 w1 w2 w3 w4 with v0 in the clique, and two leaves at w4.
 
 There is no Lean statement.
 
@@ -27,7 +27,7 @@ There is no Lean statement.
   - Not searched: Google Scholar and MathSciNet by words, zbMATH.
   - A separate check through a browser, 2027-01-01: the question was read in the source (p. 66). Searches for merging peg solitaire and for extremal peg solitaire: no formula for the number of edges found. Not read: the survey of de Wiljes and Kreh and the two papers of Beeler. Limits of the whole check: the lists of citing works are incomplete, MathSciNet gave no usable list, zbMATH asked for a human check, and there was no full sweep of Zenodo or of arXiv for October to December 2026. Its report was used here; the pages were not opened again.
 - **Sources:**
-  - The source, read in full. The authors give no bound on k. Theorem 2.10 there is the count modulo 3 for bipartite graphs.
+  - The source, read in full. The authors give no bound on k. The proof of Theorem 2.10 there, which is on K_(m,n), begins with the count modulo 3, which holds for all bipartite graphs.
   - R. A. Beeler, A. D. Gray, "Peg duotaire on graphs: jump versus merge", Bull. ICA 101 (2024) 83-113: introduction and open problems read. No number of edges for merging.
   - A. L. McKinney, honors thesis, East Tennessee State University 2021, dc.etsu.edu/honors/629: opened through a page tool that answers questions on the text. It repeats three results of Engbers and Weber and has no number of edges.
   - The review of Beeler and Kilby 2022 (MR4522856, jonathannewton.net): stars, caterpillars and trees of diameter 4 and 5, both moves allowed.

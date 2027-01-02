@@ -56,7 +56,8 @@ def check_exponents(exponents: object) -> int:
         need(whole(k) and 1 <= k <= 100, f"N = {n}: bad exponent")
         need(3**k > n, f"N = {n}: 3^-{k} is not below 1/N")
         mirror = Fraction(2, n) - Fraction(1, 3**k)
-        # A power 3^-m, m >= 1, has numerator 1 and a denominator above 1 with no prime factor but 3.
+        # Once 3^k > N holds this cannot fail: 2/N = 3^-k + 3^-m forces k = m and N = 3^k (found by account D). It is
+        # kept as a second look at the claim. A power 3^-m, m >= 1, has numerator 1 and a denominator above 1 with no prime factor but 3.
         rest = mirror.denominator
         while rest % 3 == 0:
             rest //= 3
@@ -99,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
         need(type(record) is dict and set(record) == {"exponents", "polynomial", "ends"}, "wrong keys")
         last = check_exponents(record["exponents"])
         text = check_intervals(record["polynomial"], record["ends"])
-    except (Refused, ValueError) as error:
+    except (Refused, ValueError, OSError, RecursionError) as error:
         print(f"REJECTED {path}: {error}", file=sys.stderr)
         return 1
     print(f"CLAIM: for every N from 2 to {last} there is k with 3^-k < 1/N for which 2/N - 3^-k is not of the form 3^-m with m >= 1")

@@ -15,7 +15,7 @@ For each recorded network this script runs a breadth-first search from every ver
 S(d, D) below is that largest sum, so (d^D - 1) times the largest mean eccentricity.
 
 For each recorded limit it encloses c(d) = sum over r >= 1 of (1 - q_r^2), where q_r is the probability that an infinite word of independent
-uniform letters has for no i >= 0 the letter a at all places i, i + 1, ..., r + 2i - 1 (PROOF.md, Proposition 3). Only the recursion
+uniform letters has for no i >= 0 the letter a at all places i, i + 1, ..., r + 2i - 1 (PROOF.md, Theorem 3). Only the recursion
 q_r = sum over j < r of (1 - 1/d) d^(-j) q_(r+j+1) and the bounds 1 - d^(1-r)/(d-1) <= q_r <= 1 are used, with fractions. The recorded number must be
 the largest multiple of 10^(-6) that is not above c(d).
 Nothing is imported from this folder, and only whole numbers and fractions are used.

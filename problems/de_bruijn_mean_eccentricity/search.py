@@ -7,7 +7,7 @@ i - s for M <= i <= D - 1 - m and can write the other letters as it likes. So th
 all M, m >= 0 and -m <= s <= M for which the kept letters of x are the letters of y at their new places. The shortest such walk turns
 once or twice and has min(2m + 2M - s, 2M + 2m + s) steps. No graph search is used.
 
-The limits c(d) of PROOF.md, Proposition 3, are computed from the recursion for q_r, downwards from q_r = 1 for r > 400, in whole numbers scaled
+The limits c(d) of PROOF.md, Theorem 3, are computed from the recursion for q_r, downwards from q_r = 1 for r > 400, in whole numbers scaled
 by 10^60, and rounded down to a multiple of 10^(-6).
 """
 
